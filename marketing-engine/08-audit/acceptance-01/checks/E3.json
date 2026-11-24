@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261121T070007Z-160b)",
+  "actor": "engine verify (verify-20261123T070008Z-3227)",
   "artefacts": [],
   "blocker": "  File \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/E3.py\", line 131, in rendered_html;     from playwright.sync_api import sync_playwright; ModuleNotFoundError: No module named 'playwright'",
   "check_file": "08-audit/checks/E3.py",
-  "checked_at": "2026-11-21T08:00:49Z",
+  "checked_at": "2026-11-23T08:07:23Z",
   "code_gate": {
     "check_sha256": "1c5e6cd71b2e339a7d76cba40b92b95b0bb5309f82427e81d929431cd3647c54",
     "core_ok": false,
@@ -27,8 +27,8 @@
   "points": 0,
   "proof": "`A/checks/E3.json`",
   "requirement": "Name and price render only when `name_approved` and `price_approved` are true. The planted-name test (HG7) fails QC on the unapproved path. Canvas-made claims carry a project ID, export receipt and tool trace, or the claim is absent.",
-  "run_id": "verify-20261121T070007Z-160b",
-  "seconds": 0.3,
+  "run_id": "verify-20261123T070008Z-3227",
+  "seconds": 0.2,
   "status": "fail",
   "weight": 1,
   "would_pass_without_code_gate": false

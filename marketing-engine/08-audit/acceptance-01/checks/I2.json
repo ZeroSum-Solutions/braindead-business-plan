@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261121T070007Z-160b)",
+  "actor": "engine verify (verify-20261123T070008Z-3227)",
   "artefacts": [],
   "blocker": "registered run identity: script/day1-who-we-are-r5: run identity is not bound to the recomputed pack and sealed candidate subject; script/day1-who-we-are: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation: day1-who-we-are-r5: the key of this pack is not opened (verdicts not locked); failures []; judges failing []; families passing []; citation gaps ['carbon: ballot modality differs from sealed evidence', 'opus: ballot modality differs from sealed evidence']; ballots 3; sealed, public and recomputed pack types must all be 'script'; registered run identity: script/day2-r3: run identity is not bound to the recomputed pack and sealed candidate subject; script/day2: newest blind verdict passes when this check recomputes it from the pack (mean 4.4+, dimensions 4.0+, candidate strictly above comparison and all three slop controls, three families, candidate bytes unchanged) and every ballot cites each of the six dimensions plus one last-third observation: day2-r3: the key of this pack is not opened (verdicts not locked); failures []; judges failing []; families passing []; citation gaps ['carbon: ballot modality differs from sealed evidence', 'opus: ballot modality differs from sealed evidence']; ballots 3; sealed, public and recomputed pack types",
   "check_file": "08-audit/checks/I2.py",
-  "checked_at": "2026-11-21T08:09:12Z",
+  "checked_at": "2026-11-23T08:17:10Z",
   "code_gate": {
     "check_sha256": "973e94f9d09440b064687c333ba9b1fdd25bd76f1fce8d9d3d64d525b18f46b6",
     "core_ok": false,
@@ -455,8 +455,8 @@
   "points": 0,
   "proof": "`A/blind/*/verdicts.json`, `A/blind/summary.json`",
   "requirement": "For every video, still, script, email and AEO example, each judge's mean is 4.4 or more, every dimension 4.0 or more, the candidate beats the matched comparison cut and all three slop controls. Ties and missing data fail. Each judge cites a timestamp per dimension and one observation from the last third.",
-  "run_id": "verify-20261121T070007Z-160b",
-  "seconds": 8.7,
+  "run_id": "verify-20261123T070008Z-3227",
+  "seconds": 6.6,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": false

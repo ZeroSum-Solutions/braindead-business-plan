@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261121T070007Z-160b)",
+  "actor": "engine verify (verify-20261123T070008Z-3227)",
   "artefacts": [],
   "blocker": "Days 1 to 8 match week/scripts.json; every script reference matches an entry in week or week-d* manifests: 8 scripts; mismatched [1, 2, 3, 4, 5, 6, 7, 8]; stray [1, 2, 3]; invalid batches []; Meagan is on camera only in one consented video, on Day 1 or Day 66: owners {'devin': 38, 'alex': 28}; valid consent True; on-camera days [1, 66]; unauthorized [1, 66]; invalid on_camera days []; calendar HTML visibility measurement succeeds: ModuleNotFoundError; calendar.html renders all 66 rows as table rows with the date, pillar, milestone ticket link, owner and status, and loads no script, style or image from outside: 0 table rows, 0 with one visible date; problems ['2026-11-23: no rendered row', '2026-11-24: no rendered row', '2026-11-25: no rendered row']; external False; rendered daily hours match JSON and weekly sums stay within 40/15/15; optional weekly cards match those sums and limits: 0 displayed weeks; problems ['2026-11-23: displayed daily hours differ from JSON or are missing', '2026-11-24: displayed daily hours differ from JSON or are missing', '2026-11-25: displayed daily hours differ from JSON or are missing']",
   "check_file": "08-audit/checks/C3.py",
-  "checked_at": "2026-11-21T07:09:11Z",
+  "checked_at": "2026-11-23T07:07:44Z",
   "code_gate": {
     "check_sha256": "de36700609991d2760c19298c7d61f0d0e461bc9e479d342faf90428a3b6c5d0",
     "core_ok": false,
@@ -40,10 +40,10 @@
         "--only",
         "plan"
       ],
-      "output_sha256": "7be5db5f46e14166b57a75989a2451993e665ef8ceeb67ccafd3bca34c886c75",
-      "output_tail": "...................................\n----------------------------------------------------------------------\nRan 35 tests in 0.275s\n\nOK\n",
+      "output_sha256": "7988a033313c7ec64bc0c41adb9867a3d67f3f346cbf5ff85368c8b4d2164f12",
+      "output_tail": "...................................\n----------------------------------------------------------------------\nRan 35 tests in 0.305s\n\nOK\n",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 0.8,
       "timed_out": false,
       "truncated": false
     }
@@ -137,8 +137,8 @@
   "points": 0,
   "proof": "`O/calendar.json`, `O/calendar.html`, `A/checks/C3.json`",
   "requirement": "Calendar has exactly 66 rows from 2026-11-23 to 2027-01-27 with pillar, milestone link (ZAB ticket), owner and status, in JSON and HTML. Day 1, soft launch (2027-01-14) and public launch (2027-01-27) rows are correct. Hours per person stay within 40, 15, 15 per week.",
-  "run_id": "verify-20261121T070007Z-160b",
-  "seconds": 1.1,
+  "run_id": "verify-20261123T070008Z-3227",
+  "seconds": 1.2,
   "status": "fail",
   "weight": 2,
   "would_pass_without_code_gate": false

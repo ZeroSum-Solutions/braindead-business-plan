@@ -1,265 +1,242 @@
 {
   "candidates": [
     {
-      "text": "Everything gets built by January 14.",
+      "text": "We audited our own tool.",
       "type": "reveal"
     },
     {
-      "text": "Friends and family see it first.",
+      "text": "A second audit found more.",
       "type": "reveal"
     },
     {
-      "text": "Public go-live is January 27.",
-      "type": "number"
-    },
-    {
-      "text": "Jan 14 is not our launch.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Soft launch first, public later.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Build, break, fix, then launch.",
-      "type": "reveal"
-    },
-    {
-      "text": "Three stages to go live.",
-      "type": "number"
-    },
-    {
-      "text": "Will it hold up by January 27?",
+      "text": "Would our tool pass its audit?",
       "type": "question"
     },
     {
-      "text": "Jan 13 decides the soft launch.",
-      "type": "stakes"
-    },
-    {
-      "text": "I set two deadlines, not one.",
+      "text": "I audited the audit tool.",
       "type": "confession"
     },
     {
-      "text": "Launch day is not launch day.",
-      "type": "contrarian"
+      "text": "Our audit tool needed an audit.",
+      "type": "relatable"
     },
     {
-      "text": "Who sees it on Jan 14?",
-      "type": "question"
-    },
-    {
-      "text": "Jan 27: the public gets in.",
+      "text": "Pull request 7 closed audit two.",
       "type": "number"
     },
     {
-      "text": "Soft launch comes before go-live.",
-      "type": "reveal"
-    },
-    {
-      "text": "Before the public, friends and family.",
-      "type": "reveal"
-    },
-    {
-      "text": "Fix everything, then go public.",
-      "type": "reveal"
-    },
-    {
-      "text": "Jan 15 to 27: only bugs.",
-      "type": "number"
-    },
-    {
-      "text": "We ship twice, not once.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Jan 14 no longer opens publicly.",
+      "text": "We merged, then audited again.",
       "type": "past-vs-future"
     },
     {
-      "text": "Jan 14 used to mean public.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "The public date moved to January 27.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "Which bugs will friends find first?",
-      "type": "question"
-    },
-    {
-      "text": "Friends and family find bugs first.",
+      "text": "Audit two caught what one missed.",
       "type": "reveal"
     },
     {
-      "text": "Three stages, one go-live date.",
-      "type": "number"
-    },
-    {
-      "text": "Everything built, nothing public yet.",
-      "type": "stakes"
-    },
-    {
-      "text": "Thirteen days to fix what breaks.",
-      "type": "stakes"
-    },
-    {
-      "text": "If it breaks, it breaks privately.",
-      "type": "contrarian"
-    },
-    {
-      "text": "What breaks before January 27?",
-      "type": "question"
-    },
-    {
-      "text": "Go or no-go: January 13.",
-      "type": "number"
-    },
-    {
-      "text": "Stage one ends January 14.",
-      "type": "number"
-    },
-    {
-      "text": "Stage two is only bug fixes.",
+      "text": "Fixing everything the second audit found.",
       "type": "reveal"
     },
     {
-      "text": "Stage three is the public.",
-      "type": "reveal"
-    },
-    {
-      "text": "I'm not launching in public yet.",
+      "text": "Our own audit found our gaps.",
       "type": "confession"
     },
     {
-      "text": "A launch with a safety net.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Soft launch Jan 14, public Jan 27.",
+      "text": "Ticket 109 got audited twice.",
       "type": "number"
     },
     {
-      "text": "Why wait until January 27?",
+      "text": "Two audits on one merged tool.",
+      "type": "number"
+    },
+    {
+      "text": "Why audit your own tool twice?",
       "type": "question"
     },
     {
-      "text": "Agency booking goes live earlier.",
-      "type": "reveal"
-    },
-    {
-      "text": "Agency booking launches before the public.",
-      "type": "reveal"
-    },
-    {
-      "text": "I'm planning for the bugs.",
-      "type": "confession"
-    },
-    {
-      "text": "I won't launch it untested.",
-      "type": "confession"
-    },
-    {
-      "text": "Is January 14 too soon?",
+      "text": "What did audit two find?",
       "type": "question"
     },
     {
-      "text": "Jan 14 is build complete.",
-      "type": "reveal"
+      "text": "Can an audit tool fail?",
+      "type": "question"
     },
     {
-      "text": "The plan has three stages.",
-      "type": "reveal"
-    },
-    {
-      "text": "Two weeks of nothing but fixes.",
-      "type": "stakes"
-    },
-    {
-      "text": "Public launch, but not on Jan 14.",
+      "text": "Nobody audits the audit tool.",
       "type": "contrarian"
     },
     {
-      "text": "Jan 14 was the plan. Not anymore.",
-      "type": "past-vs-future"
+      "text": "Merging was not the finish line.",
+      "type": "contrarian"
     },
     {
-      "text": "Fourteen January is for friends.",
+      "text": "Merged does not mean done.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I merged it, then doubted it.",
+      "type": "confession"
+    },
+    {
+      "text": "The first audit was not enough.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We ran our own audit twice.",
+      "type": "relatable"
+    },
+    {
+      "text": "The tool graded itself.",
       "type": "reveal"
     },
     {
-      "text": "Would you test it before everyone?",
+      "text": "Our tool audited our baseline.",
+      "type": "reveal"
+    },
+    {
+      "text": "We fixed the tool and baseline.",
+      "type": "reveal"
+    },
+    {
+      "text": "Pull request 7 fixed our tool.",
+      "type": "number"
+    },
+    {
+      "text": "Pull request 5 built the tool.",
+      "type": "number"
+    },
+    {
+      "text": "Audit two sent us back.",
+      "type": "stakes"
+    },
+    {
+      "text": "We merged with unseen gaps.",
+      "type": "stakes"
+    },
+    {
+      "text": "Our audit tool had findings too.",
+      "type": "reveal"
+    },
+    {
+      "text": "The auditor had findings too.",
+      "type": "reveal"
+    },
+    {
+      "text": "Audit your own tool first.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Check the checker first.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Who checks the checker?",
       "type": "question"
     },
     {
-      "text": "The public waits until Jan 27.",
-      "type": "stakes"
+      "text": "What happens when you audit yourself?",
+      "type": "question"
     },
     {
-      "text": "Bugs get fixed before the public arrives.",
-      "type": "stakes"
+      "text": "We closed the audit-2 findings.",
+      "type": "reveal"
+    },
+    {
+      "text": "Pull request 7 closed the loop.",
+      "type": "number"
+    },
+    {
+      "text": "Ticket 109 ended with two audits.",
+      "type": "number"
+    },
+    {
+      "text": "Two audits later, we fixed everything.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Build first, audit second, fix third.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "We built it, then doubted it.",
+      "type": "confession"
+    },
+    {
+      "text": "Our first audit wasn't the last.",
+      "type": "contrarian"
+    },
+    {
+      "text": "The second audit hurt a little.",
+      "type": "confession"
+    },
+    {
+      "text": "I didn't expect a second audit.",
+      "type": "confession"
+    },
+    {
+      "text": "The audit tool got audited.",
+      "type": "reveal"
+    },
+    {
+      "text": "Audit and tracking both got checked.",
+      "type": "reveal"
+    },
+    {
+      "text": "Here is what audit two found.",
+      "type": "reveal"
+    },
+    {
+      "text": "Could we pass our own audit?",
+      "type": "question"
+    },
+    {
+      "text": "Our own tool had problems.",
+      "type": "confession"
+    },
+    {
+      "text": "Pull request 5 wasn't the end.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Same tool, second audit, new findings.",
+      "type": "reveal"
     }
   ],
   "day": 7,
-  "filter_dropped": [
-    {
-      "reason": "7 words (need 2 to 6)",
-      "text": "Will it hold up by January 27?"
-    },
-    {
-      "reason": "7 words (need 2 to 6)",
-      "text": "The public date moved to January 27."
-    },
-    {
-      "reason": "opens with a greeting, a label or the day count",
-      "text": "I'm not launching in public yet."
-    },
-    {
-      "reason": "7 words (need 2 to 6)",
-      "text": "Soft launch Jan 14, public Jan 27."
-    },
-    {
-      "reason": "opens with a greeting, a label or the day count",
-      "text": "I'm planning for the bugs."
-    },
-    {
-      "reason": "7 words (need 2 to 6)",
-      "text": "Public launch, but not on Jan 14."
-    },
-    {
-      "reason": "7 words (need 2 to 6)",
-      "text": "Jan 14 was the plan. Not anymore."
-    },
-    {
-      "reason": "7 words (need 2 to 6)",
-      "text": "Bugs get fixed before the public arrives."
-    }
-  ],
-  "filter_kept": 42,
+  "filter_dropped": [],
+  "filter_kept": 50,
   "final": {
-    "chosen_by": "grok",
+    "chosen_by": "jev-pairs",
     "jev_rank": 1,
-    "text": "Soft launch first, public later.",
-    "type": "contrarian"
+    "text": "Our audit tool needed an audit.",
+    "type": "relatable"
   },
   "finalists": [
     {
       "key": "h04",
-      "text": "Soft launch first, public later.",
+      "text": "Our audit tool needed an audit.",
+      "type": "relatable"
+    },
+    {
+      "key": "h16",
+      "text": "Merging was not the finish line.",
       "type": "contrarian"
+    },
+    {
+      "key": "h00",
+      "text": "We audited our own tool.",
+      "type": "reveal"
     }
   ],
-  "gate_passed": 1,
+  "gate_passed": 3,
   "gates": [
     {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
+      "held_out": null,
+      "hype": 0.0,
       "key": "h00",
-      "promise": 0.15,
-      "supported": 0.96,
-      "text": "Everything gets built by January 14.",
-      "two_viewer": 0.25,
+      "promise": 0.0,
+      "supported": 0.51,
+      "text": "We audited our own tool.",
+      "two_viewer": 0.52,
       "type": "reveal"
     },
     {
@@ -267,410 +244,490 @@
       "hype": 0.0,
       "key": "h01",
       "promise": 0.01,
-      "supported": 0.89,
-      "text": "Friends and family see it first.",
-      "two_viewer": 0.43,
+      "supported": 0.26,
+      "text": "A second audit found more.",
+      "two_viewer": 0.33,
       "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.01,
+      "key": "h02",
+      "promise": 0.04,
+      "supported": 0.24,
+      "text": "Would our tool pass its audit?",
+      "two_viewer": 0.57,
+      "type": "question"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.0,
-      "key": "h02",
-      "promise": 0.06,
-      "supported": 0.99,
-      "text": "Public go-live is January 27.",
-      "two_viewer": 0.32,
-      "type": "number"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
       "key": "h03",
-      "promise": 0.07,
-      "supported": 0.84,
-      "text": "Jan 14 is not our launch.",
-      "two_viewer": 0.45,
-      "type": "contrarian"
+      "promise": 0.0,
+      "supported": 0.21,
+      "text": "I audited the audit tool.",
+      "two_viewer": 0.48,
+      "type": "confession"
     },
     {
       "held_out": null,
       "hype": 0.01,
       "key": "h04",
-      "promise": 0.02,
-      "supported": 0.93,
-      "text": "Soft launch first, public later.",
-      "two_viewer": 0.51,
-      "type": "contrarian"
+      "promise": 0.0,
+      "supported": 0.68,
+      "text": "Our audit tool needed an audit.",
+      "two_viewer": 0.5,
+      "type": "relatable"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
+      "hype": 0.0,
       "key": "h05",
-      "promise": 0.06,
-      "supported": 0.59,
-      "text": "Build, break, fix, then launch.",
-      "two_viewer": 0.42,
-      "type": "reveal"
+      "promise": 0.02,
+      "supported": 0.87,
+      "text": "Pull request 7 closed audit two.",
+      "two_viewer": 0.05,
+      "type": "number"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.0,
       "key": "h06",
-      "promise": 0.03,
-      "supported": 0.57,
-      "text": "Three stages to go live.",
-      "two_viewer": 0.31,
-      "type": "number"
+      "promise": 0.0,
+      "supported": 0.31,
+      "text": "We merged, then audited again.",
+      "two_viewer": 0.29,
+      "type": "past-vs-future"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.01,
       "key": "h07",
-      "promise": 0.26,
-      "supported": 0.79,
-      "text": "Jan 13 decides the soft launch.",
-      "two_viewer": 0.31,
-      "type": "stakes"
+      "promise": 0.01,
+      "supported": 0.09,
+      "text": "Audit two caught what one missed.",
+      "two_viewer": 0.36,
+      "type": "reveal"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.02,
+      "hype": 0.0,
       "key": "h08",
-      "promise": 0.02,
-      "supported": 0.71,
-      "text": "I set two deadlines, not one.",
-      "two_viewer": 0.36,
+      "promise": 0.0,
+      "supported": 0.18,
+      "text": "Fixing everything the second audit found.",
+      "two_viewer": 0.19,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h09",
+      "promise": 0.0,
+      "supported": 0.19,
+      "text": "Our own audit found our gaps.",
+      "two_viewer": 0.41,
       "type": "confession"
     },
     {
-      "held_out": "Jev: the facts do not support everything this line claims",
-      "hype": 0.06,
-      "key": "h09",
-      "promise": 0.02,
-      "supported": 0.48,
-      "text": "Launch day is not launch day.",
-      "two_viewer": 0.5,
-      "type": "contrarian"
-    },
-    {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
+      "hype": 0.0,
       "key": "h10",
-      "promise": 0.01,
-      "supported": 0.38,
-      "text": "Who sees it on Jan 14?",
-      "two_viewer": 0.44,
-      "type": "question"
+      "promise": 0.0,
+      "supported": 0.29,
+      "text": "Ticket 109 got audited twice.",
+      "two_viewer": 0.1,
+      "type": "number"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.0,
       "key": "h11",
-      "promise": 0.03,
-      "supported": 0.98,
-      "text": "Jan 27: the public gets in.",
-      "two_viewer": 0.26,
+      "promise": 0.0,
+      "supported": 0.46,
+      "text": "Two audits on one merged tool.",
+      "two_viewer": 0.31,
       "type": "number"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
+      "hype": 0.01,
       "key": "h12",
-      "promise": 0.04,
-      "supported": 0.95,
-      "text": "Soft launch comes before go-live.",
-      "two_viewer": 0.35,
-      "type": "reveal"
+      "promise": 0.0,
+      "supported": 0.36,
+      "text": "Why audit your own tool twice?",
+      "two_viewer": 0.49,
+      "type": "question"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
+      "hype": 0.01,
       "key": "h13",
-      "promise": 0.02,
-      "supported": 0.88,
-      "text": "Before the public, friends and family.",
-      "two_viewer": 0.34,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.02,
-      "key": "h14",
-      "promise": 0.12,
-      "supported": 0.11,
-      "text": "Fix everything, then go public.",
-      "two_viewer": 0.37,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
-      "key": "h15",
-      "promise": 0.07,
-      "supported": 0.17,
-      "text": "Jan 15 to 27: only bugs.",
-      "two_viewer": 0.32,
-      "type": "number"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.04,
-      "key": "h16",
-      "promise": 0.03,
-      "supported": 0.42,
-      "text": "We ship twice, not once.",
-      "two_viewer": 0.43,
-      "type": "contrarian"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
-      "key": "h17",
-      "promise": 0.06,
-      "supported": 0.83,
-      "text": "Jan 14 no longer opens publicly.",
-      "two_viewer": 0.41,
-      "type": "past-vs-future"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
-      "key": "h18",
-      "promise": 0.03,
-      "supported": 0.63,
-      "text": "Jan 14 used to mean public.",
-      "two_viewer": 0.33,
-      "type": "past-vs-future"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
-      "key": "h19",
-      "promise": 0.01,
-      "supported": 0.04,
-      "text": "Which bugs will friends find first?",
-      "two_viewer": 0.43,
-      "type": "question"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
-      "key": "h20",
-      "promise": 0.16,
-      "supported": 0.15,
-      "text": "Friends and family find bugs first.",
-      "two_viewer": 0.34,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
-      "key": "h21",
-      "promise": 0.08,
-      "supported": 0.5,
-      "text": "Three stages, one go-live date.",
+      "promise": 0.0,
+      "supported": 0.16,
+      "text": "What did audit two find?",
       "two_viewer": 0.3,
-      "type": "number"
+      "type": "question"
     },
     {
-      "held_out": "Jev: not clear to two viewers",
+      "held_out": "Jev: the facts do not support everything this line claims",
       "hype": 0.01,
-      "key": "h22",
-      "promise": 0.07,
-      "supported": 0.57,
-      "text": "Everything built, nothing public yet.",
-      "two_viewer": 0.42,
-      "type": "stakes"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
-      "key": "h23",
-      "promise": 0.05,
-      "supported": 0.63,
-      "text": "Thirteen days to fix what breaks.",
-      "two_viewer": 0.37,
-      "type": "stakes"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
-      "key": "h24",
-      "promise": 0.04,
-      "supported": 0.1,
-      "text": "If it breaks, it breaks privately.",
-      "two_viewer": 0.38,
-      "type": "contrarian"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
-      "key": "h25",
-      "promise": 0.02,
-      "supported": 0.25,
-      "text": "What breaks before January 27?",
-      "two_viewer": 0.46,
+      "key": "h14",
+      "promise": 0.01,
+      "supported": 0.48,
+      "text": "Can an audit tool fail?",
+      "two_viewer": 0.58,
       "type": "question"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.01,
-      "key": "h26",
-      "promise": 0.07,
-      "supported": 0.64,
-      "text": "Go or no-go: January 13.",
-      "two_viewer": 0.41,
-      "type": "number"
+      "key": "h15",
+      "promise": 0.0,
+      "supported": 0.0,
+      "text": "Nobody audits the audit tool.",
+      "two_viewer": 0.4,
+      "type": "contrarian"
     },
     {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
-      "key": "h27",
-      "promise": 0.05,
-      "supported": 0.65,
-      "text": "Stage one ends January 14.",
-      "two_viewer": 0.13,
-      "type": "number"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
-      "key": "h28",
-      "promise": 0.03,
-      "supported": 0.68,
-      "text": "Stage two is only bug fixes.",
-      "two_viewer": 0.2,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
-      "key": "h29",
-      "promise": 0.02,
-      "supported": 0.72,
-      "text": "Stage three is the public.",
-      "two_viewer": 0.18,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
+      "held_out": null,
       "hype": 0.01,
-      "key": "h30",
-      "promise": 0.01,
-      "supported": 0.31,
-      "text": "A launch with a safety net.",
-      "two_viewer": 0.38,
+      "key": "h16",
+      "promise": 0.04,
+      "supported": 0.61,
+      "text": "Merging was not the finish line.",
+      "two_viewer": 0.59,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.01,
+      "key": "h17",
+      "promise": 0.02,
+      "supported": 0.49,
+      "text": "Merged does not mean done.",
+      "two_viewer": 0.65,
       "type": "contrarian"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.06,
-      "key": "h31",
-      "promise": 0.01,
-      "supported": 0.29,
-      "text": "Why wait until January 27?",
-      "two_viewer": 0.45,
-      "type": "question"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
       "hype": 0.0,
-      "key": "h32",
+      "key": "h18",
       "promise": 0.0,
-      "supported": 0.79,
-      "text": "Agency booking goes live earlier.",
-      "two_viewer": 0.37,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
-      "key": "h33",
-      "promise": 0.0,
-      "supported": 0.84,
-      "text": "Agency booking launches before the public.",
-      "two_viewer": 0.48,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.02,
-      "key": "h34",
-      "promise": 0.04,
-      "supported": 0.4,
-      "text": "I won't launch it untested.",
-      "two_viewer": 0.44,
+      "supported": 0.05,
+      "text": "I merged it, then doubted it.",
+      "two_viewer": 0.38,
       "type": "confession"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.0,
-      "key": "h35",
-      "promise": 0.0,
-      "supported": 0.26,
-      "text": "Is January 14 too soon?",
-      "two_viewer": 0.45,
-      "type": "question"
+      "key": "h19",
+      "promise": 0.01,
+      "supported": 0.42,
+      "text": "The first audit was not enough.",
+      "two_viewer": 0.41,
+      "type": "contrarian"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.0,
-      "key": "h36",
-      "promise": 0.01,
-      "supported": 0.65,
-      "text": "Jan 14 is build complete.",
+      "key": "h20",
+      "promise": 0.0,
+      "supported": 0.22,
+      "text": "We ran our own audit twice.",
+      "two_viewer": 0.37,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.02,
+      "key": "h21",
+      "promise": 0.06,
+      "supported": 0.07,
+      "text": "The tool graded itself.",
+      "two_viewer": 0.55,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h22",
+      "promise": 0.0,
+      "supported": 0.19,
+      "text": "Our tool audited our baseline.",
+      "two_viewer": 0.27,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h23",
+      "promise": 0.0,
+      "supported": 0.55,
+      "text": "We fixed the tool and baseline.",
       "two_viewer": 0.14,
       "type": "reveal"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.0,
-      "key": "h37",
-      "promise": 0.0,
-      "supported": 0.74,
-      "text": "The plan has three stages.",
-      "two_viewer": 0.16,
-      "type": "reveal"
+      "key": "h24",
+      "promise": 0.04,
+      "supported": 0.46,
+      "text": "Pull request 7 fixed our tool.",
+      "two_viewer": 0.11,
+      "type": "number"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
-      "key": "h38",
-      "promise": 0.04,
-      "supported": 0.06,
-      "text": "Two weeks of nothing but fixes.",
-      "two_viewer": 0.23,
+      "hype": 0.0,
+      "key": "h25",
+      "promise": 0.01,
+      "supported": 0.8,
+      "text": "Pull request 5 built the tool.",
+      "two_viewer": 0.04,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h26",
+      "promise": 0.02,
+      "supported": 0.12,
+      "text": "Audit two sent us back.",
+      "two_viewer": 0.25,
       "type": "stakes"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
-      "key": "h39",
+      "hype": 0.0,
+      "key": "h27",
       "promise": 0.01,
-      "supported": 0.37,
-      "text": "Fourteen January is for friends.",
-      "two_viewer": 0.31,
+      "supported": 0.07,
+      "text": "We merged with unseen gaps.",
+      "two_viewer": 0.36,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h28",
+      "promise": 0.01,
+      "supported": 0.62,
+      "text": "Our audit tool had findings too.",
+      "two_viewer": 0.47,
       "type": "reveal"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.0,
-      "key": "h40",
+      "key": "h29",
+      "promise": 0.01,
+      "supported": 0.21,
+      "text": "The auditor had findings too.",
+      "two_viewer": 0.3,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h30",
       "promise": 0.0,
-      "supported": 0.67,
-      "text": "Would you test it before everyone?",
+      "supported": 0.35,
+      "text": "Audit your own tool first.",
+      "two_viewer": 0.45,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h31",
+      "promise": 0.01,
+      "supported": 0.19,
+      "text": "Check the checker first.",
+      "two_viewer": 0.4,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.0,
+      "key": "h32",
+      "promise": 0.0,
+      "supported": 0.22,
+      "text": "Who checks the checker?",
+      "two_viewer": 0.56,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h33",
+      "promise": 0.01,
+      "supported": 0.13,
+      "text": "What happens when you audit yourself?",
+      "two_viewer": 0.48,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h34",
+      "promise": 0.07,
+      "supported": 0.81,
+      "text": "We closed the audit-2 findings.",
+      "two_viewer": 0.11,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h35",
+      "promise": 0.05,
+      "supported": 0.4,
+      "text": "Pull request 7 closed the loop.",
+      "two_viewer": 0.12,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h36",
+      "promise": 0.04,
+      "supported": 0.58,
+      "text": "Ticket 109 ended with two audits.",
+      "two_viewer": 0.12,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.16,
+      "key": "h37",
+      "promise": 0.28,
+      "supported": 0.04,
+      "text": "Two audits later, we fixed everything.",
+      "two_viewer": 0.21,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h38",
+      "promise": 0.07,
+      "supported": 0.26,
+      "text": "Build first, audit second, fix third.",
+      "two_viewer": 0.22,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h39",
+      "promise": 0.01,
+      "supported": 0.16,
+      "text": "We built it, then doubted it.",
+      "two_viewer": 0.36,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h40",
+      "promise": 0.02,
+      "supported": 0.6,
+      "text": "Our first audit wasn't the last.",
+      "two_viewer": 0.34,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h41",
+      "promise": 0.02,
+      "supported": 0.11,
+      "text": "The second audit hurt a little.",
+      "two_viewer": 0.19,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h42",
+      "promise": 0.0,
+      "supported": 0.31,
+      "text": "I didn't expect a second audit.",
+      "two_viewer": 0.25,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h43",
+      "promise": 0.01,
+      "supported": 0.66,
+      "text": "The audit tool got audited.",
+      "two_viewer": 0.44,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h44",
+      "promise": 0.02,
+      "supported": 0.32,
+      "text": "Audit and tracking both got checked.",
+      "two_viewer": 0.17,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h45",
+      "promise": 0.01,
+      "supported": 0.08,
+      "text": "Here is what audit two found.",
+      "two_viewer": 0.25,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h46",
+      "promise": 0.01,
+      "supported": 0.25,
+      "text": "Could we pass our own audit?",
       "two_viewer": 0.49,
       "type": "question"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.0,
-      "key": "h41",
+      "key": "h47",
       "promise": 0.0,
-      "supported": 0.83,
-      "text": "The public waits until Jan 27.",
-      "two_viewer": 0.25,
-      "type": "stakes"
+      "supported": 0.41,
+      "text": "Our own tool had problems.",
+      "two_viewer": 0.29,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h48",
+      "promise": 0.01,
+      "supported": 0.78,
+      "text": "Pull request 5 wasn't the end.",
+      "two_viewer": 0.15,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h49",
+      "promise": 0.02,
+      "supported": 0.43,
+      "text": "Same tool, second audit, new findings.",
+      "two_viewer": 0.22,
+      "type": "reveal"
     }
   ],
   "generated": 50,
@@ -679,63 +736,72 @@
     "model": "claude-sonnet-5-5",
     "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
   },
-  "hook_row": "hok_c451b2f7de313f06f2a3",
+  "hook_row": "hok_b0e06fee4f3431145964",
   "idea": {
-    "angle": "Everything is built and soft-launched Jan 14, bugs get fixed until Jan 27, then the public go-live.",
-    "pillar": "story",
-    "title": "Three Stages to Jan 27"
+    "angle": "We merged an AEO audit and tracking tool, then fixed everything a second audit found.",
+    "pillar": "aeo",
+    "title": "We audited our own tool"
   },
   "pair_rank": [
     {
-      "answered": 0,
+      "answered": 4,
       "key": "h04",
-      "pairs": 0,
-      "score": 0.0,
-      "text": "Soft launch first, public later."
+      "pairs": 4,
+      "score": 2.69,
+      "text": "Our audit tool needed an audit."
+    },
+    {
+      "answered": 4,
+      "key": "h16",
+      "pairs": 4,
+      "score": 1.9,
+      "text": "Merging was not the finish line."
+    },
+    {
+      "answered": 4,
+      "key": "h00",
+      "pairs": 4,
+      "score": 1.41,
+      "text": "We audited our own tool."
     }
   ],
   "retrieved": [
     {
-      "hook_id": "hok_b89a7a54f5f8e8b041d1",
-      "hook_type": "question",
-      "similarity": 0.3907,
-      "source_url": "https://www.youtube.com/watch?v=vl7HiMdGfjo",
-      "text": "What Happens When Everyone Can Build Software"
-    },
-    {
-      "hook_id": "hok_4f0e034660c53d6044e5",
+      "hook_id": "hok_a7c65991b954be747d4c",
       "hook_type": "reveal",
-      "similarity": 0.3479,
-      "source_url": "https://www.youtube.com/watch?v=pvl3z_GyU2Y",
-      "text": "How To Build An AI Operating System For Your Life"
+      "similarity": 0.4484,
+      "source_url": "https://www.youtube.com/shorts/zFcsXAEfKTE",
+      "text": "This is the AI Agent Audit Process every business should run to “agentify their workflow”"
     },
     {
-      "hook_id": "hok_df061d5f3b64805dd211",
+      "hook_id": "hok_e90eb6f9039976fade35",
       "hook_type": "number",
-      "similarity": 0.323,
-      "source_url": "https://www.youtube.com/shorts/lOCkO1THhH4",
-      "text": "Yoni launched Brainrot in summer 2025."
+      "similarity": 0.4076,
+      "source_url": "https://www.youtube.com/watch?v=uRCskQbL1KY",
+      "text": "I Ranked Every Productivity Tool From Worst to Best"
     },
     {
-      "hook_id": "hok_03c802a3b6c2dc7099ea",
-      "hook_type": "past-vs-future",
-      "similarity": 0.2912,
-      "source_url": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
-      "text": "Agents Sucked At UI (Until Today)"
+      "hook_id": "hok_1f15f5565214319b8666",
+      "hook_type": "relatable",
+      "similarity": 0.3887,
+      "source_url": "https://www.youtube.com/watch?v=wajoP_5Cpw8",
+      "text": "Every agent needs proper tools."
     },
     {
-      "hook_id": "hok_670d4fa498de09c22547",
+      "hook_id": "hok_e3b80835d915d31db35e",
       "hook_type": "number",
-      "similarity": 0.2847,
-      "source_url": "https://www.youtube.com/watch?v=lVbQqjAJpkE",
-      "text": "12 months to the singularity"
+      "similarity": 0.3707,
+      "source_url": "https://www.youtube.com/watch?v=IXDYEF22CG8",
+      "text": "I Rebuilt This 46-Person Accounting Firm With AI (in 4 Days)"
+    },
+    {
+      "hook_id": "hok_01d190540276880a2382",
+      "hook_type": "reveal",
+      "similarity": 0.3465,
+      "source_url": "https://www.youtube.com/watch?v=o4Vi5uBZYH0",
+      "text": "Jev + Treg is a crazy combo for automation..."
     }
   ],
-  "scroll_check": {
-    "pick": 0,
-    "reason": "I would not stop: this is a bland status label with the only interesting facts (Jan 14 and Jan 27) stripped out, and I would still trust them because it matches the plan, it just gives me nothing to care about.",
-    "scores": [
-      1.0
-    ]
-  }
+  "scroll_check": null,
+  "scroll_error": "grok/default hook-scroll-day07 failed: exit 1: Error: Internal error: {\n  \"message\": \"API error (status 402 Payment Required): Grok Build usage balance exhausted\",\n  \"http_status\": 402\n}"
 }

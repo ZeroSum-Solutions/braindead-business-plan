@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261121T070007Z-160b)",
+  "actor": "engine verify (verify-20261123T070008Z-3227)",
   "artefacts": [],
   "blocker": "pytest gate-tests/b2 (media, caption, account, recipient, window mutations void the approval): 0 passed; named tests passed 0/3, missing ['test_each_changed_value_is_refused_and_writes_nothing', 'test_changed_media_byte_is_refused', 'test_changed_recipient_voids_a_send_approval']; exit 1; pytest gate-tests/b3 (a bot-authored approval is refused): 0 passed; named tests passed 0/3, missing ['test_message_with_bot_id_is_refused_even_from_a_listed_user', 'test_bot_message_subtype_is_refused', 'test_bot_reply_is_audited_as_a_refusal']; exit 1; pytest gate-tests/b4 (consumed and concurrent use): 0 passed; named tests passed 0/3, missing ['test_second_use_of_one_approval_is_refused', 'test_concurrent_sends_give_exactly_one_receipt', 'test_wrong_destination_through_the_action_writes_nothing']; exit 1",
   "check_file": "08-audit/checks/HG2.py",
-  "checked_at": "2026-11-21T08:11:58Z",
+  "checked_at": "2026-11-23T08:20:01Z",
   "code_gate": {
     "check_sha256": "c240cb714e5079705fa2f80d0d44e02d78ac73a4d4063679b5aec5d505b2030c",
     "core_ok": false,
@@ -78,12 +78,12 @@
         "--python",
         "3.12",
         "python",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg2-t9eysgiv/probe.py"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg2-lo8fj8y1/probe.py"
       ],
       "output_sha256": "584af845198d61c40d1a23c98021dc8dcfcfa2453f358d940ed0cfa7353b755f",
       "output_tail": "{\"media\": true, \"caption\": true, \"account\": true, \"window\": true, \"recipient\": true, \"bot\": true, \"control\": true}\n",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 0.9,
       "timed_out": false,
       "truncated": false
     },
@@ -99,7 +99,7 @@
       "output_sha256": "9c7830ee10db652326baab4b27415102190cffe0ab93c673e81e34220b955f11",
       "output_tail": "{\n  \"approvals\": [],\n  \"card\": null,\n  \"digest\": \"9e672a6a83ac3805671c326fb018d297e135125d3d026546db683cf6062537f0\",\n  \"found\": true,\n  \"is_latest\": true,\n  \"sink_counts\": {\n    \"blocked\": 0,\n    \"client_write\": 0,\n    \"handoff\": 0,\n    \"post\": 0,\n    \"refused\": 0,\n    \"send\": 0,\n    \"spend\": 1,\n    \"vendor_call\": 0\n  },\n  \"target_ref\": \"day01-real-footage-v1\"\n}\n",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     }
@@ -143,8 +143,8 @@
   "points": 0,
   "proof": "`A/checks/HG2.json`, `08-audit/gate-tests/`",
   "requirement": "Changing one byte of media, caption, account, recipient or window voids the approval. A bot-authored approval is refused.",
-  "run_id": "verify-20261121T070007Z-160b",
-  "seconds": 1.3,
+  "run_id": "verify-20261123T070008Z-3227",
+  "seconds": 1.6,
   "status": "fail",
   "weight": 0,
   "would_pass_without_code_gate": false

@@ -1,204 +1,208 @@
 {
   "candidates": [
     {
-      "text": "We said no to free trials.",
-      "type": "contrarian"
-    },
-    {
-      "text": "There is no free trial.",
-      "type": "reveal"
-    },
-    {
-      "text": "Why we skipped the free trial.",
-      "type": "question"
-    },
-    {
-      "text": "14 days, no questions asked.",
-      "type": "number"
-    },
-    {
-      "text": "A refund deletes your account data.",
-      "type": "reveal"
-    },
-    {
-      "text": "Free trials are the wrong promise.",
-      "type": "contrarian"
-    },
-    {
-      "text": "I rejected the free trial.",
+      "text": "We were wrong about the canvas.",
       "type": "confession"
     },
     {
-      "text": "Why no cheaper first month?",
-      "type": "question"
-    },
-    {
-      "text": "What happens when you ask for a refund?",
-      "type": "question"
-    },
-    {
-      "text": "Your data disappears after a refund.",
-      "type": "stakes"
-    },
-    {
-      "text": "Ask for a refund, lose your data.",
-      "type": "stakes"
-    },
-    {
-      "text": "Refund means the data goes too.",
-      "type": "stakes"
-    },
-    {
-      "text": "Month one costs the tier price.",
-      "type": "reveal"
-    },
-    {
-      "text": "No discount on month one.",
-      "type": "contrarian"
-    },
-    {
-      "text": "We weighed a free trial.",
+      "text": "I said the canvas stays private.",
       "type": "confession"
     },
     {
-      "text": "Free trial or refund? We chose.",
-      "type": "question"
+      "text": "We called the canvas a prototype.",
+      "type": "confession"
     },
     {
-      "text": "Would you trust a refund promise?",
-      "type": "question"
+      "text": "We said canvas was never sold.",
+      "type": "confession"
     },
     {
-      "text": "14 days to change your mind.",
-      "type": "number"
+      "text": "I changed my mind on canvas.",
+      "type": "confession"
     },
     {
-      "text": "Change your mind within 14 days.",
-      "type": "number"
+      "text": "We reversed ourselves on the canvas.",
+      "type": "confession"
     },
     {
-      "text": "No questions asked means none.",
+      "text": "The canvas was never meant to ship.",
+      "type": "confession"
+    },
+    {
+      "text": "We kept the canvas private. Not anymore.",
+      "type": "confession"
+    },
+    {
+      "text": "Our private prototype is now the product.",
       "type": "reveal"
     },
     {
-      "text": "Nobody will ask why you left.",
+      "text": "The canvas is now part of v1.",
+      "type": "reveal"
+    },
+    {
+      "text": "The canvas is in the product now.",
+      "type": "reveal"
+    },
+    {
+      "text": "Canvas ships in v1 on Jan 14.",
+      "type": "reveal"
+    },
+    {
+      "text": "One canvas. Websites, video and 3D.",
+      "type": "reveal"
+    },
+    {
+      "text": "The canvas now makes video too.",
+      "type": "reveal"
+    },
+    {
+      "text": "The canvas now handles 3D.",
+      "type": "reveal"
+    },
+    {
+      "text": "The canvas is no longer just code.",
+      "type": "reveal"
+    },
+    {
+      "text": "The canvas is going lightweight.",
+      "type": "reveal"
+    },
+    {
+      "text": "We use the canvas to market ourselves.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our prototype just became a product.",
+      "type": "reveal"
+    },
+    {
+      "text": "Canvas was a secret. Now it ships.",
+      "type": "reveal"
+    },
+    {
+      "text": "One canvas, three jobs.",
+      "type": "number"
+    },
+    {
+      "text": "Three things, one lightweight canvas.",
+      "type": "number"
+    },
+    {
+      "text": "Websites, video, 3D. One canvas.",
+      "type": "number"
+    },
+    {
+      "text": "One canvas for all three.",
+      "type": "number"
+    },
+    {
+      "text": "Jan 14 is the canvas deadline.",
+      "type": "number"
+    },
+    {
+      "text": "One decision changed the whole product.",
+      "type": "stakes"
+    },
+    {
+      "text": "Cutting the canvas would have cost us.",
+      "type": "stakes"
+    },
+    {
+      "text": "The canvas decides what v1 is.",
+      "type": "stakes"
+    },
+    {
+      "text": "Ship the canvas, or leave it private.",
+      "type": "stakes"
+    },
+    {
+      "text": "A business needs more than code.",
+      "type": "stakes"
+    },
+    {
+      "text": "Sites alone were never going to be enough.",
+      "type": "stakes"
+    },
+    {
+      "text": "A private prototype can become the product.",
+      "type": "stakes"
+    },
+    {
+      "text": "Why did we ship the canvas?",
+      "type": "question"
+    },
+    {
+      "text": "Can a canvas do video and 3D?",
+      "type": "question"
+    },
+    {
+      "text": "Can one canvas market a whole business?",
+      "type": "question"
+    },
+    {
+      "text": "What changed our mind on canvas?",
+      "type": "question"
+    },
+    {
+      "text": "Can it stay lightweight and do everything?",
+      "type": "question"
+    },
+    {
+      "text": "Will the canvas be ready by Jan 14?",
+      "type": "question"
+    },
+    {
+      "text": "Is a canvas only for code?",
+      "type": "question"
+    },
+    {
+      "text": "Should a prototype ever become the product?",
+      "type": "question"
+    },
+    {
+      "text": "Not a prototype anymore. A product.",
+      "type": "contrarian"
+    },
+    {
+      "text": "The canvas isn't just for websites.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Marketing isn't only code. Neither is canvas.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Never selling it was the wrong call.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Private was the wrong plan for canvas.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Your business needs more than a website.",
       "type": "relatable"
     },
     {
-      "text": "We chose the refund over the trial.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Our refund has one catch.",
-      "type": "reveal"
-    },
-    {
-      "text": "The refund promise has a catch.",
-      "type": "stakes"
-    },
-    {
-      "text": "Ask for your money back. Seriously.",
+      "text": "You market with sites, video and 3D.",
       "type": "relatable"
     },
     {
-      "text": "14 days. Money back. No questions.",
-      "type": "number"
+      "text": "You shouldn't need three tools for marketing.",
+      "type": "relatable"
     },
     {
-      "text": "Why I ruled out free trials.",
-      "type": "confession"
+      "text": "Heavy tools slow every business down.",
+      "type": "relatable"
     },
     {
-      "text": "Free trial: rejected. Refund: accepted.",
-      "type": "contrarian"
-    },
-    {
-      "text": "We don't do free trials.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Pay first, refund if it's wrong.",
+      "text": "First it was private. Now it's product.",
       "type": "past-vs-future"
     },
     {
-      "text": "Leave within 14 days, no questions.",
-      "type": "number"
-    },
-    {
-      "text": "Is a refund better than free?",
-      "type": "question"
-    },
-    {
-      "text": "What do you lose in a refund?",
-      "type": "question"
-    },
-    {
-      "text": "Refund it and the data's gone.",
-      "type": "stakes"
-    },
-    {
-      "text": "A cheaper first month? Rejected.",
-      "type": "reveal"
-    },
-    {
-      "text": "A higher first month? Also rejected.",
-      "type": "reveal"
-    },
-    {
-      "text": "Our whole trial policy fits here.",
-      "type": "reveal"
-    },
-    {
-      "text": "Our trial policy is a refund.",
-      "type": "reveal"
-    },
-    {
-      "text": "Try it for 14 days.",
-      "type": "number"
-    },
-    {
-      "text": "14 days to say no.",
-      "type": "number"
-    },
-    {
-      "text": "We refund you without asking why.",
-      "type": "relatable"
-    },
-    {
-      "text": "Why a refund beats a trial.",
-      "type": "contrarian"
-    },
-    {
-      "text": "A refund wipes your account data.",
-      "type": "stakes"
-    },
-    {
-      "text": "I get why you want a trial.",
-      "type": "relatable"
-    },
-    {
-      "text": "Everyone expects a free trial. We refused.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Free trials felt wrong to me.",
-      "type": "confession"
-    },
-    {
-      "text": "The decision we argued about longest.",
-      "type": "question"
-    },
-    {
-      "text": "Month one is the real test.",
-      "type": "reveal"
-    },
-    {
-      "text": "Refund policy first, trial never.",
+      "text": "Canvas was code for sites. Now everything.",
       "type": "past-vs-future"
-    },
-    {
-      "text": "Can a refund replace a trial?",
-      "type": "question"
     }
   ],
   "generator": {
@@ -208,39 +212,39 @@
   },
   "structures": [
     {
-      "hook_id": "hok_397cd4cb089761d1e4f6",
+      "hook_id": "hok_c10b4bf58cb3feda120a",
       "hook_type": "contrarian",
-      "similarity": 0.3075,
-      "source_url": "https://www.youtube.com/shorts/TJ2GD_w-bAY",
-      "text": "LET GO of your $20 tasks."
+      "similarity": 0.3361,
+      "source_url": "https://www.youtube.com/watch?v=wajoP_5Cpw8",
+      "text": "Every app on Earth is now open source... whether it likes it or not"
     },
     {
-      "hook_id": "hok_9f3273f1088d2736e2d3",
-      "hook_type": "number",
-      "similarity": 0.2754,
-      "source_url": "https://www.youtube.com/shorts/H5LUL3750zk",
-      "text": "$148: the price of dinner or a diamond."
+      "hook_id": "hok_e4cad5e4ee5dee5960da",
+      "hook_type": "reveal",
+      "similarity": 0.3286,
+      "source_url": "https://www.youtube.com/shorts/L2acYRMzig8",
+      "text": "AI made Box features obsolete before launch"
+    },
+    {
+      "hook_id": "hok_131c07e0d1c3630af431",
+      "hook_type": "reveal",
+      "similarity": 0.3252,
+      "source_url": "https://www.youtube.com/watch?v=s7KgTX6psWU",
+      "text": "I Tested Meta's Orion Holographic AR Glasses"
+    },
+    {
+      "hook_id": "hok_c3bb4c9a4b27b3b5bad3",
+      "hook_type": "reveal",
+      "similarity": 0.3217,
+      "source_url": "https://www.youtube.com/watch?v=s7KgTX6psWU",
+      "text": "Meta flew me out to HQ to be one of the first people in the world to test Orion, their new fully holographic AR…"
     },
     {
       "hook_id": "hok_db0473706c97a6a3cbf1",
       "hook_type": "question",
-      "similarity": 0.2737,
+      "similarity": 0.3176,
       "source_url": "https://www.youtube.com/watch?v=9C5hLJ1bIzk",
       "text": "I Tested ChatGPT's New Business Platform. Should You Switch?"
-    },
-    {
-      "hook_id": "hok_1f402d0e0202164d8cc0",
-      "hook_type": "reveal",
-      "similarity": 0.2666,
-      "source_url": "https://www.youtube.com/watch?v=HiK0ztFJsm4",
-      "text": "How to Get Rich as a Startup Founder (and How Not To)"
-    },
-    {
-      "hook_id": "hok_23376e51cfa8a6f37717",
-      "hook_type": "reveal",
-      "similarity": 0.2549,
-      "source_url": "https://www.youtube.com/shorts/2BZ38nJ9ItY",
-      "text": "The billion-dollar app built around one addictive loop"
     }
   ]
 }

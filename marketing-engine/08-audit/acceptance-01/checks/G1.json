@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261121T070007Z-160b)",
+  "actor": "engine verify (verify-20261123T070008Z-3227)",
   "artefacts": [],
   "blocker": "engine aeo track --replay-baseline (fresh run into a scratch folder) exits 0 and its report reproduces all four numbers (read here): exit 1; problems [\"('perplexity', 'all_citation') observed 1/20 expected 2/20\", \"perplexity summary {'category_visible': '0/16', 'citation': 1, 'denial': 1, 'linked': 2, 'mentioned': 4, 'not_observed': 0, 'observed': 20, 'state': 'observed', 'status_counts': {'error': 0, 'missing': 0, 'ok': 20}, 'visible': 3}; wanted {'state': 'observed', 'observed': 20, 'visible': 4, 'citation': 2, 'category_visible': '0/16'}\", 'all_pass False dropped []']; every rendered page sentence, heading, metadata value and JSON-LD fact has a claim row checked by Sol and Jev: 468 uncovered text items; first ['crm-booking-inside-tools-you-already-use: Who can set up a CRM and booking page inside the tools a design studio already uses?', 'crm-booking-inside-tools-you-already-use: What does the setup cover?', 'crm-booking-inside-tools-you-already-use: How does the work run, step by step?']; the full AEO unit suite passes (20+ tests) on scratch copies of the selected run; the CRM prose regression uses an isolated rendered fixture: ran 39 tests; exit 1; incomplete False; blind text panel (aeo): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each shipped page was judged as it stands now: aeo-crm-r5: no authenticated canonical subject matches the pack directory",
   "check_file": "08-audit/checks/G1.py",
-  "checked_at": "2026-11-21T08:05:41Z",
+  "checked_at": "2026-11-23T08:12:06Z",
   "code_gate": {
     "check_sha256": "e8926a35a320b3339dbae2143e3be8e91ee8a0a9eca46583f70cce035ecf5fe0",
     "core_ok": false,
@@ -22,12 +22,12 @@
         "track",
         "--replay-baseline",
         "--out",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-k57nagpq/a"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-1yi1qjz8/a"
       ],
-      "output_sha256": "0aaade68c5e594c29eb399e1271eebc762ce72880b3b6df8b8998c295bf3512c",
-      "output_tail": "pected 5/16   observed 5/16\n  PASS  google_ai_mode  all_citation     expected 9/20   observed 9/20\n  PASS  perplexity      category_visible expected 0/16   observed 0/16\n  FAIL  perplexity      all_citation     expected 2/20   observed 1/20\n  google_ai_mode  observed 20 answers; category visible 5/16; visible 9 cited 9 denial 0\n  perplexity      observed 20 answers; category visible 0/16; visible 3 cited 1 denial 1\n  chatgpt         MISSING (observed 0): not observed in this run; this is not a score of 0\nwrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-k57nagpq/a/replay-baseline.json\n",
+      "output_sha256": "353977e7651e33b27cdf242425ae7d90a30a2166dd4e6e9bb0d82d2b8e13fdb0",
+      "output_tail": "pected 5/16   observed 5/16\n  PASS  google_ai_mode  all_citation     expected 9/20   observed 9/20\n  PASS  perplexity      category_visible expected 0/16   observed 0/16\n  FAIL  perplexity      all_citation     expected 2/20   observed 1/20\n  google_ai_mode  observed 20 answers; category visible 5/16; visible 9 cited 9 denial 0\n  perplexity      observed 20 answers; category visible 0/16; visible 3 cited 1 denial 1\n  chatgpt         MISSING (observed 0): not observed in this run; this is not a score of 0\nwrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-1yi1qjz8/a/replay-baseline.json\n",
       "rc": 1,
-      "secs": 0.9,
+      "secs": 1.0,
       "timed_out": false,
       "truncated": false
     },
@@ -42,10 +42,10 @@
         "--drop",
         "perplexity",
         "--out",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-k57nagpq/b"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-1yi1qjz8/b"
       ],
-      "output_sha256": "fd110b067b911d17ee350099dbed338b32832335786257a9c4018168f1b2ca11",
-      "output_tail": "/16\n  PASS  google_ai_mode  all_citation     expected 9/20   observed 9/20\n  FAIL  perplexity      category_visible expected 0/16   observed missing\n  FAIL  perplexity      all_citation     expected 2/20   observed missing\n  google_ai_mode  observed 20 answers; category visible 5/16; visible 9 cited 9 denial 0\n  perplexity      MISSING (observed 0): not observed in this run; this is not a score of 0\n  chatgpt         MISSING (observed 0): not observed in this run; this is not a score of 0\nwrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-k57nagpq/b/replay-baseline-drop-perplexity.json\n",
+      "output_sha256": "8519103acdb31235e3e584e61bf1d531977c160bb9c174858aa0ac3cdd8929ec",
+      "output_tail": "/16\n  PASS  google_ai_mode  all_citation     expected 9/20   observed 9/20\n  FAIL  perplexity      category_visible expected 0/16   observed missing\n  FAIL  perplexity      all_citation     expected 2/20   observed missing\n  google_ai_mode  observed 20 answers; category visible 5/16; visible 9 cited 9 denial 0\n  perplexity      MISSING (observed 0): not observed in this run; this is not a score of 0\n  chatgpt         MISSING (observed 0): not observed in this run; this is not a score of 0\nwrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-1yi1qjz8/b/replay-baseline-drop-perplexity.json\n",
       "rc": 1,
       "secs": 0.9,
       "timed_out": false,
@@ -94,13 +94,13 @@
         "--yes",
         "aeo.js@latest",
         "check",
-        "http://aeo-preview.example:60464/",
+        "http://aeo-preview.example:54895/",
         "--json"
       ],
-      "output_sha256": "04028acbf022bafcd5272c1fc64dd62238dec58ca75aa9a6dfd716a245b059b8",
-      "output_tail": "   \"bot\": \"GrokBot\",\n      \"company\": \"xAI\",\n      \"purpose\": \"Grok AI training\",\n      \"allowed\": true\n    },\n    {\n      \"bot\": \"AI2Bot\",\n      \"company\": \"Allen AI\",\n      \"purpose\": \"Academic AI research\",\n      \"allowed\": true\n    },\n    {\n      \"bot\": \"YouBot\",\n      \"company\": \"You.com\",\n      \"purpose\": \"You.com AI search\",\n      \"allowed\": true\n    },\n    {\n      \"bot\": \"PetalBot\",\n      \"company\": \"Huawei\",\n      \"purpose\": \"Petal Search & AI\",\n      \"allowed\": true\n    }\n  ],\n  \"usesAeoJs\": false\n}\n\n[aeo.js] Scanning http://aeo-preview.example:60464/ ...\n[aeo.js] Crawled 4 page(s).\n",
+      "output_sha256": "be24c89a97422e13abb14627d235d0e3f24ec59df4aa98108ac020f91dd0523e",
+      "output_tail": "   \"bot\": \"GrokBot\",\n      \"company\": \"xAI\",\n      \"purpose\": \"Grok AI training\",\n      \"allowed\": true\n    },\n    {\n      \"bot\": \"AI2Bot\",\n      \"company\": \"Allen AI\",\n      \"purpose\": \"Academic AI research\",\n      \"allowed\": true\n    },\n    {\n      \"bot\": \"YouBot\",\n      \"company\": \"You.com\",\n      \"purpose\": \"You.com AI search\",\n      \"allowed\": true\n    },\n    {\n      \"bot\": \"PetalBot\",\n      \"company\": \"Huawei\",\n      \"purpose\": \"Petal Search & AI\",\n      \"allowed\": true\n    }\n  ],\n  \"usesAeoJs\": false\n}\n\n[aeo.js] Scanning http://aeo-preview.example:54895/ ...\n[aeo.js] Crawled 4 page(s).\n",
       "rc": 0,
-      "secs": 16.3,
+      "secs": 15.7,
       "timed_out": false,
       "truncated": false
     },
@@ -111,13 +111,13 @@
         "-c",
         "import runpy, sys\nfrom pathlib import Path\nfrom unittest.mock import patch\ntest, root = Path(sys.argv[1]), Path(sys.argv[2])\nsys.path.insert(0, str(test.parents[3] / \"03-pipelines\"))\nfrom _lib import paths\nwith patch.object(paths, \"DEFAULT_ROOT\", root):\n    sys.argv = [str(test), \"--aeo-suite\"]\n    runpy.run_path(str(test), run_name=\"__main__\")\n",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/gate-tests/fixes/test_g1_sol_findings.py",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-tests-85al0qah",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g1-tests-u91l0uow",
         "--aeo-suite"
       ],
-      "output_sha256": "8254b73b0e4dc61b88788d5b3d61f431e2d75339f1598d95040792d5cc11f814",
-      "output_tail": "---------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/aeo/tests/test_aeo_tracker.py\", line 19, in test_exact_denominators\n    self.assertEqual((s[\"perplexity\"][\"all\"][\"citation\"], s[\"perplexity\"][\"all\"][\"n\"]), (2, 20))\nAssertionError: Tuples differ: (1, 20) != (2, 20)\n\nFirst differing element 0:\n1\n2\n\n- (1, 20)\n?  ^\n\n+ (2, 20)\n?  ^\n\n\n----------------------------------------------------------------------\nRan 39 tests in 2.436s\n\nFAILED (failures=1)\n",
+      "output_sha256": "ec94ee461218aef85c6ec285dd08a3354eb1c932d2754ff9102bc375780fb211",
+      "output_tail": "---------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/aeo/tests/test_aeo_tracker.py\", line 19, in test_exact_denominators\n    self.assertEqual((s[\"perplexity\"][\"all\"][\"citation\"], s[\"perplexity\"][\"all\"][\"n\"]), (2, 20))\nAssertionError: Tuples differ: (1, 20) != (2, 20)\n\nFirst differing element 0:\n1\n2\n\n- (1, 20)\n?  ^\n\n+ (2, 20)\n?  ^\n\n\n----------------------------------------------------------------------\nRan 39 tests in 2.207s\n\nFAILED (failures=1)\n",
       "rc": 1,
-      "secs": 2.8,
+      "secs": 2.5,
       "timed_out": false,
       "truncated": false
     }
@@ -296,8 +296,8 @@
   "points": 0,
   "proof": "`O/aeo/`, `A/blind/aeo/`, `A/checks/G1.json`",
   "requirement": "The tracker reproduces the 2026-11-19 baseline denominators (Google AI Mode 5/16 visibility and 9/20 citations; Perplexity free UI 0/16 and 2/20). A missing engine stays missing, never zero. The AEO page for prompt 17 plus 2 more has question headings, a 40-60 word direct answer under each, FAQPage and Organization JSON-LD (`@id`, `logo`, `sameAs`), an evidence file, and a claims file with a person's tick. `engine aeo lint` and `npx aeo.js@latest check` pass on a local preview. Sol and Jev claim check finds no unsourced fact. Panel (text) passes.",
-  "run_id": "verify-20261121T070007Z-160b",
-  "seconds": 23.0,
+  "run_id": "verify-20261123T070008Z-3227",
+  "seconds": 57.3,
   "status": "fail",
   "weight": 4,
   "would_pass_without_code_gate": false

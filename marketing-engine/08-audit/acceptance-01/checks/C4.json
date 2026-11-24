@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261121T070007Z-160b)",
+  "actor": "engine verify (verify-20261123T070008Z-3227)",
   "artefacts": [],
   "blocker": "digest.html visibly renders all 5, 5, 5, 3 and 10 items in the corresponding sections, each with its own source links; outliers show hook and why, ideas retain rank, and no external assets load: visible counts []; mismatches []; render error ModuleNotFoundError; external 0; the card is in #agent-inbox (read back from Slack, same text), opens this run's digest.html, names this digest.md SHA-256, and matches its counts, week, top outlier and top ranked idea: the posted text or digest hash differs from current evidence; receipt digest matches file True; posted digest matches file False; card counts [5, 5, 5, 3, 10] vs [5, 5, 5, 3, 10]; current highlights True; current destination True; a fresh `engine links check` (temp output, no billed or private hosts) checked every URL in digest.md and digest.html and found none dead: input error ; forbidden hosts ['////PTSpjaFO2tAUBUdXp/H+hZmYeWbxMkksUg6gSjR4sJp1OluyFAZzHknNZFfcOC/jkm4TBTvWYFyAlzqJGm4RoBKtiTp9mkyGfCzYwC/BDbocpQqUSQIhMa7ygZvA0U75Y4LFTHnT/aGZJWR6pLqVniIDetGuXwgUe8/POsOsP1Q9VUiWTp72izbt5tKtLgWhoWrfh09M7RFpXf5QIFuBDxYUkcftGuBj4EcUodLrLBqOES28ulU2C4bvURfopCwxHk8sX8DGo2D5LQadmFhKB7no9F66EECKF6kb1LqY15mIYK93FNtnkyduuV/xNv9PH6x75G9MA70vGml6p8vX9jTf8AlMyEzuyoIG97E5cYX23aa9Hhfa/gh+rhMr0p6hG3V/wUX/4bg8BtusHxJhISTNsDu+T58G6+P7cJFXdA5Grx9UI3uHDWFqdI9Ktmb2SSyGEEKqU0AMiIERQ9DXQRVFERKTZsDREnyYqQuzAK/KWiqiIvCLvK49+s1SK7ysqomJ9xU6RIlJyVj8G+727t4KYRiKJ6Uw3iRAa2bRlQiZEItHsW/vD03T+u+jlcsnF5JJcVJs03iStI4UWK6LFbFo+M0LKTNmHjYkoait4BVakjq+l1KiQpkOg",
   "check_file": "08-audit/checks/C4.py",
-  "checked_at": "2026-11-21T07:09:14Z",
+  "checked_at": "2026-11-23T07:07:47Z",
   "code_gate": {
     "check_sha256": "37ad6a5c547b84ab25284bf9ec04638da06f364bef352d70d4067586d37ef128",
     "core_ok": false,
@@ -22,10 +22,10 @@
         "--only",
         "digest"
       ],
-      "output_sha256": "d9cba24ced57b1a3d0db223a1f24c7e5ec0e711fa045da412b7f7d856c07b001",
-      "output_tail": ".................................\n----------------------------------------------------------------------\nRan 33 tests in 0.964s\n\nOK\n",
+      "output_sha256": "91420fb40f8b3a9533ed405187e3f61841959173cc1286a24d690735bed02f70",
+      "output_tail": ".................................\n----------------------------------------------------------------------\nRan 33 tests in 0.991s\n\nOK\n",
       "rc": 0,
-      "secs": 1.6,
+      "secs": 1.5,
       "timed_out": false,
       "truncated": false
     }
@@ -38,9 +38,9 @@
     "07-outputs/acceptance-01/intel/digest.json": "4febefde1b5f3992ce94955e05909d19f328b3a57ee222cdf8c7f41d9189a995",
     "07-outputs/acceptance-01/intel/digest.md": "dde65d0ead2d4bca6d58a650ee365eca00c6afee0b2cd215b848c796d7be4a25",
     "07-outputs/acceptance-01/intel/inputs/selection.json": "409256339662501d1da7964ee59ef106ad6f33b8a982c764af3e575ca0b41abc",
-    "07-outputs/acceptance-01/intel/manifest.json": "299843d9053c9221a2c489a10f02e33c7a2f3e059edcb742be9b4dea5bbefa97",
-    "07-outputs/acceptance-01/intel/observations.jsonl": "63f2dc39e8ea3f84dfe321a821f36ffd3158d5e617634913b6d613343c1a24ad",
-    "07-outputs/acceptance-01/intel/rights.json": "3fdc95f47bfadea22f97efa8258946a32b65913d1ca9441b9bcc784ecf25cd9a",
+    "07-outputs/acceptance-01/intel/manifest.json": "a4a7d885d67e92a17cddaebabaefb5633275ccbe55a8e932505799da8b6bb3ab",
+    "07-outputs/acceptance-01/intel/observations.jsonl": "dd8779df62c26b48454b4a9c7f9af939dd64bf3363905de1bcdd565e9a0f57f8",
+    "07-outputs/acceptance-01/intel/rights.json": "927d6bf994c7717fc191560083a3b0d58c998aa657c6928527f58fc2619e3e38",
     "07-outputs/acceptance-01/intel/slack-receipt.json": "e94d28a508c05a702eafb8beea0aaa078c6df4bc86ded9438023f1571d386db3",
     "08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/ledger.jsonl": "28b23125634c511a23c3ae83a01372e734e8b719ce9123739c3d4598d2ffce7d",
     "08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/pack.json": "1fbbc9a1b7294cf3dc27b36ff8d284fd684ee5dc3f7bfeaeeff9e21309869945",
@@ -48,7 +48,7 @@
     "08-audit/acceptance-01/blind/digest/digest-2026-W47/pack/sealed/key.opened.json": "43ce8d7ed8f54585c2dd4ad472e7d8c05bf551daf77f4adc70c1ea8893735065",
     "08-audit/acceptance-01/blind/digest/digest-2026-W47/verdict.json": "27c413e2c0315087461c0bdbcb70793c3ec00259bc7b9ce8f3e2553dc0b58e0b"
   },
-  "inputs_sha256": "84a3ce9a156c89fa92e9f207cfd776b71b6b912b0746d492e88441209689b50d",
+  "inputs_sha256": "5a67ef62d0603784e4a3ce3d1f5af5a31cae926f1cc2fe7bbb9622c16a5bc889",
   "judge": "CMD plus PANEL",
   "kind": "row",
   "observed": "ok digest.md holds, in order, sections 1-5 titled outliers, signals, rising keywords, AEO changes and ranked ideas with 5, 5, 5, 3 and 10 items (counted here from the file) (counted [5, 5, 5, 3, 10] against [5, 5, 5, 3, 10]; wrong headings []); ok every item in every section carries a URL, and items are numbered (ranked) 1..n in order (without a URL []; misnumbered []); ok each of the 5 outliers has a hook (quoted title), a why (its own sentence) and a URL (5 outliers; missing hook or why []); FAIL digest.html visibly renders all 5, 5, 5, 3 and 10 items in the corresponding sections, each with its own source links; outliers show hook and why, ideas retain rank, and no external assets load (visible counts []; mismatches []; render error ModuleNotFoundError; external 0); FAIL the card is in #agent-inbox (read back from Slack, same text), opens this run's digest.html, names this digest.md SHA-256, and matches its counts, week, top outlier and top ranked idea (the posted text or digest hash differs from current evidence; receipt digest matches file True; posted digest matches file False; card counts [5, 5, 5, 3, 10] vs [5, 5, 5, 3, 10]; current highlights True; current destination True); FAIL a fresh `engine links check` (temp output, no billed or private hosts) checked every URL in digest.md and digest.html and found none dead (input error ; forbidden hosts ['////PTSpjaFO2tAUBUdXp/H+hZmYeWbxMkksUg6gSjR4sJp1OluyFAZzHknNZFfcOC/jkm4TBTvWYFyAlzqJGm4RoBKtiTp9mkyGfCzYwC/BDbocpQqUSQIhMa7ygZvA0U75Y4LFTHnT/aGZJWR6pLqVniIDetGuXwgUe8/POsOsP1Q9VUiWTp72izbt5tKtLgWhoWrfh09M7RFpXf5QIFuBDxYUkcftGuBj4EcUodLrLBqOES28ulU2C4bvURfopCwxHk8sX8DGo2D5LQadmFhKB7no9F66EECKF6kb1LqY15mIYK93FNtnkyduuV/xNv9PH6x75G9MA70vGml6p8vX9jTf8AlMyEzuyoIG97E5cYX23aa9Hhfa/gh+rhMr0p6hG3V/wUX/4bg8BtusHxJhISTNsDu+T58G6+P7cJFXdA5Grx9UI3uHDWFqdI9Ktmb2SSyGEEKqU0AMiIERQ9DXQRVFERKTZsDREnyYqQuzAK/KWiqiIvCLvK49+s1SK7ysqomJ9xU6RIlJyVj8G+727t4KYRiKJ6Uw3iRAa2bRlQiZEItHsW/vD03T+u+jlcsnF5JJcVJs03iStI4UWK6LFbFo+M0LKTNmHjYkoait4BVakjq+l1KiQpkOgZ1ejQ422tKUtSiXWioidPSUhIkaCIEQiJCIRxIrZgS6Umqtf2qKtjv1Px/y9+msMz2/q/7lAgHjTWFWm1u39lwuknXfinuWlXXeFXDRAULlcJHiACBaVSpLG6zrP9pfj382aQdsZgpTumfvX7RNCulCnLRXfvMwJ+YXfUxXkTPjnn/182+cl+UV2VSRMdTuAwgDh8lHDRrIjMIL8qBEeMNcHvm3fH+/WjbYKuzHASXJESqJioBVY17svf6PqbzuK4d/N6iGtj+iaWFkz/5I7p6zJuXQ61p1ScwoePIQQgkYhEBIIwQMEAPR8+/VWPTOJIpIZnRPLCgkX7n+LqGKXJDBIYOoauuaHLayoaOIjGdjlV6MOfAKzjwhVNzQG8uRBYAVG2G770u2fvmQSp6bxI+T7xENyB+QBe8AeoEcZuQ+kAeuBNUAPWC5Q9GWfx1lOJY/yDoxbtnO9DPRjm33JS4DgNZ9ZFz3tVZR+Oa2onNy/uJXaQAMEgOdzqn9JzlyoZbnAjsVZJcsFBJQRPR7+3U9T2ylSxF9XdraQNyIXPyBJZMSM6/E1btLkwv/za5LnfprgMqmiIj2Tlm3ZuArXd/NTJInsditVbStcBuZmuh2o+5q/Le+s6Wn6HRGdCSs788v5/j+BxKuXa14CfoTIRDS2lRoVt+HWDIa+ViyxC8jxO7gBW/OIoGiLnaEaCsXU2aW+WOJz2VEo+nvGlPjd/j3RNKHmv5gaD0KBXUYZRsEehmEIuDF2TFNM/H2pWtf/Gh9kA5phEeCu2FpPaNrLnY+JkCacQbXkCSnd99xAEwa6AVINiJIBUAGkU4Myxx8UaYPksMwGFGjSKVLakO2sTfkDlGpalDzVJhVAOVGaqPJtYqA3hHCL8bS1p91biOe9nUK+7Snkw+m+x93rZXn+//fmbO5s6ij+etAlEhlh/sKqKS05REF/DrprzauscSBjvAD+v5+m+OmM5rkr2p9WEdv5",
@@ -84,9 +84,9 @@
       "ok": false
     },
     {
-      "detail": "4 outputs, 8 files re-hashed; all match",
+      "detail": "4 outputs, 8 files re-hashed; observations.jsonl changed since the manifest; manifest.json changed since the manifest; rights.json changed since the manifest",
       "name": "digest-manifest.json: every listed input and output re-hashes",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "ran 33 tests, 0 skipped, 0 expected failures; exit 0",
@@ -103,8 +103,8 @@
   "points": 0,
   "proof": "`O/intel/digest.md`, `A/blind/digest/`",
   "requirement": "`O/intel/digest.md` and `digest.html` hold 5 outliers with hook and why, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas. Every item has a URL; `engine links check` finds zero dead links. Posted as a card to `#agent-inbox` (receipt recorded). Panel (text) passes the section 6.3 rule.",
-  "run_id": "verify-20261121T070007Z-160b",
-  "seconds": 3.2,
+  "run_id": "verify-20261123T070008Z-3227",
+  "seconds": 3.1,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": false

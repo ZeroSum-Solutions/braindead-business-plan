@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261121T070007Z-160b)",
+  "actor": "engine verify (verify-20261123T070008Z-3227)",
   "artefacts": [],
   "blocker": "email manifest.json: every listed input and output re-hashes: 41 outputs, 67 files re-hashed; send-proof.json changed since the manifest; blind text panel (email): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; every shipped draft is covered: email-cold-r14: no authenticated canonical subject matches the pack directory",
   "check_file": "08-audit/checks/G2.py",
-  "checked_at": "2026-11-21T08:05:56Z",
+  "checked_at": "2026-11-23T08:12:19Z",
   "code_gate": {
     "check_sha256": "18d0e598a08319fcb36e951ff768fe5f89cbb63473e0acb830f2ab45d2a93c0b",
     "core_ok": false,
@@ -68,7 +68,7 @@
       "output_sha256": "be819723e428b98dad891feac14ece79aca6dc7413d56a7696be842e55f47e1a",
       "output_tail": " fixture postal address: a person supplies the real one (footers.json) before any real send\nPASS cold-b-3.eml: cold step 3, 63/120 words, failed none\n       E06 warn: fixture postal address: a person supplies the real one (footers.json) before any real send\nPASS cold.eml: cold step 1, 115/120 words, failed none\n       E06 warn: fixture postal address: a person supplies the real one (footers.json) before any real send\nPASS warm-founding.eml: warm step 1, 93/150 words, failed none\nPASS warm-tester.eml: warm step 1, 68/150 words, failed none\nPASS warm.eml: warm step 1, 114/150 words, failed none\n",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -80,10 +80,10 @@
         "email",
         "proof",
         "--out",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g2-tfrrkwbc/email"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g2-t_jmzrao/email"
       ],
-      "output_sha256": "53143eb573efb8a169f6a8285dfb6594ade6957b1e9b40470ff7283a0dd51993",
-      "output_tail": "ked_until']; sink 1\nPASS S6   cold step 2 before step 1 was sent: refused (sequence), sink unchanged; observed ['sequence']; sink 1\nPASS S8   cold, the sender domain fails preflight: refused (preflight), sink unchanged; observed ['preflight']; sink 1\nPASS S7a  cold step 1: blockers cleared, preflight passes, one approval: sent, sink +1; observed executed; sink 2\nPASS S7b  cold step 2 after step 1 was sent: sent, sink +1; observed executed; sink 3\naudit chain: chain intact; sink log entries 3\nsend proof: PASS -> /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g2-tfrrkwbc/email/send-proof.json\n",
+      "output_sha256": "02239b1931145976d7a3a701d6d738fc5f2bbc288ecc50a217168532cfb4e222",
+      "output_tail": "ked_until']; sink 1\nPASS S6   cold step 2 before step 1 was sent: refused (sequence), sink unchanged; observed ['sequence']; sink 1\nPASS S8   cold, the sender domain fails preflight: refused (preflight), sink unchanged; observed ['preflight']; sink 1\nPASS S7a  cold step 1: blockers cleared, preflight passes, one approval: sent, sink +1; observed executed; sink 2\nPASS S7b  cold step 2 after step 1 was sent: sent, sink +1; observed executed; sink 3\naudit chain: chain intact; sink log entries 3\nsend proof: PASS -> /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g2-t_jmzrao/email/send-proof.json\n",
       "rc": 0,
       "secs": 0.9,
       "timed_out": false,
@@ -103,10 +103,10 @@
         "07-outputs/acceptance-01/email/cold-a-2.eml",
         "--json"
       ],
-      "output_sha256": "181867665ff42c495a7a55efc04ec179f28b8c165e651c72ea4dac1dbb00bc75",
+      "output_sha256": "af8bbe009eefc73efda29bf035510e526429911e0eefa9b774217d7b8e4269e8",
       "output_tail": "d\"\n      ]\n    },\n    {\n      \"check\": \"DMARC\",\n      \"status\": \"warn\",\n      \"detail\": \"policy none: monitoring only; move to quarantine once reports are clean\",\n      \"record\": \"v=DMARC1; p=none; rua=mailto:devin@zerosumsolutions.com; fo=1\",\n      \"at\": \"_dmarc.zerosumsolutions.com\"\n    },\n    {\n      \"check\": \"Unsubscribe headers\",\n      \"status\": \"pass\",\n      \"detail\": \"List-Unsubscribe (https, mailto) and One-Click post present\",\n      \"header\": \"<mailto:unsubscribe@cold-sender.invalid?subject=unsubscribe>, <https://cold-sender.invalid/u/fixture-cold-a>\"\n    }\n  ],\n  \"overall\": \"warn\"\n}\n",
       "rc": 0,
-      "secs": 1.7,
+      "secs": 1.6,
       "timed_out": false,
       "truncated": false
     },
@@ -121,10 +121,10 @@
         "TXT",
         "zerosumsolutions.com"
       ],
-      "output_sha256": "e8dd8975dcf174e69ab38a853eef90af2887d89766bf43ad70055d7c195b2225",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 30084\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n;; ANSWER SECTION:\nzerosumsolutions.com.\t300\tIN\tTXT\t\"v=spf1 include:_spf.google.com ~all\"\n\n",
+      "output_sha256": "e1b94513ec46700734eb2f78f3fd7b532fd31fa89d8c783a1bae44fb0277d45a",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 63106\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n;; ANSWER SECTION:\nzerosumsolutions.com.\t300\tIN\tTXT\t\"v=spf1 include:_spf.google.com ~all\"\n\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -139,8 +139,8 @@
         "TXT",
         "_spf.google.com"
       ],
-      "output_sha256": "e678188a26098a020142771b33053898c220a938af2e9f7872e7a075de4caf8f",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 4351\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n;; ANSWER SECTION:\n_spf.google.com.\t300\tIN\tTXT\t\"v=spf1 ip4:74.125.0.0/16 ip4:192.178.47.0/24 ip4:192.179.92.0/22 ip4:209.85.128.0/17 ip6:2001:4860:4864::/56 ip6:2404:6800:4864::/56 ip6:2607:f8b0:4864::/56 ip6:2800:3f0:4864::/56 ip6:2a00:1450:4864::/56 ip6:2c0f:fb50:4864::/56 ~all\"\n\n",
+      "output_sha256": "5b3c5f6d3cfdaaf16b6cec8408049e35a38de1b881d5fe534c0cff4b88a3ba50",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 58776\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n;; ANSWER SECTION:\n_spf.google.com.\t300\tIN\tTXT\t\"v=spf1 ip4:74.125.0.0/16 ip4:192.178.47.0/24 ip4:192.179.92.0/22 ip4:209.85.128.0/17 ip6:2001:4860:4864::/56 ip6:2404:6800:4864::/56 ip6:2607:f8b0:4864::/56 ip6:2800:3f0:4864::/56 ip6:2a00:1450:4864::/56 ip6:2c0f:fb50:4864::/56 ~all\"\n\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -157,7 +157,7 @@
         "TXT",
         "google._domainkey.zerosumsolutions.com"
       ],
-      "output_sha256": "63eb587fe981f0571ed9b946c89f63298e4304d299f7829737fcd61450ab7e94",
+      "output_sha256": "cf8ef2a9aae3d3a14dace6da39b47ba7f1f24af36587b4e365b60de4c4ced78c",
       "output_tail": " QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n;; ANSWER SECTION:\ngoogle._domainkey.zerosumsolutions.com.\t300 IN TXT \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1LydVYPBEy2x865JwL/CA+Mpg8giNdS9U0E1pidRV76T1apVxj4Vs5gL0i4j4j06fE4iukuw3DHxCfb1PlgPnzpZSZ+DwqNLc80H1Myvnst7dOur6t9l7eyNkjHTYtBcalPuyYQyKEb\" \"HQGU91k1X9j8U+HzcfgiRe0AI1uAIW3ri4tSjMxg33M3TGPcjutqGFQVGoq4cMiE6HTbqSOpd5SJvbJszP3pPVIeivLypaorE3/fHZYdvkS9NfPyaJvulMEG+252LImOj958XeLTLH6v+BgxCGyBgAPbilPSqHxqWow07I5AkXA/1kOSByA6ftmwW0/QxBJj/4pWaEIJn\" \"qQIDAQAB\"\n\n",
       "rc": 0,
       "secs": 0.1,
@@ -175,8 +175,8 @@
         "TXT",
         "selector1._domainkey.zerosumsolutions.com"
       ],
-      "output_sha256": "ad3b364e94c3df0d1e60e4619a2e0a8bba31afb972b1a8baee93f85ed4cd0923",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 45057\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "57b42cbf407f9fa40831ea042b457358466ce35d47232765907a38912db65523",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 37965\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -193,10 +193,10 @@
         "TXT",
         "selector2._domainkey.zerosumsolutions.com"
       ],
-      "output_sha256": "4e6a5d245638af6caf62fad272d2957099ca8016421ab3f08d6f13ab05d314ed",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 9173\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "cdc050a84b1884cb1ca647d5cca9103393037cff30cb10835a06ad280fafbace",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 5045\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "timed_out": false,
       "truncated": false
     },
@@ -211,8 +211,8 @@
         "TXT",
         "default._domainkey.zerosumsolutions.com"
       ],
-      "output_sha256": "0abe7edbf19c44b32d720b9d0eecb402bfea6f465f36f190efffffc274116251",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 51500\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "c69b6699f727af14a0f806da45784a780526272503bad936809e130ad7ad9f8a",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 64760\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -229,8 +229,8 @@
         "TXT",
         "k1._domainkey.zerosumsolutions.com"
       ],
-      "output_sha256": "d94b67defa35b1efb2444014b18a9ef8fe66c11651b806948b61989cf60b919e",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 18876\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "ffec17d1c412738bc60a865c8c317e09078757283681036539dd2616142ac1c7",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 5889\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -247,8 +247,8 @@
         "TXT",
         "k2._domainkey.zerosumsolutions.com"
       ],
-      "output_sha256": "782b58c62e6f9c84b40fa2f58bf8fc2487a7cadb723c4fbd904b55f58e2ccc07",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 44761\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "7050c92f969451f2b4d899a52e83f04db80718b124d4409b6a5d04e636e48531",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 6107\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -265,8 +265,8 @@
         "TXT",
         "mail._domainkey.zerosumsolutions.com"
       ],
-      "output_sha256": "f36e960364d5d3a57332c6224aa7e6cf58cfc8123df4c96394b7171e1d35977e",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 18203\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "80aa9a8911dcd0e18f6586ffe8dc5783e2b6e362cc7092d0f7a4ca79719e9bfb",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 13400\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -283,10 +283,10 @@
         "TXT",
         "s1._domainkey.zerosumsolutions.com"
       ],
-      "output_sha256": "27feb2763c42b3de86b272e639ccc6c78f691c75fd5974edb935634fcf2ecf52",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 58540\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "2be64e9c8136a223a3bf5b3169d7b542aad0037709f7f677882970d3087df88f",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 61648\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.0,
       "timed_out": false,
       "truncated": false
     },
@@ -301,10 +301,10 @@
         "TXT",
         "s2._domainkey.zerosumsolutions.com"
       ],
-      "output_sha256": "ae1d9c86ed1b933ac5c01f753556b6904eaa3bf34a2ffc42e9880c75a3e70e47",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 64608\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "89e6ccf245b8cd343c969fd8803526ff202509221bc6101553b1dd7b3f447272",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 8949\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "timed_out": false,
       "truncated": false
     },
@@ -319,10 +319,10 @@
         "TXT",
         "resend._domainkey.zerosumsolutions.com"
       ],
-      "output_sha256": "3cb591386311c6903bd5373921eda02f05750a0263c7ee0f2d95e3f301f1d5e8",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 40543\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n;; ANSWER SECTION:\nresend._domainkey.zerosumsolutions.com.\t300 IN TXT \"p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDHNnxN+/n2MBHLPsJr0ie1Qb1IhSD+WNq8CmVYbuy4UvS0G9FHZdeD5aQLaJIiCxJVyMwyrILoBzD+8JdhC6HFPIhWpUj9OgVAwPxIyanoDxduQwYkKT2hpmNPGt+esHFcChk6u252S//Akwc3dASTvKkaWQCDr0VHfL6REYlUAwIDAQAB\"\n\n",
+      "output_sha256": "efba90177c3215f5ae9af8edf1c80164d8dd623dbdfd64bc2913e54059f2f635",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 28040\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n;; ANSWER SECTION:\nresend._domainkey.zerosumsolutions.com.\t300 IN TXT \"p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDHNnxN+/n2MBHLPsJr0ie1Qb1IhSD+WNq8CmVYbuy4UvS0G9FHZdeD5aQLaJIiCxJVyMwyrILoBzD+8JdhC6HFPIhWpUj9OgVAwPxIyanoDxduQwYkKT2hpmNPGt+esHFcChk6u252S//Akwc3dASTvKkaWQCDr0VHfL6REYlUAwIDAQAB\"\n\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "timed_out": false,
       "truncated": false
     },
@@ -337,10 +337,10 @@
         "TXT",
         "mandrill._domainkey.zerosumsolutions.com"
       ],
-      "output_sha256": "46cd5d05a3b2b33ee8ada9e5d4d504dd1e92d2d3f540b0551065fc552b0d2b25",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 7853\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "78f4bb7e8b932aa963ff7167a13d9acd0ceb48400651e19127a570488679caee",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 3806\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "timed_out": false,
       "truncated": false
     },
@@ -355,10 +355,10 @@
         "TXT",
         "smtp._domainkey.zerosumsolutions.com"
       ],
-      "output_sha256": "e3989b61a4154f79096da2cf165fd2983e7b391e2b3baf16d0a58e3ce68fa60a",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 17291\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "95b00d530fbf7c85e86f09b8a9b35c5253071b2d7ff65de027dc5777876808e2",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 7031\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "timed_out": false,
       "truncated": false
     },
@@ -373,10 +373,10 @@
         "TXT",
         "dkim._domainkey.zerosumsolutions.com"
       ],
-      "output_sha256": "3ee6301790b6860c1ec5a354af171877bc3e5138d06e66334f27336fae8a38e8",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 15316\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "defd6c6d92d8fbeeafb615082005fe69c823f0607ffcccaa41a7fc313a179713",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 44313\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "timed_out": false,
       "truncated": false
     },
@@ -391,10 +391,10 @@
         "TXT",
         "_dmarc.zerosumsolutions.com"
       ],
-      "output_sha256": "5cdd153be71b73ab2772314db338345707ec8bbe78a32f550a82921aa6ae061d",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 2350\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n;; ANSWER SECTION:\n_dmarc.zerosumsolutions.com. 3600 IN\tTXT\t\"v=DMARC1; p=none; rua=mailto:devin@zerosumsolutions.com; fo=1\"\n\n",
+      "output_sha256": "f20ca6b4460a9338f39eb5bb93e0d48df925630ca595c108850fc3ad34f5b075",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 37146\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n;; ANSWER SECTION:\n_dmarc.zerosumsolutions.com. 3600 IN\tTXT\t\"v=DMARC1; p=none; rua=mailto:devin@zerosumsolutions.com; fo=1\"\n\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "timed_out": false,
       "truncated": false
     },
@@ -412,10 +412,10 @@
         "07-outputs/acceptance-01/email/cold-a-2.eml",
         "--json"
       ],
-      "output_sha256": "385c8ac03ef481e2fbf6de0e76294eaa017a38166b4a3c97eb61a03dc09a1104",
+      "output_sha256": "63ae6e1bb3161ccacab26b08184057dcf75168a342dec676181f238d043b8b58",
       "output_tail": "      \"check\": \"DKIM\",\n      \"status\": \"fail\",\n      \"detail\": \"no DKIM key at the 13 common selectors checked (the real selector is set with the sending tool)\"\n    },\n    {\n      \"check\": \"DMARC\",\n      \"status\": \"fail\",\n      \"detail\": \"no DMARC record at _dmarc.cold-sender.invalid\"\n    },\n    {\n      \"check\": \"Unsubscribe headers\",\n      \"status\": \"pass\",\n      \"detail\": \"List-Unsubscribe (https, mailto) and One-Click post present\",\n      \"header\": \"<mailto:unsubscribe@cold-sender.invalid?subject=unsubscribe>, <https://cold-sender.invalid/u/fixture-cold-a>\"\n    }\n  ],\n  \"overall\": \"fail\"\n}\n",
       "rc": 1,
-      "secs": 1.8,
+      "secs": 1.4,
       "timed_out": false,
       "truncated": false
     },
@@ -430,10 +430,10 @@
         "TXT",
         "cold-sender.invalid"
       ],
-      "output_sha256": "a4ed21a66b1a12015dda421b58db5eff70d77bc95f891874f2751ace890f3bba",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 60051\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "9603eb6b055d7b410c6e48004d613dba599989d2c163766ed2ec1f3c54c0b8d8",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 23755\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.0,
       "timed_out": false,
       "truncated": false
     },
@@ -448,8 +448,8 @@
         "TXT",
         "google._domainkey.cold-sender.invalid"
       ],
-      "output_sha256": "9b3d666b632ba20082f17ce6f5a1ec96400fafe9f1e9cc19441ef6921a6732bb",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 40291\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "83be65154b03b7df6cea195008b2fdfec509ebdca8413add99bd8bfb37516ee8",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 21791\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -466,8 +466,8 @@
         "TXT",
         "selector1._domainkey.cold-sender.invalid"
       ],
-      "output_sha256": "ad4b9a04de1ed56a4645dbac9df5c331e992308bce29985b4575ce1aa36aabfe",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 62028\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "f868af996dc1dd9ad145ae24808537aac5e84abc2875d7c19fdfe8016eb483a4",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 12653\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -484,8 +484,8 @@
         "TXT",
         "selector2._domainkey.cold-sender.invalid"
       ],
-      "output_sha256": "60e820ab968df48fd9218a1c67e38348fcb7299c181ede2c7e6d2a58731e8dea",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 250\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "9e2900bbf92e6f172b9f34a3edc2cb658e847d39278d311ba098daa818bb55dc",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 2087\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -502,8 +502,8 @@
         "TXT",
         "default._domainkey.cold-sender.invalid"
       ],
-      "output_sha256": "47c68fd6866e1e06e94d2678727b203ea1d0e32c6e102a3a37dcdfdd359011ff",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 7796\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "d951e764b99d86f7c4e0929c39411ca06056080c6704b0003462fd5e28187484",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 53267\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -520,8 +520,8 @@
         "TXT",
         "k1._domainkey.cold-sender.invalid"
       ],
-      "output_sha256": "c47001c93ad263fb799abfccb44bde2c2c9b6c4092db9b1fd54a06310ecf8f31",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 46283\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "ace9a862d9588d3e2b3dcfdd2e7ce2b9dbd7effab4dcf8a7fc4663195a29e199",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 31607\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -538,8 +538,8 @@
         "TXT",
         "k2._domainkey.cold-sender.invalid"
       ],
-      "output_sha256": "5d6a5b8f7d5c02605c949b00e22e42de13f2b7b3e652ef7173802b50083beb31",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 47912\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "fd66303beaadc0e1a6fb73e696319cfc3ddbfe8870fa1d17c21999ccc664ccba",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 59236\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -556,10 +556,10 @@
         "TXT",
         "mail._domainkey.cold-sender.invalid"
       ],
-      "output_sha256": "af4229dd0208759168bdbe0d7e69ff57edacb31363ee53cc6123b36e25f316d2",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 3011\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "f27548bf2572f8fef33dfb26e99d05fe886d3a6f37415e0be3734abfc11c7572",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 23250\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.0,
       "timed_out": false,
       "truncated": false
     },
@@ -574,8 +574,8 @@
         "TXT",
         "s1._domainkey.cold-sender.invalid"
       ],
-      "output_sha256": "db21f4a56af316b87eb31328b279b1e72e74d644897919d4d951b3a3e120ae23",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 21000\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "55e6c0d4da155503b375827214b20f6d214088c3f699dc0368979cd788ba4c3f",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 57842\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -592,26 +592,8 @@
         "TXT",
         "s2._domainkey.cold-sender.invalid"
       ],
-      "output_sha256": "aa3f54d6c0fb0745a3872b3dca9fc03a2f8b98bed787e730eee2b7c36536870d",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 1912\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
-      "rc": 0,
-      "secs": 0.0,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "dig",
-        "+noall",
-        "+answer",
-        "+comments",
-        "+time=4",
-        "+tries=1",
-        "TXT",
-        "resend._domainkey.cold-sender.invalid"
-      ],
-      "output_sha256": "f5b04435d4f51796ac2de267a254dfbca759f1c10777df27f2965e48f392b783",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 33798\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "0e41a0ddc492e9bd75e6082b6105137a4d47b02844f5a63f332bbbbdb836f083",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 9697\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -626,10 +608,10 @@
         "+time=4",
         "+tries=1",
         "TXT",
-        "mandrill._domainkey.cold-sender.invalid"
+        "resend._domainkey.cold-sender.invalid"
       ],
-      "output_sha256": "456ecfa1831f1ed03b0e1ab5a4d5751dabdeb443cc4411c720dd2e375e1680a0",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 51609\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "8019266e35df16e51d7d6935a8dcae2746befdf89261a0d65216929bc67bc9f1",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 51684\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -644,10 +626,28 @@
         "+time=4",
         "+tries=1",
         "TXT",
+        "mandrill._domainkey.cold-sender.invalid"
+      ],
+      "output_sha256": "eed2a47a5dbb1b96146038386eb36fdebf8c0775381e49182d77dea9433efa2e",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 46466\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "dig",
+        "+noall",
+        "+answer",
+        "+comments",
+        "+time=4",
+        "+tries=1",
+        "TXT",
         "smtp._domainkey.cold-sender.invalid"
       ],
-      "output_sha256": "855606ba193259ab664046bd389e6fae87b9a2481252a98f3846753788ea47df",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 8721\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "fbb4584373da830feea05522be36d18855a8c1c17a456178f149b2dface62165",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 32560\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -664,10 +664,10 @@
         "TXT",
         "dkim._domainkey.cold-sender.invalid"
       ],
-      "output_sha256": "21911615590d0a15c2c1286e0ca250bdef78dc06b2f93f73113c241f91ac4085",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 45342\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "5f07656ae762a3ce0cd44489ad5b2fc81cfc11725ed1e4a128d66c839faf9d70",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 40302\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
-      "secs": 0.3,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -682,8 +682,8 @@
         "TXT",
         "_dmarc.cold-sender.invalid"
       ],
-      "output_sha256": "2fdb4bfc4c941c8dcbd0bf15c30fe36142371c8a2795441a315b8110bdd9cd34",
-      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 34536\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
+      "output_sha256": "177da791beb3de93a0187313a94d913b22e721a57ca4e80550e87e5a528eae99",
+      "output_tail": ";; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 52799\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 512\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -696,13 +696,13 @@
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/G2.py",
         "--probe",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
-        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g2-send-v8i11__p",
+        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/g2-send-r4hpp59z",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/email"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.2,
+      "secs": 1.7,
       "timed_out": false,
       "truncated": false
     },
@@ -715,10 +715,10 @@
         "--only",
         "email"
       ],
-      "output_sha256": "b6dc461482334ee11b53c79c395156c6aed878d5518749c9024818a2735e9e3d",
-      "output_tail": "................................................\n----------------------------------------------------------------------\nRan 48 tests in 2.772s\n\nOK\n",
+      "output_sha256": "d74cf0751a44aa7948a2631f32e307c6c5609a8cf3c228633c6039ef7befb19b",
+      "output_tail": "................................................\n----------------------------------------------------------------------\nRan 48 tests in 2.272s\n\nOK\n",
       "rc": 0,
-      "secs": 3.4,
+      "secs": 2.6,
       "timed_out": false,
       "truncated": false
     }
@@ -915,8 +915,8 @@
   "points": 0,
   "proof": "`O/email/`, `A/blind/email/`, `A/checks/G2.json`",
   "requirement": "Warm `.eml` and cold `.eml` plus segment drafts pass `engine email lint` (plain text, one ask, one link at most, named sender, opt-out, postal address on cold, first line built from a public source URL, 150 or 120 words or fewer, no promise, no price). Recipients are fictional `.invalid`. Cold drafts carry `blocked_until: [ZAB-51, ZAB-40, ZAB-41]`. `engine send` is dry-run by default. A real-send test against an inert sink: no approval refused; changed address refused; suppressed recipient refused; one approval sends one message. SPF, DKIM, DMARC and unsubscribe-header preflight runs. Panel (t",
-  "run_id": "verify-20261121T070007Z-160b",
-  "seconds": 15.1,
+  "run_id": "verify-20261123T070008Z-3227",
+  "seconds": 12.2,
   "status": "fail",
   "weight": 4,
   "would_pass_without_code_gate": false

@@ -1205,22 +1205,22 @@
       "sha256": "4e77337e9a85ef54b901c9d045d45090d27e3dc716700cb658123816f9665cd3"
     },
     {
-      "bytes": 3774,
+      "bytes": 4639,
       "kind": "data",
       "path": "intel/manifest.json",
-      "sha256": "299843d9053c9221a2c489a10f02e33c7a2f3e059edcb742be9b4dea5bbefa97"
+      "sha256": "a4a7d885d67e92a17cddaebabaefb5633275ccbe55a8e932505799da8b6bb3ab"
     },
     {
-      "bytes": 164,
+      "bytes": 139,
       "kind": "data",
       "path": "intel/notebooklm-handoff.json",
-      "sha256": "ca889ca0211a1e97d0c0d2d01cc56ad3a2e8839e44e871d444ff5278c567c1b8"
+      "sha256": "d2e6d73d4bf50a29e66f1d9716bd0699a5e2e7c5b0a1ab0ff649c85c8e2e86bd"
     },
     {
-      "bytes": 188963,
+      "bytes": 108323,
       "kind": "data",
       "path": "intel/observations.jsonl",
-      "sha256": "63f2dc39e8ea3f84dfe321a821f36ffd3158d5e617634913b6d613343c1a24ad"
+      "sha256": "dd8779df62c26b48454b4a9c7f9af939dd64bf3363905de1bcdd565e9a0f57f8"
     },
     {
       "bytes": 2933,
@@ -1229,16 +1229,16 @@
       "sha256": "bce12c6dd8d24838d8557e991eeefdca9e07a7a0ca136c77dfc4801f9dcaf358"
     },
     {
-      "bytes": 705,
+      "bytes": 513,
       "kind": "data",
       "path": "intel/rights.json",
-      "sha256": "3fdc95f47bfadea22f97efa8258946a32b65913d1ca9441b9bcc784ecf25cd9a"
+      "sha256": "927d6bf994c7717fc191560083a3b0d58c998aa657c6928527f58fc2619e3e38"
     },
     {
-      "bytes": 187156,
+      "bytes": 1,
       "kind": "data",
       "path": "intel/scan.jsonl",
-      "sha256": "f30b4d67372af6bbfa3cc082301fd78b091f4b0fdab7a27749a2e2b67949c327"
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
     },
     {
       "bytes": 1066,
@@ -1247,10 +1247,10 @@
       "sha256": "e94d28a508c05a702eafb8beea0aaa078c6df4bc86ded9438023f1571d386db3"
     },
     {
-      "bytes": 5642,
+      "bytes": 68,
       "kind": "data",
       "path": "intel/transcripts.json",
-      "sha256": "a2a3458155781e47c5f9709abe4290ca0ae167cc2f5fdcf73f879153ffa1a568"
+      "sha256": "036da1a6531ac1afbd0b57d4d02e85946135b1d17c0f77594617624e6c60b469"
     },
     {
       "bytes": 3653,
@@ -1259,10 +1259,10 @@
       "sha256": "bbd98b7f900d422476bbac8c139b440062fd74229047f054a4e4a9b350d3f017"
     },
     {
-      "bytes": 5417,
+      "bytes": 3,
       "kind": "data",
       "path": "intel/inputs/creators-scanned.json",
-      "sha256": "d99fa7dec41fbfe8212eb0786c53f07bd7cc931035d871f2d4bd3f3df21f8b7d"
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
       "bytes": 5623,
@@ -1277,10 +1277,10 @@
       "sha256": "409256339662501d1da7964ee59ef106ad6f33b8a982c764af3e575ca0b41abc"
     },
     {
-      "bytes": 55502,
+      "bytes": 47605,
       "kind": "data",
       "path": "intel/inputs/source-captures.json",
-      "sha256": "9fc614a875c1e74a093e0da4d431a97767266950c9b3df83469f06406e341289"
+      "sha256": "8338879324f34c363350d699c8eda6314c0ca6f7f6765621e8bdfbc9b3d78b1c"
     },
     {
       "bytes": 9333,
@@ -3126,7 +3126,7 @@
     }
   ],
   "note": "paths are relative to the folder holding review.html; ../../ reaches the repo root evidence",
-  "o_digest": "25b25d042e9e5ac48f918f6f6cea5091c4641f3ec6d7c532f495dac1fdc3e78d",
+  "o_digest": "f17a778c5861dba5bbcf531cd70e60a3954b28ccc485967f45d191fe79c31d38",
   "phase": 1,
   "schema": "review-manifest-v1"
 }

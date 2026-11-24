@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261121T070007Z-160b)",
+  "actor": "engine verify (verify-20261123T070008Z-3227)",
   "artefacts": [],
   "blocker": "pytest 08-audit/gate-tests/b3 (a model cannot write a human record: bots, typed names, screenshots refused): 0 passed; named tests passed 0/8, missing ['test_bot_message_subtype_is_refused', 'test_message_with_bot_id_is_refused_even_from_a_listed_user', 'test_the_bots_own_user_id_is_refused', 'test_typed_name_is_not_an_approval']; exit 1",
   "check_file": "08-audit/checks/I3.py",
-  "checked_at": "2026-11-21T08:09:14Z",
+  "checked_at": "2026-11-23T08:17:11Z",
   "code_gate": {
     "check_sha256": "85daf58809d48bc7d2147ce4ec0c10c9636290c41938424a4dfd734beadd54b8",
     "core_ok": false,
@@ -77,8 +77,8 @@
   "points": 0,
   "proof": "`A/decisions.jsonl`",
   "requirement": "Human \"would post as is\" score of 4 or 5 per example type, signed by the named person (videos: Devin and one of Alex or Meagan; AEO: Meagan; email: the ZAB-55 approver, Devin until it settles). Both complete films played with sound at phone size. The record is a human message in `A/decisions.jsonl`; the gate tests prove a model cannot write it.",
-  "run_id": "verify-20261121T070007Z-160b",
-  "seconds": 1.8,
+  "run_id": "verify-20261123T070008Z-3227",
+  "seconds": 1.6,
   "status": "fail",
   "weight": 1,
   "would_pass_without_code_gate": false

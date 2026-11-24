@@ -1,727 +1,729 @@
 {
   "candidates": [
     {
-      "text": "We have no director.",
+      "text": "We rejected Tuesday meetings.",
       "type": "contrarian"
     },
     {
-      "text": "No studio, just three builders.",
+      "text": "One meeting a week is enough.",
       "type": "contrarian"
     },
     {
-      "text": "Our director was a joke.",
-      "type": "confession"
+      "text": "We sell by email and text.",
+      "type": "contrarian"
     },
     {
-      "text": "Nobody here directs these videos.",
-      "type": "reveal"
+      "text": "A daily note beats calls.",
+      "type": "contrarian"
     },
     {
-      "text": "60 seconds, no studio, no glam.",
-      "type": "number"
+      "text": "Meetings don't run our team.",
+      "type": "contrarian"
     },
     {
-      "text": "Under an hour, a week's videos.",
-      "type": "number"
+      "text": "Three people don't need daily calls.",
+      "type": "contrarian"
     },
     {
-      "text": "Who films when nobody directs?",
+      "text": "Pilots run without a phone call.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Our standup is a written note.",
+      "type": "contrarian"
+    },
+    {
+      "text": "What if a team met weekly?",
       "type": "question"
     },
     {
-      "text": "We film in under an hour.",
-      "type": "number"
-    },
-    {
-      "text": "Three builders, one weekly meeting.",
-      "type": "number"
-    },
-    {
-      "text": "Builders at a computer are enough.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Do we use an AI avatar?",
+      "text": "Can three people skip daily calls?",
       "type": "question"
     },
     {
-      "text": "We haven't decided on an avatar.",
-      "type": "confession"
+      "text": "Why do we only meet Mondays?",
+      "type": "question"
     },
     {
-      "text": "Filming starts at our next meeting.",
-      "type": "reveal"
+      "text": "Who needs a Tuesday meeting?",
+      "type": "question"
     },
     {
-      "text": "Our first shoot is Monday.",
-      "type": "reveal"
+      "text": "What does a daily note replace?",
+      "type": "question"
     },
     {
-      "text": "Here's the problem I hit today.",
+      "text": "What happens when nobody calls?",
+      "type": "question"
+    },
+    {
+      "text": "Could your team drop the calls?",
+      "type": "question"
+    },
+    {
+      "text": "Is this meeting really necessary?",
       "type": "relatable"
     },
     {
-      "text": "Nobody directs this, we just build.",
-      "type": "contrarian"
-    },
-    {
-      "text": "What if the whole team films?",
-      "type": "question"
-    },
-    {
-      "text": "We script it together, then film.",
-      "type": "reveal"
-    },
-    {
-      "text": "Scripts first, then one filming session.",
-      "type": "reveal"
-    },
-    {
-      "text": "No glam, just builders working.",
-      "type": "contrarian"
-    },
-    {
-      "text": "This is what builders look like.",
-      "type": "reveal"
-    },
-    {
-      "text": "We're building the calendar now.",
-      "type": "reveal"
-    },
-    {
-      "text": "We build the account together.",
-      "type": "reveal"
-    },
-    {
-      "text": "Can builders make good video?",
-      "type": "question"
-    },
-    {
-      "text": "Can three people share the work?",
-      "type": "question"
-    },
-    {
-      "text": "Do we even need a director?",
-      "type": "question"
-    },
-    {
-      "text": "Directing was a joke here.",
-      "type": "confession"
-    },
-    {
-      "text": "Three of us film together.",
-      "type": "number"
-    },
-    {
-      "text": "A week of 60-second videos.",
-      "type": "number"
-    },
-    {
-      "text": "Our studio is a computer.",
-      "type": "contrarian"
-    },
-    {
-      "text": "No crew, just three builders.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Our production team is us.",
-      "type": "reveal"
-    },
-    {
-      "text": "Our weekly meeting is the shoot.",
-      "type": "reveal"
-    },
-    {
-      "text": "Why film at the weekly meeting?",
-      "type": "question"
-    },
-    {
-      "text": "Under an hour covers a week.",
-      "type": "number"
-    },
-    {
-      "text": "What does no glam look like?",
-      "type": "question"
-    },
-    {
-      "text": "I'd rather show the real work.",
+      "text": "Your calendar is full of meetings.",
       "type": "relatable"
     },
     {
-      "text": "We share the work, not polish.",
-      "type": "contrarian"
+      "text": "That call could've been a note.",
+      "type": "relatable"
     },
     {
-      "text": "Show the problem, skip the glam.",
-      "type": "contrarian"
+      "text": "You know that pointless status call.",
+      "type": "relatable"
     },
     {
-      "text": "Nobody's the director here.",
-      "type": "reveal"
+      "text": "Tuesday meetings could be notes.",
+      "type": "relatable"
     },
     {
-      "text": "The AI avatar question stays open.",
-      "type": "reveal"
-    },
-    {
-      "text": "Will an avatar replace us?",
-      "type": "question"
-    },
-    {
-      "text": "Nobody directs, so we all do.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Three builders, no directors.",
-      "type": "number"
-    },
-    {
-      "text": "Our only director was a joke.",
-      "type": "confession"
-    },
-    {
-      "text": "No director, so we own it.",
+      "text": "Small teams can't afford daily calls.",
       "type": "stakes"
     },
     {
-      "text": "If we skip glam, what's left?",
-      "type": "question"
+      "text": "Meetings drain a three-person team.",
+      "type": "stakes"
     },
     {
-      "text": "I'll share the problem I hit.",
-      "type": "relatable"
+      "text": "Unlogged decisions don't count here.",
+      "type": "stakes"
     },
     {
-      "text": "Filming together is the whole plan.",
-      "type": "reveal"
-    },
-    {
-      "text": "One meeting fills a week.",
+      "text": "Four tracks, one weekly meeting.",
       "type": "number"
-    }
-  ],
-  "day": 4,
-  "filter_dropped": [
-    {
-      "reason": "cut rule 2 to 7: rule 7: AI avatar or AI-generated person ('AI avatar')",
-      "text": "Do we use an AI avatar?"
     },
     {
-      "reason": "cut rule 2 to 7: rule 7: AI avatar or AI-generated person ('AI avatar')",
-      "text": "The AI avatar question stays open."
-    }
-  ],
-  "filter_kept": 48,
-  "final": {
-    "chosen_by": "grok",
-    "jev_rank": 3,
-    "text": "No studio, just three builders.",
-    "type": "contrarian"
-  },
-  "finalists": [
-    {
-      "key": "h24",
-      "text": "Do we even need a director?",
-      "type": "question"
+      "text": "Three people, one meeting a week.",
+      "type": "number"
     },
     {
-      "key": "h15",
-      "text": "What if the whole team films?",
-      "type": "question"
+      "text": "Three of us, one Monday review.",
+      "type": "number"
     },
     {
-      "key": "h01",
-      "text": "No studio, just three builders.",
-      "type": "contrarian"
+      "text": "One review, one note, four tracks.",
+      "type": "number"
     },
     {
-      "key": "h03",
-      "text": "Nobody here directs these videos.",
+      "text": "Done, next, stuck: our daily note.",
       "type": "reveal"
-    }
-  ],
-  "gate_passed": 4,
-  "gates": [
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
-      "key": "h00",
-      "promise": 0.0,
-      "supported": 0.98,
-      "text": "We have no director.",
-      "two_viewer": 0.43,
-      "type": "contrarian"
     },
     {
-      "held_out": null,
-      "hype": 0.01,
-      "key": "h01",
-      "promise": 0.0,
-      "supported": 0.62,
-      "text": "No studio, just three builders.",
-      "two_viewer": 0.52,
-      "type": "contrarian"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.03,
-      "key": "h02",
-      "promise": 0.0,
-      "supported": 0.8,
-      "text": "Our director was a joke.",
-      "two_viewer": 0.34,
+      "text": "I stopped scheduling Tuesday meetings.",
       "type": "confession"
     },
     {
-      "held_out": null,
-      "hype": 0.0,
-      "key": "h03",
-      "promise": 0.0,
-      "supported": 0.82,
-      "text": "Nobody here directs these videos.",
-      "two_viewer": 0.54,
+      "text": "I'd rather write than talk.",
+      "type": "confession"
+    },
+    {
+      "text": "I let the Tuesday meeting go.",
+      "type": "confession"
+    },
+    {
+      "text": "We kept exactly one meeting.",
+      "type": "confession"
+    },
+    {
+      "text": "My calendar has one meeting weekly.",
+      "type": "confession"
+    },
+    {
+      "text": "Our whole meeting schedule: Monday.",
       "type": "reveal"
     },
     {
+      "text": "This is our daily written note.",
+      "type": "reveal"
+    },
+    {
+      "text": "The daily note has three parts.",
+      "type": "reveal"
+    },
+    {
+      "text": "Decisions get logged the same day.",
+      "type": "reveal"
+    },
+    {
+      "text": "Pilots run by email and text.",
+      "type": "reveal"
+    },
+    {
+      "text": "Monday review, daily note, nothing else.",
+      "type": "reveal"
+    },
+    {
+      "text": "Here's how three people skip calls.",
+      "type": "reveal"
+    },
+    {
+      "text": "Swap the daily call for notes.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Meetings out, written notes in.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "The next team runs on notes.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Replace the standup with three words.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Calls are the old way.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Everything we decide gets written down.",
+      "type": "reveal"
+    },
+    {
+      "text": "Stuck goes in the note.",
+      "type": "reveal"
+    },
+    {
+      "text": "Where do we log what's stuck?",
+      "type": "question"
+    },
+    {
+      "text": "Every track has named owners.",
+      "type": "reveal"
+    },
+    {
+      "text": "Can a note replace a meeting?",
+      "type": "question"
+    }
+  ],
+  "day": 4,
+  "filter_dropped": [],
+  "filter_kept": 50,
+  "final": {
+    "chosen_by": "jev-pairs",
+    "jev_rank": 1,
+    "text": "Who needs a Tuesday meeting?",
+    "type": "question"
+  },
+  "finalists": [
+    {
+      "key": "h11",
+      "text": "Who needs a Tuesday meeting?",
+      "type": "question"
+    }
+  ],
+  "first_round": {
+    "error": "only question hooks passed the gates",
+    "filter_kept": 50,
+    "gate_passed": 1,
+    "generated": 50
+  },
+  "gate_passed": 1,
+  "gates": [
+    {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.08,
-      "key": "h04",
+      "hype": 0.02,
+      "key": "h00",
+      "promise": 0.0,
+      "supported": 0.98,
+      "text": "We rejected Tuesday meetings.",
+      "two_viewer": 0.33,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h01",
+      "promise": 0.03,
+      "supported": 0.4,
+      "text": "One meeting a week is enough.",
+      "two_viewer": 0.36,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h02",
       "promise": 0.01,
-      "supported": 0.72,
-      "text": "60 seconds, no studio, no glam.",
-      "two_viewer": 0.42,
-      "type": "number"
+      "supported": 0.6,
+      "text": "We sell by email and text.",
+      "two_viewer": 0.18,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.21,
+      "key": "h03",
+      "promise": 0.06,
+      "supported": 0.35,
+      "text": "A daily note beats calls.",
+      "two_viewer": 0.5,
+      "type": "contrarian"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.09,
-      "key": "h05",
-      "promise": 0.05,
-      "supported": 0.84,
-      "text": "Under an hour, a week's videos.",
-      "two_viewer": 0.35,
-      "type": "number"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
-      "key": "h06",
+      "key": "h04",
       "promise": 0.0,
-      "supported": 0.43,
-      "text": "Who films when nobody directs?",
-      "two_viewer": 0.48,
-      "type": "question"
+      "supported": 0.27,
+      "text": "Meetings don't run our team.",
+      "two_viewer": 0.43,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.02,
+      "key": "h05",
+      "promise": 0.01,
+      "supported": 0.22,
+      "text": "Three people don't need daily calls.",
+      "two_viewer": 0.55,
+      "type": "contrarian"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.06,
+      "hype": 0.13,
+      "key": "h06",
+      "promise": 0.01,
+      "supported": 0.87,
+      "text": "Pilots run without a phone call.",
+      "two_viewer": 0.38,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
       "key": "h07",
-      "promise": 0.02,
-      "supported": 0.74,
-      "text": "We film in under an hour.",
-      "two_viewer": 0.35,
-      "type": "number"
+      "promise": 0.0,
+      "supported": 0.63,
+      "text": "Our standup is a written note.",
+      "two_viewer": 0.37,
+      "type": "contrarian"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.01,
       "key": "h08",
       "promise": 0.0,
-      "supported": 0.75,
-      "text": "Three builders, one weekly meeting.",
-      "two_viewer": 0.31,
-      "type": "number"
+      "supported": 0.53,
+      "text": "What if a team met weekly?",
+      "two_viewer": 0.46,
+      "type": "question"
     },
     {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.05,
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.01,
       "key": "h09",
       "promise": 0.0,
-      "supported": 0.73,
-      "text": "Builders at a computer are enough.",
-      "two_viewer": 0.32,
-      "type": "contrarian"
+      "supported": 0.48,
+      "text": "Can three people skip daily calls?",
+      "two_viewer": 0.54,
+      "type": "question"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
+      "hype": 0.01,
       "key": "h10",
       "promise": 0.0,
-      "supported": 0.91,
-      "text": "We haven't decided on an avatar.",
-      "two_viewer": 0.21,
-      "type": "confession"
+      "supported": 0.58,
+      "text": "Why do we only meet Mondays?",
+      "two_viewer": 0.47,
+      "type": "question"
     },
     {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
+      "held_out": null,
+      "hype": 0.02,
       "key": "h11",
       "promise": 0.0,
-      "supported": 0.92,
-      "text": "Filming starts at our next meeting.",
-      "two_viewer": 0.18,
-      "type": "reveal"
+      "supported": 0.53,
+      "text": "Who needs a Tuesday meeting?",
+      "two_viewer": 0.57,
+      "type": "question"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.01,
       "key": "h12",
       "promise": 0.0,
-      "supported": 0.67,
-      "text": "Our first shoot is Monday.",
-      "two_viewer": 0.15,
-      "type": "reveal"
+      "supported": 0.52,
+      "text": "What does a daily note replace?",
+      "two_viewer": 0.38,
+      "type": "question"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
+      "hype": 0.02,
       "key": "h13",
       "promise": 0.0,
-      "supported": 0.16,
-      "text": "Here's the problem I hit today.",
-      "two_viewer": 0.34,
-      "type": "relatable"
+      "supported": 0.32,
+      "text": "What happens when nobody calls?",
+      "two_viewer": 0.46,
+      "type": "question"
     },
     {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.03,
       "key": "h14",
       "promise": 0.0,
-      "supported": 0.43,
-      "text": "Nobody directs this, we just build.",
-      "two_viewer": 0.48,
-      "type": "contrarian"
-    },
-    {
-      "held_out": null,
-      "hype": 0.01,
-      "key": "h15",
-      "promise": 0.0,
-      "supported": 0.67,
-      "text": "What if the whole team films?",
+      "supported": 0.48,
+      "text": "Could your team drop the calls?",
       "two_viewer": 0.59,
       "type": "question"
     },
     {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
-      "key": "h16",
-      "promise": 0.0,
-      "supported": 0.61,
-      "text": "We script it together, then film.",
-      "two_viewer": 0.31,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
+      "held_out": "Jev: the facts do not support everything this line claims",
       "hype": 0.01,
-      "key": "h17",
+      "key": "h15",
       "promise": 0.0,
-      "supported": 0.21,
-      "text": "Scripts first, then one filming session.",
-      "two_viewer": 0.28,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
-      "key": "h18",
-      "promise": 0.0,
-      "supported": 0.84,
-      "text": "No glam, just builders working.",
-      "two_viewer": 0.32,
-      "type": "contrarian"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
-      "key": "h19",
-      "promise": 0.0,
-      "supported": 0.3,
-      "text": "This is what builders look like.",
-      "two_viewer": 0.24,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.0,
-      "key": "h20",
-      "promise": 0.0,
-      "supported": 0.75,
-      "text": "We're building the calendar now.",
-      "two_viewer": 0.15,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
-      "key": "h21",
-      "promise": 0.0,
-      "supported": 0.91,
-      "text": "We build the account together.",
-      "two_viewer": 0.21,
-      "type": "reveal"
+      "supported": 0.1,
+      "text": "Is this meeting really necessary?",
+      "two_viewer": 0.57,
+      "type": "relatable"
     },
     {
       "held_out": "Jev: the facts do not support everything this line claims",
-      "hype": 0.04,
-      "key": "h22",
+      "hype": 0.01,
+      "key": "h16",
+      "promise": 0.01,
+      "supported": 0.01,
+      "text": "Your calendar is full of meetings.",
+      "two_viewer": 0.5,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.01,
+      "key": "h17",
+      "promise": 0.01,
+      "supported": 0.14,
+      "text": "That call could've been a note.",
+      "two_viewer": 0.55,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.02,
+      "key": "h18",
       "promise": 0.0,
-      "supported": 0.28,
-      "text": "Can builders make good video?",
-      "two_viewer": 0.62,
-      "type": "question"
+      "supported": 0.03,
+      "text": "You know that pointless status call.",
+      "two_viewer": 0.54,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h19",
+      "promise": 0.0,
+      "supported": 0.42,
+      "text": "Tuesday meetings could be notes.",
+      "two_viewer": 0.43,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h20",
+      "promise": 0.09,
+      "supported": 0.03,
+      "text": "Small teams can't afford daily calls.",
+      "two_viewer": 0.38,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.1,
+      "key": "h21",
+      "promise": 0.02,
+      "supported": 0.01,
+      "text": "Meetings drain a three-person team.",
+      "two_viewer": 0.38,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h22",
+      "promise": 0.01,
+      "supported": 0.57,
+      "text": "Unlogged decisions don't count here.",
+      "two_viewer": 0.16,
+      "type": "stakes"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.01,
       "key": "h23",
-      "promise": 0.0,
-      "supported": 0.46,
-      "text": "Can three people share the work?",
-      "two_viewer": 0.46,
-      "type": "question"
-    },
-    {
-      "held_out": null,
-      "hype": 0.01,
-      "key": "h24",
-      "promise": 0.0,
-      "supported": 0.83,
-      "text": "Do we even need a director?",
-      "two_viewer": 0.5,
-      "type": "question"
+      "promise": 0.02,
+      "supported": 0.14,
+      "text": "Four tracks, one weekly meeting.",
+      "two_viewer": 0.14,
+      "type": "number"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.01,
-      "key": "h25",
-      "promise": 0.0,
-      "supported": 0.79,
-      "text": "Directing was a joke here.",
-      "two_viewer": 0.27,
-      "type": "confession"
+      "key": "h24",
+      "promise": 0.02,
+      "supported": 0.25,
+      "text": "Three people, one meeting a week.",
+      "two_viewer": 0.25,
+      "type": "number"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.0,
-      "key": "h26",
+      "key": "h25",
       "promise": 0.0,
-      "supported": 0.92,
-      "text": "Three of us film together.",
-      "two_viewer": 0.32,
+      "supported": 0.42,
+      "text": "Three of us, one Monday review.",
+      "two_viewer": 0.17,
       "type": "number"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.02,
+      "hype": 0.01,
+      "key": "h26",
+      "promise": 0.01,
+      "supported": 0.21,
+      "text": "One review, one note, four tracks.",
+      "two_viewer": 0.11,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
       "key": "h27",
       "promise": 0.01,
-      "supported": 0.92,
-      "text": "A week of 60-second videos.",
-      "two_viewer": 0.29,
-      "type": "number"
+      "supported": 0.41,
+      "text": "Done, next, stuck: our daily note.",
+      "two_viewer": 0.28,
+      "type": "reveal"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.0,
       "key": "h28",
       "promise": 0.0,
-      "supported": 0.47,
-      "text": "Our studio is a computer.",
-      "two_viewer": 0.44,
-      "type": "contrarian"
+      "supported": 0.46,
+      "text": "I stopped scheduling Tuesday meetings.",
+      "two_viewer": 0.36,
+      "type": "confession"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.0,
       "key": "h29",
       "promise": 0.0,
-      "supported": 0.61,
-      "text": "No crew, just three builders.",
-      "two_viewer": 0.41,
-      "type": "contrarian"
+      "supported": 0.25,
+      "text": "I'd rather write than talk.",
+      "two_viewer": 0.31,
+      "type": "confession"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
+      "hype": 0.0,
       "key": "h30",
       "promise": 0.0,
-      "supported": 0.83,
-      "text": "Our production team is us.",
-      "two_viewer": 0.3,
-      "type": "reveal"
+      "supported": 0.66,
+      "text": "I let the Tuesday meeting go.",
+      "two_viewer": 0.17,
+      "type": "confession"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.03,
+      "hype": 0.0,
       "key": "h31",
-      "promise": 0.0,
-      "supported": 0.83,
-      "text": "Our weekly meeting is the shoot.",
-      "two_viewer": 0.35,
-      "type": "reveal"
+      "promise": 0.01,
+      "supported": 0.78,
+      "text": "We kept exactly one meeting.",
+      "two_viewer": 0.19,
+      "type": "confession"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.0,
       "key": "h32",
-      "promise": 0.0,
-      "supported": 0.4,
-      "text": "Why film at the weekly meeting?",
-      "two_viewer": 0.43,
-      "type": "question"
+      "promise": 0.01,
+      "supported": 0.74,
+      "text": "My calendar has one meeting weekly.",
+      "two_viewer": 0.19,
+      "type": "confession"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.15,
+      "hype": 0.0,
       "key": "h33",
-      "promise": 0.12,
-      "supported": 0.84,
-      "text": "Under an hour covers a week.",
-      "two_viewer": 0.33,
-      "type": "number"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.02,
-      "key": "h34",
       "promise": 0.0,
-      "supported": 0.38,
-      "text": "What does no glam look like?",
-      "two_viewer": 0.37,
-      "type": "question"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
-      "key": "h35",
-      "promise": 0.0,
-      "supported": 0.45,
-      "text": "I'd rather show the real work.",
-      "two_viewer": 0.48,
-      "type": "relatable"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
-      "key": "h36",
-      "promise": 0.0,
-      "supported": 0.44,
-      "text": "We share the work, not polish.",
-      "two_viewer": 0.35,
-      "type": "contrarian"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.02,
-      "key": "h37",
-      "promise": 0.0,
-      "supported": 0.23,
-      "text": "Show the problem, skip the glam.",
-      "two_viewer": 0.36,
-      "type": "contrarian"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.02,
-      "key": "h38",
-      "promise": 0.0,
-      "supported": 0.88,
-      "text": "Nobody's the director here.",
-      "two_viewer": 0.35,
+      "supported": 0.73,
+      "text": "Our whole meeting schedule: Monday.",
+      "two_viewer": 0.18,
       "type": "reveal"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.1,
+      "hype": 0.01,
+      "key": "h34",
+      "promise": 0.0,
+      "supported": 0.75,
+      "text": "This is our daily written note.",
+      "two_viewer": 0.22,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h35",
+      "promise": 0.0,
+      "supported": 0.83,
+      "text": "The daily note has three parts.",
+      "two_viewer": 0.17,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h36",
+      "promise": 0.01,
+      "supported": 0.87,
+      "text": "Decisions get logged the same day.",
+      "two_viewer": 0.24,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h37",
+      "promise": 0.0,
+      "supported": 0.65,
+      "text": "Pilots run by email and text.",
+      "two_viewer": 0.15,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h38",
+      "promise": 0.0,
+      "supported": 0.58,
+      "text": "Monday review, daily note, nothing else.",
+      "two_viewer": 0.25,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
       "key": "h39",
       "promise": 0.0,
-      "supported": 0.53,
-      "text": "Will an avatar replace us?",
-      "two_viewer": 0.44,
-      "type": "question"
+      "supported": 0.23,
+      "text": "Here's how three people skip calls.",
+      "two_viewer": 0.25,
+      "type": "reveal"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.02,
       "key": "h40",
       "promise": 0.0,
-      "supported": 0.27,
-      "text": "Nobody directs, so we all do.",
-      "two_viewer": 0.34,
-      "type": "contrarian"
+      "supported": 0.43,
+      "text": "Swap the daily call for notes.",
+      "two_viewer": 0.38,
+      "type": "past-vs-future"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
+      "hype": 0.09,
       "key": "h41",
-      "promise": 0.01,
-      "supported": 0.8,
-      "text": "Three builders, no directors.",
-      "two_viewer": 0.27,
-      "type": "number"
+      "promise": 0.0,
+      "supported": 0.3,
+      "text": "Meetings out, written notes in.",
+      "two_viewer": 0.47,
+      "type": "past-vs-future"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.07,
+      "hype": 0.04,
       "key": "h42",
-      "promise": 0.0,
-      "supported": 0.57,
-      "text": "Our only director was a joke.",
-      "two_viewer": 0.23,
-      "type": "confession"
+      "promise": 0.02,
+      "supported": 0.25,
+      "text": "The next team runs on notes.",
+      "two_viewer": 0.24,
+      "type": "past-vs-future"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
+      "hype": 0.11,
       "key": "h43",
-      "promise": 0.0,
-      "supported": 0.54,
-      "text": "No director, so we own it.",
-      "two_viewer": 0.26,
-      "type": "stakes"
+      "promise": 0.01,
+      "supported": 0.16,
+      "text": "Replace the standup with three words.",
+      "two_viewer": 0.29,
+      "type": "past-vs-future"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
+      "hype": 0.1,
       "key": "h44",
       "promise": 0.0,
-      "supported": 0.31,
-      "text": "If we skip glam, what's left?",
-      "two_viewer": 0.4,
+      "supported": 0.28,
+      "text": "Calls are the old way.",
+      "two_viewer": 0.23,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h45",
+      "promise": 0.01,
+      "supported": 0.71,
+      "text": "Everything we decide gets written down.",
+      "two_viewer": 0.32,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h46",
+      "promise": 0.0,
+      "supported": 0.8,
+      "text": "Stuck goes in the note.",
+      "two_viewer": 0.37,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h47",
+      "promise": 0.0,
+      "supported": 0.63,
+      "text": "Where do we log what's stuck?",
+      "two_viewer": 0.39,
       "type": "question"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.0,
-      "key": "h45",
+      "key": "h48",
       "promise": 0.0,
-      "supported": 0.24,
-      "text": "I'll share the problem I hit.",
-      "two_viewer": 0.39,
-      "type": "relatable"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
-      "key": "h46",
-      "promise": 0.01,
-      "supported": 0.59,
-      "text": "Filming together is the whole plan.",
-      "two_viewer": 0.25,
+      "supported": 0.89,
+      "text": "Every track has named owners.",
+      "two_viewer": 0.14,
       "type": "reveal"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.05,
-      "key": "h47",
-      "promise": 0.11,
-      "supported": 0.71,
-      "text": "One meeting fills a week.",
-      "two_viewer": 0.28,
-      "type": "number"
+      "hype": 0.01,
+      "key": "h49",
+      "promise": 0.0,
+      "supported": 0.46,
+      "text": "Can a note replace a meeting?",
+      "two_viewer": 0.49,
+      "type": "question"
     }
   ],
   "generated": 50,
@@ -730,87 +732,59 @@
     "model": "claude-sonnet-5-5",
     "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
   },
-  "hook_row": "hok_08133808d5c811c53a55",
+  "hook_row": "hok_1e277178cf11a77357be",
   "idea": {
-    "angle": "There is no director and no glam; builders at a computer are enough to share the work.",
+    "angle": "A three-person team runs on a Monday review and a daily written note instead of many calls.",
     "pillar": "human",
-    "title": "No Studio, Just Builders"
+    "title": "One meeting a week, that's it"
   },
   "pair_rank": [
     {
-      "answered": 6,
-      "key": "h24",
-      "pairs": 6,
-      "score": 3.28,
-      "text": "Do we even need a director?"
-    },
-    {
-      "answered": 6,
-      "key": "h15",
-      "pairs": 6,
-      "score": 3.08,
-      "text": "What if the whole team films?"
-    },
-    {
-      "answered": 6,
-      "key": "h01",
-      "pairs": 6,
-      "score": 2.88,
-      "text": "No studio, just three builders."
-    },
-    {
-      "answered": 6,
-      "key": "h03",
-      "pairs": 6,
-      "score": 2.76,
-      "text": "Nobody here directs these videos."
+      "answered": 0,
+      "key": "h11",
+      "pairs": 0,
+      "score": 0.0,
+      "text": "Who needs a Tuesday meeting?"
     }
   ],
+  "question_kept": "no statement hook passed the gates in two rounds",
   "retrieved": [
-    {
-      "hook_id": "hok_b89a7a54f5f8e8b041d1",
-      "hook_type": "question",
-      "similarity": 0.4763,
-      "source_url": "https://www.youtube.com/watch?v=vl7HiMdGfjo",
-      "text": "What Happens When Everyone Can Build Software"
-    },
-    {
-      "hook_id": "hok_ce06fc608219d730792f",
-      "hook_type": "reveal",
-      "similarity": 0.4098,
-      "source_url": "https://www.youtube.com/shorts/emdx7im23ao",
-      "text": "This is the easiest way to build AI agents on easy mode."
-    },
-    {
-      "hook_id": "hok_47c3f9e19cb9703288bd",
-      "hook_type": "question",
-      "similarity": 0.4012,
-      "source_url": "https://www.youtube.com/watch?v=B6FxojoTHCc",
-      "text": "What's left to do when AI can build everything?"
-    },
-    {
-      "hook_id": "hok_7137ed7bd19b3399372a",
-      "hook_type": "reveal",
-      "similarity": 0.3782,
-      "source_url": "https://www.youtube.com/watch?v=y1-9yeYLJUo",
-      "text": "The Rise Of AI Coworkers"
-    },
     {
       "hook_id": "hok_397cd4cb089761d1e4f6",
       "hook_type": "contrarian",
-      "similarity": 0.3713,
+      "similarity": 0.3404,
       "source_url": "https://www.youtube.com/shorts/TJ2GD_w-bAY",
       "text": "LET GO of your $20 tasks."
+    },
+    {
+      "hook_id": "hok_e90eb6f9039976fade35",
+      "hook_type": "number",
+      "similarity": 0.3121,
+      "source_url": "https://www.youtube.com/watch?v=uRCskQbL1KY",
+      "text": "I Ranked Every Productivity Tool From Worst to Best"
+    },
+    {
+      "hook_id": "hok_e3b80835d915d31db35e",
+      "hook_type": "number",
+      "similarity": 0.3004,
+      "source_url": "https://www.youtube.com/watch?v=IXDYEF22CG8",
+      "text": "I Rebuilt This 46-Person Accounting Firm With AI (in 4 Days)"
+    },
+    {
+      "hook_id": "hok_a7c65991b954be747d4c",
+      "hook_type": "reveal",
+      "similarity": 0.2985,
+      "source_url": "https://www.youtube.com/shorts/zFcsXAEfKTE",
+      "text": "This is the AI Agent Audit Process every business should run to “agentify their workflow”"
+    },
+    {
+      "hook_id": "hok_64a198a943b6f8954a04",
+      "hook_type": "reveal",
+      "similarity": 0.2974,
+      "source_url": "https://www.youtube.com/watch?v=1xLYivLbdZ8",
+      "text": "If I could only keep ONE pocket camera, this is it!"
     }
   ],
-  "scroll_check": {
-    "pick": 2,
-    "reason": "It shows three people and no studio in one beat I can check on screen, so I stop and still believe them.",
-    "scores": [
-      3.0,
-      2.0,
-      5.0,
-      2.0
-    ]
-  }
+  "scroll_check": null,
+  "scroll_error": "grok/default hook-scroll-day04 failed: exit 1: Error: Internal error: {\n  \"message\": \"API error (status 402 Payment Required): Grok Build usage balance exhausted\",\n  \"http_status\": 402\n}"
 }

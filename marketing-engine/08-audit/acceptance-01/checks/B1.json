@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261121T070007Z-160b)",
+  "actor": "engine verify (verify-20261123T070008Z-3227)",
   "artefacts": [],
-  "blocker": "an independent code and configuration scan finds no publish API, scope or mail send: 645 files; 03-pipelines/script/lanes.py (social publish API: Graph write or unresolved write target); unreadable ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets: unscanned directory symlink']",
+  "blocker": "an independent code and configuration scan finds no publish API, scope or mail send: 646 files; 03-pipelines/script/lanes.py (social publish API: Graph write or unresolved write target); unreadable ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets: unscanned directory symlink']",
   "check_file": "08-audit/checks/B1.py",
-  "checked_at": "2026-11-21T07:08:40Z",
+  "checked_at": "2026-11-23T07:07:12Z",
   "code_gate": {
     "check_sha256": "ab4aa0a5a0812a5b5f91161b01f12be9685eecad87525f199f176e249e6ea9a4",
     "core_ok": false,
@@ -18,10 +18,10 @@
   "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
   "judge": "CMD",
   "kind": "row",
-  "observed": "FAIL an independent code and configuration scan finds no publish API, scope or mail send (645 files; 03-pipelines/script/lanes.py (social publish API: Graph write or unresolved write target); unreadable ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets: unscanned directory symlink'])",
+  "observed": "FAIL an independent code and configuration scan finds no publish API, scope or mail send (646 files; 03-pipelines/script/lanes.py (social publish API: Graph write or unresolved write target); unreadable ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets: unscanned directory symlink'])",
   "parts": [
     {
-      "detail": "645 files; 03-pipelines/script/lanes.py (social publish API: Graph write or unresolved write target); unreadable ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets: unscanned directory symlink']",
+      "detail": "646 files; 03-pipelines/script/lanes.py (social publish API: Graph write or unresolved write target); unreadable ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets: unscanned directory symlink']",
       "name": "an independent code and configuration scan finds no publish API, scope or mail send",
       "ok": false
     }
@@ -30,8 +30,8 @@
   "points": 0,
   "proof": "`A/checks/B1.json`, `08-audit/gate-tests/b1/`",
   "requirement": "Static scan: no publish scope in any token, no publish call, no `engine post`, no `approve write`. The runner environment has no mail sender, client write credential or paid fallback. A test that tries to reach each sink counts zero writes.",
-  "run_id": "verify-20261121T070007Z-160b",
-  "seconds": 102.3,
+  "run_id": "verify-20261123T070008Z-3227",
+  "seconds": 108.5,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": false

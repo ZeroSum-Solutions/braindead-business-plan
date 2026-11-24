@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261121T070007Z-160b)",
+  "actor": "engine verify (verify-20261123T070008Z-3227)",
   "artefacts": [],
   "blocker": "CODE gate: 08-audit/checks/D5.py changed since its Sol review (record 7ac21ff1b03a, now b2fdb0034059)",
   "check_file": "08-audit/checks/D5.py",
-  "checked_at": "2026-11-21T07:20:06Z",
+  "checked_at": "2026-11-23T07:17:14Z",
   "code_gate": {
     "check_sha256": "b2fdb00340595ed8c5cdb21ba24d4edc8c519b356a070c21bb443926ba8bd0dc",
     "core_ok": false,
@@ -28,7 +28,7 @@
       "output_sha256": "4cd0d7a88c799fa39ae0de52fa435278a794cecd77d4012286c3c4e6e18e5e85",
       "output_tail": "0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"SoundHandler\"\n            }\n        }\n    ]\n}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -53,10 +53,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "ddf97b654d153317f707c0642410023dfceb143801b03ce334712ff38a0b63df",
-      "output_tail": ": Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_ebur128_0 @ 0xb35009080] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.2 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.8 LUFS\n    LRA high:  -13.5 LUFS\n[out#0/null @ 0xb35008900] video:0KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.90 bitrate=N/A speed= 430x elapsed=0:00:00.05    \n",
+      "output_sha256": "3b9f88019e0b17f62c504154d2a0e96b993627c5e2045ea79e06fb9378bc9b98",
+      "output_tail": "Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_ebur128_0 @ 0x7a1cc24a80] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.2 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.8 LUFS\n    LRA high:  -13.5 LUFS\n[out#0/null @ 0x7a1cc24300] video:0KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.90 bitrate=N/A speed= 305x elapsed=0:00:00.07    \n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -81,10 +81,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "0d894f70a24b5a41889d3111448bfa363a4ffeca4924f56f94ffa0cd3a68629c",
-      "output_tail": "Parsed_astats_2 @ 0xa95044c00] Number of Infs: 0.000000\n[Parsed_astats_2 @ 0xa95044c00] Number of denormals: 0.000000\n[Parsed_ebur128_1 @ 0xa95044b40] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.2 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.8 LUFS\n    LRA high:  -13.6 LUFS\n\n  True peak:\n    Peak:       -1.4 dBFS\n[out#0/null @ 0xa95044300] video:0KiB audio:8212KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.90 bitrate=N/A speed=47.8x elapsed=0:00:00.45    \n",
+      "output_sha256": "ece9d932feee1bd4c473bd23a770cd269c2917f7d7a518a415d7ca8296067e71",
+      "output_tail": "ed_astats_2 @ 0x7a20c2cc00] Number of Infs: 0.000000\n[Parsed_astats_2 @ 0x7a20c2cc00] Number of denormals: 0.000000\n[Parsed_ebur128_1 @ 0x7a20c2cb40] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.2 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.8 LUFS\n    LRA high:  -13.6 LUFS\n\n  True peak:\n    Peak:       -1.4 dBFS\n[out#0/null @ 0x7a20c2c300] video:0KiB audio:8212KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.90 bitrate=N/A speed=42.5x elapsed=0:00:00.51    \n",
       "rc": 0,
-      "secs": 0.6,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -103,7 +103,7 @@
       "output_sha256": "4cd0d7a88c799fa39ae0de52fa435278a794cecd77d4012286c3c4e6e18e5e85",
       "output_tail": "0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"SoundHandler\"\n            }\n        }\n    ]\n}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -166,10 +166,10 @@
         "48000",
         "-c:a",
         "pcm_s16le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/source.wav"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/source.wav"
       ],
-      "output_sha256": "d55913c61de3bbe0f4cb0055ef52bed365d04b5a41867da8b3d4d30fe8ce2590",
-      "output_tail": "gn/T/d5-replay-eni9ngi2/source.wav':\n  Metadata:\n    major_brand     : isom\n    minor_version   : 512\n    compatible_brands: isomiso2avc1mp41\n    ISFT            : Lavf63.1.102\n  Stream #0:0(und): Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/wav @ 0xae7044300] video:0KiB audio:20170KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000378%\nsize=   20170KiB time=00:03:35.15 bitrate= 768.0kbits/s speed= 592x elapsed=0:00:00.36    \n",
+      "output_sha256": "5a26b218c9b5182af9dff3de8208f7fb285d90477883a45d901a6ac2bdaf7312",
+      "output_tail": "n/T/d5-replay-qttbl8zr/source.wav':\n  Metadata:\n    major_brand     : isom\n    minor_version   : 512\n    compatible_brands: isomiso2avc1mp41\n    ISFT            : Lavf63.1.102\n  Stream #0:0(und): Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/wav @ 0x7544c48300] video:0KiB audio:20170KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000378%\nsize=   20170KiB time=00:03:35.15 bitrate= 768.0kbits/s speed= 639x elapsed=0:00:00.33    \n",
       "rc": 0,
       "secs": 0.5,
       "timed_out": false,
@@ -186,7 +186,7 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/source.wav",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/source.wav",
         "-filter_complex",
         "[0:a:0]atrim=start=25.633333:end=28.100000,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=2.458667:d=0.008[a0];[0:a:0]atrim=start=59.700000:end=63.733333,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=4.025333:d=0.008[a1];[0:a:0]atrim=start=78.900000:end=82.300000,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=3.392000:d=0.008[a2];[0:a:0]atrim=start=126.666667:end=128.866667,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=2.192000:d=0.008[a3];[0:a:0]atrim=start=147.433333:end=150.233333,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=2.792000:d=0.008[a4];[0:a:0]atrim=start=181.900000:end=186.066667,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=4.158667:d=0.008[a5];[0:a:0]atrim=start=196.233333:end=197.933333,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=1.692000:d=0.008,apad=whole_dur=2.833334[a6];[a0][a1][a2][a3][a4][a5][a6]concat=n=7:v=0:a=1,aresample=48000[a]",
         "-map",
@@ -197,12 +197,12 @@
         "mono",
         "-c:a",
         "pcm_s16le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/cut.wav"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/cut.wav"
       ],
-      "output_sha256": "aefb5bd11e826c62d68c58339b49fadb63d49e9c2e0fc9f66068d1fd6b147c33",
-      "output_tail": "eam #0:0 (pcm_s16le) -> atrim:default\n  aresample:default -> Stream #0:0 (pcm_s16le)\nOutput #0, wav, to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/cut.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[out#0/wav @ 0x79d020300] video:0KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.003710%\nsize=    2053KiB time=00:00:21.90 bitrate= 768.0kbits/s speed= 195x elapsed=0:00:00.11    \n",
+      "output_sha256": "3d04d266fc6188b2b55fe14bc42f8f3565f5ab8c1f582b18ce470c4899dc8770",
+      "output_tail": "am #0:0 (pcm_s16le) -> atrim:default\n  aresample:default -> Stream #0:0 (pcm_s16le)\nOutput #0, wav, to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/cut.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[out#0/wav @ 0x7c44c28300] video:0KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.003710%\nsize=    2053KiB time=00:00:21.90 bitrate= 768.0kbits/s speed= 263x elapsed=0:00:00.08    \n",
       "rc": 0,
-      "secs": 0.3,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -217,7 +217,7 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/cut.wav",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/cut.wav",
         "-map",
         "0:a:0",
         "-af",
@@ -226,10 +226,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "69844ce2dd8c9bdf582237c75a4e5254d456751c080dd060949e8046187e1e17",
-      "output_tail": "16le, 192000 Hz, mono, s16, 3072 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[Parsed_loudnorm_0 @ 0x93301c9c0] \n{\n\t\"input_i\" : \"-22.83\",\n\t\"input_tp\" : \"-8.69\",\n\t\"input_lra\" : \"2.80\",\n\t\"input_thresh\" : \"-33.11\",\n\t\"output_i\" : \"-14.06\",\n\t\"output_tp\" : \"-1.50\",\n\t\"output_lra\" : \"1.20\",\n\t\"output_thresh\" : \"-24.24\",\n\t\"normalization_type\" : \"dynamic\",\n\t\"target_offset\" : \"0.06\"\n}\n[out#0/null @ 0x93301c240] video:0KiB audio:8212KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.90 bitrate=N/A speed=22.1x elapsed=0:00:00.98    \n",
+      "output_sha256": "0f5320bbf04cea6831c0cc86e6d71e7737f90753240179d7706ce6fa3fa745e2",
+      "output_tail": "le, 192000 Hz, mono, s16, 3072 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[Parsed_loudnorm_0 @ 0x7510c249c0] \n{\n\t\"input_i\" : \"-22.83\",\n\t\"input_tp\" : \"-8.69\",\n\t\"input_lra\" : \"2.80\",\n\t\"input_thresh\" : \"-33.11\",\n\t\"output_i\" : \"-14.06\",\n\t\"output_tp\" : \"-1.50\",\n\t\"output_lra\" : \"1.20\",\n\t\"output_thresh\" : \"-24.24\",\n\t\"normalization_type\" : \"dynamic\",\n\t\"target_offset\" : \"0.06\"\n}\n[out#0/null @ 0x7510c24240] video:0KiB audio:8212KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.90 bitrate=N/A speed=25.1x elapsed=0:00:00.87    \n",
       "rc": 0,
-      "secs": 1.1,
+      "secs": 1.0,
       "timed_out": false,
       "truncated": false
     },
@@ -244,7 +244,7 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/cut.wav",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/cut.wav",
         "-map",
         "0:a:0",
         "-af",
@@ -255,10 +255,10 @@
         "mono",
         "-c:a",
         "pcm_s16le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/norm.wav"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/norm.wav"
       ],
-      "output_sha256": "b217d6310bcaf3951e827c446b893162e25c1529e1a1e438998e34d1f9619415",
-      "output_tail": "/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nOutput #0, wav, to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/norm.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[out#0/wav @ 0xa5b01c240] video:0KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.003710%\nsize=    2053KiB time=00:00:21.90 bitrate= 768.0kbits/s speed=19.5x elapsed=0:00:01.12    \n",
+      "output_sha256": "b0cf813d94bdebe1611de8237525aa548d1682a562fdf5464aa735a9ec628ae8",
+      "output_tail": "s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nOutput #0, wav, to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/norm.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[out#0/wav @ 0x7918c24240] video:0KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.003710%\nsize=    2053KiB time=00:00:21.90 bitrate= 768.0kbits/s speed=19.8x elapsed=0:00:01.10    \n",
       "rc": 0,
       "secs": 1.3,
       "timed_out": false,
@@ -279,7 +279,7 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/norm.wav",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/norm.wav",
         "-map",
         "0:v:0",
         "-map",
@@ -299,12 +299,12 @@
         "-movflags",
         "+faststart",
         "-shortest",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/expected.mp4"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/expected.mp4"
       ],
-      "output_sha256": "7a5c2d39aa9bf459c10b33e03ba726a64e4d8f7715e8db4cfdcea622e1b0949b",
-      "output_tail": "     handler_name    : VideoHandler\n      encoder         : Lavc63.1.102 libx264\n  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 aac\n[mp4 @ 0xb4501b980] Starting second pass: moving the moov atom to the beginning of the file\n[out#0/mp4 @ 0xb450246c0] video:23702KiB audio:484KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.082180%\nframe=  657 fps=535 q=-1.0 Lsize=   24206KiB time=00:00:21.90 bitrate=9054.5kbits/s speed=17.8x elapsed=0:00:01.22    \n[aac @ 0xb44c5dc00] Qavg: 43204.449\n",
+      "output_sha256": "cbf2978a1c64d4f2e31a4b27a08fe41ae2c6f00da6656ebfb4d94c1560993d6d",
+      "output_tail": "  handler_name    : VideoHandler\n      encoder         : Lavc63.1.102 libx264\n  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 aac\n[mp4 @ 0x794301b980] Starting second pass: moving the moov atom to the beginning of the file\n[out#0/mp4 @ 0x7942c246c0] video:23702KiB audio:484KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.082180%\nframe=  657 fps=601 q=-1.0 Lsize=   24206KiB time=00:00:21.90 bitrate=9054.5kbits/s speed=  20x elapsed=0:00:01.09    \n[aac @ 0x7942c21c00] Qavg: 43204.449\n",
       "rc": 0,
-      "secs": 1.4,
+      "secs": 1.3,
       "timed_out": false,
       "truncated": false
     },
@@ -318,12 +318,12 @@
         "-show_streams",
         "-of",
         "json",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/norm.wav"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/norm.wav"
       ],
       "output_sha256": "b2ba595cd8f2f1e742390e303f01375f2077f7e26b25acf4875e8b4b188c7c24",
       "output_tail": ",\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            }\n        }\n    ]\n}\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -337,7 +337,7 @@
         "-show_streams",
         "-of",
         "json",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/expected.mp4"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/expected.mp4"
       ],
       "output_sha256": "4cd0d7a88c799fa39ae0de52fa435278a794cecd77d4012286c3c4e6e18e5e85",
       "output_tail": "0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"SoundHandler\"\n            }\n        }\n    ]\n}\n",
@@ -361,35 +361,6 @@
       "output_sha256": "4cd0d7a88c799fa39ae0de52fa435278a794cecd77d4012286c3c4e6e18e5e85",
       "output_tail": "0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"SoundHandler\"\n            }\n        }\n    ]\n}\n",
       "rc": 0,
-      "secs": 0.1,
-      "timed_out": false,
-      "truncated": false
-    },
-    {
-      "argv": [
-        "ffmpeg",
-        "-nostdin",
-        "-nostats",
-        "-hide_banner",
-        "-xerror",
-        "-y",
-        "-v",
-        "error",
-        "-protocol_whitelist",
-        "file,pipe",
-        "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/norm.wav",
-        "-map",
-        "0:a:0",
-        "-c:a",
-        "pcm_f32le",
-        "-f",
-        "f32le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/decoded-0.f32"
-      ],
-      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "output_tail": "",
-      "rc": 0,
       "secs": 0.2,
       "timed_out": false,
       "truncated": false
@@ -407,14 +378,43 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/expected.mp4",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/norm.wav",
         "-map",
         "0:a:0",
         "-c:a",
         "pcm_f32le",
         "-f",
         "f32le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/decoded-1.f32"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/decoded-0.f32"
+      ],
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": "",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-nostdin",
+        "-nostats",
+        "-hide_banner",
+        "-xerror",
+        "-y",
+        "-v",
+        "error",
+        "-protocol_whitelist",
+        "file,pipe",
+        "-i",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/expected.mp4",
+        "-map",
+        "0:a:0",
+        "-c:a",
+        "pcm_f32le",
+        "-f",
+        "f32le",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/decoded-1.f32"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -443,7 +443,7 @@
         "pcm_f32le",
         "-f",
         "f32le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-eni9ngi2/decoded-2.f32"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-qttbl8zr/decoded-2.f32"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -467,7 +467,7 @@
       "output_sha256": "ab1ff117f54fb1e1adb932367c03df5ceb7a7333968e3ee3d60698a4c6c12977",
       "output_tail": "0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"SoundHandler\"\n            }\n        }\n    ]\n}\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -492,8 +492,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "9b0eed10ce5cc4cf8708f5fff758d924d5460f7ea4a409a43c41f76b51eb8615",
-      "output_tail": ": Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_ebur128_0 @ 0x853009080] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.4 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.9 LUFS\n    LRA high:  -13.5 LUFS\n[out#0/null @ 0x853008900] video:0KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.80 bitrate=N/A speed= 306x elapsed=0:00:00.07    \n",
+      "output_sha256": "da331acc15b3091c46e6530b41fe8ad0ed23487b995e5fbf3e0092aa4dca9639",
+      "output_tail": "Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_ebur128_0 @ 0x7becc2ca80] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.4 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.9 LUFS\n    LRA high:  -13.5 LUFS\n[out#0/null @ 0x7becc2c300] video:0KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.80 bitrate=N/A speed= 390x elapsed=0:00:00.05    \n",
       "rc": 0,
       "secs": 0.2,
       "timed_out": false,
@@ -520,10 +520,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "ec8a94aacecdd3377072502ecef3daa13f3ec5a39c62fa35a8acaecdf51e3bc1",
-      "output_tail": "Parsed_astats_2 @ 0x81b020c00] Number of Infs: 0.000000\n[Parsed_astats_2 @ 0x81b020c00] Number of denormals: 0.000000\n[Parsed_ebur128_1 @ 0x81b020b40] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.4 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.9 LUFS\n    LRA high:  -13.5 LUFS\n\n  True peak:\n    Peak:       -1.4 dBFS\n[out#0/null @ 0x81b020300] video:0KiB audio:8175KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.80 bitrate=N/A speed=42.3x elapsed=0:00:00.51    \n",
+      "output_sha256": "a11473e9a7db8f227ec3ea869cc62c984dae5e09e58b57e8da889baa4e1c40e4",
+      "output_tail": "ed_astats_2 @ 0x7a16c09080] Number of Infs: 0.000000\n[Parsed_astats_2 @ 0x7a16c09080] Number of denormals: 0.000000\n[Parsed_ebur128_1 @ 0x7a16c08fc0] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.4 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -14.9 LUFS\n    LRA high:  -13.5 LUFS\n\n  True peak:\n    Peak:       -1.4 dBFS\n[out#0/null @ 0x7a16c08780] video:0KiB audio:8175KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.80 bitrate=N/A speed=55.5x elapsed=0:00:00.39    \n",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -605,10 +605,10 @@
         "48000",
         "-c:a",
         "pcm_s16le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/source.wav"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/source.wav"
       ],
-      "output_sha256": "d62821c3771b513900d50c73e38be90704e2eb44cb2da3d4d97374356e4f135d",
-      "output_tail": "gn/T/d5-replay-3ohw74ha/source.wav':\n  Metadata:\n    major_brand     : isom\n    minor_version   : 512\n    compatible_brands: isomiso2avc1mp41\n    ISFT            : Lavf63.1.102\n  Stream #0:0(und): Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/wav @ 0x72b040300] video:0KiB audio:20170KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000378%\nsize=   20170KiB time=00:03:35.15 bitrate= 768.0kbits/s speed= 692x elapsed=0:00:00.31    \n",
+      "output_sha256": "63a17e63b2985a03e5f19593701461ae6f67050faad210e436d326fc15788b54",
+      "output_tail": "n/T/d5-replay-fajjmgfn/source.wav':\n  Metadata:\n    major_brand     : isom\n    minor_version   : 512\n    compatible_brands: isomiso2avc1mp41\n    ISFT            : Lavf63.1.102\n  Stream #0:0(und): Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/wav @ 0x74e4c08780] video:0KiB audio:20170KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000378%\nsize=   20170KiB time=00:03:35.15 bitrate= 768.0kbits/s speed= 813x elapsed=0:00:00.26    \n",
       "rc": 0,
       "secs": 0.4,
       "timed_out": false,
@@ -625,7 +625,7 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/source.wav",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/source.wav",
         "-filter_complex",
         "[0:a:0]atrim=start=25.633333:end=28.100000,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=2.458667:d=0.008[a0];[0:a:0]atrim=start=59.700000:end=63.733333,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=4.025333:d=0.008[a1];[0:a:0]atrim=start=92.766667:end=94.333333,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=1.558666:d=0.008[a2];[0:a:0]atrim=start=95.100000:end=96.833333,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=1.725333:d=0.008[a3];[0:a:0]atrim=start=126.666667:end=128.866667,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=2.192000:d=0.008[a4];[0:a:0]atrim=start=147.433333:end=150.233333,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=2.792000:d=0.008[a5];[0:a:0]atrim=start=181.900000:end=186.066667,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=4.158667:d=0.008[a6];[0:a:0]atrim=start=196.233333:end=197.933333,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=1.692000:d=0.008,apad=whole_dur=2.833334[a7];[a0][a1][a2][a3][a4][a5][a6][a7]concat=n=8:v=0:a=1,aresample=48000[a]",
         "-map",
@@ -636,12 +636,12 @@
         "mono",
         "-c:a",
         "pcm_s16le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/cut.wav"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/cut.wav"
       ],
-      "output_sha256": "738ed207af0771b31c43bf60e3a6cf674464a85704002c406231e8abdf83bdd0",
-      "output_tail": "eam #0:0 (pcm_s16le) -> atrim:default\n  aresample:default -> Stream #0:0 (pcm_s16le)\nOutput #0, wav, to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/cut.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[out#0/wav @ 0xa37024300] video:0KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.003727%\nsize=    2044KiB time=00:00:21.80 bitrate= 768.0kbits/s speed= 195x elapsed=0:00:00.11    \n",
+      "output_sha256": "4a0888eb98862eb410138dee80261a1e454806fbb3f6e230dfdb2f29fae78c36",
+      "output_tail": "am #0:0 (pcm_s16le) -> atrim:default\n  aresample:default -> Stream #0:0 (pcm_s16le)\nOutput #0, wav, to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/cut.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[out#0/wav @ 0x7674c34300] video:0KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.003727%\nsize=    2044KiB time=00:00:21.80 bitrate= 768.0kbits/s speed= 195x elapsed=0:00:00.11    \n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -656,7 +656,7 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/cut.wav",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/cut.wav",
         "-map",
         "0:a:0",
         "-af",
@@ -665,10 +665,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "ee0d1e45e7cbef9d39ee09c58fdee9c4b57187892723c159f7e8c28560bef0c1",
-      "output_tail": "16le, 192000 Hz, mono, s16, 3072 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[Parsed_loudnorm_0 @ 0x8e301c9c0] \n{\n\t\"input_i\" : \"-22.87\",\n\t\"input_tp\" : \"-8.69\",\n\t\"input_lra\" : \"3.10\",\n\t\"input_thresh\" : \"-33.16\",\n\t\"output_i\" : \"-14.05\",\n\t\"output_tp\" : \"-1.50\",\n\t\"output_lra\" : \"1.30\",\n\t\"output_thresh\" : \"-24.24\",\n\t\"normalization_type\" : \"dynamic\",\n\t\"target_offset\" : \"0.05\"\n}\n[out#0/null @ 0x8e301c240] video:0KiB audio:8175KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.80 bitrate=N/A speed=24.9x elapsed=0:00:00.87    \n",
+      "output_sha256": "fbada34a9d620179d196474f3938843947b68ec442d13b1c579548144f7f75d2",
+      "output_tail": "le, 192000 Hz, mono, s16, 3072 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[Parsed_loudnorm_0 @ 0x7a02c1c9c0] \n{\n\t\"input_i\" : \"-22.87\",\n\t\"input_tp\" : \"-8.69\",\n\t\"input_lra\" : \"3.10\",\n\t\"input_thresh\" : \"-33.16\",\n\t\"output_i\" : \"-14.05\",\n\t\"output_tp\" : \"-1.50\",\n\t\"output_lra\" : \"1.30\",\n\t\"output_thresh\" : \"-24.24\",\n\t\"normalization_type\" : \"dynamic\",\n\t\"target_offset\" : \"0.05\"\n}\n[out#0/null @ 0x7a02c1c240] video:0KiB audio:8175KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:21.80 bitrate=N/A speed=  21x elapsed=0:00:01.03    \n",
       "rc": 0,
-      "secs": 1.0,
+      "secs": 1.7,
       "timed_out": false,
       "truncated": false
     },
@@ -683,7 +683,7 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/cut.wav",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/cut.wav",
         "-map",
         "0:a:0",
         "-af",
@@ -694,12 +694,12 @@
         "mono",
         "-c:a",
         "pcm_s16le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/norm.wav"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/norm.wav"
       ],
-      "output_sha256": "fdfa8671f35f0d30b9a6b1c1c3a38f4bbd92c5d1749868e89db35d3aabc3dab2",
-      "output_tail": "/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nOutput #0, wav, to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/norm.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[out#0/wav @ 0x731018240] video:0KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.003727%\nsize=    2044KiB time=00:00:21.80 bitrate= 768.0kbits/s speed= 8.4x elapsed=0:00:02.59    \n",
+      "output_sha256": "4d06fcb241be4639e36b6dcd132cf524f58fb6b03517f39799bc645f527c4aaa",
+      "output_tail": "s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nOutput #0, wav, to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/norm.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[out#0/wav @ 0x7bd0c24240] video:0KiB audio:2044KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.003727%\nsize=    2044KiB time=00:00:21.80 bitrate= 768.0kbits/s speed=21.7x elapsed=0:00:01.00    \n",
       "rc": 0,
-      "secs": 2.7,
+      "secs": 1.1,
       "timed_out": false,
       "truncated": false
     },
@@ -718,7 +718,7 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/norm.wav",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/norm.wav",
         "-map",
         "0:v:0",
         "-map",
@@ -738,12 +738,12 @@
         "-movflags",
         "+faststart",
         "-shortest",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/expected.mp4"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/expected.mp4"
       ],
-      "output_sha256": "a514be5f3533b652611a11a05adeb6dea1983ed3381a9c77743e338b0de7f85b",
-      "output_tail": "     handler_name    : VideoHandler\n      encoder         : Lavc63.1.102 libx264\n  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 aac\n[mp4 @ 0xbd2c1b980] Starting second pass: moving the moov atom to the beginning of the file\n[out#0/mp4 @ 0xbd3008cc0] video:23825KiB audio:481KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.081403%\nframe=  654 fps=133 q=-1.0 Lsize=   24326KiB time=00:00:21.80 bitrate=9141.2kbits/s speed=4.45x elapsed=0:00:04.90    \n[aac @ 0xbd2c5dc00] Qavg: 46257.055\n",
+      "output_sha256": "7ec8d413d44dad6198ac063dc021035f8125fd3be9fe6dad9ca6598160eca5d8",
+      "output_tail": "  handler_name    : VideoHandler\n      encoder         : Lavc63.1.102 libx264\n  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 aac\n[mp4 @ 0x771901b980] Starting second pass: moving the moov atom to the beginning of the file\n[out#0/mp4 @ 0x7718c286c0] video:23825KiB audio:481KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.081403%\nframe=  654 fps=572 q=-1.0 Lsize=   24326KiB time=00:00:21.80 bitrate=9141.2kbits/s speed=19.1x elapsed=0:00:01.14    \n[aac @ 0x7718c25c00] Qavg: 46257.055\n",
       "rc": 0,
-      "secs": 5.5,
+      "secs": 1.4,
       "timed_out": false,
       "truncated": false
     },
@@ -757,7 +757,7 @@
         "-show_streams",
         "-of",
         "json",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/norm.wav"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/norm.wav"
       ],
       "output_sha256": "15b81930f30c3262257bb621595ac2559b084452f9cff27e950eee32ebb46abf",
       "output_tail": ",\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            }\n        }\n    ]\n}\n",
@@ -776,7 +776,7 @@
         "-show_streams",
         "-of",
         "json",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/expected.mp4"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/expected.mp4"
       ],
       "output_sha256": "ab1ff117f54fb1e1adb932367c03df5ceb7a7333968e3ee3d60698a4c6c12977",
       "output_tail": "0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"SoundHandler\"\n            }\n        }\n    ]\n}\n",
@@ -817,14 +817,14 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/norm.wav",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/norm.wav",
         "-map",
         "0:a:0",
         "-c:a",
         "pcm_f32le",
         "-f",
         "f32le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/decoded-0.f32"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/decoded-0.f32"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -846,14 +846,14 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/expected.mp4",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/expected.mp4",
         "-map",
         "0:a:0",
         "-c:a",
         "pcm_f32le",
         "-f",
         "f32le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/decoded-1.f32"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/decoded-1.f32"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -882,12 +882,12 @@
         "pcm_f32le",
         "-f",
         "f32le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3ohw74ha/decoded-2.f32"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-fajjmgfn/decoded-2.f32"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -931,8 +931,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "fe2916271184be7712ed74e1712dca7ed26a9eda8b584a6d091531a3849dc8d0",
-      "output_tail": ": Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_ebur128_0 @ 0x93f009080] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.7 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -15.1 LUFS\n    LRA high:  -13.4 LUFS\n[out#0/null @ 0x93f008900] video:0KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:22.56 bitrate=N/A speed= 335x elapsed=0:00:00.06    \n",
+      "output_sha256": "612e61bacfc379fac7e44149962234a80ebca43ba98048d2d2e840ca585717ac",
+      "output_tail": "Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[Parsed_ebur128_0 @ 0x7ce4c48a80] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.7 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -15.1 LUFS\n    LRA high:  -13.4 LUFS\n[out#0/null @ 0x7ce4c48300] video:0KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:22.56 bitrate=N/A speed= 321x elapsed=0:00:00.07    \n",
       "rc": 0,
       "secs": 0.2,
       "timed_out": false,
@@ -959,8 +959,8 @@
         "null",
         "-"
       ],
-      "output_sha256": "bde410efd4578650019917f8cb01e7f579c652d151e8a7e33e46e2901605ab5a",
-      "output_tail": "Parsed_astats_2 @ 0x7f1040c00] Number of Infs: 0.000000\n[Parsed_astats_2 @ 0x7f1040c00] Number of denormals: 0.000000\n[Parsed_ebur128_1 @ 0x7f1040b40] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.7 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -15.1 LUFS\n    LRA high:  -13.5 LUFS\n\n  True peak:\n    Peak:       -1.5 dBFS\n[out#0/null @ 0x7f1040300] video:0KiB audio:8462KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:22.56 bitrate=N/A speed=49.4x elapsed=0:00:00.45    \n",
+      "output_sha256": "e1c83cdb2cc178afc6d950b3ad9bb0e00cbbc6557cc7bf312303e4a2ae6af042",
+      "output_tail": "ed_astats_2 @ 0x7be0c09080] Number of Infs: 0.000000\n[Parsed_astats_2 @ 0x7be0c09080] Number of denormals: 0.000000\n[Parsed_ebur128_1 @ 0x7be0c08fc0] Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         1.7 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -15.1 LUFS\n    LRA high:  -13.5 LUFS\n\n  True peak:\n    Peak:       -1.5 dBFS\n[out#0/null @ 0x7be0c08780] video:0KiB audio:8462KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:22.56 bitrate=N/A speed=47.8x elapsed=0:00:00.47    \n",
       "rc": 0,
       "secs": 0.6,
       "timed_out": false,
@@ -1044,10 +1044,10 @@
         "48000",
         "-c:a",
         "pcm_s16le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/source.wav"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/source.wav"
       ],
-      "output_sha256": "c8ee7070fc3aed4c05cf0ac5cb2dc9146b0e1601be2fe8b64ff97afc3361ff6b",
-      "output_tail": "gn/T/d5-replay-0sagfenv/source.wav':\n  Metadata:\n    major_brand     : isom\n    minor_version   : 512\n    compatible_brands: isomiso2avc1mp41\n    ISFT            : Lavf63.1.102\n  Stream #0:0(und): Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/wav @ 0xb61008900] video:0KiB audio:20170KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000378%\nsize=   20170KiB time=00:03:35.15 bitrate= 768.0kbits/s speed= 824x elapsed=0:00:00.26    \n",
+      "output_sha256": "76a702919f830960672f70e3b7dd68d0a8b1d6ff7ddfed83102702d2897535aa",
+      "output_tail": "n/T/d5-replay-3n6bs3se/source.wav':\n  Metadata:\n    major_brand     : isom\n    minor_version   : 512\n    compatible_brands: isomiso2avc1mp41\n    ISFT            : Lavf63.1.102\n  Stream #0:0(und): Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s (default)\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n      handler_name    : SoundHandler\n[out#0/wav @ 0x75fac2c300] video:0KiB audio:20170KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000378%\nsize=   20170KiB time=00:03:35.15 bitrate= 768.0kbits/s speed= 729x elapsed=0:00:00.29    \n",
       "rc": 0,
       "secs": 0.4,
       "timed_out": false,
@@ -1064,7 +1064,7 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/source.wav",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/source.wav",
         "-filter_complex",
         "[0:a:0]atrim=start=25.633333:end=28.100000,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=2.458667:d=0.008[a0];[0:a:0]atrim=start=59.700000:end=63.733333,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=4.025333:d=0.008[a1];[0:a:0]atrim=start=92.766667:end=96.833333,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=4.058666:d=0.008[a2];[0:a:0]atrim=start=126.666667:end=128.866667,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=2.192000:d=0.008[a3];[0:a:0]atrim=start=147.433333:end=150.233333,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=2.792000:d=0.008[a4];[0:a:0]atrim=start=181.900000:end=186.066667,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=4.158667:d=0.008[a5];[0:a:0]atrim=start=196.233333:end=197.933333,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.008,afade=t=out:st=1.692000:d=0.008,apad=whole_dur=2.833334[a6];[a0][a1][a2][a3][a4][a5][a6]concat=n=7:v=0:a=1,aresample=48000[a]",
         "-map",
@@ -1075,12 +1075,12 @@
         "mono",
         "-c:a",
         "pcm_s16le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/cut.wav"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/cut.wav"
       ],
-      "output_sha256": "6663aac899032924ec2e6c6555347f0d298441d4f142c376ce1dcc5298fa7ce6",
-      "output_tail": "eam #0:0 (pcm_s16le) -> atrim:default\n  aresample:default -> Stream #0:0 (pcm_s16le)\nOutput #0, wav, to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/cut.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[out#0/wav @ 0x757020300] video:0KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.003600%\nsize=    2116KiB time=00:00:22.56 bitrate= 768.0kbits/s speed= 224x elapsed=0:00:00.10    \n",
+      "output_sha256": "da6576f79998541dbfe62b614b10c74171976df50f12251f85ea9775b74ad429",
+      "output_tail": "am #0:0 (pcm_s16le) -> atrim:default\n  aresample:default -> Stream #0:0 (pcm_s16le)\nOutput #0, wav, to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/cut.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[out#0/wav @ 0x7792c08780] video:0KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.003600%\nsize=    2116KiB time=00:00:22.56 bitrate= 768.0kbits/s speed= 237x elapsed=0:00:00.09    \n",
       "rc": 0,
-      "secs": 0.3,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1095,7 +1095,7 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/cut.wav",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/cut.wav",
         "-map",
         "0:a:0",
         "-af",
@@ -1104,10 +1104,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "9a994a5f55d9a1ddfb9f5ea79d68e78769b4a6af590675ded1f60085c49d52b7",
-      "output_tail": "16le, 192000 Hz, mono, s16, 3072 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[Parsed_loudnorm_0 @ 0x7f90189c0] \n{\n\t\"input_i\" : \"-22.92\",\n\t\"input_tp\" : \"-8.06\",\n\t\"input_lra\" : \"3.20\",\n\t\"input_thresh\" : \"-33.20\",\n\t\"output_i\" : \"-14.10\",\n\t\"output_tp\" : \"-1.50\",\n\t\"output_lra\" : \"1.60\",\n\t\"output_thresh\" : \"-24.32\",\n\t\"normalization_type\" : \"dynamic\",\n\t\"target_offset\" : \"0.10\"\n}\n[out#0/null @ 0x7f9018240] video:0KiB audio:8462KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:22.60 bitrate=N/A speed=  21x elapsed=0:00:01.07    \n",
+      "output_sha256": "fd6a5ed352f6d61d8632e13be070766c74d74e08d37670b3f24256ffb7058cc2",
+      "output_tail": "le, 192000 Hz, mono, s16, 3072 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[Parsed_loudnorm_0 @ 0x7b2ec08e40] \n{\n\t\"input_i\" : \"-22.92\",\n\t\"input_tp\" : \"-8.06\",\n\t\"input_lra\" : \"3.20\",\n\t\"input_thresh\" : \"-33.20\",\n\t\"output_i\" : \"-14.10\",\n\t\"output_tp\" : \"-1.50\",\n\t\"output_lra\" : \"1.60\",\n\t\"output_thresh\" : \"-24.32\",\n\t\"normalization_type\" : \"dynamic\",\n\t\"target_offset\" : \"0.10\"\n}\n[out#0/null @ 0x7b2ec086c0] video:0KiB audio:8462KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:22.60 bitrate=N/A speed=25.2x elapsed=0:00:00.89    \n",
       "rc": 0,
-      "secs": 1.2,
+      "secs": 1.0,
       "timed_out": false,
       "truncated": false
     },
@@ -1122,7 +1122,7 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/cut.wav",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/cut.wav",
         "-map",
         "0:a:0",
         "-af",
@@ -1133,10 +1133,10 @@
         "mono",
         "-c:a",
         "pcm_s16le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/norm.wav"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/norm.wav"
       ],
-      "output_sha256": "3f726b8941917cd1c0dc8c3ae228bf16687aadf968689c9fdbb2a002cab0a23c",
-      "output_tail": "/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nOutput #0, wav, to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/norm.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[out#0/wav @ 0xc8f01c240] video:0KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.003600%\nsize=    2116KiB time=00:00:22.60 bitrate= 766.9kbits/s speed=20.4x elapsed=0:00:01.10    \n",
+      "output_sha256": "143bf6cb397dcd14a7ec19a987377eb4593445649a652d9517d67ae2043f2d5d",
+      "output_tail": "s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))\nOutput #0, wav, to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/norm.wav':\n  Metadata:\n    ISFT            : Lavf63.1.102\n  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 pcm_s16le\n[out#0/wav @ 0x759cc086c0] video:0KiB audio:2116KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.003600%\nsize=    2116KiB time=00:00:22.60 bitrate= 766.9kbits/s speed=20.7x elapsed=0:00:01.09    \n",
       "rc": 0,
       "secs": 1.2,
       "timed_out": false,
@@ -1157,7 +1157,7 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/norm.wav",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/norm.wav",
         "-map",
         "0:v:0",
         "-map",
@@ -1177,10 +1177,10 @@
         "-movflags",
         "+faststart",
         "-shortest",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/expected.mp4"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/expected.mp4"
       ],
-      "output_sha256": "f8bfb62a0cad5fee303537d892d37338a1132b56ec78c814253e0508895179f5",
-      "output_tail": "     handler_name    : VideoHandler\n      encoder         : Lavc63.1.102 libx264\n  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 aac\n[mp4 @ 0x9db017980] Starting second pass: moving the moov atom to the beginning of the file\n[out#0/mp4 @ 0x9db0206c0] video:24777KiB audio:499KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.080830%\nframe=  677 fps=643 q=-1.0 Lsize=   25296KiB time=00:00:22.56 bitrate=9183.0kbits/s speed=21.4x elapsed=0:00:01.05    \n[aac @ 0x9dac65c00] Qavg: 46738.398\n",
+      "output_sha256": "cae9193311b0bb87fdc3dbfa42b60d614879a87934c53bd20d8d8a04895b5ed2",
+      "output_tail": "  handler_name    : VideoHandler\n      encoder         : Lavc63.1.102 libx264\n  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s\n    Metadata:\n      encoder         : Lavc63.1.102 aac\n[mp4 @ 0x7881017980] Starting second pass: moving the moov atom to the beginning of the file\n[out#0/mp4 @ 0x7880c486c0] video:24777KiB audio:499KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.080830%\nframe=  677 fps=653 q=-1.0 Lsize=   25296KiB time=00:00:22.56 bitrate=9183.0kbits/s speed=21.8x elapsed=0:00:01.03    \n[aac @ 0x7880c45c00] Qavg: 46738.398\n",
       "rc": 0,
       "secs": 1.2,
       "timed_out": false,
@@ -1196,12 +1196,12 @@
         "-show_streams",
         "-of",
         "json",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/norm.wav"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/norm.wav"
       ],
       "output_sha256": "d09709511aa0f770f72738755fc763e025f2fd2ab9e606b9d75b494d20350c46",
       "output_tail": ",\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            }\n        }\n    ]\n}\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1215,7 +1215,7 @@
         "-show_streams",
         "-of",
         "json",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/expected.mp4"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/expected.mp4"
       ],
       "output_sha256": "e9cf699eec16310751d0539fa45307d0fb32a62d11e45bda929799c71987611f",
       "output_tail": "0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"non_diegetic\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0,\n                \"multilayer\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"SoundHandler\"\n            }\n        }\n    ]\n}\n",
@@ -1256,19 +1256,19 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/norm.wav",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/norm.wav",
         "-map",
         "0:a:0",
         "-c:a",
         "pcm_f32le",
         "-f",
         "f32le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/decoded-0.f32"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/decoded-0.f32"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1285,14 +1285,14 @@
         "-protocol_whitelist",
         "file,pipe",
         "-i",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/expected.mp4",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/expected.mp4",
         "-map",
         "0:a:0",
         "-c:a",
         "pcm_f32le",
         "-f",
         "f32le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/decoded-1.f32"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/decoded-1.f32"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1321,12 +1321,12 @@
         "pcm_f32le",
         "-f",
         "f32le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-0sagfenv/decoded-2.f32"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d5-replay-3n6bs3se/decoded-2.f32"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     }
@@ -1425,8 +1425,8 @@
   "points": 0,
   "proof": "`O/day01/v1/qc.json`",
   "requirement": "Two-pass loudnorm: integrated -14 LUFS +/- 1, true peak -1 dBTP or lower. Measured on the render, not the plan.",
-  "run_id": "verify-20261121T070007Z-160b",
-  "seconds": 31.0,
+  "run_id": "verify-20261123T070008Z-3227",
+  "seconds": 25.3,
   "status": "fail",
   "weight": 2,
   "would_pass_without_code_gate": true

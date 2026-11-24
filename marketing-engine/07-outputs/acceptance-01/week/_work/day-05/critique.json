@@ -4,53 +4,77 @@
     "merged": {
       "accepted": [
         {
-          "applied_text": "So we doubt a title tells the whole story.",
-          "finding": "f3",
+          "applied_text": "We had to pick a niche.",
+          "finding": "f2",
           "from": "sol"
         },
         {
-          "applied_text": "Phone close-up of the saved lines: show the totals of 59 titles and 22 first description lines, then scroll through a few readable lines with creator, channel and product names hidden.",
+          "applied_text": "Full-screen recording of an AI assistant's reply to a request for a business recommendation, with the assistant's name and every business name blurred.",
+          "finding": "f2",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "Would you pitch the businesses AI already recommends, or the ones it skips?",
+          "finding": "f4",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "Before we start, would you pitch the businesses AI already recommends, or the ones it skips?",
           "finding": "f5",
           "from": "sol"
         },
         {
-          "applied_text": "We scanned public short-video channels for outliers.",
-          "finding": "f1",
-          "from": "carbon"
+          "applied_text": "0:18 Already good at getting picked",
+          "finding": "f6",
+          "from": "sol"
         },
         {
-          "applied_text": "When you tap a short video, what pulls you in first: the title or the first words out loud?",
-          "finding": "f3",
-          "from": "carbon"
+          "applied_text": "We'll study the businesses AI assistants recommend, then sell to the ones they skip.",
+          "finding": "f7",
+          "from": "sol"
         },
         {
-          "applied_text": "Phone close-up of the laptop screen scrolling the outlier list slowly, with the count of 59 visible.",
-          "finding": "f4",
-          "from": "carbon"
+          "applied_text": "0:32 show the spreadsheet during the ending question. End when the question finishes.",
+          "finding": "f8",
+          "from": "sol"
         }
       ],
+      "hook_change_refused": {
+        "text": "Sell to the businesses AI skips.",
+        "why": "Jev: hype"
+      },
       "merged_by": "claude-opus-5-5",
-      "reason": "The hook and the ending type stay. The edits remove spoken jargon and an overclaiming closing line, move the question back to the title-versus-spoken tension, and make the shots filmable and legible without adding any fact.",
+      "reason": "Accepted the fixes that remove unsupported claims (hook, invented reaction, 'don't need us', guessing motive), the name-exposure risk and the long hold, while keeping to words already in the sheet and not adding the 'similar businesses' detail that is not in it.",
       "rejected": [
         {
           "finding": "f1",
           "from": "sol",
-          "reason": "The sheet supports the hook: 81 saved lines and 'never to copy' are both stated, so the hook-keep rule applies. The fix also drops the number and says 'titles' when 22 of the lines are description lines."
+          "reason": "the merge editor named this change but its words are not in the final script"
         },
         {
-          "finding": "f2",
+          "finding": "f3",
           "from": "sol",
-          "reason": "The sheet states the gap as what anyone says out loud. 'Spoken openings' narrows it to a detail the sheet does not contain."
+          "reason": "the merge editor named this change but its words are not in the final script"
+        },
+        {
+          "finding": "f1",
+          "from": "carbon",
+          "reason": "the merge editor named this change but its words are not in the final script"
         },
         {
           "finding": "f4",
           "from": "sol",
-          "reason": "Carbon f3 fixes the same issue and keeps the sheet's own 'out loud' wording. The phrase 'spoken opening' is not in the sheet, and the question is vague for a stranger."
+          "reason": "Carbon f4 fixes the same false choice while keeping the day's question shape and matching the study-then-sell plan; one replacement is used for ending A."
         },
         {
-          "finding": "f2",
+          "finding": "f3",
           "from": "carbon",
-          "reason": "The hook-keep rule allows a change only when the hook is unsupported, and 81 saved lines is supported. The next lines and the 0:16 text say what the lines are."
+          "reason": "Sol f6 removes the jargon entirely, which fits the no-internal-jargon rule better than defining it, and echoes the spoken line."
+        },
+        {
+          "finding": "f5",
+          "from": "carbon",
+          "reason": "The spreadsheet is the subject of the plan, ending B already has an empty-template fallback, and the static hold is fixed by sol f8; the paper 'picked vs skipped' props would add a staged visual the work does not use."
         }
       ]
     },
@@ -58,74 +82,89 @@
       "carbon": {
         "claims_checked": [
           {
-            "claim": "Saving 81 lines, copying zero.",
-            "supported_by": "E02"
-          },
-          {
             "claim": "We're three friends building a company in public, one video a day.",
             "supported_by": "none"
           },
           {
-            "claim": "Our intel step scanned public short-video channels for outliers.",
-            "supported_by": "E02"
+            "claim": "We had to pick a niche, and we didn't want to guess.",
+            "supported_by": "D32"
           },
           {
-            "claim": "An outlier is a video that beat its own channel's median upload.",
-            "supported_by": "E02"
+            "claim": "So we decided to build a list of businesses AI assistants recommend.",
+            "supported_by": "D32"
           },
           {
-            "claim": "The first run found 59.",
-            "supported_by": "E02"
+            "claim": "Then we'd study what those businesses do.",
+            "supported_by": "D32"
           },
           {
-            "claim": "We kept their lines as shapes to study, never to copy.",
-            "supported_by": "E02"
+            "claim": "Alex pointed out they're already good at getting picked.",
+            "supported_by": "D32"
           },
           {
-            "claim": "They're titles and description lines.",
-            "supported_by": "E02"
-          },
-          {
-            "claim": "We haven't checked what anyone says out loud.",
-            "supported_by": "E02"
-          },
-          {
-            "claim": "59 titles + 22 first description lines",
-            "supported_by": "E02"
-          },
-          {
-            "claim": "Day 5",
+            "claim": "That changed how we saw it.",
             "supported_by": "none"
+          },
+          {
+            "claim": "They don't need us. The ones the assistants skip might.",
+            "supported_by": "D32"
+          },
+          {
+            "claim": "So the list tells us who to sell to, instead of a hunch.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Decided 17 Nov 2026",
+            "supported_by": "D32"
+          },
+          {
+            "claim": "Alex's word for it: AEO",
+            "supported_by": "D32"
+          },
+          {
+            "claim": "The plan: collect the answers, find the patterns",
+            "supported_by": "D32"
+          },
+          {
+            "claim": "We decided to pick our niche by collecting what AI assistants recommend, not by guessing.",
+            "supported_by": "D32"
           }
         ],
         "family": "google",
         "findings": [
           {
-            "fix": "We scanned public short-video channels for outliers.",
+            "fix": "So we study who gets picked, then sell to similar businesses that don't.",
             "id": "f1",
-            "problem": "\"Our intel step\" is internal pipeline jargon, which breaks the house rule to speak like a person with no internal jargon and will lose an everyday stranger.",
-            "quote": "Our intel step scanned public short-video channels for outliers.",
-            "severity": "warn"
+            "problem": "This contradicts both the previous two lines and D32. The list contains businesses AI recommends, which the script just said do not need them. D32 says they study the recommended businesses and sell to similar businesses that are not featured yet.",
+            "quote": "So the list tells us who to sell to, instead of a hunch.",
+            "severity": "block"
           },
           {
-            "fix": "Saving 81 video lines, copying zero.",
+            "fix": "1. Tight cropped shot of a phone or laptop showing a blurred/redacted AI recommendation list with no assistant logo, product name, or company names readable.",
             "id": "f2",
-            "problem": "In the first 3 seconds, an everyday stranger does not know what \"81 lines\" refers to (code, copy, lyrics), so the hook feels abstract over a laptop close-up.",
-            "quote": "Saving 81 lines, copying zero.",
-            "severity": "warn"
+            "problem": "A full-screen recording of an AI assistant recommending businesses will display the AI product's UI/name and real company names, directly violating the house rule ('Never name a product, a company, a client or a tester') and the sheet's own pre-post check. The same conflict affects Shots 3 through 7.",
+            "quote": "1. Full-screen recording of an AI assistant's reply to a request for a business recommendation.",
+            "severity": "block"
           },
           {
-            "fix": "When you tap a short video, what pulls you in first: the title or the first words out loud?",
+            "fix": "0:18 AEO: showing up in AI answers",
             "id": "f3",
-            "problem": "\"First description line\" sounds like a data field rather than normal speech, and most viewers do not check description lines on short videos; the question also drops the stronger tension the script just raised (titles vs. spoken openings).",
-            "quote": "On another channel, what do you check first: the title or the first description line?",
+            "problem": "AEO is unexplained jargon for an everyday stranger and conflicts with the house rule to speak like a person without internal jargon. Calling it 'Alex's word for it' also implies Alex coined it without explaining what it means.",
+            "quote": "0:18 Alex's word for it: AEO",
             "severity": "warn"
           },
           {
-            "fix": "2. Phone close-up of the laptop screen scrolling the outlier list slowly, with the count of 59 visible (and film Shot 4 face-to-camera at the desk instead of over-the-shoulder).",
+            "fix": "Would you pitch the businesses AI already recommends, or the ones it skips?",
             "id": "f4",
-            "problem": "Calling Shots 2, 3, and 5 \"screen capture\" conflicts with filming the whole cut sheet on a phone in one session (and with the framing note \"Laptop screen fills the frame\"), and 30 seconds of screen-only footage plus an over-the-shoulder shot leaves no visible human face for a stranger to like.",
-            "quote": "2. Screen capture of the outlier list scrolling slowly, with the count of 59 visible.",
+            "problem": "This conflates studying with selling and misstates D32, where the team studies the top recommended businesses and sells to the unfeatured ones. A developer or sharp viewer will notice that studying skipped businesses does not teach you how to get recommended.",
+            "quote": "Would you study the businesses AI recommends, or the ones it skips?",
+            "severity": "warn"
+          },
+          {
+            "fix": "0:18 tight shot of hands writing two columns on paper ('picked' vs 'skipped'), under 'Alex pointed out' through 'That changed how we saw it.' | 0:24 hands crossing out 'picked' and circling 'skipped', under 'They don't need us' and 'The ones the assistants skip might.' | 0:27 cropped spreadsheet showing only column headers and anonymized category rows (no company names), under the takeaway line | 0:32 return to hands resting on the notebook at the desk, under the ending question, until 0:37.",
+            "id": "f5",
+            "problem": "Spending 22 of 40 seconds on one spreadsheet kills pacing, ends with an 8-second static hold for a 12-word question, and breaks completely if Ending B is true (scrolling and zooming an empty template shows no real work).",
+            "quote": "0:18 spreadsheet of answers, first rows in view, under 'Alex pointed out' through 'That changed how we saw it.' | 0:24 slow scroll down the spreadsheet, under 'They don't need us' and 'The ones the assistants skip might.' | 0:27 slow zoom on the spreadsheet rows, under 'So the list tells us who to s",
             "severity": "warn"
           }
         ],
@@ -135,11 +174,7 @@
       "sol": {
         "claims_checked": [
           {
-            "claim": "81 lines were saved.",
-            "supported_by": "E02"
-          },
-          {
-            "claim": "Copying zero.",
+            "claim": "Sell to businesses AI hasn't noticed.",
             "supported_by": "none"
           },
           {
@@ -147,82 +182,115 @@
             "supported_by": "none"
           },
           {
-            "claim": "The intel step scanned public short-video channels for outliers.",
-            "supported_by": "E02"
+            "claim": "We had to pick a niche.",
+            "supported_by": "D32"
           },
           {
-            "claim": "An outlier beat its own channel's median upload.",
-            "supported_by": "E02"
-          },
-          {
-            "claim": "The first run found 59 outliers.",
-            "supported_by": "E02"
-          },
-          {
-            "claim": "The lines were saved as shapes to study, never to copy.",
-            "supported_by": "E02"
-          },
-          {
-            "claim": "The saved material consists of titles and description lines.",
-            "supported_by": "E02"
-          },
-          {
-            "claim": "The saved lines include 59 titles and 22 first description lines.",
-            "supported_by": "E02"
-          },
-          {
-            "claim": "Spoken openings have not been checked.",
-            "supported_by": "E02"
-          },
-          {
-            "claim": "Nobody has checked anything anyone says out loud.",
+            "claim": "We didn't want to guess.",
             "supported_by": "none"
           },
           {
-            "claim": "A title may not tell the whole story.",
+            "claim": "We decided to build a list of businesses AI assistants recommend.",
+            "supported_by": "D32"
+          },
+          {
+            "claim": "Then we'd study what those businesses do.",
+            "supported_by": "D32"
+          },
+          {
+            "claim": "Alex pointed out they're already good at getting picked.",
+            "supported_by": "D32"
+          },
+          {
+            "claim": "That changed how we saw it.",
             "supported_by": "none"
           },
           {
-            "claim": "You can study what works on other channels without copying anyone.",
+            "claim": "They don't need us.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "The ones the assistants skip might.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "The list tells us who to sell to.",
+            "supported_by": "D32"
+          },
+          {
+            "claim": "Decided 17 Nov 2026",
+            "supported_by": "D32"
+          },
+          {
+            "claim": "Alex's word for it: AEO",
+            "supported_by": "D32"
+          },
+          {
+            "claim": "The plan: collect the answers, find the patterns",
+            "supported_by": "D32"
+          },
+          {
+            "claim": "We decided to pick our niche by collecting what AI assistants recommend, not by guessing.",
             "supported_by": "none"
           }
         ],
         "family": "openai",
         "findings": [
           {
-            "fix": "We saved these titles to study their shape.",
+            "fix": "The businesses AI recommends might be the wrong ones to sell to.",
             "id": "f1",
-            "problem": "The count lacks context for a stranger, and 'copying zero' turns a stated intention into an unverified result. Saving titles verbatim also makes the wording confusing. Replace both hook text and speech.",
-            "quote": "Saving 81 lines, copying zero",
+            "problem": "Starts with generic advice rather than the decision's tension. An omitted recommendation does not establish that AI has never noticed a business. The fact also requires similar businesses, not every omitted business.",
+            "quote": "Sell to businesses AI hasn't noticed.",
             "severity": "warn"
           },
           {
-            "fix": "We haven't checked the spoken openings.",
+            "fix": "We decided to use AI recommendations to help pick a niche.",
             "id": "f2",
-            "problem": "The evidence covers unchecked spoken openings, not everything anyone says.",
-            "quote": "We haven't checked what anyone says out loud.",
+            "problem": "The niche decision is supported; the speakers' motivation is not recorded.",
+            "quote": "We had to pick a niche, and we didn't want to guess.",
             "severity": "warn"
           },
           {
-            "fix": "So we're studying titles, with the spoken openings still unchecked.",
+            "fix": "So we'd study the recommended businesses, then look for similar ones that aren't featured yet.\nThat's how we decided to choose prospects.",
             "id": "f3",
-            "problem": "The closing lesson claims more than this run establishes. Together with the separate ending, the cut approaches 150 spoken words in 38 seconds. Shorten this section and keep the conclusion tied to the actual limitation.",
-            "quote": "So we doubt a title tells the whole story.\nYou can still study what works on other channels without copying anyone.",
-            "severity": "warn"
+            "problem": "Invents a reaction and asserts that recommended businesses need no help. D32 records Alex's assessment of their AEO, not their needs. It also omits the crucial step of finding similar businesses. Developers see a proposed method, but no demonstrated prospect-selection work.",
+            "quote": "That changed how we saw it.\nThey don't need us.\nThe ones the assistants skip might.\nSo the list tells us who to sell to, instead of a hunch.",
+            "severity": "block"
           },
           {
-            "fix": "What would you check against the spoken opening?",
+            "fix": "What would you look for in the businesses AI recommends?",
             "id": "f4",
-            "problem": "This is a real question, but it drops the spoken-opening limitation and forces a choice between two metadata fields. Its length also crowds the final five seconds.",
-            "quote": "On another channel, what do you check first: the title or the first description line?",
+            "problem": "Creates a false choice: the recorded plan studies recommended businesses to identify similar prospects. The eight-second spreadsheet hold also risks a static finish. Use this replacement in ending A and its matching overlay; retain the existing filming-day condition.",
+            "quote": "Would you study the businesses AI recommends, or the ones it skips?",
             "severity": "warn"
           },
           {
-            "fix": "Film the laptop vertically: show the totals, then scroll through a few readable lines with creator, channel and product names hidden.",
+            "fix": "Before we start, what would you look for in the businesses AI recommends?",
             "id": "f5",
-            "problem": "All 81 lines cannot be legible at once in a vertical phone frame. The desk setup is filmable in one session, but this shot needs a summary and a small sample.",
-            "quote": "Screen capture of the saved lines list, with the 59 titles and 22 first description lines visible.",
+            "problem": "Ending B repeats the same false choice. Its condition is appropriately explicit, but the question should advance the actual method.",
+            "quote": "Before we start, would you study the businesses AI recommends, or the ones it skips?",
             "severity": "warn"
+          },
+          {
+            "fix": "Already getting recommended",
+            "id": "f6",
+            "problem": "D32 supports Alex using the term, but an unexplained acronym gives a stranger little help.",
+            "quote": "Alex's word for it: AEO",
+            "severity": "nit"
+          },
+          {
+            "fix": "Our plan: study businesses AI assistants recommend, then find similar businesses that aren't featured yet.",
+            "id": "f7",
+            "problem": "Adds an unsupported contrast with guessing and leaves out how the recommendations become prospects.",
+            "quote": "We decided to pick our niche by collecting what AI assistants recommend, not by guessing.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Show the spreadsheet during the ending question. End when the question finishes.",
+            "id": "f8",
+            "problem": "The shots are achievable in one desk session, with the empty-template fallback already specified. An eight-second static hold weakens the finish, and the revised narration may end sooner.",
+            "quote": "0:32 hold on the spreadsheet, under the ending question, until 0:40.",
+            "severity": "nit"
           }
         ],
         "model": "gpt-6.1-sol",
@@ -234,53 +302,61 @@
   "front": {
     "date": "2026-11-27",
     "day": 5,
-    "ending_known": true,
+    "ending_known": false,
     "ending_type": "question",
-    "event": "evt_53c54a3a3f88714dc1c1",
+    "event": "evt_3b5cd6045ae43fb3ef64",
     "evidence": [
-      "human: build record `marketing-engine/07-outputs/acceptance-01/intel/digest.json` and `data/hooks.jsonl` in the working tree"
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
     ],
     "format": "short",
-    "pillar": "build",
-    "target_seconds": 38
+    "pillar": "aeo",
+    "target_seconds": 40
   },
   "hook_change": null,
   "sections": {
-    "caption": "We scanned public short-video channels for outliers and saved 81 lines as shapes to study, never to copy.",
+    "caption": "We'll study the businesses AI assistants recommend, then sell to the ones they skip.",
     "check_before_posting": [
-      "The numbers on screen match the intel run output: 59 outliers, 81 saved lines, 59 titles and 22 first description lines.",
-      "The final spoken question matches the last on-screen text word for word.",
-      "No channel name, creator name or product name is readable in the screen capture.",
-      "Nobody is on camera except the builder at the laptop."
+      "Pick ending A or B to match what is true on filming day, and make the last on-screen text match it word for word (the sheet shows A).",
+      "If ending B is true, the spreadsheet shots show only an empty template, not collected answers.",
+      "Screen recordings and the spreadsheet show no product, company or client names and no private details.",
+      "No face is on camera in any shot."
     ],
-    "cuts": "0:00-0:06 close-up of the laptop screen showing the intel run output: the list of outliers and the saved lines (under 'Saving 81 lines, copying zero' and 'We're three friends building a company in public'). 0:06-0:16 phone close-up of the laptop screen scrolling the outlier list slowly, count of 59 visible (under 'We scanned public short-video channels' through 'The first run found 59'). 0:16-0:25 phone close-up of the saved lines: the totals first, then a few readable lines with creator, channel and product names hidden (under 'We kept their lines' through 'We haven't checked what anyone says out loud'). 0:25-0:33 face-to-camera of a builder at the desk, scrolling the results on the laptop (under 'So we doubt a title tells the whole story'). 0:33-0:38 back to the phone close-up of the saved lines (under the closing question).",
+    "cuts": "0:00 full-screen recording of an AI assistant's reply to a request for a business recommendation, names blurred, under 'Sell to businesses AI hasn't noticed.' | 0:02 hands on a laptop at a desk, no faces, under 'We're three friends building a company in public, one video a day.' | 0:06 screen recording of a second request being typed into the assistant, under 'We had to pick a niche' through 'what those businesses do.' | 0:18 spreadsheet of answers, first rows in view, under 'Alex pointed out they're already good at getting picked.' | 0:24 slow scroll down the spreadsheet, under 'So we'll study the businesses that get picked.' | 0:27 slow zoom on the spreadsheet rows, under 'Then we'll sell to the ones that get skipped.' | 0:32 show the spreadsheet during the ending question. End when the question finishes.",
     "endings": [
       {
-        "label": "",
-        "text": "When you tap a short video, what pulls you in first: the title or the first words out loud?",
-        "when": ""
+        "label": "A",
+        "text": "Would you pitch the businesses AI already recommends, or the ones it skips?",
+        "when": "We have a first batch of collected answers by filming day."
+      },
+      {
+        "label": "B",
+        "text": "Before we start, would you pitch the businesses AI already recommends, or the ones it skips?",
+        "when": "We have not collected any answers by filming day."
       }
     ],
-    "first_line": "Saving 81 lines, copying zero",
-    "onscreen_hook": "Saving 81 lines, copying zero",
+    "first_line": "Sell to businesses AI hasn't noticed.",
+    "onscreen_hook": "Sell to businesses AI hasn't noticed.",
     "onscreen_text": [
-      "0:04 Day 5",
-      "0:16 59 titles + 22 first description lines",
-      "0:33 When you tap a short video, what pulls you in first: the title or the first words out loud?"
+      "0:06 Decided 17 Nov 2026",
+      "0:18 Already good at getting picked",
+      "0:27 The plan: collect the answers, find the patterns",
+      "0:32 Would you pitch the businesses AI already recommends, or the ones it skips?"
     ],
-    "picture": "Close-up of the laptop screen showing the intel run output: the list of outliers and the saved lines.",
-    "script": "Saving 81 lines, copying zero. We're three friends building a company in public, one video a day. We scanned public short-video channels for outliers. An outlier is a video that beat its own channel's median upload. The first run found 59. We kept their lines as shapes to study, never to copy. They're titles and description lines. We haven't checked what anyone says out loud. So we doubt a title tells the whole story.",
+    "picture": "Full-screen recording of an AI assistant's reply to a request for a business recommendation, with the assistant's name and every business name blurred.",
+    "script": "Sell to businesses AI hasn't noticed. We're three friends building a company in public, one video a day. We had to pick a niche. So we decided to build a list of businesses AI assistants recommend. Then we'd study what those businesses do. Alex pointed out they're already good at getting picked. So we'll study the businesses that get picked. Then we'll sell to the ones that get skipped.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Vertical 9:16. Laptop screen fills the frame for the phone close-ups. Face-to-camera of the builder at the desk for the scrolling shot.",
+      "framing": "Full-frame screen recordings plus one tight shot of hands on a laptop; no faces.",
       "list": [
-        "Close-up of the laptop screen showing the intel run output: the list of outliers and the saved lines (first frame, hold about 6 seconds).",
-        "Phone close-up of the laptop screen scrolling the outlier list slowly, with the count of 59 visible.",
-        "Phone close-up of the saved lines: show the totals of 59 titles and 22 first description lines, then scroll through a few readable lines with creator, channel and product names hidden.",
-        "Face-to-camera of a builder at the desk, scrolling the results on the laptop.",
-        "Return to the phone close-up of the saved lines for the closing question."
+        "Full-screen recording of an AI assistant's reply to a request for a business recommendation, with the assistant's name and every business name blurred.",
+        "Hands on a laptop at a desk, no faces.",
+        "Screen recording of a second request being typed into the assistant, with the assistant's name blurred.",
+        "Spreadsheet of answers, first rows in view, business names blurred.",
+        "Slow scroll down the spreadsheet.",
+        "Slow zoom on the spreadsheet rows.",
+        "Show the spreadsheet during the ending question. End when the question finishes."
       ],
-      "location": "The builder's desk, with the laptop showing the intel run output."
+      "location": "Indoors at a desk with the laptop."
     }
   }
 }

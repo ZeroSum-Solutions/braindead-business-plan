@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261121T070007Z-160b)",
+  "actor": "engine verify (verify-20261123T070008Z-3227)",
   "artefacts": [],
   "blocker": "Sol (GPT-6.1 Sol) and Jev both find every claim of claims.md supported by its evidence in v1 and v2, and both reject a planted false claim: claimcheck.validate recomputes the bundle and prompts; this check requires every rendered text field in the table and judged bundle, exactly one hash-bound raw Sol verdict per ID and matching Jev answers: 2 claimcheck.json files; 22 problems: v1/rendered fields and claim mappings are not exactly the claims.md line table; v1/rendered fields are not exactly the lines in both judges' claim bundle; v1/C01: no hash-bound Jev response in the run log; every Jev capture/film probability has a hash-bound raw response in the run log: 48 problems: v1/s02-inbox/capture: no hash-bound Jev response in the run log; v1/s02-inbox/film: no hash-bound Jev response in the run log; v1/s03-thread/capture: no hash-bound Jev response in the run log",
   "check_file": "08-audit/checks/E2.py",
-  "checked_at": "2026-11-21T08:00:49Z",
+  "checked_at": "2026-11-23T08:07:22Z",
   "code_gate": {
     "check_sha256": "eca5fd55ca0ed3af878ed5ad622ffa5cecdbfa4549bfff6b2ac99a6aea4e4282",
     "core_ok": false,
@@ -37,9 +37,9 @@
     "07-outputs/acceptance-01/product/v2/claimcheck.json": "06c5020a5a2d49c3fbb3093f11720716f57ed1fb8a0ec1053d294ff4f5fecf89",
     "07-outputs/acceptance-01/product/v2/claims.md": "e9f9a246d99b5017ce59c401809040d09073751adb5c60f43aa59ba3bfca41c1",
     "07-outputs/acceptance-01/product/v2/scenes.json": "79b65c401cd324c318fadb30c1908b3febfbf92fe574a3b297182fb6273a0f7a",
-    "data/runs.jsonl": "4b8442deb29e33e5d0737594180d78cbea818845b78959603878b25c76f1048e"
+    "data/runs.jsonl": "34d91576562502435c171ddc70fa58e47cbfb4ede44db809913baed11e64607a"
   },
-  "inputs_sha256": "5630d7ae4113eb2d4659b6a512c2d944d41e9487be689567932240007030a1da",
+  "inputs_sha256": "59b18ec4a23edbaaee952cdc61b8121d566db3c2d862f93d7e5c1ba93f99ed3b",
   "judge": "CMD plus Jev plus HUMAN (claims tick)",
   "kind": "row",
   "observed": "ok at least 3 states are captured, each with a receipt whose screenshot and DOM text re-hash to the recorded SHA-256 here (7 states, 7 receipts; changed or missing []); ok every receipt's expected phrase is in the DOM text read here, the action was observed, and one build ID was served for all states (build IDs ['26a948cc7097']; problems []; failed []); FAIL Sol (GPT-6.1 Sol) and Jev both find every claim of claims.md supported by its evidence in v1 and v2, and both reject a planted false claim: claimcheck.validate recomputes the bundle and prompts; this check requires every rendered text field in the table and judged bundle, exactly one hash-bound raw Sol verdict per ID and matching Jev answers (2 claimcheck.json files; 22 problems: v1/rendered fields and claim mappings are not exactly the claims.md line table; v1/rendered fields are not exactly the lines in both judges' claim bundle; v1/C01: no hash-bound Jev response in the run log); FAIL every Jev capture/film probability has a hash-bound raw response in the run log (48 problems: v1/s02-inbox/capture: no hash-bound Jev response in the run log; v1/s02-inbox/film: no hash-bound Jev response in the run log; v1/s03-thread/capture: no hash-bound Jev response in the run log)",
@@ -69,8 +69,8 @@
   "points": 0,
   "proof": "`O/product/fidelity.md`, `claims.md`, `A/checks/E2.json`",
   "requirement": "Recreated UI is labelled \"simplified\" on screen. `fidelity.md` maps each shown behaviour to a real capture, build SHA or version and an action receipt, with at least three product states; Jev finds every pair consistent. `claims.md` lists every claim with a person's tick. The film makes no revenue, ranking or result promise (Jev and Sol claim check). A prototype is not shown as a shipped feature.",
-  "run_id": "verify-20261121T070007Z-160b",
-  "seconds": 3.6,
+  "run_id": "verify-20261123T070008Z-3227",
+  "seconds": 1.2,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": false

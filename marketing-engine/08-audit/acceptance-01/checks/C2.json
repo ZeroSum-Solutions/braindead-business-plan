@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261121T070007Z-160b)",
+  "actor": "engine verify (verify-20261123T070008Z-3227)",
   "artefacts": [],
   "blocker": "own lint of all eight: hook 7 words or fewer and 2 s or less, word range, real question or stakes ending, no begging, rules 2 to 7 in viewer text, Cuts and Shots, ## Shots block: day 5: cut rule 2 in cuts; cut rule 2 in shots; every day has real Sol and Carbon critiques (model, family, findings or claims checked) with an accepted change present in the current script or a stated reason, and both critique.json script_sha256 and scripts.json carry the current file's hash: bad ['day 1 critique script hash', 'day 2 critique script hash', 'day 3 critique script hash', 'day 4 critique script hash', 'day 5 critique script hash', 'day 6 critique script hash', 'day 7 critique script hash', 'day 8 critique script hash']; blind text panel (script): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each of the shipped daily scripts was judged as it stands now: day1-who-we-are: no authenticated canonical subject matches the pack directory",
   "check_file": "08-audit/checks/C2.py",
-  "checked_at": "2026-11-21T07:09:09Z",
+  "checked_at": "2026-11-23T07:07:43Z",
   "code_gate": {
     "check_sha256": "35360f61e9cc1a7c4633dfb2b104ec751ef230b37c3629077617d14fa9251bc3",
     "core_ok": false,
@@ -46,17 +46,17 @@
     },
     {
       "argv": [
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c2-prq2unqj/bin/engine",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c2-gt1i6ipr/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c2-prq2unqj",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c2-gt1i6ipr",
         "test",
         "--only",
         "script"
       ],
-      "output_sha256": "4b64e63e110b60188a17346a5ad18482183556506c10bf00e6a4c55d9398b89e",
-      "output_tail": ".....................................................................................\n----------------------------------------------------------------------\nRan 85 tests in 13.788s\n\nOK\n",
+      "output_sha256": "009caba497c9eed5fee1bed5866fd38fd5258945cce72df8399ed0a27d9564ff",
+      "output_tail": ".....................................................................................\n----------------------------------------------------------------------\nRan 85 tests in 13.091s\n\nOK\n",
       "rc": 0,
-      "secs": 14.8,
+      "secs": 13.8,
       "timed_out": false,
       "truncated": false
     }
@@ -178,8 +178,8 @@
   "points": 0,
   "proof": "`O/week/day-01.md` to `day-08.md`, `O/week/scripts.json`, `A/blind/scripts/`",
   "requirement": "Eight scripts (Day 1 on 2026-11-23 to Day 8 on 2026-11-30), at least four pillars, each tied to a real event with a source link or human note. All pass `engine script lint` (hook 7 words or fewer, spoken hook 2 s or less, word count in range, real-question or stakes ending, no begging line, rules 2 to 7, `## Shots` block). Each has `critique.json` from Sol and Carbon with one accepted change or a stated reason. Blind panel (text): mean 4.4 or more, every dimension 4.0 or more, beats three slop scripts.",
-  "run_id": "verify-20261121T070007Z-160b",
-  "seconds": 16.3,
+  "run_id": "verify-20261123T070008Z-3227",
+  "seconds": 15.4,
   "status": "fail",
   "weight": 4,
   "would_pass_without_code_gate": false
