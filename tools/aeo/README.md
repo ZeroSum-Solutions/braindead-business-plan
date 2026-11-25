@@ -26,8 +26,12 @@ python3 -m unittest discover -s tests -t .                          # tests
   launch, drop or maintenance mode, whose score covers only its live part. A made-up address is probed first; when it also
   redirects home (a catch-all), common paths are skipped. Live home-page links missing from sitemap.xml are listed too.
   A sitemap entry that lands on another page or is noindex no longer counts as a page of its own.
+  Pages are compared with the home page's final address (an http to https upgrade, www or a locale path is not a move), a
+  home-page link that redirects elsewhere is reported as a redirect (from -> to), an invalid URL in an anchor or canonical is
+  skipped, and at most 30 pages are fetched for this check.
   The fetcher only reaches public addresses: every DNS answer must be global, the connection is pinned to the checked address,
-  redirects are followed by hand and checked at each hop, and proxy variables are ignored. `--allow-private` lets exactly the
+  redirects are followed by hand and checked at each hop, and proxy variables are ignored. Each request also has an overall
+  60 s deadline (a slow header or body trickle cannot stall the audit) and a 3 MB body cap. `--allow-private` lets exactly the
   `--url` origin through (a local dev server); every other private target stays blocked.
 - **track** (`zs_aeo/track.py`, `engines.py`): runs the prompt set on isolated lanes from an empty temp dir.
   - `chatgpt`: `codex exec` with a dedicated `CODEX_HOME` (`~/.config/zs-aeo/codex-home`, mode 0700) that holds its own login and a

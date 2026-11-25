@@ -238,27 +238,50 @@ NOINDEX_META = re.compile(r"<meta\b[^>]*\bname\s*=\s*[\"']?(?:robots|googlebot)[
 
 
 def _norm(u):
-    """Compare key for two URLs on one site: (site key, path without trailing slash or index file, query)."""
-    p = urlsplit(u)
-    path = re.sub(r"/(?:index\.html?)?$", "", p.path or "/") or "/"
-    return _site_key(u), path, p.query
+    """Compare key for two URLs on one site: (site, path without trailing slash or index file, query).
+    The site is the host without www. plus any non-default port, so an http to https upgrade is the same
+    page. A malformed URL gets site None instead of raising."""
+    try:
+        q = urlsplit(u)
+    except ValueError:
+        return None, u, ""
+    k = _site_key(u)
+    site = (k[1], k[2] if k[2] not in (80, 443) else None) if k else None
+    path = re.sub(r"/(?:index\.html?)?$", "", q.path or "/") or "/"
+    return site, path, q.query
 
 
-def home_links(base: str, home_html: str, limit: int = 40):
+def _path(u: str) -> str:
+    try:
+        return urlsplit(u).path or "/"
+    except ValueError:
+        return u[:80]
+
+
+def home_links(base: str, home_html: str, limit: int = 40, home: str = None):
     """Same-site page links on the home page, in order, one per path, without assets, fragments, utility pages
-    (cart, login, account, api and similar) or the home page itself."""
-    key, home, out = _site_key(base), _norm(base + "/"), []
+    (cart, login, account, api and similar) or the home page itself. `home` is the home page's final URL
+    (after redirects): relative links resolve against it and it counts as the home page too. A link that is
+    not a valid URL is skipped. Stops at `limit` links, so a huge page costs a bounded amount of work."""
+    site = _norm(base + "/")[0]
+    homes = {_norm(base + "/")} | ({_norm(home)} if home else set())
+    out = {}  # (site, path) -> url, in page order: constant-time dedup
     for m in ANCHOR.finditer(home_html):
+        if len(out) >= limit:
+            break
         href = html.unescape(next(g for g in m.groups() if g is not None)).strip()
         if not href or href.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
             continue
-        u = urljoin(base + "/", href).split("#", 1)[0]
-        path = urlsplit(u).path
-        if _site_key(u) != key or ASSET.search(path) or UTILITY.search(path) or _norm(u) == home:
+        try:
+            u = urljoin(home or base + "/", href).split("#", 1)[0]
+            path = urlsplit(u).path
+        except ValueError:  # e.g. http://[bad
             continue
-        if all(_norm(u)[:2] != _norm(o)[:2] for o in out):
-            out.append(u)
-    return out[:limit]
+        n = _norm(u)
+        if n[0] is None or n[0] != site or ASSET.search(path) or UTILITY.search(path) or n in homes:
+            continue
+        out.setdefault(n[:2], u)
+    return list(out.values())
 
 
 def _noindex(r) -> bool:
@@ -273,59 +296,78 @@ def canonical_url(url: str, body: str):
     h = HREF.search(m.group(0)) if m else None
     if not h:
         return None
-    return urljoin(url, html.unescape(next(g for g in h.groups() if g is not None)).strip())
+    try:
+        out = urljoin(url, html.unescape(next(g for g in h.groups() if g is not None)).strip())
+        urlsplit(out)
+    except ValueError:  # a canonical such as "http://[bad" names no page
+        return None
+    return out
 
 
-def page_state(base: str, requested: str, r) -> str:
-    """live, hidden (redirects to the home page), moved (redirects elsewhere), missing (4xx/5xx), noindex, error."""
+def page_state(base: str, requested: str, r, home: str = None) -> str:
+    """live, hidden (redirects to the home page), moved (redirects elsewhere), missing (4xx/5xx), noindex, error.
+    `home` is the home page's final URL after its own redirects (http to https, www, a locale path); the
+    default is base + "/". A scheme change alone is not a move."""
     if r.status == 0:
         return "error"
     if r.status >= 400:
         return "missing"
     final = r.url or requested
-    if _norm(final) != _norm(requested):
-        return "hidden" if _norm(final) == _norm(base + "/") else "moved"
+    home = home or base + "/"
+    if _norm(requested) == _norm(base + "/") or _norm(requested) == _norm(home):
+        pass  # the home page itself: wherever it ends up is the resolved home page
+    elif _norm(final) != _norm(requested):
+        return "hidden" if _norm(final) in (_norm(base + "/"), _norm(home)) else "moved"
     return "noindex" if _noindex(r) else "live"
 
 
-def coverage(fetch: Fetcher, base: str, home_html: str, sitemap: list, sitemap_states: dict, max_probe: int = 30):
+def coverage(fetch: Fetcher, base: str, home_html: str, sitemap: list, sitemap_states: dict, max_probe: int = 30,
+             home: str = None):
     """Find pages that exist in name but are not live: sitemap entries, home-page links and common paths that
     redirect to the home page, are noindex, or fail. Common paths only count when they redirect to the home
     page or are noindex (a 404 there just means the site has no such page), and not at all when a made-up
-    address also redirects home (a catch-all redirect says nothing about whether a page exists)."""
+    address also redirects home (a catch-all redirect says nothing about whether a page exists). Home-page
+    links that redirect elsewhere are reported as redirects (from, to). At most max_probe pages are fetched
+    on top of the catch-all probe. `home` is the home page's final URL."""
     seen = {_norm(u) for u in sitemap}
     found = [{"url": u, "found_in": "sitemap", **s} for u, s in sitemap_states.items() if s["state"] != "live"]
     unlisted = []
-    catch_all = page_state(base, base + CATCH_ALL_PROBE, fetch.get(base + CATCH_ALL_PROBE)) == "hidden"
-    probes = [(u, "home link") for u in home_links(base, home_html)]
+    catch_all = page_state(base, base + CATCH_ALL_PROBE, fetch.get(base + CATCH_ALL_PROBE), home) == "hidden"
+    probes = [(u, "home link") for u in home_links(base, home_html, max_probe, home)]
     if not catch_all:
         probes += [(base + p, "common path") for p in COMMON_PATHS]
     checked = 0
     for u, source in probes:
-        if _norm(u) in seen or checked >= max_probe:
+        if checked >= max_probe:
+            break
+        if _norm(u) in seen:
             continue
         seen.add(_norm(u))
         checked += 1
         r = fetch.get(u)
-        state = page_state(base, u, r)
+        state = page_state(base, u, r, home)
         canon = canonical_url(r.url or u, r.body) if state == "live" else None
         alias = canon is not None and _norm(canon)[:2] != _norm(r.url or u)[:2]   # another address for a page
         if source == "home link" and state == "live" and sitemap and not alias:
             unlisted.append(u)
-        if state in ("hidden", "noindex") or (source == "home link" and state in ("missing", "error")):
+        if state in ("hidden", "noindex") or (source == "home link" and state in ("missing", "error", "moved")):
             found.append({"url": u, "found_in": source, "state": state, "status": r.status, "final_url": r.url or u})
     hidden = [f for f in found if f["state"] == "hidden"]
     warnings = []
     if hidden:
-        paths = ", ".join(urlsplit(f["url"]).path or "/" for f in hidden[:10]) + (", ..." if len(hidden) > 10 else "")
+        paths = ", ".join(_path(f["url"]) for f in hidden[:10]) + (", ..." if len(hidden) > 10 else "")
         warnings.append(f"{len(hidden)} page(s) redirect to the home page ({paths}). Part of the site looks unpublished "
                         "(launch, drop or maintenance mode). The score covers only the live part; rerun once those pages are live.")
-    other = [f for f in found if f["state"] != "hidden"]
+    moved = [f for f in found if f["state"] == "moved"]
+    if moved:
+        warnings.append(f"{len(moved)} page(s) redirect elsewhere: " + ", ".join(
+            f"{_path(f['url'])} -> {f['final_url']} ({f['found_in']})" for f in moved[:8]) + (", ..." if len(moved) > 8 else "") + ".")
+    other = [f for f in found if f["state"] not in ("hidden", "moved")]
     if other:
-        warnings.append("Not live: " + ", ".join(f"{urlsplit(f['url']).path or '/'} ({f['state']}, {f['found_in']})" for f in other[:8]) + ".")
+        warnings.append("Not live: " + ", ".join(f"{_path(f['url'])} ({f['state']}, {f['found_in']})" for f in other[:8]) + ".")
     if unlisted:
         warnings.append(f"{len(unlisted)} live page(s) linked from the home page are missing from sitemap.xml: "
-                        + ", ".join(urlsplit(u).path for u in unlisted[:8]) + ".")
+                        + ", ".join(_path(u) for u in unlisted[:8]) + ".")
     if catch_all:
         warnings.append("Every unknown address redirects to the home page, so only sitemap and home-page links were checked.")
     return {"not_live": found, "unlisted": unlisted, "probed": checked, "catch_all_redirect": catch_all, "warnings": warnings}
@@ -338,17 +380,17 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30) -> dict:
     sm_report = {}
     urls, lastmod, sm_status = sitemap_urls(fetch, base, max_pages, sm_report)
     pages, states = {}, {}
-    home_html = ""
+    # The home page is fetched first: where it ends up (https, www, a locale path) is the resolved home page
+    # that hidden pages are compared with.
+    home_r = fetch.get(base + "/")
+    home = home_r.url or base + "/"
+    home_html = home_r.body
     for u in urls or [base + "/"]:
-        r = fetch.get(u)
-        state = page_state(base, u, r)
+        r = home_r if _norm(u) == _norm(base + "/") else fetch.get(u)
+        state = page_state(base, u, r, home)
         pages[u] = {"status": r.status, "state": state, **analyze_page(r.body)}
         states[u] = {"state": state, "status": r.status, "final_url": r.url or u}
-        if _norm(u) == _norm(base + "/"):
-            home_html = r.body
-    if not home_html:
-        home_html = fetch.get(base + "/").body
-    cov = coverage(fetch, base, home_html, urls, states if urls else {})
+    cov = coverage(fetch, base, home_html, urls, states if urls else {}, home=home)
     llms = llms_txt(fetch, base)
     rss = rss_found(fetch, base, home_html)
     md = markdown_negotiation(fetch, base)
