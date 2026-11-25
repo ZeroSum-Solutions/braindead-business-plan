@@ -11,6 +11,68 @@ python3 -m zs_aeo_fix llms --url https://example.com --name "Business Name" > ll
 python3 -m unittest discover -s tests -t .
 ```
 
+## Applying the fixes for the client (bundle, apply, runbook, verify)
+
+We do the fixes; the client never does. Their one step is to give ZeroSum access (below).
+
+```bash
+python3 -m zs_aeo_fix bundle  --facts client/facts.json --audit ../aeo/runs/<site>/audit-<date>.json --out client/bundle
+python3 -m zs_aeo_fix apply   --bundle client/bundle --root <site files>            # static sites; add --write
+python3 -m zs_aeo_fix runbook --bundle client/bundle --platform wix --out client/   # or squarespace, shopify
+python3 -m zs_aeo_fix verify  --bundle client/bundle --platform wix                 # exit 1 until every fix is live
+```
+
+1. **Facts file** (`examples/facts.example.json`): the only source for what we state about the business. Only
+   facts already on the site or confirmed by the owner. `approved_by` and `approved_on` are required, and
+   placeholders (TODO, [brackets]) are refused.
+2. **bundle** reads the live pages and builds every agent-side fix, platform-neutral. It is **additive only**:
+   it adds the JSON-LD types, canonical, Open Graph and author a page is missing, and never replaces the
+   client's own tags. Site files: llms.txt, sitemap.xml with lastmod (dates move only when a page's text
+   changes; pass `--previous` on reruns), feed.xml from `news`, robots.txt only if the audit failed it,
+   and a markdown twin per page. It never writes visible copy: titles, descriptions, alt text and answer
+   blocks that need work are listed per page under `needs_approval`, for the copy step (`engine aeo` in
+   marketing-engine drafts, the owner approves).
+3. **apply** (static sites: a repo or an export) writes our block into each page's head between
+   `<!-- zs-aeo -->` markers, so a rerun replaces only our block. Dry run unless `--write`. Pages are matched
+   by URL path; a site whose router serves another file at `/` (alexsceramics.com serves editions.html) needs
+   its layout patched instead.
+4. **runbook** (Wix, Squarespace, Shopify) writes the exact steps and the exact text to paste. Our browser
+   agent (ego-browser) carries them out, signed in as ZeroSum. Shopify also gets `snippets/zs-aeo.liquid`,
+   pushed to a duplicate theme with the Shopify CLI and checked on the preview before it is published.
+5. **verify** fetches the live site (or `--base <preview>`) and checks every fix is served. Items a
+   platform cannot do are skipped, not failed.
+
+### Access: the client's only step
+
+| Platform | What the client does | Role |
+|---|---|---|
+| Wix | Settings > Roles & Permissions > invite ZeroSum's email | Website Manager (Admin (Co-owner) if Custom Code is locked: confirm) |
+| Squarespace | Settings > Permissions & ownership > invite ZeroSum's email | Administrator (code injection is admin-only; needs a paid plan, Core or above: confirm) |
+| Shopify | Approve our collaborator request (Settings > Users > Collaborators) | Themes, Pages, Online Store preferences |
+| Static / custom | Add ZeroSum to the repo, or send an export | Write access to the repo |
+
+ZeroSum's own account is signed in by a person in ego-browser; agents never type passwords.
+
+### What each platform can and cannot take
+
+| Fix | Static | Shopify | Wix | Squarespace |
+|---|---|---|---|---|
+| Site JSON-LD (Organization, WebSite) | head block | theme snippet | Custom Code, head, all pages | Code injection, header |
+| Page JSON-LD (WebPage, breadcrumbs, FAQ) | head block | snippet, by path | Advanced SEO > Structured data markup | Page header code injection |
+| Canonical, Open Graph, author | head block | snippet | Advanced SEO > Additional tags | Page header code injection |
+| llms.txt | file | confirm method (new) | confirm a setting exists | SEO panel > LLMS.txt (7.1, July 2026: confirm) |
+| robots.txt | file | theme template | Robots.txt Editor | not editable |
+| Sitemap lastmod | file | automatic | automatic | automatic |
+| Feed | file | blog Atom feed | Wix Blog RSS | blog RSS |
+| Markdown twin | file | app proxy (later) | not possible | not possible |
+
+"Confirm" items get checked on the first client of that platform, and this table and
+`zs_aeo_fix/adapters/hosted.py` are corrected then.
+
+Next: an executor that drives the runbook steps in ego-browser (today the agent follows `runbook-<platform>.md`),
+a client report from `zs_aeo compare` plus `verify`, and our own Shopify app (theme app extension and an app
+proxy for llms.txt and markdown twins) so Shopify needs no theme edits at all.
+
 ## What it does
 
 - **plan** writes a work order in markdown:

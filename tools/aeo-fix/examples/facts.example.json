@@ -1,0 +1,24 @@
+{
+ "name": "Example Studio",
+ "url": "https://example.com",
+ "type": "Store",
+ "description": "Handmade stoneware mugs and lamps, made one at a time in Portland, Oregon.",
+ "alternate_name": "example studio",
+ "logo": "https://example.com/assets/logo.png",
+ "image": "https://example.com/assets/share.jpg",
+ "email": "hello@example.com",
+ "phone": "",
+ "founder": "Sam Example",
+ "same_as": ["https://www.instagram.com/examplestudio"],
+ "area_served": "United States",
+ "address": {"addressLocality": "Portland", "addressRegion": "OR", "addressCountry": "US"},
+ "faq": [
+  {"q": "Are the mugs dishwasher safe?", "a": "Yes. Hand washing keeps the glaze looking new for longer.", "page": ""},
+  {"q": "Do you ship outside the U.S.?", "a": "Not yet. We ship within the United States only.", "page": "/shipping"}
+ ],
+ "news": [
+  {"title": "Spring mug drop", "date": "2026-03-01", "url": "https://example.com/shop", "summary": "Twenty new mugs."}
+ ],
+ "approved_by": "Sam Example",
+ "approved_on": "2026-11-25"
+}
