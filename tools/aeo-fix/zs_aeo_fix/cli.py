@@ -263,7 +263,36 @@ def main(argv=None):
     fd.add_argument("--facts", required=True)
     fd.add_argument("--products", required=True, help="products.json the owner approved")
     fd.add_argument("--out", required=True)
+    pf = sub.add_parser("profiles", help="Google, Bing and Apple local profile kit (ZAB-127)")
+    pf.add_argument("--facts", required=True)
+    pf.add_argument("--out", required=True)
+    vd = sub.add_parser("video", help="YouTube metadata and VideoObject markup for one video (ZAB-130)")
+    vd.add_argument("--facts", required=True)
+    vd.add_argument("--video", required=True, help="video.json the owner approved")
+    vd.add_argument("--out", required=True, help="output JSON")
     a = ap.parse_args(argv)
+    if a.cmd == "profiles":
+        from .profiles import kit, report as profile_report
+        facts = _load_facts(ap, a.facts)
+        k = kit(facts)
+        with open(a.out, "w") as f:
+            f.write(profile_report(k, facts["name"]))
+        print(f"{k['location_type']}; {len(k['missing'])} facts missing -> {a.out}", file=sys.stderr)
+        return 0
+    if a.cmd == "video":
+        from .video import VideoError, build as video_build
+        facts = _load_facts(ap, a.facts)
+        with open(a.video) as f:
+            v = json.load(f)
+        try:
+            out = video_build(v, facts)
+        except VideoError as e:
+            ap.error(f"video: {e}")
+        with open(a.out, "w") as f:
+            json.dump(out, f, indent=1, ensure_ascii=False)
+        for n in out["notes"]:
+            print("note: " + n, file=sys.stderr)
+        return 0
     if a.cmd == "index":
         return _index_cmd(ap, a)
     if a.cmd == "feed":

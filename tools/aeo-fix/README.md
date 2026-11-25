@@ -109,6 +109,19 @@ python3 -m zs_aeo_fix measure --facts f.json --track <every run> --audit <every 
   (category and branded apart), questions newly won and lost since the last run, audit scores, and alerts for
   wrong facts. Search clicks and AI referral visits join when ZAB-129 connects the consoles.
 
+- **index** (ZAB-129): `index key` makes an IndexNow key, `index ping --bundle b --key k [--send]` tells the
+  IndexNow engines which pages changed (every page on a first build), `index report --bundle b` lists inbound
+  internal links per page, PageSpeed results (set `ZS_PSI_KEY` for more than a few checks) and the Search
+  Console and Bing Webmaster steps.
+- **feed** (ZAB-128): `feed --facts f --products products.json --out feed.xml`, a Google Merchant feed from
+  owner-approved products. ChatGPT shopping accepts the same format once the merchant is onboarded.
+- **profiles** (ZAB-127): `profiles --facts f --out kit.md`, the Google Business Profile, Bing Places and Apple
+  Business Connect fields from the facts file, the access step, monthly upkeep and the missing facts.
+- **video** (ZAB-130): `video --facts f --video video.json --out v.json`, a question-led YouTube title, a
+  description that opens with the approved answer, chapters, and VideoObject markup with key moments.
+- **services** in the facts file (ZAB-132) become Service nodes with prices and a booking action in the bundle.
+  Plan: `docs/agent-readiness.md`.
+
 ## What it does
 
 - **plan** writes a work order in markdown:

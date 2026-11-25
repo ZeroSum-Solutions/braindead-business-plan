@@ -68,6 +68,27 @@ def org_node(facts):
     return n
 
 
+def service_nodes(facts, org_id):
+    """Agent-readable offers (ZAB-132): each service with its price and, where there is one, a booking action."""
+    provider = {"@id": org_id} if org_id else {"@type": facts["type"], "name": facts["name"], "url": facts["url"] + "/"}
+    out = []
+    for i, sv in enumerate(facts.get("services", [])):
+        n = {"@type": "Service", "@id": f"{facts['url']}/#service-{i + 1}", "name": sv["name"], "provider": provider}
+        if sv["description"]:
+            n["description"] = sv["description"]
+        if sv["url"]:
+            n["url"] = sv["url"]
+        if "price" in sv:
+            spec = {"@type": "PriceSpecification", "price": sv["price"], "priceCurrency": sv["currency"]}
+            if sv["price_note"].lower().startswith("from"):
+                spec = {"@type": "PriceSpecification", "minPrice": sv["price"], "priceCurrency": sv["currency"]}
+            n["offers"] = {"@type": "Offer", "priceSpecification": spec, "url": sv["url"] or facts["url"] + "/"}
+        if sv["booking_url"]:
+            n["potentialAction"] = {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": sv["booking_url"]}}
+        out.append(n)
+    return out
+
+
 def website_node(facts, org_id):
     base = facts["url"]
     n = {"@type": "WebSite", "@id": base + "/#website", "name": facts["name"], "url": base + "/"}
@@ -220,6 +241,8 @@ def build(facts, pages, audit=None, previous_dates=None, today=None):
     if "WebSite" not in tops:
         site_nodes.append(website_node(facts, ids.get("org")))
         ids["website"] = facts["url"] + "/#website"
+    if "Service" not in tops:
+        site_nodes += service_nodes(facts, ids.get("org"))
     faq_used, slugs = set(), {}
     fixes = []
     for p in pages:

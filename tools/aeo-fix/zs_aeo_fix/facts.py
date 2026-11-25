@@ -81,6 +81,23 @@ def validate(facts):
     for k in ("founder", "author"):
         if f.get(k):
             f[k] = _text(f[k], k)
+    services = []
+    for i, sv in enumerate(_list(f.get("services"), "services")):
+        if not isinstance(sv, dict):
+            raise FactsError(f"services[{i}] must be an object")
+        item = {"name": _text(sv.get("name"), f"services[{i}].name"),
+                "description": (sv.get("description") or "").strip(),
+                "url": _https(sv["url"], f"services[{i}].url") if sv.get("url") else "",
+                "booking_url": _https(sv["booking_url"], f"services[{i}].booking_url") if sv.get("booking_url") else ""}
+        if sv.get("price") not in (None, ""):
+            try:
+                item["price"] = float(sv["price"])
+            except (TypeError, ValueError):
+                raise FactsError(f"services[{i}].price must be a number") from None
+            item["currency"] = _text(sv.get("currency") or "USD", f"services[{i}].currency").upper()
+            item["price_note"] = (sv.get("price_note") or "").strip()   # "from", "per month"
+        services.append(item)
+    f["services"] = services
     f["prices"] = [_text(x, f"prices[{i}]") for i, x in enumerate(_list(f.get("prices"), "prices"))]
     f["same_as"] = [_https(u, "same_as") for u in _list(f.get("same_as"), "same_as")]
     faq = []
