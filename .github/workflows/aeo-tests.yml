@@ -1,0 +1,26 @@
+name: aeo-tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  aeo-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: tools/aeo
+        working-directory: tools/aeo
+        run: python3 -m unittest discover -s tests -t .
+      - name: tools/aeo-fix
+        if: hashFiles('tools/aeo-fix/tests/**') != ''
+        working-directory: tools/aeo-fix
+        run: python3 -m unittest discover -s tests -t .
