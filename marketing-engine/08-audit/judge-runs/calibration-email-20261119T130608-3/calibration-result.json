@@ -1,0 +1,202 @@
+{
+  "active": [
+    "carbon",
+    "grok",
+    "opus"
+  ],
+  "active_families": [
+    "anthropic",
+    "google",
+    "xai"
+  ],
+  "anchors": [
+    {
+      "id": "notesnook-founder-welcome",
+      "role": "anchor-1",
+      "url": "https://www.sequenzy.com/email-examples/brands/notesnook/emails/hello-i-am-the-founder-of-notesnook"
+    },
+    {
+      "id": "speechling-ceo-intro",
+      "role": "anchor-2",
+      "url": "https://www.sequenzy.com/email-examples/brands/speechling/emails/hello-and-thank-you"
+    },
+    {
+      "id": "sila-feedback-bump",
+      "role": "anchor-3",
+      "url": "https://www.sequenzy.com/email-examples/brands/sila/emails/re-sila-feedback"
+    }
+  ],
+  "calibrated_at": "2026-11-19T13:14:46.016Z",
+  "eligible": true,
+  "judges": {
+    "carbon": {
+      "active": true,
+      "anchor_means": {
+        "anchor-1": 3.6667,
+        "anchor-2": 2.8333,
+        "anchor-3": 3.3333
+      },
+      "family": "google",
+      "fingerprint": {
+        "backend": "agy",
+        "family": "google",
+        "model": "gemini-4-carbon-high"
+      },
+      "margin": 0.8333,
+      "model": "gemini-4-carbon-high",
+      "ranking": [
+        "anchor-1",
+        "anchor-3",
+        "anchor-2",
+        "slop-1",
+        "slop-2",
+        "slop-3"
+      ],
+      "reasons": [],
+      "recent": [
+        true,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 2.0,
+        "slop-2": 1.8333,
+        "slop-3": 1.5
+      },
+      "valid": true
+    },
+    "grok": {
+      "active": true,
+      "anchor_means": {
+        "anchor-1": 3.5,
+        "anchor-2": 2.6667,
+        "anchor-3": 4.0
+      },
+      "family": "xai",
+      "fingerprint": {
+        "backend": "grok",
+        "family": "xai",
+        "model": "grok-4.7"
+      },
+      "margin": 0.3334,
+      "model": "grok-4.7",
+      "ranking": [
+        "anchor-3",
+        "anchor-1",
+        "anchor-2",
+        "slop-1",
+        "slop-2",
+        "slop-3"
+      ],
+      "reasons": [],
+      "recent": [
+        true,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 2.3333,
+        "slop-2": 2.1667,
+        "slop-3": 2.0
+      },
+      "valid": true
+    },
+    "opus": {
+      "active": true,
+      "anchor_means": {
+        "anchor-1": 3.0,
+        "anchor-2": 2.8333,
+        "anchor-3": 3.3333
+      },
+      "family": "anthropic",
+      "fingerprint": {
+        "backend": "claude",
+        "family": "anthropic",
+        "model": "claude-opus-5-5"
+      },
+      "margin": 0.6666,
+      "model": "claude-opus-5-5",
+      "ranking": [
+        "anchor-3",
+        "anchor-1",
+        "anchor-2",
+        "slop-2",
+        "slop-1",
+        "slop-3"
+      ],
+      "reasons": [],
+      "recent": [
+        true,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 1.8333,
+        "slop-2": 2.1667,
+        "slop-3": 1.5
+      },
+      "valid": true
+    },
+    "sol": {
+      "active": false,
+      "anchor_means": {
+        "anchor-1": 2.5,
+        "anchor-2": 2.6667,
+        "anchor-3": 3.3333
+      },
+      "family": "openai",
+      "fingerprint": {
+        "backend": "codex",
+        "family": "openai",
+        "model": "gpt-6.1-sol"
+      },
+      "margin": 0.5,
+      "model": "gpt-6.1-sol",
+      "ranking": [
+        "anchor-3",
+        "anchor-2",
+        "anchor-1",
+        "slop-1",
+        "slop-3",
+        "slop-2"
+      ],
+      "reasons": [],
+      "recent": [
+        false,
+        false,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 2.0,
+        "slop-2": 1.8333,
+        "slop-3": 1.6667
+      },
+      "valid": true
+    }
+  },
+  "key_commitment": "9403253713772954740c2a2044fa3ff91f724abc218a9d39245ecb40ed2a7817",
+  "modality": "text",
+  "pack": "08-audit/judge-runs/calibration-email-20261119T130608-3",
+  "pack_id": "calibration-email-82875479",
+  "probe_id": "probe-20261119T111535",
+  "rule": "a judge is active only when its last 3 calibration runs under its current backend, model and family were all valid (every anchor mean strictly above every slop mean and the forced ranking puts all anchors first); failed runs stay in the window; at least 3 active families make the type eligible",
+  "schema": 2,
+  "slop_controls": [
+    {
+      "id": "email-slop-1-stock-hook",
+      "recipe": "stock-hook: a stock hook, then generic advice with no specific detail; written by claude -p (sonnet) from the brief alone",
+      "role": "slop-1"
+    },
+    {
+      "id": "email-slop-2-vague-claim",
+      "recipe": "vague-claim: big unverifiable claims, superlatives and no proof; written by claude -p (sonnet) from the brief alone",
+      "role": "slop-2"
+    },
+    {
+      "id": "email-slop-3-default-template",
+      "recipe": "default-template: the mechanical default template: benefit bullets, corporate closing, generic call to action; written by claude -p (sonnet) from the brief alone",
+      "role": "slop-3"
+    }
+  ],
+  "type": "email"
+}

@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Most lost enquiries are not refused. They are forgotten between messages.",
+          "note": "The heading is the brief's question, and the first sentence answers with one shared list, a named next step, a date and a daily check. That second line is the one I would keep."
+        },
+        "pacing_structure": {
+          "at": "Bridal and custom work often takes weeks from first contact to order, so the dates matter more than the speed of the first reply.",
+          "note": "That sentence is what the steps earn. What-we-do and the step list restate the same list once, which is the minor overlap, and the page stops after fit."
+        },
+        "phone_readability": {
+          "at": "4. **Check daily.** At the start of each day, you open the list and handle everything due that day or earlier.",
+          "note": "The five steps are separate short lines with a label each, so they scan. The cost paragraph is four sentences in one block, which is the minor weight."
+        },
+        "truthful_proof": {
+          "at": "We cannot promise a particular increase in sales.",
+          "note": "Capture is tied to one working day, fees are left unquoted because they depend on tools and channels, and no sales lift is claimed. The minor gap is 'a few minutes each day,' an expectation with no worked timing."
+        },
+        "visual_continuity": {
+          "at": "5. **Close out.** Each enquiry ends as booked, ordered or declined, with a short note on why.",
+          "note": "Question, what is done, numbered steps, then cost and fit. Close-out completes the same sequence the earlier sections opened. Cost and audience share the last heading, and both are answered there."
+        },
+        "voice": {
+          "at": "We do not design jewelry, handle your payments or contact your customers on your behalf.",
+          "note": "The limit is stated as fact, in the voice of someone who has drawn the job boundary. The later line that the system only works if someone checks it has the same plain authority."
+        }
+      },
+      "last_third": "The last section gives the time cost, says the fee is agreed before work and that no sales increase is promised, names who it suits and who it does not, and stops on the need for a daily check.",
+      "last_third_at": "The system only works if someone checks it.",
+      "saw": "A four-section page that answers with one shared list, a named next step and a daily check, then describes templates and training, five numbered steps, and a time-and-fit close.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "An enquiry is lost when no one owns the next step.",
+          "note": "The heading is the question and the first sentence answers with one list, a dated next step and a morning check. The ownership line is clear; it stays a little abstract, and a welcome heading follows at once."
+        },
+        "pacing_structure": {
+          "at": "Every enquiry is reviewed on a regular schedule",
+          "note": "The welcome bullets repeat record, next step and review before the step list says them again. The five steps are where an owner, a same-day reply and a closed status actually appear."
+        },
+        "phone_readability": {
+          "at": "4. **Review.** Each morning, someone opens the list and handles any entry whose date has come.",
+          "note": "Each step is one or two short lines, and the paragraphs around the list stay within a few sentences."
+        },
+        "truthful_proof": {
+          "at": "We do not state a figure for sales gained, because we have no data that supports one for your store.",
+          "note": "The page refuses a sales number for lack of data and says the price is agreed in writing first. The same-day reply is stated with no exception for channel or timing."
+        },
+        "visual_continuity": {
+          "at": "Welcome to Our Guide",
+          "note": "That block sits between the answer and the steps and repeats three benefits the steps then cover. Cost and who-it-suits later match their own headings."
+        },
+        "voice": {
+          "at": "It also does not suit owners who do not want to review a list each day, because the system only works when someone checks it.",
+          "note": "That limit is plain. Welcome to Our Guide and the excellent-customer-experience close are template lines around it, so the voice splits."
+        }
+      },
+      "last_third": "After the fit paragraphs, Get in Touch Today turns into a general pledge to support the business and deliver an excellent customer experience.",
+      "last_third_at": "We are committed to helping your store deliver an excellent customer experience.",
+      "saw": "A page that opens with a shared list and a morning check, then a welcome block with three benefits, five setup steps, cost and fit sections, and a get-in-touch close.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "into one inbox, with a consult booking page and quote follow-up.",
+          "note": "The first paragraph answers with one inbox for DMs, email and the form, plus booking and quote follow-up. The sentence leads with the studio name and Los Angeles before that method."
+        },
+        "pacing_structure": {
+          "at": "A quote goes out, the couple goes quiet, and nobody follows up, because nobody owns it.",
+          "note": "That scene makes the stakes concrete, and the page then moves through cost, software, fit and exits. One cost bullet about online orders as a later milestone is a small aside."
+        },
+        "phone_readability": {
+          "at": "Nothing chases a client without your say.",
+          "note": "Loss cases and constraints are separate short bullets under question headings, and paragraphs stay short. The same list also holds the call and the five-hour check, which is the minor mix."
+        },
+        "truthful_proof": {
+          "at": "five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.",
+          "note": "The check names a duration, a live sample, a written decision and a fixed quote. The later term, 10 business days to fix a failed test and then a refund of that milestone's fee, is the line I would keep."
+        },
+        "visual_continuity": {
+          "at": "The first step is a free 30-minute call with Devin.",
+          "note": "Under the step-by-step heading, inbox, booking page and dated quiet quotes are the setup, then the list switches to a call, a read-only check and agreed tests. Those are buying steps under a setup heading."
+        },
+        "voice": {
+          "at": "A couple asks about a custom ring by DM on Saturday, and on Tuesday nobody is sure who answered.",
+          "note": "Channel, delay and missing owner are named in ordinary words. I would keep this sentence as the picture of a lost enquiry."
+        }
+      },
+      "last_third": "The last section states two exits: a written stop if software blocks access, and 10 business days to fix a failed test before that milestone's fee is refunded.",
+      "last_third_at": "that milestone's fee is refunded.",
+      "saw": "A page with source frontmatter, a named Los Angeles studio, two loss scenes, a setup sequence with a five-hour check, cost and software notes, a fit section, and two exit terms.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 3,
+        "voice": 5
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Are you losing customers because you simply forget to follow up?",
+          "note": "That question and 'It happens to every busy store' come before any method. The preamble ahead of the answer caps this at 2."
+        },
+        "pacing_structure": {
+          "at": "Consistency matters more than any tool.",
+          "note": "That slogan and the care paragraph add no action. The daily list steps are where the page moves, and the ending motto pads the close."
+        },
+        "phone_readability": {
+          "at": "First, choose one place to keep enquiries, such as a shared spreadsheet or a simple customer list.",
+          "note": "Five steps sit in one First-through-Finally paragraph, so the sequence is hard to scan. The headings are clear and the other paragraphs are shorter."
+        },
+        "truthful_proof": {
+          "at": "A steady, polite check-in keeps your store in their mind while they think.",
+          "note": "That effect, and the claim that a check-in shows care, has no example or source. The close also calls one approach the best system. Missing proof caps this at 2. The page does avoid a made-up price."
+        },
+        "visual_continuity": {
+          "at": "It also shows care, which matters when someone is choosing something personal.",
+          "note": "Under what follow-up involves, that sentence leaves the definition, and the next section repeats the same write-it-down routine. The four headings themselves run in a sensible order."
+        },
+        "voice": {
+          "at": "It happens to every busy store.",
+          "note": "The opener is stock, and the care line and the best-system close sound like a general advice column rather than a particular studio."
+        }
+      },
+      "last_third": "The last section covers time, a basic list at no extra cost, and who it does and does not suit, then ends on a generic reminder about the best system being the one you use every day.",
+      "last_third_at": "Whatever you choose, remember that the best system is the one you will actually use every day.",
+      "saw": "A four-section advice page that opens with a rhetorical question, describes a daily logging habit in prose, and ends on time cost, optional software, and who should skip it.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Use our revolutionary follow-up system.",
+          "note": "The first lines call it the best on the market, say it catches every enquiry, and promise signed commissions every single time. A reader gets a guarantee and no method, and the claim misleads."
+        },
+        "pacing_structure": {
+          "at": "This is a game-changing shift for a small store.",
+          "note": "That phrase stands in for a step, and each section repeats that nothing is missed and the result is certain. The page never reaches a concrete action or a limit."
+        },
+        "phone_readability": {
+          "at": "First, every enquiry lands in one place, so nothing hides in a forgotten inbox.",
+          "note": "The steps run as one paragraph from First to Finally, and the cost section is another block of boasts. Both are dense, and the sequence is not a list."
+        },
+        "truthful_proof": {
+          "at": "It is the best solution on the market for jewelers",
+          "note": "Best on the market, trusted by jewelers everywhere, and effortlessly every single time have no count, named store, price, or checkable mechanism. The unsupported superlatives make this misleading."
+        },
+        "visual_continuity": {
+          "at": "It is smarter, faster and more reliable than anything you have tried before",
+          "note": "The how-it-works section repeats the opening claim that nothing slips through. The headings follow the brief's order, and the sections do not separate their jobs."
+        },
+        "voice": {
+          "at": "Our approach is trusted by jewelers everywhere, and it simply works, every time.",
+          "note": "The sentence claims authority it does not show. Game-changing, stunning pieces, and the career close are sales-template diction throughout."
+        }
+      },
+      "last_third": "The last section says the cost is tiny, the return enormous, and the offer suits every ambitious jeweler, then tells the reader to start today. It is a pitch and does not finish an explanation.",
+      "last_third_at": "Start today and watch your enquiries become the best work of your career.",
+      "saw": "A four-section pitch that calls a follow-up system revolutionary and the best on the market, promises every enquiry becomes a commission, and gives no price, time cost, or exclusion.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 375.555
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-aeo-ccf1f051",
+  "pack_sha256": "f710857f12ba6405509a9cad2a8fa83da172eb90e3b55d86f061e1bb727ba61e",
+  "ranking": [
+    "A",
+    "C",
+    "B",
+    "D",
+    "E"
+  ],
+  "run_id": "judge-20261120T040722Z-0f5cd0"
+}

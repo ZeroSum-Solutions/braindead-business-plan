@@ -1,0 +1,32 @@
+From: Devin Wiggins <devin@zerosumsolutions.com>
+To: sam.rivera@recipient.invalid
+Reply-To: devin@zerosumsolutions.com
+Subject: Devin from the Eastside makers market
+Date: Thu, 19 Nov 2026 09:00:00 +0000
+Message-ID: <34a7bdae9d67bfe2a7df@zs-draft.invalid>
+MIME-Version: 1.0
+X-ZS-Draft-Id: warm-referral-1
+X-ZS-Kind: warm
+X-ZS-Segment: warm-referral
+X-ZS-Step: 1
+X-ZS-Recipient-Ref: ref:fixture-warm-1
+X-ZS-Fixture: true
+X-ZS-Relationship-Ref: rel:fixture-warm-1
+X-ZS-Relationship-Text:
+ We sat next to each other at the Eastside makers market last spring
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi Sam,
+
+We sat next to each other at the Eastside makers market last spring, and I have been meaning to tell you what I am working on.
+
+We are three friends building a company in public. We think small businesses can run on agents: they get found, booked and followed up without hiring.
+
+We build the site, portfolio and booking for a small business, and the owner approves everything before it goes live. We have no result to cite yet. I am not selling you a thing in this note.
+
+Do you know one person starting a business who might want this built for them?
+
+Devin Wiggins
+
+If you would rather not get notes like this from me, say so and I will stop.

@@ -1,0 +1,15 @@
+{
+  "ai_disclosure": "Draft copy written by Claude (email-writer role); claim check by GPT-6.1 Sol and TypeSafe Jev; no generated imagery",
+  "inputs": [
+    "sell/offer-brief.md",
+    "sell/leads-brief.md",
+    "BRIEF.md",
+    "05-brand/claims.md",
+    "05-brand/voice.md",
+    "public pages named in evidence/evidence-index.json (text snapshots taken 2026-11-19)"
+  ],
+  "internal_rehearsal": true,
+  "licence": "Own work. Short quotations from public pages are for a first line only; no page text is republished. The business names and pages are real, the recipient addresses are fictional .invalid fixtures, and nobody was contacted.",
+  "scope": "Internal acceptance example. A person approves the exact bytes of every message before any send (BRIEF rule 6).",
+  "source": "Own text. Cold first lines quote public business web pages, with the URL, the quote and a dated snapshot beside each."
+}

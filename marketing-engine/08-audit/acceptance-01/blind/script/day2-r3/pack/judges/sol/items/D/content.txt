@@ -1,0 +1,5 @@
+Stop scrolling, because here is the truth nobody tells you about building anything. You cannot see your own mistakes. Nobody can. The best thing you can do is get a fresh set of eyes on your work early and often, and listen when they find something. Good builders ask for feedback. Great builders act on it. Always stay humble and keep learning.
+
+I'm one of the friends building a company in public, and this is our daily video series. We had a second AI, from a different vendor than the one that wrote our code, review our first engine. We checked every finding against the code, and every one was real, so we fixed them all.
+
+Who reviews your work?

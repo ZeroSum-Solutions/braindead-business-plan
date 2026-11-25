@@ -1,0 +1,124 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zerosumsolutions.com/#organization",
+      "name": "Zero Sum Solutions",
+      "alternateName": "Zero Sum",
+      "url": "https://zerosumsolutions.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://zerosumsolutions.com/apple-icon.png",
+        "width": 180,
+        "height": 180
+      },
+      "description": "Zero Sum Solutions is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and audits the website its customers see.",
+      "disambiguatingDescription": "Zero Sum Solutions (zerosumsolutions.com) is a business systems studio in Los Angeles, California, led by founder Devin Wiggins. It fixes workflows inside a client's existing software and audits the website a client's customers see.",
+      "founder": {
+        "@type": "Person",
+        "name": "Devin Wiggins"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Los Angeles",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Southern California"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/ZeroSum-Solutions"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://zerosumsolutions.com/answers/jeweler-bridal-custom-enquiry-follow-up#webpage",
+      "url": "https://zerosumsolutions.com/answers/jeweler-bridal-custom-enquiry-follow-up",
+      "name": "Follow up on bridal and custom jewelry enquiries",
+      "description": "How a jewelry store can bring bridal and custom enquiries into one inbox, book consults and bring quiet quotes back to its list on a set date.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-11-19",
+      "dateModified": "2026-11-19",
+      "about": {
+        "@id": "https://zerosumsolutions.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://zerosumsolutions.com/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://zerosumsolutions.com/answers/jeweler-bridal-custom-enquiry-follow-up#faq"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://zerosumsolutions.com/answers/jeweler-bridal-custom-enquiry-follow-up#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where do bridal and custom enquiries get lost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A bridal or custom piece starts with one message. It can arrive as an Instagram DM, an email or the form on your website. Following each one to a consult and then to a quote depends on someone remembering. The ones that slip are the ones you never hear about."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the setup cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DMs, email and the website form land in one place, with who answered and when. A booking page for consults comes with a confirmation and a reminder before the visit. An open quote that goes quiet comes back to your list on a date you set."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the work run, step by step?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are five steps, and access is checked before any promise. Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved. You approve each milestone before it starts. The proposal says what Zero Sum can see."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does it cost in time and money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You spend 30 minutes on the first call, then give read-only access, agree the tests the workflow must pass, and approve each milestone. The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is this for, and who is it not for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is for owner-led jewelers who do bridal and custom work. It is not for a business that wants to replace all its software at once. It is not for a business that wants a fixed price for the whole business before anyone has looked at it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who does the work, and who checks it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover. Devin scopes, builds and tests each project. AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if it does not work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are two exits. If your software blocks access during the check, the work stops there and you get the reason in writing. If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded."
+          }
+        }
+      ]
+    }
+  ]
+}

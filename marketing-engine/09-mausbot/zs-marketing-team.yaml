@@ -1,0 +1,93 @@
+# ZS Marketing team for OpenMausBot (ZAB-68).
+# Apply: cd ~/projects/tools/third-party/OpenMausBot && pnpm omb team apply <this file> [--dry-run]
+# Every bot runs on Full access (Devin, 2026-11-19): no approval prompts. The team brief rules still bind.
+# Operating contract (stages, owners, commands, failure paths): WORKFLOW.md in this folder.
+version: 1
+
+defaults:
+  approval: full
+  computer: off   # computer control off for every bot (SPEC 7.3); the editors work through bin/engine
+  cwd: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+  browser: false
+
+teams:
+  - name: ZS Marketing
+    brief: { file: team-brief.md }
+
+bots:
+  - name: Marketing Chief
+    team: ZS Marketing
+    chief: true
+    title: Runs the daily marketing loop
+    description: Runs the daily loop in WORKFLOW.md, hands each job to a teammate by name, checks the output, and raises only approvals, consent, connections and money.
+    model: claude/claude-opus-5-5
+    effort: medium
+    soul: { file: ../04-agents/roles/marketing-chief.md }
+
+  - name: Intel Scout
+    team: ZS Marketing
+    title: Competitors, trends and ideas
+    model: claude/claude-sonnet-5-5
+    browser: true
+    soul: { file: ../04-agents/roles/intel-scout.md }
+
+  - name: Story Miner
+    team: ZS Marketing
+    title: Finds the story in each day's footage and notes
+    model: claude/claude-sonnet-5-5
+    soul: { file: ../04-agents/roles/story-miner.md }
+
+  - name: Scriptwriter
+    team: ZS Marketing
+    title: Daily scripts, hooks, the daily brief and the calendar
+    model: claude/claude-opus-5-5
+    effort: medium
+    soul: { file: ../04-agents/roles/scriptwriter.md }
+
+  - name: Video Editor
+    team: ZS Marketing
+    title: Cuts phone footage into vertical videos
+    model: claude/claude-opus-5-5
+    effort: medium
+    soul: { file: ../04-agents/roles/editor.md }
+    computer: off     # the cut is CLI only (bin/engine cut); `local` needs the desktop app's Screen grant and failed MAUSBOT-JOB-01 before any command ran
+
+  - name: Motion Designer
+    team: ZS Marketing
+    title: Motion blocks, title cards and stills
+    model: claude/claude-opus-5-5
+    effort: medium
+    soul: { file: ../04-agents/roles/motion-designer.md }
+    computer: off     # the cut is CLI only (bin/engine cut); `local` needs the desktop app's Screen grant and failed MAUSBOT-JOB-01 before any command ran
+
+  - name: Writer
+    team: ZS Marketing
+    title: Email drafts and answer (AEO) pages
+    model: claude/claude-sonnet-5-5
+    soul: { file: ../04-agents/roles/writer.md }
+
+  - name: QC Judge
+    team: ZS Marketing
+    title: Checks every output against the quality bar
+    model: codex/gpt-6.1-sol+priority
+    effort: xhigh
+    soul: { file: ../04-agents/roles/qc-inspector.md }
+
+  - name: Gatekeeper
+    team: ZS Marketing
+    title: Prepares approval packs; never posts or sends
+    model: claude/claude-sonnet-5-5
+    soul: { file: ../04-agents/roles/gatekeeper.md }
+
+  - name: Analyst
+    team: ZS Marketing
+    title: Results and lessons
+    model: claude/claude-sonnet-5-5
+    soul: { file: ../04-agents/roles/analyst.md }
+
+rooms:
+  - name: Marketing Room
+    team: ZS Marketing
+    members: [Marketing Chief, Intel Scout, Story Miner, Scriptwriter, Video Editor, Motion Designer, Writer, QC Judge, Gatekeeper, Analyst]
+    brief: Daily stand-up for the ZS Marketing team. The Marketing Chief answers first and hands work out.
+    responder: Marketing Chief

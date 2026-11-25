@@ -1,0 +1,451 @@
+{
+  "ai_generated": false,
+  "approval_ref": null,
+  "content_digest": "11d8b043312e8dcf076cb7eb8f97bb00aba6f62395dc5e41e9f71ff8fe7de412",
+  "created_at": "2026-11-20T06:59:09Z",
+  "drafts": 9,
+  "higgsfield": [],
+  "inputs": [
+    {
+      "bytes": 941,
+      "path": "src/cold-a-2.json",
+      "role": "draft-source",
+      "sha256": "ada0574d814e8abf0b7673a7c1c609edfebf95f04a65ee31489e6d8267b36b55"
+    },
+    {
+      "bytes": 804,
+      "path": "src/cold-a-3.json",
+      "role": "draft-source",
+      "sha256": "cee2f451912749ee797977447000e0390b161e1093dadc5e8e7342a0490a725e"
+    },
+    {
+      "bytes": 864,
+      "path": "src/cold-b-1.json",
+      "role": "draft-source",
+      "sha256": "e44948ce4fb254997a9f06e4db6d4501300477530a35df6ea71e9a1aae95f041"
+    },
+    {
+      "bytes": 1025,
+      "path": "src/cold-b-2.json",
+      "role": "draft-source",
+      "sha256": "a588823cc75a172d5edf8071047e8b1d8e8ac0c7fc39ff68d2193b01893d3880"
+    },
+    {
+      "bytes": 881,
+      "path": "src/cold-b-3.json",
+      "role": "draft-source",
+      "sha256": "10b70f3d65dae71539b9afc0c3e63cb70742543f53b628a5d3c4b7a5924cd1ed"
+    },
+    {
+      "bytes": 1162,
+      "path": "src/cold.json",
+      "role": "draft-source",
+      "sha256": "8e96b1abe2ab4d21291365365fc5003abf5c6a4791527bbf4ce6d46fa23ad2d5"
+    },
+    {
+      "bytes": 915,
+      "path": "src/warm-founding.json",
+      "role": "draft-source",
+      "sha256": "dbc4bcf9ee7a9df7537838e68c56a7e59b8077c43528450ea0832d0621d7ef72"
+    },
+    {
+      "bytes": 770,
+      "path": "src/warm-tester.json",
+      "role": "draft-source",
+      "sha256": "db37a9c40539a86a2a08c7f325de25a82d20d66dcf56c2d1fce687b3eeef0375"
+    },
+    {
+      "bytes": 1073,
+      "path": "src/warm.json",
+      "role": "draft-source",
+      "sha256": "b8ea93c3b93243c6a600d05d34afbf13823d36c39c0427c3c1ec8c86dad77942"
+    },
+    {
+      "bytes": 15587,
+      "path": "claims.json",
+      "role": "claims",
+      "sha256": "6a01678d1b547b97838bc9cb24d342594789db4889ee550cf35b4c6220c1095a"
+    },
+    {
+      "bytes": 662,
+      "path": "evidence/pages.json",
+      "role": "evidence-pages",
+      "sha256": "75bb15209924a4663e72cbb516c1254ea3170f4304f5b5138ba9ba66563e6c4b"
+    },
+    {
+      "bytes": 3845,
+      "path": "evidence/snapshots/evensen-about.txt",
+      "role": "public-page-snapshot",
+      "sha256": "476fd7d8b7cee66d328d2507f548578fe2e121626118e3c8d251658b817de096"
+    },
+    {
+      "bytes": 1451,
+      "path": "evidence/snapshots/evensen-home.txt",
+      "role": "public-page-snapshot",
+      "sha256": "e9571cda7a360e028e7cb47bbffd464b55a5d22b2cc61f2d8f5eeb8d92150089"
+    },
+    {
+      "bytes": 1418,
+      "path": "evidence/snapshots/whiskeycrumbs-home.txt",
+      "role": "public-page-snapshot",
+      "sha256": "1a5858e8a273c61dcefb64ef33c1265fa73210c6f87d37beadcc49b2857b1b14"
+    },
+    {
+      "bytes": 1573,
+      "path": "evidence/snapshots/whiskeycrumbs-in-person-classes.txt",
+      "role": "public-page-snapshot",
+      "sha256": "5a4f4547f23b306c63f79376d55b8b69a0fb5bbf515de162292899111e2abd89"
+    },
+    {
+      "bytes": 837,
+      "path": "evidence/snapshots/whiskeycrumbs-ordering.txt",
+      "role": "public-page-snapshot",
+      "sha256": "2367fe0a2de8279471f117967af28bf7e021ca68eb47583ffc5b77ca4576e02d"
+    },
+    {
+      "bytes": 905,
+      "path": "../../../06-templates/email/footers.json",
+      "role": "template:footers.json",
+      "sha256": "e2b8d8a9805921edc546efcba70b248331bfec891ec9a2536359f7828d2c8c1e"
+    },
+    {
+      "bytes": 743,
+      "path": "../../../06-templates/email/blockers.json",
+      "role": "template:blockers.json",
+      "sha256": "4bc368655cef86c24f34013365bcf05a374a5ae295dfeea53978f2bb047e902f"
+    },
+    {
+      "bytes": 1731,
+      "path": "../../../06-templates/email/segments.json",
+      "role": "template:segments.json",
+      "sha256": "cdb8a22cff1d3e3f140c528129a700de9dc784d69642351f71f6018bfa5d95ac"
+    },
+    {
+      "bytes": 674,
+      "path": "../../../06-templates/email/fixture-directory.json",
+      "role": "template:fixture-directory.json",
+      "sha256": "1fa80f7c5e3117f2cd49840c831f0af2d69436a3061a5d430044c32776e2a505"
+    },
+    {
+      "bytes": 3528,
+      "path": "../../../05-brand/claims.md",
+      "role": "brand",
+      "sha256": "e2df7d3e01ee13937562ce589ece6d2268863de0b72d146395293f6a2449fbd4"
+    },
+    {
+      "bytes": 2620,
+      "path": "../../../05-brand/voice.md",
+      "role": "brand",
+      "sha256": "d0f0d73547ef0f7f92636fb4cbae35bef6e089cabf6980104876f7e6071975dd"
+    },
+    {
+      "bytes": 3457,
+      "path": "../../../05-brand/brand.json",
+      "role": "brand",
+      "sha256": "a5ba46e29020aaa18b80cddde499ed92b5ddfd39579dc28b15110f5b8707b06a"
+    },
+    {
+      "bytes": 6665,
+      "path": "../../../../sell/offer-brief.md",
+      "role": "internal-source",
+      "sha256": "4f7859767807ed474564889905aaea690e2b0517f4a2bbfaddddf2b475fa92d7"
+    },
+    {
+      "bytes": 5496,
+      "path": "../../../../sell/leads-brief.md",
+      "role": "internal-source",
+      "sha256": "ba94922eadf0f1127902aada9ef3ed9c8fa759694cfef8e98029bdf27eca8dcb"
+    },
+    {
+      "bytes": 10114,
+      "path": "../../../../BRIEF.md",
+      "role": "internal-source",
+      "sha256": "87cf99aedec512c501be65af9444e060fd99d07fa6cbc63326ae76a74545cb20"
+    }
+  ],
+  "internal_rehearsal": true,
+  "judge": null,
+  "models": [
+    "claude-sonnet-5-5",
+    "gpt-6.1-sol",
+    "jev-1.14.0"
+  ],
+  "outputs": [
+    {
+      "bytes": 1307,
+      "path": "cold-a-2.eml",
+      "role": "draft",
+      "sha256": "136cf99c9d49059fc74a2de47864e60f0c5178846526df0045356d06912e52cb"
+    },
+    {
+      "bytes": 1175,
+      "path": "cold-a-3.eml",
+      "role": "draft",
+      "sha256": "9e569a3c73adaa44b4ec07fea015232d26ebcf53a33b4d9aca5b5b1a992f016a"
+    },
+    {
+      "bytes": 1229,
+      "path": "cold-b-1.eml",
+      "role": "draft",
+      "sha256": "c353a3dcf307994f555e55ce090e17655344a49ddccee29fde577dcec1eab193"
+    },
+    {
+      "bytes": 1391,
+      "path": "cold-b-2.eml",
+      "role": "draft",
+      "sha256": "82102974499cd4b37667082e56019fa8ed059948af45f7db7437b0e860f683bc"
+    },
+    {
+      "bytes": 1254,
+      "path": "cold-b-3.eml",
+      "role": "draft",
+      "sha256": "557a7317bce53ada2263e71ac9d7d92d394a83ba7063d39933997e5925f60d45"
+    },
+    {
+      "bytes": 1526,
+      "path": "cold.eml",
+      "role": "draft",
+      "sha256": "aba8431090bac0362d0666f8c06ee55a5dfda116f548614cecfa23977093f317"
+    },
+    {
+      "bytes": 1103,
+      "path": "warm-founding.eml",
+      "role": "draft",
+      "sha256": "025bfef25882d978a6f0447eea01cb80f961390b4cb11f1c6d48348a1bbb21f4"
+    },
+    {
+      "bytes": 957,
+      "path": "warm-tester.eml",
+      "role": "draft",
+      "sha256": "9579c35ed2cb702533c9f43965af71046e57e64932215d544b2587221fbd317d"
+    },
+    {
+      "bytes": 1248,
+      "path": "warm.eml",
+      "role": "draft",
+      "sha256": "377bb0519f70f3c94249e40c9dd5375d9d81a393a9d680ad810e327832c7c1be"
+    },
+    {
+      "bytes": 903,
+      "path": "bad/bad-brand-voice.eml",
+      "role": "planted-bad-draft",
+      "sha256": "f1d2a080ce33a6a0a6b793f246b652456d7547b94a1b9c50054e9bcc224343c3"
+    },
+    {
+      "bytes": 1234,
+      "path": "bad/bad-cold-first-line-no-url.eml",
+      "role": "planted-bad-draft",
+      "sha256": "86c4df735448f0eb91d9680b3e016cadb07a232e6521d1eb8f45b65c5234c8a8"
+    },
+    {
+      "bytes": 1317,
+      "path": "bad/bad-cold-no-address.eml",
+      "role": "planted-bad-draft",
+      "sha256": "85caa2c3530103ae38e85a653c4d1224068b80d7464963cfaaffb3a3e1e91df3"
+    },
+    {
+      "bytes": 1285,
+      "path": "bad/bad-cold-no-source.eml",
+      "role": "planted-bad-draft",
+      "sha256": "52b1fbdef6351192a62b26281a1f463277bb56d0abe56840177d68dbee753848"
+    },
+    {
+      "bytes": 1336,
+      "path": "bad/bad-cold-not-blocked.eml",
+      "role": "planted-bad-draft",
+      "sha256": "b18d53c8730bf8637c4fcfdaf92e589bb1d9cdee37d7415657ad927b571145e7"
+    },
+    {
+      "bytes": 1666,
+      "path": "bad/bad-cold-too-long.eml",
+      "role": "planted-bad-draft",
+      "sha256": "f65af974c0995c47c389c9031662ec788c42294bf7e59d28554679f27e3cf23f"
+    },
+    {
+      "bytes": 1254,
+      "path": "bad/bad-fake-familiarity.eml",
+      "role": "planted-bad-draft",
+      "sha256": "57ada41e15a47ae89a992fa59ab41df0dfa9e55a26e16c7cecac1fc020a7e8be"
+    },
+    {
+      "bytes": 806,
+      "path": "bad/bad-html-pixel.eml",
+      "role": "planted-bad-draft",
+      "sha256": "5c339c75ba2a7b5cb01a361adfa7a445b0c360a41b1607e2a770e399a6d3fea1"
+    },
+    {
+      "bytes": 1034,
+      "path": "bad/bad-no-ask.eml",
+      "role": "planted-bad-draft",
+      "sha256": "2ea40be8b8d137c17a3c0fb92ea5c7d80cce7d9a9d28d3111585511de2ccfa5b"
+    },
+    {
+      "bytes": 1032,
+      "path": "bad/bad-no-optout.eml",
+      "role": "planted-bad-draft",
+      "sha256": "4ae596520aeb4b70ef8b9d99b796bcc0dfec2b2d81abc63bdf4928842d4aa93b"
+    },
+    {
+      "bytes": 909,
+      "path": "bad/bad-price.eml",
+      "role": "planted-bad-draft",
+      "sha256": "9de7e710084e3b40ec53ec672357e99a95fe972d3ac1366c9376c9bda1ee6dc4"
+    },
+    {
+      "bytes": 904,
+      "path": "bad/bad-promise.eml",
+      "role": "planted-bad-draft",
+      "sha256": "290dac3993f7d86e1baf3153c47ee628ea3810b21db1b72f7c5b5decdb7e6cfc"
+    },
+    {
+      "bytes": 1098,
+      "path": "bad/bad-real-address.eml",
+      "role": "planted-bad-draft",
+      "sha256": "8f2532be61cfc849bb88e32e78ecfb0c6227f6742e87d29f6d445c3ba0d3e35a"
+    },
+    {
+      "bytes": 1113,
+      "path": "bad/bad-subject.eml",
+      "role": "planted-bad-draft",
+      "sha256": "50645abdca840fa4d7b5c27136f720b3f0480e0e6a1033f5e2f696b6b395fa29"
+    },
+    {
+      "bytes": 1100,
+      "path": "bad/bad-two-asks.eml",
+      "role": "planted-bad-draft",
+      "sha256": "bb9cc29db545a09441f3bca0d511827b1a5fcdb11f3baaea3a704d656a06fa13"
+    },
+    {
+      "bytes": 1087,
+      "path": "bad/bad-two-links.eml",
+      "role": "planted-bad-draft",
+      "sha256": "53318e60a523c9198add1c0f39ae3d65934ff479dd1852751328565fd291c588"
+    },
+    {
+      "bytes": 1093,
+      "path": "bad/bad-unnamed-sender.eml",
+      "role": "planted-bad-draft",
+      "sha256": "5fd2c535b6afbd70bfc560feea017599bd90d3082983d274c8ad6c9a909cd8df"
+    },
+    {
+      "bytes": 1073,
+      "path": "bad/bad-warm-relationship-not-stated.eml",
+      "role": "planted-bad-draft",
+      "sha256": "11ad9abd841f23f511646db1478d937b4ba848dfbe04975c84818aadeb64defd"
+    },
+    {
+      "bytes": 1730,
+      "path": "bad/bad-warm-too-long.eml",
+      "role": "planted-bad-draft",
+      "sha256": "95b2754db5530482ceda204e08b6ac551c3cc56129d9b43f89707dbb31197891"
+    },
+    {
+      "bytes": 1357,
+      "path": "evidence/evidence-index.json",
+      "role": "support",
+      "sha256": "910a4d5e85bbb2e4554a065def811b97c82a2fdedbca25f194a0e53ea4d5be6f"
+    },
+    {
+      "bytes": 1716,
+      "path": "evidence-check.json",
+      "role": "support",
+      "sha256": "86f12c7f09c22f9d76c053e54d6eea0957b3fb7e5ab23e0d188cf307f9dfce7c"
+    },
+    {
+      "bytes": 3960,
+      "path": "lint-good.json",
+      "role": "support",
+      "sha256": "6e0a02adfe77e174c62c470b51da924e2a254c66b28fa51b0e505caa586e0ffc"
+    },
+    {
+      "bytes": 15308,
+      "path": "lint-bad.json",
+      "role": "support",
+      "sha256": "23c6b23831dfbf6f101065d8862082ad380808fab45d399b62a5f967050a833e"
+    },
+    {
+      "bytes": 7928,
+      "path": "review.json",
+      "role": "support",
+      "sha256": "5620de47c5aa9718fcfde82b5859add9433876dbfa3835896a290afed344f3d3"
+    },
+    {
+      "bytes": 11185,
+      "path": "claim-check.json",
+      "role": "support",
+      "sha256": "218a9e95c13ca934eb7e7293d2712501cd699477d115500662abbdf3aaf0efcb"
+    },
+    {
+      "bytes": 6078,
+      "path": "claim-check-sol.json",
+      "role": "support",
+      "sha256": "3173869008fb8463b0f8ec110511685da25054c5d0a4446a9c1e98a36f145632"
+    },
+    {
+      "bytes": 3897,
+      "path": "jev-answers.json",
+      "role": "support",
+      "sha256": "bb9d6ae2c5b1a7c0d22a5dd7585af1f527f797696a6e550a6fd1f0006e274ad2"
+    },
+    {
+      "bytes": 8865,
+      "path": "send-proof.json",
+      "role": "support",
+      "sha256": "46b273b6876f12664fbdea82a4087057bb1c5983e14800167862b66cf01bff9b"
+    },
+    {
+      "bytes": 1015,
+      "path": "preflight-zerosumsolutions.com.json",
+      "role": "support",
+      "sha256": "f0de2bd808e24d9d53c57be38cc19b5f17a10554804a0141f6a8ed8fe6b829aa"
+    },
+    {
+      "bytes": 829,
+      "path": "preflight-cold-sender.invalid.json",
+      "role": "support",
+      "sha256": "ec1db199c70b7cbbbe2905528fbb1c3441b5c1c7c8f48421302ee4bf566dfa8d"
+    },
+    {
+      "bytes": 2172,
+      "path": "HUMAN-needed.json",
+      "role": "support",
+      "sha256": "cf9809695e41d6219ea0a1ea280169379923e224a69ed0ebebfc26b77990f3db"
+    },
+    {
+      "bytes": 900,
+      "path": "rights.json",
+      "role": "support",
+      "sha256": "2e06ff51b1fe06a802190f6246e4830e1dd39b5f41e35d72c5f5b0ccbae9f700"
+    }
+  ],
+  "pipeline": "email",
+  "planted_bad": 19,
+  "prompt_versions": {
+    "claim-check-sol": "email-review-v1",
+    "email-writer": "email-writer-v1.0.0",
+    "lint-rules": "E01-E17"
+  },
+  "qc": null,
+  "rights": {
+    "ai_disclosure": "Draft copy written by Claude (email-writer role); claim check by GPT-6.1 Sol and TypeSafe Jev; no generated imagery",
+    "inputs": [
+      "sell/offer-brief.md",
+      "sell/leads-brief.md",
+      "BRIEF.md",
+      "05-brand/claims.md",
+      "05-brand/voice.md",
+      "public pages named in evidence/evidence-index.json (text snapshots taken 2026-11-19)"
+    ],
+    "internal_rehearsal": true,
+    "licence": "Own work. Short quotations from public pages are for a first line only; no page text is republished. The business names and pages are real, the recipient addresses are fictional .invalid fixtures, and nobody was contacted.",
+    "scope": "Internal acceptance example. A person approves the exact bytes of every message before any send (BRIEF rule 6).",
+    "source": "Own text. Cold first lines quote public business web pages, with the URL, the quote and a dated snapshot beside each."
+  },
+  "run_id": "email-20261120T065909Z-68533a",
+  "schema_version": 1,
+  "tools": {
+    "lint": "03-pipelines/email/rules.py",
+    "preflight": "03-pipelines/email/preflight.py (read-only DNS)",
+    "send": "03-pipelines/email/sendflow.py over 03-pipelines/gate"
+  }
+}

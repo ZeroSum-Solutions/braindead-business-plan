@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline: 'Unlock your potential with next-generation solutions'",
+          "note": "The headline is large, but it does not say what the video is about. There is no 45, no review and no build log, so a viewer cannot tell the subject in one second."
+        },
+        "pacing_structure": {
+          "at": "middle: headline, then paragraph, then button",
+          "note": "The order is headline first, then paragraph, then button. It is a landing-page path, not a two-second video cover, and the CTA is wrong for a video thumbnail."
+        },
+        "phone_readability": {
+          "at": "body: 'Revolutionize the way you work...' paragraph",
+          "note": "The paragraph is the smallest text. It is about 40 px of white on a saturated pink. It can be read, but contrast is only moderate in the pink area."
+        },
+        "truthful_proof": {
+          "at": "hero: gradient background with the generic promise",
+          "note": "This is a gradient hero with a generic promise and stock emoji. It has no specific or true result, and the brief's 45-problems fact is missing."
+        },
+        "visual_continuity": {
+          "at": "bottom: rocket, sparkle and lightbulb emoji",
+          "note": "The type is centred and consistent, but the emoji row looks pasted on and the headline breaks awkwardly at 'next-'."
+        },
+        "voice": {
+          "at": "upper: 'UNLEASH YOUR POTENTIAL' kicker",
+          "note": "Every phrase is template marketing copy. No company could be identified from it."
+        }
+      },
+      "last_third": "The last third holds a 'Get Started Today' button and three decorative emoji. That is a web CTA, not a close for a video cover.",
+      "last_third_at": "bottom: Get Started Today button and emoji row",
+      "saw": "A purple-to-pink gradient screen with the kicker 'UNLEASH YOUR POTENTIAL', the headline 'Unlock your potential with next-generation solutions', a generic paragraph, a white 'Get Started Today' button and rocket, sparkle and lightbulb emoji.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top: 'Welcome to our company...' paragraph",
+          "note": "A dense wall of text has no headline or focal point. Nothing says what the video is about."
+        },
+        "pacing_structure": {
+          "at": "top: first paragraph",
+          "note": "There is no first, second or third element, only one undifferentiated block."
+        },
+        "phone_readability": {
+          "at": "middle: 'Our values...' paragraph",
+          "note": "The light grey text on light grey is very low contrast and about 26 px. At 180 px wide it cannot be read."
+        },
+        "truthful_proof": {
+          "at": "lower: lorem ipsum paragraph",
+          "note": "The copy is placeholder lorem ipsum and boilerplate. It has no number and no real result."
+        },
+        "visual_continuity": {
+          "at": "body: three paragraphs of the same pale type",
+          "note": "There is no hierarchy. Everything is the same size and weight, and half the frame is unused."
+        },
+        "voice": {
+          "at": "body: 'leading provider of innovative solutions'",
+          "note": "Pure corporate boilerplate with no point of view."
+        }
+      },
+      "last_third": "The bottom third is empty grey. There is no closing element.",
+      "last_third_at": "bottom: empty grey area",
+      "saw": "A light grey screen filled in the top half with pale grey paragraphs of corporate boilerplate and lorem ipsum, and an empty bottom half.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "hero: violet italic serif '45'",
+          "note": "The single huge '45', followed by 'problems found', says the subject in one glance. There is one focal point."
+        },
+        "pacing_structure": {
+          "at": "middle: 45, then 'problems found', then 'ZS BUILD LOG'",
+          "note": "The eye reads the 45 first, then 'problems found', then the series name. The kicker is a clear supporting line."
+        },
+        "phone_readability": {
+          "at": "upper: 'SECOND AI REVIEW' mono kicker",
+          "note": "The smallest text is the kicker at about 48 px, white on black. It stays legible at thumbnail size, though the letter spacing makes it lighter at 180 px."
+        },
+        "truthful_proof": {
+          "at": "headline: '45 problems found' under 'SECOND AI REVIEW'",
+          "note": "It states the specific real result from the brief, a second reviewer finding 45 problems. Nothing in the frame shows evidence beyond the statement."
+        },
+        "visual_continuity": {
+          "at": "left: shared left margin of the kicker, rules, 45, headline and sign-off",
+          "note": "Every element hangs on one left edge at about 90 px. Two thin rules bracket the claim, and violet links the 45 to the sign-off."
+        },
+        "voice": {
+          "at": "hero: italic serif '45' against mono labels",
+          "note": "The editorial pairing of an italic serif number with mono technical labels is a frame worth keeping as a reference. It feels like a founder's notebook, not a template."
+        }
+      },
+      "last_third": "The last third closes the read with a rule and the violet 'ZS BUILD LOG' series mark, then calm dark space with a faint glow.",
+      "last_third_at": "bottom: 'ZS BUILD LOG' below the rule",
+      "saw": "A near-black vertical cover with a mono kicker 'SECOND AI REVIEW' over a rule, a large violet italic serif '45', a white serif 'problems found', another rule and a violet mono 'ZS BUILD LOG' sign-off.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 5,
+        "voice": 5
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline: 'Your Headline Goes Here'",
+          "note": "The headline is literal placeholder text. A viewer learns nothing about the video."
+        },
+        "pacing_structure": {
+          "at": "center: headline, then image box, then button",
+          "note": "The headline-image-button path exists, but every step is empty."
+        },
+        "phone_readability": {
+          "at": "footer: '© 2026 Company Name' line",
+          "note": "The footer is the smallest text, about 30 px of light grey on white. It is borderline, though the main text is dark and readable."
+        },
+        "truthful_proof": {
+          "at": "middle: dashed '[ Image placeholder ]' box",
+          "note": "The frame has no content: the image, features and copy are all placeholders."
+        },
+        "visual_continuity": {
+          "at": "left: shared left margin of the headline, placeholder box and button",
+          "note": "The left alignment is consistent, but this is a raw wireframe with no designed system."
+        },
+        "voice": {
+          "at": "header: 'Your Logo Here'",
+          "note": "There is no voice at all. It is an unfilled template."
+        }
+      },
+      "last_third": "The last third has a generic blue 'Learn More' button and a copyright footer. It closes a web page, not a video cover.",
+      "last_third_at": "bottom: Learn More button and copyright footer",
+      "saw": "An unfilled white web template with 'Your Logo Here', 'Your Headline Goes Here', a dashed image placeholder, four placeholder bullets, a blue 'Learn More' button and a copyright line.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "hero: yellow bold '45'",
+          "note": "The high-contrast yellow 45 is the only focal point, and 'problems found' completes the claim at once."
+        },
+        "pacing_structure": {
+          "at": "middle: 45, then 'problems found', then 'ZS BUILD LOG'",
+          "note": "The eye path is clean: the number, then the noun, then the series tag at the bottom."
+        },
+        "phone_readability": {
+          "at": "upper: grey 'SECOND AI REVIEW' kicker",
+          "note": "The smallest text is the kicker, about 34 px of mid-grey on charcoal. It is legible, but lower in contrast than the rest."
+        },
+        "truthful_proof": {
+          "at": "headline: '45 problems found'",
+          "note": "It states the specific real result from the brief, with the 'SECOND AI REVIEW' context above it."
+        },
+        "visual_continuity": {
+          "at": "left: shared left margin of the kicker, 45, headline and sign-off",
+          "note": "One left edge and two colours hold it together. The large empty gap between 'problems found' and the sign-off feels slightly unresolved."
+        },
+        "voice": {
+          "at": "hero: bold grotesk yellow '45'",
+          "note": "The type and palette are clear but common stat-card styling, with less distinctive character."
+        }
+      },
+      "last_third": "The last third holds only the small yellow 'ZS BUILD LOG' tag above empty charcoal. It is a clear but light final element.",
+      "last_third_at": "bottom: yellow 'ZS BUILD LOG' tag",
+      "saw": "A dark charcoal vertical cover with a grey 'SECOND AI REVIEW' kicker, a huge yellow bold sans '45', a white bold 'problems found' and a yellow 'ZS BUILD LOG' sign-off near the bottom.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 2,
+    "duration_s": 38.581
+  },
+  "modality": "frames",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-still-49e5b823",
+  "pack_sha256": "85096ed8103ed9ab924e2d8949dfaa17bc53e2f5bfd34aaf2e12211011be10f1",
+  "ranking": [
+    "C",
+    "E",
+    "A",
+    "D",
+    "B"
+  ],
+  "run_id": "judge-20261120T065129Z-8e98cc"
+}

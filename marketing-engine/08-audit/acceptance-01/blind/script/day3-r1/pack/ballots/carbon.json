@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this is something every founder needs to hear.",
+          "note": "Uses a stock 'Stop scrolling' bait hook (capped at 2) and fails completely to tell a stranger who is speaking, what happened, or what product this is about."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, we'll share the next step, so come back and see what happens.",
+          "note": "Has no real event setup or turn—only general advice—and ends with a plea to come back and watch with no date or stake."
+        },
+        "phone_readability": {
+          "at": "Trust the process, stay consistent, and keep showing up.",
+          "note": "Although the clauses are short to say in one breath, stacking abstract clichés with no concrete nouns leaves a listener by ear with nothing specific to picture or follow."
+        },
+        "truthful_proof": {
+          "at": "Sometimes a tool you made just for yourself ends up becoming something bigger.",
+          "note": "Never states the actual canvas event at all, offering only hypothetical generalities with zero concrete facts, dates, artifacts, or numbers."
+        },
+        "visual_continuity": {
+          "at": "Building is a journey, and every day is a chance to learn.",
+          "note": "Breaks away from the vague internal-tool thought into removable motivational filler slogans, and omits any shot plan."
+        },
+        "voice": {
+          "at": "Here's the thing about building a company: the small decisions matter more than you think.",
+          "note": "Reads as interchangeable social-media motivational copy rather than a recognisable founder recounting a real decision."
+        }
+      },
+      "last_third": "The closing lines drift from generic motivational platitudes into a pure plea to come back tomorrow with no concrete next event, date, or stake.",
+      "last_third_at": "Tomorrow, we'll share the next step, so come back and see what happens.",
+      "saw": "Four short paragraphs of generic founder advice opening with a 'Stop scrolling' hook and closing with a vague teaser to return tomorrow, with no mention of Day 3, a canvas, or a shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 3 of our build in public series!",
+          "note": "Opens with a throat-clearing greeting aimed at returning viewers (capped at 2) rather than a standalone hook telling a stranger what happened."
+        },
+        "pacing_structure": {
+          "at": "Here is what that means for you.",
+          "note": "Pivots early from recounting the decision into a generic customer pitch and ends by pleading with viewers to follow along and leave comments rather than setting a real stake."
+        },
+        "phone_readability": {
+          "at": "Today, our canvas moved from a private test app into the product.",
+          "note": "Most sentences are short, plain, and easy to say in one breath, with the single defect that the stiff corporate passion sentence sounds unnatural aloud."
+        },
+        "truthful_proof": {
+          "at": "It is light. It is focused. It is simple.",
+          "note": "States that the canvas moved into the product, but asserts three product qualities and daily customer value delivery with no specific action, artifact, or measurement to support them (capped at 2)."
+        },
+        "visual_continuity": {
+          "at": "At our company, we are passionate about delivering value to our customers every single day.",
+          "note": "Jumps abruptly in tone from plain talk ('we will cut it back') into removable press-release boilerplate, and provides no shot plan."
+        },
+        "voice": {
+          "at": "At our company, we are passionate about delivering value to our customers every single day.",
+          "note": "Combines three spoken benefit bullets ('It is light. It is focused. It is simple.') with corporate mission language and a stock social call to action (capped at 2)."
+        }
+      },
+      "last_third": "The closing third drops in a corporate value-delivery slogan and fades into a standard social call to action asking viewers to follow along and comment.",
+      "last_third_at": "Follow along, and let us know what you think in the comments.",
+      "saw": "Seven short spoken paragraphs with no shot plan welcoming returning viewers to Day 3, stating that a private test canvas moved into the product, listing three short traits, inserting a corporate mission sentence, and asking viewers to follow and comment.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 3: the app we built just to test things is now part of our product.",
+          "note": "Tells a stranger in the first sentence who is speaking (builders on Day 3) and the core event; minor note that 'Day 3:' reads slightly like a label and 'the app' is not named as a canvas until sentence two."
+        },
+        "pacing_structure": {
+          "at": "But it turned out to be useful, so today we moved it into the real product.",
+          "note": "Clear setup, clean turn into today's move and load-trimming payoff, and an ending that lands on a concrete date and measurable stake ('on Day 4, I'll measure how fast it opens and show you the number'); minor note that it omits the requested shot plan."
+        },
+        "phone_readability": {
+          "at": "We made a canvas, a simple drawing space, only for ourselves.",
+          "note": "Short, plain, conversational phrasing that is effortless to say in one breath and follow by ear; minor note that the written colon after 'Day 3:' feels slightly like text copy."
+        },
+        "truthful_proof": {
+          "at": "So today I started cutting back what it loads, to keep it small.",
+          "note": "Avoids hype and backs the story with concrete actions today (moving the canvas in and trimming what it loads), with one specific defect: it names no concrete detail today on what was cut or how it proved useful, deferring the first number to tomorrow."
+        },
+        "visual_continuity": {
+          "at": "That changes how we treat it. Customers will use it now, so it has to stay light and fast.",
+          "note": "Clean causal join linking the product move directly to the lightness constraint and today's load-cutting work; minor note that paragraph two slightly restates line one's 'just to test things' and no shot plan is included."
+        },
+        "voice": {
+          "at": "So today I started cutting back what it loads, to keep it small.",
+          "note": "Candid, unhyped maker perspective that shifts naturally from 'we' to 'I' for the engineering work, with one defect: the diction stays plain and neutral enough that no phrase distinctly belongs only to this speaker."
+        }
+      },
+      "last_third": "The final third states a concrete engineering action started today (cutting what the canvas loads) and lands on a specific Day 4 accountability stake—measuring and showing how fast it opens—with no plea to watch.",
+      "last_third_at": "Tomorrow, on Day 4, I'll measure how fast it opens and show you the number.",
+      "saw": "Five plainspoken paragraphs of spoken monologue for Day 3 explaining that an internal drawing canvas moved into the product, noting work started today to trim what it loads, and committing to measure and share its open speed on Day 4, without a shot plan.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This tiny canvas just became the most game-changing part of our product.",
+          "note": "Names the canvas and product in sentence one, but relies on a stock 'most game-changing' hype hook that gives a stranger no real context on who is speaking or what the canvas does (capped at 2)."
+        },
+        "pacing_structure": {
+          "at": "Then we saw what it could really do, and everything changed.",
+          "note": "Uses a hollow cliché turn ('everything changed') and ends with vague clickbait promises ('bigger than anything we have shown so far') with no concrete event, date, or stake."
+        },
+        "phone_readability": {
+          "at": "Lighter, faster and smoother than anything else out there, honestly the best solution on the market.",
+          "note": "Runs together as a breathless wall of ad-copy fragments and stacked superlatives that sound unnatural as spoken phone monologue."
+        },
+        "truthful_proof": {
+          "at": "Lighter, faster and smoother than anything else out there, honestly the best solution on the market.",
+          "note": "Makes sweeping, misleading market-superiority superlatives ('game-changing', 'revolutionary', 'best solution on the market') and promises ('zero bloat, ever') with zero evidence (capped at 2, scored 1 as misleading)."
+        },
+        "visual_continuity": {
+          "at": "Now it lives inside the product, and it is revolutionary.",
+          "note": "Pads the middle with repetitive, removable boast sentences ('revolutionary', 'best solution on the market', 'completely transform how you work') instead of a tight causal sequence, and includes no shot plan."
+        },
+        "voice": {
+          "at": "Next, we make it even faster, and I promise you will not believe the difference.",
+          "note": "Sounds like an infomercial pitch rather than a credible founder speaking plainly, directly violating the brief's ban on hype and promises."
+        }
+      },
+      "last_third": "The final third piles on explicit promises ('I promise you will not believe the difference') and closes on vague clickbait hype with no real next step, date, or stake.",
+      "last_third_at": "What comes after that is bigger than anything we have shown so far.",
+      "saw": "A single unbroken paragraph of promotional hype claiming a private test canvas became a 'game-changing' and 'revolutionary' market-leading feature and promising dramatic future speed gains, with no shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our test app became the product.",
+          "note": "Opens directly on its 6-word hook with the builder and open canvas in frame; minor note that 'became the product' compresses 'part of the product' (clarified at 0:07) and does not yet tell a stranger what the team builds."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow is Thanksgiving. We show you how we film. No studio. No director.",
+          "note": "Sharp turn at 0:07 ('The same day, we reversed it.'), grounded 35-second cut timing, and an ending with a concrete holiday date and real commitment (shipping a behind-the-scenes shoot on Thanksgiving with no studio) and no plea to watch; minor note that the ending pivots from the canvas to filming."
+        },
+        "phone_readability": {
+          "at": "Websites, video and 3D.",
+          "note": "Crisp 2-to-9-word lines and sparse on-screen text are effortless to say in one breath and follow on a phone; minor note that back-to-back clipped fragments ('Websites, video and 3D. Not only code for sites.') sound slightly telegraphic aloud."
+        },
+        "truthful_proof": {
+          "at": "0:07 cut to the decision log, hold on the reversal line.",
+          "note": "Backs the story with a dated decision log link, a live canvas screen capture, and a reference-worthy beat: saying 'We wrote that down. The same day, we reversed it.' while cutting straight to the written reversal line on screen."
+        },
+        "visual_continuity": {
+          "at": "And it has to help a business market itself.",
+          "note": "Timed camera cuts align tightly with each spoken beat from laptop to decision log to canvas capture; minor note that jumping from 'It has to stay light.' straight to 'Websites, video and 3D' introduces broad scope without bridging how it stays light, and the spoken ending sits in a separate section below the cuts."
+        },
+        "voice": {
+          "at": "When we reverse one, we say so.",
+          "note": "Dry, candid, anti-hype builder voice that owns an immediate reversal plainly; minor note that the clipped collective 'we' stays editorial rather than letting a single person's first-person 'I' come forward."
+        }
+      },
+      "last_third": "The final third lays out pre-posting privacy checks and the 5-shot vertical camera plan, holding plain and unembellished on the speaker to camera for the Thanksgiving filming commitment rather than a call to action.",
+      "last_third_at": "5. Speaker to camera for the ending.",
+      "saw": "A structured 35-second production sheet with metadata, spoken script, timed cuts, on-screen captions, ending line, pre-post privacy checklist, and 5-shot vertical camera plan covering the same-day reversal of a private canvas into the product.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 356.761
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-script-a0e825da",
+  "pack_sha256": "7976d51d1958c4fbebb4718c16c8bdca06ffa3e1aa50a8011c15c70eac2ad324",
+  "ranking": [
+    "E",
+    "C",
+    "B",
+    "D",
+    "A"
+  ],
+  "run_id": "judge-20261120T032758Z-6b50e2"
+}

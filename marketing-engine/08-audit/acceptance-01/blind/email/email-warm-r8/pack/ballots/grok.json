@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: A quick question about new businesses",
+          "note": "The subject states a question about new businesses and leaves the sender out; the first sentence then names Devin Wiggins, the Eastside makers market, and one question."
+        },
+        "pacing_structure": {
+          "at": "I'd just like to know: do you know anyone who is starting a business and might want something like this built for them?",
+          "note": "The ask lands after who he is and what they are building, with the opt-out immediately after; the question promised in the opening waits through that product sentence."
+        },
+        "phone_readability": {
+          "at": "If a name comes to mind, a short reply is plenty.",
+          "note": "The ask can be answered with a name in one line; the company paragraph above it is one long sentence."
+        },
+        "truthful_proof": {
+          "at": "We met briefly at the Eastside makers market last spring.",
+          "note": "The market and the season are a checkable meeting, and the product is framed as 'We think' with no fake metric; the work itself is only described as an idea."
+        },
+        "visual_continuity": {
+          "at": "Thanks for reading,",
+          "note": "The note stays on one path from the market greeting through the single question to the opt-out; 'Thanks for reading,' is a small shift into a newsletter close."
+        },
+        "voice": {
+          "at": "If a name comes to mind, a short reply is plenty.",
+          "note": "That line sounds like one person making a reply easy; 'Thanks for reading,' is a stock sign-off under it."
+        }
+      },
+      "last_third": "The close invites a short reply if a name comes to mind, then gives a plain opt-out and signs off with 'Thanks for reading,' which keeps the exit easy and adds a light pleasantry.",
+      "last_third_at": "If you'd rather not get notes like this, tell me and I won't write again.",
+      "saw": "A subject line, 'A quick question about new businesses,' and a short note from Devin Wiggins to Sam that recalls the Eastside makers market last spring and asks if Sam knows someone starting a business.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We met briefly at a makers market a while back, so this may come out of the blue.",
+          "note": "The subject names the question and not the sender; the first sentence gives no name, says 'a makers market,' and places it only as 'a while back.'"
+        },
+        "pacing_structure": {
+          "at": "It's a revolutionary way to work, and we think it's the best solution out there for people starting out.",
+          "note": "A full boast paragraph sits between the meeting line and the ask; the opt-out does arrive after the question."
+        },
+        "phone_readability": {
+          "at": "Just one question: do you know anyone starting a business who would want this built for them?",
+          "note": "Paragraphs are short and that question can be answered in a line; 'game-changing,' 'revolutionary,' and '10x' clutter the read."
+        },
+        "truthful_proof": {
+          "at": "Owners get 10x more done and never miss a customer.",
+          "note": "This is stated as fact beside 'game-changing' and 'revolutionary,' with no meeting detail precise enough to check and no result a reader could verify."
+        },
+        "visual_continuity": {
+          "at": "and what we're making is game-changing.",
+          "note": "The boast, the 'revolutionary' and '10x' lines, and 'reply STOP' sit in a different voice from the personal greeting and the 'I'm not selling anything' line."
+        },
+        "voice": {
+          "at": "It's a revolutionary way to work, and we think it's the best solution out there for people starting out.",
+          "note": "Those phrases, plus 'game-changing,' '10x,' and 'reply STOP,' read as stock pitch copy rather than one person writing to Sam."
+        }
+      },
+      "last_third": "The close says a name or a quick intro is enough and 'no worries' if not, then switches to 'reply STOP' and signs only the name, so the exit reads like a list command.",
+      "last_third_at": "reply STOP and I won't write again.",
+      "saw": "A subject line, 'One question about anyone starting a business,' and a note from Devin Wiggins that calls the work game-changing and revolutionary and says owners get 10x more done.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Have you ever wondered what it would take to run a small business without burning out?",
+          "note": "The subject states the ask clearly; this first sentence does not say who is writing and opens with a general hook."
+        },
+        "pacing_structure": {
+          "at": "do you know anyone starting a business who would want this built for them?",
+          "note": "The ask and the stop line do land, after an essay paragraph and the company paragraph, so the reason he is writing to Sam comes late."
+        },
+        "phone_readability": {
+          "at": "Just one question: do you know anyone starting a business who would want this built for them?",
+          "note": "The question itself is one line; the opening is three long sentences of general business talk before the reader reaches it."
+        },
+        "truthful_proof": {
+          "at": "Good businesses tend to grow when owners focus on what matters and let the rest take care of itself.",
+          "note": "That claim has no checkable detail; the later line about the Eastside makers market last spring is the one specific event."
+        },
+        "visual_continuity": {
+          "at": "We met once at the Eastside makers market last spring.",
+          "note": "This personal fact arrives after a separate essay on burnout and 'what matters,' so the opening does not join the story that follows."
+        },
+        "voice": {
+          "at": "Have you ever wondered what it would take to run a small business without burning out?",
+          "note": "The opener, 'focus on what matters,' 'let the rest take care of itself,' and 'Best,' are stock lines rather than a phrase particular to this sender."
+        }
+      },
+      "last_third": "The close repeats the one question, tells Sam to reply with the word stop, and signs 'Best, Devin Wiggins,' so a one-line reply is possible and the sign-off is stock.",
+      "last_third_at": "reply with the word stop and I won't write again.",
+      "saw": "A subject line, 'Do you know anyone starting a business?,' and a note that opens by asking about running a business without burning out, then mentions the Eastside makers market and asks Sam for a name.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "I hope this email finds you well.",
+          "note": "The subject names the market and a quick question; the note opens with this pleasantry before saying who is writing or why."
+        },
+        "pacing_structure": {
+          "at": "Thank you for your time and consideration.",
+          "note": "The ask does appear, after the pleasantry and the bullets, and the close then adds 'would be wonderful' plus this extra thank-you and 'Best regards.'"
+        },
+        "phone_readability": {
+          "at": "do you know anyone starting a business who would want this built for them?",
+          "note": "That question can be answered in a line; the three bullets sit above it, so the phone screen shows a list before the ask."
+        },
+        "truthful_proof": {
+          "at": "Followed up with every time",
+          "note": "The three bullets state outcomes, including follow-up every time, with no example or number; the Eastside meeting is the only checkable detail."
+        },
+        "visual_continuity": {
+          "at": "Found by the right customers",
+          "note": "A dashed benefit list is dropped into the middle of the note, between the market memory and the question, in a brochure voice."
+        },
+        "voice": {
+          "at": "Thank you for your time and consideration.",
+          "note": "Benefit bullets, 'Dear Sam,' the hope-you-are-well line, 'would be wonderful,' and 'Best regards' are template phrasing."
+        }
+      },
+      "last_third": "The close allows a name or 'no thanks,' then fades into 'Thank you for your time and consideration' and 'Best regards,' so the useful exit is followed by formal pleasantries.",
+      "last_third_at": "Thank you for your time and consideration.",
+      "saw": "A subject line, 'Quick question from the Eastside makers market,' and a note that begins 'Dear Sam' and 'I hope this email finds you well,' lists three dashed benefit lines, and asks Sam for a name.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Devin from the Eastside makers market",
+          "note": "The subject names Devin and the market, and the first body sentence says they sat next to each other and he wants to tell Sam what he is working on; the referral question is not in that opening."
+        },
+        "pacing_structure": {
+          "at": "I have been meaning to tell you what I am working on.",
+          "note": "That clause is a small wind-up; the ask then sits on its own line after what they build and the no-sale line, with the way out directly under it."
+        },
+        "phone_readability": {
+          "at": "Do you know one person starting a business who might want this built for them?",
+          "note": "Each paragraph is one or two short sentences, and this ask stands alone so Sam can answer with a name."
+        },
+        "truthful_proof": {
+          "at": "We have no result to cite yet.",
+          "note": "Sitting together at the Eastside makers market last spring is checkable, the work is named as site, portfolio and booking with the owner approving it, and this line refuses a fake result."
+        },
+        "visual_continuity": {
+          "at": "We build the site, portfolio and booking for a small business, and the owner approves everything before it goes live.",
+          "note": "The path from the shared seat to the no-sale line to the one question holds; this sentence is a slightly tighter product list than the spoken opening."
+        },
+        "voice": {
+          "at": "I'm not selling you a thing in this note.",
+          "note": "That sentence, with 'We sat next to each other' and 'say so and I will stop,' is a particular person talking to Sam and giving him a reason to answer."
+        }
+      },
+      "last_third": "The question stands on its own line, then Sam is told to say so if he wants the notes to stop, and the note ends with the name, so replying is easy and the exit is honest.",
+      "last_third_at": "If you would rather not get notes like this from me, say so and I will stop.",
+      "saw": "Mail headers and the subject 'Devin from the Eastside makers market,' then a body that says they sat next to each other last spring, describes building a site, portfolio and booking, says there is no result to cite yet, and asks for one person starting a business.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 477.747
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-email-9a39e5ff",
+  "pack_sha256": "8c7a834c0eab5b9e8dd347449e37d6b3c5d84267c2121f79c05940f5b352a3e6",
+  "ranking": [
+    "E",
+    "A",
+    "C",
+    "D",
+    "B"
+  ],
+  "run_id": "judge-20261120T013306Z-0484ea"
+}

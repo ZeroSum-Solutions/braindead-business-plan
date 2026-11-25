@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our refund has one catch.",
+          "note": "The first spoken line gives the subject and a reason to stay, and it is not a stock hook; who is talking arrives only on the next line, three friends building in public."
+        },
+        "pacing_structure": {
+          "at": "The catch is that if you take the refund, we delete your account data.",
+          "note": "Setup is the no-trial choice, the turn is this catch, and the payoff is the evening log time plus a question; the ask sits in Ending and at 0:27 rather than in the script block, so the landing is slightly split."
+        },
+        "phone_readability": {
+          "at": "Would a 14-day refund make you trust a new product more than a free trial would?",
+          "note": "The body lines are short and plain in one breath; this closing comparison is the line that is harder to say cleanly aloud."
+        },
+        "truthful_proof": {
+          "at": "We logged it just before eight at night.",
+          "note": "The policy claims sit on concrete terms, a clock time, and a planned close-up of the log line that says account data is deleted on refund."
+        },
+        "visual_continuity": {
+          "at": "0:16 close on the data-deleted line",
+          "note": "Cuts follow the speech from the hook through the no-trial line, the 14-day wording, and this deletion close-up back to the builder; the on-screen ask Would a refund beat a free trial? does not match the longer spoken question."
+        },
+        "voice": {
+          "at": "We logged it just before eight at night.",
+          "note": "That clock-time line is a specific person who was there, not an interchangeable brand sign-off."
+        }
+      },
+      "last_third": "The last third is the posting checklist and shot list, which returns to the builder for the late-evening line and the closing question and crops the log so later words stay out of frame.",
+      "last_third_at": "Medium shot of the builder back at the laptop for the late-evening detail and the closing question.",
+      "saw": "A 35-second shot plan and spoken script in which a builder says they skipped a free trial for a 14-day no-questions refund that deletes account data, logged just before eight, then asks a question.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Should you trust a product before you pay for it?",
+          "note": "The first sentence is a rhetorical question, which caps opening clarity at 2; Day 6 and the company arrive only after it."
+        },
+        "pacing_structure": {
+          "at": "We're not sure it's the right call yet.",
+          "note": "The turn is the data-deletion catch, the payoff is this admission, and the piece ends on a real preference question; the how-it-works sentences delay the catch."
+        },
+        "phone_readability": {
+          "at": "There's one catch, and we want to be upfront about it.",
+          "note": "Most lines are short and plain; this filler clause is the soft extra beat that does not add a fact the ear needs."
+        },
+        "truthful_proof": {
+          "at": "We chose a 14-day money-back promise instead of a free trial.",
+          "note": "The 14 days, paying up front, no questions, and deleting account data are specific things they decided; there is no product name, clock time, or document to point at."
+        },
+        "visual_continuity": {
+          "at": "When we refund you, we also delete your account data.",
+          "note": "Each sentence follows from the choice into how the refund works and then this catch; the minor slip is that the opener asks about trust before paying while the last line asks trial versus refund."
+        },
+        "voice": {
+          "at": "We'll find out as we go.",
+          "note": "The uncertainty sounds like someone still inside the decision; Here's how it works and You pay up front slip into a help-desk voice."
+        }
+      },
+      "last_third": "The close admits they may be wrong and asks whether the viewer would rather have a free trial or a refund promise, with no follow call to action.",
+      "last_third_at": "We're not sure it's the right call yet.",
+      "saw": "A to-camera script that says the team chose a 14-day money-back promise over a free trial, explains that you pay up front and a refund deletes account data, admits they are unsure, and asks which the viewer would rather have.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 6 of building our company in public.",
+          "note": "The first sentence is a throat-clearing welcome, which caps opening clarity at 2; the refund decision is not in it."
+        },
+        "pacing_structure": {
+          "at": "If you found this helpful, like and follow for Day 7.",
+          "note": "The decision is named early and the deletion is a late turn, but the ending stacks a follow ask on the question so the payoff does not land alone."
+        },
+        "phone_readability": {
+          "at": "It is simple. It is clear. It is fair.",
+          "note": "Later lines are short and speakable, but this three-label chant gives the ear adjectives before any fact it can hold."
+        },
+        "truthful_proof": {
+          "at": "It is simple. It is clear. It is fair.",
+          "note": "Fourteen days, no questions, and deleting account data are specific, but simple, clear, fair, and a big decision are claims with nothing further to point to, so proof caps at 2."
+        },
+        "visual_continuity": {
+          "at": "Thanks for following along as we build, one day at a time.",
+          "note": "The triad leads into the refund rules, then this thank-you drops the data-deletion point for a series sign-off."
+        },
+        "voice": {
+          "at": "like and follow for Day 7",
+          "note": "The simple-clear-fair unpacking works as benefit bullets and this corporate close caps voice at 2; any host could say the welcome."
+        }
+      },
+      "last_third": "The last third leaves the refund rule for a thank-you, a like-and-follow ask, and only then the trial-versus-promise question.",
+      "last_third_at": "If you found this helpful, like and follow for Day 7.",
+      "saw": "A Day 6 welcome script that states a 14-day money-back promise with no questions and data deletion, sorts the middle into simple, clear, and fair, and ends with a like-and-follow line plus a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most game-changing decision we've ever made",
+          "note": "The first sentence is stock superlative hype: it names no speaker and does not say the decision is a refund, so a stranger only gets a boast."
+        },
+        "pacing_structure": {
+          "at": "Trust us, nothing else comes close.",
+          "note": "Hype opens, a deal appears, hype returns, and this boast lands before the question, so there is no factual payoff."
+        },
+        "phone_readability": {
+          "at": "it's revolutionary for how people try software",
+          "note": "A few fragments are short, but the opening and the best-on-the-market sentence are long stacked boasts that are hard to say in one natural breath."
+        },
+        "truthful_proof": {
+          "at": "it's the best way to try anything on the market",
+          "note": "Game-changing, revolutionary, best on the market, and nothing else comes close have no proof, and the money-back line never states the 14-day limit, so the refund sounds unbounded."
+        },
+        "visual_continuity": {
+          "at": "a refund deletes your account data, so it's a clean, total reset",
+          "note": "The so treats deletion as a benefit, and the paragraph returns to boldest and fairest boasts instead of staying with the consequence."
+        },
+        "voice": {
+          "at": "Trust us, nothing else comes close.",
+          "note": "The whole piece is an interchangeable promo voice; no line belongs to one maker."
+        }
+      },
+      "last_third": "The last third calls the choice the boldest and fairest, says nothing else comes close, and only then asks trial versus refund.",
+      "last_third_at": "Trust us, nothing else comes close.",
+      "saw": "One hype paragraph that calls the decision game-changing, says they skipped a free trial for a no-questions money-back promise that deletes account data, and claims nothing else comes close before a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this one is for you.",
+          "note": "This is a stock stop-scrolling hook, and the first sentence says neither who is talking nor that the video is about a refund."
+        },
+        "pacing_structure": {
+          "at": "What is one thing you always look for before you trust a new product?",
+          "note": "There is no turn where the decision is revealed; the ending question is a generic prompt with no payoff behind it."
+        },
+        "phone_readability": {
+          "at": "keep it simple, put people first, and stay consistent",
+          "note": "The lines are short, but they are stacked slogans with no concrete noun, and the building-our-company sentence knots a decision to an empty punchline."
+        },
+        "truthful_proof": {
+          "at": "decisions are everything",
+          "note": "The script never states the 14-day promise, the skipped trial, or the data deletion, and the trust lines have no number, name, or event behind them."
+        },
+        "visual_continuity": {
+          "at": "we made a decision, and honestly, decisions are everything",
+          "note": "The decision is announced and then dropped; the following advice sentences could be removed without losing a fact because no fact was given."
+        },
+        "voice": {
+          "at": "trust is hard to earn but easy to lose",
+          "note": "The lessons are interchangeable guru lines, including put people first and how real businesses grow, with no maker's point of view."
+        }
+      },
+      "last_third": "The ending tells the viewer to keep it simple and put people first, then asks what they look for before trusting any new product, still without the refund decision.",
+      "last_third_at": "That is how real businesses grow, one decision at a time.",
+      "saw": "A stop-scrolling script that says a decision was made while building the company, then gives general advice about customers and trust, and asks what the viewer looks for before trusting a new product.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 2,
+    "duration_s": 435.903
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-script-02d8f562",
+  "pack_sha256": "92ce106640eec87826dc99cf6426041e9bfe05dc365a7accff14bab163e53ef2",
+  "ranking": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "run_id": "judge-20261120T045714Z-fa8266"
+}

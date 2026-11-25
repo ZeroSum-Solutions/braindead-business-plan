@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-motion-block/word-caption/params",
+  "title": "word-caption parameters",
+  "description": "Speech captions in chunks of 4 words or fewer; the spoken word turns accent. Cues come from the transcript.",
+  "type": "object",
+  "properties": {
+    "cues": {
+      "type": "string",
+      "title": "Word cues, JSON [{w,s,e}] in seconds, s and e slot-local; optional b:true starts a new chunk (the daily-v1 builder sets it from measured text width)",
+      "default": "[{\"w\":\"Three\",\"s\":0.0,\"e\":0.35},{\"w\":\"friends.\",\"s\":0.35,\"e\":0.95},{\"w\":\"One\",\"s\":1.2,\"e\":1.45},{\"w\":\"company.\",\"s\":1.45,\"e\":2.05},{\"w\":\"No\",\"s\":2.3,\"e\":2.5},{\"w\":\"name\",\"s\":2.5,\"e\":2.8},{\"w\":\"yet.\",\"s\":2.8,\"e\":3.4}]"
+    }
+  },
+  "additionalProperties": false,
+  "x-block": "word-caption",
+  "x-duration_s": 4.5,
+  "x-canvas": "1080x1920@30"
+}

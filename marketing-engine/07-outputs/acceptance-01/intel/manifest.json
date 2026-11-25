@@ -1,0 +1,115 @@
+{
+  "ai_generated": false,
+  "approval_ref": null,
+  "blocked_sources": {
+    "indiehackers.com": "feed returns 404",
+    "instagram.com": "Private or logged-in scraping is not allowed; human drop-ins only",
+    "reddit.com": "HTTP 403 for anonymous clients (2026-11-19); not scraped",
+    "searchengineland.com": "HTTP 403",
+    "tiktok.com": "No scraping; human drop-ins only"
+  },
+  "content_digest": "a7ba9ebe59b1c29d948a23e7ac3e29c1a9ddb0b6d36b2e31276e857eaeea287a",
+  "created_at": "2026-11-19T21:58:51Z",
+  "creators_pending_approval": 26,
+  "creators_scanned": 26,
+  "feed_errors": [],
+  "higgsfield": [],
+  "inputs": [
+    {
+      "bytes": 9333,
+      "path": "inputs/watchlist.json",
+      "role": "input snapshot",
+      "sha256": "7344849fd10e159a316e432dde6dd1c8fa7e999390e68d466323312f21449f66"
+    },
+    {
+      "bytes": 5623,
+      "path": "inputs/seeds.json",
+      "role": "input snapshot",
+      "sha256": "b2588fdfe43859231d1643d28f882ad065fc437b02663bfc62c03523faae8e73"
+    },
+    {
+      "bytes": 5417,
+      "path": "inputs/creators-scanned.json",
+      "role": "input snapshot",
+      "sha256": "d99fa7dec41fbfe8212eb0786c53f07bd7cc931035d871f2d4bd3f3df21f8b7d"
+    },
+    {
+      "bytes": 55502,
+      "path": "inputs/source-captures.json",
+      "role": "input snapshot",
+      "sha256": "9fc614a875c1e74a093e0da4d431a97767266950c9b3df83469f06406e341289"
+    }
+  ],
+  "intel_version": "intel-v1.0.0",
+  "internal_rehearsal": false,
+  "judge": null,
+  "models": [
+    "claude-sonnet-5-5",
+    "jev-1.14.0"
+  ],
+  "notes": [
+    "26 of 26 scanned creators are still PROPOSED: a person has not approved the list (C1)",
+    "transcripts: 75 of 75 have no spoken text ({'ip_blocked': 3, 'skipped_after_block': 72}); no hook was invented"
+  ],
+  "outputs": [
+    {
+      "bytes": 187156,
+      "path": "scan.jsonl",
+      "sha256": "f30b4d67372af6bbfa3cc082301fd78b091f4b0fdab7a27749a2e2b67949c327"
+    },
+    {
+      "bytes": 188963,
+      "path": "observations.jsonl",
+      "sha256": "63f2dc39e8ea3f84dfe321a821f36ffd3158d5e617634913b6d613343c1a24ad"
+    },
+    {
+      "bytes": 705,
+      "path": "rights.json",
+      "sha256": "3fdc95f47bfadea22f97efa8258946a32b65913d1ca9441b9bcc784ecf25cd9a"
+    },
+    {
+      "bytes": 5642,
+      "path": "transcripts.json",
+      "sha256": "a2a3458155781e47c5f9709abe4290ca0ae167cc2f5fdcf73f879153ffa1a568"
+    },
+    {
+      "bytes": 164,
+      "path": "notebooklm-handoff.json",
+      "sha256": "ca889ca0211a1e97d0c0d2d01cc56ad3a2e8839e44e871d444ff5278c567c1b8"
+    }
+  ],
+  "pipeline": "intel",
+  "prompt_versions": {
+    "hook-type": "intel-hook-type-v1",
+    "idea-gates": "intel-idea-gates-v1",
+    "ideas": "intel-ideas-v1",
+    "label": "intel-label-v1",
+    "topics": "intel-topics-v1"
+  },
+  "qc": null,
+  "rights": {
+    "ai_disclosure": "Topic and why-it-worked sentences written by Claude Sonnet 5.5; classes by TypeSafe Jev; no generated media",
+    "inputs": [
+      "https://www.youtube.com/channel/UChhw6DlKKTQ9mYSpTfXUYqA",
+      "https://www.youtube.com/channel/UCPjNBjflYl0-HQtUvOx0Ibw",
+      "https://www.youtube.com/channel/UCyaN6mg5u8Cjy2ZI4ikWaug",
+      "https://hn.algolia.com/api/v1/",
+      "public blog feeds (seeds.json)"
+    ],
+    "licence": "Facts and short quotations for internal study; nothing is republished",
+    "scope": "internal research. Never posted. Quotes stay under 25 words.",
+    "source": "Public YouTube channel RSS, YouTube search suggest, Hacker News Algolia API, public blog and newsletter feeds"
+  },
+  "rows_written": {
+    "aeo_checks": 0,
+    "keywords": 8,
+    "outliers": 55,
+    "signals": 2,
+    "trends": 14
+  },
+  "run_id": "intel-20261119T215737Z-3d0c4f",
+  "schema_version": 1,
+  "source_errors": [],
+  "tools": {},
+  "uploads_scanned": 388
+}

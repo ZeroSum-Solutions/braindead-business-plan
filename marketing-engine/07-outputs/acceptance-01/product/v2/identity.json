@@ -1,0 +1,200 @@
+{
+  "changed_scenes": [
+    "s05-approve",
+    "c03-approve"
+  ],
+  "films": {
+    "v1": {
+      "16x9": "29dfb511712df273a7b72f61db20c735df46ba739cf281b0405c17b1ef6b0a11",
+      "1x1": "f1d13dc2fdb9a24375e6ebc59f70ed2d911e7455f7cc9f6a2e168b7316766e7d",
+      "9x16": "0a528bac3ed9d5daa4a604fb64b7a30f4344328358a0b5d101929108d0e17a44"
+    },
+    "v2": {
+      "16x9": "b37833c7ee2748dd4914cf13fecd9afc7bcf5bf5653d506f95bdf8f7a08c36cc",
+      "1x1": "4c80463d2ba590fb41589d3d176df6af83c05f4ac384c4fcf27c87833b1e528b",
+      "9x16": "79e0bfab71fcef212b1d6d0aa9b4ff96b0bf48eb91abd1dcb73ded4157acf035"
+    }
+  },
+  "formats": {
+    "16x9": {
+      "changed": [
+        "s05-approve"
+      ],
+      "report": {
+        "problems": [],
+        "scenes": [
+          {
+            "differing_frames": 0,
+            "frames": 150,
+            "frames_v1": 150,
+            "frames_v2": 150,
+            "id": "s01-hook",
+            "identical": true
+          },
+          {
+            "differing_frames": 0,
+            "frames": 240,
+            "frames_v1": 240,
+            "frames_v2": 240,
+            "id": "s02-inbox",
+            "identical": true
+          },
+          {
+            "differing_frames": 0,
+            "frames": 270,
+            "frames_v1": 270,
+            "frames_v2": 270,
+            "id": "s03-thread",
+            "identical": true
+          },
+          {
+            "differing_frames": 0,
+            "frames": 300,
+            "frames_v1": 300,
+            "frames_v2": 300,
+            "id": "s04-draft",
+            "identical": true
+          },
+          {
+            "differing_frames": 297,
+            "frames": 300,
+            "frames_v1": 300,
+            "frames_v2": 300,
+            "id": "s05-approve",
+            "identical": false
+          },
+          {
+            "differing_frames": 0,
+            "frames": 270,
+            "frames_v1": 270,
+            "frames_v2": 270,
+            "id": "s06-agents",
+            "identical": true
+          },
+          {
+            "differing_frames": 0,
+            "frames": 240,
+            "frames_v1": 240,
+            "frames_v2": 240,
+            "id": "s07-phone",
+            "identical": true
+          },
+          {
+            "differing_frames": 0,
+            "frames": 180,
+            "frames_v1": 180,
+            "frames_v2": 180,
+            "id": "s08-close",
+            "identical": true
+          }
+        ]
+      }
+    },
+    "1x1": {
+      "changed": [
+        "c03-approve"
+      ],
+      "report": {
+        "problems": [],
+        "scenes": [
+          {
+            "differing_frames": 0,
+            "frames": 120,
+            "frames_v1": 120,
+            "frames_v2": 120,
+            "id": "c01-hook",
+            "identical": true
+          },
+          {
+            "differing_frames": 0,
+            "frames": 180,
+            "frames_v1": 180,
+            "frames_v2": 180,
+            "id": "c02-draft",
+            "identical": true
+          },
+          {
+            "differing_frames": 207,
+            "frames": 210,
+            "frames_v1": 210,
+            "frames_v2": 210,
+            "id": "c03-approve",
+            "identical": false
+          },
+          {
+            "differing_frames": 0,
+            "frames": 120,
+            "frames_v1": 120,
+            "frames_v2": 120,
+            "id": "c04-agents",
+            "identical": true
+          },
+          {
+            "differing_frames": 0,
+            "frames": 120,
+            "frames_v1": 120,
+            "frames_v2": 120,
+            "id": "c05-close",
+            "identical": true
+          }
+        ]
+      }
+    },
+    "9x16": {
+      "changed": [
+        "c03-approve"
+      ],
+      "report": {
+        "problems": [],
+        "scenes": [
+          {
+            "differing_frames": 0,
+            "frames": 120,
+            "frames_v1": 120,
+            "frames_v2": 120,
+            "id": "c01-hook",
+            "identical": true
+          },
+          {
+            "differing_frames": 0,
+            "frames": 180,
+            "frames_v1": 180,
+            "frames_v2": 180,
+            "id": "c02-draft",
+            "identical": true
+          },
+          {
+            "differing_frames": 206,
+            "frames": 210,
+            "frames_v1": 210,
+            "frames_v2": 210,
+            "id": "c03-approve",
+            "identical": false
+          },
+          {
+            "differing_frames": 0,
+            "frames": 120,
+            "frames_v1": 120,
+            "frames_v2": 120,
+            "id": "c04-agents",
+            "identical": true
+          },
+          {
+            "differing_frames": 0,
+            "frames": 120,
+            "frames_v1": 120,
+            "frames_v2": 120,
+            "id": "c05-close",
+            "identical": true
+          }
+        ]
+      }
+    }
+  },
+  "method": "ffmpeg framemd5 of the decoded video frames of each scene interval, v1 against v2",
+  "scenes_sha256": {
+    "v1": "a78d51ce043cd89de6739d02949f05ed79bac89479fbca7e647860f3ebf06ddb",
+    "v2": "79b65c401cd324c318fadb30c1908b3febfbf92fe574a3b297182fb6273a0f7a"
+  },
+  "schema": "product-identity-2"
+}

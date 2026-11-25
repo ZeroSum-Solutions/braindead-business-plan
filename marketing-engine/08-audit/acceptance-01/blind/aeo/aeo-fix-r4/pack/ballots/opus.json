@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Fix one workflow at a time, inside the tools you already have, with no rip and replace.",
+          "note": "The answer comes first and is direct. It is thin on method, and the second line moves straight to a company introduction instead of finishing the answer."
+        },
+        "pacing_structure": {
+          "at": "## Where do the hours usually go?",
+          "note": "This section adds concrete pain examples, such as the Friday enquiry and double entry. The cost section is dense but useful, and there is little filler."
+        },
+        "phone_readability": {
+          "at": "There are five steps, and access is checked before any promise.",
+          "note": "The numbered steps scan well. The paragraph before them stacks four short claims that a phone reader has to unpack."
+        },
+        "truthful_proof": {
+          "at": "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+          "note": "A specific, checkable term with a number and a consequence. The five-hour check, 30-day defect window and linked process page support it too. This line is worth keeping as a reference."
+        },
+        "visual_continuity": {
+          "at": "## Who does the work, and who checks it?",
+          "note": "This section sits between 'who is it for' and 'what if it does not work'. It breaks the brief's order and splits the failure answer from the cost section it belongs near."
+        },
+        "voice": {
+          "at": "Zero Sum looks before it touches.",
+          "note": "Plain and confident, and it reads like a source. A few sentences are clipped to the point of stiffness."
+        }
+      },
+      "last_third": "It finishes the explanation with two concrete exits and a refund condition, not a pitch.",
+      "last_third_at": "There are two exits. If your software blocks access during the check",
+      "saw": "A page with front matter, a question H1, a two-sentence answer, then six question-headed sections: where hours go, five numbered steps, cost, fit, who does the work, and two failure exits with a refund term.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world, every business owner wants to work smarter, not harder.",
+          "note": "A known-defect preamble comes before the answer, which caps this at 2."
+        },
+        "pacing_structure": {
+          "at": "We review your workflow, then change how your existing software is set up",
+          "note": "It moves logically but stays generic. The method gives no detail beyond common sense."
+        },
+        "phone_readability": {
+          "at": "First, name the workflow that costs you the most time or money. Second, map each step",
+          "note": "Five sequential steps sit in one dense paragraph where a numbered list is the right form."
+        },
+        "truthful_proof": {
+          "at": "Cost depends on your workflow, so this page gives no price.",
+          "note": "Honest and invents no numbers, but it gives no specifics, named examples or terms the reader can check."
+        },
+        "visual_continuity": {
+          "at": "## What does it cost, and what if it does not work?",
+          "note": "The sections follow the brief's order and each answers its heading."
+        },
+        "voice": {
+          "at": "If your costliest problem is not a workflow problem, such as demand or pricing, software will not solve it.",
+          "note": "This line has real authority, but the opening cliché undercuts the voice."
+        }
+      },
+      "last_third": "It ends on a useful limit, that software will not fix demand or pricing, rather than a pitch.",
+      "last_third_at": "If your costliest problem is not a workflow problem, such as demand or pricing, software will not solve it.",
+      "saw": "A question H2 that opens with a stock preamble, then sections on what is done, cost and failure, and fit, with the steps written as one prose paragraph.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Welcome. Name the one workflow that costs you the most time or money",
+          "note": "'Welcome.' is a preamble before the answer, which caps this at 2. Otherwise the answer is direct."
+        },
+        "pacing_structure": {
+          "at": "We look forward to working with you. Contact us today to book a workflow review.",
+          "note": "The page ends in a padded pitch line instead of finishing the explanation."
+        },
+        "phone_readability": {
+          "at": "1. You name the workflow and give us access to the tools involved.",
+          "note": "The numbered steps are short and scan well on a phone."
+        },
+        "truthful_proof": {
+          "at": "- Fewer repeated entries",
+          "note": "The outcome bullets are asserted with no proof. Nothing on the page is specific or checkable, though there are no superlatives."
+        },
+        "visual_continuity": {
+          "at": "What you can expect:",
+          "note": "An outcome list is placed inside the how-it-works section, which mixes results into the method."
+        },
+        "voice": {
+          "at": "We look forward to working with you.",
+          "note": "Template courtesy lines at the start and end make it read like stock copy, not a source."
+        }
+      },
+      "last_third": "It trails into a generic sales pitch with 'Contact us today'.",
+      "last_third_at": "Contact us today to book a workflow review.",
+      "saw": "A question H2 that opens with 'Welcome.', then a five-step list, an outcomes list, cost and failure, fit, and a closing call to book.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Start by finding the one workflow that costs you the most time or money, then check whether the tools you already subscribe to can do the job.",
+          "note": "It answers the question at once with an action. 'Most can be set up better' is an unsupported generalisation."
+        },
+        "pacing_structure": {
+          "at": "Your time is needed in three places: choosing the workflow, answering questions while we map it, and joining the test.",
+          "note": "It answers the time cost concretely. Some padding comes from the duplicated 'what we do' section."
+        },
+        "phone_readability": {
+          "at": "1. **Pick the workflow.** You and we agree on the one process that costs the most.",
+          "note": "The bold lead-ins make the steps easy to scan on a phone."
+        },
+        "truthful_proof": {
+          "at": "We read the documentation for the software you already pay for and note which features cover each step.",
+          "note": "It names a concrete mechanism but gives no terms, figures or examples to check. 'A few short sessions' is vague."
+        },
+        "visual_continuity": {
+          "at": "### What do we actually do?",
+          "note": "It overlaps the step-by-step section that follows, but the order otherwise matches the brief."
+        },
+        "voice": {
+          "at": "We do not publish a standard price here because we cannot support one without seeing your process.",
+          "note": "A plain, credible editorial stance on why there is no price."
+        }
+      },
+      "last_third": "It closes the fit section with a clear scope rule and no pitch.",
+      "last_third_at": "It also does not suit owners looking to fix every process at once. We work on one workflow at a time.",
+      "saw": "A question H2 with a direct three-sentence answer, then sections on what is done, six bolded numbered steps, cost and failure, and fit.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "It is the best solution on the market for owners who want revolutionary results",
+          "note": "The answer starts directly but quickly turns into hype, which misleads more than it informs."
+        },
+        "pacing_structure": {
+          "at": "The outcome is a business that moves faster than you ever thought possible",
+          "note": "Filler promises replace substance throughout the page."
+        },
+        "phone_readability": {
+          "at": "First, we find the workflow that drains your business the most. We have an unrivaled eye for it.",
+          "note": "All five steps sit in one dense paragraph full of filler."
+        },
+        "truthful_proof": {
+          "at": "Our approach is simply unbeatable, and owners in every industry love the outcome.",
+          "note": "Unsupported superlatives with no proof at all, which caps this hard. It is misleading."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost, and what if it does not work?",
+          "note": "The headings follow the brief, but the section never gives a cost or a real failure answer."
+        },
+        "voice": {
+          "at": "If you are hungry for change, this is your moment.",
+          "note": "Ad copy, not an authoritative source."
+        }
+      },
+      "last_third": "It trails into a sales pitch and a call to action.",
+      "last_third_at": "Ready to see what your own tools can really do? Let's make it happen.",
+      "saw": "A question H2 with a hype-filled answer, a prose step paragraph, a cost section built on superlatives, and a fit section that ends in a call to action.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 48.657
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-aeo-1850ec73",
+  "pack_sha256": "791565a5945292b14986c0dca3582b648eb39e78142f1859bc9bd1b94795a9b5",
+  "ranking": [
+    "A",
+    "D",
+    "B",
+    "C",
+    "E"
+  ],
+  "run_id": "judge-20261120T070110Z-32f444"
+}

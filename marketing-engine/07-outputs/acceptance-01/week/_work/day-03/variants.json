@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "We said never. Then we reversed.",
+      "type": "confession"
+    },
+    {
+      "text": "The canvas was never for sale.",
+      "type": "reveal"
+    },
+    {
+      "text": "We built it to never sell.",
+      "type": "confession"
+    },
+    {
+      "text": "Ten tickets built an unsellable canvas.",
+      "type": "number"
+    },
+    {
+      "text": "We reversed our canvas decision.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our test app became the product.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why did we reverse the canvas?",
+      "type": "question"
+    },
+    {
+      "text": "Can a product stay light?",
+      "type": "question"
+    },
+    {
+      "text": "Launch is January 14. Plans changed.",
+      "type": "stakes"
+    },
+    {
+      "text": "Websites, video, 3D, one canvas.",
+      "type": "reveal"
+    },
+    {
+      "text": "It has to stay light.",
+      "type": "stakes"
+    },
+    {
+      "text": "Heavy canvas, dead product.",
+      "type": "stakes"
+    },
+    {
+      "text": "We wrote \"never sold.\" We were wrong.",
+      "type": "confession"
+    },
+    {
+      "text": "I was wrong about the canvas.",
+      "type": "confession"
+    },
+    {
+      "text": "Not just code for websites.",
+      "type": "contrarian"
+    },
+    {
+      "text": "A canvas for more than code.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We'll use it to market ourselves.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our own marketing will run on it.",
+      "type": "reveal"
+    },
+    {
+      "text": "Private test app, now the product.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Never sold, until now.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Study and testing only. Not anymore.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "One decision flipped the canvas plan.",
+      "type": "reveal"
+    },
+    {
+      "text": "The canvas can't get heavy.",
+      "type": "stakes"
+    },
+    {
+      "text": "Lightweight, or it doesn't ship.",
+      "type": "stakes"
+    },
+    {
+      "text": "Why 3D lives on our canvas",
+      "type": "question"
+    },
+    {
+      "text": "Video, 3D, websites: one place.",
+      "type": "reveal"
+    },
+    {
+      "text": "A business needs more than code.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Marketing takes more than a website.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Sell and build, in parallel.",
+      "type": "contrarian"
+    },
+    {
+      "text": "No gates between selling and building.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Selling while we build.",
+      "type": "relatable"
+    },
+    {
+      "text": "What happens when tests become product?",
+      "type": "question"
+    },
+    {
+      "text": "We built it for study only.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Nobody was meant to buy this.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Now it's part of the product.",
+      "type": "reveal"
+    },
+    {
+      "text": "The 2027 launch now includes it.",
+      "type": "stakes"
+    },
+    {
+      "text": "Ten tickets planned, then we flipped.",
+      "type": "number"
+    },
+    {
+      "text": "Ten tickets. One reversal.",
+      "type": "number"
+    },
+    {
+      "text": "Why must the canvas stay light?",
+      "type": "question"
+    },
+    {
+      "text": "Light enough for any business.",
+      "type": "stakes"
+    },
+    {
+      "text": "We'd never have said this before.",
+      "type": "confession"
+    },
+    {
+      "text": "Plans change. Ours just did.",
+      "type": "relatable"
+    },
+    {
+      "text": "Private tests can become the product.",
+      "type": "contrarian"
+    },
+    {
+      "text": "The canvas also markets us.",
+      "type": "reveal"
+    },
+    {
+      "text": "We built the canvas first, privately.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Light first. Everything else second.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Our canvas just got a new job.",
+      "type": "reveal"
+    },
+    {
+      "text": "Would you reverse a decision this big?",
+      "type": "question"
+    },
+    {
+      "text": "We changed our minds on one thing.",
+      "type": "relatable"
+    },
+    {
+      "text": "Bloat would kill this canvas.",
+      "type": "stakes"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_e4cad5e4ee5dee5960da",
+      "hook_type": "reveal",
+      "similarity": 0.3884,
+      "source_url": "https://www.youtube.com/shorts/L2acYRMzig8",
+      "text": "AI made Box features obsolete before launch"
+    },
+    {
+      "hook_id": "hok_4ad102adcb9468cbbf5e",
+      "hook_type": "number",
+      "similarity": 0.3697,
+      "source_url": "https://www.youtube.com/shorts/YTEwtezeKik",
+      "text": "The million-dollar business hiding your private photos"
+    },
+    {
+      "hook_id": "hok_ed81a6232d1cae771832",
+      "hook_type": "reveal",
+      "similarity": 0.3636,
+      "source_url": "https://www.youtube.com/watch?v=B7b_2LaWOzs",
+      "text": "I built this app on the side for fun. It just hit $100K"
+    },
+    {
+      "hook_id": "hok_23376e51cfa8a6f37717",
+      "hook_type": "reveal",
+      "similarity": 0.3621,
+      "source_url": "https://www.youtube.com/shorts/2BZ38nJ9ItY",
+      "text": "The billion-dollar app built around one addictive loop"
+    },
+    {
+      "hook_id": "hok_131c07e0d1c3630af431",
+      "hook_type": "reveal",
+      "similarity": 0.36,
+      "source_url": "https://www.youtube.com/watch?v=s7KgTX6psWU",
+      "text": "I Tested Meta's Orion Holographic AR Glasses"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Hey everyone, welcome to Day 6 of building our company in public. Today we made a big decision: a 14-day money-back promise instead of a free trial.
+
+It is simple. It is clear. It is fair.
+
+Simple, because you pay and you try it. Clear, because you have fourteen days to ask for your money back. Fair, because we ask no questions when you do.
+
+One thing to know: a refund deletes your account data. We chose that on purpose.
+
+Thanks for following along as we build, one day at a time. If you found this helpful, like and follow for Day 7. And tell me: would you pick a free trial or a money-back promise?

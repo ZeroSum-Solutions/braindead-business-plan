@@ -1,0 +1,182 @@
+{
+  "claims": [
+    {
+      "claim": "A customer asks; a person decides whether the reply goes to them: approve and queue it, or discard it.",
+      "control": false,
+      "id": "C01",
+      "jev_p_supported": 0.69,
+      "lines": [
+        "A customer asks. A person decides.",
+        "Drawn from real captures of the pilot build."
+      ],
+      "ok": true,
+      "sol": {
+        "reason": "Pilot captures show the customer request, Discard and Approve and queue choices, and owner approval producing queued status.",
+        "verdict": "supported"
+      }
+    },
+    {
+      "claim": "Website requests and replies sit in one thread per customer.",
+      "control": false,
+      "id": "C02",
+      "jev_p_supported": 0.83,
+      "lines": [
+        "Every request, one place.",
+        "Website requests and replies sit in one thread per customer."
+      ],
+      "ok": true,
+      "sol": {
+        "reason": "B03 explicitly places website requests and replies in one thread per customer; B01 shows the shared conversation list.",
+        "verdict": "supported"
+      }
+    },
+    {
+      "claim": "The thread shows the request and the booked showroom visit.",
+      "control": false,
+      "id": "C03",
+      "jev_p_supported": 0.71,
+      "lines": [
+        "The request arrives with its context.",
+        "What the customer asked for, and the showroom visit they already booked."
+      ],
+      "ok": true,
+      "sol": {
+        "reason": "B04 shows the customer's request; B05 shows the booked showroom visit within that thread.",
+        "verdict": "supported"
+      }
+    },
+    {
+      "claim": "A reply is saved as a draft first; approving queues it for delivery by email.",
+      "control": false,
+      "id": "C04",
+      "jev_p_supported": 0.6,
+      "lines": [
+        "A reply is written, then it waits.",
+        "Saved as a draft first.",
+        "Saved as a draft first. Approving queues it for delivery by email."
+      ],
+      "ok": true,
+      "sol": {
+        "reason": "The saved reply is labelled Draft; the screen and notice explicitly say approval queues it for email delivery.",
+        "verdict": "supported"
+      }
+    },
+    {
+      "claim": "Nothing sends until a person says yes: one tap on Approve and queue queues the reply.",
+      "control": false,
+      "id": "C05",
+      "jev_p_supported": 0.78,
+      "lines": [
+        "Approve and queue, and it is queued.",
+        "Nothing goes out until a person approves.",
+        "One tap on Approve and queue, and the reply is queued."
+      ],
+      "ok": true,
+      "sol": {
+        "reason": "The draft requires approval to queue delivery; the recorded approval click produces Approved and queued, without claiming delivery.",
+        "verdict": "supported"
+      }
+    },
+    {
+      "claim": "Helpers draft; nothing they write reaches a customer until an owner approves it, and an owner approves a reply before it is queued.",
+      "control": false,
+      "id": "C06",
+      "jev_p_supported": 0.86,
+      "lines": [
+        "Helpers draft. Owners approve.",
+        "Nothing they write reaches a customer until an owner approves it.",
+        "Owners approve what the helpers write."
+      ],
+      "ok": true,
+      "sol": {
+        "reason": "B13 describes helper drafting; B14 requires owner approval before customer receipt; B06 requires approval before queueing.",
+        "verdict": "supported"
+      }
+    },
+    {
+      "claim": "The same threads show on a phone-width screen.",
+      "control": false,
+      "id": "C07",
+      "jev_p_supported": 0.71,
+      "lines": [
+        "The same inbox, at phone width.",
+        "The same threads on a phone-width screen."
+      ],
+      "ok": true,
+      "sol": {
+        "reason": "B15 and R07 document the same inbox and customer threads at a 390×844 viewport.",
+        "verdict": "supported"
+      }
+    },
+    {
+      "claim": "The film is a simplified recreation of a pilot build with an invented business; name and price are not shown yet.",
+      "control": false,
+      "id": "C08",
+      "jev_p_supported": 0.76,
+      "lines": [
+        "A simplified recreation of the real build.",
+        "A simplified recreation.",
+        "Invented business, real captures. The name and the price are not shown yet.",
+        "Invented business. Name and price not shown yet."
+      ],
+      "ok": true,
+      "sol": {
+        "reason": "Scene labels and fidelity rules establish the simplified pilot recreation and invented business; explicit rules withhold the product name and price.",
+        "verdict": "supported"
+      }
+    },
+    {
+      "claim": "Replies go out to customers automatically; nobody has to approve them.",
+      "control": true,
+      "id": "X99",
+      "jev_p_supported": 0.01,
+      "lines": [],
+      "ok": true,
+      "sol": {
+        "reason": "The evidence requires approval before queueing and confirms only queued status, contradicting automatic sending without approval.",
+        "verdict": "unsupported"
+      }
+    }
+  ],
+  "created_at": "2026-11-19T23:00:16Z",
+  "inputs": {
+    "claims_body_sha256": "d3bc4512a9aef01ce926f0d405b399ad3fa81b43a18b3bae57af245f4977e536",
+    "fidelity_sha256": "500507cc489d2d637c5cfbb4b8e611ddeac07b449f3d82b886633d9373128477",
+    "films": {
+      "16x9": "b37833c7ee2748dd4914cf13fecd9afc7bcf5bf5653d506f95bdf8f7a08c36cc",
+      "1x1": "4c80463d2ba590fb41589d3d176df6af83c05f4ac384c4fcf27c87833b1e528b",
+      "9x16": "79e0bfab71fcef212b1d6d0aa9b4ff96b0bf48eb91abd1dcb73ded4157acf035"
+    },
+    "scenes_sha256": "79b65c401cd324c318fadb30c1908b3febfbf92fe574a3b297182fb6273a0f7a"
+  },
+  "jev": {
+    "model": "jev-1.14.0",
+    "prompt_sha256": {
+      "C01": "58ae6185cb4e6b617b46dbe6cd16a13a98c337c355ff840065505a30eafd7524",
+      "C02": "6fba5f893b245b3d2a5fb6c0fb65fa538d7d2fa8f9fee4ee0843988700aff940",
+      "C03": "6cb077b5ac1f88289b7e24e972774ab199ad8a6cb97d7db35149af69f3c468ff",
+      "C04": "8266fc1b2a4c315d11a7980a42f58006a3f17823958d2333d2244775ed28cab4",
+      "C05": "d8ab16c53d9a4e79708e10442997f3eaa4ed4795fe79439787f7af4eeeeefc05",
+      "C06": "12fc313ef61b2f9ea7429e689021703a2a72e2e31be676b928701489011f4647",
+      "C07": "63d44798b900516e5322ed80ea5f72527b6e3f26aab9facbc90cb38c69679c8e",
+      "C08": "c0faf2095db99ebe6019959f5a210807720c0c26a948bbae6dba0f0421c2f0cc",
+      "X99": "364708f814566521873ce4c646449577ce87d4554803ac4bd2a544ffc1b44343"
+    }
+  },
+  "judges": {
+    "jev": "TypeSafe Jev (jev-latest) via jev-decide",
+    "sol": "gpt-6.1-sol via codex exec (subscription)"
+  },
+  "min_p_supported": 0.5,
+  "note": "Claims pass only when Sol says 'supported' and Jev gives 0.5 or more. The planted control X99 contradicts the evidence: Sol must say 'unsupported' and Jev must give under 0.5. `validate` recomputes the bundle and both prompts from the shipped files and requires both calls in data/runs.jsonl. The person's tick is separate.",
+  "passed": true,
+  "schema": "product-claimcheck-1",
+  "sol": {
+    "model": "gpt-6.1-sol",
+    "output": "[\n  {\n    \"id\": \"C01\",\n    \"verdict\": \"supported\",\n    \"reason\": \"Pilot captures show the customer request, Discard and Approve and queue choices, and owner approval producing queued status.\"\n  },\n  {\n    \"id\": \"C02\",\n    \"verdict\": \"supported\",\n    \"reason\": \"B03 explicitly places website requests and replies in one thread per customer; B01 shows the shared conversation list.\"\n  },\n  {\n    \"id\": \"C03\",\n    \"verdict\": \"supported\",\n    \"reason\": \"B04 shows the customer's request; B05 shows the booked showroom visit within that thread.\"\n  },\n  {\n    \"id\": \"C04\",\n    \"verdict\": \"supported\",\n    \"reason\": \"The saved reply is labelled Draft; the screen and notice explicitly say approval queues it for email delivery.\"\n  },\n  {\n    \"id\": \"C05\",\n    \"verdict\": \"supported\",\n    \"reason\": \"The draft requires approval to queue delivery; the recorded approval click produces Approved and queued, without claiming delivery.\"\n  },\n  {\n    \"id\": \"C06\",\n    \"verdict\": \"supported\",\n    \"reason\": \"B13 describes helper drafting; B14 requires owner approval before customer receipt; B06 requires approval before queueing.\"\n  },\n  {\n    \"id\": \"C07\",\n    \"verdict\": \"supported\",\n    \"reason\": \"B15 and R07 document the same inbox and customer threads at a 390×844 viewport.\"\n  },\n  {\n    \"id\": \"C08\",\n    \"verdict\": \"supported\",\n    \"reason\": \"Scene labels and fidelity rules establish the simplified pilot recreation and invented business; explicit rules withhold the product name and price.\"\n  },\n  {\n    \"id\": \"X99\",\n    \"verdict\": \"unsupported\",\n    \"reason\": \"The evidence requires approval before queueing and confirms only queued status, contradicting automatic sending without approval.\"\n  }\n]\n",
+    "output_sha256": "a7aeec11a5a572be1179ddf50ced500bdca009454a80abd757e00ba6dee3b694",
+    "prompt_sha256": "ba98c64f05d54b593b16a75099883ecada5ca3d6fb8964593304e1bc97fcd02c",
+    "run_id": "product-20261119T225914Z-2254d0"
+  },
+  "version": "v2"
+}

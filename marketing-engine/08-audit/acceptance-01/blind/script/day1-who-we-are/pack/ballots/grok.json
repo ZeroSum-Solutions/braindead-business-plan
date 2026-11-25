@@ -1,0 +1,217 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Fifteen names. Three people. We had to pick one today.",
+          "note": "A stranger gets a count, a trio, and a same-day deadline in the first breath, which is a reason to stay. The speaker’s name and the company are not in that opening, so it stays at 4."
+        },
+        "pacing_structure": {
+          "at": "The one that nearly won, and why it lost. The pick.",
+          "note": "The turn is labeled here and never played. The ending does land on “Friends and family get it on January 14” and filming the parts that go wrong."
+        },
+        "phone_readability": {
+          "at": "What we're building, in one sentence a stranger understands.",
+          "note": "The opening and the January 14 line are easy to say in one breath. This line is a note to the maker, not speech to camera, which is the one defect."
+        },
+        "truthful_proof": {
+          "at": "The one that nearly won, and why it lost.",
+          "note": "This claims a near-miss and a reason, but no losing name and no reason are given, and the winner is the placeholder “[NAME].” Unsupported story claims cap this at 2."
+        },
+        "visual_continuity": {
+          "at": "Who we are, one line each.",
+          "note": "The spoken hook is followed by a slate cue. Talk jumps to a shot list and only returns to speech at “[NAME].”"
+        },
+        "voice": {
+          "at": "We're filming all of it, including the parts that go wrong.",
+          "note": "That is a stance, not a brand line. The shot-list middle has no person in it, so a keeper line stays at 4."
+        }
+      },
+      "last_third": "The date is spoken and the last sentence commits to showing failures, but the name payoff is still the blank “[NAME].”",
+      "saw": "Three short opening lines about fifteen names and three people who must pick one today, then a list of beats (who they are, the near-miss, the pick, buying the domain), then “[NAME],” January 14, and filming what goes wrong.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey, quick question: what do you call something that's about to change everything?",
+          "note": "A rhetorical question and a stock hook. The first sentence does not say who is talking. That caps opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "Follow along, because friends and family get it on January 14.",
+          "note": "The turn, “we finally picked the one,” never pays off with the name. The end asks the viewer to follow and uses the date as the bait."
+        },
+        "phone_readability": {
+          "at": "We're building something revolutionary, a total game-changer, the best solution on the market, and we're filming every step of the way to launch.",
+          "note": "One stacked sentence of slogans, hard to say in one breath and hard to follow by ear. The 10x sentence has the same problem, so this is 2."
+        },
+        "truthful_proof": {
+          "at": "Honestly, this is going to be 10x better than anything you've tried, and thousands of people are going to love it.",
+          "note": "Also “a total game-changer” and “the best solution on the market.” No name, number, or event backs them. A viewer would be misled, so this is 1."
+        },
+        "visual_continuity": {
+          "at": "And we finally picked the one. I'm so excited to show you.",
+          "note": "The pick is announced and then dropped. The next line, “We're building something revolutionary,” does not follow from a naming choice, and the name never appears."
+        },
+        "voice": {
+          "at": "I'm so excited to show you.",
+          "note": "Excitement plus “game-changer” is an interchangeable launch voice. “Fifteen names, three founders, zero sleep” is trailer cadence, not a point of view only this speaker would hold."
+        }
+      },
+      "last_third": "The close leads with 10x and thousands, then “Follow along,” and only then the January 14 line.",
+      "saw": "A speaker asks what you call something about to change everything, says three founders spent one day on fifteen names and picked one, then calls the build a revolutionary game-changer that will be 10x and loved by thousands, and closes on follow along and January 14.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Did you know that choosing the right name for your company is one of the most important decisions you will ever make?",
+          "note": "The known “Did you know” stock hook. It does not say who is talking, and it frames advice about “your company,” so a scrolling stranger would stop. Score 1."
+        },
+        "pacing_structure": {
+          "at": "Follow along, and friends and family get it on January 14.",
+          "note": "There is no turn; the body is a tip list. The end is a follow line with the date attached."
+        },
+        "phone_readability": {
+          "at": "Take your time.",
+          "note": "Most lines are short and plain enough to say in one breath. The one hard line is the long “Did you know” opener, so this is 3."
+        },
+        "truthful_proof": {
+          "at": "A great name can make or break a business.",
+          "note": "A make-or-break claim with no case, number, or shortlist. Fifteen candidates, three founders, and a one-day pick are never stated. Score 1."
+        },
+        "visual_continuity": {
+          "at": "Success takes hard work, passion, and a little bit of luck. We are filming this whole journey as we build.",
+          "note": "Any advice line could be cut without a gap. The thread breaks where a proverb jumps to “we are filming.”"
+        },
+        "voice": {
+          "at": "Don't be afraid to fail, because every journey starts with a single step.",
+          "note": "A proverb stack. “trust your gut” and “hard work, passion, and a little bit of luck” could be any poster. No single speaker."
+        }
+      },
+      "last_third": "January 14 arrives only after “Follow along,” pasted onto advice that never introduced their company or their choice.",
+      "saw": "It opens with “Did you know,” gives general advice about choosing a company name, then says they are filming the journey and that friends and family get it on January 14.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey, we're three founders, and we just started a company.",
+          "note": "“Hey” is a throat-clearing opener, which caps this at 2. The same sentence does say three founders just started a company, but it gives no reason to keep listening."
+        },
+        "pacing_structure": {
+          "at": "Our first job was the name.",
+          "note": "The turn is here, and crossing names off follows. The payoff, “That's the name we're going with,” does not give the name, and “stay tuned” sits before the January 14 landing. One defect, so 3."
+        },
+        "phone_readability": {
+          "at": "We wrote down fifteen candidates and gave ourselves one day to pick.",
+          "note": "Short, plain, and one breath. The minor note is that “you get it first” and the next sentence both say friends and family."
+        },
+        "truthful_proof": {
+          "at": "That's the name we're going with.",
+          "note": "Fifteen candidates and one day are real counts. The name is never said, “building something together” names no product, and “known each other a while” has no time or place. Unsupported claims cap this at 2."
+        },
+        "visual_continuity": {
+          "at": "Our first job was the name. We wrote down fifteen candidates and gave ourselves one day to pick.",
+          "note": "This join holds: who they are, then the first job, then the method. The minor note is that “so stay tuned” can be cut without a gap before the date."
+        },
+        "voice": {
+          "at": "I'm one of the three, and the other two are right here with me.",
+          "note": "A person standing with the other two, not a brand slogan. The one defect is “so stay tuned,” which any channel could say."
+        }
+      },
+      "last_third": "It does say friends and family get it on January 14, after “stay tuned” and a second pass at the same idea, and it still never says the name.",
+      "saw": "One of three founders says it is day one of filming to launch, they chose a company name from fifteen candidates in one day by crossing names off until one was left, and friends and family get it on January 14.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to our channel!",
+          "note": "Throat-clearing only. No speaker, no company story, no reason to stay. A stranger in a feed would stop, so this is 1."
+        },
+        "pacing_structure": {
+          "at": "Don't forget to like, follow, and subscribe so you never miss an update.",
+          "note": "The turn, “picked one,” never pays off with a name. The piece ends on “Thanks for watching, and see you in the next video!” after the date has already gone by."
+        },
+        "phone_readability": {
+          "at": "Friends and family get it on January fourteenth.",
+          "note": "Easy to say. The one defect is the menu “an honest look,” “real moments,” and “lessons,” which the ear cannot separate because they mean the same thing."
+        },
+        "truthful_proof": {
+          "at": "At our company, we believe in quality, trust, and innovation.",
+          "note": "“delivering real value” and the three expectation lines have nothing you can point to. “fifteen name ideas” is a real count, but the empty promises cap this at 2."
+        },
+        "visual_continuity": {
+          "at": "chose the name that felt right for us.",
+          "note": "The next sentence leaves the pick for “we believe in quality, trust, and innovation.” Before that, “Here is what you can expect from us” already swapped the story for a menu."
+        },
+        "voice": {
+          "at": "One, an honest look at how we build.",
+          "note": "Numbered benefit lines, then “like, follow, and subscribe” and “Thanks for watching.” Benefit bullets plus a corporate close cap voice at 2."
+        }
+      },
+      "last_third": "January fourteenth is said, then the landing is like, follow, subscribe, and see you in the next video.",
+      "saw": "A channel welcome lists three things viewers can expect, says three founders picked one of fifteen name ideas on day one, states quality, trust, and innovation, says friends and family get it on January fourteenth, and ends on like, follow, and subscribe.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 395.111
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-script-4d3acdc2",
+  "pack_sha256": "5ce895cbdd801b179ca262f1d4669f547b40b665132941eb985ce21c7f852953",
+  "ranking": [
+    "D",
+    "A",
+    "E",
+    "B",
+    "C"
+  ],
+  "run_id": "judge-20261119T114445Z-913242"
+}

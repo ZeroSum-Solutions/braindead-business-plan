@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We decided there will be no free trial.",
+          "note": "The first line is the decision itself, not a stock hook. The speaker is named in the next line, so who is talking arrives one sentence late."
+        },
+        "pacing_structure": {
+          "at": "We said no to all three.",
+          "note": "The turn comes on 'said no to all three', and the payoff is the refund. But the script places a launch-plan line after the question, so it does not end on the question."
+        },
+        "phone_readability": {
+          "at": "If you change your mind in the first 14 days, you can ask for your money back, and we won't ask why.",
+          "note": "The words are plain and conversational, and the line is sayable in one breath. The sentences are short throughout."
+        },
+        "truthful_proof": {
+          "at": "We talked about a free trial, a cheaper first month, and a higher first month. We said no to all three.",
+          "note": "Every stated fact matches the brief: three rejected options, normal rate, 14 days, no questions, data deleted. Nothing is invented."
+        },
+        "visual_continuity": {
+          "at": "Here is what we chose instead.",
+          "note": "This line joins the rejected options to the chosen policy cleanly. But the brief asked for a cut sheet and shot plan, and none is given."
+        },
+        "voice": {
+          "at": "We think that is simpler and more honest than a trial.",
+          "note": "One line gives a point of view. Otherwise the voice is neutral and could belong to any team."
+        }
+      },
+      "last_third": "The last third holds the viewer question and a plain preview of the next topic. It is true, but it ends on the teaser instead of the question.",
+      "last_third_at": "Tomorrow, we talk about our launch plan.",
+      "saw": "A plain spoken script of about seven short paragraphs that opens on the no-free-trial decision, introduces three friends on day 6 of 58, lists the three rejected options, explains the normal-rate first month, the 14-day refund and the data deletion, asks one question and previews the launch plan; it has no cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 6 of our 58-day build in public series.",
+          "note": "This is a throat-clearing opener. It gives no hook and no reason to keep listening."
+        },
+        "pacing_structure": {
+          "at": "Next, the launch plan. Thanks for watching, and follow along for more.",
+          "note": "There is no turn, only a list of facts. The question is buried after a stock sign-off."
+        },
+        "phone_readability": {
+          "at": "The first month is charged at the normal tier rate.",
+          "note": "'Normal tier rate' is document language and stiff to say aloud. The rest is short and easy."
+        },
+        "truthful_proof": {
+          "at": "The first month is charged at the normal tier rate.",
+          "note": "The facts are accurate but pasted straight from the brief. Nothing grounds them in a moment that happened."
+        },
+        "visual_continuity": {
+          "at": "We rejected a free trial, a cheaper first month, and a higher first month.",
+          "note": "The rejected options come after the chosen policy, so the order reads backwards. There is no cut sheet or shot plan."
+        },
+        "voice": {
+          "at": "Thanks for watching, and follow along for more.",
+          "note": "This is an interchangeable creator sign-off. No phrase shows a person with a view."
+        }
+      },
+      "last_third": "The last third fades into a stock follow call before the question, so it does not land on anything specific.",
+      "last_third_at": "Thanks for watching, and follow along for more.",
+      "saw": "A short script that opens with a welcome greeting, restates the facts almost word for word from the brief, previews the launch plan, adds a thanks-and-follow line, and ends with a refund-versus-trial question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our refund has one catch.",
+          "note": "This is a specific, honest hook: the catch turns out to be the data deletion. The speaker is introduced in the next line."
+        },
+        "pacing_structure": {
+          "at": "0:20-0:26 Front-facing shot across the desk",
+          "note": "The cuts end at 0:26 against a 35-second target. The catch is paid off, but the normal-rate fact and the launch-plan preview are missing."
+        },
+        "phone_readability": {
+          "at": "Under that policy, a refund means deleting the account data.",
+          "note": "Most lines are short. This one is stiff ('Under that policy') and harder to say naturally."
+        },
+        "truthful_proof": {
+          "at": "On November 17, we decided against a free trial.",
+          "note": "The November 17 date is not among the given facts, yet it is stated as true and shown on screen. That breaks the facts-only rule."
+        },
+        "visual_continuity": {
+          "at": "Locked phone close-up on the decision log entry, November 17 readable",
+          "note": "Each shot maps to a script line, and the ending question matches the on-screen text. The thread holds between script and shots."
+        },
+        "voice": {
+          "at": "Our refund has one catch.",
+          "note": "The hook shows some candour. The script lines themselves read flat and procedural."
+        }
+      },
+      "last_third": "The last third is the checklist and shot list. They plan a clear ending beat with the builder looking up for the question, held for a moment.",
+      "last_third_at": "Front-facing shot across the desk: builder looks up from the laptop toward the camera for the ending question (about 6 seconds).",
+      "saw": "A production pack with front matter, a hook, a six-line script, timed cuts, on-screen text, a caption, a pre-post checklist and a four-shot list. It states a November 17 decision date and omits the normal-rate first month, the rejected options and the launch-plan preview.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We just made the boldest call of our whole company, and it's a game-changer!",
+          "note": "This is a stock hype hook with a superlative, so the cap applies."
+        },
+        "pacing_structure": {
+          "at": "So tell me: would you rather try free, or have a refund promise?",
+          "note": "It ends on the one question, which works. The hype hook promises a turn the script never delivers."
+        },
+        "phone_readability": {
+          "at": "We said no to a free trial, no to a cheaper first month, and no to a higher first month.",
+          "note": "The repeated 'no to' is easy to say. The single block has no breath breaks marked."
+        },
+        "truthful_proof": {
+          "at": "Here's the revolutionary part: there is no free trial.",
+          "note": "'Revolutionary', 'game-changer' and 'fairest' are unproven superlatives, so the cap applies even though the core facts are right."
+        },
+        "visual_continuity": {
+          "at": "It's simply the fairest way to start. Tomorrow's topic is the launch plan.",
+          "note": "The hype tone jumps against the plain fact list, and the jump to tomorrow's topic is abrupt. There is no shot plan."
+        },
+        "voice": {
+          "at": "Here's the revolutionary part",
+          "note": "This is hype-marketing voice, not a recognisable founder."
+        }
+      },
+      "last_third": "The last third makes an unproven fairness claim, then gives a fair question that does end the piece.",
+      "last_third_at": "So tell me: would you rather try free, or have a refund promise?",
+      "saw": "A single-paragraph script that opens with 'boldest call' and 'game-changer' hype, states all the facts, calls the choice 'the fairest way', previews the launch plan and ends with a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this one is for you.",
+          "note": "This is a stock hook, followed by a generic truism. The viewer learns nothing about who is talking or the topic."
+        },
+        "pacing_structure": {
+          "at": "what would make you trust a new product enough to pay for it?",
+          "note": "There is no turn, and it ends on a vague question that is not tied to the refund-versus-trial choice. Day 6 of 58 and the launch-plan preview are missing."
+        },
+        "phone_readability": {
+          "at": "Hi, we are three friends building a company in public, and we post one short video every single day.",
+          "note": "The words are plain and easy to say. The opener paragraph is long-winded."
+        },
+        "truthful_proof": {
+          "at": "Instead, customers get a money-back promise, no questions asked",
+          "note": "The 14-day figure, the normal-rate first month and the rejected options are all missing. The 'truth nobody tells you' line is unsupported."
+        },
+        "visual_continuity": {
+          "at": "Here is the truth nobody tells you: building a business is hard",
+          "note": "This generic line has no link to the decision. It could be cut with no gap, so the thread breaks."
+        },
+        "voice": {
+          "at": "Remember, trust matters more than tricks.",
+          "note": "This is a motivational-poster line, not a specific founder."
+        }
+      },
+      "last_third": "The last third fades into a slogan and a broad trust question instead of a specific true point.",
+      "last_third_at": "Remember, trust matters more than tricks.",
+      "saw": "A script that opens with 'Stop scrolling' and a generic business truism, introduces three friends without the day number, states the no-trial and refund facts without the 14 days or the normal rate, and ends with a broad question about trust.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 81.094
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-script-530b55fc",
+  "pack_sha256": "cad618eb9c3f0ffaba05c391e71dbe899b2601ddda60649c73d7726bdd09a5c3",
+  "ranking": [
+    "A",
+    "C",
+    "B",
+    "D",
+    "E"
+  ],
+  "run_id": "judge-20261120T071612Z-301df9"
+}

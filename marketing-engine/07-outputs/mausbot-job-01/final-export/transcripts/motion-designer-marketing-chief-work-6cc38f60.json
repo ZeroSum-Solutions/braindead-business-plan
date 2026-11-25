@@ -1,0 +1,688 @@
+{
+  "name": "@Marketing Chief · work",
+  "threadId": "6cc38f60-7a8a-4a8b-841f-593623e3a453",
+  "label": "Motion Designer-@Marketing Chief · work",
+  "messages": [
+    {
+      "id": "3c0748f7-5e45-465d-9118-c94124066842",
+      "at": 1795166508296,
+      "parentId": null,
+      "role": "bot",
+      "kind": "text",
+      "roomRequest": {
+        "id": "ce5343a6-6f30-499e-8ce1-72e0e0194fbc",
+        "phase": "request"
+      },
+      "from": {
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "name": "Marketing Chief",
+        "color": "green"
+      },
+      "text": "@Motion Designer Motion Designer: MAUSBOT-JOB-01 (ZAB-17), step 5. Check Day 1 cut v1 by code only. Pack: 07-outputs/real-footage/day01/v1 (final-9x16.mp4, render.json, blocks.json, captions.vtt, caption-schedule.json, edl.json, qc.json). Working folder: the marketing-engine folder.\n\nHARD RULE: this is real phone footage. Never open, Read, attach or send any frame, still, strip, contact sheet, cover.png, proof-shot.png or clip, not even to look at it yourself (a Read of an image goes to the model provider). Check with code only: ffprobe, ffmpeg extracting frames to a temp folder that you then measure with tesseract OCR and pixel stats only, plus the JSON files. Nothing leaves this Mac. Do not edit templates, engine code, scripts or the pack. No Higgsfield, no paid calls.\n\nCheck and report:\n1. Hook: is the hook title on screen by 0.5 s and still on screen at 1.5 s (OCR at 0.5 s and 1.5 s, plus render.json/blocks.json timing).\n2. Captions: every cue in captions.vtt in order, no overlaps, inside the safe area per render.json; OCR spot-checks that caption text matches the cue at 3-4 time stamps.\n3. End card: when it starts, what text OCR reads, whether it sits over captions.\n4. A list of time stamps a person (Devin) must look at on this Mac, each with what to look for (first frame, end card, hook over day label, anything sensitive).\nDo not fix anything you find; list it."
+    },
+    {
+      "id": "a45fae8c-bae9-4af7-84d6-e6ef98c0ec3e",
+      "at": 1795166674462,
+      "parentId": "3c0748f7-5e45-465d-9118-c94124066842",
+      "role": "bot",
+      "kind": "text",
+      "text": "Checking Day 1 v1 by code only: JSON files, ffprobe, frames to a temp folder measured with OCR and pixel stats. No image gets opened.",
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7",
+      "itemId": "text-6bb54790-cce8-4d7d-9aee-57bb96bc304b"
+    },
+    {
+      "id": "8ea48c1d-14e6-449d-bcca-ae0fa49ddf30",
+      "at": 1795166676179,
+      "parentId": "a45fae8c-bae9-4af7-84d6-e6ef98c0ec3e",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "for f",
+          "detail": "cd 07-outputs/real-footage/day01/v1 && ls -la && for f in render.json blocks.json caption-schedule.json; do echo \"== $f\"; head -c 4000 $f; echo; done; echo \"== vtt\"; cat captions.vtt"
+        },
+        "summary": "cd 07-outputs/real-footage/day01/v1 && ls -la && for f in render.json blocks.json caption-schedule.json; do echo \"== $f\"; head -c 4000 $f; echo; done; echo \"== vtt\"; cat captions.vtt",
+        "input": "{\n  \"command\": \"cd 07-outputs/real-footage/day01/v1 && ls -la && for f in render.json blocks.json caption-schedule.json; do echo \\\"== $f\\\"; head -c 4000 $f; echo; done; echo \\\"== vtt\\\"; cat captions.vtt\",\n  \"description\": \"List pack and print JSON and captions\"\n}",
+        "itemId": "toolu_016iGkTnEkAFUuojhTy5Avnk",
+        "fullResult": true,
+        "ok": true,
+        "output": "total 70904\ndrwxr-xr-x@ 24 zero-suminc.  staff       768 Nov 20 01:08 .\ndrwxr-xr-x@  4 zero-suminc.  staff       128 Nov 20 01:08 ..\n-rw-------@  1 zero-suminc.  staff      2373 Nov 20 00:38 blocks.json\n-rw-------@  1 zero-suminc.  staff       185 Nov 20 00:45 caption-ig.txt\n-rw-r--r--@  1 zero-suminc.  staff      5143 Nov 20 00:38 caption-schedule.json\n-rw-------@  1 zero-suminc.  staff       118 Nov 20 00:45 caption-tiktok.txt\n-rw-------@  1 zero-suminc.  staff      1160 Nov 20 00:45 captions.vtt\n-rw-r--r--@  1 zero-suminc.  staff    877501 Nov 20 00:45 cover.png\n-rw-------@  1 zero-suminc.  staff      7988 Nov 20 01:08 cut-sheet.md\n-rw-------@  1 zero-suminc.  staff     26466 Nov 20 00:34 edl.json\n-rw-------@  1 zero-suminc.  staff      3406 Nov 20 00:44 excerpts.json\n-rw-r--r--@  1 zero-suminc.  staff  31453070 Nov 20 00:37 final-9x16.mp4\n-rw-------@  1 zero-suminc.  staff     25021 Nov 20 00:34 inputs.json\n-rw-------@  1 zero-suminc.  staff       438 Nov 20 00:45 judge.json\n-rw-------@  1 zero-suminc.  staff      6097 Nov 20 01:08 manifest.json\n-rw-r--r--@  1 zero-suminc.  staff    494251 Nov 20 00:44 original-excerpts-360.mp4\n-rw-------@  1 zero-suminc.  staff      1505 Nov 20 01:08 post-checklist.md\n-rw-r--r--@  1 zero-suminc.  staff    871803 Nov 20 00:45 proof-shot.png\n-rw-r--r--@  1 zero-suminc.  staff   2204156 Nov 20 00:45 proxy-480.mp4\n-rw-------@  1 zero-suminc.  staff     42915 Nov 20 01:08 qc.json\n-rw-------@  1 zero-suminc.  staff      1244 Nov 20 00:44 redactions.json\n-rw-------@  1 zero-suminc.  staff      1777 Nov 20 00:38 render.json\n-rw-------@  1 zero-suminc.  staff    221777 Nov 20 01:08 review.html\n-rw-------@  1 zero-suminc.  staff       370 Nov 20 00:45 rights.json\n== render.json\n{\n  \"audio_provenance\": {\n    \"audio_stream\": {\n      \"channels\": 1,\n      \"codec\": \"aac\",\n      \"duration_s\": 50.921,\n      \"sample_rate\": 48000\n    },\n    \"lag_s\": null,\n    \"matched\": false,\n    \"method\": \"Pearson r of the 20 ms loudness envelope (dB) of the source audio against the synthetic master, best lag within +-0.25 s, match at r >= 0.9\",\n    \"note\": \"no synthetic master is on record for this source; the bytes cannot show a human voice, so a recorded voice stays a claim for a person to confirm with the speaker's consent\",\n    \"r\": null,\n    \"schema\": \"audio-provenance-v1\",\n    \"source_file\": \"phone-assembled-day01.mp4\",\n    \"source_kind\": \"phone_footage\",\n    \"source_sha256\": \"e13468e0a8d65c20f08ef5dc9b9343e395c824ebfff53e50fe70c062aaccc56d\",\n    \"synthetic_master\": null,\n    \"voice\": \"unmatched\"\n  },\n  \"duration_s\": 27.166666,\n  \"final_sha256\": \"320af22b45483b713f73bfbd5afa7453b934b20d0229fd7a2e89e5db8cc3fd77\",\n  \"hyperframes\": \"hyperframes@0.9.70\",\n  \"loudness\": {\n    \"integrated_lufs\": -15.0,\n    \"lra_lu\": 3.1,\n    \"true_peak_dbtp\": -1.4\n  },\n  \"loudnorm\": {\n    \"pass1\": {\n      \"input_i\": \"-22.52\",\n      \"input_lra\": \"13.90\",\n      \"input_thresh\": \"-33.64\",\n      \"input_tp\": \"-0.22\",\n      \"normalization_type\": \"dynamic\",\n      \"output_i\": \"-15.33\",\n      \"output_lra\": \"4.10\",\n      \"output_thresh\": \"-25.49\",\n      \"output_tp\": \"-1.50\",\n      \"target_offset\": \"1.33\"\n    },\n    \"pass1_filter\": \"loudnorm=I=-14.0:TP=-1.5:LRA=11:print_format=json\",\n    \"pass2_filter\": \"loudnorm=I=-14.0:TP=-1.5:LRA=11:measured_I=-22.52:measured_TP=-0.22:measured_LRA=13.90:measured_thresh=-33.64:offset=1.33:linear=true,aresample=48000\",\n    \"target_i\": -14.0,\n    \"target_lra\": 11.0,\n    \"target_tp\": -1.5\n  },\n  \"schema\": \"render-v1\",\n  \"target_tp\": -1.5\n}\n\n== blocks.json\n{\n  \"blocks\": [\n    {\n      \"block\": \"day-label\",\n      \"composition\": \"compositions/day-label.html\",\n      \"composition_sha256\": \"02a86da9275a9571bf4dddba7bd7aae50f4a6f06ad67b887d83ae2fb9eef920b\",\n      \"dur_s\": 27.166,\n      \"end_frame\": 815,\n      \"end_s\": 27.166,\n      \"instance\": \"day-label\",\n      \"start_frame\": 0,\n      \"start_s\": 0,\n      \"template\": \"06-templates/motion/day-label/block.html\",\n      \"template_sha256\": \"da537683b7e67e577c66f544bf60aaa2fa170038c185f341a0acd13f719459cc\"\n    },\n    {\n      \"block\": \"hook-title\",\n      \"composition\": \"compositions/hook-title.html\",\n      \"composition_sha256\": \"51b284f44839c1bb3532e4f6543415f31caa9a6c13bd9d78bb49b0697746627a\",\n      \"dur_s\": 2.6,\n      \"end_frame\": 78,\n      \"end_s\": 2.6,\n      \"instance\": \"hook-title\",\n      \"start_frame\": 0,\n      \"start_s\": 0,\n      \"template\": \"06-templates/motion/hook-title/block.html\",\n      \"template_sha256\": \"220898729688801df7472db066a4dd88581902d901b634f5bf6533db92ef082f\"\n    },\n    {\n      \"block\": \"word-caption\",\n      \"composition\": \"compositions/word-caption.html\",\n      \"composition_sha256\": \"28343bf8993bfc1deb50fde6cb13c0c0261fb30cc98fc40cc09733330618733c\",\n      \"dur_s\": 25.883,\n      \"end_frame\": 776,\n      \"end_s\": 25.883,\n      \"instance\": \"word-caption\",\n      \"start_frame\": 0,\n      \"start_s\": 0,\n      \"template\": \"06-templates/motion/word-caption/block.html\",\n      \"template_sha256\": \"4a4ad7ec790e52e06b7213a7b16d8f1671014aa36d98252f3c1f972be0942955\"\n    },\n    {\n      \"block\": \"end-question\",\n      \"composition\": \"compositions/end-question.html\",\n      \"composition_sha256\": \"5a60bf105bdf21811d50f69536eec42ced4c147a38b473c33dea6687cd9fe5b6\",\n      \"dur_s\": 4.893,\n      \"end_frame\": 815,\n      \"end_s\": 27.166,\n      \"instance\": \"end-question\",\n      \"start_frame\": 668,\n      \"start_s\": 22.273,\n      \"template\": \"06-templates/motion/end-question/block.html\",\n      \"template_sha256\": \"78296774c3aa559711c2fb65bb5f88c7cc69598f3e1abcfeccad682b14e0e66d\",\n      \"vars\": {\n        \"question\": \"You want to direct our social media campaign? Yeah.\"\n      }\n    }\n  ],\n  \"distinct_blocks\": [\n    \"day-label\",\n    \"end-question\",\n    \"hook-title\",\n    \"word-caption\"\n  ],\n  \"duration\": 27.166,\n  \"final_sha256\": \"320af22b45483b713f73bfbd5afa7453b934b20d0229fd7a2e89e5db8cc3fd77\",\n  \"fps\": 30,\n  \"schema\": \"blocks-v1\",\n  \"template\": \"daily-v1\"\n}\n\n== caption-schedule.json\n{\n  \"chunks\": [\n    {\n      \"first_s\": 0.237,\n      \"i\": 0,\n      \"in_s\"\n[… preview shortened]"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "97fe48e5-2dfc-42fd-afc5-afb2d2b7c54d",
+      "at": 1795166764424,
+      "parentId": "8ea48c1d-14e6-449d-bcca-ae0fa49ddf30",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "<<E",
+          "detail": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v1\"; python3 -I - <<'E' import json s=…"
+        },
+        "summary": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v1\"; python3 -I - <<'E' import json s=json.load(open('caption-schedule.json'",
+        "input": "{\n  \"command\": \"cd \\\"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v1\\\"; python3 -I - <<'E'\\nimport json\\ns=json.load(open('caption-schedule.json'))\\nfor c in s['chunks'][17:]: print(c)\\nprint({k:v for k,v in s.items() if k!='chunks'})\\nq=json.load(open('qc.json'))\\nprint(q.keys())\\nfor c in q.get('checks',[]):\\n  if c.get('required') and not c.get('pass', c.get('ok')): print('FAIL',json.dumps(c)[:400])\\nE\\ngrep -n -i -E 'hook|end.?q|end card' cut-sheet.md manifest.json edl.json | head -40\",\n  \"description\": \"Read rest of schedule, QC failures, hook text\"\n}",
+        "itemId": "toolu_01TaVdHMdbiXb4BgKEL3m2pU",
+        "fullResult": true,
+        "ok": true,
+        "output": "{'first_s': 18.98, 'i': 17, 'in_s': 18.92, 'last_e': 19.4, 'late_by': 0.0, 'nominal_in': 18.92, 'out_e': 19.713, 'out_s': 19.573, 'text': 'basically.'}\n{'first_s': 19.773, 'i': 18, 'in_s': 19.713, 'last_e': 21.393, 'late_by': 0.0, 'nominal_in': 19.713, 'out_e': 21.533, 'out_s': 21.393, 'text': \"But, yeah, we'll see.\"}\n{'first_s': 21.593, 'i': 19, 'in_s': 21.533, 'last_e': 22.173, 'late_by': 0.0, 'nominal_in': 21.533, 'out_e': 22.313, 'out_s': 22.173, 'text': \"We'll see.\"}\n{'first_s': 22.373, 'i': 20, 'in_s': 22.313, 'last_e': 23.013, 'late_by': 0.0, 'nominal_in': 22.313, 'out_e': 23.153, 'out_s': 23.013, 'text': 'You want to direct'}\n{'first_s': 23.213, 'i': 21, 'in_s': 23.153, 'last_e': 24.813, 'late_by': 0.0, 'nominal_in': 23.153, 'out_e': 24.953, 'out_s': 24.813, 'text': 'our social media campaign?'}\n{'first_s': 25.013, 'i': 22, 'in_s': 24.953, 'last_e': 25.633, 'late_by': 0.0, 'nominal_in': 24.953, 'out_e': None, 'out_s': None, 'text': 'Yeah.'}\n{'schema': 'caption-schedule-v1'}\ndict_keys(['caption_arrival_frames', 'caption_frames', 'caption_ocr', 'checked_at', 'checks', 'file', 'final_words', 'loudness', 'method', 'needs_person', 'ocr_unconfirmed', 'passed', 'quiet_words', 'recipe', 'required', 'required_passed', 'rules', 'schema', 'seconds', 'sha256', 'tick', 'warnings'])\ncut-sheet.md:90:| hook.words | pass | 6 | <= 7 |\ncut-sheet.md:91:| hook.visible | pass | {'0.55': 0.96, '1.0': 0.89, '1.5': 1.0} | match >= 0.70 |\ncut-sheet.md:92:| hook.first_word | pass | 0.36 | <= 0.4 s |\ncut-sheet.md:93:| hook.day_label | FAIL | A | A | A | A | DAY 01 |\ncut-sheet.md:94:| hook.day_label_loose | FAIL | no read finds the label | DAY 01 |\ncut-sheet.md:95:| hook.first_frame_content | pass | 22.6 | >= 8 |\ncut-sheet.md:96:| hook.first_frame | pass | p=0.89 | >= 0.5 |"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "566afcac-5f69-475d-9739-fabbbef76d88",
+      "at": 1795166872022,
+      "parentId": "97fe48e5-2dfc-42fd-afc5-afb2d2b7c54d",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "<<E",
+          "detail": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v1\"; python3 -I - <<'E' import json q=…)) print('pass"
+        },
+        "summary": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v1\"; python3 -I - <<'E' import json q=json.load(open('qc.json')) print('pass",
+        "input": "{\n  \"command\": \"cd \\\"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v1\\\"; python3 -I - <<'E'\\nimport json\\nq=json.load(open('qc.json'))\\nprint('passed',q['passed'],'required',q['required'],'req_passed',q['required_passed'])\\nc=q['checks']; print(type(c), (c[0] if isinstance(c,list) else list(c.items())[0]))\\nE\\nsed -n 1,140p cut-sheet.md; grep -o '\\\"hook[^,]*' edl.json manifest.json inputs.json | head\",\n  \"description\": \"Show QC structure and cut sheet\"\n}",
+        "itemId": "toolu_01HURdyeUpvXBUy738549MiH",
+        "fullResult": true,
+        "ok": true,
+        "output": "passed False required 54 req_passed 44\n<class 'list'> {'detail': '', 'id': 'container.size', 'level': 'required', 'limit': '1080x1920', 'name': '1080x1920, square pixels', 'pass': True, 'rubric': 'D1', 'value': '1080x1920'}\n# Cut sheet: day 01, v1\n\nScript `script-v1`: Day 1: 56 days left. Source `phone-assembled-day01.mp4` (sha256 e13468e0a8d6), 50.9 s of footage, cut to 27.17 s.\n\n## Take choice\n\n| line | script | pick | by | why |\n|---|---|---|---|---|\n| L1 | Oh my gosh, that was... | L1-t1 | model | This is the only take, and it is complete and clean with no repairs. |\n| L2 | Terrible. | L2-t1 | model | This is the only take, and it is complete and clean. |\n| L3 | 58 days to build a company that lets anyone build a business from nothing. | L3-t1 | model | This is the only take, and it reads the full line with no repairs. |\n| L4 | I'm not really good at calls. I'm worse in person. | L4-t1 | model | This is the only take, and it is complete and clean. |\n| L5 | Man, wish me luck. | L5-t1 | model | This is the only take, and it is complete and clean. |\n| L6 | Oh, man, I need help. I need some professional help, probably. If this happens, it's gonna be a miracle, basically. But, yeah, we'll see. We'll see. | L6-t1 | model | This is the only take, and it is complete, clean and the loudest. |\n| L7 | You want to direct our social media campaign? Yeah. | L7-t1 | model | This is the only take, and it is complete; the one extra word needs a trim. |\n\nPick notes: model answered\n\n## Cuts\n\n| # | output time | source before | source after | level before | level after | in silence |\n|---|---|---|---|---|---|---|\n| 1 | 00:01.300 | 00:39.567 | 00:40.000 | -48.5 dB | -55.1 dB | yes |\n| 2 | 00:02.300 | 00:41.000 | 00:41.733 | -48.5 dB | -53.9 dB | yes |\n| 3 | 00:03.100 | 00:42.533 | 00:09.867 | -49.5 dB | -54.0 dB | yes |\n| 4 | 00:04.833 | 00:11.600 | 00:11.667 | -49.9 dB | -48.0 dB | yes |\n| 5 | 00:08.300 | 00:15.133 | 00:28.700 | -52.2 dB | -32.3 dB | NO |\n| 6 | 00:12.333 | 00:32.733 | 00:35.700 | -49.3 dB | -52.2 dB | yes |\n| 7 | 00:13.000 | 00:36.367 | 00:36.600 | -40.8 dB | -50.4 dB | NO |\n| 8 | 00:14.000 | 00:37.600 | 00:42.700 | -59.9 dB | -51.0 dB | yes |\n| 9 | 00:19.567 | 00:48.267 | 00:48.533 | -52.7 dB | -52.9 dB | yes |\n| 10 | 00:22.300 | 00:51.267 | 00:18.367 | -120.0 dB | -48.6 dB | yes |\n\n## Removed\n\n- 00:39.567 to 00:40.000 (source, take L1-t1): pause 0.78 s kept as 0.30 s. dead air trimmed.\n- 00:11.600 to 00:11.667 (source, take L3-t1): pause 0.78 s kept as 0.30 s. dead air trimmed.\n- 00:36.367 to 00:36.600 (source, take L5-t1): pause 0.48 s kept as 0.30 s. dead air trimmed.\n- 00:48.267 to 00:48.533 (source, take L6-t1): pause 0.64 s kept as 0.30 s. dead air trimmed.\n- 00:22.140 to 00:22.380 (source, take L7-t1): Yeah.. repeat after the last kept word.\n\n## Quiet-word check\n\nEvery caption word is audible in the shipped audio: 0 lost, 0 negations lost, 3 words the transcript heard differently (sound present, locked to the script spelling).\n\n- 00:18.340 caption `gonna`: sound present (-0.7 dB re speech), transcript differs.\n- 00:20.713 caption `we'll`: sound present (-0.8 dB re speech), transcript differs.\n- 00:20.953 caption `see.`: sound present (0.8 dB re speech), transcript differs.\n\n## Zooms\n\nPunch-ins alternate 100% and 108% on every jump cut: 00:00 100%, 00:01 108%, 00:02 100%, 00:03 108%, 00:04 100%, 00:08 108%, 00:12 100%, 00:12 108%, 00:13 100%, 00:19 108%, 00:22 100%.\n\n## QC\n\n| check | result | value | limit |\n|---|---|---|---|\n| container.size | pass | 1080x1920 | 1080x1920 |\n| container.codec | pass | h264 yuv420p | h264 yuv420p |\n| container.profile | pass | High | High |\n| container.fps | pass | r=30/1 avg=30/1 | 30/1 |\n| container.audio | pass | aac 48000 Hz 1 ch | aac 48000 |\n| container.duration | pass | 27.11 | 20-45 s |\n| container.bitrate | pass | 9089755 | 8-12 Mbps |\n| container.proxy | pass | 2204156 bytes, 480x854 | 4000000 bytes |\n| container.watermark | pass | 19 corner and full-frame reads clean | none |\n| cuts.silence | FAIL | 8/10 in silence | all |\n| cuts.word | pass | 0 cuts inside a word | 0 |\n| cuts.dead_air | pass | longest 0.09 s | < 0.6 s |\n| cuts.end_hold | pass | 1.48 | <= 2.0 s |\n| cuts.black | pass | 0 black runs | 0 |\n| cuts.freeze | pass | 0 freezes | 0 |\n| rhythm.visual | pass | longest still stretch 3.00 s over 58 changes | <= 4.0 s |\n| cuts.repeat | pass | max segment text similarity 0.34; lines with more than one take: none | <= 0.80, one take per line |\n| captions.wer | FAIL | 5.80% (4 of 69 words) | <= 2% |\n| captions.offset | pass | median 9 ms, p95 87 ms over 66 words | median <= 80 ms, p95 <= 200 ms |\n| captions.onset | FAIL | median 9900 ms, p95 0 ms over 0 onsets | median <= 80 ms, p95 <= 200 ms |\n| captions.cues | pass | 69 cues, 0 zero-length, 0 out of order | 0 |\n| captions.last_sentence | pass | you want to direct our social media campaign yeah | you want to direct our social media campaign yeah |\n| captions.vtt | pass | 23 blocks, 0 differ | same as the cues |\n| captions.schedule | pass | 23 chunks, 69 words | 69 words |\n| captions.no_overlap | pass | 0 overlaps; latest arrival 200 ms after its first word | 0 overlaps |\n| captions.late | pass | 200 ms | <= 250 ms |\n| captions.safe_zone | FAIL | 19/23 frames inside x[120, 780] y[1000, 1248]; 1 with no caption | all |\n| captions.lines | pass | max 2 rows | <= 2 |\n| captions.contrast | FAIL | worst 5.09:1 at t=24.083 | >= 4.5:1 |\n| captions.no_overlap_frames | FAIL | 19/22 clean (median text 10494 px) | all |\n| captions.font | pass | brand 64 px, tallest one-line text 314 px | >= 56 px |\n| captions.ocr | FAIL | 20/23 chunks read back at 70% or better; 3 with stray text | >= 85% of chunks, 0 with stray text |\n| hook.words | pass | 6 | <= 7 |\n| hook.visible | pass | {'0.55': 0.96, '1.0': 0.89, '1.5': 1.0} | match >= 0.70 |\n| hook.first_word | pass | 0.36 | <= 0.4 s |\n| hook.day_label | FAIL | A | A | A | A | DAY 01 |\n| hook.day_label_loose | FAIL | no read finds the label | DAY 01 |\n| hook\n[… preview shortened]"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "5d1bec85-1985-41d6-a367-d5ae257d7ce6",
+      "at": 1795166887048,
+      "parentId": "566afcac-5f69-475d-9739-fabbbef76d88",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "inputs.json')) def w(o,p=",
+          "detail": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; python3 -I -c \" import json;d=…)) def w(o,p="
+        },
+        "summary": "cd \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\"; python3 -I -c \" import json;d=json.load(open('07-outputs/real-footage/day01/v1/inputs.json')) def w(o,p=",
+        "input": "{\n  \"command\": \"cd \\\"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine\\\"; python3 -I -c \\\"\\nimport json;d=json.load(open('07-outputs/real-footage/day01/v1/inputs.json'))\\ndef w(o,p=''):\\n  if isinstance(o,dict):\\n    for k,v in o.items(): w(v,p+'.'+k)\\n  elif isinstance(o,list):\\n    for i,v in enumerate(o): w(v,p+f'[{i}]')\\n  elif 'hook' in p.lower() or 'question' in p.lower() or 'day' in p.lower(): print(p,repr(o)[:150])\\nw(d)\\\"; which tesseract ffprobe ffmpeg; grep -n -E 'top|left|bottom|width|font-size|y:|x:' 06-templates/motion/hook-title/block.html 06-templates/motion/end-question/block.html 06-templates/motion/day-label/block.html | grep -v brand | head -60\",\n  \"description\": \"Get hook text and block positions\"\n}",
+        "itemId": "toolu_0133xVmerBgeqiHp8sej12u4",
+        "fullResult": true,
+        "ok": true,
+        "output": ".day 1\n.hook 'Oh my gosh, that was... Terrible.'\n.question 'You want to direct our social media campaign? Yeah.'\n.script.day 1\n.script.hook 'Oh my gosh, that was... Terrible.'\n/opt/homebrew/bin/tesseract\n/opt/homebrew/bin/ffprobe\n/opt/homebrew/bin/ffmpeg\n06-templates/motion/hook-title/block.html:8:@font-face{font-family:\"Lyondisplay App\";font-style:normal;font-weight:300 700;src:url(\"assets/fonts/CormorantGaramond-normal.woff2\") format(\"woff2\");font-display:block}\n06-templates/motion/hook-title/block.html:9:@font-face{font-family:\"Lyondisplay App\";font-style:italic;font-weight:300 700;src:url(\"assets/fonts/CormorantGaramond-italic.woff2\") format(\"woff2\");font-display:block}\n06-templates/motion/hook-title/block.html:10:@font-face{font-family:\"Inter\";font-style:normal;font-weight:100 900;src:url(\"assets/fonts/Inter.woff2\") format(\"woff2\");font-display:block}\n06-templates/motion/hook-title/block.html:11:@font-face{font-family:\"Roboto Mono\";font-style:normal;font-weight:100 700;src:url(\"assets/fonts/RobotoMono.woff2\") format(\"woff2\");font-display:block}\n06-templates/motion/hook-title/block.html:12:#root{--canvas:#050505;--card:#0f0f0f;--edge:#191919;--rule:#282828;--muted:#555555;--support:#9b9b9b;--heading:#fafafa;--white:#ffffff;--accent:#847dff;--accent-alt:#219ff8;--font-display:\"Lyondisplay App\",serif;--font-body:\"Inter\",system-ui,sans-serif;--font-mono:\"Roboto Mono\",ui-monospace,monospace;--mono-track:0.14em;--r-action:8px;--r-card:24px;--hook-size:148px;--hook-lh:0.98;--hook-track:-0.02em;--cap-size:64px;--cap-lh:1.12;--cap-weight:700;--display-weight:300;}\n06-templates/motion/hook-title/block.html:14:#root{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--canvas);color:var(--heading);font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}\n06-templates/motion/hook-title/block.html:16:.stage{position:absolute;left:0;top:0;width:1080px;height:1920px}\n06-templates/motion/hook-title/block.html:17:.mono{font-family:var(--font-mono);font-weight:500;font-size:66px;letter-spacing:var(--mono-track);text-transform:uppercase;color:var(--heading);line-height:1.18}\n06-templates/motion/hook-title/block.html:18:.serif{font-family:var(--font-display);font-weight:300;letter-spacing:-0.01em}\n06-templates/motion/hook-title/block.html:25:.w{display:inline-block;will-change:transform,opacity}\n06-templates/motion/hook-title/block.html:27:#root .hook{position:absolute;left:120px;top:450px;width:660px;font-family:var(--font-display);font-weight:var(--display-weight);font-size:var(--hook-size);line-height:var(--hook-lh);letter-spacing:var(--hook-track);color:var(--heading)}\n06-templates/motion/hook-title/block.html:28:#root .hook .em{font-style:italic;color:var(--accent);padding-bottom:8px;background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 100%/0% 2px}\n06-templates/motion/hook-title/block.html:29:#root .rule{left:120px;top:392px;width:120px}\n06-templates/motion/hook-title/block.html:30:#root .seam{left:-260px;top:1040px;width:900px;height:900px;opacity:.5}\n06-templates/motion/hook-title/block.html:32:<div id=\"root\" data-composition-id=\"mb-hook-title\" data-width=\"1080\" data-height=\"1920\" data-mb-duration=\"3\">\n06-templates/motion/hook-title/block.html:65:        { opacity: 0, y: o.y === undefined ? B.motion.enter_distance_px : o.y, scale: o.scale === undefined ? B.motion.start_scale : o.scale },\n06-templates/motion/hook-title/block.html:66:        { opacity: 1, y: 0, scale: 1, duration: o.d || B.motion.enter_s, ease: o.ease || B.motion.ease_arrive, stagger: o.stagger === undefined ? 0 : o.stagger },\n06-templates/motion/hook-title/block.html:73:        { opacity: o.from === undefined ? 0.9 : o.from, y: o.y === undefined ? B.motion.enter_distance_px : o.y, filter: \"blur(\" + (o.blur || 3) + \"px)\" },\n06-templates/motion/hook-title/block.html:74:        { opacity: 1, y: 0, filter: \"blur(0px)\", duration: o.d || B.motion.enter_s, ease: o.ease || B.motion.ease_arrive, stagger: o.stagger || 0 },\n06-templates/motion/hook-title/block.html:80:      tl.to(targets, { opacity: 0, y: o.y === undefined ? -B.motion.enter_distance_px * 0.5 : o.y, duration: o.d || B.motion.exit_s, ease: B.motion.ease_exit /*exit*/, stagger: o.stagger || 0 }, at);\n06-templates/motion/hook-title/block.html:107:tl.fromTo(\"#seam\", { opacity: 0.35 }, { opacity: 0.9, duration: 1.4, ease: BRAND.motion.ease_arrive }, 0);\n06-templates/motion/hook-title/block.html:109:tl.to(\"#seam\", { x: 90, y: -70, duration: 2.9, ease: BRAND.motion.ease_move }, 0);\n06-templates/motion/hook-title/block.html:111:tl.fromTo(spans, { opacity: 0.9, y: BRAND.motion.enter_distance_px, filter: \"blur(3px)\" }, { opacity: 1, y: 0, filter: \"blur(0px)\", duration: BRAND.motion.enter_s, ease: BRAND.motion.ease_arrive, stagger: 0.07 }, 0);\n06-templates/motion/end-question/block.html:8:@font-face{font-family:\"Lyondisplay App\";font-style:normal;font-weight:300 700;src:url(\"assets/fonts/CormorantGaramond-normal.woff2\") format(\"woff2\");font-display:block}\n06-templates/motion/end-question/block.html:9:@font-face{font-family:\"Lyondisplay App\";font-style:italic;font-weight:300 700;src:url(\"assets/fonts/CormorantGaramond-italic.woff2\") format(\"woff2\");font-display:block}\n06-templates/motion/end-question/block.html:10:@font-face{font-family:\"Inter\";font-style:normal;font-weight:100 900;src:url(\"assets/fonts/Inter.woff2\") format(\"woff2\");font-display:block}\n06-templates/motion/end-question/block.html:11:@font-face{font-family:\"Roboto Mono\";font-style:normal;font-weight:100 700;src:url(\"assets/fonts/RobotoMono.woff2\") format(\"woff2\");font-display:block}\n06-templates/motion/end-question/block.html:12:#root{--canvas:#050505;--card:#0f0f0f;--edge:#191919;--rule:#282828;--muted:#555555;--support:#9b9b9b;--heading:#fafafa;--white:#ffffff;--accent:#847dff;--accent-alt:#219ff8;--font-display:\"Lyondisplay App\",serif;--font-body:\"Inter\",system-ui,sans-serif;--font-mono:\"Roboto Mono\",ui-monospace,monospace;--mo\n[… preview shortened]"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "8ed0a703-fba1-4587-ad6b-6b3505132ca4",
+      "at": 1795166902780,
+      "parentId": "5d1bec85-1985-41d6-a367-d5ae257d7ce6",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "ffprobe error",
+          "detail": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; F=…; ffprobe -v error -show_entries stream=…"
+        },
+        "summary": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; F=07-outputs/real-footage/day01/v1/final-9x16.mp4; ffprobe -v error -show_entries stream=index,codec_name,",
+        "input": "{\n  \"command\": \"cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; F=07-outputs/real-footage/day01/v1/final-9x16.mp4; ffprobe -v error -show_entries stream=index,codec_name,width,height,r_frame_rate,nb_frames,duration,pix_fmt:format=duration,size -of json $F; echo \\\"exit=$?\\\"; shasum -a 256 $F; grep -n -E 'caption|word' 06-templates/motion/word-caption/block.html | grep -E 'top|left|bottom' | head; cat 05-brand/safe-zones.json | python3 -c \\\"import json,sys;d=json.load(sys.stdin);print(json.dumps(d.get('adopted'),indent=0)[:800])\\\"\",\n  \"description\": \"Probe final video, hash, caption geometry\"\n}",
+        "itemId": "toolu_01Br4uapBoVUYyQvx1XE48X7",
+        "fullResult": true,
+        "ok": true,
+        "output": "{\n    \"programs\": [\n\n    ],\n    \"stream_groups\": [\n\n    ],\n    \"streams\": [\n        {\n            \"index\": 0,\n            \"codec_name\": \"h264\",\n            \"width\": 1080,\n            \"height\": 1920,\n            \"pix_fmt\": \"yuv420p\",\n            \"r_frame_rate\": \"30/1\",\n            \"duration\": \"27.100000\",\n            \"nb_frames\": \"813\"\n        },\n        {\n            \"index\": 1,\n            \"codec_name\": \"aac\",\n            \"r_frame_rate\": \"0/0\",\n            \"duration\": \"27.113333\",\n            \"nb_frames\": \"1272\"\n        }\n    ],\n    \"format\": {\n        \"duration\": \"27.113333\",\n        \"size\": \"31453070\"\n    }\n}\nexit=0\n320af22b45483b713f73bfbd5afa7453b934b20d0229fd7a2e89e5db8cc3fd77  07-outputs/real-footage/day01/v1/final-9x16.mp4\n{\n\"note\": \"True intersection of the three platform bands, as stepped row bands (`content_bands`). Above y=840 the zone is x 120-888 (Shorts right edge). Below y=840 TikTok's own band narrows it to x 120-780. `content_bbox` is only the bounding box of those bands: do not place anything in it that is outside `content_bands`. Hooks, labels and cards live in `content_bands`; captions live in `caption_band`, which sits wholly in the narrow lower band. `mb validate` recomputes the intersection from `platform_clear_bands` and fails when this block drifts; `hyperframes check` (its default `--safe-zone` covers tiktok, reels and shorts) enforces the platform bands on every block (it, not this file, positions-checks the blocks).\",\n\"caption_band\": {\n\"x\": [\n120,\n780\n],\n\"y\": [\n1000,\n1248\n]\n},\n\"day_label"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "15c9ac6c-7034-4576-a65c-bb8b0feb707a",
+      "at": 1795166914827,
+      "parentId": "8ed0a703-fba1-4587-ad6b-6b3505132ca4",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "python3",
+          "detail": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; grep -n -E '^#root \\.' 06-templates/motion/word-caption/block.html | head; python3 -c \"import json;d=…"
+        },
+        "summary": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; grep -n -E '^#root \\.' 06-templates/motion/word-caption/block.html | head; python3 -c \"import json;d=json.",
+        "input": "{\n  \"command\": \"cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; grep -n -E '^#root \\\\.' 06-templates/motion/word-caption/block.html | head; python3 -c \\\"import json;d=json.load(open('05-brand/safe-zones.json'));a=d['adopted'];print(a.get('day_label'),a.get('content_bands'))\\\"; uv run --python 3.12 --with pillow --with numpy python -c \\\"import PIL,numpy;print('ok')\\\"\",\n  \"description\": \"Caption geometry and python deps\"\n}",
+        "itemId": "toolu_01Suyk4cLUuN5npM5F7zzXaH",
+        "fullResult": true,
+        "ok": true,
+        "output": "27:#root .band{position:absolute;left:120px;top:960px;width:660px;height:248px;display:flex;align-items:flex-end}\n28:#root .chunk{position:absolute;left:0;bottom:0;width:660px;font-family:var(--font-body);font-weight:var(--cap-weight);font-size:var(--cap-size);line-height:var(--cap-lh);color:var(--white);text-shadow:0 2px 18px rgba(0,0,0,.8)}\n29:#root .chunk .cw{display:inline-block;color:var(--white)}\n30:#root .scrim{position:absolute;left:0;top:860px;width:1080px;height:420px;background:linear-gradient(to bottom,color-mix(in srgb,var(--canvas) 0%,transparent),color-mix(in srgb,var(--canvas) 72%,transparent));}\n{'x': [120, 560], 'y': [288, 360]} [{'y': [288, 840], 'x': [120, 888]}, {'y': [840, 1248], 'x': [120, 780]}]\nok"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "318a22b7-2f93-43f7-8800-f00948c6dff2",
+      "at": 1795166927902,
+      "parentId": "15c9ac6c-7034-4576-a65c-bb8b0feb707a",
+      "role": "bot",
+      "kind": "text",
+      "text": "Probe done (27.1 s, 813 frames, hash matches render.json). Now extracting frames to a temp folder and measuring them with OCR and pixel stats only.",
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7",
+      "itemId": "text-ae85fe99-326c-4198-b39d-6ae68a7ef7e8"
+    },
+    {
+      "id": "60659575-0fd5-4b33-8c68-751edf299738",
+      "at": 1795166937348,
+      "parentId": "318a22b7-2f93-43f7-8800-f00948c6dff2",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "OU",
+          "detail": "mkdir -p /tmp/mdjob/scripts /tmp/mdjob/frames && chmod 700 /tmp/mdjob && cat > /tmp/mdjob/scripts/measure.py <<'E' import sys, json, subprocess, os, numpy as np from PIL import Image F=…; OU"
+        },
+        "summary": "mkdir -p /tmp/mdjob/scripts /tmp/mdjob/frames && chmod 700 /tmp/mdjob && cat > /tmp/mdjob/scripts/measure.py <<'E' import sys, json, subprocess, os, numpy as np from PIL import Image F=sys.argv[1]; OU",
+        "input": "{\n  \"command\": \"mkdir -p /tmp/mdjob/scripts /tmp/mdjob/frames && chmod 700 /tmp/mdjob && cat > /tmp/mdjob/scripts/measure.py <<'E'\\nimport sys, json, subprocess, os, numpy as np\\nfrom PIL import Image\\nF=sys.argv[1]; OUT='/tmp/mdjob/frames'\\ntimes=[float(t) for t in sys.argv[2].split(',')]\\nregions={ # x0,y0,x1,y1\\n 'daylabel':(100,270,1000,480),'hook':(100,430,900,1000),'capband':(100,940,820,1280),\\n 'endq':(100,400,900,1700),'full':(0,0,1080,1920)}\\ndef ocr(img):\\n    p=OUT+'/_o.png'; img.save(p)\\n    r=subprocess.run(['tesseract',p,'-','--psm','6'],capture_output=True,text=True)\\n    os.remove(p); return ' '.join(r.stdout.split())\\ndef white_mask(a):  # near-white text (heading #fafafa / white)\\n    return (a.min(axis=2)>225)\\nres=[]\\nfor t in times:\\n    p=f'{OUT}/f_{t:07.3f}.png'\\n    subprocess.run(['ffmpeg','-v','error','-y','-ss',str(t),'-i',F,'-frames:v','1',p],check=True)\\n    im=Image.open(p).convert('RGB'); a=np.asarray(im).astype(np.int16)\\n    row={'t':t,'luma_mean':round(float(a.mean()),1)}\\n    for k,(x0,y0,x1,y1) in regions.items():\\n        if k=='full': continue\\n        sub=a[y0:y1,x0:x1]; m=white_mask(sub)\\n        ys,xs=np.nonzero(m)\\n        bbox=None\\n        if len(xs)>50:\\n            bbox=[int(np.percentile(xs,1))+x0,int(np.percentile(ys,1))+y0,int(np.percentile(xs,99))+x0,int(np.percentile(ys,99))+y0]\\n        # binarise: white text -> black on white for tesseract\\n        bw=Image.fromarray(np.where(m,0,255).astype(np.uint8))\\n        row[k]={'white_px':int(m.sum()),'bbox99':bbox,'ocr':ocr(bw)}\\n    # whole-frame white bbox\\n    m=white_mask(a); ys,xs=np.nonzero(m)\\n    row['full_white_bbox99']=[int(np.percentile(xs,1)),int(np.percentile(ys,1)),int(np.percentile(xs,99)),int(np.percentile(ys,99))] if len(xs)>50 else None\\n    os.remove(p)\\n    res.append(row)\\nprint(json.dumps(res,indent=1))\\nE\\ncd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; uv run --python 3.12 --with pillow --with numpy python -I /tmp/mdjob/scripts/measure.py \\\"$PWD/07-outputs/real-footage/day01/v1/final-9x16.mp4\\\" 0.0,0.5,1.5,2.5 2>&1 | tee /tmp/mdjob/hook.json; echo \\\"exit=${PIPESTATUS[0]}\\\"\",\n  \"description\": \"Measure hook frames by OCR and pixel stats\",\n  \"timeout\": 300000\n}",
+        "itemId": "toolu_0171jHz1YVRu7Vh3YPN2RcMy",
+        "fullResult": true,
+        "ok": true,
+        "output": "Traceback (most recent call last):\n  File \"/tmp/mdjob/scripts/measure.py\", line 29, in <module>\n    row[k]={'white_px':int(m.sum()),'bbox99':bbox,'ocr':ocr(bw)}\n                                                        ^^^^^^^\n  File \"/tmp/mdjob/scripts/measure.py\", line 10, in ocr\n    r=subprocess.run(['tesseract',p,'-','--psm','6'],capture_output=True,text=True)\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/subprocess.py\", line 550, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/subprocess.py\", line 1209, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/subprocess.py\", line 2157, in _communicate\n    stderr = self._translate_newlines(stderr,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/subprocess.py\", line 1086, in _translate_newlines\n    data = data.decode(encoding, errors)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 245: invalid start byte\nexit="
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "39bcf9d3-10fe-47aa-83f6-63f49dec2ebd",
+      "at": 1795166957031,
+      "parentId": "60659575-0fd5-4b33-8c68-751edf299738",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "sed ' '.join(r.stdout.decode('utf-8','repla…",
+          "detail": "sed -i '' \"s/capture_output=True,text=True)/stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)/; s/' '.join(r.stdout.split())/' '.join(r.stdout.decode('utf-8','replace').split())/\" /tmp/mdjob/scripts/m"
+        },
+        "summary": "sed -i '' \"s/capture_output=True,text=True)/stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)/; s/' '.join(r.stdout.split())/' '.join(r.stdout.decode('utf-8','replace').split())/\" /tmp/mdjob/scripts/m",
+        "input": "{\n  \"command\": \"sed -i '' \\\"s/capture_output=True,text=True)/stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)/; s/' '.join(r.stdout.split())/' '.join(r.stdout.decode('utf-8','replace').split())/\\\" /tmp/mdjob/scripts/measure.py; rm -f /tmp/mdjob/frames/*; cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; uv run --python 3.12 --with pillow --with numpy python -I /tmp/mdjob/scripts/measure.py \\\"$PWD/07-outputs/real-footage/day01/v1/final-9x16.mp4\\\" 0.0,0.5,1.5,2.5 > /tmp/mdjob/hook.json; echo \\\"exit=$?\\\"; cat /tmp/mdjob/hook.json\",\n  \"description\": \"Rerun hook frame measurements\",\n  \"timeout\": 300000\n}",
+        "itemId": "toolu_01QZ4uYS7eJgYD8Ssqa7XjDx",
+        "fullResult": true,
+        "ok": true,
+        "output": "exit=0\n[\n {\n  \"t\": 0.0,\n  \"luma_mean\": 22.5,\n  \"daylabel\": {\n   \"white_px\": 3,\n   \"bbox99\": null,\n   \"ocr\": \"\"\n  },\n  \"hook\": {\n   \"white_px\": 0,\n   \"bbox99\": null,\n   \"ocr\": \"\"\n  },\n  \"capband\": {\n   \"white_px\": 0,\n   \"bbox99\": null,\n   \"ocr\": \"\"\n  },\n  \"endq\": {\n   \"white_px\": 2,\n   \"bbox99\": null,\n   \"ocr\": \"\"\n  },\n  \"full_white_bbox99\": null\n },\n {\n  \"t\": 0.5,\n  \"luma_mean\": 25.4,\n  \"daylabel\": {\n   \"white_px\": 6943,\n   \"bbox99\": [\n    209,\n    340,\n    457,\n    477\n   ],\n   \"ocr\": \"\"\n  },\n  \"hook\": {\n   \"white_px\": 14010,\n   \"bbox99\": [\n    129,\n    477,\n    625,\n    862\n   ],\n   \"ocr\": \"\"\n  },\n  \"capband\": {\n   \"white_px\": 7204,\n   \"bbox99\": [\n    231,\n    1152,\n    643,\n    1205\n   ],\n   \"ocr\": \"\"\n  },\n  \"endq\": {\n   \"white_px\": 23097,\n   \"bbox99\": [\n    130,\n    402,\n    639,\n    1202\n   ],\n   \"ocr\": \"\"\n  },\n  \"full_white_bbox99\": [\n   131,\n   342,\n   638,\n   1201\n  ]\n },\n {\n  \"t\": 1.5,\n  \"luma_mean\": 25.8,\n  \"daylabel\": {\n   \"white_px\": 6957,\n   \"bbox99\": [\n    190,\n    340,\n    457,\n    477\n   ],\n   \"ocr\": \"\"\n  },\n  \"hook\": {\n   \"white_px\": 14980,\n   \"bbox99\": [\n    129,\n    477,\n    627,\n    904\n   ],\n   \"ocr\": \"\"\n  },\n  \"capband\": {\n   \"white_px\": 3410,\n   \"bbox99\": [\n    125,\n    1150,\n    315,\n    1204\n   ],\n   \"ocr\": \"\"\n  },\n  \"endq\": {\n   \"white_px\": 20274,\n   \"bbox99\": [\n    128,\n    402,\n    625,\n    1194\n   ],\n   \"ocr\": \"\"\n  },\n  \"full_white_bbox99\": [\n   129,\n   342,\n   624,\n   1193\n  ]\n },\n {\n  \"t\": 2.5,\n  \"luma_mean\": 23.2,\n  \"daylabel\": {\n   \"white_px\": 6736,\n   \"bbox99\": [\n    227,\n    339,\n    457,\n    422\n   ],\n   \"ocr\": \"\"\n  },\n  \"hook\": {\n   \"white_px\": 0,\n   \"bbox99\": null,\n   \"ocr\": \"\"\n  },\n  \"capband\": {\n   \"white_px\": 0,\n   \"bbox99\": null,\n   \"ocr\": \"\"\n  },\n  \"endq\": {\n   \"white_px\": 1884,\n   \"bbox99\": [\n    227,\n    400,\n    438,\n    423\n   ],\n   \"ocr\": \"\"\n  },\n  \"full_white_bbox99\": [\n   227,\n   339,\n   457,\n   422\n  ]\n }\n]"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "877cf246-4c3d-4c5a-a506-4e2ac0a12cdc",
+      "at": 1795167070040,
+      "parentId": "39bcf9d3-10fe-47aa-83f6-63f49dec2ebd",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "for t",
+          "detail": "cat > /tmp/mdjob/scripts/ocr.py <<'E' import sys, json, subprocess, os, numpy as np from PIL import Image, ImageOps F=…; OUT=… times=…) for t in sys.argv[2].split(',"
+        },
+        "summary": "cat > /tmp/mdjob/scripts/ocr.py <<'E' import sys, json, subprocess, os, numpy as np from PIL import Image, ImageOps F=sys.argv[1]; OUT='/tmp/mdjob/frames' times=[float(t) for t in sys.argv[2].split(',",
+        "input": "{\n  \"command\": \"cat > /tmp/mdjob/scripts/ocr.py <<'E'\\nimport sys, json, subprocess, os, numpy as np\\nfrom PIL import Image, ImageOps\\nF=sys.argv[1]; OUT='/tmp/mdjob/frames'\\ntimes=[float(t) for t in sys.argv[2].split(',')]\\nR={'daylabel':(100,300,1000,440),'hook':(100,440,900,1000),'capband':(100,940,820,1280),'endq':(100,380,900,1900)}\\nonly=sys.argv[3].split(',') if len(sys.argv)>3 else list(R)\\ndef tess(img,psm):\\n    p=OUT+'/_o.png'; img.save(p)\\n    r=subprocess.run(['tesseract',p,'-','--psm',str(psm)],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)\\n    os.remove(p); return ' '.join(r.stdout.decode('utf-8','replace').split())\\nout=[]\\nfor t in times:\\n    p=f'{OUT}/f_{t:07.3f}.png'\\n    subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{t:.3f}','-i',F,'-frames:v','1',p],check=True)\\n    g=Image.open(p).convert('L'); row={'t':t}\\n    for k in only:\\n        c=g.crop(R[k]); a=np.asarray(c)\\n        bw=Image.fromarray(np.where(a>170,0,255).astype(np.uint8))   # bright text -> black\\n        bw=bw.resize((bw.width*2//3,bw.height*2//3)) if k=='endq' else bw\\n        row[k]={'thr':tess(bw,6),'inv':tess(ImageOps.invert(c),6)}\\n    os.remove(p); out.append(row)\\nprint(json.dumps(out,indent=1,ensure_ascii=False))\\nE\\ncd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; uv run --python 3.12 --with pillow --with numpy python -I /tmp/mdjob/scripts/ocr.py \\\"$PWD/07-outputs/real-footage/day01/v1/final-9x16.mp4\\\" 0.0,0.5,1.5,2.5 daylabel,hook,capband; echo \\\"exit=$?\\\"\",\n  \"description\": \"OCR hook, day label, caption regions\",\n  \"timeout\": 300000\n}",
+        "itemId": "toolu_01WQGNuXPaZkGVimUzDh3dKR",
+        "fullResult": true,
+        "ok": true,
+        "output": "[\n {\n  \"t\": 0.0,\n  \"daylabel\": {\n   \"thr\": \"\",\n   \"inv\": \"\"\n  },\n  \"hook\": {\n   \"thr\": \"\",\n   \"inv\": \"\"\n  },\n  \"capband\": {\n   \"thr\": \"\",\n   \"inv\": \"\"\n  }\n },\n {\n  \"t\": 0.5,\n  \"daylabel\": {\n   \"thr\": \"\",\n   \"inv\": \"\"\n  },\n  \"hook\": {\n   \"thr\": \"\",\n   \"inv\": \"\"\n  },\n  \"capband\": {\n   \"thr\": \"\",\n   \"inv\": \"\"\n  }\n },\n {\n  \"t\": 1.5,\n  \"daylabel\": {\n   \"thr\": \"\",\n   \"inv\": \"\"\n  },\n  \"hook\": {\n   \"thr\": \"\",\n   \"inv\": \"\"\n  },\n  \"capband\": {\n   \"thr\": \"\",\n   \"inv\": \"\"\n  }\n },\n {\n  \"t\": 2.5,\n  \"daylabel\": {\n   \"thr\": \"\",\n   \"inv\": \"\"\n  },\n  \"hook\": {\n   \"thr\": \"\",\n   \"inv\": \"\"\n  },\n  \"capband\": {\n   \"thr\": \"\",\n   \"inv\": \"\"\n  }\n }\n]\nexit=0"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "4652bf3b-a918-4f29-a17c-665579045232",
+      "at": 1795167223184,
+      "parentId": "877cf246-4c3d-4c5a-a506-4e2ac0a12cdc",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "uv run 3.12",
+          "detail": "cd /tmp/mdjob/frames && uv run --python 3.12 --with pillow python -I -c \" from PIL import Image,ImageDraw,ImageFont i=…),255);d=…);d.text((10,10),'Hello test words'"
+        },
+        "summary": "cd /tmp/mdjob/frames && uv run --python 3.12 --with pillow python -I -c \" from PIL import Image,ImageDraw,ImageFont i=Image.new('L',(600,120),255);d=ImageDraw.Draw(i);d.text((10,10),'Hello test words'",
+        "input": "{\n  \"command\": \"cd /tmp/mdjob/frames && uv run --python 3.12 --with pillow python -I -c \\\"\\nfrom PIL import Image,ImageDraw,ImageFont\\ni=Image.new('L',(600,120),255);d=ImageDraw.Draw(i);d.text((10,10),'Hello test words',fill=0,font=ImageFont.load_default(size=60));i.save('/tmp/mdjob/frames/syn.png')\\\"; tesseract /tmp/mdjob/frames/syn.png - --psm 6; echo \\\"exit=$?\\\"; tesseract --version | head -2; rm -f /tmp/mdjob/frames/syn.png\",\n  \"description\": \"Test tesseract on a synthetic image\"\n}",
+        "itemId": "toolu_017u7zQHU7tqJp4EPrLDoJPy",
+        "fullResult": true,
+        "ok": true,
+        "output": "Hello test words\nexit=0\ntesseract 5.5.4\n leptonica-1.87.0\nShell cwd was reset to /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "111d0455-2d75-47d7-8a21-7583335bf626",
+      "at": 1795167244096,
+      "parentId": "4652bf3b-a918-4f29-a17c-665579045232",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "ffmpeg error",
+          "detail": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; ffmpeg -v error -y -ss 1.5 -i 07-outputs/real-footage/day01/v1/final-9x16.mp4 -frames:v 1 /tmp/mdjob/frame"
+        },
+        "summary": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; ffmpeg -v error -y -ss 1.5 -i 07-outputs/real-footage/day01/v1/final-9x16.mp4 -frames:v 1 /tmp/mdjob/frame",
+        "input": "{\n  \"command\": \"cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; ffmpeg -v error -y -ss 1.5 -i 07-outputs/real-footage/day01/v1/final-9x16.mp4 -frames:v 1 /tmp/mdjob/frames/d.png; uv run --python 3.12 --with pillow --with numpy python -I -c \\\"\\nimport numpy as np;from PIL import Image\\ng=Image.open('/tmp/mdjob/frames/d.png').convert('L');c=np.asarray(g.crop((100,440,900,1000)))\\nprint(c.shape,c.min(),c.max(),(c>170).sum())\\nImage.fromarray(np.where(c>170,0,255).astype(np.uint8)).save('/tmp/mdjob/frames/c.png')\\\"; tesseract /tmp/mdjob/frames/c.png - --psm 6; echo \\\"exit=$?\\\"; tesseract /tmp/mdjob/frames/c.png - --psm 11; rm -f /tmp/mdjob/frames/*.png\",\n  \"description\": \"Debug OCR on hook crop at 1.5 s\"\n}",
+        "itemId": "toolu_01BrseGZQNYvVt7Hxh26Pvot",
+        "fullResult": true,
+        "ok": true,
+        "output": "(560, 800) 1 254 22336\nError in fopenReadStream: failed to open locally with tail c.png for filename /tmp/mdjob/frames/c.png\nLeptonica Error in findFileFormat: image file not found: /tmp/mdjob/frames/c.png\nError in fopenReadStream: failed to open locally with tail �PNG for filename �PNG\nLeptonica Error in pixRead: image file not found: �PNG\nImage file �PNG cannot be read!\nError during processing.\nexit=1\nError in fopenReadStream: failed to open locally with tail c.png for filename /tmp/mdjob/frames/c.png\nLeptonica Error in findFileFormat: image file not found: /tmp/mdjob/frames/c.png\nError in fopenReadStream: failed to open locally with tail �PNG for filename �PNG\nLeptonica Error in pixRead: image file not found: �PNG\nImage file �PNG cannot be read!\nError during processing."
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "82a34267-8aa7-4b1d-8dc2-204713438a71",
+      "at": 1795167293793,
+      "parentId": "111d0455-2d75-47d7-8a21-7583335bf626",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "-d)",
+          "detail": "D=… -d); chmod 700 $D; echo $D; uv run --python 3.12 --with pillow python -I -c \" from PIL import Image;Image.new('L',(10,10)).save('$D/x.png');import os;print(os.listdir('$D'))\"; ls -la $D; ls"
+        },
+        "summary": "D=$(mktemp -d); chmod 700 $D; echo $D; uv run --python 3.12 --with pillow python -I -c \" from PIL import Image;Image.new('L',(10,10)).save('$D/x.png');import os;print(os.listdir('$D'))\"; ls -la $D; ls",
+        "input": "{\n  \"command\": \"D=$(mktemp -d); chmod 700 $D; echo $D; uv run --python 3.12 --with pillow python -I -c \\\"\\nfrom PIL import Image;Image.new('L',(10,10)).save('$D/x.png');import os;print(os.listdir('$D'))\\\"; ls -la $D; ls /tmp/mdjob/frames\",\n  \"description\": \"Check where Python writes temp files\"\n}",
+        "itemId": "toolu_01R5HTTD5M6SfVp4KQE21XgX",
+        "fullResult": true,
+        "ok": true,
+        "output": "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/tmp.b6BiZNQhfq\n['x.png']\ntotal 8\ndrwx------@     3 zero-suminc.  staff      96 Nov 20 01:34 .\ndrwx------@ 17069 zero-suminc.  staff  546208 Nov 20 01:35 ..\n-rw-r--r--@     1 zero-suminc.  staff      69 Nov 20 01:34 x.png"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "5343fc0b-08b7-4223-8a5e-03f261b2dd13",
+      "at": 1795167310129,
+      "parentId": "82a34267-8aa7-4b1d-8dc2-204713438a71",
+      "role": "bot",
+      "kind": "text",
+      "text": "Fixing a temp-folder issue with the OCR step (moved frames to the private system temp folder); then running the hook, caption and end-card reads.",
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7",
+      "itemId": "text-3a3e44a0-71ae-4c3a-ab1a-849106500fe9"
+    },
+    {
+      "id": "38778bb5-d9d5-4226-b21c-1d1f2d67e5c5",
+      "at": 1795167313078,
+      "parentId": "5343fc0b-08b7-4223-8a5e-03f261b2dd13",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "rm x.png",
+          "detail": "D=…; rm -f $D/x.png; sed -i '' \"s#OUT='/tmp/mdjob/frames'#OUT=sys.argv[4]#\" /tmp/mdjob/scripts/ocr.py; cp /tmp/mdjob/scripts/ocr.py $D.ocr"
+        },
+        "summary": "D=/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/tmp.b6BiZNQhfq; rm -f $D/x.png; sed -i '' \"s#OUT='/tmp/mdjob/frames'#OUT=sys.argv[4]#\" /tmp/mdjob/scripts/ocr.py; cp /tmp/mdjob/scripts/ocr.py $D.ocr",
+        "input": "{\n  \"command\": \"D=/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/tmp.b6BiZNQhfq; rm -f $D/x.png; sed -i '' \\\"s#OUT='/tmp/mdjob/frames'#OUT=sys.argv[4]#\\\" /tmp/mdjob/scripts/ocr.py; cp /tmp/mdjob/scripts/ocr.py $D.ocr.py 2>/dev/null; cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; uv run --python 3.12 --with pillow --with numpy python -I /tmp/mdjob/scripts/ocr.py \\\"$PWD/07-outputs/real-footage/day01/v1/final-9x16.mp4\\\" 0.0,0.5,1.0,1.5,2.5,3.5 daylabel,hook,capband $D; echo \\\"exit=$?\\\"; ls $D\",\n  \"description\": \"OCR hook and day label frames\",\n  \"timeout\": 300000\n}",
+        "itemId": "toolu_01XH7c961J3tJRWHPgMakysK",
+        "fullResult": true,
+        "ok": true,
+        "output": "[\n {\n  \"t\": 0.0,\n  \"daylabel\": {\n   \"thr\": \"DAY\",\n   \"inv\": \"“DAY @A7\"\n  },\n  \"hook\": {\n   \"thr\": \"OY any OO), ttyl WINS.\",\n   \"inv\": \"Oh my gosh, that was...\"\n  },\n  \"capband\": {\n   \"thr\": \"Oh my gosh, that\",\n   \"inv\": \"Terrible. Oh my gosh, that\"\n  }\n },\n {\n  \"t\": 0.5,\n  \"daylabel\": {\n   \"thr\": \"DAY\",\n   \"inv\": \"DAY @1\"\n  },\n  \"hook\": {\n   \"thr\": \"Oh my gosh, that was...\",\n   \"inv\": \"Oh my gosh, that Was... ef BA ns\"\n  },\n  \"capband\": {\n   \"thr\": \"PCTTible. my gosh, that\",\n   \"inv\": \"ih bg Oh my gosh, that\"\n  }\n },\n {\n  \"t\": 1.0,\n  \"daylabel\": {\n   \"thr\": \"DAY\",\n   \"inv\": \"DAY @1\"\n  },\n  \"hook\": {\n   \"thr\": \"Oh my gosh, that Was... Terrible.\",\n   \"inv\": \"Oh my gosh, that Was... Terrible.\"\n  },\n  \"capband\": {\n   \"thr\": \"Lerribvie. Oh my that\",\n   \"inv\": \"mel) BOC. Oh my gosh, that\"\n  }\n },\n {\n  \"t\": 1.5,\n  \"daylabel\": {\n   \"thr\": \"DAY\",\n   \"inv\": \"DAY @1\"\n  },\n  \"hook\": {\n   \"thr\": \"Oh my gosh, that Was... Terrible.\",\n   \"inv\": \"Oh my gosh, that Was... Terrible\"\n  },\n  \"capband\": {\n   \"thr\": \"Lerripie. Oh my gosh,\",\n   \"inv\": \"een OTe. Oh my gosh, that\"\n  }\n },\n {\n  \"t\": 2.5,\n  \"daylabel\": {\n   \"thr\": \"DAY\",\n   \"inv\": \"DAY @1\"\n  },\n  \"hook\": {\n   \"thr\": \"Oh my gosh, that Was... |\",\n   \"inv\": \"gosh, that ees oF Terrible.\"\n  },\n  \"capband\": {\n   \"thr\": \"\",\n   \"inv\": \"JWicd IMHO) Kee Terrible.\"\n  }\n },\n {\n  \"t\": 3.5,\n  \"daylabel\": {\n   \"thr\": \"DAY\",\n   \"inv\": \"“DAY @1\"\n  },\n  \"hook\": {\n   \"thr\": \"\",\n   \"inv\": \"(St heen\"\n  },\n  \"capband\": {\n   \"thr\": \"days to\",\n   \"inv\": \"58 days to\"\n  }\n }\n]\nexit=0"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "2d291cff-8782-4a94-bd0f-e72d8609c30d",
+      "at": 1795167570860,
+      "parentId": "38778bb5-d9d5-4226-b21c-1d1f2d67e5c5",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "cat >",
+          "detail": "cat > /tmp/mdjob/scripts/geo.py <<'E' import sys, json, subprocess, os, numpy as np from PIL import Image F,OUT=sys.argv[1],sys.argv[3] times=…) for t in sys.argv[2].split(',')] acc=…"
+        },
+        "summary": "cat > /tmp/mdjob/scripts/geo.py <<'E' import sys, json, subprocess, os, numpy as np from PIL import Image F,OUT=sys.argv[1],sys.argv[3] times=[float(t) for t in sys.argv[2].split(',')] acc=np.array([1",
+        "input": "{\n  \"command\": \"cat > /tmp/mdjob/scripts/geo.py <<'E'\\nimport sys, json, subprocess, os, numpy as np\\nfrom PIL import Image\\nF,OUT=sys.argv[1],sys.argv[3]\\ntimes=[float(t) for t in sys.argv[2].split(',')]\\nacc=np.array([132,125,255])\\nout=[]\\nfor t in times:\\n    p=f'{OUT}/g_{t:07.3f}.png'\\n    subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{t:.3f}','-i',F,'-frames:v','1',p],check=True)\\n    a=np.asarray(Image.open(p).convert('RGB')).astype(np.int16); os.remove(p)\\n    row={'t':t}\\n    masks={'white':a.min(axis=2)>225,'accent':(np.abs(a-acc).sum(axis=2)<70)}\\n    for k,m in masks.items():\\n        for name,(y0,y1) in {'top_0_940':(0,940),'band_940_1280':(940,1280),'low_1280_1920':(1280,1920)}.items():\\n            sub=m[y0:y1]; ys,xs=np.nonzero(sub)\\n            row[f'{k}:{name}']=None if len(xs)<80 else {'px':int(len(xs)),'bbox98':[int(np.percentile(xs,1)),int(np.percentile(ys,1))+y0,int(np.percentile(xs,99)),int(np.percentile(ys,99))+y0]}\\n    out.append(row)\\nprint(json.dumps(out,ensure_ascii=False))\\nE\\nD=/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/tmp.b6BiZNQhfq; cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; V=\\\"$PWD/07-outputs/real-footage/day01/v1/final-9x16.mp4\\\"\\nuv run --python 3.12 --with pillow --with numpy python -I /tmp/mdjob/scripts/geo.py \\\"$V\\\" 0.0,0.5,1.0,1.5,2.0,2.5,22.0,22.4,23.0,24.0,25.0,26.0,27.0 $D > $D.geo.json; echo \\\"exit=$?\\\"\\npython3 -I -c \\\"\\nimport json\\nfor r in json.load(open('$D.geo.json')):\\n  print(r['t'], {k:(v['bbox98'] if v else None) for k,v in r.items() if k!='t'})\\\"\",\n  \"description\": \"Measure white and accent text positions\",\n  \"timeout\": 300000\n}",
+        "itemId": "toolu_01A3jf1bkGZQKo6KQUKpJu5H",
+        "fullResult": true,
+        "ok": true,
+        "output": "exit=0\n0.0 {'white:top_0_940': None, 'white:band_940_1280': None, 'white:low_1280_1920': None, 'accent:top_0_940': [172, 366, 705, 438], 'accent:band_940_1280': None, 'accent:low_1280_1920': None}\n0.5 {'white:top_0_940': [130, 341, 624, 861], 'white:band_940_1280': [231, 1152, 643, 1205], 'white:low_1280_1920': None, 'accent:top_0_940': [121, 340, 709, 627], 'accent:band_940_1280': [124, 1149, 204, 1194], 'accent:low_1280_1920': None}\n1.0 {'white:top_0_940': [130, 341, 625, 901], 'white:band_940_1280': [126, 1150, 644, 1203], 'white:low_1280_1920': None, 'accent:top_0_940': [121, 340, 709, 629], 'accent:band_940_1280': [340, 1152, 501, 1206], 'accent:low_1280_1920': None}\n1.5 {'white:top_0_940': [130, 341, 625, 901], 'white:band_940_1280': [125, 1150, 315, 1204], 'white:low_1280_1920': None, 'accent:top_0_940': [121, 340, 709, 627], 'accent:band_940_1280': [531, 1151, 647, 1193], 'accent:low_1280_1920': None}\n2.0 {'white:top_0_940': [130, 341, 625, 902], 'white:band_940_1280': None, 'white:low_1280_1920': None, 'accent:top_0_940': [121, 340, 709, 628], 'accent:band_940_1280': [125, 1160, 302, 1194], 'accent:low_1280_1920': None}\n2.5 {'white:top_0_940': [227, 339, 457, 422], 'white:band_940_1280': None, 'white:low_1280_1920': None, 'accent:top_0_940': [120, 340, 709, 627], 'accent:band_940_1280': [131, 1152, 371, 1196], 'accent:low_1280_1920': None}\n22.0 {'white:top_0_940': [227, 339, 457, 422], 'white:band_940_1280': [125, 1149, 271, 1194], 'white:low_1280_1920': None, 'accent:top_0_940': [120, 340, 709, 627], 'accent:band_940_1280': [297, 1160, 415, 1194], 'accent:low_1280_1920': None}\n22.4 {'white:top_0_940': [128, 340, 688, 565], 'white:band_940_1280': [222, 988, 648, 1199], 'white:low_1280_1920': None, 'accent:top_0_940': [120, 340, 709, 628], 'accent:band_940_1280': [134, 1157, 217, 1198], 'accent:low_1280_1920': None}\n23.0 {'white:top_0_940': [130, 343, 685, 882], 'white:band_940_1280': [130, 1021, 481, 1194], 'white:low_1280_1920': None, 'accent:top_0_940': [120, 340, 709, 630], 'accent:band_940_1280': [511, 1152, 678, 1194], 'accent:low_1280_1920': None}\n24.0 {'white:top_0_940': [131, 343, 685, 872], 'white:band_940_1280': [131, 969, 738, 1263], 'white:low_1280_1920': [154, 1281, 422, 1355], 'accent:top_0_940': [120, 340, 709, 630], 'accent:band_940_1280': [125, 1146, 449, 1206], 'accent:low_1280_1920': None}\n25.0 {'white:top_0_940': [131, 343, 685, 872], 'white:band_940_1280': [133, 967, 741, 1265], 'white:low_1280_1920': [154, 1282, 422, 1355], 'accent:top_0_940': [120, 340, 709, 628], 'accent:band_940_1280': None, 'accent:low_1280_1920': None}\n26.0 {'white:top_0_940': [130, 343, 685, 872], 'white:band_940_1280': [133, 967, 741, 1265], 'white:low_1280_1920': [154, 1282, 422, 1355], 'accent:top_0_940': [120, 340, 709, 630], 'accent:band_940_1280': None, 'accent:low_1280_1920': None}\n27.0 {'white:top_0_940': [131, 343, 685, 872], 'white:band_940_1280': [134, 967, 742, 1265], 'white:low_1280_1920': [155, 1281, 421, 1355], 'accent:top_0_940': [120, 340, 709, 629], 'accent:band_940_1280': None, 'accent:low_1280_1920': None}"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "36b3784f-4cdd-4160-bfa6-9e5552f2620b",
+      "at": 1795167788631,
+      "parentId": "2d291cff-8782-4a94-bd0f-e72d8609c30d",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "cat >",
+          "detail": "cat > /tmp/mdjob/scripts/prof.py <<'E' import sys, subprocess, os, numpy as np from PIL import Image F,OUT=sys.argv[1],sys.argv[3] for t in [float(x) for x in sys.argv[2].split(',')]: p=…"
+        },
+        "summary": "cat > /tmp/mdjob/scripts/prof.py <<'E' import sys, subprocess, os, numpy as np from PIL import Image F,OUT=sys.argv[1],sys.argv[3] for t in [float(x) for x in sys.argv[2].split(',')]: p=f'{OUT}/p_{t:0",
+        "input": "{\n  \"command\": \"cat > /tmp/mdjob/scripts/prof.py <<'E'\\nimport sys, subprocess, os, numpy as np\\nfrom PIL import Image\\nF,OUT=sys.argv[1],sys.argv[3]\\nfor t in [float(x) for x in sys.argv[2].split(',')]:\\n    p=f'{OUT}/p_{t:07.3f}.png'\\n    subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{t:.3f}','-i',F,'-frames:v','1',p],check=True)\\n    a=np.asarray(Image.open(p).convert('RGB')).astype(np.int16); os.remove(p)\\n    m=(a.min(axis=2)>200)[:,120:900]\\n    rows=m.sum(axis=1)\\n    runs=[];start=None\\n    for y in range(300,1920):\\n        on=rows[y]>=6\\n        if on and start is None: start=y\\n        if not on and start is not None:\\n            if y-start>=8: runs.append((start,y-1))\\n            start=None\\n    print(t,'text rows (y ranges, >=6 bright px):',runs)\\nE\\nD=/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/tmp.b6BiZNQhfq; cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; V=\\\"$PWD/07-outputs/real-footage/day01/v1/final-9x16.mp4\\\"\\nuv run --python 3.12 --with pillow --with numpy python -I /tmp/mdjob/scripts/prof.py \\\"$V\\\" 0.5,1.0,1.5,2.2,2.5,3.5,22.0,22.3,22.6,23.0,24.0,25.0,26.0,27.05 $D; echo \\\"exit=$?\\\"\",\n  \"description\": \"Profile bright text rows over time\",\n  \"timeout\": 300000\n}",
+        "itemId": "toolu_01YA2BS3Zjos1qLSLKHo8iBY",
+        "fullResult": true,
+        "ok": true,
+        "output": "0.5 text rows (y ranges, >=6 bright px): [(339, 423), (465, 570), (603, 756), (806, 864), (908, 964), (1149, 1207)]\n1.0 text rows (y ranges, >=6 bright px): [(339, 423), (465, 570), (603, 755), (802, 860), (899, 975), (1148, 1207)]\n1.5 text rows (y ranges, >=6 bright px): [(339, 423), (465, 570), (603, 755), (802, 860), (899, 975), (1148, 1207)]\n2.2 text rows (y ranges, >=6 bright px): [(339, 423), (465, 570), (603, 755), (802, 860), (899, 976)]\n2.5 text rows (y ranges, >=6 bright px): [(339, 423)]\n3.5 text rows (y ranges, >=6 bright px): [(339, 423), (1149, 1207)]\n22.0 text rows (y ranges, >=6 bright px): [(339, 423), (1149, 1194)]\n22.3 text rows (y ranges, >=6 bright px): [(339, 423), (534, 545), (696, 703), (723, 751), (876, 902), (904, 911), (984, 995), (1010, 1032), (1059, 1078), (1146, 1155), (1172, 1189), (1227, 1235)]\n22.6 text rows (y ranges, >=6 bright px): [(339, 423), (454, 564), (684, 751), (876, 902), (904, 911), (984, 995), (1010, 1032), (1059, 1078), (1146, 1194), (1227, 1235)]\n23.0 text rows (y ranges, >=6 bright px): [(339, 423), (449, 553), (599, 717), (781, 794), (801, 809), (817, 896), (984, 995), (1010, 1032), (1059, 1078), (1147, 1194), (1388, 1395)]\n24.0 text rows (y ranges, >=6 bright px): [(339, 423), (450, 553), (596, 714), (756, 874), (917, 1035), (1047, 1357)]\n25.0 text rows (y ranges, >=6 bright px): [(339, 423), (450, 553), (596, 714), (756, 874), (917, 1035), (1045, 1357)]\n26.0 text rows (y ranges, >=6 bright px): [(339, 423), (449, 553), (596, 714), (756, 874), (917, 1035), (1045, 1357)]\n27.05 text rows (y ranges, >=6 bright px): [(347, 399)]\nexit=0"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "c3c57c7f-4cb4-42de-9d33-4ca8b0f2e8df",
+      "at": 1795168026831,
+      "parentId": "36b3784f-4cdd-4160-bfa6-9e5552f2620b",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "cat >",
+          "detail": "cat > /tmp/mdjob/scripts/caps.py <<'E' import sys, json, re, subprocess, os, difflib, numpy as np from PIL import Image, ImageOps V,VTT,OUT=sys.argv[1:4] txt=…).read() cues=… for m in re.findi"
+        },
+        "summary": "cat > /tmp/mdjob/scripts/caps.py <<'E' import sys, json, re, subprocess, os, difflib, numpy as np from PIL import Image, ImageOps V,VTT,OUT=sys.argv[1:4] txt=open(VTT).read() cues=[] for m in re.findi",
+        "input": "{\n  \"command\": \"cat > /tmp/mdjob/scripts/caps.py <<'E'\\nimport sys, json, re, subprocess, os, difflib, numpy as np\\nfrom PIL import Image, ImageOps\\nV,VTT,OUT=sys.argv[1:4]\\ntxt=open(VTT).read()\\ncues=[]\\nfor m in re.finditer(r'(\\\\d+)\\\\n(\\\\d\\\\d):(\\\\d\\\\d):(\\\\d\\\\d\\\\.\\\\d+) --> (\\\\d\\\\d):(\\\\d\\\\d):(\\\\d\\\\d\\\\.\\\\d+)\\\\n(.+)',txt):\\n    s=int(m[2])*3600+int(m[3])*60+float(m[4]); e=int(m[5])*3600+int(m[6])*60+float(m[7]); cues.append((int(m[1]),s,e,m[8].strip()))\\nprev=None; issues=[]\\nfor i,s,e,t in cues:\\n    if e<=s: issues.append(f'cue {i} non-positive length')\\n    if prev and s<prev[2]: issues.append(f'cue {i} overlaps cue {prev[0]} by {prev[2]-s:.3f}s')\\n    if prev and s<prev[1]: issues.append(f'cue {i} out of order')\\n    prev=(i,s,e)\\nprint('cues',len(cues),'first',cues[0][1],'last end',cues[-1][2],'issues',issues or 'none')\\nprint('shortest cue',min((e-s,i,t) for i,s,e,t in cues))\\ndef norm(x): return re.sub(r'[^a-z0-9 ]','',x.lower()).split()\\nfor i,s,e,t in cues:\\n    mid=round((s+e)/2,3); p=f'{OUT}/c_{i}.png'\\n    subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{mid:.3f}','-i',V,'-frames:v','1',p],check=True)\\n    im=Image.open(p).convert('RGB'); os.remove(p); a=np.asarray(im).astype(np.int16)\\n    m=a.min(axis=2)>200; sub=m[1080:1280,0:1080]; ys,xs=np.nonzero(sub)\\n    bb=None if len(xs)<80 else [int(xs.min()),int(ys.min())+1080,int(xs.max()),int(ys.max())+1080]\\n    g=im.convert('L').crop((100,1080,900,1280)); q=f'{OUT}/o_{i}.png'; ImageOps.invert(g).save(q)\\n    r=subprocess.run(['tesseract',q,'-','--psm','6'],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL); os.remove(q)\\n    o=' '.join(r.stdout.decode('utf-8','replace').split())\\n    ratio=difflib.SequenceMatcher(None,' '.join(norm(t)),' '.join(norm(o))).ratio()\\n    inband=bb is not None and bb[0]>=120 and bb[2]<=780 and bb[1]>=1000 and bb[3]<=1248\\n    print(json.dumps({'cue':i,'t':mid,'cue_text':t,'ocr':o,'match':round(ratio,2),'bright_bbox_y1080_1280':bb,'in_caption_band':inband}))\\nE\\nD=/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/tmp.b6BiZNQhfq; cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; P=\\\"$PWD/07-outputs/real-footage/day01/v1\\\"\\nuv run --python 3.12 --with pillow --with numpy python -I /tmp/mdjob/scripts/caps.py \\\"$P/final-9x16.mp4\\\" \\\"$P/captions.vtt\\\" $D; echo \\\"exit=$?\\\"\",\n  \"description\": \"Check cue order and OCR every caption cue\",\n  \"timeout\": 400000\n}",
+        "itemId": "toolu_016nTWVs2K6ZquDKpvcJxHaR",
+        "fullResult": true,
+        "ok": true,
+        "output": "cues 23 first 0.237 last end 25.633 issues none\nshortest cue (0.359, 13, 'help.')\n{\"cue\": 1, \"t\": 1.018, \"cue_text\": \"Oh my gosh, that\", \"ocr\": \"Oh my gosh, that\", \"match\": 1.0, \"bright_bbox_y1080_1280\": [123, 1148, 649, 1207], \"in_caption_band\": true}\n{\"cue\": 2, \"t\": 2.114, \"cue_text\": \"was...\", \"ocr\": \"Was...\", \"match\": 1.0, \"bright_bbox_y1080_1280\": null, \"in_caption_band\": false}\n{\"cue\": 3, \"t\": 2.627, \"cue_text\": \"Terrible.\", \"ocr\": \"Terrible.\", \"match\": 1.0, \"bright_bbox_y1080_1280\": null, \"in_caption_band\": false}\n{\"cue\": 4, \"t\": 3.743, \"cue_text\": \"58 days to\", \"ocr\": \"58 days to\", \"match\": 1.0, \"bright_bbox_y1080_1280\": [123, 1148, 441, 1194], \"in_caption_band\": true}\n{\"cue\": 5, \"t\": 5.486, \"cue_text\": \"build a company that\", \"ocr\": \"build a company that\", \"match\": 1.0, \"bright_bbox_y1080_1280\": [124, 1146, 770, 1194], \"in_caption_band\": true}\n{\"cue\": 6, \"t\": 6.577, \"cue_text\": \"lets anyone build a\", \"ocr\": \"lets anyone build a\", \"match\": 1.0, \"bright_bbox_y1080_1280\": [124, 1146, 697, 1194], \"in_caption_band\": true}\n{\"cue\": 7, \"t\": 7.793, \"cue_text\": \"business from nothing.\", \"ocr\": \"pusiness Trom nothing.\", \"match\": 0.9, \"bright_bbox_y1080_1280\": [124, 1080, 399, 1207], \"in_caption_band\": true}\n{\"cue\": 8, \"t\": 8.779, \"cue_text\": \"I'm not really good\", \"ocr\": \"I'm not really good\", \"match\": 1.0, \"bright_bbox_y1080_1280\": [124, 1149, 694, 1207], \"in_caption_band\": true}\n{\"cue\": 9, \"t\": 9.37, \"cue_text\": \"at calls.\", \"ocr\": \"at calls.\", \"match\": 1.0, \"bright_bbox_y1080_1280\": [122, 1153, 178, 1195], \"in_caption_band\": true}\n{\"cue\": 10, \"t\": 11.1, \"cue_text\": \"I'm worse in person.\", \"ocr\": \"I'm worse in person.\", \"match\": 1.0, \"bright_bbox_y1080_1280\": [235, 1146, 748, 1207], \"in_caption_band\": true}\n{\"cue\": 11, \"t\": 13.091, \"cue_text\": \"Man, wish me luck.\", \"ocr\": \"Man, wish me luck.\", \"match\": 1.0, \"bright_bbox_y1080_1280\": [295, 1146, 714, 1194], \"in_caption_band\": true}\n{\"cue\": 12, \"t\": 14.689, \"cue_text\": \"Oh, man, I need\", \"ocr\": \"Oh, man, I need\", \"match\": 1.0, \"bright_bbox_y1080_1280\": [123, 1148, 602, 1206], \"in_caption_band\": true}\n{\"cue\": 13, \"t\": 15.32, \"cue_text\": \"help.\", \"ocr\": \"help.\", \"match\": 1.0, \"bright_bbox_y1080_1280\": null, \"in_caption_band\": false}\n{\"cue\": 14, \"t\": 16.04, \"cue_text\": \"I need some professional\", \"ocr\": \"ineed some professional\", \"match\": 0.98, \"bright_bbox_y1080_1280\": [124, 1080, 493, 1123], \"in_caption_band\": true}\n{\"cue\": 15, \"t\": 17.039, \"cue_text\": \"help, probably.\", \"ocr\": \"help, probably.\", \"match\": 1.0, \"bright_bbox_y1080_1280\": [124, 1149, 270, 1207], \"in_caption_band\": true}\n{\"cue\": 16, \"t\": 17.919, \"cue_text\": \"If this happens, it's\", \"ocr\": \"If this happens, it's\", \"match\": 1.0, \"bright_bbox_y1080_1280\": [124, 1146, 713, 1194], \"in_caption_band\": true}\n{\"cue\": 17, \"t\": 18.66, \"cue_text\": \"gonna be a miracle,\", \"ocr\": \"gonna be a miracle,\", \"match\": 1.0, \"bright_bbox_y1080_1280\": [123, 1149, 406, 1207], \"in_caption_band\": true}\n{\"cue\": 18, \"t\": 19.19, \"cue_text\": \"basically.\", \"ocr\": \"basically.\", \"match\": 1.0, \"bright_bbox_y1080_1280\": null, \"in_caption_band\": false}\n{\"cue\": 19, \"t\": 20.682, \"cue_text\": \"But, yeah, we'll see.\", \"ocr\": \"But, yeah, we'll see.\", \"match\": 1.0, \"bright_bbox_y1080_1280\": [124, 1149, 741, 1206], \"in_caption_band\": true}\n{\"cue\": 20, \"t\": 21.983, \"cue_text\": \"We'll see.\", \"ocr\": \"We'll see.\", \"match\": 1.0, \"bright_bbox_y1080_1280\": [122, 1149, 271, 1194], \"in_caption_band\": true}\n{\"cue\": 21, \"t\": 22.793, \"cue_text\": \"You want to direct\", \"ocr\": \"Yo ompR SORTRAG\", \"match\": 0.24, \"bright_bbox_y1080_1280\": [122, 1087, 751, 1278], \"in_caption_band\": false}\n{\"cue\": 22, \"t\": 24.033, \"cue_text\": \"our social media campaign?\", \"ocr\": \"OUFrSOClal Medi Canine Hen? x 7 1\", \"match\": 0.63, \"bright_bbox_y1080_1280\": [119, 1080, 754, 1279], \"in_caption_band\": false}\n{\"cue\": 23, \"t\": 25.323, \"cue_text\": \"Yeah.\", \"ocr\": \"Gaarepreixn ? x 7 le 5\", \"match\": 0.08, \"bright_bbox_y1080_1280\": [119, 1080, 754, 1279], \"in_caption_band\": false}\nexit=0"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "87463e05-d0f0-4081-9e77-4365705ec60a",
+      "at": 1795168344141,
+      "parentId": "c3c57c7f-4cb4-42de-9d33-4ca8b0f2e8df",
+      "role": "bot",
+      "kind": "text",
+      "text": "Captions 1–20 match their cues by OCR (0.90–1.00); cues 21–23 are unreadable under the end card. Last step: reading the end card text.",
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7",
+      "itemId": "text-8588297d-ecc3-4f01-98c4-cf770b94ca71"
+    },
+    {
+      "id": "63f1c2af-cd40-4dc1-9394-6ceb72afe6a6",
+      "at": 1795168350939,
+      "parentId": "87463e05-d0f0-4081-9e77-4365705ec60a",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "cat >",
+          "detail": "cat > /tmp/mdjob/scripts/endq.py <<'E' import sys, subprocess, os, numpy as np from PIL import Image, ImageOps V,OUT=sys.argv[1],sys.argv[3] for t in [float(x) for x in sys.argv[2].split(',')]: p=…"
+        },
+        "summary": "cat > /tmp/mdjob/scripts/endq.py <<'E' import sys, subprocess, os, numpy as np from PIL import Image, ImageOps V,OUT=sys.argv[1],sys.argv[3] for t in [float(x) for x in sys.argv[2].split(',')]: p=f'{O",
+        "input": "{\n  \"command\": \"cat > /tmp/mdjob/scripts/endq.py <<'E'\\nimport sys, subprocess, os, numpy as np\\nfrom PIL import Image, ImageOps\\nV,OUT=sys.argv[1],sys.argv[3]\\nfor t in [float(x) for x in sys.argv[2].split(',')]:\\n    p=f'{OUT}/e.png'\\n    subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{t:.3f}','-i',V,'-frames:v','1',p],check=True)\\n    g=Image.open(p).convert('L'); os.remove(p)\\n    for name,box in {'card_420_1380':(100,420,900,1380),'tm_940_1060':(100,940,900,1060)}.items():\\n        c=np.asarray(g.crop(box)); bw=Image.fromarray(np.where(c>200,0,255).astype(np.uint8))\\n        q=f'{OUT}/q.png'; bw.save(q)\\n        r=subprocess.run(['tesseract',q,'-','--psm','6'],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL); os.remove(q)\\n        print(t,name,'|',' '.join(r.stdout.decode('utf-8','replace').split()))\\nE\\nD=/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/tmp.b6BiZNQhfq; cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; V=\\\"$PWD/07-outputs/real-footage/day01/v1/final-9x16.mp4\\\"\\nuv run --python 3.12 --with pillow --with numpy python -I /tmp/mdjob/scripts/endq.py \\\"$V\\\" 22.3,23.0,24.0,25.8,26.5,27.0 $D; echo \\\"exit=$?\\\"; python3 -c \\\"import json;q=json.load(open('07-outputs/real-footage/day01/v1/qc.json'));print(q['recipe'] if not isinstance(q['recipe'],dict) else {k:q['recipe'][k] for k in list(q['recipe'])[:6]}); print(q['needs_person'])\\\" 2>&1 | head -30; ls $D\",\n  \"description\": \"OCR end card and read QC recipe and person list\",\n  \"timeout\": 300000\n}",
+        "itemId": "toolu_01HRna8W6fJcux1PBg6Q5Lun",
+        "fullResult": true,
+        "ok": true,
+        "output": "22.3 card_420_1380 | ares ANN es 7\n22.3 tm_940_1060 | en CS ee | um | re\n23.0 card_420_1380 | You want to direct Our social\n23.0 tm_940_1060 | en SC San ee | um | re\n24.0 card_420_1380 | You want to direct our social rriewRaow: ouPéocial HQaia ? CaATED2ESEN | Yeah.\n24.0 tm_940_1060 | TITEMPRAOW:\n25.8 card_420_1380 | You want to direct our social rriewbRaow: DAY TWO. CAATEORESEN ? Yeah.\n25.8 tm_940_1060 | TITEUPRAOW:\n26.5 card_420_1380 | You want to direct our social rriewbRaow: DAY TWO. CAATEORESEN ? Yeah.\n26.5 tm_940_1060 | TITEUPRAOW:\n27.0 card_420_1380 | You want to direct our social rriewbRaow: DAY TWO. CAATFORESKN / Yeah.\n27.0 tm_940_1060 | TITEUPRAOW:\nexit=0\n{'code': 'R0', 'id': 'daily', 'replaced': []}\n['rules.other_business', 'rules.consent', 'rules.staged', 'sensitive.human_tick']"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "421979e8-cf01-48be-82a5-1b7af3e991ce",
+      "at": 1795168478303,
+      "parentId": "63f1c2af-cd40-4dc1-9394-6ceb72afe6a6",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "rm $D",
+          "detail": "D=…; ls -A $D; rm -rf $D $D.geo.json $D.ocr.py /tmp/mdjob; cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/mar"
+        },
+        "summary": "D=/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/tmp.b6BiZNQhfq; ls -A $D; rm -rf $D $D.geo.json $D.ocr.py /tmp/mdjob; cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/mar",
+        "input": "{\n  \"command\": \"D=/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/tmp.b6BiZNQhfq; ls -A $D; rm -rf $D $D.geo.json $D.ocr.py /tmp/mdjob; cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; find 07-outputs/real-footage/day01/v1 06-templates -newermt '2026-11-20 01:20' -type f | head; echo \\\"changed-since-01:20 above (empty = none)\\\"; shasum -a 256 07-outputs/real-footage/day01/v1/final-9x16.mp4 | cut -c1-16\",\n  \"description\": \"Delete temp frames and confirm pack unchanged\"\n}",
+        "itemId": "toolu_01CHcx9DQjrFfwnQtsENGhWR",
+        "fullResult": true,
+        "ok": true,
+        "output": "changed-since-01:20 above (empty = none)\n320af22b45483b71"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7"
+    },
+    {
+      "id": "e0ceb77f-ce64-4688-84ab-30c73180b756",
+      "at": 1795168517377,
+      "parentId": "421979e8-cf01-48be-82a5-1b7af3e991ce",
+      "role": "bot",
+      "kind": "text",
+      "text": "I checked Day 1 v1 by code only. Captions 1–20 are correct and inside the caption band. The hook passes. The end card fails: from 22.3 s to the end it covers the last three captions and runs past the bottom of the safe area. No frame was opened, viewed or sent. Frames were pulled into a private temp folder, measured with tesseract and pixel counts, then deleted. Nothing in the pack or templates changed, and the video's sha256 still starts `320af22b4548`, matching render.json.\n\n**What I ran** (every command exited 0)\n- `ffprobe -show_entries stream,format final-9x16.mp4`: 1080x1920, h264, 30 fps, 813 frames, 27.100 s video and 27.113 s audio.\n- `ffmpeg -ss T -frames:v 1` into a temp folder, then `tesseract --psm 6` on cropped regions, plus a numpy count of bright pixels (min RGB > 200 or 225) and of accent-colour pixels. These ran as four small scripts (OCR, geometry, row profile, captions) through `uv run --python 3.12 --with pillow --with numpy`.\n- I parsed `captions.vtt`, `blocks.json`, `caption-schedule.json` and `qc.json`, and took the bands from `05-brand/safe-zones.json`. render.json has no safe-area field, so the brief's \"per render.json\" check uses safe-zones.json instead.\n\n### 1. Hook: PASS\n| Check | Measured | Limit | Result |\n|---|---|---|---|\n| Timing (blocks.json) | hook-title 0.0–2.6 s | on by 0.5 s, held at 1.5 s | pass |\n| OCR at 0.5 s | \"Oh my gosh, that was...\" (first three lines; \"Terrible.\" arrives by 1.0 s) | on screen by 0.5 s | pass |\n| OCR at 1.0 s and 1.5 s | \"Oh my gosh, that Was... Terrible.\" | still on at 1.5 s | pass |\n| Gone | 2.5 s: only the day label is bright | — | — |\n| Position | 4 lines at y 465–975, x 129–627 | lines below y 840 end by x 780 | pass |\n| Gap to day label | label y 339–423, hook starts at y 465, so 42 px apart | no overlap | pass |\n\nThe day label OCR reads \"DAY\" and then a glyph that comes out as \"@1\" or \"@A7\". QC's `hook.day_label` fails the same way. A person needs to confirm it says DAY 01.\n\n### 2. Captions: cues 1–20 PASS, cues 21–23 FAIL\n- **Cue order:** 23 cues from 0.237 s to 25.633 s, in order, no overlaps, no zero-length cues. The shortest is cue 13 \"help.\" at 0.359 s.\n- **Position:** caption text sits at y 1146–1207, x 122–770, inside the caption band (x 120–780, y 1000–1248). That holds for every cue from 1 to 20.\n- **OCR check:** I read every cue at its midpoint, not just 3–4.\n\n| Cue | Time (s) | OCR match | Notes |\n|---|---|---|---|\n| 1–6, 8–13, 15–20 | 1.0–22.0 | 1.00 | — |\n| 7 \"business from nothing.\" | 7.79 | 0.90 | \"pusiness Trom\" is an OCR misread |\n| 14 \"I need some professional\" | 16.04 | 0.98 | — |\n| 21 \"You want to direct\" | 22.79 | 0.24 | under the end card |\n| 22 \"our social media campaign?\" | 24.03 | 0.63 | under the end card; bright text reaches y 1279 |\n| 23 \"Yeah.\" | 25.32 | 0.08 | under the end card |\n\n### 3. End card (end-question): FAIL, it covers captions\n- **Timing:** it starts at 22.273 s (frame 668) and is set to end at 27.166 s (frame 815). The video ends at frame 813, so the last 2 frames of the card are cut off. Recipe R0 sets no length limit on the end card.\n- **OCR, 24.0 to 27.0 s:** \"You want to direct our social … TOMORROW: DAY TWO. … campaign? Yeah.\" The question's lower lines, the \"Tomorrow: Day two.\" row (y ≈ 950) and the live caption are stacked in the same space.\n- **Position:** from 24.0 s, bright text runs from y 450 down to y 1357 without a break. That covers the whole caption band, and y 1249–1357 is below every safe band.\n- **Same words twice:** the card shows the speaker's last line while the captions show the same line.\n\n### 4. Times for Devin to look at on this Mac (open `final-9x16.mp4`)\n| Time | What to look for |\n|---|---|\n| 00:00.000 (first frame) | Text is already blurring in on frame 0. Is this an acceptable first frame and thumbnail? |\n| 00:00.0–00:02.6 | The hook \"Oh my gosh, that was... Terrible.\" and captions 1–3 show the same words at the same time. Is that wanted? |\n| 00:00.0–00:03.0 | The day label above the hook: does it read \"DAY 01\"? (OCR and QC both fail it.) |\n| 00:03.2–00:04.3 | The caption and audio say \"58 days to…\", but the script header says \"Day 1: 56 days left\". Check the number is right. |\n| 00:07.8, 00:16.0 | Bright footage near y 1080 behind the caption. Is it readable? |\n| 00:08.300, 00:13.000 | Cuts that land outside silence (QC `cuts.silence`). Listen for a clipped sound. |\n| 00:22.3–00:27.1 | The end card covers captions 21–23 and runs into the bottom UI area (y up to 1357). |\n| 00:22.3–00:27.1 | The card repeats a person's spoken line, and Alex or Meagan is on camera. Check consent and that the line is framed fairly. |\n| Whole video | Sensitive content (screens, names, the unnamed lead) and other business names. OCR found 0 hits on 54 frames, but QC lists these as items a person must check. |\n| Whole video | QC `rules.ai_person` p=0.74 on real footage. Confirm it is a false positive. |\n\n**Not verified:**\n- Whether \"@1\" really is \"01\", since OCR can't settle it.\n- Caption contrast was not re-measured; QC has 5.09:1 at its worst.\n- Caption cues where the word is lit in accent colour had no bright-pixel box: cues 2, 3, 13 and 18. OCR still matched all four.\n\nNothing was fixed.",
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7",
+      "itemId": "text-af185e60-a169-4f52-b629-c20552f4e547",
+      "turnTerminal": true,
+      "turnCompletedAt": 1795168521411,
+      "turnSucceeded": true
+    },
+    {
+      "id": "02a0f4de-40a8-4b3b-8dc8-c02e65d54128",
+      "at": 1795168521417,
+      "parentId": "e0ceb77f-ce64-4688-84ab-30c73180b756",
+      "role": "bot",
+      "kind": "digest",
+      "text": "[digest] · tools: Bash ×18 · reply: I checked Day 1 v1 by code only.",
+      "digest": {
+        "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7",
+        "botId": "f5b83e26-c1b4-47ea-81e0-4218bd44a00d",
+        "threadId": "6cc38f60-7a8a-4a8b-841f-593623e3a453",
+        "at": 1795168521416,
+        "durationMs": 1889391,
+        "tools": [
+          {
+            "name": "Bash",
+            "count": 18,
+            "failed": 0,
+            "sample": "cd 07-outputs/real-footage/day01/v1 && ls -la && for f in render.json blocks.json caption-schedule.json; do echo \"== $f\"; head -c 4000 $f; echo; done; echo \"== vtt\"; cat captions.vtt"
+          }
+        ],
+        "toolCalls": 18,
+        "memory": [],
+        "reply": "I checked Day 1 v1 by code only.",
+        "usage": {
+          "input": 1103445,
+          "output": 19428,
+          "cachedInput": 1034804,
+          "costUsd": 1.1444968
+        },
+        "hookCoverage": "full"
+      },
+      "turnId": "9b1c435f-bbd9-45c8-82cf-02962ab37fd7",
+      "turnSucceeded": true
+    },
+    {
+      "id": "57cab3f1-c55a-4952-92db-8074be473909",
+      "at": 1795171746361,
+      "parentId": "02a0f4de-40a8-4b3b-8dc8-c02e65d54128",
+      "role": "bot",
+      "kind": "text",
+      "roomRequest": {
+        "id": "523c49c6-225d-4710-8867-edb5c0520dae",
+        "phase": "request"
+      },
+      "from": {
+        "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+        "name": "Marketing Chief",
+        "color": "green"
+      },
+      "text": "@Motion Designer Motion Designer: check Day 1 v2 by code only (ZAB-17, MAUSBOT-JOB-01). Pack: 07-outputs/real-footage/day01/v2. This is real footage, local only: open, Read or attach no frame, still, strip, cover, proof shot or clip. Use only ffprobe, captions.vtt, blocks.json, edl.json, render.json and tesseract OCR run from code, with text output only. Edit no template or engine code. Post nothing and send nothing.\n\nCheck and report with numbers:\n1. Opening: the start of the first cue after the hook lines (\"58 days to\", which I measured at 2.947 s) and the hook-title block's span from blocks.json. Is the opening under 3.000 s?\n2. Ending: the end-question block's start and end against the ffprobe duration and frame count (I measured 805 frames, 26.847 s). Does it cover the last frame, and does any other block end after it? OCR the last frame and the frame at the card's midpoint by code, and report the text read. Compare it with the question text in blocks.json. QC said its ending.question fail may be an OCR misread, so say whether the text matches.\n3. Whether the hook title still overlaps the day label in 0–3 s (pixel boxes from blocks.json or render.json), and whether the end card still sits on the captions, as in v1.\nReport the commands, exit codes and a pass or fail for each item."
+    },
+    {
+      "id": "a03168d6-3082-4490-b94f-7325bc1ee1fb",
+      "at": 1795171754233,
+      "parentId": "57cab3f1-c55a-4952-92db-8074be473909",
+      "role": "bot",
+      "kind": "text",
+      "text": "Checking Day 1 v2 the same way as v1: JSON files, ffprobe, then OCR and pixel counts on frames in a private temp folder that gets deleted afterwards.",
+      "turnId": "172482e4-d368-4e02-acd5-50da1117ed6e",
+      "itemId": "text-90e6487e-12fe-4e0b-838d-f8d5a27a734c"
+    },
+    {
+      "id": "cdd26c66-04d1-42ab-a648-e4e8ab31da4e",
+      "at": 1795171757837,
+      "parentId": "a03168d6-3082-4490-b94f-7325bc1ee1fb",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "import json;b=json.load(open('blocks.json')) print('d",
+          "detail": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v2; ls; python3 -I -c \" import json;b=…)) print('d"
+        },
+        "summary": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v2; ls; python3 -I -c \" import json;b=json.load(open('blocks.json')) print('d",
+        "input": "{\n  \"command\": \"cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v2; ls; python3 -I -c \\\"\\nimport json;b=json.load(open('blocks.json'))\\nprint('dur',b['duration'],'fps',b['fps'],b['final_sha256'][:16])\\nfor x in b['blocks']: print(x['block'],x['start_s'],x['end_s'],x['start_frame'],x['end_frame'],x.get('vars'))\\nr=json.load(open('render.json'));print('render dur',r['duration_s'],r['final_sha256'][:16])\\n\\\"; head -20 captions.vtt; tail -12 captions.vtt; ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_frames,nb_read_frames,duration,r_frame_rate:format=duration -of compact final-9x16.mp4; echo \\\"exit=$?\\\"; shasum -a 256 final-9x16.mp4 | cut -c1-16\",\n  \"description\": \"Read v2 blocks, captions, probe video\",\n  \"timeout\": 180000\n}",
+        "itemId": "toolu_012iVYg22VkwEX8GQ7FbSEJ8",
+        "fullResult": true,
+        "ok": true,
+        "output": "blocks.json\ncaption-ig.txt\ncaption-schedule.json\ncaption-tiktok.txt\ncaptions.vtt\ncover.png\ncut-sheet.md\nedl.json\nexcerpts.json\nfinal-9x16.mp4\ninputs.json\njudge.json\nmanifest.json\noriginal-excerpts-360.mp4\npost-checklist.md\nproof-shot.png\nproxy-480.mp4\nqc.json\nredactions.json\nrender.json\nreview.html\nrights.json\ndur 26.9 fps 30 a3cc85fb0a03100d\nday-label 0 26.9 0 807 None\nhook-title 0 2.6 0 78 None\nword-caption 0 25.617 0 769 None\nend-question 22.007 26.899 660 807 {'question': 'You want to direct our social media campaign? Yeah.'}\nrender dur 26.9 a3cc85fb0a03100d\nWEBVTT\n\n1\n00:00:00.137 --> 00:00:01.666\nOh my gosh, that\n\n2\n00:00:01.667 --> 00:00:02.227\nwas...\n\n3\n00:00:02.228 --> 00:00:02.946\nTerrible.\n\n4\n00:00:02.947 --> 00:00:04.007\n58 days to\n\n5\n00:00:04.720 --> 00:00:05.719\n\n21\n00:00:22.107 --> 00:00:22.946\nYou want to direct\n\n22\n00:00:22.947 --> 00:00:24.587\nour social media campaign?\n\n23\n00:00:24.747 --> 00:00:25.367\nYeah.\nstream|r_frame_rate=30/1|duration=26.833333|nb_frames=805|nb_read_frames=805\nformat|duration=26.846667\nexit=0\na3cc85fb0a03100d"
+      },
+      "turnId": "172482e4-d368-4e02-acd5-50da1117ed6e"
+    },
+    {
+      "id": "d1fb82ce-2ae5-4ce4-89e0-bb0522302de4",
+      "at": 1795171783583,
+      "parentId": "cdd26c66-04d1-42ab-a648-e4e8ab31da4e",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "-d)",
+          "detail": "S=… -d); D=… -d); chmod 700 $S $D; cat > $S/m.py <<'E' import sys, subprocess, os, re, difflib, numpy as np from PIL import Image V,OUT=sys.argv[1],sys.argv[2] Q=… want to direct our"
+        },
+        "summary": "S=$(mktemp -d); D=$(mktemp -d); chmod 700 $S $D; cat > $S/m.py <<'E' import sys, subprocess, os, re, difflib, numpy as np from PIL import Image V,OUT=sys.argv[1],sys.argv[2] Q=\"You want to direct our ",
+        "input": "{\n  \"command\": \"S=$(mktemp -d); D=$(mktemp -d); chmod 700 $S $D; cat > $S/m.py <<'E'\\nimport sys, subprocess, os, re, difflib, numpy as np\\nfrom PIL import Image\\nV,OUT=sys.argv[1],sys.argv[2]\\nQ=\\\"You want to direct our social media campaign? Yeah.\\\"\\ndef norm(x): return ' '.join(re.sub(r'[^a-z0-9 ]','',x.lower()).split())\\ndef grab(t=None,last=False):\\n    p=f'{OUT}/f.png'\\n    args=['ffmpeg','-v','error','-y']+(['-sseof','-0.1','-i',V,'-update','1'] if last else ['-ss',f'{t:.3f}','-i',V,'-frames:v','1'])+[p]\\n    subprocess.run(args,check=True); im=Image.open(p).convert('RGB'); im.load(); os.remove(p); return im\\ndef ocr(im,box):\\n    c=np.asarray(im.convert('L').crop(box)); q=f'{OUT}/q.png'\\n    Image.fromarray(np.where(c>200,0,255).astype(np.uint8)).save(q)\\n    r=subprocess.run(['tesseract',q,'-','--psm','6'],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL); os.remove(q)\\n    return ' '.join(r.stdout.decode('utf-8','replace').split())\\ndef runs(im):\\n    m=(np.asarray(im).astype(np.int16).min(axis=2)>200)[:,120:900]; rows=m.sum(axis=1); out=[];s=None\\n    for y in range(300,1920):\\n        on=rows[y]>=6\\n        if on and s is None: s=y\\n        if not on and s is not None:\\n            if y-s>=8: out.append((s,y-1))\\n            s=None\\n    return out\\nfor t in [0.0,0.5,1.5,2.5,2.9,3.2]:\\n    im=grab(t); print('t',t,'rows',runs(im),'| dl:',ocr(im,(100,300,1000,440)),'| hook:',ocr(im,(100,440,900,1000)))\\nfor lab,im in [('mid 24.453',grab(24.453)),('last frame',grab(last=True)),('t 23.0',grab(23.0))]:\\n    o=ocr(im,(100,420,900,1380)); print(lab,'rows',runs(im)); print('  ocr:',o); print('  match to question:',round(difflib.SequenceMatcher(None,norm(Q),norm(o)).ratio(),2))\\nE\\ncd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; uv run --python 3.12 --with pillow --with numpy python -I $S/m.py \\\"$PWD/07-outputs/real-footage/day01/v2/final-9x16.mp4\\\" $D; echo \\\"exit=$?\\\"; ls -A $D; rm -rf $S $D\",\n  \"description\": \"OCR and measure opening and end card frames\",\n  \"timeout\": 400000\n}",
+        "itemId": "toolu_01QbsQvafnsZMbCEXQQGUhfn",
+        "fullResult": true,
+        "ok": true,
+        "output": "t 0.0 rows [(362, 439), (1182, 1217)] | dl: DAY | hook: \\\nt 0.5 rows [(339, 423), (465, 570), (604, 756), (805, 864), (908, 965), (1149, 1207)] | dl: DAY | hook: Oh my gosh, that was...\nt 1.5 rows [(339, 423), (465, 570), (603, 755), (802, 860), (899, 976), (1148, 1207)] | dl: DAY | hook: Oh my gosh, that was... Tarvihla\nt 2.5 rows [(339, 423)] | dl: DAY | hook: \nt 2.9 rows [(339, 423)] | dl: DAY | hook: \nt 3.2 rows [(339, 423), (1149, 1207)] | dl: DAY | hook: \nmid 24.453 rows [(339, 423), (450, 553), (596, 714), (756, 874), (917, 1035), (1045, 1357)]\n  ocr: You want to direct our social mreebieas W CREE? Yeah.\n  match to question: 0.82\nlast frame rows [(347, 399)]\n  ocr: \n  match to question: 0.0\nt 23.0 rows [(339, 423), (449, 553), (596, 714), (759, 876), (924, 1042), (1080, 1258), (1388, 1395)]\n  ocr: You want to direct our social media . ‘ social media ‘ eaRDRBPR LOT\n  match to question: 0.78\nexit=0"
+      },
+      "turnId": "172482e4-d368-4e02-acd5-50da1117ed6e"
+    },
+    {
+      "id": "d8d7032b-59f7-4397-9b7c-c6c481f7cf77",
+      "at": 1795171802335,
+      "parentId": "d1fb82ce-2ae5-4ce4-89e0-bb0522302de4",
+      "role": "bot",
+      "kind": "activity",
+      "tool": {
+        "name": "Bash",
+        "spoken": "running a command",
+        "step": {
+          "activity": "command",
+          "target": "-d)",
+          "detail": "S=… -d); D=… -d); chmod 700 $S $D; cat > $S/e.py <<'E' import sys, subprocess, os, numpy as np from PIL import Image V,OUT=sys.argv[1],sys.argv[2] for t in [26.0,26.3,26.5,26.6,26.7,26.8"
+        },
+        "summary": "S=$(mktemp -d); D=$(mktemp -d); chmod 700 $S $D; cat > $S/e.py <<'E' import sys, subprocess, os, numpy as np from PIL import Image V,OUT=sys.argv[1],sys.argv[2] for t in [26.0,26.3,26.5,26.6,26.7,26.8",
+        "input": "{\n  \"command\": \"S=$(mktemp -d); D=$(mktemp -d); chmod 700 $S $D; cat > $S/e.py <<'E'\\nimport sys, subprocess, os, numpy as np\\nfrom PIL import Image\\nV,OUT=sys.argv[1],sys.argv[2]\\nfor t in [26.0,26.3,26.5,26.6,26.7,26.8]:\\n    p=f'{OUT}/f.png'; subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{t:.3f}','-i',V,'-frames:v','1',p],check=True)\\n    a=np.asarray(Image.open(p).convert('RGB')).astype(np.int16); os.remove(p)\\n    m=a.min(axis=2)>200; print(t,'bright px y450-1360 x120-900:',int(m[450:1360,120:900].sum()),'| y339-423:',int(m[339:424,120:900].sum()))\\nE\\ncd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; uv run --python 3.12 --with pillow --with numpy python -I $S/e.py \\\"$PWD/07-outputs/real-footage/day01/v2/final-9x16.mp4\\\" $D; echo \\\"exit=$?\\\"; rm -rf $S $D; find 07-outputs/real-footage/day01/v2 06-templates -newermt '2026-11-20 02:49' -type f; echo \\\"(no files changed if empty)\\\"\",\n  \"description\": \"Find when end card leaves the screen\",\n  \"timeout\": 300000\n}",
+        "itemId": "toolu_01Ts1ZUqpjZKDRtyVCXMDeeE",
+        "fullResult": true,
+        "ok": true,
+        "output": "26.0 bright px y450-1360 x120-900: 64705 | y339-423: 13826\n26.3 bright px y450-1360 x120-900: 64900 | y339-423: 13826\n26.5 bright px y450-1360 x120-900: 64694 | y339-423: 13826\n26.6 bright px y450-1360 x120-900: 64749 | y339-423: 13826\n26.7 bright px y450-1360 x120-900: 64021 | y339-423: 13758\n26.8 bright px y450-1360 x120-900: 43 | y339-423: 1959\nexit=0\n(no files changed if empty)"
+      },
+      "turnId": "172482e4-d368-4e02-acd5-50da1117ed6e"
+    },
+    {
+      "id": "d7c3f448-0a79-434c-96b7-ca08cbbc6656",
+      "at": 1795171828759,
+      "parentId": "d8d7032b-59f7-4397-9b7c-c6c481f7cf77",
+      "role": "bot",
+      "kind": "text",
+      "text": "I checked v2 by code only. The opening now passes at 2.947 s. The day label and hook still don't touch, as in v1. The end card fails: it still sits on the last three captions, and it is gone from the very last frame. The end-card text itself is the right question, so QC's ending.question fail is an OCR misread.\n\nNo frame was opened or sent. Frames went to a private temp folder, were measured with tesseract and pixel counts, then deleted. Nothing in the pack or templates changed.\n\n**Commands** (all exited 0)\n- `ffprobe -count_frames -show_entries stream=nb_frames,nb_read_frames,duration:format=duration final-9x16.mp4`: 805 frames read, video 26.833 s, file 26.847 s.\n- `shasum -a 256 final-9x16.mp4`: starts `a3cc85fb0a03100d`, the same as blocks.json and render.json.\n- I read blocks.json, render.json and captions.vtt with Python.\n- `ffmpeg -ss T -frames:v 1` into a temp folder, then `tesseract --psm 6` on cropped regions, plus numpy row counts of bright pixels (min RGB > 200). These ran as three small scripts through `uv run --python 3.12 --with pillow --with numpy`.\n\n### 1. Opening: PASS\n| Measure | Value |\n|---|---|\n| hook-title block (blocks.json) | 0.000–2.600 s, frames 0–78 |\n| Hook lines in captions | cue 1 at 0.137 s, cue 2 at 1.667 s, cue 3 \"Terrible.\" at 2.228–2.946 s |\n| First cue after the hook, \"58 days to\" | starts **2.947 s**, matching your measurement |\n| Under 3.000 s? | yes, by 0.053 s |\n| OCR | 0.5 s \"Oh my gosh, that was...\"; 1.5 s \"Oh my gosh, that was... Tarvihla\" (\"Terrible.\" misread); 2.5 s and 2.9 s no hook text |\n\n### 2. Ending: timing passes, but the card is gone on the last frame\n| Measure | Value |\n|---|---|\n| end-question block | 22.007–26.899 s, frames 660–807 |\n| The video | 805 frames (last one is index 804, at 26.800 s), 26.833 s video, 26.847 s file |\n| Covers the last frame by timing? | yes, it runs to frame 807, 2 frames past the end of the video |\n| Another block ending after it? | no. day-label also ends at 26.9 s, frame 807, the same point; nothing ends later |\n| Midpoint OCR, 24.453 s | \"You want to direct our social mreebieas W CREE? Yeah.\" |\n| 23.0 s OCR | \"You want to direct our social media . ' social media ' …\" (the caption \"our social media campaign?\" is stacked on the card) |\n| Last frame OCR, 26.800 s | **nothing read** |\n\n- **Does the text match?** At the midpoint it reads 0.82 similar to the blocks.json question \"You want to direct our social media campaign? Yeah.\" The start and the end words match. The garbled middle sits where the card's lines and the caption cross.\n- **Last frame:** bright card pixels hold steady at about 64,000 up to 26.7 s, then drop to 43 at 26.8 s. The card disappears in one frame, so the final frame shows no card even though the block's timing covers it.\n\n### 3. Overlaps\n| Check | Measured | Result |\n|---|---|---|\n| Hook over day label, 0–3 s | Day label text y 339–423, hook text y 465–976. There is a 42 px gap at 0.5 s and 1.5 s, and the label is alone from 2.5 s. blocks.json and render.json carry no pixel boxes, so these are pixel rows measured from the frames. | **PASS**: no overlap, the same as v1 |\n| End card over captions | At 24.453 s the text runs without a break from y 450 to 1357. Captions 21–23 (22.107–25.367 s) sit at y 1148–1207, inside it. Text also runs below y 1248, the bottom of the safe band. | **FAIL**: unchanged from v1 |\n\n**Still for Devin to check on this Mac:**\n- 26.7–26.8 s: does the card's one-frame cut-out look like a flash?\n- 22.0–25.4 s: the card and captions stacked on each other.\n- 0.0 s: the first frame, where text is still fading in. At 0.0 s OCR reads \"DAY\" only.\n\n**Not verified:** whether the day label reads \"DAY 01\" (OCR gets \"DAY\" only); caption OCR for cues 4–20 in v2 (not asked); caption contrast.",
+      "turnId": "172482e4-d368-4e02-acd5-50da1117ed6e",
+      "itemId": "text-4a54752b-1579-4e40-b0c3-7295a1076ace",
+      "turnTerminal": true,
+      "turnCompletedAt": 1795171829118,
+      "turnSucceeded": true
+    },
+    {
+      "id": "4bfa9a6a-96c2-48cd-9506-ddb98451ac43",
+      "at": 1795171829126,
+      "parentId": "d7c3f448-0a79-434c-96b7-ca08cbbc6656",
+      "role": "bot",
+      "kind": "digest",
+      "text": "[digest] · tools: Bash ×3 · files: changed 08-audit/checks/HG9.py, 08-audit/checks/I1.py, 08-audit/checks/I2.py, 08-audit/checks/reviews/transcripts/t2-D5.md, 08-audit/checks/reviews/transcripts/t2-D7.md, 08-audit/checks/reviews/transcripts/t5-HG5.md, 08-audit/checks/reviews/transcripts/t5-I4.md; added 08-audit/checks/reviews/transcripts/t5-HG5.exit, 08-audit/checks/reviews/transcripts/t5-I4.exit, 08-audit/gate-tests/fixes/test_c1_acceptance.py, 08-audit/gate-tests/fixes/test_i2_inventory_modality.py · reply: I checked v2 by code only.",
+      "digest": {
+        "turnId": "172482e4-d368-4e02-acd5-50da1117ed6e",
+        "botId": "f5b83e26-c1b4-47ea-81e0-4218bd44a00d",
+        "threadId": "6cc38f60-7a8a-4a8b-841f-593623e3a453",
+        "at": 1795171829125,
+        "durationMs": 79586,
+        "tools": [
+          {
+            "name": "Bash",
+            "count": 3,
+            "failed": 0,
+            "sample": "cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v2; ls; python3 -I -c \" import json;b=json.load(open('blocks.json')) print('d"
+          }
+        ],
+        "toolCalls": 3,
+        "files": {
+          "changed": [
+            "08-audit/checks/HG9.py",
+            "08-audit/checks/I1.py",
+            "08-audit/checks/I2.py",
+            "08-audit/checks/reviews/transcripts/t2-D5.md",
+            "08-audit/checks/reviews/transcripts/t2-D7.md",
+            "08-audit/checks/reviews/transcripts/t5-HG5.md",
+            "08-audit/checks/reviews/transcripts/t5-I4.md"
+          ],
+          "added": [
+            "08-audit/checks/reviews/transcripts/t5-HG5.exit",
+            "08-audit/checks/reviews/transcripts/t5-I4.exit",
+            "08-audit/gate-tests/fixes/test_c1_acceptance.py",
+            "08-audit/gate-tests/fixes/test_i2_inventory_modality.py"
+          ],
+          "deleted": []
+        },
+        "memory": [],
+        "reply": "I checked v2 by code only.",
+        "usage": {
+          "input": 341776,
+          "output": 4376,
+          "cachedInput": 330977,
+          "costUsd": 0.2400674
+        },
+        "hookCoverage": "full"
+      },
+      "turnId": "172482e4-d368-4e02-acd5-50da1117ed6e",
+      "turnSucceeded": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "ai_disclosure": "Copy and layout written by Claude (Opus 5.5 design role); numbers computed from the review files; no generated imagery and no people",
+  "inputs": [
+    "08-audit/reviews/P01-fixes.md",
+    "08-audit/reviews/P02-fixes.md",
+    "08-audit/reviews/P05-fixes.md",
+    "05-brand/brand.json",
+    "05-brand/fonts (Cormorant Garamond, Inter, Roboto Mono; OFL 1.1)"
+  ],
+  "licence": "Own work; fonts SIL OFL 1.1; no third-party media in any slide or cover",
+  "scope": "Internal acceptance example. A person reviews before any public post (BRIEF rule 6).",
+  "source": "Own text and layout built from the project's own review files and the origin-nature brand tokens"
+}

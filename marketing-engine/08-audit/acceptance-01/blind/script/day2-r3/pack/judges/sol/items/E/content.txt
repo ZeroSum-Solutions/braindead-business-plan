@@ -1,0 +1,9 @@
+Hey everyone, welcome back! I'm one of three friends building a company in public, one short video a day for fifty-eight days. This is day two.
+
+Today, a second AI model, from a different company than the one that wrote our code, reviewed our first engine code.
+
+Fourteen problems found. Eight of them blockers. Ninety-five automated tests passing.
+
+We checked every one against the code. All fourteen were real, and all fourteen are fixed.
+
+Next time, we'll talk about a decision we reversed. Thanks for being part of the journey. So, if you were reviewing our code, what would you check first?

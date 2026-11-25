@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "The checklist row opens on a deliberate pose: four grey unchecked items. The day-label row opens on only a thin blue bar, and the end-question and hook rows open on empty frames."
+        },
+        "pacing_structure": {
+          "at": "003.png",
+          "note": "The timeline row has a clear arc (1, 3, 4, then 5 dots filled). Most other rows are a plain opacity fade, and the word-caption row ends mid-change."
+        },
+        "phone_readability": {
+          "at": "002.png",
+          "note": "The 'ON SCREEN' label in the lower third and 'OUR METHOD' on sheet 1 are well under 24 px at phone size. 'Check output from the real log' on sheet 3 is small and faint in its early frames."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "The counter row counts 0, 6, 20, 35, 41 'CHECKS RUN' while a blue progress bar grows under it. This is a real number changing."
+        },
+        "visual_continuity": {
+          "at": "003.png",
+          "note": "The timeline row holds the labels and the grey rail fixed. Only the blue fill and the dots advance, from Idea to Ship, in one blue accent shared with the other sheets."
+        },
+        "voice": {
+          "at": "002.png",
+          "note": "Name reveal, quote card and hook are default opacity fades on a flat light background. There is no distinctive easing or transform."
+        }
+      },
+      "last_third": "In the word-caption row the last two frames read 'Three friends. No na', with the text clipped at the right edge. The row stops cut off instead of settling.",
+      "last_third_at": "003.png",
+      "saw": "Three light-theme contact sheets with twelve rows of five frames each: a checklist, a 0-to-41 counter, a DAY 01 pill, an end question, a hook title, a lower third, a name reveal, a quote card, a terminal screen zoom, a before/after split, an Idea-to-Ship timeline and a word caption.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top: LOGO placeholder box",
+          "note": "Every row opens on the same placeholder logo box and an empty body. Nothing signals which of the twelve blocks this is."
+        },
+        "pacing_structure": {
+          "at": "middle: heading slide-in",
+          "note": "A plain slide-in of text, repeated four times, with no other change."
+        },
+        "phone_readability": {
+          "at": "middle: 'Point 1' bullet text",
+          "note": "The bullets and the 'Click here' label are tiny, well under 24 px at phone size."
+        },
+        "truthful_proof": {
+          "at": "middle: 'Our Company' and 'Point 1/2/3'",
+          "note": "Placeholder copy with no product state. The rows are all the same, so none of the twelve briefed blocks is present."
+        },
+        "visual_continuity": {
+          "at": "left: 'Click here' button",
+          "note": "The button and logo hold still while the heading slides in. The system is consistent, but it is a default serif web template."
+        },
+        "voice": {
+          "at": "header: LOGO placeholder",
+          "note": "A stock wireframe template with no point of view."
+        }
+      },
+      "last_third": "The bottom row ends on the same static template page as every other row, with no briefed block.",
+      "last_third_at": "bottom: final row 'Click here' button",
+      "saw": "One sheet of four identical rows: a generic template page with a LOGO box, an 'Our Company' heading and 'Point 1-3' sliding in from the left, and a 'Click here' button.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "The counter row opens on a large blurred '0' with 'CHECKS PASSED' already in place, a deliberate start pose that shows where to look."
+        },
+        "pacing_structure": {
+          "at": "003.png",
+          "note": "The loop timeline adds one step per frame (Idea, Build, Break ghosted, Fix, then an italic violet 'Ship'). It reads as a clear start, middle and settled end."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "The terminal log text in frames 1-3 of the screen-zoom row is far below 24 px. 'We will say when we pick one.' on sheet 2 is also small."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "The screen-zoom row scales a real check log ('0 errors, 0 warnings', '30/30 text checks pass WCAG AA') into a final 'Check passed' state."
+        },
+        "visual_continuity": {
+          "at": "002.png",
+          "note": "Serif body, mono caps labels and the violet accent hold across all rows. Only the violet rule draws in and the blur resolves in the name reveal."
+        },
+        "voice": {
+          "at": "002.png",
+          "note": "Blur-to-focus serif reveals with an italic violet accent word ('yet.') that gains an underline at the end. This is a specific editorial choice, though the drifting glow orb is decorative."
+        }
+      },
+      "last_third": "The word-caption row settles on 'No name yet.' with the violet 'yet.', a clean, readable end state.",
+      "last_third_at": "003.png",
+      "saw": "Three dark contact sheets with twelve rows of five frames each: an editorial serif and mono system with a violet accent and glow, covering a checklist, a 0-to-30 counter, a DAY 01 tick bar, an end question, a hook, a lower third, a name reveal, a quote card, a terminal zoom, a before/after, a loop timeline and a word caption.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top: first row lorem ipsum",
+          "note": "The first frame is a wall of filler text, with nothing to look at."
+        },
+        "pacing_structure": {
+          "at": "middle: second row",
+          "note": "All frames are near-identical, with no motion."
+        },
+        "phone_readability": {
+          "at": "body: lorem ipsum lines",
+          "note": "Tiny pale grey text on off-white, unreadable at phone size."
+        },
+        "truthful_proof": {
+          "at": "middle: lorem ipsum block",
+          "note": "Placeholder text with no product state and no change."
+        },
+        "visual_continuity": {
+          "at": "center: repeated lorem lines",
+          "note": "Nothing moves at all. There is no intended element."
+        },
+        "voice": {
+          "at": "center: filler text",
+          "note": "No point of view. Pure placeholder."
+        }
+      },
+      "last_third": "The bottom row is the same unchanged lorem ipsum. Nothing settles because nothing happens.",
+      "last_third_at": "bottom: final row lorem ipsum",
+      "saw": "One sheet whose twenty frames are all identical pages of light-grey lorem ipsum filler text.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "upper: 'Unlock your' first frame",
+          "note": "The first frame shows near-invisible purple-on-purple text."
+        },
+        "pacing_structure": {
+          "at": "middle: 'Level up' row",
+          "note": "A plain fade of text on a gradient with no other change."
+        },
+        "phone_readability": {
+          "at": "upper: 'Learn more' first frame",
+          "note": "Low contrast in the early frames, and 'Learn more' is small."
+        },
+        "truthful_proof": {
+          "at": "middle: 'full potential'",
+          "note": "Stock motivational copy with no product state changing."
+        },
+        "visual_continuity": {
+          "at": "lower: 'Learn more' line",
+          "note": "The gradient and layout hold. Only the opacity changes, the same in every row."
+        },
+        "voice": {
+          "at": "center: gradient background",
+          "note": "A default template gradient and fade with no point of view."
+        }
+      },
+      "last_third": "The bottom row ends on 'Be unstoppable / Learn more' in white, readable but generic, with no real next action.",
+      "last_third_at": "bottom: 'Be unstoppable' final frame",
+      "saw": "One sheet of four rows of generic serif slogans ('Unlock your', 'full potential', 'Level up', 'Be unstoppable') with 'Learn more' fading in on a purple-to-pink gradient.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 2,
+    "duration_s": 44.189
+  },
+  "modality": "frames",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-motion-ae5ddad7",
+  "pack_sha256": "d442e605f733dcecce0418a9b6307231851c85ebd9eff0aeeebe17604146b960",
+  "ranking": [
+    "C",
+    "A",
+    "E",
+    "B",
+    "D"
+  ],
+  "run_id": "judge-20261120T073335Z-884d5c"
+}

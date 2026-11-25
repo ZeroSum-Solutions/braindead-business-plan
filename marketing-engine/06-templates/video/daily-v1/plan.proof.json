@@ -1,0 +1,50 @@
+{
+  "template": "daily-v1",
+  "day": 1,
+  "total": 58,
+  "duration": 6,
+  "proof": true,
+  "hook": "Nothing works *yet*. We start anyway.",
+  "captions": [
+    {
+      "w": "Three",
+      "s": 0.2,
+      "e": 0.45
+    },
+    {
+      "w": "friends.",
+      "s": 0.5,
+      "e": 0.75
+    },
+    {
+      "w": "One",
+      "s": 0.8,
+      "e": 1.05
+    },
+    {
+      "w": "company.",
+      "s": 1.0999999999999999,
+      "e": 1.3499999999999999
+    }
+  ],
+  "blocks": [
+    {
+      "block": "hook-title",
+      "start": 0,
+      "dur": 6,
+      "exit": false
+    },
+    {
+      "block": "day-label",
+      "start": 0,
+      "dur": 6,
+      "exit": false
+    },
+    {
+      "block": "word-caption",
+      "start": 0,
+      "dur": 6,
+      "exit": false
+    }
+  ]
+}

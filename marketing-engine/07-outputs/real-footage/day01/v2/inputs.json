@@ -1,0 +1,1260 @@
+{
+  "ai_generated": false,
+  "day": 1,
+  "hook": "Oh my gosh, that was... Terrible.",
+  "note": "tighten the opening to under 3 s and end on the question card",
+  "overrides": {
+    "decisions": [],
+    "end_on_question": true,
+    "end_on_question_check": {
+      "card_end_s": 26.899,
+      "card_start_s": 22.007,
+      "duration_s": 26.9
+    },
+    "picks": {},
+    "restore_src": [],
+    "restored": [],
+    "tight_lines": [
+      "L1",
+      "L2"
+    ],
+    "tight_opening_s": 3.0
+  },
+  "picked_takes": {
+    "L1-t1": {
+      "align": {
+        "coverage": 1.0,
+        "extra": [],
+        "fillers": [],
+        "items": [
+          {
+            "h": 0,
+            "i": 0,
+            "kind": "equal",
+            "script": "Oh"
+          },
+          {
+            "h": 1,
+            "i": 1,
+            "kind": "equal",
+            "script": "my"
+          },
+          {
+            "h": 2,
+            "i": 2,
+            "kind": "equal",
+            "script": "gosh,"
+          },
+          {
+            "h": 3,
+            "i": 3,
+            "kind": "equal",
+            "script": "that"
+          },
+          {
+            "h": 4,
+            "i": 4,
+            "kind": "equal",
+            "script": "was..."
+          }
+        ],
+        "other_extra": [],
+        "subs": 0,
+        "unheard": 0
+      },
+      "e": 40.82,
+      "id": "L1-t1",
+      "line": "L1",
+      "mean_p": 0.0,
+      "s": 38.504,
+      "script": [
+        "Oh",
+        "my",
+        "gosh,",
+        "that",
+        "was..."
+      ],
+      "words": [
+        {
+          "chunk": 3,
+          "e": 38.7,
+          "s": 38.504,
+          "w": "Oh"
+        },
+        {
+          "chunk": 3,
+          "e": 39.0,
+          "s": 38.9,
+          "w": "my"
+        },
+        {
+          "chunk": 3,
+          "e": 39.36,
+          "s": 39.1,
+          "w": "gosh,"
+        },
+        {
+          "chunk": 3,
+          "e": 40.39,
+          "s": 40.14,
+          "w": "that"
+        },
+        {
+          "chunk": 3,
+          "e": 40.82,
+          "s": 40.5,
+          "w": "was..."
+        }
+      ]
+    },
+    "L2-t1": {
+      "align": {
+        "coverage": 1.0,
+        "extra": [],
+        "fillers": [],
+        "items": [
+          {
+            "h": 0,
+            "i": 0,
+            "kind": "equal",
+            "script": "Terrible."
+          }
+        ],
+        "other_extra": [],
+        "subs": 0,
+        "unheard": 0
+      },
+      "e": 42.26,
+      "id": "L2-t1",
+      "line": "L2",
+      "mean_p": 0.0,
+      "s": 41.861,
+      "script": [
+        "Terrible."
+      ],
+      "words": [
+        {
+          "chunk": 4,
+          "e": 42.26,
+          "s": 41.861,
+          "w": "Terrible."
+        }
+      ]
+    },
+    "L3-t1": {
+      "align": {
+        "coverage": 1.0,
+        "extra": [],
+        "fillers": [],
+        "items": [
+          {
+            "h": 0,
+            "i": 0,
+            "kind": "equal",
+            "script": "58"
+          },
+          {
+            "h": 1,
+            "i": 1,
+            "kind": "equal",
+            "script": "days"
+          },
+          {
+            "h": 2,
+            "i": 2,
+            "kind": "equal",
+            "script": "to"
+          },
+          {
+            "h": 3,
+            "i": 3,
+            "kind": "equal",
+            "script": "build"
+          },
+          {
+            "h": 4,
+            "i": 4,
+            "kind": "equal",
+            "script": "a"
+          },
+          {
+            "h": 5,
+            "i": 5,
+            "kind": "equal",
+            "script": "company"
+          },
+          {
+            "h": 6,
+            "i": 6,
+            "kind": "equal",
+            "script": "that"
+          },
+          {
+            "h": 7,
+            "i": 7,
+            "kind": "equal",
+            "script": "lets"
+          },
+          {
+            "h": 8,
+            "i": 8,
+            "kind": "equal",
+            "script": "anyone"
+          },
+          {
+            "h": 9,
+            "i": 9,
+            "kind": "equal",
+            "script": "build"
+          },
+          {
+            "h": 10,
+            "i": 10,
+            "kind": "equal",
+            "script": "a"
+          },
+          {
+            "h": 11,
+            "i": 11,
+            "kind": "equal",
+            "script": "business"
+          },
+          {
+            "h": 12,
+            "i": 12,
+            "kind": "equal",
+            "script": "from"
+          },
+          {
+            "h": 13,
+            "i": 13,
+            "kind": "equal",
+            "script": "nothing."
+          }
+        ],
+        "other_extra": [],
+        "subs": 0,
+        "unheard": 0
+      },
+      "e": 15.01,
+      "id": "L3-t1",
+      "line": "L3",
+      "mean_p": 0.0,
+      "s": 9.98,
+      "script": [
+        "58",
+        "days",
+        "to",
+        "build",
+        "a",
+        "company",
+        "that",
+        "lets",
+        "anyone",
+        "build",
+        "a",
+        "business",
+        "from",
+        "nothing."
+      ],
+      "words": [
+        {
+          "chunk": 1,
+          "e": 10.38,
+          "s": 9.98,
+          "w": "58"
+        },
+        {
+          "chunk": 1,
+          "e": 10.72,
+          "s": 10.42,
+          "w": "days"
+        },
+        {
+          "chunk": 1,
+          "e": 11.04,
+          "s": 10.84,
+          "w": "to"
+        },
+        {
+          "chunk": 1,
+          "e": 12.07,
+          "s": 11.82,
+          "w": "build"
+        },
+        {
+          "chunk": 1,
+          "e": 12.1,
+          "s": 12.08,
+          "w": "a"
+        },
+        {
+          "chunk": 1,
+          "e": 12.48,
+          "s": 12.08,
+          "w": "company"
+        },
+        {
+          "chunk": 1,
+          "e": 12.74,
+          "s": 12.62,
+          "w": "that"
+        },
+        {
+          "chunk": 1,
+          "e": 13.0,
+          "s": 12.82,
+          "w": "lets"
+        },
+        {
+          "chunk": 1,
+          "e": 13.36,
+          "s": 13.06,
+          "w": "anyone"
+        },
+        {
+          "chunk": 1,
+          "e": 13.8,
+          "s": 13.62,
+          "w": "build"
+        },
+        {
+          "chunk": 1,
+          "e": 13.97,
+          "s": 13.88,
+          "w": "a"
+        },
+        {
+          "chunk": 1,
+          "e": 14.39,
+          "s": 14.0,
+          "w": "business"
+        },
+        {
+          "chunk": 1,
+          "e": 14.58,
+          "s": 14.46,
+          "w": "from"
+        },
+        {
+          "chunk": 1,
+          "e": 15.01,
+          "s": 14.68,
+          "w": "nothing."
+        }
+      ]
+    },
+    "L4-t1": {
+      "align": {
+        "coverage": 1.0,
+        "extra": [],
+        "fillers": [],
+        "items": [
+          {
+            "h": 0,
+            "i": 0,
+            "kind": "equal",
+            "script": "I'm"
+          },
+          {
+            "h": 1,
+            "i": 1,
+            "kind": "equal",
+            "script": "not"
+          },
+          {
+            "h": 2,
+            "i": 2,
+            "kind": "equal",
+            "script": "really"
+          },
+          {
+            "h": 3,
+            "i": 3,
+            "kind": "equal",
+            "script": "good"
+          },
+          {
+            "h": 4,
+            "i": 4,
+            "kind": "equal",
+            "script": "at"
+          },
+          {
+            "h": 5,
+            "i": 5,
+            "kind": "equal",
+            "script": "calls."
+          },
+          {
+            "h": 6,
+            "i": 6,
+            "kind": "equal",
+            "script": "I'm"
+          },
+          {
+            "h": 7,
+            "i": 7,
+            "kind": "equal",
+            "script": "worse"
+          },
+          {
+            "h": 8,
+            "i": 8,
+            "kind": "equal",
+            "script": "in"
+          },
+          {
+            "h": 9,
+            "i": 9,
+            "kind": "equal",
+            "script": "person."
+          }
+        ],
+        "other_extra": [],
+        "subs": 0,
+        "unheard": 0
+      },
+      "e": 32.4,
+      "id": "L4-t1",
+      "line": "L4",
+      "mean_p": 0.0,
+      "s": 28.82,
+      "script": [
+        "I'm",
+        "not",
+        "really",
+        "good",
+        "at",
+        "calls.",
+        "I'm",
+        "worse",
+        "in",
+        "person."
+      ],
+      "words": [
+        {
+          "chunk": 1,
+          "e": 28.92,
+          "s": 28.82,
+          "w": "I'm"
+        },
+        {
+          "chunk": 1,
+          "e": 29.08,
+          "s": 28.96,
+          "w": "not"
+        },
+        {
+          "chunk": 1,
+          "e": 29.32,
+          "s": 29.12,
+          "w": "really"
+        },
+        {
+          "chunk": 1,
+          "e": 29.59,
+          "s": 29.36,
+          "w": "good"
+        },
+        {
+          "chunk": 1,
+          "e": 29.59,
+          "s": 29.54,
+          "w": "at"
+        },
+        {
+          "chunk": 1,
+          "e": 30.0,
+          "s": 29.63,
+          "w": "calls."
+        },
+        {
+          "chunk": 1,
+          "e": 31.68,
+          "s": 30.6,
+          "w": "I'm"
+        },
+        {
+          "chunk": 1,
+          "e": 31.92,
+          "s": 31.74,
+          "w": "worse"
+        },
+        {
+          "chunk": 1,
+          "e": 32.02,
+          "s": 31.96,
+          "w": "in"
+        },
+        {
+          "chunk": 1,
+          "e": 32.4,
+          "s": 32.1,
+          "w": "person."
+        }
+      ]
+    },
+    "L5-t1": {
+      "align": {
+        "coverage": 1.0,
+        "extra": [],
+        "fillers": [],
+        "items": [
+          {
+            "h": 0,
+            "i": 0,
+            "kind": "equal",
+            "script": "Man,"
+          },
+          {
+            "h": 1,
+            "i": 1,
+            "kind": "equal",
+            "script": "wish"
+          },
+          {
+            "h": 2,
+            "i": 2,
+            "kind": "equal",
+            "script": "me"
+          },
+          {
+            "h": 3,
+            "i": 3,
+            "kind": "equal",
+            "script": "luck."
+          }
+        ],
+        "other_extra": [],
+        "subs": 0,
+        "unheard": 0
+      },
+      "e": 37.33,
+      "id": "L5-t1",
+      "line": "L5",
+      "mean_p": 0.0,
+      "s": 35.82,
+      "script": [
+        "Man,",
+        "wish",
+        "me",
+        "luck."
+      ],
+      "words": [
+        {
+          "chunk": 2,
+          "e": 36.21,
+          "s": 35.82,
+          "w": "Man,"
+        },
+        {
+          "chunk": 2,
+          "e": 36.87,
+          "s": 36.69,
+          "w": "wish"
+        },
+        {
+          "chunk": 2,
+          "e": 37.03,
+          "s": 36.97,
+          "w": "me"
+        },
+        {
+          "chunk": 2,
+          "e": 37.33,
+          "s": 37.13,
+          "w": "luck."
+        }
+      ]
+    },
+    "L6-t1": {
+      "align": {
+        "coverage": 1.0,
+        "extra": [],
+        "fillers": [],
+        "items": [
+          {
+            "h": 0,
+            "i": 0,
+            "kind": "equal",
+            "script": "Oh,"
+          },
+          {
+            "h": 1,
+            "i": 1,
+            "kind": "equal",
+            "script": "man,"
+          },
+          {
+            "h": 2,
+            "i": 2,
+            "kind": "equal",
+            "script": "I"
+          },
+          {
+            "h": 3,
+            "i": 3,
+            "kind": "equal",
+            "script": "need"
+          },
+          {
+            "h": 4,
+            "i": 4,
+            "kind": "equal",
+            "script": "help."
+          },
+          {
+            "h": 5,
+            "i": 5,
+            "kind": "equal",
+            "script": "I"
+          },
+          {
+            "h": 6,
+            "i": 6,
+            "kind": "equal",
+            "script": "need"
+          },
+          {
+            "h": 7,
+            "i": 7,
+            "kind": "equal",
+            "script": "some"
+          },
+          {
+            "h": 8,
+            "i": 8,
+            "kind": "equal",
+            "script": "professional"
+          },
+          {
+            "h": 9,
+            "i": 9,
+            "kind": "equal",
+            "script": "help,"
+          },
+          {
+            "h": 10,
+            "i": 10,
+            "kind": "equal",
+            "script": "probably."
+          },
+          {
+            "h": 11,
+            "i": 11,
+            "kind": "equal",
+            "script": "If"
+          },
+          {
+            "h": 12,
+            "i": 12,
+            "kind": "equal",
+            "script": "this"
+          },
+          {
+            "h": 13,
+            "i": 13,
+            "kind": "equal",
+            "script": "happens,"
+          },
+          {
+            "h": 14,
+            "i": 14,
+            "kind": "equal",
+            "script": "it's"
+          },
+          {
+            "h": 15,
+            "i": 15,
+            "kind": "equal",
+            "script": "gonna"
+          },
+          {
+            "h": 16,
+            "i": 16,
+            "kind": "equal",
+            "script": "be"
+          },
+          {
+            "h": 17,
+            "i": 17,
+            "kind": "equal",
+            "script": "a"
+          },
+          {
+            "h": 18,
+            "i": 18,
+            "kind": "equal",
+            "script": "miracle,"
+          },
+          {
+            "h": 19,
+            "i": 19,
+            "kind": "equal",
+            "script": "basically."
+          },
+          {
+            "h": 20,
+            "i": 20,
+            "kind": "equal",
+            "script": "But,"
+          },
+          {
+            "h": 21,
+            "i": 21,
+            "kind": "equal",
+            "script": "yeah,"
+          },
+          {
+            "h": 22,
+            "i": 22,
+            "kind": "equal",
+            "script": "we'll"
+          },
+          {
+            "h": 23,
+            "i": 23,
+            "kind": "equal",
+            "script": "see."
+          },
+          {
+            "h": 24,
+            "i": 24,
+            "kind": "equal",
+            "script": "We'll"
+          },
+          {
+            "h": 25,
+            "i": 25,
+            "kind": "equal",
+            "script": "see."
+          }
+        ],
+        "other_extra": [],
+        "subs": 0,
+        "unheard": 0
+      },
+      "e": 51.16,
+      "id": "L6-t1",
+      "line": "L6",
+      "mean_p": 0.0,
+      "s": 42.94,
+      "script": [
+        "Oh,",
+        "man,",
+        "I",
+        "need",
+        "help.",
+        "I",
+        "need",
+        "some",
+        "professional",
+        "help,",
+        "probably.",
+        "If",
+        "this",
+        "happens,",
+        "it's",
+        "gonna",
+        "be",
+        "a",
+        "miracle,",
+        "basically.",
+        "But,",
+        "yeah,",
+        "we'll",
+        "see.",
+        "We'll",
+        "see."
+      ],
+      "words": [
+        {
+          "chunk": 4,
+          "e": 43.04,
+          "s": 42.94,
+          "w": "Oh,"
+        },
+        {
+          "chunk": 4,
+          "e": 43.5,
+          "s": 43.28,
+          "w": "man,"
+        },
+        {
+          "chunk": 4,
+          "e": 43.58,
+          "s": 43.56,
+          "w": "I"
+        },
+        {
+          "chunk": 4,
+          "e": 43.78,
+          "s": 43.64,
+          "w": "need"
+        },
+        {
+          "chunk": 4,
+          "e": 43.98,
+          "s": 43.84,
+          "w": "help."
+        },
+        {
+          "chunk": 4,
+          "e": 44.22,
+          "s": 44.2,
+          "w": "I"
+        },
+        {
+          "chunk": 4,
+          "e": 44.44,
+          "s": 44.28,
+          "w": "need"
+        },
+        {
+          "chunk": 4,
+          "e": 44.66,
+          "s": 44.54,
+          "w": "some"
+        },
+        {
+          "chunk": 4,
+          "e": 45.22,
+          "s": 44.7,
+          "w": "professional"
+        },
+        {
+          "chunk": 4,
+          "e": 45.42,
+          "s": 45.28,
+          "w": "help,"
+        },
+        {
+          "chunk": 4,
+          "e": 46.05,
+          "s": 45.48,
+          "w": "probably."
+        },
+        {
+          "chunk": 4,
+          "e": 46.34,
+          "s": 46.2,
+          "w": "If"
+        },
+        {
+          "chunk": 4,
+          "e": 46.52,
+          "s": 46.4,
+          "w": "this"
+        },
+        {
+          "chunk": 4,
+          "e": 46.88,
+          "s": 46.58,
+          "w": "happens,"
+        },
+        {
+          "chunk": 4,
+          "e": 47.0,
+          "s": 46.9,
+          "w": "it's"
+        },
+        {
+          "chunk": 4,
+          "e": 47.16,
+          "s": 47.04,
+          "w": "gonna"
+        },
+        {
+          "chunk": 4,
+          "e": 47.24,
+          "s": 47.18,
+          "w": "be"
+        },
+        {
+          "chunk": 4,
+          "e": 47.3,
+          "s": 47.28,
+          "w": "a"
+        },
+        {
+          "chunk": 4,
+          "e": 47.62,
+          "s": 47.34,
+          "w": "miracle,"
+        },
+        {
+          "chunk": 4,
+          "e": 48.1,
+          "s": 47.68,
+          "w": "basically."
+        },
+        {
+          "chunk": 4,
+          "e": 49.06,
+          "s": 48.74,
+          "w": "But,"
+        },
+        {
+          "chunk": 4,
+          "e": 49.62,
+          "s": 49.32,
+          "w": "yeah,"
+        },
+        {
+          "chunk": 4,
+          "e": 49.86,
+          "s": 49.68,
+          "w": "we'll"
+        },
+        {
+          "chunk": 4,
+          "e": 50.44,
+          "s": 49.92,
+          "w": "see."
+        },
+        {
+          "chunk": 4,
+          "e": 50.8,
+          "s": 50.56,
+          "w": "We'll"
+        },
+        {
+          "chunk": 4,
+          "e": 51.16,
+          "s": 50.9,
+          "w": "see."
+        }
+      ]
+    },
+    "L7-t1": {
+      "align": {
+        "coverage": 1.0,
+        "extra": [
+          {
+            "h": 9,
+            "w": "Yeah."
+          }
+        ],
+        "fillers": [],
+        "items": [
+          {
+            "h": 0,
+            "i": 0,
+            "kind": "equal",
+            "script": "You"
+          },
+          {
+            "h": 1,
+            "i": 1,
+            "kind": "equal",
+            "script": "want"
+          },
+          {
+            "h": 2,
+            "i": 2,
+            "kind": "equal",
+            "script": "to"
+          },
+          {
+            "h": 3,
+            "i": 3,
+            "kind": "equal",
+            "script": "direct"
+          },
+          {
+            "h": 4,
+            "i": 4,
+            "kind": "equal",
+            "script": "our"
+          },
+          {
+            "h": 5,
+            "i": 5,
+            "kind": "equal",
+            "script": "social"
+          },
+          {
+            "h": 6,
+            "i": 6,
+            "kind": "equal",
+            "script": "media"
+          },
+          {
+            "h": 7,
+            "i": 7,
+            "kind": "equal",
+            "script": "campaign?"
+          },
+          {
+            "h": 8,
+            "i": 8,
+            "kind": "equal",
+            "script": "Yeah."
+          }
+        ],
+        "other_extra": [
+          {
+            "h": 9,
+            "w": "Yeah."
+          }
+        ],
+        "subs": 0,
+        "unheard": 0
+      },
+      "e": 22.38,
+      "id": "L7-t1",
+      "line": "L7",
+      "mean_p": 0.0,
+      "s": 18.44,
+      "script": [
+        "You",
+        "want",
+        "to",
+        "direct",
+        "our",
+        "social",
+        "media",
+        "campaign?",
+        "Yeah."
+      ],
+      "words": [
+        {
+          "chunk": 1,
+          "e": 18.52,
+          "s": 18.44,
+          "w": "You"
+        },
+        {
+          "chunk": 1,
+          "e": 18.7,
+          "s": 18.58,
+          "w": "want"
+        },
+        {
+          "chunk": 1,
+          "e": 18.78,
+          "s": 18.72,
+          "w": "to"
+        },
+        {
+          "chunk": 1,
+          "e": 19.18,
+          "s": 18.86,
+          "w": "direct"
+        },
+        {
+          "chunk": 1,
+          "e": 19.38,
+          "s": 19.28,
+          "w": "our"
+        },
+        {
+          "chunk": 1,
+          "e": 19.7,
+          "s": 19.44,
+          "w": "social"
+        },
+        {
+          "chunk": 1,
+          "e": 19.96,
+          "s": 19.74,
+          "w": "media"
+        },
+        {
+          "chunk": 1,
+          "e": 20.92,
+          "s": 20.02,
+          "w": "campaign?"
+        },
+        {
+          "chunk": 1,
+          "e": 21.7,
+          "s": 21.08,
+          "w": "Yeah."
+        },
+        {
+          "chunk": 1,
+          "e": 22.38,
+          "s": 22.14,
+          "w": "Yeah."
+        }
+      ]
+    }
+  },
+  "picks": {
+    "L1": {
+      "candidates": [
+        "L1-t1"
+      ],
+      "pick": "L1-t1",
+      "reason": "This is the only take, and it is complete and clean with no repairs.",
+      "score_pick": "L1-t1",
+      "source": "model"
+    },
+    "L2": {
+      "candidates": [
+        "L2-t1"
+      ],
+      "pick": "L2-t1",
+      "reason": "This is the only take, and it is complete and clean.",
+      "score_pick": "L2-t1",
+      "source": "model"
+    },
+    "L3": {
+      "candidates": [
+        "L3-t1"
+      ],
+      "pick": "L3-t1",
+      "reason": "This is the only take, and it reads the full line with no repairs.",
+      "score_pick": "L3-t1",
+      "source": "model"
+    },
+    "L4": {
+      "candidates": [
+        "L4-t1"
+      ],
+      "pick": "L4-t1",
+      "reason": "This is the only take, and it is complete and clean.",
+      "score_pick": "L4-t1",
+      "source": "model"
+    },
+    "L5": {
+      "candidates": [
+        "L5-t1"
+      ],
+      "pick": "L5-t1",
+      "reason": "This is the only take, and it is complete and clean.",
+      "score_pick": "L5-t1",
+      "source": "model"
+    },
+    "L6": {
+      "candidates": [
+        "L6-t1"
+      ],
+      "pick": "L6-t1",
+      "reason": "This is the only take, and it is complete, clean and the loudest.",
+      "score_pick": "L6-t1",
+      "source": "model"
+    },
+    "L7": {
+      "candidates": [
+        "L7-t1"
+      ],
+      "pick": "L7-t1",
+      "reason": "This is the only take, and it is complete; the one extra word needs a trim.",
+      "score_pick": "L7-t1",
+      "source": "model"
+    },
+    "_note": "model answered"
+  },
+  "question": "You want to direct our social media campaign? Yeah.",
+  "recipe": {
+    "code": "R0",
+    "edl": {},
+    "id": "daily",
+    "plan": {},
+    "version": "recipes-v1.0.0 (2026-11-19)"
+  },
+  "schema": "cut-inputs-v2",
+  "script": {
+    "day": 1,
+    "ending": {
+      "line": "L7",
+      "type": "question"
+    },
+    "evidence_ref": "assets/raw/real-footage/day-01/transcript.txt (Devin's own phone footage, local)",
+    "hook": "Oh my gosh, that was... Terrible.",
+    "lines": [
+      {
+        "evidence_ref": "assets/raw/real-footage/day-01/transcript.txt",
+        "id": "L1",
+        "role": "hook",
+        "text": "Oh my gosh, that was..."
+      },
+      {
+        "evidence_ref": "assets/raw/real-footage/day-01/transcript.txt",
+        "id": "L2",
+        "role": "beat",
+        "text": "Terrible."
+      },
+      {
+        "evidence_ref": "assets/raw/real-footage/day-01/transcript.txt",
+        "id": "L3",
+        "role": "beat",
+        "text": "58 days to build a company that lets anyone build a business from nothing."
+      },
+      {
+        "evidence_ref": "assets/raw/real-footage/day-01/transcript.txt",
+        "id": "L4",
+        "role": "beat",
+        "text": "I'm not really good at calls. I'm worse in person."
+      },
+      {
+        "evidence_ref": "assets/raw/real-footage/day-01/transcript.txt",
+        "id": "L5",
+        "role": "beat",
+        "text": "Man, wish me luck."
+      },
+      {
+        "evidence_ref": "assets/raw/real-footage/day-01/transcript.txt",
+        "id": "L6",
+        "role": "beat",
+        "text": "Oh, man, I need help. I need some professional help, probably. If this happens, it's gonna be a miracle, basically. But, yeah, we'll see. We'll see."
+      },
+      {
+        "evidence_ref": "assets/raw/real-footage/day-01/transcript.txt",
+        "id": "L7",
+        "role": "ending",
+        "text": "You want to direct our social media campaign? Yeah."
+      }
+    ],
+    "pillar": "story beat",
+    "schema": "script-v1",
+    "shots": [
+      "Real phone footage, edit-B segments in recorded order; no lead-identifying lines; Meagan and Alex appear in IMG_0285 and IMG_0286 (consent pending)."
+    ],
+    "title": "Day 1: 56 days left"
+  },
+  "settings": {
+    "decisions": [],
+    "end_tail": 1.5,
+    "keep_pad": 0.15,
+    "line_pad": 0.12,
+    "max_pause": 0.32,
+    "pre_roll": 0.25,
+    "restore_src": [],
+    "silent_db": -48.0,
+    "tail_audio": 0.35,
+    "tight": {
+      "keep_pad": 0.08,
+      "line_pad": 0.06,
+      "pre_roll": 0.15
+    },
+    "tight_lines": [
+      "L1",
+      "L2"
+    ],
+    "zoom": 1.08
+  },
+  "source": {
+    "duration_s": 50.921,
+    "file": "phone-assembled-day01.mp4",
+    "kind": "phone_footage",
+    "sha256": "e13468e0a8d65c20f08ef5dc9b9343e395c824ebfff53e50fe70c062aaccc56d"
+  },
+  "source_changed": null,
+  "take_stats": {
+    "chatter_utterances": 5,
+    "takes": 7
+  },
+  "total": 66,
+  "transcript_ref": {
+    "cache": "assets/renders/real-footage/day-01/_cache/transcript-e13468e0.json",
+    "cache_sha256": "c82560dc5e923e2a9805ca4bcbde27e35b7d519d4df313cdf0243fe84321f1b4",
+    "source_sha256": "e13468e0a8d65c20f08ef5dc9b9343e395c824ebfff53e50fe70c062aaccc56d",
+    "why_not_stored": "the full transcript names every aside the speaker said and is kept out of the review pack",
+    "words": 115
+  },
+  "version": 2
+}

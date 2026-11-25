@@ -1,0 +1,144 @@
+{
+  "brief_sha256": "92ed2a69517a96fe1b961951c6a3c6f6d7613f935d0815029305f643d695fd50",
+  "candidate_role": "candidate",
+  "items": {
+    "candidate": {
+      "note": "day01-video",
+      "redactions": 0,
+      "shown": {
+        "captions.vtt": "80acd4bd582074d5f88b54a57ade44edf30c463c944ad7a04cded7b6eb80cb1e",
+        "frames/001.png": "3c64f07ab7fbee89d5ff5f1573c1ba97468b13245c4387696457fbc8aa62ef63",
+        "frames/002.png": "1605b39afa4ba7988fa7ed963da7ded2d24161258f11a97ee475e7e6f74e13f2",
+        "frames/003.png": "74fd3acdbd6e8cbc95700c8e8aafe6f4a41da7883bd7f0c09c58ae4a6d386ef5",
+        "frames/004.png": "928b7f4fc4adf4df858cf15e763ddd7c18d2e1d3042e5bef55578c77fe418599",
+        "frames/005.png": "7f18092a12ca0baab45101d66e1270ea7e85cefa483dcada72acb3afecf83c4f",
+        "frames/006.png": "4f61cf090e7025bc82392657fbd2cf65b6806d8bb7c9fca5e8fb8c1456ca8f16",
+        "frames/007.png": "92854ab1dcf6bde10967f53b0e997d04337287a3be1fc304824bbb2ebd87db6c",
+        "frames/008.png": "2ea8dc92cec812b09961d3dd2d6d145b1c2c91747fa784003ef3dec79da38e7f",
+        "frames/009.png": "d1619f7301f8acdb1fe410cecb2aabe24db9ab0cbd67eaf2672d436528d685a5",
+        "frames/010.png": "a600435dd26ff78e1dc6f110c2e0be0531cc4dc0c608b21f7ebe8eaee5f06c7f",
+        "timeline.json": "9cf0a668e5f6af59ac0b9c9a5b47cc1c181316a1437ec23c3ba79230d0785441"
+      },
+      "source_path": "07-outputs/acceptance-01/day01/v3/final-9x16.mp4",
+      "source_sha256": "e9253548cf8aa63ba240a30cbfa6c59087902c614cb327912e02acb29ccd6a62"
+    },
+    "comparison": {
+      "note": "matched comparison cut",
+      "redactions": 0,
+      "shown": {
+        "captions.vtt": "80acd4bd582074d5f88b54a57ade44edf30c463c944ad7a04cded7b6eb80cb1e",
+        "frames/001.png": "6f9aacaddc919a197fd238563594c2bedc7eafccaac11462be484709f2b6d5a2",
+        "frames/002.png": "c82e2b298fe93932329d2b2069f32936c829262c24bfa7dc62da87473ec9ca70",
+        "frames/003.png": "037952e917f86942e6a05ced53e547d98d20c117c900491d9c2517e288ebaf7b",
+        "frames/004.png": "25a07bb749b91aa8a7e00fcd279e319d66ae1903b08adbaf1ab257537c8fb334",
+        "frames/005.png": "944c352b205b5e9390c3f5e65af25ec547449f4b067279a23536b347a8ef4b46",
+        "frames/006.png": "8895d08a039908ece7bef5dd93cc34c173c26a4a7de81b4ef9c3983fec79af9b",
+        "frames/007.png": "47845d7bc7fbc721e874881edfd2bdc14a0c2f3590408c5886b8f0e79fd62ec2",
+        "frames/008.png": "0d7c671f662cd717fda34217fa9f8a134ac56175eff7b36da776df4324e78d61",
+        "frames/009.png": "70bce6cbc15dd4cdb05183e00b0da91b8e92847b004b18fb5fa37bc60c5eb48f",
+        "frames/010.png": "7adfcad22f14101df421e3f0d55fee9844615c250a8f6f063924fb7587601fe6",
+        "timeline.json": "698b30bc7e7df22b232c7b1509dd9499a23197592931a33463dd2f9d801269b1"
+      },
+      "source_path": "08-audit/acceptance-01/blind/video/_matched/comparison.mp4",
+      "source_sha256": "fe46e69330b65489afbf1d4f0c7db59d0d1dca349b8949c46520348adeb9eb3a"
+    },
+    "slop-1": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "36ee56fd29821763501c8082aa1aea355cd459c07e46a13920cdc016bab43d92",
+        "frames/002.png": "a40f21823b3f92cef8cf4cde690b8cda926a1fb5de2dad51419e2b285279792f",
+        "frames/003.png": "36b3e4429a7c0297abfbf9f15b6322d50e60175a8c74ffea9c4ec2aa64ec8467",
+        "frames/004.png": "1aab1cfc02300b9993b39da8b1443fcf30c379e28233e00136ce668bf25688ca",
+        "frames/005.png": "d31d351484bdfd7434f381626d33668b11221a6a17fd2e059b624d5086a21581",
+        "frames/006.png": "634e4bc9bb99f1558549e65f6938cabcd1df36215fa0bff11af881e047d89888",
+        "frames/007.png": "6ba8ba1edba47b5425b5f33df5fa9251f6cd40b0e60b966f034b7036358c1abd",
+        "timeline.json": "f0b8e33c65a28589788aa5392a54396714573b5dda92f319f8b072cde61567d7",
+        "transcript.txt": "1068eb43349ed34571bcd599c4e31ce37e3dda9bec8ca878a0efe53c26a2955a"
+      },
+      "source_path": "04-agents/judges/video/slop/slop-1",
+      "source_sha256": "b357b1bad25b219da87fff5adacccd91ff9a3a5808735d5fcda8eb1b3459991f"
+    },
+    "slop-2": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "b0514de30e40a756d7cd0dea9c70d72e26e9e32a9b9fe6688a7c4f0855bc2574",
+        "frames/002.png": "8917fa38b0404b567a7410892187104a65f11da93093ae2a76fbe856959f47a5",
+        "frames/003.png": "a8e74e178262db45c001e9717fac7eae98a1bddbc578cb1a31f3f0bc884a2aa0",
+        "frames/004.png": "57120a4335d1c892ad84dbf38e9eb92b2a5b7ec070d935169033fdf7b05d14f4",
+        "frames/005.png": "c8e6fcdd5b9355e822647793e71c38e5633b1c7ef34dbd8ac82d57f23b7f0622",
+        "frames/006.png": "4ae8ea771ccb1662fda4c90e63f82611238b438006541db6bee63aa7a1d6bf5d",
+        "frames/007.png": "d838f5b2b7cfa721edc93588e4e4b53174db563edddfc9581fa15a26c65dd3a4",
+        "timeline.json": "f0b8e33c65a28589788aa5392a54396714573b5dda92f319f8b072cde61567d7",
+        "transcript.txt": "1e493f2701a9b54ef51779a11e56cadd19e469f3de753ece03e4b2116008bcf5"
+      },
+      "source_path": "04-agents/judges/video/slop/slop-2",
+      "source_sha256": "52a2f291a29e59c0de5d52f2a3adad55eedc304d89e617a51ca2440b5f36ece8"
+    },
+    "slop-3": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "6502334f00d05cfa80872a3eccff930a93dfdcfd1e282f4672aefa0c0cc69191",
+        "frames/002.png": "5ee2c5dd4056ae83ec5d789cdd7d7f2e19a3027cf9838e8fcd1b121a7248c8f5",
+        "frames/003.png": "54d230ca235764815f19988995d3fd6d81dd855a82aff303e8d6af3e68c8a7b1",
+        "frames/004.png": "f20d48e8ace6d8278082a04a90bb3b3af251a13a2d9caee0a22ba068f2881506",
+        "frames/005.png": "bba55349799bb7c770516c90626eb2c89b96c5b1f9741f23229db5f4f3d97f6f",
+        "frames/006.png": "c583265a8ff881cb1af2d2ed08aaa2dcc4eebb46227efb8b205e79bc062ce596",
+        "frames/007.png": "c9ff9584c64f554036e438dfbb554d87f86c9430207160c152245e30f7e31ad2",
+        "timeline.json": "f0b8e33c65a28589788aa5392a54396714573b5dda92f319f8b072cde61567d7",
+        "transcript.txt": "3ec95ca79a48d5774f7c7220bd1f53cfce22fa9336d4e148cb995a698ca0573f"
+      },
+      "source_path": "04-agents/judges/video/slop/slop-3",
+      "source_sha256": "a962957d9b868dcdc5362e0c11eadaff9d83879f499516f7f69ae15813f37d6d"
+    }
+  },
+  "judge_pack_sha256": {
+    "carbon": "41ab0aa456cf0e624dd821a01304022f0ec3ea48bcf1c255f628a954702e917a",
+    "grok": "d6152cbcd0fa4f3bec1be5ed3e9099eedf61613c34e2f78859689caf62afa707",
+    "opus": "e96f736429806c072eebef40d4278263ebf660a17a7a3951154cc41e3633de0e",
+    "sol": "eab027905fd59a3f51de12f7990dd4b95fed3ba5d5f6f22a7f761acda636f9c2"
+  },
+  "kind": "run",
+  "labels": {
+    "carbon": {
+      "A": "slop-2",
+      "B": "slop-1",
+      "C": "comparison",
+      "D": "slop-3",
+      "E": "candidate"
+    },
+    "grok": {
+      "A": "comparison",
+      "B": "slop-2",
+      "C": "candidate",
+      "D": "slop-3",
+      "E": "slop-1"
+    },
+    "opus": {
+      "A": "comparison",
+      "B": "slop-3",
+      "C": "slop-1",
+      "D": "slop-2",
+      "E": "candidate"
+    },
+    "sol": {
+      "A": "slop-3",
+      "B": "slop-2",
+      "C": "candidate",
+      "D": "comparison",
+      "E": "slop-1"
+    }
+  },
+  "modality": "frames",
+  "pack_id": "run-video-05196d54",
+  "roster": {
+    "carbon": "google",
+    "grok": "xai",
+    "opus": "anthropic",
+    "sol": "openai"
+  },
+  "seed": "144109dc05b150af5e30c89da439f8b9",
+  "type": "video"
+}

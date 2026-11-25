@@ -1,0 +1,1 @@
+One phone-sized vertical cover (1080 by 1920) for a short video in a company build-log series, read in about two seconds. It states one specific, true result from the company's own work: a second reviewer found 45 problems. The number is the hook; the cover must say what the video is about without any other text.

@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "Everything gets built by January 14.",
+      "type": "reveal"
+    },
+    {
+      "text": "Friends and family see it first.",
+      "type": "reveal"
+    },
+    {
+      "text": "Public go-live is January 27.",
+      "type": "number"
+    },
+    {
+      "text": "Jan 14 is not our launch.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Soft launch first, public later.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Build, break, fix, then launch.",
+      "type": "reveal"
+    },
+    {
+      "text": "Three stages to go live.",
+      "type": "number"
+    },
+    {
+      "text": "Will it hold up by January 27?",
+      "type": "question"
+    },
+    {
+      "text": "Jan 13 decides the soft launch.",
+      "type": "stakes"
+    },
+    {
+      "text": "I set two deadlines, not one.",
+      "type": "confession"
+    },
+    {
+      "text": "Launch day is not launch day.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Who sees it on Jan 14?",
+      "type": "question"
+    },
+    {
+      "text": "Jan 27: the public gets in.",
+      "type": "number"
+    },
+    {
+      "text": "Soft launch comes before go-live.",
+      "type": "reveal"
+    },
+    {
+      "text": "Before the public, friends and family.",
+      "type": "reveal"
+    },
+    {
+      "text": "Fix everything, then go public.",
+      "type": "reveal"
+    },
+    {
+      "text": "Jan 15 to 27: only bugs.",
+      "type": "number"
+    },
+    {
+      "text": "We ship twice, not once.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Jan 14 no longer opens publicly.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Jan 14 used to mean public.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "The public date moved to January 27.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Which bugs will friends find first?",
+      "type": "question"
+    },
+    {
+      "text": "Friends and family find bugs first.",
+      "type": "reveal"
+    },
+    {
+      "text": "Three stages, one go-live date.",
+      "type": "number"
+    },
+    {
+      "text": "Everything built, nothing public yet.",
+      "type": "stakes"
+    },
+    {
+      "text": "Thirteen days to fix what breaks.",
+      "type": "stakes"
+    },
+    {
+      "text": "If it breaks, it breaks privately.",
+      "type": "contrarian"
+    },
+    {
+      "text": "What breaks before January 27?",
+      "type": "question"
+    },
+    {
+      "text": "Go or no-go: January 13.",
+      "type": "number"
+    },
+    {
+      "text": "Stage one ends January 14.",
+      "type": "number"
+    },
+    {
+      "text": "Stage two is only bug fixes.",
+      "type": "reveal"
+    },
+    {
+      "text": "Stage three is the public.",
+      "type": "reveal"
+    },
+    {
+      "text": "I'm not launching in public yet.",
+      "type": "confession"
+    },
+    {
+      "text": "A launch with a safety net.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Soft launch Jan 14, public Jan 27.",
+      "type": "number"
+    },
+    {
+      "text": "Why wait until January 27?",
+      "type": "question"
+    },
+    {
+      "text": "Agency booking goes live earlier.",
+      "type": "reveal"
+    },
+    {
+      "text": "Agency booking launches before the public.",
+      "type": "reveal"
+    },
+    {
+      "text": "I'm planning for the bugs.",
+      "type": "confession"
+    },
+    {
+      "text": "I won't launch it untested.",
+      "type": "confession"
+    },
+    {
+      "text": "Is January 14 too soon?",
+      "type": "question"
+    },
+    {
+      "text": "Jan 14 is build complete.",
+      "type": "reveal"
+    },
+    {
+      "text": "The plan has three stages.",
+      "type": "reveal"
+    },
+    {
+      "text": "Two weeks of nothing but fixes.",
+      "type": "stakes"
+    },
+    {
+      "text": "Public launch, but not on Jan 14.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Jan 14 was the plan. Not anymore.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Fourteen January is for friends.",
+      "type": "reveal"
+    },
+    {
+      "text": "Would you test it before everyone?",
+      "type": "question"
+    },
+    {
+      "text": "The public waits until Jan 27.",
+      "type": "stakes"
+    },
+    {
+      "text": "Bugs get fixed before the public arrives.",
+      "type": "stakes"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_b89a7a54f5f8e8b041d1",
+      "hook_type": "question",
+      "similarity": 0.3907,
+      "source_url": "https://www.youtube.com/watch?v=vl7HiMdGfjo",
+      "text": "What Happens When Everyone Can Build Software"
+    },
+    {
+      "hook_id": "hok_4f0e034660c53d6044e5",
+      "hook_type": "reveal",
+      "similarity": 0.3479,
+      "source_url": "https://www.youtube.com/watch?v=pvl3z_GyU2Y",
+      "text": "How To Build An AI Operating System For Your Life"
+    },
+    {
+      "hook_id": "hok_df061d5f3b64805dd211",
+      "hook_type": "number",
+      "similarity": 0.323,
+      "source_url": "https://www.youtube.com/shorts/lOCkO1THhH4",
+      "text": "Yoni launched Brainrot in summer 2025."
+    },
+    {
+      "hook_id": "hok_03c802a3b6c2dc7099ea",
+      "hook_type": "past-vs-future",
+      "similarity": 0.2912,
+      "source_url": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
+      "text": "Agents Sucked At UI (Until Today)"
+    },
+    {
+      "hook_id": "hok_670d4fa498de09c22547",
+      "hook_type": "number",
+      "similarity": 0.2847,
+      "source_url": "https://www.youtube.com/watch?v=lVbQqjAJpkE",
+      "text": "12 months to the singularity"
+    }
+  ]
+}

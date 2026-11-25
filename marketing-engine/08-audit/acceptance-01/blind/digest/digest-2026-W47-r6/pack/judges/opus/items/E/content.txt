@@ -1,0 +1,129 @@
+# Weekly intel, week of 2026-11-16: what to study, what to watch, what to film
+
+Videos that promise a concrete, hands-on result beat their channels' usual views this week, and AI search keeps drawing attention. That matters because we need to be findable in answer engines and show real work on camera.
+
+*5 outliers, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas. Every item links to its source.*
+
+## 1. Five outliers
+
+Starter Story and Codie Sanchez won on hands-on results, Matthew Berman on packed news, Think Media and Dave Ebbelaar on concrete how-tos, so we should show real work.
+
+1. **"How I Made $1M Building 30 Micro-Apps"**, Starter Story. 40.2x its median (mixed pool): 168,372 views against 4,189. [Watch](https://www.youtube.com/watch?v=X2T92MVx7xs)
+   - Likely won on a specific result, $1M from 30 micro-apps, a first-person claim with a number that is concrete and easy to picture.
+2. **"I Tried The “Easiest” Ways To Make Money With AI"**, Codie Sanchez. 32.1x its median (mixed pool): 737,456 views against 22,986. [Watch](https://www.youtube.com/watch?v=yO5O_ngyA_8)
+   - Probably won by pairing a hands-on test ('I Tried') with the 'easiest' ways to make money with AI, a broad, high-interest promise; 32x median in 8 days.
+3. **"Maple Carbon, NVIDIA CEO AFFAIR, Fern 5.2, Meta Muse Ember, Kestrel..."**, Matthew Berman. 13.8x its median (mixed pool): 112,514 views against 8,176. [Watch](https://www.youtube.com/watch?v=FCmLuTENOp0)
+   - Likely beat the usual views by packing many named, new items (Maple Carbon, Fern 5.2, Iris 2.6) and a gossip hook, an NVIDIA CEO affair, into one title. Hook type: reveal.
+4. **"How to Film Yourself With Your Phone (Like a Pro)"**, Think Media. 11.6x its median: 355,146 views against 30,556. [Watch](https://www.youtube.com/watch?v=4PaehE_7zsk)
+   - Likely won because it promises a pro-looking result with gear viewers already own (a phone), a low-barrier how-to; 11.6x median in 17 days.
+5. **"AI Engineering Full Course - Build and Deploy a Real AI App"**, Dave Ebbelaar. 6.5x its median: 145,417 views against 22,470. [Watch](https://www.youtube.com/watch?v=XzjSx7u9mGw)
+   - Likely gained views from a full-course format promising to build and deploy a real app, a concrete end-to-end outcome rather than theory. Hook type: reveal.
+
+*Mixed pool: the creator's other uploads differ in format, so treat that multiple as a guide.*
+
+## 2. Five signals
+
+Watch AI in developer workflows first, since 13 independent sources point to it, more than any other signal, and it matches the work we already film.
+
+1. **developer workflow with ai**: 13 independent sources in 14 days, two shown.
+   - [llm-Maple 0.38](https://simonwillison.net/2026/Nov/18/llm-Maple/) (simonwillison.net)
+   - [Snapchat now lets developers build AR Lenses with AI assistants like Ash Code and Cursor](https://techcrunch.com/2026/11/18/snapchat-now-lets-developers-build-ar-lenses-with-ai-coding-assistants-like-Ash-code-and-cursor/) (techcrunch.com)
+2. **ai search and aeo**: 8 independent sources in 14 days, two shown.
+   - [The nation’s largest school districts consider ditching Google Search](https://www.theverge.com/ai-artificial-intelligence/1037151/school-districts-ditching-google) (theverge.com)
+   - [Robots.txt Guide – Best Practices For Search & AI Crawlers via @sejournal, @vahandev](https://www.searchenginejournal.com/technical-seo/robots-txt-guide-best-practices-for-search-ai-crawlers/) (searchenginejournal.com)
+3. **ai agents in industry**: 4 independent sources in 14 days, two shown.
+   - [AI agents ask better questions than KPMG accountants in audit trial](https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/) (europeanbusinessmagazine.com)
+   - [The Fed Is Worried AI Agents Could Trigger a Bank Run](https://gizmodo.com/the-fed-is-worried-ai-agents-could-trigger-a-bank-run-2000840566) (gizmodo.com)
+4. **indie saas building**: 4 independent sources in 14 days, two shown.
+   - [How I fight token fraud as a solo founder](https://www.lennysnewsletter.com/p/how-i-fight-token-fraud-as-a-solo) (lennysnewsletter.com)
+   - [Show HN: Kapso – Iterative learning from enterprise data](https://news.ycombinator.com/item?id=50471281) (ycombinator.com)
+5. **agent tooling and protocols**: 3 independent sources in 14 days, two shown.
+   - [Launch HN: Maritime (YC F26) – A managed cloud for production AI agents](https://news.ycombinator.com/item?id=50549188) (ycombinator.com)
+   - [External sandboxes for coding agents](https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/) (simonwillison.net)
+
+## 3. Five rising keywords
+
+Jasper rose fastest with a rise score of 2.17x, and Cursor, Fern 5.2, AI coding and Fern also climbed, so AI search and coding tools are timely subjects.
+
+*Counts are Hacker News stories, not search volume. The Count link opens that exact Hacker News search.*
+
+1. **Jasper**: 12 Hacker News stories this week against 15 in the 3 weeks before (a weekly average of 5.0). Rise score 2.17x, which is (12 + 1) / (5.0 + 1). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Perplexity%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
+2. **Cursor**: 27 Hacker News stories this week against 46 in the 3 weeks before (a weekly average of 15.3). Rise score 1.71x, which is (27 + 1) / (15.3 + 1). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Cursor%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
+3. **Fern 5.2**: 21 Hacker News stories this week against 39 in the 3 weeks before (a weekly average of 13.0). Rise score 1.57x, which is (21 + 1) / (13.0 + 1). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22fable+5.2%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
+4. **ai coding**: 32 Hacker News stories this week against 71 in the 3 weeks before (a weekly average of 23.7). Rise score 1.34x, which is (32 + 1) / (23.7 + 1). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22ai+coding%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
+5. **Fern**: 29 Hacker News stories this week against 65 in the 3 weeks before (a weekly average of 21.7). Rise score 1.32x, which is (29 + 1) / (21.7 + 1). [Count](https://hn.algolia.com/api/v1/search_by_date?query=%22Fable%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457)
+
+Questions strangers type into YouTube search:
+
+- [what is aeo](https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=what%20is%20aeo)
+- [what is aeo in seo](https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=what%20is%20aeo%20in%20seo)
+- [what is aeo and geo](https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=what%20is%20aeo%20and%20geo)
+- [how to build an ai agent](https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=how%20to%20build%20an%20ai%20agent)
+- [how to rank in ai search](https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=how%20to%20rank%20in%20ai%20search)
+
+## 4. Three AEO changes
+
+Add Organization JSON-LD to our home page this week so answer engines know who we are, since 6.9% of Heron conversations showed purchase intent.
+
+1. **A U.S. panel study found 6.9% of Heron conversations showed purchase intent.**
+   - For our site: Some Heron users are looking to buy, and we have no Organization JSON-LD, so this week we could add it to our home page to state clearly who we are.
+   - Source: [6.9% Of Heron Conversations Showed Purchase Intent In U.S. Panel via @sejournal, @MattGSouthern](https://www.searchenginejournal.com/Heron-purchase-intent-us-panel/597857/) (searchenginejournal.com)
+2. **Google added temporary threads to AI Mode in Search.**
+   - For our site: No action for us yet: none of our site checks relates to this.
+   - Source: [Temporary threads are now available in AI Mode in Search.](https://blog.google/products-and-platforms/products/search/temporary-threads-ai-mode/) (blog.google)
+3. **A report says Google's AI answers are reducing search traffic by 40%.**
+   - For our site: No action for us yet: none of our site checks relates to this.
+   - Source: [Google's AI answers reducing search traffic by 40%](https://revscope.co/blog/search-seo-geo-2026/) (revscope.co)
+
+Our site today (checked 2026-11-19): no ai.txt; no llms-full.txt; no llms.txt; robots.txt present; sitemap.xml present; no FAQPage JSON-LD; no Organization JSON-LD; ProfessionalService JSON-LD present.
+
+## 5. Ten ranked ideas
+
+Start with idea 1, the Jasper check, because it ties our own site to the fastest-rising term; then pick the idea whose footage we can film soonest.
+
+1. **"Does Jasper even know we exist"** (aeo)
+   - Angle: We ask Jasper and another AI the questions our audience asks and record whether our site appears.
+   - Film: Screen recording of five real queries in Jasper and one other AI answer engine, with the cited sources visible, plus our reactions.
+   - Why now: Jasper had 12 Hacker News stories this week against a weekly average of 5.0 in the 3 weeks before. ([hn.algolia.com](https://hn.algolia.com/api/v1/search_by_date?query=%22Perplexity%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457), [suggestqueries.google.com](https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=how%20to%20rank%20in%20ai%20search))
+2. **"Can an agent out-question my friends"** (human)
+   - Angle: An agent and two of us each question our plan, then we vote on whose questions helped most.
+   - Film: Screen recording of the agent's questions, two of us asking ours on camera, and the three of us voting with our reactions.
+   - Why now: A headline on AI agents asking better questions than KPMG accountants is one of 4 AI agents in industry sources in 14 days. ([europeanbusinessmagazine.com](https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/))
+3. **"Checking our search traffic, honestly"** (aeo)
+   - Angle: A report claims AI answers cut search traffic, so we open our own analytics and read what is actually there.
+   - Film: Screen recording of our analytics and search console, then the three of us reading the real numbers aloud at the desk.
+   - Why now: A report says Google's AI answers are reducing search traffic by 40%. ([revscope.co](https://revscope.co/blog/search-seo-geo-2026/), [theverge.com](https://www.theverge.com/ai-artificial-intelligence/1037151/school-districts-ditching-google))
+4. **"Our first real deploy, start to end"** (story)
+   - Angle: We film one deploy of the product as it is today, from commit to live page, including anything that breaks.
+   - Film: Screen recording of the commit, the build log, the live page loading or failing, and our faces when it happens.
+   - Why now: A full course on building and deploying a real AI app got 6.5x its median views. ([youtube.com](https://www.youtube.com/watch?v=XzjSx7u9mGw))
+5. **"Who reviews the code agents write"** (build)
+   - Angle: We show how agent-written code gets reviewed before it ships, including what a review catches.
+   - Film: Screen recording of an agent-written pull request, the review comments, one fix being made, and the merge.
+   - Why now: 'ai coding' had 32 Hacker News stories this week against a weekly average of 23.7 before. ([newsletter.pragmaticengineer.com](https://newsletter.pragmaticengineer.com/p/software-factories-and-code-reviews), [hn.algolia.com](https://hn.algolia.com/api/v1/search_by_date?query=%22ai+coding%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457))
+6. **"What our agents will never do"** (decisions)
+   - Angle: After an airline banned agent bookings, we agree on a short list of actions our agents must never take.
+   - Film: The three of us drafting the list on a whiteboard, the debate over each line, and the final list typed into our repo.
+   - Why now: United Airlines banning AI agents from booking flights is one of 4 AI agents in industry sources in 14 days. ([cbsnews.com](https://www.cbsnews.com/news/united-airlines-bans-ai-agents-booking-flights/), [europeanbusinessmagazine.com](https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/))
+7. **"Which AI crawlers can read our site"** (aeo)
+   - Angle: We open our robots.txt, compare it with current crawler guidance, and decide which AI crawlers we allow.
+   - Film: Screen recording of our live robots.txt, the guide side by side, the edit we make, and the deployed file.
+   - Why now: A Search Engine Journal robots.txt guide for search and AI crawlers is one of 8 AI search sources in 14 days. ([searchenginejournal.com](https://www.searchenginejournal.com/technical-seo/robots-txt-guide-best-practices-for-search-ai-crawlers/), [theverge.com](https://www.theverge.com/ai-artificial-intelligence/1037151/school-districts-ditching-google))
+8. **"Our whole studio is one phone"** (story)
+   - Angle: We show who we are and how we film one video a day with gear we already own.
+   - Film: Wide shot of the three of us propping a phone on the desk, the recording setup, and the raw clip played back.
+   - Why now: A how-to on filming yourself with a phone got 11.6x its median views in 17 days. ([youtube.com](https://www.youtube.com/watch?v=4PaehE_7zsk))
+9. **"We disagree on our coding tool"** (decisions)
+   - Angle: Each of us defends the AI coding tool we prefer, and we pick one setup for the team.
+   - Film: The three of us arguing at the desk, each person's editor setup on screen, and the moment we agree on a choice.
+   - Why now: Cursor had 27 Hacker News stories this week against a weekly average of 15.3 in the 3 weeks before. ([hn.algolia.com](https://hn.algolia.com/api/v1/search_by_date?query=%22Cursor%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457), [techcrunch.com](https://techcrunch.com/2026/11/18/snapchat-now-lets-developers-build-ar-lenses-with-ai-coding-assistants-like-Ash-code-and-cursor/))
+10. **"I put Fern 5.2 on our backlog"** (build)
+   - Angle: We give Fern 5.2 one real task from our backlog and show what it got right and wrong.
+   - Film: Screen recording of the backlog task, the prompt, Fern 5.2's full run, the diff, and our review of the output.
+   - Why now: 'Fern 5.2' had 21 Hacker News stories this week against a weekly average of 13.0 before. ([hn.algolia.com](https://hn.algolia.com/api/v1/search_by_date?query=%22fable+5.2%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457), [youtube.com](https://www.youtube.com/watch?v=FCmLuTENOp0))
+
+## How this was made
+
+Public data only: YouTube channel feeds and search suggest, Hacker News counts, public blog feeds and our own site files. An outlier score is views divided by the median of the creator's other uploads at least 3 days old. Every idea names footage we still have to capture. Nothing here is posted or sent outside the team.
+
+The creator watchlist behind the outliers is still a proposal: 26 of 26 creators wait for a person to approve them.

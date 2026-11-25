@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A specialist who works inside your existing tools can set up both.",
+          "note": "The opening question asks who can do the setup, and this immediately answers it, though no provider is named."
+        },
+        "pacing_structure": {
+          "at": "We are committed to delivering solutions tailored to your needs.",
+          "note": "The testing step adds practical substance, but this closing sentence adds filler after the explanation is complete."
+        },
+        "phone_readability": {
+          "at": "5. We test with a sample enquiry and fix any gaps.",
+          "note": "The short numbered steps scan well; the combined cost and suitability section would benefit from separate headings."
+        },
+        "truthful_proof": {
+          "at": "You do not need to switch platforms or learn new software.",
+          "note": "This unconditional promise has no tool example, compatibility evidence or earlier work attached."
+        },
+        "visual_continuity": {
+          "at": "Setup includes contact fields, pipeline stages, a booking page linked to your calendar, and a confirmation message.",
+          "note": "The scope follows the answer logically, but repeats the preceding benefits list in more concrete terms."
+        },
+        "voice": {
+          "at": "Reliable handover notes for you and your team",
+          "note": "Generic benefit language replaces a concrete description of what the notes contain."
+        }
+      },
+      "last_third": "The ending explains quote dependencies and exclusions, then trails into a generic contact pitch.",
+      "last_third_at": "Contact us today to discuss your studio.",
+      "saw": "The page describes CRM and booking setup, six steps, quote arrangements and suitability, then ends with a contact pitch.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A freelance consultant or small agency that works inside your existing tools can do it.",
+          "note": "The first heading asks the brief's question and this sentence directly answers it, although it identifies a provider category rather than a company."
+        },
+        "pacing_structure": {
+          "at": "Ask for the price and the hours in writing before work starts.",
+          "note": "The cost section adds a useful next action without a sales detour; repeated reassurance about keeping existing tools could be trimmed."
+        },
+        "phone_readability": {
+          "at": "5. **Connect and test.** We make a test booking and check that the record appears and the calendar updates.",
+          "note": "Bold step labels and short explanations support scanning; the opening scope paragraph is slightly longer."
+        },
+        "truthful_proof": {
+          "at": "You keep ownership of the accounts, and you can edit everything yourself afterwards.",
+          "note": "The page explains mechanisms but supplies no source or completed example supporting this broad ownership and editability promise."
+        },
+        "visual_continuity": {
+          "at": "## Who does this suit, and who does it not?",
+          "note": "Suitability follows scope, implementation and cost in a logical sequence; the two positive suitability sentences overlap slightly."
+        },
+        "voice": {
+          "at": "A freelance consultant or small agency that works inside your existing tools can do it.",
+          "note": "The generic adviser opening shifts into an unnamed provider's 'we', making the editorial identity unclear."
+        }
+      },
+      "last_third": "The ending completes the explanation with plan limitations and concrete suitability exclusions.",
+      "last_third_at": "It does not suit studios that need a custom-built system, or large teams with several sales staff and complex reporting.",
+      "saw": "The page defines the two deliverables, lists six implementation steps and explains quoting, owner involvement and suitability.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our studio-systems team builds your CRM and booking page right inside the tools you already use",
+          "note": "The question heading receives an immediate answer, but the same opening paragraph quickly obscures it with promotional claims."
+        },
+        "pacing_structure": {
+          "at": "Nothing gets lost, nothing gets forgotten, and your clients feel the difference from their very first click.",
+          "note": "The process bullets add some information, but repeated near-identical promises of perfection and transformation pad the page."
+        },
+        "phone_readability": {
+          "at": "It is perfect for ambitious studio owners who want to grow without limits.",
+          "note": "The final section is a long promotional paragraph with no scannable exclusions or useful decision points."
+        },
+        "truthful_proof": {
+          "at": "it is the best solution on the market",
+          "note": "This unsupported superlative accompanies absolute reliability and financial-return claims without evidence."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost in time and money?",
+          "note": "The heading promises cost information, but its section supplies neither a price basis nor a concrete description of owner effort."
+        },
+        "voice": {
+          "at": "Our pricing is unbeatable for the results you get",
+          "note": "Unsupported sales language replaces the plain, accountable voice the brief requires."
+        }
+      },
+      "last_third": "The final section becomes an extended sales pitch, claiming universal appeal and providing no meaningful exclusions.",
+      "last_third_at": "Our approach is trusted across the creative world, and it is hard to imagine a studio that would not love it.",
+      "saw": "The page offers CRM and booking setup through an unnamed team and makes sweeping performance, price and suitability claims.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "sets up one intake for enquiries, a discovery-call booking link and proposal reminders.",
+          "note": "Under the question heading, the first sentence names Zero Sum Solutions and directly states its scope; it could more explicitly say whether it creates the CRM itself."
+        },
+        "pacing_structure": {
+          "at": "If your software blocks access during the check, the work stops there and you get the reason in writing.",
+          "note": "The closing remedies add consequential information instead of padding; the page could state the owner's required time more completely."
+        },
+        "phone_readability": {
+          "at": "## Who does the work, and who checks it?",
+          "note": "Specific question headings and short blocks support scanning; the paragraph introducing the three workflow components is comparatively dense."
+        },
+        "truthful_proof": {
+          "at": "a written go or no-go and a fixed quote.",
+          "note": "The linked process check supplies concrete deliverables and commercial terms that a reader can check. The linked terms and numerical claims still need source verification."
+        },
+        "visual_continuity": {
+          "at": "## What if it does not work?",
+          "note": "The page moves coherently from delivery to cost, compatibility, suitability, accountability and remedies; compatibility could usefully precede the process."
+        },
+        "voice": {
+          "at": "AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships.",
+          "note": "Keep this as a reference: it plainly assigns production, review and approval responsibilities without hiding the use of agents."
+        }
+      },
+      "last_third": "The ending completes the explanation with named accountability, an access-related exit and a specific remedy for failed acceptance tests.",
+      "last_third_at": "if it still fails, that milestone's fee is refunded.",
+      "saw": "The page names and links a provider, describes its workflow and commercial terms, and ends with accountability and failure remedies.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Ever wondered how some studios keep clients organised while you chase emails?",
+          "note": "The heading asks the right question, but this rhetorical preamble delays the direct answer that a consultant can do it."
+        },
+        "pacing_structure": {
+          "at": "The goal is simple: information is entered once and then used again wherever it is needed.",
+          "note": "The closing evidence request adds practical value, but this sentence restates the preceding explanation of connected records."
+        },
+        "phone_readability": {
+          "at": "3. Connect the enquiry form to your contact list.",
+          "note": "Short numbered instructions and compact paragraphs scan well, although the final combined section covers several distinct questions."
+        },
+        "truthful_proof": {
+          "at": "Most of the effort goes into the second one",
+          "note": "This specific claim about effort allocation has no example or source; the page asks for evidence of prior work without supplying any."
+        },
+        "visual_continuity": {
+          "at": "### How does it work, step by step?",
+          "note": "The steps follow the scope explanation and lead naturally into costs and suitability; cost and fit would be clearer under separate headings."
+        },
+        "voice": {
+          "at": "Before you hire anyone, ask to see an earlier setup they built and what the client does with it today.",
+          "note": "This is useful editorial advice, but the unnamed provider and unsupported effort claim keep the overall voice from feeling fully authoritative."
+        }
+      },
+      "last_third": "The ending finishes with owner responsibilities, clear exclusions and a concrete way to assess a provider's previous work.",
+      "last_third_at": "Before you hire anyone, ask to see an earlier setup they built and what the client does with it today.",
+      "saw": "The page describes connecting existing studio tools, gives six steps and ends with suitability guidance and a request for prior-work evidence.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 2,
+    "duration_s": 41.641
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-aeo-232c6924",
+  "pack_sha256": "eda998be87c8d448a09d3d5632569cf5cecc2c97d8e73dd75dad10a705b673f9",
+  "ranking": [
+    "D",
+    "B",
+    "E",
+    "A",
+    "C"
+  ],
+  "run_id": "judge-20261120T043837Z-57ab34"
+}

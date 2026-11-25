@@ -1,0 +1,25 @@
+{
+  "brief_sha256": "3e447d861225907da9fbc10f3cb9a5b5ff7151a335c6361debdcfbff46426f80",
+  "created_at": "2026-11-20T06:44:12.504Z",
+  "expected_judges": [
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 6,
+  "judge_pack_sha256": {
+    "sol": "5ddba61a147cb09bf93dc3a76b761be9bb34266e281f5dbd287ea7518aa4ff39"
+  },
+  "key_commitment": "e6c64c1d9dae89225d9c42ca53131387f37b7cf3d771fef4230dc014a1c472b6",
+  "kind": "calibration",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "text",
+  "pack_id": "calibration-email-21e170f1",
+  "redactions": 0,
+  "type": "email"
+}

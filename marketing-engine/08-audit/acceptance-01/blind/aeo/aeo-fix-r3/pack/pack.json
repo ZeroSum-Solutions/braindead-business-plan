@@ -1,0 +1,43 @@
+{
+  "brief_sha256": "41d013ba25a67e3603d8db70804df3b61218ad0aacb9d10f2973c9e27e20dc5a",
+  "created_at": "2026-11-20T04:37:55.728Z",
+  "example_id": "aeo-page",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    },
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 5,
+  "judge_pack_sha256": {
+    "carbon": "0df1802b78d85e0779255abd165e2432ff45d4adebe20816cb7ebe2526523482",
+    "grok": "1f31e06d87ecdc7df4fef2bdc317ccb1909500081ba5453a2e0f484a40bf8c22",
+    "opus": "c1da08790e024e04da5f0145c8c9de6f9700f4342f70d31e8f1b895778d54aa6",
+    "sol": "abd21eb062f74cb2ab248cf9165cc7a8831e460ac2196aaf638afd655679f3b4"
+  },
+  "key_commitment": "0427083448be0e64bbe69937eb5459c2452c81ea3ae287097d14328d2b0ec140",
+  "kind": "run",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "text",
+  "pack_id": "run-aeo-4a21a7b0",
+  "redactions": 0,
+  "revision": 3,
+  "subject_id": "aeo-fix-r3",
+  "type": "aeo"
+}

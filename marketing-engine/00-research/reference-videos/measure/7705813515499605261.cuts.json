@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "video": "media/7705813515499605261.mp4",
+ "start": 0,
+ "end": 33.622,
+ "fps": 30,
+ "cuts": [
+  { "t": 13.4, "frame": 402, "change": 14.4 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 13.4, "seconds": 13.4 },
+  { "start": 13.4, "end": 33.622, "seconds": 20.22 }
+ ],
+ "_meta": { "version": "0.9.72", "latestVersion": "0.9.72", "updateAvailable": false, "checkedAt": "2026-11-20T08:55:19.192Z", "skillsOutdated": 2, "skillsMissing": 0 }
+}

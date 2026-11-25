@@ -1,0 +1,159 @@
+{
+  "brief_sha256": "50ba4830f0993d23f77162ceed58b30644c1736b56c3b4f1156446397099e3b4",
+  "candidate_role": "anchor-1",
+  "items": {
+    "anchor-1": {
+      "note": "sizzle-founder-take | https://www.youtube.com/watch?v=5tFsjosgu6o",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "48bb15619b2c008b2eff7ae94089e9d62bde86022eeb998a67006cffbbfca821",
+        "frames/002.png": "2c8966d13c9b9766d37bcd4d4e079a202eb348f1413409cb5f33c8f3ef5205bd",
+        "frames/003.png": "437e4e891658bcdec1a77356a4a5656686d243cf97b960737592c16e7e80ce78",
+        "frames/004.png": "c14e217b4862904237e0ac6b5f4e02c8124aa9158c91334739ed1e87745f644f",
+        "frames/005.png": "bcfa200d81be4a37100b5f56204fb60dcf2ff8d695831c8840550c3fae43cc26",
+        "frames/006.png": "64da44b8fc22f9ae0d30ac01c31f8b8fb961018a16c972ede1a70d16c4a06ef7",
+        "frames/007.png": "b165dcd7b4b5bc7fb95ef62471b442ebb4a7fa3519a0dbf440314afbee0fb12a",
+        "timeline.json": "f0b8e33c65a28589788aa5392a54396714573b5dda92f319f8b072cde61567d7",
+        "transcript.txt": "bdf54cbf36c1c5df820a7ec535d48388f0810640af7f23c561fca3d20e2dfa5b"
+      },
+      "source_path": "04-agents/judges/video/anchors-private/sizzle-founder-take",
+      "source_sha256": "7fa1844347b2d2b39ffeb1dbe43d23cd7918ce57108f19edda5c003c6daa5865"
+    },
+    "anchor-2": {
+      "note": "spline-intro | https://www.youtube.com/watch?v=sIfP9h-H23s",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "e72f0fc00454192ed6f7051b82684618e26ef7f5b63956c507851008fa336ab1",
+        "frames/002.png": "c9079d7e910c6c589a2330e096efbe73fc97a653b77b8e5df1edd7ede8419b5b",
+        "frames/003.png": "ee1b7a31512946a576de7339202cfcac3f24d1e3d2e3251e0896ee4eb48b25b9",
+        "frames/004.png": "707b1dd7f784a73ce7e37ae8889a6d492372acc65b1f8f2b33a4a2b9e2576278",
+        "frames/005.png": "cbd743a908d5a55d64714c5b82ff132be17781aecd30df473c6e3c24378862e0",
+        "frames/006.png": "f2556c6f56bd1e47de222f538c7e443d58814bc8345f6300c6ef693b3a6d3db2",
+        "frames/007.png": "c15024395ec1c6aeb309312e4ae2c3f74f6725e6a38cb67fd793a53c46166914",
+        "timeline.json": "f0b8e33c65a28589788aa5392a54396714573b5dda92f319f8b072cde61567d7",
+        "transcript.txt": "362eaff1fe24cce26e6ef9cdb1176482c8d81bc9f59fda6fbdd8cba270cc2c26"
+      },
+      "source_path": "04-agents/judges/video/anchors-private/spline-intro",
+      "source_sha256": "6f5872703337e3549a0de3f9fd77c93580657b0fe83f4e8eb3d2146b98a6aa32"
+    },
+    "anchor-3": {
+      "note": "fireship-redis | https://www.youtube.com/watch?v=G1rOthIU-uo",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "759fed6eb71bc9ad912b78d51cf013a43db0af7f5aa283ba084841211f73292f",
+        "frames/002.png": "abd2b457a0eccee70cef75a6572ff9beea243203d48c7856e081ed2d4f7ad16a",
+        "frames/003.png": "786eaabdc9034d1505be7ac5f60ce6193f5f03742c883bd1d19c326b998556a5",
+        "frames/004.png": "e9d618ab8420927b00ab357eef2b53233024aaacc0cf1e5b8b59115904ea46c9",
+        "frames/005.png": "06055eea369ef9c43c28cb81719aecc7de38ac0ece3db9b72b5672f940d02141",
+        "frames/006.png": "08bb2cb64603d44edf10c9746d5345cf5f8675d021f55910928076add8cf7ec9",
+        "frames/007.png": "7baf9b7539113edce25984ae9dd97f92630989db73d22349beedeb0db065acec",
+        "timeline.json": "f0b8e33c65a28589788aa5392a54396714573b5dda92f319f8b072cde61567d7",
+        "transcript.txt": "55a2c0a738eb12a11cd8c3500ae0b48cba8087f4d958c6f194a42a74746f3c83"
+      },
+      "source_path": "04-agents/judges/video/anchors-private/fireship-redis",
+      "source_sha256": "922f0e7a90d1d71a979daed057423eb324d32b68a6c9acc65e2684dbdf4ada20"
+    },
+    "slop-1": {
+      "note": "video-slop-1-stock-hook | stock-hook: gradient title cards with a generic motivational hook and emoji, no real proof; spoken line is generic advice",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "36ee56fd29821763501c8082aa1aea355cd459c07e46a13920cdc016bab43d92",
+        "frames/002.png": "a40f21823b3f92cef8cf4cde690b8cda926a1fb5de2dad51419e2b285279792f",
+        "frames/003.png": "36b3e4429a7c0297abfbf9f15b6322d50e60175a8c74ffea9c4ec2aa64ec8467",
+        "frames/004.png": "1aab1cfc02300b9993b39da8b1443fcf30c379e28233e00136ce668bf25688ca",
+        "frames/005.png": "d31d351484bdfd7434f381626d33668b11221a6a17fd2e059b624d5086a21581",
+        "frames/006.png": "634e4bc9bb99f1558549e65f6938cabcd1df36215fa0bff11af881e047d89888",
+        "frames/007.png": "6ba8ba1edba47b5425b5f33df5fa9251f6cd40b0e60b966f034b7036358c1abd",
+        "timeline.json": "f0b8e33c65a28589788aa5392a54396714573b5dda92f319f8b072cde61567d7",
+        "transcript.txt": "1068eb43349ed34571bcd599c4e31ce37e3dda9bec8ca878a0efe53c26a2955a"
+      },
+      "source_path": "04-agents/judges/video/slop/slop-1",
+      "source_sha256": "b357b1bad25b219da87fff5adacccd91ff9a3a5808735d5fcda8eb1b3459991f"
+    },
+    "slop-2": {
+      "note": "video-slop-2-vague-claim | vague-claim: all-caps superlative text cards, no product on screen, unverifiable claims",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "b0514de30e40a756d7cd0dea9c70d72e26e9e32a9b9fe6688a7c4f0855bc2574",
+        "frames/002.png": "8917fa38b0404b567a7410892187104a65f11da93093ae2a76fbe856959f47a5",
+        "frames/003.png": "a8e74e178262db45c001e9717fac7eae98a1bddbc578cb1a31f3f0bc884a2aa0",
+        "frames/004.png": "57120a4335d1c892ad84dbf38e9eb92b2a5b7ec070d935169033fdf7b05d14f4",
+        "frames/005.png": "c8e6fcdd5b9355e822647793e71c38e5633b1c7ef34dbd8ac82d57f23b7f0622",
+        "frames/006.png": "4ae8ea771ccb1662fda4c90e63f82611238b438006541db6bee63aa7a1d6bf5d",
+        "frames/007.png": "d838f5b2b7cfa721edc93588e4e4b53174db563edddfc9581fa15a26c65dd3a4",
+        "timeline.json": "f0b8e33c65a28589788aa5392a54396714573b5dda92f319f8b072cde61567d7",
+        "transcript.txt": "1e493f2701a9b54ef51779a11e56cadd19e469f3de753ece03e4b2116008bcf5"
+      },
+      "source_path": "04-agents/judges/video/slop/slop-2",
+      "source_sha256": "52a2f291a29e59c0de5d52f2a3adad55eedc304d89e617a51ca2440b5f36ece8"
+    },
+    "slop-3": {
+      "note": "video-slop-3-default-template | default-template: default corporate slideshow (company name, mission, values, thank you); no real content",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "6502334f00d05cfa80872a3eccff930a93dfdcfd1e282f4672aefa0c0cc69191",
+        "frames/002.png": "5ee2c5dd4056ae83ec5d789cdd7d7f2e19a3027cf9838e8fcd1b121a7248c8f5",
+        "frames/003.png": "54d230ca235764815f19988995d3fd6d81dd855a82aff303e8d6af3e68c8a7b1",
+        "frames/004.png": "f20d48e8ace6d8278082a04a90bb3b3af251a13a2d9caee0a22ba068f2881506",
+        "frames/005.png": "bba55349799bb7c770516c90626eb2c89b96c5b1f9741f23229db5f4f3d97f6f",
+        "frames/006.png": "c583265a8ff881cb1af2d2ed08aaa2dcc4eebb46227efb8b205e79bc062ce596",
+        "frames/007.png": "c9ff9584c64f554036e438dfbb554d87f86c9430207160c152245e30f7e31ad2",
+        "timeline.json": "f0b8e33c65a28589788aa5392a54396714573b5dda92f319f8b072cde61567d7",
+        "transcript.txt": "3ec95ca79a48d5774f7c7220bd1f53cfce22fa9336d4e148cb995a698ca0573f"
+      },
+      "source_path": "04-agents/judges/video/slop/slop-3",
+      "source_sha256": "a962957d9b868dcdc5362e0c11eadaff9d83879f499516f7f69ae15813f37d6d"
+    }
+  },
+  "judge_pack_sha256": {
+    "carbon": "c7d160fd8ec47d1a83222664cb72754721bcc816d325f967f803849f1276015b",
+    "grok": "28754f7c44b443e9b9ffcc321c499aeaa4493608e30a966e86c2e591290038fd",
+    "opus": "0d66c3f48ea52a4b864ffbc74ae1fca6e9b2dc6d6f4cb6693690df100019e0bc",
+    "sol": "277f8637afc565033024bd15e4289990a04a2faa1a3f34d409094d656f59c5dc"
+  },
+  "kind": "calibration",
+  "labels": {
+    "carbon": {
+      "A": "slop-3",
+      "B": "anchor-3",
+      "C": "anchor-1",
+      "D": "slop-1",
+      "E": "slop-2",
+      "F": "anchor-2"
+    },
+    "grok": {
+      "A": "slop-1",
+      "B": "anchor-3",
+      "C": "anchor-1",
+      "D": "slop-2",
+      "E": "slop-3",
+      "F": "anchor-2"
+    },
+    "opus": {
+      "A": "slop-2",
+      "B": "anchor-3",
+      "C": "slop-3",
+      "D": "slop-1",
+      "E": "anchor-1",
+      "F": "anchor-2"
+    },
+    "sol": {
+      "A": "anchor-2",
+      "B": "slop-2",
+      "C": "anchor-3",
+      "D": "anchor-1",
+      "E": "slop-1",
+      "F": "slop-3"
+    }
+  },
+  "modality": "frames",
+  "pack_id": "calibration-video-551db53c",
+  "roster": {
+    "carbon": "google",
+    "grok": "xai",
+    "opus": "anthropic",
+    "sol": "openai"
+  },
+  "seed": "35843a713d257b20be7d6bb2d6a6b405",
+  "type": "video"
+}

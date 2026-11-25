@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "What do 59 outliers share?",
+          "note": "This is a rhetorical question, triggering the cap; it also leaves the speaker and meaning of outliers unexplained."
+        },
+        "pacing_structure": {
+          "at": "(beat) One catch.",
+          "note": "This supplies a clear turn from collection to limitation, followed by one relevant viewer question. The final hold on counts is visually static."
+        },
+        "phone_readability": {
+          "at": "We have not checked those yet.",
+          "note": "Short, plain and easy to hear once. The earlier stack of three counts needs a slower delivery."
+        },
+        "truthful_proof": {
+          "at": "That gives us titles and description lines, not the spoken openings.",
+          "note": "The counts and explicit limitation make the reported work concrete. The beat-the-median criterion appears only in the caption."
+        },
+        "visual_continuity": {
+          "at": "(beat) One catch.",
+          "note": "The limitation follows naturally from the saved lines, but the script never answers its opening question about what the videos share."
+        },
+        "voice": {
+          "at": "We have not checked those yet.",
+          "note": "The admission gives the speaker a credible, careful point of view, though little company or personal context emerges."
+        }
+      },
+      "last_third": "The closing question contrasts titles with spoken openings, while the final image holds only the counts.",
+      "last_third_at": "6. Screen capture: a held final frame of the counts, for the closing question.",
+      "saw": "A script and timed shot plan report 59 outliers and 81 saved title and description lines, then disclose that spoken openings remain unchecked.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Did you know that the best way to grow is to learn from what already works?",
+          "note": "A stock rhetorical opener triggers the cap and gives no concrete reason to follow this company's update."
+        },
+        "pacing_structure": {
+          "at": "That's what we're doing here, day by day, building in public.",
+          "note": "The company appears near the end, after repeated advice. There is no event-driven turn or payoff before the broad closing question."
+        },
+        "phone_readability": {
+          "at": "It's all about studying the shapes, not copying the words.",
+          "note": "The sentence is easy to say, but shapes remains abstract without an example or explanation."
+        },
+        "truthful_proof": {
+          "at": "Every great creator started by learning from someone else.",
+          "note": "This universal claim has no supporting example; neither the 59 videos nor the 81 saved lines appears."
+        },
+        "visual_continuity": {
+          "at": "So keep an eye on what's working, and stay consistent.",
+          "note": "The thread drifts from studying patterns into consistency advice without connecting the two through anything that happened."
+        },
+        "voice": {
+          "at": "Small steps add up over time",
+          "note": "This familiar maxim could belong to almost any motivational account; no specific founder experience distinguishes it."
+        }
+      },
+      "last_third": "The ending moves from consistency advice to a broad learning question without landing on today's work.",
+      "last_third_at": "What's one thing you've learned from someone else lately?",
+      "saw": "The script gives general advice about learning from creators and consistency, then asks what the viewer has learned from someone else.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 5 of our build in public series.",
+          "note": "This throat-clearing welcome assumes a returning audience and delays the actual news."
+        },
+        "pacing_structure": {
+          "at": "Here is what that means for us.",
+          "note": "The turn introduces unsupported benefits. The ending then stacks thanks, tomorrow's update, a follow request and a question."
+        },
+        "phone_readability": {
+          "at": "Today our intel step found 59 outlier videos that beat their channel's median, and it saved 81 lines as shapes to study, never to copy.",
+          "note": "This sentence packs both counts and several unfamiliar terms into one breath without explaining them."
+        },
+        "truthful_proof": {
+          "at": "We save time on research. We build with more clarity.",
+          "note": "The counts support collection activity, but no time comparison or example supports these claimed benefits."
+        },
+        "visual_continuity": {
+          "at": "Here is what that means for us.",
+          "note": "The concrete report gives way to generic benefits, then community language and promotion; those sections add no necessary factual link."
+        },
+        "voice": {
+          "at": "At the end of the day, we are committed to creating real value for our community.",
+          "note": "The corporate closing and preceding benefit list trigger the voice cap and obscure the person speaking."
+        }
+      },
+      "last_third": "The closing becomes promotional, with the small viewer question appended after a like-and-follow request.",
+      "last_third_at": "Be sure to like and follow to join the journey.",
+      "saw": "The script names Day 5 and the two reported counts, then adds benefit statements, a corporate closing, promotional requests and a final question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this is a total game-changer.",
+          "note": "The stock command and unsupported hype reveal neither the speaker nor the subject."
+        },
+        "pacing_structure": {
+          "at": "So tell me: what's the one video you could never stop watching?",
+          "note": "A vague activity report becomes a string of promises instead of a factual turn and payoff; the question arrives abruptly."
+        },
+        "phone_readability": {
+          "at": "This is going to be ten times better than anything you've seen, and we're building it right here, every single day.",
+          "note": "The words are familiar, but the long sentence and repeated emphatic claims make the delivery crowded."
+        },
+        "truthful_proof": {
+          "at": "Then it pulled out the lines that made them work and saved them as shapes.",
+          "note": "Collection does not establish which lines caused performance. The later ten-times promise and universal endorsement also lack evidence."
+        },
+        "visual_continuity": {
+          "at": "Revolutionary stuff, and we're just getting started.",
+          "note": "The collection thread gives way to escalating claims about future superiority and market approval."
+        },
+        "voice": {
+          "at": "It's the smartest approach on the market, trusted by everyone who tries it.",
+          "note": "Generic sales language substitutes for a founder's particular observation or experience."
+        }
+      },
+      "last_third": "The ending escalates to an unsupported market endorsement before asking about a memorable video.",
+      "last_third_at": "It's the smartest approach on the market, trusted by everyone who tries it.",
+      "saw": "The script describes collecting videos and lines without counts, surrounds that activity with superlatives and promises, and ends with a viewing question.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Today our intel step found 59 videos that beat their own channel's median.",
+          "note": "The result and benchmark are immediate, but intel step is unexplained and the company context waits until sentence two."
+        },
+        "pacing_structure": {
+          "at": "That is all that happened today.",
+          "note": "The move from finding videos to saving lines supplies progression, but this recap and the tomorrow line flatten the payoff before a relevant question."
+        },
+        "phone_readability": {
+          "at": "We look at how they are built, and we never copy them.",
+          "note": "Plain words and a short sentence make the study rule easy to follow by ear; the median explanation slows the middle slightly."
+        },
+        "truthful_proof": {
+          "at": "From them, we saved 81 lines.",
+          "note": "The two counts and channel-relative comparison support a bounded report with no promised outcome; the saved material itself is not shown."
+        },
+        "visual_continuity": {
+          "at": "From them, we saved 81 lines.",
+          "note": "From them clearly connects the selected videos to the saved material, then to the study approach. The tomorrow line adds little."
+        },
+        "voice": {
+          "at": "That is all that happened today.",
+          "note": "The restraint suggests an honest maker, but the script offers little personal reaction or distinctive phrasing."
+        }
+      },
+      "last_third": "The closing repeats the modest result, adds a generic tomorrow line and asks the viewer to name one video to study.",
+      "last_third_at": "What is one video you would study to see why it did well?",
+      "saw": "The script reports 59 videos and 81 saved lines, explains the channel-relative benchmark, states the study-only approach and ends with one question.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 143.323
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-2a82ef11",
+  "pack_sha256": "a17b6cdaee6396d9ea15e0dd9f94e05c8d9a8752b04747147c4e3a64b0bf364e",
+  "ranking": [
+    "E",
+    "A",
+    "C",
+    "B",
+    "D"
+  ],
+  "run_id": "judge-20261120T032756Z-933fdc"
+}

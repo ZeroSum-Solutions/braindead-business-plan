@@ -1,0 +1,56 @@
+{
+  "version": "script-rules-v1.0.0",
+  "note": "Lint settings read by script/lint.py. The nine cut rules are in 05-brand/claims.md; this file adds the names and phrases that lint cannot learn from brand.json. Only a person edits the private names.",
+  "pillars": ["story", "decisions", "aeo", "build", "human"],
+  "formats": {
+    "short":  {"words": [55, 125],  "seconds": [20, 45], "doc": "20-45 s daily video"},
+    "recap":  {"words": [170, 270], "seconds": [60, 100], "doc": "about 90 s weekly team recap"},
+    "moment": {"words": [12, 45],   "seconds": [5, 15],  "doc": "5-15 s human moment"}
+  },
+  "hook_max_words": 7,
+  "hook_max_seconds": 2.0,
+  "speech_words_per_second": 3.0,
+  "sentence_pause_seconds": 0.25,
+  "ending_max_words": 28,
+  "private_names": ["Mark", "Laura", "Zoe", "Mish", "Mishmash"],
+  "alex_other_business": ["other business", "side business", "his studio", "alex's studio", "alex’s studio", "alex's company", "alex’s company", "his other company"],
+  "avatar_patterns": ["ai avatar", "ai-generated (person|people|face|presenter|host|actor)", "digital (human|twin|clone)", "voice clone", "cloned voice", "synthetic (person|presenter|host)", "virtual (influencer|presenter|host)"],
+  "result_promise_patterns": [
+    "\\byou('ll| will) (make|earn|get|grow|win|rank|be (rich|recommended|found))\\b",
+    "\\bwill (make|earn|grow|rank|get) (you|your)\\b",
+    "\\b(in|within) \\d+ (minutes?|hours?|days?|weeks?),? (you|anyone|your|a business|a company)\\b",
+    "\\banyone can (start|build|launch|run)\\b",
+    "\\b(we|it) (will|guarantee|promise)s? (get|make|put|rank) you\\b",
+    "\\b(top|best|number one|#1)\\b"
+  ],
+  "begging_patterns": [
+    "\\blike (and|&) (follow|subscribe|share)\\b",
+    "\\b(please )?(follow|subscribe)( (us|me|along|for|to|the|our))?\\b",
+    "\\bshare (this|it)\\b",
+    "\\bsend (this|it) to\\b",
+    "\\btell (a|your|some) (friend|one|people)\\b",
+    "\\bsmash\\b",
+    "\\bhit (the )?(like|bell|subscribe)\\b",
+    "\\bturn on (post )?notifications\\b",
+    "\\blink in (my |our |the )?bio\\b",
+    "\\b(comment|drop a (comment|like)|leave a comment)( below| down below)?\\b",
+    "\\bin the comments\\b",
+    "\\bsave this\\b",
+    "\\bsupport us\\b",
+    "\\bhelp us (grow|out|reach)\\b",
+    "\\bdon'?t forget to\\b",
+    "\\bstay tuned\\b",
+    "\\bmore (content )?like this\\b",
+    "\\bplease (like|follow|share|subscribe|help|watch)\\b"
+  ],
+  "opener_patterns": ["^(hi|hey|hello|welcome|today|so|ok|okay|alright|what'?s up|good (morning|evening))\\b", "^in this (video|clip)\\b", "^(let me|let'?s|i want to|i wanted to)\\b", "^(my name|i'?m)\\b"],
+  "stakes_markers": ["tomorrow", "next (week|time|session|monday|up)", "by (monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|jan|december|dec|the end)", "on (january|jan|monday|friday)\\b", "friends and family", "in \\d+ days", "\\bwe('ll| will) (find out|see|know|show|film|try|ship|fix|vote|know)\\b", "\\buntil\\b", "\\bdeadline\\b", "\\bor (we|it) (don'?t|doesn'?t|fail|break|miss)\\b", "\\bif (we|it) (don'?t|doesn'?t|fail|miss|break)\\b", "\\bday \\d+\\b"],
+  "name_placeholder": "[NAME]",
+  "meagan_on_camera_days": [],
+  "meagan_on_camera_may_be": [1, 66],
+  "meagan_on_camera_note": "Corrected decision (ZAB-3, 2026-11-17 20:28): Meagan does not want to be a public face; she MAY appear in the first OR the last video, and only after she says yes for that video. A person adds the one consented day (1 or 66) to meagan_on_camera_days with her yes on record. Until then she is in no video's picture, cuts or shot list (she may be named in speech).",
+  "reviewers": {
+    "sol": {"family": "openai", "models": ["gpt-6.1-sol"]},
+    "carbon": {"family": "google", "models": ["gemini-4-neon-medium"]}
+  }
+}

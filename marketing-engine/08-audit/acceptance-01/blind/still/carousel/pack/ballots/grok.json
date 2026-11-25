@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline",
+          "note": "The first read is Unlock your potential with next-generation solutions, with the button and the rocket, sparkles, and lightbulb also pulling the eye, and nothing names a build log, a company, or the 45 problems."
+        },
+        "pacing_structure": {
+          "at": "headline",
+          "note": "The eye hits the kicker, then a headline that repeats it, then a paragraph, then Get Started Today, then the emoji row, so the two-second path never settles."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The white headline is large on the purple field; the smallest line is the tracked kicker UNLEASH YOUR POTENTIAL, and the four-line paragraph under the headline is the tighter block."
+        },
+        "truthful_proof": {
+          "at": "headline",
+          "note": "The frame is a gradient hero with a generic platform promise and stock rocket and lightbulb icons, and it states no product, number, or real result."
+        },
+        "visual_continuity": {
+          "at": "bottom",
+          "note": "Centered white type sits on one gradient, then a rocket, sparkles, and a lightbulb look pasted along the bottom edge."
+        },
+        "voice": {
+          "at": "headline",
+          "note": "The wording is Unleash your potential, next-generation solutions, revolutionize, and seamless all-in-one platform."
+        }
+      },
+      "last_third": "The bottom third closes on a white Get Started Today pill and, under it, a rocket, sparkles, and a lightbulb.",
+      "last_third_at": "bottom",
+      "saw": "A purple-to-pink-to-orange gradient slide with the kicker UNLEASH YOUR POTENTIAL, the headline Unlock your potential with next-generation solutions, a four-line platform paragraph, a white Get Started Today button, and rocket, sparkle, and lightbulb emojis.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline",
+          "note": "Your Headline Goes Here, the giant gray image box, and the blue Learn More button are three separate pulls, and the slide never says what it is or who it is for."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "The path runs from the placeholder headline into the empty image box, then the dummy bullets, then Learn More, and the box stalls the read."
+        },
+        "phone_readability": {
+          "at": "bottom",
+          "note": "The black headline is large on white; the smallest line is the light gray copyright, and Image placeholder is gray on light gray."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "The middle is a dashed box reading Image placeholder, and the bullets say Feature one, Feature two, Feature three, and Benefit goes here."
+        },
+        "visual_continuity": {
+          "at": "middle",
+          "note": "The left edge, type stack, and full-width blue button line up, while the dashed gray placeholder sits in the middle as an unfinished insert."
+        },
+        "voice": {
+          "at": "headline",
+          "note": "The visible lines are Your Headline Goes Here, Feature one, Learn More, and Company Name."
+        }
+      },
+      "last_third": "The bottom third holds the placeholder bullets, a full-width blue Learn More button, and a gray copyright line.",
+      "last_third_at": "bottom",
+      "saw": "A white wireframe with Your Logo Here, Your Headline Goes Here, a dummy subheading, a dashed gray box labeled Image placeholder, four placeholder bullets, a blue Learn More button, and a copyright line for Company Name.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "The frame opens on a gray paragraph beginning Welcome to our company, with no headline, name, or series marker."
+        },
+        "pacing_structure": {
+          "at": "top",
+          "note": "The first line, the values list, and the lorem paragraph are the same weight, and there is no next step or closing action."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The smallest text is the body itself: light gray on a light gray field, in a size that does not survive a phone glance."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "The middle paragraph is lorem ipsum, and the copy above it is unsourced boilerplate about a leading provider of innovative solutions."
+        },
+        "visual_continuity": {
+          "at": "top",
+          "note": "Every line is the same small gray paragraph with no heading size, accent, or alignment change to make a hierarchy."
+        },
+        "voice": {
+          "at": "top",
+          "note": "The opening is Welcome to our company and leading provider of innovative solutions, then lorem ipsum."
+        }
+      },
+      "last_third": "The bottom third is an empty light gray field; the text ends above it.",
+      "last_third_at": "bottom",
+      "saw": "A light gray field of small gray paragraphs: a welcome and mission block, a values and footer-link list, and a lorem ipsum paragraph, with empty space underneath.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "BUILD LOG · 1 OF 6 sits above one headline, so the first second reads as slide 1 of a build log; the company is only our and we."
+        },
+        "pacing_structure": {
+          "at": "headline",
+          "note": "The eye hits the red 45, then the rest of the sentence, then We asked another model to review what we built. Here is what it found and what we did about it."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The black headline is large on cream; the smallest text is BUILD LOG · 1 OF 6, which is still dark enough to read, with the gray deck a step larger."
+        },
+        "truthful_proof": {
+          "at": "headline",
+          "note": "The red 45 inside A second AI found 45 problems in our work is the specific result, and it is the line worth keeping."
+        },
+        "visual_continuity": {
+          "at": "headline",
+          "note": "Kicker, headline, deck, and progress bar share one left edge on cream, with a single red accent on 45; the unfilled track is very faint."
+        },
+        "voice": {
+          "at": "headline",
+          "note": "A second AI found 45 problems in our work, followed by asking another model to review what we built, is a specific editorial line."
+        }
+      },
+      "last_third": "The bottom third is open cream closed by a thin progress bar, first segment black and the rest a pale track.",
+      "last_third_at": "bottom",
+      "saw": "A cream slide labeled BUILD LOG · 1 OF 6, with the headline A second AI found 45 problems in our work and the 45 in red, a deck about asking another model to review the build, and a progress bar with the first segment filled.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "BUILD LOG and 01/06 frame one serif headline, so the first second is slide 1 of a build log about 45 problems; no company name appears."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "The eye goes from the headline to the field of empty cells and then to the six ticks, and nothing says what the swipe will show."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The white serif headline is large on black; the smallest text is the gray tracked BUILD LOG, which still reads, while 01/06 is the same size in purple."
+        },
+        "truthful_proof": {
+          "at": "headline",
+          "note": "The purple 45 states the count, and the empty outlined cells under it tally a quantity without showing one of the problems."
+        },
+        "visual_continuity": {
+          "at": "headline",
+          "note": "White serif, purple on 01/06, 45, and the first tick, and the cell grid share the side margins; a blue glow dulls the right side of the grid."
+        },
+        "voice": {
+          "at": "headline",
+          "note": "The same blunt sentence is set in a display serif with a purple 45, a choice of type rather than a further line about the review."
+        }
+      },
+      "last_third": "The bottom third holds the lower rows of empty cells, a blue glow, and six ticks with the first tick purple.",
+      "last_third_at": "bottom",
+      "saw": "A black slide with BUILD LOG at the top left and 01/06 in purple at the top right, a white serif headline A second AI found 45 problems in our work with 45 in purple, a grid of empty outlined cells, a blue glow at the lower right, and six ticks at the bottom with the first filled.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 446.273
+  },
+  "modality": "frames",
+  "model": "grok-4.7",
+  "pack_id": "run-still-8aff0eaf",
+  "pack_sha256": "a8a6dc069b6b098ea5888eb93c47caa0e5653f1c8f5a170c2e62ae2e0e046dc9",
+  "ranking": [
+    "D",
+    "E",
+    "A",
+    "B",
+    "C"
+  ],
+  "run_id": "judge-20261120T021046Z-d23cf0"
+}

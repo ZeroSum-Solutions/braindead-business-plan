@@ -1,0 +1,204 @@
+{
+  "active": [
+    "carbon",
+    "grok",
+    "opus",
+    "sol"
+  ],
+  "active_families": [
+    "anthropic",
+    "google",
+    "openai",
+    "xai"
+  ],
+  "anchors": [
+    {
+      "id": "jobs-calligraphy",
+      "role": "anchor-1",
+      "url": "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says"
+    },
+    {
+      "id": "sivers-movement",
+      "role": "anchor-2",
+      "url": "https://www.ted.com/talks/derek_sivers_how_to_start_a_movement/transcript"
+    },
+    {
+      "id": "founder-edit-take",
+      "role": "anchor-3",
+      "url": "https://www.youtube.com/watch?v=5tFsjosgu6o"
+    }
+  ],
+  "calibrated_at": "2026-11-19T13:10:48.938Z",
+  "eligible": true,
+  "judges": {
+    "carbon": {
+      "active": true,
+      "anchor_means": {
+        "anchor-1": 4.1667,
+        "anchor-2": 3.1667,
+        "anchor-3": 3.0
+      },
+      "family": "google",
+      "fingerprint": {
+        "backend": "agy",
+        "family": "google",
+        "model": "gemini-4-carbon-high"
+      },
+      "margin": 0.8333,
+      "model": "gemini-4-carbon-high",
+      "ranking": [
+        "anchor-1",
+        "anchor-2",
+        "anchor-3",
+        "slop-1",
+        "slop-3",
+        "slop-2"
+      ],
+      "reasons": [],
+      "recent": [
+        true,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 2.1667,
+        "slop-2": 1.6667,
+        "slop-3": 1.8333
+      },
+      "valid": true
+    },
+    "grok": {
+      "active": true,
+      "anchor_means": {
+        "anchor-1": 4.5,
+        "anchor-2": 3.8333,
+        "anchor-3": 3.1667
+      },
+      "family": "xai",
+      "fingerprint": {
+        "backend": "grok",
+        "family": "xai",
+        "model": "grok-4.7"
+      },
+      "margin": 0.6667,
+      "model": "grok-4.7",
+      "ranking": [
+        "anchor-1",
+        "anchor-2",
+        "anchor-3",
+        "slop-1",
+        "slop-3",
+        "slop-2"
+      ],
+      "reasons": [],
+      "recent": [
+        true,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 2.5,
+        "slop-2": 2.1667,
+        "slop-3": 2.1667
+      },
+      "valid": true
+    },
+    "opus": {
+      "active": true,
+      "anchor_means": {
+        "anchor-1": 4.0,
+        "anchor-2": 3.1667,
+        "anchor-3": 3.0
+      },
+      "family": "anthropic",
+      "fingerprint": {
+        "backend": "claude",
+        "family": "anthropic",
+        "model": "claude-opus-5-5"
+      },
+      "margin": 0.3333,
+      "model": "claude-opus-5-5",
+      "ranking": [
+        "anchor-1",
+        "anchor-2",
+        "anchor-3",
+        "slop-2",
+        "slop-3",
+        "slop-1"
+      ],
+      "reasons": [],
+      "recent": [
+        true,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 2.3333,
+        "slop-2": 2.6667,
+        "slop-3": 2.5
+      },
+      "valid": true
+    },
+    "sol": {
+      "active": true,
+      "anchor_means": {
+        "anchor-1": 3.6667,
+        "anchor-2": 3.1667,
+        "anchor-3": 3.0
+      },
+      "family": "openai",
+      "fingerprint": {
+        "backend": "codex",
+        "family": "openai",
+        "model": "gpt-6.1-sol"
+      },
+      "margin": 0.8333,
+      "model": "gpt-6.1-sol",
+      "ranking": [
+        "anchor-1",
+        "anchor-2",
+        "anchor-3",
+        "slop-1",
+        "slop-3",
+        "slop-2"
+      ],
+      "reasons": [],
+      "recent": [
+        true,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 2.1667,
+        "slop-2": 2.0,
+        "slop-3": 2.1667
+      },
+      "valid": true
+    }
+  },
+  "key_commitment": "aa09afcfafe42e64f22950c1ab3b79afa4afae55f16713a9da6dfafb5eff5294",
+  "modality": "text",
+  "pack": "08-audit/judge-runs/calibration-script-20261119T130056-3",
+  "pack_id": "calibration-script-db4888d5",
+  "probe_id": "probe-20261119T111535",
+  "rule": "a judge is active only when its last 3 calibration runs under its current backend, model and family were all valid (every anchor mean strictly above every slop mean and the forced ranking puts all anchors first); failed runs stay in the window; at least 3 active families make the type eligible",
+  "schema": 2,
+  "slop_controls": [
+    {
+      "id": "script-slop-1-stock-hook",
+      "recipe": "stock-hook: a stock hook, then generic advice with no specific detail; written by claude -p (sonnet) from the brief alone",
+      "role": "slop-1"
+    },
+    {
+      "id": "script-slop-2-vague-claim",
+      "recipe": "vague-claim: big unverifiable claims, superlatives and no proof; written by claude -p (sonnet) from the brief alone",
+      "role": "slop-2"
+    },
+    {
+      "id": "script-slop-3-default-template",
+      "recipe": "default-template: the mechanical default template: benefit bullets, corporate closing, generic call to action; written by claude -p (sonnet) from the brief alone",
+      "role": "slop-3"
+    }
+  ],
+  "type": "script"
+}

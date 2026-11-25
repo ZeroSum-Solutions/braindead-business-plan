@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Something game-changing is coming",
+          "note": "A stock teaser gives neither the speaker's identity nor a concrete reason to listen."
+        },
+        "pacing_structure": {
+          "at": "Whether our public campaign date holds is still open.",
+          "note": "Uncertainty supplies a late turn before a relevant closing question, but the stages lack concrete dates and production timing."
+        },
+        "phone_readability": {
+          "at": "If it's a go, we soft launch to friends and family.",
+          "note": "Short, plain and easy to follow aloud; the promotional adjectives elsewhere sound less natural."
+        },
+        "truthful_proof": {
+          "at": "something truly revolutionary",
+          "note": "Neither revolutionary nor game-changing has support in the supplied facts."
+        },
+        "visual_continuity": {
+          "at": "That's the plan, not a promise.",
+          "note": "The stages follow logically, but this qualification jars after the unsupported revolutionary claim."
+        },
+        "voice": {
+          "at": "I'm going to show you every step.",
+          "note": "An interchangeable promotional pledge rather than a distinctive founder observation."
+        }
+      },
+      "last_third": "The closing acknowledges campaign uncertainty and asks a relevant launch-check question, although the recap announcement interrupts that connection.",
+      "last_third_at": "What would you check before you let people use something you built?",
+      "saw": "A supplies a spoken launch outline without dates, a cut sheet or a shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because here is the truth nobody tells you.",
+          "note": "An explicit stock hook delays both identity and subject."
+        },
+        "pacing_structure": {
+          "at": "This is one of those videos.",
+          "note": "This spends scarce time without advancing the story. The final question is relevant, but the setup delays the actual work."
+        },
+        "phone_readability": {
+          "at": "Before the soft launch, we plan a go or no-go check to decide if it's ready.",
+          "note": "Plain words and an audible sequence make this easy to understand; the preceding stage sentence is longer."
+        },
+        "truthful_proof": {
+          "at": "Success is all about consistency.",
+          "note": "This sweeping assertion has no support; the later launch sequence does match the facts."
+        },
+        "visual_continuity": {
+          "at": "Hi, I'm one of three friends building a company in public",
+          "note": "The introduction restarts the video after an unrelated motivational passage that could disappear without any gap."
+        },
+        "voice": {
+          "at": "Believe in yourself, take small steps every day, and never give up on your dreams.",
+          "note": "Generic motivational language supplies no recognisable founder perspective."
+        }
+      },
+      "last_third": "The final section connects the readiness check to a concrete early-release choice, but omits the next weekly recap.",
+      "last_third_at": "do you release it early to people you trust, or wait until it feels finished?",
+      "saw": "B places motivational advice before an undated launch outline and ends with a release-timing question.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Soft launch first, public later.",
+          "note": "The subject is immediately concrete, but the first sentence does not identify the speaker or series."
+        },
+        "pacing_structure": {
+          "at": "We doubted that, so we changed it.",
+          "note": "This creates a clear turn, but it depends on invented history. Conditional endings also leave the final spoken version unresolved."
+        },
+        "phone_readability": {
+          "at": "Then we get almost two weeks to find and fix bugs.",
+          "note": "A short, conversational sentence translates the date interval clearly for the ear."
+        },
+        "truthful_proof": {
+          "at": "Our first plan opened to the public on Jan 14.",
+          "note": "The supplied facts establish no earlier public-launch plan or subsequent change. The linked evidence is not provided proof of that history."
+        },
+        "visual_continuity": {
+          "at": "0:15 Close on the calendar, Jan 13 marked",
+          "note": "Calendar closeups support one visual thread, but moving backward from Jan 14 to Jan 13 disrupts the chronological explanation."
+        },
+        "voice": {
+          "at": "So you wait longer, and we fix things first.",
+          "note": "This expresses a direct tradeoff, but its claim that viewers wait longer relies on the unsupported earlier plan."
+        }
+      },
+      "last_third": "The final shot instruction holds on the builder for the closing question, providing a usable visual landing despite the unresolved ending variants.",
+      "last_third_at": "7. Builder to camera, holding still for the closing question",
+      "saw": "C includes a script, timed cuts, calendar shots and conditional endings, alongside an unsupported account of changing an earlier launch plan.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back!",
+          "note": "A throat-clearing greeting assumes an existing audience and delays the subject and speaker."
+        },
+        "pacing_structure": {
+          "at": "Whether the public campaign date holds is still open.",
+          "note": "This adds a late uncertainty beat, but the greeting and thanks dilute a roughly 40-second slot; no cut timing or shot plan is supplied."
+        },
+        "phone_readability": {
+          "at": "Second, from 15 to 27 January, we plan to find and fix bugs.",
+          "note": "Plain language and explicit sequencing work by ear, though repeated dates make the delivery somewhat list-like."
+        },
+        "truthful_proof": {
+          "at": "First, on 14 January, we plan to have everything built and soft launched to friends and family.",
+          "note": "The date, audience and planned status match the supplied facts. The remaining stages and uncertainty are also supported."
+        },
+        "visual_continuity": {
+          "at": "A go or no-go check on 13 January decides whether the soft launch is ready.",
+          "note": "The check belongs to the launch thread, but arrives after all three stages instead of beside the soft launch it governs."
+        },
+        "voice": {
+          "at": "Thanks for following along.",
+          "note": "A stock creator closing reinforces the otherwise interchangeable schedule-reading voice."
+        }
+      },
+      "last_third": "The closing contains a true unresolved campaign date, then shifts through thanks and the recap into a relevant but broad launch question.",
+      "last_third_at": "Tomorrow is our weekly recap. What is one thing you check before you launch?",
+      "saw": "D states the dated three-stage plan, readiness check and campaign uncertainty, then announces the recap and asks a launch question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Here is our launch plan, and one date in it is still open.",
+          "note": "The first sentence establishes subject and tension, but the speaker's identity arrives in the second sentence."
+        },
+        "pacing_structure": {
+          "at": "On 13 January, we run a go or no-go check to decide whether the soft launch is ready.",
+          "note": "The readiness check turns the schedule into a decision, and the final question returns to the stages. Missing cuts and shots limit production readiness."
+        },
+        "phone_readability": {
+          "at": "I'm one of three friends building a company in public.",
+          "note": "Direct and easy to say aloud. The Jan 14 sentence is longer, and the full script needs a brisk delivery for 40 seconds."
+        },
+        "truthful_proof": {
+          "at": "Whether our public campaign date holds? We don't know yet.",
+          "note": "This preserves the supplied uncertainty. The dated stages sit explicitly within a plan, although that opening could distinguish the campaign date sooner."
+        },
+        "visual_continuity": {
+          "at": "Our plan has three stages.",
+          "note": "The opening leads directly into the stages, then readiness and uncertainty. Moving the Jan 13 check beside Jan 14 would make the sequence smoother."
+        },
+        "voice": {
+          "at": "If you were launching, which stage would worry you most?",
+          "note": "The question connects personal concern to this particular plan, but the speaker offers little individual perspective beyond the schedule."
+        }
+      },
+      "last_third": "The closing names the readiness decision and unresolved campaign date, then asks viewers to choose a specific stage rather than make a generic engagement response.",
+      "last_third_at": "If you were launching, which stage would worry you most?",
+      "saw": "E introduces the unresolved launch date, identifies the three-friend Day 7 series, explains the dated plan and closes with a stage-specific question.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 65.082
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-ec162223",
+  "pack_sha256": "6935286338795267438ef1c37cdd7050b51663cbf236517e43db733447b95ccd",
+  "ranking": [
+    "E",
+    "D",
+    "C",
+    "A",
+    "B"
+  ],
+  "run_id": "judge-20261120T071612Z-61265f"
+}

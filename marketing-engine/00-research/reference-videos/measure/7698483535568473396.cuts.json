@@ -1,0 +1,40 @@
+{
+ "ok": true,
+ "video": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/7698483535568473396.mp4",
+ "start": 0,
+ "end": 34.3,
+ "fps": 30,
+ "cuts": [
+  { "t": 4.133, "frame": 124, "change": 15.6 },
+  { "t": 5.6, "frame": 168, "change": 21.4 },
+  { "t": 7.4, "frame": 222, "change": 14.8 },
+  { "t": 8.767, "frame": 263, "change": 32.7 },
+  { "t": 9.533, "frame": 286, "change": 51.1 },
+  { "t": 11.333, "frame": 340, "change": 47.4 },
+  { "t": 18.967, "frame": 569, "change": 17.3 },
+  { "t": 19.567, "frame": 587, "change": 22.4 },
+  { "t": 21.867, "frame": 656, "change": 27.3 },
+  { "t": 22.767, "frame": 683, "change": 17.6 },
+  { "t": 25.4, "frame": 762, "change": 22.4 },
+  { "t": 26.267, "frame": 788, "change": 16.6 },
+  { "t": 30, "frame": 900, "change": 23.3 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 4.133, "seconds": 4.13 },
+  { "start": 4.133, "end": 5.6, "seconds": 1.47 },
+  { "start": 5.6, "end": 7.4, "seconds": 1.8 },
+  { "start": 7.4, "end": 8.767, "seconds": 1.37 },
+  { "start": 8.767, "end": 9.533, "seconds": 0.77 },
+  { "start": 9.533, "end": 11.333, "seconds": 1.8 },
+  { "start": 11.333, "end": 18.967, "seconds": 7.63 },
+  { "start": 18.967, "end": 19.567, "seconds": 0.6 },
+  { "start": 19.567, "end": 21.867, "seconds": 2.3 },
+  { "start": 21.867, "end": 22.767, "seconds": 0.9, "continues": 7 },
+  { "start": 22.767, "end": 25.4, "seconds": 2.63 },
+  { "start": 25.4, "end": 26.267, "seconds": 0.87, "continues": 9 },
+  { "start": 26.267, "end": 30, "seconds": 3.73, "continues": 6 },
+  { "start": 30, "end": 34.3, "seconds": 4.3, "continues": 11 }
+ ],
+ "_meta": { "version": "0.9.72", "latestVersion": "0.9.72", "updateAvailable": false, "checkedAt": "2026-11-20T06:54:52.113Z", "skillsOutdated": 2, "skillsMissing": 0 }
+}

@@ -1,0 +1,171 @@
+{
+  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "artefacts": [],
+  "blocker": "CODE gate: 08-audit/checks/H1.py changed since its Sol review (record 60cf488ef684, now fb4cf31d5d45)",
+  "check_file": "08-audit/checks/H1.py",
+  "checked_at": "2026-11-20T18:11:11Z",
+  "code_gate": {
+    "check_sha256": "fb4cf31d5d456372c0b99e6de499d55553e9bcadea3fc5d6bccbe062f567eaa5",
+    "core_ok": false,
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/__init__.py', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py']",
+    "ok": false,
+    "reason": "08-audit/checks/H1.py changed since its Sol review (record 60cf488ef684, now fb4cf31d5d45)"
+  },
+  "command": "bin/engine verify H1",
+  "commands": [
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "measure",
+        "verify",
+        "--rehearsal"
+      ],
+      "output_sha256": "f40e7b3a358ae10f11b4b1a5ed65a23f5938b58ab2cf4a9f090ae9353e8bd5d9",
+      "output_tail": "not fill a missed window\n     1 late reads kept with no window, 1 missed-window rows; windows follow the age of every read\nPASS duplicate imports dedupe; conflicting readings both stay, both marked disputed\n     exact repeats left in the store: 0; conflicting groups: 1, all rows marked disputed: True\nPASS hold is never inferred from average watch\n     31 hold values, each from a hold field\nPASS lift normalisation equals a hand calculation on a seeded set\n     median 0.4750 (hand 0.4750); lifts 1.2000, 1.6000, 0.5895 (hand 1.2000, 1.6000, 0.5895); two comparable posts give: unavailable\nH1 PASS\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "test",
+        "--only",
+        "measure"
+      ],
+      "output_sha256": "f2a94f67f188567e4a0cee046e79ab949af6435c8b6d200bec8080653e106df1",
+      "output_tail": "........................................................................\n----------------------------------------------------------------------\nRan 72 tests in 0.948s\n\nOK\n",
+      "rc": 0,
+      "secs": 1.1,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "H1",
+  "inputs": {
+    "03-pipelines/measure/replay/ig_insights.json": "68f3cbee956b97bd117200fcbd909625188455eb8501920c13a0518742a7c4cd",
+    "03-pipelines/measure/replay/ig_insights_dup.json": "e2fa8047d008686153e8a2d1c882bf6b607e00de8ca32763d3f5926fd4bdb054",
+    "03-pipelines/measure/replay/ig_insights_recheck.json": "8bed7656cfa333fd26b2aeef9b2265330558b68a6576f1063bff04c044bd642b",
+    "03-pipelines/measure/replay/manual_screenshot.json": "53ea05f5dea0023fb7d692ed277f960b857fbd25740928690e8be69af17b07b3",
+    "03-pipelines/measure/replay/replay.json": "4bb10b581a560afbc8d49f7f332787d279420e846c24c6d9d85f9afc91c475a1",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-01-24h.csv": "2c1b1842ece119760fc1b8b087d03c5059a009d1cbfa77e7d50d2f38cbf61df9",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-01-48h.csv": "e414d1f9440c3d88b4d3396b183d6f6603941e0da81db92a3cf1f0d598c3fe27",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-01-7d.csv": "ba8aca4df3d33712718e4afde59d2cb89411928bc9a4f233f90bc561771682a0",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-02-24h.csv": "71d3a1957274f54bd29a8888c44a9ca5a20bdb51fee81f2d059e762c89579f2b",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-02-48h.csv": "980ad87604a8325ae4d06df9abd7b13eafe116878f76b907d48ad8fa9c90026c",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-02-7d.csv": "f0e34116d17af5869d653cf00c3ddc5e5fb7e98284653cd104875aa79774a0f2",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-03-24h.csv": "b2585e6e18b1abbd036b5f87225c23307c26912d1ec57be43270b79bfa14c4f7",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-03-48h.csv": "62f4ae93282778f6a7b5446e759b1d741123d7f507ab07ad171f2cf47751271b",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-03-7d.csv": "d46ce687f39156020c49f1866571c2fee47c7477847339281f7c6919b9c845e8",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-04-24h.csv": "d8f806c7120ec5c7f9a3904cf8ceca3dde42c17f83c49a466386921f9098028c",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-04-7d.csv": "394557232d9031c37bd96bc27a136757f0921412038d5833aab8201bef3dd064",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-05-24h.csv": "60735bf967ab406a8c81acb7361e4fabea0397279a25bef7413a1688a5306f1f",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-05-48h.csv": "fe604d491f73c69b6ec1d844e2e1a12e575611ae6a254156053032d25d318e2a",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-05-7d.csv": "0bc86a63088906a13c817099f742cb3e9be144287fb2e16d69b95a901ac400b8",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-06-24h.csv": "78eaa32f6d3e04a96f8ed8a7ed214197106e1c9a3abe3b407581fe32921eafbc",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-06-48h.csv": "e3c2600deecc612262950096af36a9395a0f88d1dd89f8d753deb1d523d571b8",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-06-7d.csv": "2da2967ed412a6ab391cef95c1c8683e529f128767e2d91e33e38735dab2d0f6",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-07-24h.csv": "af483ee7418ddc820582fd8cf965c089e08f2cdbfc57dbe9440438cfcefc5778",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-07-48h.csv": "a1773cb5b86b3bc69e3c5224a670f8d75eefe84f88a4fa6e2b085e1990c6fe27",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-07-7d.csv": "a8d45bff425bd2b3c8e53104c7c641eb58bb664d82b885fd0d718056d6974ddd",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-08-24h.csv": "c0a00c28657b9010a5bbc271c7ef3576c1b0ab473c92635f0c55a88dda0c93fb",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-08-48h.csv": "32ad280110c204bd3e2f2185904313f22c9253746b0940157dfbf979281d2df8",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-08-7d.csv": "e343a7a91a7e9703fb5eb7fde9258bb16ed4b769619b64ae637127c9c6f55cb7",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-09-24h.csv": "a21f134b4c7c31b8df54564e86322f9382a60b579480415faf9790695e8efc48",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-09-48h.csv": "b23b797960761cb705dd51aaa2442d21fe93d1649bfc3fcd386e5b06c61b72a8",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-09-7d.csv": "802fd5aa8bc918e60009cc1a6c0a0b55aa1a9c8b5a0852e3442ad9177571eba2",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-10-24h.csv": "6319e95506b8e3f272e65e1f3a80cc30946434ae9802b18edc977a0f7818d3f1",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-10-48h.csv": "6306442f8af60e9c46b04fad5bd5f34235dce266a6b1509f8ce2a54dbe4933e8",
+    "03-pipelines/measure/replay/tiktok/rehearsal-tt-10-7d.csv": "d1a9e0064b1d56debfd9363de2055f97a3db633f37df686050648c614b9f9066",
+    "03-pipelines/measure/replay/youtube_analytics.json": "4a47edc13391fcd3ec5c8329ba66540b67e11aa8d30edb22ea855aeb5fbbcb1a",
+    "data/_rehearsal/metrics.jsonl": "27f9da451f9ad978ea35112325243ecc33c7725b0fcd3084e1e8df2d89599db9",
+    "data/_rehearsal/posts.jsonl": "aefc1f4dfd580b42b1c9072569f3d7f7478ad722c558193dfaf94aa7a2262bec",
+    "data/_rehearsal/scripts.jsonl": "a904e47fcc12cfdc2765d51cf3bac31932186f357775d7df32b65de96170ff16",
+    "data/_rehearsal/specs.jsonl": "f7bc9adbe1dca1ee55777d3ac294275553e5af3743e18ef675a05d0b30fec49c"
+  },
+  "inputs_sha256": "ead30ca26e1db8697e5cf8b7751a1d32a3bd753af8bd24c000d5e466cce5d49b",
+  "judge": "CMD",
+  "kind": "row",
+  "observed": "ok at least 10 rehearsal posts hold a row for each of 24 h, 48 h and 7 d (a read, or an explicit missed row) (24 of 24 distinct posts have all three; duplicate or missing identities []); ok every read's window is the one this check computes from capture time minus publication time (24 h, 48 h, 7 d with 6, 6 and 12 h of tolerance); reads outside any window carry none (73 reads; wrong window []; no-window reads [('pst_3dcd2aa41fdbfe1fc2ad', 41.0)]); ok a late first read is kept with no window, every window it passed without a read has a missed row, and each missed row holds no value and a reason for every metric (1 late reads; 1 missed rows; windows with no missed row []; bad missed rows []); ok every read's values, availability and provenance match independently recomputed source exports; every distinct export is retained and no available window is missed (source mismatches []); ok every value keeps numerator, denominator, source, timezone (IANA), window and field, and numerator/denominator reproduces the value (381 values; problems []); ok a missing metric reads 'unavailable' with a reason and no value; no zero stands in for a missing read (57 unavailable cells; zeros without a count []); ok hold is present only when its source field is a hold or skip-rate field; TikTok and YouTube rows have none (31 hold values, 42 unavailable with a reason; bad []); ok no two stored rows share an idempotency key; a post, window and source tier with two different readings keeps both, each marked disputed; every conflict reference stays stored and resolves through supersession (duplicate keys 0; conflict groups 1; all marked and different True; identical readings []; invalid conflict references []); ok every post joins to a spec and a known script, and every metric row to a post (24 posts, 24 specs; orphans []; orphan metrics []); ok planted: remove one post's spec and this join check reports that post (and only it) as an orphan (planted orphan pst_5fc055635a98c09d86c6; reported ['pst_5fc055635a98c09d86c6']); ok lift normalisation equals this check's own hand calculation on a seeded set (median of the newest ten priors; lift = value / median; two priors give none) (hand median 0.475; engine lifts [1.2, 1.6, 0.5895] vs hand [1.2, 1.6, 0.5895]); ok engine measure verify --rehearsal prints H1 PASS (the pipeline's own seven checks, including the lift hand calculation) (exit 0; H1 PASS); ok engine test --only measure (ran 72 tests, 0 skipped, 0 expected failures; exit 0)",
+  "parts": [
+    {
+      "detail": "24 of 24 distinct posts have all three; duplicate or missing identities []",
+      "name": "at least 10 rehearsal posts hold a row for each of 24 h, 48 h and 7 d (a read, or an explicit missed row)",
+      "ok": true
+    },
+    {
+      "detail": "73 reads; wrong window []; no-window reads [('pst_3dcd2aa41fdbfe1fc2ad', 41.0)]",
+      "name": "every read's window is the one this check computes from capture time minus publication time (24 h, 48 h, 7 d with 6, 6 and 12 h of tolerance); reads outside any window carry none",
+      "ok": true
+    },
+    {
+      "detail": "1 late reads; 1 missed rows; windows with no missed row []; bad missed rows []",
+      "name": "a late first read is kept with no window, every window it passed without a read has a missed row, and each missed row holds no value and a reason for every metric",
+      "ok": true
+    },
+    {
+      "detail": "source mismatches []",
+      "name": "every read's values, availability and provenance match independently recomputed source exports; every distinct export is retained and no available window is missed",
+      "ok": true
+    },
+    {
+      "detail": "381 values; problems []",
+      "name": "every value keeps numerator, denominator, source, timezone (IANA), window and field, and numerator/denominator reproduces the value",
+      "ok": true
+    },
+    {
+      "detail": "57 unavailable cells; zeros without a count []",
+      "name": "a missing metric reads 'unavailable' with a reason and no value; no zero stands in for a missing read",
+      "ok": true
+    },
+    {
+      "detail": "31 hold values, 42 unavailable with a reason; bad []",
+      "name": "hold is present only when its source field is a hold or skip-rate field; TikTok and YouTube rows have none",
+      "ok": true
+    },
+    {
+      "detail": "duplicate keys 0; conflict groups 1; all marked and different True; identical readings []; invalid conflict references []",
+      "name": "no two stored rows share an idempotency key; a post, window and source tier with two different readings keeps both, each marked disputed; every conflict reference stays stored and resolves through supersession",
+      "ok": true
+    },
+    {
+      "detail": "24 posts, 24 specs; orphans []; orphan metrics []",
+      "name": "every post joins to a spec and a known script, and every metric row to a post",
+      "ok": true
+    },
+    {
+      "detail": "planted orphan pst_5fc055635a98c09d86c6; reported ['pst_5fc055635a98c09d86c6']",
+      "name": "planted: remove one post's spec and this join check reports that post (and only it) as an orphan",
+      "ok": true
+    },
+    {
+      "detail": "hand median 0.475; engine lifts [1.2, 1.6, 0.5895] vs hand [1.2, 1.6, 0.5895]",
+      "name": "lift normalisation equals this check's own hand calculation on a seeded set (median of the newest ten priors; lift = value / median; two priors give none)",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; H1 PASS",
+      "name": "engine measure verify --rehearsal prints H1 PASS (the pipeline's own seven checks, including the lift hand calculation)",
+      "ok": true
+    },
+    {
+      "detail": "ran 72 tests, 0 skipped, 0 expected failures; exit 0",
+      "name": "engine test --only measure",
+      "ok": true
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`data/_rehearsal/metrics.jsonl`, `A/checks/H1.json`",
+  "requirement": "Replay metrics for at least 10 rehearsal posts at 24 h, 48 h and 7 d. Each metric keeps numerator, denominator, source, timezone and window. Missing shows \"unavailable\", never zero. A late first read cannot fill a missed window. Duplicate imports dedupe; conflicting readings both stay. Every post joins to its spec; an orphan post fails verify. Hold is never inferred from average watch. Lift normalisation matches a hand calculation on a seeded set.",
+  "run_id": "verify-20261120T172541Z-e152",
+  "seconds": 1.2,
+  "status": "fail",
+  "weight": 3,
+  "would_pass_without_code_gate": true
+}

@@ -1,0 +1,56 @@
+# Replay report (a fresh throwaway store, so the first-run numbers show). Rehearsal rows only; label internal_rehearsal.
+$ bin/engine measure import --replay   (first run)
+seeded rehearsal rows: 10 scripts, 24 posts, 24 specs
+readings 79 from 34 files: written 73, deduped 6, disputed 2, stray 1, orphans 0, parse errors 0
+by window: {'24h': 23, '48h': 25, '7d': 24}; missed-window rows written: 1
+{
+ "label": "internal_rehearsal",
+ "files": 34,
+ "readings": 79,
+ "written": 73,
+ "deduped": 6,
+ "disputed": 2,
+ "stray": 1,
+ "missed_rows": 1,
+ "by_window": {
+  "24h": 23,
+  "48h": 25,
+  "7d": 24
+ },
+ "orphans": [],
+ "parse_errors": []
+}
+  dedupe: {"post": "pst_5fc055635a98c09d86c6", "window": "24h", "key": "met:pst_5fc055635a98c09d86c6:24h:ig_graph_insights:9568937b97e31373b8c7", "origin": "ig_insights_dup.json[0]"}
+  dedupe: {"post": "pst_5fc055635a98c09d86c6", "window": "48h", "key": "met:pst_5fc055635a98c09d86c6:48h:ig_graph_insights:060129a03c8daea25d01", "origin": "ig_insights_dup.json[1]"}
+  dispute: {"post": "pst_8d4bd24ff84e88a934e4", "window": "48h", "kept": ["met_6aa22a746c946a6c527b", "met_a0de09da6bc614dcc6a7"]}
+  stray: {"post": "pst_3dcd2aa41fdbfe1fc2ad", "age_h": 41.0, "reason": "read at 41.0h, after the 24h window closed at 30h and before the next one opens", "row": "met_a7d489a0cf1610ce9d43"}
+  placeholder: {"post": "pst_3dcd2aa41fdbfe1fc2ad", "window": "24h", "reason": "no read inside the 24h window; the first read came late and does not fill it: 41.0h"}
+
+$ bin/engine measure import --replay   (second run: duplicates dedupe, nothing is written)
+seeded rehearsal rows: 0 scripts, 0 posts, 0 specs
+readings 79 from 34 files: written 0, deduped 79, disputed 0, stray 0, orphans 0, parse errors 0
+by window: {'24h': 0, '48h': 0, '7d': 0}; missed-window rows written: 0
+
+$ bin/engine measure status --rehearsal   (per post and window; first lines and totals)
+pst_8d4bd24ff84e88a934e4  24h:ok  48h:disputed  7d:ok
+pst_3dcd2aa41fdbfe1fc2ad  24h:missed  48h:ok  7d:ok
+totals: {"disputed": 1, "missed": 1, "ok": 70}
+
+$ bin/engine measure verify --rehearsal
+PASS posts join to their spec and script; no orphan post or metric
+     24 posts, 24 specs; every post joins
+PASS at least 10 posts with three snapshots (24h, 48h, 7d)
+     24 posts hold three snapshot rows; 23 of them have three real reads
+PASS every metric holds numerator, denominator, source, timezone and window
+     381 metric values checked
+PASS a missing metric is 'unavailable', never zero
+     57 unavailable cells in read rows; zeros standing in for a missing read: 0
+PASS a late first read does not fill a missed window
+     1 late reads kept with no window, 1 missed-window rows; windows follow the age of every read
+PASS duplicate imports dedupe; conflicting readings both stay, both marked disputed
+     exact repeats left in the store: 0; conflicting groups: 1, all rows marked disputed: True
+PASS hold is never inferred from average watch
+     31 hold values, each from a hold field
+PASS lift normalisation equals a hand calculation on a seeded set
+     median 0.4750 (hand 0.4750); lifts 1.2000, 1.6000, 0.5895 (hand 1.2000, 1.6000, 0.5895); two comparable posts give: unavailable
+H1 PASS

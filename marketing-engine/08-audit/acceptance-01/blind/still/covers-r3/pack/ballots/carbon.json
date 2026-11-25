@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "hero: italic periwinkle '45' and 'problems found'",
+          "note": "In 001.png, the single dominant '45' paired immediately with 'problems found' and 'SECOND AI REVIEW' communicates the exact build-log video topic in under a second with no competing focal points."
+        },
+        "pacing_structure": {
+          "at": "center: vertical typographic stack",
+          "note": "Clear three-step eye path: first the giant periwinkle '45', second the white serif 'problems found' (anchored by 'SECOND AI REVIEW'), and third the bottom hairline rule closing on 'ZS BUILD LOG'."
+        },
+        "phone_readability": {
+          "at": "bottom: 'ZS BUILD LOG' monospace label",
+          "note": "The smallest text ('SECOND AI REVIEW' and 'ZS BUILD LOG') stays well above 24 px equivalent inside generous safe margins, and '45 problems found' is unmistakable at 180 px wide; minor note that periwinkle on black has slightly softer contrast than pure white."
+        },
+        "truthful_proof": {
+          "at": "middle: '45' above 'problems found'",
+          "note": "States the specific, concrete build-log result ('SECOND AI REVIEW', '45 problems found') without stock imagery or hype, with a minor note that it is a typographic statement rather than a screenshot of the review itself."
+        },
+        "visual_continuity": {
+          "at": "left: aligned text column and hairline rules",
+          "note": "All four text blocks share one strict left margin, top and bottom hairline rules frame the centerpiece cleanly, and the periwinkle accent on '45' echoes in 'ZS BUILD LOG'—a reference-worthy editorial system."
+        },
+        "voice": {
+          "at": "hero: italic serif '45' paired with tracked monospace labels",
+          "note": "Pairing an editorial italic display serif with tracked technical monospace and fine rules gives a restrained, distinctive builder-journal voice rather than a generic social template."
+        }
+      },
+      "last_third": "Closes cleanly with a thin horizontal rule above the periwinkle monospace 'ZS BUILD LOG' label and generous bottom safe margin.",
+      "last_third_at": "bottom: hairline rule and 'ZS BUILD LOG'",
+      "saw": "A vertical dark cover with a subtle lower-right navy glow, left-aligned white monospace 'SECOND AI REVIEW' above a hairline rule, a large italic periwinkle serif '45', two-line white serif 'problems found', a second hairline rule, and periwinkle monospace 'ZS BUILD LOG' at the bottom.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 5,
+        "voice": 5
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "hero: bold yellow '45' and white 'problems found'",
+          "note": "In 001.png, the high-contrast yellow '45' and single-line 'problems found' immediately establish the video hook under 'SECOND AI REVIEW', with a minor note that the muted gray header is easy to skip at a glance."
+        },
+        "pacing_structure": {
+          "at": "center: '45', 'problems found', and distant footer",
+          "note": "The eye hits the yellow '45' first, 'problems found' second, and 'ZS BUILD LOG' third, but a large empty gap in the lower-middle detaches the closing series label from the main block."
+        },
+        "phone_readability": {
+          "at": "upper: gray 'SECOND AI REVIEW' label",
+          "note": "The smallest text ('SECOND AI REVIEW' and 'ZS BUILD LOG') is large enough for 180 px width inside safe margins, and the yellow/white centerpiece is extremely legible; minor note that the muted gray top label has lower contrast on charcoal."
+        },
+        "truthful_proof": {
+          "at": "middle: '45' and 'problems found'",
+          "note": "Presents the specific, factual build-log outcome ('SECOND AI REVIEW', '45 problems found') with zero stock decoration, though purely as text without an underlying artifact."
+        },
+        "visual_continuity": {
+          "at": "hero: collision between '4' and '5'",
+          "note": "Margins and charcoal/white/yellow palette are consistent, but there is one clear typographic defect: overly tight tracking makes the crossbar of the '4' collide with and merge into the lower curve of the '5'."
+        },
+        "voice": {
+          "at": "hero: bold geometric sans-serif in safety yellow on charcoal",
+          "note": "Blunt, utility-first engineering aesthetic fits a build log, though the standard heavy geometric sans feels more generic than distinctive."
+        }
+      },
+      "last_third": "Mostly empty dark charcoal space with 'ZS BUILD LOG' anchored cleanly in yellow near the bottom-left safe margin.",
+      "last_third_at": "bottom: 'ZS BUILD LOG' below empty charcoal space",
+      "saw": "A vertical flat dark-charcoal cover with left-aligned gray uppercase sans-serif 'SECOND AI REVIEW', a giant bold golden-yellow '45', single-line bold white 'problems found', a wide empty lower-middle area, and bold yellow 'ZS BUILD LOG' near the bottom.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline: 'Unlock your potential with next-generation solutions'",
+          "note": "In 001.png, the screen is completely off-brief and misleading: it reads like a generic SaaS ad and never mentions a build log, second review, or 45 problems."
+        },
+        "pacing_structure": {
+          "at": "middle: headline, paragraph, and 'Get Started Today' pill",
+          "note": "The eye moves from the five-line headline first, bogs down in the generic paragraph second, and lands on an irrelevant 'Get Started Today' button and emojis third."
+        },
+        "phone_readability": {
+          "at": "body: four-line 'Revolutionize the way you work' paragraph",
+          "note": "The smallest text (the top eyebrow and four-line body paragraph) is reasonably legible in white, though five lines of headline plus a full paragraph is too dense for a two-second phone read."
+        },
+        "truthful_proof": {
+          "at": "hero: neon gradient with generic promise and bottom emojis",
+          "note": "Contains zero specific or real proof—only a generic promise over a bright gradient hero with stock-like rocket, sparkle, and lightbulb emojis."
+        },
+        "visual_continuity": {
+          "at": "middle: awkwardly hyphenated 'next- / generation' headline",
+          "note": "Centered layout and button are tidy, but it reads like a stock template with an awkward mid-word line break ('next- / generation') and three emojis pasted at the bottom."
+        },
+        "voice": {
+          "at": "upper: 'UNLEASH YOUR POTENTIAL' and bottom emojis",
+          "note": "Pure marketing cliché ('Unleash your potential', 'Revolutionize the way you work') with generic emojis and no company-specific point of view."
+        }
+      },
+      "last_third": "Contains a white 'Get Started Today' pill button that does not fit a video cover, followed by three decorative emojis (rocket, sparkles, lightbulb).",
+      "last_third_at": "bottom: 'Get Started Today' button and three emojis",
+      "saw": "A vertical purple-to-magenta-to-coral gradient screen with centered white sans-serif 'UNLEASH YOUR POTENTIAL', a five-line headline 'Unlock your potential with next-generation solutions', a four-line generic SaaS paragraph, a white 'Get Started Today' pill button, and rocket, sparkles, and lightbulb emojis at the bottom.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "upper: three uniform gray serif paragraphs",
+          "note": "In 001.png, there is no headline, number, or focal point—just a wall of tiny gray boilerplate that cannot be read in two seconds and ignores the brief entirely."
+        },
+        "pacing_structure": {
+          "at": "top: uniform prose block with no closing element",
+          "note": "No discernible first, second, or third visual beat—only three identical paragraphs of prose ending in blank space."
+        },
+        "phone_readability": {
+          "at": "upper: small light-gray serif body copy",
+          "note": "All text is small, low-contrast light gray on off-white, failing both size and contrast thresholds and becoming illegible at 180 px wide."
+        },
+        "truthful_proof": {
+          "at": "middle: 'Lorem ipsum dolor sit amet' paragraph",
+          "note": "Shows generic corporate filler ('leading provider of innovative solutions') followed by literal Lorem ipsum placeholder text, with zero real proof."
+        },
+        "visual_continuity": {
+          "at": "body: unstyled gray text block above blank half-page",
+          "note": "No typographic hierarchy, no color system, and an abrupt empty void occupying the lower half of the frame."
+        },
+        "voice": {
+          "at": "upper: 'Welcome to our company. We are a leading provider'",
+          "note": "Generic corporate boilerplate paired with untranslated Lorem ipsum shows no founder or editorial voice."
+        }
+      },
+      "last_third": "Completely empty off-white space with no closing element, label, or action.",
+      "last_third_at": "bottom: empty off-white space",
+      "saw": "Three dense paragraphs of small, low-contrast light-gray serif corporate boilerplate and literal 'Lorem ipsum' text in the upper half of an off-white background, with the entire bottom half completely blank.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline: 'Your Headline Goes Here'",
+          "note": "In 001.png, the cover is an unedited wireframe placeholder that gives no indication of the company, build log, or 45-problems result."
+        },
+        "pacing_structure": {
+          "at": "body: headline, placeholder box, bullet list, and button",
+          "note": "The eye moves from the bold placeholder headline first, to the large gray image box second, and down through four bullets to the blue 'Learn More' button third—too many sections for a two-second video cover."
+        },
+        "phone_readability": {
+          "at": "footer: gray '© 2026 Company Name. All rights reserved.'",
+          "note": "The smallest text (the gray 'Your Logo Here' header and '© 2026 Company Name' footer) is small and low-contrast on white and degrades at 180 px width, even though the main headline and blue button are legible."
+        },
+        "truthful_proof": {
+          "at": "middle: dashed '[ Image placeholder ]' box",
+          "note": "Literal placeholder box and dummy bullets ('Feature one', 'Benefit goes here') offer zero real proof or content."
+        },
+        "visual_continuity": {
+          "at": "body: aligned wireframe stack with dashed placeholder box",
+          "note": "Margins and vertical spacing follow a standard wireframe grid, but the dashed placeholder box and default system styling clearly read as an unfinished template."
+        },
+        "voice": {
+          "at": "top: 'Your Logo Here' and 'Your Headline Goes Here'",
+          "note": "Untouched placeholder copy throughout exhibits zero founder or editorial voice."
+        }
+      },
+      "last_third": "Closes with a blue 'Learn More' button and a generic gray '© 2026 Company Name. All rights reserved.' copyright line—landing-page placeholders rather than a video-cover close.",
+      "last_third_at": "bottom: 'Learn More' button and copyright footer",
+      "saw": "An unfilled white wireframe template containing 'Your Logo Here', 'Your Headline Goes Here', 'Subheading text goes here', a dashed gray '[ Image placeholder ]' box, four placeholder bullets, a blue 'Learn More' button, and a gray '© 2026 Company Name' footer.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 96.178
+  },
+  "modality": "frames",
+  "model": "gemini-4-neon-medium",
+  "pack_id": "run-still-49e5b823",
+  "pack_sha256": "4b3b37f61712eec2122b7cf36050996e4cb8f11af1513456bfcb6c0c33cc0173",
+  "ranking": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "D"
+  ],
+  "run_id": "judge-20261120T065044Z-36a6c7"
+}

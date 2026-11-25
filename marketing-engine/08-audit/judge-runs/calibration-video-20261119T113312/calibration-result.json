@@ -1,0 +1,159 @@
+{
+  "active": [
+    "carbon",
+    "grok",
+    "opus",
+    "sol"
+  ],
+  "active_families": [
+    "anthropic",
+    "google",
+    "openai",
+    "xai"
+  ],
+  "anchors": [
+    {
+      "id": "sizzle-founder-take",
+      "role": "anchor-1",
+      "url": "https://www.youtube.com/watch?v=5tFsjosgu6o"
+    },
+    {
+      "id": "spline-intro",
+      "role": "anchor-2",
+      "url": "https://www.youtube.com/watch?v=sIfP9h-H23s"
+    },
+    {
+      "id": "fireship-redis",
+      "role": "anchor-3",
+      "url": "https://www.youtube.com/watch?v=G1rOthIU-uo"
+    }
+  ],
+  "calibrated_at": "2026-11-19T11:42:46.669Z",
+  "eligible": true,
+  "judges": {
+    "carbon": {
+      "anchor_means": {
+        "anchor-1": 2.8333,
+        "anchor-2": 2.5,
+        "anchor-3": 3.1667
+      },
+      "family": "google",
+      "margin": 0.6667,
+      "model": "gemini-4-carbon-high",
+      "ranking": [
+        "anchor-3",
+        "anchor-1",
+        "anchor-2",
+        "slop-1",
+        "slop-2",
+        "slop-3"
+      ],
+      "reasons": [],
+      "slop_means": {
+        "slop-1": 1.8333,
+        "slop-2": 1.3333,
+        "slop-3": 1.3333
+      },
+      "valid": true
+    },
+    "grok": {
+      "anchor_means": {
+        "anchor-1": 3.5,
+        "anchor-2": 3.3333,
+        "anchor-3": 2.6667
+      },
+      "family": "xai",
+      "margin": 0.8334,
+      "model": "grok-4.7",
+      "ranking": [
+        "anchor-1",
+        "anchor-2",
+        "anchor-3",
+        "slop-1",
+        "slop-2",
+        "slop-3"
+      ],
+      "reasons": [],
+      "slop_means": {
+        "slop-1": 1.8333,
+        "slop-2": 1.6667,
+        "slop-3": 1.5
+      },
+      "valid": true
+    },
+    "opus": {
+      "anchor_means": {
+        "anchor-1": 3.0,
+        "anchor-2": 2.6667,
+        "anchor-3": 4.0
+      },
+      "family": "anthropic",
+      "margin": 1.0,
+      "model": "claude-opus-5-5",
+      "ranking": [
+        "anchor-3",
+        "anchor-1",
+        "anchor-2",
+        "slop-1",
+        "slop-2",
+        "slop-3"
+      ],
+      "reasons": [],
+      "slop_means": {
+        "slop-1": 1.6667,
+        "slop-2": 1.5,
+        "slop-3": 1.3333
+      },
+      "valid": true
+    },
+    "sol": {
+      "anchor_means": {
+        "anchor-1": 3.3333,
+        "anchor-2": 3.1667,
+        "anchor-3": 3.0
+      },
+      "family": "openai",
+      "margin": 0.8333,
+      "model": "gpt-6.1-sol",
+      "ranking": [
+        "anchor-1",
+        "anchor-2",
+        "anchor-3",
+        "slop-1",
+        "slop-3",
+        "slop-2"
+      ],
+      "reasons": [],
+      "slop_means": {
+        "slop-1": 2.1667,
+        "slop-2": 1.8333,
+        "slop-3": 2.1667
+      },
+      "valid": true
+    }
+  },
+  "key_commitment": "dd648a20d7e5be48b7da89d965886de5c56cf76ec14d2f84dfe1f992cacb7bbb",
+  "modality": "frames",
+  "pack": "08-audit/judge-runs/calibration-video-20261119T113312",
+  "pack_id": "calibration-video-86bee9f3",
+  "probe_id": "probe-20261119T111535",
+  "rule": "a judge is active only if every anchor mean is strictly above every slop mean and the forced ranking puts all anchors first; at least 3 active families make the type eligible",
+  "slop_controls": [
+    {
+      "id": "video-slop-1-stock-hook",
+      "recipe": "stock-hook: gradient title cards with a generic motivational hook and emoji, no real proof; spoken line is generic advice",
+      "role": "slop-1"
+    },
+    {
+      "id": "video-slop-2-vague-claim",
+      "recipe": "vague-claim: all-caps superlative text cards, no product on screen, unverifiable claims",
+      "role": "slop-2"
+    },
+    {
+      "id": "video-slop-3-default-template",
+      "recipe": "default-template: default corporate slideshow (company name, mission, values, thank you); no real content",
+      "role": "slop-3"
+    }
+  ],
+  "type": "video"
+}

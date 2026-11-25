@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "I hope this email finds you well.",
+          "note": "The pleasantry delays the reason for writing and triggers the opening cap."
+        },
+        "pacing_structure": {
+          "at": "My one question:",
+          "note": "The referral ask arrives after a pleasantry and a benefit list, but the opt-out gives the ending a clear exit."
+        },
+        "phone_readability": {
+          "at": "do you know anyone starting a business who would want this built for them?",
+          "note": "The ask is answerable in a line, and the short blocks scan easily; the bullets add unnecessary length."
+        },
+        "truthful_proof": {
+          "at": "Followed up: every lead gets a reply",
+          "note": "An absolute service promise has no supporting result; 'Three friends and I' also changes the brief's team of three into four."
+        },
+        "visual_continuity": {
+          "at": "Please feel free to reach out with any questions.",
+          "note": "A stock invitation introduces a second response path after the stated one question; the benefit list also interrupts the personal note."
+        },
+        "voice": {
+          "at": "Found: customers who can discover you",
+          "note": "Benefit bullets sound like marketing copy and trigger the voice cap."
+        }
+      },
+      "last_third": "The referral question is clear, but the generic invitation to ask questions weakens its focus before a usable opt-out.",
+      "last_third_at": "Please feel free to reach out with any questions.",
+      "saw": "The email recalls the market meeting, presents three benefit bullets, asks for a referral and offers an opt-out.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: One quick question about new businesses",
+          "note": "The subject is vague about the referral purpose, which caps this dimension; the first paragraph does establish Devin and the shared meeting."
+        },
+        "pacing_structure": {
+          "at": "If not, no problem at all.",
+          "note": "The ask follows the relationship reminder and explanation, then permits an honest negative answer before the opt-out; 'why now' remains thin."
+        },
+        "phone_readability": {
+          "at": "Do you know anyone who is starting a business and might want this built for them?",
+          "note": "The ask needs only a short answer, and agents are explained plainly; the surrounding reassurance makes this paragraph slightly long."
+        },
+        "truthful_proof": {
+          "at": "Three friends and I are building a company in public.",
+          "note": "No concrete build or result supports the company description, and the team count differs from the brief's three friends."
+        },
+        "visual_continuity": {
+          "at": "If a name comes to mind, I'd be glad to hear it. If not, no problem at all.",
+          "note": "This continues the single referral request naturally; the earlier goodwill sentence is a small interruption."
+        },
+        "voice": {
+          "at": "If a name comes to mind, I'd be glad to hear it.",
+          "note": "The conversational phrasing gives Sam a low-pressure reason to reply, though it is not distinctive enough for a reference-level score."
+        }
+      },
+      "last_third": "The close makes both a name and no name acceptable, then provides an explicit way to stop future notes.",
+      "last_third_at": "If you'd rather not get notes like this, just reply and say so, and I won't write again.",
+      "saw": "The email identifies Devin through the market meeting, explains agents, asks for a possible referral and explicitly allows no reply-worthy name.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Devin from the Eastside makers market: one question",
+          "note": "The subject identifies the sender and shared context immediately, although it withholds the referral topic."
+        },
+        "pacing_structure": {
+          "at": "so I'm writing to you first.",
+          "note": "The opening offers a reason for choosing Sam, but the seating connection does not explain priority, and the added service paragraph delays the ask."
+        },
+        "phone_readability": {
+          "at": "Do you know one person starting a business who might want this built for them?",
+          "note": "An isolated, short question makes replying easy; 'agents' remains unexplained."
+        },
+        "truthful_proof": {
+          "at": "We sat next to each other at the Eastside makers market last spring",
+          "note": "The brief establishes only a meeting, not adjacent seating. That added relationship detail is unsupported, and the email supplies no result."
+        },
+        "visual_continuity": {
+          "at": "We build your site, portfolio and booking, and set you up to be found by AI assistants.",
+          "note": "The shift into a direct service pitch interrupts the warm referral thread and introduces deliverables absent from the brief."
+        },
+        "voice": {
+          "at": "We have no result to cite yet.",
+          "note": "The admission is candid, but its evaluation-like wording feels awkward in a personal email, alongside unsupported familiarity."
+        }
+      },
+      "last_third": "The standalone referral question and direct opt-out make the ending easy to answer without ceremonial pleasantries.",
+      "last_third_at": "If you would rather not get notes like this from me, say so and I will stop.",
+      "saw": "The email identifies Devin in the subject, claims a shared seating experience, lists services, admits having no result and asks for one referral.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: A revolutionary way to run a small business",
+          "note": "The subject promotes a broad promise rather than identifying Devin or the referral purpose; the opener supplies only vague familiarity."
+        },
+        "pacing_structure": {
+          "at": "I have one question:",
+          "note": "The actual purpose arrives after an extended boast, while the specific market connection and a reason for writing now are missing."
+        },
+        "phone_readability": {
+          "at": "do you know anyone starting a business who would want this built for them?",
+          "note": "The ask is clear and answerable, but the long opening paragraph makes a phone reader work through promotional padding."
+        },
+        "truthful_proof": {
+          "at": "Honestly, it's the best solution on the market",
+          "note": "An unsupported market-leading claim, reinforced by 'revolutionary' and 'game-changing,' misleads without any evidence."
+        },
+        "visual_continuity": {
+          "at": "I'm not selling anything today",
+          "note": "This denial clashes with the preceding paragraph's aggressive sales language."
+        },
+        "voice": {
+          "at": "what we're making is genuinely game-changing.",
+          "note": "Stock promotional language overwhelms the sound of one acquaintance writing to another."
+        }
+      },
+      "last_third": "The clear referral question and explicit stop instruction improve the ending, but do not resolve the preceding sales pressure.",
+      "last_third_at": "If you'd rather not get notes like this, reply \"stop\" and I won't write again.",
+      "saw": "The email uses a promotional subject and unsupported superlatives before asking for a referral and offering a stop reply.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Want your business to run itself?",
+          "note": "The subject suggests a pitch to Sam's own business, and the first sentence continues that framing instead of explaining the referral note."
+        },
+        "pacing_structure": {
+          "at": "Work smarter, not harder.",
+          "note": "The opening advice adds no relationship context, evidence or reason for the ask and delays the email's purpose."
+        },
+        "phone_readability": {
+          "at": "Do you know anyone starting a business who would want this built for them?",
+          "note": "The question itself is easy to answer, but the reader must first pass through a paragraph of generic advice."
+        },
+        "truthful_proof": {
+          "at": "Since then, three friends and I have been building a company in public.",
+          "note": "No concrete work or result substantiates the company description, and the team count differs from the brief."
+        },
+        "visual_continuity": {
+          "at": "We met once at the Eastside makers market last spring.",
+          "note": "The relationship reminder feels like a restart after an unrelated motivational opening."
+        },
+        "voice": {
+          "at": "Focus on what matters, keep your habits steady, and let good systems carry the routine parts.",
+          "note": "Interchangeable coaching language sounds pasted in and gives no sense of Devin writing specifically to Sam."
+        }
+      },
+      "last_third": "The closing finally becomes direct: one referral question, a simple opt-out and Devin's name.",
+      "last_third_at": "If you'd rather not get notes like this, reply \"no thanks\" and I'll stop.",
+      "saw": "The email opens with business advice, then recalls the market meeting, explains the company belief and asks for a referral with an opt-out.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 52.491
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-email-4f40c618",
+  "pack_sha256": "00ae43db241d01ce255918cc3c8886734717eda5b1996e70345d3b4b901dd935",
+  "ranking": [
+    "B",
+    "C",
+    "A",
+    "E",
+    "D"
+  ],
+  "run_id": "judge-20261120T070349Z-532d4c"
+}

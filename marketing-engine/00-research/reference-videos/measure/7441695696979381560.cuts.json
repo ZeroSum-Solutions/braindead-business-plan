@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "video": "media/7441695696979381560.mp4",
+ "start": 0,
+ "end": 16.346,
+ "fps": 30,
+ "cuts": [
+  { "t": 6.833, "frame": 205, "change": 54.2 },
+  { "t": 13.1, "frame": 393, "change": 59.3 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 6.833, "seconds": 6.83 },
+  { "start": 6.833, "end": 13.1, "seconds": 6.27 },
+  { "start": 13.1, "end": 16.346, "seconds": 3.25 }
+ ],
+ "_meta": { "version": "0.9.72", "latestVersion": "0.9.72", "updateAvailable": false, "checkedAt": "2026-11-20T08:55:19.192Z", "skillsOutdated": 2, "skillsMissing": 0 }
+}

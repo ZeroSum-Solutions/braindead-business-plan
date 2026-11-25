@@ -1,0 +1,741 @@
+{
+  "candidates": [
+    {
+      "text": "Everything gets built by January 14.",
+      "type": "reveal"
+    },
+    {
+      "text": "Friends and family see it first.",
+      "type": "reveal"
+    },
+    {
+      "text": "Public go-live is January 27.",
+      "type": "number"
+    },
+    {
+      "text": "Jan 14 is not our launch.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Soft launch first, public later.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Build, break, fix, then launch.",
+      "type": "reveal"
+    },
+    {
+      "text": "Three stages to go live.",
+      "type": "number"
+    },
+    {
+      "text": "Will it hold up by January 27?",
+      "type": "question"
+    },
+    {
+      "text": "Jan 13 decides the soft launch.",
+      "type": "stakes"
+    },
+    {
+      "text": "I set two deadlines, not one.",
+      "type": "confession"
+    },
+    {
+      "text": "Launch day is not launch day.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Who sees it on Jan 14?",
+      "type": "question"
+    },
+    {
+      "text": "Jan 27: the public gets in.",
+      "type": "number"
+    },
+    {
+      "text": "Soft launch comes before go-live.",
+      "type": "reveal"
+    },
+    {
+      "text": "Before the public, friends and family.",
+      "type": "reveal"
+    },
+    {
+      "text": "Fix everything, then go public.",
+      "type": "reveal"
+    },
+    {
+      "text": "Jan 15 to 27: only bugs.",
+      "type": "number"
+    },
+    {
+      "text": "We ship twice, not once.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Jan 14 no longer opens publicly.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Jan 14 used to mean public.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "The public date moved to January 27.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Which bugs will friends find first?",
+      "type": "question"
+    },
+    {
+      "text": "Friends and family find bugs first.",
+      "type": "reveal"
+    },
+    {
+      "text": "Three stages, one go-live date.",
+      "type": "number"
+    },
+    {
+      "text": "Everything built, nothing public yet.",
+      "type": "stakes"
+    },
+    {
+      "text": "Thirteen days to fix what breaks.",
+      "type": "stakes"
+    },
+    {
+      "text": "If it breaks, it breaks privately.",
+      "type": "contrarian"
+    },
+    {
+      "text": "What breaks before January 27?",
+      "type": "question"
+    },
+    {
+      "text": "Go or no-go: January 13.",
+      "type": "number"
+    },
+    {
+      "text": "Stage one ends January 14.",
+      "type": "number"
+    },
+    {
+      "text": "Stage two is only bug fixes.",
+      "type": "reveal"
+    },
+    {
+      "text": "Stage three is the public.",
+      "type": "reveal"
+    },
+    {
+      "text": "I'm not launching in public yet.",
+      "type": "confession"
+    },
+    {
+      "text": "A launch with a safety net.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Soft launch Jan 14, public Jan 27.",
+      "type": "number"
+    },
+    {
+      "text": "Why wait until January 27?",
+      "type": "question"
+    },
+    {
+      "text": "Agency booking goes live earlier.",
+      "type": "reveal"
+    },
+    {
+      "text": "Agency booking launches before the public.",
+      "type": "reveal"
+    },
+    {
+      "text": "I'm planning for the bugs.",
+      "type": "confession"
+    },
+    {
+      "text": "I won't launch it untested.",
+      "type": "confession"
+    },
+    {
+      "text": "Is January 14 too soon?",
+      "type": "question"
+    },
+    {
+      "text": "Jan 14 is build complete.",
+      "type": "reveal"
+    },
+    {
+      "text": "The plan has three stages.",
+      "type": "reveal"
+    },
+    {
+      "text": "Two weeks of nothing but fixes.",
+      "type": "stakes"
+    },
+    {
+      "text": "Public launch, but not on Jan 14.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Jan 14 was the plan. Not anymore.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Fourteen January is for friends.",
+      "type": "reveal"
+    },
+    {
+      "text": "Would you test it before everyone?",
+      "type": "question"
+    },
+    {
+      "text": "The public waits until Jan 27.",
+      "type": "stakes"
+    },
+    {
+      "text": "Bugs get fixed before the public arrives.",
+      "type": "stakes"
+    }
+  ],
+  "day": 7,
+  "filter_dropped": [
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Will it hold up by January 27?"
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "The public date moved to January 27."
+    },
+    {
+      "reason": "opens with a greeting, a label or the day count",
+      "text": "I'm not launching in public yet."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Soft launch Jan 14, public Jan 27."
+    },
+    {
+      "reason": "opens with a greeting, a label or the day count",
+      "text": "I'm planning for the bugs."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Public launch, but not on Jan 14."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Jan 14 was the plan. Not anymore."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Bugs get fixed before the public arrives."
+    }
+  ],
+  "filter_kept": 42,
+  "final": {
+    "chosen_by": "grok",
+    "jev_rank": 1,
+    "text": "Soft launch first, public later.",
+    "type": "contrarian"
+  },
+  "finalists": [
+    {
+      "key": "h04",
+      "text": "Soft launch first, public later.",
+      "type": "contrarian"
+    }
+  ],
+  "gate_passed": 1,
+  "gates": [
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h00",
+      "promise": 0.15,
+      "supported": 0.96,
+      "text": "Everything gets built by January 14.",
+      "two_viewer": 0.25,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h01",
+      "promise": 0.01,
+      "supported": 0.89,
+      "text": "Friends and family see it first.",
+      "two_viewer": 0.43,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h02",
+      "promise": 0.06,
+      "supported": 0.99,
+      "text": "Public go-live is January 27.",
+      "two_viewer": 0.32,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h03",
+      "promise": 0.07,
+      "supported": 0.84,
+      "text": "Jan 14 is not our launch.",
+      "two_viewer": 0.45,
+      "type": "contrarian"
+    },
+    {
+      "held_out": null,
+      "hype": 0.01,
+      "key": "h04",
+      "promise": 0.02,
+      "supported": 0.93,
+      "text": "Soft launch first, public later.",
+      "two_viewer": 0.51,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h05",
+      "promise": 0.06,
+      "supported": 0.59,
+      "text": "Build, break, fix, then launch.",
+      "two_viewer": 0.42,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h06",
+      "promise": 0.03,
+      "supported": 0.57,
+      "text": "Three stages to go live.",
+      "two_viewer": 0.31,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h07",
+      "promise": 0.26,
+      "supported": 0.79,
+      "text": "Jan 13 decides the soft launch.",
+      "two_viewer": 0.31,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h08",
+      "promise": 0.02,
+      "supported": 0.71,
+      "text": "I set two deadlines, not one.",
+      "two_viewer": 0.36,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.06,
+      "key": "h09",
+      "promise": 0.02,
+      "supported": 0.48,
+      "text": "Launch day is not launch day.",
+      "two_viewer": 0.5,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h10",
+      "promise": 0.01,
+      "supported": 0.38,
+      "text": "Who sees it on Jan 14?",
+      "two_viewer": 0.44,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h11",
+      "promise": 0.03,
+      "supported": 0.98,
+      "text": "Jan 27: the public gets in.",
+      "two_viewer": 0.26,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h12",
+      "promise": 0.04,
+      "supported": 0.95,
+      "text": "Soft launch comes before go-live.",
+      "two_viewer": 0.35,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h13",
+      "promise": 0.02,
+      "supported": 0.88,
+      "text": "Before the public, friends and family.",
+      "two_viewer": 0.34,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h14",
+      "promise": 0.12,
+      "supported": 0.11,
+      "text": "Fix everything, then go public.",
+      "two_viewer": 0.37,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h15",
+      "promise": 0.07,
+      "supported": 0.17,
+      "text": "Jan 15 to 27: only bugs.",
+      "two_viewer": 0.32,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h16",
+      "promise": 0.03,
+      "supported": 0.42,
+      "text": "We ship twice, not once.",
+      "two_viewer": 0.43,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h17",
+      "promise": 0.06,
+      "supported": 0.83,
+      "text": "Jan 14 no longer opens publicly.",
+      "two_viewer": 0.41,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h18",
+      "promise": 0.03,
+      "supported": 0.63,
+      "text": "Jan 14 used to mean public.",
+      "two_viewer": 0.33,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h19",
+      "promise": 0.01,
+      "supported": 0.04,
+      "text": "Which bugs will friends find first?",
+      "two_viewer": 0.43,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h20",
+      "promise": 0.16,
+      "supported": 0.15,
+      "text": "Friends and family find bugs first.",
+      "two_viewer": 0.34,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h21",
+      "promise": 0.08,
+      "supported": 0.5,
+      "text": "Three stages, one go-live date.",
+      "two_viewer": 0.3,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h22",
+      "promise": 0.07,
+      "supported": 0.57,
+      "text": "Everything built, nothing public yet.",
+      "two_viewer": 0.42,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h23",
+      "promise": 0.05,
+      "supported": 0.63,
+      "text": "Thirteen days to fix what breaks.",
+      "two_viewer": 0.37,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h24",
+      "promise": 0.04,
+      "supported": 0.1,
+      "text": "If it breaks, it breaks privately.",
+      "two_viewer": 0.38,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h25",
+      "promise": 0.02,
+      "supported": 0.25,
+      "text": "What breaks before January 27?",
+      "two_viewer": 0.46,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h26",
+      "promise": 0.07,
+      "supported": 0.64,
+      "text": "Go or no-go: January 13.",
+      "two_viewer": 0.41,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h27",
+      "promise": 0.05,
+      "supported": 0.65,
+      "text": "Stage one ends January 14.",
+      "two_viewer": 0.13,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h28",
+      "promise": 0.03,
+      "supported": 0.68,
+      "text": "Stage two is only bug fixes.",
+      "two_viewer": 0.2,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h29",
+      "promise": 0.02,
+      "supported": 0.72,
+      "text": "Stage three is the public.",
+      "two_viewer": 0.18,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h30",
+      "promise": 0.01,
+      "supported": 0.31,
+      "text": "A launch with a safety net.",
+      "two_viewer": 0.38,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.06,
+      "key": "h31",
+      "promise": 0.01,
+      "supported": 0.29,
+      "text": "Why wait until January 27?",
+      "two_viewer": 0.45,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h32",
+      "promise": 0.0,
+      "supported": 0.79,
+      "text": "Agency booking goes live earlier.",
+      "two_viewer": 0.37,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h33",
+      "promise": 0.0,
+      "supported": 0.84,
+      "text": "Agency booking launches before the public.",
+      "two_viewer": 0.48,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h34",
+      "promise": 0.04,
+      "supported": 0.4,
+      "text": "I won't launch it untested.",
+      "two_viewer": 0.44,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h35",
+      "promise": 0.0,
+      "supported": 0.26,
+      "text": "Is January 14 too soon?",
+      "two_viewer": 0.45,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h36",
+      "promise": 0.01,
+      "supported": 0.65,
+      "text": "Jan 14 is build complete.",
+      "two_viewer": 0.14,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h37",
+      "promise": 0.0,
+      "supported": 0.74,
+      "text": "The plan has three stages.",
+      "two_viewer": 0.16,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h38",
+      "promise": 0.04,
+      "supported": 0.06,
+      "text": "Two weeks of nothing but fixes.",
+      "two_viewer": 0.23,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h39",
+      "promise": 0.01,
+      "supported": 0.37,
+      "text": "Fourteen January is for friends.",
+      "two_viewer": 0.31,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h40",
+      "promise": 0.0,
+      "supported": 0.67,
+      "text": "Would you test it before everyone?",
+      "two_viewer": 0.49,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h41",
+      "promise": 0.0,
+      "supported": 0.83,
+      "text": "The public waits until Jan 27.",
+      "two_viewer": 0.25,
+      "type": "stakes"
+    }
+  ],
+  "generated": 50,
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "hook_row": "hok_c451b2f7de313f06f2a3",
+  "idea": {
+    "angle": "Everything is built and soft-launched Jan 14, bugs get fixed until Jan 27, then the public go-live.",
+    "pillar": "story",
+    "title": "Three Stages to Jan 27"
+  },
+  "pair_rank": [
+    {
+      "answered": 0,
+      "key": "h04",
+      "pairs": 0,
+      "score": 0.0,
+      "text": "Soft launch first, public later."
+    }
+  ],
+  "retrieved": [
+    {
+      "hook_id": "hok_b89a7a54f5f8e8b041d1",
+      "hook_type": "question",
+      "similarity": 0.3907,
+      "source_url": "https://www.youtube.com/watch?v=vl7HiMdGfjo",
+      "text": "What Happens When Everyone Can Build Software"
+    },
+    {
+      "hook_id": "hok_4f0e034660c53d6044e5",
+      "hook_type": "reveal",
+      "similarity": 0.3479,
+      "source_url": "https://www.youtube.com/watch?v=pvl3z_GyU2Y",
+      "text": "How To Build An AI Operating System For Your Life"
+    },
+    {
+      "hook_id": "hok_df061d5f3b64805dd211",
+      "hook_type": "number",
+      "similarity": 0.323,
+      "source_url": "https://www.youtube.com/shorts/lOCkO1THhH4",
+      "text": "Yoni launched Brainrot in summer 2025."
+    },
+    {
+      "hook_id": "hok_03c802a3b6c2dc7099ea",
+      "hook_type": "past-vs-future",
+      "similarity": 0.2912,
+      "source_url": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
+      "text": "Agents Sucked At UI (Until Today)"
+    },
+    {
+      "hook_id": "hok_670d4fa498de09c22547",
+      "hook_type": "number",
+      "similarity": 0.2847,
+      "source_url": "https://www.youtube.com/watch?v=lVbQqjAJpkE",
+      "text": "12 months to the singularity"
+    }
+  ],
+  "scroll_check": {
+    "pick": 0,
+    "reason": "I would not stop: this is a bland status label with the only interesting facts (Jan 14 and Jan 27) stripped out, and I would still trust them because it matches the plan, it just gives me nothing to care about.",
+    "scores": [
+      1.0
+    ]
+  }
+}

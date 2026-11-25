@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A second AI found 14 problems.",
+          "note": "A concrete finding earns attention, but the first sentence leaves the speaker and the work unidentified."
+        },
+        "pacing_structure": {
+          "at": "We did not take its word for it.",
+          "note": "This turns the finding into a verification story, paid off by checking the review itself. The tomorrow ending supplies timing but leaves the stake unclear."
+        },
+        "phone_readability": {
+          "at": "We checked each one against the code.",
+          "note": "Short, direct sentences are easy to speak and follow. 'First engine code' needs more context for a stranger."
+        },
+        "truthful_proof": {
+          "at": "build record `marketing-engine/08-audit/reviews/P01-fixes.md` in the working tree (not pushed yet)",
+          "note": "The named record and planned findings and test-result shots give the claims traceable support. Showing one actual problem would strengthen the proof."
+        },
+        "visual_continuity": {
+          "at": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+          "note": "The review-to-verification-to-fix thread holds until this unexplained canvas decision introduces a different subject."
+        },
+        "voice": {
+          "at": "We checked the review, too.",
+          "note": "This gives the maker a concise, skeptical point of view. Much of the surrounding language remains a straightforward report."
+        }
+      },
+      "last_third": "The final planned shot returns to the builder for the closing line and ending, whose canvas reference needs context to stand alone.",
+      "last_third_at": "Builder looking at the camera for the last line and the ending.",
+      "saw": "The item includes a script, timed shots, a named review record, counts of 14 problems and 8 blockers, a 95-test result, and an ending about selling a canvas.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Did you know that the biggest mistakes are the ones you can't see yourself?",
+          "note": "A stock rhetorical question replaces the actual event and identifies neither the maker nor the work."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, I'll share the next step we take.",
+          "note": "Checking feedback supplies a turn, but the ending names no next action, result or stake."
+        },
+        "phone_readability": {
+          "at": "Check each point for yourself before you act on it.",
+          "note": "The clauses are short and easy to say. The succession of abstract advice gives the listener little concrete detail to retain."
+        },
+        "truthful_proof": {
+          "at": "Fresh eyes catch what tired eyes miss.",
+          "note": "The item substitutes unsupported generalizations for the supplied findings, blocker count and actual verification."
+        },
+        "visual_continuity": {
+          "at": "But here's the part people skip: don't just accept every piece of feedback.",
+          "note": "The move from seeking feedback to checking it makes sense, but several surrounding maxims could disappear without leaving a gap."
+        },
+        "voice": {
+          "at": "Be honest, stay curious, and keep your standards high.",
+          "note": "These interchangeable instructions reveal no particular maker or lived moment."
+        }
+      },
+      "last_third": "The closing moves through motivational advice into a vague promise about tomorrow, without specifying what happens.",
+      "last_third_at": "Tomorrow, I'll share the next step we take.",
+      "saw": "The item offers general advice about second opinions and checking feedback, then promises an unspecified next step tomorrow.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A second reviewer just tore our work apart, and it made us unstoppable!",
+          "note": "It names a review, but the stock triumph language obscures what was reviewed and what actually happened."
+        },
+        "pacing_structure": {
+          "at": "Next, we fix every real blocker, and the result will be absolutely incredible.",
+          "note": "Verification provides a possible turn, but fixes remain future work and the ending offers neither a date nor a concrete stake."
+        },
+        "phone_readability": {
+          "at": "We checked every single one against the actual code before touching a thing, because that's how the best teams on the market work.",
+          "note": "The meaning is understandable, but the long sentence adds a breath-heavy justification after the useful action."
+        },
+        "truthful_proof": {
+          "at": "it's going to make our product 10x better than anything out there.",
+          "note": "The comparative promise has no supporting measurement, and the item replaces 14 problems and 8 blockers with vague quantities."
+        },
+        "visual_continuity": {
+          "at": "That's revolutionary discipline, and it's going to make our product 10x better than anything out there.",
+          "note": "The verification account jumps into unsupported competitive claims; repeated hype contributes no necessary step."
+        },
+        "voice": {
+          "at": "What we're building is going to change everything.",
+          "note": "The closing is interchangeable promotional language with no distinctive observation from this maker."
+        }
+      },
+      "last_third": "The closing escalates from an unsupported 10x claim to promises of incredible results and changing everything.",
+      "last_third_at": "What we're building is going to change everything.",
+      "saw": "The item describes a review using promotional superlatives, omits the supplied counts, and ends with promises of exceptional future results.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 2 of building our company in public.",
+          "note": "The series announcement is throat-clearing; the concrete reason to listen arrives in the second sentence."
+        },
+        "pacing_structure": {
+          "at": "We didn't just trust the list.",
+          "note": "Verification supplies the turn, but the uncertain fix status weakens the payoff and makes tomorrow's otherwise concrete action hard to interpret."
+        },
+        "phone_readability": {
+          "at": "Eight of them were blockers, the kind that stop us from shipping.",
+          "note": "This plainly explains the technical term in a manageable spoken sentence. The later recap adds some listening fatigue."
+        },
+        "truthful_proof": {
+          "at": "Some of those problems turned out to be real. We fixed those.",
+          "note": "The supplied counts and checking process ground the account, but this vague resolution never establishes what was actually fixed."
+        },
+        "visual_continuity": {
+          "at": "Tomorrow, we fix the blockers and run the review again.",
+          "note": "After saying the real problems were fixed, the script leaves unexplained why blocker fixes remain. The preceding recap also repeats established information."
+        },
+        "voice": {
+          "at": "Reviewers can be wrong, and we didn't want to fix things that weren't actually broken.",
+          "note": "There is a practical maker's opinion here, though it remains general rather than tied to a distinctive finding."
+        }
+      },
+      "last_third": "The closing repeats the review summary and names tomorrow's blocker fixes and repeat review, without clarifying the remaining blockers.",
+      "last_third_at": "Tomorrow, we fix the blockers and run the review again.",
+      "saw": "The item reports 14 findings and 8 blockers, explains checking them against code, says some were fixed, and schedules blocker fixes and another review tomorrow.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 2!",
+          "note": "The greeting delays the event and assumes interest in a series the stranger has not encountered."
+        },
+        "pacing_structure": {
+          "at": "So join us tomorrow, November 20, for Day 3, when I report how many blockers are fixed and how many are still open.",
+          "note": "The ending names a date and measurable report, but the subsequent follow request dilutes that landing."
+        },
+        "phone_readability": {
+          "at": "First, we checked every single problem against the code.",
+          "note": "Plain words and explicit sequencing are easy to follow aloud. The dated closing sentence is noticeably longer."
+        },
+        "truthful_proof": {
+          "at": "Quality and transparency come first for our team, and we are committed to getting this right.",
+          "note": "The counts and check-before-fix sequence match the brief, but this broader claim about the team has no demonstrated support."
+        },
+        "visual_continuity": {
+          "at": "Third, we are telling you all of it, the good and the bad.",
+          "note": "The third step switches from handling problems to praising the disclosure, interrupting the otherwise clear check-and-fix sequence."
+        },
+        "voice": {
+          "at": "Follow along, and thanks for watching!",
+          "note": "The corporate values statement and stock sign-off make the speaker interchangeable."
+        }
+      },
+      "last_third": "A specific November 20 blocker-status report gives the closing substance, then the follow request and thanks take the final beat.",
+      "last_third_at": "Follow along, and thanks for watching!",
+      "saw": "The item gives the 14/8 counts, lists checking and fixing steps, states team values, and requests follows around a dated blocker-status update.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 119.486
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-fae9529f",
+  "pack_sha256": "932fb92d83ce51f097ab8c6b1c7bf1eb2d6f8deeb1f21c62c09e32ff348ee103",
+  "ranking": [
+    "A",
+    "D",
+    "E",
+    "B",
+    "C"
+  ],
+  "run_id": "judge-20261120T032801Z-563233"
+}

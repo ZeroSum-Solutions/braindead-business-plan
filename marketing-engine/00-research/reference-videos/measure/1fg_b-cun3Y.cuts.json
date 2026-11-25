@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "video": "media/1fg_b-cun3Y.mp4",
+ "start": 0,
+ "end": 29.994,
+ "fps": 23.976,
+ "cuts": [],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 29.994, "seconds": 29.99 }
+ ],
+ "_meta": { "version": "0.9.72", "latestVersion": "0.9.72", "updateAvailable": false, "checkedAt": "2026-11-20T08:55:19.192Z", "skillsOutdated": 2, "skillsMissing": 0 }
+}

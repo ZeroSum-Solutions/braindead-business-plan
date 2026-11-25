@@ -1,0 +1,31 @@
+{
+ "type": "video",
+ "internal_study_only": true,
+ "provisional": [
+  "fireship-redis: pacing anchor chosen by an agent, a human may replace it"
+ ],
+ "rights": "anchors are third-party videos kept as URL plus our notes; the captured frames and transcripts are git-ignored under anchors-private/ and never redistributed",
+ "anchors": [
+  {
+   "id": "sizzle-founder-take",
+   "url": "https://www.youtube.com/watch?v=5tFsjosgu6o",
+   "private": "anchors-private/sizzle-founder-take",
+   "captured": "2026-11-19 yt-dlp low resolution, 7 frames at t=0,0.5,2,8,14,20,26 s; transcript local whisper (spline, fireship) or captions (sizzle)",
+   "note": "The Sizzle founder take (04:30 to 05:05): a founder in his room admits the raw takes are rough and names the exact result, a clean one-minute launch video. Candid, specific, real footage of a real person. Transcript is from the video's auto-captions."
+  },
+  {
+   "id": "spline-intro",
+   "url": "https://www.youtube.com/watch?v=sIfP9h-H23s",
+   "private": "anchors-private/spline-intro",
+   "captured": "2026-11-19 yt-dlp low resolution, 7 frames at t=0,0.5,2,8,14,20,26 s; transcript local whisper (spline, fireship) or captions (sizzle)",
+   "note": "Ordinary Folk, Introducing Spline (first 30 s): a story hook ('once upon a time, designers lived in a flat world'), a turn ('until now') and a payoff that shows the real 3D design tool. Strong visual continuity and scene-to-scene rhythm."
+  },
+  {
+   "id": "fireship-redis",
+   "url": "https://www.youtube.com/watch?v=G1rOthIU-uo",
+   "private": "anchors-private/fireship-redis",
+   "captured": "2026-11-19 yt-dlp low resolution, 7 frames at t=0,0.5,2,8,14,20,26 s; transcript local whisper (spline, fireship) or captions (sizzle)",
+   "note": "Fireship, Redis in 100 Seconds (first 30 s): PROVISIONAL pacing anchor pending a human pick. A fact on screen every few seconds, real code and diagrams, a clear setup, a spoken voice with a point of view."
+  }
+ ]
+}

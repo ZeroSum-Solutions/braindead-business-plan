@@ -1,0 +1,612 @@
+{
+  "all_ok": true,
+  "checked": 19,
+  "mode": "expect-fail",
+  "reports": [
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E13"
+      ],
+      "failed_rules": [
+        "E13",
+        "E16"
+      ],
+      "file": "bad/bad-brand-voice.eml",
+      "findings": [
+        {
+          "level": "fail",
+          "message": "banned phrase (claims.md): 'game-changer'",
+          "rule": "E13"
+        },
+        {
+          "level": "fail",
+          "message": "banned phrase (claims.md): 'revolutionize'",
+          "rule": "E13"
+        },
+        {
+          "level": "fail",
+          "message": "word we do not use (voice.md): 'revolutionize'",
+          "rule": "E13"
+        },
+        {
+          "level": "fail",
+          "message": "word we do not use (voice.md): 'game-changer'",
+          "rule": "E13"
+        },
+        {
+          "level": "fail",
+          "message": "exclamation mark (voice.md: plain punctuation)",
+          "rule": "E13"
+        },
+        {
+          "level": "fail",
+          "message": "the message does not state the connection recorded for this relationship",
+          "rule": "E16"
+        }
+      ],
+      "kind": "warm",
+      "limit": 150,
+      "pass": false,
+      "sha256": "f1d2a080ce33a6a0a6b793f246b652456d7547b94a1b9c50054e9bcc224343c3",
+      "step": 1,
+      "words": 50
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E10"
+      ],
+      "failed_rules": [
+        "E10"
+      ],
+      "file": "bad/bad-cold-first-line-no-url.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        },
+        {
+          "level": "fail",
+          "message": "the first line does not carry the source URL",
+          "rule": "E10"
+        },
+        {
+          "level": "fail",
+          "message": "the first line does not use the words of the source quote",
+          "rule": "E10"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": false,
+      "sha256": "86c4df735448f0eb91d9680b3e016cadb07a232e6521d1eb8f45b65c5234c8a8",
+      "step": 1,
+      "words": 58
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E06"
+      ],
+      "failed_rules": [
+        "E06"
+      ],
+      "file": "bad/bad-cold-no-address.eml",
+      "findings": [
+        {
+          "level": "fail",
+          "message": "no postal address in a cold message",
+          "rule": "E06"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": false,
+      "sha256": "85caa2c3530103ae38e85a653c4d1224068b80d7464963cfaaffb3a3e1e91df3",
+      "step": 1,
+      "words": 65
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E10"
+      ],
+      "failed_rules": [
+        "E10"
+      ],
+      "file": "bad/bad-cold-no-source.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        },
+        {
+          "level": "fail",
+          "message": "source URL 'http://localhost:8099/page' is not a public https page",
+          "rule": "E10"
+        },
+        {
+          "level": "fail",
+          "message": "the first line does not carry the source URL",
+          "rule": "E10"
+        },
+        {
+          "level": "fail",
+          "message": "the first line does not use the words of the source quote",
+          "rule": "E10"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": false,
+      "sha256": "52b1fbdef6351192a62b26281a1f463277bb56d0abe56840177d68dbee753848",
+      "step": 1,
+      "words": 72
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E11"
+      ],
+      "failed_rules": [
+        "E11"
+      ],
+      "file": "bad/bad-cold-not-blocked.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        },
+        {
+          "level": "fail",
+          "message": "blocked_until is [], expected ['ZAB-51', 'ZAB-40', 'ZAB-41']",
+          "rule": "E11"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": false,
+      "sha256": "b18d53c8730bf8637c4fcfdaf92e589bb1d9cdee37d7415657ad927b571145e7",
+      "step": 1,
+      "words": 72
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E07"
+      ],
+      "failed_rules": [
+        "E07"
+      ],
+      "file": "bad/bad-cold-too-long.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        },
+        {
+          "level": "fail",
+          "message": "132 words; the limit for cold mail is 120",
+          "rule": "E07"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": false,
+      "sha256": "f65af974c0995c47c389c9031662ec788c42294bf7e59d28554679f27e3cf23f",
+      "step": 1,
+      "words": 132
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E12"
+      ],
+      "failed_rules": [
+        "E10",
+        "E12"
+      ],
+      "file": "bad/bad-fake-familiarity.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        },
+        {
+          "level": "fail",
+          "message": "the first line does not carry the source URL",
+          "rule": "E10"
+        },
+        {
+          "level": "fail",
+          "message": "the first line does not use the words of the source quote",
+          "rule": "E10"
+        },
+        {
+          "level": "fail",
+          "message": "fake familiarity: 'Love your'",
+          "rule": "E12"
+        },
+        {
+          "level": "fail",
+          "message": "fake familiarity: 'big fan'",
+          "rule": "E12"
+        },
+        {
+          "level": "fail",
+          "message": "fake familiarity: 'hope you'",
+          "rule": "E12"
+        },
+        {
+          "level": "fail",
+          "message": "fake familiarity: 'I came across'",
+          "rule": "E12"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": false,
+      "sha256": "57ada41e15a47ae89a992fa59ab41df0dfa9e55a26e16c7cecac1fc020a7e8be",
+      "step": 1,
+      "words": 63
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E01"
+      ],
+      "failed_rules": [
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E16"
+      ],
+      "file": "bad/bad-html-pixel.eml",
+      "findings": [
+        {
+          "level": "fail",
+          "message": "message is multipart (plain text only: one text/plain part)",
+          "rule": "E01"
+        },
+        {
+          "level": "fail",
+          "message": "content type is multipart/alternative, not text/plain",
+          "rule": "E01"
+        },
+        {
+          "level": "fail",
+          "message": "the message is not signed with the sender's full name",
+          "rule": "E02"
+        },
+        {
+          "level": "fail",
+          "message": "no ask found (one reply-sized question or request is required)",
+          "rule": "E03"
+        },
+        {
+          "level": "fail",
+          "message": "no opt-out line (tell the reader how to stop the mail)",
+          "rule": "E05"
+        },
+        {
+          "level": "fail",
+          "message": "the message does not state the connection recorded for this relationship",
+          "rule": "E16"
+        }
+      ],
+      "kind": "warm",
+      "limit": 150,
+      "pass": false,
+      "sha256": "5c339c75ba2a7b5cb01a361adfa7a445b0c360a41b1607e2a770e399a6d3fea1",
+      "step": 1,
+      "words": 4
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E03"
+      ],
+      "failed_rules": [
+        "E03"
+      ],
+      "file": "bad/bad-no-ask.eml",
+      "findings": [
+        {
+          "level": "fail",
+          "message": "no ask found (one reply-sized question or request is required)",
+          "rule": "E03"
+        }
+      ],
+      "kind": "warm",
+      "limit": 150,
+      "pass": false,
+      "sha256": "2ea40be8b8d137c17a3c0fb92ea5c7d80cce7d9a9d28d3111585511de2ccfa5b",
+      "step": 1,
+      "words": 76
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E05"
+      ],
+      "failed_rules": [
+        "E05"
+      ],
+      "file": "bad/bad-no-optout.eml",
+      "findings": [
+        {
+          "level": "fail",
+          "message": "no opt-out line (tell the reader how to stop the mail)",
+          "rule": "E05"
+        }
+      ],
+      "kind": "warm",
+      "limit": 150,
+      "pass": false,
+      "sha256": "4ae596520aeb4b70ef8b9d99b796bcc0dfec2b2d81abc63bdf4928842d4aa93b",
+      "step": 1,
+      "words": 73
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E09"
+      ],
+      "failed_rules": [
+        "E09",
+        "E16"
+      ],
+      "file": "bad/bad-price.eml",
+      "findings": [
+        {
+          "level": "fail",
+          "message": "a price: '$7'",
+          "rule": "E09"
+        },
+        {
+          "level": "fail",
+          "message": "price wording: 'price' (price_approved is False)",
+          "rule": "E09"
+        },
+        {
+          "level": "fail",
+          "message": "a currency symbol",
+          "rule": "E09"
+        },
+        {
+          "level": "fail",
+          "message": "the message does not state the connection recorded for this relationship",
+          "rule": "E16"
+        }
+      ],
+      "kind": "warm",
+      "limit": 150,
+      "pass": false,
+      "sha256": "9de7e710084e3b40ec53ec672357e99a95fe972d3ac1366c9376c9bda1ee6dc4",
+      "step": 1,
+      "words": 53
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E08"
+      ],
+      "failed_rules": [
+        "E08",
+        "E16"
+      ],
+      "file": "bad/bad-promise.eml",
+      "findings": [
+        {
+          "level": "fail",
+          "message": "promise or time-to-result wording: 'guarantee'",
+          "rule": "E08"
+        },
+        {
+          "level": "fail",
+          "message": "promise or time-to-result wording: 'you will get'",
+          "rule": "E08"
+        },
+        {
+          "level": "fail",
+          "message": "promise or time-to-result wording: 'in 30 days'",
+          "rule": "E08"
+        },
+        {
+          "level": "fail",
+          "message": "the message does not state the connection recorded for this relationship",
+          "rule": "E16"
+        }
+      ],
+      "kind": "warm",
+      "limit": 150,
+      "pass": false,
+      "sha256": "290dac3993f7d86e1baf3153c47ee628ea3810b21db1b72f7c5b5decdb7e6cfc",
+      "step": 1,
+      "words": 53
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E14"
+      ],
+      "failed_rules": [
+        "E14"
+      ],
+      "file": "bad/bad-real-address.eml",
+      "findings": [
+        {
+          "level": "fail",
+          "message": "'someone@gmail.com' is a real-looking address; drafts in the repo use .invalid fixtures and a recipient_ref",
+          "rule": "E14"
+        }
+      ],
+      "kind": "warm",
+      "limit": 150,
+      "pass": false,
+      "sha256": "8f2532be61cfc849bb88e32e78ecfb0c6227f6742e87d29f6d445c3ba0d3e35a",
+      "step": 1,
+      "words": 90
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E15"
+      ],
+      "failed_rules": [
+        "E15"
+      ],
+      "file": "bad/bad-subject.eml",
+      "findings": [
+        {
+          "level": "fail",
+          "message": "subject fakes a reply or forward",
+          "rule": "E15"
+        },
+        {
+          "level": "fail",
+          "message": "subject is all caps",
+          "rule": "E15"
+        },
+        {
+          "level": "fail",
+          "message": "subject holds an exclamation mark or emoji",
+          "rule": "E15"
+        },
+        {
+          "level": "fail",
+          "message": "subject uses a spam trigger word",
+          "rule": "E15"
+        }
+      ],
+      "kind": "warm",
+      "limit": 150,
+      "pass": false,
+      "sha256": "50645abdca840fa4d7b5c27136f720b3f0480e0e6a1033f5e2f696b6b395fa29",
+      "step": 1,
+      "words": 90
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E03"
+      ],
+      "failed_rules": [
+        "E03"
+      ],
+      "file": "bad/bad-two-asks.eml",
+      "findings": [
+        {
+          "level": "fail",
+          "message": "2 asks found (one is allowed): Do you know anyone starting a business who would want this? | Could you also book a call with me this week?",
+          "rule": "E03"
+        }
+      ],
+      "kind": "warm",
+      "limit": 150,
+      "pass": false,
+      "sha256": "bb9cc29db545a09441f3bca0d511827b1a5fcdb11f3baaea3a704d656a06fa13",
+      "step": 1,
+      "words": 89
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E04"
+      ],
+      "failed_rules": [
+        "E04"
+      ],
+      "file": "bad/bad-two-links.eml",
+      "findings": [
+        {
+          "level": "fail",
+          "message": "2 links found (one at most): https://example.com/a, https://example.com/b",
+          "rule": "E04"
+        }
+      ],
+      "kind": "warm",
+      "limit": 150,
+      "pass": false,
+      "sha256": "53318e60a523c9198add1c0f39ae3d65934ff479dd1852751328565fd291c588",
+      "step": 1,
+      "words": 79
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E02"
+      ],
+      "failed_rules": [
+        "E02"
+      ],
+      "file": "bad/bad-unnamed-sender.eml",
+      "findings": [
+        {
+          "level": "fail",
+          "message": "From name 'Devin' is not a full person's name",
+          "rule": "E02"
+        }
+      ],
+      "kind": "warm",
+      "limit": 150,
+      "pass": false,
+      "sha256": "5fd2c535b6afbd70bfc560feea017599bd90d3082983d274c8ad6c9a909cd8df",
+      "step": 1,
+      "words": 89
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E16"
+      ],
+      "failed_rules": [
+        "E16"
+      ],
+      "file": "bad/bad-warm-relationship-not-stated.eml",
+      "findings": [
+        {
+          "level": "fail",
+          "message": "the message does not state the connection recorded for this relationship",
+          "rule": "E16"
+        }
+      ],
+      "kind": "warm",
+      "limit": 150,
+      "pass": false,
+      "sha256": "11ad9abd841f23f511646db1478d937b4ba848dfbe04975c84818aadeb64defd",
+      "step": 1,
+      "words": 90
+    },
+    {
+      "as_expected": true,
+      "expected_fail": [
+        "E07"
+      ],
+      "failed_rules": [
+        "E07"
+      ],
+      "file": "bad/bad-warm-too-long.eml",
+      "findings": [
+        {
+          "level": "fail",
+          "message": "211 words; the limit for warm mail is 150",
+          "rule": "E07"
+        }
+      ],
+      "kind": "warm",
+      "limit": 150,
+      "pass": false,
+      "sha256": "95b2754db5530482ceda204e08b6ac551c3cc56129d9b43f89707dbb31197891",
+      "step": 1,
+      "words": 211
+    }
+  ]
+}

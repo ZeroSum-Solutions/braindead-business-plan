@@ -1,0 +1,91 @@
+{
+  "candidate_role": "candidate",
+  "items": {
+    "candidate": {
+      "note": "day1-who-we-are",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "35fee5b290d36d03542e4d62d37ba4533b98be0da708c2ffe3407f65dc0c79c7"
+      },
+      "source_path": "08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/candidate.txt",
+      "source_sha256": "35fee5b290d36d03542e4d62d37ba4533b98be0da708c2ffe3407f65dc0c79c7"
+    },
+    "comparison": {
+      "note": "matched comparison cut",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "3869e348387d1232bf80271a9331beb5a29130c97f9cbde6ffc3e36ffd52d6d8"
+      },
+      "source_path": "08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/comparison.txt",
+      "source_sha256": "3869e348387d1232bf80271a9331beb5a29130c97f9cbde6ffc3e36ffd52d6d8"
+    },
+    "slop-1": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "3129ea988195e7f17b8b7df6e3d9542827ea78074cf6ff8f8d8ab8c3e38cdee9"
+      },
+      "source_path": "08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/slop-1.txt",
+      "source_sha256": "3129ea988195e7f17b8b7df6e3d9542827ea78074cf6ff8f8d8ab8c3e38cdee9"
+    },
+    "slop-2": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "969b52ec05a087ae651380ca0741e626601f5806ee3a1d5e8b759a7a390f7017"
+      },
+      "source_path": "08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/slop-2.txt",
+      "source_sha256": "969b52ec05a087ae651380ca0741e626601f5806ee3a1d5e8b759a7a390f7017"
+    },
+    "slop-3": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "6b467c9224203d54cb4563a7cbc1c6133027ca1fad9d36e4f522bc28eeb861b0"
+      },
+      "source_path": "08-audit/acceptance-01/blind/script/day1-who-we-are/inputs/slop-3.txt",
+      "source_sha256": "6b467c9224203d54cb4563a7cbc1c6133027ca1fad9d36e4f522bc28eeb861b0"
+    }
+  },
+  "kind": "run",
+  "labels": {
+    "carbon": {
+      "A": "slop-2",
+      "B": "candidate",
+      "C": "slop-1",
+      "D": "slop-3",
+      "E": "comparison"
+    },
+    "grok": {
+      "A": "candidate",
+      "B": "slop-2",
+      "C": "slop-1",
+      "D": "comparison",
+      "E": "slop-3"
+    },
+    "opus": {
+      "A": "candidate",
+      "B": "slop-3",
+      "C": "slop-2",
+      "D": "comparison",
+      "E": "slop-1"
+    },
+    "sol": {
+      "A": "slop-1",
+      "B": "slop-2",
+      "C": "candidate",
+      "D": "slop-3",
+      "E": "comparison"
+    }
+  },
+  "modality": "text",
+  "pack_id": "run-script-4d3acdc2",
+  "roster": {
+    "carbon": "google",
+    "grok": "xai",
+    "opus": "anthropic",
+    "sol": "openai"
+  },
+  "seed": "97e7882a9dfeab4bb04d57817a13a023",
+  "type": "script"
+}

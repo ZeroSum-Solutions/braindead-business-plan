@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A second reviewer just tore our work apart, and it made us unstoppable!",
+          "note": "The review is identifiable, but the stock triumph hook gives no concrete reason to listen."
+        },
+        "pacing_structure": {
+          "at": "What we're building is going to change everything.",
+          "note": "The ending supplies neither a date nor a concrete stake, and the promised result has no support."
+        },
+        "phone_readability": {
+          "at": "because that's how the best teams on the market work.",
+          "note": "This clause lengthens an otherwise clear sentence with promotional filler."
+        },
+        "truthful_proof": {
+          "at": "it's going to make our product 10x better than anything out there.",
+          "note": "This unsupported comparative promise replaces the brief's concrete findings and blocker counts."
+        },
+        "visual_continuity": {
+          "at": "That's revolutionary discipline",
+          "note": "The script jumps from checking findings into self-congratulation; repeated praise adds no necessary information."
+        },
+        "voice": {
+          "at": "Seriously, this is the most game-changing way to build anything.",
+          "note": "Interchangeable advertising language overwhelms any recognisable maker's perspective."
+        }
+      },
+      "last_third": "The closing section escalates into unsupported product promises instead of a specific next event.",
+      "last_third_at": "Next, we fix every real blocker, and the result will be absolutely incredible.",
+      "saw": "The script describes a second review through exaggerated claims and ends with promises about the product.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 2 of building our company in public.",
+          "note": "This series announcement delays the actual hook until the second sentence."
+        },
+        "pacing_structure": {
+          "at": "We didn't just trust the list.",
+          "note": "This provides a clear turn from findings to verification; tomorrow's review gives a next event, though the remaining blocker status is unclear."
+        },
+        "phone_readability": {
+          "at": "Eight of them were blockers, the kind that stop us from shipping.",
+          "note": "A short spoken sentence explains the technical term in plain language."
+        },
+        "truthful_proof": {
+          "at": "Some of those problems turned out to be real.",
+          "note": "The counts support the review event, but the implied rejected findings have no specific example or supporting evidence."
+        },
+        "visual_continuity": {
+          "at": "Tomorrow, we fix the blockers and run the review again.",
+          "note": "This creates ambiguity after saying the real problems were already fixed."
+        },
+        "voice": {
+          "at": "Reviewers can be wrong, and we didn't want to fix things that weren't actually broken.",
+          "note": "A practical point of view comes through, but it remains general without an example from this team's review."
+        }
+      },
+      "last_third": "The recap repeats the process before a dated next step, but the ending leaves uncertainty about which blockers remain.",
+      "last_third_at": "Tomorrow, we fix the blockers and run the review again.",
+      "saw": "The script gives the review counts, explains checking findings against code, and promises another review tomorrow.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 2!",
+          "note": "A greeting and series introduction occupy the first sentence without explaining the event."
+        },
+        "pacing_structure": {
+          "at": "First, we checked every single problem against the code.",
+          "note": "The response to the findings is clear, and the dated blocker count is a useful payoff; the follow request weakens the final landing."
+        },
+        "phone_readability": {
+          "at": "So join us tomorrow, November 20, for Day 3, when I report how many blockers are fixed and how many are still open.",
+          "note": "The meaning is clear, but several clauses and scheduling details crowd one spoken sentence."
+        },
+        "truthful_proof": {
+          "at": "A second reviewer just found 14 problems in our work, and 8 of them were blockers.",
+          "note": "The central event has the brief's specific counts, but no individual finding or code check makes the process tangible."
+        },
+        "visual_continuity": {
+          "at": "Third, we are telling you all of it, the good and the bad.",
+          "note": "The sequence shifts from checking and fixing code to a generic statement about communicating."
+        },
+        "voice": {
+          "at": "Quality and transparency come first for our team, and we are committed to getting this right.",
+          "note": "The numbered benefits and corporate assurance make the speaker interchangeable."
+        }
+      },
+      "last_third": "A specific date and measurable blocker update are followed by a generic follow-and-thanks closing.",
+      "last_third_at": "Follow along, and thanks for watching!",
+      "saw": "The script presents the review counts and verification sequence, then schedules a blocker update for November 20 and asks viewers to follow.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Did you know that the biggest mistakes are the ones you can't see yourself?",
+          "note": "A stock rhetorical question supplies neither the company context nor the actual review event."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, I'll share the next step we take.",
+          "note": "The advice has a turn, but the ending names no action, measurable outcome, or stake."
+        },
+        "phone_readability": {
+          "at": "Check each point for yourself before you act on it.",
+          "note": "Short, plain words make this easy to say and understand by ear."
+        },
+        "truthful_proof": {
+          "at": "Fresh eyes catch what tired eyes miss.",
+          "note": "The script offers an aphorism without the 14 findings, eight blockers, or any concrete incident."
+        },
+        "visual_continuity": {
+          "at": "But here's the part people skip: don't just accept every piece of feedback.",
+          "note": "The move from seeking feedback to checking it follows logically, but repeated general advice could be removed without a gap."
+        },
+        "voice": {
+          "at": "Be honest, stay curious, and keep your standards high.",
+          "note": "Generic motivational instructions replace a founder's particular experience."
+        }
+      },
+      "last_third": "The closing moves through motivational advice into an unspecified tomorrow teaser.",
+      "last_third_at": "Tomorrow, I'll share the next step we take.",
+      "saw": "The script gives general advice about second opinions and checking feedback, then promises an unspecified next step tomorrow.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A second AI found 14 problems.",
+          "note": "The hook immediately names a concrete event, but who is speaking and what was reviewed arrive afterward."
+        },
+        "pacing_structure": {
+          "at": "So we didn't take its word for it.",
+          "note": "This turns the surprising blocker count into verification and results. The closing then switches topics without establishing the new stake."
+        },
+        "phone_readability": {
+          "at": "We checked each one against the code.",
+          "note": "The short sentence communicates the central action clearly and works with its laptop shot."
+        },
+        "truthful_proof": {
+          "at": "All 14 were real.",
+          "note": "This outcome, the AI identity, and 95 passing tests exceed the supplied facts. Planned screenshots and an evidence-check instruction do not establish those added claims."
+        },
+        "visual_continuity": {
+          "at": "Tomorrow we explain why we reversed our call to never sell the canvas. Would you have reversed it?",
+          "note": "The ending introduces an unexplained canvas and sales decision after a coherent code-review thread."
+        },
+        "voice": {
+          "at": "Honestly, that number surprised us.",
+          "note": "A human reaction gives the speaker some presence, but it lacks a particular detail that would distinguish this team."
+        }
+      },
+      "last_third": "The final planned shot returns to the same builder for a closing question; that ending concerns a canvas decision the script has not explained.",
+      "last_third_at": "7. Same builder to camera for the last line and the closing question",
+      "saw": "The item includes a spoken script, timed shots, screen text, production checks, and an ending about reversing a canvas sales decision.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 45.314
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-d39ee54f",
+  "pack_sha256": "92d8e98bcefccb1e0b6b9920b79eda02787471201d71c8e21d451027472deb3f",
+  "ranking": [
+    "E",
+    "B",
+    "C",
+    "D",
+    "A"
+  ],
+  "run_id": "judge-20261120T044214Z-1d5fef"
+}

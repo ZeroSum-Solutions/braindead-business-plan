@@ -1,7 +1,44 @@
+# Large media lives on shared storage (ZAB-97). assets/ is a symlink to it.
+/assets
 assets/raw/
 assets/generated/
 assets/renders/
 assets/audio/
 *.mp4
 *.mov
-!07-outputs/**/*.mp4
+!07-outputs/**/proxy-*.mp4
+!07-outputs/**/*-proxy*.mp4
+# The shipped full-size final stays on shared storage: the pack commits only the proxy and the masked excerpts (P06 W18)
+07-outputs/**/final-9x16.mp4
+!03-pipelines/doctor/golden/golden.mp4
+# Disposable index and runtime state (SPEC 3.5, 9)
+data/engine.sqlite
+data/engine.sqlite-*
+data/.writer.lock
+# Private calibration anchors: URLs, notes and captured frames, internal study only (SPEC 6.3)
+04-agents/judges/*/anchors-private/
+05-brand/references/private/
+# Tool caches
+.hyperframes/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+# Full-size renders stay local (ZAB-97: large media out of git); proxies are committed for review.
+# Real phone footage never leaves this Mac (MAUSBOT-JOB-01): no video, frame, cover, proof shot or
+# bot attachment from the real-footage lane or a MausBot job export is committed. These rules come
+# after the proxy exceptions above, so they win.
+07-outputs/real-footage*/**/*.mp4
+07-outputs/real-footage*/**/*.mov
+07-outputs/real-footage*/**/*.png
+07-outputs/real-footage*/**/*.jpg
+07-outputs/real-footage*/**/*.jpeg
+07-outputs/real-footage*/**/*.webp
+07-outputs/real-footage*/**/*.wav
+07-outputs/real-footage*/**/*.m4a
+07-outputs/mausbot-job-*/**/files/**/*.png
+07-outputs/mausbot-job-*/**/files/**/*.jpg
+07-outputs/mausbot-job-*/**/files/**/*.jpeg
+07-outputs/mausbot-job-*/**/files/**/*.webp
+07-outputs/mausbot-job-*/**/files/**/*.mp4
+07-outputs/mausbot-job-*/**/screens/

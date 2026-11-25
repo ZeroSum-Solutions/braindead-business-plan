@@ -1,0 +1,27 @@
+## How do I fix my costliest business workflow using software I already pay for?
+
+Start by finding the one workflow that costs you the most time or money, then map where it breaks. Most of the fix usually comes from settings, automations and integrations in tools you already own. We configure those tools to remove manual steps, and we only suggest new software if the current tools cannot do the job.
+
+### What do you actually do?
+
+We review the workflow with you, list the software you already pay for, and rebuild the workflow inside those tools. That can mean setting up automations, connecting two systems that do not talk to each other, cleaning up forms and templates, or training your staff to use features they have not been using.
+
+We do not sell software or take a commission from any vendor. The aim is a workflow your team can run without us.
+
+### How does it work, step by step?
+
+1. **Choose the workflow.** We agree with you which process is the costliest, such as quoting, invoicing, scheduling or onboarding new customers.
+2. **Map the current steps.** We watch how the work is done today and write down each step, who does it and where it waits.
+3. **Audit your tools.** We check what your current subscriptions can already do, using the vendors' own documentation.
+4. **Rebuild the workflow.** We change settings, add automations and connect systems, testing each change before your team relies on it.
+5. **Hand over.** We train your staff and give you written notes on how the workflow runs and how to change it.
+
+### What does it cost, and what if it does not work?
+
+The cost is your time and our fee. You will need to spend time with us explaining the workflow and testing the changes. We set the fee after the first review, once we know the scope, and we put it in writing before any work begins. We do not publish a standard price because the work depends on your tools and your process.
+
+If the tools you already pay for cannot fix the problem, we tell you so and explain what is missing. You decide whether to add something new. We do not make changes you have not approved, and the written notes remain yours either way.
+
+### Who is this for?
+
+It suits established small businesses with a clear process that is slow or error-prone and that already use common business software. It does not suit businesses that want a full custom software build, or those without any existing tools to work with.

@@ -1,0 +1,75 @@
+{
+  "template": "product-v1",
+  "version": "1.0.0",
+  "format": {
+    "16x9": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_s": 65,
+      "scenes": 8
+    },
+    "9x16": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 25,
+      "scenes": 5
+    },
+    "1x1": {
+      "width": 1080,
+      "height": 1080,
+      "fps": 30,
+      "duration_s": 25,
+      "scenes": 5
+    },
+    "codec": "h264 High yuv420p, CBR about 9 Mbps, closed GOP of 30, AAC 48 kHz stereo, -14 LUFS"
+  },
+  "builder": "template.py (scene_html, layout, timeline_js); driven by 03-pipelines/product (engine product build)",
+  "scene_kinds": [
+    "hook",
+    "inbox",
+    "thread",
+    "draft",
+    "approve",
+    "agents",
+    "phone",
+    "close"
+  ],
+  "editable_by_reviewer_note": [
+    "headline",
+    "support",
+    "kicker",
+    "ring"
+  ],
+  "footage": {
+    "slot": "full-frame under the hook scene",
+    "default": "assets/generated/broll-01/clip.mp4 (Higgsfield job 25e3ae18-61c0-485d-85e1-00c825b1b83d)",
+    "kinds": [
+      "phone",
+      "screen_recording",
+      "internal_rehearsal"
+    ],
+    "swap_command": "bin/engine product swap-footage <clip.mp4> --kind phone",
+    "normalised_to": "each aspect, cover crop, 30 fps, no audio, cut to the hook length"
+  },
+  "label": {
+    "lines": [
+      "SIMPLIFIED RECREATION",
+      "PILOT BUILD  /  INVENTED BUSINESS"
+    ],
+    "on_screen": "every scene, every aspect"
+  },
+  "gates": {
+    "name": "NAME PENDING unless brand.json name_approved is true and a name is set",
+    "price": "PRICE PENDING unless price_approved is true and the scene carries a price"
+  },
+  "safe_zone": {
+    "9x16": "05-brand/safe-zones.json adopted bands: x 120-888 for y 288-840, x 120-780 for y 840-1248",
+    "16x9": "90 percent title-safe area (x 96, y 54 insets)",
+    "1x1": "90 percent title-safe area (54 px insets)"
+  },
+  "tokens": "05-brand/brand.json through tokens_css(); no hex, font or radius is typed in the template",
+  "fonts": "Cormorant Garamond 300 stands in for Lyondisplay App until it is licensed; Inter; Roboto Mono",
+  "rights": "UI is recreated from the real pilot build with invented business data; no third-party material; music bed is own work (assets/audio/LICENCES.md)"
+}

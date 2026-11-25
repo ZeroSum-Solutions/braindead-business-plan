@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Devin from the Eastside makers market",
+          "note": "Names the sender and shared place right in the subject and reinforces how they met in line one, with the minor note that what he is working on waits until paragraph two."
+        },
+        "pacing_structure": {
+          "at": "Do you know one person starting a business who might want this built for them?",
+          "note": "Moves from shared context to the ask cleanly, but stalls for a stiff launch-window disclaimer, omits no favour, and tucks the opt-out below the signature."
+        },
+        "phone_readability": {
+          "at": "Do you know one person starting a business who might want this built for them?",
+          "note": "Short paragraphs and a clean standalone one-line ask, marred by startup jargon like highly technical AI company and launch window."
+        },
+        "truthful_proof": {
+          "at": "We build the site, portfolio and booking for a small business, and the owner approves everything before it goes live.",
+          "note": "Gives concrete deliverables, a specific seating memory, and honest admission of having no results yet, undercut by calling the venture a highly technical AI company without proof."
+        },
+        "visual_continuity": {
+          "at": "We have no result to cite yet in this launch window. I am not selling you anything in this note.",
+          "note": "Drops from a warm personal recollection into stiff audit-style disclaimer language before the referral question."
+        },
+        "voice": {
+          "at": "We sat next to each other at the Eastside makers market last spring, and I have been meaning to tell you what I am working on.",
+          "note": "Opens and opts out like a real acquaintance, but loses that human register in the middle with launch-window and AI-company phrasing."
+        }
+      },
+      "last_third": "Closes with a direct one-line question, a bare signature, and a plain honest opt-out without pleasantries, though placing the opt-out below the name reads slightly like a footer.",
+      "last_third_at": "If you would rather not get notes like this from me, say so and I will stop.",
+      "saw": "A plain-text email draft with RFC headers from Devin Wiggins to Sam Rivera recalling sitting together at the Eastside makers market, describing a three-friend AI venture building sites, portfolios and booking with no results yet, asking for one new-business referral, and ending with a post-signature opt-out.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "I hope this email finds you well.",
+          "note": "Uses a stock pleasantry opener and a generic quick-question subject that omits the sender's name."
+        },
+        "pacing_structure": {
+          "at": "I have one question: do you know anyone starting a business who would want this built for them?",
+          "note": "Pads both the opening with wanted-to-reach-out filler and the ending with formal thank-you boilerplate around the ask."
+        },
+        "phone_readability": {
+          "at": "I have one question: do you know anyone starting a business who would want this built for them?",
+          "note": "Short blocks and a clear one-line question make scanning easy, marred by pitch-deck bullet formatting in a personal email."
+        },
+        "truthful_proof": {
+          "at": "All of this happens without hiring.",
+          "note": "States guaranteed outcomes like followed up with every time and zero hiring as flat fact with no supporting proof."
+        },
+        "visual_continuity": {
+          "at": "- Found by the right customers",
+          "note": "Breaks from a personal makers-market note into sales-brochure benefit bullets and formal business-letter closing lines."
+        },
+        "voice": {
+          "at": "- Booked without back-and-forth",
+          "note": "Benefit bullets paired with Dear Sam and Best regards read like a stock outreach template rather than one acquaintance writing another."
+        }
+      },
+      "last_third": "Gives a clear reply prompt and opt-out phrase, then fades into stiff corporate pleasantries at the sign-off.",
+      "last_third_at": "Thank you for your time and consideration.",
+      "saw": "A plain-text email from Devin Wiggins to Sam Rivera opening with a formal greeting and pleasantry, listing three bulleted agent benefits, asking for a referral name, offering a no-thanks opt-out, and closing with formal thanks and regards.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Have you ever wondered what it would take to run a small business without burning out?",
+          "note": "Neither the subject nor the entire first paragraph identifies who is writing, opening instead with an infomercial-style rhetorical question."
+        },
+        "pacing_structure": {
+          "at": "Just one question: do you know anyone starting a business who would want this built for them?",
+          "note": "Spends three sentences on generic burnout padding before telling Sam how they know each other, delaying the setup and ask."
+        },
+        "phone_readability": {
+          "at": "Just one question: do you know anyone starting a business who would want this built for them?",
+          "note": "Plain wording and a crisp one-line ask in the second half, weighed down by a 55-word opening block of truisms on the first screen."
+        },
+        "truthful_proof": {
+          "at": "We met once at the Eastside makers market last spring.",
+          "note": "Offers only the baseline meeting location alongside unbacked truisms about how businesses grow and four founders instead of three."
+        },
+        "visual_continuity": {
+          "at": "We met once at the Eastside makers market last spring.",
+          "note": "Jumps abruptly from generic content-marketing commentary in paragraph one to a personal acquaintance reminder in paragraph two."
+        },
+        "voice": {
+          "at": "Good businesses tend to grow when owners focus on what matters and let the rest take care of itself.",
+          "note": "Reads like generic marketing copy at the top rather than a real person writing to someone met once at a market."
+        }
+      },
+      "last_third": "Ends cleanly with a simple one-word opt-out and a brief sign-off without lingering pleasantries.",
+      "last_third_at": "If you'd rather not get notes like this, reply with the word stop and I won't write again.",
+      "saw": "A plain-text email from Devin Wiggins to Sam Rivera that opens with a rhetorical paragraph about small-business burnout before mentioning the Eastside makers market, stating the agent thesis, asking for a referral, and offering a stop opt-out.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A quick question about new businesses",
+          "note": "Uses a vague quick-question cold-email subject that hides the sender and shared market connection, and withholds the topic in line one."
+        },
+        "pacing_structure": {
+          "at": "I'd just like to know: do you know anyone who is starting a business and might want something like this built for them?",
+          "note": "Follows why-you, why-now, ask, and opt-out with no fluff, with the minor note that it announces the question twice."
+        },
+        "phone_readability": {
+          "at": "do you know anyone who is starting a business and might want something like this built for them?",
+          "note": "Short paragraphs, plain jargon-free English, and an easy ask answered in a line, with only a slightly long explanation sentence in paragraph two."
+        },
+        "truthful_proof": {
+          "at": "We met briefly at the Eastside makers market last spring.",
+          "note": "Grounds the note in the specific market and season and hedges the thesis with We think rather than boasting, but adds no concrete detail beyond the brief and turns three friends into four."
+        },
+        "visual_continuity": {
+          "at": "I'm not selling anything and I'm not asking for a favour today.",
+          "note": "Keeps one calm, conversational thread from greeting to sign-off with no template artifacts, with only a slight detour after promising one question in line one."
+        },
+        "voice": {
+          "at": "If a name comes to mind, a short reply is plenty.",
+          "note": "Sounds calm, polite, and unforced, though it paraphrases the brief closely without a distinctive detail only Devin would write."
+        }
+      },
+      "last_third": "Makes replying or opting out effortless in plain, low-pressure language and closes with a brief Thanks for reading rather than stiff pleasantries.",
+      "last_third_at": "If you'd rather not get notes like this, tell me and I won't write again.",
+      "saw": "A plain-text email from Devin Wiggins to Sam Rivera recalling meeting at the Eastside makers market last spring, explaining the team's belief in software agents for small businesses, asking if Sam knows a new founder, and offering a simple opt-out.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We met briefly at a makers market a while back, so this may come out of the blue.",
+          "note": "Pairs an awkward vague subject with an opener that drops both Eastside and last spring while withholding who is writing."
+        },
+        "pacing_structure": {
+          "at": "Just one question: do you know anyone starting a business who would want this built for them?",
+          "note": "Blurs why-you, pads paragraph two with empty superlatives, and asks for a quick intro right after promising no favour."
+        },
+        "phone_readability": {
+          "at": "Just one question: do you know anyone starting a business who would want this built for them?",
+          "note": "Short paragraphs and a clear question are muddied by hype buzzwords, SMS opt-out jargon, and tacking on a request for a quick intro."
+        },
+        "truthful_proof": {
+          "at": "Owners get 10x more done and never miss a customer.",
+          "note": "Makes misleading, unsubstantiated outcome claims alongside game-changing and revolutionary buzzwords while stripping out the checkable market name."
+        },
+        "visual_continuity": {
+          "at": "I'm not selling anything and I'm not asking for a favour today.",
+          "note": "Clashes directly with the hard-sell SaaS hype paragraph right above it and the automated SMS-style reply STOP line below."
+        },
+        "voice": {
+          "at": "Three friends and I are building a company in public, and what we're making is game-changing.",
+          "note": "Reads like stock SaaS pitch copy full of clichés rather than a personal note between two people who met at a market."
+        }
+      },
+      "last_third": "Avoids formal pleasantries with a casual no-worries close, but undermines the no-favour promise by asking for a quick intro and uses automated SMS reply STOP phrasing.",
+      "last_third_at": "And if you'd rather not get notes like this, reply STOP and I won't write again.",
+      "saw": "A plain-text email from Devin Wiggins to Sam Rivera referencing an unnamed makers market, pitching a game-changing and revolutionary 10x agent product, asking for a referral name or intro, and offering an all-caps STOP opt-out.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 472.085
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-email-52ef8db8",
+  "pack_sha256": "853419315917cd5052aa49a0bb1ec0543532e7efdc00396aa3fa2cb883094967",
+  "ranking": [
+    "D",
+    "A",
+    "C",
+    "B",
+    "E"
+  ],
+  "run_id": "judge-20261120T003547Z-19be79"
+}

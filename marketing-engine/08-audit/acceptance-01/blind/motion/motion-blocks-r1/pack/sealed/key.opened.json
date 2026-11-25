@@ -1,0 +1,98 @@
+{
+  "brief_sha256": "fdcb6fc4fd4397fe16fb0b3bdab38047ea7357c6aca8a9ad51b9d7e52551afd2",
+  "candidate_role": "candidate",
+  "items": {
+    "candidate": {
+      "note": "motion-blocks-r1",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "100dc146af8ae0c4ab1f02945f75ec1671f4a7237730ed8e20eaae402c03b7d2",
+        "frames/002.png": "ef5dbfcdb8b615560041ddf549598833e11ca7e69682f90c37a7912eea73db90",
+        "frames/003.png": "df52e48f55d21fc58ba5ab3c0258550d7dffdc6161f8ef239f7d19b5778ff776",
+        "timeline.json": "efc3955057058d2f346417d28424ad1f42262a4c5b31e336dcdf538a30cfc4d7"
+      },
+      "source_path": "06-templates/motion/_reports/judge-pack",
+      "source_sha256": "077698057eb9811c002438ad6f31f84d3c45704394a2c8f802ba3b5222ffbaba"
+    },
+    "comparison": {
+      "note": "matched comparison cut",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "4249f96de028dfcb7273b70063860e2f3d754e928c33ce7cd73591467ea880ca",
+        "frames/002.png": "7afe33182bcd16138df711083783be34bc30fbb92e6625836a5d83b1c33d1a85",
+        "frames/003.png": "00bdf510dfd3c551e6cdadffd090111613f81c7aeab86794093f9819ee6e801b",
+        "timeline.json": "efc3955057058d2f346417d28424ad1f42262a4c5b31e336dcdf538a30cfc4d7"
+      },
+      "source_path": "08-audit/acceptance-01/blind/motion/_matched/comparison",
+      "source_sha256": "08a280f1748f355f7c76b94ef19c4070cad15a7371e85a952661a56d44e5e815"
+    },
+    "slop-1": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "b97242d855d3ed74d157e686cd8e67f21c6bf0826ce4072ae34a34c0f3a2a2cc",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/motion/slop/slop-1.png",
+      "source_sha256": "d3f8693a8df42aa6e92a30a7ff7ea7a3062c81da5e0acd4c92c26494df703c2f"
+    },
+    "slop-2": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "acf2904f11a091f7cdf359a5aebb527dd0f8bb947f9c298c26ff76cbfa1b48bc",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/motion/slop/slop-2.png",
+      "source_sha256": "c3fcda6b4e6a384a95dfb638a17699e61fd4d86aae8cc17d836a066242986c96"
+    },
+    "slop-3": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "e9125d188c0eb5834c03f8c1b443951259e3e86ba084b919ac45868d19331538",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/motion/slop/slop-3.png",
+      "source_sha256": "965ab19986f13447e4079d79b482bc41078756d40010c0fbef2d010bc446adb9"
+    }
+  },
+  "judge_pack_sha256": {
+    "carbon": "c930407d0c2a7013315d552c67bd4205c8e2bd9c35e8f61443ca6e7aeca7f98e",
+    "opus": "3f2bde08223f419495cc68d3eae7c850e4b7e1a90dfe822d1c9df25fbd745d4c",
+    "sol": "8935f31eb6b3e8d9325a0aac66c83ed0373390fdf64db546b90a925205b01a53"
+  },
+  "kind": "run",
+  "labels": {
+    "carbon": {
+      "A": "candidate",
+      "B": "slop-3",
+      "C": "slop-1",
+      "D": "slop-2",
+      "E": "comparison"
+    },
+    "opus": {
+      "A": "slop-1",
+      "B": "slop-2",
+      "C": "comparison",
+      "D": "slop-3",
+      "E": "candidate"
+    },
+    "sol": {
+      "A": "slop-3",
+      "B": "candidate",
+      "C": "comparison",
+      "D": "slop-2",
+      "E": "slop-1"
+    }
+  },
+  "modality": "frames",
+  "pack_id": "run-motion-ef762282",
+  "roster": {
+    "carbon": "google",
+    "opus": "anthropic",
+    "sol": "openai"
+  },
+  "seed": "719fcca4fba023d1f7aebf068f19a310",
+  "type": "motion"
+}

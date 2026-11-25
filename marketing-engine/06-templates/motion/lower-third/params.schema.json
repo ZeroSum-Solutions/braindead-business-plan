@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-motion-block/lower-third/params",
+  "title": "lower-third parameters",
+  "description": "Label and one line that names what the viewer is looking at.",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "title": "Kicker (mono, small)",
+      "default": "On screen",
+      "maxLength": 28
+    },
+    "line": {
+      "type": "string",
+      "title": "Line (plain words, what it means)",
+      "default": "Real check output, drawn as a terminal",
+      "maxLength": 64
+    }
+  },
+  "additionalProperties": false,
+  "x-block": "lower-third",
+  "x-duration_s": 3.5,
+  "x-canvas": "1080x1920@30"
+}

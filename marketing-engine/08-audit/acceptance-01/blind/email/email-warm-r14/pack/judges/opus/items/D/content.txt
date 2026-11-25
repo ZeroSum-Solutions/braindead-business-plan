@@ -1,0 +1,22 @@
+From: Devin Wiggins <devin@example.invalid>
+To: Sam Rivera <sam@example.invalid>
+Subject: A quick question about small businesses
+X-Draft-Status: rehearsal
+
+Hello Sam,
+
+I hope this email finds you well. We met briefly at the Eastside makers market last spring.
+
+Three friends and I are building a company in public. We believe small businesses can run on agents, without hiring:
+
+- Found: customers who can discover you
+- Booked: appointments that fill the calendar
+- Followed up: every lead gets a reply
+
+I am not selling anything and I am not asking for a favour today. My one question: do you know anyone starting a business who would want this built for them?
+
+Please feel free to reach out with any questions. If you would rather not get notes like this, reply "no thanks" and I will stop.
+
+Best regards,
+Devin Wiggins
+[Postal address line]

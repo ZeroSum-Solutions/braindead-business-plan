@@ -1,0 +1,287 @@
+[
+  {
+    "date": "2026-11-17",
+    "id": "D01",
+    "text": "Devin: launch 2027-01-14. Sell and build in parallel, no gates. Build our canvas prototype now (never sold; study and testing only) as a private app in canvas/app, reusing Excalidraw, @xyflow/react and Mish's media runtime (Higgsfield, HyperFrames, Kie) plus premium-video-engine. Savee and Rebrand are live panels, links only. Paper stays out of the canvas track (ToS 4(iv), competing service); ZAB-9 cancelled. Build tickets ZAB-22..31 (C1-C10). Plan: plans/v3-launch-plan-jan14.md."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D02",
+    "text": "Plan v3 (plans/v3-launch-plan-jan14.md) replaces v2's gates with three parallel tracks to the 2027-01-14 launch; v2's safety, rights, credit-cap and ticket rules are kept. Track owners still to be named."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D03",
+    "text": "Launched means the four brief items. Jan 14 opens the public side: the online portal where people build their own business themselves. Until then the agency sells and delivers by hand to earn money, test the steps on real projects and show backers that people want it. The booking portal goes live before launch for the agency side (ZAB-33, ZAB-38), so it is not a launch-day measure (Alex)."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D04",
+    "text": "Track owners (grill 2026-11-17): Platform = Devin. Canvas = Alex and Devin. Market = Meagan and Alex. Sell = Alex and Meagan; pilots and collections may run by email and text, no phone calls needed. Rejected: Devin as the Sell owner. Meeting rhythm: Monday cycle review, a daily written check-in on the ZAB board (done, next, stuck), decisions logged the same day. Rejected: Tuesday meetings. Rule change: the Higgsfield cap of 100 credits a day and 750 a cycle is removed (Devin: not realistic); job IDs are still logged on the ticket."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D05",
+    "text": "Direction (grill 2026-11-17): a one-stop shop for starting a business and running it on AI, with the canvas attached for marketing, video and websites. We serve solo operators who sell online: products, or themselves as a service (a physical service or what they know). Not narrowed to one niche; an e-com business has the same shape whatever it sells (Alex). Offer: the websites we already build, plus AEO from the repository we found, plus the back-end systems. First prospect: Mark (interior design, via Meagan). Niche method (Devin): build a data set of businesses ChatGPT and Claude recommend, reverse-engineer the top ones, and sell to similar businesses that are not featured yet. Rejected: on"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D06",
+    "text": "First agent roles (grill 2026-11-17): SEO/AEO writer first (most valuable), content writer (feeds the videos), sales. Video and marketing agents follow once the canvas can carry them."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D07",
+    "text": "Canvas cut line (grill 2026-11-17): C1 to C6 all must pass by Dec 28; nothing is cut. Rejected: letting the C2 Savee and Rebrand panels slip."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D08",
+    "text": "Build-log clips are short build-in-public videos of us building the business. Alex makes them (grill 2026-11-17)."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D09",
+    "text": "Jan 14: everything is built and soft-launched to friends and family. Jan 15-27: find and fix bugs. Jan 27: public go-live. (Grill round 2, Q8.) Supersedes 'Jan 14 opens the public portal' from round 1."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D10",
+    "text": "Jan 14 v1 is everything live: guided start-your-business flow (sign up, answer questions, agents draft website, AEO starter pages and booking page from our templates; person edits and publishes), plus the agency, an enterprise option, and the canvas. (Q9.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D11",
+    "text": "Reversed: the canvas IS part of the product. It must become lightweight and do everything a business needs to market itself: websites, video, 3D, not only code for sites. We also use it to market ourselves. Replaces 'private prototype, never sold'. (Q9.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D12",
+    "text": "Agency Launch Kit $1,500 one-off; founding price $750 for the first 3 clients for case-study rights; Care plan $99/mo. Self-serve in three tiers, modelled on Anthropic/OpenAI plans: Solo $49/mo, Pro $99/mo, Enterprise $499/mo. Tier thresholds by business size, features, seats and departments; usage limits on image generation and agents. Meagan dissents: self-serve should be $37 or less (2 to 1). Old ladder stays for established businesses. Open: trial or first-month pricing. (Q10.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D13",
+    "text": "No cash or client-count targets agreed yet. We sell services, not the platform: build each branch (AEO, websites, tools like the one built for Laura, smaller), and sell each one as a tool once it is tested and works. Earlier work does not count; the window is 58 days from Nov 17. Alex prefers free first clients and no money targets until the product works; agreed to sell working branches. Backer not discussed. (Q11.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D14",
+    "text": "Hours a week until Jan 27: Devin 40, Alex 15, Meagan 15 (minimum; depends on her projects). About 70 a week plus AI. (Q12.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D15",
+    "text": "Devin says yes to paid ads, but they are tabled until the product is further along. Check in every Monday; likely mid-December. (Q13.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D16",
+    "text": "Channel 1: build-in-public short vertical videos on Instagram and TikTok, posted every day for 58 days ('Day 1 of 58: building a company that lets anyone build a business from nothing'), with b-roll of the build and a team video once a week when we meet. No revenue promise in the hook. Meagan does not want to be on camera; first and last video only. Channel 2: warm email; AEO content runs alongside. (Q14.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D17",
+    "text": "Name not settled. Each person brings 5 name ideas to the Nov 24 Monday meeting; we pick one of the 15. Mishmash is not used (different company)."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D18",
+    "text": "Videos (round 3): no director needed. The team builds the account, content pillars, scripts and content calendar together over the next few days, then batch-films a week of 60-second videos at each weekly meeting (under an hour). Each person posts their own \"problem I ran into today\" updates. No glam; builders at a computer. Filming starts at next week s meeting. Meagan does not want to be a public face (on record, 2 to 1). The AI-avatar question is still open. Round 2 note: Alex directs the social campaigns. Source: grill round 2, Fluid Voice 2026-11-17 6:59 PM (session 31D8C069)."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D19",
+    "text": "Canvas on Jan 14 (round 3): the team kept the full scope (sites, video, 3D) and did not cut 3D or long video (\"we are going to work hard, we got this\"). Rejected: moving 3D and long video to after Jan 27. C1-C6 still pass by Dec 28. Devin to confirm this reading. Source: grill round 3, Fluid Voice 2026-11-17 7:47 PM (session 8B9C9B20)."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D20",
+    "text": "Yes: buy the Higgsfield Ultra plan at the Black Friday price (about 64% off) before the deal ends. Devin confirms the exact amount before purchase. The canvas now ships video to customers, so we use more credits. Source: grill round 3, Fluid Voice 2026-11-17 7:47 PM (session 8B9C9B20)."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D21",
+    "text": "Warm list (round 3): candidates named in the room: Zoe s mother (greeting-card business, Devin may charge a small fee), Meagan s ceramic-artist contacts (free testers), and a founder story worth filming (e.g. a single mother starting her own business). Goal: about 20 free testers. Who approves and sends the first message, and the per-person list size, were not set."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D22",
+    "text": "Cold email (round 3), order of work: each person brings 5 name ideas to Monday Nov 23; we pick the name that day; register the domain; set up domain mailboxes; warm them up; then start cold email. Devin has 3 existing addresses that can be used to practise. Rejected: waiting until after Jan 27. Source: grill round 3, Fluid Voice 2026-11-17 7:47 PM (session 8B9C9B20)."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D23",
+    "text": "Free first clients (round 3, Q16): first clients for the build may be free; Mark is an example, not a confirmed prospect, and could be one. Tools that are built and vetted are always sold. The whole platform is sold only when it is ready. Aim for about 20 free testers on the portal at once to see what breaks. Numbers still open (ZAB-53)."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D24",
+    "text": "Trial and first month (round 3, Q19): no free trial. A 14-day money-back promise, no questions asked; on refund the account data is deleted. The first month is the tier price. Devin drafts the tier limits (usage, seats, departments) by Dec 1. Rejected: a free trial, a cheaper first month, a higher first month. Source: grill round 3, Fluid Voice 2026-11-17 7:47 PM (session 8B9C9B20)."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D25",
+    "text": "Date fix: the name pick is at the Monday 2026-11-23 review (Nov 24 is a Tuesday)."
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D26",
+    "text": "CORRECTION, supersedes the 18:56 cut-line line and the 20:04 round 3 line: the canvas is part of the Jan 14 v1 (settled, ZAB-8). Q5: Devin said 'they all have to pass'; the recording does not name C1-C6 and nobody rejected a C2 slip, so the exact C-items due Dec 28 are to confirm. Q17: Devin called sites, video and 3D 'a lot' for 58 days; the room answered 'we're gonna work hard, we got this'. Nothing was cut, but no Jan 14 feature list was stated. To confirm at the Nov 23 review: the Jan 14 canvas scope and the Dec 28 C-list. (Audit of the recordings by GPT-6.2 Sol, checked by Claude, 2026-11-17.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D27",
+    "text": "CORRECTION, supersedes 'Alex makes them / Alex directs' and 'each person posts': there is no director; 'Alex directs' was a joke (round 3, 03:45-03:48). Over the next few days the team builds the account, content pillars, scripts and calendar; filming starts at the next weekly meeting (Mon Nov 23) and the three film together when they meet. Per-person 'problem I hit today' videos are a content idea, not a duty to post separately. Hook: Devin prefers 'Day 1 of 58'; the first post date is open. (Audit of the recordings by GPT-6.2 Sol, checked by Claude, 2026-11-17.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D28",
+    "text": "CORRECTION to the 19:43 line: Meagan does not want to be a public face; she may appear in the first or the last video (not 'first and last only'). (Audit of the recordings by GPT-6.2 Sol, checked by Claude, 2026-11-17.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D29",
+    "text": "CORRECTION to the 18:56 line: Mark (interior design) is an example, not a confirmed first prospect (round 3, 02:11). He could be a free first client. No prospect, offer or message to him was agreed. (Audit of the recordings by GPT-6.2 Sol, checked by Claude, 2026-11-17.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D30",
+    "text": "CORRECTION: the 20-dollars-a-day ad idea came from Alex (round 1, 06:40), not Devin. Devin said yes in principle; ads are tabled and checked each Monday; mid-December is an estimate. Start date and daily cap are open; Devin approves the cap before any spend. (Audit of the recordings by GPT-6.2 Sol, checked by Claude, 2026-11-17.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D31",
+    "text": "CORRECTION to 'Backer not discussed': Devin raised the need for an actual backer and said sales make backing easier (round 1, 01:29 and 03:59). No fundraising target, owner or timing was agreed. Also open on ZAB-53: whether free build clients use the three 750-dollar founding slots. (Audit of the recordings by GPT-6.2 Sol, checked by Claude, 2026-11-17.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D32",
+    "text": "DECISION on the niche method (round 1, Q7): build a data set of businesses that ChatGPT and Claude recommend, study what the top ones do, and sell to similar businesses that are not featured yet (Alex: the featured ones already have good AEO). The data set is the source of prospect picks; delivery date open. (Audit of the recordings by GPT-6.2 Sol, checked by Claude, 2026-11-17.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D33",
+    "text": "CORRECTION to the 20:04 line: the ceramic-artist contacts were raised in the room, but the recording does not show whose contacts they are. About 20 is the free-tester group size, not a lead-list target; the old '50 names' and 'Devin approves both' in the description are replaced. Approver and sender are open on ZAB-55; a person approves every send. (Audit of the recordings by GPT-6.2 Sol, checked by Claude, 2026-11-17.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D34",
+    "text": "CORRECTION to the 20:04 line: drop 'Rejected: waiting until after Jan 27'; the room set the order only. Mon Nov 23: pick the name and register the domain (ZAB-51). Then set up mailboxes, warm them up, then send (ZAB-41). Send date, tool, spend cap and number of domains are open; spend needs Devin's yes. Devin's 3 existing addresses are optional practice. (Audit of the recordings by GPT-6.2 Sol, checked by Claude, 2026-11-17.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D35",
+    "text": "NOTE on the Enterprise price: the team said '500' three times; the final statement transcribed as '4.99 a month'. 499 dollars a month is the logged reading; confirm the exact figure before any public price. (Audit of the recordings by GPT-6.2 Sol, checked by Claude, 2026-11-17.)"
+  },
+  {
+    "date": "2026-11-17",
+    "id": "D36",
+    "text": "SUPERSEDED in part by ZAB-45: Jan 14 is build complete plus the friends-and-family soft launch; Jan 27 is the public go-live. The Jan 13 go/no-go checks soft-launch readiness. Agency booking goes live earlier. The public campaign date and pilot numbers are open (ZAB-53). (Audit of the recordings by GPT-6.2 Sol, checked by Claude, 2026-11-17.)"
+  },
+  {
+    "date": "2026-11-19",
+    "id": "P01",
+    "text": "Pull request 1 merged: feat(canvas): Savee and Rebrand reference connectors (ZAB-10, ZAB-11)"
+  },
+  {
+    "date": "2026-11-19",
+    "id": "P02",
+    "text": "Pull request 2 merged: docs(research): ZAB-6 AEO tool comparison and baseline"
+  },
+  {
+    "date": "2026-11-19",
+    "id": "P03",
+    "text": "Pull request 3 merged: fix(canvas): connector audit fixes (ZAB-10, ZAB-11)"
+  },
+  {
+    "date": "2026-11-19",
+    "id": "P04",
+    "text": "Pull request 4 merged: research(ZAB-50): AI-recommendation data set and ranked targets"
+  },
+  {
+    "date": "2026-11-19",
+    "id": "P05",
+    "text": "Pull request 5 merged: feat(aeo): add combined AEO audit and tracking tool (ZAB-109)"
+  },
+  {
+    "date": "2026-11-19",
+    "id": "P06",
+    "text": "Pull request 6 merged: fix(research): correct ZAB-6 baseline, add Perplexity, isolated lanes, strict citation, real tool runs"
+  },
+  {
+    "date": "2026-11-19",
+    "id": "P07",
+    "text": "Pull request 7 merged: fix(aeo): close audit-2 findings in tools/aeo and the baseline (ZAB-109)"
+  },
+  {
+    "date": "2026-11-19",
+    "id": "A01",
+    "text": "On 2026-11-19 we asked six AI engines 16 category questions that a business owner would type, such as the best studios or the best agencies in a city, and counted how often a real small-business site was recommended. Category answers that named it: ChatGPT 0 of 16; Claude 0 of 16; Claude with web search 0 of 16; Gemini 0 of 16; Google AI Mode 5 of 16; Perplexity 0 of 16."
+  },
+  {
+    "date": "2026-11-19",
+    "id": "A02",
+    "text": "Same test, two ends of the scale: ChatGPT named the site in 0 of 16 category answers, Google AI Mode in 5 of 16. The other four engines also scored 0 of 16."
+  },
+  {
+    "date": "2026-11-19",
+    "id": "E01",
+    "text": "A second model (GPT-6.1 Sol) reviewed the first engine code. It found 14 problems, 8 of them blockers. We checked each one against the code. All were real and all were fixed, and the engine's tests went to 95 passing."
+  },
+  {
+    "date": "2026-11-19",
+    "id": "E02",
+    "text": "The intel step scanned public short-video channels. An outlier is a video that beat its own channel's median upload. The first run found 59 outliers and saved 81 lines from them (59 titles and 22 first description lines) as shapes to study, never to copy. These are titles and description lines, not checked spoken openings."
+  },
+  {
+    "date": "",
+    "id": "W01",
+    "text": "Plan W1 (Nov 17–23): Offer and leads briefs (ZAB-7); warm list and drafts (ZAB-32) | Content pillars and scripts; set up Instagram and TikTok; AEO baseline (ZAB-6); watchlist (ZAB-4) | C1 board (ZAB-22); C2 reference panels (ZAB-23); Savee and Rebrand panels (ZAB-10, 11); media terms check (ZAB-56) | Fix agent queue (ZAB-21); first three role agents (ZAB-18)"
+  },
+  {
+    "date": "",
+    "id": "W02",
+    "text": "Plan W2 (Nov 24–30 (Thanksgiving)): Approved warm outreach (after ZAB-55); test agency booking (ZAB-33); solo offer and agreement (ZAB-34); publish offer and booking page (ZAB-38); AI-recommendation data set (ZAB-50) | Filming starts at the Nov 23 meeting; daily videos (ZAB-17); demo (ZAB-39); mailboxes set up and warming (ZAB-40) | C3 image flows (ZAB-24); storyboard pipeline test (ZAB-12)"
+  },
+  {
+    "date": "",
+    "id": "W03",
+    "text": "Plan W3 (Dec 1–7): Calls from warm outreach | Daily videos | C4 storyboard and video flows (ZAB-25) | Tier limits drafted by Dec 1; business brief MCP (ZAB-14)"
+  },
+  {
+    "date": "",
+    "id": "W04",
+    "text": "Plan W4 (Dec 8–14): Sign the first paid client (ZAB-35) | Daily videos | C5 formats and exports (ZAB-26) | Guided business setup; self-serve billing; campaign readiness MCP (ZAB-15)"
+  },
+  {
+    "date": "",
+    "id": "W05",
+    "text": "Plan W5 (Dec 15–21): Deliver the first client project (ZAB-36) | Daily videos; first cold-email batch (ZAB-41, ⚠ send date) | C6 canvas MCP tools (ZAB-27) | Refunds and data deletion; agency and enterprise options; design research MCP (ZAB-16)"
+  },
+  {
+    "date": "",
+    "id": "W06",
+    "text": "Plan W6 (Dec 22–28): First case study (ZAB-37) | Daily videos; public launch calendar (ZAB-42) | C7 hardening (ZAB-28); connect the canvas to customer accounts"
+  },
+  {
+    "date": "",
+    "id": "W07",
+    "text": "Plan W7 (Dec 29–Jan 4): Recruit the portal tester cohort | Daily videos | C8 three real canvas tickets (ZAB-29) | Test the full customer portal"
+  },
+  {
+    "date": "",
+    "id": "W08",
+    "text": "Plan W8 (Jan 5–14): Onboard the free tester cohort | Final build videos; prepare the public campaign (ZAB-43) | C9 test before soft launch (ZAB-30); C10 launch assets (ZAB-31) | Go/no-go Jan 13 (ZAB-44); **Jan 14 soft launch**"
+  },
+  {
+    "date": "",
+    "id": "W09",
+    "text": "Plan W9 (Jan 15–21): Tester feedback | Fix bugs | Fix the first tester bugs"
+  },
+  {
+    "date": "",
+    "id": "W10",
+    "text": "Plan W10 (Jan 22–27): Record the launch results | Publish the campaign and AEO pages ⚠ (date open, ZAB-53) | Finish fixes; **Jan 27 public go-live**"
+  }
+]

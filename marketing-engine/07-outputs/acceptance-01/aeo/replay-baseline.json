@@ -1,0 +1,83 @@
+{
+  "all_pass": true,
+  "baseline_date": "2026-11-19",
+  "checks": [
+    {
+      "engine": "google_ai_mode",
+      "expected": "5/16",
+      "metric": "category_visible",
+      "observed": "5/16",
+      "pass": true
+    },
+    {
+      "engine": "google_ai_mode",
+      "expected": "9/20",
+      "metric": "all_citation",
+      "observed": "9/20",
+      "pass": true
+    },
+    {
+      "engine": "perplexity",
+      "expected": "0/16",
+      "metric": "category_visible",
+      "observed": "0/16",
+      "pass": true
+    },
+    {
+      "engine": "perplexity",
+      "expected": "2/20",
+      "metric": "all_citation",
+      "observed": "2/20",
+      "pass": true
+    }
+  ],
+  "dropped": [],
+  "kind": "baseline_replay",
+  "scorer": "tools/aeo zs_aeo.citation.score_answer (strict hostname match)",
+  "summary_by_engine": {
+    "chatgpt": {
+      "citation": null,
+      "note": "not observed in this run; this is not a score of 0",
+      "observed": 0,
+      "state": "missing",
+      "status_counts": {
+        "error": 0,
+        "missing": 0,
+        "ok": 0
+      },
+      "visible": null
+    },
+    "google_ai_mode": {
+      "category_visible": "5/16",
+      "citation": 9,
+      "denial": 0,
+      "linked": 9,
+      "mentioned": 8,
+      "not_observed": 0,
+      "observed": 20,
+      "state": "observed",
+      "status_counts": {
+        "error": 0,
+        "missing": 0,
+        "ok": 20
+      },
+      "visible": 9
+    },
+    "perplexity": {
+      "category_visible": "0/16",
+      "citation": 2,
+      "denial": 2,
+      "linked": 2,
+      "mentioned": 4,
+      "not_observed": 0,
+      "observed": 20,
+      "state": "observed",
+      "status_counts": {
+        "error": 0,
+        "missing": 0,
+        "ok": 20
+      },
+      "visible": 4
+    }
+  }
+}

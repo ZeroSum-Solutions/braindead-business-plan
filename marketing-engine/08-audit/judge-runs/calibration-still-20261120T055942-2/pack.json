@@ -1,0 +1,40 @@
+{
+  "brief_sha256": "d236bb677ead78c1a79567a99041fe10e61f4020cc83069bf0c99bbeb85cf55c",
+  "created_at": "2026-11-20T05:59:44.152Z",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    },
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 6,
+  "judge_pack_sha256": {
+    "carbon": "13ee8f02bfbdd35842cf8d9f4c21a15d55df7b25b12b12f67ef892d5665d377e",
+    "grok": "086ded719184a98fb31040bb7fdce3e6a6c6d4d8d6b511e0886ee51b97e07762",
+    "opus": "f7fcf4722acb521d78104dd9733e827a7efa6687e8b6131654dd78ace8795284",
+    "sol": "b6f33de0788f155bb57c3f2c5031120a2a42351c20e86571b18d42629a23865b"
+  },
+  "key_commitment": "30d0de021322b66ec9f695a34032837f4fc396f42502244d961bac400e7c3963",
+  "kind": "calibration",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "frames",
+  "pack_id": "calibration-still-7d5489ba",
+  "redactions": 0,
+  "type": "still"
+}

@@ -1,0 +1,28 @@
+{
+ "type": "still",
+ "internal_study_only": true,
+ "rights": "anchors are third-party pages kept as URL plus our notes; the captured screenshots are git-ignored under anchors-private/ and never redistributed",
+ "anchors": [
+  {
+   "id": "linear-hero",
+   "url": "https://linear.app",
+   "private": "anchors-private/linear.app.png",
+   "captured": "2026-11-19 agent-browser, device iPhone 14, first screen",
+   "note": "A dark phone first screen with one four-line headline that says what the product is, one grey line of support, and a real product screenshot under it. Strong hierarchy, no stock art."
+  },
+  {
+   "id": "stripe-hero",
+   "url": "https://stripe.com",
+   "private": "anchors-private/stripe.com.png",
+   "captured": "2026-11-19 agent-browser, device iPhone 14, first screen",
+   "note": "A phone first screen from a payments company: plain headline, one clear action, real product UI. Large type, high contrast, one focal point."
+  },
+  {
+   "id": "resend-hero",
+   "url": "https://resend.com",
+   "private": "anchors-private/resend.com.png",
+   "captured": "2026-11-19 agent-browser, device iPhone 14, first screen",
+   "note": "A centred dark first screen with a serif headline that says who it is for (developers), a one-line promise, one primary button. A single image object, calm and specific."
+  }
+ ]
+}

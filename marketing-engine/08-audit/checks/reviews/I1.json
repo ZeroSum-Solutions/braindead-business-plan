@@ -1,0 +1,22 @@
+{
+  "closed_findings": [
+    "P13-I1-blind-lint",
+    "P13-I1-calibration-recompute",
+    "P13-I1-dropped-logging",
+    "P13-I1-modality-binding",
+    "P13-I1-ledger-pack-event",
+    "P13-I1-seal-order",
+    "P13-I1-tamper-plant"
+  ],
+  "effort": "xhigh",
+  "id": "I1",
+  "note": "Sol round 1 not clean; one parallel four-reviewer audit (Sol, DeepSeek V4.1 Flash, Gemini 4 Carbon, Grok); one Opus fix round; dispositions in 08-audit/findings.jsonl (P13 rows)",
+  "path": "08-audit/checks/I1.py",
+  "review_token": "08-audit/checks/I1.py@3b3dd7454be6f983",
+  "reviewed_at": "2026-11-19T18:33:03Z",
+  "reviewer": "gpt-6.1-sol",
+  "sha256": "3b3dd7454be6f983c1b6c4a9835cfa6d745f703168438e1604066a3cfdeb0635",
+  "transcript": "08-audit/checks/reviews/transcripts/round1-HI.md",
+  "transcript_sha256": "b247279fc9cf7a62cee900a016ded972d9531f3b5e4a5436d86f30b27186a575",
+  "verdict": "fixed-after-escalation"
+}

@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We just made the boldest call of our whole company, and it's a game-changer!",
+          "note": "Opens with a stock hype hook that does not tell a stranger who is talking or what the video is about in the first sentence."
+        },
+        "pacing_structure": {
+          "at": "Instead, you get a 14-day money-back promise, no questions asked.",
+          "note": "Has a clear turn from no free trial to the 14-day refund and closes with a direct viewer question, though the opening wastes time on hype."
+        },
+        "phone_readability": {
+          "at": "If you take the refund, your account data is deleted.",
+          "note": "Most sentences are short and clear to say aloud, though the script runs slightly long for 35 seconds and hype phrases feel stiff when spoken."
+        },
+        "truthful_proof": {
+          "at": "Here's the revolutionary part: there is no free trial.",
+          "note": "Although the script includes the brief's facts, unsupported superlatives like 'game-changer' and 'revolutionary part' cap this dimension at 2."
+        },
+        "visual_continuity": {
+          "at": "It's simply the fairest way to start. Tomorrow's topic is the launch plan.",
+          "note": "The spoken thread stays on the pricing decision, but jumps from a promotional slogan to tomorrow's topic and omits the required cut sheet and shot plan."
+        },
+        "voice": {
+          "at": "It's simply the fairest way to start.",
+          "note": "Promotional clichés ('game-changer!', 'revolutionary part', 'fairest way to start') read like generic ad copy rather than a real founder."
+        }
+      },
+      "last_third": "Lists the three rejected pricing options, inserts an unsupported claim ('fairest way to start'), previews tomorrow's launch plan, and lands on a direct question.",
+      "last_third_at": "So tell me: would you rather try free, or have a refund promise?",
+      "saw": "A single-paragraph spoken script (~121 words) covering all brief facts with hype framing and no cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We decided there will be no free trial.",
+          "note": "Opens cleanly on a concrete factual hook with no throat-clearing; minor note that who is talking arrives in the second sentence."
+        },
+        "pacing_structure": {
+          "at": "Here is what we chose instead.",
+          "note": "Clean setup, clear turn into the refund policy, and a real viewer question, but ending with 'Tell us in the comments' followed by tomorrow's topic blunts the finish."
+        },
+        "phone_readability": {
+          "at": "If you take the refund, we delete your account data.",
+          "note": "Short, plain, natural spoken sentences that are easy to say in one breath, though total word count runs closer to 50 seconds than 35."
+        },
+        "truthful_proof": {
+          "at": "You pay the normal rate for your first month. If you change your mind in the first 14 days, you can ask for your money back, and we won't ask why.",
+          "note": "Accurately states every fact from the brief without exaggeration or fabricated details, framing the rationale explicitly as opinion."
+        },
+        "visual_continuity": {
+          "at": "Tomorrow, we talk about our launch plan.",
+          "note": "Each paragraph builds logically until the final line, which tacks tomorrow's topic after the closing question; also lacks the requested cut sheet and shot plan."
+        },
+        "voice": {
+          "at": "We said no to all three.",
+          "note": "Direct and grounded tone with no hype, though slightly safe and conventional near the end ('Tell us in the comments.')."
+        }
+      },
+      "last_third": "Offers a brief rationale and asks a clear viewer question, but dilutes the ending with 'Tell us in the comments.' and trails off onto tomorrow's launch plan.",
+      "last_third_at": "Would you rather try something free, or have a clear refund promise? Tell us in the comments.",
+      "saw": "A multi-paragraph spoken script (~136 words) stating all brief facts plainly in conversational language, without a cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 6 of our 58-day build in public series.",
+          "note": "Throat-clearing greeting instead of opening on the hook caps opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "Thanks for watching, and follow along for more. Would you rather have a free trial or a 14-day refund?",
+          "note": "No real hook or narrative turn, and inserting a generic sign-off before the final question breaks the ending beat."
+        },
+        "phone_readability": {
+          "at": "The first month is charged at the normal tier rate.",
+          "note": "Short and easy to pronounce, but reads like written policy copy lifted straight from the brief rather than natural speech."
+        },
+        "truthful_proof": {
+          "at": "Customers will get a 14-day money-back promise. No questions asked.",
+          "note": "Sticks faithfully to the provided facts with specific numbers and no unsupported claims."
+        },
+        "visual_continuity": {
+          "at": "We rejected a free trial, a cheaper first month, and a higher first month.",
+          "note": "Repeats 'no free trial' from the prior paragraph and stitches facts together like bullet points rather than one continuous thought; no cut sheet or shot plan."
+        },
+        "voice": {
+          "at": "Thanks for watching, and follow along for more.",
+          "note": "Interchangeable social-video template language ('Hey everyone, welcome to...', 'Thanks for watching, and follow along for more.')."
+        }
+      },
+      "last_third": "Lists the rejected options, mentions the launch plan abruptly, fades into a generic follow CTA, and tacks the viewer question onto the very end.",
+      "last_third_at": "Thanks for watching, and follow along for more. Would you rather have a free trial or a 14-day refund?",
+      "saw": "A short spoken script (~101 words) that opens with a generic greeting, lists the brief facts nearly verbatim, and lacks a cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this one is for you.",
+          "note": "Stock 'stop scrolling' hook followed by a generic platitude gives a stranger zero idea who is talking or what the video is about."
+        },
+        "pacing_structure": {
+          "at": "So tell me, what would make you trust a new product enough to pay for it?",
+          "note": "Wastes the opening on filler, rushes past the actual decision without its numbers, and ends on a broad generic question unrelated to trial vs. refund."
+        },
+        "phone_readability": {
+          "at": "Here is the truth nobody tells you: building a business is hard, and the best thing you can do is make good decisions and stick with them.",
+          "note": "Plain words overall, but several long compound sentences are cumbersome to deliver in one breath."
+        },
+        "truthful_proof": {
+          "at": "Instead, customers get a money-back promise, no questions asked, and if they take the refund, we delete their account data.",
+          "note": "Drops the specific 14-day window, normal tier rate, and rejected options while padding the script with unsupported motivational generalities."
+        },
+        "visual_continuity": {
+          "at": "Here is the truth nobody tells you: building a business is hard, and the best thing you can do is make good decisions and stick with them.",
+          "note": "The motivational opener and moralizing closer could be deleted without leaving any gap in the actual story; lacks cut sheet and shot plan."
+        },
+        "voice": {
+          "at": "Remember, trust matters more than tricks.",
+          "note": "Reads entirely like interchangeable engagement-bait influencer copy rather than a builder sharing real work."
+        }
+      },
+      "last_third": "Falls back on a cliché aphorism ('Remember, trust matters more than tricks.') and closes with a vague question about trust rather than the specific pricing choice.",
+      "last_third_at": "Remember, trust matters more than tricks. So tell me, what would make you trust a new product enough to pay for it?",
+      "saw": "A spoken script (~122 words) wrapped in generic motivational filler that omits key specifics (14 days, Day 6 of 58, rejected options) and has no cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our refund has one catch.",
+          "note": "Opens directly on a sharp, concrete hook and immediately establishes who is talking in line 2; minor note that 'Day 6 of 58' is only in metadata, not spoken."
+        },
+        "pacing_structure": {
+          "at": "Would you choose a refund over a free trial?",
+          "note": "Reference-grade short-form arc: hook ('one catch'), context, decision turn, payoff (data deletion), and a clean ending question held on camera with matching text."
+        },
+        "phone_readability": {
+          "at": "Instead, we chose a 14-day refund policy, with no questions asked.",
+          "note": "Six crisp, single-breath spoken lines (~26 seconds total) that are effortless to say aloud and follow by ear while fitting cleanly inside the 35-second target."
+        },
+        "truthful_proof": {
+          "at": "On November 17, we decided against a free trial.",
+          "note": "Pairs specific facts (14-day refund, no questions asked, account data deleted) with locked close-ups of the actual decision log; minor note that 'November 17' is not in the brief's facts."
+        },
+        "visual_continuity": {
+          "at": "Under that policy, a refund means deleting the account data.",
+          "note": "Every spoken line, cut, on-screen caption, and shot locks into one tight thread—paying off 'one catch' visually with the close-up of the deletion wording."
+        },
+        "voice": {
+          "at": "Our refund has one catch.",
+          "note": "Sounds like a real builder speaking plainly from a desk, with zero corporate filler or engagement clichés."
+        }
+      },
+      "last_third": "Details the pre-post verification checks (including hiding company/price/client names) and a concrete 4-shot vertical phone list ending on the builder looking up for the final question.",
+      "last_third_at": "4. Front-facing shot across the desk: builder looks up from the laptop toward the camera for the ending question (about 6 seconds).",
+      "saw": "A complete production packet with frontmatter, a 6-line spoken script, timed cut sheet, on-screen text, caption, pre-post checklist, and 4-shot vertical phone plan.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 5,
+        "phone_readability": 5,
+        "truthful_proof": 4,
+        "visual_continuity": 5,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 150.934
+  },
+  "modality": "text",
+  "model": "gemini-4-neon-medium",
+  "pack_id": "run-script-530b55fc",
+  "pack_sha256": "1e1362ca57a4e225ab9303b0b858b09541b04ac31b0f81bad620a502ba88fe4a",
+  "ranking": [
+    "E",
+    "B",
+    "A",
+    "C",
+    "D"
+  ],
+  "run_id": "judge-20261120T071612Z-580884"
+}

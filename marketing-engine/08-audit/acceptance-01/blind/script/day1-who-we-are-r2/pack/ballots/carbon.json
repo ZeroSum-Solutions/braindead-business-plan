@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We're going to film our company every single day for 58 days.",
+          "note": "States the 58-day daily filming commitment plainly without throat-clearing, but the first sentence withholds both who is speaking and why a stranger should care until later lines."
+        },
+        "pacing_structure": {
+          "at": "Right now it's early. Some parts work, and a lot of it doesn't.",
+          "note": "Pivots cleanly from the gym-booking pitch into an honest early-stage turn, but ends by asking strangers what to build first before showing or naming what already exists."
+        },
+        "phone_readability": {
+          "at": "fill their classes without chasing people on text messages.",
+          "note": "Uses short spoken sentences, natural contractions, and plain everyday phrasing that is easy to say in one breath, with only minor spoken filler before the final question."
+        },
+        "truthful_proof": {
+          "at": "Some parts work, and a lot of it doesn't.",
+          "note": "Makes an understated status claim without naming the founder, a place, an event, or a single specific part that works or fails, and omits a shot plan that would show the product."
+        },
+        "visual_continuity": {
+          "at": "No polish, just the real work, as it happens.",
+          "note": "Holds one calm conversational thread, but this fourth-paragraph promise repeats the candor beat from the prior paragraph and could be cut without leaving a gap, while providing no shot plan."
+        },
+        "voice": {
+          "at": "If it goes well, you'll see it. If it doesn't, you'll see that too.",
+          "note": "Starts with a grounded detail about gym owners chasing people on text messages, then flattens into standard build-in-public slogans that many founders say word for word."
+        }
+      },
+      "last_third": "The closing lines repeat generic promises of unpolished transparency before ending on a broad audience-prompt question that a stranger with no view of the current product cannot meaningfully answer.",
+      "last_third_at": "So here's my question: what would you want to see us build first?",
+      "saw": "Five short paragraphs of spoken script without a shot plan, in which an unnamed founder introduces a 58-day daily video series about building a booking tool for small local gyms and studios and asks viewers what to build first.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A daily record, not a launch.",
+          "note": "Opens directly on a crisp five-word hook paired with a group shot around one laptop that signals why this is not a promo, though who is speaking and what they build wait for subsequent lines."
+        },
+        "pacing_structure": {
+          "at": "What do we build tomorrow?",
+          "note": "Sets up the 58-day format cleanly and refuses to fake Day 1's outcome, but unless Ending B's snag occurs there is little spoken turn, and Ending A asks strangers what to build next after hiding product specifics."
+        },
+        "phone_readability": {
+          "at": "One short video a day, for 58 days.",
+          "note": "Every spoken line runs five to twelve plain words timed cleanly to 35 seconds for one-breath delivery, with only slight abstraction in pairing 'company' and 'business' in line six."
+        },
+        "truthful_proof": {
+          "at": "0:20-0:26 hold on the actual work so the change is understandable",
+          "note": "Backs claims with a named participant (Meagan), a dated decision log, a six-second hold on actual work, and contingent Day 1 endings, with the minor note that the spoken product line stays broad while names and logos are hidden."
+        },
+        "visual_continuity": {
+          "at": "We're building a company to help people start a business.",
+          "note": "Tracks one tight 35-second visual sequence from meeting table to work close-up and back with zero filler, though this spoken product sentence drops in briskly between two schedule lines."
+        },
+        "voice": {
+          "at": "Day 1 didn't go as planned, so what changes before tomorrow?",
+          "note": "Carries a dry, anti-hype documentary stance ('not a launch', 'no one looking at the camera'), softened slightly by speaking only as an unnamed collective 'we' on a broad business description."
+        }
+      },
+      "last_third": "Rather than fading into a subscribe call to action, the final checklist and shot plan hold the team in frame to deliver whichever closing question matches how Day 1 filming actually went.",
+      "last_third_at": "6. The team stays in frame for the chosen ending.",
+      "saw": "A production sheet with metadata, a seven-line spoken script, timed cuts from 0:00 to 0:35, on-screen text cues, two conditional closing questions, a pre-post verification checklist, and a six-shot vertical camera plan featuring Meagan and the team at a laptop.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 1 of our build in public journey!",
+          "note": "Uses a throat-clearing welcome and stock 'journey' phrasing without identifying who is talking or giving a stranger any concrete reason to keep listening."
+        },
+        "pacing_structure": {
+          "at": "We are excited to deliver real value every step of the way.",
+          "note": "Lacks any narrative turn, drifting through repetitive benefit bullets into corporate filler and a subscribe prompt with a generic question tacked onto the end."
+        },
+        "phone_readability": {
+          "at": "Save time on the tasks that slow you down. Gain clarity on the work that matters most.",
+          "note": "Avoids spoken contractions throughout and stacks stiff written brochure parallelism that sounds robotic when read aloud to a phone."
+        },
+        "truthful_proof": {
+          "at": "With our platform, you get more time, more clarity, and more results.",
+          "note": "Promises broad productivity outcomes with zero supporting facts, numbers, names, or explanation of what the software actually does."
+        },
+        "visual_continuity": {
+          "at": "Achieve results that move your business forward. Most days you will see the build",
+          "note": "Interrupts the 58-day filming announcement with four removable landing-page benefit sentences before snapping back to the video schedule, and includes no shot plan."
+        },
+        "voice": {
+          "at": "Follow along and hit subscribe so you never miss an update.",
+          "note": "Combines three parallel benefit bullets with interchangeable corporate sign-off copy rather than a recognisable human speaker."
+        }
+      },
+      "last_third": "The closing lines fade into corporate boilerplate ('deliver real value every step of the way') and a 'Follow along and hit subscribe' call to action before appending a generic question.",
+      "last_third_at": "Follow along and hit subscribe so you never miss an update. What would you like to see us build first?",
+      "saw": "A single-paragraph spoken script without a shot plan that welcomes viewers to a 58-day series for an unspecified team-productivity platform, lists three abstract benefit statements, asks viewers to subscribe, and ends with a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We're building the most powerful scheduling app ever made",
+          "note": "Names the scheduling category right away, but leads with an unbacked superlative pitch while omitting who is speaking, Day 1, and the 58-day series premise."
+        },
+        "pacing_structure": {
+          "at": "Stick around, because this is going to be huge.",
+          "note": "Starts at peak hype and stays flat without a real turn or the 58-day frame, leaning on a 'Stick around' hype line before asking a concrete closing question."
+        },
+        "phone_readability": {
+          "at": "Our app runs a whole small business from one screen: bookings, payments, reminders, everything.",
+          "note": "Uses natural contractions and clear spoken syntax for the ear, marred by the breathless string of multi-syllable superlatives that immediately follows."
+        },
+        "truthful_proof": {
+          "at": "It's the best solution on the market, and it's going to be a total game-changer",
+          "note": "Actively misleads the viewer by calling an app still being built 'the best solution on the market' and a 'total game-changer' with zero supporting evidence."
+        },
+        "visual_continuity": {
+          "at": "No filters, no fluff, just the fastest-moving build you've ever seen.",
+          "note": "Contradicts its own tone by claiming 'no fluff' immediately after three sentences of promotional hyperbole, and provides no shot plan."
+        },
+        "voice": {
+          "at": "It's completely revolutionary.",
+          "note": "Reads like generic sales-pitch hyperbole rather than an individual founder, even though the final question about a hated chore is concrete."
+        }
+      },
+      "last_third": "The ending leans on a promotional 'Stick around, because this is going to be huge' call to action, then partially recovers with a specific, answerable question about one chore the viewer wants handled.",
+      "last_third_at": "Stick around, because this is going to be huge. What's the one chore you'd love an app to just handle for you?",
+      "saw": "A five-paragraph spoken script without a shot plan that pitches an all-in-one small-business scheduling app using superlatives, mentions daily build videos and weekly team appearances without naming Day 1 or 58 days, and ends with a question about business chores.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this one is for you.",
+          "note": "Opens on an explicit 'Stop scrolling' stock hook and spends six sentences on self-help advice, misleading a stranger about what the video is actually about."
+        },
+        "pacing_structure": {
+          "at": "Day one starts now. What would you build if you just started?",
+          "note": "Burns more than half the script on self-help throat-clearing before reaching the setup, omits what the team builds, and ends on a generic motivational prompt."
+        },
+        "phone_readability": {
+          "at": "We're a small team building our company, and we'll film it in the open, one short video a day, so you can watch it come together.",
+          "note": "Follows a monotonous wall of six imperative clichés that blur by ear with a four-clause, 27-word sentence that strains a single spoken breath."
+        },
+        "truthful_proof": {
+          "at": "We're a small team building our company, and we'll film it in the open",
+          "note": "Provides no concrete facts, names, numbers, or 58-day commitment, and never even states what the company is building."
+        },
+        "visual_continuity": {
+          "at": "So that's why we're starting today.",
+          "note": "Attempts to hinge six removable sentences of generic motivational slogans onto a company-build announcement, splitting the script into two disconnected halves with no shot plan."
+        },
+        "voice": {
+          "at": "Stay consistent, keep showing up, and trust the process.",
+          "note": "Sounds like an interchangeable inspirational-quote account rather than a founder with a specific point of view."
+        }
+      },
+      "last_third": "The closing lines rush through a vague daily-video summary that omits both the 58-day run and what the company builds, ending on a generic self-help question rather than something grounded in their work.",
+      "last_third_at": "Some days it's the work, some days it's all of us. Day one starts now. What would you build if you just started?",
+      "saw": "A two-paragraph spoken script without a shot plan that spends its first paragraph giving generic motivational advice about starting and consistency before announcing on Day 1 that a small team will film one short video a day of building an unspecified company.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 428.814
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-script-2173a242",
+  "pack_sha256": "59e24394bedbe9e7aa339989a764b1184a1e997813c9760f5f6ec0654fb32f63",
+  "ranking": [
+    "B",
+    "A",
+    "D",
+    "C",
+    "E"
+  ],
+  "run_id": "judge-20261119T232159Z-40ffe2"
+}

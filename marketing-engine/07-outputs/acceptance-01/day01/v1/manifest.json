@@ -1,0 +1,208 @@
+{
+  "ai_generated": true,
+  "approval_ref": null,
+  "content_digest": "b8fe22c4addd65b429c7870de11341cab43e15ab274ba6f20f26f599d0e6432c",
+  "created_at": "2026-11-19T22:20:30Z",
+  "final": "final-9x16.mp4",
+  "higgsfield": [],
+  "inputs": [
+    {
+      "bytes": 84964612,
+      "path": "../../../../assets/raw/day-01/rehearsal-session.mp4",
+      "role": "source-footage",
+      "sha256": "605be905981253f228d36abfad5dc67d6db8f6a6ab5f8e8c38a83f7d78e3dbac"
+    },
+    {
+      "bytes": 1654,
+      "path": "../../../../assets/raw/day-01/script.json",
+      "role": "script",
+      "sha256": "529406ea27d0c9318135c782163fa4ba0a52c8d4317098404d907e382931ed53"
+    }
+  ],
+  "internal_rehearsal": true,
+  "judge": {
+    "file": "judge.json",
+    "status": "partial"
+  },
+  "models": [
+    {
+      "model": "claude-opus-5-5",
+      "role": "take choice (or the score fallback, recorded in inputs.json)"
+    },
+    {
+      "model": "whisper-cli large-v3-turbo",
+      "role": "transcript and QC re-transcription"
+    },
+    {
+      "model": "jev-latest",
+      "role": "sensitive-scan image check"
+    }
+  ],
+  "outputs": [
+    {
+      "bytes": 7173,
+      "path": "cut-sheet.md",
+      "role": "pack-file",
+      "sha256": "fcfa1ad04f77e88d328f8b8e578438f7c8cf06df9974c8820651e91b55cd1b0f"
+    },
+    {
+      "bytes": 22065,
+      "path": "edl.json",
+      "role": "pack-file",
+      "sha256": "609ba8f6b76db72fb5da8e9fb991efd96de431fc3a4b269d3d5f7b971b15874c"
+    },
+    {
+      "bytes": 38599,
+      "path": "qc.json",
+      "role": "pack-file",
+      "sha256": "b97dea1e7714e3c7ab08f024b6e3661aa05bae5054658046f5587b7c69b100cb"
+    },
+    {
+      "bytes": 438,
+      "path": "judge.json",
+      "role": "pack-file",
+      "sha256": "a46929d167906dcbc52d31dcd4336c278167d5170a5f56df7b1710fc585abeff"
+    },
+    {
+      "bytes": 1314,
+      "path": "redactions.json",
+      "role": "pack-file",
+      "sha256": "52d27aabe2bbb573a31819e168ef6808f7827bc1bc4ba7167b6ba133025365e2"
+    },
+    {
+      "bytes": 575,
+      "path": "rights.json",
+      "role": "pack-file",
+      "sha256": "1972682d363ec54b889753542f9ad883275691b1b6d0d584e6d23f04398dc8eb"
+    },
+    {
+      "bytes": 776454,
+      "path": "cover.png",
+      "role": "pack-file",
+      "sha256": "da94c400b64887ca82bfe76885d230bc228ec55497225c0c4000a13a69bb7492"
+    },
+    {
+      "bytes": 1696912,
+      "path": "proxy-480.mp4",
+      "role": "pack-file",
+      "sha256": "befd09d385d3449f7a9e54498d407ee09e1fb0a20773686e84b56d619f87cfc5"
+    },
+    {
+      "bytes": 1018,
+      "path": "captions.vtt",
+      "role": "pack-file",
+      "sha256": "39426604f94fa9defbcbed3b0848d4f1a34964b11458b3c5f7ef31d581e6597d"
+    },
+    {
+      "bytes": 195,
+      "path": "caption-ig.txt",
+      "role": "pack-file",
+      "sha256": "cbbe2b8328a8d37495ba221bb6d85b20a58d4fa07e3f3e10737c9cf44c5c1f05"
+    },
+    {
+      "bytes": 109,
+      "path": "caption-tiktok.txt",
+      "role": "pack-file",
+      "sha256": "6cb6947c153fdffc0f59460aa6ff5fa7a0363c8898a14385633864ed18dc27f5"
+    },
+    {
+      "bytes": 1752,
+      "path": "post-checklist.md",
+      "role": "pack-file",
+      "sha256": "d34563401a70fec5d08dd682b4efa6c957194a9023ef4c02732ee95acd064828"
+    },
+    {
+      "bytes": 217243,
+      "path": "review.html",
+      "role": "pack-file",
+      "sha256": "c7eea48467a19e4bb04eb55e733df9279b41a2fddcec69507b80907d0928a0ab"
+    },
+    {
+      "bytes": 24786580,
+      "path": "final-9x16.mp4",
+      "role": "pack-file",
+      "sha256": "6bf6bdad8e7f6e28df8813dc3a8b627b7431e5adc0a17839ab6dac038aa13719"
+    },
+    {
+      "bytes": 339225,
+      "path": "original-excerpts-360.mp4",
+      "role": "pack-file",
+      "sha256": "36ea516c94cf140ba610cb05acbe193ead6e4b4d2b452977b760300db134dc2d"
+    },
+    {
+      "bytes": 2622,
+      "path": "excerpts.json",
+      "role": "pack-file",
+      "sha256": "792162b8baa8c9f5b2cc2444786765963e206c0f4ae3dd0a0e5ffe567e921c33"
+    },
+    {
+      "bytes": 4515,
+      "path": "caption-schedule.json",
+      "role": "pack-file",
+      "sha256": "1646ff9b26d2d5d8fa3d0cacb55acb9b0b0ba22086895ce6feca11edbe71664b"
+    },
+    {
+      "bytes": 3581,
+      "path": "blocks.json",
+      "role": "pack-file",
+      "sha256": "100dbcfba9a2339befeaec3d18f566ce08258fe9743509b8575f2436bd76e3e5"
+    },
+    {
+      "bytes": 1898,
+      "path": "render.json",
+      "role": "pack-file",
+      "sha256": "8b8598921d07426650c8f90d2b8d92911e7580df054583bc7763670c24070cbf"
+    },
+    {
+      "bytes": 23336,
+      "path": "inputs.json",
+      "role": "pack-file",
+      "sha256": "37c5f68d53b646f8ccfa8d72b34b7b028bc488c8239be7f8d72312c29246474a"
+    },
+    {
+      "bytes": 813073,
+      "path": "proof-shot.png",
+      "role": "pack-file",
+      "sha256": "eaeb78094670a80bb15ef0acb02c1ae8173a9e8d46956db41f4eb1d0252979fe"
+    }
+  ],
+  "pipeline": "cut",
+  "postable": false,
+  "postable_why": "internal rehearsal",
+  "prompt_versions": {
+    "take-choice": "cut-takes-v1"
+  },
+  "qc": {
+    "file": "qc.json",
+    "final_sha256": "6bf6bdad8e7f6e28df8813dc3a8b627b7431e5adc0a17839ab6dac038aa13719",
+    "needs_person": [
+      "sensitive.human_tick"
+    ],
+    "passed": true,
+    "required": 57,
+    "required_passed": 57,
+    "sha256": "b97dea1e7714e3c7ab08f024b6e3661aa05bae5054658046f5587b7c69b100cb"
+  },
+  "rights": {
+    "ai_disclosure": "synthetic voice (macOS text-to-speech, voices Samantha and Daniel); no generated face or person",
+    "inputs": [
+      "assets/raw/day-01/rehearsal-session.mp4",
+      "assets/raw/day-01/script.json"
+    ],
+    "internal_rehearsal": true,
+    "licence": "internal use only; the synthetic voice and the replay are ours, no third-party material, no person recorded",
+    "scope": "not postable: internal rehearsal, review and QC proof only",
+    "source": "internal rehearsal: a terminal replay of real engine output, read by a synthetic voice (macOS text-to-speech)"
+  },
+  "run_id": "cut-20261119T221746Z-b0ce31",
+  "schema_version": 1,
+  "tools": {
+    "ffmpeg": "9.0.2",
+    "ffprobe": "9.0.2",
+    "hyperframes": "0.9.70",
+    "tesseract": "5.5.4",
+    "whisper-cli": "1.9.5_2",
+    "whisper-model": "large-v3-turbo"
+  },
+  "version": 1
+}

@@ -1,0 +1,336 @@
+{
+  "critique": {
+    "day": 2,
+    "merged": {
+      "accepted": [
+        {
+          "applied_text": "We checked for false alarms.",
+          "finding": "f2",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "All 14 were real.",
+          "finding": "f3",
+          "from": "sol"
+        },
+        {
+          "applied_text": "For us, that meant checking every finding against the code.",
+          "finding": "f4",
+          "from": "sol"
+        },
+        {
+          "applied_text": "Close shot of one actual finding beside the matching code, with the builder pointing to the relevant lines. Hide product, company, client and tester names.",
+          "finding": "f7",
+          "from": "sol"
+        },
+        {
+          "applied_text": "Close phone shot of the laptop screen showing the test run ending at 95 passing",
+          "finding": "f4",
+          "from": "carbon"
+        }
+      ],
+      "merged_by": "claude-opus-5-5",
+      "reason": "Removed the unsupported expectation, first-pass claim and general promise, and made the shots show real work on one phone, while keeping the supported hook and the required tomorrow's-stakes ending.",
+      "rejected": [
+        {
+          "finding": "f1",
+          "from": "sol",
+          "reason": "The hook stays unless it says something the facts do not support; 14 problems is supported, and line 3 names the engine code within seconds."
+        },
+        {
+          "finding": "f3",
+          "from": "carbon",
+          "reason": "Same as sol f1: the hook is factually supported, so the rule says keep the hook words."
+        },
+        {
+          "finding": "f2",
+          "from": "sol",
+          "reason": "Carbon f2 fixes the same unsupported line; its wording keeps the false-alarms thread that 'There were none' and the 'False alarms: 0' card depend on."
+        },
+        {
+          "finding": "f5",
+          "from": "sol",
+          "reason": "95 passing is a sheet fact checked before posting; the house rule's 'result' sits with price, income, ranking and guarantee as business-outcome claims, and the fix invents narration about a specific finding."
+        },
+        {
+          "finding": "f6",
+          "from": "sol",
+          "reason": "The day's ending type is tomorrow's stakes, which the house rules allow and the editor must keep; a question changes the type, and explaining 'the canvas' would add a fact not in the sheet."
+        },
+        {
+          "finding": "f1",
+          "from": "carbon",
+          "reason": "Same as sol f6: the ending type must stay tomorrow's stakes, and the ending text is already in the sheet, so a question replacement is not allowed."
+        },
+        {
+          "finding": "f8",
+          "from": "sol",
+          "reason": "Accepted cuts bring spoken copy to about 95 words, close to the target; the proposed timeline ends on a closing question, which would change the day's ending type."
+        }
+      ]
+    },
+    "reviewers": {
+      "carbon": {
+        "claims_checked": [
+          {
+            "claim": "A second AI found 14 problems.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "That AI read the first code for our engine.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Eight of the problems were blockers.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "We checked each one against the code ourselves.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Honestly, we expected a few false alarms.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "There were none. All 14 were real, and our first pass had missed them.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "So we fixed every one.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Then the engine's tests went to 95 passing.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Reviewed 2026-11-19",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "False alarms: 0",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+            "supported_by": "none"
+          }
+        ],
+        "family": "google",
+        "findings": [
+          {
+            "fix": "When an AI flags your code, do you trust it or check every line yourself?",
+            "id": "f1",
+            "problem": "This ending violates three house rules at once: it asserts a fact not in FACTS, adds an unrelated tease at the end instead of keeping one thread, and uses unexplained internal jargon ('the canvas') that an everyday stranger cannot understand.",
+            "quote": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+            "severity": "block"
+          },
+          {
+            "fix": "We checked for false alarms.",
+            "id": "f2",
+            "problem": "Adds an unstated expectation that is not in FACTS, putting words in the speaker's mouth that the record does not establish as true.",
+            "quote": "Honestly, we expected a few false alarms.",
+            "severity": "warn"
+          },
+          {
+            "fix": "A second AI found 14 problems in our engine code.",
+            "id": "f3",
+            "problem": "In the first 3 seconds, an everyday stranger does not know what the 14 problems are in, making the hook abstract until line 3.",
+            "quote": "A second AI found 14 problems.",
+            "severity": "warn"
+          },
+          {
+            "fix": "5. Close phone shot of the laptop screen showing the test run ending at 95 passing",
+            "id": "f4",
+            "problem": "A desktop screen capture introduces a second capture workflow instead of filming the whole cut sheet on a phone in one session.",
+            "quote": "5. Screen capture of the test run ending at 95 passing",
+            "severity": "nit"
+          }
+        ],
+        "model": "gemini-4-neon-medium",
+        "verdict": "block"
+      },
+      "sol": {
+        "claims_checked": [
+          {
+            "claim": "A second AI found 14 problems.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "We're three friends building a company in public, one video a day.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "That AI read the first code for our engine.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Eight of the problems were blockers.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "We didn't just take its word. We checked each one against the code ourselves.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Honestly, we expected a few false alarms.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "There were none. All 14 were real.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Our first pass had missed them.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "So we fixed every one.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Then the engine's tests went to 95 passing.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "A second reviewer catches what the first pass misses.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Reviewed 2026-11-19",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "False alarms: 0",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "A second AI reviewed our first engine code and found 14 problems. We checked every one against the code before we fixed it.",
+            "supported_by": "E01"
+          }
+        ],
+        "family": "openai",
+        "findings": [
+          {
+            "fix": "A second AI found 14 problems in our code.",
+            "id": "f1",
+            "problem": "The hook starts on the discovery, but a stranger does not learn what had problems until line three. Name the code immediately.",
+            "quote": "A second AI found 14 problems.",
+            "severity": "warn"
+          },
+          {
+            "fix": "We checked whether those problems were real.",
+            "id": "f2",
+            "problem": "E01 does not establish the speakers' expectations. They cannot claim this personal reaction from the supplied evidence.",
+            "quote": "Honestly, we expected a few false alarms.",
+            "severity": "warn"
+          },
+          {
+            "fix": "All 14 were real.",
+            "id": "f3",
+            "problem": "E01 supports the findings being real. It does not document a first review pass or what that pass missed.",
+            "quote": "All 14 were real, and our first pass had missed them.",
+            "severity": "warn"
+          },
+          {
+            "fix": "For us, that meant checking every finding against the code.",
+            "id": "f4",
+            "problem": "One review does not establish this general promise. The line also assumes an undocumented first pass.",
+            "quote": "A second reviewer catches what the first pass misses.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Here is how we checked one finding against the code.",
+            "id": "f5",
+            "problem": "The number is supported, but it is a result, which the house rules explicitly forbid. The same literal restriction conflicts with the reported findings, zero false alarms and completed fixes. Evidence alone does not resolve that editorial conflict.",
+            "quote": "Then the engine's tests went to 95 passing.",
+            "severity": "warn"
+          },
+          {
+            "fix": "How would you check whether an AI's finding is real?",
+            "id": "f6",
+            "problem": "Neither the reversal nor tomorrow's planned explanation appears in E01. The canvas is unexplained and unrelated to this review story. Replace both the spoken ending and its on-screen copy.",
+            "quote": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Close shot of one actual finding beside the matching code, with the builder pointing to the relevant lines. Hide product, company, client and tester names.",
+            "id": "f7",
+            "problem": "The shots are feasible with a phone in one desk session, but generic laptop footage does not let a developer assess real work. Show one readable finding and its corresponding code. No specific defect is supplied, so do not invent one.",
+            "quote": "Builder at the laptop checking the code against one finding",
+            "severity": "warn"
+          },
+          {
+            "fix": "0:00–0:07 Hook and introduction. 0:07–0:14 Review findings. 0:14–0:29 One actual finding beside its matching code, with brief narration. 0:29–0:34 Checking process. 0:34–0:40 Closing question. Keep total spoken copy to about 90 words.",
+            "id": "f8",
+            "problem": "The original spoken copy totals about 151 words including the ending. Delivering the preceding 133 words before this card requires roughly 235 words per minute, leaving little time to read evidence. A 40-second target needs substantially shorter narration.",
+            "quote": "0:34 Plain end card with the closing line (ending).",
+            "severity": "warn"
+          }
+        ],
+        "model": "gpt-6.1-sol",
+        "verdict": "revise"
+      }
+    },
+    "version": 1
+  },
+  "front": {
+    "date": "2026-11-24",
+    "day": 2,
+    "ending_known": true,
+    "ending_type": "stakes",
+    "event": "evt_2cad4b1532ae2a7c4ca6",
+    "evidence": [
+      "human: build record `marketing-engine/08-audit/reviews/P01-fixes.md` in the working tree (not pushed yet)"
+    ],
+    "format": "short",
+    "pillar": "build",
+    "target_seconds": 40
+  },
+  "hook_change": null,
+  "sections": {
+    "caption": "A second AI reviewed our first engine code and found 14 problems. We checked every one against the code before we fixed it.",
+    "check_before_posting": [
+      "The numbers match the review list and the test run: 14 problems, 8 blockers, 95 passing.",
+      "No model, product or company name is visible on any screen in shot.",
+      "Only the builder at the laptop appears on camera; Meagan does not appear in this video.",
+      "The closing line is spoken and shown on the end card exactly as written."
+    ],
+    "cuts": "0:00 Laptop screen showing the review findings list, filmed over the shoulder of a builder (lines 1-2). 0:07 Close shot of the blocker items in the findings list (lines 3-4). 0:12 Close shot of one actual finding beside the matching code, with the builder pointing to the relevant lines. Hide product, company, client and tester names (lines 5-6). 0:17 Findings list with each item marked as checked (lines 7-9). 0:24 Close phone shot of the laptop screen showing the test run ending at 95 passing (lines 10-11). 0:28 Wide over-the-shoulder shot of the findings list (line 12). 0:34 Plain end card with the closing line (ending).",
+    "endings": [
+      {
+        "label": "",
+        "text": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+        "when": ""
+      }
+    ],
+    "first_line": "A second AI found 14 problems.",
+    "onscreen_hook": "A second AI found 14 problems.",
+    "onscreen_text": [
+      "0:07 Reviewed 2026-11-19",
+      "0:17 False alarms: 0",
+      "0:34 Tomorrow, we explain why we reversed our call to never sell the canvas."
+    ],
+    "picture": "Laptop screen showing the review findings list, filmed over the shoulder of a builder.",
+    "script": "A second AI found 14 problems. We're three friends building a company in public, one video a day. That AI read the first code for our engine. Eight of the problems were blockers. We didn't just take its word. We checked each one against the code ourselves. We checked for false alarms. There were none. All 14 were real. So we fixed every one. Then the engine's tests went to 95 passing. For us, that meant checking every finding against the code.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical, over the builder's shoulder for the laptop shots, screen fills most of the frame and text is readable.",
+      "list": [
+        "Over-the-shoulder shot of the laptop showing the review findings list",
+        "Close shot of the blocker items in the findings list",
+        "Close shot of one actual finding beside the matching code, with the builder pointing to the relevant lines. Hide product, company, client and tester names.",
+        "Findings list with each item marked as checked",
+        "Close phone shot of the laptop screen showing the test run ending at 95 passing",
+        "Wide over-the-shoulder shot of the findings list",
+        "Plain end card for the closing line"
+      ],
+      "location": "The team's usual desk or workspace, with a laptop."
+    }
+  }
+}

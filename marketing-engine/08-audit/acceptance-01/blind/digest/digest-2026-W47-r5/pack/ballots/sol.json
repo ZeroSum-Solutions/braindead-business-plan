@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This issue is the best field guide to our space on the market, and it will transform what you film this week.",
+          "note": "Promotes the digest without naming a finding or explaining its relevance this week."
+        },
+        "pacing_structure": {
+          "at": "A creator opens with a bold promise and delivers a revolutionary result. The hook works because it is unbeatable.",
+          "note": "The first entry offers neither a real hook nor supporting detail; the following entries repeat this empty rhythm."
+        },
+        "phone_readability": {
+          "at": "Capture a real mistake and the fix. Honesty is the ultimate edge this week.",
+          "note": "Short entries scan quickly, but lack bold leads and spend space on slogans instead of decision-making detail."
+        },
+        "truthful_proof": {
+          "at": "Everyone is moving to AI-first workflows, and the shift is unstoppable.",
+          "note": "An absolute claim has no named example, figure or source; no entry supplies a link."
+        },
+        "visual_continuity": {
+          "at": "## How AI search is changing",
+          "note": "The sections follow the requested order, but no specific finding connects the videos, signals, search terms and ideas."
+        },
+        "voice": {
+          "at": "A tiny demo with massive payoff. Nothing else comes close.",
+          "note": "Unsupported praise replaces editorial judgment and violates the plain-language brief."
+        }
+      },
+      "last_third": "The final filming prompts end in another unsupported promise of success, without a concrete weekly priority worth retaining.",
+      "last_third_at": "Every one of these ideas is built to win, and together they make the strongest week of content we have ever planned.",
+      "saw": "Five sections contain unnamed video descriptions, broad signals, unspecified search terms, site advice and ten filming prompts, with no source links.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This issue says that videos opening on a real result are doing best in our space, and that AI search favours pages with a plain, direct answer.",
+          "note": "States a recognizable filming and site thesis, but gives no concrete event that distinguishes this week."
+        },
+        "pacing_structure": {
+          "at": "Adding a byline and date. Capture the edit and the live page. Fits change 2.",
+          "note": "The idea, capture and reference pattern is consistent, but neither ranking nor weekly urgency is demonstrated."
+        },
+        "phone_readability": {
+          "at": "The week's build log. Capture the real work session on screen. Fits signal 1.",
+          "note": "Compact entries are easy to scan, but generic leads and placeholder evidence leave the reader without enough information to choose."
+        },
+        "truthful_proof": {
+          "at": "[Term one]: [count] searches a month.",
+          "note": "Terms and counts are unfilled, and the example.com links provide no evidence for the claims."
+        },
+        "visual_continuity": {
+          "at": "Opening on the result. Capture the finished page before the build. Fits outlier 1.",
+          "note": "Ideas refer back to earlier sections, but the connections remain a template because the underlying examples are missing."
+        },
+        "voice": {
+          "at": "Comment sections now work as sign-up funnels.",
+          "note": "Declares a broad trend without the audience evidence or specific editorial choice needed to make it useful."
+        }
+      },
+      "last_third": "The final idea retains a filmable action, but closes on a generic signal reference and placeholder evidence instead of a supported reason for this week.",
+      "last_third_at": "A comment turned into a video. Capture the real comment. Fits signal 5.",
+      "saw": "A dated digest presents all five requested sections using placeholder hooks, missing search terms and counts, and example.com source links.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This week's digest brings together the most useful creator videos, market signals and search trends in one place.",
+          "note": "Describes the format rather than what happened or why this particular week matters."
+        },
+        "pacing_structure": {
+          "at": "Why it worked: clear value and a strong opening for the viewer.",
+          "note": "The same explanation appears five times, providing no variation, strongest lead or developing argument."
+        },
+        "phone_readability": {
+          "at": "Idea: [title]. Footage to capture: [real footage]. Why this week: [reason]. Evidence: [link]",
+          "note": "Ten identical entries repeat labels without supplying any information a phone reader can act on."
+        },
+        "truthful_proof": {
+          "at": "[Term]: [count] searches. Source: [link]",
+          "note": "Neither the measurement nor its source exists; the same omission affects every section."
+        },
+        "visual_continuity": {
+          "at": "## Ten Video Ideas",
+          "note": "The requested section sequence is present, but there are no actual findings to carry through to the ideas."
+        },
+        "voice": {
+          "at": "We remain committed to helping the team deliver consistent, high-quality content every day.",
+          "note": "Boilerplate reassurance replaces a specific editorial judgment."
+        }
+      },
+      "last_third": "After the repeated empty idea slots, the ending adds generic thanks and asks the reader to choose despite supplying no actual candidates.",
+      "last_third_at": "Reply with your top pick today so we can start filming.",
+      "saw": "An unfilled digest template repeats bracketed placeholders for videos, signals, search counts, site changes and ten filming ideas.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This week, titles built on a concrete result or a hands-on test won the views, and AI search keeps showing up across independent sources.",
+          "note": "Names two priorities and immediately connects them to work on the team's site; the AI-search wording remains vague."
+        },
+        "pacing_structure": {
+          "at": "Start with AEO change 1 and add Organization JSON-LD to our home page this week, since some Heron users show purchase intent; AEO change 2 and AEO change 3 need no action yet.",
+          "note": "There is a clear recommendation-and-detail rhythm, but two site implications stop at no action, and these entries do not establish three changes in finding or citing pages."
+        },
+        "phone_readability": {
+          "at": "Hook type: untyped.",
+          "note": "Bold leads help, but internal labels, long explanations, ratios and repeated section introductions make individual entries slow to scan."
+        },
+        "truthful_proof": {
+          "at": "**Jasper**: 12 Hacker News stories this week against 15 in the 3 weeks before (a weekly average of 5.0). Rise score 2.17x.",
+          "note": "The linked query searches Perplexity, not Jasper; story mentions are not search-demand counts, and 12 divided by 5 does not equal 2.17."
+        },
+        "visual_continuity": {
+          "at": "Watch signal 1 because 13 independent sources point at how developers work with AI, and give signal 2 equal attention because AEO is work we can do on our own site.",
+          "note": "Developer workflows and AI search recur through the requested sections and filming plans, though the gossip outlier and keyword detour dilute that thread."
+        },
+        "voice": {
+          "at": "Start with idea 1, because it tests Jasper, a rising term, and fits our AEO work, then pick whichever other idea has footage we can film this week.",
+          "note": "Makes an explicit filming choice and considers available footage, but the mislabeled keyword evidence weakens the recommendation."
+        }
+      },
+      "last_third": "The final ideas retain concrete capture instructions, but the closing creator-approval note shifts away from the filming decision and weakens the finish.",
+      "last_third_at": "The creator watchlist behind the outliers is still a proposal: 26 of 26 creators wait for a person to approve them.",
+      "saw": "A dated digest supplies named videos and view ratios, linked signals, Hacker News story counts, site recommendations and ten ranked footage plans.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world, the creators who win are the ones who pay attention to what is working around them.",
+          "note": "A stock introduction supplies no finding or reason specific to this week."
+        },
+        "pacing_structure": {
+          "at": "The practical response is the same each time.",
+          "note": "Uniform advice paragraphs never develop from a strong factual lead into a timely filming decision."
+        },
+        "phone_readability": {
+          "at": "AI search tools are changing how pages are found and cited. The practical response is the same each time.",
+          "note": "Bold section leads help navigation, but each expands into a dense paragraph of general advice."
+        },
+        "truthful_proof": {
+          "at": "Note the counts behind each term and the direction they are moving.",
+          "note": "Tells readers to obtain proof instead of providing any terms, counts or links."
+        },
+        "visual_continuity": {
+          "at": "5. **Video ideas for the week.**",
+          "note": "The five subject areas follow the brief's order, but remain instructions rather than connected findings and recommendations."
+        },
+        "voice": {
+          "at": "If you cannot explain why it matters now, move it to next week.",
+          "note": "A sensible selection rule, but no actual topic is selected or rejected using it."
+        }
+      },
+      "last_third": "The close demands openable links even though the item supplies none, ending on process advice instead of a video worth filming.",
+      "last_third_at": "Before you film anything, make sure each item above has a link the whole team can open on a phone, and drop any item that does not.",
+      "saw": "Five explanatory paragraphs and an editor's note describe how to assemble a digest without supplying actual videos, search counts or source links.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 140.148
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-digest-e55e130c",
+  "pack_sha256": "6dcd10848cfb90c28140d285084626f5aaf1c04550192fcc2b0dfaeb74afd24e",
+  "ranking": [
+    "D",
+    "B",
+    "E",
+    "C",
+    "A"
+  ],
+  "run_id": "judge-20261120T020239Z-7610b5"
+}

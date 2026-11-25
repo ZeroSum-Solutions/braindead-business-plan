@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "video": "media/fdVjg6QPNt4.mp4",
+ "start": 0,
+ "end": 13.444,
+ "fps": 29.97,
+ "cuts": [
+  { "t": 0.934, "frame": 28, "change": 63.5 },
+  { "t": 3.003, "frame": 90, "change": 62.3 },
+  { "t": 5.906, "frame": 177, "frames": 8, "change": 37.2 },
+  { "t": 7.774, "frame": 233, "frames": 4, "change": 18.3 },
+  { "t": 10.11, "frame": 303, "change": 59.4 },
+  { "t": 11.345, "frame": 340, "change": 42.6 }
+ ],
+ "not_cuts": [
+  { "t": 4.004, "kind": "fast" }
+ ],
+ "shots": [
+  { "start": 0, "end": 0.934, "seconds": 0.93 },
+  { "start": 0.934, "end": 3.003, "seconds": 2.07 },
+  { "start": 3.003, "end": 5.906, "seconds": 2.9 },
+  { "start": 5.906, "end": 7.774, "seconds": 1.87 },
+  { "start": 7.774, "end": 10.11, "seconds": 2.34 },
+  { "start": 10.11, "end": 11.345, "seconds": 1.24 },
+  { "start": 11.345, "end": 13.444, "seconds": 2.1 }
+ ],
+ "_meta": { "version": "0.9.72", "latestVersion": "0.9.72", "updateAvailable": false, "checkedAt": "2026-11-20T08:55:19.192Z", "skillsOutdated": 2, "skillsMissing": 0 }
+}

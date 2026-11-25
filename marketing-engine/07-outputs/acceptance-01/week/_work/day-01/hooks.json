@@ -1,0 +1,844 @@
+{
+  "candidates": [
+    {
+      "text": "58 videos, one every single day",
+      "type": "number"
+    },
+    {
+      "text": "I might quit before day 58",
+      "type": "confession"
+    },
+    {
+      "text": "Can we film 58 days straight?",
+      "type": "question"
+    },
+    {
+      "text": "Nobody asked us to film this.",
+      "type": "relatable"
+    },
+    {
+      "text": "We're building a company on camera.",
+      "type": "reveal"
+    },
+    {
+      "text": "One teammate avoids the camera.",
+      "type": "confession"
+    },
+    {
+      "text": "The first video is the scariest.",
+      "type": "confession"
+    },
+    {
+      "text": "No turning back after video one.",
+      "type": "stakes"
+    },
+    {
+      "text": "What happens on video 58?",
+      "type": "question"
+    },
+    {
+      "text": "Two channels, one video a day",
+      "type": "number"
+    },
+    {
+      "text": "Will anyone watch all 58 videos?",
+      "type": "question"
+    },
+    {
+      "text": "We're building from nothing, on camera.",
+      "type": "reveal"
+    },
+    {
+      "text": "We're not hiding the build.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Every day, the camera comes along.",
+      "type": "relatable"
+    },
+    {
+      "text": "One missed day ruins the plan.",
+      "type": "stakes"
+    },
+    {
+      "text": "Once a week, the team appears.",
+      "type": "reveal"
+    },
+    {
+      "text": "Weekly meetings go on camera too.",
+      "type": "reveal"
+    },
+    {
+      "text": "One teammate appears only twice.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our build is the content.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why film every single day?",
+      "type": "question"
+    },
+    {
+      "text": "I can't promise this works.",
+      "type": "confession"
+    },
+    {
+      "text": "Can anyone build from nothing?",
+      "type": "question"
+    },
+    {
+      "text": "This is the first of 58.",
+      "type": "number"
+    },
+    {
+      "text": "We're doing this in public.",
+      "type": "stakes"
+    },
+    {
+      "text": "Everyone watches us build, or fail.",
+      "type": "stakes"
+    },
+    {
+      "text": "Filming beats planning in secret.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Private building is the old way.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Quiet building is over for us.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "No hiding for 58 days.",
+      "type": "stakes"
+    },
+    {
+      "text": "Our goal: anyone builds from nothing.",
+      "type": "reveal"
+    },
+    {
+      "text": "Is one video daily too much?",
+      "type": "question"
+    },
+    {
+      "text": "I'm nervous about 58 days.",
+      "type": "confession"
+    },
+    {
+      "text": "In 58 days, you'll see everything.",
+      "type": "reveal"
+    },
+    {
+      "text": "The b-roll tells the real story.",
+      "type": "reveal"
+    },
+    {
+      "text": "Mostly b-roll, rarely our faces.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We won't promise you anything.",
+      "type": "contrarian"
+    },
+    {
+      "text": "No promises, just 58 days filmed.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Email runs beside the videos.",
+      "type": "reveal"
+    },
+    {
+      "text": "Starting from nothing is the plan.",
+      "type": "relatable"
+    },
+    {
+      "text": "Hold us to 58 days.",
+      "type": "stakes"
+    },
+    {
+      "text": "Watch us start from nothing.",
+      "type": "relatable"
+    },
+    {
+      "text": "One video a day, starting now.",
+      "type": "number"
+    },
+    {
+      "text": "Right now, the camera is on.",
+      "type": "relatable"
+    },
+    {
+      "text": "This is video one of 58.",
+      "type": "number"
+    },
+    {
+      "text": "Why would a team film this?",
+      "type": "question"
+    },
+    {
+      "text": "We committed to 58 days publicly.",
+      "type": "stakes"
+    },
+    {
+      "text": "I said yes to 58 days.",
+      "type": "confession"
+    },
+    {
+      "text": "Build first, show later? Not us.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "A daily record, not a launch.",
+      "type": "contrarian"
+    },
+    {
+      "text": "The company starts when filming does.",
+      "type": "reveal"
+    }
+  ],
+  "day": 1,
+  "filter_dropped": [
+    {
+      "reason": "opens with a greeting, a label or the day count",
+      "text": "I'm nervous about 58 days."
+    },
+    {
+      "reason": "cut rule 2 to 7: rule 2: a result, ranking or time-to-result promise ('In 58 ",
+      "text": "In 58 days, you'll see everything."
+    },
+    {
+      "reason": "spoken time over 2 s",
+      "text": "Build first, show later? Not us."
+    }
+  ],
+  "filter_kept": 47,
+  "final": {
+    "chosen_by": "grok",
+    "jev_rank": 5,
+    "text": "A daily record, not a launch.",
+    "type": "contrarian"
+  },
+  "finalists": [
+    {
+      "key": "h39",
+      "text": "One video a day, starting now.",
+      "type": "number"
+    },
+    {
+      "key": "h11",
+      "text": "We're building from nothing, on camera.",
+      "type": "reveal"
+    },
+    {
+      "key": "h38",
+      "text": "Watch us start from nothing.",
+      "type": "relatable"
+    },
+    {
+      "key": "h04",
+      "text": "We're building a company on camera.",
+      "type": "reveal"
+    },
+    {
+      "key": "h45",
+      "text": "A daily record, not a launch.",
+      "type": "contrarian"
+    }
+  ],
+  "gate_passed": 11,
+  "gates": [
+    {
+      "held_out": null,
+      "hype": 0.19,
+      "key": "h00",
+      "promise": 0.01,
+      "supported": 0.88,
+      "text": "58 videos, one every single day",
+      "two_viewer": 0.52,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.11,
+      "key": "h01",
+      "promise": 0.01,
+      "supported": 0.24,
+      "text": "I might quit before day 58",
+      "two_viewer": 0.48,
+      "type": "confession"
+    },
+    {
+      "held_out": null,
+      "hype": 0.17,
+      "key": "h02",
+      "promise": 0.01,
+      "supported": 0.53,
+      "text": "Can we film 58 days straight?",
+      "two_viewer": 0.6,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.02,
+      "key": "h03",
+      "promise": 0.0,
+      "supported": 0.44,
+      "text": "Nobody asked us to film this.",
+      "two_viewer": 0.51,
+      "type": "relatable"
+    },
+    {
+      "held_out": null,
+      "hype": 0.1,
+      "key": "h04",
+      "promise": 0.01,
+      "supported": 0.83,
+      "text": "We're building a company on camera.",
+      "two_viewer": 0.57,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h05",
+      "promise": 0.0,
+      "supported": 0.73,
+      "text": "One teammate avoids the camera.",
+      "two_viewer": 0.34,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.05,
+      "key": "h06",
+      "promise": 0.0,
+      "supported": 0.05,
+      "text": "The first video is the scariest.",
+      "two_viewer": 0.59,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.26,
+      "key": "h07",
+      "promise": 0.02,
+      "supported": 0.03,
+      "text": "No turning back after video one.",
+      "two_viewer": 0.47,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.13,
+      "key": "h08",
+      "promise": 0.0,
+      "supported": 0.17,
+      "text": "What happens on video 58?",
+      "two_viewer": 0.44,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.08,
+      "key": "h09",
+      "promise": 0.01,
+      "supported": 0.38,
+      "text": "Two channels, one video a day",
+      "two_viewer": 0.36,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.09,
+      "key": "h10",
+      "promise": 0.03,
+      "supported": 0.17,
+      "text": "Will anyone watch all 58 videos?",
+      "two_viewer": 0.52,
+      "type": "question"
+    },
+    {
+      "held_out": null,
+      "hype": 0.2,
+      "key": "h11",
+      "promise": 0.01,
+      "supported": 0.77,
+      "text": "We're building from nothing, on camera.",
+      "two_viewer": 0.65,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.08,
+      "key": "h12",
+      "promise": 0.0,
+      "supported": 0.67,
+      "text": "We're not hiding the build.",
+      "two_viewer": 0.46,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h13",
+      "promise": 0.0,
+      "supported": 0.68,
+      "text": "Every day, the camera comes along.",
+      "two_viewer": 0.48,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.22,
+      "key": "h14",
+      "promise": 0.05,
+      "supported": 0.03,
+      "text": "One missed day ruins the plan.",
+      "two_viewer": 0.38,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h15",
+      "promise": 0.0,
+      "supported": 0.77,
+      "text": "Once a week, the team appears.",
+      "two_viewer": 0.2,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h16",
+      "promise": 0.0,
+      "supported": 0.3,
+      "text": "Weekly meetings go on camera too.",
+      "two_viewer": 0.28,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h17",
+      "promise": 0.0,
+      "supported": 0.7,
+      "text": "One teammate appears only twice.",
+      "two_viewer": 0.22,
+      "type": "reveal"
+    },
+    {
+      "held_out": null,
+      "hype": 0.03,
+      "key": "h18",
+      "promise": 0.0,
+      "supported": 0.76,
+      "text": "Our build is the content.",
+      "two_viewer": 0.53,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.04,
+      "key": "h19",
+      "promise": 0.0,
+      "supported": 0.43,
+      "text": "Why film every single day?",
+      "two_viewer": 0.6,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h20",
+      "promise": 0.03,
+      "supported": 0.62,
+      "text": "I can't promise this works.",
+      "two_viewer": 0.49,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.14,
+      "key": "h21",
+      "promise": 0.01,
+      "supported": 0.52,
+      "text": "Can anyone build from nothing?",
+      "two_viewer": 0.47,
+      "type": "question"
+    },
+    {
+      "held_out": null,
+      "hype": 0.06,
+      "key": "h22",
+      "promise": 0.01,
+      "supported": 0.87,
+      "text": "This is the first of 58.",
+      "two_viewer": 0.5,
+      "type": "number"
+    },
+    {
+      "held_out": null,
+      "hype": 0.11,
+      "key": "h23",
+      "promise": 0.0,
+      "supported": 0.86,
+      "text": "We're doing this in public.",
+      "two_viewer": 0.6,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.22,
+      "key": "h24",
+      "promise": 0.02,
+      "supported": 0.02,
+      "text": "Everyone watches us build, or fail.",
+      "two_viewer": 0.63,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.38,
+      "key": "h25",
+      "promise": 0.02,
+      "supported": 0.04,
+      "text": "Filming beats planning in secret.",
+      "two_viewer": 0.42,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.19,
+      "key": "h26",
+      "promise": 0.0,
+      "supported": 0.05,
+      "text": "Private building is the old way.",
+      "two_viewer": 0.29,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.18,
+      "key": "h27",
+      "promise": 0.0,
+      "supported": 0.14,
+      "text": "Quiet building is over for us.",
+      "two_viewer": 0.3,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.13,
+      "key": "h28",
+      "promise": 0.0,
+      "supported": 0.44,
+      "text": "No hiding for 58 days.",
+      "two_viewer": 0.39,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.33,
+      "key": "h29",
+      "promise": 0.07,
+      "supported": 0.58,
+      "text": "Our goal: anyone builds from nothing.",
+      "two_viewer": 0.42,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.05,
+      "key": "h30",
+      "promise": 0.0,
+      "supported": 0.25,
+      "text": "Is one video daily too much?",
+      "two_viewer": 0.51,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h31",
+      "promise": 0.0,
+      "supported": 0.33,
+      "text": "The b-roll tells the real story.",
+      "two_viewer": 0.3,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h32",
+      "promise": 0.0,
+      "supported": 0.25,
+      "text": "Mostly b-roll, rarely our faces.",
+      "two_viewer": 0.23,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h33",
+      "promise": 0.04,
+      "supported": 0.79,
+      "text": "We won't promise you anything.",
+      "two_viewer": 0.29,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h34",
+      "promise": 0.02,
+      "supported": 0.7,
+      "text": "No promises, just 58 days filmed.",
+      "two_viewer": 0.38,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h35",
+      "promise": 0.0,
+      "supported": 0.91,
+      "text": "Email runs beside the videos.",
+      "two_viewer": 0.26,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.08,
+      "key": "h36",
+      "promise": 0.01,
+      "supported": 0.78,
+      "text": "Starting from nothing is the plan.",
+      "two_viewer": 0.46,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.16,
+      "key": "h37",
+      "promise": 0.02,
+      "supported": 0.76,
+      "text": "Hold us to 58 days.",
+      "two_viewer": 0.41,
+      "type": "stakes"
+    },
+    {
+      "held_out": null,
+      "hype": 0.11,
+      "key": "h38",
+      "promise": 0.0,
+      "supported": 0.67,
+      "text": "Watch us start from nothing.",
+      "two_viewer": 0.59,
+      "type": "relatable"
+    },
+    {
+      "held_out": null,
+      "hype": 0.11,
+      "key": "h39",
+      "promise": 0.01,
+      "supported": 0.77,
+      "text": "One video a day, starting now.",
+      "two_viewer": 0.63,
+      "type": "number"
+    },
+    {
+      "held_out": null,
+      "hype": 0.03,
+      "key": "h40",
+      "promise": 0.0,
+      "supported": 0.58,
+      "text": "Right now, the camera is on.",
+      "two_viewer": 0.56,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h41",
+      "promise": 0.0,
+      "supported": 0.83,
+      "text": "This is video one of 58.",
+      "two_viewer": 0.49,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.01,
+      "key": "h42",
+      "promise": 0.0,
+      "supported": 0.41,
+      "text": "Why would a team film this?",
+      "two_viewer": 0.59,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.12,
+      "key": "h43",
+      "promise": 0.01,
+      "supported": 0.7,
+      "text": "We committed to 58 days publicly.",
+      "two_viewer": 0.37,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.15,
+      "key": "h44",
+      "promise": 0.01,
+      "supported": 0.71,
+      "text": "I said yes to 58 days.",
+      "two_viewer": 0.29,
+      "type": "confession"
+    },
+    {
+      "held_out": null,
+      "hype": 0.01,
+      "key": "h45",
+      "promise": 0.01,
+      "supported": 0.61,
+      "text": "A daily record, not a launch.",
+      "two_viewer": 0.56,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.15,
+      "key": "h46",
+      "promise": 0.01,
+      "supported": 0.21,
+      "text": "The company starts when filming does.",
+      "two_viewer": 0.39,
+      "type": "reveal"
+    }
+  ],
+  "generated": 50,
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "hook_row": "hok_6677ec7ae1c11cf05f29",
+  "idea": {
+    "angle": "A small team commits to filming its whole company build in public, one short video a day, for 58 days.",
+    "pillar": "story",
+    "title": "Day 1 of 58 Starts Now"
+  },
+  "pair_rank": [
+    {
+      "answered": 14,
+      "key": "h39",
+      "pairs": 14,
+      "score": 8.69,
+      "text": "One video a day, starting now."
+    },
+    {
+      "answered": 14,
+      "key": "h11",
+      "pairs": 14,
+      "score": 8.53,
+      "text": "We're building from nothing, on camera."
+    },
+    {
+      "answered": 14,
+      "key": "h38",
+      "pairs": 14,
+      "score": 8.31,
+      "text": "Watch us start from nothing."
+    },
+    {
+      "answered": 14,
+      "key": "h04",
+      "pairs": 14,
+      "score": 8.06,
+      "text": "We're building a company on camera."
+    },
+    {
+      "answered": 14,
+      "key": "h45",
+      "pairs": 14,
+      "score": 6.58,
+      "text": "A daily record, not a launch."
+    },
+    {
+      "answered": 14,
+      "key": "h23",
+      "pairs": 14,
+      "score": 5.97,
+      "text": "We're doing this in public."
+    },
+    {
+      "answered": 14,
+      "key": "h02",
+      "pairs": 14,
+      "score": 5.57,
+      "text": "Can we film 58 days straight?"
+    },
+    {
+      "answered": 14,
+      "key": "h40",
+      "pairs": 14,
+      "score": 4.29,
+      "text": "Right now, the camera is on."
+    }
+  ],
+  "retrieved": [
+    {
+      "hook_id": "hok_23376e51cfa8a6f37717",
+      "hook_type": "reveal",
+      "similarity": 0.3614,
+      "source_url": "https://www.youtube.com/shorts/2BZ38nJ9ItY",
+      "text": "The billion-dollar app built around one addictive loop"
+    },
+    {
+      "hook_id": "hok_0774275ce160dabb93e6",
+      "hook_type": "reveal",
+      "similarity": 0.3572,
+      "source_url": "https://www.youtube.com/shorts/3Lv9YMOAyEY",
+      "text": "We've officially crossed the Uncanny Valley #shorts"
+    },
+    {
+      "hook_id": "hok_4ad102adcb9468cbbf5e",
+      "hook_type": "number",
+      "similarity": 0.3563,
+      "source_url": "https://www.youtube.com/shorts/YTEwtezeKik",
+      "text": "The million-dollar business hiding your private photos"
+    },
+    {
+      "hook_id": "hok_50830dc4b11ab70dce79",
+      "hook_type": "reveal",
+      "similarity": 0.3404,
+      "source_url": "https://www.youtube.com/shorts/Xtb3Pua0e8s",
+      "text": "The New Ring Camera Flies Around Your House"
+    },
+    {
+      "hook_id": "hok_013a0884c9a12af039aa",
+      "hook_type": "reveal",
+      "similarity": 0.3378,
+      "source_url": "https://www.youtube.com/watch?v=CdCmYqih3YQ",
+      "text": "Effective Accelerationism (E/acc) Trailer"
+    }
+  ],
+  "scroll_check": {
+    "pick": 4,
+    "reason": "It's the only line that doesn't sound like a template: a daily record with no fake from-nothing story and no watch-us beg, so I stop and I still believe them.",
+    "scores": [
+      3.0,
+      2.0,
+      1.0,
+      3.0,
+      4.0
+    ]
+  }
+}

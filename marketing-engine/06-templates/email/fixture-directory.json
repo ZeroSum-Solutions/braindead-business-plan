@@ -1,0 +1,12 @@
+{
+  "version": "email-fixture-directory-1.0.0",
+  "note": "Rehearsal stand-in for the private directory in zs-business. Every address ends in .invalid, which can never be delivered. A real send resolves recipient_ref through ZS_EMAIL_DIRECTORY (a file outside this repo) and a commitment key from ZS Vault.",
+  "refs": {
+    "ref:fixture-warm-1": "sam.rivera@recipient.invalid",
+    "ref:fixture-warm-2": "jo.alvarez@recipient.invalid",
+    "ref:fixture-warm-3": "kit.marlowe@recipient.invalid",
+    "ref:fixture-cold-a": "studio-a@recipient.invalid",
+    "ref:fixture-cold-b": "bakery-b@recipient.invalid",
+    "ref:fixture-suppressed": "opted.out@recipient.invalid"
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling!",
+          "note": "A stock attention demand gives no speaker identity or specific reason to listen."
+        },
+        "pacing_structure": {
+          "at": "Try it with your own team and see what happens.",
+          "note": "General advice becomes an instruction without a concrete turn or payoff, before the final question."
+        },
+        "phone_readability": {
+          "at": "Show up, stay focused, and keep communicating.",
+          "note": "Short, familiar words are easy to say aloud; the repeated advice makes listening monotonous."
+        },
+        "truthful_proof": {
+          "at": "Staying organized is the key to success, and consistency always wins in the long run.",
+          "note": "Makes sweeping claims without an example, record or observed outcome."
+        },
+        "visual_continuity": {
+          "at": "Every team is different, but the fundamentals stay the same.",
+          "note": "Another interchangeable maxim; several sentences could be removed or reordered without creating a gap."
+        },
+        "voice": {
+          "at": "It is not about working harder, it is about working smarter.",
+          "note": "A familiar slogan replaces any particular founder's experience or point of view."
+        }
+      },
+      "last_third": "The closing repeats encouragement, asks viewers to try the advice, and finishes with a broad question rather than an observed result.",
+      "last_third_at": "What helps your team stay on track?",
+      "saw": "A monologue gives general teamwork advice and ends with a question, without a Day 8 event or shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How do three people stay aligned?",
+          "note": "The rhetorical question names the team size but does not establish who is speaking; the opening cap applies."
+        },
+        "pacing_structure": {
+          "at": "Tuesday meetings came up.",
+          "note": "Rejecting another meeting supplies a useful turn, but the middle wanders and the final question remains an unresolved choice between endings."
+        },
+        "phone_readability": {
+          "at": "Sell can run pilots and collections by email and text.",
+          "note": "The internal label 'Sell' and unexplained 'pilots and collections' are hard for a stranger to interpret by ear."
+        },
+        "truthful_proof": {
+          "at": "A hundred credits a day, seven hundred fifty a cycle.",
+          "note": "The precise cap, subsequent objection and removal provide a concrete decision to show, with a log linked; the ending's attendance claims still require checking."
+        },
+        "visual_continuity": {
+          "at": "That day we also gave every track an owner.",
+          "note": "This starts a detour through ownership and sales channels that weakens the thread about the team's review and daily notes."
+        },
+        "voice": {
+          "at": "We even turned down one of us as the sell owner.",
+          "note": "The candid internal refusal gives this speaker a particular experience and attitude; 'sell owner' needs explaining."
+        }
+      },
+      "last_third": "The final shot returns to camera for closing lines and a chosen ending, but the supplied plan still requires selecting the actual spoken close.",
+      "last_third_at": "8. To camera, closing lines and chosen ending",
+      "saw": "A Day 8 production plan includes a spoken script, timed cuts, screen shots, a decision-log link and two conditional endings.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How does a three-person team stay on track?",
+          "note": "A rhetorical opening triggers the cap; the speaker's company and Day 8 context arrive afterward."
+        },
+        "pacing_structure": {
+          "at": "None of this is fancy. It just keeps the three of us on the same page.",
+          "note": "The habits receive a summary and a small closing question, but no event creates a turn or demonstrated payoff."
+        },
+        "phone_readability": {
+          "at": "Every Monday we hold one review.",
+          "note": "Plain words and short sentences are easy to follow aloud; the repeated 'Every' gives it a mildly instructional rhythm."
+        },
+        "truthful_proof": {
+          "at": "It takes a couple of minutes, and everyone can see where things stand.",
+          "note": "Adds an unsupported duration and benefit; no particular note or incident demonstrates either."
+        },
+        "visual_continuity": {
+          "at": "And when we make a decision, we write it down the same day, so we don't have to remember it later.",
+          "note": "Moves naturally from daily notes to decision records; the subsequent 'not fancy' summary is slightly redundant."
+        },
+        "voice": {
+          "at": "None of this is fancy.",
+          "note": "A stock modesty phrase supplies little individual character; no particular disagreement or discovery identifies this speaker."
+        }
+      },
+      "last_third": "The close gives a general benefit and asks one small, relevant question, without showing a specific outcome.",
+      "last_third_at": "What's one habit that helps your team stay on track?",
+      "saw": "A Day 8 monologue explains the Monday review, daily three-part note and same-day decision record, then asks one question without providing shot directions.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 8 of our build-in-public series!",
+          "note": "A greeting and episode announcement delay the subject and give a stranger no immediate reason to stay."
+        },
+        "pacing_structure": {
+          "at": "If you found this helpful, follow along and share it with a friend.",
+          "note": "A list replaces a narrative turn, and the goodbye, follow request, share request and final question compete for the ending."
+        },
+        "phone_readability": {
+          "at": "Two, a daily done, next, stuck note so everyone stays aligned.",
+          "note": "Short and easy to say; the three note labels need distinct pauses to remain clear by ear."
+        },
+        "truthful_proof": {
+          "at": "Three, same-day decision logs so nothing gets lost.",
+          "note": "The absolute benefit 'nothing gets lost' has no supporting incident or record."
+        },
+        "visual_continuity": {
+          "at": "These habits help our team stay focused, aligned, and accountable.",
+          "note": "The numbered habits connect clearly, but this removable benefit summary leads into promotion rather than developing the thread."
+        },
+        "voice": {
+          "at": "Thanks so much for watching, and we'll see you tomorrow for Day 9.",
+          "note": "The benefit list and standard creator outro produce an interchangeable brand voice."
+        }
+      },
+      "last_third": "The ending stacks a benefit summary, goodbye and promotional requests before finally asking the viewer a question.",
+      "last_third_at": "What is one habit that keeps your team on track?",
+      "saw": "A Day 8 introduction presents three numbered habits, followed by a benefit summary, goodbye, follow-and-share request and question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This tiny habit is a total game-changer, and it's about to change how your team works forever.",
+          "note": "A stock promise withholds the actual subject and speaker identity."
+        },
+        "pacing_structure": {
+          "at": "So tell me: what's the one habit that keeps your team on track?",
+          "note": "The final question is small, but escalating praise supplies neither a real turn nor a factual payoff."
+        },
+        "phone_readability": {
+          "at": "And honestly? It's the best way to run a team on the market. Revolutionary.",
+          "note": "The clipped question and fragment force a sales cadence; 'on the market' is awkward language for a team routine."
+        },
+        "truthful_proof": {
+          "at": "Our whole crew stays unstoppable, totally aligned, never lost.",
+          "note": "Absolute performance claims have no supporting event, number or record."
+        },
+        "visual_continuity": {
+          "at": "That's it. And honestly? It's the best way to run a team on the market.",
+          "note": "After naming the routines, the script abandons explanation for repeated superlatives that add no necessary step."
+        },
+        "voice": {
+          "at": "It's simple, it's powerful, and it works like magic.",
+          "note": "Generic promotional phrasing replaces any individual founder's observation."
+        }
+      },
+      "last_third": "The closing continues the magic and secret-weapon claims before asking a relevant question, without landing on a specific event.",
+      "last_third_at": "So tell me: what's the one habit that keeps your team on track?",
+      "saw": "A monologue names three team routines, surrounds them with superlatives and promises, and ends with a team-habit question.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 2,
+    "duration_s": 125.896
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-4f0babfa",
+  "pack_sha256": "25b92b4354435e7776c88402699a77ddf9f22ddd2beb9bdcf0f63c473b2659f0",
+  "ranking": [
+    "B",
+    "C",
+    "D",
+    "A",
+    "E"
+  ],
+  "run_id": "judge-20261120T033008Z-b7c898"
+}

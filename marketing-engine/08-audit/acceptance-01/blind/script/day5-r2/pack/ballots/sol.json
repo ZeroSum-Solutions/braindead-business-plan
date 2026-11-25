@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Did you know that the best way to grow is to learn from what already works?",
+          "note": "A stock rhetorical question opens without identifying the speaker or today's event."
+        },
+        "pacing_structure": {
+          "at": "That's what we're doing here, day by day, building in public.",
+          "note": "The company-building context arrives near the end, with no concrete event or turn preceding the closing question."
+        },
+        "phone_readability": {
+          "at": "Small steps add up over time, and the people who show up every day are the ones who get results.",
+          "note": "Plain words are easy to understand, but this long sentence slows an already crowded 38-second script."
+        },
+        "truthful_proof": {
+          "at": "Every great creator started by learning from someone else.",
+          "note": "This universal claim has no evidence, and neither event count appears."
+        },
+        "visual_continuity": {
+          "at": "So keep an eye on what's working, and stay consistent.",
+          "note": "The thread shifts from studying shapes to consistency; several advice sentences could disappear without creating a gap."
+        },
+        "voice": {
+          "at": "Small steps add up over time",
+          "note": "This familiar motivational phrase could belong to almost any speaker."
+        }
+      },
+      "last_third": "The closing shifts into persistence advice before asking a broad question unrelated to the specific intel results.",
+      "last_third_at": "What's one thing you've learned from someone else lately?",
+      "saw": "The item gives general advice about learning from other creators and ends with a question about learning from someone else.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Today our intel step found 59 videos that beat their own channel's median.",
+          "note": "The event is concrete immediately, but a stranger must wait for the next sentence to learn who is speaking."
+        },
+        "pacing_structure": {
+          "at": "That is all that happened today.",
+          "note": "This supplies a modest payoff rather than a strong turn. The relevant closing question lands, but a shot plan is absent."
+        },
+        "phone_readability": {
+          "at": "We look at how they are built, and we never copy them.",
+          "note": "Short, plain clauses make the study boundary easy to follow by ear; the median explanation adds some drag."
+        },
+        "truthful_proof": {
+          "at": "From them, we saved 81 lines.",
+          "note": "The two counts and channel-relative comparison match the brief without promising results; no actual output is shown."
+        },
+        "visual_continuity": {
+          "at": "Tomorrow we keep building.",
+          "note": "The discovery-to-study sequence follows clearly, but this generic sentence could be removed without a gap."
+        },
+        "voice": {
+          "at": "The step ran, and now we have material to learn from.",
+          "note": "The restrained maker perspective feels credible, though its wording remains fairly interchangeable."
+        }
+      },
+      "last_third": "The ending accurately limits the day's achievement to research material and asks for one specific video.",
+      "last_third_at": "What is one video you would study to see why it did well?",
+      "saw": "The item reports 59 videos and 81 saved lines, explains the median comparison, identifies Day 5, and asks which video the viewer would study.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 5 of our build in public series.",
+          "note": "Throat-clearing assumes a returning audience and delays the actual event."
+        },
+        "pacing_structure": {
+          "at": "Be sure to like and follow to join the journey.",
+          "note": "The final question competes with thanks, a tomorrow teaser, and an engagement request instead of receiving a clean landing."
+        },
+        "phone_readability": {
+          "at": "Today our intel step found 59 outlier videos that beat their channel's median, and it saved 81 lines as shapes to study, never to copy.",
+          "note": "The central sentence packs both counts, technical terms, and the copying boundary into one long breath."
+        },
+        "truthful_proof": {
+          "at": "We save time on research. We build with more clarity.",
+          "note": "The counts match the brief, but these claimed benefits have no supporting observation or measurement."
+        },
+        "visual_continuity": {
+          "at": "At the end of the day, we are committed to creating real value for our community.",
+          "note": "The specific research update jumps into a generic mission statement that adds no necessary information."
+        },
+        "voice": {
+          "at": "We learn from what works. We save time on research. We build with more clarity.",
+          "note": "Benefit bullets followed by a corporate closing trigger the voice cap."
+        }
+      },
+      "last_third": "The closing becomes a stack of promotional requests before appending the viewer question.",
+      "last_third_at": "Be sure to like and follow to join the journey.",
+      "saw": "The item opens with a welcome, reports the counts, lists three benefits, and closes with thanks, follow requests, and a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Saving 81 lines, copying zero.",
+          "note": "The opening gives a concrete tension worth hearing, but identifies neither the speaker nor the company-building context until later."
+        },
+        "pacing_structure": {
+          "at": "Here's what made us doubt it a bit.",
+          "note": "This creates a real turn into a research limitation, but the long ethical closing question shifts away from that limitation and strains the remaining time."
+        },
+        "phone_readability": {
+          "at": "That's a video that beat its own channel's median upload.",
+          "note": "Median upload is awkward to understand by ear. Including the ending, the spoken copy is also crowded for 38 seconds."
+        },
+        "truthful_proof": {
+          "at": "From those, we saved 81 lines: 59 titles and 22 first description lines.",
+          "note": "The total matches the brief, but the breakdown is unsupported by supplied evidence. The three-friend identity and first-run claim are also unestablished."
+        },
+        "visual_continuity": {
+          "at": "These are titles and description lines.",
+          "note": "This returns directly to the saved material and sets up the spoken-opening limitation. The planned screen-to-camera cut supports the same thread."
+        },
+        "voice": {
+          "at": "They're not spoken openings we checked.",
+          "note": "Admitting exactly what the team has not verified gives the speaker a candid editorial perspective."
+        }
+      },
+      "last_third": "The final shot holds on the builder for the question and a beat afterward, giving the ending a concrete filming instruction.",
+      "last_third_at": "5. Builder to camera for the closing question, held a beat after the last word.",
+      "saw": "The item supplies a script, timed cuts, screen text, and shots around the counts, an added line breakdown, and a limitation about unchecked spoken openings.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this is a total game-changer.",
+          "note": "A stock command and unsupported superlative provide no concrete subject or speaker identity."
+        },
+        "pacing_structure": {
+          "at": "This is going to be ten times better than anything you've seen",
+          "note": "An unsupported promise substitutes for a factual payoff; the closing question does not resolve the research story."
+        },
+        "phone_readability": {
+          "at": "We study the shapes. We never copy.",
+          "note": "These short sentences are easy to say, but shapes remains abstract and the surrounding promotional copy crowds the runtime."
+        },
+        "truthful_proof": {
+          "at": "Then it pulled out the lines that made them work and saved them as shapes.",
+          "note": "This asserts that the extracted lines caused performance, which the brief does not establish. Later promises and endorsements are also unsupported."
+        },
+        "visual_continuity": {
+          "at": "Revolutionary stuff, and we're just getting started.",
+          "note": "The research thread gives way to escalating promotional statements that can be removed without losing information."
+        },
+        "voice": {
+          "at": "It's the smartest approach on the market, trusted by everyone who tries it.",
+          "note": "Generic advertising language replaces any recognisable founder perspective."
+        }
+      },
+      "last_third": "The closing escalates into an unproved superiority claim and universal endorsement before asking a broad viewing question.",
+      "last_third_at": "It's the smartest approach on the market, trusted by everyone who tries it.",
+      "saw": "The item uses a stop-scrolling opener, describes research without the supplied counts, makes promotional claims, and asks about an irresistible video.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 47.023
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-beb60a33",
+  "pack_sha256": "cf518497986cd8517aa5ec77f880cf8a07839df77a58602a20703a6ecd24bd0e",
+  "ranking": [
+    "B",
+    "D",
+    "C",
+    "A",
+    "E"
+  ],
+  "run_id": "judge-20261120T044214Z-c6fe38"
+}

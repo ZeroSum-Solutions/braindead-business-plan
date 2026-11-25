@@ -1,0 +1,11 @@
+{
+  "ai_disclosure": "synthetic voice (macOS text-to-speech, voices Samantha and Daniel); no generated face or person",
+  "inputs": [
+    "assets/raw/day-01/rehearsal-session.mp4",
+    "assets/raw/day-01/script.json"
+  ],
+  "internal_rehearsal": true,
+  "licence": "internal use only; the synthetic voice and the replay are ours, no third-party material, no person recorded",
+  "scope": "not postable: internal rehearsal, review and QC proof only",
+  "source": "internal rehearsal: a terminal replay of real engine output, read by a synthetic voice (macOS text-to-speech)"
+}

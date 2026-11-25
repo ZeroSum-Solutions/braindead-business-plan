@@ -1,0 +1,33 @@
+{
+ "scale": {
+  "1": "broken or misleading: a viewer would stop, or be misled",
+  "2": "generic: it reads like stock output, with several specific defects",
+  "3": "understandable, with one specific defect you can name",
+  "4": "release-ready, with a minor note you can name",
+  "5": "release-ready and names a moment worth keeping: you can point to one frame, line or beat that you would use as a reference"
+ },
+ "dimensions": [
+  "opening_clarity",
+  "truthful_proof",
+  "visual_continuity",
+  "phone_readability",
+  "pacing_structure",
+  "voice"
+ ],
+ "dimension_labels": {
+  "opening_clarity": "Opening clarity",
+  "truthful_proof": "Truthful proof",
+  "visual_continuity": "Visual continuity",
+  "phone_readability": "Phone readability",
+  "pacing_structure": "Pacing and structure",
+  "voice": "Founder or editorial voice"
+ },
+ "pass_rule": {
+  "judge_mean_min": 4.4,
+  "dimension_min": 4,
+  "min_families": 3,
+  "forced_choice": "candidate ranks first and has a strictly higher mean than the matched comparison and every slop control; a tie or a missing score fails",
+  "cites": "a position (timestamp, line or frame) per dimension and one observation from the last third"
+ },
+ "source_of_truth": "03-pipelines/judge/core.py (SCALE, PASS_RULE); this file is the human copy and a test checks they agree"
+}

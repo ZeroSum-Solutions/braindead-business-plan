@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our test app became the product.",
+          "note": "The maker's reversal is immediately clear and interesting; the app itself is not identified until the next sentence."
+        },
+        "pacing_structure": {
+          "at": "0:07 cut to the decision log, hold on the reversal line.",
+          "note": "The reversal supplies a turn and Thanksgiving dates the next action, but fitting roughly 30 preceding words into seven seconds would rush the opening."
+        },
+        "phone_readability": {
+          "at": "And it has to help a business market itself.",
+          "note": "Plain words fit one breath; the surrounding sentence fragments make delivery slightly choppy."
+        },
+        "truthful_proof": {
+          "at": "Close shot of the decision log entry with the reversal line in focus.",
+          "note": "The planned log close-up supplies concrete evidence for the reversal; showing the original decision too would strengthen the context."
+        },
+        "visual_continuity": {
+          "at": "Websites, video and 3D.",
+          "note": "The capability list expands the topic beyond the reversal and lightness constraint; it could disappear without breaking the main story."
+        },
+        "voice": {
+          "at": "The same day, we reversed it.",
+          "note": "Admitting an immediate reversal gives the speaker an accountable, specific point of view."
+        }
+      },
+      "last_third": "The final shot holds on the speaker for a dated preview of filming without a studio or director; it names an actual next topic without requesting engagement.",
+      "last_third_at": "Speaker to camera for the ending.",
+      "saw": "A script with timed shots presents a documented canvas decision reversal and closes with a Thanksgiving filming preview.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 3: the app we built just to test things is now part of our product.",
+          "note": "The first sentence identifies the makers and actual change; the following sentence must explain what the app is."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, on Day 4, I'll measure how fast it opens and show you the number.",
+          "note": "The turn leads to a concrete next-day checkpoint, but roughly 110 words would take about 45 seconds at a natural pace."
+        },
+        "phone_readability": {
+          "at": "We can't let it get heavy with extra features.",
+          "note": "Conversational and easy to follow in one breath; the opening sentence carries more information than the rest."
+        },
+        "truthful_proof": {
+          "at": "So today I started cutting back what it loads, to keep it small.",
+          "note": "This adds implementation work absent from the brief, with no example, recorded change or proof shot supporting it."
+        },
+        "visual_continuity": {
+          "at": "That changes how we treat it.",
+          "note": "Product inclusion leads naturally to constraints, cutting and measurement; the earlier explanation about trying ideas is somewhat repetitive."
+        },
+        "voice": {
+          "at": "We can't let it get heavy with extra features.",
+          "note": "The speaker expresses a practical constraint, but the phrasing offers little individual character."
+        }
+      },
+      "last_third": "The close commits to measuring opening speed on Day 4, giving a concrete next action rather than asking viewers to return.",
+      "last_third_at": "Tomorrow, on Day 4, I'll measure how fast it opens and show you the number.",
+      "saw": "A script without shot directions describes the canvas entering the product, claims loading work began today, and schedules a Day 4 speed measurement.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 3 of our build in public series!",
+          "note": "A stock welcome delays the actual event and assumes the stranger is a returning viewer."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow is Day 4, and we will show you how the canvas fits in.",
+          "note": "The product move supplies a turn, but the next step remains vague and the final engagement requests dilute the landing."
+        },
+        "phone_readability": {
+          "at": "We built it only to test ideas, and we never planned to sell it.",
+          "note": "The event is expressed in plain, speakable sentences; the later corporate declaration is less conversational."
+        },
+        "truthful_proof": {
+          "at": "It is light. It is focused. It is simple.",
+          "note": "The requirement to stay light becomes an asserted achievement without a measurement or demonstration."
+        },
+        "visual_continuity": {
+          "at": "At our company, we are passionate about delivering value to our customers every single day.",
+          "note": "This corporate aside interrupts the canvas story and can be removed without losing information."
+        },
+        "voice": {
+          "at": "At our company, we are passionate about delivering value to our customers every single day.",
+          "note": "The benefit list and corporate closing language erase any recognisable maker's perspective."
+        }
+      },
+      "last_third": "The closing passage moves from a corporate slogan to an unspecified demonstration and requests for follows and comments.",
+      "last_third_at": "Follow along, and let us know what you think in the comments.",
+      "saw": "A welcome-back opener introduces the canvas decision, followed by benefit statements, a corporate declaration and engagement requests.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This tiny canvas just became the most game-changing part of our product.",
+          "note": "It names the canvas and product, but a stock superlative substitutes for explaining the actual change."
+        },
+        "pacing_structure": {
+          "at": "Next, we make it even faster, and I promise you will not believe the difference.",
+          "note": "The origin provides a setup, but the turn is unexplained and the ending offers promises without a dated or measurable checkpoint."
+        },
+        "phone_readability": {
+          "at": "Lighter, faster and smoother than anything else out there, honestly the best solution on the market.",
+          "note": "The stacked comparisons and appended aside make this fragment cumbersome to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "Lighter, faster and smoother than anything else out there, honestly the best solution on the market.",
+          "note": "Absolute comparative claims have no measurements, named comparisons or demonstrations."
+        },
+        "visual_continuity": {
+          "at": "Then we saw what it could really do, and everything changed.",
+          "note": "The supposed cause of the reversal is unspecified; interchangeable praise fills the resulting gap."
+        },
+        "voice": {
+          "at": "This will completely transform how you work.",
+          "note": "An interchangeable advertising promise replaces a particular maker's experience or judgment."
+        }
+      },
+      "last_third": "The close escalates from an unsupported speed promise to an even bigger teaser, with no concrete stake or date.",
+      "last_third_at": "What comes after that is bigger than anything we have shown so far.",
+      "saw": "A speech describes the canvas entering the product through repeated superiority claims and promises of future improvements.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this is something every founder needs to hear.",
+          "note": "The stock command identifies neither the speaker nor the actual event and supplies no specific reason to listen."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, we'll share the next step, so come back and see what happens.",
+          "note": "There is no concrete event-driven turn or payoff, and the dated ending still leaves the next action unnamed."
+        },
+        "phone_readability": {
+          "at": "Keep it simple. Keep it light.",
+          "note": "Short, plain sentences are easy to speak and hear, although the repeated imperatives become monotonous."
+        },
+        "truthful_proof": {
+          "at": "Sometimes a tool you made just for yourself ends up becoming something bigger.",
+          "note": "A general observation replaces the canvas decision; no concrete event or evidence is presented."
+        },
+        "visual_continuity": {
+          "at": "Building is a journey, and every day is a chance to learn.",
+          "note": "The text leaves its loose tool premise for generic motivation; this passage can disappear without creating a gap."
+        },
+        "voice": {
+          "at": "Trust the process, stay consistent, and keep showing up.",
+          "note": "Stock motivational instructions reveal no individual experience or distinctive point of view."
+        }
+      },
+      "last_third": "Motivational advice fades into a return-viewing request; tomorrow's actual work is never specified.",
+      "last_third_at": "Tomorrow, we'll share the next step, so come back and see what happens.",
+      "saw": "A stop-scrolling opener leads into general founder advice and ends by asking viewers to return for an unnamed next step.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 178.575
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-a0e825da",
+  "pack_sha256": "cd458ae1f7ee7a9479657d6635af4cd791bdadce52223acf53017ca4281522d8",
+  "ranking": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "D"
+  ],
+  "run_id": "judge-20261120T032758Z-543e10"
+}

@@ -1,0 +1,11 @@
+# captured 2026-11-19 03:48:34 PST
+/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.alerttest-tmp.plist: OK
+bootstrap exit=0
+waited 1s; job output under launchd:
+{
+  "detail": "posted ts=1795088915.558249",
+  "line": "[drill] ZAB engine job alert-test failed for slot 2026-11-19: alert path test, no real failure | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/alert-test.log",
+  "returncode": 0,
+  "sent": true
+}
+bootout exit=0

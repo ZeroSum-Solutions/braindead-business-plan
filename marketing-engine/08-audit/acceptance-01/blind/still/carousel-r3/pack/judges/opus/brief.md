@@ -1,0 +1,1 @@
+One phone-sized slide, the first of a six-slide carousel in a company build-log series, read in about two seconds. It states one specific, true result from the company's own work: a second reviewer found 45 problems in work the team had already built. The reader should know what this is, who it comes from and what to swipe for.

@@ -1,0 +1,40 @@
+{
+  "brief_sha256": "50ba4830f0993d23f77162ceed58b30644c1736b56c3b4f1156446397099e3b4",
+  "created_at": "2026-11-19T11:33:14.936Z",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    },
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 6,
+  "judge_pack_sha256": {
+    "carbon": "10ec6976c5c3a03b2380c2df0e1183433a01ee062d88be964576a4b2823518de",
+    "grok": "aad022c0b63a7e9ddae1c06c1f3eff2a330498940d13ce4e8f8cbf3d3e205376",
+    "opus": "e0cea5239845295520cfb1c76924c6f3ab8c3bc192b8b56291374e9c40f0cbde",
+    "sol": "f7744ff9db340d0abb4bad50e466760c62786dcf72b2b917477312e2d87b1e81"
+  },
+  "key_commitment": "dd648a20d7e5be48b7da89d965886de5c56cf76ec14d2f84dfe1f992cacb7bbb",
+  "kind": "calibration",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 50
+  },
+  "modality": "frames",
+  "pack_id": "calibration-video-86bee9f3",
+  "redactions": 0,
+  "type": "video"
+}

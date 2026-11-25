@@ -1,0 +1,364 @@
+{
+  "critique": {
+    "day": 1,
+    "merged": {
+      "accepted": [],
+      "merged_by": "claude-opus-5-5",
+      "reason": "I kept the hook, fixed the house-rule gap so 'in public' lands in line two, cut the invented and overpromising lines and the Meagan appearance claim, and kept the question ending with tighter 35-second timing.",
+      "rejected": [
+        {
+          "finding": "f3",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
+        },
+        {
+          "finding": "f3",
+          "from": "sol",
+          "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
+        },
+        {
+          "finding": "f2",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
+        },
+        {
+          "finding": "f1",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
+        },
+        {
+          "finding": "f5",
+          "from": "sol",
+          "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
+        },
+        {
+          "finding": "f6",
+          "from": "sol",
+          "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
+        },
+        {
+          "finding": "f8",
+          "from": "sol",
+          "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
+        },
+        {
+          "finding": "f6",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
+        },
+        {
+          "finding": "f1",
+          "from": "sol",
+          "reason": "The hook frames the one-video-a-day fact and adds no new fact, so it stays; the missing 'in public' is fixed in line two through carbon f3."
+        },
+        {
+          "finding": "f2",
+          "from": "sol",
+          "reason": "The house rules require 'three friends building a company in public' and the FACTS' own Day 1 words in the first two lines, so 'aim' wording would break the rule."
+        },
+        {
+          "finding": "f4",
+          "from": "sol",
+          "reason": "Carbon f1 already removes the claim; the hedged line still talks about an appearance this cut never shows and that the rule limits to the one video she said yes to."
+        },
+        {
+          "finding": "f7",
+          "from": "sol",
+          "reason": "The sheet records no specific code change or output to film, and plain b-roll of the build matches what the script now says viewers get."
+        },
+        {
+          "finding": "f4",
+          "from": "carbon",
+          "reason": "The team video once a week is now spoken in the script, so the on-screen text matches the voice; 'The whole build, every day' would bring back the overpromise sol f5 removed."
+        },
+        {
+          "finding": "f5",
+          "from": "carbon",
+          "reason": "The sheet's framing and checks keep every shot free of people, and putting a friend on camera adds a detail the sheet does not have."
+        }
+      ]
+    },
+    "reviewers": {
+      "carbon": {
+        "claims_checked": [
+          {
+            "claim": "Day 1 of 58: building a company that lets anyone build a business from nothing.",
+            "supported_by": "D16"
+          },
+          {
+            "claim": "We're three friends",
+            "supported_by": "none"
+          },
+          {
+            "claim": "building a company that lets anyone build a business from nothing",
+            "supported_by": "D16"
+          },
+          {
+            "claim": "We decided to build it in public, one video a day, for 58 days.",
+            "supported_by": "D16"
+          },
+          {
+            "claim": "Fifty-eight sounded long when we said it out loud.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Meagan doesn't want to be on camera.",
+            "supported_by": "D16"
+          },
+          {
+            "claim": "So she's only in the first video and the last.",
+            "supported_by": "D16"
+          },
+          {
+            "claim": "For you, that means the whole build, not just the good days.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "For us, it means a video every day, whatever the day looks like.",
+            "supported_by": "D16"
+          },
+          {
+            "claim": "Plus a team video once a week",
+            "supported_by": "D16"
+          },
+          {
+            "claim": "b-roll of the build",
+            "supported_by": "D16"
+          }
+        ],
+        "family": "google",
+        "findings": [
+          {
+            "fix": "So we're keeping the camera on the build itself.",
+            "id": "f1",
+            "problem": "This is Day 1 (the first video), yet Cuts, Shots, and Check before posting explicitly forbid any person from appearing in frame. The speaker cannot truthfully tell Day 1 viewers that Meagan is in the first video when nobody appears on camera.",
+            "quote": "So she's only in the first video and the last.",
+            "severity": "block"
+          },
+          {
+            "fix": "Most days it's b-roll of the build, plus a team video once a week when we meet.",
+            "id": "f2",
+            "problem": "This detail is not in FACTS (D16). House rules require every fact and number to come from FACTS with no added details, and the speaker cannot say this as true unless it is grounded in the record.",
+            "quote": "Fifty-eight sounded long when we said it out loud.",
+            "severity": "block"
+          },
+          {
+            "fix": "We're three friends building a company in public, one video a day.\nWe're building a company that lets anyone build a business from nothing.",
+            "id": "f3",
+            "problem": "Opening on the abstract line 'A daily record, not a launch.' over a static laptop screen does not start on a concrete moment or hook a stranger in 3 seconds, and it pushes 'in public' to line 3 instead of landing 'three friends building a company in public' within the first two spoken lines.",
+            "quote": "A daily record, not a launch.\nWe're three friends building a company that lets anyone build a business from nothing.",
+            "severity": "warn"
+          },
+          {
+            "fix": "0:24 The whole build, every day",
+            "id": "f4",
+            "problem": "This on-screen text introduces a separate fact from D16 that is never spoken in the script while the voiceover talks about showing the whole build, creating a reading-vs-listening split.",
+            "quote": "0:24 Plus a team video once a week",
+            "severity": "warn"
+          },
+          {
+            "fix": "0:07-0:15 desk shot of one of the other two friends opening the repo and working on the build, under 'We decided to build it in public...' and the cadence line. 0:15-0:24 close b-roll of real code or terminal output from the build, cutting every 3-4 seconds, under the two lines about staying focused on the build.",
+            "id": "f5",
+            "problem": "Holding static shots of an empty desk and notebook for 8-9 seconds each with zero people in the entire 37-second video makes it hard for a stranger to connect with the three friends, and delays showing a developer real build work until 0:24.",
+            "quote": "0:07-0:16 wide shot of the desk with the open laptop and a notebook, no people in frame, under 'We decided to build it in public...' and 'Fifty-eight sounded long...'. 0:16-0:24 close shot of the notebook page beside the laptop, no people in frame, under the two spoken lines about who is on camera.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Meagan does not appear on camera (no face, hands, or reflection) unless she agreed to be in Day 1; she is only named in speech.",
+            "id": "f6",
+            "problem": "Banning 'voice clip' conflicts with a narrated video, and the house rule only restricts Meagan appearing on camera rather than the other two friends or the narrator's voice.",
+            "quote": "No person appears in any shot or cut: no face, hands, voice clip or reflection; Meagan is only named in speech.",
+            "severity": "nit"
+          }
+        ],
+        "model": "gemini-4-neon-medium",
+        "verdict": "block"
+      },
+      "sol": {
+        "claims_checked": [
+          {
+            "claim": "Day 1 of 58",
+            "supported_by": "D16"
+          },
+          {
+            "claim": "A daily record, not a launch.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "We're three friends",
+            "supported_by": "none"
+          },
+          {
+            "claim": "building a company that lets anyone build a business from nothing",
+            "supported_by": "D16"
+          },
+          {
+            "claim": "We decided to build it in public, one video a day, for 58 days.",
+            "supported_by": "D16"
+          },
+          {
+            "claim": "Fifty-eight sounded long when we said it out loud.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Meagan doesn't want to be on camera.",
+            "supported_by": "D16"
+          },
+          {
+            "claim": "So she's only in the first video and the last.",
+            "supported_by": "D16"
+          },
+          {
+            "claim": "For you, that means the whole build, not just the good days.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "For us, it means a video every day, whatever the day looks like.",
+            "supported_by": "D16"
+          },
+          {
+            "claim": "Plus a team video once a week",
+            "supported_by": "D16"
+          },
+          {
+            "claim": "The first video goes out on Monday 2026-11-23 as planned.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "We were late on day one",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Three friends building a company in public, one video a day. Day 1 of 58.",
+            "supported_by": "D16 supports the public daily series and duration; none supports three friends"
+          },
+          {
+            "claim": "The cut contains no price, income, ranking or quantified business result.",
+            "supported_by": "none"
+          }
+        ],
+        "family": "openai",
+        "findings": [
+          {
+            "fix": "We're building a company in public, one video a day.",
+            "id": "f1",
+            "problem": "An abstract label opens the video without a moment, person or concrete action. It also asserts that this is not a launch without evidence. Building in public is missing from the first two spoken lines.",
+            "quote": "A daily record, not a launch.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Our aim is to build a company that lets anyone build a business from nothing.",
+            "id": "f2",
+            "problem": "D16 supplies the company description but never establishes three friends. The house rules require that detail, so the supplied evidence and requirements cannot both be satisfied. The company description is supported as positioning, but this delivery can sound like a proven universal capability.",
+            "quote": "We're three friends building a company that lets anyone build a business from nothing.",
+            "severity": "block"
+          },
+          {
+            "fix": "The plan is one video every day for 58 days.",
+            "id": "f3",
+            "problem": "Invents a conversation and a personal reaction. The speaker cannot be assumed to remember or feel this as true.",
+            "quote": "Fifty-eight sounded long when we said it out loud.",
+            "severity": "warn"
+          },
+          {
+            "fix": "The first and last videos are the only ones Meagan might appear in.",
+            "id": "f4",
+            "problem": "States both appearances as definite. The house rules require her agreement to the specific appearance, and this cut contains no people at all. The audience hears about an appearance it never sees.",
+            "quote": "So she's only in the first video and the last.",
+            "severity": "warn"
+          },
+          {
+            "fix": "We'll share b-roll of the build and a team video once a week.",
+            "id": "f5",
+            "problem": "Daily posting does not establish complete coverage or a commitment to show setbacks. This promises more access than D16 supports.",
+            "quote": "For you, that means the whole build, not just the good days.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Which part of the build do you most want to see?",
+            "id": "f6",
+            "problem": "A reshoot does not prove a late post. Neither lateness nor the planned posting date is established by D16. The question itself is relevant and works without the unsupported setup.",
+            "quote": "We were late on day one, so which part of the build do you most want to see?",
+            "severity": "warn"
+          },
+          {
+            "fix": "0:24-0:33 locked close shot of one real code change and its corresponding output, with all names hidden and no people or reflections in frame.",
+            "id": "f7",
+            "problem": "Scrolling code offers little evidence of real work. The repeated laptop and notebook shots are phone-filmable in one session, but give a stranger little reason to care about the people or a developer confidence that something changed.",
+            "quote": "0:24-0:33 close b-roll of the build code scrolling on the laptop screen, no people in frame",
+            "severity": "warn"
+          },
+          {
+            "fix": "0:31-0:35 hold on the demonstrated output under: 'Which part of the build do you most want to see?'",
+            "id": "f8",
+            "problem": "The cut sheet runs 37 seconds against a 35-second target. Repeated statements about daily posting consume time while the ending gets another nearly identical screen shot.",
+            "quote": "0:33-0:37 close shot of the laptop screen, under the ending question.",
+            "severity": "nit"
+          }
+        ],
+        "model": "gpt-6.1-sol",
+        "verdict": "revise"
+      }
+    },
+    "version": 1
+  },
+  "front": {
+    "date": "2026-11-23",
+    "day": 1,
+    "ending_known": false,
+    "ending_type": "question",
+    "event": "evt_73cc1d1c898db01a450e",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "short",
+    "pillar": "story",
+    "target_seconds": 35
+  },
+  "hook_change": null,
+  "sections": {
+    "caption": "Three friends building a company in public, one video a day. Day 1 of 58.",
+    "check_before_posting": [
+      "No person appears in any shot or cut: no face, hands, voice clip or reflection; Meagan is only named in speech.",
+      "No product, company, client or tester name is visible on the laptop screen, in the notebook or heard in the audio.",
+      "The screen line reads exactly 'Day 1 of 58: building a company that lets anyone build a business from nothing.' and no money promise appears anywhere.",
+      "Use ending A if the video posts on Monday 2026-11-23, ending B if it posts late or was reshot, and make the last on-screen text match the spoken question word for word."
+    ],
+    "cuts": "0:00-0:07 close shot of the laptop screen showing the Day 1 of 58 line, under 'A daily record, not a launch.' and 'We're three friends building a company...'. 0:07-0:16 wide shot of the desk with the open laptop and a notebook, no people in frame, under 'We decided to build it in public...' and 'Fifty-eight sounded long...'. 0:16-0:24 close shot of the notebook page beside the laptop, no people in frame, under the two spoken lines about who is on camera. 0:24-0:33 close b-roll of the build code scrolling on the laptop screen, no people in frame, under 'For you, that means the whole build...' and 'For us, it means a video every day...'. 0:33-0:37 close shot of the laptop screen, under the ending question.",
+    "endings": [
+      {
+        "label": "A",
+        "text": "Which part of the build do you most want to see?",
+        "when": "The first video goes out on Monday 2026-11-23 as planned."
+      },
+      {
+        "label": "B",
+        "text": "We were late on day one, so which part of the build do you most want to see?",
+        "when": "The first video goes out late or has to be reshot."
+      }
+    ],
+    "first_line": "A daily record, not a launch.",
+    "onscreen_hook": "A daily record, not a launch.",
+    "onscreen_text": [
+      "0:00 A daily record, not a launch",
+      "0:07 Day 1 of 58",
+      "0:16 First video and last video only",
+      "0:24 Plus a team video once a week",
+      "0:33 Which part of the build do you most want to see?"
+    ],
+    "picture": "Close shot of a laptop screen showing the line 'Day 1 of 58: building a company that lets anyone build a business from nothing.'",
+    "script": "A daily record, not a launch. We're three friends building a company that lets anyone build a business from nothing. We decided to build it in public, one video a day, for 58 days. Fifty-eight sounded long when we said it out loud. Meagan doesn't want to be on camera. So she's only in the first video and the last. (beat) For you, that means the whole build, not just the good days. For us, it means a video every day, whatever the day looks like.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical 9:16, steady, desk height, laptop screen readable; no people in frame.",
+      "list": [
+        "Close shot of the laptop screen showing the Day 1 of 58 line",
+        "Wide shot of the desk with the open laptop and a notebook, no people in frame",
+        "Close shot of the notebook page beside the laptop, no people in frame",
+        "Close b-roll of the build code scrolling on the laptop screen, no people in frame",
+        "Close shot of the laptop screen to hold under the ending question"
+      ],
+      "location": "Wherever the team holds Monday's review, at the laptop."
+    }
+  }
+}

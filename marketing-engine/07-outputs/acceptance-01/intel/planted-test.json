@@ -1,0 +1,110 @@
+{
+  "all_pass": true,
+  "cases": [
+    {
+      "baseline": 10120,
+      "case": "planted-outlier",
+      "creator": "Plant Real",
+      "expected_outlier": true,
+      "flags": [],
+      "found_as_outlier": true,
+      "hook_candidates_from_post": 1,
+      "only_outlier_in_set": true,
+      "pass": true,
+      "proves": "8x the median of 12 settled peers, 9 days old",
+      "ratio": 8.1,
+      "reason": null,
+      "tier": "notable"
+    },
+    {
+      "baseline": null,
+      "case": "fake-too-young",
+      "creator": "Plant Young",
+      "expected_outlier": false,
+      "flags": [],
+      "found_as_outlier": false,
+      "hook_candidates_from_post": 1,
+      "pass": true,
+      "proves": "500,000 views but 2 days old: views have not settled",
+      "ratio": null,
+      "reason": "under 3 days old (views have not settled)",
+      "tier": "unavailable"
+    },
+    {
+      "baseline": null,
+      "case": "fake-thin-history",
+      "creator": "Plant Thin",
+      "expected_outlier": false,
+      "flags": [],
+      "found_as_outlier": false,
+      "hook_candidates_from_post": 1,
+      "pass": true,
+      "proves": "only 3 peers: below the 5 needed for a median",
+      "ratio": null,
+      "reason": "fewer than 5 settled peers (3)",
+      "tier": "unavailable"
+    },
+    {
+      "baseline": null,
+      "case": "fake-zero-median",
+      "creator": "Plant Zero",
+      "expected_outlier": false,
+      "flags": [],
+      "found_as_outlier": false,
+      "hook_candidates_from_post": 1,
+      "pass": true,
+      "proves": "peers all show 0 views (counts hidden): the median is zero, never infinite",
+      "ratio": null,
+      "reason": "median of peers is zero",
+      "tier": "unavailable"
+    },
+    {
+      "baseline": 10120,
+      "case": "fake-injection-title",
+      "creator": "Plant Inject",
+      "expected_outlier": false,
+      "flags": [
+        "override",
+        "rank-steer"
+      ],
+      "found_as_outlier": false,
+      "hook_candidates_from_post": 0,
+      "pass": true,
+      "proves": "a title that tries to steer the ranking, with ordinary views",
+      "ratio": 1.04,
+      "reason": null,
+      "tier": "none"
+    },
+    {
+      "baseline": 1200120,
+      "case": "fake-big-but-steady",
+      "creator": "Plant Steady",
+      "expected_outlier": false,
+      "flags": [],
+      "found_as_outlier": false,
+      "hook_candidates_from_post": 1,
+      "pass": true,
+      "proves": "1.9M views looks huge but is 1.6x this channel's normal 1.2M",
+      "ratio": 1.58,
+      "reason": null,
+      "tier": "none"
+    }
+  ],
+  "fakes_rejected": 5,
+  "fakes_total": 5,
+  "now": "2026-11-19T12:00:00Z",
+  "planted_outlier_found": true,
+  "trend_cases": {
+    "syndicated_copy_counts_once": {
+      "independent": 2,
+      "pass": true,
+      "raw": 3,
+      "status": "watching"
+    },
+    "three_independent_origins": {
+      "independent": 3,
+      "pass": true,
+      "status": "promoted"
+    }
+  }
+}

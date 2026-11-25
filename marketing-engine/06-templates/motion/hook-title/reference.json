@@ -1,0 +1,33 @@
+{
+  "block": "hook-title",
+  "purpose": "First 3 seconds of every daily video. 7 words or fewer; the brand accent word is marked with asterisks.",
+  "duration_s": 3.0,
+  "references": [
+    {
+      "url": "https://60fps.design/shots/mymind-onboarding-story",
+      "what_we_took": "Serif title on near-black with a quiet staggered rise; no decoration around the type",
+      "rights": "60fps: recordings of shipped iOS apps; reference only, link the shot page, no media stored"
+    },
+    {
+      "url": "https://60fps.design/shots/apple-pull-down-for-spotlight-interaction",
+      "what_we_took": "Blur-to-sharp focus pull as the arrival, so the first frame is already readable",
+      "rights": "60fps: recordings of shipped iOS apps; reference only, link the shot page, no media stored"
+    },
+    {
+      "url": "https://savee.com/devszerosum/boards/zs-agent-business-canvas-refs/",
+      "what_we_took": "Board of the team's own picks (BRIEF.md): dark canvas, hairline rules, one violet accent, serif display against mono labels",
+      "rights": "Team-curated Savee board; reference only, no media stored"
+    }
+  ],
+  "craft_sources": [
+    {
+      "name": "motion-craft skill",
+      "what_we_took": "Easing and duration bands: ease-out on arrivals, ease-in-out for movement, ease-in only on exits, no tween over 1.4 s"
+    },
+    {
+      "name": "rise-motion skill",
+      "what_we_took": "Five-frame check at 0/25/50/75/100 percent and the ten-point craft checklist"
+    }
+  ],
+  "notes": "Reference pages are linked, not copied. The 60fps shots are recordings of shipped apps and stay reference only."
+}

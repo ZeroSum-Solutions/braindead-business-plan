@@ -32,7 +32,7 @@ The four value levers, in the customer's terms:
 |---|---|---|
 | Outcome | A half-built site, an Instagram page, a free booking link | One place: site, portfolio, booking, found by AI assistants |
 | Likelihood it works | Stalls at the tooling | We build it; they approve it |
-| Time | Weeks of evenings | ⚠ Delivery time not set (see open question 2) |
+| Time | Weeks of evenings | 14 days from complete intake (section 4) |
 | Effort | Pick, learn and connect 4–6 tools | Answer questions, send photos, approve |
 
 ## 3. Problems and what we do about each
@@ -54,10 +54,15 @@ The four value levers, in the customer's terms:
 |---|---|---|
 | **Launch Kit** | **$1,500** one-off | Site, portfolio, booking, AEO setup, social profiles |
 | **Founding price** | **$750** | Same Launch Kit, for the first 3 clients, in exchange for case-study rights |
-| **Care** | **$99/month** | Keeps it running after launch. ⚠ Exact contents not listed yet (open question 3) |
+| **Care** | **$99/month** | Hosting, uptime and security updates, backups, a monthly check of the business's listings and how AI search describes it, and up to 30 minutes of small edits a month (text or photo swaps; minutes do not roll over). New pages, redesigns and new integrations are extra, quoted at $200/hour |
 
-Free build clients are allowed alongside the paid offer (ZAB-48). A free build client is not the
-founding offer. ⚠ Whether a free build client uses one of the 3 founding slots is open (ZAB-53).
+Delivery: 14 days from complete intake (photos, copy and logins all in). Bigger projects can
+carry a longer quoted time; we adjust once the first builds are timed.
+
+Free testers get self-serve portal access only, with no free Launch Kit (settled 2026-11-23; this
+replaces ZAB-48's "first build clients may be free"). A free tester does not use one of the 3
+founding slots; the founding clients count as paid (ZAB-53). The founders check in with every
+free tester to collect feedback on the site and what to fix or improve.
 
 ### Self-serve (you do it with our agents) — soft launch Jan 14, public Jan 27
 
@@ -84,8 +89,8 @@ $199/month. Floor: $200 per founder hour.
 **Self-serve (decided):** no free trial. The first month is the tier price. 14-day money-back
 promise, no questions asked. On refund, the account data is deleted.
 
-**Agency Launch Kit:** ⚠ no refund or guarantee policy was decided for the agency. See open
-question 1. Until it is decided, messages and pages must not state one.
+**Agency Launch Kit (Alex 2026-11-19, Meagan confirmed 2026-11-23):** full refund before the
+build starts. Once the build starts, two revision rounds and no cash refund.
 
 ## 6. Scarcity and urgency (true ones only)
 
@@ -114,21 +119,33 @@ A person checks every claim before it is sent or published.
 "Launch Kit" is the working name from the decision log. It may change with the product name
 (ZAB-51). Keep "Founding price" and "Care" as they are.
 
-## 9. Open questions (for Alex and Meagan, then the Nov 23 review)
+## 9. Answers to the open questions (Alex, 2026-11-19; Meagan confirmed 2026-11-23)
 
-1. **Agency refund policy.** Does the Launch Kit carry a guarantee? Options: none; money back
-   before the build starts; revisions until approved. The self-serve promise does not cover it.
-2. **Delivery time.** What do we tell a Launch Kit client: how many days from photos to live site?
-3. **Care at $99/month.** What exactly does it include, and what is extra?
-4. **The $200 founder-hour floor.** At $1,500 the Launch Kit allows 7.5 founder hours; at $750,
-   3.75. Does the floor apply to the solo offer, or only to the established-business ladder?
-5. **Founding slots and free builds** (ZAB-53).
-6. **Case-study rights.** What exactly does a founding client grant: name, photos, numbers, video?
-   This goes into the agreement (ZAB-34).
+Logged on ZAB-106.
+
+1. **Agency refund policy.** Full refund before the build starts. Once the build starts, two
+   revision rounds and no cash refund. Rejected: no guarantee; revisions until approved. This
+   covers the agency offer only; the self-serve promise is in section 5.
+2. **Delivery time.** 14 days from complete intake (photos, copy and logins all in). Adjust once
+   the first builds are timed; bigger projects can carry a longer quoted time.
+3. **Care at $99/month.** Contents as in section 4. Extras are quoted at $200/hour.
+4. **The $200 founder-hour floor.** Applies to the $1,500 Launch Kit as an internal budget check:
+   the package is scoped to fit about 7.5 founder hours, with agents doing the rest. It is not a
+   promise or cap shown to the client. The three $750 founding clients are exempt; the
+   case-study rights cover the difference.
+5. **Founding slots and free builds** (ZAB-53). Three paid founding clients at $750, counted as
+   paid. Free build clients do not use a founding slot. The founders check in with every free
+   tester for feedback on the site and what to fix or improve. Free testers get self-serve
+   portal access only, with no free Launch Kit. This replaces the ZAB-48 line that first build
+   clients may be free.
+6. **Case-study rights.** A founding client grants business name, logo, site URL, before/after
+   screenshots and one quote. Numbers and on-camera video only if they opt in. They approve each
+   piece before it is published and can withdraw consent for future use. Goes into the
+   agreement (ZAB-34).
 
 ## 10. Acceptance
 
 | Person | Accepted | Date | Note |
 |---|---|---|---|
-| Alex | | | |
-| Meagan | | | |
+| Alex | Yes | 2026-11-24 | Answers written 2026-11-19 |
+| Meagan | Yes | 2026-11-23 | Confirmed all six answers on ZAB-106 |

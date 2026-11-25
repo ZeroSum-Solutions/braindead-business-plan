@@ -1,0 +1,27 @@
+{
+  "id": "cold-b-3",
+  "kind": "cold",
+  "segment": "cold-home-bakery",
+  "step": 3,
+  "recipient_ref": "ref:fixture-cold-b",
+  "to": "bakery-b@recipient.invalid",
+  "from_name": "Devin Wiggins",
+  "from_addr": "devin@cold-sender.invalid",
+  "subject": "Last note from me",
+  "date": "2026-11-19T09:00:00+00:00",
+  "body": [
+    "Hi Jess,",
+    "Your in-person classes page (https://www.whiskeycrumbs.com/cookie-decorating-classes/in-person-classes) has a section titled Upcoming In-Person Classes. I have written twice. This is my last note.",
+    "Is there someone else who handles class bookings? I will not write again after this one."
+  ],
+  "source": {
+    "url": "https://www.whiskeycrumbs.com/cookie-decorating-classes/in-person-classes",
+    "quote": "Upcoming In-Person Classes"
+  },
+  "fixture": true,
+  "blocked_until": [
+    "ZAB-51",
+    "ZAB-40",
+    "ZAB-41"
+  ]
+}

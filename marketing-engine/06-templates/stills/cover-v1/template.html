@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>{{title}}</title>
+<style>
+{{{tokens_css}}}
+{{{style_css}}}
+.cover{ {{{vars}}} }
+</style>
+</head>
+<body>
+<main id="cover" class="cover" data-index="{{index}}">
+<div class="seam" aria-hidden="true"></div>
+<span class="mono top" data-role="kicker">{{kicker}}</span>
+<div class="rule top"></div>
+<div class="titlebox"><h1 class="title" data-role="title">{{{title_html}}}</h1></div>
+{{{graphic}}}
+<div class="rule bot"></div>
+<span class="mono bot" data-role="footer">{{footer}}</span>
+</main>
+</body>
+</html>

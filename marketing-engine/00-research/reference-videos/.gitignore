@@ -1,0 +1,12 @@
+media/
+gallery/
+measure/*.err
+
+# third-party stills stay local (study only)
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.mp4
+*.webm
+*.info.json

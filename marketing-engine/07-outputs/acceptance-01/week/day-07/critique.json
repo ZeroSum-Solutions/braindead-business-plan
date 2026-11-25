@@ -1,0 +1,299 @@
+{
+  "day": 7,
+  "merged": {
+    "accepted": [],
+    "merged_by": "claude-opus-5-5",
+    "reason": "Kept the supported hook and question ending, removed the unsupported doubt motive and the unrelated recap tease, made the dates read as plans, and matched the on-screen text to the spoken lines.",
+    "rejected": [
+      {
+        "finding": "f2",
+        "from": "sol",
+        "reason": "the merged text failed `engine script lint` (S08; S08; S08; S08), so the linted draft stands"
+      },
+      {
+        "finding": "f3",
+        "from": "sol",
+        "reason": "the merged text failed `engine script lint` (S08; S08; S08; S08), so the linted draft stands"
+      },
+      {
+        "finding": "f2",
+        "from": "carbon",
+        "reason": "the merged text failed `engine script lint` (S08; S08; S08; S08), so the linted draft stands"
+      },
+      {
+        "finding": "f4",
+        "from": "sol",
+        "reason": "the merged text failed `engine script lint` (S08; S08; S08; S08), so the linted draft stands"
+      },
+      {
+        "finding": "f5",
+        "from": "sol",
+        "reason": "the merged text failed `engine script lint` (S08; S08; S08; S08), so the linted draft stands"
+      },
+      {
+        "finding": "f6",
+        "from": "sol",
+        "reason": "the merged text failed `engine script lint` (S08; S08; S08; S08), so the linted draft stands"
+      },
+      {
+        "finding": "f3",
+        "from": "carbon",
+        "reason": "the merged text failed `engine script lint` (S08; S08; S08; S08), so the linted draft stands"
+      },
+      {
+        "finding": "f5",
+        "from": "carbon",
+        "reason": "the merged text failed `engine script lint` (S08; S08; S08; S08), so the linted draft stands"
+      },
+      {
+        "finding": "f8",
+        "from": "sol",
+        "reason": "the merged text failed `engine script lint` (S08; S08; S08; S08), so the linted draft stands"
+      },
+      {
+        "finding": "f1",
+        "from": "sol",
+        "reason": "The hook is kept unless it says something the facts do not support; friends and family on Jan 14 then public on Jan 27 supports 'Soft launch first, public later', so this is a style call only."
+      },
+      {
+        "finding": "f1",
+        "from": "carbon",
+        "reason": "Same as sol f1: the current hook is supported by the facts, so the rule keeps it; the change of date is said in line 3."
+      },
+      {
+        "finding": "f4",
+        "from": "carbon",
+        "reason": "The recap tease is already removed through sol f6; the proposed Jan 13 sentence would repeat line 6 word for word in substance."
+      },
+      {
+        "finding": "f7",
+        "from": "sol",
+        "reason": "Rewriting narration, calendar and caption to new dates would add facts not in the sheet; ending B now says honestly that the plan was as filmed and a date has moved, and the existing check confirms the move before posting."
+      }
+    ]
+  },
+  "reviewers": {
+    "carbon": {
+      "claims_checked": [
+        {
+          "claim": "Soft launch first, public later.",
+          "supported_by": "D09, D36"
+        },
+        {
+          "claim": "Our first plan opened to the public on Jan 14.",
+          "supported_by": "D09"
+        },
+        {
+          "claim": "We doubted that, so we changed it.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Now Jan 14 is friends and family only.",
+          "supported_by": "D09, D36"
+        },
+        {
+          "claim": "The day before, we decide if we're ready.",
+          "supported_by": "D36"
+        },
+        {
+          "claim": "Then we get almost two weeks to find and fix bugs.",
+          "supported_by": "D09"
+        },
+        {
+          "claim": "Strangers get in on Jan 27.",
+          "supported_by": "D09, D36"
+        },
+        {
+          "claim": "Jan 14: everything built",
+          "supported_by": "D09"
+        },
+        {
+          "claim": "Jan 13: go or no-go",
+          "supported_by": "D36"
+        },
+        {
+          "claim": "Jan 15-27: bug fixes",
+          "supported_by": "D09"
+        },
+        {
+          "claim": "Jan 27: public go-live",
+          "supported_by": "D09, D36"
+        },
+        {
+          "claim": "Tomorrow: our Monday recap, and how three of us stay on track.",
+          "supported_by": "none"
+        }
+      ],
+      "family": "google",
+      "findings": [
+        {
+          "fix": "We pulled our public launch off Jan 14.",
+          "id": "f1",
+          "problem": "Opens on a flat summary with mild startup jargon instead of the actual moment of change, giving a stranger no tension or reason to stay in the first 3 seconds.",
+          "quote": "Soft launch first, public later.",
+          "severity": "warn"
+        },
+        {
+          "fix": "We changed that plan.",
+          "id": "f2",
+          "problem": "Adds an unsupported motive not in FACTS (D09 only says the new plan supersedes round 1, not that the team doubted it), and risks putting words in the speaker's mouth they may not view as true.",
+          "quote": "We doubted that, so we changed it.",
+          "severity": "warn"
+        },
+        {
+          "fix": "0:12 Jan 14: friends and family",
+          "id": "f3",
+          "problem": "Mismatches the spoken line at 0:12 ('Now Jan 14 is friends and family only') and reads like a completion promise right before the Jan 13 go/no-go check.",
+          "quote": "0:12 Jan 14: everything built",
+          "severity": "warn"
+        },
+        {
+          "fix": "Jan 13 decides if we're ready for friends and family. Would you let friends test before the public?",
+          "id": "f4",
+          "problem": "Violates house rules against spoken labels ('Tomorrow:'), unrelated teases at the end ('our Monday recap, and how three of us stay on track'), and adding details not in FACTS.",
+          "quote": "Tomorrow: our Monday recap, and how three of us stay on track. Would you let friends test before the public?",
+          "severity": "warn"
+        },
+        {
+          "fix": "That was our plan when we filmed this, and a date has already moved. Would you let friends test before the public?",
+          "id": "f5",
+          "problem": "Contains the same unrelated tease not in FACTS ('Tomorrow's recap says which, and how we stay on track'), and if a date already moved before posting, the body lines stating Jan 14 and Jan 27 in present tense become misleading without acknowledging the video was filmed under the earlier plan.",
+          "quote": "A date moved. Tomorrow's recap says which, and how we stay on track. Would you let friends test before the public?",
+          "severity": "warn"
+        }
+      ],
+      "model": "gemini-4-neon-medium",
+      "verdict": "revise"
+    },
+    "sol": {
+      "claims_checked": [
+        {
+          "claim": "We're three friends building a company in public, one video a day.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Our first plan opened to the public on Jan 14.",
+          "supported_by": "D09"
+        },
+        {
+          "claim": "We doubted that, so we changed it.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Now Jan 14 is friends and family only.",
+          "supported_by": "D09"
+        },
+        {
+          "claim": "The day before, we decide if we're ready.",
+          "supported_by": "D36"
+        },
+        {
+          "claim": "Then we get almost two weeks to find and fix bugs.",
+          "supported_by": "D09"
+        },
+        {
+          "claim": "Strangers get in on Jan 27.",
+          "supported_by": "D09"
+        },
+        {
+          "claim": "So you wait longer, and we fix things first.",
+          "supported_by": "D09"
+        },
+        {
+          "claim": "Jan 14: everything built",
+          "supported_by": "D09"
+        },
+        {
+          "claim": "Jan 13: go or no-go",
+          "supported_by": "D36"
+        },
+        {
+          "claim": "Jan 15-27: bug fixes",
+          "supported_by": "D09"
+        },
+        {
+          "claim": "Jan 27: public go-live",
+          "supported_by": "D09"
+        },
+        {
+          "claim": "Tomorrow: our Monday recap, and how three of us stay on track.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "A date moved.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "Tomorrow's recap says which, and how we stay on track.",
+          "supported_by": "none"
+        },
+        {
+          "claim": "We plan friends and family first, about two weeks of fixes, then the public.",
+          "supported_by": "D09"
+        }
+      ],
+      "family": "openai",
+      "findings": [
+        {
+          "fix": "We moved the public launch back.",
+          "id": "f1",
+          "problem": "This starts with launch jargon and no concrete change. A stranger must wait to learn what happened. Replace the spoken hook and matching opening text.",
+          "quote": "Soft launch first, public later.",
+          "severity": "warn"
+        },
+        {
+          "fix": "We first planned to open to everyone on Jan 14.",
+          "id": "f2",
+          "problem": "The facts support an earlier planned opening, not an opening that happened. The past tense obscures that distinction.",
+          "quote": "Our first plan opened to the public on Jan 14.",
+          "severity": "warn"
+        },
+        {
+          "fix": "We changed that plan.",
+          "id": "f3",
+          "problem": "The facts establish the change but give no evidence of doubt or its role in the decision.",
+          "quote": "We doubted that, so we changed it.",
+          "severity": "warn"
+        },
+        {
+          "fix": "On Jan 13, we decide if it's ready for friends and family.",
+          "id": "f4",
+          "problem": "The Jan 13 decision concerns readiness for the friends-and-family launch. 'Ready' alone can sound like readiness for the public.",
+          "quote": "The day before, we decide if we're ready.",
+          "severity": "warn"
+        },
+        {
+          "fix": "We plan to open to everyone on Jan 27.\nBefore that, Jan 15 to 27 is for finding and fixing bugs.",
+          "id": "f5",
+          "problem": "These lines turn planned dates and bug-fixing work into definite access and an implied successful result. They also show little concrete developer work beyond a calendar.",
+          "quote": "Strangers get in on Jan 27.\nSo you wait longer, and we fix things first.",
+          "severity": "warn"
+        },
+        {
+          "fix": "Would you let friends test before opening to everyone?",
+          "id": "f6",
+          "problem": "The recap promise is unsupported and shifts away from the launch decision. The roughly 120 spoken words including this ending leave little room for pauses within 40 seconds. Use the same shorter ending for both branches.",
+          "quote": "Tomorrow: our Monday recap, and how three of us stay on track. Would you let friends test before the public?",
+          "severity": "warn"
+        },
+        {
+          "fix": "Before posting, verify every launch date against the current plan. If any date changed, update the narration, calendar, on-screen text and caption before filming or posting. Use the closing question without a recap teaser.",
+          "id": "f7",
+          "problem": "Ending B acknowledges a change while leaving obsolete dates in the narration, calendar, overlays and caption. Its claim that a date moved also requires fresh evidence.",
+          "quote": "Jan 13, Jan 14, Jan 15 to 27 and Jan 27 still match the current launch plan; if a date moved, use ending B.",
+          "severity": "warn"
+        },
+        {
+          "fix": "Vertical medium shot of the builder at the laptop. Show readable calendar dates in separate close-ups; check screen glare and flicker with a short test recording.",
+          "id": "f8",
+          "problem": "The seven shots are practical in one phone session, but calendar text may not remain readable in a medium shot. Screen glare and flicker can also undermine the close-ups.",
+          "quote": "Vertical medium shot of the builder at the laptop, calendar readable on the screen.",
+          "severity": "nit"
+        }
+      ],
+      "model": "gpt-6.1-sol",
+      "verdict": "revise"
+    }
+  },
+  "version": 1
+}

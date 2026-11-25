@@ -1,0 +1,784 @@
+{
+  "candidates": [
+    {
+      "text": "Three people, one Monday review.",
+      "type": "reveal"
+    },
+    {
+      "text": "We rejected the Tuesday meeting.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Daily note: done, next, stuck.",
+      "type": "reveal"
+    },
+    {
+      "text": "We log decisions the same day.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why we rejected Tuesday meetings.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Our three-person team starts Mondays.",
+      "type": "reveal"
+    },
+    {
+      "text": "What happens when someone's stuck?",
+      "type": "question"
+    },
+    {
+      "text": "We dropped a 100-a-day cap.",
+      "type": "number"
+    },
+    {
+      "text": "We removed the 750-a-cycle cap.",
+      "type": "number"
+    },
+    {
+      "text": "Our 100-a-day cap wasn't realistic.",
+      "type": "confession"
+    },
+    {
+      "text": "No phone calls needed for pilots.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Monday review, daily note, same-day decisions.",
+      "type": "reveal"
+    },
+    {
+      "text": "Done, next, stuck: every single day.",
+      "type": "relatable"
+    },
+    {
+      "text": "Decisions get logged the same day.",
+      "type": "reveal"
+    },
+    {
+      "text": "How do three people stay aligned?",
+      "type": "question"
+    },
+    {
+      "text": "Is a Monday review enough?",
+      "type": "question"
+    },
+    {
+      "text": "Would you skip the Tuesday meeting?",
+      "type": "question"
+    },
+    {
+      "text": "Why we log decisions same-day.",
+      "type": "question"
+    },
+    {
+      "text": "This is the check-in we write daily.",
+      "type": "reveal"
+    },
+    {
+      "text": "We don't meet on Tuesdays.",
+      "type": "contrarian"
+    },
+    {
+      "text": "A meeting rhythm for three people.",
+      "type": "reveal"
+    },
+    {
+      "text": "We write our check-in daily.",
+      "type": "relatable"
+    },
+    {
+      "text": "Here's what \"stuck\" looks like.",
+      "type": "reveal"
+    },
+    {
+      "text": "Every day we name what's stuck.",
+      "type": "relatable"
+    },
+    {
+      "text": "Our daily note has three parts.",
+      "type": "number"
+    },
+    {
+      "text": "The Monday review sets our week.",
+      "type": "reveal"
+    },
+    {
+      "text": "What did you finish yesterday?",
+      "type": "relatable"
+    },
+    {
+      "text": "What's next, and what's stuck?",
+      "type": "question"
+    },
+    {
+      "text": "Tell the team what's stuck.",
+      "type": "relatable"
+    },
+    {
+      "text": "Decide today, log it today.",
+      "type": "stakes"
+    },
+    {
+      "text": "If it's decided, it's logged.",
+      "type": "stakes"
+    },
+    {
+      "text": "Nobody guesses what we decided.",
+      "type": "stakes"
+    },
+    {
+      "text": "Cycle review happens every Monday.",
+      "type": "reveal"
+    },
+    {
+      "text": "We run on a written check-in.",
+      "type": "reveal"
+    },
+    {
+      "text": "Not one phone call required.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Every track has a named owner.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our week starts with a review.",
+      "type": "reveal"
+    },
+    {
+      "text": "Was 100 a day ever realistic?",
+      "type": "question"
+    },
+    {
+      "text": "Log it, or argue it twice.",
+      "type": "stakes"
+    },
+    {
+      "text": "Three people can't afford surprises.",
+      "type": "stakes"
+    },
+    {
+      "text": "I check one board daily.",
+      "type": "relatable"
+    },
+    {
+      "text": "Our board shows done, next, stuck.",
+      "type": "reveal"
+    },
+    {
+      "text": "Write the status instead of meeting.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Daily notes, not Tuesday meetings.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Monday decides, the board remembers.",
+      "type": "reveal"
+    },
+    {
+      "text": "Pilots and collections run by email.",
+      "type": "reveal"
+    },
+    {
+      "text": "Text and email, no phone calls.",
+      "type": "contrarian"
+    },
+    {
+      "text": "What's the point of a Monday review?",
+      "type": "question"
+    },
+    {
+      "text": "Where does a three-person team start?",
+      "type": "question"
+    },
+    {
+      "text": "Our decisions never wait until Monday.",
+      "type": "reveal"
+    }
+  ],
+  "day": 8,
+  "filter_dropped": [
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "This is the check-in we write daily."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "What's the point of a Monday review?"
+    }
+  ],
+  "filter_kept": 48,
+  "final": {
+    "chosen_by": "grok",
+    "jev_rank": 1,
+    "text": "How do three people stay aligned?",
+    "type": "question"
+  },
+  "finalists": [
+    {
+      "key": "h14",
+      "text": "How do three people stay aligned?",
+      "type": "question"
+    }
+  ],
+  "first_round": {
+    "error": "only question hooks passed the gates",
+    "filter_kept": 48,
+    "gate_passed": 1,
+    "generated": 50
+  },
+  "gate_passed": 1,
+  "gates": [
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h00",
+      "promise": 0.0,
+      "supported": 0.55,
+      "text": "Three people, one Monday review.",
+      "two_viewer": 0.32,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h01",
+      "promise": 0.0,
+      "supported": 0.94,
+      "text": "We rejected the Tuesday meeting.",
+      "two_viewer": 0.29,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h02",
+      "promise": 0.0,
+      "supported": 0.85,
+      "text": "Daily note: done, next, stuck.",
+      "two_viewer": 0.15,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h03",
+      "promise": 0.0,
+      "supported": 0.96,
+      "text": "We log decisions the same day.",
+      "two_viewer": 0.27,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h04",
+      "promise": 0.0,
+      "supported": 0.2,
+      "text": "Why we rejected Tuesday meetings.",
+      "two_viewer": 0.39,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h05",
+      "promise": 0.0,
+      "supported": 0.34,
+      "text": "Our three-person team starts Mondays.",
+      "two_viewer": 0.36,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h06",
+      "promise": 0.0,
+      "supported": 0.17,
+      "text": "What happens when someone's stuck?",
+      "two_viewer": 0.45,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h07",
+      "promise": 0.29,
+      "supported": 0.82,
+      "text": "We dropped a 100-a-day cap.",
+      "two_viewer": 0.23,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h08",
+      "promise": 0.21,
+      "supported": 0.86,
+      "text": "We removed the 750-a-cycle cap.",
+      "two_viewer": 0.11,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h09",
+      "promise": 0.19,
+      "supported": 0.8,
+      "text": "Our 100-a-day cap wasn't realistic.",
+      "two_viewer": 0.16,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h10",
+      "promise": 0.0,
+      "supported": 0.75,
+      "text": "No phone calls needed for pilots.",
+      "two_viewer": 0.17,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h11",
+      "promise": 0.0,
+      "supported": 0.94,
+      "text": "Monday review, daily note, same-day decisions.",
+      "two_viewer": 0.24,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h12",
+      "promise": 0.0,
+      "supported": 0.53,
+      "text": "Done, next, stuck: every single day.",
+      "two_viewer": 0.25,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h13",
+      "promise": 0.0,
+      "supported": 0.94,
+      "text": "Decisions get logged the same day.",
+      "two_viewer": 0.25,
+      "type": "reveal"
+    },
+    {
+      "held_out": null,
+      "hype": 0.0,
+      "key": "h14",
+      "promise": 0.0,
+      "supported": 0.62,
+      "text": "How do three people stay aligned?",
+      "two_viewer": 0.59,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h15",
+      "promise": 0.0,
+      "supported": 0.47,
+      "text": "Is a Monday review enough?",
+      "two_viewer": 0.41,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h16",
+      "promise": 0.0,
+      "supported": 0.71,
+      "text": "Would you skip the Tuesday meeting?",
+      "two_viewer": 0.28,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h17",
+      "promise": 0.0,
+      "supported": 0.69,
+      "text": "Why we log decisions same-day.",
+      "two_viewer": 0.42,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h18",
+      "promise": 0.0,
+      "supported": 0.91,
+      "text": "We don't meet on Tuesdays.",
+      "two_viewer": 0.38,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h19",
+      "promise": 0.0,
+      "supported": 0.73,
+      "text": "A meeting rhythm for three people.",
+      "two_viewer": 0.42,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h20",
+      "promise": 0.0,
+      "supported": 0.72,
+      "text": "We write our check-in daily.",
+      "two_viewer": 0.28,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h21",
+      "promise": 0.0,
+      "supported": 0.1,
+      "text": "Here's what \"stuck\" looks like.",
+      "two_viewer": 0.39,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h22",
+      "promise": 0.0,
+      "supported": 0.24,
+      "text": "Every day we name what's stuck.",
+      "two_viewer": 0.3,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h23",
+      "promise": 0.0,
+      "supported": 0.76,
+      "text": "Our daily note has three parts.",
+      "two_viewer": 0.27,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h24",
+      "promise": 0.01,
+      "supported": 0.39,
+      "text": "The Monday review sets our week.",
+      "two_viewer": 0.31,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h25",
+      "promise": 0.0,
+      "supported": 0.18,
+      "text": "What did you finish yesterday?",
+      "two_viewer": 0.41,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h26",
+      "promise": 0.0,
+      "supported": 0.47,
+      "text": "What's next, and what's stuck?",
+      "two_viewer": 0.47,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h27",
+      "promise": 0.0,
+      "supported": 0.35,
+      "text": "Tell the team what's stuck.",
+      "two_viewer": 0.3,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h28",
+      "promise": 0.01,
+      "supported": 0.71,
+      "text": "Decide today, log it today.",
+      "two_viewer": 0.35,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h29",
+      "promise": 0.0,
+      "supported": 0.56,
+      "text": "If it's decided, it's logged.",
+      "two_viewer": 0.21,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.09,
+      "key": "h30",
+      "promise": 0.0,
+      "supported": 0.16,
+      "text": "Nobody guesses what we decided.",
+      "two_viewer": 0.22,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h31",
+      "promise": 0.0,
+      "supported": 0.98,
+      "text": "Cycle review happens every Monday.",
+      "two_viewer": 0.18,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h32",
+      "promise": 0.0,
+      "supported": 0.84,
+      "text": "We run on a written check-in.",
+      "two_viewer": 0.28,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.15,
+      "key": "h33",
+      "promise": 0.01,
+      "supported": 0.78,
+      "text": "Not one phone call required.",
+      "two_viewer": 0.32,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h34",
+      "promise": 0.0,
+      "supported": 0.83,
+      "text": "Every track has a named owner.",
+      "two_viewer": 0.26,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h35",
+      "promise": 0.01,
+      "supported": 0.76,
+      "text": "Our week starts with a review.",
+      "two_viewer": 0.26,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: promise",
+      "hype": 0.24,
+      "key": "h36",
+      "promise": 0.71,
+      "supported": 0.33,
+      "text": "Was 100 a day ever realistic?",
+      "two_viewer": 0.33,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.07,
+      "key": "h37",
+      "promise": 0.01,
+      "supported": 0.17,
+      "text": "Log it, or argue it twice.",
+      "two_viewer": 0.36,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.09,
+      "key": "h38",
+      "promise": 0.01,
+      "supported": 0.08,
+      "text": "Three people can't afford surprises.",
+      "two_viewer": 0.37,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h39",
+      "promise": 0.01,
+      "supported": 0.26,
+      "text": "I check one board daily.",
+      "two_viewer": 0.22,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h40",
+      "promise": 0.0,
+      "supported": 0.86,
+      "text": "Our board shows done, next, stuck.",
+      "two_viewer": 0.32,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h41",
+      "promise": 0.01,
+      "supported": 0.32,
+      "text": "Write the status instead of meeting.",
+      "two_viewer": 0.34,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h42",
+      "promise": 0.01,
+      "supported": 0.62,
+      "text": "Daily notes, not Tuesday meetings.",
+      "two_viewer": 0.24,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h43",
+      "promise": 0.01,
+      "supported": 0.31,
+      "text": "Monday decides, the board remembers.",
+      "two_viewer": 0.21,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h44",
+      "promise": 0.01,
+      "supported": 0.58,
+      "text": "Pilots and collections run by email.",
+      "two_viewer": 0.11,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h45",
+      "promise": 0.0,
+      "supported": 0.8,
+      "text": "Text and email, no phone calls.",
+      "two_viewer": 0.22,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h46",
+      "promise": 0.01,
+      "supported": 0.24,
+      "text": "Where does a three-person team start?",
+      "two_viewer": 0.44,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.11,
+      "key": "h47",
+      "promise": 0.04,
+      "supported": 0.19,
+      "text": "Our decisions never wait until Monday.",
+      "two_viewer": 0.29,
+      "type": "reveal"
+    }
+  ],
+  "generated": 50,
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "hook_row": "hok_57933cc8701cfea4c562",
+  "idea": {
+    "angle": "One Monday review, a daily done-next-stuck note and same-day decision logs keep a three-person team on track.",
+    "pillar": "human",
+    "title": "Week One Recap: Our Rhythm"
+  },
+  "pair_rank": [
+    {
+      "answered": 0,
+      "key": "h14",
+      "pairs": 0,
+      "score": 0.0,
+      "text": "How do three people stay aligned?"
+    }
+  ],
+  "question_kept": "no statement hook passed the gates in two rounds",
+  "retrieved": [
+    {
+      "hook_id": "hok_a7c65991b954be747d4c",
+      "hook_type": "reveal",
+      "similarity": 0.3636,
+      "source_url": "https://www.youtube.com/shorts/zFcsXAEfKTE",
+      "text": "This is the AI Agent Audit Process every business should run to “agentify their workflow”"
+    },
+    {
+      "hook_id": "hok_2234e051ef5e3ec5a38e",
+      "hook_type": "reveal",
+      "similarity": 0.3151,
+      "source_url": "https://www.youtube.com/watch?v=LWYxwNrL9rU",
+      "text": "First try of my Contour on our trip to Pebble Creek."
+    },
+    {
+      "hook_id": "hok_e3b80835d915d31db35e",
+      "hook_type": "number",
+      "similarity": 0.3139,
+      "source_url": "https://www.youtube.com/watch?v=IXDYEF22CG8",
+      "text": "I Rebuilt This 46-Person Accounting Firm With AI (in 4 Days)"
+    },
+    {
+      "hook_id": "hok_36dfe2e5dfe3ae165a1b",
+      "hook_type": "relatable",
+      "similarity": 0.3127,
+      "source_url": "https://www.youtube.com/watch?v=gIc-J2jGP4A",
+      "text": "Explore the world while working remotely with Nomad List"
+    },
+    {
+      "hook_id": "hok_7137ed7bd19b3399372a",
+      "hook_type": "reveal",
+      "similarity": 0.2943,
+      "source_url": "https://www.youtube.com/watch?v=y1-9yeYLJUo",
+      "text": "The Rise Of AI Coworkers"
+    }
+  ],
+  "scroll_check": {
+    "pick": 0,
+    "reason": "I would not stop for “How do three people stay aligned?” — it is a bland ops question with no stake or week-one result — but I would still trust them, because it matches the idea and does not overclaim.",
+    "scores": [
+      2.0
+    ]
+  }
+}

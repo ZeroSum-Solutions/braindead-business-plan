@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 5 of 58!",
+          "note": "Throat-clearing stock greeting instead of opening on a concrete hook caps opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "First, we scanned public short-video channels. Second, we found 59 videos",
+          "note": "Reads as a flat enumerated status list rather than a setup-turn-payoff arc, and inserts a sign-off before the final question."
+        },
+        "phone_readability": {
+          "at": "Third, we saved 81 lines from them, 59 titles and 22 first description lines, to study, never to copy.",
+          "note": "Stacked clauses make this sentence clunky to deliver cleanly in one breath aloud."
+        },
+        "truthful_proof": {
+          "at": "59 videos that beat their own channel's median upload",
+          "note": "Accurately states every brief number (59 outliers, 81 lines, 59 titles, 22 first description lines), the text-only caveat, and frames pricing as a plan."
+        },
+        "visual_continuity": {
+          "at": "Thanks so much for watching and for being part of the journey. Next up, we plan to make a pricing decision.",
+          "note": "The thread holds through the update, but a premature thank-you sign-off interrupts the transition into the pricing plan and closing question."
+        },
+        "voice": {
+          "at": "Thanks so much for watching and for being part of the journey.",
+          "note": "Interchangeable creator boilerplate combined with a mechanical numbered update."
+        }
+      },
+      "last_third": "Drops into a generic thank-you sign-off before stating the planned pricing decision and ending on a broad viewer question.",
+      "last_third_at": "Next up, we plan to make a pricing decision. What would you like us to show you when we do?",
+      "saw": "A short spoken-only script for Day 5 of 58 that recaps the outlier scan numbers in a First/Second/Third list, adds the text-only caveat, and closes with a sign-off, pricing plan, and viewer question, with no cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Most videos on a channel do about the same. A few do much better. We wanted to find those.",
+          "note": "Plain, non-gimmicky hook that sets the topic clearly, though who is speaking and what the series is wait until the second paragraph."
+        },
+        "pacing_structure": {
+          "at": "And to be clear, these are titles and descriptions, not the spoken openings.",
+          "note": "Builds cleanly from hook to context to data and caveat, then briefly detours into pricing before landing on a real viewer question."
+        },
+        "phone_readability": {
+          "at": "Most videos on a channel do about the same. A few do much better.",
+          "note": "Short, natural spoken sentences in plain words that are effortless to say in one breath and follow by ear."
+        },
+        "truthful_proof": {
+          "at": "The first run found 59 of them. We saved 81 lines from them, 59 titles and 22 first lines of descriptions.",
+          "note": "All figures and the spoken-opening caveat match the brief accurately, with only a minor simplification from 'median' to 'usual'."
+        },
+        "visual_continuity": {
+          "at": "Next up, we have to make a pricing decision.",
+          "note": "This standalone aside breaks the thread between the video-outlier caveat and the closing question about what makes a viewer stop on a video."
+        },
+        "voice": {
+          "at": "Here's one true thing from this week.",
+          "note": "Mostly grounded and human, though this phrase sounds slightly stiff and echoed from the brief."
+        }
+      },
+      "last_third": "Inserts a one-line pricing teaser as an aside, then returns to the outlier topic with a specific, natural question to the viewer.",
+      "last_third_at": "When you see a video that stands out, what makes you stop?",
+      "saw": "A plainspoken, script-only Day 5 monologue that opens on how outlier videos behave, introduces the 58-day series, states the exact scan numbers and caveat, mentions the upcoming pricing decision, and asks a viewer question, without a cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Saving 81 lines, copying zero.",
+          "note": "Reference-grade opening line paired with the laptop output frame and an immediate plain intro of who is talking and what the series is."
+        },
+        "pacing_structure": {
+          "at": "So we doubt a title tells the whole story.",
+          "note": "Clean setup and data turn into honest skepticism at 0:25, paying off directly in a closing question that asks title versus first words out loud."
+        },
+        "phone_readability": {
+          "at": "An outlier is a video that beat its own channel's median upload.",
+          "note": "Short, one-breath spoken lines throughout; minor note that the 59-title and 22-description split is shown on screen rather than spoken aloud."
+        },
+        "truthful_proof": {
+          "at": "0:16 59 titles + 22 first description lines",
+          "note": "Every claim is backed by exact figures, visible laptop output with third-party names hidden, and an explicit caveat that spoken openings were not checked."
+        },
+        "visual_continuity": {
+          "at": "We haven't checked what anyone says out loud.",
+          "note": "Every spoken beat links directly to the next and to a timed screen or desk shot, carrying one tight line of thought from hook to closing question."
+        },
+        "voice": {
+          "at": "So we doubt a title tells the whole story.",
+          "note": "Distinct, skeptical builder voice with a real point of view rather than generic creator narration."
+        }
+      },
+      "last_third": "Provides a concrete pre-post verification checklist and a 5-shot vertical 9:16 shot list that ends by returning to the laptop close-up of saved lines for the closing question.",
+      "last_third_at": "Return to the phone close-up of the saved lines for the closing question.",
+      "saw": "A complete 38-second Day 5 production sheet containing metadata, a visual and spoken hook, a tight spoken script, timed cut sheet, on-screen text cues, ending line, caption, pre-post checklist, and a 5-shot vertical 9:16 shot plan.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 5,
+        "voice": 5
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our software just went hunting for the videos that crush their own channels, and what it brought back is wild.",
+          "note": "Stock clickbait hook with exaggerated phrasing delays who is talking and caps opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "So what's the one video you couldn't stop watching, and why?",
+          "note": "The 'wild' promise never pays off in the middle, and the ending drifts into a generic engagement question disconnected from the scan."
+        },
+        "phone_readability": {
+          "at": "These aren't checked spoken openings, just text.",
+          "note": "Short, mostly easy-to-speak sentences, though 'one short video every day, and this is that video' is awkward aloud."
+        },
+        "truthful_proof": {
+          "at": "First run, dozens of outliers. We saved dozens of lines from them",
+          "note": "Claims 'what it brought back is wild' with no proof while dropping the actual 59 and 81 figures for vague 'dozens', capping truthful proof at 2."
+        },
+        "visual_continuity": {
+          "at": "Next up is a pricing decision, and that's a plan, not done yet.",
+          "note": "Tone lurches from hype-bro opener to robotic brief-compliance phrasing, then jumps to an unrelated closing question."
+        },
+        "voice": {
+          "at": "Next up is a pricing decision, and that's a plan, not done yet.",
+          "note": "Clashes between generic hype slang ('crush', 'wild') and stiff prompt-echoing ('Here's the one true thing today', 'that's a plan, not done yet')."
+        }
+      },
+      "last_third": "Stiffly states that the pricing decision is only a plan and fades into a generic engagement question unrelated to titles or outliers.",
+      "last_third_at": "So what's the one video you couldn't stop watching, and why?",
+      "saw": "A spoken-only script that opens with clickbait hype, replaces the exact scan numbers with vague 'dozens', mechanically labels the pricing decision as a plan, and ends on an unrelated viewer question, with no cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because here is the truth nobody tells you.",
+          "note": "Stock 'Stop scrolling' clickbait hook that misleads the viewer and gives no concrete idea of what this video is about."
+        },
+        "pacing_structure": {
+          "at": "So I want to hear from you. What is the one habit that keeps you going?",
+          "note": "No setup, turn, or payoff—just flat advice that fades into a stock engagement-bait question."
+        },
+        "phone_readability": {
+          "at": "I'm one of a few friends building a company in public, and this is our daily video series, where we share the work as it happens.",
+          "note": "Plain words and mostly speakable rhythm, though this chained three-clause sentence runs long for one breath."
+        },
+        "truthful_proof": {
+          "at": "The best advice I can give is simple: study what others are doing, learn from the patterns",
+          "note": "Omits every single fact, number, and caveat from the brief in favor of unsupported platitudes."
+        },
+        "visual_continuity": {
+          "at": "Everyone starts somewhere, and the small steps really do add up over time.",
+          "note": "Interchangeable motivational clichés that could be removed or reordered without leaving any gap."
+        },
+        "voice": {
+          "at": "Stay consistent, stay curious, and keep improving a little at a time.",
+          "note": "Generic hustle-culture boilerplate that could come from any interchangeable account."
+        }
+      },
+      "last_third": "Drifts through generic motivational clichés and ends on a stock engagement-bait question disconnected from any real work.",
+      "last_third_at": "So I want to hear from you. What is the one habit that keeps you going?",
+      "saw": "A single-paragraph motivational monologue with no facts from the brief, no cut sheet, and no shot plan, opening with 'Stop scrolling' and closing with a generic habit question.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 130.666
+  },
+  "modality": "text",
+  "model": "gemini-4-neon-medium",
+  "pack_id": "run-script-619e29f5",
+  "pack_sha256": "1606eefe8872619cf40a8c4ffd007e725720bb7d0b2fd9e8c074f562c051d19f",
+  "ranking": [
+    "C",
+    "B",
+    "A",
+    "D",
+    "E"
+  ],
+  "run_id": "judge-20261120T071612Z-8daf93"
+}

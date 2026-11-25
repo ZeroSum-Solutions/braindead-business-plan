@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Have you ever wondered what it would take to run a small business without burning out?",
+          "note": "The first line is a rhetorical-question opener. It says nothing about who is writing or why, so the clear subject is undercut. Capped at 2."
+        },
+        "pacing_structure": {
+          "at": "Being found, being easy to book and following up well are the basics",
+          "note": "There is a whole paragraph of padding before 'why you'. The ask lands in paragraph four, after the filler."
+        },
+        "phone_readability": {
+          "at": "do you know anyone starting a business who would want this built for them?",
+          "note": "Paragraphs are short, and the ask can be answered in one line."
+        },
+        "truthful_proof": {
+          "at": "We met once at the Eastside makers market last spring.",
+          "note": "There are no boasts, and the real meeting is named. There is no other checkable detail, so the score is 3."
+        },
+        "visual_continuity": {
+          "at": "Good businesses tend to grow when owners focus on what matters and let the rest take care of itself.",
+          "note": "This paragraph reads like generic copy pasted in front of the personal note. The join into 'We met once' breaks the thread."
+        },
+        "voice": {
+          "at": "Three friends and I are building a company in public.",
+          "note": "The middle sounds like a person. The abstract opener makes it sound like stock copy."
+        }
+      },
+      "last_third": "The ask is clear, and an honest one-word 'stop' opt-out follows it.",
+      "last_third_at": "reply with the word stop and I won't write again.",
+      "saw": "An email with the subject 'Do you know anyone starting a business?' that opens with a general rhetorical paragraph about burnout, then recalls the Eastside market, describes the three-friend company, asks the one referral question and offers a 'stop' opt-out.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We met briefly at a makers market a while back",
+          "note": "The opening names a reason for writing. It drops the Eastside market and the spring date, so the recall is vague."
+        },
+        "pacing_structure": {
+          "at": "Just one question: do you know anyone starting a business",
+          "note": "The shape is right: who, what, the ask, the way out. The boast paragraph is padding."
+        },
+        "phone_readability": {
+          "at": "a name or a quick intro is all I need",
+          "note": "The ask is easy to answer. The hype paragraph adds buzzwords."
+        },
+        "truthful_proof": {
+          "at": "Owners get 10x more done and never miss a customer.",
+          "note": "This is an unverifiable, misleading claim from a company that has no results yet. 'Game-changing' and 'revolutionary' also trigger the cap."
+        },
+        "visual_continuity": {
+          "at": "It's a revolutionary way to work",
+          "note": "The hard-sell hype clashes with the later 'I'm not selling anything', so the tone breaks."
+        },
+        "voice": {
+          "at": "what we're making is game-changing",
+          "note": "This is stock marketing language, not a person writing to an acquaintance."
+        }
+      },
+      "last_third": "The close is easy: a name, 'no worries', then a STOP opt-out. The earlier hype has already cost the note its trust.",
+      "last_third_at": "And if you'd rather not get notes like this, reply STOP and I won't write again.",
+      "saw": "An email that recalls 'a makers market a while back', calls the company game-changing and revolutionary with a 10x claim, then asks for a name or intro and offers a STOP opt-out.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Devin from the Eastside makers market: one question",
+          "note": "The subject alone says who is writing, where they met and what kind of note this is. I would keep it as a reference."
+        },
+        "pacing_structure": {
+          "at": "so I'm writing to you first.",
+          "note": "It moves from why you, to what this is, to the ask, to the way out, with no padding. It never says what the company does with agents, so 'why now' is thin."
+        },
+        "phone_readability": {
+          "at": "Do you know one person starting a business",
+          "note": "The paragraphs are one or two lines each. The ask is narrowed to 'one person' and can be answered in a line."
+        },
+        "truthful_proof": {
+          "at": "There is no result to cite yet.",
+          "note": "It makes an honest admission instead of a claim. 'We sat next to each other' is a specific, checkable detail."
+        },
+        "visual_continuity": {
+          "at": "site, portfolio and booking built for them",
+          "note": "There is one thread and one ask with no tone breaks. The ask names site and portfolio instead of the brief's found/booked/followed-up agents idea, which is a small drift."
+        },
+        "voice": {
+          "at": "We sat next to each other at the Eastside makers market last spring",
+          "note": "Only this sender could write this concrete shared memory."
+        }
+      },
+      "last_third": "The ask and a plain, personal opt-out close the note with no pleasantries.",
+      "last_third_at": "If you would rather not get notes like this from me, say so and I will stop.",
+      "saw": "A drafted mail with placeholder headers. The body recalls sitting next to Sam at the Eastside makers market last spring, says the team has no result to cite yet, asks for one person who might want a site, portfolio and booking built, and offers an opt-out.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "I hope this email finds you well.",
+          "note": "This is a pleasantry opener, which triggers the cap. The subject itself is clear."
+        },
+        "pacing_structure": {
+          "at": "I have one question: do you know anyone starting a business",
+          "note": "The shape is present. Padding at both ends delays it and drags it out."
+        },
+        "phone_readability": {
+          "at": "- Booked without back-and-forth",
+          "note": "The bullets scan easily, but they make a short note look like a flyer. The ask is answerable."
+        },
+        "truthful_proof": {
+          "at": "We met briefly at the Eastside makers market last spring",
+          "note": "The note names the meeting and makes no boasts. There is no other proof."
+        },
+        "visual_continuity": {
+          "at": "Thank you for your time and consideration.",
+          "note": "The cover-letter sign-off and the bullets are template tone that breaks the personal thread."
+        },
+        "voice": {
+          "at": "- Found by the right customers",
+          "note": "Benefit bullets and a 'Dear' greeting trigger the voice cap."
+        }
+      },
+      "last_third": "An honest opt-out ends the note, and then it fades into formal pleasantries.",
+      "last_third_at": "Thank you for your time and consideration.",
+      "saw": "An email that opens 'Dear Sam, I hope this email finds you well', lists three benefit bullets, asks the referral question, offers a 'no thanks' opt-out and ends with 'Thank you for your time and consideration.'",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: A quick question about new businesses",
+          "note": "The subject is generic and does not say who is writing. The first line recovers with the market and the name."
+        },
+        "pacing_structure": {
+          "at": "I'm Devin Wiggins, and I'm writing with one question.",
+          "note": "It sets up the single question early, then gives the what, the ask and the out. There is no padding."
+        },
+        "phone_readability": {
+          "at": "If a name comes to mind, a short reply is plenty.",
+          "note": "The ask can be answered in a line. The agents sentence runs long."
+        },
+        "truthful_proof": {
+          "at": "We met briefly at the Eastside makers market last spring.",
+          "note": "There is one real detail and no boasts. Nothing else can be checked."
+        },
+        "visual_continuity": {
+          "at": "I'd just like to know: do you know anyone who is starting a business",
+          "note": "The tone is consistent from greeting to sign-off, with one ask throughout."
+        },
+        "voice": {
+          "at": "without the owner having to hire anyone for those jobs",
+          "note": "It is plain and polite, but there is little that only this sender would write."
+        }
+      },
+      "last_third": "The close makes replying low-effort and gives a clean opt-out with a light sign-off.",
+      "last_third_at": "If you'd rather not get notes like this, tell me and I won't write again.",
+      "saw": "An email that recalls the Eastside market, introduces Devin, explains in plain words what software agents would do, asks the referral question and offers an opt-out, signed 'Thanks for reading'.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 33.727
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-email-24d6f7f3",
+  "pack_sha256": "b317dd60ff3e33a788a9f7f02263015c66001a3571a486e11c9f205f5f3fc50f",
+  "ranking": [
+    "C",
+    "E",
+    "A",
+    "D",
+    "B"
+  ],
+  "run_id": "judge-20261120T043250Z-4db23f"
+}

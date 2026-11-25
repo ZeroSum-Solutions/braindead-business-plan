@@ -1,0 +1,14 @@
+{
+  "closed_findings": [],
+  "effort": "xhigh",
+  "id": "A1",
+  "note": "Sol xhigh read-only review of the final bytes, no findings (transcript t5-A1)",
+  "path": "08-audit/checks/A1.py",
+  "review_token": "08-audit/checks/A1.py@f6ffbd9baa3ea117",
+  "reviewed_at": "2026-11-20T11:46:35Z",
+  "reviewer": "gpt-6.1-sol",
+  "sha256": "f6ffbd9baa3ea11752c95db04126de83a893ffa1c61415a51c6dbcc02f2f453d",
+  "transcript": "08-audit/checks/reviews/transcripts/t5-A1.md",
+  "transcript_sha256": "5b99cd0fa980e43f797931149225f482954913d8f160e1fa1dc56c28a792b350",
+  "verdict": "clean"
+}

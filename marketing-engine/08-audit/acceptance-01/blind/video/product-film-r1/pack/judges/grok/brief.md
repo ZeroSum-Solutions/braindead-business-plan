@@ -1,0 +1,1 @@
+A one-minute landscape product film for a small business owner. It shows, from real captures of a working pilot build, how a customer request arrives in one inbox with its context, how a reply is drafted and waits, and that nothing is sent until a person approves it. It should make the owner understand the product and trust its approval step.
