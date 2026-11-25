@@ -1,9 +1,20 @@
 """CLI: python3 -m zs_aeo_fix <plan|llms> ..."""
 import argparse
 import json
+import os
 import sys
 
-from .plan import work_order
+from .plan import PlanError, work_order
+
+
+def same_file(a, b):
+    """True when two paths name one file: the resolved paths match, or both exist and are the same file."""
+    if os.path.realpath(a) == os.path.realpath(b):
+        return True
+    try:
+        return os.path.samefile(a, b)
+    except OSError:
+        return False
 
 
 def main(argv=None):
@@ -20,13 +31,19 @@ def main(argv=None):
     l.add_argument("--out", help="write here instead of stdout")
     a = ap.parse_args(argv)
     if a.cmd == "plan":
+        for src in [a.audit] + a.track:
+            if a.out and same_file(a.out, src):
+                ap.error(f"--out {a.out} is the same file as the input {src}; choose another output path")
         with open(a.audit) as f:
             audit = json.load(f)
         tracks = []
         for t in a.track:
             with open(t) as f:
                 tracks.append(json.load(f))
-        text = work_order(audit, tracks, a.name)
+        try:
+            text = work_order(audit, tracks, a.name)
+        except PlanError as e:
+            ap.error(str(e))
     else:
         from .llms import draft
         text, kept = draft(a.url, a.name)

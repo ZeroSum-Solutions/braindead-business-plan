@@ -28,9 +28,34 @@ def _truthy(v):
     return v is True or v == "True"
 
 
+class PlanError(ValueError):
+    """The inputs cannot make a work order (a track from another site, for example)."""
+
+
 def host(u):
-    h = (urlsplit(u).hostname or "").lower()
+    try:
+        h = (urlsplit(u).hostname or "").lower()
+    except ValueError:
+        return ""
     return h[4:] if h.startswith("www.") else h
+
+
+def _site(domain):
+    """A domain or URL as a bare lower-case host without www."""
+    d = str(domain or "").strip().lower()
+    return host(d if "//" in d else "//" + d)
+
+
+def check_tracks(audit, tracks):
+    """Every tracking run must belong to the audited site: a track of another business would put its answers
+    and sources into this work order."""
+    want = _site(audit.get("base", ""))
+    for i, t in enumerate(tracks, 1):
+        got = _site(t.get("domain"))
+        if not got:
+            raise PlanError(f"track #{i} has no domain; cannot confirm it belongs to {want or 'the audited site'}")
+        if got != want:
+            raise PlanError(f"track #{i} is for {got} but the audit is for {want}; use tracking runs of the same site")
 
 
 def items(audit):
@@ -86,6 +111,7 @@ def _step(lines, n, fx, extra=None, domain="", name=""):
 
 def work_order(audit, tracks=(), name="", top_sources=10):
     domain = urlsplit(audit["base"]).hostname or audit["base"]
+    check_tracks(audit, tracks)
     name = name or domain
     fixes = items(audit)
     cov = audit.get("coverage") or {}
@@ -126,5 +152,6 @@ def work_order(audit, tracks=(), name="", top_sources=10):
     lines += ["## Close the sprint", "",
               "- [ ] Rerun `python3 -m zs_aeo audit` and `track` with the same configs; compare with "
               "`python3 -m zs_aeo compare`.",
-              "- [ ] Post the before/after table and the real time per step.", ""]
+              "- [ ] Write up the before/after table and the real time per step. The owner approves the exact copy "
+              "before anything is published or sent.", ""]
     return "\n".join(lines)

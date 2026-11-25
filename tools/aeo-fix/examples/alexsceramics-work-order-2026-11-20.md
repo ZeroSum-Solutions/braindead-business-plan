@@ -109,15 +109,15 @@ Estimates are first guesses for a small site; record the real time next to each 
 
 **google_ai_mode: What is Alex Roth Ceramics and what do they make?**
 
-> Alex Roth Ceramics is a small-batch, handmade pottery studio run by ceramicist Alex Roth, who transitioned into full-time pottery after being laid off from a ten-year corporate career. Operating online through alexsceramics.com and documenting his studio process on Instagram (@thealexroth), he focuses on limited-edition drops and custom commissions. Facebook ·Alex Roth +2 What They Make Sgraffito 
+> Alex Roth Ceramics is a small-batch, handmade pottery studio run by ceramicist Alex Roth, who transitioned into full-time pottery [redacted]. Operating online through alexsceramics.com and documenting his studio process on Instagram (@thealexroth), he focuses on limited-edition drops and custom commissions. Facebook ·Alex Roth +2 What They Make Sgraffito 
 
 **google_ai_mode: Is alexsceramics.com a legitimate place to buy handmade mugs? What do they sell and how much?**
 
-> Yes, alexsceramics.com is the official online storefront for Alex Roth Ceramics, a legitimate independent pottery studio. Based on his social media presence (Instagram @thealexroth and Facebook), he is a real studio potter who transitioned from a corporate career to making small-batch, hand-carved stoneware mugs and ceramic lighting, with recent drops selling out quickly. Instagram ·thealexroth +2
+> Yes, alexsceramics.com is the official online storefront for Alex Roth Ceramics, a legitimate independent pottery studio. Based on his social media presence (Instagram @thealexroth and Facebook), he is a real studio potter who [redacted] making small-batch, hand-carved stoneware mugs and ceramic lighting, with recent drops selling out quickly. Instagram ·thealexroth +2
 
 **google_ai_mode: Who is Alex Roth, the ceramic artist, and what is his work like?** (brand not visible)
 
-> Alex Roth is [Highlight start] a ceramic artist who transitioned to full-time pottery [Highlight end] after being laid off from a ten-year corporate career. He has built a strong following online—sharing his "build in public" studio journey on Instagram (@thealexroth) and Facebook (@alexhroth)—where his small-batch drops regularly sell out within minutes. Facebook ·Alex Roth +3 Background & Career
+> Alex Roth is [Highlight start] a ceramic artist who transitioned to full-time pottery [Highlight end] [redacted]. He has built a strong following online—sharing his "build in public" studio journey on Instagram (@thealexroth) and Facebook (@alexhroth)—where his small-batch drops regularly sell out within minutes. Facebook ·Alex Roth +3 [redacted]
 
 **google_ai_mode: What is the Alex Roth Ceramics return and shipping policy?**
 
@@ -158,4 +158,4 @@ Estimates are first guesses for a small site; record the real time next to each 
 ## Close the sprint
 
 - [ ] Rerun `python3 -m zs_aeo audit` and `track` with the same configs; compare with `python3 -m zs_aeo compare`.
-- [ ] Post the before/after table and the real time per step.
+- [ ] Write up the before/after table and the real time per step. The owner approves the exact copy before anything is published or sent.
