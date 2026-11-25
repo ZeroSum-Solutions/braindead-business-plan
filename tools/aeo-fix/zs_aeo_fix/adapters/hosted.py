@@ -9,8 +9,9 @@ checked on the first client of that platform and then fixed here.
 """
 import json
 import os
+import re
 
-from . import MARK_CLOSE, MARK_OPEN, head_block
+from . import MARK_CLOSE, MARK_OPEN, head_block, safe_json
 
 ACCESS = {
     "wix": "Client: Settings > Roles & Permissions > Invite people > ZeroSum's email, role Website Manager "
@@ -31,7 +32,7 @@ def _block(bundle, page=None, site=True):
 
 def _bare_jsonld(nodes):
     """Wix's per-page Structured Data field takes the JSON itself, without the script tag."""
-    return json.dumps({"@context": "https://schema.org", "@graph": nodes}, ensure_ascii=False, indent=1)
+    return safe_json({"@context": "https://schema.org", "@graph": nodes}, indent=1)
 
 
 def wix(bundle):
@@ -83,13 +84,21 @@ def squarespace(bundle):
 
 
 def shopify_files(bundle):
-    """snippets/zs-aeo.liquid: our block per page path, plus the site block on every page."""
+    """snippets/zs-aeo.liquid: our block per page path, plus the site block on every page.
+
+    Blocks carry no Liquid: safe_json and the tag escaping turn every brace in client text into an escape. Paths
+    are matched without a trailing slash; a path with a quote cannot be written as a Liquid string and is left
+    out. Stores with locale prefixes (/fr/...) match only the primary language for now."""
     parts = ["{%- comment -%} Added by ZeroSum (tools/aeo-fix). Rebuilt from the fix bundle; do not edit by hand. {%- endcomment -%}",
-             "{%- case request.path -%}"]
+             "{%- assign zs_path = request.path -%}",
+             "{%- assign zs_last = zs_path | slice: -1 -%}",
+             "{%- if zs_path.size > 1 and zs_last == '/' -%}{%- assign zs_path = zs_path | remove_last: '/' -%}{%- endif -%}",
+             "{%- case zs_path -%}"]
     for pg in bundle["pages"]:
         block = _block(bundle, pg, site=False)
-        if block:
-            parts += [f"{{%- when {json.dumps(pg['path'])} -%}}", block]
+        path = pg["path"] if pg["path"] == "/" else pg["path"].rstrip("/")
+        if block and not re.search(r"[\"'{}%]", path):
+            parts += [f'{{%- when "{path}" -%}}', block]
     parts.append("{%- endcase -%}")
     site = _block(bundle)
     if site:

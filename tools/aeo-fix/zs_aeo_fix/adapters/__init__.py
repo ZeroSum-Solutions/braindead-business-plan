@@ -11,21 +11,36 @@ stay honest.
 """
 import html
 import json
+import re
 
 MARK_OPEN = "<!-- zs-aeo: added by ZeroSum (tools/aeo-fix) -->"
 MARK_CLOSE = "<!-- /zs-aeo -->"
 
 
+JSON_STRING = re.compile(r'"(?:[^"\\]|\\.)*"')
+UNSAFE = {"<": "\\u003c", ">": "\\u003e", "&": "\\u0026", "{": "\\u007b", "}": "\\u007d"}
+
+
+def safe_json(obj, **kw):
+    """JSON whose strings carry no <, >, & or braces: client text can never close or confuse the script tag
+    (HTML) or open a Liquid tag (Shopify). Structural braces are untouched; the parsed value is identical."""
+    text = json.dumps(obj, ensure_ascii=False, **kw)
+    return JSON_STRING.sub(lambda m: "".join(UNSAFE.get(c, c) for c in m.group(0)), text)
+
+
 def ld_script(nodes):
     if not nodes:
         return ""
-    text = json.dumps({"@context": "https://schema.org", "@graph": nodes}, ensure_ascii=False, separators=(",", ":"))
-    text = text.replace("</", "<\\/")   # a JSON string can never close the script tag
+    text = safe_json({"@context": "https://schema.org", "@graph": nodes}, separators=(",", ":"))
     return f'<script type="application/ld+json" data-zs-aeo>{text}</script>'
 
 
+def attr(v):
+    return html.escape(str(v), quote=True).replace("{", "&#123;").replace("}", "&#125;")
+
+
 def tag_html(t):
-    attrs = " ".join(f'{k}="{html.escape(str(v), quote=True)}"' for k, v in t.items() if k != "tag")
+    attrs = " ".join(f'{k}="{attr(v)}"' for k, v in t.items() if k != "tag")
     return f"<{t['tag']} {attrs}/>"
 
 

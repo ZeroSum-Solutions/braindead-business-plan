@@ -26,10 +26,14 @@ python3 -m zs_aeo_fix verify  --bundle client/bundle --platform wix             
    facts already on the site or confirmed by the owner. `approved_by` and `approved_on` are required, and
    placeholders (TODO, [brackets]) are refused.
 2. **bundle** reads the live pages and builds every agent-side fix, platform-neutral. It is **additive only**:
-   it adds the JSON-LD types, canonical, Open Graph and author a page is missing, and never replaces the
-   client's own tags. Site files: llms.txt, sitemap.xml with lastmod (dates move only when a page's text
-   changes; pass `--previous` on reruns), feed.xml from `news`, robots.txt only if the audit failed it,
-   and a markdown twin per page. It never writes visible copy: titles, descriptions, alt text and answer
+   it adds the JSON-LD types, canonical and each Open Graph property a page is missing, and never replaces
+   the client's own tags or adds a second Organization (any business type the client already marks up
+   counts). An author is added only when the facts name one (`author`). FAQ markup goes only where the
+   question is already visible on the page. Site files: llms.txt, sitemap.xml with lastmod (unknown on the
+   first build; after that a date moves only when a page's text changes, so pass `--previous` on reruns),
+   feed.xml from `news`, robots.txt only if the audit failed it, and a markdown twin per page. On static
+   sites an existing sitemap, llms.txt or feed is kept, and an existing robots.txt only gets a missing
+   Sitemap line. It never writes visible copy: titles, descriptions, alt text and answer
    blocks that need work are listed per page under `needs_approval`, for the copy step (`engine aeo` in
    marketing-engine drafts, the owner approves).
 3. **apply** (static sites: a repo or an export) writes our block into each page's head between

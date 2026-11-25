@@ -8,17 +8,41 @@ Example: examples/facts.example.json
 """
 import json
 import re
+from datetime import date
 from urllib.parse import urlsplit
 
 ORG_TYPES = {"Organization", "LocalBusiness", "Store", "OnlineStore", "ProfessionalService", "HomeAndConstructionBusiness",
              "FoodEstablishment", "HealthAndBeautyBusiness", "EntertainmentBusiness", "SportsActivityLocation"}
-PLACEHOLDER = re.compile(r"\b(TODO|TBD|XXX|LOREM|PLACEHOLDER)\b|\[[^\]]*\]", re.I)
-DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# Uppercase markers and a value that is only a bracketed slot ("[business name]"). "Todo list app" or
+# "Rock [Live]" are real text and pass.
+PLACEHOLDER = re.compile(r"\b(TODO|TBD|XXX|LOREM IPSUM|FIXME)\b|^\s*\[[^\]]*\]\s*$")
 REQUIRED = ("name", "url", "type", "description", "approved_by", "approved_on")
 
 
 class FactsError(ValueError):
     pass
+
+
+def _date(v, field):
+    try:
+        date.fromisoformat(str(v))
+    except ValueError:
+        raise FactsError(f"{field} must be a real date, YYYY-MM-DD, got {v!r}") from None
+    return str(v)
+
+
+def _text(v, field):
+    if not isinstance(v, str) or not v.strip():
+        raise FactsError(f"{field} must be non-empty text")
+    return v.strip()
+
+
+def _list(v, field):
+    if v is None:
+        return []
+    if not isinstance(v, list):
+        raise FactsError(f"{field} must be a list")
+    return v
 
 
 def _https(u, field):
@@ -43,35 +67,35 @@ def validate(facts):
     """Return a cleaned copy of the facts, or raise FactsError naming the first problem."""
     if not isinstance(facts, dict):
         raise FactsError("the facts file must be a JSON object")
-    missing = [k for k in REQUIRED if not facts.get(k)]
-    if missing:
-        raise FactsError("missing: " + ", ".join(missing))
-    _no_placeholders(facts, "facts")
     f = dict(facts)
+    for k in REQUIRED:
+        f[k] = _text(f.get(k), k)
+    _no_placeholders(f, "facts")
     f["url"] = _https(f["url"], "url").rstrip("/")
     if f["type"] not in ORG_TYPES:
         raise FactsError(f"type must be one of {sorted(ORG_TYPES)}, got {f['type']!r}")
-    if not DATE.match(str(f["approved_on"])):
-        raise FactsError("approved_on must be YYYY-MM-DD")
+    _date(f["approved_on"], "approved_on")
     for k in ("logo", "image"):
         if f.get(k):
             _https(f[k], k)
-    f["same_as"] = [_https(u, "same_as") for u in f.get("same_as", [])]
+    for k in ("founder", "author"):
+        if f.get(k):
+            f[k] = _text(f[k], k)
+    f["same_as"] = [_https(u, "same_as") for u in _list(f.get("same_as"), "same_as")]
     faq = []
-    for i, qa in enumerate(f.get("faq", [])):
-        if not (isinstance(qa, dict) and qa.get("q") and qa.get("a")):
-            raise FactsError(f"faq[{i}] needs q and a")
-        faq.append({"q": qa["q"].strip(), "a": qa["a"].strip(), "page": qa.get("page", "")})
+    for i, qa in enumerate(_list(f.get("faq"), "faq")):
+        if not isinstance(qa, dict):
+            raise FactsError(f"faq[{i}] must be an object with q and a")
+        faq.append({"q": _text(qa.get("q"), f"faq[{i}].q"), "a": _text(qa.get("a"), f"faq[{i}].a"),
+                    "page": qa.get("page") or ""})
     f["faq"] = faq
     news = []
-    for i, n in enumerate(f.get("news", [])):
-        if not (isinstance(n, dict) and n.get("title") and DATE.match(str(n.get("date", ""))) and n.get("url")):
-            raise FactsError(f"news[{i}] needs title, date (YYYY-MM-DD) and url")
-        news.append({"title": n["title"], "date": n["date"], "url": _https(n["url"], f"news[{i}].url"),
-                     "summary": n.get("summary", "")})
+    for i, n in enumerate(_list(f.get("news"), "news")):
+        if not isinstance(n, dict):
+            raise FactsError(f"news[{i}] must be an object")
+        news.append({"title": _text(n.get("title"), f"news[{i}].title"), "date": _date(n.get("date"), f"news[{i}].date"),
+                     "url": _https(n.get("url"), f"news[{i}].url"), "summary": (n.get("summary") or "").strip()})
     f["news"] = sorted(news, key=lambda n: n["date"], reverse=True)
-    if f.get("founder") and not isinstance(f["founder"], str):
-        raise FactsError("founder is the founder's name as a string")
     return f
 
 
