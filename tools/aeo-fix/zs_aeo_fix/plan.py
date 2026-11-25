@@ -6,6 +6,7 @@ import ast
 from collections import Counter
 from urllib.parse import urlsplit
 
+from .platform import MOVE_OFFER, limits, platform_score
 from .playbook import FIXES, NOT_LIVE, OFF_SITE
 
 WHO = {"agent": "Agent", "owner": "Owner", "both": "Agent drafts, owner approves"}
@@ -109,16 +110,22 @@ def _step(lines, n, fx, extra=None, domain="", name=""):
     lines.append("")
 
 
-def work_order(audit, tracks=(), name="", top_sources=10):
+def work_order(audit, tracks=(), name="", top_sources=10, platform=None):
     domain = urlsplit(audit["base"]).hostname or audit["base"]
     check_tracks(audit, tracks)
     name = name or domain
-    fixes = items(audit)
+    blocked = limits(platform) if platform else {}
+    all_fixes = items(audit)
+    fixes = [f for f in all_fixes if f["id"] not in blocked]
+    cant = [f for f in all_fixes if f["id"] in blocked]
     cov = audit.get("coverage") or {}
     hidden = cov.get("not_live", [])
     lines = [f"# Fix sprint work order: {name}", "",
              f"Audit: {audit['score']}/100 ({audit['grade']}) on {audit['base']}. "
              f"Up to {round(sum(f['lost'] for f in fixes))} points recoverable on the site itself.", ""]
+    if platform:
+        earned, possible, pct = platform_score(audit, platform)
+        lines += [f"Platform: {platform}. Scored on what {platform} allows: {earned}/{possible} ({pct}%).", ""]
     for w in audit.get("warnings", []):
         lines.append(f"> **Warning:** {w}")
     if audit.get("warnings"):
@@ -133,6 +140,10 @@ def work_order(audit, tracks=(), name="", top_sources=10):
     for f in fixes:
         n += 1
         _step(lines, n, f, f"**Points:** {f['lost']} ({f['detail']})", domain, name)
+    if cant:
+        lines += [f"## Not possible on {platform}", ""]
+        lines += [f"- {f['title']} ({f['lost']} points): {blocked[f['id']]}" for f in cant]
+        lines += ["", MOVE_OFFER, ""]
     if tracks:
         branded, category = sources(tracks, domain)
         lines += ["## Off the site", ""]

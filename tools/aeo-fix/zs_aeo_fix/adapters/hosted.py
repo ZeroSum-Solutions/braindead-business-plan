@@ -36,7 +36,9 @@ def _bare_jsonld(nodes):
 
 
 def wix(bundle):
-    steps = [{"where": "Wix dashboard", "do": "Confirm ZeroSum's invite is accepted and the role is right.", "access": ACCESS["wix"]}]
+    steps = [{"where": "Wix dashboard", "do": "Confirm ZeroSum's invite is accepted and the role is right.", "access": ACCESS["wix"]},
+             {"where": "Marketing & SEO > SEO > AI crawler setting (Wix: 'Blocking AI crawlers from your site')",
+              "do": "Make sure no AI crawler is blocked (ZeroSum default: allow all known AI crawlers). Note what was set before."}]
     site = _block(bundle)
     if site:
         steps.append({"where": "Settings > Custom Code > + Add Custom Code",
@@ -63,7 +65,10 @@ def wix(bundle):
 
 def squarespace(bundle):
     steps = [{"where": "Squarespace", "do": "Confirm ZeroSum's invite is accepted with the Administrator role.",
-              "access": ACCESS["squarespace"]}]
+              "access": ACCESS["squarespace"]},
+             {"where": "Settings > Crawlers",
+              "do": "Untick 'Block known artificial intelligence crawlers' and 'Block search engine crawlers' "
+                    "(ZeroSum default: allow all known AI crawlers). Note what was set before."}]
     site = _block(bundle)
     if site:
         steps.append({"where": "Settings > Developer tools > Code injection > Header",
@@ -110,6 +115,9 @@ def shopify(bundle):
     steps = [
         {"where": "Shopify", "do": "Confirm the collaborator request is approved.", "access": ACCESS["shopify"]},
         {"where": "Online Store > Themes > live theme > ... > Duplicate", "do": "Work on the copy, never the live theme."},
+        {"where": "Theme copy: templates/robots.txt.liquid (if it exists)",
+         "do": "Remove any Disallow lines aimed at AI crawlers (ZeroSum default: allow all known AI crawlers). "
+               "Then check the live robots.txt: the audit's bots check names any bot still blocked."},
         {"where": "Shopify CLI", "do": "Pull the copy, add snippets/zs-aeo.liquid from this bundle, and add "
                "{% render 'zs-aeo' %} just before </head> in layout/theme.liquid. Push only those two files: "
                "shopify theme push --theme <copy id> --only snippets/zs-aeo.liquid --only layout/theme.liquid"},

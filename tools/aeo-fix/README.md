@@ -70,6 +70,17 @@ ZeroSum's own account is signed in by a person in ego-browser; agents never type
 | Feed | file | blog Atom feed | Wix Blog RSS | blog RSS |
 | Markdown twin | file | app proxy (later) | not possible | not possible |
 
+**AI crawlers: allowed by default.** ZeroSum's default is to allow every known AI crawler, because more AI use
+means more reach. The audit labels each bot "answer" (fetches pages to answer and cite: OAI-SearchBot,
+ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, plus Googlebot and Bingbot) or
+"training" (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, Bytespider) and names any blocked
+answer bot. Every runbook checks the platform's own switch first (Squarespace Settings > Crawlers, Wix's AI
+crawler setting, Shopify's robots.txt.liquid). The owner may still choose to block training bots.
+
+**Scored on what the platform allows.** `plan --platform squarespace` leaves out the checks that platform
+blocks (`zs_aeo_fix/platform.py`), prints the score on what it allows, and lists the blocked fixes with the
+offer to move the client to a site we build (Launch Kit), where every fix is possible.
+
 "Confirm" items get checked on the first client of that platform, and this table and
 `zs_aeo_fix/adapters/hosted.py` are corrected then.
 

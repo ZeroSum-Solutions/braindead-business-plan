@@ -72,6 +72,8 @@ def main(argv=None):
     p.add_argument("--track", action="append", default=[], help="JSON from zs_aeo track or import-ui (repeatable)")
     p.add_argument("--name", default="", help="business name for the heading")
     p.add_argument("--out", help="write here instead of stdout")
+    p.add_argument("--platform", choices=["static", "shopify", "wix", "squarespace"],
+                   help="score on what this platform allows and list what it blocks")
     l = sub.add_parser("llms", help="draft /llms.txt from the live sitemap")
     l.add_argument("--url", required=True)
     l.add_argument("--name", required=True)
@@ -108,7 +110,7 @@ def main(argv=None):
             with open(t) as f:
                 tracks.append(json.load(f))
         try:
-            text = work_order(audit, tracks, a.name)
+            text = work_order(audit, tracks, a.name, platform=a.platform)
         except PlanError as e:
             ap.error(str(e))
     else:

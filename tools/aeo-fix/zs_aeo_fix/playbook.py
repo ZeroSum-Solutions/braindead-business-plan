@@ -10,7 +10,13 @@ snippet: a starting point the agent fills from the site's own facts. Never inven
 FIXES = {
     # A. Crawler access
     "bots": dict(who="both", minutes=20, title="Let AI crawlers in",
-        steps=["Allow the blocked bots in robots.txt.",
+        steps=["ZeroSum's default: allow every known AI crawler. Answer bots (OAI-SearchBot, ChatGPT-User, "
+               "Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) come first: they are how the "
+               "assistants find and cite the site. Training bots (GPTBot, ClaudeBot, Google-Extended...) are "
+               "allowed too unless the owner chooses otherwise.",
+               "Platform switches: Squarespace Settings > Crawlers, untick 'Block known AI crawlers'; Wix, check "
+               "the AI crawler setting; Shopify, check robots.txt.liquid for AI Disallow lines.",
+               "Allow the blocked bots in robots.txt.",
                "If robots.txt already allows them, the 403/429 comes from the host or CDN bot protection: the owner "
                "(or whoever runs hosting) allows those user agents there."]),
     "robots": dict(who="agent", minutes=10, title="Publish robots.txt with a Sitemap line",
