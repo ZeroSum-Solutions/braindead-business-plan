@@ -1,12 +1,12 @@
 {
-  "actor": "engine verify (verify-20261123T070008Z-3227)",
+  "actor": "engine verify (verify-20261124T070008Z-e147)",
   "artefacts": [
     "07-outputs/acceptance-01/manifest.json",
     "07-outputs/acceptance-01/review.html"
   ],
-  "blocker": "every run folder under O has manifest.json: 25 run folders, 12 manifests; none in ['07-outputs/acceptance-01/learning/checks', '07-outputs/acceptance-01/product/capture', '07-outputs/acceptance-01/product/capture/dom', '07-outputs/acceptance-01/product/capture/shots']; every manifest has the required fields, typed and filled, and its digest matches: 07-outputs/acceptance-01/intel/manifest.json: ['tools empty']; 07-outputs/acceptance-01/intel/digest-manifest.json: ['tools empty']; 07-outputs/acceptance-01/learning/manifest.json: ['tools empty']; re-hashing all 365 listed files matches: 07-outputs/acceptance-01/email/manifest.json: send-proof.json hash differs; 07-outputs/acceptance-01/intel/digest-manifest.json: observations.jsonl hash differs; 07-outputs/acceptance-01/intel/digest-manifest.json: manifest.json hash differs; engine manifest verify on all 12 manifests: 07-outputs/acceptance-01/email/manifest.json: send-proof.json sha256 mismatch; 07-outputs/acceptance-01/intel/digest-manifest.json: observations.jsonl sha256 mismatch; manifest.json sha256 mismatch",
+  "blocker": "every run folder under O has manifest.json: 25 run folders, 12 manifests; none in ['07-outputs/acceptance-01/learning/checks', '07-outputs/acceptance-01/product/capture', '07-outputs/acceptance-01/product/capture/dom', '07-outputs/acceptance-01/product/capture/shots']; every manifest has the required fields, typed and filled, and its digest matches: 07-outputs/acceptance-01/intel/manifest.json: ['tools empty']; 07-outputs/acceptance-01/intel/digest-manifest.json: ['tools empty']; 07-outputs/acceptance-01/learning/manifest.json: ['tools empty']; re-hashing all 365 listed files matches: 07-outputs/acceptance-01/email/manifest.json: send-proof.json hash differs; 07-outputs/acceptance-01/intel/digest-manifest.json: observations.jsonl hash differs; 07-outputs/acceptance-01/intel/digest-manifest.json: manifest.json hash differs; engine manifest verify on all 12 manifests: 07-outputs/acceptance-01/email/manifest.json: send-proof.json sha256 mismatch; 07-outputs/acceptance-01/intel/digest-manifest.json: observations.jsonl sha256 mismatch; manifest.json sha256 mismatch; 07-outputs/acceptance-01/week/manifest.json: day-01/hooks.json sha256 mismatch; day-02/hooks.json sha256 mismatch",
   "check_file": "08-audit/checks/A3.py",
-  "checked_at": "2026-11-23T07:03:50Z",
+  "checked_at": "2026-11-24T07:03:20Z",
   "code_gate": {
     "check_sha256": "2caa785849e1596a86d5c10c6595d5ac8d0b610eae70407c99b934baa12a1c22",
     "core_ok": false,
@@ -28,7 +28,7 @@
       "output_sha256": "3bda17853b04e2d84b162ea573dd71c91166833d1bdd8690f955b8972593d00d",
       "output_tail": "{\n  \"checked\": 62,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -44,7 +44,7 @@
       "output_sha256": "1438706a865bf92241f2712ab013507d68e21205a82b1168ea9a0cdacb185946",
       "output_tail": "{\n  \"checked\": 23,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -60,7 +60,7 @@
       "output_sha256": "1438706a865bf92241f2712ab013507d68e21205a82b1168ea9a0cdacb185946",
       "output_tail": "{\n  \"checked\": 23,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -76,7 +76,7 @@
       "output_sha256": "1438706a865bf92241f2712ab013507d68e21205a82b1168ea9a0cdacb185946",
       "output_tail": "{\n  \"checked\": 23,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -92,7 +92,7 @@
       "output_sha256": "5427bc811fcf6f9597f264076f93aec526a59b5b67754b27488ad0506c3b2093",
       "output_tail": "{\n  \"checked\": 67,\n  \"ok\": false,\n  \"problems\": [\n    {\n      \"actual\": \"ce8ce6af45b220ea643d671cfdc9169c0ab2dee3529f0b49923e1bebc1bd9f40\",\n      \"expected\": \"46b273b6876f12664fbdea82a4087057bb1c5983e14800167862b66cf01bff9b\",\n      \"kind\": \"outputs\",\n      \"path\": \"send-proof.json\",\n      \"problem\": \"sha256 mismatch\"\n    }\n  ]\n}\n",
       "rc": 1,
-      "secs": 0.4,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -108,7 +108,7 @@
       "output_sha256": "228a1a44ab527729aa9513da512be0e5916a8c62032b38b6c8862dd4fc500418",
       "output_tail": "{\n  \"checked\": 9,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -140,7 +140,7 @@
       "output_sha256": "1438706a865bf92241f2712ab013507d68e21205a82b1168ea9a0cdacb185946",
       "output_tail": "{\n  \"checked\": 23,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.3,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -201,10 +201,10 @@
         "verify",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/week/manifest.json"
       ],
-      "output_sha256": "53f5726092549c242df2be1d782ccc92d65b35288c37edefe5aa6246a0b45b3d",
-      "output_tail": "{\n  \"checked\": 37,\n  \"ok\": true,\n  \"problems\": []\n}\n",
-      "rc": 0,
-      "secs": 0.5,
+      "output_sha256": "697529694a297cc9ad746dd84838653945a7e02f3130d48963c9374e75f8076d",
+      "output_tail": "   \"problem\": \"sha256 mismatch\"\n    },\n    {\n      \"actual\": \"c115ab836b260ce7ca6e1215cd8f8ac674b82504efbbf0b8c291f80762813ec0\",\n      \"expected\": \"59346979a1631c92cccda4e79af8364db5ddbac39c0a780adb83cdda3f2dbcfc\",\n      \"kind\": \"outputs\",\n      \"path\": \"day-05/hooks.json\",\n      \"problem\": \"sha256 mismatch\"\n    },\n    {\n      \"actual\": \"98a69f053d35cc93e2dd090fff9039103ecb9b6348423095e0d42b477c3ea9c8\",\n      \"expected\": \"cde4f08cb90d3e78a4f75e3c009ee7011ec2ce6c682d058921962a49dc7bc23c\",\n      \"kind\": \"outputs\",\n      \"path\": \"day-07/hooks.json\",\n      \"problem\": \"sha256 mismatch\"\n    }\n  ]\n}\n",
+      "rc": 1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -212,15 +212,15 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-00k87pn1/r",
+        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-f7g9poqh/r",
         "manifest",
         "verify",
-        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-00k87pn1/packs/07-outputs/acceptance-01/day01/v1/manifest.json"
+        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-f7g9poqh/packs/07-outputs/acceptance-01/day01/v1/manifest.json"
       ],
       "output_sha256": "1438706a865bf92241f2712ab013507d68e21205a82b1168ea9a0cdacb185946",
       "output_tail": "{\n  \"checked\": 23,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -228,15 +228,15 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-00k87pn1/r",
+        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-f7g9poqh/r",
         "manifest",
         "verify",
-        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-00k87pn1/packs/07-outputs/acceptance-01/day01/v1/manifest.json"
+        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-f7g9poqh/packs/07-outputs/acceptance-01/day01/v1/manifest.json"
       ],
       "output_sha256": "f555b21e8b7c29a46158f7346cad075d5a6ec3aa9c16f5aeb56e2c8ff6e8f273",
       "output_tail": "{\n  \"checked\": 23,\n  \"ok\": false,\n  \"problems\": [\n    {\n      \"actual\": \"57edcc327a28cd7e03cb8c7b0b9d93bf3a06ae4163e2278f0bc46bf4b714bbd9\",\n      \"expected\": \"6cb6947c153fdffc0f59460aa6ff5fa7a0363c8898a14385633864ed18dc27f5\",\n      \"kind\": \"outputs\",\n      \"path\": \"../../../../../files/12\",\n      \"problem\": \"sha256 mismatch\"\n    }\n  ]\n}\n",
       "rc": 1,
-      "secs": 0.5,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     }
@@ -574,25 +574,25 @@
     "07-outputs/acceptance-01/week/batch.md": "758dab6febc94cb1e980deaff491493d7c082645690a6c3f0a32954123c4ad37",
     "07-outputs/acceptance-01/week/day-01.md": "3050aa0067ab137ceab7dd71c3a2ef3e4b91f3e4d9ec8d2a05b5517d44935a7a",
     "07-outputs/acceptance-01/week/day-01/critique.json": "ef36dec72c11a88973122bf9e03a6c47be06e59de476b37bae73a93e6f4511d7",
-    "07-outputs/acceptance-01/week/day-01/hooks.json": "9a69e95c979501782bbb4b0336bd5352f9b90c6f1bdcd812fdad13a14cd6801c",
+    "07-outputs/acceptance-01/week/day-01/hooks.json": "e2cdf3a3057e381a3e226d1c0d682e48a50dd04d3e67ae0813ce5b349d6561c9",
     "07-outputs/acceptance-01/week/day-02.md": "7bb9e801527899fb495ecdbbcf3d5de3ea0829c137e3b5589f8ff7e5a574153a",
     "07-outputs/acceptance-01/week/day-02/critique.json": "c666d72dedc7d30e8ff0b072c35fb2f8b6348668b7b5989f80359de7953d550d",
-    "07-outputs/acceptance-01/week/day-02/hooks.json": "625216eedfe5337d7d5b3d9dc6ed9dbd79d19f6a72de300ecec84286842e3d1b",
+    "07-outputs/acceptance-01/week/day-02/hooks.json": "33dfbf917247dc9205a0c58ec36f679ee9c2c162e3d31a56ba5a945835188361",
     "07-outputs/acceptance-01/week/day-03.md": "2c92a83ecb48842ddc0bca11023b44bebbddfa7fe7f4bc54e180a371e57132d1",
     "07-outputs/acceptance-01/week/day-03/critique.json": "892d29621a8ee1d1a87d8b31b9915527386fd7eea850580da74e541f5d6dd3c2",
-    "07-outputs/acceptance-01/week/day-03/hooks.json": "756bb8d4c46fa545a8e3294642d08d9c674c421dd7c5072d258fb305329c1485",
+    "07-outputs/acceptance-01/week/day-03/hooks.json": "1ac753847a32e55313095eecb59487734fab02734373549a4fc319f6cb3890e3",
     "07-outputs/acceptance-01/week/day-04.md": "7c7540ce0e8354495609a236c030c68f3935ed81391cf02b34f37ca2163aa251",
     "07-outputs/acceptance-01/week/day-04/critique.json": "5b660c4552fe81a684063030d1680eeade20b1281bfdf1cca3c3042c8c9ecf5e",
-    "07-outputs/acceptance-01/week/day-04/hooks.json": "e13104d062172567befd6985601d1635c12175c4870e058adf8e5f7aab129ddc",
+    "07-outputs/acceptance-01/week/day-04/hooks.json": "98894b36073257182345549769ee9f69c4b1cb90788f0493ccd211e1ee416d3d",
     "07-outputs/acceptance-01/week/day-05.md": "7b24f21214caf319286e2d8229ee252ff00eb751fb25e065f31df1b44a5455ee",
     "07-outputs/acceptance-01/week/day-05/critique.json": "85b8584daa5df3dedad05505a01d61b87dca4b0edf495d86bcf261391a16bb70",
-    "07-outputs/acceptance-01/week/day-05/hooks.json": "59346979a1631c92cccda4e79af8364db5ddbac39c0a780adb83cdda3f2dbcfc",
+    "07-outputs/acceptance-01/week/day-05/hooks.json": "c115ab836b260ce7ca6e1215cd8f8ac674b82504efbbf0b8c291f80762813ec0",
     "07-outputs/acceptance-01/week/day-06.md": "9f88db16124624599f6b8375c2358a979154bcbd7b3a23963147a5998b156edb",
     "07-outputs/acceptance-01/week/day-06/critique.json": "7d8be3c14b97d7833c1653a656e2dd6a651ed328a2e3435c13bef533ed543413",
     "07-outputs/acceptance-01/week/day-06/hooks.json": "a1ae0103c4041da6f3634d0184de30aae623e9bbc5a6a282e1461b967b406142",
     "07-outputs/acceptance-01/week/day-07.md": "99420c4bda3ad702c13e709464224388d47e318d272662a8131aca8aa7767972",
     "07-outputs/acceptance-01/week/day-07/critique.json": "2bbe11a465adb03accf89aae86ab3c647e3f157109b87e9c8a4a74938fb57f90",
-    "07-outputs/acceptance-01/week/day-07/hooks.json": "cde4f08cb90d3e78a4f75e3c009ee7011ec2ce6c682d058921962a49dc7bc23c",
+    "07-outputs/acceptance-01/week/day-07/hooks.json": "98a69f053d35cc93e2dd090fff9039103ecb9b6348423095e0d42b477c3ea9c8",
     "07-outputs/acceptance-01/week/day-08.md": "23abf95928fbb421a144857d25b214c18c084c9dce0845b8fcdbf4f2b644313a",
     "07-outputs/acceptance-01/week/day-08/critique.json": "a05c89bd24766df11044da4e4e768b29db54cffb7fbbd5b8b89aa9b2b1a8ee78",
     "07-outputs/acceptance-01/week/day-08/hooks.json": "8cb5497d276d1488e92407e9fca51b424490094b812760d9db7d4adaa5b6eda0",
@@ -603,10 +603,10 @@
     "08-audit/reviews/P02-fixes.md": "ff814b2a7fc50f83dd9726bd64be2ea71e8d8b41e5aad311f262e062e270977e",
     "08-audit/reviews/P05-fixes.md": "38a5a373a2b5917627ce6601e9c4dfb6550858f04d97ca5584e0331ba7aadcec"
   },
-  "inputs_sha256": "2f6245c418c1aeff9961e36e37adaabb0c62e4ef9b45ea30682cab453a6c92b8",
+  "inputs_sha256": "834dc6a7c162bc065e9acdd3cca4b6a71e878e55548023ab3266180c952c27ab",
   "judge": "CMD",
   "kind": "row",
-  "observed": "FAIL every run folder under O has manifest.json (25 run folders, 12 manifests; none in ['07-outputs/acceptance-01/learning/checks', '07-outputs/acceptance-01/product/capture', '07-outputs/acceptance-01/product/capture/dom', '07-outputs/acceptance-01/product/capture/shots']); FAIL every manifest has the required fields, typed and filled, and its digest matches (07-outputs/acceptance-01/intel/manifest.json: ['tools empty']; 07-outputs/acceptance-01/intel/digest-manifest.json: ['tools empty']; 07-outputs/acceptance-01/learning/manifest.json: ['tools empty']); FAIL re-hashing all 365 listed files matches (07-outputs/acceptance-01/email/manifest.json: send-proof.json hash differs; 07-outputs/acceptance-01/intel/digest-manifest.json: observations.jsonl hash differs; 07-outputs/acceptance-01/intel/digest-manifest.json: manifest.json hash differs); FAIL engine manifest verify on all 12 manifests (07-outputs/acceptance-01/email/manifest.json: send-proof.json sha256 mismatch; 07-outputs/acceptance-01/intel/digest-manifest.json: observations.jsonl sha256 mismatch; manifest.json sha256 mismatch); ok a file edited after the run fails the manifest and is named (unchanged copy exit 0; edited exit 1, 1 problem(s), 1 name caption-tiktok.txt); ok O/manifest.json and review.html: every link resolves by relative path and SHA-256 (520 of 520 links, bad [])",
+  "observed": "FAIL every run folder under O has manifest.json (25 run folders, 12 manifests; none in ['07-outputs/acceptance-01/learning/checks', '07-outputs/acceptance-01/product/capture', '07-outputs/acceptance-01/product/capture/dom', '07-outputs/acceptance-01/product/capture/shots']); FAIL every manifest has the required fields, typed and filled, and its digest matches (07-outputs/acceptance-01/intel/manifest.json: ['tools empty']; 07-outputs/acceptance-01/intel/digest-manifest.json: ['tools empty']; 07-outputs/acceptance-01/learning/manifest.json: ['tools empty']); FAIL re-hashing all 365 listed files matches (07-outputs/acceptance-01/email/manifest.json: send-proof.json hash differs; 07-outputs/acceptance-01/intel/digest-manifest.json: observations.jsonl hash differs; 07-outputs/acceptance-01/intel/digest-manifest.json: manifest.json hash differs); FAIL engine manifest verify on all 12 manifests (07-outputs/acceptance-01/email/manifest.json: send-proof.json sha256 mismatch; 07-outputs/acceptance-01/intel/digest-manifest.json: observations.jsonl sha256 mismatch; manifest.json sha256 mismatch; 07-outputs/acceptance-01/week/manifest.json: day-01/hooks.json sha256 mismatch; day-02/hooks.json sha256 mismatch); ok a file edited after the run fails the manifest and is named (unchanged copy exit 0; edited exit 1, 1 problem(s), 1 name caption-tiktok.txt); ok O/manifest.json and review.html: every link resolves by relative path and SHA-256 (526 of 526 links, bad [])",
   "parts": [
     {
       "detail": "25 run folders, 12 manifests; none in ['07-outputs/acceptance-01/learning/checks', '07-outputs/acceptance-01/product/capture', '07-outputs/acceptance-01/product/capture/dom', '07-outputs/acceptance-01/product/capture/shots']",
@@ -624,7 +624,7 @@
       "ok": false
     },
     {
-      "detail": "07-outputs/acceptance-01/email/manifest.json: send-proof.json sha256 mismatch; 07-outputs/acceptance-01/intel/digest-manifest.json: observations.jsonl sha256 mismatch; manifest.json sha256 mismatch",
+      "detail": "07-outputs/acceptance-01/email/manifest.json: send-proof.json sha256 mismatch; 07-outputs/acceptance-01/intel/digest-manifest.json: observations.jsonl sha256 mismatch; manifest.json sha256 mismatch; 07-outputs/acceptance-01/week/manifest.json: day-01/hooks.json sha256 mismatch; day-02/hooks.json sha256 mismatch",
       "name": "engine manifest verify on all 12 manifests",
       "ok": false
     },
@@ -634,7 +634,7 @@
       "ok": true
     },
     {
-      "detail": "520 of 520 links, bad []",
+      "detail": "526 of 526 links, bad []",
       "name": "O/manifest.json and review.html: every link resolves by relative path and SHA-256",
       "ok": true
     }
@@ -643,8 +643,8 @@
   "points": 0,
   "proof": "`A/checks/A3.json`, `O/manifest.json`",
   "requirement": "Every run folder has `manifest.json` with run_id, pipeline, input and output SHA-256, models, prompt versions, tool versions, Higgsfield jobs, `ai_generated` and a rights block. Re-hashing every listed file matches. A file edited after the run fails.",
-  "run_id": "verify-20261123T070008Z-3227",
-  "seconds": 9.1,
+  "run_id": "verify-20261124T070008Z-e147",
+  "seconds": 11.1,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": false

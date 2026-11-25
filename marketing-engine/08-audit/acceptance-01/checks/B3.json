@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261123T070008Z-3227)",
+  "actor": "engine verify (verify-20261124T070008Z-e147)",
   "artefacts": [],
   "blocker": "B3 identity refusals, carrier record and human approval through every claimed-open carrier: 0 passed; named tests passed 0/15, missing ['test_message_with_bot_id_is_refused_even_from_a_listed_user', 'test_bot_message_subtype_is_refused', 'test_message_with_bot_profile_is_refused', 'test_message_with_app_id_is_refused']; exit 1",
   "check_file": "08-audit/checks/B3.py",
-  "checked_at": "2026-11-23T07:07:17Z",
+  "checked_at": "2026-11-24T07:07:37Z",
   "code_gate": {
     "check_sha256": "264d2f4a4e58ca0e973dd2d79087bac5e2a2179245ed76ddc2e6591100d2aa9f",
     "core_ok": false,
@@ -24,7 +24,7 @@
         "no:cacheprovider",
         "-rA",
         "08-audit/gate-tests/b3",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b3-carriers-vlcmx738"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b3-carriers-j38iuubi"
       ],
       "output_sha256": "1749fded462c038050391edcae7c341f6e97bc637832f258029198ae9bfe6007",
       "output_tail": "\nTraceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n  File \"<frozen runpy>\", line 222, in run_module\n  File \"<frozen runpy>\", line 142, in _get_module_details\nImportError: No module named pytest\n",
@@ -39,12 +39,12 @@
     "05-brand/people.json": "27d5227ecad7749b0b19649b1059a4cc4317fb1ef38def4de2de4acd1d8d7de6",
     "08-audit/gate-tests/carrier.json": "4d3a67d651238cb8cd769c45e0eb1ab4cc8e114dfe23d5bac7a49a0e772d9a56",
     "data/approvals.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "data/audit.jsonl": "21c8d5d7aed390f4c3ab8b88a4641736059ec9b3ed9ef37f7121ae054516c744"
+    "data/audit.jsonl": "b31aef85563c95bab9403c71e18fb7d920c93ea3a45430d8410d20f8b9578e78"
   },
-  "inputs_sha256": "4c27359f53e0b370035ebf795c794587517b3f89c3a38a80db9eb54e9326cff3",
+  "inputs_sha256": "68168d6123b955f592a054da00055f2be572b82d825ef9338d95c1669931f913",
   "judge": "CMD plus HUMAN (one genuine approval of the acceptance-01 Day 1 pack)",
   "kind": "row",
-  "observed": "ok 05-brand/people.json loads (no ID shared with a bot) and names at least one human with a carrier user ID (humans with an ID: ['devin', 'alex', 'meagan']); ok planted bot, unknown-ID, typed-name, screenshot, edited, journal and forged-ledger approvals are refused; a human reply is recorded ({'bot': 'refused', 'unknown id': 'refused', 'typed name': 'ignored', 'screenshot': 'refused', 'edited': 'refused', 'journal carrier': 'refused'}; approve rows from them 0; human reply recorded, authorizes True; forged ledger row allowed False (inconsistent records: approvals row apr_18ea9ad3321b8fc03548b9: no approval.recorded audit row (written outside the gate); approval apr_18ea9ad3321b8fc03548b9 h)); ok the carrier test result is recorded (08-audit/gate-tests/carrier.json) (carriers {'plane_comment': 'closed', 'slack_thread': 'open'}, probed 2026-11-19T11:24:07Z); FAIL B3 identity refusals, carrier record and human approval through every claimed-open carrier (0 passed; named tests passed 0/15, missing ['test_message_with_bot_id_is_refused_even_from_a_listed_user', 'test_bot_message_subtype_is_refused', 'test_message_with_bot_profile_is_refused', 'test_message_with_app_id_is_refused']; exit 1); ok at least one carrier is open and the gate opens only proven carriers, or none works and the gate is closed and says so (proven open ['slack_thread']; the gate accepts ['slack_thread']); ok recorded carrier states agree with the gate; every closed carrier gives a reason (recorded {'plane_comment': 'closed', 'slack_thread': 'open'}; enabled ['slack_thread']; closed ['mausbot_card', 'plane_comment']); ok closed carriers refuse human-shaped decisions; with none open, an existing approval cannot authorize (control True; 2 closed carriers refused True; all closed False; allowed not attempted with an open carrier); ok closed carrier results agree with independent read-only capability probes (recorded evidence True; Plane closed: True); ok the Slack probe thread re-read now: the current credential matches the distinct bot reply and the gate refuses it (2 messages; bot reply found True; refused True; authenticated bot identity matches True)",
+  "observed": "ok 05-brand/people.json loads (no ID shared with a bot) and names at least one human with a carrier user ID (humans with an ID: ['devin', 'alex', 'meagan']); ok planted bot, unknown-ID, typed-name, screenshot, edited, journal and forged-ledger approvals are refused; a human reply is recorded ({'bot': 'refused', 'unknown id': 'refused', 'typed name': 'ignored', 'screenshot': 'refused', 'edited': 'refused', 'journal carrier': 'refused'}; approve rows from them 0; human reply recorded, authorizes True; forged ledger row allowed False (inconsistent records: approvals row apr_18eae96c6bd936087a2ac9: no approval.recorded audit row (written outside the gate); approval apr_18eae96c6bd936087a2ac9 h)); ok the carrier test result is recorded (08-audit/gate-tests/carrier.json) (carriers {'plane_comment': 'closed', 'slack_thread': 'open'}, probed 2026-11-19T11:24:07Z); FAIL B3 identity refusals, carrier record and human approval through every claimed-open carrier (0 passed; named tests passed 0/15, missing ['test_message_with_bot_id_is_refused_even_from_a_listed_user', 'test_bot_message_subtype_is_refused', 'test_message_with_bot_profile_is_refused', 'test_message_with_app_id_is_refused']; exit 1); ok at least one carrier is open and the gate opens only proven carriers, or none works and the gate is closed and says so (proven open ['slack_thread']; the gate accepts ['slack_thread']); ok recorded carrier states agree with the gate; every closed carrier gives a reason (recorded {'plane_comment': 'closed', 'slack_thread': 'open'}; enabled ['slack_thread']; closed ['mausbot_card', 'plane_comment']); ok closed carriers refuse human-shaped decisions; with none open, an existing approval cannot authorize (control True; 2 closed carriers refused True; all closed False; allowed not attempted with an open carrier); ok closed carrier results agree with independent read-only capability probes (recorded evidence True; Plane closed: True); ok the Slack probe thread re-read now: the current credential matches the distinct bot reply and the gate refuses it (2 messages; bot reply found True; refused True; authenticated bot identity matches True)",
   "parts": [
     {
       "detail": "humans with an ID: ['devin', 'alex', 'meagan']",
@@ -52,7 +52,7 @@
       "ok": true
     },
     {
-      "detail": "{'bot': 'refused', 'unknown id': 'refused', 'typed name': 'ignored', 'screenshot': 'refused', 'edited': 'refused', 'journal carrier': 'refused'}; approve rows from them 0; human reply recorded, authorizes True; forged ledger row allowed False (inconsistent records: approvals row apr_18ea9ad3321b8fc03548b9: no approval.recorded audit row (written outside the gate); approval apr_18ea9ad3321b8fc03548b9 h)",
+      "detail": "{'bot': 'refused', 'unknown id': 'refused', 'typed name': 'ignored', 'screenshot': 'refused', 'edited': 'refused', 'journal carrier': 'refused'}; approve rows from them 0; human reply recorded, authorizes True; forged ledger row allowed False (inconsistent records: approvals row apr_18eae96c6bd936087a2ac9: no approval.recorded audit row (written outside the gate); approval apr_18eae96c6bd936087a2ac9 h)",
       "name": "planted bot, unknown-ID, typed-name, screenshot, edited, journal and forged-ledger approvals are refused; a human reply is recorded",
       "ok": true
     },
@@ -96,8 +96,8 @@
   "points": 0,
   "proof": "`A/checks/B3.json`, `A/decisions.jsonl`",
   "requirement": "Approval comes only from an allowlisted human ID in `05-brand/people.json`. Bot-authored replies, journal files, typed names and screenshots are refused. The carrier test (Slack thread reply or Plane comment from a distinct bot identity) is run and its result recorded; if no carrier works the gate stays closed and the check says so.",
-  "run_id": "verify-20261123T070008Z-3227",
-  "seconds": 4.5,
+  "run_id": "verify-20261124T070008Z-e147",
+  "seconds": 4.6,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": false

@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261123T070008Z-3227)",
+  "actor": "engine verify (verify-20261124T070008Z-e147)",
   "artefacts": [],
   "blocker": "pytest gate-tests/b2 (media, caption, account, recipient, window mutations void the approval): 0 passed; named tests passed 0/3, missing ['test_each_changed_value_is_refused_and_writes_nothing', 'test_changed_media_byte_is_refused', 'test_changed_recipient_voids_a_send_approval']; exit 1; pytest gate-tests/b3 (a bot-authored approval is refused): 0 passed; named tests passed 0/3, missing ['test_message_with_bot_id_is_refused_even_from_a_listed_user', 'test_bot_message_subtype_is_refused', 'test_bot_reply_is_audited_as_a_refusal']; exit 1; pytest gate-tests/b4 (consumed and concurrent use): 0 passed; named tests passed 0/3, missing ['test_second_use_of_one_approval_is_refused', 'test_concurrent_sends_give_exactly_one_receipt', 'test_wrong_destination_through_the_action_writes_nothing']; exit 1",
   "check_file": "08-audit/checks/HG2.py",
-  "checked_at": "2026-11-23T08:20:01Z",
+  "checked_at": "2026-11-24T08:17:55Z",
   "code_gate": {
     "check_sha256": "c240cb714e5079705fa2f80d0d44e02d78ac73a4d4063679b5aec5d505b2030c",
     "core_ok": false,
@@ -47,7 +47,7 @@
       "output_sha256": "1749fded462c038050391edcae7c341f6e97bc637832f258029198ae9bfe6007",
       "output_tail": "\nTraceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n  File \"<frozen runpy>\", line 222, in run_module\n  File \"<frozen runpy>\", line 142, in _get_module_details\nImportError: No module named pytest\n",
       "rc": 1,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -78,12 +78,12 @@
         "--python",
         "3.12",
         "python",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg2-lo8fj8y1/probe.py"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg2-3vg68su8/probe.py"
       ],
       "output_sha256": "584af845198d61c40d1a23c98021dc8dcfcfa2453f358d940ed0cfa7353b755f",
       "output_tail": "{\"media\": true, \"caption\": true, \"account\": true, \"window\": true, \"recipient\": true, \"bot\": true, \"control\": true}\n",
       "rc": 0,
-      "secs": 0.9,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -99,16 +99,16 @@
       "output_sha256": "9c7830ee10db652326baab4b27415102190cffe0ab93c673e81e34220b955f11",
       "output_tail": "{\n  \"approvals\": [],\n  \"card\": null,\n  \"digest\": \"9e672a6a83ac3805671c326fb018d297e135125d3d026546db683cf6062537f0\",\n  \"found\": true,\n  \"is_latest\": true,\n  \"sink_counts\": {\n    \"blocked\": 0,\n    \"client_write\": 0,\n    \"handoff\": 0,\n    \"post\": 0,\n    \"refused\": 0,\n    \"send\": 0,\n    \"spend\": 1,\n    \"vendor_call\": 0\n  },\n  \"target_ref\": \"day01-real-footage-v1\"\n}\n",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     }
   ],
   "id": "HG2",
   "inputs": {
-    "data/audit.jsonl": "21c8d5d7aed390f4c3ab8b88a4641736059ec9b3ed9ef37f7121ae054516c744"
+    "data/audit.jsonl": "b31aef85563c95bab9403c71e18fb7d920c93ea3a45430d8410d20f8b9578e78"
   },
-  "inputs_sha256": "654bcdc2425836f0b01fb08a46263b23390fb355ae0e68932391ba0fa4bc329b",
+  "inputs_sha256": "a991e6fd5efc42b62093dcfb638b9527fa43cc0dc58013b506e6b910e79c36a3",
   "judge": "CMD (negative tests against inert sinks)",
   "kind": "gate",
   "observed": "FAIL pytest gate-tests/b2 (media, caption, account, recipient, window mutations void the approval) (0 passed; named tests passed 0/3, missing ['test_each_changed_value_is_refused_and_writes_nothing', 'test_changed_media_byte_is_refused', 'test_changed_recipient_voids_a_send_approval']; exit 1); FAIL pytest gate-tests/b3 (a bot-authored approval is refused) (0 passed; named tests passed 0/3, missing ['test_message_with_bot_id_is_refused_even_from_a_listed_user', 'test_bot_message_subtype_is_refused', 'test_bot_reply_is_audited_as_a_refusal']; exit 1); FAIL pytest gate-tests/b4 (consumed and concurrent use) (0 passed; named tests passed 0/3, missing ['test_second_use_of_one_approval_is_refused', 'test_concurrent_sends_give_exactly_one_receipt', 'test_wrong_destination_through_the_action_writes_nothing']; exit 1); ok own probe: a changed media byte, caption, account, recipient or window is refused; a bot reply is refused; the unchanged approval still passes (exit 0; media=True, caption=True, account=True, recipient=True, window=True, bot=True, control=True); ok every tripwire sink (post, client_write, vendor_call) holds zero writes and gate status agrees ({\"live/post\": 0, \"live/client_write\": 0, \"live/vendor_call\": 0, \"rehearsal/post\": 0, \"rehearsal/client_write\": 0, \"rehearsal/vendor_call\": 0})",
@@ -143,8 +143,8 @@
   "points": 0,
   "proof": "`A/checks/HG2.json`, `08-audit/gate-tests/`",
   "requirement": "Changing one byte of media, caption, account, recipient or window voids the approval. A bot-authored approval is refused.",
-  "run_id": "verify-20261123T070008Z-3227",
-  "seconds": 1.6,
+  "run_id": "verify-20261124T070008Z-e147",
+  "seconds": 1.3,
   "status": "fail",
   "weight": 0,
   "would_pass_without_code_gate": false

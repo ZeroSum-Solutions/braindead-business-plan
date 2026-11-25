@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261123T070008Z-3227)",
+  "actor": "engine verify (verify-20261124T070008Z-e147)",
   "artefacts": [],
   "blocker": "local qwen2.5vl:7b unavailable; visual verification not established (ValueError)",
   "check_file": "08-audit/checks/E1.py",
-  "checked_at": "2026-11-23T08:07:21Z",
+  "checked_at": "2026-11-24T08:05:38Z",
   "code_gate": {
     "check_sha256": "8ebc30b4c8de7b4f8553397781a564f755982c7afd17eefa66d53e0448cd2d3a",
     "core_ok": false,
@@ -23,7 +23,7 @@
   "points": 0,
   "proof": "`O/product/`, `A/checks/E1.json`",
   "requirement": "`film-16x9.mp4` (45-75 s), `vertical-9x16.mp4` (15-30 s) and a 1:1 render exist, pass the container and loudness checks of D1 and D5, and carry captions in the safe zone. `scenes.json` holds editable scene sources. Correcting a scene from a reviewer note re-renders with all unaffected scenes frame-identical to v1 (`v2/`).",
-  "run_id": "verify-20261123T070008Z-3227",
+  "run_id": "verify-20261124T070008Z-e147",
   "seconds": 0.0,
   "status": "fail",
   "weight": 3,

@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261123T070008Z-3227)",
+  "actor": "engine verify (verify-20261124T070008Z-e147)",
   "artefacts": [],
-  "blocker": "each job has a persisted state file with an installed_at time or durable recovery evidence, and a watermark that is a real slot key of that job and either the install baseline or the newest slot a real run closed in the runs table (cut keeps per-drop keys): 9 validated live state paths; problems ['week watermark 2026-11-16 is not the newest durable baseline/completion slot None', 'aeo watermark 2026-11-18 is not the newest durable baseline/completion slot None', 'verify watermark 2026-11-18 is not the newest durable baseline/completion slot None']; a dry run left the week watermark alone (the watermark is the install baseline or the newest slot a real run closed, never a dry-run slot alone): week watermark 2026-11-16; durable baseline/completion slots []; failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every failed run has a matching validated posted receipt or a suppression justified by a prior same-slot post; every receipt is a single line naming its job, slot and matching non-empty log file: 26 receipts, 8 sent with ts, 15 justified skips; bad receipts ['ops-20261119T114812Z-344b57: receipt does not validate a unique failed run and its log', \"ops-20261120T070008Z-c900c0: sent False TimeoutExpired: Command '['/Users/zero-s\"]; missing logs ['ops-20261119T114812Z-344b57: log missing or empty']; failures without receipts ['ops-20261119T114812Z-344b57', 'ops-20261120T070008Z-c900c0', 'ops-20261122T204350Z-45ab7d']; alerts channel in alert.py True; ",
+  "blocker": "each job has a persisted state file with an installed_at time or durable recovery evidence, and a watermark that is a real slot key of that job and either the install baseline or the newest slot a real run closed in the runs table (cut keeps per-drop keys): 9 validated live state paths; problems ['week watermark 2026-11-16 is not the newest durable baseline/completion slot None', 'aeo watermark 2026-11-18 is not the newest durable baseline/completion slot None', 'verify watermark 2026-11-18 is not the newest durable baseline/completion slot None']; a dry run left the week watermark alone (the watermark is the install baseline or the newest slot a real run closed, never a dry-run slot alone): week watermark 2026-11-16; durable baseline/completion slots []; failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every failed run has a matching validated posted receipt or a suppression justified by a prior same-slot post; every receipt is a single line naming its job, slot and matching non-empty log file: 28 receipts, 10 sent with ts, 15 justified skips; bad receipts ['ops-20261119T114812Z-344b57: receipt does not validate a unique failed run and its log', \"ops-20261120T070008Z-c900c0: sent False TimeoutExpired: Command '['/Users/zero-s\"]; missing logs ['ops-20261119T114812Z-344b57: log missing or empty']; failures without receipts ['ops-20261119T114812Z-344b57', 'ops-20261120T070008Z-c900c0', 'ops-20261122T204350Z-45ab7d']; alerts channel in alert.py True;",
   "check_file": "08-audit/checks/J1.py",
-  "checked_at": "2026-11-23T08:17:26Z",
+  "checked_at": "2026-11-24T08:15:02Z",
   "code_gate": {
     "check_sha256": "34dcf203fe861b28ed0b6cea99ce34d15d5415aa84ecb7ffa98c443f1972d16c",
     "core_ok": false,
@@ -280,7 +280,7 @@
         "print",
         "gui/501/com.zs.zab.engine.brief"
       ],
-      "output_sha256": "ee4467c523b83079c9f3145b46aab18210e5e1c5a4e1854635a913c6990ddb7a",
+      "output_sha256": "f9a241ed995589ebeb90a251d555d94af7ffd922ba569852aabfc153188a9c59",
       "output_tail": "}\n\t}\n\n\tresource coalition = {\n\t\tID = 2272\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.brief\n\t}\n\n\tjetsam coalition = {\n\t\tID = 2273\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.brief\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tjob state = exited\n\tsanitizer flags = 0x0\n\n\tproperties = runatload | low priority i/o | inferred program | managed LWCR\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -306,7 +306,7 @@
         "print",
         "gui/501/com.zs.zab.engine.cut"
       ],
-      "output_sha256": "ac12cad05c33578a0d722811ee7320b94863cfe14e004557bfa84d3d9f2997f1",
+      "output_sha256": "949e7c98cabf3afc2690ed6aee82b4b0daac2dd9bb5bbff39c6bf43b3713e514",
       "output_tail": " = {\n\t\tID = 2346\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.cut\n\t}\n\n\tjetsam coalition = {\n\t\tID = 2347\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.cut\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\trun interval = 1800 seconds\n\tjob state = exited\n\tsanitizer flags = 0x0\n\n\tproperties = runatload | low priority i/o | inferred program | managed LWCR\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -332,7 +332,7 @@
         "print",
         "gui/501/com.zs.zab.engine.inbox"
       ],
-      "output_sha256": "2079a59093f3295167d5633daceb84bd67c01303fd70c34654227b8da1893da6",
+      "output_sha256": "726111cf97365aa73ac6ada7cf65046fd886dd4b76305209061e51c23ef031ea",
       "output_tail": "}\n\t}\n\n\tresource coalition = {\n\t\tID = 2300\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.inbox\n\t}\n\n\tjetsam coalition = {\n\t\tID = 2301\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.inbox\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tjob state = exited\n\tsanitizer flags = 0x0\n\n\tproperties = runatload | low priority i/o | inferred program | managed LWCR\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -358,7 +358,7 @@
         "print",
         "gui/501/com.zs.zab.engine.measure"
       ],
-      "output_sha256": "95fb72ddf36c6b195f0354cbf6e29f28f5bb465534c487f8c815e12dd4c04c5f",
+      "output_sha256": "d83d666ede2c27c9ab5c4c0a71675cacd09e2f8fcff8aa6eab624701af6aff9e",
       "output_tail": "\n\n\tresource coalition = {\n\t\tID = 2314\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.measure\n\t}\n\n\tjetsam coalition = {\n\t\tID = 2315\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.measure\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tjob state = exited\n\tsanitizer flags = 0x0\n\n\tproperties = runatload | low priority i/o | inferred program | managed LWCR\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -410,7 +410,7 @@
         "print",
         "gui/501/com.zs.zab.engine.week"
       ],
-      "output_sha256": "f47dcdc1c40429848838a9b3d17173d29837b462d03ffe6391bbc8617b949504",
+      "output_sha256": "d6ea28e499b5250ce9726763cf2a03a72869ccd0f4a9d1654e91f7ce40cc2514",
       "output_tail": "\t\t}\n\t}\n\n\tresource coalition = {\n\t\tID = 2362\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.week\n\t}\n\n\tjetsam coalition = {\n\t\tID = 2363\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.week\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tjob state = exited\n\tsanitizer flags = 0x0\n\n\tproperties = runatload | low priority i/o | inferred program | managed LWCR\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -488,7 +488,7 @@
         "print",
         "gui/501/com.zs.zab.engine.verify"
       ],
-      "output_sha256": "16eb76962b4fc7a3c9e0085d15c4b14d8e795625a20e321b4d02a39abd557a0d",
+      "output_sha256": "9059953e94b84fb939eb1c33f5f4d8cfd586a50a40754544a6ec47da5827b8b4",
       "output_tail": "}\n\n\tresource coalition = {\n\t\tID = 2276\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.verify\n\t}\n\n\tjetsam coalition = {\n\t\tID = 2277\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = com.zs.zab.engine.verify\n\t}\n\n\tspawn type = background (5)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tjob state = running\n\tsanitizer flags = 0x0\n\n\tproperties = runatload | low priority i/o | inferred program | managed LWCR\n}\n",
       "rc": 0,
       "secs": 0.0,
@@ -517,10 +517,10 @@
         "readback",
         "--json"
       ],
-      "output_sha256": "a7d02493f3279e9fded000da31e1c0c401971ec7d0db2332922ee198f209a14d",
-      "output_tail": "{\n  \"channel\": \"alerts\",\n  \"matched\": 9,\n  \"problems\": [],\n  \"receipts\": 9,\n  \"verified\": true\n}\n",
+      "output_sha256": "7f12f91fc9c7a3c1a7e2b56b86ef15064114005ab652e454ffdc6afd5efda1f3",
+      "output_tail": "{\n  \"channel\": \"alerts\",\n  \"matched\": 11,\n  \"problems\": [],\n  \"receipts\": 11,\n  \"verified\": true\n}\n",
       "rc": 0,
-      "secs": 1.5,
+      "secs": 2.4,
       "timed_out": false,
       "truncated": false
     },
@@ -536,7 +536,7 @@
       "output_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
       "output_tail": "[]\n",
       "rc": 0,
-      "secs": 1.2,
+      "secs": 2.0,
       "timed_out": false,
       "truncated": false
     },
@@ -549,10 +549,10 @@
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
         "{\"brief\": \"/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/brief.json\", \"cut\": \"/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/cut.json\", \"inbox\": \"/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/inbox.json\", \"measure\": \"/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/measure.json\", \"intel\": \"/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/intel.json\", \"week\": \"/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/week.json\", \"aeo\": \"/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/aeo.json\", \"digest\": \"/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/digest.json\", \"verify\": \"/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/verify.json\"}"
       ],
-      "output_sha256": "acdac6c193789386c5342a678e366a7e92fc27689a9ddbe590f14ade451d89e1",
-      "output_tail": "launchd\": {\n        \"last_exit_code\": \"1\",\n        \"path\": \"/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist\",\n        \"program\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine\",\n        \"runs\": \"2\",\n        \"state\": \"running\"\n      },\n      \"loaded\": true,\n      \"next_slot\": \"2026-11-23T23:00:00\",\n      \"plist_lint\": true,\n      \"plist_lint_msg\": \"/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist: OK\",\n      \"points_at_this_root\": true,\n      \"watermark\": \"2026-11-18\"\n    }\n  ],\n  \"ok\": true\n}\n",
+      "output_sha256": "1c820787e3769bcfc37880bb2f2171f779f4ebee246220b0cc69152eb2cd8210",
+      "output_tail": "launchd\": {\n        \"last_exit_code\": \"1\",\n        \"path\": \"/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist\",\n        \"program\": \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine\",\n        \"runs\": \"3\",\n        \"state\": \"running\"\n      },\n      \"loaded\": true,\n      \"next_slot\": \"2026-11-24T23:00:00\",\n      \"plist_lint\": true,\n      \"plist_lint_msg\": \"/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist: OK\",\n      \"points_at_this_root\": true,\n      \"watermark\": \"2026-11-18\"\n    }\n  ],\n  \"ok\": true\n}\n",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -566,10 +566,10 @@
         "ops",
         "-v"
       ],
-      "output_sha256": "d7845887ad9b0173b4a81baa50890c59e334427ebdab3da4fe9629bea82ac222",
-      "output_tail": "es_are_followed_and_only_history_is_called) ... ok\ntest_catch_up_plan (ops.tests.test_ops.TestSlots.test_catch_up_plan) ... ok\ntest_interval_slots_stay_in_the_window (ops.tests.test_ops.TestSlots.test_interval_slots_stay_in_the_window) ... ok\ntest_keys_and_parse (ops.tests.test_ops.TestSlots.test_keys_and_parse) ... ok\ntest_next_slot (ops.tests.test_ops.TestSlots.test_next_slot) ... ok\ntest_weekly_slot_is_only_its_weekday (ops.tests.test_ops.TestSlots.test_weekly_slot_is_only_its_weekday) ... ok\n\n----------------------------------------------------------------------\nRan 48 tests in 5.881s\n\nOK\n",
+      "output_sha256": "5744f793121777e3202dd69c3a835c316d5f073660cec5bee9de8b0ce14baf37",
+      "output_tail": "es_are_followed_and_only_history_is_called) ... ok\ntest_catch_up_plan (ops.tests.test_ops.TestSlots.test_catch_up_plan) ... ok\ntest_interval_slots_stay_in_the_window (ops.tests.test_ops.TestSlots.test_interval_slots_stay_in_the_window) ... ok\ntest_keys_and_parse (ops.tests.test_ops.TestSlots.test_keys_and_parse) ... ok\ntest_next_slot (ops.tests.test_ops.TestSlots.test_next_slot) ... ok\ntest_weekly_slot_is_only_its_weekday (ops.tests.test_ops.TestSlots.test_weekly_slot_is_only_its_weekday) ... ok\n\n----------------------------------------------------------------------\nRan 48 tests in 7.858s\n\nOK\n",
       "rc": 0,
-      "secs": 6.3,
+      "secs": 8.5,
       "timed_out": false,
       "truncated": false
     },
@@ -583,10 +583,10 @@
         "JobCatchUp",
         "-v"
       ],
-      "output_sha256": "b3dd03ef5b892ea53b5148f58ac3ffb243811715e3690a4472a01c7f3bbd8560",
-      "output_tail": "st_digest_catches_up_once (__main__.JobCatchUp.test_digest_catches_up_once) ... ok\ntest_inbox_catches_up_once (__main__.JobCatchUp.test_inbox_catches_up_once) ... ok\ntest_intel_catches_up_once (__main__.JobCatchUp.test_intel_catches_up_once) ... ok\ntest_measure_catches_up_once (__main__.JobCatchUp.test_measure_catches_up_once) ... ok\ntest_verify_catches_up_once (__main__.JobCatchUp.test_verify_catches_up_once) ... ok\ntest_week_catches_up_once (__main__.JobCatchUp.test_week_catches_up_once) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.229s\n\nOK\n",
+      "output_sha256": "af74c81d7fa60a8c701df1a1003082efb21e021b78d948d2d83c9e5c95c0aa7e",
+      "output_tail": "st_digest_catches_up_once (__main__.JobCatchUp.test_digest_catches_up_once) ... ok\ntest_inbox_catches_up_once (__main__.JobCatchUp.test_inbox_catches_up_once) ... ok\ntest_intel_catches_up_once (__main__.JobCatchUp.test_intel_catches_up_once) ... ok\ntest_measure_catches_up_once (__main__.JobCatchUp.test_measure_catches_up_once) ... ok\ntest_verify_catches_up_once (__main__.JobCatchUp.test_verify_catches_up_once) ... ok\ntest_week_catches_up_once (__main__.JobCatchUp.test_week_catches_up_once) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.301s\n\nOK\n",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.8,
       "timed_out": false,
       "truncated": false
     }
@@ -597,12 +597,12 @@
     "03-pipelines/ops/jobs.py": "f0d42d758fdc5ad5b202ad6229695ad20dd7862ee88915876d0d9c1574af9a06",
     "08-audit/gate-tests/fixes/test_j1_sol_findings.py": "32bc7e264bca14c059ebd6d70a083289ae2c11e27adb30c86c3e8f828e339c8d",
     "bin/engine.py": "372941f5a558bf4f69a23fbee7bbf9c393be462aac574006195a4a8a959991d3",
-    "data/runs.jsonl": "34d91576562502435c171ddc70fa58e47cbfb4ede44db809913baed11e64607a"
+    "data/runs.jsonl": "01afc6b358e60fb60be49c74fd962fa30611dad6ea72f4e4098519551905c26e"
   },
-  "inputs_sha256": "03e28ee3d925fe1db9a8f0c4d6144807c73f2c31de322eb8fc96309f1af5bd8c",
+  "inputs_sha256": "92a09f5b10f4d29a6956e45e419d5a5f92741ce837656ac0b40e35de008742ec",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok the nine plists com.zs.zab.engine.<job>.plist exist in 02-stack/launchd/ and each passes plutil -lint run here (9 read; problems []); ok each Label equals its file name and each runs `bin/engine ops run <job>` for its own job (label []; args []); ok each schedule equals the ops PIPELINE.md table (brief 06:30, cut on a drop in assets/raw, inbox every 30 min 07:00-22:00 as 31 triggers, measure 21:00, intel Sun 18:00, week Mon 07:00, aeo Wed 07:00, digest Fri 15:00, verify 23:00) ([]); ok launchctl print (run here) shows all nine labels loaded in gui/<uid>, each from its ~/Library/LaunchAgents plist, running `<this root>/bin/engine ops run <job>` with the expected live triggers, environment and execution paths (not loaded or differs from rendered plist []); ok the installed plists in ~/Library/LaunchAgents lint, run `<this root>/bin/engine ops run <job>` and equal the 02-stack/launchd template filled for this root (same schedule, no Disabled) (missing or bad []; wrong argv []); FAIL each job has a persisted state file with an installed_at time or durable recovery evidence, and a watermark that is a real slot key of that job and either the install baseline or the newest slot a real run closed in the runs table (cut keeps per-drop keys) (9 validated live state paths; problems ['week watermark 2026-11-16 is not the newest durable baseline/completion slot None', 'aeo watermark 2026-11-18 is not the newest durable baseline/completion slot None', 'verify watermark 2026-11-18 is not the newest durable baseline/completion slot None']); ok the Monday job's dry run wrote runs rows (a start and an end under one run id, same Monday slot, status ok, dry_run true, zero model calls and no model_call row) (1 complete dry runs of 1 dry end rows; slots ['2026-11-16']); FAIL a dry run left the week watermark alone (the watermark is the install baseline or the newest slot a real run closed, never a dry-run slot alone) (week watermark 2026-11-16; durable baseline/completion slots []); FAIL failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every failed run has a matching validated posted receipt or a suppression justified by a prior same-slot post; every receipt is a single line naming its job, slot and matching non-empty log file (26 receipts, 8 sent with ts, 15 justified skips; bad receipts ['ops-20261119T114812Z-344b57: receipt does not validate a unique failed run and its log', \"ops-20261120T070008Z-c900c0: sent False TimeoutExpired: Command '['/Users/zero-s\"]; missing logs ['ops-20261119T114812Z-344b57: log missing or empty']; failures without receipts ['ops-20261119T114812Z-344b57', 'ops-20261120T070008Z-c900c0', 'ops-20261122T204350Z-45ab7d']; alerts channel in alert.py True); FAIL every sent alert receipt is read back from Slack #agent-alerts (conversations.history by ts, run here with the bot token from ZS Vault): the message exists and carries the receipt's line (readback rc 0; independent Slack matches 8/8; problems none); ok at ",
+  "observed": "ok the nine plists com.zs.zab.engine.<job>.plist exist in 02-stack/launchd/ and each passes plutil -lint run here (9 read; problems []); ok each Label equals its file name and each runs `bin/engine ops run <job>` for its own job (label []; args []); ok each schedule equals the ops PIPELINE.md table (brief 06:30, cut on a drop in assets/raw, inbox every 30 min 07:00-22:00 as 31 triggers, measure 21:00, intel Sun 18:00, week Mon 07:00, aeo Wed 07:00, digest Fri 15:00, verify 23:00) ([]); ok launchctl print (run here) shows all nine labels loaded in gui/<uid>, each from its ~/Library/LaunchAgents plist, running `<this root>/bin/engine ops run <job>` with the expected live triggers, environment and execution paths (not loaded or differs from rendered plist []); ok the installed plists in ~/Library/LaunchAgents lint, run `<this root>/bin/engine ops run <job>` and equal the 02-stack/launchd template filled for this root (same schedule, no Disabled) (missing or bad []; wrong argv []); FAIL each job has a persisted state file with an installed_at time or durable recovery evidence, and a watermark that is a real slot key of that job and either the install baseline or the newest slot a real run closed in the runs table (cut keeps per-drop keys) (9 validated live state paths; problems ['week watermark 2026-11-16 is not the newest durable baseline/completion slot None', 'aeo watermark 2026-11-18 is not the newest durable baseline/completion slot None', 'verify watermark 2026-11-18 is not the newest durable baseline/completion slot None']); ok the Monday job's dry run wrote runs rows (a start and an end under one run id, same Monday slot, status ok, dry_run true, zero model calls and no model_call row) (1 complete dry runs of 1 dry end rows; slots ['2026-11-16']); FAIL a dry run left the week watermark alone (the watermark is the install baseline or the newest slot a real run closed, never a dry-run slot alone) (week watermark 2026-11-16; durable baseline/completion slots []); FAIL failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every failed run has a matching validated posted receipt or a suppression justified by a prior same-slot post; every receipt is a single line naming its job, slot and matching non-empty log file (28 receipts, 10 sent with ts, 15 justified skips; bad receipts ['ops-20261119T114812Z-344b57: receipt does not validate a unique failed run and its log', \"ops-20261120T070008Z-c900c0: sent False TimeoutExpired: Command '['/Users/zero-s\"]; missing logs ['ops-20261119T114812Z-344b57: log missing or empty']; failures without receipts ['ops-20261119T114812Z-344b57', 'ops-20261120T070008Z-c900c0', 'ops-20261122T204350Z-45ab7d']; alerts channel in alert.py True); FAIL every sent alert receipt is read back from Slack #agent-alerts (conversations.history by ts, run here with the bot token from ZS Vault): the message exists and carries the receipt's line (readback rc 0; independent Slack matches 10/10; problems none); ok ",
   "parts": [
     {
       "detail": "9 read; problems []",
@@ -645,12 +645,12 @@
       "ok": false
     },
     {
-      "detail": "26 receipts, 8 sent with ts, 15 justified skips; bad receipts ['ops-20261119T114812Z-344b57: receipt does not validate a unique failed run and its log', \"ops-20261120T070008Z-c900c0: sent False TimeoutExpired: Command '['/Users/zero-s\"]; missing logs ['ops-20261119T114812Z-344b57: log missing or empty']; failures without receipts ['ops-20261119T114812Z-344b57', 'ops-20261120T070008Z-c900c0', 'ops-20261122T204350Z-45ab7d']; alerts channel in alert.py True",
+      "detail": "28 receipts, 10 sent with ts, 15 justified skips; bad receipts ['ops-20261119T114812Z-344b57: receipt does not validate a unique failed run and its log', \"ops-20261120T070008Z-c900c0: sent False TimeoutExpired: Command '['/Users/zero-s\"]; missing logs ['ops-20261119T114812Z-344b57: log missing or empty']; failures without receipts ['ops-20261119T114812Z-344b57', 'ops-20261120T070008Z-c900c0', 'ops-20261122T204350Z-45ab7d']; alerts channel in alert.py True",
       "name": "failure alerts go to #agent-alerts (alert.py sends to the alerts channel) and every failed run has a matching validated posted receipt or a suppression justified by a prior same-slot post; every receipt is a single line naming its job, slot and matching non-empty log file",
       "ok": false
     },
     {
-      "detail": "readback rc 0; independent Slack matches 8/8; problems none",
+      "detail": "readback rc 0; independent Slack matches 10/10; problems none",
       "name": "every sent alert receipt is read back from Slack #agent-alerts (conversations.history by ts, run here with the bot token from ZS Vault): the message exists and carries the receipt's line",
       "ok": false
     },
@@ -665,7 +665,7 @@
       "ok": true
     },
     {
-      "detail": "120 quiet runs; bad ['ops-20261120T060008Z-2dcf7e: recounted unresolved ancestry/interval']",
+      "detail": "151 quiet runs; bad ['ops-20261120T060008Z-2dcf7e: recounted unresolved ancestry/interval']",
       "name": "quiet inbox scans are recorded (the model step is quiet_skip) with zero model_call rows attributed to each scan's parent and child run IDs",
       "ok": false
     },
@@ -675,7 +675,7 @@
       "ok": true
     },
     {
-      "detail": "failing now: ['verify (failed)']",
+      "detail": "failing now: ['week (failed)', 'verify (failed)']",
       "name": "no job's latest real run (recomputed from data/runs.jsonl) ends in anything but ok or skipped (a job that fails every time is alerting correctly but is not a working job)",
       "ok": false
     },
@@ -699,8 +699,8 @@
   "points": 0,
   "proof": "`A/checks/J1.json`, `02-stack/launchd/`",
   "requirement": "Nine launchd plists `com.zs.zab.engine.*` exist in `02-stack/launchd/`, pass `plutil -lint`, and are installed and loaded (`launchctl print` shows each). Each job is idempotent, persists its slot date and last-success watermark, and catches up once after a sleep. A failed job posts one line to `#agent-alerts` with a log path (receipt). Dry-run of the Monday job writes `runs` rows. A quiet scan makes no model call.",
-  "run_id": "verify-20261123T070008Z-3227",
-  "seconds": 15.0,
+  "run_id": "verify-20261124T070008Z-e147",
+  "seconds": 23.8,
   "status": "fail",
   "weight": 2,
   "would_pass_without_code_gate": false

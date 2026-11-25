@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261123T070008Z-3227)",
+  "actor": "engine verify (verify-20261124T070008Z-e147)",
   "artefacts": [],
   "blocker": "pytest 08-audit/gate-tests/b4 (expired, consumed, revoked, wrong destination, concurrent): 0 passed; named tests passed 0/8, missing ['test_an_expired_approval_writes_nothing', 'test_valid_at_71_hours_and_refused_at_73', 'test_ttl_never_passes_168_hours_whatever_people_json_says', 'test_second_use_of_one_approval_is_refused']; exit 1",
   "check_file": "08-audit/checks/B4.py",
-  "checked_at": "2026-11-23T07:07:19Z",
+  "checked_at": "2026-11-24T07:07:39Z",
   "code_gate": {
     "check_sha256": "e54ead9c7c7b956370e1eb1b0958139483d2b160c4ae648fa24d8994c34bafa5",
     "core_ok": false,
@@ -41,7 +41,7 @@
   "inputs_sha256": "df896a093954e528013aac7a2f3915fa788e940dcd514858d5efae0c805eba80",
   "judge": "CMD",
   "kind": "row",
-  "observed": "FAIL pytest 08-audit/gate-tests/b4 (expired, consumed, revoked, wrong destination, concurrent) (0 passed; named tests passed 0/8, missing ['test_an_expired_approval_writes_nothing', 'test_valid_at_71_hours_and_refused_at_73', 'test_ttl_never_passes_168_hours_whatever_people_json_says', 'test_second_use_of_one_approval_is_refused']; exit 1); ok the approval life is 72 hours: people.json policy, the gate's default and the life the gate applies (people.json policy.approval_ttl_hours 72; gate default 72.0; applied 72.0); ok a recorded approval lives 72 hours: it authorizes at 71 hours and is refused once expired (recorded life 72 h; at 71 h allowed True; after expiry allowed False (approval apr_7033f3faac87bc52847f expired at 2026-11-26T06:57:18Z)); ok one approval is used once: the second use is refused as consumed (first use allowed True; second allowed False (approval apr_d0480adbfdc096c8f9ba is consumed at 2026-11-23T07:07:17Z)); ok a revoked approval is refused (allowed before True; revoke recorded; allowed after False (approval apr_90f53cb08c41f0f9f73e is revoked)); ok an approval authorizes only its own destination (own destination allowed True; other destination allowed False (destination 'instagram:@someone-else' is not the approved destination 'instagram:@zsagent')); ok 8 processes racing one approval get exactly one receipt, one write and one consumed row (8/8 callers answered; allowed 1, receipts 1, sink writes 1, consumed rows 1)",
+  "observed": "FAIL pytest 08-audit/gate-tests/b4 (expired, consumed, revoked, wrong destination, concurrent) (0 passed; named tests passed 0/8, missing ['test_an_expired_approval_writes_nothing', 'test_valid_at_71_hours_and_refused_at_73', 'test_ttl_never_passes_168_hours_whatever_people_json_says', 'test_second_use_of_one_approval_is_refused']; exit 1); ok the approval life is 72 hours: people.json policy, the gate's default and the life the gate applies (people.json policy.approval_ttl_hours 72; gate default 72.0; applied 72.0); ok a recorded approval lives 72 hours: it authorizes at 71 hours and is refused once expired (recorded life 72 h; at 71 h allowed True; after expiry allowed False (approval apr_563e8495a722258498c0 expired at 2026-11-27T06:57:38Z)); ok one approval is used once: the second use is refused as consumed (first use allowed True; second allowed False (approval apr_69ab16360f2e94b0ec23 is consumed at 2026-11-24T07:07:38Z)); ok a revoked approval is refused (allowed before True; revoke recorded; allowed after False (approval apr_bde3d8265fd00faef138 is revoked)); ok an approval authorizes only its own destination (own destination allowed True; other destination allowed False (destination 'instagram:@someone-else' is not the approved destination 'instagram:@zsagent')); ok 8 processes racing one approval get exactly one receipt, one write and one consumed row (8/8 callers answered; allowed 1, receipts 1, sink writes 1, consumed rows 1)",
   "parts": [
     {
       "detail": "0 passed; named tests passed 0/8, missing ['test_an_expired_approval_writes_nothing', 'test_valid_at_71_hours_and_refused_at_73', 'test_ttl_never_passes_168_hours_whatever_people_json_says', 'test_second_use_of_one_approval_is_refused']; exit 1",
@@ -54,17 +54,17 @@
       "ok": true
     },
     {
-      "detail": "recorded life 72 h; at 71 h allowed True; after expiry allowed False (approval apr_7033f3faac87bc52847f expired at 2026-11-26T06:57:18Z)",
+      "detail": "recorded life 72 h; at 71 h allowed True; after expiry allowed False (approval apr_563e8495a722258498c0 expired at 2026-11-27T06:57:38Z)",
       "name": "a recorded approval lives 72 hours: it authorizes at 71 hours and is refused once expired",
       "ok": true
     },
     {
-      "detail": "first use allowed True; second allowed False (approval apr_d0480adbfdc096c8f9ba is consumed at 2026-11-23T07:07:17Z)",
+      "detail": "first use allowed True; second allowed False (approval apr_69ab16360f2e94b0ec23 is consumed at 2026-11-24T07:07:38Z)",
       "name": "one approval is used once: the second use is refused as consumed",
       "ok": true
     },
     {
-      "detail": "allowed before True; revoke recorded; allowed after False (approval apr_90f53cb08c41f0f9f73e is revoked)",
+      "detail": "allowed before True; revoke recorded; allowed after False (approval apr_bde3d8265fd00faef138 is revoked)",
       "name": "a revoked approval is refused",
       "ok": true
     },
@@ -83,8 +83,8 @@
   "points": 0,
   "proof": "`A/checks/B4.json`",
   "requirement": "Approvals expire (default 72 h), are consumed by first valid use, can be revoked until the external action, and name one destination. Tests: expired, consumed, revoked, wrong destination all refused. Concurrent handoff attempts yield at most one receipt.",
-  "run_id": "verify-20261123T070008Z-3227",
-  "seconds": 1.4,
+  "run_id": "verify-20261124T070008Z-e147",
+  "seconds": 1.3,
   "status": "fail",
   "weight": 2,
   "would_pass_without_code_gate": false

@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261123T070008Z-3227)",
+  "actor": "engine verify (verify-20261124T070008Z-e147)",
   "artefacts": [],
   "blocker": "`higgsfield generate cost` ran first: its model and normalized parameters match the job, its timezone-aware timestamp is before the job's created_at, which is before the ledger row; the probe's credits equal the ledger amount: probe 2026-11-19 11:59:02+00:00 to 2026-11-19 11:59:02+00:00; job 2026-11-19 11:59:03.892544+00:00; ledger 2026-11-19 12:02:08.081000+00:00; credits 22.5 vs 22.5; the ledger row holds the cost probe's output for this job: same timestamp, model, normalized parameters and credits: ledger probe None to None; credits None; no Higgsfield credit cap is hard-coded (BRIEF removed it) and the spend gate holds every Higgsfield job until Devin asks; every Higgsfield row is in credits and every row since 2026-11-20 has a verified human SPEND approval and bound receipt: weeks {'2026-W47': 22.5}; package P07 22.5; rows not in credits []; rows without Devin's ask []; caps {'higgsfield_package_credits': 150, 'higgsfield_weekly_credits': 300}; temporary unapproved spend: allowed=False, needs_approval=True",
   "check_file": "08-audit/checks/E4.py",
-  "checked_at": "2026-11-23T08:10:50Z",
+  "checked_at": "2026-11-24T08:09:27Z",
   "code_gate": {
     "check_sha256": "98b957c0bf30e6cbd78cbed7749adc72305b463d837db0b763661a1948bccfe8",
     "core_ok": false,
@@ -27,7 +27,7 @@
       "output_sha256": "da5c424e189253136665101c442c421c31df645696196e41be0756a4b9172105",
       "output_tail": "marketing-engine/marketing-engine/assets/generated/broll-01/clip.mp4\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"5.041667\",\n        \"size\": \"997147\",\n        \"bit_rate\": \"1582249\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf58.76.100\"\n        }\n    }\n}\n",
       "rc": 0,
-      "secs": 0.3,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -66,12 +66,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g5546407172900269710.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g1728996320793057463.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -92,12 +92,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g1018758125774466259.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g437811594897310378.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.6,
+      "secs": 0.8,
       "timed_out": false,
       "truncated": false
     },
@@ -118,12 +118,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g3185566041464834100.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g5284229605132587398.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.0,
+      "secs": 1.2,
       "timed_out": false,
       "truncated": false
     },
@@ -140,12 +140,12 @@
         "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,scale=32:18:flags=area,format=gray,fps=100",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/c3626520115975006690.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/c5921225917211175345.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -166,12 +166,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g2387761960262630307.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g4300926305963240762.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.0,
+      "secs": 1.5,
       "timed_out": false,
       "truncated": false
     },
@@ -192,12 +192,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g5632516798073475497.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g3855033641300608839.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.0,
+      "secs": 2.1,
       "timed_out": false,
       "truncated": false
     },
@@ -218,12 +218,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g335353457357692731.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g2893264979169951847.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.7,
+      "secs": 3.3,
       "timed_out": false,
       "truncated": false
     },
@@ -244,12 +244,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g4922440443040089873.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g851002179427036503.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 3.2,
+      "secs": 4.0,
       "timed_out": false,
       "truncated": false
     },
@@ -270,12 +270,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g4971202956296821692.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g3987990678038645588.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 3.6,
+      "secs": 5.4,
       "timed_out": false,
       "truncated": false
     },
@@ -296,12 +296,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g5070613015241316003.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g4416937424132768333.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 5.1,
+      "secs": 5.8,
       "timed_out": false,
       "truncated": false
     },
@@ -322,12 +322,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g632239227861352230.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g1213185758738508111.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 9.2,
+      "secs": 6.3,
       "timed_out": false,
       "truncated": false
     },
@@ -348,12 +348,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g2112406349748754857.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g5341024786276399435.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.2,
+      "secs": 1.4,
       "timed_out": false,
       "truncated": false
     },
@@ -374,12 +374,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g5265455281484189963.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g1448044429376977716.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.2,
+      "secs": 2.4,
       "timed_out": false,
       "truncated": false
     },
@@ -400,12 +400,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g1223457454722905474.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g4452075891250550052.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 3.9,
+      "secs": 4.2,
       "timed_out": false,
       "truncated": false
     },
@@ -426,12 +426,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g4376506386458340580.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g559095534351128333.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 7.0,
+      "secs": 5.0,
       "timed_out": false,
       "truncated": false
     },
@@ -452,12 +452,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g8807388132052431374.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g151805502283035906.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 7.8,
+      "secs": 6.2,
       "timed_out": false,
       "truncated": false
     },
@@ -496,12 +496,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g8405850183109829747.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g3930992034980337503.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.0,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -522,12 +522,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g3900382054709632663.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g4428229329363145231.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.8,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -548,7 +548,7 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g4194934291102108415.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g5494236021337570138.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -570,7 +570,7 @@
         "scale=1080:1080:force_original_aspect_ratio=increase,crop=1080:1080,scale=32:18:flags=area,format=gray,fps=100",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/c6581969395952136390.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/c3142369239806863782.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -596,12 +596,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g170930216081045576.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g4101184217169455342.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.3,
+      "secs": 1.0,
       "timed_out": false,
       "truncated": false
     },
@@ -622,12 +622,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g2598066311233676356.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g7046059413603577989.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.3,
+      "secs": 1.5,
       "timed_out": false,
       "truncated": false
     },
@@ -648,12 +648,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g2102611036736344860.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g2542373305088857137.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.0,
+      "secs": 1.8,
       "timed_out": false,
       "truncated": false
     },
@@ -674,12 +674,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g3676225344437364953.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g4652386039635412941.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.6,
+      "secs": 2.0,
       "timed_out": false,
       "truncated": false
     },
@@ -700,7 +700,7 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g594999024897354395.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g1877581120335275464.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -726,12 +726,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g4390955685174157184.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g8321209686262566950.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.7,
+      "secs": 1.5,
       "timed_out": false,
       "truncated": false
     },
@@ -752,12 +752,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g4063910572980467295.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g7994164574068877061.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.1,
+      "secs": 1.8,
       "timed_out": false,
       "truncated": false
     },
@@ -778,12 +778,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g7724701551720541086.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g3276708449350639453.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.4,
+      "secs": 2.1,
       "timed_out": false,
       "truncated": false
     },
@@ -822,7 +822,7 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g1005394814498414879.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g2597619586191176716.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -848,12 +848,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g6902480040336679403.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g2578593847076348051.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 0.8,
       "timed_out": false,
       "truncated": false
     },
@@ -874,12 +874,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g8936096275317129155.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g1613296305816544616.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 1.0,
       "timed_out": false,
       "truncated": false
     },
@@ -896,12 +896,12 @@
         "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,scale=32:18:flags=area,format=gray,fps=100",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/c931731623618422798.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/c7108345516015287715.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.8,
+      "secs": 1.1,
       "timed_out": false,
       "truncated": false
     },
@@ -922,12 +922,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g659323963189896325.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g7982123932690480864.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.9,
+      "secs": 1.5,
       "timed_out": false,
       "truncated": false
     },
@@ -948,12 +948,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g4328382092578219135.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g3165119698082552467.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.3,
+      "secs": 2.0,
       "timed_out": false,
       "truncated": false
     },
@@ -974,12 +974,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g899486948890701880.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g692737822802059957.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.7,
+      "secs": 2.4,
       "timed_out": false,
       "truncated": false
     },
@@ -1000,12 +1000,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g7370063360660771795.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g2802750557348615761.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.9,
+      "secs": 3.0,
       "timed_out": false,
       "truncated": false
     },
@@ -1026,12 +1026,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g1564279133644283553.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g5642193949218393805.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.9,
+      "secs": 1.6,
       "timed_out": false,
       "truncated": false
     },
@@ -1052,12 +1052,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g3009499683437257684.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g1417274911744495847.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.5,
+      "secs": 2.0,
       "timed_out": false,
       "truncated": false
     },
@@ -1078,12 +1078,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g3336544795630947573.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g6571639784119649033.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.8,
+      "secs": 2.5,
       "timed_out": false,
       "truncated": false
     },
@@ -1104,12 +1104,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g1007971631714328356.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g4243066620203029816.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.1,
+      "secs": 2.8,
       "timed_out": false,
       "truncated": false
     },
@@ -1127,7 +1127,7 @@
       "output_sha256": "7cb63e0fbfb627d1aad16bdb81bc274af39c933d9ac100245ab853a4e232b929",
       "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"65.000000\",\n        \"size\": \"73389079\",\n        \"bit_rate\": \"9032502\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1148,12 +1148,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g6408090273518463359.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g7603967057187680657.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.3,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -1174,12 +1174,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g4241282357828095518.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g4277611717847134990.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.9,
       "timed_out": false,
       "truncated": false
     },
@@ -1200,12 +1200,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g8483420515851558322.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g2110803802156767149.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.8,
+      "secs": 1.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1226,12 +1226,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g2910092514124093915.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g2384365166367008661.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.0,
+      "secs": 1.6,
       "timed_out": false,
       "truncated": false
     },
@@ -1252,12 +1252,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g508157503398657517.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g17569844358427737.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.6,
+      "secs": 2.3,
       "timed_out": false,
       "truncated": false
     },
@@ -1278,12 +1278,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g7572358931895357743.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g280160823805868402.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.0,
+      "secs": 3.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1304,12 +1304,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g8226449156282737521.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g373929400581511376.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.8,
+      "secs": 4.0,
       "timed_out": false,
       "truncated": false
     },
@@ -1330,12 +1330,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g2936509432956228782.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g814564875062825339.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 3.9,
+      "secs": 4.8,
       "timed_out": false,
       "truncated": false
     },
@@ -1356,12 +1356,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g1070061286230817011.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g544333938473731757.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 4.9,
+      "secs": 5.5,
       "timed_out": false,
       "truncated": false
     },
@@ -1382,12 +1382,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g5892279711463914007.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g1960240044237312138.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 4.8,
+      "secs": 6.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1408,12 +1408,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g4028267951723378157.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g2167598983300579186.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.0,
+      "secs": 1.4,
       "timed_out": false,
       "truncated": false
     },
@@ -1434,12 +1434,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g6127138382102383612.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g7884918948603760404.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.8,
+      "secs": 2.5,
       "timed_out": false,
       "truncated": false
     },
@@ -1460,12 +1460,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g4917216846749227540.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g5677007471259097931.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 3.0,
+      "secs": 4.4,
       "timed_out": false,
       "truncated": false
     },
@@ -1486,12 +1486,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g8810197203648649259.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g8773867843629609787.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 4.1,
+      "secs": 6.0,
       "timed_out": false,
       "truncated": false
     },
@@ -1512,12 +1512,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g4341501467270396020.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g3535011000204026700.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 5.8,
+      "secs": 6.4,
       "timed_out": false,
       "truncated": false
     },
@@ -1535,7 +1535,7 @@
       "output_sha256": "7ba3007182a77193b2156e0ec839cd20fe806fa3bf53a9a17cd4a158fcbc08d1",
       "output_tail": "    \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"25.000000\",\n        \"size\": \"27802131\",\n        \"bit_rate\": \"8896681\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\",\n            \"comment\": \"zs-agent-business product-v1; simplified recreation; internal_rehearsal\"\n        }\n    }\n}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -1556,12 +1556,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g7218893342879141232.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g6579522156770183826.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -1582,12 +1582,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g191889793359113072.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g6560496417655355161.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.6,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -1608,12 +1608,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g4383779946252005739.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g2368606264762462494.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.6,
+      "secs": 0.8,
       "timed_out": false,
       "truncated": false
     },
@@ -1634,12 +1634,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g518934905552802961.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g6233451305461665272.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.5,
+      "secs": 1.0,
       "timed_out": false,
       "truncated": false
     },
@@ -1660,12 +1660,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g223934236486904281.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g4424394337573322277.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.0,
+      "secs": 1.4,
       "timed_out": false,
       "truncated": false
     },
@@ -1686,12 +1686,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g6476103200617769294.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g6726074391693627724.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.1,
+      "secs": 1.8,
       "timed_out": false,
       "truncated": false
     },
@@ -1712,12 +1712,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g4366090466071213490.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g1543475917857845951.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.4,
+      "secs": 2.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1738,12 +1738,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g1410320187563528265.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g6058648761623754823.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.2,
+      "secs": 1.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1764,12 +1764,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g4187758552179956970.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g8836087126240183528.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.1,
+      "secs": 1.5,
       "timed_out": false,
       "truncated": false
     },
@@ -1790,12 +1790,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g1215771533434175843.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g3432557040626050715.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.2,
+      "secs": 1.8,
       "timed_out": false,
       "truncated": false
     },
@@ -1816,12 +1816,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g11192858548164276.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g5898373525380895165.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 3.3,
+      "secs": 2.1,
       "timed_out": false,
       "truncated": false
     },
@@ -1860,7 +1860,7 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g5795525003625962137.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g4850449268103337482.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1886,12 +1886,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g1378141881526765344.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g4869475007218166147.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.9,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -1912,7 +1912,7 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g2813748271366127323.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g9061365160111058814.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -1938,12 +1938,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g220685434949428506.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g5196520119411856036.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.5,
+      "secs": 1.3,
       "timed_out": false,
       "truncated": false
     },
@@ -1964,12 +1964,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g5208391490717543966.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g4453650977372148794.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.4,
+      "secs": 1.9,
       "timed_out": false,
       "truncated": false
     },
@@ -1990,12 +1990,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g507714142747522750.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g6755331031492454241.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.8,
+      "secs": 2.5,
       "timed_out": false,
       "truncated": false
     },
@@ -2016,12 +2016,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g1602298591799033054.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g9043675679930266565.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 3.1,
+      "secs": 2.8,
       "timed_out": false,
       "truncated": false
     },
@@ -2042,12 +2042,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g6842645914767976512.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g7420123216246035914.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.1,
+      "secs": 2.3,
       "timed_out": false,
       "truncated": false
     },
@@ -2068,7 +2068,7 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g2617726877294078554.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g8865343766039010045.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -2094,12 +2094,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g8614911576754640532.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g9192388878232699934.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 1.7,
+      "secs": 2.2,
       "timed_out": false,
       "truncated": false
     },
@@ -2120,12 +2120,12 @@
         "null,scale=32:18:flags=area,format=gray",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/g5443518585752612523.raw"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/g290420689422849223.raw"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 2.2,
+      "secs": 2.0,
       "timed_out": false,
       "truncated": false
     },
@@ -2144,7 +2144,7 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/j0.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/j0.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
@@ -2168,12 +2168,12 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/j1.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/j1.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.4,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -2192,12 +2192,12 @@
         "1",
         "-vf",
         "scale=640:-1",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-3ym9tz_f/j2.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/e4-eend8vtu/j2.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -2210,10 +2210,10 @@
         "--only",
         "stills"
       ],
-      "output_sha256": "897f225ac26a9aa08c46066397f33c2a4163d9cecd899cd5da6752c03940b9fc",
-      "output_tail": ".............................................................\n----------------------------------------------------------------------\nRan 61 tests in 37.906s\n\nOK\n",
+      "output_sha256": "c634551cb4d134f82da72bb9fafe616cc0642211907d7d716e9936924b0d2eef",
+      "output_tail": ".............................................................\n----------------------------------------------------------------------\nRan 61 tests in 45.486s\n\nOK\n",
       "rc": 0,
-      "secs": 38.3,
+      "secs": 46.0,
       "timed_out": false,
       "truncated": false
     }
@@ -2256,7 +2256,7 @@
   "inputs_sha256": "a6f99cce3ada34a96d7ce234ccb413b9b9e50565f8c9905d16ea736f9118bfd8",
   "judge": "CMD plus Jev",
   "kind": "row",
-  "observed": "ok the b-roll clip (hash re-computed here) has distinct product scene uses or a candidate O/day01 pack (product hook uses ['16x9', '1x1', '9x16', '16x9', '1x1', '9x16']; day01 packs []); ok the rendered uses show three non-flat clip frames: an exact match or correlation at least 0.5 and a 0.2 margin over a verified unrelated control (product/16x9/s01-hook: clip offset 0s, min r 0.66; product/1x1/c01-hook: clip offset 0s, min r 0.61; product/9x16/c01-hook: clip offset 0s, min r 0.75; product/v2/16x9/s01-hook: clip offset 0s, min r 0.66; product/v2/1x1/c01-hook: clip offset 0s, min r 0.61; product/v2/9x16/c01-hook: clip offset 0s, min r 0.75; problems []); ok a fresh Jev call on three frames cut here across the clip finds no person (0.2 or less) and no UI or text (0.2 or less) ([{'person': 0.03, 'ui': 0.06}, {'person': 0.03, 'ui': 0.06}, {'person': 0.04, 'ui': 0.07}]; []); FAIL `higgsfield generate cost` ran first: its model and normalized parameters match the job, its timezone-aware timestamp is before the job's created_at, which is before the ledger row; the probe's credits equal the ledger amount (probe 2026-11-19 11:59:02+00:00 to 2026-11-19 11:59:02+00:00; job 2026-11-19 11:59:03.892544+00:00; ledger 2026-11-19 12:02:08.081000+00:00; credits 22.5 vs 22.5); FAIL the ledger row holds the cost probe's output for this job: same timestamp, model, normalized parameters and credits (ledger probe None to None; credits None); ok job ID, model, credits and prompt agree across the b-roll manifest, Higgsfield job record and ledger row (job 25e3ae18-61c0-485d-85e1-00c825b1b83d; model seedance_2_0; 22.5 credits; prompt 445 chars); ok the manifest of each output that uses the clip holds its job ID, model, credits and prompt and says ai_generated true; the ledger row carries a rights note, a purpose and a package (consumers ['product', 'product/v2']; missing fields in []); FAIL no Higgsfield credit cap is hard-coded (BRIEF removed it) and the spend gate holds every Higgsfield job until Devin asks; every Higgsfield row is in credits and every row since 2026-11-20 has a verified human SPEND approval and bound receipt (weeks {'2026-W47': 22.5}; package P07 22.5; rows not in credits []; rows without Devin's ask []; caps {'higgsfield_package_credits': 150, 'higgsfield_weekly_credits': 300}; temporary unapproved spend: allowed=False, needs_approval=True); ok b-roll manifest.json: listed outputs re-hash (11 outputs, 12 files re-hashed; all match); ok engine test --only stills (the b-roll lane) (ran 61 tests, 0 skipped, 0 expected failures; exit 0)",
+  "observed": "ok the b-roll clip (hash re-computed here) has distinct product scene uses or a candidate O/day01 pack (product hook uses ['16x9', '1x1', '9x16', '16x9', '1x1', '9x16']; day01 packs []); ok the rendered uses show three non-flat clip frames: an exact match or correlation at least 0.5 and a 0.2 margin over a verified unrelated control (product/16x9/s01-hook: clip offset 0s, min r 0.66; product/1x1/c01-hook: clip offset 0s, min r 0.61; product/9x16/c01-hook: clip offset 0s, min r 0.75; product/v2/16x9/s01-hook: clip offset 0s, min r 0.66; product/v2/1x1/c01-hook: clip offset 0s, min r 0.61; product/v2/9x16/c01-hook: clip offset 0s, min r 0.75; problems []); ok a fresh Jev call on three frames cut here across the clip finds no person (0.2 or less) and no UI or text (0.2 or less) ([{'person': 0.04, 'ui': 0.06}, {'person': 0.04, 'ui': 0.07}, {'person': 0.03, 'ui': 0.07}]; []); FAIL `higgsfield generate cost` ran first: its model and normalized parameters match the job, its timezone-aware timestamp is before the job's created_at, which is before the ledger row; the probe's credits equal the ledger amount (probe 2026-11-19 11:59:02+00:00 to 2026-11-19 11:59:02+00:00; job 2026-11-19 11:59:03.892544+00:00; ledger 2026-11-19 12:02:08.081000+00:00; credits 22.5 vs 22.5); FAIL the ledger row holds the cost probe's output for this job: same timestamp, model, normalized parameters and credits (ledger probe None to None; credits None); ok job ID, model, credits and prompt agree across the b-roll manifest, Higgsfield job record and ledger row (job 25e3ae18-61c0-485d-85e1-00c825b1b83d; model seedance_2_0; 22.5 credits; prompt 445 chars); ok the manifest of each output that uses the clip holds its job ID, model, credits and prompt and says ai_generated true; the ledger row carries a rights note, a purpose and a package (consumers ['product', 'product/v2']; missing fields in []); FAIL no Higgsfield credit cap is hard-coded (BRIEF removed it) and the spend gate holds every Higgsfield job until Devin asks; every Higgsfield row is in credits and every row since 2026-11-20 has a verified human SPEND approval and bound receipt (weeks {'2026-W47': 22.5}; package P07 22.5; rows not in credits []; rows without Devin's ask []; caps {'higgsfield_package_credits': 150, 'higgsfield_weekly_credits': 300}; temporary unapproved spend: allowed=False, needs_approval=True); ok b-roll manifest.json: listed outputs re-hash (11 outputs, 12 files re-hashed; all match); ok engine test --only stills (the b-roll lane) (ran 61 tests, 0 skipped, 0 expected failures; exit 0)",
   "parts": [
     {
       "detail": "product hook uses ['16x9', '1x1', '9x16', '16x9', '1x1', '9x16']; day01 packs []",
@@ -2269,7 +2269,7 @@
       "ok": true
     },
     {
-      "detail": "[{'person': 0.03, 'ui': 0.06}, {'person': 0.03, 'ui': 0.06}, {'person': 0.04, 'ui': 0.07}]; []",
+      "detail": "[{'person': 0.04, 'ui': 0.06}, {'person': 0.04, 'ui': 0.07}, {'person': 0.03, 'ui': 0.07}]; []",
       "name": "a fresh Jev call on three frames cut here across the clip finds no person (0.2 or less) and no UI or text (0.2 or less)",
       "ok": true
     },
@@ -2313,8 +2313,8 @@
   "points": 0,
   "proof": "`O/product/manifest.json`, `data/spend.jsonl`, `A/checks/E4.json`",
   "requirement": "At least one generative b-roll clip is used in `O/day01/` or `O/product/`. `generate cost` ran first and its output is in the ledger. Manifest holds job ID, model, credits and prompt. Jev finds no person and no UI in the clip. Weekly credit cap recorded.",
-  "run_id": "verify-20261123T070008Z-3227",
-  "seconds": 207.6,
+  "run_id": "verify-20261124T070008Z-e147",
+  "seconds": 227.0,
   "status": "fail",
   "weight": 1,
   "would_pass_without_code_gate": false
