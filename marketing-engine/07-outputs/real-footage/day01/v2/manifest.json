@@ -1,0 +1,212 @@
+{
+  "ai_generated": false,
+  "approval_ref": null,
+  "content_digest": "a743ccf4fc42c285a81614b3be28dfe1fc4f58d74f5273cc4cd5d5e9722fad94",
+  "created_at": "2026-11-20T10:46:37Z",
+  "final": "final-9x16.mp4",
+  "higgsfield": [],
+  "inputs": [
+    {
+      "bytes": 90277468,
+      "path": "../../../../assets/raw/real-footage/day-01/phone-assembled-day01.mp4",
+      "role": "source-footage",
+      "sha256": "e13468e0a8d65c20f08ef5dc9b9343e395c824ebfff53e50fe70c062aaccc56d"
+    },
+    {
+      "bytes": 1861,
+      "path": "../../../../assets/raw/real-footage/day-01/script.json",
+      "role": "script",
+      "sha256": "4e1eb2bb60b50e15e2435daeaae1fd33003e3b99d7a9742e34335ad7de359009"
+    }
+  ],
+  "internal_rehearsal": false,
+  "judge": {
+    "file": "judge.json",
+    "status": "partial"
+  },
+  "models": [
+    {
+      "model": "claude-opus-5-5",
+      "role": "take choice (or the score fallback, recorded in inputs.json)"
+    },
+    {
+      "model": "whisper-cli large-v3-turbo",
+      "role": "transcript and QC re-transcription"
+    },
+    {
+      "model": "jev-latest",
+      "role": "sensitive-scan image check"
+    }
+  ],
+  "outputs": [
+    {
+      "bytes": 8220,
+      "path": "cut-sheet.md",
+      "role": "pack-file",
+      "sha256": "6d3db01aa800023c301ded282a5ebcaaaf39a7491398358868945c6610889723"
+    },
+    {
+      "bytes": 26677,
+      "path": "edl.json",
+      "role": "pack-file",
+      "sha256": "9e56b13be3ed8dea2c8eca3efc99a0dfb25ef19d1b724f4a374d0b5800725a33"
+    },
+    {
+      "bytes": 43092,
+      "path": "qc.json",
+      "role": "pack-file",
+      "sha256": "4e2bbf75b29d2d304738a047bc405c2f86173be36bee869d43b903cf3d89d116"
+    },
+    {
+      "bytes": 438,
+      "path": "judge.json",
+      "role": "pack-file",
+      "sha256": "a46929d167906dcbc52d31dcd4336c278167d5170a5f56df7b1710fc585abeff"
+    },
+    {
+      "bytes": 1244,
+      "path": "redactions.json",
+      "role": "pack-file",
+      "sha256": "9c1ad61ef8a776bea1e2ae3333a1c9380c268bc456e96403e708f6ee6d82925b"
+    },
+    {
+      "bytes": 370,
+      "path": "rights.json",
+      "role": "pack-file",
+      "sha256": "ae186f2f9f4b6f507d8377d5cb26ee8c899f59bfac4268048eb29ae6a1a14c16"
+    },
+    {
+      "bytes": 892788,
+      "path": "cover.png",
+      "role": "pack-file",
+      "sha256": "a73112fb94f00b88131d12598b10ed63bc79e47235250cef08013398d6367343"
+    },
+    {
+      "bytes": 2175299,
+      "path": "proxy-480.mp4",
+      "role": "pack-file",
+      "sha256": "2f58312d5e951e89f83274eab09aab6408b15f5de9f174e98184c58dd679e045"
+    },
+    {
+      "bytes": 1160,
+      "path": "captions.vtt",
+      "role": "pack-file",
+      "sha256": "c228d9796e800754ca61f18076a7884cbb12f28d77854bd9393fb5e10eaac747"
+    },
+    {
+      "bytes": 185,
+      "path": "caption-ig.txt",
+      "role": "pack-file",
+      "sha256": "e124df96c633b4b34ca27dcf35e29b845b3b07f361f0c68ce91287991d454fbc"
+    },
+    {
+      "bytes": 118,
+      "path": "caption-tiktok.txt",
+      "role": "pack-file",
+      "sha256": "2210334886c035aeaf464d17a1ededf6d198bbc91f8ecef2ba2d5a6b97b5d329"
+    },
+    {
+      "bytes": 1540,
+      "path": "post-checklist.md",
+      "role": "pack-file",
+      "sha256": "22753227e34b315e3dd691828b5adfdc961af4039441918a995907eb3c8db86b"
+    },
+    {
+      "bytes": 222185,
+      "path": "review.html",
+      "role": "pack-file",
+      "sha256": "23bc32507569f38a4ca537a3794d97bee366ab9f6046fca20ede835b6010fc9a"
+    },
+    {
+      "bytes": 31141550,
+      "path": "final-9x16.mp4",
+      "role": "pack-file",
+      "sha256": "a3cc85fb0a03100d661dfd44636f51d3d1adb1cdd1c59dbb5066baf667198d91"
+    },
+    {
+      "bytes": 496246,
+      "path": "original-excerpts-360.mp4",
+      "role": "pack-file",
+      "sha256": "e23f20661501d111fd2286c618a7ffac320a5be7eb524ea1359e52585068e6a5"
+    },
+    {
+      "bytes": 3406,
+      "path": "excerpts.json",
+      "role": "pack-file",
+      "sha256": "1d8a67d8bba47f612c0ee3509a7368d1aa0b88e8fb2a940c82d0f0c587040e5d"
+    },
+    {
+      "bytes": 5202,
+      "path": "caption-schedule.json",
+      "role": "pack-file",
+      "sha256": "28f8e236adf28526d329734fdaf0a73fa9c8b1a48ac2293cbeba23a22583f219"
+    },
+    {
+      "bytes": 2367,
+      "path": "blocks.json",
+      "role": "pack-file",
+      "sha256": "c7cbb34eeab2e81ec7f19098490c50aa1ac0923bf12df6d72d36f88264a90c37"
+    },
+    {
+      "bytes": 1772,
+      "path": "render.json",
+      "role": "pack-file",
+      "sha256": "71284b2a9141e85672742c961046d32271b1ffb206f8efeb0cb0497a7d24cfb5"
+    },
+    {
+      "bytes": 25496,
+      "path": "inputs.json",
+      "role": "pack-file",
+      "sha256": "6db7b3b699e3d01dd57b5c93885be020960b0439825e4fa3e967da1f928999ea"
+    },
+    {
+      "bytes": 873085,
+      "path": "proof-shot.png",
+      "role": "pack-file",
+      "sha256": "1469f24e117ca795466ded98a4af34ed82e88fd9d4872338467d1a09c91a4702"
+    }
+  ],
+  "pipeline": "cut",
+  "postable": false,
+  "postable_why": "speaker consent is not recorded in source.json",
+  "prompt_versions": {
+    "take-choice": "cut-takes-v1"
+  },
+  "qc": {
+    "file": "qc.json",
+    "final_sha256": "a3cc85fb0a03100d661dfd44636f51d3d1adb1cdd1c59dbb5066baf667198d91",
+    "needs_person": [
+      "hook.first_frame",
+      "rules.other_business",
+      "rules.consent",
+      "rules.staged",
+      "rules.ai_person",
+      "sensitive.human_tick"
+    ],
+    "passed": false,
+    "required": 52,
+    "required_passed": 42,
+    "sha256": "4e2bbf75b29d2d304738a047bc405c2f86173be36bee869d43b903cf3d89d116"
+  },
+  "rights": {
+    "ai_disclosure": "none",
+    "inputs": [
+      "assets/raw/day-01/phone-assembled-day01.mp4",
+      "assets/raw/day-01/script.json"
+    ],
+    "licence": "owned by ZeroSum Solutions; speaker consent NOT recorded",
+    "scope": "not postable until the speaker's consent is recorded in source.json (cut swap-footage --consent <ticket>)",
+    "source": "team member phone footage"
+  },
+  "run_id": "cut-20261120T103433Z-ba0a81",
+  "schema_version": 1,
+  "tools": {
+    "ffmpeg": "9.0.2",
+    "ffprobe": "9.0.2",
+    "hyperframes": "0.9.70",
+    "tesseract": "5.5.4",
+    "whisper-cli": "1.9.5_2",
+    "whisper-model": "large-v3-turbo"
+  },
+  "version": 2
+}

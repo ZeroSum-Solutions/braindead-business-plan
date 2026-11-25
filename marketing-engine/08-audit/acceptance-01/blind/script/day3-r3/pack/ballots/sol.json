@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Welcome to day 3 of our build in public series!",
+          "note": "A throat-clearing welcome delays both the speaker's identity and the actual story."
+        },
+        "pacing_structure": {
+          "at": "What should a tool like this do for you?",
+          "note": "The reversal supplies a turn, but the broad product question loses that specific tension. The script also looks long for 35 seconds."
+        },
+        "phone_readability": {
+          "at": "It started as a private test app we would never sell.",
+          "note": "Plain words and a short sentence make the original decision easy to understand by ear."
+        },
+        "truthful_proof": {
+          "at": "Today we changed our minds about our canvas",
+          "note": "The reversal and its recorded evidence match the brief, but the claim that it happened today is unsupported."
+        },
+        "visual_continuity": {
+          "at": "Here is our plan. We want it lightweight.",
+          "note": "The reversal leads logically into requirements, but the repeated wants become a list and the journey closing adds no necessary information."
+        },
+        "voice": {
+          "at": "Thanks for being part of our journey.",
+          "note": "The benefit list and corporate closing trigger the voice cap; this could belong to almost any company."
+        }
+      },
+      "last_third": "The closing moves from planned capabilities into a generic thank-you and a broad feature question.",
+      "last_third_at": "Thanks for being part of our journey.",
+      "saw": "The script introduces the series, describes the canvas reversal, lists plans and closes with a viewer question, without a cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our test app became the product.",
+          "note": "The reversal gives a concrete reason to listen, but the first sentence does not identify the speakers and overstates becoming part of the product."
+        },
+        "pacing_structure": {
+          "at": "What do you think we film with?",
+          "note": "The cuts give a usable structure, but the ending asks viewers to guess equipment rather than respond to the reversal. The spoken copy is tight for 35 seconds."
+        },
+        "phone_readability": {
+          "at": "We use it to market ourselves too.",
+          "note": "Short, direct clauses are easy to speak and follow, although canvas is never defined for a stranger."
+        },
+        "truthful_proof": {
+          "at": "Both notes carry the same date.",
+          "note": "The supplied facts establish neither matching dates nor a same-day reversal. A URL and planned close-up do not substantiate those added claims."
+        },
+        "visual_continuity": {
+          "at": "Now the canvas is part of the product.",
+          "note": "The log-to-canvas sequence follows the decision clearly, but the Thanksgiving filming teaser jumps away from the story."
+        },
+        "voice": {
+          "at": "Study and testing only, never sold.",
+          "note": "The clipped phrasing suggests a maker reading an old decision, but little individual perspective survives beyond the log summary."
+        }
+      },
+      "last_third": "The final shot list specifies an uninterrupted canvas action and a return to the builder for the ending, giving the production plan a concrete finish.",
+      "last_third_at": "6. Builder at the laptop turning to the camera for the ending",
+      "saw": "The item supplies metadata, a script, timed cuts and six shots centered on decision-log entries it says share a date.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We just flipped a huge decision, and it's a game-changer for us.",
+          "note": "A stock hype hook withholds who is speaking and what decision changed."
+        },
+        "pacing_structure": {
+          "at": "Would you have kept it private?",
+          "note": "The private-to-product turn resolves into a specific question about the same decision. The script lacks a timed cut sheet and shot plan."
+        },
+        "phone_readability": {
+          "at": "It has to stay lightweight, and it's meant to help any business market itself with websites, video and 3D, not just code.",
+          "note": "This sentence stacks several requirements into one breath; shorter sentences would make the scope easier to hear."
+        },
+        "truthful_proof": {
+          "at": "it's a game-changer for us.",
+          "note": "The brief supports a reversal, but supplies no evidence of the promised significance implied by game-changer."
+        },
+        "visual_continuity": {
+          "at": "We use it to market ourselves too. The reversal is written in our decisions file.",
+          "note": "The intended marketing use leads naturally into the team's own use and the record of the decision."
+        },
+        "voice": {
+          "at": "we swore we'd never sell.",
+          "note": "The emphatic phrasing gives the reversal some personal texture, though the surrounding hype remains interchangeable."
+        }
+      },
+      "last_third": "The closing anchors the reversal in the decisions file and asks a question directly tied to keeping the app private.",
+      "last_third_at": "Would you have kept it private?",
+      "saw": "The script describes the canvas reversal, its intended scope and its recorded decision, then asks whether the viewer would have kept it private.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling.",
+          "note": "An explicit stock hook delays the speaker, company-building context and actual event."
+        },
+        "pacing_structure": {
+          "at": "What have you changed your mind about?",
+          "note": "The ending becomes a general engagement prompt after an extended motivational setup; the actual reversal receives less emphasis than the lesson."
+        },
+        "phone_readability": {
+          "at": "A tool we made only for ourselves, a drawing and planning canvas that we said we would never sell, is now part of the product.",
+          "note": "The nested description delays the main verb and makes the central fact harder to deliver in one breath."
+        },
+        "truthful_proof": {
+          "at": "Here is the truth nobody tells you: changing your mind is not failure.",
+          "note": "The universal claim about what nobody tells viewers has no support in the supplied facts."
+        },
+        "visual_continuity": {
+          "at": "Whatever you are building, say so when you were wrong.",
+          "note": "The closing returns to the opening lesson, but treats a changed decision as proof the earlier decision was wrong."
+        },
+        "voice": {
+          "at": "It is the work.",
+          "note": "The aphorism sounds like stock founder commentary rather than an individual reacting to this particular decision."
+        }
+      },
+      "last_third": "The final lines shift from concrete product plans into advice about admitting error and a broad viewer question.",
+      "last_third_at": "Whatever you are building, say so when you were wrong.",
+      "saw": "The script frames the reversal as a lesson about changing one's mind and ends by asking viewers about their own reversals.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We just changed our minds about something big.",
+          "note": "The vague stock hook postpones both the subject and the speaker's identity until later sentences."
+        },
+        "pacing_structure": {
+          "at": "Have you ever changed your mind on something you were sure about?",
+          "note": "The question follows the reversal, but is broad. At roughly 120 words, the script would need trimming for a natural 35-second delivery, and production plans are absent."
+        },
+        "phone_readability": {
+          "at": "Our canvas is a drawing and planning app.",
+          "note": "A short definition makes the unfamiliar tool understandable by ear; most sentences keep that plain cadence."
+        },
+        "truthful_proof": {
+          "at": "The plan is to help a business market itself with websites, video and 3D, not only code for sites.",
+          "note": "The scope matches the facts and is explicitly framed as a plan; the decisions file provides a specific evidence pointer for the reversal."
+        },
+        "visual_continuity": {
+          "at": "Now we've reversed that. It's part of the product.",
+          "note": "The original private-app decision leads cleanly into its reversal and then the requirements that follow."
+        },
+        "voice": {
+          "at": "We use it to market ourselves, too.",
+          "note": "The team's own use adds a grounded maker perspective, although the script offers little distinctive personal reaction."
+        }
+      },
+      "last_third": "The closing supplies the team's own use and the decisions-file record before a filming teaser and a general question about changing one's mind.",
+      "last_third_at": "The reversal is written down in our decisions file.",
+      "saw": "The script identifies the three-friend series and day number, explains the reversal and marketing plan, and ends with a personal viewer question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 64.731
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-84563f16",
+  "pack_sha256": "8477dcd55933094c0e77797d7974b926bdb6a2243cf55e34d08e368c4f953dfb",
+  "ranking": [
+    "E",
+    "A",
+    "C",
+    "B",
+    "D"
+  ],
+  "run_id": "judge-20261120T071611Z-eb1b9f"
+}

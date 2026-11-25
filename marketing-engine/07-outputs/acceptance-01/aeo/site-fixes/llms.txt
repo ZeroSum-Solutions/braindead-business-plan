@@ -1,0 +1,24 @@
+# Zero Sum Solutions
+
+> Zero Sum Solutions is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and audits the website its customers see.
+
+Zero Sum Solutions (zerosumsolutions.com) is a business systems studio in Los Angeles, California, led by founder Devin Wiggins. It fixes workflows inside a client's existing software and audits the website a client's customers see.
+
+## Answers
+
+- [CRM and booking inside the tools a studio already uses](https://zerosumsolutions.com/answers/crm-booking-inside-tools-you-already-use): Who can set up a CRM and a booking page inside the software a design studio or small agency already pays for, and what that work involves.
+- [Fix your costliest workflow with software you already pay for](https://zerosumsolutions.com/answers/fix-costliest-workflow-with-software-you-pay-for): How to fix one costly business workflow inside the tools you already pay for, with read-only access first and your approval at each step.
+- [Follow up on bridal and custom jewelry enquiries](https://zerosumsolutions.com/answers/jeweler-bridal-custom-enquiry-follow-up): How a jewelry store can bring bridal and custom enquiries into one inbox, book consults and bring quiet quotes back to its list on a set date.
+
+## Site
+
+- [Home](https://zerosumsolutions.com/)
+- [Services](https://zerosumsolutions.com/services)
+- [How we work](https://zerosumsolutions.com/process)
+- [About](https://zerosumsolutions.com/about)
+- [Book a free call](https://zerosumsolutions.com/book)
+- [Contact](https://zerosumsolutions.com/contact)
+- [For jewelers](https://zerosumsolutions.com/for/jewelers)
+- [For ceramics and craft studios](https://zerosumsolutions.com/for/studios)
+- [For gyms and fitness studios](https://zerosumsolutions.com/for/fitness)
+- [For small agencies](https://zerosumsolutions.com/for/agencies)

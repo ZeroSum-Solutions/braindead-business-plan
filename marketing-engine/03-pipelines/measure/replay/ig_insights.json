@@ -1,0 +1,2318 @@
+[
+ {
+  "media_id": "rehearsal-ig-01",
+  "captured_at": "2026-10-25T18:58:20Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 3384
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 2639
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 103
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 37
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 8
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.5789
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 8280
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 28020502
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-01",
+  "captured_at": "2026-10-26T19:30:09Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5141
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 4009
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 106
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 68
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 13
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.6016
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 8193
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 42121177
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-01",
+  "captured_at": "2026-10-31T18:54:38Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7877
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 6144
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 199
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 86
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 25
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.5893
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7897
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 62208884
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-02",
+  "captured_at": "2026-10-26T18:54:07Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 3212
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 2505
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 84
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 34
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.6
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 8122
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 26088877
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-02",
+  "captured_at": "2026-10-27T17:56:32Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 4991
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 3892
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 139
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 56
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 13
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.5826
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7970
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 39781720
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-02",
+  "captured_at": "2026-11-01T22:56:47Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7192
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5609
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 177
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 87
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 17
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.6029
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 8305
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 59733261
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-03",
+  "captured_at": "2026-10-27T18:27:42Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 3402
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 2653
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 68
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 38
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 9
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.6374
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7644
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 26005791
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-03",
+  "captured_at": "2026-10-28T18:07:51Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5357
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 4178
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 99
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 65
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 9
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.6385
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7602
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 40728217
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-03",
+  "captured_at": "2026-11-02T20:04:10Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7812
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 6093
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 180
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 90
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 17
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.6244
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7447
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 58178505
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-04",
+  "captured_at": "2026-10-28T17:52:39Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 3449
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 2690
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 98
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 48
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 9
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.5882
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-04",
+  "captured_at": "2026-10-29T17:30:55Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5397
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 4209
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 150
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 66
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 16
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.5992
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-04",
+  "captured_at": "2026-11-03T18:54:40Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 8177
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 6378
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 207
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 81
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 18
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.5842
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-05",
+  "captured_at": "2026-10-29T16:33:29Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 3944
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 3076
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 189
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 70
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 15
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.3111
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 11318
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 44639673
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-05",
+  "captured_at": "2026-10-30T16:29:58Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 6446
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5027
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 319
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 124
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 23
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.301
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 11047
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 71210530
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-05",
+  "captured_at": "2026-11-04T16:56:34Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 9075
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7078
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 392
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 177
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 34
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.3137
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 11182
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 101482587
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-06",
+  "captured_at": "2026-10-30T16:46:31Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 4398
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 3430
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 220
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 101
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 21
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.3134
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 11104
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 48835577
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-06",
+  "captured_at": "2026-10-31T17:46:21Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 6662
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5196
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 290
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 113
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 31
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.317
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 11356
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 75659538
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-06",
+  "captured_at": "2026-11-05T18:12:03Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 9985
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7788
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 353
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 234
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 42
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.2808
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 11392
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 113755555
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-07",
+  "captured_at": "2026-11-01T09:00:00Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 2793
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 2178
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 61
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 32
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.627
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7729
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 21587708
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-07",
+  "captured_at": "2026-11-01T18:45:54Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 4453
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 3473
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 119
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 42
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 8
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.631
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7819
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 34818295
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-07",
+  "captured_at": "2026-11-06T20:12:47Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 6548
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5107
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 137
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 83
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 15
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.6311
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7637
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 50009052
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-08",
+  "captured_at": "2026-11-01T17:06:26Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 3422
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 2669
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 77
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 41
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.6035
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 8144
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 27868780
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-08",
+  "captured_at": "2026-11-02T16:57:06Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5130
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 4001
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 127
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 55
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 10
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.5976
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 8185
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 41991768
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-08",
+  "captured_at": "2026-11-07T18:54:07Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 8002
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 6241
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 238
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 80
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 17
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.6047
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 8269
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 66171758
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-09",
+  "captured_at": "2026-11-02T18:07:41Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 2654
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 2070
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 26
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 16
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 3
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.8042
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5287
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 14033090
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-09",
+  "captured_at": "2026-11-03T18:59:27Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 4001
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 3120
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 47
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 27
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 4
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.812
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5243
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 20979157
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-09",
+  "captured_at": "2026-11-08T16:51:46Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5998
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 4678
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 57
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 30
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.8112
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5091
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 30540307
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-10",
+  "captured_at": "2026-11-03T17:45:29Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 2408
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 1878
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 33
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 15
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 3
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.7915
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5651
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 13608244
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-10",
+  "captured_at": "2026-11-04T17:34:13Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 3752
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 2926
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 49
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 21
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.7897
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5509
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 20670946
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "media_id": "rehearsal-ig-10",
+  "captured_at": "2026-11-09T18:00:13Z",
+  "timezone": "America/Los_Angeles",
+  "data": [
+   {
+    "name": "views",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5676
+     }
+    ]
+   },
+   {
+    "name": "reach",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 4427
+     }
+    ]
+   },
+   {
+    "name": "saved",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 79
+     }
+    ]
+   },
+   {
+    "name": "shares",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 42
+     }
+    ]
+   },
+   {
+    "name": "follows",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 7
+     }
+    ]
+   },
+   {
+    "name": "reels_skip_rate",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 0.7791
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_avg_watch_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 5394
+     }
+    ]
+   },
+   {
+    "name": "ig_reels_video_view_total_time",
+    "period": "lifetime",
+    "values": [
+     {
+      "value": 30618041
+     }
+    ]
+   }
+  ]
+ }
+]

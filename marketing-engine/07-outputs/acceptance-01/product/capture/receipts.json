@@ -1,0 +1,196 @@
+{
+  "build": {
+    "adapter": "in-memory demo adapter (fictional tenant)",
+    "git_head": "638a492cc21275791decf473a742d346b67af1dd",
+    "next_build_id": "26a948cc7097",
+    "repo": "zs-business/apps/dashboard",
+    "served_build_id": "26a948cc7097",
+    "served_html_sha256": "f309607be102e8f227efc687bc1bfd1ec1640a63f184c3d4d98a19931c51583e",
+    "source_clean": true
+  },
+  "failed_receipts": [],
+  "preflight": {
+    "inbox_status": 200,
+    "origin": "http://127.0.0.1:3231",
+    "served_build_id": "26a948cc7097",
+    "served_html_sha256": "f309607be102e8f227efc687bc1bfd1ec1640a63f184c3d4d98a19931c51583e",
+    "tenant_marker": "Halden & Rowe Fine Jewelry"
+  },
+  "receipts": [
+    {
+      "action": "open /",
+      "at": "2026-11-19T16:41:22Z",
+      "build": {
+        "adapter": "in-memory demo adapter (fictional tenant)",
+        "git_head": "638a492cc21275791decf473a742d346b67af1dd",
+        "next_build_id": "26a948cc7097",
+        "repo": "zs-business/apps/dashboard",
+        "served_build_id": "26a948cc7097",
+        "served_html_sha256": "f309607be102e8f227efc687bc1bfd1ec1640a63f184c3d4d98a19931c51583e",
+        "source_clean": true
+      },
+      "dom_sha256": "59936a86609682401a0be968717ec78b37dcfe670ff4d8162500b5efd30a4411",
+      "dom_text": "dom/home.txt",
+      "expect": "Home|Today|Inbox",
+      "observed_ok": true,
+      "receipt_id": "R01",
+      "screenshot": "shots/home.png",
+      "screenshot_sha256": "4e41d75accc7613f9ee3c7f9cd727b072aacd61d0e055e8be279f905a82fe7dd",
+      "state": "home",
+      "url": "http://127.0.0.1:3231/",
+      "viewport": "1440x900"
+    },
+    {
+      "action": "click nav link Inbox",
+      "at": "2026-11-19T16:41:23Z",
+      "build": {
+        "adapter": "in-memory demo adapter (fictional tenant)",
+        "git_head": "638a492cc21275791decf473a742d346b67af1dd",
+        "next_build_id": "26a948cc7097",
+        "repo": "zs-business/apps/dashboard",
+        "served_build_id": "26a948cc7097",
+        "served_html_sha256": "f309607be102e8f227efc687bc1bfd1ec1640a63f184c3d4d98a19931c51583e",
+        "source_clean": true
+      },
+      "dom_sha256": "bbf4f6f8b6273196ea705dd2b2c2f4f662364e083ef1fa55b6c7475dde0cebd6",
+      "dom_text": "dom/inbox-list.txt",
+      "expect": "Linnea Castellanos",
+      "observed_ok": true,
+      "receipt_id": "R02",
+      "screenshot": "shots/inbox-list.png",
+      "screenshot_sha256": "256051c1e29de224b4b1e6f07b7d49a2186a546fc76925286bcad185073f8c92",
+      "state": "inbox-list",
+      "url": "http://127.0.0.1:3231/inbox",
+      "viewport": "1440x900"
+    },
+    {
+      "action": "click conversation Linnea Castellanos",
+      "at": "2026-11-19T16:41:24Z",
+      "build": {
+        "adapter": "in-memory demo adapter (fictional tenant)",
+        "git_head": "638a492cc21275791decf473a742d346b67af1dd",
+        "next_build_id": "26a948cc7097",
+        "repo": "zs-business/apps/dashboard",
+        "served_build_id": "26a948cc7097",
+        "served_html_sha256": "f309607be102e8f227efc687bc1bfd1ec1640a63f184c3d4d98a19931c51583e",
+        "source_clean": true
+      },
+      "dom_sha256": "350115472aab2b2e7cbba76175b54bd3f4266926944571815a7aaeef332bd119",
+      "dom_text": "dom/thread-open.txt",
+      "expect": "Linnea Castellanos",
+      "observed_ok": true,
+      "receipt_id": "R03",
+      "screenshot": "shots/thread-open.png",
+      "screenshot_sha256": "103b16afb386903ee728ff5654b592cb4d041eca1d7d551d0b66222a4b195e30",
+      "state": "thread-open",
+      "url": "http://127.0.0.1:3231/inbox/c_5e0c1a2b-7d3f-4c8a-9b1e-000000000015",
+      "viewport": "1440x900"
+    },
+    {
+      "action": "fill reply, click Save draft",
+      "at": "2026-11-19T16:41:27Z",
+      "build": {
+        "adapter": "in-memory demo adapter (fictional tenant)",
+        "git_head": "638a492cc21275791decf473a742d346b67af1dd",
+        "next_build_id": "26a948cc7097",
+        "repo": "zs-business/apps/dashboard",
+        "served_build_id": "26a948cc7097",
+        "served_html_sha256": "f309607be102e8f227efc687bc1bfd1ec1640a63f184c3d4d98a19931c51583e",
+        "source_clean": true
+      },
+      "dom_sha256": "e36a529fdf284b5b592de8b64a97e7d335ac72dd374e3a9e263797584dfc210f",
+      "dom_text": "dom/draft-saved.txt",
+      "expect": "Approve and queue|Draft",
+      "observed_ok": true,
+      "receipt_id": "R04",
+      "screenshot": "shots/draft-saved.png",
+      "screenshot_sha256": "3ea5d1c38caf993f505bc000587048db4780cf6ee86a6e747382e402a3b64162",
+      "state": "draft-saved",
+      "url": "http://127.0.0.1:3231/inbox/c_5e0c1a2b-7d3f-4c8a-9b1e-000000000015",
+      "viewport": "1440x900"
+    },
+    {
+      "action": "click Approve and queue",
+      "at": "2026-11-19T16:41:29Z",
+      "build": {
+        "adapter": "in-memory demo adapter (fictional tenant)",
+        "git_head": "638a492cc21275791decf473a742d346b67af1dd",
+        "next_build_id": "26a948cc7097",
+        "repo": "zs-business/apps/dashboard",
+        "served_build_id": "26a948cc7097",
+        "served_html_sha256": "f309607be102e8f227efc687bc1bfd1ec1640a63f184c3d4d98a19931c51583e",
+        "source_clean": true
+      },
+      "dom_sha256": "119d77a55ac5aee0154c0f5dc87a5534880712bc84f3bbcb46fae7f7ababb837",
+      "dom_text": "dom/approved-queued.txt",
+      "expect": "Approved and queued",
+      "observed_ok": true,
+      "receipt_id": "R05",
+      "screenshot": "shots/approved-queued.png",
+      "screenshot_sha256": "779c80013180b5e9068f1e0ef6c319d9692c810f3c2d354dac53dcb2b97fd147",
+      "state": "approved-queued",
+      "url": "http://127.0.0.1:3231/inbox/c_5e0c1a2b-7d3f-4c8a-9b1e-000000000015",
+      "viewport": "1440x900"
+    },
+    {
+      "action": "click nav link Agents",
+      "at": "2026-11-19T16:41:30Z",
+      "build": {
+        "adapter": "in-memory demo adapter (fictional tenant)",
+        "git_head": "638a492cc21275791decf473a742d346b67af1dd",
+        "next_build_id": "26a948cc7097",
+        "repo": "zs-business/apps/dashboard",
+        "served_build_id": "26a948cc7097",
+        "served_html_sha256": "f309607be102e8f227efc687bc1bfd1ec1640a63f184c3d4d98a19931c51583e",
+        "source_clean": true
+      },
+      "dom_sha256": "41c5d0c8d926e9d67b1ed3464155dd0339c8a902f79ba16b4158b52e0d183b10",
+      "dom_text": "dom/agents.txt",
+      "expect": "Inquiry follow-up",
+      "observed_ok": true,
+      "receipt_id": "R06",
+      "screenshot": "shots/agents.png",
+      "screenshot_sha256": "e99fd0bbe5b3f5609b382da5b84702f74ce8f8744e0f534e22f8222fe0ac53da",
+      "state": "agents",
+      "url": "http://127.0.0.1:3231/agents",
+      "viewport": "1440x900"
+    },
+    {
+      "action": "set viewport 390x844, click nav link Inbox",
+      "at": "2026-11-19T16:41:31Z",
+      "build": {
+        "adapter": "in-memory demo adapter (fictional tenant)",
+        "git_head": "638a492cc21275791decf473a742d346b67af1dd",
+        "next_build_id": "26a948cc7097",
+        "repo": "zs-business/apps/dashboard",
+        "served_build_id": "26a948cc7097",
+        "served_html_sha256": "f309607be102e8f227efc687bc1bfd1ec1640a63f184c3d4d98a19931c51583e",
+        "source_clean": true
+      },
+      "dom_sha256": "d5f2e06ffb164afebab7b40db9cdc150bd6b1c59e20cc092eac3f3d988182bd5",
+      "dom_text": "dom/phone-inbox.txt",
+      "expect": "Linnea Castellanos",
+      "observed_ok": true,
+      "receipt_id": "R07",
+      "screenshot": "shots/phone-inbox.png",
+      "screenshot_sha256": "5999b797129d59807b7b9b166481ddccee13c418b37f711c648661bb52242286",
+      "state": "phone-inbox",
+      "url": "http://127.0.0.1:3231/inbox",
+      "viewport": "390x844"
+    }
+  ],
+  "schema": "product-capture-1",
+  "seconds": 12.5,
+  "source": {
+    "kind": "internal_rehearsal",
+    "label_on_screen": "pilot build, invented business",
+    "what": "zs-business owner dashboard, demo adapter, fictional tenant 'Halden & Rowe Fine Jewelry'",
+    "why": "the ZAB-39 demo is not built yet; the real dashboard build stands in until it is"
+  },
+  "tool": "agent-browser (own session zab68-product-capture)",
+  "url": "http://127.0.0.1:3231",
+  "viewports": {
+    "desktop": "1440x900",
+    "phone": "390x844 @2x"
+  }
+}

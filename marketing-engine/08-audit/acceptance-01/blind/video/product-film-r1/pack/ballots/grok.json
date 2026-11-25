@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "t=0.5s",
+          "note": "The first frame is labeled PRODUCT FILM and reads 'A customer asks. A person decides.' over a dark object, so the premise is immediate; the line 'Drawn from real captures of the pilot build.' is very faint."
+        },
+        "pacing_structure": {
+          "at": "t=23s",
+          "note": "The film moves from the inbox to the draft that waits at t=23s and to the approve click at t=35.5s; the only dead cut is the black frame at t=13s."
+        },
+        "phone_readability": {
+          "at": "t=35.5s",
+          "note": "The headline and the purple Approve and queue button are large and high contrast; the smallest lines are the email under Linnea's name and 'Drafted by mara@haldenrowe.example'."
+        },
+        "truthful_proof": {
+          "at": "t=35.5s",
+          "note": "A pointer sits on Approve and queue while the reply is still marked DRAFT and the Fri, Nov 20, 3:00 PM showroom booking stays in the thread; the following frames switch that message to APPROVED AND QUEUED."
+        },
+        "visual_continuity": {
+          "at": "t=13s",
+          "note": "The inbox list at t=10.5s and the thread card at t=15.5s share the same dark split layout, serif headlines, and SIMPLIFIED RECREATION badge, but t=13s is a full black frame."
+        },
+        "voice": {
+          "at": "t=33s",
+          "note": "The spoken line on this frame, 'Nothing sends until a person says yes,' is specific to this approval rule and is a line worth keeping."
+        }
+      },
+      "last_third": "After the helpers card and the phone-width inbox, it ends on a disclosure card: 'A simplified recreation of the real build,' with NAME PENDING and PRICE PENDING, and no direct ask.",
+      "last_third_at": "t=64.7s",
+      "saw": "A dark 65-second landscape film in eight numbered chapters that shows a jewelry inbox, Linnea Castellanos's sapphire-halo request and booked showroom visit, a draft that waits, a pointer on Approve and queue, then a phone-width inbox and an end card.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 3,
+        "voice": 5
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "t=0.5s",
+          "note": "Large left-aligned type reads 'A customer asks. A person decides.' and 'Drawn from real captures of the pilot build.' on an otherwise empty white field; the inbox screenshot arrives at t=5.5s."
+        },
+        "pacing_structure": {
+          "at": "t=33s",
+          "note": "The approved inbox state is unchanged from t=33s through t=40.5s, and the agents page then holds from t=43s through t=50.5s, so each chapter sits for about eight seconds."
+        },
+        "phone_readability": {
+          "at": "t=28s",
+          "note": "The left headline is large, but the smallest text is the screenshot's nav, message body, and Approve and queue button, all scaled into the right half."
+        },
+        "truthful_proof": {
+          "at": "t=38s",
+          "note": "The right side is a real inbox capture of Linnea's thread with an 'Approved. The reply is queued for delivery.' toast, but the whole app is shrunk so the approval step is hard to inspect."
+        },
+        "visual_continuity": {
+          "at": "t=8s",
+          "note": "The t=8s inbox slide and the t=33s approval slide use the same white field, left headline, and right screenshot; the end card at t=60.5s drops the screenshot and leaves empty white."
+        },
+        "voice": {
+          "at": "t=33s",
+          "note": "The line 'Nothing sends until a person says yes.' is spoken over this frame and is specific to the approval rule."
+        }
+      },
+      "last_third": "It holds the agents settings, cuts to a narrow phone inbox, and ends on a white card that only says this is a simplified recreation and that the name and price are not shown yet.",
+      "last_third_at": "t=64.7s",
+      "saw": "A white 65-second landscape film that pairs the same chapter headlines with small screenshots of a Halden & Rowe inbox, a draft and approval toast, an agents page, and a narrow phone inbox, then a text-only recreation line.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "t=0s",
+          "note": "The first frame is only the placeholder 'Company Name,' and by t=2s the card still says 'Our Values,' so a viewer cannot tell what the product is."
+        },
+        "pacing_structure": {
+          "at": "t=8s",
+          "note": "After t=2s each slogan holds about six seconds, from Our Services at t=8s to Why Choose Us at t=14s, with no setup, turn, or payoff."
+        },
+        "phone_readability": {
+          "at": "t=0s",
+          "note": "The only text is a large centered 'Company Name'; every card is one centered slogan and nothing else."
+        },
+        "truthful_proof": {
+          "at": "t=8s",
+          "note": "'Our Services' is a centered claim with no product, screen, person, or step behind it."
+        },
+        "visual_continuity": {
+          "at": "t=0s",
+          "note": "t=0s and t=26s are the same blue-border white card and centered dark type, a repeated title-card template with no subject."
+        },
+        "voice": {
+          "at": "t=0s",
+          "note": "The spoken track opens 'Welcome to Company Name. Our mission is to provide excellent service,' placeholder brochure copy."
+        }
+      },
+      "last_third": "It shows 'Contact Us' and then 'Thank You,' a generic sign-off with no product payoff.",
+      "last_third_at": "t=26s",
+      "saw": "Seven white title cards with a blue border and one centered dark line each: Company Name, Our Mission, Our Values, Our Services, Why Choose Us, Contact Us, and Thank You.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "t=0s",
+          "note": "The opener is the claim 'THE #1 BEST SOLUTION,' and t=2s is 'TRUSTED BY MILLIONS,' with no product named."
+        },
+        "pacing_structure": {
+          "at": "t=14s",
+          "note": "Each slogan, including GUARANTEED SUCCESS at t=14s, holds until the next card six seconds later, with no story turn."
+        },
+        "phone_readability": {
+          "at": "t=8s",
+          "note": "'REVOLUTIONARY TECHNOLOGY' is large yellow on black and centered as the entire frame."
+        },
+        "truthful_proof": {
+          "at": "t=14s",
+          "note": "'GUARANTEED SUCCESS' is on screen with no product, screen, customer, or approval step anywhere in the film."
+        },
+        "visual_continuity": {
+          "at": "t=0s",
+          "note": "t=0s and t=26s are the same black field and centered yellow type; only the words change."
+        },
+        "voice": {
+          "at": "t=0s",
+          "note": "The spoken line 'The number one best solution in the world' matches the card and is a brand superlative, not a person's account of a step."
+        }
+      },
+      "last_third": "It says 'THE FUTURE IS HERE' and then 'JOIN NOW,' a generic ask with no product and no approval step.",
+      "last_third_at": "t=26s",
+      "saw": "Seven black title cards with centered yellow slogans: THE #1 BEST SOLUTION, 10X YOUR RESULTS, TRUSTED BY MILLIONS, REVOLUTIONARY TECHNOLOGY, GUARANTEED SUCCESS, THE FUTURE IS HERE, and JOIN NOW.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "t=0s",
+          "note": "The first frame asks 'Are you READY to level up?' and t=2s says most people never reach their full potential, a generic hook that never names a product."
+        },
+        "pacing_structure": {
+          "at": "t=8s",
+          "note": "After the rocket blip, each slogan holds about six seconds, from the secret line at t=8s to the mindset line at t=14s, with no product structure."
+        },
+        "phone_readability": {
+          "at": "t=8s",
+          "note": "The smallest text is the wrapped centered line 'Here is the secret nobody tells you,' large white type and the only thing on the frame."
+        },
+        "truthful_proof": {
+          "at": "t=0.5s",
+          "note": "The only non-type image is a small rocket emoji on the gradient, with no screen, inbox, draft, or approval."
+        },
+        "visual_continuity": {
+          "at": "t=0.5s",
+          "note": "The rocket frame drops the white type that every other card uses; t=0s and t=2s match each other as centered white type on the same gradient."
+        },
+        "voice": {
+          "at": "t=0s",
+          "note": "The track says 'Hey guys, are you ready to level up your business?' which sounds spoken and is still a stock opener anyone could use."
+        }
+      },
+      "last_third": "It says 'Take action today!' and ends on 'Like and subscribe!,' a channel ask with no product payoff.",
+      "last_third_at": "t=26s",
+      "saw": "A purple-to-blue gradient sequence of centered white slogans, with a rocket emoji at t=0.5s, running from 'Are you READY to level up?' to 'Like and subscribe!'",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 457.589
+  },
+  "modality": "frames",
+  "model": "grok-4.7",
+  "pack_id": "run-video-435d0d20",
+  "pack_sha256": "5f802a3230162785307e2efc0ecd498891d34f35f8addf9f8b182ec3c553f780",
+  "ranking": [
+    "A",
+    "B",
+    "E",
+    "C",
+    "D"
+  ],
+  "run_id": "judge-20261120T041238Z-56e341"
+}

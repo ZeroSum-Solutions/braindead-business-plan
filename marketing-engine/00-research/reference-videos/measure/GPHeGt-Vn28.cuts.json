@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "video": "media/GPHeGt-Vn28.mp4",
+ "start": 0,
+ "end": 12.614,
+ "fps": 23.976,
+ "cuts": [
+  { "t": 8.217, "frame": 197, "change": 44.5 },
+  { "t": 12.429, "frame": 298, "change": 35.6 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 8.217, "seconds": 8.22 },
+  { "start": 8.217, "end": 12.429, "seconds": 4.21 },
+  { "start": 12.429, "end": 12.614, "seconds": 0.19 }
+ ],
+ "_meta": { "version": "0.9.72", "latestVersion": "0.9.72", "updateAvailable": false, "checkedAt": "2026-11-20T08:55:19.192Z", "skillsOutdated": 2, "skillsMissing": 0 }
+}

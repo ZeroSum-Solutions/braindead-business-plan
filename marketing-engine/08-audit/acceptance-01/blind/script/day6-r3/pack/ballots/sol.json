@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We just made the boldest call of our whole company, and it's a game-changer!",
+          "note": "A stock hype hook delays both the speaker's identity and the actual decision."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow's topic is the launch plan.",
+          "note": "The script reaches a relevant final question, but its roughly 130 words exceed a natural 35-second delivery; cuts and shots are absent."
+        },
+        "phone_readability": {
+          "at": "If you take the refund, your account data is deleted.",
+          "note": "This consequence is clear by ear, although the surrounding hype and longer list make the delivery less natural."
+        },
+        "truthful_proof": {
+          "at": "Here's the revolutionary part: there is no free trial.",
+          "note": "The decision is supported, but 'revolutionary,' 'boldest' and 'game-changer' have no supporting evidence."
+        },
+        "visual_continuity": {
+          "at": "We said no to a free trial, no to a cheaper first month, and no to a higher first month.",
+          "note": "The rejected options follow the chosen terms, but repeat the earlier rejection of a trial without advancing the explanation."
+        },
+        "voice": {
+          "at": "It's simply the fairest way to start.",
+          "note": "An interchangeable promotional verdict replaces a personal explanation of the decision."
+        }
+      },
+      "last_third": "The closing section declares the policy fairest without support, previews the launch topic and finishes with a relevant choice.",
+      "last_third_at": "It's simply the fairest way to start.",
+      "saw": "The item contains a spoken script covering the payment decision and refund terms, without a cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 6 of our 58-day build in public series.",
+          "note": "The welcome is throat-clearing; the first sentence gives the series context but withholds the speaker and today's subject."
+        },
+        "pacing_structure": {
+          "at": "Would you rather have a free trial or a 14-day refund?",
+          "note": "The ending asks a concrete question, but the script runs beyond 35 seconds at a natural pace and supplies no cuts or shots."
+        },
+        "phone_readability": {
+          "at": "No questions asked. And if they take the refund, their account data is deleted.",
+          "note": "Short clauses make the promise and its consequence easy to follow aloud."
+        },
+        "truthful_proof": {
+          "at": "Customers will get a 14-day money-back promise.",
+          "note": "The concrete duration and subsequent deletion condition match the supplied facts. 'Today' adds timing the facts do not establish."
+        },
+        "visual_continuity": {
+          "at": "Next, the launch plan. Thanks for watching, and follow along for more.",
+          "note": "The policy explanation follows one thread, but the promotional farewell interrupts the move into the viewer's question."
+        },
+        "voice": {
+          "at": "Thanks for watching, and follow along for more.",
+          "note": "The stock closing and factual recital provide little individual point of view."
+        }
+      },
+      "last_third": "The ending names the rejected options, then inserts a follow request before the specific refund-versus-trial question.",
+      "last_third_at": "Next, the launch plan. Thanks for watching, and follow along for more.",
+      "saw": "The item contains a spoken introduction, the chosen refund and payment terms, the rejected options and a closing question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our refund has one catch.",
+          "note": "The curiosity hook names refunds but leaves the speaker and series unidentified, while 'catch' suggests a qualification before explaining deletion."
+        },
+        "pacing_structure": {
+          "at": "Would you choose a refund over a free trial?",
+          "note": "Deletion supplies the turn and the question lands on the decision, but the cuts total 26 seconds against a 35-second target; the spoken series introduction also omits Day 6 and 58 days."
+        },
+        "phone_readability": {
+          "at": "Instead, we chose a 14-day refund policy, with no questions asked.",
+          "note": "The short sentence communicates the duration and promise cleanly by ear."
+        },
+        "truthful_proof": {
+          "at": "On November 17, we decided against a free trial.",
+          "note": "November 17 is not among the permitted facts. A linked log and instructions to film it do not establish its contents within the supplied evidence."
+        },
+        "visual_continuity": {
+          "at": "Under that policy, a refund means deleting the account data.",
+          "note": "This directly resolves the opening 'catch,' and the planned close-ups follow the same decision-to-consequence thread."
+        },
+        "voice": {
+          "at": "Our refund has one catch.",
+          "note": "There is a discernible editorial angle around deletion, but little personal reasoning beyond that hook."
+        }
+      },
+      "last_third": "The final shot returns to the builder for the question, giving the close a clear visual destination.",
+      "last_third_at": "4. Front-facing shot across the desk: builder looks up from the laptop toward the camera for the ending question (about 6 seconds).",
+      "saw": "The item contains a short spoken script, timed cuts, screen text and a phone shot plan built around a decision log.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this one is for you.",
+          "note": "The explicitly stock hook gives no speaker, subject or concrete reason to listen."
+        },
+        "pacing_structure": {
+          "at": "So tell me, what would make you trust a new product enough to pay for it?",
+          "note": "The question is answerable, but the motivational opening consumes time and the ending broadens away from the specific policy; no cuts or shot plan are supplied."
+        },
+        "phone_readability": {
+          "at": "Instead, customers get a money-back promise, no questions asked, and if they take the refund, we delete their account data.",
+          "note": "The words are plain, but several conditions are packed into one long spoken sentence."
+        },
+        "truthful_proof": {
+          "at": "Here is the truth nobody tells you: building a business is hard, and the best thing you can do is make good decisions and stick with them.",
+          "note": "The universal claim and 'best thing' advice have no supplied support."
+        },
+        "visual_continuity": {
+          "at": "Remember, trust matters more than tricks.",
+          "note": "The script jumps from account deletion to a moral slogan without explaining the connection."
+        },
+        "voice": {
+          "at": "Remember, trust matters more than tricks.",
+          "note": "This generic maxim could belong to almost any business account and implies an unsupported judgment about alternatives."
+        }
+      },
+      "last_third": "The close leaves the policy for a broad trust slogan and question, without stating the 14-day duration.",
+      "last_third_at": "Remember, trust matters more than tricks.",
+      "saw": "The item contains a motivational opening, a trial-and-refund decision and a final question about trusting a new product.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We decided there will be no free trial.",
+          "note": "The decision is immediate and concrete, but the first sentence does not identify who is speaking."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, we talk about our launch plan.",
+          "note": "The choice-to-policy turn works, but roughly 145 words exceed the 35-second brief, no cut sheet is supplied, and the final line comes after the viewer question."
+        },
+        "phone_readability": {
+          "at": "You pay the normal rate for your first month.",
+          "note": "Direct address and plain words make the payment rule easy to understand aloud."
+        },
+        "truthful_proof": {
+          "at": "If you take the refund, we delete your account data.",
+          "note": "The consequence, 14-day duration and normal first-month rate match the supplied facts. The comparative judgment about honesty is explicitly framed as opinion."
+        },
+        "visual_continuity": {
+          "at": "Today's decision is about how you start with us.",
+          "note": "This restates the topic after the hook and introduction; removing it would leave the argument intact."
+        },
+        "voice": {
+          "at": "We think that is simpler and more honest than a trial.",
+          "note": "This gives the founders a stated point of view, although it does not explain why they hold it."
+        }
+      },
+      "last_third": "The close moves from the specific deletion consequence into an opinion, a comment request and a preview, weakening the question's finality.",
+      "last_third_at": "Would you rather try something free, or have a clear refund promise? Tell us in the comments.",
+      "saw": "The item contains a direct decision hook, founder and series context, rejected options, refund terms and a launch-plan preview.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 70.824
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-530b55fc",
+  "pack_sha256": "4206b7671350ae02c2460bbf6cb7b557c76937d88021b35b65fd27b9f1bdb7de",
+  "ranking": [
+    "E",
+    "B",
+    "C",
+    "A",
+    "D"
+  ],
+  "run_id": "judge-20261120T071612Z-758e43"
+}

@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Videos that promise a concrete, hands-on result",
+          "note": "The opening states the issue's finding and ties it to this week's need to be findable and to show real work. The phrase 'AI search keeps drawing attention' is vague, so this is a 4 and not a 5."
+        },
+        "pacing_structure": {
+          "at": "Watch AI in developer workflows first, since 13 independent sources point to it",
+          "note": "Each section opens with an editor's lead line, then detail, then a so-what. The sections follow the brief's order and the strongest item comes first in each."
+        },
+        "phone_readability": {
+          "at": "Rise score 2.17x = (12 + 1) / (5.0 + 1).",
+          "note": "The bold leads help scanning. The formula lines, inline long URLs and lowercase signal labels make several items slow to read on a phone."
+        },
+        "truthful_proof": {
+          "at": "No action for us yet: none of our site checks relates to this.",
+          "note": "Every item has an openable link and real counts. Two of the three AEO changes give no site implication, which the brief requires. The first AEO item links purchase intent to Organization JSON-LD with a weak argument."
+        },
+        "visual_continuity": {
+          "at": "Start with idea 1, the Jasper check, because it ties our own site to the fastest-rising term",
+          "note": "The ideas draw on the keyword, signal, outlier and AEO sections above them, so the issue holds one thread from research to what to film."
+        },
+        "voice": {
+          "at": "A report claims AI answers cut search traffic, so we open our own analytics and read what is actually there.",
+          "note": "The editor tests a third-party claim against the team's own data instead of repeating it. The section leads also rank priorities."
+        }
+      },
+      "last_third": "The issue ends on concrete, filmable ideas tied to evidence, then an honest methods note that says the creator watchlist is still unapproved.",
+      "last_third_at": "The creator watchlist behind the outliers is still a proposal",
+      "saw": "A dated weekly digest with five YouTube outliers carrying view multiples and watch links, five signal clusters with two linked sources each, five Hacker News keyword counts with query links, three AEO items with a site-check list, ten ranked ideas with footage, reasons and links, and a methods note.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Weekly Intel Digest: Your Update for the Week",
+          "note": "The title and intro are generic and say nothing about what this issue found."
+        },
+        "pacing_structure": {
+          "at": "Footage to capture: [real footage]",
+          "note": "Ten identical idea rows give no ranking and no rhythm. The item is all padding."
+        },
+        "phone_readability": {
+          "at": "Save time with curated research",
+          "note": "The lines are short, but every row repeats the same filler, so there is nothing to scan for."
+        },
+        "truthful_proof": {
+          "at": "Hook: [hook]. Why it worked: clear value and a strong opening for the viewer. Source: [link]",
+          "note": "Every source is a placeholder, so no item can be opened or checked."
+        },
+        "visual_continuity": {
+          "at": "Change: [description]. For our site: update the relevant page.",
+          "note": "The sections follow the brief's order. The items are identical stubs with no thread between them."
+        },
+        "voice": {
+          "at": "We remain committed to helping the team deliver consistent, high-quality content every day.",
+          "note": "This is a stock corporate line with no editorial judgment."
+        }
+      },
+      "last_third": "The issue ends on placeholder ideas and a boilerplate thank-you, so it runs out of steam completely.",
+      "last_third_at": "Thank you for reading. We remain committed",
+      "saw": "A template whose every section is filled with bracket placeholders such as [hook], [link] and [count], with a generic intro and a stock sign-off.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "The Most Game-Changing Edition Yet",
+          "note": "The title is hype that the brief bans, and the intro makes promises without saying what the issue contains."
+        },
+        "pacing_structure": {
+          "at": "Capture a rejected idea and why we dropped it. It is pure gold.",
+          "note": "Every item ends on the same superlative, so there is no ranking and no real so-what."
+        },
+        "phone_readability": {
+          "at": "A tiny demo with massive payoff. Nothing else comes close.",
+          "note": "The lines are short and quick to scan. They have no bold leads and hold no usable content."
+        },
+        "truthful_proof": {
+          "at": "The top term is exploding and is the biggest opportunity this week.",
+          "note": "No term, no count and no link are given. The claims are invented and misleading."
+        },
+        "visual_continuity": {
+          "at": "Everyone is moving to AI-first workflows, and the shift is unstoppable.",
+          "note": "The sections follow the brief's order, but the ideas do not connect to any signal or term."
+        },
+        "voice": {
+          "at": "This issue is the best field guide to our space on the market",
+          "note": "The voice is confident hype that breaks the brief's rules. It is not editorial judgment."
+        }
+      },
+      "last_third": "The issue ends on a hype claim that every idea is built to win, which offers nothing to keep.",
+      "last_third_at": "Every one of these ideas is built to win",
+      "saw": "A digest that fills every section with unsourced hype claims (game-changing, unstoppable, revolutionary) and gives no names, numbers or links.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world",
+          "note": "This is the generic intro the brief names as a defect, so the score is capped at 2."
+        },
+        "pacing_structure": {
+          "at": "Rank ideas by how much real footage you already have or can capture quickly.",
+          "note": "It explains methods instead of giving ranked items, so the issue has no lead-detail-so-what rhythm."
+        },
+        "phone_readability": {
+          "at": "Look at the videos in your space that did far better than the creator's usual work.",
+          "note": "Each section is a dense multi-sentence paragraph, which is a wall of text on a phone."
+        },
+        "truthful_proof": {
+          "at": "AI search tools are changing how pages are found and cited.",
+          "note": "It names no specific change, source or figure. The whole issue has no links."
+        },
+        "visual_continuity": {
+          "at": "The common thread is discipline.",
+          "note": "The sections follow the brief's order, and the editor's note states a thread."
+        },
+        "voice": {
+          "at": "Copy the structure, never the words.",
+          "note": "It has some judgment, but as generic advice it could fit any week or any team."
+        }
+      },
+      "last_third": "The editor's note gives a sensible principle, but nothing is specific to this week.",
+      "last_third_at": "The common thread is discipline.",
+      "saw": "Five paragraphs of general advice on how to find outliers, signals, terms, AI search changes and ideas, plus an editor's note. It contains no actual videos, sources, counts or links.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This issue says that videos opening on a real result are doing best in our space",
+          "note": "The opening states the issue's two claims and why they matter this week. Nothing in the issue proves them."
+        },
+        "pacing_structure": {
+          "at": "Answer engines quote the first direct answer on a page.",
+          "note": "The AEO items follow a clean change-then-action rhythm. The outlier and term sections are hollow and pad the issue."
+        },
+        "phone_readability": {
+          "at": "A failed task and its fix. Capture the error and the repair.",
+          "note": "The items are one or two short sentences and scan in seconds. They have no bold leads."
+        },
+        "truthful_proof": {
+          "at": "Viewers ask for build logs more than tool reviews.",
+          "note": "This claim is supported only by fake example.com links, which is misleading. The terms and counts are placeholders."
+        },
+        "visual_continuity": {
+          "at": "Fits signal 1.",
+          "note": "Each idea points back explicitly to a signal, outlier, term or AEO change, so the issue holds a clear thread."
+        },
+        "voice": {
+          "at": "We should add FAQ markup to our most visited pages.",
+          "note": "The issue gives direct recommendations, but the outlier and signal sections read as neutral assertions."
+        }
+      },
+      "last_third": "The ranked ideas connect well to earlier sections. Their evidence links are fake, so the issue ends on structure without proof.",
+      "last_third_at": "A comment turned into a video. Capture the real comment.",
+      "saw": "A dated digest with a specific thesis in the opening, sections in the brief's order, and ideas that point back to signals and changes. Every hook, term and count is a placeholder and every link goes to example.com.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 71.803
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-digest-7d0f9bce",
+  "pack_sha256": "0c172017bda77f6366d0e6fc14130ef867aa0f2be3e505a02d4f391b47d5063f",
+  "ranking": [
+    "A",
+    "E",
+    "D",
+    "B",
+    "C"
+  ],
+  "run_id": "judge-20261120T035611Z-37c44a"
+}

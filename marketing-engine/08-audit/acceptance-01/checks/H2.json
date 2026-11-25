@@ -1,0 +1,168 @@
+{
+  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "artefacts": [],
+  "blocker": "CODE gate: 08-audit/checks/H2.py changed since its Sol review (record 144d8701e720, now de10cda53e88)",
+  "check_file": "08-audit/checks/H2.py",
+  "checked_at": "2026-11-20T18:11:15Z",
+  "code_gate": {
+    "check_sha256": "de10cda53e883d6056bc831ba7c65cc3dc9d2101f283fab4974d7ce163e9f2a5",
+    "core_ok": false,
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/__init__.py', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py']",
+    "ok": false,
+    "reason": "08-audit/checks/H2.py changed since its Sol review (record 144d8701e720, now de10cda53e88)"
+  },
+  "command": "bin/engine verify H2",
+  "commands": [
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "test",
+        "--only",
+        "learn"
+      ],
+      "output_sha256": "cc9f8c02f554e723615bb4ab4c96a238976995be8b4457a2f87504907ce01929",
+      "output_tail": "....................................................\n----------------------------------------------------------------------\nRan 52 tests in 2.369s\n\nOK\n",
+      "rc": 0,
+      "secs": 2.5,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "H2",
+  "inputs": {
+    "07-outputs/acceptance-01/learning/dashboard.html": "a75731a54fda9b264448a4fe3d884eaf0b75f6aef6f12e5799737ea2daa37adb",
+    "07-outputs/acceptance-01/learning/human-H2.md": "6bd3cc930bd4c9e2d6ec8afed1f949e1cbe1ac5f0e4e0cafd89f669aae1b083b",
+    "07-outputs/acceptance-01/learning/input-snapshot.json": "ee0f6eb56822b817fffda982282443623a505e0e2372ad3db3ef7ac2d6c3632f",
+    "07-outputs/acceptance-01/learning/input-snapshot/data/_rehearsal/experiments.jsonl": "bbca4fed40504c825912633589edb294f2d15fec881040796fc9606b20d8c012",
+    "07-outputs/acceptance-01/learning/input-snapshot/data/_rehearsal/metrics.jsonl": "27f9da451f9ad978ea35112325243ecc33c7725b0fcd3084e1e8df2d89599db9",
+    "07-outputs/acceptance-01/learning/input-snapshot/data/_rehearsal/posts.jsonl": "aefc1f4dfd580b42b1c9072569f3d7f7478ad722c558193dfaf94aa7a2262bec",
+    "07-outputs/acceptance-01/learning/input-snapshot/data/_rehearsal/reviews.jsonl": "5ad22f1da65793d71c1350c73a9c5c1b913136bc6c43051564810684325728bf",
+    "07-outputs/acceptance-01/learning/input-snapshot/data/_rehearsal/scripts.jsonl": "a904e47fcc12cfdc2765d51cf3bac31932186f357775d7df32b65de96170ff16",
+    "07-outputs/acceptance-01/learning/input-snapshot/data/_rehearsal/specs.jsonl": "f7bc9adbe1dca1ee55777d3ac294275553e5af3743e18ef675a05d0b30fec49c",
+    "07-outputs/acceptance-01/learning/input-snapshot/data/aeo_checks.jsonl": "f09372b22fcfa4e7d2805e29282e896d5f7d6c5056b8bd0df61d0eea0d2e1c21",
+    "07-outputs/acceptance-01/learning/input-snapshot/data/approvals.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "07-outputs/acceptance-01/learning/input-snapshot/data/assets.jsonl": "44d203ef3b0b72554ecbc8cb72f46e4929b3f54ae6e8b4217b55e838326fce1f",
+    "07-outputs/acceptance-01/learning/input-snapshot/data/judgements.jsonl": "bc13516a84155eb5b925c226099e17416430cafaa6eaca40723d0faba3572dcc",
+    "07-outputs/acceptance-01/learning/input-snapshot/data/metrics.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "07-outputs/acceptance-01/learning/input-snapshot/data/posts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "07-outputs/acceptance-01/learning/input-snapshot/data/renders.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "07-outputs/acceptance-01/learning/input-snapshot/data/scripts.jsonl": "b285651f84ef58d35b9dff695582c888caf0d33022a330a125b0b1fb12820810",
+    "07-outputs/acceptance-01/learning/manifest.json": "81083afb124f82e3a9c7320a35355cbbf4d58d682455a7ab0c15afa5682ae94f",
+    "07-outputs/acceptance-01/learning/monday.md": "dd1a629bf9719751621ddbf7b64178e420c3d2f537fe98f583d888888b9e9e8e",
+    "07-outputs/acceptance-01/learning/review.facts.json": "8c2a9e43a0d430cd0e714170a2ce60310bae103ab7c6a44e65a524c99d9fffef"
+  },
+  "inputs_sha256": "aef5ba3353c5532ce6b0bff5cff852a4c776427627022de3c54a72f1dcaf143d",
+  "judge": "CMD plus HUMAN (Monday review read-through)",
+  "kind": "row",
+  "observed": "ok dashboard.html has its five sections in this order: business measures, content learning, rehearsal view, production counts, checks (['business', 'content', 'rehearsal', 'production', 'checks']); ok the business section carries paid pilots, accepted work, cash, booked calls and the citation count, and comes before every asset count (production figures outside their trailing section []); ok every occurrence of every rehearsal figure sits inside the rehearsal view, which is labelled internal rehearsal; no figure id appears twice (86 rehearsal figures; outside []; duplicate ids []); ok dashboard.html loads nothing from outside (no src, href, action, import or url that is not # or data:) ([]); ok every figure's complete visible text equals its data-value (rounded to the digits shown) (109 figures; mismatches []); ok every figure has one row in the checks table; numeric figures have printed SQL or a known export or derived source recomputed here (109 rows, 109 figures; missing rows []; numbers without SQL []); ok every business-export figure equals its independently validated field in data/business_export.json (missing or invalid values are unavailable) (7 export figures; wrong []); ok every non-lift figure has a supported meaning and equals an independent source-row recompute, regardless of its printed SQL (unsupported or wrong figures []); ok every derived rehearsal figure (each lift at 7 d and the winner, loser and no-lift counts) equals a recompute from the JSONL rows at the time the page states (51 derived figures; wrong []); ok every figure whose SQL the page prints (50, which includes any 10 a spot check could pick) equals that SQL, run read-only (SELECT only) on an index this check rebuilt from the JSONL rows in a temp dir, and each query reads a table (50 queries run; mismatches []; queries that read no table []); ok the 7 d view counts on the page equal the values recomputed here from the rehearsal metrics rows, and the production asset count equals the rows of data/assets.jsonl (24 view figures; wrong []; assets on page 20, in data 20); ok calibration matches independently recomputed eligible pairs and correlations; below 30 eligible posts it is not tuned (eligible pairs 0; needed 30); ok every numeric view and lift cell and every winner/loser class in monday.md equals the complete source-row recompute (wrong cells []); ok every winner and loser in monday.md is a rehearsal post with a spec, and each shared field named holds on every one of their specs (2 winners, 2 losers; 12 shared fields checked; problems []); ok monday.md lists winners and losers (each with a shared-fields line), exactly one experiment with a stop rule and a variable, three numbered changes with evidence, and 'not tuned' while fewer than 30 posts exist (2 winners, 2 losers; 24 posts; changes ['1', '2', '3']); ok monday.md is marked as an internal rehearsal and applies nothing (a person decides; no change is marked applied) (); ok the package's figures come from its fro",
+  "parts": [
+    {
+      "detail": "['business', 'content', 'rehearsal', 'production', 'checks']",
+      "name": "dashboard.html has its five sections in this order: business measures, content learning, rehearsal view, production counts, checks",
+      "ok": true
+    },
+    {
+      "detail": "production figures outside their trailing section []",
+      "name": "the business section carries paid pilots, accepted work, cash, booked calls and the citation count, and comes before every asset count",
+      "ok": true
+    },
+    {
+      "detail": "86 rehearsal figures; outside []; duplicate ids []",
+      "name": "every occurrence of every rehearsal figure sits inside the rehearsal view, which is labelled internal rehearsal; no figure id appears twice",
+      "ok": true
+    },
+    {
+      "detail": "[]",
+      "name": "dashboard.html loads nothing from outside (no src, href, action, import or url that is not # or data:)",
+      "ok": true
+    },
+    {
+      "detail": "109 figures; mismatches []",
+      "name": "every figure's complete visible text equals its data-value (rounded to the digits shown)",
+      "ok": true
+    },
+    {
+      "detail": "109 rows, 109 figures; missing rows []; numbers without SQL []",
+      "name": "every figure has one row in the checks table; numeric figures have printed SQL or a known export or derived source recomputed here",
+      "ok": true
+    },
+    {
+      "detail": "7 export figures; wrong []",
+      "name": "every business-export figure equals its independently validated field in data/business_export.json (missing or invalid values are unavailable)",
+      "ok": true
+    },
+    {
+      "detail": "unsupported or wrong figures []",
+      "name": "every non-lift figure has a supported meaning and equals an independent source-row recompute, regardless of its printed SQL",
+      "ok": true
+    },
+    {
+      "detail": "51 derived figures; wrong []",
+      "name": "every derived rehearsal figure (each lift at 7 d and the winner, loser and no-lift counts) equals a recompute from the JSONL rows at the time the page states",
+      "ok": true
+    },
+    {
+      "detail": "50 queries run; mismatches []; queries that read no table []",
+      "name": "every figure whose SQL the page prints (50, which includes any 10 a spot check could pick) equals that SQL, run read-only (SELECT only) on an index this check rebuilt from the JSONL rows in a temp dir, and each query reads a table",
+      "ok": true
+    },
+    {
+      "detail": "24 view figures; wrong []; assets on page 20, in data 20",
+      "name": "the 7 d view counts on the page equal the values recomputed here from the rehearsal metrics rows, and the production asset count equals the rows of data/assets.jsonl",
+      "ok": true
+    },
+    {
+      "detail": "eligible pairs 0; needed 30",
+      "name": "calibration matches independently recomputed eligible pairs and correlations; below 30 eligible posts it is not tuned",
+      "ok": true
+    },
+    {
+      "detail": "wrong cells []",
+      "name": "every numeric view and lift cell and every winner/loser class in monday.md equals the complete source-row recompute",
+      "ok": true
+    },
+    {
+      "detail": "2 winners, 2 losers; 12 shared fields checked; problems []",
+      "name": "every winner and loser in monday.md is a rehearsal post with a spec, and each shared field named holds on every one of their specs",
+      "ok": true
+    },
+    {
+      "detail": "2 winners, 2 losers; 24 posts; changes ['1', '2', '3']",
+      "name": "monday.md lists winners and losers (each with a shared-fields line), exactly one experiment with a stop rule and a variable, three numbered changes with evidence, and 'not tuned' while fewer than 30 posts exist",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "monday.md is marked as an internal rehearsal and applies nothing (a person decides; no change is marked applied)",
+      "ok": true
+    },
+    {
+      "detail": "cutoff 2026-11-20T11:05:32Z; 14 frozen files, states ['unchanged']; manifest ok True; problems []",
+      "name": "the package's figures come from its frozen input snapshot: manifest.json verifies, and every frozen JSONL copy is an unchanged prefix of its live file",
+      "ok": true
+    },
+    {
+      "detail": "failed []",
+      "name": "learn verify's own H2 checks, run fresh here on the written files, list no failed check",
+      "ok": true
+    },
+    {
+      "detail": "ran 52 tests, 0 skipped, 0 expected failures; exit 0",
+      "name": "engine test --only learn",
+      "ok": true
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`O/learning/`, `A/checks/H2.json`",
+  "requirement": "`O/learning/dashboard.html` leads with `BRIEF.md` section 8 business measures (paid pilots, accepted work, cash, calls, citations) before asset counts. Rehearsal data sits in a separate labelled view. `monday.md` has winners and losers with shared spec fields, one experiment with a stop rule, three proposed changes, and \"not tuned\" for calibration below 30 posts. Every figure matches the SQL (spot check of 10).",
+  "run_id": "verify-20261120T172541Z-e152",
+  "seconds": 3.4,
+  "status": "fail",
+  "waiting_for": "Devin: H2-monday-read; a named person reads dashboard.html and monday.md and answers the four questions in human-H2.md, then replies `approve <digest>` in the Slack #agent-inbox thread of the Monday card (see 08-audit/acceptance-01/decisions.jsonl)",
+  "waiting_on_person": true,
+  "weight": 3,
+  "would_pass_without_code_gate": false
+}

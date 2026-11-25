@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": 41,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "'Company Name' gives no subject or reason to stay; subsequent opening cards remain generic headings. The transcript file could not be opened, so the spoken opening is unverified."
+        },
+        "pacing_structure": {
+          "at": "t=14s",
+          "note": "The sampled changes at 8, 14 and 20 seconds replace one heading with another without developing a demonstration or story."
+        },
+        "phone_readability": {
+          "at": 5,
+          "note": "'Why Choose Us' is high contrast and safely inset, but the landscape composition makes this a small title card within a vertical phone screen."
+        },
+        "truthful_proof": {
+          "at": 4,
+          "note": "'Our Services' appears without a product, person, terminal or demonstrated step."
+        },
+        "visual_continuity": {
+          "at": 4,
+          "note": "Frames 1 and 4 match in border, background, type and placement, but the system is an undifferentiated presentation template."
+        },
+        "voice": {
+          "at": 5,
+          "note": "'Why Choose Us' could belong to any company; no founder-specific wording appears in the frames. Spoken phrasing remains unverified because transcript access failed."
+        }
+      },
+      "last_third": "'Contact Us' leads to 'Thank You' without contact details, a demonstrated result or a specific ask.",
+      "last_third_at": "t=26s",
+      "saw": "Seven landscape cards show company-section headings on white backgrounds with blue borders.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "'THE #1 BEST SOLUTION' supplies an unsupported superlative without identifying the solution. The transcript file could not be opened, so the spoken opening is unverified."
+        },
+        "pacing_structure": {
+          "at": "t=20s",
+          "note": "The sequence moves from guarantees to 'THE FUTURE IS HERE' and then 'JOIN NOW', adding slogans rather than a setup, demonstration and payoff."
+        },
+        "phone_readability": {
+          "at": 4,
+          "note": "The two-line 'REVOLUTIONARY TECHNOLOGY' headline is legible, but the landscape layout and repeated all-capital text poorly serve the vertical format."
+        },
+        "truthful_proof": {
+          "at": 3,
+          "note": "'TRUSTED BY MILLIONS' has no supporting screen, customer evidence or demonstrated result; frame 5 adds 'GUARANTEED SUCCESS' without proof."
+        },
+        "visual_continuity": {
+          "at": 5,
+          "note": "Frames 1 and 5 retain the same yellow capitals and black background, but offer only a stock promotional treatment."
+        },
+        "voice": {
+          "at": 2,
+          "note": "'10X YOUR RESULTS' is generic sales language without a founder's experience or specific observation. The inaccessible transcript prevents verification of spoken wording."
+        }
+      },
+      "last_third": "'JOIN NOW' asks for action without explaining what viewers would join or showing why.",
+      "last_third_at": "t=26s",
+      "saw": "Seven landscape cards display yellow promotional claims on black backgrounds.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "The captioned line 'Nothing works yet.' and headline 'We start anyway.' establish tension immediately, but do not yet explain the company or engine."
+        },
+        "pacing_structure": {
+          "at": "t=20.5s",
+          "note": "The daily loop at 8 seconds changes to checks at 13 seconds and a viewer question at 20.5 seconds. The structure lands, though the engine's purpose remains underexplained."
+        },
+        "phone_readability": {
+          "at": 10,
+          "note": "The main question is large and safely inset, but the smaller 'TOMORROW: DAY TWO. SAME DESK.' footer and dim terminal details are harder to read at phone size."
+        },
+        "truthful_proof": {
+          "at": 6,
+          "note": "Real terminal checks sit behind 'Doctor' and 'Secrets scan', but heavy dimming and overlays make the actual results difficult to inspect."
+        },
+        "visual_continuity": {
+          "at": 10,
+          "note": "Frames 1 and 10 share the terminal background, left alignment, white serif headlines and purple emphasis; duplicated headline and caption layers occasionally compete."
+        },
+        "voice": {
+          "at": 1,
+          "note": "'Nothing works yet.' gives the founder a candid point of view that fits the visible failures; the friends' individual personalities remain lightly developed."
+        }
+      },
+      "last_third": "The closing question 'What should we build next?' becomes a clear visual ask, followed by a promise to return for day two.",
+      "last_third_at": "t=22.267s",
+      "saw": "A vertical terminal recording carries large editorial headlines, caption fragments, purple accents and diagrams naming the daily loop and checks.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "The captioned line 'Nothing works yet.' accompanies a real checking screen and creates tension, but the company premise is not established in the first frame."
+        },
+        "pacing_structure": {
+          "at": "t=22.367s",
+          "note": "Checks and captions change across the timeline, but the question beginning at 20.5 seconds is followed by an uncaptioned allow-list screen instead of a held closing beat."
+        },
+        "phone_readability": {
+          "at": 3,
+          "note": "The small recording header and dense terminal text compete with centered subtitles covering output. 'We do not have' obscures lines of the check results, triggering the caption-over-subject cap."
+        },
+        "truthful_proof": {
+          "at": 4,
+          "note": "Keep this failure as a reference: the engine reports 'ok': false, missing cli.py and PIPELINE.md files, and exit 1. It exposes a concrete limitation rather than hiding it."
+        },
+        "visual_continuity": {
+          "at": 9,
+          "note": "Frames 2 and 9 maintain the same terminal framing, monospace type and recording header; dense wrapped lines make some transitions visually busy."
+        },
+        "voice": {
+          "at": 1,
+          "note": "'Nothing works yet.' supplies the same candid founder perspective as C; the friends' individual personalities remain lightly developed."
+        }
+      },
+      "last_third": "The subtitle asks 'What should we build' at 20.5 seconds, but the final sampled frame leaves only terminal output, weakening the visual landing.",
+      "last_third_at": "t=22.367s",
+      "saw": "A vertical terminal recording shows commands, failures and passing checks with white subtitles over the output.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "'Are you READY to level up?' offers a generic hook without identifying the company or engine. The transcript file could not be opened, so the spoken opening is unverified."
+        },
+        "pacing_structure": {
+          "at": "t=14s",
+          "note": "The promised secret at 8 seconds resolves into 'Success starts with a mindset shift' at 14 seconds, providing a slogan rather than a concrete turn or demonstration."
+        },
+        "phone_readability": {
+          "at": 2,
+          "note": "The rocket is the smallest focal object and becomes tiny when the landscape card fits a vertical phone screen; later headlines are substantially clearer."
+        },
+        "truthful_proof": {
+          "at": 2,
+          "note": "The rocket emoji is decoration; no real product, person or checking screen appears."
+        },
+        "visual_continuity": {
+          "at": 5,
+          "note": "Frames 3 and 5 match in gradient, white bold type and centered placement, but the treatment remains a generic motivational template."
+        },
+        "voice": {
+          "at": 5,
+          "note": "'Success starts with a mindset shift' contains no detail specific to these founders or their work. Spoken phrasing remains unverified because transcript access failed."
+        }
+      },
+      "last_third": "'Take action today!' ends in 'Like and subscribe!' without a company-specific result or next step.",
+      "last_third_at": "t=26s",
+      "saw": "Seven landscape cards show motivational statements and a rocket emoji over a purple-to-blue gradient.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 212.288
+  },
+  "modality": "frames",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-video-05196d54",
+  "pack_sha256": "eab027905fd59a3f51de12f7990dd4b95fed3ba5d5f6f22a7f761acda636f9c2",
+  "ranking": [
+    "C",
+    "D",
+    "E",
+    "A",
+    "B"
+  ],
+  "run_id": "judge-20261120T033415Z-cadcce"
+}

@@ -1,0 +1,741 @@
+{
+  "candidates": [
+    {
+      "text": "We said never. Then we reversed.",
+      "type": "confession"
+    },
+    {
+      "text": "The canvas was never for sale.",
+      "type": "reveal"
+    },
+    {
+      "text": "We built it to never sell.",
+      "type": "confession"
+    },
+    {
+      "text": "Ten tickets built an unsellable canvas.",
+      "type": "number"
+    },
+    {
+      "text": "We reversed our canvas decision.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our test app became the product.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why did we reverse the canvas?",
+      "type": "question"
+    },
+    {
+      "text": "Can a product stay light?",
+      "type": "question"
+    },
+    {
+      "text": "Launch is January 14. Plans changed.",
+      "type": "stakes"
+    },
+    {
+      "text": "Websites, video, 3D, one canvas.",
+      "type": "reveal"
+    },
+    {
+      "text": "It has to stay light.",
+      "type": "stakes"
+    },
+    {
+      "text": "Heavy canvas, dead product.",
+      "type": "stakes"
+    },
+    {
+      "text": "We wrote \"never sold.\" We were wrong.",
+      "type": "confession"
+    },
+    {
+      "text": "I was wrong about the canvas.",
+      "type": "confession"
+    },
+    {
+      "text": "Not just code for websites.",
+      "type": "contrarian"
+    },
+    {
+      "text": "A canvas for more than code.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We'll use it to market ourselves.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our own marketing will run on it.",
+      "type": "reveal"
+    },
+    {
+      "text": "Private test app, now the product.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Never sold, until now.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Study and testing only. Not anymore.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "One decision flipped the canvas plan.",
+      "type": "reveal"
+    },
+    {
+      "text": "The canvas can't get heavy.",
+      "type": "stakes"
+    },
+    {
+      "text": "Lightweight, or it doesn't ship.",
+      "type": "stakes"
+    },
+    {
+      "text": "Why 3D lives on our canvas",
+      "type": "question"
+    },
+    {
+      "text": "Video, 3D, websites: one place.",
+      "type": "reveal"
+    },
+    {
+      "text": "A business needs more than code.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Marketing takes more than a website.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Sell and build, in parallel.",
+      "type": "contrarian"
+    },
+    {
+      "text": "No gates between selling and building.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Selling while we build.",
+      "type": "relatable"
+    },
+    {
+      "text": "What happens when tests become product?",
+      "type": "question"
+    },
+    {
+      "text": "We built it for study only.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Nobody was meant to buy this.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Now it's part of the product.",
+      "type": "reveal"
+    },
+    {
+      "text": "The 2027 launch now includes it.",
+      "type": "stakes"
+    },
+    {
+      "text": "Ten tickets planned, then we flipped.",
+      "type": "number"
+    },
+    {
+      "text": "Ten tickets. One reversal.",
+      "type": "number"
+    },
+    {
+      "text": "Why must the canvas stay light?",
+      "type": "question"
+    },
+    {
+      "text": "Light enough for any business.",
+      "type": "stakes"
+    },
+    {
+      "text": "We'd never have said this before.",
+      "type": "confession"
+    },
+    {
+      "text": "Plans change. Ours just did.",
+      "type": "relatable"
+    },
+    {
+      "text": "Private tests can become the product.",
+      "type": "contrarian"
+    },
+    {
+      "text": "The canvas also markets us.",
+      "type": "reveal"
+    },
+    {
+      "text": "We built the canvas first, privately.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Light first. Everything else second.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Our canvas just got a new job.",
+      "type": "reveal"
+    },
+    {
+      "text": "Would you reverse a decision this big?",
+      "type": "question"
+    },
+    {
+      "text": "We changed our minds on one thing.",
+      "type": "relatable"
+    },
+    {
+      "text": "Bloat would kill this canvas.",
+      "type": "stakes"
+    }
+  ],
+  "day": 3,
+  "filter_dropped": [
+    {
+      "reason": "spoken time over 2 s",
+      "text": "We said never. Then we reversed."
+    },
+    {
+      "reason": "spoken time over 2 s",
+      "text": "Launch is January 14. Plans changed."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "We wrote \"never sold.\" We were wrong."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Our own marketing will run on it."
+    },
+    {
+      "reason": "spoken time over 2 s",
+      "text": "Study and testing only. Not anymore."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Our canvas just got a new job."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Would you reverse a decision this big?"
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "We changed our minds on one thing."
+    }
+  ],
+  "filter_kept": 42,
+  "final": {
+    "chosen_by": "grok",
+    "jev_rank": 1,
+    "text": "Our test app became the product.",
+    "type": "reveal"
+  },
+  "finalists": [
+    {
+      "key": "h04",
+      "text": "Our test app became the product.",
+      "type": "reveal"
+    }
+  ],
+  "gate_passed": 1,
+  "gates": [
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.06,
+      "key": "h00",
+      "promise": 0.15,
+      "supported": 0.07,
+      "text": "The canvas was never for sale.",
+      "two_viewer": 0.42,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.09,
+      "key": "h01",
+      "promise": 0.11,
+      "supported": 0.02,
+      "text": "We built it to never sell.",
+      "two_viewer": 0.38,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.12,
+      "key": "h02",
+      "promise": 0.06,
+      "supported": 0.09,
+      "text": "Ten tickets built an unsellable canvas.",
+      "two_viewer": 0.19,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.09,
+      "key": "h03",
+      "promise": 0.0,
+      "supported": 0.92,
+      "text": "We reversed our canvas decision.",
+      "two_viewer": 0.44,
+      "type": "reveal"
+    },
+    {
+      "held_out": null,
+      "hype": 0.07,
+      "key": "h04",
+      "promise": 0.0,
+      "supported": 0.52,
+      "text": "Our test app became the product.",
+      "two_viewer": 0.5,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h05",
+      "promise": 0.0,
+      "supported": 0.22,
+      "text": "Why did we reverse the canvas?",
+      "two_viewer": 0.4,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h06",
+      "promise": 0.0,
+      "supported": 0.39,
+      "text": "Can a product stay light?",
+      "two_viewer": 0.39,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.09,
+      "key": "h07",
+      "promise": 0.0,
+      "supported": 0.75,
+      "text": "Websites, video, 3D, one canvas.",
+      "two_viewer": 0.36,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.09,
+      "key": "h08",
+      "promise": 0.0,
+      "supported": 0.37,
+      "text": "It has to stay light.",
+      "two_viewer": 0.36,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.23,
+      "key": "h09",
+      "promise": 0.05,
+      "supported": 0.01,
+      "text": "Heavy canvas, dead product.",
+      "two_viewer": 0.31,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h10",
+      "promise": 0.0,
+      "supported": 0.29,
+      "text": "I was wrong about the canvas.",
+      "two_viewer": 0.36,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h11",
+      "promise": 0.0,
+      "supported": 0.67,
+      "text": "Not just code for websites.",
+      "two_viewer": 0.38,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h12",
+      "promise": 0.0,
+      "supported": 0.59,
+      "text": "A canvas for more than code.",
+      "two_viewer": 0.3,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h13",
+      "promise": 0.01,
+      "supported": 0.95,
+      "text": "We'll use it to market ourselves.",
+      "two_viewer": 0.24,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.07,
+      "key": "h14",
+      "promise": 0.02,
+      "supported": 0.52,
+      "text": "Private test app, now the product.",
+      "two_viewer": 0.36,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.2,
+      "key": "h15",
+      "promise": 0.14,
+      "supported": 0.21,
+      "text": "Never sold, until now.",
+      "two_viewer": 0.44,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.06,
+      "key": "h16",
+      "promise": 0.0,
+      "supported": 0.4,
+      "text": "One decision flipped the canvas plan.",
+      "two_viewer": 0.36,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.12,
+      "key": "h17",
+      "promise": 0.0,
+      "supported": 0.22,
+      "text": "The canvas can't get heavy.",
+      "two_viewer": 0.33,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.19,
+      "key": "h18",
+      "promise": 0.01,
+      "supported": 0.04,
+      "text": "Lightweight, or it doesn't ship.",
+      "two_viewer": 0.3,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.06,
+      "key": "h19",
+      "promise": 0.0,
+      "supported": 0.13,
+      "text": "Why 3D lives on our canvas",
+      "two_viewer": 0.31,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h20",
+      "promise": 0.0,
+      "supported": 0.41,
+      "text": "Video, 3D, websites: one place.",
+      "two_viewer": 0.36,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h21",
+      "promise": 0.0,
+      "supported": 0.5,
+      "text": "A business needs more than code.",
+      "two_viewer": 0.26,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.07,
+      "key": "h22",
+      "promise": 0.01,
+      "supported": 0.09,
+      "text": "Marketing takes more than a website.",
+      "two_viewer": 0.33,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.08,
+      "key": "h23",
+      "promise": 0.05,
+      "supported": 0.92,
+      "text": "Sell and build, in parallel.",
+      "two_viewer": 0.34,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h24",
+      "promise": 0.0,
+      "supported": 0.95,
+      "text": "No gates between selling and building.",
+      "two_viewer": 0.26,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h25",
+      "promise": 0.01,
+      "supported": 0.92,
+      "text": "Selling while we build.",
+      "two_viewer": 0.36,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h26",
+      "promise": 0.0,
+      "supported": 0.37,
+      "text": "What happens when tests become product?",
+      "two_viewer": 0.48,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h27",
+      "promise": 0.01,
+      "supported": 0.45,
+      "text": "We built it for study only.",
+      "two_viewer": 0.41,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h28",
+      "promise": 0.03,
+      "supported": 0.16,
+      "text": "Nobody was meant to buy this.",
+      "two_viewer": 0.41,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h29",
+      "promise": 0.0,
+      "supported": 0.88,
+      "text": "Now it's part of the product.",
+      "two_viewer": 0.33,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h30",
+      "promise": 0.01,
+      "supported": 0.7,
+      "text": "The 2027 launch now includes it.",
+      "two_viewer": 0.09,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h31",
+      "promise": 0.06,
+      "supported": 0.65,
+      "text": "Ten tickets planned, then we flipped.",
+      "two_viewer": 0.12,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h32",
+      "promise": 0.05,
+      "supported": 0.59,
+      "text": "Ten tickets. One reversal.",
+      "two_viewer": 0.08,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h33",
+      "promise": 0.0,
+      "supported": 0.24,
+      "text": "Why must the canvas stay light?",
+      "two_viewer": 0.24,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.26,
+      "key": "h34",
+      "promise": 0.02,
+      "supported": 0.22,
+      "text": "Light enough for any business.",
+      "two_viewer": 0.19,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h35",
+      "promise": 0.0,
+      "supported": 0.28,
+      "text": "We'd never have said this before.",
+      "two_viewer": 0.14,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h36",
+      "promise": 0.0,
+      "supported": 0.44,
+      "text": "Plans change. Ours just did.",
+      "two_viewer": 0.16,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.11,
+      "key": "h37",
+      "promise": 0.04,
+      "supported": 0.54,
+      "text": "Private tests can become the product.",
+      "two_viewer": 0.37,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h38",
+      "promise": 0.03,
+      "supported": 0.93,
+      "text": "The canvas also markets us.",
+      "two_viewer": 0.18,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h39",
+      "promise": 0.0,
+      "supported": 0.43,
+      "text": "We built the canvas first, privately.",
+      "two_viewer": 0.12,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h40",
+      "promise": 0.01,
+      "supported": 0.1,
+      "text": "Light first. Everything else second.",
+      "two_viewer": 0.25,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.07,
+      "key": "h41",
+      "promise": 0.01,
+      "supported": 0.07,
+      "text": "Bloat would kill this canvas.",
+      "two_viewer": 0.18,
+      "type": "stakes"
+    }
+  ],
+  "generated": 50,
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "hook_row": "hok_d68aee49c6af53b57acf",
+  "idea": {
+    "angle": "The canvas was a private test app never to be sold; now it is part of the product, and it must stay light.",
+    "pillar": "decisions",
+    "title": "We Reversed Our Canvas Decision"
+  },
+  "pair_rank": [
+    {
+      "answered": 0,
+      "key": "h04",
+      "pairs": 0,
+      "score": 0.0,
+      "text": "Our test app became the product."
+    }
+  ],
+  "retrieved": [
+    {
+      "hook_id": "hok_e4cad5e4ee5dee5960da",
+      "hook_type": "reveal",
+      "similarity": 0.3884,
+      "source_url": "https://www.youtube.com/shorts/L2acYRMzig8",
+      "text": "AI made Box features obsolete before launch"
+    },
+    {
+      "hook_id": "hok_4ad102adcb9468cbbf5e",
+      "hook_type": "number",
+      "similarity": 0.3697,
+      "source_url": "https://www.youtube.com/shorts/YTEwtezeKik",
+      "text": "The million-dollar business hiding your private photos"
+    },
+    {
+      "hook_id": "hok_ed81a6232d1cae771832",
+      "hook_type": "reveal",
+      "similarity": 0.3636,
+      "source_url": "https://www.youtube.com/watch?v=B7b_2LaWOzs",
+      "text": "I built this app on the side for fun. It just hit $100K"
+    },
+    {
+      "hook_id": "hok_23376e51cfa8a6f37717",
+      "hook_type": "reveal",
+      "similarity": 0.3621,
+      "source_url": "https://www.youtube.com/shorts/2BZ38nJ9ItY",
+      "text": "The billion-dollar app built around one addictive loop"
+    },
+    {
+      "hook_id": "hok_131c07e0d1c3630af431",
+      "hook_type": "reveal",
+      "similarity": 0.36,
+      "source_url": "https://www.youtube.com/watch?v=s7KgTX6psWU",
+      "text": "I Tested Meta's Orion Holographic AR Glasses"
+    }
+  ],
+  "scroll_check": {
+    "pick": 0,
+    "reason": "I believe them because it sounds like a real reversal, but I keep scrolling because the line already tells the whole story and leaves nothing to watch.",
+    "scores": [
+      2.0
+    ]
+  }
+}

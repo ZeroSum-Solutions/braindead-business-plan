@@ -1,0 +1,217 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Outlier videos this week won on a named process, a first-person test of a new tool, or a specific number, and the signals point to developer workflow and AI search.",
+          "note": "The title dates the issue, and this sentence says what the outliers and signals show and why the team should film more concrete work."
+        },
+        "pacing_structure": {
+          "at": "start with 'Can [tool] tell who we are'",
+          "note": "Section leads give a so-what, then detail, but this pick is idea 3 while the list opens on a 0.95-scored reaction video, and the decimal strength lines sit outside lead, detail, and so-what."
+        },
+        "phone_readability": {
+          "at": "Reading one AI headline cold, three reactions",
+          "note": "Bold titles help, but idea 1 stacks an angle, a why-now, a footage paragraph, a strength score, and two links, which is too much for a few-second phone scan."
+        },
+        "truthful_proof": {
+          "at": "The top outliers, from 92.93x to 28.61x median",
+          "note": "Most items have a creator, a figure, and an openable URL, but this range does not describe the list under it: item 3 is 40.1x and item 5 is 8.4x."
+        },
+        "visual_continuity": {
+          "at": "so cover those three before the 14 stories on [tool]",
+          "note": "The five sections follow the brief and later ideas point back at earlier signals, but this lead prioritizes the 48-count, then Cursor at 26, then the 13-count before the 14-count, while the numbered list runs 13, 26, 14, 48."
+        },
+        "voice": {
+          "at": "though the title gives no specific news item",
+          "note": "The editor keeps a 194,653-view Matt Wolfe video on the list and still says the title gives no specific news item, which is a cut worth keeping."
+        }
+      },
+      "last_third": "Ideas 7 through 10 still name real footage, including a consented Thanksgiving table, a model side-by-side, an FAQ retest that may show no change, and one real failure, then the issue ends on a methods note that 20 of 20 watched creators are still waiting for approval.",
+      "saw": "A week-of-2026-11-16 digest with five named YouTube outliers and view multiples, five signals with article links, five Hacker News keyword counts, three AI-search changes tied to site markup, and ten footage-specific video ideas.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 5
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Did you know that the videos your audience remembers are often the ones that felt the most honest?",
+          "note": "The opening is a generic honesty prompt and never says what happened this week, so it stays at the generic-intro cap."
+        },
+        "pacing_structure": {
+          "at": "Small steps, taken every day, add up to a body of work.",
+          "note": "All five items have the same tip-paragraph weight, nothing is singled out as first, and the close is a slogan."
+        },
+        "phone_readability": {
+          "at": "Look for videos in your space that did much better than that creator's usual work.",
+          "note": "Item 1 is one six-sentence paragraph under a bold label, so the lead is short and the body is a wall."
+        },
+        "truthful_proof": {
+          "at": "Save the link to each video so the others can open it and form their own view.",
+          "note": "The piece tells the reader to keep links and counts, and then gives no video, source, figure, or URL to open."
+        },
+        "visual_continuity": {
+          "at": "1. Study the outliers. ... 2. Watch for signals, not noise. ... 3. Follow what people search for.",
+          "note": "The five blocks follow the brief in order, and none of them refers back to a finding in an earlier block."
+        },
+        "voice": {
+          "at": "Small steps, taken every day, add up to a body of work.",
+          "note": "A few lines take a stance, such as borrow the structure and never the words, and the close still reads like stock coaching that could run any week."
+        }
+      },
+      "last_third": "Items 4 and 5 restate the brief as general advice and finish on a proverb about small steps, with no footage, link, or choice for this week.",
+      "saw": "Five numbered advice paragraphs on outliers, signals, search, site readability, and filming, with no names, counts, or URLs, closing on a general call to act today.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "It matters now because a short daily video needs a clear plan, and this digest helps you choose what to film.",
+          "note": "The title is Your Update for the Week, and this why-it-matters line would fit any week, so the generic-intro cap holds."
+        },
+        "pacing_structure": {
+          "at": "Thank you for reading. We remain committed to delivering timely, relevant and reliable insights that support the team's goals.",
+          "note": "Each of the five sections has the same label-plus-editor-view weight, and this thank-you is padding before a call to choose ideas that were never listed."
+        },
+        "phone_readability": {
+          "at": "Five terms that are growing, each shown with the counts behind it: [terms and counts].",
+          "note": "The bold category labels are short, and the payload of this item is a bracket token, so the scan ends on an empty field."
+        },
+        "truthful_proof": {
+          "at": "Every item carries a link the reader can open, and no figure appears without a source.",
+          "note": "That sentence is followed by placeholder tokens such as [link] and [terms and counts], so a reader is told sources exist and cannot open one."
+        },
+        "visual_continuity": {
+          "at": "1. Outlier videos. ... 2. Signals. ... 3. Rising search terms. ... 4. AI search changes. ... 5. Ranked video ideas.",
+          "note": "The five blocks follow the brief and each editor note sits with its block, while the help bullets and the thank-you never join those blocks into one decision."
+        },
+        "voice": {
+          "at": "We remain committed to delivering timely, relevant and reliable insights that support the team's goals.",
+          "note": "The editor's-view lines are reusable slogans, and this sign-off drops them for a press-release close that never picks a winner."
+        }
+      },
+      "last_third": "After the empty ideas slot, a source note claims every item has an openable link, a thank-you follows, and the last line says to choose three ideas that the issue never names.",
+      "saw": "A labeled outline of the five required sections, each with an editor's-view sentence and a [link], [links], or [terms and counts] placeholder, plus a thank-you and a request to pick three ideas.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This issue finds that videos opening on a finished result are beating videos that open on an opinion.",
+          "note": "The dated title plus this sentence and the next one say what was found and why daily screen footage matters; the comparison itself is left for the links to prove."
+        },
+        "pacing_structure": {
+          "at": "Build one agent from an empty folder. Film: the full screen. Why now: workflows are rising.",
+          "note": "The first idea matches the result-first opening, and the hook, footage, why-now, link beat stays even through idea 10, where Why now: logs are common is a thinner beat."
+        },
+        "phone_readability": {
+          "at": "Hook: \"This automation failed three times.\" Early failure builds trust.",
+          "note": "Each outlier is a bold hook plus one short reason and a link, which scans in a few seconds; the search block still shows [count] where the number should be."
+        },
+        "truthful_proof": {
+          "at": "ai agent setup: [count] searches. [Data](https://example.com/t1)",
+          "note": "Every citation points at example.com or a [count] token, so the hooks, signals, and search totals cannot be checked and read as sourced."
+        },
+        "visual_continuity": {
+          "at": "I replaced one weekly task with an agent.",
+          "note": "That outlier hook returns as signal 4, Agents are being scoped to one task, and as idea 4, One task replaced by an agent, the same echo used for failure, cost, and raw screen."
+        },
+        "voice": {
+          "at": "Raw footage reads as proof.",
+          "note": "The editor commits to payoff first, early failure, and one narrow task; several later why-now lines only say a topic is rising or common."
+        }
+      },
+      "last_third": "Ideas 7 through 10 keep the same one-line shape and still name footage, including a page edit, search results, one work hour, and a cancel screen, while the reasons shrink to AI search, terms are rising, and proof sells.",
+      "saw": "A 16 November 2026 digest that states one finding, then five outlier hooks, five signals, five search terms, three site changes, and ten video ideas, each with an example.com link and, for the terms, a [count] placeholder.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 5,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most important issue we have ever published, because the shifts below will transform how we film.",
+          "note": "The opening calls the issue game-changing and unbeatable and never says what the shifts are, so a reader would be misled before any item."
+        },
+        "pacing_structure": {
+          "at": "Film all ten and the results will speak for themselves, because this is the best plan on the market.",
+          "note": "Every item uses the same hype sentence and a [Link], nothing is stronger than anything else, and this closer tells the reader to film all ten."
+        },
+        "phone_readability": {
+          "at": "Revolutionary demo opener. Hook: a bold promise. It worked because it is simply the best start. [Link]",
+          "note": "The line is short enough for a phone, and the lead is an adjective plus a [Link], so the scroll never hits a fact."
+        },
+        "truthful_proof": {
+          "at": "Every count below is huge.",
+          "note": "The search block promises huge counts and then gives climbing at an incredible pace plus a [Link] token, with no number, name, or openable source."
+        },
+        "visual_continuity": {
+          "at": "Ranked from great to greatest.",
+          "note": "The five buckets follow the brief outline, and this ranking line, plus signals that never reappear in the ideas, gives no thread to follow."
+        },
+        "voice": {
+          "at": "Small teams now beat giants, guaranteed.",
+          "note": "The voice asserts guaranteed wins, a site that will dominate, and masterclass videos, and never chooses one thing that matters more than another."
+        }
+      },
+      "last_third": "Ideas 7 through 10 only raise the adjectives, from flawless and legendary to ultimate and unstoppable, and the last line says the plan is the best on the market.",
+      "saw": "Five hype-labeled sections of outlier videos, signals, search terms, AI-search claims, and ten video ideas, using words such as revolutionary and unbeatable, with [Link] or [Links] placeholders and no names or counts.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 370.324
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-digest-6d9079f7",
+  "pack_sha256": "ca421c142f9b3dbd48ecdf1585e1f366ce0b24234e5d865009153cf9765e826a",
+  "ranking": [
+    "A",
+    "D",
+    "B",
+    "C",
+    "E"
+  ],
+  "run_id": "judge-20261119T115839Z-79a621"
+}

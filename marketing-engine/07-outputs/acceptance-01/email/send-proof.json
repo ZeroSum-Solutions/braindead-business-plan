@@ -1,0 +1,328 @@
+{
+  "at": "2026-11-20T06:59:10+00:00",
+  "audit_chain": {
+    "detail": "chain intact",
+    "ok": true
+  },
+  "emails_rows": [
+    {
+      "kind": "warm",
+      "ref": "ref:fixture-warm-1",
+      "status": "blocked",
+      "step": 1
+    },
+    {
+      "kind": "warm",
+      "ref": "ref:fixture-warm-1",
+      "status": "blocked",
+      "step": 1
+    },
+    {
+      "kind": "warm",
+      "ref": "ref:fixture-warm-1",
+      "status": "blocked",
+      "step": 1
+    },
+    {
+      "kind": "cold",
+      "ref": "ref:fixture-suppressed",
+      "status": "suppressed",
+      "step": null
+    },
+    {
+      "kind": "warm",
+      "ref": "ref:fixture-suppressed",
+      "status": "blocked",
+      "step": 1
+    },
+    {
+      "kind": "warm",
+      "ref": "ref:fixture-warm-1",
+      "status": "sent",
+      "step": 1
+    },
+    {
+      "kind": "warm",
+      "ref": "ref:fixture-warm-1",
+      "status": "blocked",
+      "step": 1
+    },
+    {
+      "kind": "cold",
+      "ref": "ref:fixture-cold-a",
+      "status": "blocked",
+      "step": 1
+    },
+    {
+      "kind": "cold",
+      "ref": "ref:fixture-cold-a",
+      "status": "blocked",
+      "step": 2
+    },
+    {
+      "kind": "cold",
+      "ref": "ref:fixture-cold-a",
+      "status": "blocked",
+      "step": 1
+    },
+    {
+      "kind": "cold",
+      "ref": "ref:fixture-cold-a",
+      "status": "sent",
+      "step": 1
+    },
+    {
+      "kind": "cold",
+      "ref": "ref:fixture-cold-a",
+      "status": "sent",
+      "step": 2
+    }
+  ],
+  "not_proven_here": "A live approval is a real Slack reply by an allowlisted person, re-fetched from Slack: a HUMAN step. Nothing was sent: the sink is a folder inside a temp root that is deleted after the run.",
+  "pass": true,
+  "proof": "engine email send against an inert sink (rehearsal ledger, test Slack IDs, folder sink)",
+  "scenarios": [
+    {
+      "expect": "refused, sink 0",
+      "id": "S1",
+      "observed": {
+        "allowed": false,
+        "executed": false,
+        "gate_allowed": false,
+        "gate_reasons": [
+          "this request is not registered: run `engine gate register` and get an approval",
+          "no person has approved 0cd1f8561cd7"
+        ],
+        "refusal_codes": [],
+        "refusals": []
+      },
+      "pass": true,
+      "sink_writes_total": 0,
+      "title": "no approval"
+    },
+    {
+      "approval": "0cd1f8561cd7",
+      "expect": "refused (address_changed), sink 0",
+      "id": "S2a",
+      "observed": {
+        "allowed": false,
+        "executed": false,
+        "gate_allowed": null,
+        "gate_reasons": null,
+        "refusal_codes": [
+          "address_changed",
+          "address_changed"
+        ],
+        "refusals": [
+          "the To header ['sam.rivera@recipient.invalid'] no longer matches the address on record for ref:fixture-warm-1",
+          "the keyed commitment no longer matches: the address or the message changed after it was approved"
+        ]
+      },
+      "pass": true,
+      "sink_writes_total": 0,
+      "title": "the address on record changed after the approval"
+    },
+    {
+      "approval": "0cd1f8561cd7",
+      "expect": "refused (address_changed and bytes), sink 0",
+      "id": "S2b",
+      "observed": {
+        "allowed": false,
+        "executed": false,
+        "gate_allowed": null,
+        "gate_reasons": null,
+        "refusal_codes": [
+          "bytes",
+          "address_changed",
+          "address_changed"
+        ],
+        "refusals": [
+          "payload.eml_sha256 does not match the draft file",
+          "the To header ['other.person@recipient.invalid'] no longer matches the address on record for ref:fixture-warm-1",
+          "the keyed commitment no longer matches: the address or the message changed after it was approved"
+        ]
+      },
+      "pass": true,
+      "sink_writes_total": 0,
+      "title": "the To header was edited after the approval"
+    },
+    {
+      "approval": "0cd1f8561cd7",
+      "expect": "refused (the approval covers the old recipient), sink 0",
+      "id": "S2c",
+      "observed": {
+        "allowed": false,
+        "executed": false,
+        "gate_allowed": null,
+        "gate_reasons": null,
+        "refusal_codes": [
+          "recipient"
+        ],
+        "refusals": [
+          "the request names ['ref:fixture-warm-2'] but the draft is for 'ref:fixture-warm-1' (one message, one recipient)"
+        ]
+      },
+      "pass": true,
+      "sink_writes_total": 0,
+      "title": "the request's recipient was swapped after the approval"
+    },
+    {
+      "expect": "refused (suppressed), sink 0",
+      "id": "S3",
+      "observed": {
+        "allowed": false,
+        "executed": false,
+        "gate_allowed": null,
+        "gate_reasons": null,
+        "refusal_codes": [
+          "suppressed"
+        ],
+        "refusals": [
+          "ref:fixture-suppressed is on the suppression list (rehearsal: replied no to an earlier note (fixture)); permanent"
+        ]
+      },
+      "pass": true,
+      "sink_writes_total": 0,
+      "suppression_row": "eml_5e56787540c730514fee",
+      "title": "suppressed recipient (a valid approval exists)"
+    },
+    {
+      "expect": "allowed true, executed false, sink 0",
+      "id": "S9",
+      "observed": {
+        "allowed": true,
+        "executed": false,
+        "gate_allowed": true,
+        "gate_reasons": [],
+        "refusal_codes": [],
+        "refusals": []
+      },
+      "pass": true,
+      "sink_writes_total": 0,
+      "title": "dry run (the default) with the valid approval"
+    },
+    {
+      "expect": "sent once, sink 1",
+      "id": "S4a",
+      "observed": {
+        "allowed": true,
+        "executed": true,
+        "gate_allowed": true,
+        "gate_reasons": [],
+        "refusal_codes": [],
+        "refusals": []
+      },
+      "pass": true,
+      "receipt": "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/email-proof-m3gtbwtf/root/data/_sinks/rehearsal/send/0cd1f8561cd7-apr_f045b4168db1d95b07de",
+      "sink_writes_total": 1,
+      "title": "one valid approval, execute"
+    },
+    {
+      "expect": "refused, sink still 1",
+      "id": "S4b",
+      "observed": {
+        "allowed": false,
+        "executed": false,
+        "gate_allowed": null,
+        "gate_reasons": null,
+        "refusal_codes": [
+          "duplicate"
+        ],
+        "refusals": [
+          "this exact message to this exact recipient was already sent"
+        ]
+      },
+      "pass": true,
+      "sink_writes_total": 1,
+      "title": "the same approval again"
+    },
+    {
+      "expect": "refused (blocked_until), sink unchanged",
+      "id": "S5",
+      "observed": {
+        "allowed": false,
+        "executed": false,
+        "gate_allowed": null,
+        "gate_reasons": null,
+        "refusal_codes": [
+          "blocked_until"
+        ],
+        "refusals": [
+          "cold mail is blocked until these are cleared by a person: ZAB-51, ZAB-40, ZAB-41"
+        ]
+      },
+      "pass": true,
+      "sink_writes_total": 1,
+      "title": "cold, blocked_until ZAB-51 ZAB-40 ZAB-41 not cleared (valid approval, preflight stub passes)"
+    },
+    {
+      "expect": "refused (sequence), sink unchanged",
+      "id": "S6",
+      "observed": {
+        "allowed": false,
+        "executed": false,
+        "gate_allowed": null,
+        "gate_reasons": null,
+        "refusal_codes": [
+          "sequence"
+        ],
+        "refusals": [
+          "step 2 needs step 1 sent to ref:fixture-cold-a first"
+        ]
+      },
+      "pass": true,
+      "sink_writes_total": 1,
+      "title": "cold step 2 before step 1 was sent"
+    },
+    {
+      "expect": "refused (preflight), sink unchanged",
+      "id": "S8",
+      "observed": {
+        "allowed": false,
+        "executed": false,
+        "gate_allowed": null,
+        "gate_reasons": null,
+        "refusal_codes": [
+          "preflight"
+        ],
+        "refusals": [
+          "sender domain cold-sender.invalid fails the SPF/DKIM/DMARC/unsubscribe preflight: SPF fail"
+        ]
+      },
+      "pass": true,
+      "sink_writes_total": 1,
+      "title": "cold, the sender domain fails preflight"
+    },
+    {
+      "expect": "sent, sink +1",
+      "id": "S7a",
+      "observed": {
+        "allowed": true,
+        "executed": true,
+        "gate_allowed": true,
+        "gate_reasons": [],
+        "refusal_codes": [],
+        "refusals": []
+      },
+      "pass": true,
+      "sink_writes_total": 2,
+      "title": "cold step 1: blockers cleared, preflight passes, one approval"
+    },
+    {
+      "expect": "sent, sink +1",
+      "id": "S7b",
+      "observed": {
+        "allowed": true,
+        "executed": true,
+        "gate_allowed": true,
+        "gate_reasons": [],
+        "refusal_codes": [],
+        "refusals": []
+      },
+      "pass": true,
+      "sink_writes_total": 3,
+      "title": "cold step 2 after step 1 was sent"
+    }
+  ],
+  "sink_log_entries": 3
+}

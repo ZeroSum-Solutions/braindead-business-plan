@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Week one is done, and we have not launched anything yet.",
+          "note": "The honest status gives a reason to listen, but the speaker and series appear only in the following sentences."
+        },
+        "pacing_structure": {
+          "at": "So, what's one meeting you'd cut from your week?",
+          "note": "The question connects to the rejected meeting, but the script lacks a developed turn, an 85-second cut sheet, and a shot plan."
+        },
+        "phone_readability": {
+          "at": "We said no to Tuesday meetings.",
+          "note": "Short, concrete, and easy to understand on first hearing. The track names are slightly harder to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "A daily written check-in on our team board with three parts: done, next, and stuck.",
+          "note": "This is a specific, supported practice. The other factual claims also match the supplied facts, and the next review is presented as future work."
+        },
+        "visual_continuity": {
+          "at": "We also split the work into four tracks: platform, canvas, market and sell.",
+          "note": "Ownership follows naturally from working rhythm, but becomes a separate list that the closing meeting question does not develop."
+        },
+        "voice": {
+          "at": "Week one is done, and we have not launched anything yet.",
+          "note": "The candid opening sounds like a maker reporting progress, although much of the remainder reads like meeting notes."
+        }
+      },
+      "last_third": "The closing moves from named work tracks to next Monday's specific agenda, then asks a relevant meeting question.",
+      "last_third_at": "Next Monday we check paid ads timing, then the road to our public launch on 27 January.",
+      "saw": "The script introduces three friends, recaps their working rhythm and ownership, names the next planned review, and asks which meeting viewers would cut.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our first week just ended, and what we're building is going to be revolutionary.",
+          "note": "The first sentence supplies hype instead of a concrete subject or speaker identity."
+        },
+        "pacing_structure": {
+          "at": "Honestly, nobody works like this.",
+          "note": "The supposed payoff is an unsupported boast before a loosely connected closing question; no cut sheet or shot plan is provided."
+        },
+        "phone_readability": {
+          "at": "A daily written check-in on our team board: done, next, stuck.",
+          "note": "The short clauses and three concrete labels are easy to say and follow."
+        },
+        "truthful_proof": {
+          "at": "this team is unstoppable, and the product will be game-changing.",
+          "note": "Neither claim has support in the supplied facts; the product promise directly violates the brief."
+        },
+        "visual_continuity": {
+          "at": "Nothing has launched yet, but this team is unstoppable",
+          "note": "The grounded process recap abruptly becomes promotional certainty."
+        },
+        "voice": {
+          "at": "the product will be game-changing.",
+          "note": "Stock promotional language overwhelms the more believable account of rejecting a meeting."
+        }
+      },
+      "last_third": "The ending mixes a real planned review with unsupported exceptionalism, then asks viewers which meeting they would cancel.",
+      "last_third_at": "Honestly, nobody works like this.",
+      "saw": "The script combines a working-rhythm recap with claims that the company will be revolutionary and the team is unstoppable.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to the series!",
+          "note": "A stock welcome assumes an existing audience and delays the subject and speaker."
+        },
+        "pacing_structure": {
+          "at": "Thanks so much for watching, and stay tuned for more.",
+          "note": "The recap has no substantial turn and lands on a routine sign-off before adding its question. The requested production plan is absent."
+        },
+        "phone_readability": {
+          "at": "A daily check-in with done, next and stuck.",
+          "note": "The sentence is brief and easy to follow aloud, as are most of the surrounding lines."
+        },
+        "truthful_proof": {
+          "at": "Next Monday, we check paid ads timing and then the road to our public launch on 27 January. That's the plan.",
+          "note": "The agenda and date match the facts, and the explicit plan language preserves the distinction between planned and completed work."
+        },
+        "visual_continuity": {
+          "at": "Simple, clear and consistent.",
+          "note": "This generic assessment interrupts an otherwise coherent sequence of concrete practices and could disappear without leaving a gap."
+        },
+        "voice": {
+          "at": "Now it's your turn: how does your team keep everyone on the same page?",
+          "note": "This interchangeable engagement prompt, paired with the stock welcome and sign-off, gives little sense of a particular founder."
+        }
+      },
+      "last_third": "A specific future agenda gives way to a generic thank-you and engagement prompt.",
+      "last_third_at": "Thanks so much for watching, and stay tuned for more.",
+      "saw": "The script identifies Day 8 and the 58-day series, lists working practices, states the next review plan, and closes with thanks and a team-process question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How do three people stay aligned?",
+          "note": "The rhetorical-question opener triggers the cap and does not identify the speaker or build-in-public series."
+        },
+        "pacing_structure": {
+          "at": "(beat) We said no.",
+          "note": "The rejected Tuesday meeting supplies a clear turn and a useful filming beat. However, the ending remains unresolved, and the cut sheet reaches its closing question at 1:02 without accounting for the full 85 seconds."
+        },
+        "phone_readability": {
+          "at": "What got done.\nWhat comes next.\nWhere we're stuck.",
+          "note": "These short spoken units make the board structure easy to understand by ear."
+        },
+        "truthful_proof": {
+          "at": "0:02 Set on Nov 17",
+          "note": "The supplied facts do not establish this date. The linked evidence is not reproduced, and neither conditional report about whether the rhythm held is established."
+        },
+        "visual_continuity": {
+          "at": "We're betting that writing down where we're stuck replaces a second meeting.",
+          "note": "This connects the check-in to rejecting Tuesday meetings, but several earlier explanations repeat the same setup without adding necessary information."
+        },
+        "voice": {
+          "at": "We're betting that writing down where we're stuck replaces a second meeting.",
+          "note": "The speaker expresses a concrete, provisional operating preference. The surrounding explanations are less distinctive."
+        }
+      },
+      "last_third": "The final shot list returns to the real board and decision log, then specifies a closing question to camera.",
+      "last_third_at": "10. Two of us to camera for the closing question",
+      "saw": "The item includes a board-focused script, timed cuts, screen text, two conditional endings, filming checks, and a ten-shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this one might change how you work.",
+          "note": "The stock command delays identity and subject while offering a vague benefit."
+        },
+        "pacing_structure": {
+          "at": "So tell me: what's one habit that keeps your team on track?",
+          "note": "The ending asks a broad engagement question after a sequence of maxims; the rule-removal setup never receives a payoff or production plan."
+        },
+        "phone_readability": {
+          "at": "Be honest about what's working and what isn't.",
+          "note": "The words are plain and the sentence is easy to say, although its meaning is generic."
+        },
+        "truthful_proof": {
+          "at": "Progress comes from consistency, and consistency comes from showing up.",
+          "note": "This causal advice has no supplied evidence. The supported rule removal is too vague to show what actually changed."
+        },
+        "visual_continuity": {
+          "at": "Now, here's the real advice. Great teams stay focused.",
+          "note": "The script abandons its specific rule-removal story and changes into general advice without explaining the connection."
+        },
+        "voice": {
+          "at": "Small habits add up over time, so build systems that work for you.",
+          "note": "This could belong to almost any productivity account and reveals no particular founder's experience."
+        }
+      },
+      "last_third": "The closing continues general habit advice and ends with a broad question instead of returning to the actual removed rule.",
+      "last_third_at": "Be honest about what's working and what isn't.",
+      "saw": "The script opens with a scrolling command, mentions removing an unnamed rule, and shifts into general teamwork advice before asking about habits.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 67.841
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-38b5dc1c",
+  "pack_sha256": "cbdef4a3ab5d877f67553bf5fee2a7a74edafa326fcf060fa13edf7fc67b350c",
+  "ranking": [
+    "A",
+    "C",
+    "D",
+    "E",
+    "B"
+  ],
+  "run_id": "judge-20261120T071612Z-e5c72e"
+}

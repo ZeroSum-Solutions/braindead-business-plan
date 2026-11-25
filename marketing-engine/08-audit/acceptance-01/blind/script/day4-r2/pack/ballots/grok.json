@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "No studio, just three builders.",
+          "note": "The first spoken line, matched to a plain desk and laptop, tells a stranger who is on screen and what the moment is. I would keep that line and frame as a reference."
+        },
+        "pacing_structure": {
+          "at": "We write the scripts together and film when we meet.",
+          "note": "That habit line is the turn, from who they are to how they work, and the ending asks which part of the build to show. The turn is only one line long."
+        },
+        "phone_readability": {
+          "at": "We're three friends building an AI business in public.",
+          "note": "Each spoken line fits one breath. This is the densest of them, with AI business in public packed into the middle, and it is still easy to say."
+        },
+        "truthful_proof": {
+          "at": "We write the scripts together and film when we meet.",
+          "note": "The number three, the shared script writing, and filming when they meet are specific things you can point to, and the evidence link names a decisions file. The business is only called an AI business, and the shot list shows one builder."
+        },
+        "visual_continuity": {
+          "at": "over-the-shoulder shot of the laptop screen showing script notes",
+          "note": "The script line about writing together is followed by the laptop shot of script notes, then a wide hold for the question. The posting check still mentions a director joke the spoken lines never include."
+        },
+        "voice": {
+          "at": "We write the scripts together and film when we meet.",
+          "note": "Film when we meet is a working detail with a plain point of view. The other lines stay a calm collective we that a similar trio could say."
+        }
+      },
+      "last_third": "The last third is the caption, the posting checks, and the shot list, and it ends on a wide hold for the question about the build.",
+      "last_third_at": "4. Wide hold for the closing question.",
+      "saw": "A 12-second shot plan whose spoken script is four short lines about three friends with no studio, plus timed cuts, on-screen text, a caption, posting checks, and a four-shot list.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most game-changing thing we have ever built.",
+          "note": "The first sentence is a stock superlative. A stranger still does not know who is talking or what the thing is."
+        },
+        "pacing_structure": {
+          "at": "Stick around, because this is only the beginning.",
+          "note": "The claims escalate and never turn on a concrete event. The close stacks this stick-around line with a question about what to build next."
+        },
+        "phone_readability": {
+          "at": "you will never work the same way again",
+          "note": "The sentence that runs from teams everywhere already trust it through never work the same way again is too long and abstract to follow in one breath. Several neighboring boasts are the same."
+        },
+        "truthful_proof": {
+          "at": "Teams everywhere already trust it",
+          "note": "Trust from teams everywhere, best solution on the market, and game-changing are superiority and social-proof claims with no name, number, or shipped piece identified. A viewer would be misled."
+        },
+        "visual_continuity": {
+          "at": "Just us at a computer, building something revolutionary",
+          "note": "The plain no-director sentence jumps straight into revolutionary, and the later boasts repeat the same claim, so several of them could be cut without leaving a gap."
+        },
+        "voice": {
+          "at": "the best solution on the market",
+          "note": "Best on the market, revolutionary, and the stick-around close are interchangeable launch copy with no personal detail."
+        }
+      },
+      "last_third": "The close calls an unnamed shipped piece incredible, says this is only the beginning, and asks what to build next.",
+      "last_third_at": "Stick around, because this is only the beginning.",
+      "saw": "A single spoken monologue of superlatives about an unnamed build, claiming market leadership and wide trust, then telling the viewer to stick around and asking what to build next.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "You don't need a film crew to show your work.",
+          "note": "The opener is a stock you-don't-need advice line addressed to the viewer. It leaves out who is speaking, and day four arrives only in the next paragraph."
+        },
+        "pacing_structure": {
+          "at": "Today we worked on our product, the same way we did yesterday.",
+          "note": "That line is the turn from the setup into the day, and the ending asks a real choice about seeing the work. The turn still gives no task name."
+        },
+        "phone_readability": {
+          "at": "There's no director here.",
+          "note": "The short fragments about no director, no fancy lighting, and a laptop and phone are easy in one breath. The small-team sentence that precedes them joins two clauses."
+        },
+        "truthful_proof": {
+          "at": "Some of it went well, and some of it didn't.",
+          "note": "That result claim has no example of either outcome, and our product is never named. Day four, a laptop, and a phone are specific, but the unsupported day-result caps the score."
+        },
+        "visual_continuity": {
+          "at": "It's just us, a laptop, and a phone.",
+          "note": "That line finishes the no-director list, and the next paragraph stays on today's work and showing it as it is. The first line speaks to you before the voice settles on we."
+        },
+        "voice": {
+          "at": "We're not going to dress it up.",
+          "note": "The refusal to dress the day up is a steady point of view. Lines such as small team building a company remain easy to swap onto another founder."
+        }
+      },
+      "last_third": "The last lines say the day was mixed, refuse to dress it up, and ask whether the viewer wants the real work or something more polished.",
+      "last_third_at": "Does it help to see the real work, or would you rather see something more polished?",
+      "saw": "A plain spoken script that sets day four as a small team with a laptop and phone, says today's product work was mixed, and asks whether real work is worth seeing.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 4 of our build in public series.",
+          "note": "Welcome back is a throat-clearing opener for returning viewers. A stranger scrolling a feed does not learn who is talking or why this day matters."
+        },
+        "pacing_structure": {
+          "at": "If you like what you see, follow along for more.",
+          "note": "After the opening scene the piece lists benefits and ends on this follow line plus a broad question. There is no turn back to something that happened today."
+        },
+        "phone_readability": {
+          "at": "building with transparency, quality and care",
+          "note": "The honest, focused, and forward lines are short and easy to say. This values stack is sayable and gives the ear no picture to keep."
+        },
+        "truthful_proof": {
+          "at": "It keeps us honest. It keeps us focused. It keeps us moving forward.",
+          "note": "The three benefits, and transparency, quality and care, are claims with no example from the day. The no-director sentence is the one concrete line, so the unsupported benefits cap the score."
+        },
+        "visual_continuity": {
+          "at": "Sharing the work helps us in three ways.",
+          "note": "This sentence leaves the desk scene and starts a benefits list. The values line, thank-you, and follow line then follow that new thread."
+        },
+        "voice": {
+          "at": "Thank you for being part of the journey as we continue to grow together.",
+          "note": "The three keeps-us lines are benefit bullets, and this thank-you plus the follow line is a corporate close, so the voice stays interchangeable."
+        }
+      },
+      "last_third": "The ending thanks the viewer for the journey, asks them to follow, and then asks what to share next, with no new fact from the day.",
+      "last_third_at": "If you like what you see, follow along for more.",
+      "saw": "A welcome-back script that states day four had no director and no glam, then lists three benefits of sharing, a values line, a thank-you, a follow line, and a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this might change how you build.",
+          "note": "Stop scrolling is a stock hook, and the promise that this might change how you build names neither the speaker nor the day."
+        },
+        "pacing_structure": {
+          "at": "This is day four of our daily series.",
+          "note": "The turn to the actual day arrives only after the proverb block. The ending question asks the viewer what they could share, wide of the day's build."
+        },
+        "phone_readability": {
+          "at": "Just start, keep going, and trust the process.",
+          "note": "The sentence is easy to pronounce, and in a row of similar proverbs the ear cannot separate it. And honestly, that is enough is the first line with a clear picture."
+        },
+        "truthful_proof": {
+          "at": "Here is the truth nobody tells you.",
+          "note": "That line is followed by consistency, the perfect moment, and trust the process, with no number, name, or event attached. The later no-director sentence is the one concrete claim, so the unsupported truths cap the score."
+        },
+        "visual_continuity": {
+          "at": "Every big thing begins small, and every small step adds up over time.",
+          "note": "This proverb, like the lines before it, can be removed without a gap, and the next sentence jumps to day four and starts a second thread."
+        },
+        "voice": {
+          "at": "Here is the truth nobody tells you.",
+          "note": "Truth nobody tells you, trust the process, and stop scrolling are coach-template lines. The voice could be swapped onto any motivational clip."
+        }
+      },
+      "last_third": "The close says it is just them at a computer and that is enough, then asks what one small thing the viewer could share today.",
+      "last_third_at": "What is one small thing you could share today?",
+      "saw": "A single spoken block that opens by telling the viewer to stop scrolling, runs through success platitudes, then says day four is people at a computer and asks what the viewer could share.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 559.655
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-script-a76ce257",
+  "pack_sha256": "0431ac842662778a1fb4a890a74f7850b36c841225bde626d3f13f1cdc65189a",
+  "ranking": [
+    "A",
+    "C",
+    "D",
+    "E",
+    "B"
+  ],
+  "run_id": "judge-20261120T044214Z-409dc3"
+}

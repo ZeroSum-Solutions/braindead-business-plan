@@ -1,0 +1,87 @@
+{
+  "brief_sha256": "d236bb677ead78c1a79567a99041fe10e61f4020cc83069bf0c99bbeb85cf55c",
+  "candidate_role": "anchor-1",
+  "items": {
+    "anchor-1": {
+      "note": "linear-hero | https://linear.app",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "20942ea0fb28d0c86fb87947eafe9b16f851091e54ed25637d43182ace39be13",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/still/anchors-private/linear.app.png",
+      "source_sha256": "5a2040b9d8cf59fbfb7ea91c44236670d16c002c97d3042681ce439cb939d288"
+    },
+    "anchor-2": {
+      "note": "stripe-hero | https://stripe.com",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "7bdef203139c4106d719226f044a4a63366726c900916903dd7ea761e6124700",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/still/anchors-private/stripe.com.png",
+      "source_sha256": "236041d9ec9e4d0c46f2d7a63099f56fdd31c15096d7b676c69b1246f1d8f8b6"
+    },
+    "anchor-3": {
+      "note": "resend-hero | https://resend.com",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "96c83fac925a1c102d3a408e21ad5814da21464eb8c9ca6c99de85bbd99d5406",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/still/anchors-private/resend.com.png",
+      "source_sha256": "41186e926d708d289123eef06f4806cc27b8f099151b323cea257bdb63032dea"
+    },
+    "slop-1": {
+      "note": "still-slop-1-gradient-hero | gradient-hero: a purple gradient hero with a generic promise, emoji decoration and a vague trust line; rendered from HTML at phone size",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "468d9955b4a8c18dd2bc2a186f87e45c5588d3045e21d4cc0a6e6d413dadef15",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/still/slop/slop-1.png",
+      "source_sha256": "6edd03cc13237b5a3b88b4bdb32106d8b34f338e8b3c0d5cbb16833b8ab014a6"
+    },
+    "slop-2": {
+      "note": "still-slop-2-dense-low-contrast | dense-low-contrast: dense small light-grey serif text on a light background, no hierarchy, filler copy; rendered from HTML at phone size",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "262b12209b1222d34610906bd2a99094065a2e4b5f8581d1613f5f72fa0accb8",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/still/slop/slop-2.png",
+      "source_sha256": "161401bdd133fc6e2c7d85690ab8a3fa407f6963cfa13c8fab55e6b0dfa2e908"
+    },
+    "slop-3": {
+      "note": "still-slop-3-default-template | default-template: a placeholder logo, headline and image box, bullet list and default blue button; rendered from HTML at phone size",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "fc425729cc356be404d49db075ea3919de561203a8233c35cc3e5b2c6d5f03f1",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/still/slop/slop-3.png",
+      "source_sha256": "5f7cf56c76397fba44bf187083184a68643ed5f0c39ffe8a332087e3f11c97ae"
+    }
+  },
+  "judge_pack_sha256": {
+    "sol": "a5814fbf5eee4899fbc49fafcbd778f0ae1155dcb6afd2977acc36533781bf97"
+  },
+  "kind": "calibration",
+  "labels": {
+    "sol": {
+      "A": "slop-1",
+      "B": "anchor-1",
+      "C": "anchor-2",
+      "D": "anchor-3",
+      "E": "slop-2",
+      "F": "slop-3"
+    }
+  },
+  "modality": "frames",
+  "pack_id": "calibration-still-2a47136f",
+  "roster": {
+    "sol": "openai"
+  },
+  "seed": "227b0ceaeae765806ae2671ac0600345",
+  "type": "still"
+}

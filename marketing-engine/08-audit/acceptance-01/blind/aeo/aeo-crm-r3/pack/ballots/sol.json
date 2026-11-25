@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A specialist who works inside your existing tools can set up both.",
+          "note": "This directly answers the question heading, but identifies only a category of provider."
+        },
+        "pacing_structure": {
+          "at": "Setup includes contact fields, pipeline stages, a booking page linked to your calendar, and a confirmation message.",
+          "note": "This adds concrete scope, but follows generic benefit bullets and the page ends with filler."
+        },
+        "phone_readability": {
+          "at": "3. We build the CRM fields and pipeline stages.",
+          "note": "Short numbered steps scan well; the combined cost and suitability section could use separate headings."
+        },
+        "truthful_proof": {
+          "at": "You do not need to switch platforms or learn new software.",
+          "note": "The unconditional promise has no supporting example or evidence; existing software can still require learning."
+        },
+        "visual_continuity": {
+          "at": "### How does it work, step by step?",
+          "note": "The steps follow the deliverables logically, then lead into cost and suitability; some deliverables repeat."
+        },
+        "voice": {
+          "at": "We are committed to delivering solutions tailored to your needs.",
+          "note": "This stock closing replaces the otherwise practical delivery language with an interchangeable sales statement."
+        }
+      },
+      "last_third": "The ending explains quote dependencies and exclusions, then trails into a generic contact pitch.",
+      "last_third_at": "Contact us today to discuss your studio.",
+      "saw": "The page describes CRM and booking setup, six delivery steps, quoting, suitability and a closing contact pitch.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "[Zero Sum Solutions](https://zerosumsolutions.com/), a business systems studio in Los Angeles, sets up one intake for enquiries, a discovery-call booking link and proposal reminders.",
+          "note": "Under the question heading, this immediately names the provider and concrete work. The named answer with bounded deliverables is a reference worth keeping."
+        },
+        "pacing_structure": {
+          "at": "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+          "note": "The ending adds a concrete consequence instead of padding. Repeated approval language adds a little redundancy."
+        },
+        "phone_readability": {
+          "at": "The third step is the build, after you and Devin agree the tests the workflow must pass.",
+          "note": "The process uses short, discrete bullets and question headings; its introductory paragraph packs three workflows into one block."
+        },
+        "truthful_proof": {
+          "at": "The second step is a [read-only check](https://zerosumsolutions.com/process): five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.",
+          "note": "A linked process and observable outputs make the offer traceable. The page does not establish whether the check costs money or how much owner participation it requires."
+        },
+        "visual_continuity": {
+          "at": "## What if it does not work?",
+          "note": "The final question extends the delivery explanation with remedies; the software and accountability sections would fit more naturally before pricing."
+        },
+        "voice": {
+          "at": "AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships.",
+          "note": "This plainly assigns responsibility and explains the working arrangement without promotional language."
+        }
+      },
+      "last_third": "The ending identifies the accountable builder and finishes with two specific failure exits rather than a sales pitch.",
+      "last_third_at": "There are two exits.",
+      "saw": "The page names Zero Sum Solutions and Devin, links company pages, and describes delivery stages, commercial terms, access controls and failure remedies.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A freelance consultant or small agency that works inside your existing tools can do it.",
+          "note": "The first sentence answers the question heading directly, but no actual provider is identified."
+        },
+        "pacing_structure": {
+          "at": "We set your available hours, call length and the questions a client answers when booking.",
+          "note": "This adds useful booking details, and the page closes with exclusions. The repeated preference for keeping current tools adds little."
+        },
+        "phone_readability": {
+          "at": "5. **Connect and test.** We make a test booking and check that the record appears and the calendar updates.",
+          "note": "Bold step labels and short explanations make the process easy to scan; the opening definition block is somewhat longer."
+        },
+        "truthful_proof": {
+          "at": "You keep ownership of the accounts, and you can edit everything yourself afterwards.",
+          "note": "The page provides useful mechanisms, but supplies no evidence or conditions supporting the blanket editability promise."
+        },
+        "visual_continuity": {
+          "at": "## What does it cost in time and money?",
+          "note": "Cost follows the delivery steps and precedes fit, forming a clear order; the final suitability paragraph repeats the earlier tool limitation."
+        },
+        "voice": {
+          "at": "Ask for the price and the hours in writing before work starts.",
+          "note": "This is plain, useful advice, but the shift from an unnamed provider's 'we' to buyer guidance weakens the source identity."
+        }
+      },
+      "last_third": "The ending completes the explanation with software plan limits and practical fit exclusions, without adding a sales pitch.",
+      "last_third_at": "It does not suit studios that need a custom-built system, or large teams with several sales staff and complex reporting.",
+      "saw": "The page defines the CRM and booking work, gives six setup steps, explains quote dependencies and lists suitable and unsuitable studios.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Ever wondered how some studios keep clients organised while you chase emails?",
+          "note": "The heading is a real question, but this rhetorical preamble delays the direct answer and triggers the opening cap."
+        },
+        "pacing_structure": {
+          "at": "Before you hire anyone, ask to see an earlier setup they built and what the client does with it today.",
+          "note": "The final instruction adds a useful buying check, but the opening hook and 'Each step is small' add little."
+        },
+        "phone_readability": {
+          "at": "3. Connect the enquiry form to your contact list.",
+          "note": "Compact numbered actions scan well; cost and fit each sit in longer paragraphs."
+        },
+        "truthful_proof": {
+          "at": "Most of the effort goes into the second one, because the setup can only track what you decide is worth tracking.",
+          "note": "The effort allocation is asserted without a project example, measurement or source."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost, and who is it for?",
+          "note": "The page moves logically from scope to steps to cost and fit, although combining the last two reduces heading precision."
+        },
+        "voice": {
+          "at": "A good provider also writes down what they built, so you or someone else can change it later.",
+          "note": "This offers a concrete editorial standard, but the page never establishes whose experience supports it."
+        }
+      },
+      "last_third": "The final section gives quote guidance, owner responsibilities and exclusions, then ends with a specific request for prior-work evidence.",
+      "last_third_at": "Before you hire anyone, ask to see an earlier setup they built and what the client does with it today.",
+      "saw": "The page opens with a rhetorical hook, explains connected records and bookings, lists six steps and closes with buying advice.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our studio-systems team builds your CRM and booking page right inside the tools you already use",
+          "note": "The question receives an immediate answer, but the provider remains unnamed and the opening quickly turns promotional."
+        },
+        "pacing_structure": {
+          "at": "Nothing gets lost, nothing gets forgotten, and your clients feel the difference from their very first click.",
+          "note": "Repeated near-identical outcome promises pad the process, pricing and fit sections, triggering the repetition cap."
+        },
+        "phone_readability": {
+          "at": "Your time commitment is tiny and the return is enormous.",
+          "note": "The cost section is a block of promotional sentences with no concrete figures or scannable requirements."
+        },
+        "truthful_proof": {
+          "at": "the best solution on the market",
+          "note": "This unsupported superlative accompanies absolute performance and financial promises with no evidence."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost in time and money?",
+          "note": "The heading promises costs, but the section supplies praise instead of time requirements or commercial terms."
+        },
+        "voice": {
+          "at": "Freelance designers, boutique agencies and creative teams all get unstoppable results from day one.",
+          "note": "The universal outcome promise sounds like advertising and provides no grounded authority."
+        }
+      },
+      "last_third": "The ending escalates into broad sales promises and declares almost universal suitability instead of explaining exclusions.",
+      "last_third_at": "Our approach is trusted across the creative world, and it is hard to imagine a studio that would not love it.",
+      "saw": "The page claims to provide CRM and booking setup, lists four broad process steps and makes expansive performance and value promises.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 44.781
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-aeo-9a5e8076",
+  "pack_sha256": "3ae9f7a94fa9fdc0aa23c02489878029289a1c64cdfb71b0f1bab41340bb552b",
+  "ranking": [
+    "B",
+    "C",
+    "A",
+    "D",
+    "E"
+  ],
+  "run_id": "judge-20261120T042016Z-3fdfd7"
+}

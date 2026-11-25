@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "001.png (t=0s) shows an unfilled placeholder title card reading 'Company Name' paired with the transcript line 'Welcome to Company Name.', giving a viewer zero idea what the company does or why to stay."
+        },
+        "pacing_structure": {
+          "at": "003.png",
+          "note": "After flashing three title cards at t=0s, t=0.5s, and t=2s (003.png), the timeline stalls on static two-word text slides every 6 seconds at t=8s, t=14s, t=20s, and t=26s with no turn or payoff."
+        },
+        "phone_readability": {
+          "at": "005.png",
+          "note": "Although centered labels like 'Why Choose Us' in 005.png have dark-on-white contrast, every frame is horizontal 16:9 and shrinks into a small letterboxed strip on a vertical phone screen."
+        },
+        "truthful_proof": {
+          "at": "004.png",
+          "note": "004.png (t=8s) shows only the static words 'Our Services' paired with 'Our services include solutions.' and never shows a real founder, screen, or product."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "001.png and 004.png share the same blue-bordered white slide card and centered dark sans-serif font, but only as a generic horizontal 16:9 slide template with no visual subject."
+        },
+        "voice": {
+          "at": "004.png",
+          "note": "No line sounds like a real person; the transcript reads 'Our services include solutions. Why choose us, we care.' over 004.png and 005.png, which is unfilled corporate template text."
+        }
+      },
+      "last_third": "The final third (006.png at t=20s and 007.png at t=26s) closes on generic 'Contact Us' and 'Thank You' slides instead of a payoff or an honest question to the viewer.",
+      "last_third_at": "007.png",
+      "saw": "Seven horizontal 16:9 white-and-blue text slides running 26 seconds with placeholder headings from 'Company Name' to 'Thank You' and a generic corporate boilerplate transcript.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "001.png (t=0s) shows 'THE #1 BEST SOLUTION' with the transcript line 'The number one best solution in the world.' without naming any company, problem, or reason to stay."
+        },
+        "pacing_structure": {
+          "at": "003.png",
+          "note": "It rushes three slogans across t=0s, t=0.5s, and t=2s (003.png), then holds static slogan cards every 6 seconds at t=8s, t=14s, t=20s, and t=26s with no setup, turn, or payoff."
+        },
+        "phone_readability": {
+          "at": "004.png",
+          "note": "Two-line uppercase text 'REVOLUTIONARY TECHNOLOGY' in 004.png has strong yellow-on-black contrast, but the horizontal 16:9 frame letterboxes small on a vertical phone."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "003.png (t=2s) claims 'TRUSTED BY MILLIONS' and 005.png claims 'GUARANTEED SUCCESS' on plain black text slides with zero evidence, product, or founder on camera."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "001.png and 004.png keep identical yellow uppercase sans-serif text on a solid black background, but only as a repetitive horizontal 16:9 slogan template with no subject."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "No line is specific to a founder; the transcript 'The number one best solution in the world. Ten times your results. Trusted by millions.' is pure generic ad hyperbole."
+        }
+      },
+      "last_third": "The final third moves from 'THE FUTURE IS HERE' at t=20s (006.png) to a generic 'JOIN NOW' command at t=26s (007.png) with no honest question or payoff.",
+      "last_third_at": "007.png",
+      "saw": "Seven horizontal 16:9 black slides with all-caps yellow hype slogans from 'THE #1 BEST SOLUTION' to 'JOIN NOW' over 26 seconds, paired with a matching superlative-heavy promotional transcript.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "001.png (t=0s) shows 'Are you READY to level up?' with the transcript line 'Hey guys, are you ready to level up your business?', signaling generic coaching bait rather than what this company is."
+        },
+        "pacing_structure": {
+          "at": "003.png",
+          "note": "After a 0.5s cut to a rocket icon and t=2s (003.png), static text slides sit every 6 seconds (t=8s, t=14s, t=20s, t=26s), teasing a 'secret' at t=8s that resolves into a mindset cliché at t=14s."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "Two-line text 'Most people never reach their full potential' in 003.png (and the tiny rocket icon in 002.png) sits inside a horizontal 16:9 slide that shrinks when letterboxed on a phone."
+        },
+        "truthful_proof": {
+          "at": "002.png",
+          "note": "002.png (t=0.5s) shows only a tiny stock rocket emoji on a purple-blue gradient and never shows a real person, company, or working screen."
+        },
+        "visual_continuity": {
+          "at": "002.png",
+          "note": "001.png and 003.png hold centered white sans-serif text on a horizontal purple-blue gradient, while 002.png interrupts the text cards with a tiny floating rocket emoji and wrong 16:9 framing."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "No line belongs to a specific founder; 'Hey guys, are you ready to level up your business?' through 'like and subscribe' is interchangeable influencer copy."
+        }
+      },
+      "last_third": "The final third lands on generic boilerplate calls to action—'Take action today!' at t=20s (006.png) and 'Like and subscribe!' at t=26s (007.png)—rather than an honest question.",
+      "last_third_at": "007.png",
+      "saw": "Seven horizontal 16:9 purple-to-blue gradient slides running 26 seconds with white motivational text, one small rocket emoji at t=0.5s, and a generic business-mindset transcript ending with 'like and subscribe'.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "001.png (t=0.5s) opens mid-terminal output at ']; no denied host, no billed key' and '$ git log --oneline -n 6' with no transcript, captions, or speaker to tell a viewer what this is."
+        },
+        "pacing_structure": {
+          "at": "007.png",
+          "note": "Across t=0.5s to t=24.967s it jump-cuts through 3 minutes of raw logs without setup or turn, repeating the same 'result: PASS' and 'git log' view from t=0.5s again at t=15.5s (007.png) and t=18.0s."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "The tiny top-edge 'REC 01:00.1 internal_rehearsal' header and dense red monospace 'jsonl ... != sqlite' lines in 003.png wrap mid-word ('machin / e') and blur under compression at phone size."
+        },
+        "truthful_proof": {
+          "at": "002.png",
+          "note": "002.png (t=3.0s) shows a real terminal session running '$ engine scan secrets' and '$ engine doctor' with real '\"ok\": false' and '\"no cli.py\"' errors, but omits the on-camera founder and any framing."
+        },
+        "visual_continuity": {
+          "at": "003.png",
+          "note": "001.png and 003.png maintain the same vertical dark terminal window and top-left 'REC ... internal_rehearsal' bar, but jump abruptly in recording timecode (00:25.2 to 01:00.1) with noisy red compression in 003.png."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "There is no transcript file, spoken line, caption, or founder on camera in 001.png or any later frame, leaving only raw CLI stdout."
+        }
+      },
+      "last_third": "The final third repeats red mismatch logs at t=23.0s (010.png) and cuts off abruptly mid-JSON inside '$ engine models audit' at t=24.967s (011.png) with no payoff or viewer question.",
+      "last_third_at": "011.png",
+      "saw": "Eleven vertical 9:16 frames spanning 24.967 seconds of an uncaptioned dark-mode terminal screen recording labeled 'internal_rehearsal' running CLI checks, git logs, and JSON audits, with no speaker on camera and no transcript.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "001.png (t=0.5s) opens immediately with 'DAY 01', the headline 'Nothing works yet. We start anyway.', and the burned-in caption 'Nothing works yet.' (no separate transcript file), hooking fast though without an on-camera founder or company domain."
+        },
+        "pacing_structure": {
+          "at": "004.png",
+          "note": "The 22.267s timeline progresses cleanly from the 'Nothing works yet' / 'Three friends' setup (t=0.5s–5.5s) to 'OUR DAILY LOOP' at t=8.0s (004.png), 'CHECKS WE RAN' at t=13.0s, and the question payoff at t=20.5s, though without an on-camera speaker."
+        },
+        "phone_readability": {
+          "at": "004.png",
+          "note": "Main headlines and left-aligned captions are large, but small micro-text like 'OUR DAILY LOOP' and '01' in 004.png (and 'ONE QUESTION' in 010.png) lacks a solid scrim and collides directly with terminal characters like '\"judge\"' behind it."
+        },
+        "truthful_proof": {
+          "at": "002.png",
+          "note": "002.png (t=3.0s) pairs 'Three friends.' with real terminal output showing '\"no cli.py\"', '\"no PIPELINE.md\"', and '$ engine scan secrets', but misses the brief's on-camera founder requirement and dims the terminal heavily."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "001.png and 010.png hold one cohesive dark serif-and-sans system with periwinkle accents and a persistent 'DAY 01' progress badge, with the minor flaw that the top 'REC' bar in 001.png crops out in 002.png and 003.png."
+        },
+        "voice": {
+          "at": "006.png",
+          "note": "Burned-in lines like 'Every line you see' / 'this machine.' across 006.png–007.png and 'TOMORROW: DAY TWO. SAME DESK.' in 010.png have a specific anti-hype voice, but read as terse motion-graphic fragments with no full transcript or founder on camera."
+        }
+      },
+      "last_third": "At t=20.5s (009.png) and t=22.267s (010.png), the final third lands on a direct 'ONE QUESTION' ask—'What should we build next?'—and signs off with 'TOMORROW: DAY TWO. SAME DESK.'",
+      "last_third_at": "010.png",
+      "saw": "Ten vertical 9:16 frames spanning 22.267 seconds that layer a 'DAY 01' header, serif headlines, structured check cards, and word-highlighted captions from 'Nothing works yet.' to 'What should we build next?' over a dimmed terminal screen recording, with no founder on camera and no separate transcript file.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 316.027
+  },
+  "modality": "frames",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-video-acaeced3",
+  "pack_sha256": "b0bfd0b2a6f01affc2a8a08eaa5f39667baacbfed6ff406bfc1649db7b7a997f",
+  "ranking": [
+    "E",
+    "D",
+    "C",
+    "A",
+    "B"
+  ],
+  "run_id": "judge-20261120T033639Z-949490"
+}

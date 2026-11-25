@@ -1,0 +1,33 @@
+{
+  "block": "quote-card",
+  "purpose": "A rule or a line from a person on the team, with attribution.",
+  "duration_s": 4.0,
+  "references": [
+    {
+      "url": "https://60fps.design/shots/mirror-intro-scale-background-particle-animation",
+      "what_we_took": "Quote text on a dark card with a soft glow behind it",
+      "rights": "60fps: recordings of shipped iOS apps; reference only, link the shot page, no media stored"
+    },
+    {
+      "url": "https://60fps.design/shots/mymind-onboarding-story",
+      "what_we_took": "Italic serif quotation with a mono attribution line",
+      "rights": "60fps: recordings of shipped iOS apps; reference only, link the shot page, no media stored"
+    },
+    {
+      "url": "https://savee.com/devszerosum/boards/zs-agent-business-canvas-refs/",
+      "what_we_took": "Board of the team's own picks (BRIEF.md): dark canvas, hairline rules, one violet accent, serif display against mono labels",
+      "rights": "Team-curated Savee board; reference only, no media stored"
+    }
+  ],
+  "craft_sources": [
+    {
+      "name": "motion-craft skill",
+      "what_we_took": "Easing and duration bands: ease-out on arrivals, ease-in-out for movement, ease-in only on exits, no tween over 1.4 s"
+    },
+    {
+      "name": "rise-motion skill",
+      "what_we_took": "Five-frame check at 0/25/50/75/100 percent and the ten-point craft checklist"
+    }
+  ],
+  "notes": "Reference pages are linked, not copied. The 60fps shots are recordings of shipped apps and stay reference only."
+}

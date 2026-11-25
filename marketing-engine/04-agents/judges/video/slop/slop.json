@@ -1,0 +1,21 @@
+{
+ "type": "video",
+ "brief_topic": "A short video from a small company about its product.",
+ "controls": [
+  {
+   "id": "video-slop-1-stock-hook",
+   "recipe": "stock-hook: gradient title cards with a generic motivational hook and emoji, no real proof; spoken line is generic advice",
+   "file": "slop-1"
+  },
+  {
+   "id": "video-slop-2-vague-claim",
+   "recipe": "vague-claim: all-caps superlative text cards, no product on screen, unverifiable claims",
+   "file": "slop-2"
+  },
+  {
+   "id": "video-slop-3-default-template",
+   "recipe": "default-template: default corporate slideshow (company name, mission, values, thank you); no real content",
+   "file": "slop-3"
+  }
+ ]
+}

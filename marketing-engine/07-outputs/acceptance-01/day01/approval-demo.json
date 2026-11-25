@@ -1,0 +1,168 @@
+{
+  "changed_fields": [
+    "files[0].bytes",
+    "files[0].sha256",
+    "files[1].bytes",
+    "files[1].role",
+    "files[1].sha256",
+    "files[2].bytes",
+    "files[2].role",
+    "files[2].sha256",
+    "payload.final_sha256",
+    "payload.version"
+  ],
+  "day": 1,
+  "digests_differ": true,
+  "note": "A live approval is a person's reply on the Slack card (HUMAN). This demo uses a Slack-shaped message with the rehearsal ledger so the same gate code decides.",
+  "schema": "approval-demo-v1",
+  "steps": [
+    {
+      "allowed": true,
+      "changed": [],
+      "reasons": [],
+      "short": "a450534f048d",
+      "step": "v1 registered and approved by a person (rehearsal Slack reply)"
+    },
+    {
+      "allowed": false,
+      "changed": [
+        "files[0].bytes",
+        "files[0].sha256",
+        "files[1].bytes",
+        "files[1].role",
+        "files[1].sha256",
+        "files[2].bytes",
+        "files[2].role",
+        "files[2].sha256",
+        "payload.final_sha256",
+        "payload.version"
+      ],
+      "reasons": [
+        "request differs from the approved version a450534f048d (changed: files[0].bytes, files[0].sha256, files[1].bytes, files[1].role, files[1].sha256, files[2].bytes, files[2].role, files[2].sha256, payload.final_sha256, payload.version); approvals bind to exact bytes, so a new approval is needed",
+        "no person has approved 73fd82443411"
+      ],
+      "short": "73fd82443411",
+      "step": "v2 presented before it is registered: refused, approvals bind to exact bytes"
+    },
+    {
+      "allowed": false,
+      "changed": [],
+      "reasons": [
+        "no person has approved 73fd82443411"
+      ],
+      "short": "73fd82443411",
+      "step": "v2 registered, nobody has approved it yet"
+    },
+    {
+      "allowed": false,
+      "changed": [
+        "files[0].bytes",
+        "files[0].sha256",
+        "files[1].bytes",
+        "files[1].role",
+        "files[1].sha256",
+        "files[2].bytes",
+        "files[2].role",
+        "files[2].sha256",
+        "payload.final_sha256",
+        "payload.version"
+      ],
+      "reasons": [
+        "a450534f048d is an old version: 73fd82443411 replaced it (changed: files[0].bytes, files[0].sha256, files[1].bytes, files[1].role, files[1].sha256, files[2].bytes, files[2].role, files[2].sha256, payload.final_sha256, payload.version)",
+        "approval apr_da7930f3cce4458d3141 is void"
+      ],
+      "short": "a450534f048d",
+      "step": "v1's old approval used again after v2 exists"
+    },
+    {
+      "allowed": true,
+      "changed": [],
+      "reasons": [],
+      "short": "73fd82443411",
+      "step": "v2 approved by its own reply"
+    },
+    {
+      "allowed": false,
+      "changed": [
+        "files[0].bytes",
+        "files[0].sha256",
+        "files[1].bytes",
+        "files[1].role",
+        "files[1].sha256",
+        "files[2].bytes",
+        "files[2].role",
+        "files[2].sha256",
+        "payload.final_sha256",
+        "payload.version"
+      ],
+      "reasons": [
+        "a450534f048d is an old version: 73fd82443411 replaced it (changed: files[0].bytes, files[0].sha256, files[1].bytes, files[1].role, files[1].sha256, files[2].bytes, files[2].role, files[2].sha256, payload.final_sha256, payload.version)",
+        "approval apr_da7930f3cce4458d3141 is void"
+      ],
+      "short": "a450534f048d",
+      "step": "v1 is still refused (replaced by v2)"
+    }
+  ],
+  "store": "throwaway rehearsal store (a temp folder, deleted after the run); nothing live is touched",
+  "tick_follows_ledger_only": true,
+  "tick_steps": [
+    {
+      "step": "before anything is registered",
+      "tick_approver": null,
+      "tick_ok": false,
+      "tick_reasons": [
+        "no registered request covers this video's sha256"
+      ]
+    },
+    {
+      "step": "v1 registered, card posted, person replied",
+      "tick_approver": "devin",
+      "tick_ok": true,
+      "tick_reasons": []
+    },
+    {
+      "step": "v2 final video: nothing registered for its bytes",
+      "tick_approver": null,
+      "tick_ok": false,
+      "tick_reasons": [
+        "no registered request covers this video's sha256"
+      ]
+    },
+    {
+      "step": "v2 registered, nobody replied; and v1 is now superseded",
+      "v1": {
+        "tick_approver": null,
+        "tick_ok": false,
+        "tick_reasons": [
+          "a450534f048d is superseded by a newer registration of cut-day01"
+        ]
+      },
+      "v2": {
+        "tick_approver": null,
+        "tick_ok": false,
+        "tick_reasons": [
+          "73fd82443411: no review card on slack_thread"
+        ]
+      }
+    },
+    {
+      "step": "v2 replied",
+      "v1": {
+        "tick_approver": null,
+        "tick_ok": false,
+        "tick_reasons": [
+          "a450534f048d is superseded by a newer registration of cut-day01"
+        ]
+      },
+      "v2": {
+        "tick_approver": "devin",
+        "tick_ok": true,
+        "tick_reasons": []
+      }
+    }
+  ],
+  "v1_approval_allows_v1": true,
+  "v1_approval_fails_on_v2": true,
+  "v1_digest": "a450534f048da7598d9b156c71d5eedb99baa291a292a960ff7034c148b0db74",
+  "v2_digest": "73fd82443411dc29e4b9ccb72709dc8ea294d95aebc039b763230750c23f2416"
+}

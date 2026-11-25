@@ -1,0 +1,106 @@
+{
+  "blocks": [
+    {
+      "block": "day-label",
+      "composition": "compositions/day-label.html",
+      "composition_sha256": "0a1fc1da215ca6c0e17a76dae67804531e90d73f739b065eb425ff04d1af0a7a",
+      "dur_s": 21.9,
+      "end_frame": 657,
+      "end_s": 21.9,
+      "instance": "day-label",
+      "start_frame": 0,
+      "start_s": 0,
+      "template": "06-templates/motion/day-label/block.html",
+      "template_sha256": "59aad73e0f44d46f28ff869c5318cf4ece0beef19dc1c5c2bcdd09766cd0168e"
+    },
+    {
+      "block": "hook-title",
+      "composition": "compositions/hook-title.html",
+      "composition_sha256": "be852038112302fc066bd2bc67c05684b5523ccbea82eff48439f1ab674a1ff3",
+      "dur_s": 2.6,
+      "end_frame": 78,
+      "end_s": 2.6,
+      "instance": "hook-title",
+      "start_frame": 0,
+      "start_s": 0,
+      "template": "06-templates/motion/hook-title/block.html",
+      "template_sha256": "d4a4b25dd01184374cb3ab9d33f3ec07b53bd64a4909506b015fd0c04545f7a4"
+    },
+    {
+      "block": "word-caption",
+      "composition": "compositions/word-caption.html",
+      "composition_sha256": "1a5c12126be75766df5cb33a0a8aa47d030b08f7d905c528390a7dfeb99a53a1",
+      "dur_s": 20.683,
+      "end_frame": 620,
+      "end_s": 20.683,
+      "instance": "word-caption",
+      "start_frame": 0,
+      "start_s": 0,
+      "template": "06-templates/motion/word-caption/block.html",
+      "template_sha256": "aa5ce18507fa43d23145e6edd9f130233d38c196745d8a754264e0fd1963d337"
+    },
+    {
+      "block": "timeline",
+      "composition": "compositions/timeline.html",
+      "composition_sha256": "aec025b813158e0de3cfdd954d8e1d4e3a7041fada562e22a8d4f19e0e9c6623",
+      "dur_s": 3.469,
+      "end_frame": 302,
+      "end_s": 10.073,
+      "instance": "timeline",
+      "start_frame": 198,
+      "start_s": 6.604,
+      "template": "06-templates/motion/timeline/block.html",
+      "template_sha256": "1f3a5d4ebae0f98f9de2aae053b4d30bf8fd456546ac3c7e972ebfbbf7a79626",
+      "vars": {
+        "steps": "Film|Cut",
+        "title": "Our daily loop"
+      }
+    },
+    {
+      "block": "checklist-reveal",
+      "composition": "compositions/checklist-reveal.html",
+      "composition_sha256": "de96fc514bba88a3ae0a15a4e542c815eff34e2b172806629e97179879fcdae7",
+      "dur_s": 5.068,
+      "end_frame": 452,
+      "end_s": 15.073,
+      "instance": "checklist-reveal",
+      "start_frame": 300,
+      "start_s": 10.005,
+      "template": "06-templates/motion/checklist-reveal/block.html",
+      "template_sha256": "18452832e4d960dc66c6b8cdad557b72727f799159ae36105af4e8750d6cdc8d",
+      "vars": {
+        "items": "Doctor|Secrets scan",
+        "title": "Checks we ran"
+      }
+    },
+    {
+      "block": "end-question",
+      "composition": "compositions/end-question.html",
+      "composition_sha256": "e917a333efe3a001bfb666e8e7bd72936fab51596fb485af22ae3a0e31852536",
+      "dur_s": 2.806,
+      "end_frame": 657,
+      "end_s": 21.899,
+      "instance": "end-question",
+      "start_frame": 573,
+      "start_s": 19.093,
+      "template": "06-templates/motion/end-question/block.html",
+      "template_sha256": "34fc742a94ad3ca7d93ca3bdb60bc536719ab14838a38c95b2fae11f9e74100b",
+      "vars": {
+        "question": "What should we build *next*?"
+      }
+    }
+  ],
+  "distinct_blocks": [
+    "checklist-reveal",
+    "day-label",
+    "end-question",
+    "hook-title",
+    "timeline",
+    "word-caption"
+  ],
+  "duration": 21.9,
+  "final_sha256": "6bf6bdad8e7f6e28df8813dc3a8b627b7431e5adc0a17839ab6dac038aa13719",
+  "fps": 30,
+  "schema": "blocks-v1",
+  "template": "daily-v1"
+}

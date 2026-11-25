@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-20T07:05:24.456Z",
+  "example_id": "email-cold",
+  "failures": [
+    "the key stays sealed: no locked ballot from grok"
+  ],
+  "judges": {},
+  "pack": "08-audit/acceptance-01/blind/email/email-cold-r14/pack",
+  "pack_id": "run-email-e48b5a2a",
+  "passed": false,
+  "revision": 14,
+  "sealed": true,
+  "subject_id": "email-cold-r14"
+}

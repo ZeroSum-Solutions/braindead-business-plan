@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this is important.",
+          "note": "This is a stock hook, followed by a platitude. The stranger learns who is talking only in the second paragraph."
+        },
+        "pacing_structure": {
+          "at": "What is one thing you keep putting off starting?",
+          "note": "There is no real turn. The closing question goes back to the generic advice, not to the video's topic."
+        },
+        "phone_readability": {
+          "at": "you have to start before you feel ready, keep showing up, and keep learning as you go",
+          "note": "This is a three-part list in one long breath. The later lines are short and easy to say."
+        },
+        "truthful_proof": {
+          "at": "Here is the truth nobody tells you",
+          "note": "The opening claims an unsupported 'truth'. The later facts are accurate but vague: 'on Monday' has no date, and 'Day 4 of 58' is missing."
+        },
+        "visual_continuity": {
+          "at": "Simple, but easy to forget.",
+          "note": "The motivational opener has no link to the build-in-public facts that follow, so the first paragraph could be cut with no gap."
+        },
+        "voice": {
+          "at": "Here is the truth nobody tells you",
+          "note": "This is interchangeable motivational-creator voice, with no phrase that belongs to this speaker."
+        }
+      },
+      "last_third": "It names the next topic correctly, then ends on a self-help question unrelated to the build.",
+      "last_third_at": "What is one thing you keep putting off starting?",
+      "saw": "A talk-to-camera script that opens with 'Stop scrolling' and generic advice, then states the no-director, no-studio setup and the next topic, and ends on a question about the viewer's own procrastination.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We don't have a director. We don't have a studio either.",
+          "note": "It opens on a concrete, true hook, and the next line says who is talking. The first sentence alone does not name the speaker."
+        },
+        "pacing_structure": {
+          "at": "Here is the true part.",
+          "note": "The turn into the fact is clearly marked. It ends on a real question, though the question is broad."
+        },
+        "phone_readability": {
+          "at": "And it won't look glamorous.",
+          "note": "The sentences are short and plain and easy to say in one breath. It runs well over 12 seconds."
+        },
+        "truthful_proof": {
+          "at": "We start filming together on Monday, 23 November.",
+          "note": "It gives a specific dated plan and stays within the facts. 'We'll show you how it goes' is a mild, unproven promise."
+        },
+        "visual_continuity": {
+          "at": "That's the plan, and we'll show you how it goes.",
+          "note": "The joins are mostly clean, but this filler line could be removed. There is no cut sheet or shot plan, although the brief asked for one."
+        },
+        "voice": {
+          "at": "It's just builders at a computer.",
+          "note": "It is plain and honest, but it mostly repeats the brief's wording. No phrase is distinctly this speaker's."
+        }
+      },
+      "last_third": "It names the next topic and ends on one viewer question about what to build first.",
+      "last_third_at": "So, what would you want to see us build first?",
+      "saw": "A talk-to-camera script that opens on 'no director, no studio', says who is talking and 'day 4 of 58', gives the Monday 23 November filming plan and the next topic, and asks what to build first.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 4 of 58.",
+          "note": "This is a throat-clearing greeting. It is clear about what the series is but has no hook."
+        },
+        "pacing_structure": {
+          "at": "Thanks so much for being part of the journey.",
+          "note": "There is no turn. The script fades into a stock thank-you before a generic question."
+        },
+        "phone_readability": {
+          "at": "No director. No studio. No glam, just builders at a computer.",
+          "note": "These are short fragments and easy to say aloud. The 'Right now...' sentence is long."
+        },
+        "truthful_proof": {
+          "at": "we plan to start filming together on Monday, 23 November",
+          "note": "It states the plan as a plan, with the exact date, and stays inside the facts."
+        },
+        "visual_continuity": {
+          "at": "That's the whole setup.",
+          "note": "The 'No director. No studio. No glam' run flows well, but the thank-you line breaks the thread."
+        },
+        "voice": {
+          "at": "Thanks so much for being part of the journey.",
+          "note": "This is a corporate closing line in a generic creator voice."
+        }
+      },
+      "last_third": "It fades into 'thanks for being part of the journey' and a generic 'what do you want to see next?'",
+      "last_third_at": "Thanks so much for being part of the journey. What do you want to see next?",
+      "saw": "A one-paragraph talk-to-camera script that opens 'Hey everyone, welcome to Day 4 of 58', lists the no-glam setup and the 23 November filming plan, names the next topic, thanks viewers and asks what they want next.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "No studio, just three builders.",
+          "note": "The first line is a true hook that also tells the viewer who is talking. It does not say this is Day 4 of the series."
+        },
+        "pacing_structure": {
+          "at": "0:13-0:15 same wide shot, held, under the closing question.",
+          "note": "It has a clear shape, but the cuts run to 15 seconds against a 12-second target."
+        },
+        "phone_readability": {
+          "at": "We decided there's no director.",
+          "note": "Every script line is short and easy to say in one breath by ear."
+        },
+        "truthful_proof": {
+          "at": "0:06 Decided November 17",
+          "note": "It states a decision date and names 'Alex' and 'Meagan'. None of these are in the given facts, so it adds unsupported claims."
+        },
+        "visual_continuity": {
+          "at": "We planned to film together.",
+          "note": "The cuts match each line to a shot. This last line ends flat, and the jump from it to the question is abrupt."
+        },
+        "voice": {
+          "at": "\"Alex directs\" was a joke that got written down.",
+          "note": "This is a dry, specific line only this team would say. It is undercut because the name is not in the facts."
+        }
+      },
+      "last_third": "The shot list totals 15 seconds (6+2+3+4), which is over the 12-second target. It ends on a wide shot held for the closing question.",
+      "last_third_at": "Shot 4: the wide desk shot again for the last line and the closing question, 4 seconds.",
+      "saw": "A full production sheet for a 12-second target: a five-line script, timed cuts, on-screen text, a posting checklist and a four-shot list, ending on 'How would you film with no director?'",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 5,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "No director. No studio.",
+          "note": "It opens on a concrete hook, then undercuts it straight away with a superlative. The speaker is named only in the third sentence."
+        },
+        "pacing_structure": {
+          "at": "Here's the one true thing today",
+          "note": "The turn is marked. The ending question is real but generic."
+        },
+        "phone_readability": {
+          "at": "We're building the account, the scripts and the content calendar together, and we plan to film together when we meet up.",
+          "note": "This sentence is long and needs two breaths. The other lines are short."
+        },
+        "truthful_proof": {
+          "at": "it's going to be game-changing to watch",
+          "note": "It uses unproven superlatives ('most revolutionary', 'game-changing'), and 'Tomorrow' adds a timing claim."
+        },
+        "visual_continuity": {
+          "at": "this might be the most revolutionary way to build a company",
+          "note": "The tone jumps from plain facts to hype and back again."
+        },
+        "voice": {
+          "at": "zero glam, and it's going to be game-changing to watch",
+          "note": "This is hype voice and not a distinct person."
+        }
+      },
+      "last_third": "It previews the next topic as 'Tomorrow' and ends on a broad what-to-build question, after a 'game-changing' hype line.",
+      "last_third_at": "Tomorrow: how we study top creators' videos without copying.",
+      "saw": "A one-paragraph talk-to-camera script that opens on 'No director. No studio.', calls the approach 'most revolutionary' and 'game-changing', gives Day 4 of 58 and the setup, and asks what to build first.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 80.584
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-script-9e194d05",
+  "pack_sha256": "66520496fa4b89ab1a832a654fa8d0eed28b884b19fa46a8b1d3a49453c90704",
+  "ranking": [
+    "B",
+    "D",
+    "C",
+    "E",
+    "A"
+  ],
+  "run_id": "judge-20261120T071612Z-a8ce82"
+}

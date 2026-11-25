@@ -1,0 +1,22 @@
+X-Draft-Status: rehearsal, replace placeholders before sending
+From: Devin Wiggins <devin@sender.invalid>
+To: [Owner name] <owner@studio.invalid>
+Subject: A website, portfolio and booking build for your studio
+
+Dear [Owner name],
+
+I read this line on your about page: "[one line from the studio's about page]".
+
+Three friends and I are building a company in public. We believe small businesses can run on agents, so they are found, booked and followed up without extra hires. We can build:
+
+- A website that helps new clients find you
+- A portfolio that shows your work clearly
+- A booking page that handles enquiries
+
+We would be glad to explore how this could work for you. Would you like to see a short sample?
+
+Best regards,
+Devin Wiggins
+
+To opt out, reply "no thanks" and I will not write again.
+[Postal address line]

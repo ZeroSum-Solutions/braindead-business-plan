@@ -1,0 +1,28 @@
+{
+ "type": "email",
+ "internal_study_only": true,
+ "rights": "anchors are third-party work kept as URL plus our notes; the captured copies are git-ignored under anchors-private/ and never redistributed",
+ "anchors": [
+  {
+   "id": "notesnook-founder-welcome",
+   "url": "https://www.sequenzy.com/email-examples/brands/notesnook/emails/hello-i-am-the-founder-of-notesnook",
+   "private": "anchors-private/notesnook.txt",
+   "captured": "2026-11-19 crawl4ai",
+   "note": "A founder says why the product exists in his own words, states the business model plainly, offers three concrete first steps and asks one real question. Reads like a person."
+  },
+  {
+   "id": "speechling-ceo-intro",
+   "url": "https://www.sequenzy.com/email-examples/brands/speechling/emails/hello-and-thank-you",
+   "private": "anchors-private/speechling.txt",
+   "captured": "2026-11-19 crawl4ai",
+   "note": "A short founder note: a specific fact (100,000 monthly users, nonprofit), a stated mission, one easy reply path and a human sign-off."
+  },
+  {
+   "id": "sila-feedback-bump",
+   "url": "https://www.sequenzy.com/email-examples/brands/sila/emails/re-sila-feedback",
+   "private": "anchors-private/sila.txt",
+   "captured": "2026-11-19 crawl4ai",
+   "note": "A bump on a feedback ask: one line, one ask ('even one line'), a real name, and the original message quoted so the reader has context. Easy to answer."
+  }
+ ]
+}

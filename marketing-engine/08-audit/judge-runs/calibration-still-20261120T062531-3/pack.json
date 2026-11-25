@@ -1,0 +1,25 @@
+{
+  "brief_sha256": "d236bb677ead78c1a79567a99041fe10e61f4020cc83069bf0c99bbeb85cf55c",
+  "created_at": "2026-11-20T06:25:32.952Z",
+  "expected_judges": [
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 6,
+  "judge_pack_sha256": {
+    "sol": "4003f3daa0c0c31499d06f7a056a4b768a7101e73ed4f12a8f811a3081885b17"
+  },
+  "key_commitment": "7436f1ffade23187f1b441db39037a78bc02ea66f6bd08e8f6988d75774bf61a",
+  "kind": "calibration",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "frames",
+  "pack_id": "calibration-still-e7c55144",
+  "redactions": 0,
+  "type": "still"
+}

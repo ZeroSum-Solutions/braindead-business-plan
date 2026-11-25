@@ -1,0 +1,176 @@
+{
+  "version": "0.1.0",
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "status": "adopted_pending_phone_confirmation",
+  "spec_starting_values_px": {
+    "top": 220,
+    "bottom": 420,
+    "left": 60,
+    "right": 140,
+    "source": "01-plan/SPEC.md section 3.4 (P4), starting values"
+  },
+  "platform_clear_bands": {
+    "note": "Clear bands the three platforms leave free of UI chrome, scaled to 1080x1920. Source: HyperFrames 0.9.70 `check --safe-zone` data (core/dist/safeAreas.js), which is what `hyperframes check` enforces.",
+    "tiktok": {
+      "source_canvas": "720x1280",
+      "bands_px": [
+        {
+          "y": [
+            240,
+            840
+          ],
+          "x": [
+            120,
+            960
+          ]
+        },
+        {
+          "y": [
+            840,
+            1260
+          ],
+          "x": [
+            120,
+            780
+          ]
+        }
+      ]
+    },
+    "reels": {
+      "source_canvas": "percent",
+      "bands_px": [
+        {
+          "y": [
+            269,
+            1248
+          ],
+          "x": [
+            65,
+            1015
+          ]
+        }
+      ]
+    },
+    "shorts": {
+      "source_canvas": "1080x1920",
+      "bands_px": [
+        {
+          "y": [
+            288,
+            1248
+          ],
+          "x": [
+            48,
+            888
+          ]
+        }
+      ]
+    }
+  },
+  "adopted": {
+    "note": "True intersection of the three platform bands, as stepped row bands (`content_bands`). Above y=840 the zone is x 120-888 (Shorts right edge). Below y=840 TikTok's own band narrows it to x 120-780. `content_bbox` is only the bounding box of those bands: do not place anything in it that is outside `content_bands`. Hooks, labels and cards live in `content_bands`; captions live in `caption_band`, which sits wholly in the narrow lower band. `mb validate` recomputes the intersection from `platform_clear_bands` and fails when this block drifts; `hyperframes check` (its default `--safe-zone` covers tiktok, reels and shorts) enforces the platform bands on every block (it, not this file, positions-checks the blocks).",
+    "caption_band": {
+      "x": [
+        120,
+        780
+      ],
+      "y": [
+        1000,
+        1248
+      ]
+    },
+    "day_label": {
+      "x": [
+        120,
+        560
+      ],
+      "y": [
+        288,
+        360
+      ]
+    },
+    "margins_px": {
+      "top": 288,
+      "bottom": 672,
+      "left": 120,
+      "right_above_y840": 192,
+      "right_below_y840": 300
+    },
+    "content_bands": [
+      {
+        "y": [
+          288,
+          840
+        ],
+        "x": [
+          120,
+          888
+        ]
+      },
+      {
+        "y": [
+          840,
+          1248
+        ],
+        "x": [
+          120,
+          780
+        ]
+      }
+    ],
+    "content_bbox": {
+      "x": [
+        120,
+        888
+      ],
+      "y": [
+        288,
+        1248
+      ]
+    }
+  },
+  "never_place_here": [
+    {
+      "name": "right action stack",
+      "x": [
+        888,
+        1080
+      ],
+      "y": [
+        700,
+        1500
+      ]
+    },
+    {
+      "name": "bottom caption and handle",
+      "x": [
+        0,
+        1080
+      ],
+      "y": [
+        1260,
+        1920
+      ]
+    },
+    {
+      "name": "top status and search bar",
+      "x": [
+        0,
+        1080
+      ],
+      "y": [
+        0,
+        240
+      ]
+    }
+  ],
+  "verification": {
+    "tooling": "06-templates/motion/_tools/mb overlay -> 05-brand/references/safe-zone-overlay-360x640.png (the adopted zone drawn over a real block frame at 360x640)",
+    "automated": "`hyperframes check` with the default `--safe-zone` (tiktok, reels, shorts) reports zero outside_safe_zone findings on all twelve blocks",
+    "phone_capture": "NOT YET DONE. Needs a person: see 05-brand/references/PHONE-CAPTURE-NEEDED.md. Until a phone screenshot of a private IG draft and a private TikTok draft is recorded, this file is `adopted_pending_phone_confirmation`.",
+    "recorded": "05-brand/references/safe-zone-evidence.md"
+  }
+}

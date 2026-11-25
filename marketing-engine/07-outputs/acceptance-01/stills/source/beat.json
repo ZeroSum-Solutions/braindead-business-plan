@@ -1,0 +1,293 @@
+{
+  "beat": {
+    "id": "second-reader-45",
+    "summary": "A second AI read the first three engine builds (foundation, approval gate, motion blocks) and found 45 problems; 44 are fixed and one needs a person with a real phone.",
+    "date": "2026-11-19",
+    "sources": [
+      "08-audit/reviews/P01-fixes.md",
+      "08-audit/reviews/P02-fixes.md",
+      "08-audit/reviews/P05-fixes.md"
+    ],
+    "note": "Real events from this build, not a staged scene. Numbers are computed from the three review files by `engine stills check` (03-pipelines/stills/facts.py)."
+  },
+  "carousel": {
+    "template": "carousel-v1",
+    "kicker": "ZS build log",
+    "slides": [
+      {
+        "layout": "hook",
+        "seam": "s-hook",
+        "headline": "A second AI found *45* problems in our work.",
+        "claims": [
+          {
+            "role": "headline",
+            "nth": 0,
+            "text": "45",
+            "fact": "total",
+            "label": "problems"
+          }
+        ],
+        "alt": "Near-black slide. Top left, a white monospace label in capitals reads ZS BUILD LOG; top right, 01/06 in violet. A large pale serif headline reads: A second AI found 45 problems in our work, with the 45 in violet italic. Below it, bold white text reads: Swipe for what it found. Under that, a grid of 45 solid violet cells, nine across and five down, over a soft violet glow. A progress bar of six segments runs along the very bottom, the first segment in violet.",
+        "body": "Swipe for what it found."
+      },
+      {
+        "layout": "rows",
+        "headline": "Three builds. One *tough* reader.",
+        "rows": [
+          {
+            "label": "Data and manifests",
+            "num": 14,
+            "fact": "per.P01.total"
+          },
+          {
+            "label": "The approval gate",
+            "num": 17,
+            "fact": "per.P02.total"
+          },
+          {
+            "label": "Motion blocks and brand",
+            "num": 14,
+            "fact": "per.P05.total"
+          }
+        ],
+        "claims": [
+          {
+            "role": "headline",
+            "nth": 0,
+            "text": "Three",
+            "fact": "packages",
+            "label": "builds"
+          },
+          {
+            "role": "number",
+            "nth": 0,
+            "text": "14",
+            "fact": "per.P01.total",
+            "label": "Data and manifests"
+          },
+          {
+            "role": "number",
+            "nth": 1,
+            "text": "17",
+            "fact": "per.P02.total",
+            "label": "The approval gate"
+          },
+          {
+            "role": "number",
+            "nth": 2,
+            "text": "14",
+            "fact": "per.P05.total",
+            "label": "Motion blocks and brand"
+          }
+        ],
+        "alt": "Near-black slide, label 02/06. Headline in pale serif: Three builds. One tough reader, with the word tough in violet italic. Below it, three rows separated by thin lines. Each row has a white label on the left and a violet italic number on the right: Data and manifests 14, The approval gate 17, Motion blocks and brand 14."
+      },
+      {
+        "layout": "stats",
+        "stats": [
+          {
+            "num": "20",
+            "label": "could break it"
+          },
+          {
+            "num": "25",
+            "label": "would bite later"
+          }
+        ],
+        "body": "Sorted by how much they hurt.",
+        "claims": [
+          {
+            "role": "number",
+            "nth": 0,
+            "text": "20",
+            "fact": "block",
+            "label": "could break it"
+          },
+          {
+            "role": "number",
+            "nth": 1,
+            "text": "25",
+            "fact": "warn",
+            "label": "would bite later"
+          }
+        ],
+        "alt": "Near-black slide, label 03/06. Two stacked statements separated by a thin line. Each has a huge violet italic number on the left and white bold text on the right: 20 could break it, and 25 would bite later. A grey line at the bottom reads: Sorted by how much they hurt."
+      },
+      {
+        "layout": "zero",
+        "num": "0",
+        "headline": "false *alarms*",
+        "body": "Each finding was read against the code first. All 45 were real.",
+        "claims": [
+          {
+            "role": "number",
+            "nth": 0,
+            "text": "0",
+            "fact": "false_alarms",
+            "label": "false alarms"
+          },
+          {
+            "role": "body",
+            "nth": 0,
+            "text": "45",
+            "fact": "total",
+            "label": "were real"
+          }
+        ],
+        "alt": "Near-black slide, label 04/06. A giant violet italic zero fills the left of the slide. Beside its base, pale serif text reads false alarms, with alarms in violet italic. Under a thin line, grey text reads: Each finding was read against the code first. All 45 were real."
+      },
+      {
+        "layout": "tally",
+        "seam": "s-tally",
+        "headline": "*44* fixed. One needs a phone.",
+        "body": "It needs a real phone screenshot. We cannot fake that one.",
+        "claims": [
+          {
+            "role": "headline",
+            "nth": 0,
+            "text": "44",
+            "fact": "fixed",
+            "label": "fixed"
+          },
+          {
+            "role": "headline",
+            "nth": 0,
+            "text": "One",
+            "fact": "open",
+            "label": "needs a phone"
+          }
+        ],
+        "alt": "Near-black slide, label 05/06. Pale serif headline: 44 fixed. One needs a phone, with 44 in violet italic. Below, a grid of 45 cells in nine columns and five rows. 44 are filled solid violet; the last one, bottom right, is only an outline with a glow. Under the grid, grey text reads: It needs a real phone screenshot. We cannot fake that one."
+      },
+      {
+        "layout": "question",
+        "seam": "s-ask",
+        "headline": "What would you ask a second AI to check in *your* work?",
+        "claims": [],
+        "alt": "Near-black slide, label 06/06. A very large pale serif question fills the slide: What would you ask a second AI to check in your work? The word your is violet italic. A small solid violet dot sits at the bottom left, over a soft violet glow."
+      }
+    ]
+  },
+  "covers": [
+    {
+      "kicker": "Second AI review",
+      "footer": "ZS build log",
+      "num": "45",
+      "lines": [
+        "problems",
+        "found"
+      ],
+      "title": "45 problems found",
+      "event": "A second AI reviewed the first three builds and found 45 problems.",
+      "distractors": [
+        "54 problems found",
+        "45 problems fixed",
+        "14 problems found",
+        "45 problems solved",
+        "4 problems found"
+      ],
+      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 45 on its own line, and under it two lines of large pale serif text: problems, then found. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads ZS BUILD LOG.",
+      "event_distractors": [
+        "A second AI fixed 45 problems in the first three builds.",
+        "A second AI found 14 problems in one build.",
+        "A person found 45 problems in the first three builds.",
+        "The first three builds passed review with no problems."
+      ],
+      "claims": [
+        {
+          "role": "title",
+          "nth": 0,
+          "text": "45",
+          "fact": "total",
+          "label": "problems"
+        }
+      ]
+    },
+    {
+      "kicker": "Second AI review",
+      "footer": "ZS build log",
+      "num": "20",
+      "lines": [
+        "of 45 problems",
+        "could break",
+        "the build"
+      ],
+      "title": "20 of 45 problems could break the build",
+      "event": "Twenty of the 45 problems could have broken the build.",
+      "distractors": [
+        "20 of 45 problems could break us",
+        "25 of 45 problems could break the build",
+        "20 of 45 problems would break the build",
+        "26 of 45 problems could break the build",
+        "20 of 45 problems could mend the build"
+      ],
+      "alt": "Near-black vertical cover with a faint violet glow at the lower right. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Below, a huge violet italic serif 20 on its own line, and under it three lines of large pale serif text: of 45 problems, then could break, then the build. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads ZS BUILD LOG.",
+      "event_distractors": [
+        "Twenty of the 45 problems were false alarms.",
+        "Twenty of the 45 problems were already fixed before the review.",
+        "Twenty builds were reviewed by a second AI.",
+        "Twenty people could break the build."
+      ],
+      "claims": [
+        {
+          "role": "title",
+          "nth": 0,
+          "text": "20",
+          "fact": "block",
+          "label": "could break the build"
+        },
+        {
+          "role": "title",
+          "nth": 0,
+          "text": "45",
+          "fact": "total",
+          "label": "problems"
+        }
+      ],
+      "vars": {
+        "ln-size": "135px",
+        "num-size": "420px",
+        "num-gap": "40px"
+      }
+    },
+    {
+      "kicker": "Second AI review",
+      "footer": "ZS build log",
+      "num": null,
+      "lines": [
+        "One fix",
+        "needs a",
+        "*phone*"
+      ],
+      "title": "One fix needs a phone",
+      "graphic": "phone-outline",
+      "vars": {
+        "ln-size": "220px"
+      },
+      "event": "Of 45 fixes, one cannot be closed without a real phone.",
+      "distractors": [
+        "One fix needs a photo",
+        "One fix needs a plan",
+        "Our fix needs a phone",
+        "One fax needs a phone",
+        "One fix needs a person"
+      ],
+      "alt": "Near-black vertical cover with a faint violet glow. At the top left, a small grey monospace label in capitals reads SECOND AI REVIEW, with a thin line under it. Three lines of very large pale serif text read: One fix, needs a, phone, with the word phone in violet italic. At the lower right, the plain outline of a smartphone drawn in glowing violet, with a small round button at its base. Near the bottom, a thin line, and under it a small violet monospace label in capitals reads ZS BUILD LOG.",
+      "event_distractors": [
+        "Of 45 fixes, one still needs a person to approve a payment.",
+        "Of 45 fixes, one needs a new phone number.",
+        "Of 45 fixes, none could be closed.",
+        "One fix needs a photo of the team."
+      ],
+      "claims": [
+        {
+          "role": "title",
+          "nth": 0,
+          "text": "One",
+          "fact": "open",
+          "label": "needs a phone"
+        }
+      ]
+    }
+  ]
+}

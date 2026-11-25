@@ -1,0 +1,106 @@
+{
+  "candidate_sha256": "417e04d853d705b957b0520e23efe5163b32f6f203de699122704470700973d0",
+  "checked_at": "2026-11-20T02:21:14.441Z",
+  "example_id": "covers",
+  "failures": [
+    "carbon: mean 3.0 is below 4.4",
+    "carbon: dimension below 4: opening_clarity, visual_continuity, phone_readability, pacing_structure, voice",
+    "carbon: candidate does not strictly beat comparison (3.0 vs 3.8333)",
+    "carbon: candidate is not ranked first in the forced choice",
+    "grok: mean 4.0 is below 4.4",
+    "grok: candidate does not strictly beat comparison (4.0 vs 4.1667)",
+    "grok: candidate is not ranked first in the forced choice",
+    "only 1 family(ies) passed; at least 3 are needed"
+  ],
+  "families_passed": [
+    "anthropic"
+  ],
+  "judges": {
+    "carbon": {
+      "candidate_dimensions": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 2
+      },
+      "candidate_mean": 3.0,
+      "failures": [
+        "mean 3.0 is below 4.4",
+        "dimension below 4: opening_clarity, visual_continuity, phone_readability, pacing_structure, voice",
+        "candidate does not strictly beat comparison (3.0 vs 3.8333)",
+        "candidate is not ranked first in the forced choice"
+      ],
+      "family": "google",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.0,
+        "comparison": 3.8333,
+        "slop-1": 1.5,
+        "slop-2": 1.0,
+        "slop-3": 1.1667
+      }
+    },
+    "grok": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      },
+      "candidate_mean": 4.0,
+      "failures": [
+        "mean 4.0 is below 4.4",
+        "candidate does not strictly beat comparison (4.0 vs 4.1667)",
+        "candidate is not ranked first in the forced choice"
+      ],
+      "family": "xai",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 4.0,
+        "comparison": 4.1667,
+        "slop-1": 2.5,
+        "slop-2": 1.1667,
+        "slop-3": 1.5
+      }
+    },
+    "opus": {
+      "candidate_dimensions": {
+        "opening_clarity": 5,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 5,
+        "voice": 5
+      },
+      "candidate_mean": 4.6667,
+      "failures": [],
+      "family": "anthropic",
+      "passed": true,
+      "scores_by_role": {
+        "candidate": 4.6667,
+        "comparison": 4.1667,
+        "slop-1": 1.8333,
+        "slop-2": 1.0,
+        "slop-3": 1.6667
+      }
+    }
+  },
+  "modality": "frames",
+  "pack": "08-audit/acceptance-01/blind/still/covers/pack",
+  "pack_id": "run-still-d9f1925e",
+  "passed": false,
+  "revision": 1,
+  "rule": {
+    "cites": "a position (timestamp, line or frame) per dimension and one observation from the last third",
+    "dimension_min": 4,
+    "forced_choice": "candidate ranks first and has a strictly higher mean than the matched comparison and every slop control; a tie or a missing score fails",
+    "judge_mean_min": 4.4,
+    "min_families": 3
+  },
+  "subject_id": "covers",
+  "type": "still"
+}

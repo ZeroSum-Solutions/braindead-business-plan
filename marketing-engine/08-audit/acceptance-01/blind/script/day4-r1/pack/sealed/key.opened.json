@@ -1,0 +1,98 @@
+{
+  "brief_sha256": "5756e50dae4d8b699637358e0223d2ea53cc1d8ae82f6de4c357024b70b471e3",
+  "candidate_role": "candidate",
+  "items": {
+    "candidate": {
+      "note": "day4-r1",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "797527a66d0ab5410d04b426c9e28ff84377ba2b5bf276ffcdb383b1c1416c14"
+      },
+      "source_path": "07-outputs/acceptance-01/week/day-04.md",
+      "source_sha256": "797527a66d0ab5410d04b426c9e28ff84377ba2b5bf276ffcdb383b1c1416c14"
+    },
+    "comparison": {
+      "note": "matched comparison cut",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "03e6e27794d467e84e825a8547f21823b41cc38cfdc7e42bc5af9d1f05177c03"
+      },
+      "source_path": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/c2/d4/m/comparison.txt",
+      "source_sha256": "03e6e27794d467e84e825a8547f21823b41cc38cfdc7e42bc5af9d1f05177c03"
+    },
+    "slop-1": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "85e5e8817a55524ee6c9896a3b92069f948fd35855c97e5eae940e22ad36909b"
+      },
+      "source_path": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/c2/d4/m/slop-1.txt",
+      "source_sha256": "85e5e8817a55524ee6c9896a3b92069f948fd35855c97e5eae940e22ad36909b"
+    },
+    "slop-2": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "da8a48f341c9a2063f619170cc6e2055f0daf0331ad9a541414827ad332ba25d"
+      },
+      "source_path": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/c2/d4/m/slop-2.txt",
+      "source_sha256": "da8a48f341c9a2063f619170cc6e2055f0daf0331ad9a541414827ad332ba25d"
+    },
+    "slop-3": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "84945ebb55f3a51c2a6d73a4593379d592785546c072ea13f654e5e8847b1700"
+      },
+      "source_path": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/c2/d4/m/slop-3.txt",
+      "source_sha256": "84945ebb55f3a51c2a6d73a4593379d592785546c072ea13f654e5e8847b1700"
+    }
+  },
+  "judge_pack_sha256": {
+    "carbon": "f6ee0dce7a5543f63e6d8d23f9aacf0d39bfd2eda5e2047e13fb1fed63f63e16",
+    "grok": "788165278a470e1508955e82d7ff10e95f789123d5ed3878ea484f56c507526f",
+    "opus": "66e40c440ddac919862b6bb9cbce65e60f264c082a12604b546dc778cd54bdc5",
+    "sol": "a139b9923b8ad3b72a5de58add641f63bcfcbdb9a917f64b0584d5898147e990"
+  },
+  "kind": "run",
+  "labels": {
+    "carbon": {
+      "A": "slop-2",
+      "B": "comparison",
+      "C": "slop-1",
+      "D": "slop-3",
+      "E": "candidate"
+    },
+    "grok": {
+      "A": "candidate",
+      "B": "slop-1",
+      "C": "comparison",
+      "D": "slop-2",
+      "E": "slop-3"
+    },
+    "opus": {
+      "A": "candidate",
+      "B": "slop-2",
+      "C": "comparison",
+      "D": "slop-3",
+      "E": "slop-1"
+    },
+    "sol": {
+      "A": "candidate",
+      "B": "comparison",
+      "C": "slop-1",
+      "D": "slop-3",
+      "E": "slop-2"
+    }
+  },
+  "modality": "text",
+  "pack_id": "run-script-27819131",
+  "roster": {
+    "carbon": "google",
+    "grok": "xai",
+    "opus": "anthropic",
+    "sol": "openai"
+  },
+  "seed": "2c16a36255a9ec67a1f35dcc93ae9de4",
+  "type": "script"
+}

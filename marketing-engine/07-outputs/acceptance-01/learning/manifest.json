@@ -1,0 +1,192 @@
+{
+  "ai_generated": false,
+  "analyst": "analyst-v1.0.0",
+  "approval_ref": null,
+  "content_digest": "7f2982ae28d484531f7810d257218a4f2a307d44cd9a49a4825ad4eb7696a720",
+  "created_at": "2026-11-20T11:05:32Z",
+  "h1_ok": true,
+  "h2_cmd_ok": true,
+  "higgsfield": [],
+  "input_snapshot": {
+    "cutoff_at": "2026-11-20T11:05:32Z",
+    "dir": "input-snapshot",
+    "files": 14,
+    "record": "input-snapshot.json"
+  },
+  "inputs": [
+    {
+      "bytes": 164160,
+      "path": "input-snapshot/data/_rehearsal/metrics.jsonl",
+      "role": "source-rows",
+      "sha256": "27f9da451f9ad978ea35112325243ecc33c7725b0fcd3084e1e8df2d89599db9"
+    },
+    {
+      "bytes": 17732,
+      "path": "input-snapshot/data/_rehearsal/posts.jsonl",
+      "role": "source-rows",
+      "sha256": "aefc1f4dfd580b42b1c9072569f3d7f7478ad722c558193dfaf94aa7a2262bec"
+    },
+    {
+      "bytes": 22856,
+      "path": "input-snapshot/data/_rehearsal/specs.jsonl",
+      "role": "source-rows",
+      "sha256": "f7bc9adbe1dca1ee55777d3ac294275553e5af3743e18ef675a05d0b30fec49c"
+    },
+    {
+      "bytes": 6526,
+      "path": "input-snapshot/data/_rehearsal/scripts.jsonl",
+      "role": "source-rows",
+      "sha256": "a904e47fcc12cfdc2765d51cf3bac31932186f357775d7df32b65de96170ff16"
+    },
+    {
+      "bytes": 3206,
+      "path": "input-snapshot/data/_rehearsal/experiments.jsonl",
+      "role": "source-rows",
+      "sha256": "bbca4fed40504c825912633589edb294f2d15fec881040796fc9606b20d8c012"
+    },
+    {
+      "bytes": 2514,
+      "path": "input-snapshot/data/_rehearsal/reviews.jsonl",
+      "role": "source-rows",
+      "sha256": "5ad22f1da65793d71c1350c73a9c5c1b913136bc6c43051564810684325728bf"
+    },
+    {
+      "bytes": 0,
+      "path": "input-snapshot/data/posts.jsonl",
+      "role": "source-rows",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "input-snapshot/data/metrics.jsonl",
+      "role": "source-rows",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 732640,
+      "path": "input-snapshot/data/scripts.jsonl",
+      "role": "source-rows",
+      "sha256": "b285651f84ef58d35b9dff695582c888caf0d33022a330a125b0b1fb12820810"
+    },
+    {
+      "bytes": 0,
+      "path": "input-snapshot/data/renders.jsonl",
+      "role": "source-rows",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 17022,
+      "path": "input-snapshot/data/assets.jsonl",
+      "role": "source-rows",
+      "sha256": "44d203ef3b0b72554ecbc8cb72f46e4929b3f54ae6e8b4217b55e838326fce1f"
+    },
+    {
+      "bytes": 670236,
+      "path": "input-snapshot/data/judgements.jsonl",
+      "role": "source-rows",
+      "sha256": "bc13516a84155eb5b925c226099e17416430cafaa6eaca40723d0faba3572dcc"
+    },
+    {
+      "bytes": 58113,
+      "path": "input-snapshot/data/aeo_checks.jsonl",
+      "role": "source-rows",
+      "sha256": "f09372b22fcfa4e7d2805e29282e896d5f7d6c5056b8bd0df61d0eea0d2e1c21"
+    },
+    {
+      "bytes": 0,
+      "path": "input-snapshot/data/approvals.jsonl",
+      "role": "source-rows",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "internal_rehearsal": true,
+  "judge": null,
+  "models": [],
+  "outputs": [
+    {
+      "bytes": 252948,
+      "path": "dashboard.html",
+      "role": "learning-file",
+      "sha256": "a75731a54fda9b264448a4fe3d884eaf0b75f6aef6f12e5799737ea2daa37adb"
+    },
+    {
+      "bytes": 63416,
+      "path": "dashboard.json",
+      "role": "learning-file",
+      "sha256": "ba9c94af9908de6671c3d459e9fdff12d666b3aa0c92a408ae3b61c276ee17f0"
+    },
+    {
+      "bytes": 5398,
+      "path": "monday.md",
+      "role": "learning-file",
+      "sha256": "dd1a629bf9719751621ddbf7b64178e420c3d2f537fe98f583d888888b9e9e8e"
+    },
+    {
+      "bytes": 68384,
+      "path": "review.facts.json",
+      "role": "learning-file",
+      "sha256": "8c2a9e43a0d430cd0e714170a2ce60310bae103ab7c6a44e65a524c99d9fffef"
+    },
+    {
+      "bytes": 2400,
+      "path": "spotcheck.json",
+      "role": "learning-file",
+      "sha256": "8541d066d2ff94ed1b26735d6977cf0e03edb87f7d2817a53175ae1083ec1281"
+    },
+    {
+      "bytes": 757,
+      "path": "rights.json",
+      "role": "learning-file",
+      "sha256": "6d97b106b9c89d7de4dd3e8530ba345af8b48354d7ee0f346d81b98bdee1b50f"
+    },
+    {
+      "bytes": 2257,
+      "path": "checks/H1.json",
+      "role": "learning-file",
+      "sha256": "22619387300db25f47b20919fd1572877419dffaa51c9fcf1ad4d11c284775aa"
+    },
+    {
+      "bytes": 3567,
+      "path": "checks/H2.json",
+      "role": "learning-file",
+      "sha256": "5ff1e80a437eb031727954767763181efb81bd621375bc35b613ff3695866075"
+    },
+    {
+      "bytes": 4364,
+      "path": "input-snapshot.json",
+      "role": "learning-file",
+      "sha256": "ee0f6eb56822b817fffda982282443623a505e0e2372ad3db3ef7ac2d6c3632f"
+    }
+  ],
+  "pipeline": "learn",
+  "prompt_versions": {
+    "analyst": "analyst-v1.0.0"
+  },
+  "qc": null,
+  "rights": {
+    "ai_disclosure": "none: every figure is computed by code; no model wrote a number",
+    "inputs": [
+      "data/_rehearsal/metrics.jsonl",
+      "data/_rehearsal/posts.jsonl",
+      "data/_rehearsal/specs.jsonl",
+      "data/_rehearsal/scripts.jsonl",
+      "data/_rehearsal/experiments.jsonl",
+      "data/_rehearsal/reviews.jsonl",
+      "data/posts.jsonl",
+      "data/metrics.jsonl",
+      "data/scripts.jsonl",
+      "data/renders.jsonl",
+      "data/assets.jsonl",
+      "data/judgements.jsonl",
+      "data/aeo_checks.jsonl",
+      "data/approvals.jsonl"
+    ],
+    "internal_rehearsal": true,
+    "licence": "owned by ZeroSum Solutions",
+    "scope": "internal review only",
+    "source": "the engine's own rehearsal rows (review and rehearsal view) and its live counts (dashboard)"
+  },
+  "run_id": "learn-20261120T110532Z-5021e3",
+  "schema_version": 1,
+  "tools": {}
+}

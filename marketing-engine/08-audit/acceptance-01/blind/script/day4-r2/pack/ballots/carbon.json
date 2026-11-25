@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most game-changing thing we have ever built.",
+          "note": "Opens with an empty superlative hook and never identifies who is speaking or what 'this' actually is, misleading a stranger scrolling past."
+        },
+        "pacing_structure": {
+          "at": "Stick around, because this is only the beginning. So tell me: what should we build next?",
+          "note": "Has no turn—only flat, escalating self-praise—and ends with an unanswerable question because the viewer was never told what is being built."
+        },
+        "phone_readability": {
+          "at": "Teams everywhere already trust it, and once you see where it goes, you will never work the same way again.",
+          "note": "Multi-clause hype sentences pile up into roughly 114 words—nearly four times too long to speak naturally in a 12-second phone video."
+        },
+        "truthful_proof": {
+          "at": "Honestly, this is the best solution on the market, and nothing else even comes close.",
+          "note": "Stacks unbacked superlatives ('most game-changing', 'best solution on the market', 'Teams everywhere already trust it') on day four without naming a product or a single verifiable fact."
+        },
+        "visual_continuity": {
+          "at": "Just us at a computer, building something revolutionary, and we are showing you every step. Honestly, this is the best solution on the market",
+          "note": "Drops the 'builders at a computer' premise immediately to launch into generic market-dominance bragging, and omits any shot plan."
+        },
+        "voice": {
+          "at": "We are moving faster than anyone, and every single day it gets better.",
+          "note": "Reads like interchangeable launch-hype copy rather than a real person at a desk."
+        }
+      },
+      "last_third": "The closing lines pair a 'Stick around, because this is only the beginning' call to action with 'what should we build next?', landing on hype rather than anything specific or true.",
+      "last_third_at": "Stick around, because this is only the beginning. So tell me: what should we build next?",
+      "saw": "A single-paragraph spoken monologue making sweeping superlative claims about an unnamed product on day four, with no shot plan and a closing question asking what to build next.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 4 of our build in public series.",
+          "note": "Uses a throat-clearing 'Hey everyone, welcome back' opener that assumes returning viewers instead of standing alone for a stranger, capping opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "If you like what you see, follow along for more.",
+          "note": "Has no turn or payoff after its three-benefit list and trails off through three separate endings: a thank-you, a follow call to action, and 'What would you like to see us share next?'."
+        },
+        "phone_readability": {
+          "at": "Thank you for being part of the journey as we continue to grow together.",
+          "note": "Though sentences are short, stiff newsletter phrasing like this sounds unnatural aloud and stretches the script past 30 seconds for a 12-second brief."
+        },
+        "truthful_proof": {
+          "at": "Every day, we are committed to building with transparency, quality and care.",
+          "note": "Makes abstract values claims and repeats the prompt's setup without naming one concrete person, product detail, or event from the day, capping truthful proof at 2."
+        },
+        "visual_continuity": {
+          "at": "Sharing the work helps us in three ways. It keeps us honest.",
+          "note": "Pivots abruptly from builders at a computer into generic three-part benefit bullets, corporate values copy, and stacked sign-offs, with no shot plan."
+        },
+        "voice": {
+          "at": "It keeps us honest. It keeps us focused. It keeps us moving forward.",
+          "note": "Combines a three-item benefit list with corporate closing lines ('committed to building with transparency, quality and care'), capping voice at 2."
+        }
+      },
+      "last_third": "Instead of landing on a specific truth, the final lines fade into generic gratitude, a 'follow along for more' call to action, and a stock question.",
+      "last_third_at": "If you like what you see, follow along for more.",
+      "saw": "Seven short paragraphs welcoming viewers back to Day 4, listing three abstract benefits of sharing work, stating corporate values, thanking viewers, asking for a follow, and ending with a broad question, with no shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this might change how you build.",
+          "note": "Uses the stock 'Stop scrolling' hook with a bait-and-switch promise and hides who is speaking or that this is a Day 4 build series until sentence eight."
+        },
+        "pacing_structure": {
+          "at": "This is day four of our daily series. There is no director here and no fancy setup.",
+          "note": "Buries the actual setup past the midpoint after generic motivational filler before turning to 'You don't need to be polished' and ending on 'What is one small thing you could share today?'."
+        },
+        "phone_readability": {
+          "at": "Don't wait for the perfect moment, because it never comes. Just start, keep going, and trust the process.",
+          "note": "Individual clauses use plain words, but stacking 121 words of repetitive slogans runs roughly 45 seconds—nearly four times the 12-second target—and blurs by ear."
+        },
+        "truthful_proof": {
+          "at": "Here is the truth nobody tells you. Success takes consistency.",
+          "note": "Offers an unbacked promise ('might change how you build') and generic aphorisms with no specific name, company detail, or concrete work shown, capping truthful proof at 2."
+        },
+        "visual_continuity": {
+          "at": "Every big thing begins small, and every small step adds up over time. This is day four of our daily series.",
+          "note": "Splices seven removable sentences of generic self-help clichés onto the Day 4 setup at a jarring seam, and includes no shot plan."
+        },
+        "voice": {
+          "at": "Just start, keep going, and trust the process.",
+          "note": "Sounds like an interchangeable motivational-quote feed rather than a specific founder or builder."
+        }
+      },
+      "last_third": "The closing lines drop the hype to ask a clean single question ('What is one small thing you could share today?') without a follow call to action, though the takeaway remains a broad truism.",
+      "last_third_at": "You just need to be willing to show it. What is one small thing you could share today?",
+      "saw": "A single-paragraph spoken script that spends seven sentences on generic motivational advice about consistency before mentioning Day 4 at a computer and ending with a question to the viewer, with no shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "You don't need a film crew to show your work. Just a computer and the people building.",
+          "note": "States the premise plainly without hype or a stock hook, with the specific defect that a stranger does not learn who is speaking until the second paragraph."
+        },
+        "pacing_structure": {
+          "at": "Some of it went well, and some of it didn't. We're not going to dress it up.",
+          "note": "Pivots modestly from setup to imperfect daily work and lands on a real question ('Does it help to see the real work, or would you rather see something more polished?'), though repeating the setup softens the middle."
+        },
+        "phone_readability": {
+          "at": "There's no director here. No fancy lighting. No script writer. It's just us, a laptop, and a phone.",
+          "note": "Crisp, plain spoken lines that are easy to say in one breath, with the specific defect that 109 words takes roughly 40 seconds rather than 12."
+        },
+        "truthful_proof": {
+          "at": "Today we worked on our product, the same way we did yesterday. Some of it went well, and some of it didn't.",
+          "note": "Claims 'every day we're sharing what we actually do' while relying entirely on vague placeholders ('a company', 'our product', 'Some of it went well') with no specific name, number, or event, capping truthful proof at 2."
+        },
+        "visual_continuity": {
+          "at": "We're not going to dress it up. We'll just show it as it is.",
+          "note": "Holds one restrained tone, but repeats the no-crew/laptop setup across paragraphs one and two and omits the required shot plan needed to back up 'show it as it is'."
+        },
+        "voice": {
+          "at": "Some of it went well, and some of it didn't.",
+          "note": "Calm, candid, and free of corporate or hype clichés, with the defect that generic nouns like 'a small team building a company' and 'our product' keep the speaker somewhat anonymous."
+        }
+      },
+      "last_third": "It avoids any follow call to action and ends on a genuine, topical question asking whether viewers prefer unpolished real work or something more polished, though 'our product' stays unnamed.",
+      "last_third_at": "Does it help to see the real work, or would you rather see something more polished?",
+      "saw": "A four-paragraph spoken script about showing unvarnished Day 4 product work with just a laptop and phone, ending with a question comparing real work against polish, but containing no shot plan.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "No studio, just three builders.",
+          "note": "Opens directly on the hook line over a plain wide desk shot and names 'three friends building an AI business in public' by 0:03, with the minor note that sentence one leaves what they build to sentence two and keeps Day 4 in metadata."
+        },
+        "pacing_structure": {
+          "at": "0:09 back to wide, hold for the closing question. 0:12 end.",
+          "note": "Moves cleanly from setup (0:00-0:03) to a concrete process beat at 0:06 ('We write the scripts together and film when we meet.') and lands on 'What part of the build would you want to see?', with the minor note that the question stays broad since the AI product is unnamed."
+        },
+        "phone_readability": {
+          "at": "We write the scripts together and film when we meet.",
+          "note": "Four plain 5-to-10-word sentences (34 words total) sit comfortably in one breath each and pace cleanly into 12 seconds, with only minor syllable density on 'building an AI business in public'."
+        },
+        "truthful_proof": {
+          "at": "0:06 over-the-shoulder shot of the laptop screen showing script notes.",
+          "note": "Backs its modest claims ('three friends', 'AI business', 'write the scripts together') with a specific headcount, linked decision log, and on-screen script notes, with the minor note that only one builder is in frame and the business remains unnamed."
+        },
+        "visual_continuity": {
+          "at": "0:03 same shot, slow push in. 0:06 over-the-shoulder shot of the laptop screen showing script notes.",
+          "note": "Locks each 3-second cut directly to the spoken line it illustrates, with the minor note that 'just three builders' plays over one solo builder and a checklist item mentions an unscripted 'director joke being named on camera'."
+        },
+        "voice": {
+          "at": "We're three friends building an AI business in public.",
+          "note": "Plainspoken and completely free of hype or corporate slogans, with the specific defect that the neutral collective 'We' summary lacks an unmistakable phrase only one individual speaker would say."
+        }
+      },
+      "last_third": "The closing section specifies pre-post checks and the four-shot plan ending on a wide hold for 'What part of the build would you want to see?', landing on a real question without a call to action, though one checklist line references a director joke absent from the script.",
+      "last_third_at": "4. Wide hold for the closing question.",
+      "saw": "A structured Day 4 production sheet with metadata, a 34-word spoken script, 12-second timed cuts, on-screen text, caption, pre-post checks, and a four-shot handheld phone shot list.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 385.153
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-script-a76ce257",
+  "pack_sha256": "2e903e748e5a33beb92f276862b922c88cf440b9a4d41bacee6739fa9ce4c671",
+  "ranking": [
+    "E",
+    "D",
+    "B",
+    "C",
+    "A"
+  ],
+  "run_id": "judge-20261120T044214Z-0d52f8"
+}

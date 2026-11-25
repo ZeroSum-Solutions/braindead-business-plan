@@ -1,0 +1,18 @@
+{
+  "note": "Which public pages of zerosumsolutions.com can support an answer to each baseline prompt. strength 0 = no page supports it, 3 = the site states the answer in its own words. Set by hand from the pages fetched 2026-11-19; a person can change it.",
+  "forced_first": 17,
+  "prompts": {
+    "6":  {"strength": 2, "pages": ["/for/jewelers"], "note": "jeweler segment page"},
+    "8":  {"strength": 3, "pages": ["/", "/process", "/services"], "note": "the home page headline is this question's thesis"},
+    "10": {"strength": 2, "pages": ["/for/fitness"], "note": "fitness segment page"},
+    "12": {"strength": 2, "pages": ["/for/agencies", "/process"], "note": "agency segment page: intake, discovery booking, proposal reminders"},
+    "16": {"strength": 2, "pages": ["/for/jewelers"], "note": "jeweler segment page"},
+    "17": {"strength": 3, "pages": ["/for/agencies", "/for/studios", "/process", "/"], "note": "no design-studio page exists; the method pages and the nearest segments support a method answer only"},
+    "18": {"strength": 1, "pages": ["/process", "/services"], "note": "the site names its own Business OS but gives no general definition"},
+    "20": {"strength": 1, "pages": ["/services"], "note": "the site mentions basic SEO in the audit scope only"}
+  },
+  "excluded_patterns": {
+    "price": "\\b(cost|costs|price|prices|how much|charge|charges|fee|fees|pricing)\\b",
+    "ranking": "\\b(best|top|leading)\\b"
+  }
+}

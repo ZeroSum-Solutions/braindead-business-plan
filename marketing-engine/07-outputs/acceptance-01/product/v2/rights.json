@@ -1,0 +1,18 @@
+{
+  "ai_disclosure": "b-roll: one AI-generated clip (Seedance 2.0 via Higgsfield, abstract, no person, no UI). Copy and layout written by Claude; the music is code-generated. The product screens are recreations of real captures, labelled simplified on screen.",
+  "inputs": [
+    "05-brand/brand.json",
+    "05-brand/fonts (Cormorant Garamond, Inter, Roboto Mono; OFL 1.1)",
+    "06-templates/video/product-v1/template.py",
+    "07-outputs/acceptance-01/product/capture (screen captures of the zs-business owner dashboard build 26a948cc7097)",
+    "assets/audio/product-bed-*.m4a (original, code-synthesised in 03-pipelines/product/music.py)",
+    "assets/generated/broll-01/clip.mp4 (ast_7501ab0efcc7ac80ed0b, Higgsfield job 25e3ae18-61c0-485d-85e1-00c825b1b83d)"
+  ],
+  "internal_rehearsal": true,
+  "job_ids": [
+    "25e3ae18-61c0-485d-85e1-00c825b1b83d"
+  ],
+  "licence": "Own work; fonts SIL OFL 1.1; b-roll under the Higgsfield account terms (a person confirms commercial use before any public post); music is original code",
+  "scope": "Internal acceptance example. A person approves claims.md and the film before any public post (BRIEF rule 6). Not for posting.",
+  "source": "Own layout built from screen captures of the pilot build (invented business), one generated b-roll clip, and an original synthesised music bed"
+}

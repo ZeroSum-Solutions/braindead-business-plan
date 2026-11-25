@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": 5,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top: headline",
+          "note": "“Your Headline Goes Here” gives no subject or result."
+        },
+        "pacing_structure": {
+          "at": "middle: image placeholder",
+          "note": "The eye moves from headline to the oversized empty box to feature bullets; the irrelevant box consumes most of the read."
+        },
+        "phone_readability": {
+          "at": "footer: copyright",
+          "note": "The small, pale copyright and logo text become difficult to read at 180 px wide."
+        },
+        "truthful_proof": {
+          "at": "middle: image placeholder",
+          "note": "The empty image box and placeholder features provide no specific evidence or stated result."
+        },
+        "visual_continuity": {
+          "at": "left: content alignment",
+          "note": "Consistent left margins organize the page, but the dashed placeholder and default button read as an unfinished template."
+        },
+        "voice": {
+          "at": "body: feature bullets",
+          "note": "“Feature one” and “Benefit goes here” are explicit template language."
+        }
+      },
+      "last_third": "The final feature bullets lead to a blue “Learn More” button and a pale copyright line, followed by blank space.",
+      "last_third_at": "bottom: Learn More button",
+      "saw": "A white page contains placeholder branding, a headline, an empty image box, four feature bullets, a blue button and a copyright footer.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "middle: 45 problems found",
+          "note": "The dominant number and outcome identify the result quickly; the smaller header supplies the second-review context."
+        },
+        "pacing_structure": {
+          "at": "middle: result hierarchy",
+          "note": "The eye finds 45 first, “problems found” second and the build-log signature third; the review context requires a glance back upward."
+        },
+        "phone_readability": {
+          "at": "header: SECOND AI REVIEW",
+          "note": "The main result remains readable, but the small, widely tracked header and closing label fall below 24 px equivalent at phone size."
+        },
+        "truthful_proof": {
+          "at": "middle: 45 problems found",
+          "note": "The cover states the brief’s specific result, with “SECOND AI REVIEW” identifying its source."
+        },
+        "visual_continuity": {
+          "at": "left: aligned text and divider rules",
+          "note": "Shared left edges and thin rules frame the purple numeral and white serif outcome; this restrained typographic composition is worth keeping as a reference."
+        },
+        "voice": {
+          "at": "middle: serif result typography",
+          "note": "The elegant serif number paired with blunt “problems found” creates a deliberate editorial tone, reinforced by “ZS BUILD LOG.”"
+        }
+      },
+      "last_third": "The outcome finishes above a divider and “ZS BUILD LOG,” giving the lower section a clear signature.",
+      "last_third_at": "lower: ZS BUILD LOG",
+      "saw": "A black cover uses a large purple serif 45, white serif “problems found,” a “SECOND AI REVIEW” header and a purple “ZS BUILD LOG” closing line.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 5,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "middle: yellow 45 and white outcome",
+          "note": "The enormous yellow 45 immediately resolves into “45 problems found”; this direct number-first frame is worth keeping as a reference."
+        },
+        "pacing_structure": {
+          "at": "middle: result block",
+          "note": "The eye reads 45 first, “problems found” second and the build-log footer third; the footer sits farther from the result than necessary."
+        },
+        "phone_readability": {
+          "at": "footer: ZS BUILD LOG",
+          "note": "The count and outcome survive strong reduction, but the smallest header and footer text fall below 24 px equivalent at phone size."
+        },
+        "truthful_proof": {
+          "at": "middle: 45 problems found",
+          "note": "The exact count and outcome state the brief’s specific result, while the header attributes it to a second AI review."
+        },
+        "visual_continuity": {
+          "at": "left: text alignment",
+          "note": "The header, numeral, outcome and footer share a consistent left margin, with yellow reserved for the hook and signature; the large gap before the footer slightly weakens cohesion."
+        },
+        "voice": {
+          "at": "middle: problems found",
+          "note": "The blunt wording and yellow emphasis feel confident, but the bold sans-serif treatment offers limited company-specific character."
+        }
+      },
+      "last_third": "A yellow “ZS BUILD LOG” signature closes the frame, with substantial empty space above it.",
+      "last_third_at": "bottom: ZS BUILD LOG",
+      "saw": "A charcoal cover shows a small “SECOND AI REVIEW” header, an oversized yellow 45, bold white “problems found” and a yellow “ZS BUILD LOG” footer.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline: Unlock your potential",
+          "note": "The headline promises unspecified “next-generation solutions” and never identifies the review or its result."
+        },
+        "pacing_structure": {
+          "at": "headline: multiline promise",
+          "note": "The eye moves through the oversized headline, lengthy paragraph and button; the five-line headline delays understanding without delivering a specific subject."
+        },
+        "phone_readability": {
+          "at": "upper: UNLEASH YOUR POTENTIAL",
+          "note": "The smallest tracked text becomes tiny at 180 px wide, and the supporting paragraph requires several lines of reading."
+        },
+        "truthful_proof": {
+          "at": "body: promotional paragraph",
+          "note": "Generic promises over a gradient, accompanied by decorative emojis, provide no result or evidence."
+        },
+        "visual_continuity": {
+          "at": "center: headline and paragraph",
+          "note": "Centered white typography is consistent, but the isolated “next-” line and pasted-looking emoji row undermine the composition."
+        },
+        "voice": {
+          "at": "body: powerful seamless all-in-one platform",
+          "note": "The interchangeable promotional phrases and familiar emojis supply no distinct editorial viewpoint."
+        }
+      },
+      "last_third": "The white “Get Started Today” button is followed by a decorative emoji row that competes with the action.",
+      "last_third_at": "bottom: emoji row",
+      "saw": "A purple-to-pink gradient page contains a generic promotional headline, supporting paragraph, white call-to-action button and rocket, sparkle and lightbulb emojis.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top: opening paragraph",
+          "note": "“Welcome to our company” begins an undifferentiated text block with no headline, count or review context."
+        },
+        "pacing_structure": {
+          "at": "body: three paragraphs",
+          "note": "The first, second and third stops are similarly styled paragraphs; nothing directs a two-second read toward a result or closing element."
+        },
+        "phone_readability": {
+          "at": "body: pale serif paragraphs",
+          "note": "Small gray type on a pale background is low contrast and becomes effectively unreadable at 180 px wide."
+        },
+        "truthful_proof": {
+          "at": "body: corporate claims",
+          "note": "Claims about innovative solutions and world-class service have no concrete product, result or supporting evidence."
+        },
+        "visual_continuity": {
+          "at": "left: paragraph margins",
+          "note": "The paragraphs share margins and serif styling, but there is no meaningful hierarchy and the frame is heavily top-weighted."
+        },
+        "voice": {
+          "at": "body: lorem ipsum paragraph",
+          "note": "Literal filler text and stock corporate language communicate no company-specific point of view."
+        }
+      },
+      "last_third": "The bottom third is entirely blank, with no closing element or action.",
+      "last_third_at": "bottom: blank background",
+      "saw": "A pale page contains three dense blocks of low-contrast serif corporate filler and lorem ipsum, with most of the lower frame empty.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 47.841
+  },
+  "modality": "frames",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-still-49e5b823",
+  "pack_sha256": "42dc3a4013507bb6abc8fce9e596cddf8933518c1e857ed2ba0ca91d9ca077f3",
+  "ranking": [
+    "C",
+    "B",
+    "A",
+    "D",
+    "E"
+  ],
+  "run_id": "judge-20261120T065044Z-606063"
+}

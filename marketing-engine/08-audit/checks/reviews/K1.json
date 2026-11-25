@@ -1,0 +1,27 @@
+{
+  "closed_findings": [
+    "P13-K1-2",
+    "P13-K1-3",
+    "P13-K1-4",
+    "P13-K1-5",
+    "P13-K1-6",
+    "P13-K1-7",
+    "P13-K1-8",
+    "P13-K1-9",
+    "P13-K1-10",
+    "P13-K1-11",
+    "P13-K1-12",
+    "P13-K1-14"
+  ],
+  "effort": "xhigh",
+  "id": "K1",
+  "note": "Sol round 1 not clean; one parallel four-reviewer audit (Sol, DeepSeek V4.1 Flash, Gemini 4 Carbon, Grok); one Opus fix round; dispositions in 08-audit/findings.jsonl (P13 rows)",
+  "path": "08-audit/checks/K1.py",
+  "review_token": "08-audit/checks/K1.py@1933015101dd54b7",
+  "reviewed_at": "2026-11-19T18:33:09Z",
+  "reviewer": "gpt-6.1-sol",
+  "sha256": "1933015101dd54b74eca1765cdfd690c8b38834933ac20b1b55f549bc4b96f56",
+  "transcript": "08-audit/checks/reviews/transcripts/round1-JK.md",
+  "transcript_sha256": "36025ae9bf2bd2f91f798c44f2dcf66542447af42b66de98da1abb7d88280275",
+  "verdict": "fixed-after-escalation"
+}

@@ -1,0 +1,1216 @@
+{
+  "cuts": [
+    {
+      "in_silence": true,
+      "level_after_db": -67.3,
+      "level_before_db": -66.7,
+      "out_t": 2.466667,
+      "src_after": 59.7,
+      "src_before": 28.1
+    },
+    {
+      "in_silence": true,
+      "level_after_db": -67.1,
+      "level_before_db": -66.5,
+      "out_t": 6.5,
+      "src_after": 92.766667,
+      "src_before": 63.733333
+    },
+    {
+      "in_silence": true,
+      "level_after_db": -67.7,
+      "level_before_db": -66.6,
+      "out_t": 8.066666,
+      "src_after": 95.1,
+      "src_before": 94.333333
+    },
+    {
+      "in_silence": true,
+      "level_after_db": -67.1,
+      "level_before_db": -67.0,
+      "out_t": 9.799999,
+      "src_after": 126.666667,
+      "src_before": 96.833333
+    },
+    {
+      "in_silence": true,
+      "level_after_db": -67.4,
+      "level_before_db": -67.1,
+      "out_t": 11.999999,
+      "src_after": 147.433333,
+      "src_before": 128.866667
+    },
+    {
+      "in_silence": true,
+      "level_after_db": -66.7,
+      "level_before_db": -66.9,
+      "out_t": 14.799999,
+      "src_after": 181.9,
+      "src_before": 150.233333
+    },
+    {
+      "in_silence": true,
+      "level_after_db": -66.6,
+      "level_before_db": -67.2,
+      "out_t": 18.966666,
+      "src_after": 196.233333,
+      "src_before": 186.066667
+    }
+  ],
+  "duration": 21.8,
+  "first_word_s": 0.237,
+  "fps": 30,
+  "last_word_e": 20.333,
+  "picked_takes": {
+    "L1-t2": {
+      "e": 27.991,
+      "line": "L1",
+      "s": 25.87
+    },
+    "L2-t3": {
+      "e": 63.62,
+      "line": "L2",
+      "s": 59.83
+    },
+    "L3-t3": {
+      "e": 96.72,
+      "line": "L3",
+      "s": 92.892
+    },
+    "L4-t3": {
+      "e": 128.76,
+      "line": "L4",
+      "s": 126.772
+    },
+    "L5-t3": {
+      "e": 150.107,
+      "line": "L5",
+      "s": 147.546
+    },
+    "L6-t3": {
+      "e": 185.95,
+      "line": "L6",
+      "s": 182.02
+    },
+    "L7-t2": {
+      "e": 197.6,
+      "line": "L7",
+      "s": 196.36
+    }
+  },
+  "removed": [
+    {
+      "src_e": 95.1,
+      "src_s": 94.333333,
+      "take": "L3-t3",
+      "what": "Ah.",
+      "why": "filler or false start, pause on both sides",
+      "words": [
+        {
+          "e": 94.9,
+          "kind": "filler",
+          "s": 94.78,
+          "w": "Ah."
+        }
+      ]
+    }
+  ],
+  "schema": "edl-v1",
+  "segments": [
+    {
+      "line": "L1",
+      "out_in": 0.0,
+      "out_out": 2.466667,
+      "src_in": 25.633333,
+      "src_out": 28.1,
+      "take": "L1-t2",
+      "words": [
+        {
+          "src_e": 26.16,
+          "src_s": 25.87,
+          "w": "Nothing"
+        },
+        {
+          "src_e": 26.44,
+          "src_s": 26.22,
+          "w": "works"
+        },
+        {
+          "src_e": 26.77,
+          "src_s": 26.5,
+          "w": "yet."
+        },
+        {
+          "src_e": 27.23,
+          "src_s": 27.045,
+          "w": "We"
+        },
+        {
+          "src_e": 27.44,
+          "src_s": 27.22,
+          "w": "start"
+        },
+        {
+          "src_e": 27.991,
+          "src_s": 27.58,
+          "w": "anyway."
+        }
+      ],
+      "zoom": 1.0
+    },
+    {
+      "line": "L2",
+      "out_in": 2.466667,
+      "out_out": 6.5,
+      "src_in": 59.7,
+      "src_out": 63.733333,
+      "take": "L2-t3",
+      "words": [
+        {
+          "src_e": 60.08,
+          "src_s": 59.83,
+          "w": "Three"
+        },
+        {
+          "src_e": 60.56,
+          "src_s": 60.12,
+          "w": "friends."
+        },
+        {
+          "src_e": 61.04,
+          "src_s": 60.82,
+          "w": "One"
+        },
+        {
+          "src_e": 61.61,
+          "src_s": 61.12,
+          "w": "company."
+        },
+        {
+          "src_e": 61.94,
+          "src_s": 61.853,
+          "w": "We"
+        },
+        {
+          "src_e": 62.16,
+          "src_s": 62.02,
+          "w": "do"
+        },
+        {
+          "src_e": 62.68,
+          "src_s": 62.401,
+          "w": "not"
+        },
+        {
+          "src_e": 63.02,
+          "src_s": 62.85,
+          "w": "have"
+        },
+        {
+          "src_e": 63.1,
+          "src_s": 63.08,
+          "w": "a"
+        },
+        {
+          "src_e": 63.32,
+          "src_s": 63.16,
+          "w": "name"
+        },
+        {
+          "src_e": 63.62,
+          "src_s": 63.38,
+          "w": "yet."
+        }
+      ],
+      "zoom": 1.08
+    },
+    {
+      "line": "L3",
+      "out_in": 6.5,
+      "out_out": 8.066666,
+      "src_in": 92.766667,
+      "src_out": 94.333333,
+      "take": "L3-t3",
+      "words": [
+        {
+          "src_e": 92.98,
+          "src_s": 92.892,
+          "w": "We"
+        },
+        {
+          "src_e": 93.14,
+          "src_s": 93.06,
+          "w": "are"
+        },
+        {
+          "src_e": 93.5,
+          "src_s": 93.2,
+          "w": "building"
+        },
+        {
+          "src_e": 93.62,
+          "src_s": 93.56,
+          "w": "it"
+        },
+        {
+          "src_e": 93.72,
+          "src_s": 93.68,
+          "w": "in"
+        },
+        {
+          "src_e": 94.17,
+          "src_s": 93.82,
+          "w": "public,"
+        }
+      ],
+      "zoom": 1.0
+    },
+    {
+      "line": "L3",
+      "out_in": 8.066666,
+      "out_out": 9.799999,
+      "src_in": 95.1,
+      "src_out": 96.833333,
+      "take": "L3-t3",
+      "words": [
+        {
+          "src_e": 95.44,
+          "src_s": 95.24,
+          "w": "one"
+        },
+        {
+          "src_e": 95.76,
+          "src_s": 95.52,
+          "w": "short"
+        },
+        {
+          "src_e": 96.08,
+          "src_s": 95.78,
+          "w": "video"
+        },
+        {
+          "src_e": 96.36,
+          "src_s": 96.2,
+          "w": "every"
+        },
+        {
+          "src_e": 96.72,
+          "src_s": 96.42,
+          "w": "day."
+        }
+      ],
+      "zoom": 1.08
+    },
+    {
+      "line": "L4",
+      "out_in": 9.799999,
+      "out_out": 11.999999,
+      "src_in": 126.666667,
+      "src_out": 128.866667,
+      "take": "L4-t3",
+      "words": [
+        {
+          "src_e": 127.0,
+          "src_s": 126.772,
+          "w": "This"
+        },
+        {
+          "src_e": 127.22,
+          "src_s": 126.96,
+          "w": "screen"
+        },
+        {
+          "src_e": 127.36,
+          "src_s": 127.3,
+          "w": "is"
+        },
+        {
+          "src_e": 127.52,
+          "src_s": 127.44,
+          "w": "our"
+        },
+        {
+          "src_e": 127.84,
+          "src_s": 127.6,
+          "w": "engine"
+        },
+        {
+          "src_e": 128.24,
+          "src_s": 127.9,
+          "w": "checking"
+        },
+        {
+          "src_e": 128.76,
+          "src_s": 128.34,
+          "w": "itself."
+        }
+      ],
+      "zoom": 1.0
+    },
+    {
+      "line": "L5",
+      "out_in": 11.999999,
+      "out_out": 14.799999,
+      "src_in": 147.433333,
+      "src_out": 150.233333,
+      "take": "L5-t3",
+      "words": [
+        {
+          "src_e": 147.77,
+          "src_s": 147.546,
+          "w": "Every"
+        },
+        {
+          "src_e": 148.01,
+          "src_s": 147.83,
+          "w": "line"
+        },
+        {
+          "src_e": 148.15,
+          "src_s": 148.07,
+          "w": "you"
+        },
+        {
+          "src_e": 148.35,
+          "src_s": 148.23,
+          "w": "see"
+        },
+        {
+          "src_e": 148.51,
+          "src_s": 148.45,
+          "w": "is"
+        },
+        {
+          "src_e": 148.77,
+          "src_s": 148.55,
+          "w": "real"
+        },
+        {
+          "src_e": 149.18,
+          "src_s": 148.85,
+          "w": "output"
+        },
+        {
+          "src_e": 149.33,
+          "src_s": 149.23,
+          "w": "from"
+        },
+        {
+          "src_e": 149.54,
+          "src_s": 149.39,
+          "w": "this"
+        },
+        {
+          "src_e": 150.107,
+          "src_s": 149.55,
+          "w": "machine."
+        }
+      ],
+      "zoom": 1.08
+    },
+    {
+      "line": "L6",
+      "out_in": 14.799999,
+      "out_out": 18.966666,
+      "src_in": 181.9,
+      "src_out": 186.066667,
+      "take": "L6-t3",
+      "words": [
+        {
+          "src_e": 182.29,
+          "src_s": 182.02,
+          "w": "Today"
+        },
+        {
+          "src_e": 182.45,
+          "src_s": 182.35,
+          "w": "the"
+        },
+        {
+          "src_e": 182.69,
+          "src_s": 182.48,
+          "w": "plan"
+        },
+        {
+          "src_e": 182.83,
+          "src_s": 182.77,
+          "w": "is"
+        },
+        {
+          "src_e": 183.28,
+          "src_s": 182.89,
+          "w": "simple."
+        },
+        {
+          "src_e": 183.65,
+          "src_s": 183.51,
+          "w": "Run"
+        },
+        {
+          "src_e": 183.95,
+          "src_s": 183.79,
+          "w": "every"
+        },
+        {
+          "src_e": 184.31,
+          "src_s": 184.05,
+          "w": "check,"
+        },
+        {
+          "src_e": 184.82,
+          "src_s": 184.603,
+          "w": "then"
+        },
+        {
+          "src_e": 185.01,
+          "src_s": 184.85,
+          "w": "fix"
+        },
+        {
+          "src_e": 185.41,
+          "src_s": 185.11,
+          "w": "whatever"
+        },
+        {
+          "src_e": 185.95,
+          "src_s": 185.49,
+          "w": "breaks."
+        }
+      ],
+      "zoom": 1.0
+    },
+    {
+      "audio_until": 197.933333,
+      "line": "L7",
+      "out_in": 18.966666,
+      "out_out": 21.8,
+      "src_in": 196.233333,
+      "src_out": 199.066667,
+      "take": "L7-t2",
+      "words": [
+        {
+          "src_e": 196.51,
+          "src_s": 196.36,
+          "w": "What"
+        },
+        {
+          "src_e": 196.75,
+          "src_s": 196.57,
+          "w": "should"
+        },
+        {
+          "src_e": 196.85,
+          "src_s": 196.79,
+          "w": "we"
+        },
+        {
+          "src_e": 197.11,
+          "src_s": 196.93,
+          "w": "build"
+        },
+        {
+          "src_e": 197.6,
+          "src_s": 197.19,
+          "w": "next?"
+        }
+      ],
+      "zoom": 1.08
+    }
+  ],
+  "settings": {
+    "decisions": [],
+    "end_tail": 1.5,
+    "keep_pad": 0.15,
+    "line_pad": 0.12,
+    "max_pause": 0.32,
+    "pre_roll": 0.25,
+    "restore_src": [],
+    "silent_db": -48.0,
+    "tail_audio": 0.35,
+    "zoom": 1.08
+  },
+  "words": [
+    {
+      "e": 0.527,
+      "heard": "Nothing",
+      "kind": "equal",
+      "line": "L1",
+      "s": 0.237,
+      "src_e": 26.16,
+      "src_s": 25.87,
+      "take": "L1-t2",
+      "w": "Nothing"
+    },
+    {
+      "e": 0.807,
+      "heard": "works",
+      "kind": "equal",
+      "line": "L1",
+      "s": 0.587,
+      "src_e": 26.44,
+      "src_s": 26.22,
+      "take": "L1-t2",
+      "w": "works"
+    },
+    {
+      "e": 1.137,
+      "heard": "yet.",
+      "kind": "equal",
+      "line": "L1",
+      "s": 0.867,
+      "src_e": 26.77,
+      "src_s": 26.5,
+      "take": "L1-t2",
+      "w": "yet."
+    },
+    {
+      "e": 1.597,
+      "heard": "We",
+      "kind": "equal",
+      "line": "L1",
+      "s": 1.412,
+      "src_e": 27.23,
+      "src_s": 27.045,
+      "take": "L1-t2",
+      "w": "We"
+    },
+    {
+      "e": 1.807,
+      "heard": "start",
+      "kind": "equal",
+      "line": "L1",
+      "s": 1.587,
+      "src_e": 27.44,
+      "src_s": 27.22,
+      "take": "L1-t2",
+      "w": "start"
+    },
+    {
+      "e": 2.358,
+      "heard": "anyway.",
+      "kind": "equal",
+      "line": "L1",
+      "s": 1.947,
+      "src_e": 27.991,
+      "src_s": 27.58,
+      "take": "L1-t2",
+      "w": "anyway."
+    },
+    {
+      "e": 2.847,
+      "heard": "Three",
+      "kind": "equal",
+      "line": "L2",
+      "s": 2.597,
+      "src_e": 60.08,
+      "src_s": 59.83,
+      "take": "L2-t3",
+      "w": "Three"
+    },
+    {
+      "e": 3.327,
+      "heard": "friends.",
+      "kind": "equal",
+      "line": "L2",
+      "s": 2.887,
+      "src_e": 60.56,
+      "src_s": 60.12,
+      "take": "L2-t3",
+      "w": "friends."
+    },
+    {
+      "e": 3.807,
+      "heard": "One",
+      "kind": "equal",
+      "line": "L2",
+      "s": 3.587,
+      "src_e": 61.04,
+      "src_s": 60.82,
+      "take": "L2-t3",
+      "w": "One"
+    },
+    {
+      "e": 4.377,
+      "heard": "company.",
+      "kind": "equal",
+      "line": "L2",
+      "s": 3.887,
+      "src_e": 61.61,
+      "src_s": 61.12,
+      "take": "L2-t3",
+      "w": "company."
+    },
+    {
+      "e": 4.707,
+      "heard": "We",
+      "kind": "equal",
+      "line": "L2",
+      "s": 4.62,
+      "src_e": 61.94,
+      "src_s": 61.853,
+      "take": "L2-t3",
+      "w": "We"
+    },
+    {
+      "e": 4.927,
+      "heard": "do",
+      "kind": "equal",
+      "line": "L2",
+      "s": 4.787,
+      "src_e": 62.16,
+      "src_s": 62.02,
+      "take": "L2-t3",
+      "w": "do"
+    },
+    {
+      "e": 5.447,
+      "heard": "not",
+      "kind": "equal",
+      "line": "L2",
+      "s": 5.168,
+      "src_e": 62.68,
+      "src_s": 62.401,
+      "take": "L2-t3",
+      "w": "not"
+    },
+    {
+      "e": 5.787,
+      "heard": "have",
+      "kind": "equal",
+      "line": "L2",
+      "s": 5.617,
+      "src_e": 63.02,
+      "src_s": 62.85,
+      "take": "L2-t3",
+      "w": "have"
+    },
+    {
+      "e": 5.867,
+      "heard": "a",
+      "kind": "equal",
+      "line": "L2",
+      "s": 5.847,
+      "src_e": 63.1,
+      "src_s": 63.08,
+      "take": "L2-t3",
+      "w": "a"
+    },
+    {
+      "e": 6.087,
+      "heard": "name",
+      "kind": "equal",
+      "line": "L2",
+      "s": 5.927,
+      "src_e": 63.32,
+      "src_s": 63.16,
+      "take": "L2-t3",
+      "w": "name"
+    },
+    {
+      "e": 6.387,
+      "heard": "yet.",
+      "kind": "equal",
+      "line": "L2",
+      "s": 6.147,
+      "src_e": 63.62,
+      "src_s": 63.38,
+      "take": "L2-t3",
+      "w": "yet."
+    },
+    {
+      "e": 6.713,
+      "heard": "We",
+      "kind": "equal",
+      "line": "L3",
+      "s": 6.625,
+      "src_e": 92.98,
+      "src_s": 92.892,
+      "take": "L3-t3",
+      "w": "We"
+    },
+    {
+      "e": 6.873,
+      "heard": "are",
+      "kind": "equal",
+      "line": "L3",
+      "s": 6.793,
+      "src_e": 93.14,
+      "src_s": 93.06,
+      "take": "L3-t3",
+      "w": "are"
+    },
+    {
+      "e": 7.233,
+      "heard": "building",
+      "kind": "equal",
+      "line": "L3",
+      "s": 6.933,
+      "src_e": 93.5,
+      "src_s": 93.2,
+      "take": "L3-t3",
+      "w": "building"
+    },
+    {
+      "e": 7.353,
+      "heard": "it",
+      "kind": "equal",
+      "line": "L3",
+      "s": 7.293,
+      "src_e": 93.62,
+      "src_s": 93.56,
+      "take": "L3-t3",
+      "w": "it"
+    },
+    {
+      "e": 7.453,
+      "heard": "in",
+      "kind": "equal",
+      "line": "L3",
+      "s": 7.413,
+      "src_e": 93.72,
+      "src_s": 93.68,
+      "take": "L3-t3",
+      "w": "in"
+    },
+    {
+      "e": 7.903,
+      "heard": "public.",
+      "kind": "equal",
+      "line": "L3",
+      "s": 7.553,
+      "src_e": 94.17,
+      "src_s": 93.82,
+      "take": "L3-t3",
+      "w": "public,"
+    },
+    {
+      "e": 8.407,
+      "heard": "One",
+      "kind": "equal",
+      "line": "L3",
+      "s": 8.207,
+      "src_e": 95.44,
+      "src_s": 95.24,
+      "take": "L3-t3",
+      "w": "one"
+    },
+    {
+      "e": 8.727,
+      "heard": "short",
+      "kind": "equal",
+      "line": "L3",
+      "s": 8.487,
+      "src_e": 95.76,
+      "src_s": 95.52,
+      "take": "L3-t3",
+      "w": "short"
+    },
+    {
+      "e": 9.047,
+      "heard": "video",
+      "kind": "equal",
+      "line": "L3",
+      "s": 8.747,
+      "src_e": 96.08,
+      "src_s": 95.78,
+      "take": "L3-t3",
+      "w": "video"
+    },
+    {
+      "e": 9.327,
+      "heard": "every",
+      "kind": "equal",
+      "line": "L3",
+      "s": 9.167,
+      "src_e": 96.36,
+      "src_s": 96.2,
+      "take": "L3-t3",
+      "w": "every"
+    },
+    {
+      "e": 9.687,
+      "heard": "day.",
+      "kind": "equal",
+      "line": "L3",
+      "s": 9.387,
+      "src_e": 96.72,
+      "src_s": 96.42,
+      "take": "L3-t3",
+      "w": "day."
+    },
+    {
+      "e": 10.133,
+      "heard": "This",
+      "kind": "equal",
+      "line": "L4",
+      "s": 9.905,
+      "src_e": 127.0,
+      "src_s": 126.772,
+      "take": "L4-t3",
+      "w": "This"
+    },
+    {
+      "e": 10.353,
+      "heard": "screen",
+      "kind": "equal",
+      "line": "L4",
+      "s": 10.093,
+      "src_e": 127.22,
+      "src_s": 126.96,
+      "take": "L4-t3",
+      "w": "screen"
+    },
+    {
+      "e": 10.493,
+      "heard": "is",
+      "kind": "equal",
+      "line": "L4",
+      "s": 10.433,
+      "src_e": 127.36,
+      "src_s": 127.3,
+      "take": "L4-t3",
+      "w": "is"
+    },
+    {
+      "e": 10.653,
+      "heard": "our",
+      "kind": "equal",
+      "line": "L4",
+      "s": 10.573,
+      "src_e": 127.52,
+      "src_s": 127.44,
+      "take": "L4-t3",
+      "w": "our"
+    },
+    {
+      "e": 10.973,
+      "heard": "engine",
+      "kind": "equal",
+      "line": "L4",
+      "s": 10.733,
+      "src_e": 127.84,
+      "src_s": 127.6,
+      "take": "L4-t3",
+      "w": "engine"
+    },
+    {
+      "e": 11.373,
+      "heard": "checking",
+      "kind": "equal",
+      "line": "L4",
+      "s": 11.033,
+      "src_e": 128.24,
+      "src_s": 127.9,
+      "take": "L4-t3",
+      "w": "checking"
+    },
+    {
+      "e": 11.893,
+      "heard": "itself.",
+      "kind": "equal",
+      "line": "L4",
+      "s": 11.473,
+      "src_e": 128.76,
+      "src_s": 128.34,
+      "take": "L4-t3",
+      "w": "itself."
+    },
+    {
+      "e": 12.337,
+      "heard": "Every",
+      "kind": "equal",
+      "line": "L5",
+      "s": 12.113,
+      "src_e": 147.77,
+      "src_s": 147.546,
+      "take": "L5-t3",
+      "w": "Every"
+    },
+    {
+      "e": 12.577,
+      "heard": "line",
+      "kind": "equal",
+      "line": "L5",
+      "s": 12.397,
+      "src_e": 148.01,
+      "src_s": 147.83,
+      "take": "L5-t3",
+      "w": "line"
+    },
+    {
+      "e": 12.717,
+      "heard": "you",
+      "kind": "equal",
+      "line": "L5",
+      "s": 12.637,
+      "src_e": 148.15,
+      "src_s": 148.07,
+      "take": "L5-t3",
+      "w": "you"
+    },
+    {
+      "e": 12.917,
+      "heard": "see",
+      "kind": "equal",
+      "line": "L5",
+      "s": 12.797,
+      "src_e": 148.35,
+      "src_s": 148.23,
+      "take": "L5-t3",
+      "w": "see"
+    },
+    {
+      "e": 13.077,
+      "heard": "is",
+      "kind": "equal",
+      "line": "L5",
+      "s": 13.017,
+      "src_e": 148.51,
+      "src_s": 148.45,
+      "take": "L5-t3",
+      "w": "is"
+    },
+    {
+      "e": 13.337,
+      "heard": "real",
+      "kind": "equal",
+      "line": "L5",
+      "s": 13.117,
+      "src_e": 148.77,
+      "src_s": 148.55,
+      "take": "L5-t3",
+      "w": "real"
+    },
+    {
+      "e": 13.747,
+      "heard": "output",
+      "kind": "equal",
+      "line": "L5",
+      "s": 13.417,
+      "src_e": 149.18,
+      "src_s": 148.85,
+      "take": "L5-t3",
+      "w": "output"
+    },
+    {
+      "e": 13.897,
+      "heard": "from",
+      "kind": "equal",
+      "line": "L5",
+      "s": 13.797,
+      "src_e": 149.33,
+      "src_s": 149.23,
+      "take": "L5-t3",
+      "w": "from"
+    },
+    {
+      "e": 14.107,
+      "heard": "this",
+      "kind": "equal",
+      "line": "L5",
+      "s": 13.957,
+      "src_e": 149.54,
+      "src_s": 149.39,
+      "take": "L5-t3",
+      "w": "this"
+    },
+    {
+      "e": 14.674,
+      "heard": "machine.",
+      "kind": "equal",
+      "line": "L5",
+      "s": 14.117,
+      "src_e": 150.107,
+      "src_s": 149.55,
+      "take": "L5-t3",
+      "w": "machine."
+    },
+    {
+      "e": 15.19,
+      "heard": "Today",
+      "kind": "equal",
+      "line": "L6",
+      "s": 14.92,
+      "src_e": 182.29,
+      "src_s": 182.02,
+      "take": "L6-t3",
+      "w": "Today"
+    },
+    {
+      "e": 15.35,
+      "heard": "the",
+      "kind": "equal",
+      "line": "L6",
+      "s": 15.25,
+      "src_e": 182.45,
+      "src_s": 182.35,
+      "take": "L6-t3",
+      "w": "the"
+    },
+    {
+      "e": 15.59,
+      "heard": "plan",
+      "kind": "equal",
+      "line": "L6",
+      "s": 15.38,
+      "src_e": 182.69,
+      "src_s": 182.48,
+      "take": "L6-t3",
+      "w": "plan"
+    },
+    {
+      "e": 15.73,
+      "heard": "is",
+      "kind": "equal",
+      "line": "L6",
+      "s": 15.67,
+      "src_e": 182.83,
+      "src_s": 182.77,
+      "take": "L6-t3",
+      "w": "is"
+    },
+    {
+      "e": 16.18,
+      "heard": "simple.",
+      "kind": "equal",
+      "line": "L6",
+      "s": 15.79,
+      "src_e": 183.28,
+      "src_s": 182.89,
+      "take": "L6-t3",
+      "w": "simple."
+    },
+    {
+      "e": 16.55,
+      "heard": "Run",
+      "kind": "equal",
+      "line": "L6",
+      "s": 16.41,
+      "src_e": 183.65,
+      "src_s": 183.51,
+      "take": "L6-t3",
+      "w": "Run"
+    },
+    {
+      "e": 16.85,
+      "heard": "every",
+      "kind": "equal",
+      "line": "L6",
+      "s": 16.69,
+      "src_e": 183.95,
+      "src_s": 183.79,
+      "take": "L6-t3",
+      "w": "every"
+    },
+    {
+      "e": 17.21,
+      "heard": "check.",
+      "kind": "equal",
+      "line": "L6",
+      "s": 16.95,
+      "src_e": 184.31,
+      "src_s": 184.05,
+      "take": "L6-t3",
+      "w": "check,"
+    },
+    {
+      "e": 17.72,
+      "heard": "Then",
+      "kind": "equal",
+      "line": "L6",
+      "s": 17.503,
+      "src_e": 184.82,
+      "src_s": 184.603,
+      "take": "L6-t3",
+      "w": "then"
+    },
+    {
+      "e": 17.91,
+      "heard": "fix",
+      "kind": "equal",
+      "line": "L6",
+      "s": 17.75,
+      "src_e": 185.01,
+      "src_s": 184.85,
+      "take": "L6-t3",
+      "w": "fix"
+    },
+    {
+      "e": 18.31,
+      "heard": "whatever",
+      "kind": "equal",
+      "line": "L6",
+      "s": 18.01,
+      "src_e": 185.41,
+      "src_s": 185.11,
+      "take": "L6-t3",
+      "w": "whatever"
+    },
+    {
+      "e": 18.85,
+      "heard": "breaks.",
+      "kind": "equal",
+      "line": "L6",
+      "s": 18.39,
+      "src_e": 185.95,
+      "src_s": 185.49,
+      "take": "L6-t3",
+      "w": "breaks."
+    },
+    {
+      "e": 19.243,
+      "heard": "What",
+      "kind": "equal",
+      "line": "L7",
+      "s": 19.093,
+      "src_e": 196.51,
+      "src_s": 196.36,
+      "take": "L7-t2",
+      "w": "What"
+    },
+    {
+      "e": 19.483,
+      "heard": "should",
+      "kind": "equal",
+      "line": "L7",
+      "s": 19.303,
+      "src_e": 196.75,
+      "src_s": 196.57,
+      "take": "L7-t2",
+      "w": "should"
+    },
+    {
+      "e": 19.583,
+      "heard": "we",
+      "kind": "equal",
+      "line": "L7",
+      "s": 19.523,
+      "src_e": 196.85,
+      "src_s": 196.79,
+      "take": "L7-t2",
+      "w": "we"
+    },
+    {
+      "e": 19.843,
+      "heard": "build",
+      "kind": "equal",
+      "line": "L7",
+      "s": 19.663,
+      "src_e": 197.11,
+      "src_s": 196.93,
+      "take": "L7-t2",
+      "w": "build"
+    },
+    {
+      "e": 20.333,
+      "heard": "next?",
+      "kind": "equal",
+      "line": "L7",
+      "s": 19.923,
+      "src_e": 197.6,
+      "src_s": 197.19,
+      "take": "L7-t2",
+      "w": "next?"
+    }
+  ]
+}

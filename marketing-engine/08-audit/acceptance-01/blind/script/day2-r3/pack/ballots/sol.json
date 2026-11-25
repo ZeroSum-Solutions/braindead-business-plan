@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is a game-changing trick",
+          "note": "The stock promotional hook identifies neither the speaker nor the work."
+        },
+        "pacing_structure": {
+          "at": "Next time, a decision we reversed.",
+          "note": "The script reaches a payoff and teaser, then asks a relevant but broad question; there is no timed production plan."
+        },
+        "phone_readability": {
+          "at": "This is a game-changing trick, and honestly the most revolutionary way to catch bugs out there.",
+          "note": "The opening is long and inflated; the later short sentences are easier to follow."
+        },
+        "truthful_proof": {
+          "at": "the most revolutionary way to catch bugs out there",
+          "note": "This unsupported superlative violates the proof requirement; the script also discards the supplied numbers."
+        },
+        "visual_continuity": {
+          "at": "We checked every single one against the code. Every one was real.",
+          "note": "Checking leads clearly to confirmation, but the opening hype contributes nothing to this thread."
+        },
+        "voice": {
+          "at": "honestly the most revolutionary way",
+          "note": "The language sounds like interchangeable advertising rather than a builder describing this specific experience."
+        }
+      },
+      "last_third": "The closing reports fixes and passing tests without their numbers, then moves to a truthful teaser and a broad trust question.",
+      "last_third_at": "So tell me: would you trust one AI to check its own work?",
+      "saw": "The item contains a spoken script with promotional claims, a review-and-fix account, and a closing question, but no cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We asked a second AI to check the first AI's work, and it found 14 problems.",
+          "note": "The first sentence gives a concrete event and reason to listen, but leaves the speaker's identity until the next paragraph."
+        },
+        "pacing_structure": {
+          "at": "We checked every one against the code.",
+          "note": "The turn moves from AI findings to human verification and a numerical payoff. The ending works, but the requested timed cuts and shots are absent."
+        },
+        "phone_readability": {
+          "at": "We checked every one against the code. All 14 were real.",
+          "note": "These short sentences communicate the verification clearly by ear; the introductory fragments are slightly choppy."
+        },
+        "truthful_proof": {
+          "at": "All 14 were real. We fixed all of them, and the engine's automated tests are at 95 passing.",
+          "note": "The outcome is specific and supported by the supplied facts, with no inflated claim about what passing tests establish."
+        },
+        "visual_continuity": {
+          "at": "It found 14 problems, and 8 of them were blockers.",
+          "note": "The blocker count advances the story, but repeating the opening's 14-problem discovery slows the thread."
+        },
+        "voice": {
+          "at": "Would you trust one AI to check its own work?",
+          "note": "The question expresses a relevant concern, but feels more like a reusable AI discussion prompt than a distinctive personal reaction."
+        }
+      },
+      "last_third": "The closing delivers the verified fix and test counts, previews the reversal, and ends with a relevant trust question.",
+      "last_third_at": "Next up is a decision we reversed.",
+      "saw": "The item contains a spoken Day 2 script with the series identity, all three supplied numbers, a next-topic teaser, and a closing question, but no cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A second AI found 14 problems.",
+          "note": "The opening supplies a concrete discovery, but does not identify the speaker or explain what was reviewed until later."
+        },
+        "pacing_structure": {
+          "at": "0:34 Plain end card with the closing line (ending).",
+          "note": "The timed cuts create a usable production shape, but the ending introduces unsupported specifics and omits the required viewer question."
+        },
+        "phone_readability": {
+          "at": "We didn't just take its word.",
+          "note": "Plain, short language is easy to speak and understand, although the following verification sentences repeat the point."
+        },
+        "truthful_proof": {
+          "at": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+          "note": "The supplied facts establish a reversed decision, but not a canvas or a prior decision never to sell it. The cited internal record is not available as evidence here."
+        },
+        "visual_continuity": {
+          "at": "For us, that meant checking every finding against the code.",
+          "note": "After the fixes and test payoff, this sentence returns to a verification step already explained instead of advancing the story."
+        },
+        "voice": {
+          "at": "We checked for false alarms.",
+          "note": "The speaker shows practical skepticism, but repeats that stance without a distinctive personal observation."
+        }
+      },
+      "last_third": "The closing production instructions require the unsupported teaser to be spoken exactly and finish with an end-card shot rather than a viewer question.",
+      "last_third_at": "The closing line is spoken and shown on the end card exactly as written.",
+      "saw": "The item contains a script, timed cuts, screen text, checks, and seven planned shots, ending with a specific canvas teaser rather than a viewer question.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because here is the truth nobody tells you about building anything.",
+          "note": "An explicit stock hook delays both the speaker's identity and the actual event."
+        },
+        "pacing_structure": {
+          "at": "We had a second AI, from a different vendor than the one that wrote our code, review our first engine.",
+          "note": "The substantive turn arrives late, leaving little space for proof or payoff; the next-topic teaser and timed plan are missing."
+        },
+        "phone_readability": {
+          "at": "Good builders ask for feedback. Great builders act on it.",
+          "note": "The sentences are easy to say, but their abstract distinction adds another idea before the actual work appears."
+        },
+        "truthful_proof": {
+          "at": "You cannot see your own mistakes. Nobody can.",
+          "note": "These unsupported universal claims exceed the supplied facts; the factual account also omits the available numerical proof."
+        },
+        "visual_continuity": {
+          "at": "Always stay humble and keep learning.",
+          "note": "The generic lesson concludes before the speaker introduces the concrete story, making the opening removable."
+        },
+        "voice": {
+          "at": "Always stay humble and keep learning.",
+          "note": "This could close almost any motivational brand post and reveals little about this speaker."
+        }
+      },
+      "last_third": "The final portion finally supplies the review-and-fix event, then ends with a relevant but generic feedback question.",
+      "last_third_at": "Who reviews your work?",
+      "saw": "The item contains a motivational opening followed by a brief review-and-fix account and a closing question, without the supplied counts or a production plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back!",
+          "note": "The throat-clearing greeting assumes a returning audience and gives a stranger no subject or reason to stay."
+        },
+        "pacing_structure": {
+          "at": "So, if you were reviewing our code, what would you check first?",
+          "note": "The final question gives developers something concrete to answer, but the preceding thank-you interrupts the landing and there is no timed production plan."
+        },
+        "phone_readability": {
+          "at": "Fourteen problems found. Eight of them blockers.",
+          "note": "The short numerical beats are easy to say and retain, though the fragment-heavy delivery can sound recited."
+        },
+        "truthful_proof": {
+          "at": "Today, a second AI model",
+          "note": "The supplied facts do not establish that the review happened today. The numerical claims themselves match the brief."
+        },
+        "visual_continuity": {
+          "at": "Ninety-five automated tests passing.",
+          "note": "The test payoff appears before the explanation of checking and fixing, weakening the cause-and-effect sequence."
+        },
+        "voice": {
+          "at": "Thanks for being part of the journey.",
+          "note": "The corporate closing and generic greeting make the speaker feel interchangeable."
+        }
+      },
+      "last_third": "The ending confirms all fixes, previews the reversal, inserts a stock thank-you, and recovers with a concrete code-review question.",
+      "last_third_at": "Thanks for being part of the journey.",
+      "saw": "The item contains a Day 2 spoken script with the three supplied counts, a reversal teaser, a thank-you, and a viewer question, but no cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 68.874
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-be0be2a1",
+  "pack_sha256": "fd2ad0d4ad6defa22546efabf3b8e27e73b9ddedb4749a2d6aa8ef7fd19cc59e",
+  "ranking": [
+    "B",
+    "E",
+    "C",
+    "A",
+    "D"
+  ],
+  "run_id": "judge-20261120T071612Z-73be58"
+}

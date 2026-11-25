@@ -1,0 +1,61 @@
+{
+  "front": {
+    "date": "2026-11-24",
+    "day": 2,
+    "ending_known": true,
+    "ending_type": "stakes",
+    "event": "evt_2cad4b1532ae2a7c4ca6",
+    "evidence": [
+      "human: build record `marketing-engine/08-audit/reviews/P01-fixes.md` in the working tree (not pushed yet)"
+    ],
+    "format": "short",
+    "pillar": "build",
+    "target_seconds": 40
+  },
+  "lint_rounds": [
+    {
+      "errors": [],
+      "round": 0
+    }
+  ],
+  "sections": {
+    "caption": "A second AI reviewed our first engine code and found 14 problems. We checked every one against the code before we fixed it.",
+    "check_before_posting": [
+      "The numbers match the review list and the test run: 14 problems, 8 blockers, 95 passing.",
+      "No model, product or company name is visible in any screen capture.",
+      "Only the builder at the laptop appears on camera; Meagan does not appear in this video.",
+      "The closing line is spoken and shown on the end card exactly as written."
+    ],
+    "cuts": "0:00 Laptop screen showing the review findings list, filmed over the shoulder of a builder (lines 1-2). 0:07 Close shot of the blocker items in the findings list (lines 3-4). 0:12 Builder at the laptop checking the code against one finding (lines 5-6). 0:17 Findings list with each item marked as checked (lines 7-9). 0:24 Screen capture of the test run ending at 95 passing (lines 10-11). 0:28 Wide over-the-shoulder shot of the findings list (lines 12-14). 0:34 Plain end card with the closing line (ending).",
+    "endings": [
+      {
+        "label": "",
+        "text": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+        "when": ""
+      }
+    ],
+    "first_line": "A second AI found 14 problems.",
+    "onscreen_hook": "A second AI found 14 problems.",
+    "onscreen_text": [
+      "0:07 Reviewed 2026-11-19",
+      "0:17 False alarms: 0",
+      "0:34 Tomorrow, we explain why we reversed our call to never sell the canvas."
+    ],
+    "picture": "Laptop screen showing the review findings list, filmed over the shoulder of a builder.",
+    "script": "A second AI found 14 problems. We're three friends building a company in public, one video a day. That AI read the first code for our engine. Eight of the problems were blockers. We didn't just take its word. We checked each one against the code ourselves. Honestly, we expected a few false alarms. There were none. All 14 were real, and our first pass had missed them. So we fixed every one. Then the engine's tests went to 95 passing. That's what we took from it. A second reviewer catches what the first pass misses. But you still check every claim.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical, over the builder's shoulder for the laptop shots, screen fills most of the frame and text is readable.",
+      "list": [
+        "Over-the-shoulder shot of the laptop showing the review findings list",
+        "Close shot of the blocker items in the findings list",
+        "Builder at the laptop checking the code against one finding",
+        "Findings list with each item marked as checked",
+        "Screen capture of the test run ending at 95 passing",
+        "Wide over-the-shoulder shot of the findings list",
+        "Plain end card for the closing line"
+      ],
+      "location": "The team's usual desk or workspace, with a laptop."
+    }
+  }
+}

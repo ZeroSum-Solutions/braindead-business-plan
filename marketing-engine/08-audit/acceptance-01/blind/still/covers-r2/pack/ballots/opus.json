@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline",
+          "note": "The headline says 'Your Headline Goes Here'. A viewer cannot tell what the video is about, and the number 45 does not appear anywhere."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "The eye goes to the placeholder headline, then the grey placeholder box, then the blue 'Learn More' button. The path is clear, but every step is empty filler."
+        },
+        "phone_readability": {
+          "at": "bottom",
+          "note": "The smallest text is the light-grey copyright footer. It is thin and low in contrast on white, and at 180 px wide it would not be readable."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "The main visual is a dashed grey box that says '[ Image placeholder ]'. It shows no product, number or real moment."
+        },
+        "visual_continuity": {
+          "at": "headline",
+          "note": "The left edges of the logo, headline, subheading and image box line up. It is still an unfilled stock wireframe, so it reads as a template and not as a designed system."
+        },
+        "voice": {
+          "at": "headline",
+          "note": "'Your Headline Goes Here' and 'Feature one' are default template copy. No company choices are visible."
+        }
+      },
+      "last_third": "The bottom third holds the generic blue 'Learn More' button and a faint copyright line, then empty white space. It has nothing to do with the brief.",
+      "last_third_at": "bottom",
+      "saw": "A white wireframe template with the text 'Your Logo Here' and 'Your Headline Goes Here', a grey box marked '[ Image placeholder ]', four placeholder bullets ('Feature one' to 'Benefit goes here'), a blue 'Learn More' button and a '© 2026 Company Name' footer.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "The page opens with a dense paragraph that starts 'Welcome to our company. We are a leading provider...'. It has no focal point, no number and no headline."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "There is no first, second or third element, only a wall of text followed by empty space."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "Pale grey body text sits on a light-grey background. The contrast is very low, and the text would be illegible at phone thumbnail size."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "The third paragraph is lorem ipsum, and the rest is generic claims such as 'world-class service'. Nothing specific or real is stated."
+        },
+        "visual_continuity": {
+          "at": "top",
+          "note": "All text is one undifferentiated grey serif block. There is no hierarchy, and half the frame is unused."
+        },
+        "voice": {
+          "at": "top",
+          "note": "'Leading provider of innovative solutions' and lorem ipsum are pure stock copy with no point of view."
+        }
+      },
+      "last_third": "The bottom third is completely empty grey, so the frame does not close the read.",
+      "last_third_at": "bottom",
+      "saw": "A light-grey page filled with three paragraphs of very pale grey corporate boilerplate and lorem ipsum in the top half, with the bottom half left empty.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "middle",
+          "note": "The huge yellow '45' above white 'problems found' is the only focal point. It says the subject in under a second."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "The eye reads '45' first, then 'problems found', then the 'ZS BUILD LOG' tag. The large empty gap between the statement and the tag slightly loosens the close."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The smallest text is the 'SECOND AI REVIEW' caps label in mid-grey at about 30 px. It is legible, but it is the weakest element on dark at 180 px wide. Everything else is very large and high in contrast."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "It states a specific count, '45 problems found', and gives the source in the 'SECOND AI REVIEW' label. That is the real result the brief asks for, but the frame shows no artifact from the review itself."
+        },
+        "visual_continuity": {
+          "at": "middle",
+          "note": "Every element is left-aligned on one margin at about x=90. The two-colour system (yellow for the number and series tag, white for the statement, grey for context) is consistent. The weight jump from the label to the 45 to 'problems found' gives a clean hierarchy."
+        },
+        "voice": {
+          "at": "bottom",
+          "note": "The yellow 'ZS BUILD LOG' tag identifies the series, but heavy yellow-on-black sans is a common stat-card look with little that is particular to the company."
+        }
+      },
+      "last_third": "The bottom third carries only the yellow 'ZS BUILD LOG' series tag after a long empty stretch. It closes the read as a clear sign-off, though the space above it feels unfilled.",
+      "last_third_at": "bottom",
+      "saw": "A near-black vertical card with a small grey caps label 'SECOND AI REVIEW', a huge yellow '45', the words 'problems found' in large white bold sans, and a yellow caps 'ZS BUILD LOG' label near the bottom.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "middle",
+          "note": "The large periwinkle serif '45' with white serif 'problems found' under it is the single focal point. The subject is clear in a second."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "The eye reads '45' first, then 'problems found', then 'ZS BUILD LOG' below the lower rule. The order is clear, though the tag sits slightly above the true bottom, which leaves an empty band under it."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The smallest text is the grey monospace 'SECOND AI REVIEW' at about 40 px with wide tracking. It is readable, though the grey on black is the lowest-contrast element. The display type is very large."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "It states the specific result, '45 problems found', and attributes it to a 'SECOND AI REVIEW'. It is a real number with a source label, but the frame shows no artifact from the review."
+        },
+        "visual_continuity": {
+          "at": "middle",
+          "note": "Two hairline rules bracket the 45 and 'problems found' block. All elements share one left margin at about x=90. The mono labels and serif display pairing is used consistently, and periwinkle links the number to the series tag. I would keep this rule-bracketed block as a reference."
+        },
+        "voice": {
+          "at": "middle",
+          "note": "Setting the number in an editorial serif italic with mono labels reads like a printed log entry instead of a stat card. That is a deliberate, specific type choice."
+        }
+      },
+      "last_third": "The last third closes with a hairline rule and the periwinkle mono 'ZS BUILD LOG' tag, a clear final sign-off, with an empty dark band below it.",
+      "last_third_at": "bottom",
+      "saw": "A black vertical card with a monospace grey caps label 'SECOND AI REVIEW' above a hairline rule, a large periwinkle serif italic '45', 'problems found' in large white serif over two lines, a second hairline rule, and a periwinkle monospace 'ZS BUILD LOG' tag, with a faint navy glow behind the lower right.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 5,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline",
+          "note": "The big headline 'Unlock your potential with next-generation solutions' does not say what the video is about, and it has no 45 and no review."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "The eye reads the headline, then the subhead paragraph, then the 'Get Started Today' button. The order is clear, but the button is a generic action that does not fit a video cover."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The smallest text is the thin, widely tracked 'UNLEASH YOUR POTENTIAL' in white on a mid-purple gradient. It is thin, and white on the hot-pink middle has weak contrast."
+        },
+        "truthful_proof": {
+          "at": "headline",
+          "note": "This is a gradient hero with a generic promise and stock emoji decoration. No specific number or real result appears, which hits the known-defect cap."
+        },
+        "visual_continuity": {
+          "at": "headline",
+          "note": "The centred type is consistent, but the headline breaks awkwardly ('next-' / 'generation'), and the emoji row looks pasted on below the button."
+        },
+        "voice": {
+          "at": "middle",
+          "note": "'Revolutionize the way you work... takes your business to the next level' is stock marketing copy with no company point of view."
+        }
+      },
+      "last_third": "The bottom third holds a generic 'Get Started Today' button and a row of rocket, sparkle and lightbulb emoji, which is cluttered decoration that has nothing to do with the brief.",
+      "last_third_at": "bottom",
+      "saw": "A purple-to-pink gradient screen with 'UNLEASH YOUR POTENTIAL' in small caps, the large white headline 'Unlock your potential with next-generation solutions', a generic subhead, a white 'Get Started Today' pill button and rocket, sparkle and lightbulb emoji at the bottom.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 68.566
+  },
+  "modality": "frames",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-still-52ac4f6a",
+  "pack_sha256": "fd5b70c2bccd66e07b4845170ec14d279708a1bf86d690cb6fae166a374b6c43",
+  "ranking": [
+    "D",
+    "C",
+    "E",
+    "A",
+    "B"
+  ],
+  "run_id": "judge-20261120T040438Z-35fd25"
+}

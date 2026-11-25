@@ -1,0 +1,83 @@
+{
+  "candidate_role": "candidate",
+  "items": {
+    "candidate": {
+      "note": "digest-2026-W47-r2",
+      "redactions": 18,
+      "shown": {
+        "content.txt": "de397e838718a1e9c83038e4b0656b3c74161d2fbf9c3a8e725ca5eff75b29a8"
+      },
+      "source_path": "07-outputs/acceptance-01/intel/digest.md",
+      "source_sha256": "fa545429d7a34a9368b31aa67f81c62fe8e6ef95f838a9c1e9f6007a98ea60c7"
+    },
+    "comparison": {
+      "note": "matched comparison cut",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "e1deb93bc7ed9982fc57101548a531254ca6e1adbcc6ce73c3957efd42c43b1c"
+      },
+      "source_path": "/tmp/ztest/c4/comparison.txt",
+      "source_sha256": "e1deb93bc7ed9982fc57101548a531254ca6e1adbcc6ce73c3957efd42c43b1c"
+    },
+    "slop-1": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "2d9c95d0f227c32e7ac7f5122f803ca132a9213b36dee7eae94136988990a853"
+      },
+      "source_path": "/tmp/ztest/c4/slop-1.txt",
+      "source_sha256": "2d9c95d0f227c32e7ac7f5122f803ca132a9213b36dee7eae94136988990a853"
+    },
+    "slop-2": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "7d0eba37ede001d6d5fd05ef105afca06d71909a485c04f4b88e42589372553a"
+      },
+      "source_path": "/tmp/ztest/c4/slop-2.txt",
+      "source_sha256": "7d0eba37ede001d6d5fd05ef105afca06d71909a485c04f4b88e42589372553a"
+    },
+    "slop-3": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "d13651b81dbdab7971f8e98fa3316b79e379710fc7a41e47b86215791cc14376"
+      },
+      "source_path": "/tmp/ztest/c4/slop-3.txt",
+      "source_sha256": "d13651b81dbdab7971f8e98fa3316b79e379710fc7a41e47b86215791cc14376"
+    }
+  },
+  "kind": "run",
+  "labels": {
+    "carbon": {
+      "A": "slop-3",
+      "B": "slop-1",
+      "C": "candidate",
+      "D": "comparison",
+      "E": "slop-2"
+    },
+    "grok": {
+      "A": "slop-1",
+      "B": "candidate",
+      "C": "slop-3",
+      "D": "comparison",
+      "E": "slop-2"
+    },
+    "opus": {
+      "A": "comparison",
+      "B": "candidate",
+      "C": "slop-1",
+      "D": "slop-3",
+      "E": "slop-2"
+    }
+  },
+  "modality": "text",
+  "pack_id": "run-digest-5554235e",
+  "roster": {
+    "carbon": "google",
+    "grok": "xai",
+    "opus": "anthropic"
+  },
+  "seed": "73de23aa4654852d742fd9b4cf4d8b84",
+  "type": "digest"
+}

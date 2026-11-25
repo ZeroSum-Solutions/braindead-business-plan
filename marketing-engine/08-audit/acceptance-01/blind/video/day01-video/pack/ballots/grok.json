@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "At 0.5s the first frame is already mid-log, and the caption Nothing works yet sits on a block that reads result: PASS."
+        },
+        "pacing_structure": {
+          "at": "010.png",
+          "note": "Captions change about every 2.5s, then the question What should we build disappears and the last frame holds an engine models audit list."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "The smallest type is the gray wrapped terminal body, and a centered caption box covers the git log lines."
+        },
+        "truthful_proof": {
+          "at": "004.png",
+          "note": "The engine prints \"ok\": false, issues \"no cli.py\" and \"no PIPELINE.md\", then real 0.07s exit 1."
+        },
+        "visual_continuity": {
+          "at": "004.png",
+          "note": "Frame 003 is a red mismatch dump at REC 01:00.5 and frame 004 is a different JSON list at REC 01:31.3, so the cut jumps inside the same terminal chrome."
+        },
+        "voice": {
+          "at": "006.png",
+          "note": "Every line you see, completed on the next frame by this machine, is a specific spoken claim split across two caption cards."
+        }
+      },
+      "last_third": "The caption reaches What should we build, then the last frame drops the words and stays on an unlabeled engine models audit.",
+      "last_third_at": "010.png",
+      "saw": "A vertical rehearsal recording of a dark terminal running engine checks, with small centered white captions on black boxes.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 5,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "The first frame is only THE #1 BEST SOLUTION on black, and no product is named."
+        },
+        "pacing_structure": {
+          "at": "004.png",
+          "note": "After t=2s each slogan holds about six seconds, from REVOLUTIONARY TECHNOLOGY at t=8s to GUARANTEED SUCCESS at t=14s."
+        },
+        "phone_readability": {
+          "at": "004.png",
+          "note": "REVOLUTIONARY TECHNOLOGY is large yellow on black, and every frame is the same centered slogan card."
+        },
+        "truthful_proof": {
+          "at": "005.png",
+          "note": "GUARANTEED SUCCESS fills the frame with no product, screen, or person."
+        },
+        "visual_continuity": {
+          "at": "004.png",
+          "note": "Frame 004 matches 001 and 006: the same black field and the same centered yellow type, with only the slogan changed."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "The spoken transcript matches the card with The number one best solution in the world and continues in the same claim language."
+        }
+      },
+      "last_third": "The last cards read THE FUTURE IS HERE and then JOIN NOW, with no product and no place to join.",
+      "last_third_at": "007.png",
+      "saw": "Seven black frames, each with one centered yellow slogan, from THE #1 BEST SOLUTION to JOIN NOW.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "The first frame stacks a large Nothing works yet, a faded We start anyway, and a second caption Nothing works yet over the terminal and a DAY 01 badge."
+        },
+        "pacing_structure": {
+          "at": "009.png",
+          "note": "Cards move from the daily loop to the checks to the question about every 2.5s, and frame 009 flashes a doubled end line before frame 010 resolves it."
+        },
+        "phone_readability": {
+          "at": "002.png",
+          "note": "The big caption is readable, but it sits centered on the terminal, and the dimmed log is the smallest, lowest-contrast text."
+        },
+        "truthful_proof": {
+          "at": "002.png",
+          "note": "Behind Three friends the dimmed log still shows $ engine scan secrets, \"clean\": true, and exit 0."
+        },
+        "visual_continuity": {
+          "at": "009.png",
+          "note": "Frame 009 draws What should we build next? on top of the caption What should we build, while frame 010 shows that question once."
+        },
+        "voice": {
+          "at": "010.png",
+          "note": "What should we build next? plus TOMORROW: DAY TWO. SAME DESK. is a complete, specific ending line."
+        }
+      },
+      "last_third": "The last frame holds What should we build next? and TOMORROW: DAY TWO. SAME DESK. over the models audit.",
+      "last_third_at": "010.png",
+      "saw": "The same terminal recording, dimmed, with large white and lavender lines, a DAY 01 badge, and chapter labels over the log.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 5
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "The opening card reads Company Name, a placeholder title on an empty page."
+        },
+        "pacing_structure": {
+          "at": "007.png",
+          "note": "From t=2s each heading sits for about six seconds, and the video ends on Thank You."
+        },
+        "phone_readability": {
+          "at": "005.png",
+          "note": "Why Choose Us is large black type on white, in the same centered template as every other card."
+        },
+        "truthful_proof": {
+          "at": "004.png",
+          "note": "Our Services is a heading only, and the transcript's line about services names no service on screen."
+        },
+        "visual_continuity": {
+          "at": "002.png",
+          "note": "Our Mission uses the same white field, blue border, and centered black heading as Company Name and Thank You."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "The transcript opens Welcome to Company Name. Our mission is to provide excellent service."
+        }
+      },
+      "last_third": "The last cards say Contact Us and then Thank You, with no contact detail.",
+      "last_third_at": "007.png",
+      "saw": "Seven white cards with a blue border and one black heading each, from Company Name to Thank You.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "The first frame is Are you READY to level up? on a gradient, with no company or product."
+        },
+        "pacing_structure": {
+          "at": "004.png",
+          "note": "Here is the secret nobody tells you holds from t=8s, and the card at t=14s reads Success starts with a mindset shift."
+        },
+        "phone_readability": {
+          "at": "004.png",
+          "note": "Here is the secret nobody tells you is large white type on the gradient, in the same centered quote layout as the other cards."
+        },
+        "truthful_proof": {
+          "at": "002.png",
+          "note": "The only picture is a small rocket icon, and the later secret card shows no product or step."
+        },
+        "visual_continuity": {
+          "at": "002.png",
+          "note": "The same purple-blue gradient runs from the opening line to the end, and frame 002 replaces the type with a rocket."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "The transcript starts Hey guys, are you ready to level up your business and ends like and subscribe."
+        }
+      },
+      "last_third": "The close is Take action today! and then Like and subscribe!",
+      "last_third_at": "007.png",
+      "saw": "Purple-to-blue gradient frames with centered white slogans and one small rocket icon.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 421.697
+  },
+  "modality": "frames",
+  "model": "grok-4.7",
+  "pack_id": "run-video-05196d54",
+  "pack_sha256": "d6152cbcd0fa4f3bec1be5ed3e9099eedf61613c34e2f78859689caf62afa707",
+  "ranking": [
+    "C",
+    "A",
+    "E",
+    "B",
+    "D"
+  ],
+  "run_id": "judge-20261120T033415Z-b68635"
+}

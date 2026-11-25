@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Record every enquiry in one shared list the day it arrives",
+          "note": "Under the exact question heading 'How can a jewelry store follow up on bridal and custom enquiries without losing any?', the first sentence gives a direct three-part answer; minor note: it leaves channels and service ownership until the third section."
+        },
+        "pacing_structure": {
+          "at": "Bridal and custom enquiries are valuable, and following up on them matters.",
+          "note": "Capped at 2 for filler and near-duplicate content: 'Welcome to Our Guide' pads the second section by restating the opening answer, while 'Get in Touch Today' pads the close, though the middle fit section adds useful bench-jeweler context."
+        },
+        "phone_readability": {
+          "at": "1. **Capture.** Every enquiry from email, phone, social media",
+          "note": "Short two-sentence paragraphs and bold-led numbered steps scan well on a small screen, with one specific defect: a redundant three-bullet list sits just above the five-step list."
+        },
+        "truthful_proof": {
+          "at": "We do not state a figure for sales gained, because we have no data that supports one for your store.",
+          "note": "Defines the five workflow steps plainly and refuses to invent sales figures, with one specific defect: 'We' and the 'simple tracking system' are unnamed and cannot be traced to a real company source."
+        },
+        "visual_continuity": {
+          "at": "## Welcome to Our Guide",
+          "note": "Breaks the question-heading order right after the opening answer by inserting a generic intro heading whose three bullets repeat the opening paragraph, then adds a non-question CTA heading at the end."
+        },
+        "voice": {
+          "at": "We are committed to helping your store deliver an excellent customer experience.",
+          "note": "Plain shopfloor lines in the middle are undercut by stock brochure phrasing in the intro and closing sections that reads like a generic template."
+        }
+      },
+      "last_third": "After finishing the fit and non-fit criteria cleanly, the final section trails into a generic 'Get in Touch Today' sales pitch filled with stock customer-experience language.",
+      "last_third_at": "Contact us today to find out how we can support your business.",
+      "saw": "Six H2 sections that open with a direct shared-list answer, add a 'Welcome to Our Guide' summary, list five tracking steps, explain variable pricing and daily review fit, and close with a 'Get in Touch Today' pitch.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "[Zero Sum Solutions](https://zerosumsolutions.com/), a business systems studio in Los Angeles",
+          "note": "Uses the exact question as the H1 and names the three-part mechanism in sentence one, with one specific defect: raw YAML frontmatter ('prompt_id: 6') precedes the heading and the answer leads with vendor identity rather than a standalone answer."
+        },
+        "pacing_structure": {
+          "at": "Online orders can be a later milestone, quoted on its own.",
+          "note": "Moves briskly without filler from concrete slip scenarios to engagement steps and contractual exits; minor note: this online-orders sentence in the cost section is tangential to bridal and custom enquiry follow-up, and daily owner review time is omitted."
+        },
+        "phone_readability": {
+          "at": "- A couple asks about a custom ring by DM on Saturday, and on Tuesday nobody is sure who answered.",
+          "note": "Short two-to-four-sentence paragraphs, concise question headings, and brief lists scan cleanly on a phone; minor note: unstripped YAML frontmatter sits at the top and the numbered list items lack bold lead-in labels."
+        },
+        "truthful_proof": {
+          "at": "five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.",
+          "note": "Every claim is specific, checkable, and linked to the company's own process; this bounded diagnostic check paired with agreed pass-or-fail tests and a 10-business-day fix-or-refund rule is worth keeping as a reference."
+        },
+        "visual_continuity": {
+          "at": "1. You start with a free 30-minute call with Devin.",
+          "note": "Question headings progress logically through failure cases, cost, software, fit, and exits, with one specific defect: under 'What does it set up, step by step?', paragraph one repeats the opening deliverables and steps 1 to 5 list commercial onboarding milestones instead of operational follow-up steps."
+        },
+        "voice": {
+          "at": "Nothing chases a client without your say.",
+          "note": "Plain, direct studio voice with real operational authority and zero hype; minor note: repeated 'It is not for a business that...' phrasing in the fit section reads slightly stiff."
+        }
+      },
+      "last_third": "Finishes the explanation rather than pitching: after stating who the work suits and excludes, 'What if it does not work?' closes with two concrete exit conditions and a 10-business-day fix-or-refund rule.",
+      "last_third_at": "Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+      "saw": "YAML frontmatter followed by an H1 question and six H2 question sections describing Zero Sum Solutions' inbox, consult booking, and quote follow-up setup, five engagement milestones, fee rules, software compatibility, fit, and refund exits.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Record every enquiry in one shared list the moment it arrives, give each one a named next step and a date",
+          "note": "Under the exact question heading 'How can a jewelry store follow up on bridal and custom enquiries without losing any?', the opening sentence gives a standalone, quotable answer; minor note: 'the moment it arrives' softens to 'within one working day' in step 1."
+        },
+        "pacing_structure": {
+          "at": "We do not design jewelry, handle your payments or contact your customers on your behalf.",
+          "note": "Moves tightly from direct answer to clear service boundaries to five daily steps and fit with zero filler; minor note: it ends at store fit without naming the concrete first action for an owner ready to proceed."
+        },
+        "phone_readability": {
+          "at": "1. **Capture.** Each new enquiry is added to the list within one working day.",
+          "note": "Short paragraphs and a single bold-labeled five-step list used only where sequence matters make mobile scanning effortless; minor note: the closing paragraph packs both fit and two non-fit cases into one block."
+        },
+        "truthful_proof": {
+          "at": "Our fees are agreed with you before we start, and we do not quote a figure here",
+          "note": "Names concrete mechanisms, jewelry template cases, scope exclusions, and an honest refusal to promise sales increases, with one specific defect: 'We' is never named or linked to a checkable company source, and 'Most lost enquiries are not refused' has no cited proof."
+        },
+        "visual_continuity": {
+          "at": "## What does it cost, and who is it for?",
+          "note": "All four question headings follow a clean sequence and each section answers its heading without repeating; minor note: the final heading combines cost and fit into one section rather than separating them."
+        },
+        "voice": {
+          "at": "Bridal and custom work often takes weeks from first contact to order, so the dates matter more than the speed of the first reply.",
+          "note": "Calm, plain editorial authority throughout, and this line explaining why scheduled dates matter more than first-reply speed in multi-week jewelry commissions is worth keeping as a reference."
+        }
+      },
+      "last_third": "Finishes the explanation plainly without a sales pitch, stating time and fee expectations followed by store size and CRM exclusions and closing on the operational rule that someone must check the list daily.",
+      "last_third_at": "It does not suit a store that already runs a full customer management system with a dedicated sales team",
+      "saw": "Four H2 question sections covering a direct shared-list answer, scope and non-scope of setup and reply templates, a five-step daily follow-up workflow, and a combined section on time and fee costs plus store fit.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Are you losing customers because you simply forget to follow up? It happens to every busy store.",
+          "note": "Capped at 2: under 'How can a jewelry store follow up on bridal and custom enquiries without losing any?', it opens with a two-sentence rhetorical preamble before stating 'The answer is to build a simple, consistent follow-up habit'."
+        },
+        "pacing_structure": {
+          "at": "Consistency matters more than any tool.",
+          "note": "Capped at 2: pads the opening and closing with coaching truisms and repeats the same generic record-reply-remind habit across three sections without ever reaching what a service does or what to do next."
+        },
+        "phone_readability": {
+          "at": "First, choose one place to keep enquiries, such as a shared spreadsheet or a simple customer list. Second, reply",
+          "note": "Buries a five-step sequence ('First... Second... Third... Fourth... Finally...') inside one 88-word paragraph instead of a numbered list, followed by a five-sentence closing block."
+        },
+        "truthful_proof": {
+          "at": "Software is optional, and a basic list costs nothing extra.",
+          "note": "Offers generic DIY truisms and unbacked generalizations ('It happens to every busy store') with no company work described, no named examples, and no traceable source."
+        },
+        "visual_continuity": {
+          "at": "## What does good follow-up involve?",
+          "note": "Four question headings follow a sensible topic order, with one specific defect: this second section restates the opening log-reply-remind summary instead of explaining what a company actually sets up."
+        },
+        "voice": {
+          "at": "Whatever you choose, remember that the best system is the one you will actually use every day.",
+          "note": "Reads like stock advice-blog output built from truisms rather than an authoritative practitioner or company source."
+        }
+      },
+      "last_third": "Starts with general remarks on owner time, optional software, and fit, then trails into a generic self-help summary platitude telling the reader to be honest and pick a system they will use every day.",
+      "last_third_at": "Be honest about which describes you before you begin. Whatever you choose, remember that the best system",
+      "saw": "Four H2 question sections written as general self-help advice on building a follow-up habit, logging enquiries in a spreadsheet or list in prose steps, weighing optional software costs, and deciding whether daily discipline fits the owner.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Use our revolutionary follow-up system. It is the best solution on the market for jewelers",
+          "note": "Under 'How can a jewelry store follow up on bridal and custom enquiries without losing any?', the opening lines refuse to explain how follow-up works, substituting an ad slogan and a misleading 'every single time' promise."
+        },
+        "pacing_structure": {
+          "at": "Our approach is trusted by jewelers everywhere, and it simply works, every time.",
+          "note": "Capped at 2: repeats near-identical hype assertions across all four sections without adding concrete workflow steps, real costs, or honest exclusions."
+        },
+        "phone_readability": {
+          "at": "First, every enquiry lands in one place, so nothing hides in a forgotten inbox. Next, a personal reply",
+          "note": "Packs every subsection into a dense five-to-seven-sentence paragraph block on mobile, including burying 'First... Next... Then... Finally...' inside prose instead of a list."
+        },
+        "truthful_proof": {
+          "at": "your store turns more enquiries into signed commissions, effortlessly and every single time.",
+          "note": "Misleading absolute guarantees and unsupported superlatives ('revolutionary', 'best solution on the market', 'the return is enormous') with zero mechanisms, figures, or sources."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost, and who is it for?",
+          "note": "Skips from H2 to H3 headings, repeats the same promotional claims in every block, and fails to answer its own final heading by giving neither a real cost nor anyone the offer does not suit."
+        },
+        "voice": {
+          "at": "This is a game-changing shift for a small store.",
+          "note": "Pure promotional hype ('game-changing shift', 'results speak for themselves', 'wonder how you ever managed without it') that destroys credibility."
+        }
+      },
+      "last_third": "Evades both cost and non-fit under 'What does it cost, and who is it for?' by claiming tiny cost, enormous return, and universal fit before trailing into a hard-sell pitch.",
+      "last_third_at": "Start today and watch your enquiries become the best work of your career.",
+      "saw": "One H2 question heading and three H3 sections filled with promotional claims about an unnamed 'revolutionary follow-up system' that promises effortless commissions, tiny cost, and fit for every ambitious jeweler.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 2,
+    "duration_s": 534.421
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-aeo-972c8a4b",
+  "pack_sha256": "bc11152da2698f1e0d506cced949ee8634258480288021f43a92504b1220eb61",
+  "ranking": [
+    "C",
+    "B",
+    "A",
+    "D",
+    "E"
+  ],
+  "run_id": "judge-20261120T043802Z-247ba5"
+}

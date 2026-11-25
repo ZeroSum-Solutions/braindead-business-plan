@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "pinned_on": "2026-11-19",
+  "note": "engine doctor compares each installed tool with this file. Policies: exact, prefix, min. A person changes a pin; agents do not.",
+  "tools": {
+    "hyperframes": {
+      "version": "0.9.70", "policy": "exact",
+      "probe": {"kind": "cmd", "argv": ["npx", "--yes", "hyperframes@0.9.70", "--version"], "regex": "^(\\d+\\.\\d+\\.\\d+)", "timeout": 120},
+      "role": "HTML to video render and `hyperframes diff`; always call it as hyperframes@0.9.70"
+    },
+    "ffmpeg": {
+      "version": "9.0.2", "policy": "exact",
+      "probe": {"kind": "cmd", "argv": ["ffmpeg", "-version"], "regex": "ffmpeg version (\\d+\\.\\d+(?:\\.\\d+)?)"},
+      "role": "encode, mux, loudness, frame QC"
+    },
+    "ffprobe": {
+      "version": "9.0.2", "policy": "exact",
+      "probe": {"kind": "cmd", "argv": ["ffprobe", "-version"], "regex": "ffprobe version (\\d+\\.\\d+(?:\\.\\d+)?)"},
+      "role": "decode check before any file is published"
+    },
+    "whisper-cli": {
+      "version": "1.9.5_2", "policy": "exact",
+      "probe": {"kind": "realpath", "exe": "whisper-cli", "regex": "whisper\\.cpp/([^/]+)/"},
+      "files": [
+        {"name": "model_large_v3_turbo", "glob": "~/.cache/high-frequency/weights/ggerganov/whisper.cpp/*/ggml-large-v3-turbo.bin",
+         "bytes": 1624555275, "sha256": "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69"}
+      ],
+      "role": "word-level captions; model large-v3-turbo"
+    },
+    "higgsfield": {
+      "version": "1.2.2", "policy": "exact",
+      "probe": {"kind": "cmd", "argv": ["higgsfield", "--version"], "regex": "higgsfield (\\d+\\.\\d+\\.\\d+)"},
+      "role": "image and video generation on subscription credits; `generate cost` before every job"
+    },
+    "claude": {
+      "version": "2.1.328", "policy": "min",
+      "probe": {"kind": "cmd", "argv": ["claude", "--version"], "regex": "^(\\d+\\.\\d+\\.\\d+)"},
+      "role": "Claude models on the Max subscription (`claude -p`)"
+    },
+    "codex": {
+      "version": "0.170.0", "policy": "min",
+      "probe": {"kind": "cmd", "argv": ["codex", "--version"], "regex": "codex-cli (\\d+\\.\\d+\\.\\d+)"},
+      "role": "GPT-6.1 Sol review and scoring (`codex exec ... < /dev/null`)"
+    },
+    "agy": {
+      "version": "1.5.12", "policy": "min",
+      "probe": {"kind": "cmd", "argv": ["agy", "--version"], "regex": "^(\\d+\\.\\d+\\.\\d+)"},
+      "role": "Gemini 4 Neon second opinion (`agy -p`)"
+    },
+    "python": {
+      "version": "3.12", "policy": "prefix",
+      "probe": {"kind": "python", "regex": "(.*)"},
+      "role": "engine runtime, started by uv"
+    },
+    "uv": {
+      "version": "0.13.7", "policy": "min",
+      "probe": {"kind": "cmd", "argv": ["uv", "--version"], "regex": "uv (\\d+\\.\\d+\\.\\d+)"},
+      "role": "runs bin/engine with Python 3.12"
+    },
+    "node": {
+      "version": "24.22.1", "policy": "min",
+      "probe": {"kind": "cmd", "argv": ["node", "--version"], "regex": "v(\\d+\\.\\d+\\.\\d+)"},
+      "role": "runs HyperFrames"
+    }
+  }
+}

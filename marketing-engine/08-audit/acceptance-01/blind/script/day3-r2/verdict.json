@@ -1,0 +1,141 @@
+{
+  "candidate_sha256": "7b19c866feb946c240f656bad68ad383e2c554b661c09e2c4ec8c6f0996040b9",
+  "checked_at": "2026-11-20T04:52:21.020Z",
+  "example_id": "day3",
+  "failures": [
+    "carbon: mean 3.8333 is below 4.4",
+    "carbon: dimension below 4: visual_continuity",
+    "grok: mean 3.3333 is below 4.4",
+    "grok: dimension below 4: truthful_proof, visual_continuity, pacing_structure",
+    "grok: candidate does not strictly beat comparison (3.3333 vs 4.1667)",
+    "grok: candidate is not ranked first in the forced choice",
+    "opus: mean 3.5 is below 4.4",
+    "opus: dimension below 4: visual_continuity, pacing_structure, voice",
+    "opus: candidate does not strictly beat comparison (3.5 vs 3.8333)",
+    "opus: candidate is not ranked first in the forced choice",
+    "sol: mean 2.6667 is below 4.4",
+    "sol: dimension below 4: opening_clarity, truthful_proof, visual_continuity, phone_readability, pacing_structure, voice",
+    "sol: candidate does not strictly beat comparison (2.6667 vs 3.5)",
+    "sol: candidate is not ranked first in the forced choice",
+    "only 0 family(ies) passed; at least 3 are needed"
+  ],
+  "families_passed": [],
+  "judges": {
+    "carbon": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 4
+      },
+      "candidate_mean": 3.8333,
+      "failures": [
+        "mean 3.8333 is below 4.4",
+        "dimension below 4: visual_continuity"
+      ],
+      "family": "google",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.8333,
+        "comparison": 3.3333,
+        "slop-1": 1.5,
+        "slop-2": 1.8333,
+        "slop-3": 2.1667
+      }
+    },
+    "grok": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 4
+      },
+      "candidate_mean": 3.3333,
+      "failures": [
+        "mean 3.3333 is below 4.4",
+        "dimension below 4: truthful_proof, visual_continuity, pacing_structure",
+        "candidate does not strictly beat comparison (3.3333 vs 4.1667)",
+        "candidate is not ranked first in the forced choice"
+      ],
+      "family": "xai",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.3333,
+        "comparison": 4.1667,
+        "slop-1": 1.8333,
+        "slop-2": 2.0,
+        "slop-3": 2.6667
+      }
+    },
+    "opus": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      },
+      "candidate_mean": 3.5,
+      "failures": [
+        "mean 3.5 is below 4.4",
+        "dimension below 4: visual_continuity, pacing_structure, voice",
+        "candidate does not strictly beat comparison (3.5 vs 3.8333)",
+        "candidate is not ranked first in the forced choice"
+      ],
+      "family": "anthropic",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.5,
+        "comparison": 3.8333,
+        "slop-1": 1.5,
+        "slop-2": 1.3333,
+        "slop-3": 2.0
+      }
+    },
+    "sol": {
+      "candidate_dimensions": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 3
+      },
+      "candidate_mean": 2.6667,
+      "failures": [
+        "mean 2.6667 is below 4.4",
+        "dimension below 4: opening_clarity, truthful_proof, visual_continuity, phone_readability, pacing_structure, voice",
+        "candidate does not strictly beat comparison (2.6667 vs 3.5)",
+        "candidate is not ranked first in the forced choice"
+      ],
+      "family": "openai",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 2.6667,
+        "comparison": 3.5,
+        "slop-1": 1.8333,
+        "slop-2": 1.6667,
+        "slop-3": 2.1667
+      }
+    }
+  },
+  "modality": "text",
+  "pack": "08-audit/acceptance-01/blind/script/day3-r2/pack",
+  "pack_id": "run-script-af3eb345",
+  "passed": false,
+  "revision": 2,
+  "rule": {
+    "cites": "a position (timestamp, line or frame) per dimension and one observation from the last third",
+    "dimension_min": 4,
+    "forced_choice": "candidate ranks first and has a strictly higher mean than the matched comparison and every slop control; a tie or a missing score fails",
+    "judge_mean_min": 4.4,
+    "min_families": 3
+  },
+  "subject_id": "day3-r2",
+  "type": "script"
+}

@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How does a three-person team stay on track?",
+          "note": "The script opens on a rhetorical question, which caps this at 2. The speaker and 'Day 8' only arrive in the third sentence."
+        },
+        "pacing_structure": {
+          "at": "None of this is fancy.",
+          "note": "This line is the only turn and it is mild. The script is mostly a list with no tension before the closing question."
+        },
+        "phone_readability": {
+          "at": "Every Monday we hold one review.",
+          "note": "Short, plain sentences that are easy to say in one breath."
+        },
+        "truthful_proof": {
+          "at": "It takes a couple of minutes, and everyone can see where things stand.",
+          "note": "The three practices are concrete. But there is no date, name, number or event, so none of it shows that the practices actually happened."
+        },
+        "visual_continuity": {
+          "at": "And when we make a decision, we write it down the same day",
+          "note": "Each habit follows the last in order: Monday, daily, decisions. The joins are clean and the tone stays even."
+        },
+        "voice": {
+          "at": "None of this is fancy. It just keeps the three of us on the same page.",
+          "note": "Modest and human, but plain enough that any small team could say it."
+        }
+      },
+      "last_third": "The script closes on a modest summary and an honest, small question, with no call to action.",
+      "last_third_at": "What's one habit that helps your team stay on track?",
+      "saw": "A short talking-head script that opens with a question, describes a Monday review, a daily done/next/stuck note and same-day decision logging, and ends by asking the viewer about their own habit.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling! Here is the truth nobody tells you",
+          "note": "A stock hook. It gives no speaker, no Day 8 and no topic a stranger could hold on to."
+        },
+        "pacing_structure": {
+          "at": "Show up, stay focused, and keep communicating.",
+          "note": "There is no setup, turn or payoff. It is a flat run of slogans."
+        },
+        "phone_readability": {
+          "at": "It is not about working harder, it is about working smarter.",
+          "note": "Easy to say aloud, but it is empty filler that a listener cannot follow to any point."
+        },
+        "truthful_proof": {
+          "at": "Staying organized is the key to success, and consistency always wins in the long run.",
+          "note": "Platitudes with nothing specific behind them. Nothing that happened to this team is described."
+        },
+        "visual_continuity": {
+          "at": "Every team is different, but the fundamentals stay the same.",
+          "note": "The lines are interchangeable clichés. Any of them could be removed with no gap."
+        },
+        "voice": {
+          "at": "Communication is everything.",
+          "note": "Interchangeable stock advice. No person or point of view comes through."
+        }
+      },
+      "last_third": "The script fades into 'try it and see' advice before a generic question.",
+      "last_third_at": "Try it with your own team and see what happens.",
+      "saw": "A generic motivational monologue about communication and consistency that opens with 'Stop scrolling!' and names no concrete event from the team.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 8 of our build-in-public series!",
+          "note": "A throat-clearing opener. The topic only arrives in the next sentence."
+        },
+        "pacing_structure": {
+          "at": "Thanks so much for watching, and we'll see you tomorrow for Day 9.",
+          "note": "There is no turn. A list leads into an outro and a call to action, and the question is buried after them."
+        },
+        "phone_readability": {
+          "at": "One, a Monday review where we look at the week ahead.",
+          "note": "Short and easy to say in one breath."
+        },
+        "truthful_proof": {
+          "at": "These habits help our team stay focused, aligned, and accountable.",
+          "note": "Benefit claims with no example, date or outcome to back them."
+        },
+        "visual_continuity": {
+          "at": "Three, same-day decision logs so nothing gets lost.",
+          "note": "The numbered list holds together. But the jump to the sign-off and the share request breaks the thread."
+        },
+        "voice": {
+          "at": "focused, aligned, and accountable",
+          "note": "Benefit bullets and a corporate close, which caps this at 2."
+        }
+      },
+      "last_third": "The ending fades into a follow-and-share call to action before the question.",
+      "last_third_at": "If you found this helpful, follow along and share it with a friend.",
+      "saw": "A YouTube-style script that welcomes viewers to Day 8, lists three numbered habits, then closes with thanks, a follow-and-share request and a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This tiny habit is a total game-changer",
+          "note": "A stock hype hook with no speaker or context."
+        },
+        "pacing_structure": {
+          "at": "We run one weekly review, a daily done, next, stuck note",
+          "note": "The facts come early, then the script only escalates hype. There is no turn or payoff."
+        },
+        "phone_readability": {
+          "at": "It's simple, it's powerful, and it works like magic.",
+          "note": "Short and easy to say aloud, but hollow."
+        },
+        "truthful_proof": {
+          "at": "It's the best way to run a team on the market.",
+          "note": "An unsupported superlative and a promise. This is misleading."
+        },
+        "visual_continuity": {
+          "at": "Our whole crew stays unstoppable, totally aligned, never lost.",
+          "note": "After the one factual sentence, the script jumps into a run of claims that could be cut with no gap."
+        },
+        "voice": {
+          "at": "this is the secret weapon",
+          "note": "Generic marketing language. No individual point of view comes through."
+        }
+      },
+      "last_third": "The final third piles on more hype ('secret weapon') before a small question.",
+      "last_third_at": "We're building in public, and this is the secret weapon.",
+      "saw": "A hype-heavy script that names the weekly review, daily note and decision log, but wraps them in superlatives such as 'game-changer' and 'best way to run a team on the market'.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How do three people stay aligned?",
+          "note": "It opens on a rhetorical question, which caps this at 2. The next line quickly says who is speaking."
+        },
+        "pacing_structure": {
+          "at": "(beat) We doubted one meeting a week would be enough.",
+          "note": "This is a clear turn after the setup. The recap then lands, and a specific choice-question follows."
+        },
+        "phone_readability": {
+          "at": "Not at the end of the week.",
+          "note": "Very short spoken lines that can be followed by ear alone. A few lines run a little long."
+        },
+        "truthful_proof": {
+          "at": "On November 17th we sat down and set how we'd work together.",
+          "note": "A specific date, a rejected option and stated doubt ground the story. The outcome is left conditional rather than claimed."
+        },
+        "visual_continuity": {
+          "at": "(cut to the log) And when we decide something, we write it in the log that same day.",
+          "note": "The cut marker and the line follow each other cleanly. The cut plan is mapped to the beats of the script."
+        },
+        "voice": {
+          "at": "A Tuesday meeting was on the table too.",
+          "note": "A reference beat. Followed by 'We said no.', it gives a real decision and a point of view that only this team has."
+        }
+      },
+      "last_third": "The last third is production scaffolding: conditional endings, caption, privacy checks and a shot list that ends on the speaker asking the closing question to camera.",
+      "last_third_at": "Speaker to camera for the recap and the closing question",
+      "saw": "A full production pack: a dated script about the November 17th decision on one Monday review, the rejected Tuesday meeting, daily done/next/stuck notes and same-day decision logs, with timed cuts, on-screen text, two conditional endings, a caption, pre-post checks and a shot list.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 2,
+    "duration_s": 36.569
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-script-1eb61109",
+  "pack_sha256": "44f14ebd999f5ef5664d07b3500fccae1e348f2bc29b5dc9d83aed344a16d9a9",
+  "ranking": [
+    "E",
+    "A",
+    "C",
+    "B",
+    "D"
+  ],
+  "run_id": "judge-20261120T044252Z-fd6aed"
+}

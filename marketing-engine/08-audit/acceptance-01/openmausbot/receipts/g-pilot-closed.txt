@@ -1,0 +1,17 @@
+# Receipt (g): the pilot is closed after a failed check
+# captured 2026-11-19 16:37:41 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
+
+Closing reason (named, not hidden):
+  - receipt b: FAIL
+  - receipt c: FAIL
+
+$ pilot.py stop
+stopped pid=65807
+$ pilot.py status
+not running   (exit 1; 1 = not running)
+$ tailscale serve status  (the pilot port must be absent)
+route port 18900 listed: False
+$ lsof -nP -iTCP:18899 -sTCP:LISTEN
+listener on 18899: False
+
+RESULT g: PASS  server stopped, tailnet route removed, port 18899 free

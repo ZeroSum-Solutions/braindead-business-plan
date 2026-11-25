@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Want your business to run itself?",
+          "note": "Reads like a cold sales blast and hides both who is writing and why; a busy recipient would delete it before reaching the second paragraph."
+        },
+        "pacing_structure": {
+          "at": "I have one question. Do you know anyone starting a business",
+          "note": "The ask lands cleanly in paragraph three before the opt-out, but the email opens with unrelated padding instead of 'why you'."
+        },
+        "phone_readability": {
+          "at": "Do you know anyone starting a business who would want this built for them?",
+          "note": "Short paragraphs and a clear one-line ask, though the opening paragraph is wasted mobile screen space."
+        },
+        "truthful_proof": {
+          "at": "We met once at the Eastside makers market last spring.",
+          "note": "Includes the concrete meeting detail and 'three friends' without unverifiable product boasts, though the generic self-help opener dilutes credibility."
+        },
+        "visual_continuity": {
+          "at": "Work smarter, not harder. Focus on what matters",
+          "note": "Jarring tone break between the cliché self-help hook in paragraph one and the personal 'not selling anything' referral note that follows."
+        },
+        "voice": {
+          "at": "Want to know the secret to running a small business without burning out?",
+          "note": "Opens like stock marketing copy rather than a real acquaintance, then shifts into stiffly reciting the brief."
+        }
+      },
+      "last_third": "Ends cleanly with the single question, a plain 'no thanks' opt-out, and a bare name sign-off, which is honest and easy to act on despite the mismatched opening.",
+      "last_third_at": "If you'd rather not get notes like this, reply \"no thanks\" and I'll stop.",
+      "saw": "A plain-text rehearsal email from Devin Wiggins to Sam Rivera that opens with generic productivity advice under a pitch-style subject before mentioning the Eastside makers market, the agent startup, a referral question, and a 'no thanks' opt-out.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "I hope this email finds you well.",
+          "note": "Uses a stock pleasantry opener under a vague subject ('A quick question about small businesses'), capping opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "I am not selling anything and I am not asking for a favour today.",
+          "note": "Follows the general sequence and places the ask after the bullets, but pads the start and end with template pleasantries."
+        },
+        "phone_readability": {
+          "at": "My one question: do you know anyone starting a business who would want this built for them?",
+          "note": "Scannable layout and a clear ask, though 'Please feel free to reach out with any questions' adds a second soft call-to-action."
+        },
+        "truthful_proof": {
+          "at": "We met briefly at the Eastside makers market last spring.",
+          "note": "Grounds the note in the real meeting and 'three friends', though the bullet 'every lead gets a reply' leans into an unbacked sales promise."
+        },
+        "visual_continuity": {
+          "at": "- Found: customers who can discover you",
+          "note": "The marketing-style benefit bullets clash with the next line's claim that 'I am not selling anything'."
+        },
+        "voice": {
+          "at": "- Followed up: every lead gets a reply",
+          "note": "Benefit bullets paired with 'Hello Sam', 'Please feel free to reach out', and 'Best regards' read like a corporate template, capping voice at 2."
+        }
+      },
+      "last_third": "Fades into generic template filler ('Please feel free to reach out with any questions.') and a stiff 'Best regards,' sign-off around an otherwise clear opt-out.",
+      "last_third_at": "Please feel free to reach out with any questions.",
+      "saw": "A formal plain-text rehearsal email from Devin Wiggins to Sam Rivera using a pleasantry opener, three benefit bullets, a referral question, a generic closing invitation, and a 'no thanks' opt-out.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: A revolutionary way to run a small business",
+          "note": "Hype pitch subject gives no hint of who is writing, and 'We met briefly a while back' omits the market context so Sam cannot place the sender."
+        },
+        "pacing_structure": {
+          "at": "I have one question: do you know anyone starting a business",
+          "note": "The ask lands in paragraph two before the opt-out, but the opening fails to establish 'why you' and inflates 'why now' with boasts."
+        },
+        "phone_readability": {
+          "at": "do you know anyone starting a business who would want this built for them?",
+          "note": "The ask itself is short and answerable in a line, though the first paragraph is a denser four-sentence pitch block."
+        },
+        "truthful_proof": {
+          "at": "Honestly, it's the best solution on the market, and we're only getting started.",
+          "note": "Contains banned hype ('revolutionary', 'game-changing') and unverifiable boasts while stripping out concrete details like the Eastside makers market and 'three friends'."
+        },
+        "visual_continuity": {
+          "at": "what we're making is genuinely game-changing.",
+          "note": "Hard-sell hype in paragraph one directly contradicts 'I'm not selling anything today' in paragraph two."
+        },
+        "voice": {
+          "at": "We met briefly a while back, so I'll be quick.",
+          "note": "Reads like a generic cold-outreach pitch rather than a real person following up on a specific conversation."
+        }
+      },
+      "last_third": "Closes with a blunt, SMS-style 'reply \"stop\"' opt-out and a standard 'Thanks, Devin Wiggins' sign-off—clear, though slightly automated in tone.",
+      "last_third_at": "If you'd rather not get notes like this, reply \"stop\" and I won't write again.",
+      "saw": "A hype-heavy plain-text rehearsal email from Devin Wiggins to Sam Rivera that drops the Eastside makers market detail, calls the product revolutionary and game-changing, asks for a referral, and offers a 'stop' opt-out.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: One quick question about new businesses",
+          "note": "The subject is somewhat generic and omits Devin's name or the market, though the first two sentences immediately establish both."
+        },
+        "pacing_structure": {
+          "at": "I have one question. Do you know anyone who is starting a business",
+          "note": "Clear why-you, why-now, ask, and opt-out arc with minimal padding, though paragraph three is slightly wordy at five sentences."
+        },
+        "phone_readability": {
+          "at": "Do you know anyone who is starting a business and might want this built for them?",
+          "note": "Short, clean paragraphs, plain language that defines 'agents', and a single low-pressure ask easy to answer on a phone."
+        },
+        "truthful_proof": {
+          "at": "We met briefly at the Eastside makers market last spring.",
+          "note": "Grounded in the real meeting, 'three friends', and a plain explanation of agents with zero hype or unbacked claims."
+        },
+        "visual_continuity": {
+          "at": "I hope things have been going well for you since.",
+          "note": "Holds a steady, conversational thread from greeting to opt-out with one ask, marred slightly by the mild pleasantry and a duplicated 'Devin / Devin Wiggins' sign-off at the bottom."
+        },
+        "voice": {
+          "at": "If a name comes to mind, I'd be glad to hear it. If not, no problem at all.",
+          "note": "Sounds genuinely human, courteous, and unhurried, with only minor echoes of the brief's exact wording."
+        }
+      },
+      "last_third": "Makes opting out effortless and polite ('just reply and say so') with a warm 'Thanks, Devin', though repeating 'Devin Wiggins' right underneath is a minor sign-off glitch.",
+      "last_third_at": "If you'd rather not get notes like this, just reply and say so, and I won't write again.",
+      "saw": "A polite, plain-text rehearsal email from Devin Wiggins to Sam Rivera recalling the Eastside makers market, explaining the agent startup in plain terms, asking for a referral with a no-pressure out, and offering an opt-out above a duplicated signature.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Devin from the Eastside makers market: one question",
+          "note": "Reference-grade subject line that immediately tells Sam who is writing, how they met, and why, reinforced by a direct first sentence with zero filler."
+        },
+        "pacing_structure": {
+          "at": "Do you know one person starting a business who might want this built for them?",
+          "note": "Crisp why-you, why-now, standalone ask, and opt-out shape with zero padding; minor note that it skips the brief's 'no favour' phrasing."
+        },
+        "phone_readability": {
+          "at": "Do you know one person starting a business who might want this built for them?",
+          "note": "Ultra-short paragraphs with the single ask isolated on its own line so Sam can read and reply in seconds on a phone."
+        },
+        "truthful_proof": {
+          "at": "We have no result to cite yet.",
+          "note": "Rare, disarming honesty paired with concrete details (sitting next to each other at the market, building site/portfolio/booking) and zero hype."
+        },
+        "visual_continuity": {
+          "at": "We build your site, portfolio and booking, and set you up to be found by AI assistants.",
+          "note": "Tight single thread from subject to sign-off; only minor note is the brief shift to second-person 'your' right before saying 'I'm not selling you anything'."
+        },
+        "voice": {
+          "at": "We sat next to each other at the Eastside makers market last spring, so I'm writing to you first.",
+          "note": "Sounds unmistakably like a real, candid founder writing to a specific person, with only a slight tonal flatness in the bare 'Devin Wiggins' sign-off."
+        }
+      },
+      "last_third": "Isolates the single question cleanly, follows it with a plain, respectful opt-out, and signs off with just 'Devin Wiggins'—direct and honest, if slightly abrupt.",
+      "last_third_at": "If you would rather not get notes like this from me, say so and I will stop.",
+      "saw": "A concise plain-text rehearsal email from Devin Wiggins to Sam Rivera naming the Eastside makers market in both subject and opener, specifying what the startup builds while admitting they have no result to cite yet, and ending with a standalone referral ask and opt-out.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 115.871
+  },
+  "modality": "text",
+  "model": "gemini-4-neon-medium",
+  "pack_id": "run-email-4f40c618",
+  "pack_sha256": "116f31c3362a0bb3ee6d64544c1d8d219709638b916d0cdeed947f6c3bd70112",
+  "ranking": [
+    "E",
+    "D",
+    "B",
+    "A",
+    "C"
+  ],
+  "run_id": "judge-20261120T070349Z-37e986"
+}

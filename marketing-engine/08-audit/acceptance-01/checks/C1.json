@@ -1,0 +1,181 @@
+{
+  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "artefacts": [],
+  "blocker": "at least 30 outliers, 100 typed hooks mined from other creators (our own script hooks do not count), 20 signals and 20 keywords: 0 distinct outlier uploads, 0 hooks matching retained text with source and rights (0 without: []) (+24 of our own, not counted), 0 source-bound signals, 20 source-bound keywords; three or more external source types (video platform, search suggest, web feeds or HN; anchored hosts, feeds really captured): []; kinds ['hook', 'keyword', 'outlier', 'signal', 'trend']; every scan upload has one creator and matching views, publication date and format proven by retained YouTube source bytes: 0/388 source-bound rows; unproven or conflicting identity/metrics ['23s0ut1QBc4', 'PoEJ9t9rUb4', 'tzSaRLr2NG4']; the scan covers at least 20 distinct watchlist creators: 20+ distinct channel IDs on the list that also appear on scan rows: 26 distinct channel IDs on the list; 26 scanned; 0 source-proven on-list; scanned off-list 0; each recorded outlier has a title matching retained source text, is a real scan row and re-scores as the same outlier tier with this check's own median (5+ peers, 3 days old, 2x notable, 10x exceptional): 75 outliers; unsupported titles ['out_137c8760073487ea7c13', 'out_e59c56e1ebcbf99b41ba', 'out_84ec2095e92eda7ca150']; not in scan ['https://www.youtube.com/shorts/zFcsXAEfKTE', 'https://www.youtube.com/shorts/RwbnBj7SsfU']; disagree []; unreadable scan rows ['23s0ut1QBc4: no unique source-bound creator', 'PoEJ9t9rUb4: no unique source-bound cr",
+  "check_file": "08-audit/checks/C1.py",
+  "checked_at": "2026-11-20T17:27:42Z",
+  "code_gate": {
+    "check_sha256": "e171f5f96943bf20746ab19cbf203316295c1a4eb78f931048052ccd6ce190f4",
+    "core_ok": false,
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/__init__.py', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py']",
+    "ok": false,
+    "reason": "08-audit/checks/C1.py changed since its Sol review (record 24db019ed6fb, now e171f5f96943)"
+  },
+  "command": "bin/engine verify C1",
+  "commands": [
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "intel",
+        "verify-planted",
+        "--out",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c1-9l2fod_0/planted-test.json"
+      ],
+      "output_sha256": "261608e6725bd3533aeb8d583f2d6ac11902333b3e11d1afbef192efe7504b06",
+      "output_tail": "tion-title   outlier=False tier=none         ratio=1.04  a title that tries to steer the ranking, with ordinary views\nPASS  fake-big-but-steady    outlier=False tier=none         ratio=1.58  1.9M views looks huge but is 1.6x this channel's normal 1.2M\nPASS  trend:syndicated_copy_counts_once    {'status': 'watching', 'independent': 2, 'raw': 3, 'pass': True}\nPASS  trend:three_independent_origins      {'status': 'promoted', 'independent': 3, 'pass': True}\nplanted outlier found: True; fakes rejected: 5/5; wrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c1-9l2fod_0/planted-test.json\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "intel",
+        "stats"
+      ],
+      "output_sha256": "a40d1065523a257b8fdb88dd2e57e55ce0c119ede213fbd0bb8f5f45f7d3b56b",
+      "output_tail": " 8, \"question\": 15, \"relatable\": 11, \"reveal\": 62}, \"distinct_texts\": 138, \"missing_source_or_rights\": 0, \"rows\": 138, \"typed\": 138}\nsignals   {\"distinct_origins\": 40, \"distinct_urls\": 189, \"missing_source_or_rights\": 0, \"rows\": 189}\nkeywords  {\"by_kind\": {\"aeo\": 20, \"question\": 51, \"rising\": 11}, \"distinct_terms\": 82, \"missing_source_or_rights\": 0, \"rows\": 82}\ntrends    {\"missing_source_or_rights\": 0, \"promoted\": 16, \"rows\": 99}\ncreators  {\"by_status\": {\"active\": 0, \"paused\": 0, \"proposed\": 26}, \"missing_source_or_rights\": 0, \"rows\": 26}\nideas     {\"missing_source_or_rights\": 0, \"rows\": 111}\n",
+      "rc": 0,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "test",
+        "--only",
+        "intel"
+      ],
+      "output_sha256": "1a39ec1f373a8f6ef55afea995c8b0009da976bbb53b81ed30e694f1635ee36a",
+      "output_tail": "...................................................................................\n----------------------------------------------------------------------\nRan 103 tests in 0.187s\n\nOK\n\nrefused: the proposed list changed after the card was posted; run `watchlist request` again\nnot approved: no approving reply 'approve 93a06f887e98' from an allowlisted person in the thread yet\nusage: engine.py [-h] <command> ...\nengine.py: error: unrecognized arguments: --by devin --ref x\nnot approved: could not read the thread from Slack: slack down\nnot approved: message was edited: an edited reply never counts\n",
+      "rc": 0,
+      "secs": 0.3,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "C1",
+  "inputs": {
+    "03-pipelines/intel/planted.py": "c3af1292b7566ed815b4390275d8789b6ca94f4b53633a4fe3345fa40de54789",
+    "07-outputs/acceptance-01/intel/inputs/creators-scanned.json": "d99fa7dec41fbfe8212eb0786c53f07bd7cc931035d871f2d4bd3f3df21f8b7d",
+    "07-outputs/acceptance-01/intel/inputs/seeds.json": "b2588fdfe43859231d1643d28f882ad065fc437b02663bfc62c03523faae8e73",
+    "07-outputs/acceptance-01/intel/inputs/source-captures.json": "9fc614a875c1e74a093e0da4d431a97767266950c9b3df83469f06406e341289",
+    "07-outputs/acceptance-01/intel/inputs/watchlist.json": "7344849fd10e159a316e432dde6dd1c8fa7e999390e68d466323312f21449f66",
+    "07-outputs/acceptance-01/intel/manifest.json": "299843d9053c9221a2c489a10f02e33c7a2f3e059edcb742be9b4dea5bbefa97",
+    "07-outputs/acceptance-01/intel/notebooklm-handoff.json": "ca889ca0211a1e97d0c0d2d01cc56ad3a2e8839e44e871d444ff5278c567c1b8",
+    "07-outputs/acceptance-01/intel/observations.jsonl": "63f2dc39e8ea3f84dfe321a821f36ffd3158d5e617634913b6d613343c1a24ad",
+    "07-outputs/acceptance-01/intel/rights.json": "3fdc95f47bfadea22f97efa8258946a32b65913d1ca9441b9bcc784ecf25cd9a",
+    "07-outputs/acceptance-01/intel/scan.jsonl": "f30b4d67372af6bbfa3cc082301fd78b091f4b0fdab7a27749a2e2b67949c327",
+    "07-outputs/acceptance-01/intel/transcripts.json": "a2a3458155781e47c5f9709abe4290ca0ae167cc2f5fdcf73f879153ffa1a568",
+    "data/hooks.jsonl": "d4e9217d551c061ad06a2c8632e34fc48d84a48f6fca3c4ebc0791161d3099e9",
+    "data/watchlist-approval-request.json": "ab4e5293e22cc3c620f42e6ae76f135a4f270d3823c3b2ff26ff7c31c3a31aa9"
+  },
+  "inputs_sha256": "2eec26638d9ee6f235f42371095ff0ba737b4629c2bccd39b32bbc023a61c6e5",
+  "judge": "CMD",
+  "kind": "row",
+  "observed": "FAIL at least 30 outliers, 100 typed hooks mined from other creators (our own script hooks do not count), 20 signals and 20 keywords (0 distinct outlier uploads, 0 hooks matching retained text with source and rights (0 without: []) (+24 of our own, not counted), 0 source-bound signals, 20 source-bound keywords); ok every hook (file and store) is typed into one of the known hook classes, none untyped (types ['confession', 'contrarian', 'number', 'past-vs-future', 'question', 'relatable', 'reveal']); ok every observation and stored hook has nonempty text content of the required type (invalid payloads 0 []); ok every observation carries an https source URL and a rights_note (437 rows; missing []); FAIL three or more external source types (video platform, search suggest, web feeds or HN; anchored hosts, feeds really captured) ([]; kinds ['hook', 'keyword', 'outlier', 'signal', 'trend']); ok no TikTok scrape and no private IG scrape: restricted platforms require permitted acquisition provenance (invalid acquisition rows []; prohibited direct fetches []); FAIL every scan upload has one creator and matching views, publication date and format proven by retained YouTube source bytes (0/388 source-bound rows; unproven or conflicting identity/metrics ['23s0ut1QBc4', 'PoEJ9t9rUb4', 'tzSaRLr2NG4']); FAIL the scan covers at least 20 distinct watchlist creators: 20+ distinct channel IDs on the list that also appear on scan rows (26 distinct channel IDs on the list; 26 scanned; 0 source-proven on-list; scanned off-list 0); ok scan timestamp is timezone-aware, not in the future and bound to the raw scan hash (2026-11-19 21:58:51+00:00); FAIL each recorded outlier has a title matching retained source text, is a real scan row and re-scores as the same outlier tier with this check's own median (5+ peers, 3 days old, 2x notable, 10x exceptional) (75 outliers; unsupported titles ['out_137c8760073487ea7c13', 'out_e59c56e1ebcbf99b41ba', 'out_84ec2095e92eda7ca150']; not in scan ['https://www.youtube.com/shorts/zFcsXAEfKTE', 'https://www.youtube.com/shorts/RwbnBj7SsfU']; disagree []; unreadable scan rows ['23s0ut1QBc4: no unique source-bound creator', 'PoEJ9t9rUb4: no unique source-bound creator']); ok every scan row this check or the pipeline tiers notable or exceptional is in observations.jsonl (75 flagged; unlisted 0); FAIL every scan row re-scores to its recorded tier; no outlier is younger than 3 days (from published); a zero or thin median reads unavailable, never a number (388 rows; young outliers ['B7b_2LaWOzs', 'P3RVeg8YCg0', 'X2T92MVx7xs']; tier or ratio disagrees 0 []); ok own planted test: an 8x outlier reads notable, a 12x exceptional, and five fakes (too young, thin history, one peer repeated, zero median, steady) are not outliers (wrong []); ok engine intel verify-planted (into a temp file) exits 0; its JSON shows the planted outlier found and every fake rejected (exit 0; independent fixture checks: all six cases agree); ok engine intel stats reports missin",
+  "parts": [
+    {
+      "detail": "0 distinct outlier uploads, 0 hooks matching retained text with source and rights (0 without: []) (+24 of our own, not counted), 0 source-bound signals, 20 source-bound keywords",
+      "name": "at least 30 outliers, 100 typed hooks mined from other creators (our own script hooks do not count), 20 signals and 20 keywords",
+      "ok": false
+    },
+    {
+      "detail": "types ['confession', 'contrarian', 'number', 'past-vs-future', 'question', 'relatable', 'reveal']",
+      "name": "every hook (file and store) is typed into one of the known hook classes, none untyped",
+      "ok": true
+    },
+    {
+      "detail": "invalid payloads 0 []",
+      "name": "every observation and stored hook has nonempty text content of the required type",
+      "ok": true
+    },
+    {
+      "detail": "437 rows; missing []",
+      "name": "every observation carries an https source URL and a rights_note",
+      "ok": true
+    },
+    {
+      "detail": "[]; kinds ['hook', 'keyword', 'outlier', 'signal', 'trend']",
+      "name": "three or more external source types (video platform, search suggest, web feeds or HN; anchored hosts, feeds really captured)",
+      "ok": false
+    },
+    {
+      "detail": "invalid acquisition rows []; prohibited direct fetches []",
+      "name": "no TikTok scrape and no private IG scrape: restricted platforms require permitted acquisition provenance",
+      "ok": true
+    },
+    {
+      "detail": "0/388 source-bound rows; unproven or conflicting identity/metrics ['23s0ut1QBc4', 'PoEJ9t9rUb4', 'tzSaRLr2NG4']",
+      "name": "every scan upload has one creator and matching views, publication date and format proven by retained YouTube source bytes",
+      "ok": false
+    },
+    {
+      "detail": "26 distinct channel IDs on the list; 26 scanned; 0 source-proven on-list; scanned off-list 0",
+      "name": "the scan covers at least 20 distinct watchlist creators: 20+ distinct channel IDs on the list that also appear on scan rows",
+      "ok": false
+    },
+    {
+      "detail": "2026-11-19 21:58:51+00:00",
+      "name": "scan timestamp is timezone-aware, not in the future and bound to the raw scan hash",
+      "ok": true
+    },
+    {
+      "detail": "75 outliers; unsupported titles ['out_137c8760073487ea7c13', 'out_e59c56e1ebcbf99b41ba', 'out_84ec2095e92eda7ca150']; not in scan ['https://www.youtube.com/shorts/zFcsXAEfKTE', 'https://www.youtube.com/shorts/RwbnBj7SsfU']; disagree []; unreadable scan rows ['23s0ut1QBc4: no unique source-bound creator', 'PoEJ9t9rUb4: no unique source-bound creator']",
+      "name": "each recorded outlier has a title matching retained source text, is a real scan row and re-scores as the same outlier tier with this check's own median (5+ peers, 3 days old, 2x notable, 10x exceptional)",
+      "ok": false
+    },
+    {
+      "detail": "75 flagged; unlisted 0",
+      "name": "every scan row this check or the pipeline tiers notable or exceptional is in observations.jsonl",
+      "ok": true
+    },
+    {
+      "detail": "388 rows; young outliers ['B7b_2LaWOzs', 'P3RVeg8YCg0', 'X2T92MVx7xs']; tier or ratio disagrees 0 []",
+      "name": "every scan row re-scores to its recorded tier; no outlier is younger than 3 days (from published); a zero or thin median reads unavailable, never a number",
+      "ok": false
+    },
+    {
+      "detail": "wrong []",
+      "name": "own planted test: an 8x outlier reads notable, a 12x exceptional, and five fakes (too young, thin history, one peer repeated, zero median, steady) are not outliers",
+      "ok": true
+    },
+    {
+      "detail": "exit 0; independent fixture checks: all six cases agree",
+      "name": "engine intel verify-planted (into a temp file) exits 0; its JSON shows the planted outlier found and every fake rejected",
+      "ok": true
+    },
+    {
+      "detail": "outliers  {\"by_tier\": {\"exceptional\": 15, \"notable\": 66}, \"distinct_posts\": 81, \"missing_source_or_rights\": 0, \"rows\": 8",
+      "name": "engine intel stats reports missing_source_or_rights 0 on every table",
+      "ok": true
+    },
+    {
+      "detail": "5 outputs, 9 files re-hashed; all match",
+      "name": "intel manifest.json: every listed input and output re-hashes",
+      "ok": true
+    },
+    {
+      "detail": "ran 103 tests, 0 skipped, 0 expected failures; exit 0",
+      "name": "engine test --only intel (rules, runner, planted, approval, judge)",
+      "ok": true
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`O/intel/observations.jsonl`, `A/checks/C1.json`",
+  "requirement": "Intel ran on real data from at least 20 watchlist creators (proposed list approved by a person) and 3 or more source types. Outlier rule holds (median of other uploads, 5 or more peers, 3 days old or more, 2x and 10x flags, \"unavailable\" on zero median). At least 30 outliers, 100 hooks typed into the 8 classes, 20 signals, 20 keywords, each with a source URL and a `rights_note`. A planted outlier is found; a planted fake is not. No TikTok scrape, no private IG scrape.",
+  "run_id": "verify-20261120T172541Z-e152",
+  "seconds": 1.1,
+  "status": "fail",
+  "weight": 3,
+  "would_pass_without_code_gate": false
+}

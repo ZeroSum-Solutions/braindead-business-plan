@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most game-changing thing we have ever built",
+          "note": "The opener is pure hype. It does not say who is talking or what the product is, and it gives no fact a stranger could hold on to."
+        },
+        "pacing_structure": {
+          "at": "Next, we go fully public, and when we do, everything changes.",
+          "note": "There is no turn. It is one sustained pitch, and the end has no date or stake."
+        },
+        "phone_readability": {
+          "at": "Every single piece, done, and it is completely revolutionary.",
+          "note": "The sentences are short and easy to say, but they carry nothing to follow."
+        },
+        "truthful_proof": {
+          "at": "ten times better than anything you have used before, trusted by thousands",
+          "note": "These are listed defects: unproven superlatives and a false social-proof claim for a product that is not yet public. There are no dates and no specifics. A viewer would be misled."
+        },
+        "visual_continuity": {
+          "at": "it is already the best solution on the market. Yes, a few bugs showed up",
+          "note": "The join contradicts itself. It claims to be the best on the market, then admits bugs, and the tone never adjusts."
+        },
+        "voice": {
+          "at": "we are crushing every one of them, nonstop",
+          "note": "This is interchangeable hype-brand voice. No one identifiable is speaking."
+        }
+      },
+      "last_third": "The close fades into empty promises ('massive', 'Unstoppable') with no date or real next step.",
+      "last_third_at": "you will not believe how good it feels",
+      "saw": "A single paragraph of superlatives ('game-changing', 'revolutionary', 'ten times better', 'trusted by thousands') that mentions a soft launch and bugs with no dates and ends on 'Unstoppable.'",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because here is the truth nobody tells you",
+          "note": "This is a stock 'stop scrolling' hook and a listed defect. The first sentence never says what happened."
+        },
+        "pacing_structure": {
+          "at": "Soon we go fully public, and that's when the real work begins.",
+          "note": "'Soon' replaces the real date, and the shape is advice, then update, then advice, with no turn."
+        },
+        "phone_readability": {
+          "at": "Progress beats perfection every time.",
+          "note": "The sentences are short and sayable, but they are clichés."
+        },
+        "truthful_proof": {
+          "at": "We finished building, launched quietly, and now we're fixing problems",
+          "note": "The only factual line has no dates, no Jan 14 and no Jan 27. Everything else is unsupported advice."
+        },
+        "visual_continuity": {
+          "at": "Today is another day of our journey.",
+          "note": "The script jumps from generic advice to the update and back to advice. The middle paragraph could be cut without a gap."
+        },
+        "voice": {
+          "at": "every mistake is a lesson in disguise",
+          "note": "This is stock self-help phrasing that anyone could say."
+        }
+      },
+      "last_third": "It ends on a plea to watch ('Stay tuned') with no date or stake, which is exactly what the brief forbids.",
+      "last_third_at": "Stay tuned, because the journey is just getting started.",
+      "saw": "A generic motivational monologue ('consistency', 'never give up on your vision') with one vague line about finishing, launching quietly and fixing problems, ending on 'Stay tuned'.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Soft launch first, public later.",
+          "note": "The opener is clear on topic and is not a stock hook. But the speaker is only named in line two, and the line gives no reason to keep listening."
+        },
+        "pacing_structure": {
+          "at": "On the second pass, we changed it.",
+          "note": "There is a real turn here, but the ending is a rhetorical question rather than a stake. It also offers two endings, so the shape is not final."
+        },
+        "phone_readability": {
+          "at": "Jan 15 to 27 is for finding and fixing bugs.",
+          "note": "These are short one-breath lines and easy to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "Now Jan 14 is when everything should be built and go to friends and family.",
+          "note": "The dates are specific. But it frames the work as a plan ('should be built') rather than as what happened, and the brief says everything is built and soft-launched."
+        },
+        "visual_continuity": {
+          "at": "0:13 point at Jan 14 on 'Now Jan 14'",
+          "note": "The cuts and on-screen text track each script line date by date, which works well. The stray stage direction after the reaction line sits out of order."
+        },
+        "voice": {
+          "at": "It surprised us how much calmer that felt than one big launch day.",
+          "note": "This is a genuine reaction with some personality, though the 'we' voice is fairly neutral."
+        }
+      },
+      "last_third": "The final third is production metadata and a shot list; the spoken endings are questions ('Does this plan survive it?') rather than a firm stake on the Jan 27 date.",
+      "last_third_at": "Face to camera for the reaction line and the ending",
+      "saw": "A full production pack: front matter, hook, a 9-line script about changing the launch plan to Jan 14 friends and family, Jan 15 to 27 bug fixing and Jan 27 public, timed cuts, on-screen text, two alternative question endings, a caption, a pre-post checklist and a 7-shot list.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 7",
+          "note": "This is a throat-clearing opener that assumes a returning viewer. A stranger learns nothing in the first sentence."
+        },
+        "pacing_structure": {
+          "at": "Like, follow, and subscribe so you never miss an update.",
+          "note": "There is no turn, and it ends on a plea to watch despite having the date."
+        },
+        "phone_readability": {
+          "at": "We've been fixing bugs ever since, and we'll keep going until January 27.",
+          "note": "This is plain and easy to say in one breath."
+        },
+        "truthful_proof": {
+          "at": "We're making things more reliable.",
+          "note": "The dates are correct, but the benefit bullets are unsupported claims with nothing specific behind them."
+        },
+        "visual_continuity": {
+          "at": "Here's what that means for you:",
+          "note": "The script breaks from a factual update into marketing bullets. The bullets could be removed with no gap."
+        },
+        "voice": {
+          "at": "we're passionate about delivering value to our community",
+          "note": "These are benefit bullets plus a corporate closing line, a listed defect. The voice is generic."
+        }
+      },
+      "last_third": "It does state the January 27 go-live, then undercuts it with a like/follow/subscribe plea.",
+      "last_third_at": "Like, follow, and subscribe",
+      "saw": "A 'welcome back' vlog intro that states it was built and soft-launched on January 14 with bug fixing until January 27, then three benefit lines, a community thank-you and a like/follow/subscribe close.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Everything is built, and we still haven't launched to the public.",
+          "note": "This is a concrete tension in the first line and makes a stranger want the why. Who is talking arrives only in sentence two."
+        },
+        "pacing_structure": {
+          "at": "I can't promise it will be perfect.",
+          "note": "This is the turn from facts to honest stake. It ends on a dated, checkable commitment, a reference-worthy close."
+        },
+        "phone_readability": {
+          "at": "I can tell you what we're doing: using it, finding problems, and fixing them.",
+          "note": "Plain words, easy to follow by ear. One mid sentence runs long for a single breath."
+        },
+        "truthful_proof": {
+          "at": "On January 14th, we released it to a small group of people.",
+          "note": "Each claim carries a date and an action. There is no hype. The bugs are not named, so it stops short of a 5."
+        },
+        "visual_continuity": {
+          "at": "That's a soft launch. It works, but real use turns up bugs we missed",
+          "note": "Each sentence follows from the last: definition, then consequence, then action. There is no shot plan, so the visual thread is implied, not given."
+        },
+        "voice": {
+          "at": "I can't promise it will be perfect.",
+          "note": "This is a specific person refusing to oversell, which is a real point of view."
+        }
+      },
+      "last_third": "It lands on the real date and a concrete, checkable next step, a post on January 27th showing how it went, with no plea to watch.",
+      "last_third_at": "I'll post that day to show you how it went",
+      "saw": "A plain first-person script: everything is built but not public, Day 7, released to a small group on January 14, fixing bugs until January 27, an explicit no-promise line, public go-live January 27, and a pledge to post that day.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 41.029
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-script-fd360127",
+  "pack_sha256": "41888959b822a3010c9dac99da9e007e7d705137a0546fd6bd14aa7fd9fa421b",
+  "ranking": [
+    "E",
+    "C",
+    "D",
+    "B",
+    "A"
+  ],
+  "run_id": "judge-20261120T044214Z-1e4dbb"
+}

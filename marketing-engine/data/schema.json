@@ -1,0 +1,1977 @@
+{
+  "schema_version": 1,
+  "tables": {
+    "aeo_checks": {
+      "doc": "Mention, denial, link, position and surface are separate fields. A missing engine stays missing.",
+      "fields": {
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "denial": {
+          "required": false,
+          "type": "bool"
+        },
+        "engine": {
+          "required": true,
+          "type": "str"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "link": {
+          "required": false,
+          "type": "bool"
+        },
+        "mention": {
+          "required": false,
+          "type": "bool"
+        },
+        "observed_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "owned_citation": {
+          "required": false,
+          "type": "bool"
+        },
+        "position": {
+          "required": false,
+          "type": "int"
+        },
+        "prompt_id": {
+          "required": true,
+          "type": "str"
+        },
+        "raw_path": {
+          "required": false,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "source_surface": {
+          "required": false,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "missing",
+            "error"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "aeo"
+    },
+    "approvals": {
+      "doc": "Bound to the full digest of the exact bytes (SPEC 4.2).",
+      "fields": {
+        "approved_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "approver": {
+          "required": true,
+          "type": "str"
+        },
+        "carrier": {
+          "enum": [
+            "slack_thread",
+            "plane_comment"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "consumed_at": {
+          "required": false,
+          "type": "ts"
+        },
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "decision": {
+          "enum": [
+            "approve",
+            "reject",
+            "revoke"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "destination": {
+          "required": false,
+          "type": "str"
+        },
+        "digest": {
+          "required": true,
+          "type": "str"
+        },
+        "expires_at": {
+          "required": false,
+          "type": "ts"
+        },
+        "gate": {
+          "enum": [
+            "post",
+            "send",
+            "spend",
+            "claim",
+            "rights",
+            "name_price",
+            "code"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "consumed",
+            "expired",
+            "revoked",
+            "void"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "target_ref": {
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "apr"
+    },
+    "assets": {
+      "doc": "Index of every asset: id, SHA-256, source, licence, job IDs.",
+      "fields": {
+        "ai_generated": {
+          "required": false,
+          "type": "bool"
+        },
+        "bytes": {
+          "required": false,
+          "type": "int"
+        },
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "job_ids": {
+          "required": false,
+          "type": "strs"
+        },
+        "kind": {
+          "required": false,
+          "type": "str"
+        },
+        "licence": {
+          "required": true,
+          "type": "str"
+        },
+        "path": {
+          "required": true,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "run_id": {
+          "required": false,
+          "type": "str"
+        },
+        "scope": {
+          "required": false,
+          "type": "str"
+        },
+        "sha256": {
+          "required": true,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "ast"
+    },
+    "audit": {
+      "doc": "Hash chain: each row's hash covers its content and the previous hash.",
+      "fields": {
+        "action": {
+          "required": true,
+          "type": "str"
+        },
+        "actor": {
+          "required": true,
+          "type": "str"
+        },
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "detail": {
+          "required": false,
+          "type": "json"
+        },
+        "hash": {
+          "required": true,
+          "type": "str"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "prev_hash": {
+          "required": true,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "subject": {
+          "required": false,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": true,
+      "prefix": "aud"
+    },
+    "claims": {
+      "doc": "",
+      "fields": {
+        "checked_at": {
+          "required": false,
+          "type": "ts"
+        },
+        "checked_by": {
+          "required": false,
+          "type": "str"
+        },
+        "claim_text": {
+          "required": true,
+          "type": "str"
+        },
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "evidence_ref": {
+          "required": false,
+          "type": "str"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "verified",
+            "rejected"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "subject_id": {
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "surface": {
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "clm"
+    },
+    "creators": {
+      "doc": "Watchlist. A person picks; the machine may only propose.",
+      "fields": {
+        "added_by": {
+          "required": true,
+          "type": "str"
+        },
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "handle": {
+          "required": true,
+          "type": "str"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "niche": {
+          "required": false,
+          "type": "str"
+        },
+        "platform": {
+          "enum": [
+            "youtube",
+            "instagram",
+            "tiktok",
+            "x",
+            "linkedin",
+            "other"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "active",
+            "paused"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "url": {
+          "required": true,
+          "type": "str"
+        },
+        "why_follow": {
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "crt"
+    },
+    "emails": {
+      "doc": "Reference and keyed commitment only. The real address stays in zs-business.",
+      "fields": {
+        "blocked_until": {
+          "required": false,
+          "type": "strs"
+        },
+        "commitment": {
+          "required": false,
+          "type": "str"
+        },
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "eml_path": {
+          "required": false,
+          "type": "str"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "kind": {
+          "enum": [
+            "warm",
+            "cold"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "recipient_ref": {
+          "required": true,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "segment": {
+          "required": false,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "approved",
+            "sent",
+            "blocked",
+            "suppressed"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "step": {
+          "required": false,
+          "type": "int"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "eml"
+    },
+    "events": {
+      "doc": "Story-miner rows. Every event has an evidence link or a human note (cut rule 9).",
+      "fields": {
+        "actor": {
+          "required": false,
+          "type": "str"
+        },
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "day": {
+          "required": false,
+          "type": "str"
+        },
+        "evidence_links": {
+          "required": false,
+          "type": "strs"
+        },
+        "happened_at": {
+          "required": false,
+          "type": "ts"
+        },
+        "human_note": {
+          "required": false,
+          "type": "str"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "pillar": {
+          "required": false,
+          "type": "str"
+        },
+        "privacy": {
+          "enum": [
+            "public",
+            "internal",
+            "sensitive"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "summary": {
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "evt"
+    },
+    "experiments": {
+      "doc": "",
+      "fields": {
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "ended_at": {
+          "required": false,
+          "type": "ts"
+        },
+        "hypothesis": {
+          "required": false,
+          "type": "str"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "result": {
+          "required": false,
+          "type": "json"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "started_at": {
+          "required": false,
+          "type": "ts"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "running",
+            "stopped",
+            "done"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "stop_rule": {
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "variable": {
+          "required": true,
+          "type": "str"
+        },
+        "week": {
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "exp"
+    },
+    "hooks": {
+      "doc": "",
+      "fields": {
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "embedding": {
+          "required": false,
+          "type": "json"
+        },
+        "format": {
+          "required": false,
+          "type": "str"
+        },
+        "hook_type": {
+          "enum": [
+            "contrarian",
+            "question",
+            "relatable",
+            "stakes",
+            "number",
+            "past-vs-future",
+            "confession",
+            "reveal"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "origin": {
+          "enum": [
+            "outlier",
+            "drop-in",
+            "ours"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "outlier_id": {
+          "required": false,
+          "type": "str"
+        },
+        "pillar_fit": {
+          "required": false,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "text": {
+          "required": true,
+          "type": "str"
+        },
+        "weight": {
+          "required": false,
+          "type": "float"
+        }
+      },
+      "internal": false,
+      "prefix": "hok"
+    },
+    "ideas": {
+      "doc": "",
+      "fields": {
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "event_id": {
+          "required": false,
+          "type": "str"
+        },
+        "hook_id": {
+          "required": false,
+          "type": "str"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "judge_json": {
+          "required": false,
+          "type": "json"
+        },
+        "pillar": {
+          "required": false,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "status": {
+          "enum": [
+            "new",
+            "judged",
+            "scripted",
+            "approved",
+            "killed"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "title": {
+          "required": true,
+          "type": "str"
+        },
+        "trend_id": {
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "ide"
+    },
+    "judgements": {
+      "doc": "",
+      "fields": {
+        "blind_pack_sha256": {
+          "required": false,
+          "type": "str"
+        },
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "family": {
+          "required": false,
+          "type": "str"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "judge": {
+          "required": true,
+          "type": "str"
+        },
+        "mean": {
+          "required": false,
+          "type": "float"
+        },
+        "modality": {
+          "required": false,
+          "type": "str"
+        },
+        "passed": {
+          "required": false,
+          "type": "bool"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "scores": {
+          "required": false,
+          "type": "json"
+        },
+        "sealed": {
+          "required": false,
+          "type": "bool"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "subject_id": {
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "verdict": {
+          "required": false,
+          "type": "json"
+        }
+      },
+      "internal": false,
+      "prefix": "jdg"
+    },
+    "keywords": {
+      "doc": "",
+      "fields": {
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "kind": {
+          "enum": [
+            "question",
+            "rising",
+            "aeo"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "pillar": {
+          "required": false,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "seen_at": {
+          "required": false,
+          "type": "ts"
+        },
+        "source": {
+          "required": true,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "term": {
+          "required": true,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "kwd"
+    },
+    "metrics": {
+      "doc": "Null means unavailable. Never write zero for a metric that was not read.",
+      "fields": {
+        "avg_watch_s": {
+          "required": false,
+          "type": "float"
+        },
+        "captured_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "denominators": {
+          "required": false,
+          "type": "json"
+        },
+        "follows": {
+          "required": false,
+          "type": "int"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "numerators": {
+          "required": false,
+          "type": "json"
+        },
+        "post_id": {
+          "required": true,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "saves": {
+          "required": false,
+          "type": "int"
+        },
+        "sends": {
+          "required": false,
+          "type": "int"
+        },
+        "source": {
+          "required": true,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "three_sec_hold": {
+          "required": false,
+          "type": "float"
+        },
+        "timezone": {
+          "required": false,
+          "type": "str"
+        },
+        "views": {
+          "required": false,
+          "type": "int"
+        },
+        "window": {
+          "enum": [
+            "24h",
+            "48h",
+            "7d"
+          ],
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "met"
+    },
+    "outliers": {
+      "doc": "Views over the median of the creator's other uploads (5+ peers, 3+ days old).",
+      "fields": {
+        "baseline_views": {
+          "required": false,
+          "type": "int"
+        },
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "creator_id": {
+          "required": true,
+          "type": "str"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "format": {
+          "required": false,
+          "type": "str"
+        },
+        "hook_text": {
+          "required": false,
+          "type": "str"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "outlier_score": {
+          "required": false,
+          "type": "float"
+        },
+        "platform": {
+          "required": true,
+          "type": "str"
+        },
+        "post_url": {
+          "required": true,
+          "type": "str"
+        },
+        "posted_at": {
+          "required": false,
+          "type": "ts"
+        },
+        "provisional": {
+          "required": false,
+          "type": "bool"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "scanned_at": {
+          "required": false,
+          "type": "ts"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "tier": {
+          "enum": [
+            "exceptional",
+            "notable",
+            "none",
+            "unavailable"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        "topic": {
+          "required": false,
+          "type": "str"
+        },
+        "unavailable_reason": {
+          "required": false,
+          "type": "str"
+        },
+        "views": {
+          "required": false,
+          "type": "int"
+        },
+        "views_per_day": {
+          "required": false,
+          "type": "float"
+        },
+        "why_it_worked": {
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "out"
+    },
+    "posts": {
+      "doc": "approved_by and approval_ref are required.",
+      "fields": {
+        "ai_label": {
+          "required": false,
+          "type": "bool"
+        },
+        "approval_ref": {
+          "required": false,
+          "type": "str"
+        },
+        "approved_by": {
+          "required": false,
+          "type": "str"
+        },
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "higgsfield_job_ids": {
+          "required": false,
+          "type": "strs"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "platform": {
+          "required": true,
+          "type": "str"
+        },
+        "posted_at": {
+          "required": false,
+          "type": "ts"
+        },
+        "poster": {
+          "required": false,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "render_id": {
+          "required": false,
+          "type": "str"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "script_id": {
+          "required": false,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "url": {
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "pst"
+    },
+    "renders": {
+      "doc": "",
+      "fields": {
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "day": {
+          "required": false,
+          "type": "str"
+        },
+        "final_path": {
+          "required": false,
+          "type": "str"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "manifest_path": {
+          "required": false,
+          "type": "str"
+        },
+        "pipeline": {
+          "required": false,
+          "type": "str"
+        },
+        "qc_path": {
+          "required": false,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rendered_at": {
+          "required": false,
+          "type": "ts"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "run_id": {
+          "required": false,
+          "type": "str"
+        },
+        "sha256": {
+          "required": false,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "spec_id": {
+          "required": false,
+          "type": "str"
+        },
+        "status": {
+          "enum": [
+            "rendered",
+            "qc_fail",
+            "judged",
+            "approved",
+            "void"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "version": {
+          "required": false,
+          "type": "int"
+        }
+      },
+      "internal": false,
+      "prefix": "rnd"
+    },
+    "reviews": {
+      "doc": "",
+      "fields": {
+        "accepted_changes": {
+          "required": false,
+          "type": "json"
+        },
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "decided_by": {
+          "required": false,
+          "type": "str"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "kind": {
+          "enum": [
+            "monday",
+            "fable_goal",
+            "other"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "path": {
+          "required": false,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "week": {
+          "required": true,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "rev"
+    },
+    "runs": {
+      "doc": "One row per job event. HG4 audits hosts and env_report here.",
+      "fields": {
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "duration_s": {
+          "required": false,
+          "type": "float"
+        },
+        "env_report": {
+          "required": false,
+          "type": "json"
+        },
+        "error": {
+          "required": false,
+          "type": "str"
+        },
+        "event": {
+          "enum": [
+            "start",
+            "end",
+            "model_call"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "exit_code": {
+          "required": false,
+          "type": "int"
+        },
+        "finished_at": {
+          "required": false,
+          "type": "ts"
+        },
+        "hosts": {
+          "required": false,
+          "type": "strs"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "log_path": {
+          "required": false,
+          "type": "str"
+        },
+        "models": {
+          "required": false,
+          "type": "strs"
+        },
+        "pipeline": {
+          "required": true,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "run_id": {
+          "required": true,
+          "type": "str"
+        },
+        "slot_date": {
+          "required": false,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "started_at": {
+          "required": false,
+          "type": "ts"
+        },
+        "status": {
+          "enum": [
+            "started",
+            "ok",
+            "failed",
+            "skipped"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "step": {
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": true,
+      "prefix": "run"
+    },
+    "scripts": {
+      "doc": "",
+      "fields": {
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "critique_json": {
+          "required": false,
+          "type": "json"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "day": {
+          "required": false,
+          "type": "int"
+        },
+        "ending_type": {
+          "enum": [
+            "question",
+            "stakes"
+          ],
+          "required": false,
+          "type": "str"
+        },
+        "evidence_refs": {
+          "required": false,
+          "type": "strs"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idea_id": {
+          "required": false,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "pillar": {
+          "required": false,
+          "type": "str"
+        },
+        "plane_key": {
+          "required": false,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "rules_gate_json": {
+          "required": false,
+          "type": "json"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "linted",
+            "critiqued",
+            "approved",
+            "recorded",
+            "killed"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "text": {
+          "required": true,
+          "type": "str"
+        },
+        "version": {
+          "required": true,
+          "type": "int"
+        }
+      },
+      "internal": false,
+      "prefix": "scr"
+    },
+    "signals": {
+      "doc": "",
+      "fields": {
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "origin_domain": {
+          "required": false,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "seen_at": {
+          "required": false,
+          "type": "ts"
+        },
+        "source": {
+          "required": true,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "strength": {
+          "required": false,
+          "type": "float"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "syndicated_of": {
+          "required": false,
+          "type": "str"
+        },
+        "title": {
+          "required": true,
+          "type": "str"
+        },
+        "topic": {
+          "required": false,
+          "type": "str"
+        },
+        "url": {
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "sig"
+    },
+    "specs": {
+      "doc": "The generation spec joined to every post (SPEC 5 step 1).",
+      "fields": {
+        "blocks": {
+          "required": false,
+          "type": "strs"
+        },
+        "caption_style": {
+          "required": false,
+          "type": "str"
+        },
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "first_frame_type": {
+          "required": false,
+          "type": "str"
+        },
+        "higgsfield": {
+          "required": false,
+          "type": "json"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "length_s": {
+          "required": false,
+          "type": "float"
+        },
+        "models": {
+          "required": false,
+          "type": "json"
+        },
+        "post_id": {
+          "required": false,
+          "type": "str"
+        },
+        "prompt_versions": {
+          "required": false,
+          "type": "json"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "script_id": {
+          "required": false,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "template": {
+          "required": false,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "spc"
+    },
+    "spend": {
+      "doc": "Ledger of metered dollars and Higgsfield credits. `package` is the work package (P01..) a credit spend counts against.",
+      "fields": {
+        "amount": {
+          "required": true,
+          "type": "float"
+        },
+        "approved_ref": {
+          "required": false,
+          "type": "str"
+        },
+        "cost_probe": {
+          "required": false,
+          "type": "str"
+        },
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "job_id": {
+          "required": false,
+          "type": "str"
+        },
+        "model": {
+          "required": false,
+          "type": "str"
+        },
+        "package": {
+          "required": false,
+          "type": "str"
+        },
+        "purpose": {
+          "required": false,
+          "type": "str"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "run_id": {
+          "required": false,
+          "type": "str"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "ticket": {
+          "required": false,
+          "type": "str"
+        },
+        "unit": {
+          "enum": [
+            "usd",
+            "credits"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "vendor": {
+          "required": true,
+          "type": "str"
+        }
+      },
+      "internal": true,
+      "prefix": "spn"
+    },
+    "trends": {
+      "doc": "",
+      "fields": {
+        "created_at": {
+          "required": true,
+          "type": "ts"
+        },
+        "data": {
+          "required": false,
+          "type": "json"
+        },
+        "first_seen": {
+          "required": false,
+          "type": "ts"
+        },
+        "id": {
+          "required": true,
+          "type": "str"
+        },
+        "idempotency_key": {
+          "required": false,
+          "type": "str"
+        },
+        "note": {
+          "required": false,
+          "type": "str"
+        },
+        "origins": {
+          "required": false,
+          "type": "strs"
+        },
+        "rehearsal": {
+          "required": false,
+          "type": "bool"
+        },
+        "rights_note": {
+          "required": true,
+          "type": "str"
+        },
+        "signal_count": {
+          "required": false,
+          "type": "int"
+        },
+        "source_url": {
+          "required": true,
+          "type": "str"
+        },
+        "status": {
+          "enum": [
+            "watching",
+            "promoted",
+            "stale"
+          ],
+          "required": true,
+          "type": "str"
+        },
+        "supersedes": {
+          "required": false,
+          "type": "str"
+        },
+        "topic": {
+          "required": true,
+          "type": "str"
+        }
+      },
+      "internal": false,
+      "prefix": "trd"
+    }
+  }
+}

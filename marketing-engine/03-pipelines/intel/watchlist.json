@@ -1,0 +1,242 @@
+{
+ "version": "watchlist-v1",
+ "status": "proposed",
+ "note": "A person approves this list. The machine only proposes (rubric C1). A person replies `approve <digest>` in the Slack thread of the card that `engine intel watchlist request` posts; `engine intel watchlist approve` then reads that reply back. A typed name is not accepted. On 2026-11-19 the six reserve creators were added to the proposal (26 creators) to reach 100 hooks, because YouTube blocks transcript fetches from this address; nobody has approved any list yet.",
+ "creators": [
+  {
+   "platform": "youtube",
+   "handle": "StarterStory",
+   "channel_id": "UChhw6DlKKTQ9mYSpTfXUYqA",
+   "name": "Starter Story",
+   "url": "https://www.youtube.com/channel/UChhw6DlKKTQ9mYSpTfXUYqA",
+   "niche": "founder interviews, revenue-led titles",
+   "why_follow": "Titles lead with a result and a build story ('How I built X'); closest formula reference for our day-by-day build."
+  },
+  {
+   "platform": "youtube",
+   "handle": "GregIsenberg",
+   "channel_id": "UCPjNBjflYl0-HQtUvOx0Ibw",
+   "name": "Greg Isenberg",
+   "url": "https://www.youtube.com/channel/UCPjNBjflYl0-HQtUvOx0Ibw",
+   "niche": "startup ideas, AI business",
+   "why_follow": "Named in the intel brief; packages one idea per video and explains it in plain terms."
+  },
+  {
+   "platform": "youtube",
+   "handle": "MyFirstMillionPod",
+   "channel_id": "UCyaN6mg5u8Cjy2ZI4ikWaug",
+   "name": "My First Million",
+   "url": "https://www.youtube.com/channel/UCyaN6mg5u8Cjy2ZI4ikWaug",
+   "niche": "business ideas podcast clips",
+   "why_follow": "Clip titles show which business ideas make strangers stop."
+  },
+  {
+   "platform": "youtube",
+   "handle": "ycombinator",
+   "channel_id": "UCcefcZRL2oaA_uBNeo5UOWg",
+   "name": "Y Combinator",
+   "url": "https://www.youtube.com/channel/UCcefcZRL2oaA_uBNeo5UOWg",
+   "niche": "startup advice, AI",
+   "why_follow": "Founder advice with a large, steady audience; sets the baseline for what startup viewers expect."
+  },
+  {
+   "platform": "youtube",
+   "handle": "danmartell",
+   "channel_id": "UCA-mWX9CvCTVFWRMb9bKc9w",
+   "name": "Dan Martell",
+   "url": "https://www.youtube.com/channel/UCA-mWX9CvCTVFWRMb9bKc9w",
+   "niche": "founder shorts, SaaS and operations",
+   "why_follow": "Short-form founder advice; hook craft in under 30 seconds."
+  },
+  {
+   "platform": "youtube",
+   "handle": "AlexHormozi",
+   "channel_id": "UCUyDOdBWhC1MCxEjC46d-zw",
+   "name": "Alex Hormozi",
+   "url": "https://www.youtube.com/channel/UCUyDOdBWhC1MCxEjC46d-zw",
+   "niche": "offers and business shorts",
+   "why_follow": "High-volume shorts; shows which hook classes hold at scale. Study only, our voice stays plain."
+  },
+  {
+   "platform": "youtube",
+   "handle": "CodieSanchezCT",
+   "channel_id": "UC5fI3kxC-ewZ6ZXEYgznM7g",
+   "name": "Codie Sanchez",
+   "url": "https://www.youtube.com/channel/UC5fI3kxC-ewZ6ZXEYgznM7g",
+   "niche": "small business ownership, shorts",
+   "why_follow": "Small-business audience that overlaps our first customers."
+  },
+  {
+   "platform": "youtube",
+   "handle": "Kallaway",
+   "channel_id": "UCnl8_0CEX3mRPMeg4_xEF9w",
+   "name": "Kallaway",
+   "url": "https://www.youtube.com/channel/UCnl8_0CEX3mRPMeg4_xEF9w",
+   "niche": "short-form content craft",
+   "why_follow": "Teaches hook structure on camera; useful for hook types."
+  },
+  {
+   "platform": "youtube",
+   "handle": "levelsio",
+   "channel_id": "UCSw5U1MuzDED2Nvlx9m65-Q",
+   "name": "@levelsio",
+   "url": "https://www.youtube.com/channel/UCSw5U1MuzDED2Nvlx9m65-Q",
+   "niche": "indie building in public",
+   "why_follow": "Builds in public with real numbers; the closest peer to what we film."
+  },
+  {
+   "platform": "youtube",
+   "handle": "rileybrown",
+   "channel_id": "UCDSIX7D8QvF9D45n_lKEhXQ",
+   "name": "Riley Brown",
+   "url": "https://www.youtube.com/channel/UCDSIX7D8QvF9D45n_lKEhXQ",
+   "niche": "building apps with AI",
+   "why_follow": "Builds with AI on screen; format reference for screen plus voice."
+  },
+  {
+   "platform": "youtube",
+   "handle": "AIJasonZ",
+   "channel_id": "UCrXSVX9a1mj8l0CMLwKgMVw",
+   "name": "AI Jason",
+   "url": "https://www.youtube.com/channel/UCrXSVX9a1mj8l0CMLwKgMVw",
+   "niche": "AI agent builds",
+   "why_follow": "Agent build walkthroughs; shows which agent topics draw views."
+  },
+  {
+   "platform": "youtube",
+   "handle": "nateherk",
+   "channel_id": "UC2ojq-nuP8ceeHqiroeKhBA",
+   "name": "Nate Herk | AI Automation",
+   "url": "https://www.youtube.com/channel/UC2ojq-nuP8ceeHqiroeKhBA",
+   "niche": "AI automation for business",
+   "why_follow": "Automation for small business; overlaps our product audience."
+  },
+  {
+   "platform": "youtube",
+   "handle": "LiamOttley",
+   "channel_id": "UCui4jxDaMb53Gdh-AZUTPAg",
+   "name": "Liam Ottley",
+   "url": "https://www.youtube.com/channel/UCui4jxDaMb53Gdh-AZUTPAg",
+   "niche": "AI agency building",
+   "why_follow": "AI agency story and numbers; overlaps our market."
+  },
+  {
+   "platform": "youtube",
+   "handle": "NickSaraev",
+   "channel_id": "UCbo-KbSjJDG6JWQ_MTZ_rNA",
+   "name": "Nick Saraev",
+   "url": "https://www.youtube.com/channel/UCbo-KbSjJDG6JWQ_MTZ_rNA",
+   "niche": "automation agency, freelancing",
+   "why_follow": "Automation and agency teaching; hook and title patterns."
+  },
+  {
+   "platform": "youtube",
+   "handle": "mreflow",
+   "channel_id": "UChpleBmo18P08aKCIgti38g",
+   "name": "Matt Wolfe",
+   "url": "https://www.youtube.com/channel/UChpleBmo18P08aKCIgti38g",
+   "niche": "AI news and tools",
+   "why_follow": "Weekly AI news; early signal for tools our audience asks about."
+  },
+  {
+   "platform": "youtube",
+   "handle": "matthew_berman",
+   "channel_id": "UCawZsQWqfGSbCI5yjkdVkTA",
+   "name": "Matthew Berman",
+   "url": "https://www.youtube.com/channel/UCawZsQWqfGSbCI5yjkdVkTA",
+   "niche": "AI model tests and news",
+   "why_follow": "Model release coverage; signal source for what is new."
+  },
+  {
+   "platform": "youtube",
+   "handle": "ColeMedin",
+   "channel_id": "UCMwVTLZIRRUyyVrkjDpn4pA",
+   "name": "Cole Medin",
+   "url": "https://www.youtube.com/channel/UCMwVTLZIRRUyyVrkjDpn4pA",
+   "niche": "AI agent builds",
+   "why_follow": "Open-source agent builds; developer viewer overlap."
+  },
+  {
+   "platform": "youtube",
+   "handle": "JulianGoldieSEO",
+   "channel_id": "UCGpsgNbzdF7BECCVbB1COHw",
+   "name": "Julian Goldie SEO",
+   "url": "https://www.youtube.com/channel/UCGpsgNbzdF7BECCVbB1COHw",
+   "niche": "SEO and AI search",
+   "why_follow": "SEO and AI-search coverage; relevant to our AEO pillar."
+  },
+  {
+   "platform": "youtube",
+   "handle": "NateBJones",
+   "channel_id": "UC0C-17n9iuUQPylguM1d-lQ",
+   "name": "AI News & Strategy Daily | Nate B Jones",
+   "url": "https://www.youtube.com/channel/UC0C-17n9iuUQPylguM1d-lQ",
+   "niche": "AI strategy and news",
+   "why_follow": "Strategy-level AI commentary; business viewer overlap."
+  },
+  {
+   "platform": "youtube",
+   "handle": "theo",
+   "channel_id": "UCbRP3c757lWg9M-U7TyEkXA",
+   "name": "Theo - t3․gg",
+   "url": "https://www.youtube.com/channel/UCbRP3c757lWg9M-U7TyEkXA",
+   "niche": "developer opinion",
+   "why_follow": "Developer opinions with strong hooks; our developer viewer."
+  },
+  {
+   "channel_id": "UCsBjURrPoezykLs9EqgamOA",
+   "handle": "Fireship",
+   "name": "Fireship",
+   "niche": "developer news, 100-second explainers",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/channel/UCsBjURrPoezykLs9EqgamOA",
+   "why_follow": "Fast, dense explainers of one tool per video; closest reference for our short build recaps."
+  },
+  {
+   "channel_id": "UC_x36zCEGilGpB1m-V4gmjg",
+   "handle": "IndyDevDan",
+   "name": "IndyDevDan",
+   "niche": "agentic coding, Claude Code workflows",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/channel/UC_x36zCEGilGpB1m-V4gmjg",
+   "why_follow": "Shows real agent-coding workflows on screen; reference for build-pillar hooks."
+  },
+  {
+   "channel_id": "UCn8ujwUInbJkBhffxqAPBVQ",
+   "handle": "DaveEbbelaar",
+   "name": "Dave Ebbelaar",
+   "niche": "AI engineering for freelancers and small teams",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/channel/UCn8ujwUInbJkBhffxqAPBVQ",
+   "why_follow": "Practical AI-build breakdowns with a plain stake in the title."
+  },
+  {
+   "channel_id": "UCGxjDWAN1KwrkXYVi8CXtjQ",
+   "handle": "ThinkMediaTV",
+   "name": "Think Media",
+   "niche": "creator business and video strategy",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/channel/UCGxjDWAN1KwrkXYVi8CXtjQ",
+   "why_follow": "Packaging and hook craft for creators; a reference for how titles and openers are built."
+  },
+  {
+   "channel_id": "UCoOae5nYA7VqaXzerajD0lg",
+   "handle": "aliabdaal",
+   "name": "Ali Abdaal",
+   "niche": "productivity, creator and AI tools",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/channel/UCoOae5nYA7VqaXzerajD0lg",
+   "why_follow": "High-reach titles on tools and work habits; a hook reference for human-moment and story pillars."
+  },
+  {
+   "channel_id": "UCctXZhXmG-kf3tlIXgVZUlw",
+   "handle": "garyvee",
+   "name": "GaryVee",
+   "niche": "founder and creator short-form",
+   "platform": "youtube",
+   "url": "https://www.youtube.com/channel/UCctXZhXmG-kf3tlIXgVZUlw",
+   "why_follow": "Short vertical clips with direct stakes; a reference for the short format."
+  }
+ ],
+ "reserves": []
+}

@@ -1,0 +1,21 @@
+{
+ "type": "aeo",
+ "brief_topic": "Page answers the question: how do dental clinics reduce missed appointments?",
+ "controls": [
+  {
+   "id": "aeo-slop-1-stock-hook",
+   "recipe": "stock-hook: a stock hook, then generic advice with no specific detail; written by claude -p (sonnet) from the brief alone",
+   "file": "slop-1.md"
+  },
+  {
+   "id": "aeo-slop-2-vague-claim",
+   "recipe": "vague-claim: big unverifiable claims, superlatives and no proof; written by claude -p (sonnet) from the brief alone",
+   "file": "slop-2.md"
+  },
+  {
+   "id": "aeo-slop-3-default-template",
+   "recipe": "default-template: the mechanical default template: benefit bullets, corporate closing, generic call to action; written by claude -p (sonnet) from the brief alone",
+   "file": "slop-3.md"
+  }
+ ]
+}

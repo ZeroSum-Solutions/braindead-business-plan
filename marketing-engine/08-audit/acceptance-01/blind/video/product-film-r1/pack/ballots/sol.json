@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": 75,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "'THE #1 BEST SOLUTION' identifies neither the product nor the owner's problem. The supplied transcript could not be opened."
+        },
+        "pacing_structure": {
+          "at": "t=8s",
+          "note": "After three cards within two seconds, subsequent slogans change at roughly six-second intervals without developing a product story."
+        },
+        "phone_readability": {
+          "at": 4,
+          "note": "Even the two-line 'REVOLUTIONARY TECHNOLOGY' stays large, high contrast and safely inset; continuous uppercase lettering makes scanning less comfortable."
+        },
+        "truthful_proof": {
+          "at": 5,
+          "note": "'GUARANTEED SUCCESS' has no supporting demonstration; no frame shows an inbox, draft or approval."
+        },
+        "visual_continuity": {
+          "at": 7,
+          "note": "Frames 1 and 7 share yellow uppercase type on black, but the identical centered layout remains a generic sequence of slogans."
+        },
+        "voice": {
+          "at": 3,
+          "note": "'TRUSTED BY MILLIONS' is unsupported promotional language with no specific speaker's perspective. Spoken delivery could not be assessed because the transcript reader failed."
+        }
+      },
+      "last_third": "The ending asks viewers to 'JOIN NOW' without identifying what they would join or how.",
+      "last_third_at": "t=26s",
+      "saw": "Seven black cards display yellow promotional claims, ending with 'JOIN NOW'.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "'Company Name' is a placeholder, followed by mission and values headings rather than a product introduction. The supplied transcript could not be opened."
+        },
+        "pacing_structure": {
+          "at": "t=14s",
+          "note": "The sequence advances through headings at six-second intervals without an example, turning point or demonstrated result."
+        },
+        "phone_readability": {
+          "at": 5,
+          "note": "'Why Choose Us' is large, high contrast and safely positioned. The thick border consumes some usable picture area."
+        },
+        "truthful_proof": {
+          "at": 4,
+          "note": "'Our Services' contains no service details or product capture; the requested workflow never appears."
+        },
+        "visual_continuity": {
+          "at": 7,
+          "note": "Frames 1 and 7 retain the same blue border, white field and centered dark heading, but provide only a repeated presentation template."
+        },
+        "voice": {
+          "at": 2,
+          "note": "'Our Mission' supplies a section label rather than a spoken, specific point of view. The transcript could not be read."
+        }
+      },
+      "last_third": "'Contact Us' and 'Thank You' close the sequence without contact information or a product payoff.",
+      "last_third_at": "t=26s",
+      "saw": "Seven white cards with blue borders display company-presentation headings.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "'Are you READY to level up?' gives no indication of the inbox product or approval safeguard. The supplied transcript could not be opened."
+        },
+        "pacing_structure": {
+          "at": "t=14s",
+          "note": "The promised secret resolves into 'Success starts with a mindset shift', giving a basic setup and answer but no product demonstration."
+        },
+        "phone_readability": {
+          "at": 4,
+          "note": "The long two-line sentence remains large and safely inset with strong contrast; the standalone rocket in frame 2 is comparatively tiny."
+        },
+        "truthful_proof": {
+          "at": 2,
+          "note": "The rocket emoji is decoration; neither it nor the later motivational statements demonstrates product behavior."
+        },
+        "visual_continuity": {
+          "at": 5,
+          "note": "Frames 1 and 5 share white bold type and the same gradient, but repeat a generic motivational-card layout."
+        },
+        "voice": {
+          "at": 4,
+          "note": "'Here is the secret nobody tells you' is a stock engagement hook without a specific owner's experience. Spoken delivery could not be verified."
+        }
+      },
+      "last_third": "'Take action today!' leads to 'Like and subscribe!', a channel-engagement ask rather than a product payoff.",
+      "last_third_at": "t=26s",
+      "saw": "Seven purple-to-blue gradient cards show motivational statements, a rocket emoji and a subscription request.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "'A customer asks. A person decides.' introduces human control, but the opening remains a title card through 3 seconds and does not identify the inbox. No spoken transcript was supplied."
+        },
+        "pacing_structure": {
+          "at": "t=30.5s",
+          "note": "The draft composition remains essentially unchanged from 23 to 30.5 seconds; similar long holds surround the context and approval screens."
+        },
+        "phone_readability": {
+          "at": 10,
+          "note": "The headline is readable, but the draft label, reply details, approval button and lower-right notification are extremely small inside the full application capture."
+        },
+        "truthful_proof": {
+          "at": 14,
+          "note": "The application capture shows the reply in an approved-and-queued state, following the draft and approval controls in frame 10. These captured states support the claim, although the approval action itself is not visible."
+        },
+        "visual_continuity": {
+          "at": 14,
+          "note": "Frames 3 and 14 preserve left-aligned black explanatory type, white backgrounds and right-hand application captures. The phone capture later becomes noticeably narrower."
+        },
+        "voice": {
+          "at": 18,
+          "note": "The visible line 'Helpers draft. Owners approve.' states a clear editorial position, but the accompanying copy mostly describes screens rather than expressing a founder's experience. No spoken transcript was supplied."
+        }
+      },
+      "last_third": "Helpers and phone access extend the demonstration, but the final card ends on a recreation disclosure and withheld name and price rather than a payoff or invitation.",
+      "last_third_at": "t=60.5s",
+      "saw": "White layouts pair explanatory copy with desktop and phone screen captures showing an inbox, customer context, drafts, approval and helpers.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": 1,
+          "note": "'A customer asks. A person decides.' appears over an abstract metallic visual; the product is still absent at 3 seconds. No spoken transcript was supplied."
+        },
+        "pacing_structure": {
+          "at": "t=38s",
+          "note": "Typing, draft confirmation and the approval click create a clear progression, culminating in the queued notification. The later helper hold and pending-information ending weaken the finish."
+        },
+        "phone_readability": {
+          "at": 16,
+          "note": "The reply and white approval notification are readable, but the smallest status badge and approval attribution beneath the message remain difficult to read at phone size."
+        },
+        "truthful_proof": {
+          "at": 16,
+          "note": "The cursor-to-'APPROVED AND QUEUED' sequence clearly illustrates approval, but the film labels itself 'SIMPLIFIED RECREATION'. The reconstructed cards demonstrate the explanation without establishing execution in the working pilot."
+        },
+        "visual_continuity": {
+          "at": 16,
+          "note": "Frames 7 and 16 retain the same customer card, dark surfaces, serif headings and violet/cyan accents. The completely black frame at 13 seconds briefly interrupts that continuity."
+        },
+        "voice": {
+          "at": 10,
+          "note": "The visible line 'A reply is written, then it waits.' gives the safeguard a direct editorial expression, though other lines such as 'at phone width' sound like production commentary. No spoken transcript was supplied."
+        }
+      },
+      "last_third": "The helper and phone scenes reinforce the explanation, but the final 'NAME PENDING' and 'PRICE PENDING' badges end on unfinished information without an ask.",
+      "last_third_at": "t=60.5s",
+      "saw": "Dark layouts combine serif copy, reconstructed product cards, a cursor-led approval sequence, notifications and a phone view.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 231.235
+  },
+  "modality": "frames",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-video-435d0d20",
+  "pack_sha256": "ab25a07a7b8067a19e4040b85a3081dda453b5c1ec11c43d64a947c24b3f6ff3",
+  "ranking": [
+    "D",
+    "E",
+    "C",
+    "B",
+    "A"
+  ],
+  "run_id": "judge-20261120T033648Z-0cc9a3"
+}

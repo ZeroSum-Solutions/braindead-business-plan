@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "out": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/mausbot-job-01/v1-final-export",
+  "exportedAt": "2026-11-20T08:19:07.854Z",
+  "server": "http://127.0.0.1:8799",
+  "threadId": "acfaac9d-e905-40ed-8e56-d6db4c4a0854",
+  "state": "needs-input",
+  "reason": "Video Editor needs you: which ending for the Day 1 script? Default: option 1 (drop L9, end on L8), handed to Story Miner to load as script v3. Then I run `cut run` once more.",
+  "transcripts": [
+    {
+      "threadId": "acfaac9d-e905-40ed-8e56-d6db4c4a0854",
+      "label": "conversation",
+      "file": "transcripts/conversation-acfaac9d.json",
+      "messages": 67
+    },
+    {
+      "threadId": "c922bdca-2827-4128-ac9d-6bafc610cd5e",
+      "label": "Story Miner-MAUSBOT-JOB-01 · Day 1 ranges, assemble, script",
+      "file": "transcripts/story-miner-mausbot-job-01-day-1-ranges--c922bdca.json",
+      "messages": 42
+    },
+    {
+      "threadId": "5f11a1a5-3f11-44f0-a709-e5b97d361c54",
+      "label": "Video Editor-MAUSBOT-JOB-01 rerun · Day 1 cut v1",
+      "file": "transcripts/video-editor-mausbot-job-01-rerun-day-1--5f11a1a5.json",
+      "messages": 45
+    }
+  ],
+  "files": [
+    {
+      "threadId": "c922bdca-2827-4128-ac9d-6bafc610cd5e",
+      "messageId": "f6f576dc-35fd-4618-8b87-194a6b93cf67",
+      "link": "/Users/zero-suminc./.openmausbot/attachments/b14afe58-7b52-4b4a-829c-eaca76e819a0.jpg",
+      "file": "files/story-miner-mausbot-job-01-day-1-ranges--c922bdca/b14afe58-7b52-4b4a-829c-eaca76e819a0.jpg",
+      "bytes": 134017
+    }
+  ],
+  "screens": [],
+  "skipped": [],
+  "bytes": 134017
+}

@@ -1,0 +1,17 @@
+{
+ "rubric": "C1",
+ "status": "waiting_on_person",
+ "human_step": "reply `approve 33b9166e75c0` in the Slack #agent-inbox thread (card ts 1795125416.663689)",
+ "creators_in_list": 26,
+ "creators_without_channel_id": 0,
+ "list_digest": "33b9166e75c0",
+ "request": {
+  "channel": "C0CGC45FS2E",
+  "ts": "1795125416.663689",
+  "posted_at": "2026-11-19T21:56:56Z"
+ },
+ "approve_command": "bin/engine intel watchlist approve   (reads the thread; takes no --by and no --ref)",
+ "proposal": "07-outputs/acceptance-01/intel/watchlist-proposal.md",
+ "note": "A placeholder until a person replies in the thread. No agent writes the approval; a typed name is not accepted.",
+ "recorded_at": "2026-11-19T21:56:56Z"
+}

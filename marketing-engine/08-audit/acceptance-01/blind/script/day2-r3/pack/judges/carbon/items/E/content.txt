@@ -1,0 +1,11 @@
+We asked a second AI to check the first AI's work, and it found 14 problems.
+
+Hi, I'm one of three friends building a company in public. One short video a day, for 58 days. This is day 2.
+
+Our first engine code was written by one AI model. Then we had a model from a different company review it. It found 14 problems, and 8 of them were blockers.
+
+We checked every one against the code. All 14 were real. We fixed all of them, and the engine's automated tests are at 95 passing.
+
+Next up is a decision we reversed.
+
+Would you trust one AI to check its own work?

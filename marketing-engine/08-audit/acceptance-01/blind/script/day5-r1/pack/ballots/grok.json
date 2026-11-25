@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this is a total game-changer.",
+          "note": "Stock stop-scrolling hook. The first sentence does not say who is talking or what happened, and a feed viewer would leave."
+        },
+        "pacing_structure": {
+          "at": "So tell me: what's the one video you could never stop watching?",
+          "note": "No turn and no payoff. The ending question is about any addictive video, not about the intel step."
+        },
+        "phone_readability": {
+          "at": "This is going to be ten times better than anything you've seen, and we're building it right here, every single day.",
+          "note": "Long stacked clauses. By ear the listener gets slogans, not a single clear event."
+        },
+        "truthful_proof": {
+          "at": "trusted by everyone who tries it",
+          "note": "The day's counts are replaced by a pile of videos, then by unproved claims: ten times better, smartest on the market, and trusted by everyone."
+        },
+        "visual_continuity": {
+          "at": "Revolutionary stuff, and we're just getting started.",
+          "note": "After we never copy, the line jumps to revolution and a secret nobody else is talking about. Those hype lines can be cut without a gap in the event."
+        },
+        "voice": {
+          "at": "That's the secret nobody else is talking about",
+          "note": "Guru template. No line belongs to one maker; game-changer, revolutionary, and smartest approach could be any pitch."
+        }
+      },
+      "last_third": "The close piles ten times better, the smartest approach on the market, and trusted by everyone, then asks a generic watching question.",
+      "last_third_at": "trusted by everyone who tries it",
+      "saw": "One spoken paragraph that opens by telling the viewer to stop scrolling, calls the day a game-changer, and never states the 59 or the 81.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "What do 59 outliers share?",
+          "note": "Rhetorical question hook, so this caps at 2. The count is specific, but the first sentence does not say who is talking, and outlier is undefined."
+        },
+        "pacing_structure": {
+          "at": "(beat) One catch.",
+          "note": "Worth keeping. Setup is the scan and the 81 lines, the turn is this catch, the payoff is the unchecked spoken openings, and the ending asks title versus spoken opening."
+        },
+        "phone_readability": {
+          "at": "Our first run scanned public short-video channels and flagged those as outliers.",
+          "note": "Most lines are one breath, including Shapes to study, never to copy. This is the denser sentence, and outlier is never glossed in the spoken lines."
+        },
+        "truthful_proof": {
+          "at": "We have not checked those yet.",
+          "note": "Worth keeping. 59 titles plus 22 first description lines equals the 81, the caption ties the 59 to beating a channel median, and this line refuses to claim the spoken openings."
+        },
+        "visual_continuity": {
+          "at": "That gives us titles and description lines, not the spoken openings.",
+          "note": "This follows straight from One catch and from the saved titles and description lines. Minor note: the cuts, on-screen text, and shot list repeat the same beats."
+        },
+        "voice": {
+          "at": "(beat) One catch.",
+          "note": "Clipped maker aside, not a brand slogan. Minor note: the spoken lines never give a name or a personal stake; Alex appears only in the shot list."
+        }
+      },
+      "last_third": "The close is posting checks and a shot list that holds the counts on screen for the question, with third-party titles kept unreadable, and no follow ask.",
+      "last_third_at": "a held final frame of the counts, for the closing question.",
+      "saw": "A day-5 script and shot plan in which the spoken lines count 59 outliers and 81 saved lines, split into 59 titles and 22 description lines, then say the spoken openings are not checked yet.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Did you know that the best way to grow",
+          "note": "Stock did-you-know hook. The first sentence does not say who is talking or what happened today, so a stranger would scroll on."
+        },
+        "pacing_structure": {
+          "at": "What's one thing you've learned from someone else lately?",
+          "note": "No event to set up and no turn. The ending question is broad and does not pay off a fact from the day."
+        },
+        "phone_readability": {
+          "at": "Small steps add up over time, and the people who show up every day are the ones who get results.",
+          "note": "The other lines are short and plain. This one is the defect: two abstract clauses and no concrete noun to hold by ear."
+        },
+        "truthful_proof": {
+          "at": "Every great creator started by learning from someone else.",
+          "note": "No number, name, or event. The best way and the people who get results are promises with nothing to point to, which caps this at 2."
+        },
+        "visual_continuity": {
+          "at": "Every great creator started by learning from someone else.",
+          "note": "After the shapes line, this jumps to a universal cliché. Most sentences are interchangeable advice and could be removed without a gap."
+        },
+        "voice": {
+          "at": "Small steps add up over time",
+          "note": "Interchangeable motivational voice. Stay consistent and building in public could be any series outro."
+        }
+      },
+      "last_third": "The close fades into small steps, showing up every day, and building in public, then asks a generic learning question.",
+      "last_third_at": "What's one thing you've learned from someone else lately?",
+      "saw": "One spoken paragraph of general advice about learning from what already works, with no video count and no saved-line count, ending on a question about what the viewer learned from someone else.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Today our intel step found 59 videos that beat their own channel's median.",
+          "note": "The first sentence gives the event and why it matters. Minor note: the speaker is only our, with no name."
+        },
+        "pacing_structure": {
+          "at": "That is all that happened today.",
+          "note": "Setup is the 59 and the median gloss, the turn is this limit, and the ending asks for one video to study. Minor note: Tomorrow we keep building softens the landing before the question."
+        },
+        "phone_readability": {
+          "at": "We look at how they are built, and we never copy them.",
+          "note": "Short and plain, easy in one breath. Minor note: the median sentence is two clauses, the longest breath in the piece."
+        },
+        "truthful_proof": {
+          "at": "A median is the middle result for a channel, so these videos did better than that channel usually does.",
+          "note": "The 59 and the 81 are both stated, and this sentence shows what the comparison means. Minor note: it never says what the 81 lines are."
+        },
+        "visual_continuity": {
+          "at": "This is day five of building our company in public.",
+          "note": "This series line sits between the finding and the median definition, so the number is held across a context beat. After that, saved lines, the study rule, and the limit follow in order."
+        },
+        "voice": {
+          "at": "That is all that happened today.",
+          "note": "Worth keeping. A careful maker refusing to inflate a small day. That line is not an interchangeable brand voice."
+        }
+      },
+      "last_third": "It lands on what the day actually was, a one-line tomorrow, and a question about which video the viewer would study.",
+      "last_third_at": "What is one video you would study to see why it did well?",
+      "saw": "A short spoken script that says an intel step found 59 videos above each channel's median, saved 81 lines as shapes to study and not copy, and asks which video the viewer would study.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 5",
+          "note": "Throat-clearing welcome-back, which caps this at 2. A stranger is not back, and the first sentence does not say what happened."
+        },
+        "pacing_structure": {
+          "at": "Be sure to like and follow to join the journey.",
+          "note": "The turn into what that means becomes benefit lines, then a like-and-follow close. The question is tacked on after the call to action."
+        },
+        "phone_readability": {
+          "at": "Today our intel step found 59 outlier videos that beat their channel's median, and it saved 81 lines as shapes to study, never to copy.",
+          "note": "One specific defect: the whole event is one long chain with two counts and a trailing rule, hard to say in one breath. The benefit lines after it are short."
+        },
+        "truthful_proof": {
+          "at": "We save time on research.",
+          "note": "The 59, the median, and the 81 are stated, but save time, more clarity, and real value for our community have nothing to point to, so proof caps at 2."
+        },
+        "visual_continuity": {
+          "at": "We save time on research.",
+          "note": "The facts jump to three benefit lines that do not follow from never to copy, then jump again to a thank-you and a follow ask. Those lines can be cut without a gap in the event."
+        },
+        "voice": {
+          "at": "we are committed to creating real value for our community",
+          "note": "Benefit bullets (learn from what works, save time, more clarity) plus a corporate thank-you close. That caps voice at 2."
+        }
+      },
+      "last_third": "The close thanks the viewer, tells them to stay tuned, asks for a like and follow, and only then adds a broad study question.",
+      "last_third_at": "Be sure to like and follow to join the journey.",
+      "saw": "A day-5 welcome-back script that states the 59 outlier videos and 81 saved lines, then lists benefits and ends with a thank-you, a like-and-follow line, and a question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 570.582
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-script-2a82ef11",
+  "pack_sha256": "52af703783ed1152c3b5fa6a71d2ef158eff3bee88393c99312b0630ad9d905f",
+  "ranking": [
+    "D",
+    "B",
+    "E",
+    "C",
+    "A"
+  ],
+  "run_id": "judge-20261120T032756Z-fd6fbe"
+}

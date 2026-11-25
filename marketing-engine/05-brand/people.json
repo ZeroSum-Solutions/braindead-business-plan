@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "version": "people-v1.0.0",
+  "set_on": "2026-11-19",
+  "note": "The allowlist of human approvers (SPEC 4.2). Only a person edits this file; a change to it is a CODE-gate change. An approval counts only when the carrier message was written by an ID listed here. A person whose carrier ID is null cannot approve on that carrier yet.",
+  "policy": {
+    "approval_ttl_hours": 72,
+    "approval_max_ttl_hours": 168,
+    "digest_short_len": 12,
+    "reply_grammar": "approve <12 hex> | reject <12 hex> | revoke <12 hex> (the whole reply, case-insensitive, optional trailing emoji shortcode or punctuation)"
+  },
+  "carriers": {
+    "slack_thread": {
+      "enabled": true,
+      "channel_ids": ["C0CGC45FS2E"],
+      "channel_names": ["agent-inbox"],
+      "evidence": "08-audit/gate-tests/carrier.json: the ZS Agents bot holds groups:history and can read thread replies; a bot reply carries bot_id and is refused; a human reply carries a user ID and no bot_id."
+    },
+    "plane_comment": {
+      "enabled": false,
+      "reason": "Closed. The only Plane key on this Mac (ZS Vault plane_mini_api) authenticates as Devin's own user, so an agent comment is written under a human ID and cannot be told from Devin typing. Open it only when a Plane user that is not Devin, Alex or Meagan (for example claude-agent) has its own key AND no human key is on this Mac. See carrier.json."
+    }
+  },
+  "people": [
+    {
+      "id": "devin",
+      "name": "Devin Wiggins",
+      "slack_user_id": "U0BUD0MBFBN",
+      "plane_user_id": "aa372721-35cc-4d16-b1d9-10544c1b8b50",
+      "source": "slack: sole human member of #agent-inbox and the chief user ID in zs-bugs-bridge; plane: workspace member devszerosum"
+    },
+    {
+      "id": "alex",
+      "name": "Alex Roth",
+      "slack_user_id": null,
+      "plane_user_id": "3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25",
+      "source": "plane: workspace member roth.alex95. SUPPLY: Alex's Slack user ID, and add Alex to the private channel #agent-inbox"
+    },
+    {
+      "id": "meagan",
+      "name": "Meagan Fulps",
+      "slack_user_id": null,
+      "plane_user_id": "65c985c1-df10-408e-b443-05aa1b74a3f2",
+      "source": "plane: workspace member mfulps. SUPPLY: Meagan's Slack user ID, and add Meagan to the private channel #agent-inbox"
+    }
+  ],
+  "gate_approvers": {
+    "note": "Roles settle in ZAB-101 (POST) and ZAB-55 (SEND). Until they do, this is the SPEC 4.1 table.",
+    "post": {"default": ["devin", "alex", "meagan"], "surfaces": {"aeo_page": ["meagan"]}},
+    "send": {"default": ["devin"]},
+    "spend": {"default": ["devin"]},
+    "claim": {"default": ["devin", "alex", "meagan"]},
+    "rights": {"default": ["devin", "alex", "meagan"]},
+    "name_price": {"default": ["devin", "alex", "meagan"]},
+    "code": {"default": []}
+  },
+  "bots": {
+    "note": "Identities that are never approvers, whatever text they write.",
+    "slack_bot_ids": ["B0CGG1BHL9J"],
+    "slack_user_ids": ["U0CFWUFG90X"],
+    "plane_user_ids": [
+      "f7cf80e3-5624-4728-b7ff-f2cb4d10e3d3",
+      "58a4e94f-9915-4500-8001-80b3aefadf46",
+      "a36f056f-5051-4acb-bda3-3db0c550a6a6",
+      "a383027d-5b49-49ff-bc0c-f4feb68ed1fb",
+      "9a4f3ec0-f58f-4bed-b5cf-e970cb917fd3",
+      "b58a626d-c63c-48a0-974c-ea52c79943f5",
+      "4cb62670-dbc5-4f0e-ad20-8290dbcc488e"
+    ]
+  }
+}

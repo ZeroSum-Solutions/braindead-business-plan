@@ -1,0 +1,103 @@
+{
+  "candidate_sha256": "077698057eb9811c002438ad6f31f84d3c45704394a2c8f802ba3b5222ffbaba",
+  "checked_at": "2026-11-20T04:46:34.935Z",
+  "example_id": "motion-blocks",
+  "failures": [
+    "carbon: mean 3.5 is below 4.4",
+    "carbon: dimension below 4: opening_clarity, phone_readability",
+    "opus: mean 3.5 is below 4.4",
+    "opus: dimension below 4: opening_clarity, phone_readability",
+    "sol: mean 3.1667 is below 4.4",
+    "sol: dimension below 4: opening_clarity, truthful_proof, phone_readability",
+    "only 0 family(ies) passed; at least 3 are needed"
+  ],
+  "families_passed": [],
+  "judges": {
+    "carbon": {
+      "candidate_dimensions": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      },
+      "candidate_mean": 3.5,
+      "failures": [
+        "mean 3.5 is below 4.4",
+        "dimension below 4: opening_clarity, phone_readability"
+      ],
+      "family": "google",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.5,
+        "comparison": 2.6667,
+        "slop-1": 1.8333,
+        "slop-2": 1.0,
+        "slop-3": 1.3333
+      }
+    },
+    "opus": {
+      "candidate_dimensions": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      },
+      "candidate_mean": 3.5,
+      "failures": [
+        "mean 3.5 is below 4.4",
+        "dimension below 4: opening_clarity, phone_readability"
+      ],
+      "family": "anthropic",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.5,
+        "comparison": 3.1667,
+        "slop-1": 1.6667,
+        "slop-2": 1.0,
+        "slop-3": 1.6667
+      }
+    },
+    "sol": {
+      "candidate_dimensions": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 2,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      },
+      "candidate_mean": 3.1667,
+      "failures": [
+        "mean 3.1667 is below 4.4",
+        "dimension below 4: opening_clarity, truthful_proof, phone_readability"
+      ],
+      "family": "openai",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.1667,
+        "comparison": 2.3333,
+        "slop-1": 1.6667,
+        "slop-2": 1.1667,
+        "slop-3": 1.6667
+      }
+    }
+  },
+  "modality": "frames",
+  "pack": "08-audit/acceptance-01/blind/motion/motion-blocks-r1/pack",
+  "pack_id": "run-motion-ef762282",
+  "passed": false,
+  "revision": 1,
+  "rule": {
+    "cites": "a position (timestamp, line or frame) per dimension and one observation from the last third",
+    "dimension_min": 4,
+    "forced_choice": "candidate ranks first and has a strictly higher mean than the matched comparison and every slop control; a tie or a missing score fails",
+    "judge_mean_min": 4.4,
+    "min_families": 3
+  },
+  "subject_id": "motion-blocks-r1",
+  "type": "motion"
+}

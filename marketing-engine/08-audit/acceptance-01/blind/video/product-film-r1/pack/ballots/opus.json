@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "At t=0.5s the headline 'A customer asks. A person decides.' and 'Drawn from real captures of the pilot build' frame the story, but the right two-thirds of the frame is empty white and the card holds unchanged until t=3s with no product visible."
+        },
+        "pacing_structure": {
+          "at": "t=10.5s",
+          "note": "Each beat is one static screenshot held 5 to 7.5 seconds with no motion or zoom (t=10.5s to 15.5s is unchanged). The setup, draft and approval order is clear, but the beats are dead stills."
+        },
+        "phone_readability": {
+          "at": "006.png",
+          "note": "The screenshot text (conversation list, the 'Website request' card, the 'Save draft' button) is only a few pixels tall at this scale. The key proof is unreadable on a phone; only the left headline is legible."
+        },
+        "truthful_proof": {
+          "at": "014.png",
+          "note": "A real app screen shows the Linnea Castellanos thread with 'Approved and queued' and the toast 'Approved. The reply is queued for delivery', which proves the approval step on the actual build."
+        },
+        "visual_continuity": {
+          "at": "010.png",
+          "note": "Frame 010 and frame 014 share the same left headline, the same screenshot position on the right and the same type, so the cuts read as one system. Frame 022 switches to a narrow phone capture, which breaks the framing slightly."
+        },
+        "voice": {
+          "at": "013.png",
+          "note": "There is no spoken transcript. On-screen copy such as 'Nothing sends until a person says yes.' is clear but reads as a caption, not a person's voice."
+        }
+      },
+      "last_third": "After the phone-width inbox it ends on a text-only card, 'A simplified recreation of the real build... name and price are not shown yet', with half the frame empty, so it fades out on a disclaimer instead of a payoff or an ask.",
+      "last_third_at": "025.png",
+      "saw": "A silent 65-second sequence on a white background: a large headline on the left and static screenshots of a jewelry shop's inbox and agents pages on the right, ending on a text-only disclaimer card.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "'Are you READY to level up?' with the spoken line 'Hey guys, are you ready to level up your business?' says nothing about an inbox, drafts or approval."
+        },
+        "pacing_structure": {
+          "at": "t=2s",
+          "note": "Cards change every 6 seconds from t=2s with no setup, turn or payoff: a list of slogans."
+        },
+        "phone_readability": {
+          "at": "004.png",
+          "note": "Large white centered captions are legible, but the centered text is the only content and follows the template's centered-caption pattern."
+        },
+        "truthful_proof": {
+          "at": "002.png",
+          "note": "A rocket emoji on a gradient is pure decoration. No product, screen or person appears anywhere in the item."
+        },
+        "visual_continuity": {
+          "at": "005.png",
+          "note": "The gradient and white type stay consistent from 001 to 007, but it is a stock template with no subject to keep continuous."
+        },
+        "voice": {
+          "at": "006.png",
+          "note": "'Take action today' and 'like and subscribe' are generic influencer filler that any speaker could say."
+        }
+      },
+      "last_third": "It ends on 'Like and subscribe!', an off-brief social-media ask with no tie to the product.",
+      "last_third_at": "007.png",
+      "saw": "Seven purple-gradient title cards with generic motivational lines and a rocket emoji, plus a 'level up your business' voice-over; no product appears.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "'THE #1 BEST SOLUTION' and the line 'The number one best solution in the world' give no hint of what the product is."
+        },
+        "pacing_structure": {
+          "at": "t=8s",
+          "note": "From t=8s it is one interchangeable superlative after another. There is no structure and the order could be shuffled without change."
+        },
+        "phone_readability": {
+          "at": "004.png",
+          "note": "The text is big and high contrast, but the centered all-caps captions are the only content."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "'TRUSTED BY MILLIONS' is an unsupported claim with nothing shown to back it, which is misleading for a pilot build."
+        },
+        "visual_continuity": {
+          "at": "005.png",
+          "note": "Black background and yellow type persist across all frames, but it is template styling with no subject."
+        },
+        "voice": {
+          "at": "005.png",
+          "note": "'GUARANTEED SUCCESS' is a hype brand voice with no person or point of view."
+        }
+      },
+      "last_third": "It ends on 'JOIN NOW', an empty ask after unproven claims.",
+      "last_third_at": "007.png",
+      "saw": "Seven black cards with yellow all-caps superlatives ('#1 BEST SOLUTION', 'GUARANTEED SUCCESS'), with a matching hype voice-over and no product shown.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "002.png",
+          "note": "By t=3s the 'PRODUCT FILM' kicker, the headline 'A customer asks. A person decides.' and the subtitle state the premise. The decorative dark object behind the text adds nothing."
+        },
+        "pacing_structure": {
+          "at": "t=35.5s",
+          "note": "The beats advance every 5 to 8 seconds: the reply is typed at t=18 to 20.5s, the approval toast appears at t=28s, and the cursor click at t=35.5s leads to the approved state at t=38s, a clear turn and payoff."
+        },
+        "phone_readability": {
+          "at": "016.png",
+          "note": "The key UI text and buttons are large. The smallest text is the 'Drafted by... Approved by...' metadata line, about 8px and grey, which is hard to read on a phone."
+        },
+        "truthful_proof": {
+          "at": "016.png",
+          "note": "After the cursor click at frame 015, the draft flips to 'APPROVED AND QUEUED' with 'Approved by mara@haldenrowe.example', which clearly shows the approval step. However, the UI is a labeled 'SIMPLIFIED RECREATION', not a raw capture, and frame 001 uses an abstract object as decoration."
+        },
+        "visual_continuity": {
+          "at": "010.png",
+          "note": "Frames 007 to 017 keep the same thread card, position, serif headline and chapter footer, so the draft evolves in place. Frame 006 (t=13s) is a full black frame, which is the one break in continuity."
+        },
+        "voice": {
+          "at": "014.png",
+          "note": "There is no spoken transcript. 'Nothing sends until a person says yes.' is specific, but it is on-screen copy, not a speaking person."
+        }
+      },
+      "last_third": "The last third shows the agent rule 'Nothing is sent to a customer without it', then the phone inbox. It closes on a 'simplified recreation / NAME PENDING / PRICE PENDING' card with no ask.",
+      "last_third_at": "025.png",
+      "saw": "A 65-second dark, consistently styled film in eight numbered chapters. It shows a rebuilt version of the pilot UI: the inbox list, a thread with the booked showroom visit, a reply typed and saved as a draft, a cursor clicking 'Approve and queue', the agents panel, the phone view, and a closing card labeled 'simplified recreation'.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "A placeholder 'Company Name' title card with the line 'Welcome to Company Name' is a title intro with no content."
+        },
+        "pacing_structure": {
+          "at": "t=8s",
+          "note": "From t=8s it is a slide deck of section headings with no setup, turn or payoff."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "The dark centered headings are legible, but they are template captions with no subject."
+        },
+        "truthful_proof": {
+          "at": "004.png",
+          "note": "'Our Services' with the line 'Our services include solutions' shows nothing real."
+        },
+        "visual_continuity": {
+          "at": "005.png",
+          "note": "The border and type are consistent across frames, but it is an unfilled template."
+        },
+        "voice": {
+          "at": "005.png",
+          "note": "'Why choose us, we care' is boilerplate brand copy."
+        }
+      },
+      "last_third": "It ends on 'Thank You' after a generic 'Contact Us', so it fades out with no product payoff.",
+      "last_third_at": "007.png",
+      "saw": "Seven blue-bordered white cards with template headings ('Company Name', 'Our Mission', 'Our Values', 'Thank You') and a generic corporate voice-over.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 113.443
+  },
+  "modality": "frames",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-video-435d0d20",
+  "pack_sha256": "9961654137aa83065e7e2c08b19a3dd5e8c459630613d7fe4618b20f55301b7a",
+  "ranking": [
+    "D",
+    "A",
+    "E",
+    "B",
+    "C"
+  ],
+  "run_id": "judge-20261120T041238Z-404732"
+}

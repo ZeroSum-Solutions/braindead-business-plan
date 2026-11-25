@@ -1,0 +1,513 @@
+{
+  "owner": "ZS Agent Business",
+  "records": [
+    {
+      "ai_generated": false,
+      "alias": "clip-IMG_0284",
+      "claim_flags": [
+        "says 'a million dollars a month': conflicts with the voice and claims rules; left out of every edit"
+      ],
+      "id": "ast_c33d681eb6701fa0b0e1",
+      "identifying_details": [],
+      "internal_use_ok": true,
+      "kind": "original",
+      "licence": "own recording (ZS Agent Business)",
+      "owner": "ZS Agent Business",
+      "people": [
+        {
+          "consent": "owner",
+          "name": "Devin",
+          "note": "own recording",
+          "role": "speaker, owner"
+        }
+      ],
+      "postable": true,
+      "recorded_by": "Devin",
+      "scope": "internal; public post needs the approval gate",
+      "third_party_material": false
+    },
+    {
+      "ai_generated": false,
+      "alias": "clip-IMG_0285",
+      "claim_flags": [
+        "says 'earns at least like 50K per month': conflicts with the voice and claims rules; left out of every edit"
+      ],
+      "id": "ast_9471a7329c6d29c3ad8d",
+      "identifying_details": [],
+      "internal_use_ok": true,
+      "kind": "original",
+      "licence": "own recording (ZS Agent Business)",
+      "owner": "ZS Agent Business",
+      "people": [
+        {
+          "consent": "owner",
+          "name": "Devin",
+          "note": "own recording",
+          "role": "speaker, owner"
+        },
+        {
+          "consent": "pending",
+          "name": "Meagan",
+          "note": "has not said yes to being posted; ask before any public post",
+          "role": "team member, on camera"
+        },
+        {
+          "consent": "pending",
+          "name": "Alex",
+          "note": "has not said yes to being posted; ask before any public post",
+          "role": "team member, on camera"
+        }
+      ],
+      "postable": false,
+      "recorded_by": "Devin",
+      "scope": "internal edit only; public post needs the approval gate and every person's consent",
+      "third_party_material": false
+    },
+    {
+      "ai_generated": false,
+      "alias": "clip-IMG_0286",
+      "claim_flags": [],
+      "id": "ast_90227728ba11b4910660",
+      "identifying_details": [],
+      "internal_use_ok": true,
+      "kind": "original",
+      "licence": "own recording (ZS Agent Business)",
+      "owner": "ZS Agent Business",
+      "people": [
+        {
+          "consent": "owner",
+          "name": "Devin",
+          "note": "own recording",
+          "role": "speaker, owner"
+        },
+        {
+          "consent": "pending",
+          "name": "Meagan",
+          "note": "has not said yes to being posted; ask before any public post",
+          "role": "team member, on camera"
+        },
+        {
+          "consent": "pending",
+          "name": "Alex",
+          "note": "has not said yes to being posted; ask before any public post",
+          "role": "team member, on camera"
+        }
+      ],
+      "postable": false,
+      "recorded_by": "Devin",
+      "scope": "internal edit only; public post needs the approval gate and every person's consent",
+      "third_party_material": false
+    },
+    {
+      "ai_generated": false,
+      "alias": "clip-IMG_0306",
+      "claim_flags": [],
+      "id": "ast_f3dd7cbab35e9d4d174f",
+      "identifying_details": [
+        "greeting card company"
+      ],
+      "internal_use_ok": true,
+      "kind": "original",
+      "licence": "own recording (ZS Agent Business)",
+      "owner": "ZS Agent Business",
+      "people": [
+        {
+          "consent": "owner",
+          "name": "Devin",
+          "note": "own recording",
+          "role": "speaker, owner"
+        },
+        {
+          "consent": "review_needed",
+          "name": "greeting-card lead (unnamed)",
+          "note": "not on camera and her voice is not captured; named nowhere in the footage",
+          "role": "described by Devin, not recorded"
+        }
+      ],
+      "postable": false,
+      "recorded_by": "Devin",
+      "scope": "internal edit only; public post needs the approval gate and every person's consent",
+      "third_party_material": false
+    },
+    {
+      "ai_generated": false,
+      "alias": "clip-IMG_0307",
+      "claim_flags": [],
+      "id": "ast_e7b48c9613a0b900a391",
+      "identifying_details": [
+        "greeting card company"
+      ],
+      "internal_use_ok": true,
+      "kind": "original",
+      "licence": "own recording (ZS Agent Business)",
+      "owner": "ZS Agent Business",
+      "people": [
+        {
+          "consent": "owner",
+          "name": "Devin",
+          "note": "own recording",
+          "role": "speaker, owner"
+        },
+        {
+          "consent": "review_needed",
+          "name": "greeting-card lead (unnamed)",
+          "note": "not on camera and her voice is not captured; named nowhere in the footage",
+          "role": "described by Devin, not recorded"
+        }
+      ],
+      "postable": false,
+      "recorded_by": "Devin",
+      "scope": "internal edit only; public post needs the approval gate and every person's consent",
+      "third_party_material": false
+    },
+    {
+      "ai_generated": false,
+      "alias": "clip-IMG_0308",
+      "claim_flags": [],
+      "id": "ast_2f240fe9d2a0c9bd0508",
+      "identifying_details": [
+        "greeting card company",
+        "1,500 cards",
+        "19 years in business",
+        "files stuck in Publisher"
+      ],
+      "internal_use_ok": true,
+      "kind": "original",
+      "licence": "own recording (ZS Agent Business)",
+      "owner": "ZS Agent Business",
+      "people": [
+        {
+          "consent": "owner",
+          "name": "Devin",
+          "note": "own recording",
+          "role": "speaker, owner"
+        },
+        {
+          "consent": "review_needed",
+          "name": "greeting-card lead (unnamed)",
+          "note": "unnamed, but 1,500 cards and 19 years could identify her to her customers; ask her or cut those lines",
+          "role": "described by Devin, not recorded"
+        }
+      ],
+      "postable": false,
+      "recorded_by": "Devin",
+      "scope": "internal edit only; public post needs the approval gate and every person's consent",
+      "third_party_material": false
+    },
+    {
+      "ai_generated": false,
+      "alias": "clip-IMG_0309",
+      "claim_flags": [],
+      "id": "ast_d0d84c9c64b27eabd82b",
+      "identifying_details": [
+        "greeting card company",
+        "1,500 cards",
+        "19 years in business",
+        "hand-created designs",
+        "files stuck in Publisher"
+      ],
+      "internal_use_ok": true,
+      "kind": "original",
+      "licence": "own recording (ZS Agent Business)",
+      "owner": "ZS Agent Business",
+      "people": [
+        {
+          "consent": "owner",
+          "name": "Devin",
+          "note": "own recording",
+          "role": "speaker, owner"
+        },
+        {
+          "consent": "review_needed",
+          "name": "greeting-card lead (unnamed)",
+          "note": "unnamed, but 1,500 cards, 19 years and her Publisher problem could identify her; ask her or cut those lines",
+          "role": "described by Devin, not recorded"
+        }
+      ],
+      "postable": false,
+      "recorded_by": "Devin",
+      "scope": "internal edit only; public post needs the approval gate and every person's consent",
+      "third_party_material": false
+    },
+    {
+      "ai_generated": false,
+      "alias": "clip-IMG_0310",
+      "claim_flags": [],
+      "id": "ast_f2b939e5e11293ec5977",
+      "identifying_details": [
+        "greeting card company",
+        "1,500 cards",
+        "19 years in business",
+        "files stuck in Publisher"
+      ],
+      "internal_use_ok": true,
+      "kind": "original",
+      "licence": "own recording (ZS Agent Business)",
+      "owner": "ZS Agent Business",
+      "people": [
+        {
+          "consent": "owner",
+          "name": "Devin",
+          "note": "own recording",
+          "role": "speaker, owner"
+        },
+        {
+          "consent": "review_needed",
+          "name": "greeting-card lead (unnamed)",
+          "note": "unnamed, but 1,500 cards and 19 years could identify her; ask her or cut those lines",
+          "role": "described by Devin, not recorded"
+        }
+      ],
+      "postable": false,
+      "recorded_by": "Devin",
+      "scope": "internal edit only; public post needs the approval gate and every person's consent",
+      "third_party_material": false
+    },
+    {
+      "ai_generated": false,
+      "alias": "clip-IMG_0311",
+      "claim_flags": [],
+      "id": "ast_ce90a145de313775db18",
+      "identifying_details": [],
+      "internal_use_ok": true,
+      "kind": "original",
+      "licence": "own recording (ZS Agent Business)",
+      "owner": "ZS Agent Business",
+      "people": [
+        {
+          "consent": "owner",
+          "name": "Devin",
+          "note": "own recording",
+          "role": "speaker, owner"
+        }
+      ],
+      "postable": true,
+      "recorded_by": "Devin",
+      "scope": "internal; public post needs the approval gate",
+      "third_party_material": false
+    },
+    {
+      "ai_generated": false,
+      "alias": "edit-A-take-5",
+      "claims_left_out": [
+        "million dollars a month (IMG_0284)"
+      ],
+      "id": "ast_77e029a8a95cd43e45de",
+      "inherits_from": [
+        "ast_f3dd7cbab35e9d4d174f",
+        "ast_e7b48c9613a0b900a391",
+        "ast_2f240fe9d2a0c9bd0508",
+        "ast_d0d84c9c64b27eabd82b",
+        "ast_f2b939e5e11293ec5977",
+        "ast_ce90a145de313775db18"
+      ],
+      "internal_use_ok": true,
+      "kind": "edit",
+      "licence": "own work (ZS Agent Business)",
+      "owner": "ZS Agent Business",
+      "people": [
+        {
+          "consent": "owner",
+          "name": "Devin",
+          "note": "own recording",
+          "role": "speaker, owner"
+        },
+        {
+          "consent": "review_needed",
+          "name": "greeting-card lead (unnamed)",
+          "note": "not on camera and her voice is not captured; named nowhere in the footage",
+          "role": "described by Devin, not recorded"
+        }
+      ],
+      "postable": false,
+      "scope": "internal review only; public post needs the approval gate and every person's consent",
+      "third_party_material": false
+    },
+    {
+      "ai_generated": false,
+      "alias": "edit-B-v1",
+      "claims_left_out": [
+        "earns at least like 50K per month (IMG_0285)"
+      ],
+      "id": "ast_fe8a20379facb52537c8",
+      "inherits_from": [
+        "ast_9471a7329c6d29c3ad8d",
+        "ast_90227728ba11b4910660",
+        "ast_d0d84c9c64b27eabd82b",
+        "ast_f2b939e5e11293ec5977",
+        "ast_ce90a145de313775db18"
+      ],
+      "internal_use_ok": true,
+      "kind": "edit",
+      "licence": "own work (ZS Agent Business)",
+      "owner": "ZS Agent Business",
+      "people": [
+        {
+          "consent": "owner",
+          "name": "Devin",
+          "note": "own recording",
+          "role": "speaker, owner"
+        },
+        {
+          "consent": "pending",
+          "name": "Meagan",
+          "note": "has not said yes to being posted; ask before any public post",
+          "role": "team member, on camera"
+        },
+        {
+          "consent": "pending",
+          "name": "Alex",
+          "note": "has not said yes to being posted; ask before any public post",
+          "role": "team member, on camera"
+        },
+        {
+          "consent": "review_needed",
+          "name": "greeting-card lead (unnamed)",
+          "note": "unnamed, but 1,500 cards, 19 years and her Publisher problem could identify her; ask her or cut those lines",
+          "role": "described by Devin, not recorded"
+        }
+      ],
+      "postable": false,
+      "scope": "internal review only; public post needs the approval gate and every person's consent",
+      "third_party_material": false
+    },
+    {
+      "ai_generated": false,
+      "alias": "edit-B-v2",
+      "claims_left_out": [
+        "earns at least like 50K per month (IMG_0285)"
+      ],
+      "id": "ast_207a75b8f21e019de3d1",
+      "inherits_from": [
+        "ast_9471a7329c6d29c3ad8d",
+        "ast_90227728ba11b4910660",
+        "ast_d0d84c9c64b27eabd82b",
+        "ast_f2b939e5e11293ec5977",
+        "ast_ce90a145de313775db18"
+      ],
+      "internal_use_ok": true,
+      "kind": "edit",
+      "licence": "own work (ZS Agent Business)",
+      "owner": "ZS Agent Business",
+      "people": [
+        {
+          "consent": "owner",
+          "name": "Devin",
+          "note": "own recording",
+          "role": "speaker, owner"
+        },
+        {
+          "consent": "pending",
+          "name": "Meagan",
+          "note": "has not said yes to being posted; ask before any public post",
+          "role": "team member, on camera"
+        },
+        {
+          "consent": "pending",
+          "name": "Alex",
+          "note": "has not said yes to being posted; ask before any public post",
+          "role": "team member, on camera"
+        },
+        {
+          "consent": "review_needed",
+          "name": "greeting-card lead (unnamed)",
+          "note": "unnamed, but 1,500 cards, 19 years and her Publisher problem could identify her; ask her or cut those lines",
+          "role": "described by Devin, not recorded"
+        }
+      ],
+      "postable": false,
+      "scope": "internal review only; public post needs the approval gate and every person's consent",
+      "third_party_material": false
+    },
+    {
+      "ai_generated": false,
+      "alias": "edit-B-v3",
+      "claims_left_out": [
+        "earns at least like 50K per month (IMG_0285)"
+      ],
+      "id": "ast_ad59885952d0febbe949",
+      "inherits_from": [
+        "ast_9471a7329c6d29c3ad8d",
+        "ast_90227728ba11b4910660",
+        "ast_d0d84c9c64b27eabd82b",
+        "ast_f2b939e5e11293ec5977",
+        "ast_ce90a145de313775db18"
+      ],
+      "internal_use_ok": true,
+      "kind": "edit",
+      "licence": "own work (ZS Agent Business)",
+      "owner": "ZS Agent Business",
+      "people": [
+        {
+          "consent": "owner",
+          "name": "Devin",
+          "note": "own recording",
+          "role": "speaker, owner"
+        },
+        {
+          "consent": "pending",
+          "name": "Meagan",
+          "note": "has not said yes to being posted; ask before any public post",
+          "role": "team member, on camera"
+        },
+        {
+          "consent": "pending",
+          "name": "Alex",
+          "note": "has not said yes to being posted; ask before any public post",
+          "role": "team member, on camera"
+        },
+        {
+          "consent": "review_needed",
+          "name": "greeting-card lead (unnamed)",
+          "note": "unnamed, but 1,500 cards, 19 years and her Publisher problem could identify her; ask her or cut those lines",
+          "role": "described by Devin, not recorded"
+        }
+      ],
+      "postable": false,
+      "scope": "internal review only; public post needs the approval gate and every person's consent",
+      "third_party_material": false
+    },
+    {
+      "ai_generated": false,
+      "alias": "edit-C-hook-15s",
+      "claims_left_out": [
+        "million dollars a month (IMG_0284)",
+        "earns at least like 50K per month (IMG_0285)"
+      ],
+      "id": "ast_5f2b41f30070d8ec146e",
+      "inherits_from": [
+        "ast_c33d681eb6701fa0b0e1",
+        "ast_9471a7329c6d29c3ad8d",
+        "ast_ce90a145de313775db18"
+      ],
+      "internal_use_ok": true,
+      "kind": "edit",
+      "licence": "own work (ZS Agent Business)",
+      "owner": "ZS Agent Business",
+      "people": [
+        {
+          "consent": "owner",
+          "name": "Devin",
+          "note": "own recording",
+          "role": "speaker, owner"
+        },
+        {
+          "consent": "pending",
+          "name": "Meagan",
+          "note": "has not said yes to being posted; ask before any public post",
+          "role": "team member, on camera"
+        },
+        {
+          "consent": "pending",
+          "name": "Alex",
+          "note": "has not said yes to being posted; ask before any public post",
+          "role": "team member, on camera"
+        }
+      ],
+      "postable": false,
+      "scope": "internal review only; public post needs the approval gate and every person's consent",
+      "third_party_material": false
+    }
+  ],
+  "schema": "footage-rights-v1"
+}

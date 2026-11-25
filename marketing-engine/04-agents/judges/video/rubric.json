@@ -1,0 +1,20 @@
+{
+ "type": "video",
+ "modality": "frames",
+ "unit": "A short video shown as still frames in time order with a timeline in seconds, plus any transcript text. Judge it as the video a phone viewer would watch with sound on.",
+ "calibration_brief": "Each item is a short video that a company or a founder made to explain or show something, shown as frames at the stated seconds plus a transcript. Score each as a video watched on a phone: does it open clearly, show real proof, hold together, read at phone size, move well and sound like a person?",
+ "dimensions": {
+  "opening_clarity": "By the first frames (t under 3 s) a viewer knows what this is and why to stay. Cite the first frame and the transcript line. A logo sting or slow intro caps this at 2.",
+  "truthful_proof": "The video shows the real thing: a real product, real screen, real person doing a real step, not stock or decoration. Cite the frame. Stock footage as proof caps this at 2.",
+  "visual_continuity": "Frames hold one visual system and one subject: cuts match, framing is stable, type and colour persist. Cite two frames that match or clash.",
+  "phone_readability": "On-screen text and key objects are large, high contrast and inside safe zones at phone size. Cite the smallest text.",
+  "pacing_structure": "A change every few seconds, a clear setup, turn and payoff, no dead stretches. Cite the timeline where the pace changes.",
+  "voice": "A person with a point of view; the transcript sounds spoken and specific, not a brand voice-over. Cite a line only this speaker would say."
+ },
+ "last_third": "the last third of the timeline: does it land on a payoff or a real ask, or fade out?",
+ "defects": [
+  "stock footage or abstract motion used as proof: caps truthful_proof at 2",
+  "centered caption text covering the subject or outside safe zones: caps phone_readability at 2",
+  "a long logo or title intro before any content: caps opening_clarity at 2"
+ ]
+}

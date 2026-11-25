@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: A question about Evensen Design's website",
+          "note": "Names the studio and topic clearly, and the first sentence immediately introduces Devin Wiggins and the about-page quote, with only a minor note that the subject does not mention the build offer."
+        },
+        "pacing_structure": {
+          "at": "How do new clients find you today?",
+          "note": "Follows why you, why now, the ask, and an easy way out with zero padding; the ask lands cleanly on its own line right before the opt-out."
+        },
+        "phone_readability": {
+          "at": "How do new clients find you today?",
+          "note": "Short paragraphs and a single-line question easy to answer on a phone, with a minor note that the raw URL in the first paragraph wraps awkwardly on a small screen."
+        },
+        "truthful_proof": {
+          "at": "We have no result to cite yet.",
+          "note": "Pairs a real checkable studio name, URL, and verbatim about-page quote with a blunt, reference-worthy admission that there are no results to cite yet."
+        },
+        "visual_continuity": {
+          "at": "We'd build your site, portfolio and booking, and you'd approve everything before it goes live.",
+          "note": "Keeps one consistent, plain-spoken thread from greeting to sign-off with no template artifacts, only slightly abrupt in how the final sentence of paragraph two lands."
+        },
+        "voice": {
+          "at": "We have no result to cite yet.",
+          "note": "Reads like a candid founder writing directly to another person rather than a marketer, with only slightly stiff phrasing in 'one line is why I picked your studio'."
+        }
+      },
+      "last_third": "Closes cleanly with a single direct question, a plain one-word opt-out ('reply \"no\"'), and a bare name sign-off without filler pleasantries.",
+      "last_third_at": "If you would rather not hear from me again, reply \"no\" and I will stop.",
+      "saw": "A short plain-text cold email from Devin Wiggins to Erica at Evensen Design quoting her about page with its URL, explaining the three-friends agent build with explicit approval and no results claimed yet, asking how new clients find her, and offering a one-word opt-out.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: A website and booking page for your studio",
+          "note": "States the offer clearly up front without clickbait, with a minor note that Devin does not introduce himself by name until the second paragraph."
+        },
+        "pacing_structure": {
+          "at": "One small question: do most enquiries reach you by email or through Instagram?",
+          "note": "Moves briskly through why you, why now, offer with honest caveat, ask, and opt-out, landing the ask cleanly right before the exit."
+        },
+        "phone_readability": {
+          "at": "One small question: do most enquiries reach you by email or through Instagram?",
+          "note": "Short, scannable paragraphs and a reference-worthy binary question that a busy studio owner can answer in a single word on a phone."
+        },
+        "truthful_proof": {
+          "at": "We are early, so I can't promise results.",
+          "note": "Quotes a specific about-page line and explicitly refuses to promise unproven outcomes, with only a minor note that the studio name and URL are not included."
+        },
+        "visual_continuity": {
+          "at": "Your about page says you \"design rooms that feel lived in, not staged.\" That line stayed with me.",
+          "note": "Flows smoothly from the opening quote into who is writing, what they would build, and the single ask without any template seams or tone shifts."
+        },
+        "voice": {
+          "at": "I would rather show you a working draft than describe one.",
+          "note": "Warm, direct founder voice with a standout line worth keeping as a reference because it sounds like a builder speaking to a peer."
+        }
+      },
+      "last_third": "Ends with a crisp binary question, a low-friction 'no thanks' opt-out, and a plain sign-off that makes replying or declining effortless.",
+      "last_third_at": "If this isn't useful, reply \"no thanks\" and I won't write again.",
+      "saw": "A short plain-text cold email from Devin Wiggins to Maria Okafor opening with an about-page quote, introducing the three-friends agent venture and website/portfolio/booking offer without promising results, asking a binary question about enquiries, and offering an easy opt-out.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Did you know your next client is searching right now?",
+          "note": "Vague clickbait subject and rhetorical-question opener do not say who is writing or what the email is about, and omit the studio's about page."
+        },
+        "pacing_structure": {
+          "at": "Small question: what is the hardest part of getting a new enquiry onto your calendar today?",
+          "note": "The ask lands in the right spot before the opt-out, but the opening skips 'why you' entirely in favor of generic marketing padding."
+        },
+        "phone_readability": {
+          "at": "Small question: what is the hardest part of getting a new enquiry onto your calendar today?",
+          "note": "Paragraphs are short and jargon-free, with one specific defect that the open-ended question takes more effort to answer on a phone than a quick factual reply."
+        },
+        "truthful_proof": {
+          "at": "Did you know that most people choose a designer long before they ever make contact?",
+          "note": "Asserts an unproven generalization with no checkable detail, studio name, or real quote from the recipient."
+        },
+        "visual_continuity": {
+          "at": "Good advice for any studio is simple: make it easy to be found, easy to book and easy to hear back from.",
+          "note": "Jarring shift from generic unsolicited advice and an unfilled '[First name]' placeholder into the personal 'Three friends and I' paragraph."
+        },
+        "voice": {
+          "at": "Good advice for any studio is simple: make it easy to be found, easy to book and easy to hear back from.",
+          "note": "Reads like stock cold-outreach copy lecturing the recipient rather than a real person writing to a studio owner."
+        }
+      },
+      "last_third": "The closing third is the plainest part of the draft, pairing a direct question with a simple 'no thanks' opt-out and 'Best,' sign-off.",
+      "last_third_at": "If this is not for you, reply \"no thanks\" and I will not write again.",
+      "saw": "A plain-text cold email template with an unfilled first-name bracket that opens with a rhetorical marketing question and generic studio advice instead of an about-page quote, pitches the three-friends agent build, asks an open-ended question, and ends with an opt-out.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: A website, portfolio and booking build for your studio",
+          "note": "Subject clearly states what the email is about, with one specific defect that the opener uses an unfilled placeholder and never introduces who is writing."
+        },
+        "pacing_structure": {
+          "at": "We would be glad to explore how this could work for you. Would you like to see a short sample?",
+          "note": "Includes the core beats and lands the ask near the end, with one defect of filler phrasing ('We would be glad to explore...') and a detached footer opt-out."
+        },
+        "phone_readability": {
+          "at": "Would you like to see a short sample?",
+          "note": "Short lines and a simple yes/no ask, though the bulleted pitch format reads like bulk marketing mail on a phone."
+        },
+        "truthful_proof": {
+          "at": "I read this line on your about page: \"[one line from the studio's about page]\".",
+          "note": "Avoids hype claims, but contains zero actual checkable detail because the owner name and about-page quote are left as unfilled placeholders."
+        },
+        "visual_continuity": {
+          "at": "- A website that helps new clients find you",
+          "note": "Breaks the person-to-person thread by dropping a bulleted brochure list in the middle and relegating the opt-out below the sign-off."
+        },
+        "voice": {
+          "at": "- A portfolio that shows your work clearly",
+          "note": "Benefit bullets paired with 'Dear [Owner name]' and 'Best regards' create a stiff template tone, capping voice at 2."
+        }
+      },
+      "last_third": "Fades into generic corporate phrasing ('We would be glad to explore...', 'Best regards') and tacks the opt-out underneath the signature like a compliance footer.",
+      "last_third_at": "To opt out, reply \"no thanks\" and I will not write again.",
+      "saw": "A formal cold email template addressed to '[Owner name]' with an unfilled about-page quote placeholder, a three-bullet list of deliverables, a generic closing question to see a sample, a 'Best regards' sign-off, and an opt-out line below the signature.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Your studio deserves the best website on the market",
+          "note": "Sales-hype subject does not say who is writing or what the offer actually is, and the opener pairs an unfilled placeholder with stock flattery."
+        },
+        "pacing_structure": {
+          "at": "Small question: do clients book you straight from your site today?",
+          "note": "The ask lands right before the opt-out, but the middle is padded with empty boasts instead of a grounded reason to reply."
+        },
+        "phone_readability": {
+          "at": "Small question: do clients book you straight from your site today?",
+          "note": "Paragraphs are short and the yes/no question is easy to answer on a phone, though the body is cluttered with sales fluff."
+        },
+        "truthful_proof": {
+          "at": "It is game-changing, and it is revolutionary for studios like yours.",
+          "note": "Uses banned hype claims ('game-changing', 'revolutionary') plus 'best solution you will find anywhere' and 'works for everyone' with zero proof, making it misleading."
+        },
+        "visual_continuity": {
+          "at": "It is the best solution you will find anywhere, and it works for everyone.",
+          "note": "Clashes badly between an unfilled personalization placeholder, loud promotional superlatives, and a sudden low-key 'Small question' at the end."
+        },
+        "voice": {
+          "at": "We will build you a stunning website, a portfolio that wins work and a booking page that fills your calendar.",
+          "note": "Reads like spam copywriting full of hollow superlatives rather than a real founder writing to a studio owner."
+        }
+      },
+      "last_third": "Ends with a simple yes/no question and a blunt opt-out ('never write again'), which feels abrupt after two paragraphs of overblown sales hype.",
+      "last_third_at": "Reply \"no thanks\" and I will never write again.",
+      "saw": "A hype-heavy cold email template with unfilled name and about-page placeholders claiming the product is game-changing, revolutionary, and the best solution anywhere that works for everyone, followed by a short booking question and opt-out.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 94.214
+  },
+  "modality": "text",
+  "model": "gemini-4-neon-medium",
+  "pack_id": "run-email-e48b5a2a",
+  "pack_sha256": "ec33f2b6bdb9898c32047f03d0bc79e5b2c6ab22a58c82a8777075010b993f2f",
+  "ranking": [
+    "B",
+    "A",
+    "D",
+    "C",
+    "E"
+  ],
+  "run_id": "judge-20261120T070349Z-086259"
+}

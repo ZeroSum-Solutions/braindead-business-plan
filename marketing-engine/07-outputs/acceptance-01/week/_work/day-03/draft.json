@@ -1,0 +1,60 @@
+{
+  "front": {
+    "date": "2026-11-25",
+    "day": 3,
+    "ending_known": true,
+    "ending_type": "stakes",
+    "event": "evt_8ec1d87f2667228d0b21",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "short",
+    "pillar": "decisions",
+    "target_seconds": 35
+  },
+  "lint_rounds": [
+    {
+      "errors": [],
+      "round": 0
+    }
+  ],
+  "sections": {
+    "caption": "We wrote down that our canvas would never be sold. The same day, we reversed it.",
+    "check_before_posting": [
+      "The log entries on screen show no product, company or person names.",
+      "Both log dates on screen read 2026-11-17.",
+      "No shot or cut shows Meagan.",
+      "The spoken ending and the last on-screen text match the Ending wording."
+    ],
+    "cuts": "0:00 close shot of the decision log entry on a laptop screen, under 'Our test app became the product' and 'We're three friends building a company in public' | 0:07 builder at the laptop, canvas open on the screen, under 'Our canvas started as a private app' and 'Study and testing only, never sold' | 0:12 close shot of the two log entries with the same date in frame, under 'Then, the same day, we reversed that' to 'Honestly, that surprised us' | 0:19 screen capture of the canvas in use, under 'Now the canvas is part of the product' and 'It has to get light' | 0:23 screen capture of the canvas in use, slower pace, under 'And it has to do what a business needs' to 'We use it to market ourselves too' | 0:30 builder at the laptop, turning to the camera, under the ending",
+    "endings": [
+      {
+        "label": "",
+        "text": "Tomorrow, a Thanksgiving look at how we film. No studio, no director. What do you think we film with?",
+        "when": "Always: the next topic is known."
+      }
+    ],
+    "first_line": "Our test app became the product.",
+    "onscreen_hook": "Our test app became the product.",
+    "onscreen_text": [
+      "0:03 Day 3",
+      "0:13 Decision log, 2026-11-17",
+      "0:33 What do you think we film with?"
+    ],
+    "picture": "Close shot of the decision log entry on a laptop screen.",
+    "script": "Our test app became the product. We're three friends building a company in public, one video a day. Our canvas started as a private app. Study and testing only, never sold. Then, the same day, we reversed that. Both notes carry the same date. Honestly, that surprised us. Now the canvas is part of the product. It has to get light. And it has to do what a business needs to market itself. Websites, video and 3D, not only code for sites. We use it to market ourselves too.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical 9:16. Close on the laptop screen, then a medium shot of the builder at the laptop. Keep faces and names out of the log text.",
+      "list": [
+        "Close shot of the decision log entry on a laptop screen, the reversal line readable",
+        "Builder at the laptop, canvas open on the screen",
+        "Close shot of both log entries, the shared date 2026-11-17 in frame",
+        "Screen capture of the canvas in use, steady pace",
+        "Screen capture of the canvas in use, slower pace, no product names visible",
+        "Builder at the laptop turning to the camera for the ending"
+      ],
+      "location": "The team's usual work desk, indoors, natural light."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+ "ok": true,
+ "video": "media/smosh-bw6R-NPixsw.mp4",
+ "start": 0,
+ "end": 19.514,
+ "fps": 29.97,
+ "cuts": [
+  { "t": 1.068, "frame": 32, "change": 95.1 },
+  { "t": 3.103, "frame": 93, "change": 80.9 },
+  { "t": 5.372, "frame": 161, "change": 86.4 },
+  { "t": 6.74, "frame": 202, "change": 48.1 },
+  { "t": 7.608, "frame": 228, "change": 50.2 },
+  { "t": 9.109, "frame": 273, "change": 95 },
+  { "t": 10.577, "frame": 317, "change": 74.9 },
+  { "t": 12.246, "frame": 367, "change": 50 },
+  { "t": 13.68, "frame": 410, "change": 48.8 },
+  { "t": 15.649, "frame": 469, "change": 48.6 },
+  { "t": 17.417, "frame": 522, "change": 59.4 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 1.068, "seconds": 1.07 },
+  { "start": 1.068, "end": 3.103, "seconds": 2.04 },
+  { "start": 3.103, "end": 5.372, "seconds": 2.27 },
+  { "start": 5.372, "end": 6.74, "seconds": 1.37 },
+  { "start": 6.74, "end": 7.608, "seconds": 0.87 },
+  { "start": 7.608, "end": 9.109, "seconds": 1.5, "continues": 3 },
+  { "start": 9.109, "end": 10.577, "seconds": 1.47 },
+  { "start": 10.577, "end": 12.246, "seconds": 1.67 },
+  { "start": 12.246, "end": 13.68, "seconds": 1.43 },
+  { "start": 13.68, "end": 15.649, "seconds": 1.97 },
+  { "start": 15.649, "end": 17.417, "seconds": 1.77, "continues": 8 },
+  { "start": 17.417, "end": 19.514, "seconds": 2.1 }
+ ],
+ "_meta": { "version": "0.9.72", "latestVersion": "0.9.72", "updateAvailable": false, "checkedAt": "2026-11-20T08:55:19.192Z", "skillsOutdated": 2, "skillsMissing": 0 }
+}

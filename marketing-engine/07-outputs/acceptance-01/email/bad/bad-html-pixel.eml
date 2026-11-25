@@ -1,0 +1,29 @@
+From: Devin Wiggins <devin@zerosumsolutions.com>
+To: sam.rivera@recipient.invalid
+Reply-To: devin@zerosumsolutions.com
+Subject: What we are building
+Date: Thu, 19 Nov 2026 09:00:00 +0000
+Message-ID: <de9570d0ec26f1bde6b5@zs-draft.invalid>
+X-ZS-Draft-Id: warm-referral-1
+X-ZS-Kind: warm
+X-ZS-Segment: warm-referral
+X-ZS-Step: 1
+X-ZS-Recipient-Ref: ref:fixture-warm-1
+X-ZS-Fixture: true
+X-ZS-Expect-Fail: E01
+X-ZS-Relationship-Ref: rel:fixture-warm-1
+X-ZS-Relationship-Text:
+ We sat next to each other at the Eastside makers market last spring
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=utf-8
+
+Hi Sam, see below.
+
+--b1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Hi Sam,</p><img src="https://t.example/p.gif"></body></html>
+--b1--

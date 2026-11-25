@@ -1,0 +1,59 @@
+{
+  "front": {
+    "date": "2026-11-27",
+    "day": 5,
+    "ending_known": true,
+    "ending_type": "question",
+    "event": "evt_53c54a3a3f88714dc1c1",
+    "evidence": [
+      "human: build record `marketing-engine/07-outputs/acceptance-01/intel/digest.json` and `data/hooks.jsonl` in the working tree"
+    ],
+    "format": "short",
+    "pillar": "build",
+    "target_seconds": 38
+  },
+  "lint_rounds": [
+    {
+      "errors": [],
+      "round": 0
+    }
+  ],
+  "sections": {
+    "caption": "We scanned public short-video channels for outliers and saved 81 lines as shapes to study, never to copy.",
+    "check_before_posting": [
+      "The numbers on screen match the intel run output: 59 outliers, 81 saved lines, 59 titles and 22 first description lines.",
+      "The final spoken question matches the last on-screen text word for word.",
+      "No channel name, creator name or product name is readable in the screen capture.",
+      "Nobody is on camera except the builder at the laptop."
+    ],
+    "cuts": "0:00-0:06 close-up of the laptop screen showing the intel run output: the list of outliers and the saved lines (under 'Saving 81 lines, copying zero' and 'We're three friends building a company in public'). 0:06-0:16 screen capture of the outlier list scrolling, count of 59 visible (under 'Our intel step scanned' through 'The first run found 59'). 0:16-0:25 screen capture of the saved lines list (under 'We kept their lines' through 'We haven't checked what anyone says out loud'). 0:25-0:33 over-the-shoulder of a builder scrolling the results at the laptop (under 'So we doubt a title' and 'You can still study what works'). 0:33-0:38 back to the screen capture of the saved lines (under the closing question).",
+    "endings": [
+      {
+        "label": "",
+        "text": "On another channel, what do you check first: the title or the first description line?",
+        "when": ""
+      }
+    ],
+    "first_line": "Saving 81 lines, copying zero",
+    "onscreen_hook": "Saving 81 lines, copying zero",
+    "onscreen_text": [
+      "0:04 Day 5",
+      "0:16 59 titles + 22 first description lines",
+      "0:33 On another channel, what do you check first: the title or the first description line?"
+    ],
+    "picture": "Close-up of the laptop screen showing the intel run output: the list of outliers and the saved lines.",
+    "script": "Saving 81 lines, copying zero. We're three friends building a company in public, one video a day. Our intel step scanned public short-video channels for outliers. An outlier is a video that beat its own channel's median upload. The first run found 59. We kept their lines as shapes to study, never to copy. They're titles and description lines. We haven't checked what anyone says out loud. So we doubt a title tells the whole story. You can still study what works on other channels without copying anyone.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical 9:16. Laptop screen fills the frame for the screen captures. Over-the-shoulder of the builder for the scrolling shot.",
+      "list": [
+        "Close-up of the laptop screen showing the intel run output: the list of outliers and the saved lines (first frame, hold about 6 seconds).",
+        "Screen capture of the outlier list scrolling slowly, with the count of 59 visible.",
+        "Screen capture of the saved lines list, with the 59 titles and 22 first description lines visible.",
+        "Over-the-shoulder of a builder scrolling the results at the laptop.",
+        "Return to the saved lines screen capture for the closing question."
+      ],
+      "location": "The builder's desk, with the laptop showing the intel run output."
+    }
+  }
+}

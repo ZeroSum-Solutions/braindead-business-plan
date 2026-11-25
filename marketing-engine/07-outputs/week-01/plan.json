@@ -1,0 +1,761 @@
+{
+  "schema": "week-plan-v1",
+  "week": "week-01",
+  "timezone": "America/Los_Angeles",
+  "window": {
+    "from": "2026-11-23",
+    "to": "2026-11-29"
+  },
+  "status": "proposal: the team accepts or changes it at the Mon 2026-11-23 review. Nothing here posts, sends or spends.",
+  "sources": {
+    "brief": "BRIEF.md",
+    "decisions": "meeting/decisions.md",
+    "playbook": "marketing-engine/00-research/reference-videos/PLAYBOOK.md",
+    "footage_index": "marketing-engine/07-outputs/phone-edits/footage-index.json",
+    "footage_rights": "marketing-engine/07-outputs/phone-edits/rights.json",
+    "transcripts": "per-clip Whisper text from the phone-edit run (scratchpad, not in git); quoted lines below were checked against them",
+    "events": "marketing-engine/data/events.jsonl",
+    "aeo_baseline": "research/07-aeo-baseline/baseline-2026-11-19.md",
+    "offers": "marketing-engine/07-outputs/week-01/offers.md"
+  },
+  "first_public_post": {
+    "decided": false,
+    "where_open": "BRIEF.md section 7a ('The first post date is open') and section 2 (public campaign date open, ZAB-53)",
+    "rule": "Production dates below are fixed. Publish dates are not. Each asset has a slot number. When a person records the first-post date P, slot n goes out on P + (n - 1) days, unless the team reorders. A slot may go out only after its last production date (edit, QC and approval need a day): run check.py --first-post YYYY-MM-DD to test a proposed date. With this calendar the earliest first post is Wed 2026-11-25 (slot 1 is edited Tue 24). Every countdown label is computed from the real publish date at render time."
+  },
+  "countdown": {
+    "label_format": "{n} days left",
+    "target_date": "2027-01-14",
+    "target_meaning": "build complete plus friends-and-family soft launch (BRIEF.md section 2, ZAB-45). Public go-live is 2027-01-27; the label never claims that date.",
+    "anchor_check": {
+      "2026-11-17": 58,
+      "2026-11-19": 56
+    },
+    "filmed_stamp": "When the footage is older than the publish date, the first scene carries a small 'Filmed Nov 19' style stamp, so the label and the footage never disagree.",
+    "not_used": "'Day N' labels are not used in week one. The brief's 'Day 1 of 58' counts from Nov 17 (Devin's preferred hook, ZAB-17); the engine calendar counts 'Day 1 of 66' from Nov 23; the phone edits use 'N days left'. PLAYBOOK R5 says one device per series. The team picks at the Nov 23 review; until then this plan uses 'N days left' because it is true on any publish date before Jan 14.",
+    "after_target": "The label shows only while N is 1 or more (publish dates up to 2027-01-13). On and after Jan 14 there is no countdown label until the team picks one (open)."
+  },
+  "consent": {
+    "source": "meeting/decisions.md 2026-11-17 20:28 ZAB-3 correction; 03-pipelines/script/rules.json meagan_on_camera_days (empty today); phone-edits/rights.json",
+    "meagan": "Not a public face. She may appear in the first OR the last video only, after her yes for that video is recorded (rules.json meagan_on_camera_days). Until then she is in no picture, cut or shot list. She may be named in speech. Week one: only slot 1 (the first video) can include her.",
+    "alex": "Status pending in rights.json. Any asset that shows Alex holds until his yes to being posted is on the ticket.",
+    "greeting_card_lead": "review_needed in rights.json. Her business details (1,500 cards, 19 years, Publisher files) stay out unless she gives written permission on the ticket (claims rule 5). The permission request is a send to a real person: draft held in drafts/, a person sends it.",
+    "money_lines": "IMG_0284 'a million dollars a month' and IMG_0285 '50K per month' stay out of every cut (claims rule 2)."
+  },
+  "brand_flags": {
+    "name_approved": false,
+    "price_approved": false,
+    "note": "From 05-brand/brand.json. No product name and no price on screen or in speech while false."
+  },
+  "assets": [
+    {
+      "id": "W1-01",
+      "slot": 1,
+      "title": "Three friends, one deadline",
+      "story": "The Nov 17 kickoff (58 days to Jan 14) and the Nov 19 first sales call verdict, both on Devin's own phone.",
+      "sources": [
+        "clip-IMG_0284",
+        "clip-IMG_0285",
+        "clip-IMG_0311",
+        "edit-C-hook-15s",
+        "evt_73cc1d1c898db01a450e",
+        "BRIEF.md section 7a"
+      ],
+      "footage": "existing",
+      "footage_detail": "Re-cut of edit C (ast_5f2b41f30070d8ec146e) as C v2. The default cut uses only Devin-only clips (IMG_0284, IMG_0311). The table line from IMG_0285 is added only if both Meagan and Alex say yes to that exact excerpt, and only if this video really is the first public post.",
+      "people_on_camera": [
+        "Devin",
+        "Alex (only if his yes to the IMG_0285 excerpt is recorded)",
+        "Meagan (only if her yes for the first video is recorded)"
+      ],
+      "recipe": [
+        "R7",
+        "R1",
+        "R12",
+        "R5"
+      ],
+      "recipe_note": "Hook test per PLAYBOOK section 3C: same body and ending, only the first 2 s change (stakes first, verdict first, premise label).",
+      "fixes": [
+        "Remove '58 DAYS LEFT' at frame 0, '56 DAYS LEFT' on the IMG_0311 segment and the 'DAY 03' end card: none is true on any week-one date",
+        "Corner label from the publish date, after the hook, small",
+        "'Filmed Nov 17' on the IMG_0284 scene and 'Filmed Nov 19' on the IMG_0311 scenes",
+        "Phrase cards in sentence case",
+        "Hold the miracle line 1.5 s, hard cut; the question goes in the post text (PLAYBOOK 3C)",
+        "Three variants differ only in the first 2 s"
+      ],
+      "format": "moment",
+      "target_seconds": 12,
+      "audience": "Everyday viewers and solo starters who might follow a 58-day build",
+      "offer": "new_business_launch",
+      "hook_variants": [
+        "58 days to build a company",
+        "Oh my gosh, that was terrible",
+        "Three friends, one 58-day deadline"
+      ],
+      "on_screen": [
+        "Filmed Nov 17",
+        "Filmed Nov 19"
+      ],
+      "endings": [
+        "Would you take the next call?"
+      ],
+      "ending_known": true,
+      "post_text": "Nov 17 we gave ourselves 58 days to build a company that lets anyone build a business from nothing. Nov 19 I took my first sales call. Would you take the next one?",
+      "production": {
+        "edit": "2026-11-24",
+        "film": null
+      },
+      "gates": [
+        "Default cut: Devin only, no other consent needed",
+        "Table excerpt only with Meagan yes for the first video and Alex yes, both to the exact IMG_0285 20.7-25.3 excerpt, and only if slot 1 is the first public post",
+        "approval gate on the exact file and post text"
+      ],
+      "next_step": "Mon review: Meagan and Alex answer on the exact IMG_0285 excerpt; the team picks the first hook variant. Tue: Video Editor renders the three variants of the default cut (and the table version only with both yeses); QC; Gatekeeper opens one approval per variant that will post.",
+      "cuts": {
+        "default": [
+          {
+            "clip": "IMG_0284",
+            "start": 1.3,
+            "end": 3.8,
+            "picture": [
+              "Devin"
+            ],
+            "voice": [
+              "Devin"
+            ],
+            "says": "We got 58 days to build a company",
+            "note": "End before 'that makes a million dollars a month'; check by ear."
+          },
+          {
+            "clip": "IMG_0311",
+            "start": 0.0,
+            "end": 4.7,
+            "picture": [
+              "Devin"
+            ],
+            "voice": [
+              "Devin"
+            ],
+            "says": "oh my gosh that was terrible oh man I need help"
+          },
+          {
+            "clip": "IMG_0311",
+            "start": 16.9,
+            "end": 20.5,
+            "picture": [
+              "Devin"
+            ],
+            "voice": [
+              "Devin"
+            ],
+            "says": "if this happens is gonna be a miracle",
+            "note": "Hold the face about 1.5 s after 'miracle', then cut hard (PLAYBOOK 3C)."
+          }
+        ],
+        "if_consent": {
+          "needs": [
+            "Meagan yes for the first video",
+            "Alex yes"
+          ],
+          "insert_after": 0,
+          "segments": [
+            {
+              "clip": "IMG_0285",
+              "start": 20.7,
+              "end": 25.3,
+              "picture": [
+                "Devin",
+                "Meagan",
+                "Alex"
+              ],
+              "voice": [
+                "Devin",
+                "Meagan",
+                "Alex"
+              ],
+              "says": "58 days to build a company that lets anyone build a business from nothing",
+              "note": "Speaker and faces not verified frame by frame; treat all three as present until checked."
+            }
+          ]
+        }
+      },
+      "viewer_action": "None in week one: the post asks a question. No link until the ZAB-38 solo offer page is live."
+    },
+    {
+      "id": "W1-02",
+      "slot": 2,
+      "title": "Take 5",
+      "story": "Nov 19: five takes of the same pre-call intro, then 'that was terrible' after the call.",
+      "sources": [
+        "clip-IMG_0306",
+        "clip-IMG_0307",
+        "clip-IMG_0308",
+        "clip-IMG_0309",
+        "clip-IMG_0310",
+        "clip-IMG_0311",
+        "edit-A-take-5"
+      ],
+      "footage": "existing",
+      "footage_detail": "Re-cut of edit A (ast_77e029a8a95cd43e45de) as A v2. Devin only on camera. Takes in recorded order, labelled 'Rehearsals' with no ordinals. The default cut mutes and drops the captions of every lead detail and shows a '(business cut)' card instead.",
+      "people_on_camera": [
+        "Devin"
+      ],
+      "recipe": [
+        "R2",
+        "R6",
+        "R12",
+        "R5"
+      ],
+      "fixes": [
+        "Takes in recorded order: IMG_0309 (18:07:02Z) before IMG_0310 (18:09:39Z); label them 'Rehearsals', no ordinals; no take shown twice",
+        "Trim the duplicated setup in rungs 2 and 3 so the rungs shorten, with one longer rung",
+        "Drop the per-take zoom; test one punch-in only, on the admission line",
+        "Keep the 0.95 s silence after 'After the call' as the one R6 beat",
+        "End on the held reaction about 1.5 s; test the question on a card versus in the post text",
+        "Replace the baked-in '56 DAYS LEFT' cards with the publish-date label plus 'Filmed Nov 19'",
+        "Aim for 30-40 s"
+      ],
+      "format": "short",
+      "target_seconds": 35,
+      "audience": "Founders and small-business owners who dread sales calls",
+      "offer": "established_studio",
+      "hook_variants": [
+        "Take 1"
+      ],
+      "on_screen": [
+        "Rehearsals",
+        "(business cut)",
+        "After the call",
+        "Filmed Nov 19"
+      ],
+      "endings": [
+        "How do you get better at sales calls?"
+      ],
+      "ending_known": true,
+      "post_text": "Five tries at one sentence before my first sales call. How do you get better at sales calls?",
+      "production": {
+        "edit": "2026-11-24",
+        "film": null
+      },
+      "gates": [
+        "Greeting-card lead: every detail in rights.json (business type, 1,500 cards, 19 years, hand-created designs, Publisher files) stays muted and out of captions unless she gives written OK on the ticket; QC listens to the rendered audio and reads the captions for each one",
+        "approval gate"
+      ],
+      "next_step": "Tue: Video Editor builds A v2 with the fixes; Devin sends the held permission draft only if he chooses to; QC; Gatekeeper opens the approval.",
+      "cuts": {
+        "default": [
+          {
+            "clip": "IMG_0306",
+            "start": 0.9,
+            "end": 4.8,
+            "picture": [
+              "Devin"
+            ],
+            "voice": [
+              "Devin"
+            ],
+            "says": "have a call here in a second with a warm lead",
+            "details_checked": {
+              "greeting card company": "absent"
+            }
+          },
+          {
+            "clip": "IMG_0307",
+            "start": 3.6,
+            "end": 8.0,
+            "picture": [
+              "Devin"
+            ],
+            "voice": [
+              "Devin"
+            ],
+            "says": "about to have a call with an individual who owns a greeting card company",
+            "details_checked": {
+              "greeting card company": "redacted"
+            },
+            "note": "Trim the end before 'I think she was using an older software'."
+          },
+          {
+            "clip": "IMG_0308",
+            "start": 3.1,
+            "end": 9.4,
+            "picture": [
+              "Devin"
+            ],
+            "voice": [
+              "Devin"
+            ],
+            "says": "about to have a call with an individual who owns a greeting card company",
+            "details_checked": {
+              "greeting card company": "redacted",
+              "1,500 cards": "absent",
+              "19 years in business": "absent",
+              "files stuck in Publisher": "absent"
+            }
+          },
+          {
+            "clip": "IMG_0309",
+            "start": 1.4,
+            "end": 8.9,
+            "picture": [
+              "Devin"
+            ],
+            "voice": [
+              "Devin"
+            ],
+            "says": "I'm not really good at calls, I'm worse in person",
+            "details_checked": {
+              "greeting card company": "absent",
+              "1,500 cards": "absent",
+              "19 years in business": "absent",
+              "hand-created designs": "absent",
+              "files stuck in Publisher": "absent"
+            }
+          },
+          {
+            "clip": "IMG_0309",
+            "start": 106.0,
+            "end": 110.8,
+            "picture": [
+              "Devin"
+            ],
+            "voice": [
+              "Devin"
+            ],
+            "says": "hear her workflow, kind of assess from there. Man, wish me luck",
+            "details_checked": {
+              "greeting card company": "absent",
+              "1,500 cards": "absent",
+              "19 years in business": "absent",
+              "hand-created designs": "absent",
+              "files stuck in Publisher": "absent"
+            }
+          },
+          {
+            "clip": "IMG_0310",
+            "start": 3.3,
+            "end": 7.8,
+            "picture": [
+              "Devin"
+            ],
+            "voice": [
+              "Devin"
+            ],
+            "says": "about to have a call with an individual who owns like a greeting card company",
+            "details_checked": {
+              "greeting card company": "redacted",
+              "1,500 cards": "redacted",
+              "19 years in business": "absent",
+              "files stuck in Publisher": "absent"
+            },
+            "note": "The '1,500' falls near the end; redact it if any part is inside the range. Recorded last (18:09:39Z), after IMG_0309."
+          },
+          {
+            "clip": "IMG_0311",
+            "start": 0.0,
+            "end": 4.7,
+            "picture": [
+              "Devin"
+            ],
+            "voice": [
+              "Devin"
+            ],
+            "says": "oh my gosh that was terrible oh man I need help"
+          },
+          {
+            "clip": "IMG_0311",
+            "start": 6.7,
+            "end": 10.4,
+            "picture": [
+              "Devin"
+            ],
+            "voice": [
+              "Devin"
+            ],
+            "says": "I need some professional help"
+          }
+        ],
+        "if_consent": {
+          "needs": [
+            "Greeting-card lead written OK on the ticket"
+          ],
+          "unredact": "the same segments without the mutes"
+        }
+      },
+      "viewer_action": "None in week one. A person may add https://zerosumsolutions.com/book to the caption only after the test booking passes; the profile link is the launch page, not /book."
+    },
+    {
+      "id": "W1-03",
+      "slot": 3,
+      "title": "Picking a name",
+      "story": "Mon Nov 23 review: each person brings 5 name ideas and the team picks one of 15 (ZAB-51).",
+      "sources": [
+        "evt_4470b7b0dc40bfd4e5db",
+        "meeting/decisions.md 2026-11-17 19:44 Q15 and 20:07 ZAB-51"
+      ],
+      "footage": "shot_list",
+      "shots": [
+        "Phone propped at the end of the table, locked, framed on Devin's side only (and Alex's only if he said yes before recording)",
+        "Close on the idea cards, cropped or out of focus so no idea is readable",
+        "Close on Devin saying the outcome to the lens, after the pick, with no name in it",
+        "Hands moving the cards, as cover",
+        "Hold 3 s on Devin's reaction after the pick"
+      ],
+      "people_on_camera": [
+        "Devin",
+        "Alex (if his yes is recorded)"
+      ],
+      "camera_rule": "Set before recording: frame Meagan out, and Alex out unless he said yes. Audio: no name idea may be heard in the kept audio; record the outcome line separately, after the pick. Meagan's voice only if she says that is fine.",
+      "recipe": [
+        "R1",
+        "R3",
+        "R6",
+        "R12",
+        "R5"
+      ],
+      "format": "short",
+      "target_seconds": 30,
+      "audience": "Solo starters naming their own business",
+      "offer": "new_business_launch",
+      "hook_variants": [
+        "Three of us, one name to pick"
+      ],
+      "on_screen": [
+        "Name hidden until we can say it"
+      ],
+      "endings": [
+        "We picked one. What should a name for solo sellers sound like?",
+        "We did not pick one yet. What would you call it?"
+      ],
+      "ending_known": false,
+      "post_text": "Three people brought name ideas to one table. Whatever we chose stays hidden until it is cleared.",
+      "production": {
+        "film": "2026-11-23",
+        "edit": "2026-11-25"
+      },
+      "gates": [
+        "Alex yes (only if he is in frame or heard)",
+        "name_approved stays false: no idea is readable in any frame or audible in any kept audio",
+        "Title, hook, ending and caption all come from the same verified outcome",
+        "approval gate"
+      ],
+      "next_step": "Mon: film during the pick with the framing and audio rules set first. Wed: Scriptwriter picks the true ending; Video Editor cuts; QC checks every frame, the audio and the captions for name ideas and for anyone without a yes.",
+      "viewer_action": "None in week one: the post asks a question."
+    },
+    {
+      "id": "W1-04",
+      "slot": 4,
+      "title": "Seventy hours, plus AI",
+      "story": "Weekly hours until Jan 27: Devin 40, Alex 15, Meagan 15 minimum (ZAB-46).",
+      "sources": [
+        "evt_a78b8b44ee15471cd38e",
+        "meeting/decisions.md 2026-11-17 19:43 ZAB-46"
+      ],
+      "footage": "shot_list",
+      "shots": [
+        "Devin at the desk, locked, one line to the lens (about 4 s)",
+        "Typed truth card on black: '40, 15, 15'",
+        "Over-the-shoulder on the board with the week's cycle open, nothing private readable",
+        "Hold on Devin for the ending"
+      ],
+      "people_on_camera": [
+        "Devin"
+      ],
+      "camera_rule": "Meagan and Alex are named in the card only; neither is in picture.",
+      "recipe": [
+        "R11",
+        "R3",
+        "R12"
+      ],
+      "format": "moment",
+      "target_seconds": 12,
+      "audience": "Builders and part-time founders",
+      "offer": "new_business_launch",
+      "hook_variants": [
+        "About seventy hours a week"
+      ],
+      "on_screen": [
+        "Devin 40. Alex 15. Meagan 15.",
+        "Plus AI"
+      ],
+      "endings": [
+        "How many hours would you give a new business?"
+      ],
+      "ending_known": true,
+      "post_text": "Our hours a week until Jan 27. One of the 15s is a minimum.",
+      "production": {
+        "film": "2026-11-23",
+        "edit": "2026-11-24"
+      },
+      "gates": [
+        "approval gate"
+      ],
+      "next_step": "Mon: two minutes of pickups after the review. Tue: Motion Designer builds the typed card; QC; approval. Built ahead so Thanksgiving needs no work.",
+      "viewer_action": "None in week one: the post asks a question."
+    },
+    {
+      "id": "W1-05",
+      "slot": 5,
+      "title": "Where do I even start",
+      "story": "Who we serve: solo operators who sell online and do not know where to begin (website, social presence, portfolio). Decided Nov 17.",
+      "sources": [
+        "evt_1a7cb3e2d762c64f2977",
+        "meeting/2026-11-17-grill-room-notes.md items 1-2",
+        "meeting/decisions.md 2026-11-17 18:56 ZAB-1"
+      ],
+      "footage": "shot_list",
+      "shots": [
+        "Devin to the lens, one locked take, lower 40% of the frame (R4 face half)",
+        "Upper 60%: a real screen recording of the guided start flow or the canvas as it is that day; if neither runs, the real plan page with the three items: website, social, portfolio",
+        "One reveal cut on the hard part",
+        "Hold on Devin for the question"
+      ],
+      "people_on_camera": [
+        "Devin"
+      ],
+      "camera_rule": "No private names: the interior-design example from the room is never named or described (rules.json private_names).",
+      "recipe": [
+        "R4",
+        "R9",
+        "R12",
+        "R5"
+      ],
+      "format": "short",
+      "target_seconds": 40,
+      "audience": "People starting a business alone who sell a product or themselves as a service",
+      "offer": "new_business_launch",
+      "hook_variants": [
+        "Good at it, stuck at the start"
+      ],
+      "on_screen": [
+        "Website",
+        "Social",
+        "Portfolio"
+      ],
+      "endings": [
+        "Which one stopped you first?"
+      ],
+      "ending_known": true,
+      "post_text": "The people we are building for are good at what they do and stuck on where to begin. Which one stopped you first: the website, the social accounts or the portfolio?",
+      "production": {
+        "film": "2026-11-23",
+        "edit": "2026-11-25"
+      },
+      "gates": [
+        "Screen shows only real, current state; speed-ups labelled",
+        "approval gate"
+      ],
+      "next_step": "Mon: Devin films the talking half; Wed: Devin records the screen half; Video Editor builds the split; QC.",
+      "viewer_action": "None in week one: the post asks a question. No link until the ZAB-38 solo offer page is live."
+    },
+    {
+      "id": "W1-06",
+      "slot": 6,
+      "title": "Would an AI name you",
+      "story": "Nov 19 AEO baseline of our own studio site: 16 category questions across six test setups (ChatGPT, Claude, Claude with web search, Gemini, Google AI Mode, Perplexity). Google AI Mode mentioned the site in 5 of 16; the other five setups in 0 of 16. Category mentions are not citations.",
+      "sources": [
+        "evt_186a8429a2bb51eeda88",
+        "research/07-aeo-baseline/baseline-2026-11-19.md"
+      ],
+      "footage": "shot_list",
+      "shots": [
+        "Devin to the lens: the buyer problem in one line (a customer asks an AI who to hire)",
+        "Screen recording: one category question in one setup and the answer scrolled, dated on screen; if recorded after Nov 19, label it with its own date",
+        "Pop-out proof card of the Nov 19 category totals",
+        "Devin to the lens for the ending"
+      ],
+      "people_on_camera": [
+        "Devin"
+      ],
+      "camera_rule": "Blur account names, emails and any other business named in an answer.",
+      "recipe": [
+        "R9",
+        "R4",
+        "R6",
+        "R12",
+        "R5"
+      ],
+      "format": "short",
+      "target_seconds": 35,
+      "audience": "Established small-business owners who want to be found in AI answers",
+      "offer": "established_studio",
+      "hook_variants": [
+        "Would an AI name your business?"
+      ],
+      "on_screen": [
+        "16 category questions, 6 test setups",
+        "One setup named us in 5 of 16",
+        "The other five: 0 of 16",
+        "Checked Nov 19"
+      ],
+      "endings": [
+        "If a customer asked an AI who to hire for what you do, would it name you?"
+      ],
+      "ending_known": true,
+      "post_text": "A customer who asks an AI who to hire may never hear your name. On Nov 19 we checked our own studio with 16 category questions in six test setups. One named us in 5. The other five named us in none.",
+      "production": {
+        "film": "2026-11-25",
+        "edit": "2026-11-27"
+      },
+      "gates": [
+        "Numbers match the baseline file's category totals exactly",
+        "Any new screen recording is labelled with its own date, not presented as the Nov 19 run",
+        "No price on screen",
+        "approval gate"
+      ],
+      "next_step": "Wed: Devin records the screen; Fri: Video Editor and Motion Designer build the proof card; QC re-checks every number against the baseline file.",
+      "viewer_action": "None in week one. After the /book test passes, a person may add /book to the caption; a comment reply may point to the AEO page once it is live."
+    },
+    {
+      "id": "W1-07",
+      "slot": 7,
+      "title": "After the call",
+      "story": "What happened after the Nov 19 call, which Devin called terrible on camera (IMG_0311), and one thing he changes before the next call. Filmed Fri Nov 27 only if there is a real update.",
+      "sources": [
+        "clip-IMG_0311",
+        "edit-A-take-5"
+      ],
+      "footage": "shot_list",
+      "shots": [
+        "Devin calm to the lens, same spot as IMG_0311 (loop framing), one take, filmed Nov 27",
+        "Callback: 1-2 s of IMG_0311 with a 'Filmed Nov 19' stamp on that clip only",
+        "0.8-1.3 s cutaway of a real artifact: his call notes or the next calendar slot, blurred where private",
+        "Back to the same framing; hold on the lesson"
+      ],
+      "people_on_camera": [
+        "Devin"
+      ],
+      "camera_rule": "No detail about the lead or her business without her written OK.",
+      "recipe": [
+        "R10",
+        "R11",
+        "R12",
+        "R5"
+      ],
+      "format": "short",
+      "target_seconds": 35,
+      "audience": "Founders and small-business owners",
+      "offer": "established_studio",
+      "hook_variants": [
+        "The call I called terrible"
+      ],
+      "on_screen": [
+        "Filmed Nov 19",
+        "One thing I changed"
+      ],
+      "endings": [
+        "The lead agreed to a next step. What would you do first?",
+        "No reply yet. What would you change before the next call?"
+      ],
+      "ending_known": false,
+      "post_text": "Nov 19 I called my first sales call terrible. Here is what happened next.",
+      "production": {
+        "film": "2026-11-27",
+        "edit": "2026-11-28"
+      },
+      "gates": [
+        "Greeting-card lead: no detail about her or her business without her written OK on the ticket",
+        "The ending comes from a dated, recorded source (ticket note or message) of what really happened; no outcome is implied that did not occur",
+        "approval gate"
+      ],
+      "next_step": "Fri: Devin films only if there is a real, dated update; otherwise the spare W1-SP takes slot 7 and W1-07 moves to week two. Sat: edit. Sun: review.",
+      "viewer_action": "None in week one. After the /book test passes, a person may add /book to the caption."
+    }
+  ],
+  "production_calendar": [
+    {
+      "date": "2026-11-23",
+      "day": "Mon",
+      "work": "Review meeting: consents (Meagan, Alex) recorded on ZAB-17; first-post decision (ZAB-53); name pick (ZAB-51); batch film W1-03, W1-04, W1-05 talking half (under an hour)."
+    },
+    {
+      "date": "2026-11-24",
+      "day": "Tue",
+      "work": "Edit W1-01 (C v2, three hook variants), W1-02 (A v2), W1-04. QC. Approval requests opened."
+    },
+    {
+      "date": "2026-11-25",
+      "day": "Wed",
+      "work": "Edit W1-03 and W1-05. Devin records the W1-05 and W1-06 screens."
+    },
+    {
+      "date": "2026-11-26",
+      "day": "Thu",
+      "work": "Thanksgiving. No production. Nothing needs a person."
+    },
+    {
+      "date": "2026-11-27",
+      "day": "Fri",
+      "work": "Edit W1-06. Film W1-07 only if there is a real update."
+    },
+    {
+      "date": "2026-11-28",
+      "day": "Sat",
+      "work": "Edit W1-07 or the spare."
+    },
+    {
+      "date": "2026-11-29",
+      "day": "Sun",
+      "work": "18:00 Intel Scout refresh; Chief drafts week two from the real results and the open consents."
+    }
+  ],
+  "spares": [
+    {
+      "id": "W1-SP",
+      "slot": "spare",
+      "title": "Every task on one board",
+      "story": "On Nov 17 the team set up the ZAB board: 96 tickets, each with an owner and a weekly cycle, W1 to W10 (BRIEF.md section 4).",
+      "sources": [
+        "BRIEF.md section 4",
+        "plane/setup-2026-11-17.receipt.json"
+      ],
+      "footage": "shot_list",
+      "shots": [
+        "Screen recording of the ZAB board as it is on the filming day, scrolled once, private fields blurred",
+        "Typed truth card: the ticket count read off the board that day",
+        "Devin to the lens, one line, locked framing, then hold for the ending"
+      ],
+      "people_on_camera": [
+        "Devin"
+      ],
+      "camera_rule": "Devin only. Assignee names on the board are blurred.",
+      "recipe": [
+        "R11",
+        "R9",
+        "R12",
+        "R5"
+      ],
+      "format": "moment",
+      "target_seconds": 14,
+      "audience": "Solo starters who do not know where to begin",
+      "offer": "new_business_launch",
+      "hook_variants": [
+        "Every task to launch, on one board"
+      ],
+      "on_screen": [
+        "96 tickets on Nov 17",
+        "10 weekly cycles"
+      ],
+      "endings": [
+        "How do you keep track of everything a new business needs?"
+      ],
+      "ending_known": true,
+      "post_text": "Everything we have to do before Jan 14 sits on one board, one owner per task.",
+      "production": {
+        "film": "2026-11-27",
+        "edit": "2026-11-28"
+      },
+      "gates": [
+        "If the count on the filming day differs from 96, the card shows the real count with its date",
+        "approval gate"
+      ],
+      "next_step": "Fri: Devin records the board screen only if W1-07 has no real update. Sat: Motion Designer builds the card; QC.",
+      "viewer_action": "None in week one: the post asks a question."
+    }
+  ],
+  "every_asset_needs": [
+    "A rights line on the final file: inputs, source, licence (BRIEF.md section 6)",
+    "QC of the rendered picture, audio and captions against the gates",
+    "A person's approval of the exact file and post text (BRIEF.md section 6)"
+  ]
+}

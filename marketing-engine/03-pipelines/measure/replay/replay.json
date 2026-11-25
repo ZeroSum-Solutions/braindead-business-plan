@@ -1,0 +1,203 @@
+{
+ "label": "internal_rehearsal",
+ "seed": 20261119,
+ "now": "2026-11-19T12:00:00Z",
+ "files": [
+  {
+   "kind": "ig_graph_insights",
+   "file": "ig_insights.json"
+  },
+  {
+   "kind": "ig_graph_insights",
+   "file": "ig_insights_dup.json",
+   "note": "the same exports again: must dedupe"
+  },
+  {
+   "kind": "ig_graph_insights",
+   "file": "ig_insights_recheck.json",
+   "note": "a re-check with other numbers: must stay as a conflict"
+  },
+  {
+   "kind": "youtube_analytics",
+   "file": "youtube_analytics.json"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-01-24h.csv",
+   "captured_at": "2026-10-25T19:12:30Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-01-48h.csv",
+   "captured_at": "2026-10-26T19:52:27Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-01-7d.csv",
+   "captured_at": "2026-10-31T23:01:47Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-02-24h.csv",
+   "captured_at": "2026-10-26T19:12:21Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-02-48h.csv",
+   "captured_at": "2026-10-27T21:22:24Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-02-7d.csv",
+   "captured_at": "2026-11-02T00:46:17Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-03-24h.csv",
+   "captured_at": "2026-10-27T19:36:47Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-03-48h.csv",
+   "captured_at": "2026-10-28T18:26:02Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-03-7d.csv",
+   "captured_at": "2026-11-02T21:13:37Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-04-24h.csv",
+   "captured_at": "2026-10-28T19:54:11Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-04-7d.csv",
+   "captured_at": "2026-11-03T21:17:48Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-05-24h.csv",
+   "captured_at": "2026-10-29T18:14:40Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-05-48h.csv",
+   "captured_at": "2026-10-30T20:21:21Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-05-7d.csv",
+   "captured_at": "2026-11-04T18:28:44Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-06-24h.csv",
+   "captured_at": "2026-10-30T18:38:53Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-06-48h.csv",
+   "captured_at": "2026-10-31T20:00:23Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-06-7d.csv",
+   "captured_at": "2026-11-06T00:06:43Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-07-24h.csv",
+   "captured_at": "2026-10-31T20:47:27Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-07-48h.csv",
+   "captured_at": "2026-11-01T19:38:16Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-07-7d.csv",
+   "captured_at": "2026-11-06T20:41:43Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-08-24h.csv",
+   "captured_at": "2026-11-01T20:02:00Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-08-48h.csv",
+   "captured_at": "2026-11-02T18:36:47Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-08-7d.csv",
+   "captured_at": "2026-11-08T00:32:47Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-09-24h.csv",
+   "captured_at": "2026-11-02T20:06:49Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-09-48h.csv",
+   "captured_at": "2026-11-03T19:58:03Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-09-7d.csv",
+   "captured_at": "2026-11-08T18:12:41Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-10-24h.csv",
+   "captured_at": "2026-11-03T20:02:30Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-10-48h.csv",
+   "captured_at": "2026-11-04T21:04:24Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "tiktok_studio_csv",
+   "file": "tiktok/rehearsal-tt-10-7d.csv",
+   "captured_at": "2026-11-09T21:09:26Z",
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "kind": "manual_screenshot",
+   "file": "manual_screenshot.json"
+  }
+ ]
+}

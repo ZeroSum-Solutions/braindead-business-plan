@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 6 of building our company in public.",
+          "note": "The welcome delays the actual decision and gives a stranger little reason to stay."
+        },
+        "pacing_structure": {
+          "at": "If you found this helpful, like and follow for Day 7.",
+          "note": "The deletion provides a turn, but the promotional closing delays the viewer question and stretches the 35-second target."
+        },
+        "phone_readability": {
+          "at": "One thing to know: a refund deletes your account data.",
+          "note": "This short sentence makes the consequence easy to hear and understand."
+        },
+        "truthful_proof": {
+          "at": "Clear, because you have fourteen days to ask for your money back.",
+          "note": "The concrete policy matches the brief, including the deletion consequence later; calling it fair is an opinion rather than evidence."
+        },
+        "visual_continuity": {
+          "at": "Simple, because you pay and you try it.",
+          "note": "The explanation follows the three adjectives, but that repeated structure adds removable material."
+        },
+        "voice": {
+          "at": "It is simple. It is clear. It is fair.",
+          "note": "The benefit list and corporate closing sound interchangeable rather than personal."
+        }
+      },
+      "last_third": "The concrete deletion consequence gives way to thanks, a follow request, and then the comparison question.",
+      "last_third_at": "Thanks for following along as we build, one day at a time.",
+      "saw": "The script announces the refund decision, explains the terms, and closes with a follow request and a comparison question, without a shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our refund has one catch.",
+          "note": "It opens directly on a specific consequence, but the first sentence does not identify the speaker or explain the decision."
+        },
+        "pacing_structure": {
+          "at": "Would a 14-day refund make you trust a new product more than a free trial would?",
+          "note": "The timed plan supplies a workable shape and a deletion reveal, but the final question is long and introduces trust after an unrelated time detail."
+        },
+        "phone_readability": {
+          "at": "Instead, we chose a 14-day refund window, no questions asked.",
+          "note": "Plain wording delivers the central policy in one manageable sentence."
+        },
+        "truthful_proof": {
+          "at": "We logged it just before eight at night.",
+          "note": "Neither the supplied brief nor displayed evidence establishes this time; the linked log alone does not verify the added claim."
+        },
+        "visual_continuity": {
+          "at": "The catch is that if you take the refund, we delete your account data.",
+          "note": "This pays off the hook and follows the refund terms, but the subsequent logging time interrupts the decision thread."
+        },
+        "voice": {
+          "at": "We're three friends building an AI business in public.",
+          "note": "This gives the speaker some identity, but the script reveals little personal reasoning behind the choice."
+        }
+      },
+      "last_third": "The final shot returns to the builder for the late-evening detail and comparison question; the time detail adds little to the payoff.",
+      "last_third_at": "Medium shot of the builder back at the laptop for the late-evening detail and the closing question.",
+      "saw": "The item provides a refund script, timed screen close-ups, a closing question, and filming instructions, while adding team and logging details.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this one is for you.",
+          "note": "A stock command supplies no speaker identity or concrete subject."
+        },
+        "pacing_structure": {
+          "at": "What is one thing you always look for before you trust a new product?",
+          "note": "It ends with a question, but no concrete event creates a turn or payoff."
+        },
+        "phone_readability": {
+          "at": "Be honest, be clear, and don't overcomplicate things.",
+          "note": "Easy to say aloud, though the accumulation of abstract advice makes the whole script harder to retain."
+        },
+        "truthful_proof": {
+          "at": "That is how real businesses grow, one decision at a time.",
+          "note": "This broad causal claim has no supporting example; the actual decision is absent."
+        },
+        "visual_continuity": {
+          "at": "Make choices that build trust.",
+          "note": "The trust theme stays consistent, but the surrounding advice can be removed or reordered without creating a gap."
+        },
+        "voice": {
+          "at": "trust is hard to earn but easy to lose.",
+          "note": "A familiar maxim substitutes for a recognisable founder's experience."
+        }
+      },
+      "last_third": "The closing repeats general business advice before asking a broad trust question.",
+      "last_third_at": "That is how real businesses grow, one decision at a time.",
+      "saw": "The script gives general advice about customer trust and ends with a trust question without describing the refund decision or providing shots.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most game-changing decision we've ever made, and it's revolutionary for how people try software!",
+          "note": "The stock hype delays the decision and does not establish who is speaking."
+        },
+        "pacing_structure": {
+          "at": "Trust us, nothing else comes close.",
+          "note": "The deletion could provide a turn, but repeated hype consumes the payoff before the final question."
+        },
+        "phone_readability": {
+          "at": "No hoops, no awkward chats.",
+          "note": "The phrase is easy to speak, but the opening and repeated emphatic claims are tiring by ear."
+        },
+        "truthful_proof": {
+          "at": "it's the best way to try anything on the market.",
+          "note": "The superiority claim has no evidence, and omitting the 14-day limit makes the refund description incomplete."
+        },
+        "visual_continuity": {
+          "at": "so it's a clean, total reset.",
+          "note": "This reframes data deletion as a benefit without support, then shifts back into superiority claims."
+        },
+        "voice": {
+          "at": "We think that's the boldest, fairest approach out there",
+          "note": "Generic promotional bravado supplies no distinctive founder perspective."
+        }
+      },
+      "last_third": "The closing escalates unsupported superiority claims before asking viewers to choose between a trial and refunds.",
+      "last_third_at": "Trust us, nothing else comes close.",
+      "saw": "The script describes choosing refunds over a trial and deleting refunded accounts' data, surrounded by superlatives, without the 14-day limit or shots.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Should you trust a product before you pay for it?",
+          "note": "The rhetorical question triggers the opening cap and delays the actual decision."
+        },
+        "pacing_structure": {
+          "at": "There's one catch, and we want to be upfront about it.",
+          "note": "This clearly marks the turn toward deletion, but the script runs long for 35 seconds and adds two uncertainty lines before its question."
+        },
+        "phone_readability": {
+          "at": "You pay up front.",
+          "note": "Short, concrete sentences make the payment and refund sequence easy to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "but it does mean you can't get it back.",
+          "note": "The core terms match the brief, but permanent unrecoverability goes beyond the stated fact that a refund deletes account data."
+        },
+        "visual_continuity": {
+          "at": "When we refund you, we also delete your account data.",
+          "note": "The move from refund mechanics to their consequence follows naturally; the later uncertainty adds a small detour."
+        },
+        "voice": {
+          "at": "We're not sure it's the right call yet.",
+          "note": "The admission gives the speaker a human stance, though it remains a familiar build-in-public phrase."
+        }
+      },
+      "last_third": "The ending moves from the claimed loss of recoverability into uncertainty, then lands on one concrete comparison question.",
+      "last_third_at": "We're not sure it's the right call yet.",
+      "saw": "The script explains payment, the 14-day refund terms and data deletion, admits uncertainty, and ends with a comparison question without a shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 47.769
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-02d8f562",
+  "pack_sha256": "606b146465368701819317caae4ace4eaef24b392178bbb2c3a43b61e963b5b2",
+  "ranking": [
+    "B",
+    "E",
+    "A",
+    "D",
+    "C"
+  ],
+  "run_id": "judge-20261120T044214Z-a505a8"
+}

@@ -1,0 +1,38 @@
+{
+  "brief_sha256": "e81f097ddfdc3fc7a3b23ab5531f038173cb1175ba8bb5d16ad364479cfa1984",
+  "created_at": "2026-11-20T04:11:07.206Z",
+  "example_id": "email-warm",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    }
+  ],
+  "item_count": 5,
+  "judge_pack_sha256": {
+    "carbon": "d8e3a865a23dc497d206139d97377af99198ab8dbf44a6f55cf8b64b1c357b26",
+    "grok": "f090ef2193e746563c63ce33ea70afd061fdd35cdd2589035ca7f8873293ec24",
+    "opus": "9a8c856d1869f59f24c877f317cffeff8ed7c364d19a2d8ad17dbc8ca84a8c71"
+  },
+  "key_commitment": "c32f072aa1f39a445b0292b8230e30c00ce17665ed0cd78b058c43d3a02489ca",
+  "kind": "run",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "text",
+  "pack_id": "run-email-b98f095b",
+  "redactions": 0,
+  "revision": 11,
+  "subject_id": "email-warm-r11",
+  "type": "email"
+}

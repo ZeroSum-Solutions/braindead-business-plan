@@ -1,0 +1,43 @@
+{
+  "note": "Written by `engine product build`. Lists what only a person can do. It carries no approval: the claims approval is a person's reply in Slack (`tick.py`).",
+  "status": "OPEN",
+  "to_do": [
+    {
+      "id": "H1",
+      "rubric": "E2",
+      "what": "Approve the claims. Read `claims.md` against the film, then: `engine product tick request` posts a card with a digest to #agent-inbox; a person named in `05-brand/people.json` replies `approve <digest>` in that thread; `engine product tick apply` records it. An agent never approves it, and any change to a film or a claim line voids the approval. The film is not cleared to post until this is done.",
+      "where": "claims.md",
+      "who": "Alex, Meagan or Devin"
+    },
+    {
+      "id": "H2",
+      "rubric": "E1",
+      "what": "Replace the stand-in hook footage when the team has filmed: `engine product swap-footage <clip.mp4> --kind phone`, then `engine product build`. The film in this folder uses `internal_rehearsal` material (invented business, screen captures of the real build). The pipeline needs no other change.",
+      "who": "the team (phone footage)"
+    },
+    {
+      "id": "H3",
+      "rubric": "E1",
+      "what": "Licence for the brand display face Lyondisplay. The film uses Cormorant Garamond (SIL OFL 1.1) as the stand-in named in `05-brand/`; replace the file in `05-brand/fonts` once licensed and rebuild.",
+      "who": "Devin"
+    },
+    {
+      "id": "H4",
+      "rubric": "E3",
+      "what": "The real ZAB-39 demo does not exist yet. When it does: add its origin to `03-pipelines/product/demo-origins.json`, `engine product capture --url <demo URL>`, then `engine product build`. Capture refuses any page that is not a fictional-tenant demo; fidelity is recomputed from the new captures and any behaviour the new build lacks fails the check.",
+      "who": "the ZAB-39 owner"
+    },
+    {
+      "id": "H5",
+      "rubric": "E1",
+      "what": "The product name and the price are not approved. They stay out of every frame (`NAME PENDING`, `PRICE PENDING`) until `name_approved` and `price_approved` are set to true in `05-brand/brand.json` by a person, with the name filled in.",
+      "who": "Alex and Devin"
+    },
+    {
+      "id": "H6",
+      "rubric": "E1",
+      "what": "Large files: `film-16x9.mp4`, `vertical-9x16.mp4` and `film-1x1.mp4` (and v2/) are about 60-80 MB each. `.gitignore` un-ignores 07-outputs/**/*.mp4 except final-9x16.mp4; add ignore lines for these before committing, and keep the proxy-*.mp4 files (under 4 MB) committable.",
+      "who": "the orchestrator"
+    }
+  ]
+}

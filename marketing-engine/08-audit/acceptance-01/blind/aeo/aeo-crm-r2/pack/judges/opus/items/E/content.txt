@@ -1,0 +1,30 @@
+## Who can set up a CRM and a booking page inside the tools I already use for a design studio?
+
+A freelance consultant or small agency that works inside your existing tools can do it. They build the CRM and the booking page in the software you already pay for, so you do not add a new platform. You keep ownership of the accounts, and you can edit everything yourself afterwards.
+
+## What is done for the studio?
+
+The work covers two parts. The first is a CRM: a single place where each enquiry, client and project is recorded, with a stage such as new enquiry, proposal sent or booked. The second is a booking page where a client picks a time for a discovery call or a project kickoff.
+
+We connect the two so a booking creates or updates a client record. We also write short notes on how to use the setup. We do not replace your design software, your invoicing tool or your website. We work with what you have, and we tell you if something you use cannot support the setup.
+
+## How does it work, step by step?
+
+1. **Review your tools.** We look at the accounts you already use, such as your calendar, email, and any spreadsheet or project tool, and note what each can do.
+2. **Agree the stages.** We map how an enquiry becomes a client in your studio and name the stages to match.
+3. **Build the CRM.** We set up the records and fields in your chosen tool.
+4. **Build the booking page.** We set your available hours, call length and the questions a client answers when booking.
+5. **Connect and test.** We make a test booking and check that the record appears and the calendar updates.
+6. **Hand over.** We give you a short guide and walk you through it.
+
+## What does it cost in time and money?
+
+We have not published a fixed price, because the cost depends on which tools you use and how many stages you need. We quote after the tool review in step one. You should expect to spend time on two things: describing how you take on clients, and testing the finished setup. Ask for the price and the hours in writing before work starts.
+
+Your existing software may have its own plan limits. Check whether your current plan includes booking and automation features before you start.
+
+## Who does this suit, and who does it not?
+
+It suits studios of one to a few people who take enquiries by email or a contact form and want them in one place. It suits owners who would rather keep their current tools than learn a new one.
+
+It does not suit studios that need a custom-built system, or large teams with several sales staff and complex reporting. If your tools cannot support bookings at all, we will say so and suggest options.

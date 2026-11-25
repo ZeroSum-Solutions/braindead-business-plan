@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This tiny canvas just became the most game-changing part of our product.",
+          "note": "The topic is clear, but the opener is a stock superlative hook. It does not say who is speaking or that this is Day 3."
+        },
+        "pacing_structure": {
+          "at": "What comes after that is bigger than anything we have shown so far.",
+          "note": "There is no real turn, just escalating claims. It ends on a teaser with no date or stake."
+        },
+        "phone_readability": {
+          "at": "Lighter, faster and smoother than anything else out there, honestly the best solution on the market.",
+          "note": "Sentences are sayable, but this one is a long stacked fragment that blurs by ear."
+        },
+        "truthful_proof": {
+          "at": "honestly the best solution on the market",
+          "note": "An unsupported superlative. 'Revolutionary' and 'lighter, faster and smoother than anything else' have no number, name or event behind them, so a viewer is misled."
+        },
+        "visual_continuity": {
+          "at": "Then we saw what it could really do, and everything changed.",
+          "note": "A vague join that skips the actual decision. The script jumps from origin to hype without saying what happened."
+        },
+        "voice": {
+          "at": "This will completely transform how you work.",
+          "note": "Interchangeable ad-copy voice. Nothing here belongs to a specific maker."
+        }
+      },
+      "last_third": "The close is a promise ('you will not believe the difference') and a vague 'bigger' teaser, with no date or measurable stake.",
+      "last_third_at": "I promise you will not believe the difference",
+      "saw": "A single paragraph of spoken copy about a test canvas becoming part of the product, built almost entirely from superlatives and promises, with no shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "First line: \"Our test app became the product.\"",
+          "note": "The first line states the event plainly and matches the on-screen text. Minor note: 'Day 3' and the speaker's role are not said aloud."
+        },
+        "pacing_structure": {
+          "at": "The same day, we reversed it.",
+          "note": "The turn lands at about 0:07–0:10 on the reversal. The ending gives a dated next step (Thanksgiving, how we film), though it moves off the canvas topic."
+        },
+        "phone_readability": {
+          "at": "Study and testing only.\nNever sold.",
+          "note": "Each line is a single breath of plain words and is easy to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "We wrote that down.\nThe same day, we reversed it.",
+          "note": "A keepable beat. The claim is shown on screen through the decision-log cut ('hold on the reversal line'), so the reversal is proven, not asserted."
+        },
+        "visual_continuity": {
+          "at": "(screen capture of the canvas) We use it to market ourselves too.",
+          "note": "Most joins track: private, never sold, reversed, now product. The 'Websites, video and 3D' and 'market ourselves' lines drift slightly off the 'stay light' thread."
+        },
+        "voice": {
+          "at": "When we reverse one, we say so.",
+          "note": "A specific stance from a maker who logs decisions publicly. The voice is plain and owned, not brand-speak."
+        }
+      },
+      "last_third": "The final third is production safeguards and a five-shot list that closes on the speaker to camera for the Thanksgiving ending, so the dated close is planned as a held final shot.",
+      "last_third_at": "Speaker to camera for the ending.",
+      "saw": "A full production sheet: front matter with date and evidence link, hook, a short-line script with stage directions, timed cuts, on-screen text, a Thanksgiving ending line, a caption, a pre-post checklist and a shot list.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 3 of our build in public series!",
+          "note": "A throat-clearing opener that assumes a returning viewer. A stranger gets no hook until the second line."
+        },
+        "pacing_structure": {
+          "at": "Here is what that means for you.",
+          "note": "A weak turn into benefit bullets. The ending fades into a plea for follows and comments."
+        },
+        "phone_readability": {
+          "at": "If it ever gets heavy, we will cut it back.",
+          "note": "Short, plain and easy to say in one breath, as are most lines."
+        },
+        "truthful_proof": {
+          "at": "It is light. It is focused. It is simple.",
+          "note": "Benefit adjectives with no measure or example behind them. The move itself is stated, but nothing proves 'light'."
+        },
+        "visual_continuity": {
+          "at": "At our company, we are passionate about delivering value to our customers every single day.",
+          "note": "A corporate line drops in from nowhere and breaks the thread between the light pledge and tomorrow."
+        },
+        "voice": {
+          "at": "we are passionate about delivering value to our customers",
+          "note": "Benefit bullets plus a corporate stock phrase. This is an interchangeable brand voice."
+        }
+      },
+      "last_third": "The close names Day 4 but no concrete stake, then asks the viewer to follow and comment, which is a plain call to action.",
+      "last_third_at": "Follow along, and let us know what you think in the comments.",
+      "saw": "A short spoken script that opens with a 'welcome back' greeting, states the canvas move, lists three adjectives, adds a corporate values line and closes on Day 4 plus a follow-and-comment request.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 3: the app we built just to test things is now part of our product.",
+          "note": "The day and the event are clear at once, and the line works for a stranger. Minor note: it is a bit long for a first line and does not name the speaker."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, on Day 4, I'll measure how fast it opens and show you the number.",
+          "note": "The turn comes at 'But it turned out to be useful'. A keepable ending: a dated, measurable stake instead of a plea."
+        },
+        "phone_readability": {
+          "at": "We made a canvas, a simple drawing space, only for ourselves.",
+          "note": "Plain words and one breath. The appositive explains 'canvas' by ear."
+        },
+        "truthful_proof": {
+          "at": "So today I started cutting back what it loads, to keep it small.",
+          "note": "A concrete action that happened today backs the 'stay light' claim. Minor note: 'it turned out to be useful' is not shown."
+        },
+        "visual_continuity": {
+          "at": "That changes how we treat it. Customers will use it now, so it has to stay light and fast.",
+          "note": "A clean causal join from the move to the constraint to the action. Each sentence follows from the last."
+        },
+        "voice": {
+          "at": "We can't let it get heavy with extra features.",
+          "note": "Honest and first-person, but plain to the point of neutral. There are few phrases only this speaker would say."
+        }
+      },
+      "last_third": "It lands on a specific, checkable next step: a measured open time shown as a number on Day 4.",
+      "last_third_at": "I'll measure how fast it opens and show you the number.",
+      "saw": "A short first-person spoken script that names Day 3, explains the canvas origin, says why it must stay light, reports a cut started today, and promises a measured load time tomorrow.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this is something every founder needs to hear.",
+          "note": "A stock hook. It never says who is talking or what happened."
+        },
+        "pacing_structure": {
+          "at": "Trust the process, stay consistent, and keep showing up.",
+          "note": "There is no setup, turn or payoff, just a string of advice."
+        },
+        "phone_readability": {
+          "at": "Keep it simple. Keep it light.",
+          "note": "Easy to say, but empty, so a listener retains nothing."
+        },
+        "truthful_proof": {
+          "at": "Sometimes a tool you made just for yourself ends up becoming something bigger.",
+          "note": "The real event is reduced to an abstraction. There is no canvas, product, day or fact at all."
+        },
+        "visual_continuity": {
+          "at": "Building is a journey, and every day is a chance to learn.",
+          "note": "Platitudes are swappable in any order, and lines could be cut with no gap."
+        },
+        "voice": {
+          "at": "Here's the thing about building a company",
+          "note": "Stock creator voice that is fully interchangeable."
+        }
+      },
+      "last_third": "It ends on a plea to come back with no named next step, date or stake.",
+      "last_third_at": "so come back and see what happens",
+      "saw": "A generic motivational monologue that opens with 'Stop scrolling', talks abstractly about tools becoming bigger and keeping things light, and closes with 'come back and see'.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 61.65
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-script-a0e825da",
+  "pack_sha256": "55f31c7b3d265198bfad2885803aa80d93243b6d7cb2f28d8e84fffeb143c95a",
+  "ranking": [
+    "B",
+    "D",
+    "C",
+    "A",
+    "E"
+  ],
+  "run_id": "judge-20261120T032758Z-8b4283"
+}

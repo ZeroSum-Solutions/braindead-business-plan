@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": 9,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Row 1, column 1 establishes the checklist location and first task, but the blurred start weakens immediate reading."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Row 2 has a strong decelerating arc through 0, 17, 26, 29 and 30, but row 3's day label is near-identical across all five samples, triggering the pacing cap."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "Row 1 terminal text and row 3 step numbers are very small; the terminal remains difficult to read even at the final zoom, and early captions are blurred."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "Row 1 zooms into actual text output showing zero errors and 30/30 text checks; this supports the counter reaching 30 in 001.png."
+        },
+        "visual_continuity": {
+          "at": "003.png",
+          "note": "Row 3 holds the heading, left alignment and timeline position while violet nodes and successive steps appear; the same type and accent system carries across the sheets."
+        },
+        "voice": {
+          "at": "003.png",
+          "note": "Row 4 replaces short complete phrases while shifting violet emphasis from 'friends' to 'One' to 'company'; this feels more editorial than a uniform text fade."
+        }
+      },
+      "last_third": "In 003.png, the timeline finishes at Ship and the word caption ends cleanly on 'No name yet.' The compare's AFTER content appears only in the final sample, leaving little demonstrated settling time.",
+      "last_third_at": "003.png",
+      "saw": "Twelve blocks use black backgrounds, fine serif headlines, monospaced labels, violet accents and a soft blue glow.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Top row, column 1 contains a faint 'Unlock your' fragment and faint CTA, with no visual cue for the requested UI action."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Top row progresses solely through a plain text fade on a fixed gradient, triggering the pacing cap."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "The smaller 'Learn more' line is low contrast in the first three columns of every row."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "Middle rows change only text opacity; no number, step, record or product state changes."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "The gradient, serif type and text positions hold while opacity increases, but every block repeats the same stock arrangement without a differentiated UI system."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "Bottom row uses 'Be unstoppable' with the same fade and CTA as the other rows; neither wording nor motion identifies a founder or product."
+        }
+      },
+      "last_third": "The bottom row's final two columns become readable and retain 'Learn more', but settle on a generic promise without a specific next action.",
+      "last_third_at": "001.png",
+      "saw": "Four rows fade motivational phrases and repeated 'Learn more' text over the same purple-to-pink gradient.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Top row, column 1 is an undifferentiated field of placeholder text with no focal element or announced action."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "All five columns in the bottom row appear identical; there is no start-to-end progression."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "Tiny, low-contrast body text fills every panel and runs into the right edge throughout."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "Center rows repeat placeholder content without any visible product state changing."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "Background and text pattern hold throughout, but there is no intended changing element or hierarchy to establish a motion system."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "The body consists entirely of repeated lorem ipsum, with no editorial language or distinctive motion."
+        }
+      },
+      "last_third": "The bottom row's final two columns remain the same dense placeholder field, with no resolved message or next action.",
+      "last_third_at": "001.png",
+      "saw": "Four rows repeat dense, pale lorem ipsum text across all five columns on an off-white background.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "002.png",
+          "note": "The hook and name rows start entirely blank, while the quote begins nearly invisible; these starts do not establish where to look."
+        },
+        "pacing_structure": {
+          "at": "002.png",
+          "note": "The name and quote rows primarily fade into place and their final two samples are effectively identical; several blocks rely on generic opacity changes rather than staged UI actions."
+        },
+        "phone_readability": {
+          "at": "002.png",
+          "note": "Small ON SCREEN labels and early quote text are low contrast; in 003.png the final word caption is clipped beyond the safe margin."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "Row 1 labels green decorative bars 'Check output from the real log', but supplies no readable log content to substantiate that claim or the counter's 41 checks."
+        },
+        "visual_continuity": {
+          "at": "003.png",
+          "note": "Row 3 holds its timeline positions while blue advances down the nodes, maintaining the shared palette; row 4 breaks the spacing system when its caption overflows the right edge."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "The checklist uses literal bracket checks and the day badge expands horizontally; these are familiar default UI treatments with little product-specific character."
+        }
+      },
+      "last_third": "In 003.png the timeline reaches Ship and the compare becomes readable, but the final caption remains cut off at the right edge in both ending samples.",
+      "last_third_at": "003.png",
+      "saw": "Twelve blocks use pale backgrounds, bold sans-serif text, blue progress accents, outlined cards and a terminal represented by green bars.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Top row, column 1 shows only a placeholder logo and button; the large empty middle provides no cue about the incoming company content."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Bottom row's first two samples are identical, followed by cropped fragments and a complete layout only in column 5; the delayed slide lacks a useful early beat."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "The small list and button text are weak at phone size, and columns 3 and 4 crop the incoming heading and list at the left edge."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "Middle row reveals 'Our Company' and 'Point 1' through 'Point 3', which are placeholders rather than evidence of a changing product state."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "Logo and button positions hold while the heading and list slide together, but all four rows repeat an unstyled default arrangement."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "The closing company heading, numbered placeholder points and 'Click here' button contain no founder-specific language or distinctive reveal."
+        }
+      },
+      "last_third": "The bottom row ends with a complete heading, three placeholder points and a visible button, but the preceding sample still clips the content and the CTA gives no specific destination.",
+      "last_third_at": "001.png",
+      "saw": "Four identical rows show a placeholder logo, a fixed blue 'Click here' button and generic company text sliding in from the left.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 58.023
+  },
+  "modality": "frames",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-motion-32995be3",
+  "pack_sha256": "9e59affc8d72e485c024503830f7969411f2ebd38dc36eb4f28cc40bc78a4d45",
+  "ranking": [
+    "A",
+    "D",
+    "B",
+    "E",
+    "C"
+  ],
+  "run_id": "judge-20261120T071540Z-338b2a"
+}

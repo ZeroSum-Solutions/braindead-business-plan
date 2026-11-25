@@ -1,0 +1,56 @@
+{
+  "gate": "post",
+  "target_ref": "day01-real-footage-v1",
+  "surface": "reel",
+  "account": "@zsagent",
+  "audience": "public",
+  "destination": "instagram:@zsagent",
+  "payload": {
+    "caption": "Oh my gosh, that was... Terrible.\n\nDay 1 of 66. Three friends, one company, one short video every day.\n\nYou want to direct our social media campaign? Yeah.\n\n#buildinpublic #startup #ai",
+    "crop": "9:16",
+    "ai_label": "none",
+    "music_label": "none",
+    "url": ""
+  },
+  "files": [
+    {
+      "role": "video",
+      "path": "final-9x16.mp4"
+    },
+    {
+      "role": "cover",
+      "path": "cover.png"
+    }
+  ],
+  "recipients": [],
+  "window": {
+    "not_before": "2027-01-14T14:00:00Z",
+    "not_after": "2027-01-14T23:00:00Z"
+  },
+  "blockers": {
+    "qc": {
+      "report": "assets/renders/qc/day01-v1/qc-rerun-20261120T101511Z.json",
+      "checked_at": "2026-11-20T10:15:11Z",
+      "result": "FAIL 43/52 required",
+      "failed": [
+        "cuts.silence",
+        "captions.wer",
+        "captions.onset",
+        "captions.safe_zone",
+        "captions.contrast",
+        "captions.no_overlap_frames",
+        "captions.ocr",
+        "hook.day_label",
+        "ending.question"
+      ]
+    },
+    "consent": "Written consent for Meagan and for Alex not recorded (rules.consent); Meagan only on her agreed day per 03-pipelines/script/rules.json",
+    "sensitive": "sensitive.human_tick open",
+    "person_checks_open": [
+      "hook.first_frame",
+      "rules.ai_person",
+      "rules.other_business",
+      "rules.staged"
+    ]
+  }
+}

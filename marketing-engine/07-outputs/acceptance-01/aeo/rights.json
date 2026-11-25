@@ -1,0 +1,15 @@
+{
+  "ai_disclosure": "Page copy written by Claude (aeo-writer role); claim check by GPT-6.1 Sol and TypeSafe Jev; no generated imagery",
+  "inputs": [
+    "research/07-aeo-baseline (raw captures and prompts)",
+    "sell/offer-brief.md",
+    "BRIEF.md",
+    "05-brand/claims.md",
+    "05-brand/voice.md",
+    "public pages named in each page's evidence.md (text snapshots dated 2026-11-19)"
+  ],
+  "internal_rehearsal": true,
+  "licence": "Own work. Short quotations from public pages support a claim only; no page text is republished.",
+  "scope": "Internal acceptance example and a local preview. A person ticks every claim and approves publishing (ZAB-69); the engine publishes nothing.",
+  "source": "Own text. Evidence is quoted from public pages with the URL, the quote and a dated snapshot for each."
+}

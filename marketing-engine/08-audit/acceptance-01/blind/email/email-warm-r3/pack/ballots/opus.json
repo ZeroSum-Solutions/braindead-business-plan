@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Devin from the Eastside makers market",
+          "note": "The subject names the sender and the shared place, and the first line gives a concrete memory. The phrase 'I have been meaning to tell you' adds a small amount of preamble."
+        },
+        "pacing_structure": {
+          "at": "If you would rather not get notes like this from me, say so and I will stop.",
+          "note": "The shape is why you, what, no sale, ask, way out. The ask lands cleanly in its own paragraph, but the opt-out sits after the signature like a footer rather than as part of the letter."
+        },
+        "phone_readability": {
+          "at": "Do you know one person starting a business who might want this built for them?",
+          "note": "The ask has its own line and can be answered in a line. The paragraphs are short. 'launch window' is minor internal jargon."
+        },
+        "truthful_proof": {
+          "at": "We have no result to cite yet in this launch window.",
+          "note": "The admission is honest and specific, and so is the seat-mate detail. 'highly technical AI company' is an unverifiable boast that sits against it."
+        },
+        "visual_continuity": {
+          "at": "We are three friends building a highly technical AI company in public. Small businesses can run on agents.",
+          "note": "The tone breaks from the warm personal opening into a bald pitch statement. 'highly technical' reads like it was pasted in from positioning copy."
+        },
+        "voice": {
+          "at": "We sat next to each other at the Eastside makers market last spring",
+          "note": "This specific shared memory is personal. It is undercut by stilted phrases like 'highly technical AI company' and 'in this launch window' that a person would not say to a market acquaintance."
+        }
+      },
+      "last_third": "The ask stands alone as one line, then the signature, then an honest opt-out placed under the name as a footer.",
+      "last_third_at": "If you would rather not get notes like this from me, say so and I will stop.",
+      "saw": "A rehearsal email with X- headers and placeholder addresses, subject 'Devin from the Eastside makers market', body recalling sitting next to Sam, describing three friends building an AI company in public, admitting no results yet, asking for one referral, and putting an opt-out line below the signature.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "I hope this email finds you well.",
+          "note": "This is the known pleasantry opener, which caps opening clarity at 2. The subject is decent but does not name the sender."
+        },
+        "pacing_structure": {
+          "at": "I have one question: do you know anyone starting a business",
+          "note": "The ask lands in the right place after the no-sale line. The pleasantry opener and the formal close are padding."
+        },
+        "phone_readability": {
+          "at": "do you know anyone starting a business who would want this built for them?",
+          "note": "The ask is clear and answerable in a line. The bullets scan fine on a phone, but the padding lines add scroll."
+        },
+        "truthful_proof": {
+          "at": "We met briefly at the Eastside makers market last spring",
+          "note": "The place and season are specific, and there is no hype. The core claim is framed as a belief and has no proof behind it."
+        },
+        "visual_continuity": {
+          "at": "Thank you for your time and consideration.",
+          "note": "'Dear Sam', the bullets and a cover-letter close are template tone that do not fit a note to someone met at a market."
+        },
+        "voice": {
+          "at": "- Booked without back-and-forth",
+          "note": "Benefit bullets and the template sign-off are the known defects that cap voice at 2. Nothing in the email reads as only this sender."
+        }
+      },
+      "last_third": "The closing gives a clear 'no thanks' opt-out, then fades into a formal 'Thank you for your time and consideration' and 'Best regards'.",
+      "last_third_at": "Thank you for your time and consideration.",
+      "saw": "An email with subject 'Quick question from the Eastside makers market' that opens 'Dear Sam, I hope this email finds you well', lists three benefit bullets, asks for one referral name, gives a 'no thanks' opt-out, and closes with 'Thank you for your time and consideration. Best regards'.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We met briefly at a makers market a while back",
+          "note": "The subject states the topic, but the first line drops the Eastside and spring detail, so the connection is vague. It also concedes that the email 'may come out of the blue'."
+        },
+        "pacing_structure": {
+          "at": "Just one question: do you know anyone starting a business",
+          "note": "The ask lands in the third paragraph after a hype block that is padding. The way out is clear."
+        },
+        "phone_readability": {
+          "at": "do you know anyone starting a business who would want this built for them?",
+          "note": "The paragraphs are short and the ask is one answerable line."
+        },
+        "truthful_proof": {
+          "at": "Owners get 10x more done and never miss a customer.",
+          "note": "'game-changing', 'revolutionary' and '10x' are all known defects. 'never miss a customer' is a misleading unverifiable promise."
+        },
+        "visual_continuity": {
+          "at": "It's a revolutionary way to work",
+          "note": "The hype paragraph contradicts the following 'I'm not selling anything' line, which breaks the thread."
+        },
+        "voice": {
+          "at": "what we're making is game-changing",
+          "note": "This is stock startup hype. A real person writing to a market acquaintance would not pitch like this."
+        }
+      },
+      "last_third": "The closing offers 'a name or a quick intro', a 'no worries' release and a STOP opt-out, which makes replying easy despite the hype above.",
+      "last_third_at": "reply STOP and I",
+      "saw": "An email with subject 'One question about anyone starting a business' that vaguely recalls 'a makers market a while back', calls the product game-changing, revolutionary and 10x, then says it is not selling, asks for a referral, and offers a STOP opt-out.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We met briefly at the Eastside makers market last spring.",
+          "note": "The first two lines give the place, the sender's name and the fact that there is one question. The subject is generic and does not say who is writing."
+        },
+        "pacing_structure": {
+          "at": "do you know anyone who is starting a business and might want something like this built for them?",
+          "note": "The shape is why you, what, no sale, ask, way out. The ask lands in the third paragraph without padding."
+        },
+        "phone_readability": {
+          "at": "If a name comes to mind, a short reply is plenty.",
+          "note": "The ask is clear and the email says how small the answer can be. The paragraphs are short and the email has no jargon."
+        },
+        "truthful_proof": {
+          "at": "help customers find it, book appointments and follow up afterward",
+          "note": "The email explains what the agents do in concrete terms with no hype. Beyond the market detail it offers no checkable proof."
+        },
+        "visual_continuity": {
+          "at": "If you'd rather not get notes like this, tell me and I won't write again.",
+          "note": "One consistent plain tone runs from greeting to sign-off. There is one ask and no template insertions."
+        },
+        "voice": {
+          "at": "Thanks for reading,",
+          "note": "The email is polite and human but fairly neutral. Few phrases are distinctly this sender's own."
+        }
+      },
+      "last_third": "The ask is followed by 'a short reply is plenty', then a plain opt-out and a modest 'Thanks for reading' sign-off, which keeps replying easy and honest.",
+      "last_third_at": "Thanks for reading,",
+      "saw": "An email with subject 'A quick question about new businesses' in which Devin introduces himself by name and the Eastside market, explains agents that help customers find, book and follow up without hiring, asks for one referral name, offers an opt-out, and signs 'Thanks for reading'.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Have you ever wondered what it would take to run a small business without burning out?",
+          "note": "This rhetorical, pleasantry-style opener hides who is writing until the second paragraph. That caps the dimension at 2, even though the subject is clear."
+        },
+        "pacing_structure": {
+          "at": "Being found, being easy to book and following up well are the basics",
+          "note": "The entire first paragraph is padding, which pushes the 'why you' and the ask down the page."
+        },
+        "phone_readability": {
+          "at": "Just one question: do you know anyone starting a business",
+          "note": "The ask is clear and answerable in a line, but the first paragraph is a filler block that a phone reader must scroll past."
+        },
+        "truthful_proof": {
+          "at": "Good businesses tend to grow when owners focus on what matters",
+          "note": "These are platitudes and not checkable detail. Only the market mention is specific."
+        },
+        "visual_continuity": {
+          "at": "We met once at the Eastside makers market last spring.",
+          "note": "The email jumps from a generic essay paragraph to a personal reintroduction. The join reads as pasted together."
+        },
+        "voice": {
+          "at": "let the rest take care of itself",
+          "note": "The opening reads like stock content-marketing copy and not like a person writing to someone they met once."
+        }
+      },
+      "last_third": "The ending is clean: one ask, a 'reply with the word stop' opt-out and a short 'Best' sign-off.",
+      "last_third_at": "reply with the word stop",
+      "saw": "An email with subject 'Do you know anyone starting a business?' that opens with a rhetorical question and a generic paragraph about running a business, then mentions the Eastside market, describes the agent idea, asks for one referral, and gives a 'stop' opt-out.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 49.208
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-email-52ef8db8",
+  "pack_sha256": "39c14853d9c77c8309812378052098a77afd6d669a83f0403c051edbb1670d8c",
+  "ranking": [
+    "D",
+    "A",
+    "B",
+    "C",
+    "E"
+  ],
+  "run_id": "judge-20261120T003547Z-45e676"
+}

@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A freelance consultant or small agency that works inside your existing tools can do it.",
+          "note": "The heading is the question, and this first sentence answers who and the existing-tools constraint with no lead-in. The next two sentences stay on the same point."
+        },
+        "pacing_structure": {
+          "at": "We do not replace your design software, your invoicing tool or your website.",
+          "note": "The page moves from the answer to the work, the steps, the cost, and the fit. This sentence repeats the opening boundary before the handover notes and the refusal add anything new."
+        },
+        "phone_readability": {
+          "at": "We have not published a fixed price, because the cost depends on which tools you use and how many stages you need.",
+          "note": "The numbered steps are short and labeled, so they scan. This cost paragraph stacks the missing price, the reason, the owner's time, and the request for a written quote in one block."
+        },
+        "truthful_proof": {
+          "at": "with a stage such as new enquiry, proposal sent or booked.",
+          "note": "The CRM is defined with named stages, and a later step checks that a test booking creates a record and updates the calendar. No price is invented; the page says the quote comes after the tool review, and no finished client job is named."
+        },
+        "visual_continuity": {
+          "at": "## Who does this suit, and who does it not?",
+          "note": "The sections run who, what is done, six steps, cost, then fit, and the paragraphs under this heading stay on who it suits and who it does not. The cost section's glance back to step one is the only backward link."
+        },
+        "voice": {
+          "at": "We have not published a fixed price, because the cost depends on which tools you use and how many stages you need.",
+          "note": "The sentence states a limit and the reason in plain source language. The opening says 'They' for the provider, and this section says 'We'."
+        }
+      },
+      "last_third": "The cost section refuses a fixed price and names the owner's time, then the fit section ends on studios that need a custom system or a large sales team, and on tools that cannot support bookings.",
+      "last_third_at": "It does not suit studios that need a custom-built system, or large teams with several sales staff and complex reporting.",
+      "saw": "A question-headed page that names a freelance consultant or small agency, defines a CRM and booking page, lists six setup steps, declines a fixed price, and states who the work suits.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "[Zero Sum Solutions](https://zerosumsolutions.com/) is a business systems studio in Los Angeles.",
+          "note": "Under the question heading, the first sentence names the studio and the city. The next sentence answers inside the tools already paid for, and it lists 'your CRM' among those tools."
+        },
+        "pacing_structure": {
+          "at": "The fifth step lets you approve the next milestone, keep it running with monthly support, or stop.",
+          "note": "The how section starts with three outcomes, numbers a first and second step, then jumps to a fifth step, so the procedure stalls before the later sections add cost, access, and exits."
+        },
+        "phone_readability": {
+          "at": "The aim is a working first workflow within four weeks.",
+          "note": "Headings are questions and the steps are bullets. This cost paragraph runs on through dates, a fixed quote, at-cost hosting and model usage, and a free first call before the next break."
+        },
+        "truthful_proof": {
+          "at": "five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.",
+          "note": "The read-only check has a duration, a sample, a written decision, and a quote, and the close names a 10-business-day fix and a milestone refund. The step list calls an item the fifth step after only two numbered steps."
+        },
+        "visual_continuity": {
+          "at": "The studio also works with jewelers, ceramics and craft studios, and gyms and fitness studios.",
+          "note": "This bullet sits under 'Who is this for, and who is it not for?' and names other trades. The bullet above it describes inboxes, so that heading's list does not answer the heading."
+        },
+        "voice": {
+          "at": "You talk to Devin, who does the work.",
+          "note": "One named person is both the contact and the person who does the work, stated as a fact with no slogan around it."
+        }
+      },
+      "last_third": "The closing section finishes the offer with two exits: a written stop if software blocks access, and 10 business days to fix a failed test before that milestone's fee is refunded.",
+      "last_third_at": "if it still fails, that milestone's fee is refunded.",
+      "saw": "A page with YAML front matter that names Zero Sum Solutions and Devin Wiggins, then gives a partial step list, time and money terms, access rules, fit notes, and two exit conditions.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 5
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A specialist who works inside your existing tools can set up both.",
+          "note": "The heading is the question and this first sentence answers it directly. 'A specialist' and 'both' leave the identity and the two deliverables to the heading and the next sentence."
+        },
+        "pacing_structure": {
+          "at": "Contact us today to discuss your studio.",
+          "note": "The steps and the quote rule carry the middle. After the fit paragraph has already closed the explanation, this contact line adds a pitch."
+        },
+        "phone_readability": {
+          "at": "Simplified booking for new and returning clients",
+          "note": "The six steps are one line each and easy to scan. These three bullets are quality slogans, so the scan hits 'streamlined', 'simplified', and 'reliable' before the concrete setup sentence."
+        },
+        "truthful_proof": {
+          "at": "Reliable handover notes for you and your team",
+          "note": "The bullet calls the notes reliable with no check or example. A later sentence does list contact fields, pipeline stages, a calendar-linked booking page, and a confirmation message, and the price is withheld on purpose."
+        },
+        "visual_continuity": {
+          "at": "We are committed to delivering solutions tailored to your needs.",
+          "note": "This line and the contact sentence sit under 'What does it cost, and who is it for?' and answer neither the cost nor the fit."
+        },
+        "voice": {
+          "at": "We are committed to delivering solutions tailored to your needs.",
+          "note": "The price sentences are plain, and this close switches to a stock pledge about tailored solutions and a 'contact us today' line."
+        }
+      },
+      "last_third": "The last section states the owner's time, a written quote, and who it does not suit, then ends on a generic contact pitch.",
+      "last_third_at": "Contact us today to discuss your studio.",
+      "saw": "A question-headed page that says a specialist can set up both pieces in existing software, lists slogan benefits and six steps, withholds a fixed price, and ends on a contact line.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Ever wondered how some studios keep clients organised while you chase emails?",
+          "note": "A rhetorical question comes before the answer. The direct answer, that a consultant working inside tools you already own can do it, is the following sentence."
+        },
+        "pacing_structure": {
+          "at": "The goal is simple: information is entered once and then used again wherever it is needed.",
+          "note": "The steps and the line about effort on step two move the how forward. This sentence restates the four sentences above it before the note about writing the setup down."
+        },
+        "phone_readability": {
+          "at": "A form collects enquiries. A contact record keeps the history of each client.",
+          "note": "Each object is one short sentence, and the six steps are one line each, so a phone can scan the setup without a dense block."
+        },
+        "truthful_proof": {
+          "at": "Most of the effort goes into the second one, because the setup can only track what you decide is worth tracking.",
+          "note": "Form, contact record, booking page, and same-record reminders are concrete, and the page states that it does not quote a price. This effort claim has no count, named job, or source behind 'most'."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost, and who is it for?",
+          "note": "Who, what gets done, and the steps stay in order, and this combined heading is answered by price first and fit second. Cost and suitability remain one section."
+        },
+        "voice": {
+          "at": "Before you hire anyone, ask to see an earlier setup they built and what the client does with it today.",
+          "note": "The sentence tells the reader to demand a previous build and its present use, in the voice of an editor setting a standard."
+        }
+      },
+      "last_third": "The last section gives the price rule, names owners it does not suit, and finishes by telling the reader to ask for an earlier setup and what that client does with it now.",
+      "last_third_at": "Before you hire anyone, ask to see an earlier setup they built and what the client does with it today.",
+      "saw": "A question-headed page that opens with a second question, then describes a form, contact record, and booking page, six steps, no quoted price, and a check before hiring.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "It is a revolutionary, game-changing way to run a design studio, and it is the best solution on the market",
+          "note": "The first words are 'We can,' and the next sentence says the team builds inside tools the studio already uses. This third sentence, still in the opening, replaces that answer with a market ranking."
+        },
+        "pacing_structure": {
+          "at": "Nothing gets lost, nothing gets forgotten, and your clients feel the difference from their very first click.",
+          "note": "After the four bullets, this sentence and 'the results speak for themselves' repeat the same promise. Cost and fit then repeat instant payoff and universal transformation."
+        },
+        "phone_readability": {
+          "at": "Whether you are just starting out or already flying, the effect on your business is life-changing.",
+          "note": "The four process bullets are short. The who-it-is-for block is five continuous sentences of overlapping claims, with no figure or break a reader can land on."
+        },
+        "truthful_proof": {
+          "at": "Our pricing is unbeatable for the results you get, and every hour you spend with us pays you back many times over.",
+          "note": "The cost section gives no price, hour, or source, and claims an unbeatable price and a many-times return. The page also says the CRM never lets a lead slip away and is the best solution on the market."
+        },
+        "visual_continuity": {
+          "at": "Remarkably little. Your time commitment is tiny and the return is enormous.",
+          "note": "The cost heading asks for time and money, and these sentences give neither a duration nor an amount. The fit section then says it is hard to imagine a studio that would not love it, so the exclusions the heading pattern needs are absent."
+        },
+        "voice": {
+          "at": "It is a revolutionary, game-changing way to run a design studio, and it is the best solution on the market",
+          "note": "The opening claims a revolutionary, game-changing, best-on-the-market system. That is ad copy a reader would treat as a sales claim rather than a source."
+        }
+      },
+      "last_third": "The cost section says the time is tiny and the price unbeatable, and the final section pitches the work as life-changing for almost every studio.",
+      "last_third_at": "It is hard to imagine a studio that would not love it.",
+      "saw": "A question-headed page that answers 'We can,' then describes the CRM and booking page with superlatives, four process bullets, no price figure, and a universal fit claim.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 517.628
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-aeo-9efc0486",
+  "pack_sha256": "e4a8eff791e853de8edb7289a4c8467022daadd9d36f9fa3e90852eca8db6811",
+  "ranking": [
+    "A",
+    "B",
+    "D",
+    "C",
+    "E"
+  ],
+  "run_id": "judge-20261120T040653Z-f854d9"
+}

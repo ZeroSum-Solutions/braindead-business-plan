@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Devin from the Eastside makers market",
+          "note": "The subject names Devin and the Eastside market, and the first body sentence says they sat together and that he has been meaning to say what he is working on. The subject leaves the referral question for later in the body."
+        },
+        "pacing_structure": {
+          "at": "Do you know one person starting a business who might want this built for them?",
+          "note": "The meeting, the work, and then this question form a clear shape, with a way out underneath. The way out lands after the name, which is a small delay at the end."
+        },
+        "phone_readability": {
+          "at": "Do you know one person starting a business who might want this built for them?",
+          "note": "The ask is one line Sam can answer with a name. The paragraph above it is a single dense block whose middle sentence, 'We build a small business its site,' does not parse on a first read."
+        },
+        "truthful_proof": {
+          "at": "We build a small business its site, portfolio and booking",
+          "note": "This is the only description of the work, it is ungrammatical, and it points to no customer, number or example. The same paragraph does say they are early and have no result to cite, and the spring market meeting is a checkable detail."
+        },
+        "visual_continuity": {
+          "at": "If you would rather not get notes like this from me, say so and I will stop.",
+          "note": "The opt-out is in the same plain voice as the rest, but it is placed after the signature 'Devin Wiggins,' so the note signs off and then starts another paragraph."
+        },
+        "voice": {
+          "at": "I have been meaning to tell you what I am working on",
+          "note": "That clause sounds like one person picking up a real conversation. The next paragraph's 'We build a small business its site' breaks that voice."
+        }
+      },
+      "last_third": "The close signs 'Devin Wiggins' and then adds a plain opt-out, 'say so and I will stop,' so the reply path is honest and arrives after the letter has already ended.",
+      "last_third_at": "say so and I will stop",
+      "saw": "A headed plain-text draft whose subject is 'Devin from the Eastside makers market,' recalling that meeting, describing an early site, portfolio and booking build with no result yet, asking if Sam knows one person starting a business, and offering to stop.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Have you ever wondered what it would take to run a small business without burning out?",
+          "note": "The subject states the question, but this first sentence names neither Devin nor the market and reads as a stock hook. Who is writing stays unnamed until the sign-off."
+        },
+        "pacing_structure": {
+          "at": "Just one question: do you know anyone starting a business who would want this built for them?",
+          "note": "The no-sale line, the single question and the stop opt-out are in the right order. The whole first paragraph is padding before the reason for writing."
+        },
+        "phone_readability": {
+          "at": "do you know anyone starting a business who would want this built for them?",
+          "note": "The question is one line Sam can answer with a name, and 'agents' is glossed as found, booked and followed up. The opening paragraph is a long generic block to scroll through first."
+        },
+        "truthful_proof": {
+          "at": "so customers are found, booked and followed up without hiring anyone.",
+          "note": "That outcome is stated as a fact with no customer, number or example behind it. The Eastside market line is the only checkable detail, and it does not prove the claim."
+        },
+        "visual_continuity": {
+          "at": "Good businesses tend to grow when owners focus on what matters",
+          "note": "Three stock sentences about burnout, focus and basics sit in front of the market memory, so the personal note reads as pasted onto an essay. The sign-off then adds a stock 'Best,'."
+        },
+        "voice": {
+          "at": "let the rest take care of itself",
+          "note": "Lines like 'Have you ever wondered,' 'focus on what matters' and this one are stock advice. Little here is a phrase only this sender would write."
+        }
+      },
+      "last_third": "The stop line makes opting out a one-word reply, then the close fades into a stock 'Best,' before the name.",
+      "last_third_at": "reply with the word stop and I won't write again.",
+      "saw": "A note with the subject 'Do you know anyone starting a business?' that opens with a burnout musing, then mentions the Eastside market, a belief about agents, one referral question, and a one-word stop line signed 'Best, Devin Wiggins.'",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "I hope this email finds you well.",
+          "note": "The subject mentions a quick question and the market, but the first sentence is a pleasantry and does not say who is writing. That opener caps the opening."
+        },
+        "pacing_structure": {
+          "at": "Thank you for your time and consideration.",
+          "note": "A meeting, a disclaimer, one question and a 'no thanks' opt-out are present, with padding at both ends: the hope-you-are-well opener and this thank-you after the way out."
+        },
+        "phone_readability": {
+          "at": "do you know anyone starting a business who would want this built for them?",
+          "note": "The question can be answered in one line, and the lines are short. The bullet block, including the clumsy 'Followed up with every time,' makes the middle read like a brochure."
+        },
+        "truthful_proof": {
+          "at": "- Followed up with every time",
+          "note": "The bullets claim the right customers, booking without back-and-forth, and follow-up every time, with no name, number or example. The spring market meeting is checkable and does not prove those benefits."
+        },
+        "visual_continuity": {
+          "at": "- Found by the right customers",
+          "note": "The letter breaks into a dash list of benefits, a template block between the meeting and the ask. 'Thank you for your time and consideration' and 'Best regards' continue that pasted tone."
+        },
+        "voice": {
+          "at": "- Found by the right customers",
+          "note": "Benefit bullets, 'Dear Sam,' 'I hope this email finds you well' and 'Best regards' are template voice. The cap for that pattern applies."
+        }
+      },
+      "last_third": "After a usable 'no thanks' opt-out, the close fades into 'Thank you for your time and consideration' and 'Best regards.'",
+      "last_third_at": "Thank you for your time and consideration.",
+      "saw": "A note subject-lined 'Quick question from the Eastside makers market' that opens 'Dear Sam' and 'I hope this email finds you well,' lists three benefit bullets, asks for a name, and closes with thanks and best regards.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We met briefly at a makers market a while back",
+          "note": "The subject says there is one question about people starting a business. This first sentence gives the meeting only as a market a while back, and neither it nor the subject names Devin."
+        },
+        "pacing_structure": {
+          "at": "Just one question: do you know anyone starting a business who would want this built for them?",
+          "note": "The ask lands after a clear no-sale line, with a STOP way out below. The revolutionary paragraph is padding, and 'out of the blue' supplies no reason for writing now."
+        },
+        "phone_readability": {
+          "at": "do you know anyone starting a business who would want this built for them?",
+          "note": "Paragraphs are short and this question can be answered with a name. Before it, '10x' and 'revolutionary' are boast-jargon a reader has to skip."
+        },
+        "truthful_proof": {
+          "at": "Owners get 10x more done and never miss a customer.",
+          "note": "This line, with 'game-changing' and 'revolutionary,' is an unverifiable performance claim a reader would take as fact. The meeting is also blurred to 'a while back,' so the one checkable detail is gone."
+        },
+        "visual_continuity": {
+          "at": "It's a revolutionary way to work, and we think it's the best solution out there",
+          "note": "The note shifts from a casual out-of-the-blue opener into ad copy, then to 'no worries,' then to a mechanical 'reply STOP.' Those are separate tones in one short letter."
+        },
+        "voice": {
+          "at": "what we're making is game-changing",
+          "note": "'Game-changing,' 'revolutionary,' 'the best solution out there' and '10x' are stock hype. 'No worries' is looser, and the hype lines dominate."
+        }
+      },
+      "last_third": "The end offers a name, 'no worries,' then a clear STOP opt-out, and signs only 'Devin Wiggins,' so the way out is easy and the hype has already passed.",
+      "last_third_at": "reply STOP and I won't write again.",
+      "saw": "A note subject-lined 'One question about anyone starting a business' that recalls a makers market a while back, calls the work game-changing and revolutionary, claims owners get 10x more done, asks for a name, and ends with a STOP line.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "I'm Devin Wiggins, and I'm writing with one question.",
+          "note": "The subject says there is a question about new businesses, the first sentence gives the Eastside market last spring, and this next sentence names the sender and the single purpose. The subject itself does not include his name."
+        },
+        "pacing_structure": {
+          "at": "I'd just like to know: do you know anyone who is starting a business and might want something like this built for them?",
+          "note": "Why-you, who, the work, the no-sale line, this ask, a low-pressure reply and the opt-out arrive in that order. 'Thanks for reading' is a small extra courtesy after the way out."
+        },
+        "phone_readability": {
+          "at": "If a name comes to mind, a short reply is plenty.",
+          "note": "I would keep this line: it tells Sam the answer can be one short reply on a phone. The paragraphs are short, and the agent sentence is ordinary words about finding, booking and following up."
+        },
+        "truthful_proof": {
+          "at": "We met briefly at the Eastside makers market last spring.",
+          "note": "Place and season are details Sam can check against his own memory. The work is framed as 'We think' and is not backed by a customer, number or finished job."
+        },
+        "visual_continuity": {
+          "at": "I'm not selling anything and I'm not asking for a favour today.",
+          "note": "Greeting, market, what they are building, this disclaimer, the question and the opt-out stay in one register. 'Thanks for reading' is a slightly softer sign-off than the sentences above it."
+        },
+        "voice": {
+          "at": "without the owner having to hire anyone for those jobs.",
+          "note": "That phrase, with 'I'm writing with one question,' sounds like one person explaining a specific job in his own words. 'Thanks for reading' is a closer anyone might use."
+        }
+      },
+      "last_third": "The opt-out says tell him and he will not write again, then the sign-off softens into 'Thanks for reading' before the name, which is polite and slightly generic.",
+      "last_third_at": "Thanks for reading,",
+      "saw": "A note subject-lined 'A quick question about new businesses' that names the Eastside market last spring and Devin Wiggins, explains software agents in plain words, asks one referral question, says a short reply is plenty, and offers an opt-out.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 558.591
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-email-d969bdd0",
+  "pack_sha256": "0ca71acafe27f5d2f91ce075c1dd84b12562437dda1390a353471d6885ef3592",
+  "ranking": [
+    "E",
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "run_id": "judge-20261120T002148Z-fd6d9d"
+}

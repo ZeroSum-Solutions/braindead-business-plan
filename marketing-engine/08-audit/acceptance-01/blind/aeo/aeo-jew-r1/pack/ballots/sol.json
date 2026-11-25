@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How can a jewelry store follow up on bridal and custom enquiries without losing any?",
+          "note": "The heading asks the right question, but the answer follows a rhetorical question and an unsupported preamble: 'It happens to every busy store.' This caps the score at 2."
+        },
+        "pacing_structure": {
+          "at": "Bridal and custom work involves big decisions, so customers often take time.",
+          "note": "Dated next contacts add practical value; this surrounding paragraph adds general reassurance rather than another useful instruction."
+        },
+        "phone_readability": {
+          "at": "First, choose one place to keep enquiries, such as a shared spreadsheet or a simple customer list.",
+          "note": "The headings scan well, but all five operational steps are packed into one paragraph."
+        },
+        "truthful_proof": {
+          "at": "Nothing sits unanswered, and nobody is chased too hard.",
+          "note": "The list mechanism is understandable, but these outcomes have no supporting evidence or controls. The suggestion that memory may suffice also weakens the promised prevention."
+        },
+        "visual_continuity": {
+          "at": "What does it cost, and who is it for?",
+          "note": "The sequence moves logically from definition to steps to cost and suitability, but the definition repeats much of the opening."
+        },
+        "voice": {
+          "at": "Whatever you choose, remember that the best system is the one you will actually use every day.",
+          "note": "The closing maxim sounds like stock advice. The page never establishes a distinct company's work or authority."
+        }
+      },
+      "last_third": "The ending covers cost and exclusions, then weakens the explanation with a suggestion to rely on memory and a generic closing maxim.",
+      "last_third_at": "where memory may be enough.",
+      "saw": "The page describes a manual enquiry list, daily follow-up, optional software and owner involvement.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How can a jewelry store follow up on bridal and custom enquiries without losing any?",
+          "note": "The question heading is followed immediately by an answer: the company brings enquiries 'into one inbox, with a consult booking page and quote follow-up.' The company introduction makes it slightly less direct."
+        },
+        "pacing_structure": {
+          "at": "An open quote that goes quiet comes back to your list on a date you set.",
+          "note": "This gives a concrete bridal follow-up mechanism. The later online-orders bullet contributes little to the question, but the page otherwise advances toward practical terms and failure handling."
+        },
+        "phone_readability": {
+          "at": "A couple asks about a custom ring by DM on Saturday, and on Tuesday nobody is sure who answered.",
+          "note": "Short examples and separated bullets scan well. The opening paragraph and mixed setup list could be tighter."
+        },
+        "truthful_proof": {
+          "at": "five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.",
+          "note": "A linked process and named deliverables make the offer checkable. However, the supplied text does not substantiate every timing and refund term, and the categorical software assurances exceed the stated access caveat."
+        },
+        "visual_continuity": {
+          "at": "What does it set up, step by step?",
+          "note": "The section starts with workflow components, then mixes safeguards, sales-call stages and acceptance tests in one list. The overall order remains understandable."
+        },
+        "voice": {
+          "at": "If your software blocks access during the check, the work stops there and you get the reason in writing.",
+          "note": "A named stopping condition and written deliverable establish plain operational authority without promotional language."
+        }
+      },
+      "last_third": "The ending explains software access, suitability and two failure exits, completing the offer rather than trailing into a generic sales pitch.",
+      "last_third_at": "If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+      "saw": "The page names Zero Sum Solutions and describes inbox consolidation, consult booking, quote reminders, project stages and a conditional refund.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How can a jewelry store follow up on bridal and custom enquiries without losing any?",
+          "note": "The first sentence directly answers the question with a shared list, a named next step, a date and daily checking. The following absolute prevention claim is less careful."
+        },
+        "pacing_structure": {
+          "at": "We then train you and your staff to use the list and the templates.",
+          "note": "Training explains how the proposed setup becomes a working routine. The general paragraph about bridal timelines adds less than the operational steps."
+        },
+        "phone_readability": {
+          "at": "**Set the next step.** Every entry gets a date for the next contact, such as a consultation booking or a sketch review.",
+          "note": "A short numbered step combines an action with relevant examples. The final combined cost-and-fit section could use another heading."
+        },
+        "truthful_proof": {
+          "at": "Most lost enquiries are not refused. They are forgotten between messages.",
+          "note": "This prevalence claim has no source. The workflow is specific, but neither this assertion nor the claimed prevention has supporting evidence."
+        },
+        "visual_continuity": {
+          "at": "How does it work, step by step?",
+          "note": "The numbered workflow follows the service description, then leads into cost and suitability. Some capture details repeat, but the sequence stays coherent."
+        },
+        "voice": {
+          "at": "The system only works if someone checks it.",
+          "note": "This clearly states the owner's responsibility and limits the offer without hype."
+        }
+      },
+      "last_third": "The ending addresses owner effort, unquoted fees and exclusions, and finishes with the practical condition that someone must check the list.",
+      "last_third_at": "The system only works if someone checks it.",
+      "saw": "The page proposes a shared enquiry list, editable reply templates, staff training and five daily workflow steps.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Use our revolutionary follow-up system.",
+          "note": "The preceding heading asks the right question, but this answer names an undefined product and substitutes promotion for an explanation."
+        },
+        "pacing_structure": {
+          "at": "It is smarter, faster and more reliable than anything you have tried before, and the results speak for themselves.",
+          "note": "The basic inbox-and-reminder mechanism adds some information, but repeated near-identical superiority and certainty claims pad every section."
+        },
+        "phone_readability": {
+          "at": "We take over the follow-up that busy owners never have time for.",
+          "note": "This begins a long paragraph combining service scope, outcomes, customer behavior and promotional claims. The workflow is similarly buried in prose."
+        },
+        "truthful_proof": {
+          "at": "It is the best solution on the market for jewelers",
+          "note": "The unsupported superlative triggers the cap. Absolute capture and conversion promises make the text actively misleading."
+        },
+        "visual_continuity": {
+          "at": "What does it cost, and who is it for?",
+          "note": "The headings suggest a logical sequence, but this section supplies neither meaningful costs nor exclusions and repeats growth promises."
+        },
+        "voice": {
+          "at": "This is a game-changing shift for a small store.",
+          "note": "Promotional language replaces evidence, limitations and editorial authority."
+        }
+      },
+      "last_third": "The final section avoids concrete costs and suitability limits, then ends in an explicit growth-oriented sales pitch.",
+      "last_third_at": "Start today and watch your enquiries become the best work of your career.",
+      "saw": "The page promotes an unnamed follow-up system with automatic replies, reminders and broad promises of sales growth.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How can a jewelry store follow up on bridal and custom enquiries without losing any?",
+          "note": "The first sentence answers directly with a shared list, a named next step, a date and morning review. The subsequent prevention claim is overly absolute."
+        },
+        "pacing_structure": {
+          "at": "Every enquiry has a clear next step",
+          "note": "The welcome list repeats the opening and anticipates the same workflow content, triggering the repetition cap. Named ownership is the strongest added detail."
+        },
+        "phone_readability": {
+          "at": "**Assign.** Each entry gets one owner and one dated next step, such as sending a quote or booking a consultation.",
+          "note": "The numbered steps are compact and concrete. Cost and suitability also have separate, scannable headings."
+        },
+        "truthful_proof": {
+          "at": "A single list with a date beside each name prevents that.",
+          "note": "The page gives a plausible mechanism but no evidence for guaranteed prevention. Its honest refusal to invent sales figures does not substantiate that claim."
+        },
+        "visual_continuity": {
+          "at": "Welcome to Our Guide",
+          "note": "This section restarts the introduction after the answer and repeats the same three ideas before the workflow explains them again."
+        },
+        "voice": {
+          "at": "We are committed to helping your store deliver an excellent customer experience.",
+          "note": "This generic closing could belong to almost any service business and dilutes the authority of the practical instructions."
+        }
+      },
+      "last_third": "The final third provides useful exclusions and cost limits, then trails into a generic contact pitch.",
+      "last_third_at": "Contact us today to find out how we can support your business.",
+      "saw": "The page describes a shared tracking list, named ownership, five workflow steps, cost caveats and a closing contact invitation.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 51.196
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-aeo-ccf1f051",
+  "pack_sha256": "edabc31eb61a7960ec440d8bc55f8cdb5a805ae0d2de854d2c1c9a71cc681191",
+  "ranking": [
+    "B",
+    "C",
+    "E",
+    "A",
+    "D"
+  ],
+  "run_id": "judge-20261120T040723Z-9c5abc"
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "native_id": "rehearsal-tt-04",
+  "platform": "tiktok",
+  "captured_at": "2026-10-29T20:22:44Z",
+  "timezone": "America/Los_Angeles",
+  "native_window": "lifetime, as shown in TikTok Studio",
+  "screenshot_ref": "rehearsal fixture: no image exists",
+  "confirmation": {
+   "mode": "fixture",
+   "confirmed": true,
+   "ref": "rehearsal replay"
+  },
+  "fields": {
+   "views": 7350,
+   "avg_watch_s": 7.28,
+   "saves": 215,
+   "sends": 85,
+   "follows": 21
+  }
+ }
+]

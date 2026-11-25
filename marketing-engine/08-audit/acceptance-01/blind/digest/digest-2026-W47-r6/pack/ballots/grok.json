@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "That matters because we need to be findable in answer engines and show real work on camera.",
+          "note": "The title dates the issue, and the first lines state this week's pattern, hands-on videos beating a channel's usual views, plus why that matters for findability and filming."
+        },
+        "pacing_structure": {
+          "at": "Starter Story and Codie Sanchez won on hands-on results, Matthew Berman on packed news, Think Media and Dave Ebbelaar on concrete how-tos, so we should show real work.",
+          "note": "Each section opens with the call, then ranks evidence from strongest multiple, source count, or rise score downward. The repeated rise formula and the methods footer add some padding."
+        },
+        "phone_readability": {
+          "at": "Rise score 2.17x, which is (12 + 1) / (5.0 + 1).",
+          "note": "Idea blocks have a short title plus angle, footage, and why-now, but the keyword lines are formula-dense and too long for a few-second phone scan."
+        },
+        "truthful_proof": {
+          "at": "168,372 views against 4,189.",
+          "note": "Outliers, term counts, search changes, and ideas carry names, figures, and openable links. Minor gap: signal lines claim counts such as 13 sources while showing two links."
+        },
+        "visual_continuity": {
+          "at": "Start with idea 1, the Jasper check, because it ties our own site to the fastest-rising term",
+          "note": "Sections follow outliers, signals, terms, search changes, then ideas, and later ideas point back at those earlier items. Minor break: two search changes say there is nothing to do."
+        },
+        "voice": {
+          "at": "No action for us yet: none of our site checks relates to this.",
+          "note": "The editor picks what to film first, tells the team to show real work, and refuses a fake task when a change does not touch the site."
+        }
+      },
+      "last_third": "Ideas near the end still name footage and a reason, then the issue closes on a methods note and the caveat that all 26 watchlist creators are still waiting for approval.",
+      "last_third_at": "The creator watchlist behind the outliers is still a proposal: 26 of 26 creators wait for a person to approve them.",
+      "saw": "A complete weekly digest with five linked outlier videos and view multiples, five signals, five Hacker News term counts, three site-tied search changes, and ten filming ideas that name footage.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world, the creators who win are the ones who pay attention to what is working around them.",
+          "note": "A generic intro that never says what happened this week. The next sentence only says a daily team has little time to waste."
+        },
+        "pacing_structure": {
+          "at": "Copy the structure, never the words.",
+          "note": "Every block is the same run of imperatives. Nothing concrete leads, and there is no detail-then-so-what rhythm from this week."
+        },
+        "phone_readability": {
+          "at": "Study the first few seconds, because the hook is usually where the gap opens.",
+          "note": "Each item has a bold label, then one paragraph of several sentences, which is too much to read in a few seconds."
+        },
+        "truthful_proof": {
+          "at": "Save each link so the team can return to it when planning.",
+          "note": "The issue tells the reader to save links and weigh signals, but it contains no source, name, figure, or event a reader can check."
+        },
+        "visual_continuity": {
+          "at": "2. **Signals from recent weeks.**",
+          "note": "The five blocks follow the brief order on purpose. The only stated thread is the closing word discipline, and the blocks do not share a subject."
+        },
+        "voice": {
+          "at": "Choose fewer topics, back each one with a source, and film what actually happened.",
+          "note": "The editor's note has a stance, but it never judges a real item, so the voice stays stock advice."
+        }
+      },
+      "last_third": "The close tells the team to drop any item that has no link, after an issue that never gave one, so it ends on a rule with nothing to film.",
+      "last_third_at": "Before you film anything, make sure each item above has a link the whole team can open on a phone, and drop any item that does not.",
+      "saw": "Five numbered blocks of general advice on outliers, signals, search terms, AI search, and video ideas, plus an editor's note, with no names, figures, or links.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This issue says that videos opening on a real result are doing best in our space",
+          "note": "The first lines say what the issue claims and why it matters for a daily poster with one owned site. Minor gap: no named video or page in the lede."
+        },
+        "pacing_structure": {
+          "at": "Capture the finished page before the build. Fits outlier 1.",
+          "note": "After the opening, every item is the same one-line shape. There is no strongest real item and no lead, detail, then so-what."
+        },
+        "phone_readability": {
+          "at": "Shows the finished result first, then the build.",
+          "note": "Each item is one short line and scans quickly. The defect is tokens such as [opening line] and [count], which leave the scan with nothing to use."
+        },
+        "truthful_proof": {
+          "at": "[count] searches a month.",
+          "note": "Hooks, counts, and links are placeholders or example.com, so a reader cannot check a single item."
+        },
+        "visual_continuity": {
+          "at": "Fits signal 1.",
+          "note": "The sections sit in brief order and ideas point at signal, term, or change numbers, but every target is an empty slot, so the thread is a scaffold."
+        },
+        "voice": {
+          "at": "We should open each page with a one-sentence answer.",
+          "note": "The we-should lines are a neutral template instruction, not a judgment about a change that happened."
+        }
+      },
+      "last_third": "Ideas 7 through 10 keep the same capture-and-fits line and still point at example.com, so the issue ends as a blank checklist.",
+      "last_third_at": "A comment turned into a video. Capture the real comment. Fits signal 5.",
+      "saw": "A digest outline with a specific opening claim, then five sections whose hooks, counts, and links are blanks such as [opening line], [count], and example.com.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "the most useful creator videos, market signals and search trends in one place.",
+          "note": "The title and opening say a digest was gathered and that a plan helps filming. They do not say what happened this week."
+        },
+        "pacing_structure": {
+          "at": "Why it worked: clear value and a strong opening for the viewer.",
+          "note": "The outlier reasons are identical, the ten ideas are identical blanks, and the piece then stops. No item is placed first because it is strongest."
+        },
+        "phone_readability": {
+          "at": "Footage to capture: [real footage].",
+          "note": "Lines are short, yet the repeated why-sentence and bracket tokens give a phone reader no fact to hold."
+        },
+        "truthful_proof": {
+          "at": "Why it worked: clear value and a strong opening for the viewer. Source: [link]",
+          "note": "Every slot is a bracket. The same why-line is pasted five times, and there is no source a reader can open."
+        },
+        "visual_continuity": {
+          "at": "Signal: [topic], reported by several independent sources this fortnight.",
+          "note": "Headings follow the brief order, but each line is the same blank, so related items never connect."
+        },
+        "voice": {
+          "at": "We remain committed to helping the team deliver consistent, high-quality content every day.",
+          "note": "There is no editor choosing among facts. The close is a corporate sign-off, and the body is a neutral blank list."
+        }
+      },
+      "last_third": "The ending asks for a top pick so filming can start, after ten ideas that are still labeled as blanks.",
+      "last_third_at": "Reply with your top pick today so we can start filming.",
+      "saw": "An unfilled mail-merge of bracketed hooks, topics, counts, and ten video ideas, with a generic opening, three slogans, and a thank-you close.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This issue is the best field guide to our space on the market, and it will transform what you film this week.",
+          "note": "The title calls the edition game-changing and the first lines boast. They never say what happened or what to film."
+        },
+        "pacing_structure": {
+          "at": "The hook works because it is unbeatable.",
+          "note": "Every item is the same beat, a vague claim plus a superlative. Nothing specific leads, and there is no detail under the claim."
+        },
+        "phone_readability": {
+          "at": "A tiny demo with massive payoff. Nothing else comes close.",
+          "note": "Items are one or two short sentences and can be read quickly. The defect is that the lead is a superlative, so the scan leaves no fact."
+        },
+        "truthful_proof": {
+          "at": "Everyone is moving to AI-first workflows, and the shift is unstoppable.",
+          "note": "Claims are absolute and have no name, figure, or source. A reader cannot check them, and the certainty would mislead a filming choice."
+        },
+        "visual_continuity": {
+          "at": "Our site becomes the definitive source once we sharpen every headline.",
+          "note": "The sections follow the brief order, but each one repeats the same boast, so they do not build on each other."
+        },
+        "voice": {
+          "at": "Honesty is the ultimate edge this week.",
+          "note": "The writer picks favorites in every line, but the judgment is stock hype and never says which real item matters more than another."
+        }
+      },
+      "last_third": "The last ideas and the final sentence add pure gold and the strongest week ever, with no footage detail, source, or ranking the team can use.",
+      "last_third_at": "the strongest week of content we have ever planned.",
+      "saw": "Five sections of unsourced superlatives about outlier videos, signals, search terms, AI search, and ten video ideas, with no links or counts.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 2,
+    "duration_s": 409.464
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-digest-7e5b0655",
+  "pack_sha256": "93eab8bb25d0f24d7d3d415d9fbe9f890531fd0e50c062f74b53071d4fd73c16",
+  "ranking": [
+    "A",
+    "C",
+    "B",
+    "E",
+    "D"
+  ],
+  "run_id": "judge-20261120T034706Z-01133e"
+}

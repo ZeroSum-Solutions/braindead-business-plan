@@ -1,0 +1,142 @@
+{
+  "all_ok": true,
+  "checked": 9,
+  "mode": "pass",
+  "reports": [
+    {
+      "failed_rules": [],
+      "file": "07-outputs/acceptance-01/email/cold-a-2.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": true,
+      "sha256": "38d680ae15c65f3f3f4b0f73f586ebdcee7ac4f49d4f11c675776c0014da6c60",
+      "step": 2,
+      "words": 68
+    },
+    {
+      "failed_rules": [],
+      "file": "07-outputs/acceptance-01/email/cold-a-3.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": true,
+      "sha256": "9916dffc830d6d470baffddd12264c47d60a84699efb89bf1a7dcb0efed422ea",
+      "step": 3,
+      "words": 63
+    },
+    {
+      "failed_rules": [],
+      "file": "07-outputs/acceptance-01/email/cold-b-1.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": true,
+      "sha256": "dbd26fd8cbbb5893e4a0957cc828329074a057707576cc3d94b8dee531d69742",
+      "step": 1,
+      "words": 71
+    },
+    {
+      "failed_rules": [],
+      "file": "07-outputs/acceptance-01/email/cold-b-2.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": true,
+      "sha256": "85dbcd58916b5b247c9e2c2daee6abb720c03d6b05d8c597f970b0ca586ea5f0",
+      "step": 2,
+      "words": 78
+    },
+    {
+      "failed_rules": [],
+      "file": "07-outputs/acceptance-01/email/cold-b-3.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": true,
+      "sha256": "6f036d1478e5fa3bd07db7e6c8aaa7d97f81c2e8745b11665fe782fa7df5275d",
+      "step": 3,
+      "words": 63
+    },
+    {
+      "failed_rules": [],
+      "file": "07-outputs/acceptance-01/email/cold.eml",
+      "findings": [
+        {
+          "level": "warn",
+          "message": "fixture postal address: a person supplies the real one (footers.json) before any real send",
+          "rule": "E06"
+        }
+      ],
+      "kind": "cold",
+      "limit": 120,
+      "pass": true,
+      "sha256": "98c8120c227d02f4ca0acfc575543422181d5b23195bdadb337a76fa266864e5",
+      "step": 1,
+      "words": 93
+    },
+    {
+      "failed_rules": [],
+      "file": "07-outputs/acceptance-01/email/warm-founding.eml",
+      "findings": [],
+      "kind": "warm",
+      "limit": 150,
+      "pass": true,
+      "sha256": "2624b6bf7992e1de12ae44db9989122ac6f58dd22e1ac7239256733402dcde55",
+      "step": 1,
+      "words": 93
+    },
+    {
+      "failed_rules": [],
+      "file": "07-outputs/acceptance-01/email/warm-tester.eml",
+      "findings": [],
+      "kind": "warm",
+      "limit": 150,
+      "pass": true,
+      "sha256": "43a759e0fceb130ef1537cc1f3e4749bf43eb367847d47c48d823543c716ea31",
+      "step": 1,
+      "words": 68
+    },
+    {
+      "failed_rules": [],
+      "file": "07-outputs/acceptance-01/email/warm.eml",
+      "findings": [],
+      "kind": "warm",
+      "limit": 150,
+      "pass": true,
+      "sha256": "f66470426857339d9138e121b9089537411dd4f211313acc295ae1bfa90add27",
+      "step": 1,
+      "words": 111
+    }
+  ]
+}

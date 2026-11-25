@@ -1,0 +1,50 @@
+# captured 2026-11-19 03:48:11 PST
+
+## runs rows before: 304
+
+## 1. bin/engine ops run week --dry-run
+{"action": "dry_run", "detail": {"steps": [{"argv": ["engine", "learn", "weekly"], "models": true, "status": "not_built"}, {"argv": ["engine", "plan", "week", "--from", "2026-11-16"], "models": true, "status": "not_built"}, {"argv": ["engine", "script", "week", "--from", "2026-11-16"], "models": true, "status": "not_built"}]}, "exit_code": 0, "job": "week", "slot": "2026-11-16", "status": "ok"}
+exit=0
+runs rows after dry run: 306
+
+## 2. same command again (unchanged rerun)
+{"action": "already_dry", "detail": {"reason": "dry run for this slot already recorded"}, "exit_code": 0, "job": "week", "slot": "2026-11-16", "status": "ok"}
+exit=0
+runs rows after rerun: 306   (must equal the line above)
+
+## runs rows written by the dry run (step=week)
+{"run_id": "ops-20261119T114812Z-8a576d", "pipeline": "ops", "step": "week", "event": "start", "status": "started", "slot_date": "2026-11-16", "exit_code": null, "dry_run": true, "model_calls": null}
+{"run_id": "ops-20261119T114812Z-8a576d", "pipeline": "ops", "step": "week", "event": "end", "status": "ok", "slot_date": "2026-11-16", "exit_code": 0, "dry_run": true, "model_calls": 0}
+
+## 3. a finished slot is a no-op: bin/engine ops plan week
+[
+  {
+    "job": "week",
+    "next_slot": "2026-11-23T07:00:00",
+    "plan": {
+      "action": "done",
+      "missed": [],
+      "slot": null
+    },
+    "watermark": "2026-11-16"
+  }
+]
+
+## 4. forced failure: bin/engine ops run week --force-fail
+{"action": "drill", "detail": {"alert": {"detail": "posted ts=1795088893.176189", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log", "returncode": 0, "sent": true}, "error": "forced failure drill: no child command was run"}, "exit_code": 1, "job": "week", "slot": "2026-11-16", "status": "failed"}
+exit=1 (1 on purpose)
+
+## the alert row recorded in runs (receipt of what Slack returned)
+{
+  "detail": "posted ts=1795088893.176189",
+  "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log",
+  "returncode": 0,
+  "sent": true
+}
+
+## 5. forced failure again after the log-file fix (the log path now exists)
+[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
+posted ts=1795088906.901009
+exit=?
+log file exists: /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
+[drill] forced failure of job week slot 2026-11-16

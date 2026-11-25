@@ -1,0 +1,21 @@
+# Orphan-post demonstration: one rehearsal post with no spec is added to a throwaway copy; H1 must fail.
+added orphan post pst_18e97cf6071fd4f892ef4e (no spec row)
+$ bin/engine measure verify --rehearsal
+FAIL posts join to their spec and script; no orphan post or metric
+     25 posts, 24 specs; post pst_18e97cf6071fd4f892ef4e has no spec (orphan post)
+PASS at least 10 posts with three snapshots (24h, 48h, 7d)
+     24 posts hold three snapshot rows; 23 of them have three real reads
+PASS every metric holds numerator, denominator, source, timezone and window
+     381 metric values checked
+PASS a missing metric is 'unavailable', never zero
+     57 unavailable cells in read rows; zeros standing in for a missing read: 0
+FAIL a late first read does not fill a missed window
+     1 late reads kept with no window, 1 missed-window rows; post pst_18e97cf6071fd4f892ef4e: window 24h is over, holds no read and has no missed row; post pst_18e97cf6071fd4f892ef4e: window 48h is over, holds no read and has no missed row; post pst_18e97cf6071fd4f892ef4e: window 7d is over, holds no read and has no missed row
+PASS duplicate imports dedupe; conflicting readings both stay, both marked disputed
+     exact repeats left in the store: 0; conflicting groups: 1, all rows marked disputed: True
+PASS hold is never inferred from average watch
+     31 hold values, each from a hold field
+PASS lift normalisation equals a hand calculation on a seeded set
+     median 0.4750 (hand 0.4750); lifts 1.2000, 1.6000, 0.5895 (hand 1.2000, 1.6000, 0.5895); two comparable posts give: unavailable
+H1 FAIL
+exit code: 1

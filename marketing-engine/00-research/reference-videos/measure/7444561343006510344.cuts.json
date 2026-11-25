@@ -1,0 +1,32 @@
+{
+ "ok": true,
+ "video": "media/7444561343006510344.mp4",
+ "start": 0,
+ "end": 55.296,
+ "fps": 25,
+ "cuts": [
+  { "t": 8.16, "frame": 204, "change": 16.7 },
+  { "t": 11.32, "frame": 283, "change": 15.2 },
+  { "t": 12.48, "frame": 312, "change": 10.5 },
+  { "t": 13.04, "frame": 326, "change": 14.7 },
+  { "t": 25.36, "frame": 634, "change": 12.8 },
+  { "t": 30.92, "frame": 773, "change": 13.4 },
+  { "t": 34.32, "frame": 858, "change": 13.3 },
+  { "t": 38.92, "frame": 973, "change": 17.7 },
+  { "t": 53.44, "frame": 1336, "change": 19 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 8.16, "seconds": 8.16 },
+  { "start": 8.16, "end": 11.32, "seconds": 3.16 },
+  { "start": 11.32, "end": 12.48, "seconds": 1.16 },
+  { "start": 12.48, "end": 13.04, "seconds": 0.56 },
+  { "start": 13.04, "end": 25.36, "seconds": 12.32 },
+  { "start": 25.36, "end": 30.92, "seconds": 5.56 },
+  { "start": 30.92, "end": 34.32, "seconds": 3.4 },
+  { "start": 34.32, "end": 38.92, "seconds": 4.6 },
+  { "start": 38.92, "end": 53.44, "seconds": 14.52 },
+  { "start": 53.44, "end": 55.296, "seconds": 1.86 }
+ ],
+ "_meta": { "version": "0.9.72", "latestVersion": "0.9.72", "updateAvailable": false, "checkedAt": "2026-11-20T08:55:19.192Z", "skillsOutdated": 2, "skillsMissing": 0 }
+}

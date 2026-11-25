@@ -1,0 +1,43 @@
+{
+  "brief_sha256": "92ed2a69517a96fe1b961951c6a3c6f6d7613f935d0815029305f643d695fd50",
+  "created_at": "2026-11-20T03:34:15.919Z",
+  "example_id": "day01-video",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    },
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 5,
+  "judge_pack_sha256": {
+    "carbon": "41ab0aa456cf0e624dd821a01304022f0ec3ea48bcf1c255f628a954702e917a",
+    "grok": "d6152cbcd0fa4f3bec1be5ed3e9099eedf61613c34e2f78859689caf62afa707",
+    "opus": "e96f736429806c072eebef40d4278263ebf660a17a7a3951154cc41e3633de0e",
+    "sol": "eab027905fd59a3f51de12f7990dd4b95fed3ba5d5f6f22a7f761acda636f9c2"
+  },
+  "key_commitment": "653aa3c8ec4cc5f59548fd3c20f23a4185525167a2052eb5818e609cdc50b5fa",
+  "kind": "run",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "frames",
+  "pack_id": "run-video-05196d54",
+  "redactions": 0,
+  "revision": 1,
+  "subject_id": "day01-video",
+  "type": "video"
+}

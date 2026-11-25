@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Your studio, running on autopilot",
+          "note": "The subject is a vague promise and does not say who is writing or what is being asked. The name shows up only after a compliment."
+        },
+        "pacing_structure": {
+          "at": "Clients will pour in, effortlessly.",
+          "note": "The ask comes after this extra boast, so the path from the about-page line to the question is padded. The opt-out does follow the question."
+        },
+        "phone_readability": {
+          "at": "One small question: do your inquiries mostly arrive by email, Instagram or somewhere else?",
+          "note": "That question can be answered in one line and the paragraphs are short, but the paragraph above it is a clump of marketing jargon."
+        },
+        "truthful_proof": {
+          "at": "it would be a total game-changer",
+          "note": "That boast sits with 'revolutionary,' 'best solution on the market,' and 'Clients will pour in, effortlessly.' None of it can be checked, and a reader would be misled."
+        },
+        "visual_continuity": {
+          "at": "Honestly, it's the best solution on the market",
+          "note": "The note starts on their about-page line, breaks into ad copy here, then returns to a normal question. The thread does not hold."
+        },
+        "voice": {
+          "at": "Clients will pour in, effortlessly.",
+          "note": "That is stock sales copy. 'I love that' and 'I'm Devin' do not survive the slogans around them."
+        }
+      },
+      "last_third": "The closing question is easy to answer and the 'no thanks' line is a clear stop, but both sit directly under the claim that clients will pour in.",
+      "last_third_at": "If this isn't for you, reply \"no thanks\" and I won't write again.",
+      "saw": "A short email to Maren with the subject 'Your studio, running on autopilot,' an about-page sentence, and an offer that calls agents revolutionary and the build a game-changer.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: A question about your studio's website",
+          "note": "The subject says this is a question about the website. The sender's name is not in the subject or the first line; 'I'm Devin Wiggins' is the next paragraph."
+        },
+        "pacing_structure": {
+          "at": "One small question: how do new clients find you today?",
+          "note": "The beat to keep: one question, alone, after who he is, the offer and the limit, with the way out in the next line."
+        },
+        "phone_readability": {
+          "at": "One small question: how do new clients find you today?",
+          "note": "A person can answer that in one line. The only density is the three-sentence paragraph just above it."
+        },
+        "truthful_proof": {
+          "at": "We're still early, so I can't promise results yet.",
+          "note": "This is the line to keep: it refuses a result the email cannot show, next to a quoted about-page line the reader can check."
+        },
+        "visual_continuity": {
+          "at": "That line stayed with me.",
+          "note": "The quote, the introduction, the early-stage limit, the one question and the opt-out stay in one register. 'Thanks,' is only a small conventional close."
+        },
+        "voice": {
+          "at": "We're still early, so I can't promise results yet.",
+          "note": "A person still early would write that to another person. It gives Claire a reason to reply without a slogan."
+        }
+      },
+      "last_third": "The close asks one plain question, then says to tell him if it isn't useful and he will not write again. 'Thanks,' is light and does not turn into praise.",
+      "last_third_at": "If this isn't useful, tell me and I won't write again.",
+      "saw": "A short email to Claire that quotes a line from her about page, says three friends are building in public, offers a website, portfolio and booking page, and says results cannot be promised yet.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Your studio's first conversation",
+          "note": "The subject does not say who is writing or what is being offered. The first body line quotes the about page and still does not introduce Devin."
+        },
+        "pacing_structure": {
+          "at": "If you would rather not hear from me again, reply \"no\" and I will stop.",
+          "note": "The way out comes after the name and the street address. There is no why-now before the ask, only a quote and a one-line offer."
+        },
+        "phone_readability": {
+          "at": "Can I send you a two-line description of how it would work for your studio?",
+          "note": "The ask itself is one yes-or-no line and the body is short, but the street address sits between the signature and the only way out."
+        },
+        "truthful_proof": {
+          "at": "100 Example Street, Los Angeles, CA 90000",
+          "note": "Example Street and 90000 are a placeholder presented as an address, so a specific fact in the signature is false. The about-page URL is checkable, but this line would mislead."
+        },
+        "visual_continuity": {
+          "at": "We build your site, portfolio and booking.",
+          "note": "That blunt line does not follow the careful about-page sentence, and the opt-out is pasted after the name and the example address."
+        },
+        "voice": {
+          "at": "We build your site, portfolio and booking.",
+          "note": "That is not a sentence a person would send. The example street address reads as a mail-merge leftover under an otherwise careful quote."
+        }
+      },
+      "last_third": "Under the name is a placeholder street address, and only then a plain line that says reply 'no' and he will stop. The exit is clear; the address is not honest.",
+      "last_third_at": "100 Example Street, Los Angeles, CA 90000",
+      "saw": "A raw message to Erica with draft headers, the subject 'Your studio's first conversation,' an about-page URL, a one-line offer, a question, and the address '100 Example Street, Los Angeles, CA 90000.'",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "I hope this message finds you well.",
+          "note": "That pleasantry caps the opening. The subject does name the offer, and a quoted about line comes first, but the stock greeting is still in the opening."
+        },
+        "pacing_structure": {
+          "at": "Would it be useful if I sent a short sample of what this could look like for your studio?",
+          "note": "The ask lands after the quote, the introduction and the bullets, and the opt-out follows. The bullet list repeats the subject and pads the middle."
+        },
+        "phone_readability": {
+          "at": "Would it be useful if I sent a short sample of what this could look like for your studio?",
+          "note": "That ask can be answered yes or no, and the bullets scan, but the hope-you-are-well paragraph is a long block on a phone."
+        },
+        "truthful_proof": {
+          "at": "- A booking page that simplifies scheduling",
+          "note": "This claims the page simplifies scheduling with nothing to check. The about-page quote is specific, and the benefit lines are still unproven claims."
+        },
+        "visual_continuity": {
+          "at": "We would be glad to build the following for your studio:",
+          "note": "After the line about the quote, the email switches into a glad-to-build list. The bullets and 'Best regards' read as a template joined on."
+        },
+        "voice": {
+          "at": "- A clear, professional website",
+          "note": "Benefit bullets, 'Dear Ms. Alvarez' and 'Best regards' are template tone. The quoted about line is the only phrase that sounds observed."
+        }
+      },
+      "last_third": "The sample question is easy to answer and 'reply no thanks' is a clear stop. 'Best regards' then fades into a formal close.",
+      "last_third_at": "Best regards,",
+      "saw": "An email to Ms. Alvarez that quotes an about line, says 'I hope this message finds you well,' lists a website, portfolio and booking page as bullets, and asks to send a short sample.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hi [First name],",
+          "note": "The greeting is an unfilled template field, so a reader would stop. The next line is an 'Are you tired' hook, and the subject never names the sender."
+        },
+        "pacing_structure": {
+          "at": "Most small businesses would do well to make it easy for people to find them, see their work and get in touch.",
+          "note": "That generic paragraph pads the space before he says who he is. There is no line from this studio, and the real ask comes after a pain hook."
+        },
+        "phone_readability": {
+          "at": "Is booking a first call the part of your process that feels slowest right now?",
+          "note": "This question can be answered in a line, but the email already asked 'Are you tired,' so there are two asks, and the middle paragraph is a long block."
+        },
+        "truthful_proof": {
+          "at": "Are you tired of losing potential clients because your website isn't working as hard as you are?",
+          "note": "This tells the owner her site is losing clients with no detail from her studio. There is no about-page line, and 'Two friends' does not match the three friends in the brief."
+        },
+        "visual_continuity": {
+          "at": "Most small businesses would do well to make it easy for people to find them, see their work and get in touch.",
+          "note": "This generic block sits between the merge-field greeting and the Devin paragraph, so the piece reads as a template with a name slot."
+        },
+        "voice": {
+          "at": "Hi [First name],",
+          "note": "An unfilled name field means it is not written to one person. The tired-of-losing-clients line is a blast any sender could paste in."
+        }
+      },
+      "last_third": "The booking question can be answered in a line, and 'reply no thanks' is a clean exit. The question still assumes the slow part is booking.",
+      "last_third_at": "If this isn't useful, reply \"no thanks\" and I won't write again.",
+      "saw": "An email addressed to '[First name]' that opens by asking if they are tired of losing clients, says two friends are building in public, and asks if booking a first call feels slowest.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 416.715
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-email-f8ef9a56",
+  "pack_sha256": "756103895407dd679857443e26ffbc89e0a17d42f32698f1c8ff845645d496ac",
+  "ranking": [
+    "B",
+    "D",
+    "A",
+    "C",
+    "E"
+  ],
+  "run_id": "judge-20261119T232128Z-988081"
+}

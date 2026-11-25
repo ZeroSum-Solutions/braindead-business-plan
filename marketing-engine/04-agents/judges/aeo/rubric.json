@@ -1,0 +1,20 @@
+{
+ "type": "aeo",
+ "modality": "text",
+ "unit": "A web page section built to be quoted by an AI answer engine and read by a person: question headings, each with a direct answer, then support.",
+ "calibration_brief": "Each item is a section of a web page that tries to answer a question well enough for an AI answer engine to quote it and for a person to trust it. Score each as the page a careful reader or an engine would prefer to cite.",
+ "dimensions": {
+  "opening_clarity": "The first heading is a real question and the first lines under it answer it directly in a sentence or two. Cite the heading and the answer. A preamble before the answer caps this at 2.",
+  "truthful_proof": "Claims are specific and checkable: definitions, mechanisms, numbers, named examples. Cite the proof. Unsupported superlatives cap this at 2.",
+  "visual_continuity": "Headings and sections follow one logical order; each section answers the heading above it and nothing repeats. Cite a section that follows or breaks the order.",
+  "phone_readability": "Short paragraphs, scannable headings, lists only where a list is the right form, no dense blocks. Cite a block that scans well or badly.",
+  "pacing_structure": "The page moves from the direct answer to how it works to what to do, with no filler. Cite where it adds the most and where it pads.",
+  "voice": "An authoritative, plain editorial voice that sounds like a source and not like a template. Cite a sentence with real authority."
+ },
+ "last_third": "the last section: does it finish the explanation, or trail into a sales pitch or a generic summary?",
+ "defects": [
+  "a preamble ('in today's digital landscape') before the answer: caps opening_clarity at 2",
+  "unsupported superlatives about a product: caps truthful_proof at 2",
+  "keyword stuffing or repeated near-identical sections: caps pacing_structure at 2"
+ ]
+}

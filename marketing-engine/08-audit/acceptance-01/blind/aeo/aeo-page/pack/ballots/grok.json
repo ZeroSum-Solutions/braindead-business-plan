@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A specialist who works inside your existing tools can set up both.",
+          "note": "The heading is the brief's question and the first sentence answers it. Minor: specialist names no firm or trade."
+        },
+        "pacing_structure": {
+          "at": "Contact us today to discuss your studio.",
+          "note": "The steps add the sequence the brief asks for. These closing lines add no time, price, or fit detail."
+        },
+        "phone_readability": {
+          "at": "6. We hand over written notes so you can run the system yourself.",
+          "note": "The six steps are one line each and scan cleanly. Minor: the three bullets are adjective labels rather than concrete checks."
+        },
+        "truthful_proof": {
+          "at": "Streamlined client records in one place",
+          "note": "Streamlined, Simplified and Reliable are quality claims with no tool, sample studio, or source. Scope stays at fields, stages, a calendar link and a confirmation message."
+        },
+        "visual_continuity": {
+          "at": "We are committed to delivering solutions tailored to your needs.",
+          "note": "Who, what, steps, then cost and fit follow in order, but this closing line sits under the cost heading and does not answer it."
+        },
+        "voice": {
+          "at": "We publish no fixed price here because the work depends on which tools you use.",
+          "note": "That price sentence is plain. The later line about solutions tailored to your needs drops into template language, which holds the voice at 3."
+        }
+      },
+      "last_third": "Cost and fit are stated in plain terms, then the last lines turn into a generic invitation to get in touch.",
+      "last_third_at": "Contact us today to discuss your studio.",
+      "saw": "A four-part markdown page answers who can do the setup, lists three outcomes and six steps, then covers time, a written quote, and who it suits.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "You keep ownership of the accounts, and you can edit everything yourself afterwards.",
+          "note": "The heading is the question and the first sentence names a freelance consultant or small agency. This ownership line is worth keeping as the answer's concrete beat."
+        },
+        "pacing_structure": {
+          "at": "It does not suit studios that need a custom-built system, or large teams with several sales staff and complex reporting.",
+          "note": "The page moves from the answer to the work, the steps, the quote, then this exclusion, which is the sharpest addition. Minor: staying inside the current stack is said twice."
+        },
+        "phone_readability": {
+          "at": "We make a test booking and check that the record appears and the calendar updates.",
+          "note": "Each step has a short label and one concrete action. This test line is a reference for how long a phone step should be."
+        },
+        "truthful_proof": {
+          "at": "with a stage such as new enquiry, proposal sent or booked.",
+          "note": "Stages are named, and a test booking must show a record and a calendar update. Minor: no product name or finished job is given for the one-to-a-few-people boundary."
+        },
+        "visual_continuity": {
+          "at": "Who does this suit, and who does it not?",
+          "note": "Cost and suitability are separate headings and each section answers its own heading. Minor: what-is-done repeats that design software, invoicing and the website stay put."
+        },
+        "voice": {
+          "at": "Ask for the price and the hours in writing before work starts.",
+          "note": "That sentence sounds like a source setting a term. Minor: the speaker remains an unnamed we."
+        }
+      },
+      "last_third": "The close states who it suits and who it does not, including tools that cannot take bookings, and it stops there.",
+      "last_third_at": "If your tools cannot support bookings at all, we will say so and suggest options.",
+      "saw": "A markdown page with five question headings covers who can do the work, what is built, six named steps, cost, and who it suits and does not.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "It is a revolutionary, game-changing way to run a design studio",
+          "note": "We can answers in the first words, then the same opening paragraph calls the work revolutionary, game-changing and the best on the market."
+        },
+        "pacing_structure": {
+          "at": "it is hard to imagine a studio that would not love it",
+          "note": "What, cost and who restate fast effortless results in new adjectives. The cost section adds no quote, hours or limit."
+        },
+        "phone_readability": {
+          "at": "Forget complicated budgets and long waits.",
+          "note": "Four short bullets can be scanned. The cost paragraph is one dense block of intensifiers with no number to skim."
+        },
+        "truthful_proof": {
+          "at": "never lets a lead slip away",
+          "note": "The page also claims unbeatable pricing and an almost instant payoff, with no fee, hour count, tool or example a reader could check."
+        },
+        "visual_continuity": {
+          "at": "Remarkably little. Your time commitment is tiny and the return is enormous.",
+          "note": "The cost heading is followed by this boast and no time or money figure, so the section does not answer its heading."
+        },
+        "voice": {
+          "at": "fits your studio like a glove",
+          "note": "Flawless pipeline, results speak for themselves, and lightning speed are stock praise with no working detail."
+        }
+      },
+      "last_third": "Cost and who-it-is-for become a pitch: tiny time, enormous return, a life-changing effect, and almost any studio would love it.",
+      "last_third_at": "the effect on your business is life-changing",
+      "saw": "A markdown page answers the same four questions with superlatives such as revolutionary, best on the market, unbeatable and life-changing, and it gives no fee or hours.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Setting up a CRM and booking page inside the tools you already use",
+          "note": "The first heading is that statement, and a date line sits above the question. Under the question, the first sentence does name Zero Sum Solutions."
+        },
+        "pacing_structure": {
+          "at": "Zero Sum says there is no new system for your team to learn first.",
+          "note": "The software section repeats the opening claim that nothing new must be learned, and the page never reaches a who-it-does-not block."
+        },
+        "phone_readability": {
+          "at": "Form, email and LinkedIn enquiries land in one record, with an owner for each.",
+          "note": "Question headings are short and the text measure is narrow. This what-it-involves answer still packs intake, booking and proposal reminders into one paragraph."
+        },
+        "truthful_proof": {
+          "at": "five hours on your own systems, a live sample, a written go or no-go and a fixed quote.",
+          "note": "The start terms are specific: a free 30-minute call, then this paid read-only check. Minor: costliest workflow has no cost comparison on the page."
+        },
+        "visual_continuity": {
+          "at": "names jewelers, ceramics and craft studios, gyms and fitness studios and small agencies.",
+          "note": "That list sits under who can set up the CRM and answers a different question than the heading."
+        },
+        "voice": {
+          "at": "Zero Sum says there is no new system for your team to learn first.",
+          "note": "That line talks about the studio in the third person. One person accountable from the first call to the handover is the plainer sentence on the page."
+        }
+      },
+      "last_third": "The final section says how the work starts and what the owner approves, including a not-a-fit answer, and the footer cites the studio's pages and an evidence file.",
+      "last_third_at": "Facts on this page are quoted from the studio's own public pages; the evidence file lists each source.",
+      "saw": "A full HTML article with FAQ schema names Zero Sum Solutions, Devin Wiggins and Los Angeles, then answers four questions and points to an evidence file in the footer.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Ever wondered how some studios keep clients organised while you chase emails?",
+          "note": "That rhetorical question is a preamble before the consultant answer, which caps opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "Before you hire anyone, ask to see an earlier setup they built and what the client does with it today.",
+          "note": "That hire-check is the useful next action. The goal is simple sentence mostly repeats that information is entered once."
+        },
+        "phone_readability": {
+          "at": "A form collects enquiries. A contact record keeps the history of each client.",
+          "note": "Those one-idea sentences, followed by the booking-page sentence, are a reference for phone-length paragraphs. The steps are single lines."
+        },
+        "truthful_proof": {
+          "at": "Most of the effort goes into the second one, because the setup can only track what you decide is worth tracking.",
+          "note": "The page refuses a price and defines the form, record, booking page and reminders. This effort claim is stated with no hours or jobs behind it."
+        },
+        "visual_continuity": {
+          "at": "expects the setup to run itself without any later attention.",
+          "note": "Who, what, steps, then cost and fit stay in order, and this exclusion answers the fit heading. Minor: cost and audience share one heading."
+        },
+        "voice": {
+          "at": "This page does not quote a price, because the cost depends on your tools and how much needs connecting.",
+          "note": "That sentence states a limit in an editor's voice. Minor: the Ever wondered opening is a stock hook."
+        }
+      },
+      "last_third": "It finishes with time and money, who it suits, who it does not, and a check before hiring, and it does not pitch.",
+      "last_third_at": "ask to see an earlier setup they built and what the client does with it today.",
+      "saw": "A markdown guide opens with a rhetorical question, then defines the form, contact record and booking page, lists six steps, declines to quote a price, and says who it does not suit.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 451.874
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-aeo-4fb96eca",
+  "pack_sha256": "7756c323d96f76738f2c769a9972c7b217dfd2556922192258b3ace32a8f9de7",
+  "ranking": [
+    "B",
+    "E",
+    "D",
+    "A",
+    "C"
+  ],
+  "run_id": "judge-20261120T012431Z-4281e9"
+}
