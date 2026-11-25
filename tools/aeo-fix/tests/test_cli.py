@@ -64,6 +64,11 @@ class Out(unittest.TestCase):
         self.assertEqual(code, 2)
         self.unchanged(self.audit, AUDIT)
 
+    def test_llms_out_same_as_audit_is_refused(self):
+        code, _ = self.run_cli("llms", "--url", "https://z.example", "--name", "Z", "--audit", self.audit, "--out", self.audit)
+        self.assertEqual(code, 2)
+        self.unchanged(self.audit, AUDIT)
+
     def test_other_out_path_is_written(self):
         out = os.path.join(self.tmp.name, "work-order.md")
         code, _ = self.run_cli("plan", "--audit", self.audit, "--track", self.track, "--out", out)

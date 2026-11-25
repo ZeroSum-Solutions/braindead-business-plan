@@ -28,6 +28,7 @@ def main(argv=None):
     l = sub.add_parser("llms", help="draft /llms.txt from the live sitemap")
     l.add_argument("--url", required=True)
     l.add_argument("--name", required=True)
+    l.add_argument("--audit", help="audit JSON: pages it found not live are left out of the draft")
     l.add_argument("--out", help="write here instead of stdout")
     a = ap.parse_args(argv)
     if a.cmd == "plan":
@@ -46,7 +47,13 @@ def main(argv=None):
             ap.error(str(e))
     else:
         from .llms import draft
-        text, kept = draft(a.url, a.name)
+        audit = None
+        if a.audit:
+            if a.out and same_file(a.out, a.audit):
+                ap.error(f"--out {a.out} is the same file as the input {a.audit}; choose another output path")
+            with open(a.audit) as f:
+                audit = json.load(f)
+        text, kept = draft(a.url, a.name, audit=audit)
         print(f"{kept} pages", file=sys.stderr)
     if a.out:
         with open(a.out, "w") as f:
