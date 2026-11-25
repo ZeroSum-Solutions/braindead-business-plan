@@ -39,6 +39,56 @@ def _tracks_for(ap, facts, paths):
     return tracks
 
 
+def _index_cmd(ap, a):
+    from . import bundle as bd
+    from . import indexing as ix
+    if a.action == "key":
+        k = ix.new_key()
+        print(k)
+        print(f"Publish a file named {k}.txt containing only the key at the site root (static sites: add it to the "
+              "bundle files), then: index ping --key <key>", file=sys.stderr)
+        return 0
+    if not a.bundle:
+        ap.error("--bundle is required")
+    b = bd.read(a.bundle)
+    if a.action == "ping":
+        if not a.key:
+            ap.error("--key is required")
+        payload = ix.indexnow_payload(b, a.key)
+        if not a.send:
+            print(json.dumps(payload, indent=1))
+            print("dry run: add --send to submit", file=sys.stderr)
+            return 0
+        status, meaning = ix.submit(payload)
+        print(f"IndexNow {status}: {meaning} ({len(payload['urlList'])} URLs)")
+        return 0 if status in (200, 202) else 1
+    from zs_aeo.http import Fetcher
+    fetch = Fetcher()
+    html = {p["url"]: fetch.get(p["url"]).body for p in b["pages"]}
+    inbound = ix.internal_links(html, b["site"])
+
+    def fetch_json(u):
+        r = fetch.get(u)
+        if r.status != 200:
+            raise RuntimeError(f"status {r.status}")
+        return json.loads(r.body)
+    psi_key = os.environ.get("ZS_PSI_KEY")   # e.g. zsvault run --env ZS_PSI_KEY=<id> -- python3 -m zs_aeo_fix index report ...
+    speeds = []
+    for p in b["pages"][:a.speed]:
+        try:
+            speeds.append(ix.pagespeed(p["url"], fetch_json, api_key=psi_key))
+        except Exception as e:   # PageSpeed is rate-limited without a key; report and go on
+            msg = str(e)[:80] + ("; set ZS_PSI_KEY (a free Google Cloud API key)" if "429" in str(e) and not psi_key else "")
+            speeds.append({"url": p["url"], "error": msg})
+    text = ix.report(inbound, speeds, b["name"])
+    if a.out:
+        with open(a.out, "w") as f:
+            f.write(text)
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
 def _measure_cmd(ap, a):
     from .measure import report, summary
     facts = _load_facts(ap, a.facts) if a.facts else None
@@ -202,7 +252,33 @@ def main(argv=None):
     m.add_argument("--audit", action="append", default=[], help="audits over time (repeatable)")
     m.add_argument("--name", default="")
     m.add_argument("--out", required=True, help="report path (.md); the data goes next to it as .json")
+    ix = sub.add_parser("index", help="IndexNow, internal links, speed and search consoles (ZAB-129)")
+    ix.add_argument("action", choices=["key", "ping", "report"])
+    ix.add_argument("--bundle", help="bundle dir (ping, report)")
+    ix.add_argument("--key", help="the site's IndexNow key (ping)")
+    ix.add_argument("--send", action="store_true", help="ping: submit (default: print the request)")
+    ix.add_argument("--speed", type=int, default=3, help="report: PageSpeed checks for the first N pages")
+    ix.add_argument("--out", help="report path")
+    fd = sub.add_parser("feed", help="Google Merchant / AI shopping product feed (ZAB-128)")
+    fd.add_argument("--facts", required=True)
+    fd.add_argument("--products", required=True, help="products.json the owner approved")
+    fd.add_argument("--out", required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "index":
+        return _index_cmd(ap, a)
+    if a.cmd == "feed":
+        from .products import FeedError, google_feed
+        facts = _load_facts(ap, a.facts)
+        with open(a.products) as f:
+            products = json.load(f)
+        try:
+            text = google_feed(products, facts)
+        except FeedError as e:
+            ap.error(f"products: {e}")
+        with open(a.out, "w") as f:
+            f.write(text)
+        print(f"{len(products)} products -> {a.out}", file=sys.stderr)
+        return 0
     if a.cmd == "measure":
         return _measure_cmd(ap, a)
     if a.cmd == "gaps":

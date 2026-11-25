@@ -251,7 +251,7 @@ def build(facts, pages, audit=None, previous_dates=None, today=None):
         "facts_approved": {"by": facts["approved_by"], "on": facts["approved_on"]},
         "site_jsonld": site_nodes, "pages": fixes,
         "markdown": {p["url"]: markdown(p, facts) for p in pages},
-        "files": files, "dates": dates, "notes": notes,
+        "files": files, "dates": dates, "first_build": previous_dates is None, "notes": notes,
     }
 
 
