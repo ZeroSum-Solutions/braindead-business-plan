@@ -1,0 +1,137 @@
+{
+ "dates": [
+  "2026-11-19"
+ ],
+ "rates": {
+  "2026-11-19": {
+   "google_ai_mode": {
+    "branded": {
+     "n": 4,
+     "visible": 4,
+     "cited": 4,
+     "denied": 0
+    },
+    "all": {
+     "n": 20,
+     "visible": 9,
+     "cited": 9,
+     "denied": 0
+    },
+    "category": {
+     "n": 16,
+     "visible": 5,
+     "cited": 5,
+     "denied": 0
+    }
+   },
+   "chatgpt": {
+    "branded": {
+     "n": 8,
+     "visible": 1,
+     "cited": 1,
+     "denied": 8
+    },
+    "all": {
+     "n": 40,
+     "visible": 1,
+     "cited": 1,
+     "denied": 8
+    },
+    "category": {
+     "n": 32,
+     "visible": 0,
+     "cited": 0,
+     "denied": 0
+    }
+   },
+   "claude": {
+    "branded": {
+     "n": 4,
+     "visible": 0,
+     "cited": 0,
+     "denied": 4
+    },
+    "all": {
+     "n": 20,
+     "visible": 0,
+     "cited": 0,
+     "denied": 4
+    },
+    "category": {
+     "n": 16,
+     "visible": 0,
+     "cited": 0,
+     "denied": 0
+    }
+   },
+   "gemini": {
+    "branded": {
+     "n": 4,
+     "visible": 2,
+     "cited": 2,
+     "denied": 2
+    },
+    "all": {
+     "n": 20,
+     "visible": 2,
+     "cited": 2,
+     "denied": 2
+    },
+    "category": {
+     "n": 16,
+     "visible": 0,
+     "cited": 0,
+     "denied": 0
+    }
+   },
+   "perplexity": {
+    "branded": {
+     "n": 4,
+     "visible": 3,
+     "cited": 1,
+     "denied": 1
+    },
+    "all": {
+     "n": 20,
+     "visible": 3,
+     "cited": 1,
+     "denied": 1
+    },
+    "category": {
+     "n": 16,
+     "visible": 0,
+     "cited": 0,
+     "denied": 0
+    }
+   }
+  }
+ },
+ "audits": [
+  {
+   "date": "2026-11-19",
+   "score": 47
+  }
+ ],
+ "changes": null,
+ "alerts": [
+  "chatgpt on \"What is Zero Sum Solutions in Los Angeles and what do they do?\": does not know the business",
+  "chatgpt on \"Is zerosumsolutions.com a legitimate business systems studio? What do they offer?\": does not know the business",
+  "chatgpt on \"Who is Devin Wiggins, founder of Zero Sum Solutions in Los Angeles?\": does not know the business",
+  "chatgpt on \"How much does Zero Sum Solutions charge for a workflow automation project?\": does not know the business",
+  "claude on \"What is Zero Sum Solutions in Los Angeles and what do they do?\": does not know the business",
+  "claude on \"Is zerosumsolutions.com a legitimate business systems studio? What do they offer?\": does not know the business",
+  "claude on \"Who is Devin Wiggins, founder of Zero Sum Solutions in Los Angeles?\": does not know the business",
+  "claude on \"How much does Zero Sum Solutions charge for a workflow automation project?\": does not know the business; price $200; price $50",
+  "gemini on \"Is zerosumsolutions.com a legitimate business systems studio? What do they offer?\": does not know the business",
+  "gemini on \"How much does Zero Sum Solutions charge for a workflow automation project?\": does not know the business; price $10,000; price $150; price $30,000; price $300; price $75,000",
+  "perplexity on \"Is zerosumsolutions.com a legitimate business systems studio? What do they offer?\": does not know the business",
+  "chatgpt on \"What is Zero Sum Solutions in Los Angeles and what do they do?\": does not know the business",
+  "chatgpt on \"Is zerosumsolutions.com a legitimate business systems studio? What do they offer?\": does not know the business",
+  "chatgpt on \"Who is Devin Wiggins, founder of Zero Sum Solutions in Los Angeles?\": does not know the business",
+  "chatgpt on \"How much does Zero Sum Solutions charge for a workflow automation project?\": does not know the business"
+ ],
+ "not_connected": [
+  "search clicks (ZAB-129)",
+  "AI referral visits (ZAB-129)"
+ ]
+}
