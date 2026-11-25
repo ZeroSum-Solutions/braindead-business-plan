@@ -81,6 +81,7 @@ def validate(facts):
     for k in ("founder", "author"):
         if f.get(k):
             f[k] = _text(f[k], k)
+    f["prices"] = [_text(x, f"prices[{i}]") for i, x in enumerate(_list(f.get("prices"), "prices"))]
     f["same_as"] = [_https(u, "same_as") for u in _list(f.get("same_as"), "same_as")]
     faq = []
     for i, qa in enumerate(_list(f.get("faq"), "faq")):

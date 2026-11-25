@@ -9,15 +9,38 @@
  "email": "hello@example.com",
  "phone": "",
  "founder": "Sam Example",
- "same_as": ["https://www.instagram.com/examplestudio"],
+ "same_as": [
+  "https://www.instagram.com/examplestudio"
+ ],
  "area_served": "United States",
- "address": {"addressLocality": "Portland", "addressRegion": "OR", "addressCountry": "US"},
+ "address": {
+  "addressLocality": "Portland",
+  "addressRegion": "OR",
+  "addressCountry": "US"
+ },
  "faq": [
-  {"q": "Are the mugs dishwasher safe?", "a": "Yes. Hand washing keeps the glaze looking new for longer.", "page": ""},
-  {"q": "Do you ship outside the U.S.?", "a": "Not yet. We ship within the United States only.", "page": "/shipping"}
+  {
+   "q": "Are the mugs dishwasher safe?",
+   "a": "Yes. Hand washing keeps the glaze looking new for longer.",
+   "page": ""
+  },
+  {
+   "q": "Do you ship outside the U.S.?",
+   "a": "Not yet. We ship within the United States only.",
+   "page": "/shipping"
+  }
  ],
  "news": [
-  {"title": "Spring mug drop", "date": "2026-03-01", "url": "https://example.com/shop", "summary": "Twenty new mugs."}
+  {
+   "title": "Spring mug drop",
+   "date": "2026-03-01",
+   "url": "https://example.com/shop",
+   "summary": "Twenty new mugs."
+  }
+ ],
+ "prices": [
+  "Mugs $45 to $65",
+  "Table lamps from $480"
  ],
  "approved_by": "Sam Example",
  "approved_on": "2026-11-25"

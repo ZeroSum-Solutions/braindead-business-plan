@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 
 from .plan import PlanError, work_order
@@ -15,6 +16,73 @@ def same_file(a, b):
         return os.path.samefile(a, b)
     except OSError:
         return False
+
+
+def _load_facts(ap, path):
+    from .facts import FactsError, load
+    try:
+        return load(path)
+    except FactsError as e:
+        ap.error(f"facts: {e}")
+
+
+def _tracks_for(ap, facts, paths):
+    from .plan import PlanError, check_tracks
+    tracks = []
+    for t in paths:
+        with open(t) as f:
+            tracks.append(json.load(f))
+    try:
+        check_tracks({"base": facts["url"]}, tracks)
+    except PlanError as e:
+        ap.error(str(e))
+    return tracks
+
+
+def _sources_cmd(ap, a):
+    from .sources import facts_check, report, source_map
+    from zs_aeo.http import Fetcher
+    facts = _load_facts(ap, a.facts)
+    tracks = _tracks_for(ap, facts, a.track)
+    domain = facts["url"].split("//", 1)[1]
+    smap = source_map(tracks, domain)
+    checks = facts_check(tracks, facts, fetch=Fetcher() if a.read else None, sources_to_read=a.read, domain=domain)
+    with open(a.out, "w") as f:
+        f.write(report(smap, checks, facts["name"]))
+    with open(re.sub(r"\.md$", "", a.out) + ".json", "w") as f:
+        json.dump({"sources": smap, "checks": checks}, f, indent=1, ensure_ascii=False)
+    print(f"{len(smap)} sources, {len(checks['answers'])} answers flagged -> {a.out}", file=sys.stderr)
+    return 0
+
+
+def _gaps_cmd(ap, a):
+    from .crawl import crawl
+    from .gaps import analyse, report
+    from .plan import PlanError, check_tracks
+    facts = _load_facts(ap, a.facts)
+    tracks = []
+    for t in a.track:
+        with open(t) as f:
+            tracks.append(json.load(f))
+    try:
+        check_tracks({"base": facts["url"]}, tracks)
+    except PlanError as e:
+        ap.error(str(e))
+    audit = None
+    if a.audit:
+        with open(a.audit) as f:
+            audit = json.load(f)
+    from zs_aeo.http import Fetcher
+    fetch = Fetcher()
+    pages, _ = crawl(facts["url"], fetch, audit=audit)
+    domain = facts["url"].split("//", 1)[1]
+    rows = analyse(tracks, domain, pages, facts, fetch=fetch, winners_per_q=a.winners)
+    with open(a.out, "w") as f:
+        f.write(report(rows, facts["name"]))
+    with open(re.sub(r"\.md$", "", a.out) + ".json", "w") as f:
+        json.dump(rows, f, indent=1, ensure_ascii=False)
+    print(f"{len(rows)} lost questions -> {a.out}", file=sys.stderr)
+    return 0
 
 
 def _fix_cmd(ap, a):
@@ -96,7 +164,22 @@ def main(argv=None):
     v.add_argument("--bundle", required=True)
     v.add_argument("--platform", default="static", choices=["static", "wix", "squarespace", "shopify"])
     v.add_argument("--base", help="check this address instead of the live site (a preview)")
+    g = sub.add_parser("gaps", help="answer-gap loop: lost questions become page briefs (ZAB-125)")
+    g.add_argument("--facts", required=True)
+    g.add_argument("--track", action="append", required=True, help="tracking run JSON (repeatable)")
+    g.add_argument("--audit", help="audit JSON: not-live pages are left out")
+    g.add_argument("--winners", type=int, default=0, help="fetch the top N winning sites per question (read-only)")
+    g.add_argument("--out", required=True, help="report path (.md); the data goes next to it as .json")
+    so = sub.add_parser("sources", help="source map and facts check (ZAB-126)")
+    so.add_argument("--facts", required=True)
+    so.add_argument("--track", action="append", required=True)
+    so.add_argument("--read", type=int, default=0, help="read the top N source pages about the business (read-only)")
+    so.add_argument("--out", required=True, help="report path (.md); the data goes next to it as .json")
     a = ap.parse_args(argv)
+    if a.cmd == "gaps":
+        return _gaps_cmd(ap, a)
+    if a.cmd == "sources":
+        return _sources_cmd(ap, a)
     if a.cmd in ("bundle", "apply", "runbook", "verify"):
         return _fix_cmd(ap, a)
     if a.cmd == "plan":
