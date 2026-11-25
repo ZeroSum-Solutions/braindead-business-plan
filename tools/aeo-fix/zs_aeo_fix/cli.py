@@ -1,5 +1,6 @@
 """CLI: python3 -m zs_aeo_fix <plan|llms|bundle|apply|runbook|verify> ..."""
 import argparse
+from urllib.parse import urlsplit
 import json
 import os
 import re
@@ -54,7 +55,13 @@ def _index_cmd(ap, a):
     if a.action == "ping":
         if not a.key:
             ap.error("--key is required")
-        payload = ix.indexnow_payload(b, a.key)
+        try:
+            payload = ix.indexnow_payload(b, a.key)
+        except ValueError as e:
+            ap.error(str(e))
+        if not payload["urlList"]:
+            print("nothing changed since the last build: nothing to send", file=sys.stderr)
+            return 0
         if not a.send:
             print(json.dumps(payload, indent=1))
             print("dry run: add --send to submit", file=sys.stderr)
@@ -92,7 +99,13 @@ def _index_cmd(ap, a):
 def _measure_cmd(ap, a):
     from .measure import report, summary
     facts = _load_facts(ap, a.facts) if a.facts else None
-    tracks = _tracks_for(ap, facts, a.track) if facts else [json.load(open(t)) for t in a.track]
+    if facts:
+        tracks = _tracks_for(ap, facts, a.track)
+    else:
+        tracks = []
+        for t in a.track:
+            with open(t) as f:
+                tracks.append(json.load(f))
     audits = []
     for p in a.audit:
         with open(p) as f:
@@ -101,7 +114,7 @@ def _measure_cmd(ap, a):
         au.setdefault("date", m.group(1) if m else "?")   # audits carry no date; the file name does
         audits.append(au)
     s = summary(tracks, facts, audits)
-    name = a.name or (facts["name"] if facts else tracks[0].get("brand", ""))
+    name = a.name or (facts["name"] if facts else tracks[0].get("brand") or tracks[0].get("domain") or "the site")
     with open(a.out, "w") as f:
         f.write(report(s, name))
     with open(re.sub(r"\.md$", "", a.out) + ".json", "w") as f:
@@ -115,7 +128,7 @@ def _sources_cmd(ap, a):
     from zs_aeo.http import Fetcher
     facts = _load_facts(ap, a.facts)
     tracks = _tracks_for(ap, facts, a.track)
-    domain = facts["url"].split("//", 1)[1]
+    domain = urlsplit(facts["url"]).hostname
     smap = source_map(tracks, domain)
     checks = facts_check(tracks, facts, fetch=Fetcher() if a.read else None, sources_to_read=a.read, domain=domain)
     with open(a.out, "w") as f:
@@ -146,7 +159,7 @@ def _gaps_cmd(ap, a):
     from zs_aeo.http import Fetcher
     fetch = Fetcher()
     pages, _ = crawl(facts["url"], fetch, audit=audit)
-    domain = facts["url"].split("//", 1)[1]
+    domain = urlsplit(facts["url"]).hostname
     rows = analyse(tracks, domain, pages, facts, fetch=fetch, winners_per_q=a.winners)
     with open(a.out, "w") as f:
         f.write(report(rows, facts["name"]))
@@ -244,7 +257,7 @@ def main(argv=None):
     so = sub.add_parser("sources", help="source map and facts check (ZAB-126)")
     so.add_argument("--facts", required=True)
     so.add_argument("--track", action="append", required=True)
-    so.add_argument("--read", type=int, default=0, help="read the top N source pages about the business (read-only)")
+    so.add_argument("--read", type=lambda x: max(0, int(x)), default=0, help="read the top N source pages about the business (read-only)")
     so.add_argument("--out", required=True, help="report path (.md); the data goes next to it as .json")
     m = sub.add_parser("measure", help="weekly AI visibility report from tracking runs over time (ZAB-131)")
     m.add_argument("--track", action="append", required=True, help="tracking runs from any dates (repeatable)")

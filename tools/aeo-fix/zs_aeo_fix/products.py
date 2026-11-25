@@ -11,8 +11,16 @@ Product fields (per item): id, title, description, link, image_link, price, curr
 (defaults to new), additional_image_link (list), gtin, mpn, product_type, google_product_category, item_group_id,
 shipping_weight.
 """
+import math
+import re
 from urllib.parse import urlsplit
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape as _escape
+
+CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
+def escape(s):
+    return _escape(CTRL.sub("", s))
 
 AVAIL = {"in_stock", "out_of_stock", "preorder", "backorder"}
 COND = {"new", "refurbished", "used"}
@@ -48,7 +56,7 @@ def validate(products, facts):
             price = float(p["price"])
         except (TypeError, ValueError):
             raise FeedError(f"product {pid}: price must be a number") from None
-        if price <= 0:
+        if not math.isfinite(price) or price <= 0:
             raise FeedError(f"product {pid}: price must be above zero")
         if p["availability"] not in AVAIL:
             raise FeedError(f"product {pid}: availability must be one of {sorted(AVAIL)}")
@@ -59,7 +67,10 @@ def validate(products, facts):
             raise FeedError(f"product {pid}: title over 150 characters")
         if len(str(p["currency"])) != 3:
             raise FeedError(f"product {pid}: currency is a 3-letter code such as USD")
-        q = dict(p, id=pid, price=price, condition=cond, brand=p.get("brand") or facts["name"],
+        extra = p.get("additional_image_link") or []
+        if not isinstance(extra, list) or not all(isinstance(u, str) and urlsplit(u).scheme == "https" for u in extra):
+            raise FeedError(f"product {pid}: additional_image_link must be a list of https:// addresses")
+        q = dict(p, id=pid, additional_image_link=extra, price=price, condition=cond, brand=p.get("brand") or facts["name"],
                  currency=str(p["currency"]).upper())
         out.append(q)
     return out
@@ -76,7 +87,7 @@ def google_feed(products, facts):
                  f"<description>{escape(p['description'])}</description>", f"<link>{escape(p['link'])}</link>",
                  _el("image_link", p["image_link"]), _el("price", f"{p['price']:.2f} {p['currency']}"),
                  _el("availability", p["availability"]), _el("condition", p["condition"]), _el("brand", p["brand"])]
-        for u in p.get("additional_image_link", [])[:10]:
+        for u in p["additional_image_link"][:10]:
             parts.append(_el("additional_image_link", u))
         for k in ("gtin", "mpn", "product_type", "google_product_category", "item_group_id", "shipping_weight"):
             if p.get(k):

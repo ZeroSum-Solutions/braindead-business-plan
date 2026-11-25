@@ -7,6 +7,7 @@ new wrong facts (the facts checker on the latest runs). Audit scores over time i
 Search clicks and AI referral visits (ZAB-129) join here once the consoles are connected; until then the report
 says they are not connected rather than showing zeros.
 """
+import re
 from collections import defaultdict
 
 from .plan import _truthy
@@ -39,17 +40,19 @@ def won(tracks_for_date):
     out = {}
     for t in tracks_for_date:
         for r in t.get("results", []):
-            if _ok(r):
-                out[(r.get("engine", "?"), r["q"])] = _truthy(r.get("visible")) and _truthy(r.get("citation"))
+            if _ok(r):   # two files for one date: won if either run won it
+                k = (r.get("engine", "?"), r["q"])
+                out[k] = out.get(k, False) or (_truthy(r.get("visible")) and _truthy(r.get("citation")))
     return out
 
 
 def summary(tracks, facts=None, audits=()):
     by_date = defaultdict(list)
     for t in tracks:
-        by_date[t.get("date", "?")].append(t)
+        if re.match(r"^\d{4}-\d{2}-\d{2}", str(t.get("date", ""))):   # an undated run cannot be placed in time
+            by_date[t["date"][:10]].append(t)
     dates = sorted(by_date)
-    rt = rates(tracks)
+    rt = rates([t for d in dates for t in by_date[d]])
     res = {"dates": dates, "rates": {d: {e: dict(v) for e, v in rt[d].items()} for d in dates},
            "audits": sorted(({"date": a.get("date") or a.get("audited_on") or "?", "score": a.get("score")} for a in audits),
                             key=lambda x: x["date"]),

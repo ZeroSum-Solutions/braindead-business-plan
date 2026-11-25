@@ -11,6 +11,7 @@ claims to check, and source pages that misspell the name or show another email o
 Rules: corrections and honest listings only. No fake reviews, no posts that hide who wrote them; the owner makes
 or approves every change on a site that needs their login.
 """
+import html as _html
 import re
 from collections import Counter, defaultdict
 
@@ -30,11 +31,11 @@ KINDS = [
     ("reference", r"(^|\.)(wikipedia\.org|wikidata\.org|crunchbase\.com)$",
      "Only if the business meets the site's own rules; never write about yourself where the rules forbid it."),
 ]
-EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,24}\b", re.I)
+NOT_EMAIL = re.compile(r"\.(?:png|jpe?g|gif|webp|svg|avif)$", re.I)   # retina image names such as logo@2x.png
 # North American numbers written the way people write them (with separators), not any 10-digit run.
-PHONE = re.compile(r"(?<!\d)(?:\+?1[\s.-])?(?:\([2-9]\d{2}\)\s?|[2-9]\d{2}[\s.-])[2-9]\d{2}[\s.-]\d{4}(?!\d)")
-PRICE = re.compile(r"\$\s?\d(?:[\d,]*\d)?(?:\.\d\d)?")
-URLISH = re.compile(r"\b(?:https?://)?((?:[a-z0-9-]+\.)+(?:com|net|org|io|co|ai|app|shop|store|studio))\b", re.I)
+PHONE = re.compile(r"(?<!\d)(?:\+?1[\s.-]?)?(?:\([2-9]\d{2}\)\s?|[2-9]\d{2}[\s.-])[2-9]\d{2}[\s.-]\d{4}(?!\d)")
+PRICE = re.compile(r"\$\s?\d(?:[\d,]*\d)?(?:\.\d{1,2})?")
 
 
 def _close(a, b):
@@ -88,12 +89,18 @@ def source_map(tracks, domain):
 
 
 def _digits(s):
+    s = re.split(r"\s*(?:x|ext\.?|extension)\s*\d", s, maxsplit=1, flags=re.I)[0]   # drop an extension
     d = re.sub(r"\D", "", s)
     return d[-10:]
 
 
 def _amount(p):
-    return re.sub(r"[^\d.]", "", p).rstrip(".")
+    """A price as a number, so $45, $45.00 and $45.0 are one price and $12.5 is not $12."""
+    from decimal import Decimal, InvalidOperation
+    try:
+        return Decimal(re.sub(r"[^\d.]", "", p).rstrip(".")).normalize()
+    except InvalidOperation:
+        return None
 
 
 def known(facts):
@@ -104,6 +111,8 @@ def known(facts):
     stated = " ".join([facts.get("description", "")] + list(facts.get("prices", []))
                       + [qa["q"] + " " + qa["a"] for qa in facts.get("faq", [])])
     prices = {_amount(p) for p in PRICE.findall(stated)}
+    prices |= {_amount(str(sv["price"])) for sv in facts.get("services", []) if "price" in sv}
+    prices.discard(None)
     return hosts, emails, phones, prices
 
 
@@ -113,7 +122,10 @@ def check_text(text, facts):
     own = host(facts["url"])
     out = []
     for e in {m.lower() for m in EMAIL.findall(text)}:
-        if e not in emails and not e.endswith("@" + own):
+        if NOT_EMAIL.search(e):
+            continue
+        dom = e.split("@", 1)[1]
+        if e not in emails and dom != own and not dom.endswith("." + own):
             out.append(("email", e, "not the business's email"))
     for p in {_digits(m) for m in PHONE.findall(text)}:
         if len(p) == 10 and phones and p not in phones:
@@ -161,7 +173,8 @@ def facts_check(tracks, facts, fetch=None, sources_to_read=0, domain=None):
             if r.status != 200:
                 sources.append({"url": u, "issues": [("fetch", "", f"status {r.status}")]})
                 continue
-            text = re.sub(r"<[^>]+>", " ", r.body or "")
+            body = re.sub(r"(?is)<(script|style|noscript|template)\b.*?</\1\s*>", " ", r.body or "")
+            text = _html.unescape(re.sub(r"<[^>]+>", " ", body))
             issues = check_text(text, facts)
             if facts["name"].lower() not in text.lower():
                 issues.insert(0, ("name", "", "the page does not show the business's exact name"))

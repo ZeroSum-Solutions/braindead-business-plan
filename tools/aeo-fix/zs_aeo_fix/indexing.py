@@ -10,6 +10,7 @@
 """
 import json
 import re
+import urllib.error
 import secrets
 import urllib.parse
 
@@ -48,9 +49,18 @@ def changed_urls(bundle):
 
 
 def indexnow_payload(bundle, key, urls=None):
+    """IndexNow wants every URL on the key's host: www and bare-domain addresses are put on the site's host."""
+    if not KEY.match(key or ""):
+        raise ValueError("IndexNow keys are 8-128 letters, digits or dashes")
     urls = changed_urls(bundle) if urls is None else urls
-    host = urllib.parse.urlsplit(bundle["site"]).hostname
-    return {"host": host, "key": key, "keyLocation": f"{bundle['site']}/{key}.txt", "urlList": urls[:10000]}
+    site = urllib.parse.urlsplit(bundle["site"])
+    host = site.hostname
+    out = []
+    for u in urls:
+        p = urllib.parse.urlsplit(u)
+        if p.hostname and p.hostname.removeprefix("www.") == host.removeprefix("www."):
+            out.append(urllib.parse.urlunsplit((site.scheme, site.netloc, p.path or "/", p.query, "")))
+    return {"host": host, "key": key, "keyLocation": f"{bundle['site']}/{key}.txt", "urlList": list(dict.fromkeys(out))[:10000]}
 
 
 def submit(payload, post=None):
@@ -67,6 +77,8 @@ def submit(payload, post=None):
                 status = r.status
         except urllib.error.HTTPError as e:
             status = e.code
+        except (urllib.error.URLError, OSError) as e:
+            return 0, f"not sent: {e.__class__.__name__}"
     meaning = {200: "submitted", 202: "received; key check pending", 400: "bad request", 403: "key not valid (is the key file live?)",
                422: "URLs do not belong to the host", 429: "too many requests"}.get(status, "unexpected")
     return status, meaning

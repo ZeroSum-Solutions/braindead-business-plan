@@ -16,6 +16,7 @@ ORG_TYPES = {"Organization", "LocalBusiness", "Store", "OnlineStore", "Professio
 # Uppercase markers and a value that is only a bracketed slot ("[business name]"). "Todo list app" or
 # "Rock [Live]" are real text and pass.
 PLACEHOLDER = re.compile(r"\b(TODO|TBD|XXX|LOREM IPSUM|FIXME)\b|^\s*\[[^\]]*\]\s*$")
+PRICE_NOTES = {"", "flat", "from"} | {f"{a}per {u}".strip() for a in ("", "from ") for u in ("hour", "day", "week", "month", "year")}
 REQUIRED = ("name", "url", "type", "description", "approved_by", "approved_on")
 
 
@@ -95,7 +96,10 @@ def validate(facts):
             except (TypeError, ValueError):
                 raise FactsError(f"services[{i}].price must be a number") from None
             item["currency"] = _text(sv.get("currency") or "USD", f"services[{i}].currency").upper()
-            item["price_note"] = (sv.get("price_note") or "").strip()   # "from", "per month"
+            note = " ".join((sv.get("price_note") or "").lower().split())
+            if note not in PRICE_NOTES:
+                raise FactsError(f"services[{i}].price_note must be one of {sorted(PRICE_NOTES)}, got {note!r}")
+            item["price_note"] = note
         services.append(item)
     f["services"] = services
     f["prices"] = [_text(x, f"prices[{i}]") for i, x in enumerate(_list(f.get("prices"), "prices"))]

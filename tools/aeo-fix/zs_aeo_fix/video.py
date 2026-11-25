@@ -11,7 +11,7 @@ key moments (Clip) for the page that embeds the video. No copy is invented: the 
 """
 import re
 
-TIME = re.compile(r"^(?:(\d+):)?(\d{1,2}):(\d{2})$")
+TIME = re.compile(r"^(?:(\d+):)?(\d{1,2}):([0-5]\d)$")
 
 
 class VideoError(ValueError):
@@ -23,6 +23,8 @@ def seconds(t):
     if not m:
         raise VideoError(f"chapter time {t!r} must look like 0:00 or 1:02:03")
     h, mi, s = int(m.group(1) or 0), int(m.group(2)), int(m.group(3))
+    if m.group(1) and mi > 59:
+        raise VideoError(f"chapter time {t!r} has more than 59 minutes")
     return h * 3600 + mi * 60 + s
 
 
@@ -36,8 +38,17 @@ def build(v, facts):
     for k in ("question", "youtube_id", "page", "upload_date", "duration_seconds", "summary"):
         if not v.get(k):
             raise VideoError(f"video.json needs {k}")
+    try:
+        duration = int(v["duration_seconds"])
+    except (TypeError, ValueError):
+        raise VideoError("duration_seconds must be a whole number") from None
     words = len(v["summary"].split())
-    chapters = [(seconds(t), title) for t, title in v.get("chapters", [])]
+    rows = v.get("chapters") or []
+    if not isinstance(rows, list) or not all(isinstance(c, (list, tuple)) and len(c) == 2 for c in rows):
+        raise VideoError("chapters is a list of [time, title] pairs")
+    chapters = [(seconds(str(t)), str(title)) for t, title in rows]
+    if any(s >= duration for s, _ in chapters):
+        raise VideoError("a chapter starts after the end of the video")
     if chapters and chapters[0][0] != 0:
         raise VideoError("YouTube needs the first chapter at 0:00")
     if any(b[0] - a[0] < 10 for a, b in zip(chapters, chapters[1:])):
@@ -52,13 +63,13 @@ def build(v, facts):
     desc.append(f"{facts['name']} · {facts['url']}/")
     node = {"@context": "https://schema.org", "@type": "VideoObject", "name": title, "description": v["summary"].strip(),
             "thumbnailUrl": v.get("thumbnail") or f"https://i.ytimg.com/vi/{v['youtube_id']}/hqdefault.jpg",
-            "uploadDate": v["upload_date"], "duration": iso_duration(v["duration_seconds"]),
+            "uploadDate": v["upload_date"], "duration": iso_duration(duration),
             "embedUrl": f"https://www.youtube.com/embed/{v['youtube_id']}", "contentUrl": url,
             "publisher": {"@type": "Organization", "name": facts["name"], "url": facts["url"] + "/"}}
     if v.get("transcript"):
         node["transcript"] = v["transcript"]
     if chapters:
-        ends = [c[0] for c in chapters[1:]] + [int(v["duration_seconds"])]
+        ends = [c[0] for c in chapters[1:]] + [duration]
         node["hasPart"] = [{"@type": "Clip", "name": t, "startOffset": s, "endOffset": e, "url": f"{url}&t={s}s"}
                            for (s, t), e in zip(chapters, ends)]
     notes = [] if 40 <= words <= 60 else [f"summary is {words} words; 40-60 reads best as the opening answer"]

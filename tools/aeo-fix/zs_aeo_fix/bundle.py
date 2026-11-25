@@ -79,9 +79,12 @@ def service_nodes(facts, org_id):
         if sv["url"]:
             n["url"] = sv["url"]
         if "price" in sv:
-            spec = {"@type": "PriceSpecification", "price": sv["price"], "priceCurrency": sv["currency"]}
-            if sv["price_note"].lower().startswith("from"):
-                spec = {"@type": "PriceSpecification", "minPrice": sv["price"], "priceCurrency": sv["currency"]}
+            note = sv["price_note"]
+            spec = {"@type": "PriceSpecification", "priceCurrency": sv["currency"]}
+            spec["minPrice" if note.startswith("from") else "price"] = sv["price"]
+            if "per " in note:   # "per month", "from ... per hour"
+                spec["@type"] = "UnitPriceSpecification"
+                spec["unitText"] = note.split("per ", 1)[1].upper()
             n["offers"] = {"@type": "Offer", "priceSpecification": spec, "url": sv["url"] or facts["url"] + "/"}
         if sv["booking_url"]:
             n["potentialAction"] = {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": sv["booking_url"]}}
@@ -115,8 +118,8 @@ def update_dates(pages, previous, today):
     dates = dict(previous or {})
     for pg in pages:
         old = dates.get(pg["url"])
-        if not old:
-            dates[pg["url"]] = {"hash": pg["content_hash"], "modified": None}
+        if not old:   # first build: unknown; a page new since the last build appeared today
+            dates[pg["url"]] = {"hash": pg["content_hash"], "modified": None if previous is None else today}
         elif old.get("hash") != pg["content_hash"]:
             dates[pg["url"]] = {"hash": pg["content_hash"], "modified": today}
     return dates
