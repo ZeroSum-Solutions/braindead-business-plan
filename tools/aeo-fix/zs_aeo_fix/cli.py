@@ -39,6 +39,27 @@ def _tracks_for(ap, facts, paths):
     return tracks
 
 
+def _measure_cmd(ap, a):
+    from .measure import report, summary
+    facts = _load_facts(ap, a.facts) if a.facts else None
+    tracks = _tracks_for(ap, facts, a.track) if facts else [json.load(open(t)) for t in a.track]
+    audits = []
+    for p in a.audit:
+        with open(p) as f:
+            au = json.load(f)
+        m = re.search(r"(\d{4}-\d{2}-\d{2})", os.path.basename(p))
+        au.setdefault("date", m.group(1) if m else "?")   # audits carry no date; the file name does
+        audits.append(au)
+    s = summary(tracks, facts, audits)
+    name = a.name or (facts["name"] if facts else tracks[0].get("brand", ""))
+    with open(a.out, "w") as f:
+        f.write(report(s, name))
+    with open(re.sub(r"\.md$", "", a.out) + ".json", "w") as f:
+        json.dump(s, f, indent=1, ensure_ascii=False)
+    print(f"{len(s['dates'])} run dates, {len(s['alerts'])} alerts -> {a.out}", file=sys.stderr)
+    return 0
+
+
 def _sources_cmd(ap, a):
     from .sources import facts_check, report, source_map
     from zs_aeo.http import Fetcher
@@ -175,7 +196,15 @@ def main(argv=None):
     so.add_argument("--track", action="append", required=True)
     so.add_argument("--read", type=int, default=0, help="read the top N source pages about the business (read-only)")
     so.add_argument("--out", required=True, help="report path (.md); the data goes next to it as .json")
+    m = sub.add_parser("measure", help="weekly AI visibility report from tracking runs over time (ZAB-131)")
+    m.add_argument("--track", action="append", required=True, help="tracking runs from any dates (repeatable)")
+    m.add_argument("--facts", help="approved facts: adds wrong-fact alerts")
+    m.add_argument("--audit", action="append", default=[], help="audits over time (repeatable)")
+    m.add_argument("--name", default="")
+    m.add_argument("--out", required=True, help="report path (.md); the data goes next to it as .json")
     a = ap.parse_args(argv)
+    if a.cmd == "measure":
+        return _measure_cmd(ap, a)
     if a.cmd == "gaps":
         return _gaps_cmd(ap, a)
     if a.cmd == "sources":

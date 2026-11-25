@@ -88,6 +88,27 @@ Next: an executor that drives the runbook steps in ego-browser (today the agent 
 a client report from `zs_aeo compare` plus `verify`, and our own Shopify app (theme app extension and an app
 proxy for llms.txt and markdown twins) so Shopify needs no theme edits at all.
 
+## Growing visibility after the fixes (ZAB-123)
+
+```bash
+python3 -m zs_aeo_fix gaps    --facts f.json --track t1.json --track t2.json --winners 2 --out gaps.md      # ZAB-125
+python3 -m zs_aeo_fix sources --facts f.json --track t1.json --track t2.json --read 3 --out sources.md      # ZAB-126
+python3 -m zs_aeo_fix measure --facts f.json --track <every run> --audit <every audit> --out report.md       # ZAB-131
+```
+
+- **gaps**: every tracked question the business does not win (visible and cited) on some engine. Category
+  questions become page briefs: who wins, what the cited winning pages cover (`--winners N` reads them,
+  read-only), the client's closest page to extend, the approved facts that fit and the facts to ask the owner
+  for. The copy step (`engine aeo`) writes, the owner approves, the fix tool publishes, tracking reruns.
+  Branded losses are entity problems and go to `sources` instead.
+- **sources**: the third-party sites the engines cite, split into "about you" and "your category", each with
+  an honest action by kind (forum, video, social, reviews, marketplace, reference) and lookalike domains
+  flagged. The facts check reads branded answers (and, with `--read N`, the top source pages) for denials,
+  another email or phone, and prices the facts file does not state (`prices` in the facts file).
+- **measure**: per run date and engine, the share of answers where the business is visible, cited or denied
+  (category and branded apart), questions newly won and lost since the last run, audit scores, and alerts for
+  wrong facts. Search clicks and AI referral visits join when ZAB-129 connects the consoles.
+
 ## What it does
 
 - **plan** writes a work order in markdown:
