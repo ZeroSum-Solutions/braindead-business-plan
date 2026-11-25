@@ -1,0 +1,4 @@
+.escrow/
+# calibration packs hold copies of private third-party anchors in the folders judges see
+calibration-*/judges/
+calibration-*/ballots/

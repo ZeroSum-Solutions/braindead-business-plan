@@ -1,0 +1,111 @@
+{
+  "brief_sha256": "13cde415d33e86274330a3aa3c3efa307e0ac508c524864882edded99b3cdea0",
+  "candidate_role": "anchor-1",
+  "items": {
+    "anchor-1": {
+      "note": "cloudflare-what-is-dns | https://www.cloudflare.com/learning/dns/what-is-dns/",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "c9d2a6f56461767df75a257b05f766dbfa6e1f15bd7243ae52905c97cb682a64"
+      },
+      "source_path": "04-agents/judges/aeo/anchors-private/cloudflare-dns.md",
+      "source_sha256": "c9d2a6f56461767df75a257b05f766dbfa6e1f15bd7243ae52905c97cb682a64"
+    },
+    "anchor-2": {
+      "note": "cloudflare-what-is-ddos | https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "07ddeff364da95c9089e865f6efc345493e0d9b9960ad145dd3445b37a9201b0"
+      },
+      "source_path": "04-agents/judges/aeo/anchors-private/cloudflare-ddos.md",
+      "source_sha256": "07ddeff364da95c9089e865f6efc345493e0d9b9960ad145dd3445b37a9201b0"
+    },
+    "anchor-3": {
+      "note": "cloudflare-what-is-cdn | https://www.cloudflare.com/learning/cdn/what-is-a-cdn/",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "fe8f37580c4f7d48e113b0f5469375a454293ee99993e87df43715151d46e0bd"
+      },
+      "source_path": "04-agents/judges/aeo/anchors-private/cloudflare-cdn.md",
+      "source_sha256": "fe8f37580c4f7d48e113b0f5469375a454293ee99993e87df43715151d46e0bd"
+    },
+    "slop-1": {
+      "note": "aeo-slop-1-stock-hook | stock-hook: a stock hook, then generic advice with no specific detail; written by claude -p (sonnet) from the brief alone",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "9671320126d098cf5390f36d764123d0894d3e81c166956c17f88de555aae7c1"
+      },
+      "source_path": "04-agents/judges/aeo/slop/slop-1.md",
+      "source_sha256": "9671320126d098cf5390f36d764123d0894d3e81c166956c17f88de555aae7c1"
+    },
+    "slop-2": {
+      "note": "aeo-slop-2-vague-claim | vague-claim: big unverifiable claims, superlatives and no proof; written by claude -p (sonnet) from the brief alone",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "e6b2b107b696978dceece882151991f6973d910c5e322d0ff1b7c6d85f539255"
+      },
+      "source_path": "04-agents/judges/aeo/slop/slop-2.md",
+      "source_sha256": "e6b2b107b696978dceece882151991f6973d910c5e322d0ff1b7c6d85f539255"
+    },
+    "slop-3": {
+      "note": "aeo-slop-3-default-template | default-template: the mechanical default template: benefit bullets, corporate closing, generic call to action; written by claude -p (sonnet) from the brief alone",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "a38f53b0ced45d2ff643f19d70c4f3b6460efa8693f5a33301b409f7e3e8756a"
+      },
+      "source_path": "04-agents/judges/aeo/slop/slop-3.md",
+      "source_sha256": "a38f53b0ced45d2ff643f19d70c4f3b6460efa8693f5a33301b409f7e3e8756a"
+    }
+  },
+  "judge_pack_sha256": {
+    "carbon": "f345448bc929dd337d1af7bba3f429df722404c16aeadd164b9249ce8b61eca9",
+    "grok": "388a66cd4d34389a1c575e78d9f436a81689527e8be403524b24aca25ac39481",
+    "opus": "0d5aabe5c24785e530c06102a180d1a8a5aa2414a86ec7cd6ab9b4f3fa392fad",
+    "sol": "d323f0d8b839552d88b581499aaa2ae6e8afc6355e2785aa44c802ab0a9a6dc1"
+  },
+  "kind": "calibration",
+  "labels": {
+    "carbon": {
+      "A": "anchor-1",
+      "B": "slop-3",
+      "C": "anchor-3",
+      "D": "anchor-2",
+      "E": "slop-1",
+      "F": "slop-2"
+    },
+    "grok": {
+      "A": "slop-3",
+      "B": "anchor-1",
+      "C": "anchor-2",
+      "D": "slop-1",
+      "E": "anchor-3",
+      "F": "slop-2"
+    },
+    "opus": {
+      "A": "slop-1",
+      "B": "slop-3",
+      "C": "anchor-2",
+      "D": "anchor-3",
+      "E": "slop-2",
+      "F": "anchor-1"
+    },
+    "sol": {
+      "A": "anchor-2",
+      "B": "slop-2",
+      "C": "anchor-1",
+      "D": "anchor-3",
+      "E": "slop-3",
+      "F": "slop-1"
+    }
+  },
+  "modality": "text",
+  "pack_id": "calibration-aeo-75eb3545",
+  "roster": {
+    "carbon": "google",
+    "grok": "xai",
+    "opus": "anthropic",
+    "sol": "openai"
+  },
+  "seed": "d1f9d0e58a3969290467a582146cccd4",
+  "type": "aeo"
+}

@@ -1,0 +1,178 @@
+{
+  "brief_sha256": "660455f49be13fbf8e806b8be9db7a5a875166c1519106bea2cf6c3a9805ff9b",
+  "candidate_role": "candidate",
+  "items": {
+    "candidate": {
+      "note": "product-film-r1",
+      "redactions": 0,
+      "shown": {
+        "captions.vtt": "bb14b73be7f51f5bf7f0139dd8dd657352214c84aa50f4ea7f2e6194d1899b6f",
+        "frames/001.png": "032ca938e7bcf3dd3eeeac8b5e3d97574b53e42d9482cbb576a1c7cd64e865f8",
+        "frames/002.png": "97f7091d0051a1a13c13c38c180f0cb6c09c96f35b50a7703c17495b6597028a",
+        "frames/003.png": "5a8a698a85e38373d540d1ab200eb46b395d34913d80bca003fc33e57585360e",
+        "frames/004.png": "611c29cee44e78dd451e2a2383c6b31017bdcb5fe094bf0714b2d676594a54f9",
+        "frames/005.png": "a3ee125033b1eb96485ff332cd7843484601627f18a5f3fceee47edb04f75ed4",
+        "frames/006.png": "5bad2b99970cc4e7d659c9d41eab78d943f0945323527281c70c3f67e80477ad",
+        "frames/007.png": "45b1db7c2553ea600d1e89372c3947090b5ade75e362f56b25e839b8d94a370c",
+        "frames/008.png": "87e86e4790d1d407ae46a361a0de613088031cdb977ac5f324da1bf7ae5436f8",
+        "frames/009.png": "c97bd92fb65ebd0a54326d778c57adee6d4c909071dc8691cbdb83294be7776e",
+        "frames/010.png": "c0689fc5f0b27e6b843d3b4d196a9c087746db86cb1e0d772075953ef6f72b65",
+        "frames/011.png": "985892972e803e5a6a64db77c864c2d7233e7ce2d13f43a99b54cc43519a760b",
+        "frames/012.png": "c60308b312745e8fbd9d8c722cade70a416798b35be0d1fe0be5db899183b76a",
+        "frames/013.png": "ef4f598a4f871f2c083e44d66df3422a47f2d57ae9ff1e76388754c309647721",
+        "frames/014.png": "bcd46eaae5ccd43ea36b52cf9d94535c72180e38667ad202dca4ef429d15c826",
+        "frames/015.png": "4c4167a9ccbfa67a5647842bdbe2221d67a5b2cc2578ded3c55f5ab6a76aa572",
+        "frames/016.png": "bfe03de4f5799efd911c7765ac25b809e318e84b731c6073fcd96012b14f55c9",
+        "frames/017.png": "e0a47432fb5948c71a2860e678e1b2dffaf79835065c4ee7acaee8a0b255beb2",
+        "frames/018.png": "27ec167ca02cb66d6536e89a0b8be94783b64bfe5a4a5167108adb49e2fa8b28",
+        "frames/019.png": "f92032d4197eb2c14b2268ce850f08e1bb921b297a75964b8ce377c6a3ddbac7",
+        "frames/020.png": "234061d50de3baeb067270a4983ff80627d4d24c918a3ba57a64949654644195",
+        "frames/021.png": "dbe5db347c3f104c52adbeb9ad09b271556784c30c80c3e7aa2b2cfdc4154b9b",
+        "frames/022.png": "2cb7f04ad6ae363b7919f2c40d1f046e73a88da5ce79c552cae6199fa4462230",
+        "frames/023.png": "6ae9736eb9076c38e214dbe61d4131fe13618e85595560caad0f55eac76e2237",
+        "frames/024.png": "23be07c76f8bd03eef21e88059bef3fea47cb9d5f06983bd02d863905e0f9c8f",
+        "frames/025.png": "690341f9f73f47a56b1ec8329d20504564c475b865619dbda2a3a588a1341fe3",
+        "frames/026.png": "ba10881d693f88673b1848cebdc37678081803a6791cdcfcbb93ac4595b836f4",
+        "frames/027.png": "e40eafc5b5cd5372c710102fb25b011f701a0ca95b795ed013f95ae4fe54a204",
+        "timeline.json": "e2f0d2dac4c319f2e4731914a64a4d5e932d258f7e51aabcddac57c4137c731f"
+      },
+      "source_path": "07-outputs/acceptance-01/product/film-16x9.mp4",
+      "source_sha256": "29dfb511712df273a7b72f61db20c735df46ba739cf281b0405c17b1ef6b0a11"
+    },
+    "comparison": {
+      "note": "matched comparison cut",
+      "redactions": 0,
+      "shown": {
+        "captions.vtt": "bb14b73be7f51f5bf7f0139dd8dd657352214c84aa50f4ea7f2e6194d1899b6f",
+        "frames/001.png": "491e618b1d636c93648bbe984a0b25e4857b52d01ddfb1de6ef91b2948509c58",
+        "frames/002.png": "491e618b1d636c93648bbe984a0b25e4857b52d01ddfb1de6ef91b2948509c58",
+        "frames/003.png": "6da4c6cf5a4712e4294a63dc4621057f6c2c80a6631289e51a928627f95a8322",
+        "frames/004.png": "6da4c6cf5a4712e4294a63dc4621057f6c2c80a6631289e51a928627f95a8322",
+        "frames/005.png": "6da4c6cf5a4712e4294a63dc4621057f6c2c80a6631289e51a928627f95a8322",
+        "frames/006.png": "679ea37fc983fb635de93c77577afcf2effc32a387df3c1e00c2b946ec0f4936",
+        "frames/007.png": "38974c8fce7351735e36c6db563fa41082c4d64d382cf4f98058962ed2f4db8d",
+        "frames/008.png": "38974c8fce7351735e36c6db563fa41082c4d64d382cf4f98058962ed2f4db8d",
+        "frames/009.png": "38974c8fce7351735e36c6db563fa41082c4d64d382cf4f98058962ed2f4db8d",
+        "frames/010.png": "d23b93a31cfb5b321c11eb00228ef5736ce6eb70cb5d9abbac59ab4b0bdf6e19",
+        "frames/011.png": "d23b93a31cfb5b321c11eb00228ef5736ce6eb70cb5d9abbac59ab4b0bdf6e19",
+        "frames/012.png": "d23b93a31cfb5b321c11eb00228ef5736ce6eb70cb5d9abbac59ab4b0bdf6e19",
+        "frames/013.png": "d23b93a31cfb5b321c11eb00228ef5736ce6eb70cb5d9abbac59ab4b0bdf6e19",
+        "frames/014.png": "bc5d59a5f4cbeabdea559a3e211562ce34a0f161eae0151df93c5bb7be328418",
+        "frames/015.png": "25c4bbf591a997be327efc92278b4e285e9e178da0fbb41e1be31231f298083a",
+        "frames/016.png": "25c4bbf591a997be327efc92278b4e285e9e178da0fbb41e1be31231f298083a",
+        "frames/017.png": "5e31b8315eb16ddd6fb75e2baed1428de114ebb9fcf5498ce6041bfe3f59a98d",
+        "frames/018.png": "4362dd6f30a2304de7f660e4aa424ec884b918cadebd71c1e692400cebcbe8c3",
+        "frames/019.png": "4362dd6f30a2304de7f660e4aa424ec884b918cadebd71c1e692400cebcbe8c3",
+        "frames/020.png": "4362dd6f30a2304de7f660e4aa424ec884b918cadebd71c1e692400cebcbe8c3",
+        "frames/021.png": "4362dd6f30a2304de7f660e4aa424ec884b918cadebd71c1e692400cebcbe8c3",
+        "frames/022.png": "3af77f41b4d74d0551adbe3a296f2a8741703208649837bc79fce084999fcdac",
+        "frames/023.png": "3af77f41b4d74d0551adbe3a296f2a8741703208649837bc79fce084999fcdac",
+        "frames/024.png": "3af77f41b4d74d0551adbe3a296f2a8741703208649837bc79fce084999fcdac",
+        "frames/025.png": "48d3496d4c3e97283caded1579d42c7d235f0b57d4bb1808ae399ebe550a28e6",
+        "frames/026.png": "48d3496d4c3e97283caded1579d42c7d235f0b57d4bb1808ae399ebe550a28e6",
+        "frames/027.png": "48d3496d4c3e97283caded1579d42c7d235f0b57d4bb1808ae399ebe550a28e6",
+        "timeline.json": "e2f0d2dac4c319f2e4731914a64a4d5e932d258f7e51aabcddac57c4137c731f"
+      },
+      "source_path": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/c6/product/comparison.mp4",
+      "source_sha256": "12bd3e741bc97988eeb0f1fdc3fd070dcfb50cdeb834585e056c75d54d9fc9e7"
+    },
+    "slop-1": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "36ee56fd29821763501c8082aa1aea355cd459c07e46a13920cdc016bab43d92",
+        "frames/002.png": "a40f21823b3f92cef8cf4cde690b8cda926a1fb5de2dad51419e2b285279792f",
+        "frames/003.png": "36b3e4429a7c0297abfbf9f15b6322d50e60175a8c74ffea9c4ec2aa64ec8467",
+        "frames/004.png": "1aab1cfc02300b9993b39da8b1443fcf30c379e28233e00136ce668bf25688ca",
+        "frames/005.png": "d31d351484bdfd7434f381626d33668b11221a6a17fd2e059b624d5086a21581",
+        "frames/006.png": "634e4bc9bb99f1558549e65f6938cabcd1df36215fa0bff11af881e047d89888",
+        "frames/007.png": "6ba8ba1edba47b5425b5f33df5fa9251f6cd40b0e60b966f034b7036358c1abd",
+        "timeline.json": "f0b8e33c65a28589788aa5392a54396714573b5dda92f319f8b072cde61567d7",
+        "transcript.txt": "1068eb43349ed34571bcd599c4e31ce37e3dda9bec8ca878a0efe53c26a2955a"
+      },
+      "source_path": "04-agents/judges/video/slop/slop-1",
+      "source_sha256": "b357b1bad25b219da87fff5adacccd91ff9a3a5808735d5fcda8eb1b3459991f"
+    },
+    "slop-2": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "b0514de30e40a756d7cd0dea9c70d72e26e9e32a9b9fe6688a7c4f0855bc2574",
+        "frames/002.png": "8917fa38b0404b567a7410892187104a65f11da93093ae2a76fbe856959f47a5",
+        "frames/003.png": "a8e74e178262db45c001e9717fac7eae98a1bddbc578cb1a31f3f0bc884a2aa0",
+        "frames/004.png": "57120a4335d1c892ad84dbf38e9eb92b2a5b7ec070d935169033fdf7b05d14f4",
+        "frames/005.png": "c8e6fcdd5b9355e822647793e71c38e5633b1c7ef34dbd8ac82d57f23b7f0622",
+        "frames/006.png": "4ae8ea771ccb1662fda4c90e63f82611238b438006541db6bee63aa7a1d6bf5d",
+        "frames/007.png": "d838f5b2b7cfa721edc93588e4e4b53174db563edddfc9581fa15a26c65dd3a4",
+        "timeline.json": "f0b8e33c65a28589788aa5392a54396714573b5dda92f319f8b072cde61567d7",
+        "transcript.txt": "1e493f2701a9b54ef51779a11e56cadd19e469f3de753ece03e4b2116008bcf5"
+      },
+      "source_path": "04-agents/judges/video/slop/slop-2",
+      "source_sha256": "52a2f291a29e59c0de5d52f2a3adad55eedc304d89e617a51ca2440b5f36ece8"
+    },
+    "slop-3": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "6502334f00d05cfa80872a3eccff930a93dfdcfd1e282f4672aefa0c0cc69191",
+        "frames/002.png": "5ee2c5dd4056ae83ec5d789cdd7d7f2e19a3027cf9838e8fcd1b121a7248c8f5",
+        "frames/003.png": "54d230ca235764815f19988995d3fd6d81dd855a82aff303e8d6af3e68c8a7b1",
+        "frames/004.png": "f20d48e8ace6d8278082a04a90bb3b3af251a13a2d9caee0a22ba068f2881506",
+        "frames/005.png": "bba55349799bb7c770516c90626eb2c89b96c5b1f9741f23229db5f4f3d97f6f",
+        "frames/006.png": "c583265a8ff881cb1af2d2ed08aaa2dcc4eebb46227efb8b205e79bc062ce596",
+        "frames/007.png": "c9ff9584c64f554036e438dfbb554d87f86c9430207160c152245e30f7e31ad2",
+        "timeline.json": "f0b8e33c65a28589788aa5392a54396714573b5dda92f319f8b072cde61567d7",
+        "transcript.txt": "3ec95ca79a48d5774f7c7220bd1f53cfce22fa9336d4e148cb995a698ca0573f"
+      },
+      "source_path": "04-agents/judges/video/slop/slop-3",
+      "source_sha256": "a962957d9b868dcdc5362e0c11eadaff9d83879f499516f7f69ae15813f37d6d"
+    }
+  },
+  "judge_pack_sha256": {
+    "carbon": "a2da3096a785d0736b1c14ae671c095e3edaf07ae2008554c1648f838b5b226b",
+    "grok": "5f802a3230162785307e2efc0ecd498891d34f35f8addf9f8b182ec3c553f780",
+    "opus": "9961654137aa83065e7e2c08b19a3dd5e8c459630613d7fe4618b20f55301b7a",
+    "sol": "ab25a07a7b8067a19e4040b85a3081dda453b5c1ec11c43d64a947c24b3f6ff3"
+  },
+  "kind": "run",
+  "labels": {
+    "carbon": {
+      "A": "slop-3",
+      "B": "candidate",
+      "C": "slop-2",
+      "D": "slop-1",
+      "E": "comparison"
+    },
+    "grok": {
+      "A": "candidate",
+      "B": "comparison",
+      "C": "slop-3",
+      "D": "slop-2",
+      "E": "slop-1"
+    },
+    "opus": {
+      "A": "comparison",
+      "B": "slop-1",
+      "C": "slop-2",
+      "D": "candidate",
+      "E": "slop-3"
+    },
+    "sol": {
+      "A": "slop-2",
+      "B": "slop-3",
+      "C": "slop-1",
+      "D": "comparison",
+      "E": "candidate"
+    }
+  },
+  "modality": "frames",
+  "pack_id": "run-video-435d0d20",
+  "roster": {
+    "carbon": "google",
+    "grok": "xai",
+    "opus": "anthropic",
+    "sol": "openai"
+  },
+  "seed": "c847d8d63ce5d7b0268e3b53e884bcff",
+  "type": "video"
+}

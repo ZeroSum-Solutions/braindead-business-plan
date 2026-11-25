@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "You fix it by rebuilding the workflow inside the tools you already own.",
+          "note": "The question heading directly matches the brief, and this sentence answers it immediately. The answer then becomes promotional rather than explanatory."
+        },
+        "pacing_structure": {
+          "at": "Nothing else on the market works this fast.",
+          "note": "Repeated claims of exceptional results interrupt the useful process explanation and trigger the repetition cap."
+        },
+        "phone_readability": {
+          "at": "First, we find the workflow that costs you the most.",
+          "note": "The entire sequence sits in one long paragraph, making individual steps difficult to scan."
+        },
+        "truthful_proof": {
+          "at": "It is the best solution on the market, and it is revolutionary.",
+          "note": "Unsupported superlatives trigger the proof cap. No evidence supports market leadership, speed or permanent results."
+        },
+        "visual_continuity": {
+          "at": "### What does it cost, and what if it does not work?",
+          "note": "The headings follow a logical sequence, but this section supplies neither a concrete pricing process nor a defined remedy."
+        },
+        "voice": {
+          "at": "It is perfect for established owners who are ready to win.",
+          "note": "Stock motivational language replaces an authoritative explanation of suitability."
+        }
+      },
+      "last_third": "The suitability section excludes nobody meaningfully and ends with an extended sales pitch.",
+      "last_third_at": "Your costliest workflow does not have to stay costly.",
+      "saw": "The page describes a workflow service through broad promises, a process overview, vague costs and a closing sales appeal.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world, every business owner wants to work smarter, not harder.",
+          "note": "The heading asks the required question, and the following sentence eventually answers with finding the workflow and configuring existing tools. This stock preamble triggers the opening cap."
+        },
+        "pacing_structure": {
+          "at": "This page gives no price and no promised saving.",
+          "note": "The subscription check and small-change test add practical value. The discussion of what the page does not contain adds avoidable editorial padding."
+        },
+        "phone_readability": {
+          "at": "Next, we list the software you already pay for and read what each tool can do on your current plan.",
+          "note": "Short, separated paragraphs make the process easy to scan. Numbering would make its sequence slightly clearer."
+        },
+        "truthful_proof": {
+          "at": "Next, we list the software you already pay for and read what each tool can do on your current plan.",
+          "note": "The mechanism is specific and checkable. The page also explicitly declines unsupported prices and savings, though it provides no completed example."
+        },
+        "visual_continuity": {
+          "at": "Sometimes the tools you own cannot do the job.",
+          "note": "The failure explanation follows pricing naturally and presents clear alternatives before the suitability section."
+        },
+        "voice": {
+          "at": "Do not buy new software until you have checked what the current software can do.",
+          "note": "This is clear, usable editorial advice. The opening cliché is the main inconsistency in an otherwise plain voice."
+        }
+      },
+      "last_third": "The ending completes the explanation with ownership requirements, exclusions and a practical buying rule.",
+      "last_third_at": "It does not suit a business where no one will own the change once we finish.",
+      "saw": "The page explains observation, subscription checks, small changes, handover, scope-based pricing and practical suitability limits.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Start by finding the one workflow that costs you the most time or money, then map where it breaks.",
+          "note": "The heading asks the brief's question, and this sentence immediately gives the first action. The next sentences explain configuration and the limit on using existing tools."
+        },
+        "pacing_structure": {
+          "at": "We change settings, add automations and connect systems, testing each change before your team relies on it.",
+          "note": "Testing before reliance adds useful operational detail. The earlier list of possible configuration work overlaps slightly with this sequence."
+        },
+        "phone_readability": {
+          "at": "**Audit your tools.**",
+          "note": "Bold step labels and compact explanations support scanning. The combined cost-and-failure section is somewhat longer."
+        },
+        "truthful_proof": {
+          "at": "Most of the fix usually comes from settings, automations and integrations in tools you already own.",
+          "note": "This general claim about typical results has no supporting example or source, capping proof at 2 despite the specific process."
+        },
+        "visual_continuity": {
+          "at": "### How does it work, step by step?",
+          "note": "The numbered process develops the service description and leads logically into cost and failure. The preceding description repeats some of the opening."
+        },
+        "voice": {
+          "at": "The aim is a workflow your team can run without us.",
+          "note": "A plain statement of the service's intended outcome gives the page editorial authority without promotional language."
+        }
+      },
+      "last_third": "The ending explains tool limitations, owner control and fit; it does not specify a remedy if an approved build fails.",
+      "last_third_at": "If the tools you already pay for cannot fix the problem, we tell you so and explain what is missing.",
+      "saw": "The page presents a workflow configuration service, five numbered steps, written pricing and explicit limits on fit.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Start by finding the one workflow that costs you the most time or money each week.",
+          "note": "The question heading matches the brief, and the opening answers through workflow selection, checking subscriptions and configuring missing steps."
+        },
+        "pacing_structure": {
+          "at": "### Ready to start?",
+          "note": "The process and fee sections add practical information, but the final section shifts into a generic sales close after the explanation is complete."
+        },
+        "phone_readability": {
+          "at": "**This suits you if:**",
+          "note": "Short paragraphs, numbered steps and parallel suitability lists scan well on a phone."
+        },
+        "truthful_proof": {
+          "at": "In most cases, you set up the missing steps inside those tools instead of buying new software.",
+          "note": "The claim about most cases has no supporting evidence. The later promise to remove manual steps is also broader than the demonstrated mechanism."
+        },
+        "visual_continuity": {
+          "at": "Your workflow has not yet been defined.",
+          "note": "Excluding undefined workflows conflicts with offering to choose and map the workflow in the first two steps."
+        },
+        "voice": {
+          "at": "We confirm the scope and the fee in writing before work starts.",
+          "note": "This is a clear service commitment. Much of the surrounding wording remains interchangeable with a general consultancy page."
+        }
+      },
+      "last_third": "The suitability lists finish the explanation, then a generic contact appeal weakens the close.",
+      "last_third_at": "Book a call and tell us which workflow costs you the most.",
+      "saw": "The page gives a five-step service process, written-fee commitments, suitability lists and a call-booking close.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Fix one workflow at a time, inside the tools you already have, with no rip and replace.",
+          "note": "The question heading matches the brief and receives an immediate answer. The following company introduction largely repeats that answer."
+        },
+        "pacing_structure": {
+          "at": "The check also gives you a written go or no-go and a fixed quote.",
+          "note": "The read-only access explanation adds useful detail, but this deliverable repeats the preceding process section. The cost section gives no estimate of the owner's required time."
+        },
+        "phone_readability": {
+          "at": "- The automation someone set up last year stopped working, and nobody is sure when.",
+          "note": "Most paragraphs are short, but isolated bullets repeatedly interrupt prose without forming useful lists. Raw publishing metadata also precedes the heading in the supplied item."
+        },
+        "truthful_proof": {
+          "at": "Most established businesses already pay for good software, and the work falls in the gaps between it.",
+          "note": "This broad prevalence claim has no supporting source. Links identify the company and process, but the supplied item contains no completed-work evidence supporting its general claims."
+        },
+        "visual_continuity": {
+          "at": "There are five steps, and access is checked before any promise.",
+          "note": "The section names first and second steps, mentions the build, then jumps to the fifth. The missing fourth step breaks the promised sequence."
+        },
+        "voice": {
+          "at": "AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships.",
+          "note": "Naming who builds, checks and approves gives the page specific accountability. The repeated closing statements about Devin could be tightened."
+        }
+      },
+      "last_third": "The final portion provides exclusions and named accountability, finishing with who performs and checks the work rather than a sales appeal.",
+      "last_third_at": "You talk to Devin, who does the work.",
+      "saw": "The item includes publishing metadata, a named studio and founder, linked service descriptions, numerical commitments and an incomplete five-step explanation.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 47.239
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-aeo-3a9d0456",
+  "pack_sha256": "89615b7dd11b5a6abca3f8221917e404ba25d9298d4b9fa683e0530be327f909",
+  "ranking": [
+    "C",
+    "B",
+    "D",
+    "E",
+    "A"
+  ],
+  "run_id": "judge-20261120T040713Z-8c773e"
+}

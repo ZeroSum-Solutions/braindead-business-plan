@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline",
+          "note": "The line 'A second AI found 45 problems in our work.' plus the 'ZS BUILD LOG · 1 OF 6' label identify the series and the result; the label is much quieter than the headline."
+        },
+        "pacing_structure": {
+          "at": "headline",
+          "note": "First the claim, then 'Here is what it found and what we did about it.', then the 1-of-6 bar; the bar is thin enough to miss."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The headline is large black on cream; the smallest text, 'ZS BUILD LOG · 1 OF 6', is lighter and smaller but still readable."
+        },
+        "truthful_proof": {
+          "at": "headline",
+          "note": "The orange 45 states the specific result in the headline; the problems themselves are not shown."
+        },
+        "visual_continuity": {
+          "at": "headline",
+          "note": "Kicker, headline, subhead, and the progress bar share one left edge and a single orange accent; the bar is visually light against the type."
+        },
+        "voice": {
+          "at": "headline",
+          "note": "'A second AI found 45 problems in our work.' is a specific admission worth keeping, and the subhead says what the team did about it."
+        }
+      },
+      "last_third": "The bottom third is mostly empty cream and closes with a short black segment on a long gray progress track.",
+      "last_third_at": "bottom",
+      "saw": "A cream slide labeled ZS BUILD LOG · 1 OF 6, with a large headline that a second AI found 45 problems in our work, a three-line subhead about the review, and a progress bar.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline",
+          "note": "The headline promises next-generation solutions and never names a company, a build log, or the 45 problems."
+        },
+        "pacing_structure": {
+          "at": "button",
+          "note": "The path is headline, then promo paragraph, then Get Started Today, with the emoji row as a second ending."
+        },
+        "phone_readability": {
+          "at": "middle",
+          "note": "The white headline is large; the smaller centered paragraph and 'UNLEASH YOUR POTENTIAL' sit on a shifting bright gradient like stock promo type."
+        },
+        "truthful_proof": {
+          "at": "headline",
+          "note": "A gradient hero, a generic platform promise, and stock rocket, sparkle, and bulb icons, with no product or number."
+        },
+        "visual_continuity": {
+          "at": "bottom",
+          "note": "Centered white type sits on one gradient, but the headline breaks at 'next-generation' and the three emoji icons look pasted on."
+        },
+        "voice": {
+          "at": "headline",
+          "note": "'Unleash your potential', 'next-generation solutions', and 'Get Started Today' are interchangeable stock phrases."
+        }
+      },
+      "last_third": "The bottom holds a white Get Started Today pill above a rocket, sparkles, and a lightbulb.",
+      "last_third_at": "bottom",
+      "saw": "A purple-to-orange gradient slide with the headline Unlock your potential with next-generation solutions, a Get Started Today button, and rocket, sparkle, and lightbulb icons.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "headline",
+          "note": "'Your Logo Here' and 'Your Headline Goes Here' are placeholders, so the slide does not say what this is or who it comes from."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "The gray placeholder is the largest shape, then four dummy bullets, then Learn More, so the path stalls in the empty box."
+        },
+        "phone_readability": {
+          "at": "middle",
+          "note": "The headline is large black on white; '[ Image placeholder ]' is gray on light gray, and the copyright line is small and faint."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "The center is a dashed box reading '[ Image placeholder ]', and the bullets are Feature one, Feature two, Feature three, and Benefit goes here."
+        },
+        "visual_continuity": {
+          "at": "middle",
+          "note": "Text is left-aligned with one blue button, but the dashed placeholder and dummy lines are an unfilled stock template."
+        },
+        "voice": {
+          "at": "headline",
+          "note": "Every line is stand-in copy, including 'Your Headline Goes Here' and 'Learn More'."
+        }
+      },
+      "last_third": "The bottom holds a blue Learn More button and a small '© 2026 Company Name. All rights reserved.' line.",
+      "last_third_at": "bottom",
+      "saw": "A white unfinished template with Your Logo Here, Your Headline Goes Here, a gray image placeholder, four dummy bullets, and a blue Learn More button.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "The frame opens on an unbroken block of gray body copy with no title, logo, or series mark."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "There is no first claim, second support, or closing action; the page is one even wall of text."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "All of the copy is small light gray on a light gray ground and is not readable at a glance."
+        },
+        "truthful_proof": {
+          "at": "bottom",
+          "note": "The lower paragraph is lorem ipsum, and the upper text claims a 'leading provider of innovative solutions' with no specific fact."
+        },
+        "visual_continuity": {
+          "at": "top",
+          "note": "Three paragraphs use the same small gray type, with no heading, accent, or break in hierarchy."
+        },
+        "voice": {
+          "at": "top",
+          "note": "It opens with 'Welcome to our company. We are a leading provider of innovative solutions' and later drops into lorem ipsum."
+        }
+      },
+      "last_third": "The bottom third continues the lorem ipsum paragraph and has no button, name, or closing mark.",
+      "last_third_at": "bottom",
+      "saw": "A light gray slide filled with small gray paragraphs of generic company copy that end in lorem ipsum, with no headline, name, or button.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "'ZS BUILD LOG' at the left and purple '01/06' at the right, over the headline, name the series and the slide; the index is small beside the claim."
+        },
+        "pacing_structure": {
+          "at": "headline",
+          "note": "The eye hits the claim, then the field of boxes, then the six progress ticks; the ticks show position and not what the next slides contain."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "The headline is large white on black; the smallest text, 'ZS BUILD LOG' and '01/06', is still legible, and the purple 45 is large."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "A field of forty-five outlined cells sits under the purple 45, so the count is stated and drawn, and that grid is the frame worth keeping."
+        },
+        "visual_continuity": {
+          "at": "top",
+          "note": "One serif, a header rule, and purple used for the 45, the 01/06, and the first progress tick; the box strokes are much lighter than the type."
+        },
+        "voice": {
+          "at": "headline",
+          "note": "The serif admission is specific to this build log; the slide never says what the team did next."
+        }
+      },
+      "last_third": "The lower rows of the forty-five boxes and a purple first tick among six progress marks close the frame.",
+      "last_third_at": "bottom",
+      "saw": "A black slide labeled ZS BUILD LOG and 01/06, with a white serif headline that a second AI found 45 problems in our work, a grid of empty boxes, and a six-part progress mark.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 431.884
+  },
+  "modality": "frames",
+  "model": "grok-4.7",
+  "pack_id": "run-still-152a5a13",
+  "pack_sha256": "a40f706200222e77d1f982feb243e7df8d005ebbf25faa031414dd7336ad711a",
+  "ranking": [
+    "A",
+    "E",
+    "B",
+    "C",
+    "D"
+  ],
+  "run_id": "judge-20261120T040438Z-a1121b"
+}

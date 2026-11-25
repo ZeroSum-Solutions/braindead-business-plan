@@ -1,0 +1,56 @@
+{
+  "schema": "human-open-v1",
+  "day": 1,
+  "packs": [
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "note": "Items only a person can close. The engine builds everything up to each one and never ticks them itself.",
+  "items": [
+    {
+      "id": "D8.reviewer_90s",
+      "what": "A person who did not build the pack opens review.html and finds the proof shot, the rights line and the captions in 90 seconds or less; a second person times it.",
+      "supply": "Name of the reviewer, the stopwatch time in seconds, pass or fail, and what they could not find.",
+      "file": "07-outputs/acceptance-01/day01/v3/review.html",
+      "status": "open"
+    },
+    {
+      "id": "D6.human_tick",
+      "what": "A person watches the whole final file with sound and confirms nothing private or sensitive shows or is said (sensitive.human_tick). The tick counts only when the approval gate's ledger holds a person's approval of the exact final-9x16.mp4 bytes (qc/tick.py verify_tick); a file in the pack, tick.json or the page checkbox never ticks it.",
+      "supply": "The person's approval reply on the Slack review card for the version they chose (recorded by the gate). Masks listed in redactions.json and original-excerpts-360.mp4 are reviewed with it.",
+      "file": "07-outputs/acceptance-01/day01/v3/redactions.json",
+      "status": "open"
+    },
+    {
+      "id": "HG5.footage",
+      "what": "No team phone footage exists. This pack uses the internal rehearsal footage and is marked not postable in rights.json.",
+      "supply": "A phone clip of 3 minutes or more with the speaker's written consent (ticket reference). Then: bin/engine cut swap-footage <clip.mp4> --day 01 --script script.json --consent <ticket>",
+      "status": "open"
+    },
+    {
+      "id": "D3.safe_zone_phone",
+      "what": "Platform safe-zone bands are measured values (adopted_pending_phone_confirmation). A person checks a private Instagram and TikTok draft against them.",
+      "supply": "Two phone screenshots of the private drafts; see 05-brand/references/PHONE-CAPTURE-NEEDED.md.",
+      "status": "open"
+    },
+    {
+      "id": "approval",
+      "what": "A person approves the exact bytes of the version they will post. Nothing here sends or posts.",
+      "supply": "An approval recorded through the gate for the chosen version.",
+      "status": "open"
+    },
+    {
+      "id": "D4.first_frame_look",
+      "what": "Jev judged the first frame (subject p=0.81) and the no-AI-person rule (p=0.11) on the rehearsal screen replay. A person looks at the first frame of the version they ship; with real phone footage this is the face or object check.",
+      "supply": "A yes or no from the person who approves the post.",
+      "status": "open (Jev answered; a person confirms on real footage)"
+    },
+    {
+      "id": "D3.contrast_margin",
+      "what": "Violet caption words measure 4.72:1 at the worst sampled frame against a 4.5:1 limit on the rehearsal footage. Real phone footage can be brighter.",
+      "supply": "Run qc on the real-footage pack; the scrim opacity in cut/render.py SCRIM is the control.",
+      "status": "watch"
+    }
+  ]
+}

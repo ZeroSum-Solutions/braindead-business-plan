@@ -1,0 +1,1177 @@
+{
+  "aeo_js_version": "0.0.14",
+  "command": "npx aeo.js@latest check http://aeo-preview.example:8099/ --json",
+  "exit_code": 0,
+  "failed_checks": [],
+  "host_mapping": "aeo-preview.example -> 127.0.0.1 through a node --require preload (aeo.js blocks loopback names)",
+  "min_score": 90,
+  "pages_checked": 4,
+  "pass": true,
+  "raw": {
+    "audit": {
+      "categories": [
+        {
+          "checks": [
+            {
+              "label": "robots.txt exists",
+              "passed": true,
+              "points": 3
+            },
+            {
+              "label": "llms.txt exists",
+              "passed": true,
+              "points": 3
+            },
+            {
+              "label": "sitemap.xml exists",
+              "passed": true,
+              "points": 3
+            },
+            {
+              "label": "No blanket disallow rules blocking AI crawlers",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "Major AI bots allowed (GPTBot, ClaudeBot, Google-Extended, PerplexityBot)",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "23/23 AI crawlers can access site",
+              "passed": true,
+              "points": 3
+            }
+          ],
+          "maxScore": 20,
+          "name": "AI Access",
+          "score": 20
+        },
+        {
+          "checks": [
+            {
+              "label": "Pages found",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "Pages with substantial content",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "Heading structure present",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "Well-structured paragraphs",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "Images have alt text (70%+)",
+              "passed": true,
+              "points": 4
+            }
+          ],
+          "maxScore": 20,
+          "name": "Content Structure",
+          "score": 20
+        },
+        {
+          "checks": [
+            {
+              "label": "JSON-LD schema found",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "Organization name",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "Organization logo",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "FAQPage or HowTo schema",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "Article/WebPage schema",
+              "passed": true,
+              "points": 4
+            }
+          ],
+          "maxScore": 20,
+          "name": "Schema Presence",
+          "score": 20
+        },
+        {
+          "checks": [
+            {
+              "label": "Title length (10-70 chars)",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "Description length (50-200 chars)",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "Open Graph tags present",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "80%+ pages have titles",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "Canonical URL set",
+              "passed": true,
+              "points": 4
+            }
+          ],
+          "maxScore": 20,
+          "name": "Meta Quality",
+          "score": 20
+        },
+        {
+          "checks": [
+            {
+              "label": "Direct answer paragraphs",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "Statistical data present",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "FAQ/Q&A patterns",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "Structured lists",
+              "passed": true,
+              "points": 4
+            },
+            {
+              "label": "500+ total words",
+              "passed": true,
+              "points": 4
+            }
+          ],
+          "maxScore": 20,
+          "name": "Citability",
+          "score": 20
+        }
+      ],
+      "issues": [],
+      "score": 100,
+      "suggestions": []
+    },
+    "botAccess": [
+      {
+        "allowed": true,
+        "bot": "GPTBot",
+        "company": "OpenAI",
+        "purpose": "AI training & ChatGPT"
+      },
+      {
+        "allowed": true,
+        "bot": "ChatGPT-User",
+        "company": "OpenAI",
+        "purpose": "ChatGPT browsing"
+      },
+      {
+        "allowed": true,
+        "bot": "OAI-SearchBot",
+        "company": "OpenAI",
+        "purpose": "ChatGPT search"
+      },
+      {
+        "allowed": true,
+        "bot": "ClaudeBot",
+        "company": "Anthropic",
+        "purpose": "Claude AI training"
+      },
+      {
+        "allowed": true,
+        "bot": "Claude-User",
+        "company": "Anthropic",
+        "purpose": "Claude web access"
+      },
+      {
+        "allowed": true,
+        "bot": "Claude-SearchBot",
+        "company": "Anthropic",
+        "purpose": "Claude search"
+      },
+      {
+        "allowed": true,
+        "bot": "anthropic-ai",
+        "company": "Anthropic",
+        "purpose": "Claude training (legacy)"
+      },
+      {
+        "allowed": true,
+        "bot": "Google-Extended",
+        "company": "Google",
+        "purpose": "Gemini AI training"
+      },
+      {
+        "allowed": true,
+        "bot": "Gemini-Deep-Research",
+        "company": "Google",
+        "purpose": "Gemini Deep Research"
+      },
+      {
+        "allowed": true,
+        "bot": "PerplexityBot",
+        "company": "Perplexity",
+        "purpose": "Perplexity search"
+      },
+      {
+        "allowed": true,
+        "bot": "Perplexity-User",
+        "company": "Perplexity",
+        "purpose": "Perplexity browsing"
+      },
+      {
+        "allowed": true,
+        "bot": "Bytespider",
+        "company": "ByteDance",
+        "purpose": "TikTok / Doubao AI"
+      },
+      {
+        "allowed": true,
+        "bot": "CCBot",
+        "company": "Common Crawl",
+        "purpose": "Open training datasets"
+      },
+      {
+        "allowed": true,
+        "bot": "Meta-ExternalAgent",
+        "company": "Meta",
+        "purpose": "Llama AI training"
+      },
+      {
+        "allowed": true,
+        "bot": "FacebookBot",
+        "company": "Meta",
+        "purpose": "Meta link previews & AI"
+      },
+      {
+        "allowed": true,
+        "bot": "Amazonbot",
+        "company": "Amazon",
+        "purpose": "Alexa & Rufus AI"
+      },
+      {
+        "allowed": true,
+        "bot": "Applebot-Extended",
+        "company": "Apple",
+        "purpose": "Apple Intelligence"
+      },
+      {
+        "allowed": true,
+        "bot": "cohere-ai",
+        "company": "Cohere",
+        "purpose": "Cohere AI training"
+      },
+      {
+        "allowed": true,
+        "bot": "DuckAssistBot",
+        "company": "DuckDuckGo",
+        "purpose": "DuckAssist AI answers"
+      },
+      {
+        "allowed": true,
+        "bot": "GrokBot",
+        "company": "xAI",
+        "purpose": "Grok AI training"
+      },
+      {
+        "allowed": true,
+        "bot": "AI2Bot",
+        "company": "Allen AI",
+        "purpose": "Academic AI research"
+      },
+      {
+        "allowed": true,
+        "bot": "YouBot",
+        "company": "You.com",
+        "purpose": "You.com AI search"
+      },
+      {
+        "allowed": true,
+        "bot": "PetalBot",
+        "company": "Huawei",
+        "purpose": "Petal Search & AI"
+      }
+    ],
+    "citability": {
+      "averageScore": 69,
+      "pages": [
+        {
+          "dimensions": [
+            {
+              "details": "0 answer-quality paragraphs found",
+              "maxScore": 25,
+              "name": "Answer Blocks",
+              "score": 0
+            },
+            {
+              "details": "100% of paragraphs are self-contained",
+              "maxScore": 25,
+              "name": "Self-Containment",
+              "score": 25
+            },
+            {
+              "details": "0 statistical claims (0.0 per 100 words)",
+              "maxScore": 25,
+              "name": "Statistical Density",
+              "score": 0
+            },
+            {
+              "details": "1 headings, 3 list items, avg 31 words/paragraph, has short intro",
+              "maxScore": 25,
+              "name": "Structure Quality",
+              "score": 22
+            }
+          ],
+          "hints": [
+            {
+              "message": "No direct answer paragraphs found — add self-contained factual paragraphs that start with a clear subject",
+              "type": "warning"
+            },
+            {
+              "message": "No statistics or factual claims found — AI favors content with concrete numbers, percentages, and dates",
+              "type": "suggestion"
+            }
+          ],
+          "pathname": "/",
+          "score": 47
+        },
+        {
+          "dimensions": [
+            {
+              "details": "6 answer-quality paragraphs found",
+              "maxScore": 25,
+              "name": "Answer Blocks",
+              "score": 25
+            },
+            {
+              "details": "91% of paragraphs are self-contained",
+              "maxScore": 25,
+              "name": "Self-Containment",
+              "score": 25
+            },
+            {
+              "details": "2 statistical claims (0.4 per 100 words)",
+              "maxScore": 25,
+              "name": "Statistical Density",
+              "score": 6
+            },
+            {
+              "details": "7 headings, 5 list items, avg 45 words/paragraph, has short intro",
+              "maxScore": 25,
+              "name": "Structure Quality",
+              "score": 22
+            }
+          ],
+          "hints": [
+            {
+              "line": 5,
+              "message": "Lead with a direct, self-contained answer paragraph before background context",
+              "type": "suggestion"
+            },
+            {
+              "message": "1 paragraph(s) depend on surrounding context — rephrase to be self-contained for better AI citation",
+              "type": "suggestion"
+            }
+          ],
+          "pathname": "/answers/crm-booking-inside-tools-you-already-use",
+          "score": 78
+        },
+        {
+          "dimensions": [
+            {
+              "details": "8 answer-quality paragraphs found",
+              "maxScore": 25,
+              "name": "Answer Blocks",
+              "score": 25
+            },
+            {
+              "details": "100% of paragraphs are self-contained",
+              "maxScore": 25,
+              "name": "Self-Containment",
+              "score": 25
+            },
+            {
+              "details": "2 statistical claims (0.4 per 100 words)",
+              "maxScore": 25,
+              "name": "Statistical Density",
+              "score": 6
+            },
+            {
+              "details": "7 headings, 7 list items, avg 45 words/paragraph, has short intro",
+              "maxScore": 25,
+              "name": "Structure Quality",
+              "score": 22
+            }
+          ],
+          "hints": [],
+          "pathname": "/answers/fix-costliest-workflow-with-software-you-pay-for",
+          "score": 78
+        },
+        {
+          "dimensions": [
+            {
+              "details": "6 answer-quality paragraphs found",
+              "maxScore": 25,
+              "name": "Answer Blocks",
+              "score": 20
+            },
+            {
+              "details": "92% of paragraphs are self-contained",
+              "maxScore": 25,
+              "name": "Self-Containment",
+              "score": 25
+            },
+            {
+              "details": "2 statistical claims (0.3 per 100 words)",
+              "maxScore": 25,
+              "name": "Statistical Density",
+              "score": 6
+            },
+            {
+              "details": "8 headings, 7 list items, avg 46 words/paragraph, has short intro",
+              "maxScore": 25,
+              "name": "Structure Quality",
+              "score": 22
+            }
+          ],
+          "hints": [
+            {
+              "line": 5,
+              "message": "Lead with a direct, self-contained answer paragraph before background context",
+              "type": "suggestion"
+            },
+            {
+              "message": "1 paragraph(s) depend on surrounding context — rephrase to be self-contained for better AI citation",
+              "type": "suggestion"
+            }
+          ],
+          "pathname": "/answers/jeweler-bridal-custom-enquiry-follow-up",
+          "score": 73
+        }
+      ]
+    },
+    "discovery": {
+      "aiIndex": {
+        "content": null,
+        "exists": false
+      },
+      "botAccess": [
+        {
+          "allowed": true,
+          "bot": "GPTBot",
+          "company": "OpenAI",
+          "purpose": "AI training & ChatGPT"
+        },
+        {
+          "allowed": true,
+          "bot": "ChatGPT-User",
+          "company": "OpenAI",
+          "purpose": "ChatGPT browsing"
+        },
+        {
+          "allowed": true,
+          "bot": "OAI-SearchBot",
+          "company": "OpenAI",
+          "purpose": "ChatGPT search"
+        },
+        {
+          "allowed": true,
+          "bot": "ClaudeBot",
+          "company": "Anthropic",
+          "purpose": "Claude AI training"
+        },
+        {
+          "allowed": true,
+          "bot": "Claude-User",
+          "company": "Anthropic",
+          "purpose": "Claude web access"
+        },
+        {
+          "allowed": true,
+          "bot": "Claude-SearchBot",
+          "company": "Anthropic",
+          "purpose": "Claude search"
+        },
+        {
+          "allowed": true,
+          "bot": "anthropic-ai",
+          "company": "Anthropic",
+          "purpose": "Claude training (legacy)"
+        },
+        {
+          "allowed": true,
+          "bot": "Google-Extended",
+          "company": "Google",
+          "purpose": "Gemini AI training"
+        },
+        {
+          "allowed": true,
+          "bot": "Gemini-Deep-Research",
+          "company": "Google",
+          "purpose": "Gemini Deep Research"
+        },
+        {
+          "allowed": true,
+          "bot": "PerplexityBot",
+          "company": "Perplexity",
+          "purpose": "Perplexity search"
+        },
+        {
+          "allowed": true,
+          "bot": "Perplexity-User",
+          "company": "Perplexity",
+          "purpose": "Perplexity browsing"
+        },
+        {
+          "allowed": true,
+          "bot": "Bytespider",
+          "company": "ByteDance",
+          "purpose": "TikTok / Doubao AI"
+        },
+        {
+          "allowed": true,
+          "bot": "CCBot",
+          "company": "Common Crawl",
+          "purpose": "Open training datasets"
+        },
+        {
+          "allowed": true,
+          "bot": "Meta-ExternalAgent",
+          "company": "Meta",
+          "purpose": "Llama AI training"
+        },
+        {
+          "allowed": true,
+          "bot": "FacebookBot",
+          "company": "Meta",
+          "purpose": "Meta link previews & AI"
+        },
+        {
+          "allowed": true,
+          "bot": "Amazonbot",
+          "company": "Amazon",
+          "purpose": "Alexa & Rufus AI"
+        },
+        {
+          "allowed": true,
+          "bot": "Applebot-Extended",
+          "company": "Apple",
+          "purpose": "Apple Intelligence"
+        },
+        {
+          "allowed": true,
+          "bot": "cohere-ai",
+          "company": "Cohere",
+          "purpose": "Cohere AI training"
+        },
+        {
+          "allowed": true,
+          "bot": "DuckAssistBot",
+          "company": "DuckDuckGo",
+          "purpose": "DuckAssist AI answers"
+        },
+        {
+          "allowed": true,
+          "bot": "GrokBot",
+          "company": "xAI",
+          "purpose": "Grok AI training"
+        },
+        {
+          "allowed": true,
+          "bot": "AI2Bot",
+          "company": "Allen AI",
+          "purpose": "Academic AI research"
+        },
+        {
+          "allowed": true,
+          "bot": "YouBot",
+          "company": "You.com",
+          "purpose": "You.com AI search"
+        },
+        {
+          "allowed": true,
+          "bot": "PetalBot",
+          "company": "Huawei",
+          "purpose": "Petal Search & AI"
+        }
+      ],
+      "homepage": {
+        "url": "http://aeo-preview.example:8099/"
+      },
+      "llmsFullTxt": {
+        "contentLength": 0,
+        "exists": false
+      },
+      "llmsTxt": {
+        "content": "# Zero Sum Solutions\n\n> Zero Sum Solutions is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and audits the website its customers see.\n\nZero Sum Solutions (zerosumsolutions.com) is a business systems studio in Los Angeles, California, led by founder Devin Wiggins. It fixes workflows inside a client's existing software and audits the website a client's customers see.\n\n## Answers\n\n- [CRM and booking inside the tools a studio already uses](http://aeo-preview.example:8099/answers/crm-booking-inside-tools-you-already-use): Who can set up a CRM and a booking page inside the software a design studio or small agency already pays for, and what that work involves.\n- [Fix your costliest workflow with software you already pay for](http://aeo-preview.example:8099/answers/fix-costliest-workflow-with-software-you-pay-for): How to fix one costly business workflow inside the tools you already pay for, with read-only access first and your approval at each step.\n- [Follow up on bridal and custom jewelry enquiries](http://aeo-preview.example:8099/answers/jeweler-bridal-custom-enquiry-follow-up): How a jewelry store can bring bridal and custom enquiries into one inbox, book consults and bring quiet quotes back to its list on a set date.\n\n## Site\n\n- [Answers hub](http://aeo-preview.example:8099/)\n",
+        "contentLength": 1408,
+        "exists": true
+      },
+      "robotsTxt": {
+        "content": "User-Agent: *\nAllow: /\n\nSitemap: http://aeo-preview.example:8099/sitemap.xml\n",
+        "exists": true,
+        "hasAiDisallow": false
+      },
+      "sitemap": {
+        "exists": true,
+        "urls": [
+          "http://aeo-preview.example:8099/",
+          "http://aeo-preview.example:8099/answers/crm-booking-inside-tools-you-already-use",
+          "http://aeo-preview.example:8099/answers/fix-costliest-workflow-with-software-you-pay-for",
+          "http://aeo-preview.example:8099/answers/jeweler-bridal-custom-enquiry-follow-up"
+        ]
+      }
+    },
+    "pages": [
+      {
+        "content": "## Answers from Zero Sum Solutions\n\nQuestions owners ask, with a short direct answer under each and the public source of every fact.\n\n- [CRM and booking inside the tools a studio already uses](/answers/crm-booking-inside-tools-you-already-use)Who can set up a CRM and a booking page inside the software a design studio or small agency already pays for, and what that work involves.\n\n- [Fix your costliest workflow with software you already pay for](/answers/fix-costliest-workflow-with-software-you-pay-for)How to fix one costly business workflow inside the tools you already pay for, with read-only access first and your approval at each step.\n\n- [Follow up on bridal and custom jewelry enquiries](/answers/jeweler-bridal-custom-enquiry-follow-up)How a jewelry store can bring bridal and custom enquiries into one inbox, book consults and bring quiet quotes back to its list on a set date.",
+        "description": "Short answers to questions owners ask about fixing one costly workflow inside software they already pay for.",
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@id": "https://zerosumsolutions.com/#organization",
+            "@type": "Organization",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "US",
+              "addressLocality": "Los Angeles",
+              "addressRegion": "CA"
+            },
+            "alternateName": "Zero Sum",
+            "areaServed": [
+              {
+                "@type": "AdministrativeArea",
+                "name": "Southern California"
+              },
+              {
+                "@type": "Country",
+                "name": "United States"
+              }
+            ],
+            "description": "Zero Sum Solutions is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and audits the website its customers see.",
+            "disambiguatingDescription": "Zero Sum Solutions (zerosumsolutions.com) is a business systems studio in Los Angeles, California, led by founder Devin Wiggins. It fixes workflows inside a client's existing software and audits the website a client's customers see.",
+            "founder": {
+              "@type": "Person",
+              "name": "Devin Wiggins"
+            },
+            "logo": {
+              "@type": "ImageObject",
+              "height": 180,
+              "url": "https://zerosumsolutions.com/apple-icon.png",
+              "width": 180
+            },
+            "name": "Zero Sum Solutions",
+            "sameAs": [
+              "https://github.com/ZeroSum-Solutions"
+            ],
+            "url": "https://zerosumsolutions.com"
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://aeo-preview.example:8099/#webpage",
+            "@type": "WebPage",
+            "about": {
+              "@id": "https://zerosumsolutions.com/#organization"
+            },
+            "description": "Short answers to questions owners ask about fixing one costly workflow inside software they already pay for.",
+            "inLanguage": "en-US",
+            "name": "Answers from Zero Sum Solutions",
+            "publisher": {
+              "@id": "https://zerosumsolutions.com/#organization"
+            },
+            "url": "http://aeo-preview.example:8099/"
+          }
+        ],
+        "ogTags": {
+          "og:description": "Short answers to questions owners ask about fixing one costly workflow inside software they already pay for.",
+          "og:image": "https://zerosumsolutions.com/opengraph-image.png",
+          "og:site_name": "Zero Sum Solutions",
+          "og:title": "Answers from Zero Sum Solutions",
+          "og:type": "website",
+          "og:url": "http://aeo-preview.example:8099/"
+        },
+        "pathname": "/",
+        "title": "Answers from Zero Sum Solutions",
+        "url": "http://aeo-preview.example:8099/"
+      },
+      {
+        "content": "## Who can set up a CRM and booking page inside the tools a design studio already uses?\n\nUpdated 2026-11-19\n\n[Zero Sum Solutions](https://zerosumsolutions.com/), a business systems studio in Los Angeles, sets up one intake for enquiries, a discovery-call booking link and proposal reminders. It works inside the tools you already pay for: your CRM, your email and calendar, and the forms on your website.\n\n## What does the setup cover?\n\nForm, email and LinkedIn enquiries land in one record, with an owner for each. A booking link for discovery calls writes each call to the same record. Each open proposal has a next step and a date, and its owner is reminded when it comes due.\n\nYou do not have to change software, and there is no new system for your team to learn first.\n\n## How does the work run, step by step?\n\nThere are five steps, and access is checked before any promise. Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved. You approve each milestone before it starts. The proposal says what Zero Sum can see.\n\n- You start with a free 30-minute call with Devin.\n- A [read-only check](https://zerosumsolutions.com/process) follows: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.\n- Next comes the build, after you and Devin agree the tests the workflow must pass.\n- Then comes acceptance, with 30 days of defect correction afterwards.\n- You then approve the next milestone, keep it running with monthly support, or stop.\n\n## What does it cost in time and money?\n\nYou spend 30 minutes on the first call, then give read-only access, agree the tests the workflow must pass, and approve each milestone. The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote.\n\nEvery project gets a fixed quote before work starts. The read-only check is paid at signing and counts toward the fee. Half the fee is due before the build and the other half when the tests pass. Hosting, model usage and software are billed at cost and disclosed before signing. Every proposal states who owns the work and how you export it, before you sign.\n\n## Who is this for, and who is it not for?\n\nIt is for owner-led agencies and studios. It is not for a business that wants to replace all its software at once. It is not for a business that wants a fixed price for the whole business before anyone has looked at it.\n\n## Who does the work, and who checks it?\n\nZero Sum is [Devin Wiggins](https://zerosumsolutions.com/about), one person accountable from the first call to the handover. Devin scopes, builds and tests each project. AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships.\n\nAI talks to your customers only where you decide it should. A reply can wait as a draft until someone on your team approves it.\n\n## What if it does not work?\n\nThere are two exits. If your software blocks access during the check, the work stops there and you get the reason in writing. If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+        "description": "Who can set up a CRM and a booking page inside the software a design studio or small agency already pays for, and what that work involves.",
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@id": "https://zerosumsolutions.com/#organization",
+            "@type": "Organization",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "US",
+              "addressLocality": "Los Angeles",
+              "addressRegion": "CA"
+            },
+            "alternateName": "Zero Sum",
+            "areaServed": [
+              {
+                "@type": "AdministrativeArea",
+                "name": "Southern California"
+              },
+              {
+                "@type": "Country",
+                "name": "United States"
+              }
+            ],
+            "description": "Zero Sum Solutions is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and audits the website its customers see.",
+            "disambiguatingDescription": "Zero Sum Solutions (zerosumsolutions.com) is a business systems studio in Los Angeles, California, led by founder Devin Wiggins. It fixes workflows inside a client's existing software and audits the website a client's customers see.",
+            "founder": {
+              "@type": "Person",
+              "name": "Devin Wiggins"
+            },
+            "logo": {
+              "@type": "ImageObject",
+              "height": 180,
+              "url": "https://zerosumsolutions.com/apple-icon.png",
+              "width": 180
+            },
+            "name": "Zero Sum Solutions",
+            "sameAs": [
+              "https://github.com/ZeroSum-Solutions"
+            ],
+            "url": "https://zerosumsolutions.com"
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://aeo-preview.example:8099/answers/crm-booking-inside-tools-you-already-use#webpage",
+            "@type": "WebPage",
+            "about": {
+              "@id": "https://zerosumsolutions.com/#organization"
+            },
+            "dateModified": "2026-11-19",
+            "datePublished": "2026-11-19",
+            "description": "Who can set up a CRM and a booking page inside the software a design studio or small agency already pays for, and what that work involves.",
+            "inLanguage": "en-US",
+            "mainEntity": {
+              "@id": "http://aeo-preview.example:8099/answers/crm-booking-inside-tools-you-already-use#faq"
+            },
+            "name": "CRM and booking inside the tools a studio already uses",
+            "publisher": {
+              "@id": "https://zerosumsolutions.com/#organization"
+            },
+            "url": "http://aeo-preview.example:8099/answers/crm-booking-inside-tools-you-already-use"
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://aeo-preview.example:8099/answers/crm-booking-inside-tools-you-already-use#faq",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Form, email and LinkedIn enquiries land in one record, with an owner for each. A booking link for discovery calls writes each call to the same record. Each open proposal has a next step and a date, and its owner is reminded when it comes due."
+                },
+                "name": "What does the setup cover?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "There are five steps, and access is checked before any promise. Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved. You approve each milestone before it starts. The proposal says what Zero Sum can see."
+                },
+                "name": "How does the work run, step by step?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You spend 30 minutes on the first call, then give read-only access, agree the tests the workflow must pass, and approve each milestone. The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote."
+                },
+                "name": "What does it cost in time and money?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It is for owner-led agencies and studios. It is not for a business that wants to replace all its software at once. It is not for a business that wants a fixed price for the whole business before anyone has looked at it."
+                },
+                "name": "Who is this for, and who is it not for?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover. Devin scopes, builds and tests each project. AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships."
+                },
+                "name": "Who does the work, and who checks it?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "There are two exits. If your software blocks access during the check, the work stops there and you get the reason in writing. If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded."
+                },
+                "name": "What if it does not work?"
+              }
+            ]
+          }
+        ],
+        "ogTags": {
+          "og:description": "Who can set up a CRM and a booking page inside the software a design studio or small agency already pays for, and what that work involves.",
+          "og:image": "https://zerosumsolutions.com/opengraph-image.png",
+          "og:site_name": "Zero Sum Solutions",
+          "og:title": "CRM and booking inside the tools a studio already uses",
+          "og:type": "article",
+          "og:url": "http://aeo-preview.example:8099/answers/crm-booking-inside-tools-you-already-use"
+        },
+        "pathname": "/answers/crm-booking-inside-tools-you-already-use",
+        "title": "CRM and booking inside the tools a studio already uses",
+        "url": "http://aeo-preview.example:8099/answers/crm-booking-inside-tools-you-already-use"
+      },
+      {
+        "content": "## How do I fix my costliest business workflow using software I already pay for?\n\nUpdated 2026-11-19\n\nFix one workflow at a time, inside the tools you already have, with no rip and replace. [Zero Sum Solutions](https://zerosumsolutions.com/) is a business systems studio in Los Angeles.\n\n## Where do the hours usually go?\n\nMost established businesses already pay for good software, and the work falls in the gaps between it. An enquiry arrives on Friday afternoon, and nobody answers it until Tuesday. Bookings live in one app and invoices in another. Someone types them in twice.\n\n- Only one person knows how the month-end report gets made.\n- The automation someone set up last year stopped working, and nobody is sure when.\n\n## How does the work run, step by step?\n\nThere are five steps, and access is checked before any promise. Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved. The proposal says what Zero Sum can see. You approve each milestone before it starts.\n\n- You start with a free 30-minute call with Devin.\n- A [read-only check](https://zerosumsolutions.com/process) follows: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.\n- Next comes the build, after you and Devin agree the tests the workflow must pass.\n- Then comes acceptance, with 30 days of defect correction afterwards.\n- You then approve the next milestone, keep it running with monthly support, or stop.\n\n## What does it cost in time and money?\n\nYou spend 30 minutes on the first call, then give read-only access, agree the tests the workflow must pass, and approve each milestone. The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote.\n\nEvery project gets a fixed quote before work starts. The read-only check is paid at signing and counts toward the fee. Half the fee is due before the build and the other half when the tests pass. Hosting, model usage and software are billed at cost and disclosed before signing. Every proposal states who owns the work and how you export it, before you sign.\n\n## Who is this for, and who is it not for?\n\nZero Sum fixes the costliest workflow in an established business first, inside the software the business already pays for. It is not for a business that wants to replace all its software at once. It is not for a business that wants a fixed price for the whole business before anyone has looked at it.\n\n## Who does the work, and who checks it?\n\nZero Sum is [Devin Wiggins](https://zerosumsolutions.com/about), one person accountable from the first call to the handover. Devin scopes, builds and tests each project. AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships.\n\nAI talks to your customers only where you decide it should. A reply can wait as a draft until someone on your team approves it.\n\n## What if it does not work?\n\nThere are two exits. If your software blocks access during the check, the work stops there and you get the reason in writing. If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+        "description": "How to fix one costly business workflow inside the tools you already pay for, with read-only access first and your approval at each step.",
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@id": "https://zerosumsolutions.com/#organization",
+            "@type": "Organization",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "US",
+              "addressLocality": "Los Angeles",
+              "addressRegion": "CA"
+            },
+            "alternateName": "Zero Sum",
+            "areaServed": [
+              {
+                "@type": "AdministrativeArea",
+                "name": "Southern California"
+              },
+              {
+                "@type": "Country",
+                "name": "United States"
+              }
+            ],
+            "description": "Zero Sum Solutions is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and audits the website its customers see.",
+            "disambiguatingDescription": "Zero Sum Solutions (zerosumsolutions.com) is a business systems studio in Los Angeles, California, led by founder Devin Wiggins. It fixes workflows inside a client's existing software and audits the website a client's customers see.",
+            "founder": {
+              "@type": "Person",
+              "name": "Devin Wiggins"
+            },
+            "logo": {
+              "@type": "ImageObject",
+              "height": 180,
+              "url": "https://zerosumsolutions.com/apple-icon.png",
+              "width": 180
+            },
+            "name": "Zero Sum Solutions",
+            "sameAs": [
+              "https://github.com/ZeroSum-Solutions"
+            ],
+            "url": "https://zerosumsolutions.com"
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://aeo-preview.example:8099/answers/fix-costliest-workflow-with-software-you-pay-for#webpage",
+            "@type": "WebPage",
+            "about": {
+              "@id": "https://zerosumsolutions.com/#organization"
+            },
+            "dateModified": "2026-11-19",
+            "datePublished": "2026-11-19",
+            "description": "How to fix one costly business workflow inside the tools you already pay for, with read-only access first and your approval at each step.",
+            "inLanguage": "en-US",
+            "mainEntity": {
+              "@id": "http://aeo-preview.example:8099/answers/fix-costliest-workflow-with-software-you-pay-for#faq"
+            },
+            "name": "Fix your costliest workflow with software you already pay for",
+            "publisher": {
+              "@id": "https://zerosumsolutions.com/#organization"
+            },
+            "url": "http://aeo-preview.example:8099/answers/fix-costliest-workflow-with-software-you-pay-for"
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://aeo-preview.example:8099/answers/fix-costliest-workflow-with-software-you-pay-for#faq",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Most established businesses already pay for good software, and the work falls in the gaps between it. An enquiry arrives on Friday afternoon, and nobody answers it until Tuesday. Bookings live in one app and invoices in another. Someone types them in twice."
+                },
+                "name": "Where do the hours usually go?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "There are five steps, and access is checked before any promise. Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved. The proposal says what Zero Sum can see. You approve each milestone before it starts."
+                },
+                "name": "How does the work run, step by step?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You spend 30 minutes on the first call, then give read-only access, agree the tests the workflow must pass, and approve each milestone. The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote."
+                },
+                "name": "What does it cost in time and money?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Zero Sum fixes the costliest workflow in an established business first, inside the software the business already pays for. It is not for a business that wants to replace all its software at once. It is not for a business that wants a fixed price for the whole business before anyone has looked at it."
+                },
+                "name": "Who is this for, and who is it not for?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover. Devin scopes, builds and tests each project. AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships."
+                },
+                "name": "Who does the work, and who checks it?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "There are two exits. If your software blocks access during the check, the work stops there and you get the reason in writing. If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded."
+                },
+                "name": "What if it does not work?"
+              }
+            ]
+          }
+        ],
+        "ogTags": {
+          "og:description": "How to fix one costly business workflow inside the tools you already pay for, with read-only access first and your approval at each step.",
+          "og:image": "https://zerosumsolutions.com/opengraph-image.png",
+          "og:site_name": "Zero Sum Solutions",
+          "og:title": "Fix your costliest workflow with software you already pay for",
+          "og:type": "article",
+          "og:url": "http://aeo-preview.example:8099/answers/fix-costliest-workflow-with-software-you-pay-for"
+        },
+        "pathname": "/answers/fix-costliest-workflow-with-software-you-pay-for",
+        "title": "Fix your costliest workflow with software you already pay for",
+        "url": "http://aeo-preview.example:8099/answers/fix-costliest-workflow-with-software-you-pay-for"
+      },
+      {
+        "content": "## How can a jewelry store follow up on bridal and custom enquiries without losing any?\n\nUpdated 2026-11-19\n\n[Zero Sum Solutions](https://zerosumsolutions.com/), a business systems studio in Los Angeles, sets up one inbox for enquiries, a consult booking page and follow-up on open quotes. It works inside the tools you already pay for: your online store, your point of sale, email and the social accounts your enquiries come from.\n\n## Where do bridal and custom enquiries get lost?\n\nA bridal or custom piece starts with one message. It can arrive as an Instagram DM, an email or the form on your website. Following each one to a consult and then to a quote depends on someone remembering. The ones that slip are the ones you never hear about.\n\n- A couple asks about a custom ring by DM on Saturday, and on Tuesday nobody is sure who answered.\n- A quote goes out, the couple goes quiet, and nobody follows up, because nobody owns it.\n\n## What does the setup cover?\n\nDMs, email and the website form land in one place, with who answered and when. A booking page for consults comes with a confirmation and a reminder before the visit. An open quote that goes quiet comes back to your list on a date you set.\n\nNothing chases a client without your say. You do not have to change software, and there is no new system for your staff to learn first.\n\n## How does the work run, step by step?\n\nThere are five steps, and access is checked before any promise. Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved. You approve each milestone before it starts. The proposal says what Zero Sum can see.\n\n- You start with a free 30-minute call with Devin.\n- A [read-only check](https://zerosumsolutions.com/process) follows: five hours on your own systems, with a live sample, a written go or no-go and a fixed quote.\n- Next comes the build, after you and Devin agree the tests the workflow must pass.\n- Then comes acceptance, with 30 days of defect correction afterwards.\n- You then approve the next milestone, keep it running with monthly support, or stop.\n\n## What does it cost in time and money?\n\nYou spend 30 minutes on the first call, then give read-only access, agree the tests the workflow must pass, and approve each milestone. The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote.\n\nEvery project gets a fixed quote before work starts. The read-only check is paid at signing and counts toward the fee. Half the fee is due before the build and the other half when the tests pass. Hosting, model usage and software are billed at cost and disclosed before signing. Every proposal states who owns the work and how you export it, before you sign.\n\n## Who is this for, and who is it not for?\n\nIt is for owner-led jewelers who do bridal and custom work. It is not for a business that wants to replace all its software at once. It is not for a business that wants a fixed price for the whole business before anyone has looked at it.\n\n## Who does the work, and who checks it?\n\nZero Sum is [Devin Wiggins](https://zerosumsolutions.com/about), one person accountable from the first call to the handover. Devin scopes, builds and tests each project. AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships.\n\nAI talks to your customers only where you decide it should. A reply can wait as a draft until someone on your team approves it.\n\n## What if it does not work?\n\nThere are two exits. If your software blocks access during the check, the work stops there and you get the reason in writing. If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded.",
+        "description": "How a jewelry store can bring bridal and custom enquiries into one inbox, book consults and bring quiet quotes back to its list on a set date.",
+        "jsonLd": [
+          {
+            "@context": "https://schema.org",
+            "@id": "https://zerosumsolutions.com/#organization",
+            "@type": "Organization",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "US",
+              "addressLocality": "Los Angeles",
+              "addressRegion": "CA"
+            },
+            "alternateName": "Zero Sum",
+            "areaServed": [
+              {
+                "@type": "AdministrativeArea",
+                "name": "Southern California"
+              },
+              {
+                "@type": "Country",
+                "name": "United States"
+              }
+            ],
+            "description": "Zero Sum Solutions is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and audits the website its customers see.",
+            "disambiguatingDescription": "Zero Sum Solutions (zerosumsolutions.com) is a business systems studio in Los Angeles, California, led by founder Devin Wiggins. It fixes workflows inside a client's existing software and audits the website a client's customers see.",
+            "founder": {
+              "@type": "Person",
+              "name": "Devin Wiggins"
+            },
+            "logo": {
+              "@type": "ImageObject",
+              "height": 180,
+              "url": "https://zerosumsolutions.com/apple-icon.png",
+              "width": 180
+            },
+            "name": "Zero Sum Solutions",
+            "sameAs": [
+              "https://github.com/ZeroSum-Solutions"
+            ],
+            "url": "https://zerosumsolutions.com"
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://aeo-preview.example:8099/answers/jeweler-bridal-custom-enquiry-follow-up#webpage",
+            "@type": "WebPage",
+            "about": {
+              "@id": "https://zerosumsolutions.com/#organization"
+            },
+            "dateModified": "2026-11-19",
+            "datePublished": "2026-11-19",
+            "description": "How a jewelry store can bring bridal and custom enquiries into one inbox, book consults and bring quiet quotes back to its list on a set date.",
+            "inLanguage": "en-US",
+            "mainEntity": {
+              "@id": "http://aeo-preview.example:8099/answers/jeweler-bridal-custom-enquiry-follow-up#faq"
+            },
+            "name": "Follow up on bridal and custom jewelry enquiries",
+            "publisher": {
+              "@id": "https://zerosumsolutions.com/#organization"
+            },
+            "url": "http://aeo-preview.example:8099/answers/jeweler-bridal-custom-enquiry-follow-up"
+          },
+          {
+            "@context": "https://schema.org",
+            "@id": "http://aeo-preview.example:8099/answers/jeweler-bridal-custom-enquiry-follow-up#faq",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A bridal or custom piece starts with one message. It can arrive as an Instagram DM, an email or the form on your website. Following each one to a consult and then to a quote depends on someone remembering. The ones that slip are the ones you never hear about."
+                },
+                "name": "Where do bridal and custom enquiries get lost?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "DMs, email and the website form land in one place, with who answered and when. A booking page for consults comes with a confirmation and a reminder before the visit. An open quote that goes quiet comes back to your list on a date you set."
+                },
+                "name": "What does the setup cover?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "There are five steps, and access is checked before any promise. Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved. You approve each milestone before it starts. The proposal says what Zero Sum can see."
+                },
+                "name": "How does the work run, step by step?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You spend 30 minutes on the first call, then give read-only access, agree the tests the workflow must pass, and approve each milestone. The aim is a working first workflow within four weeks. Dates depend on access to your systems and are set in your quote."
+                },
+                "name": "What does it cost in time and money?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It is for owner-led jewelers who do bridal and custom work. It is not for a business that wants to replace all its software at once. It is not for a business that wants a fixed price for the whole business before anyone has looked at it."
+                },
+                "name": "Who is this for, and who is it not for?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover. Devin scopes, builds and tests each project. AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships."
+                },
+                "name": "Who does the work, and who checks it?"
+              },
+              {
+                "@type": "Question",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "There are two exits. If your software blocks access during the check, the work stops there and you get the reason in writing. If the build fails the tests you agreed, Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded."
+                },
+                "name": "What if it does not work?"
+              }
+            ]
+          }
+        ],
+        "ogTags": {
+          "og:description": "How a jewelry store can bring bridal and custom enquiries into one inbox, book consults and bring quiet quotes back to its list on a set date.",
+          "og:image": "https://zerosumsolutions.com/opengraph-image.png",
+          "og:site_name": "Zero Sum Solutions",
+          "og:title": "Follow up on bridal and custom jewelry enquiries",
+          "og:type": "article",
+          "og:url": "http://aeo-preview.example:8099/answers/jeweler-bridal-custom-enquiry-follow-up"
+        },
+        "pathname": "/answers/jeweler-bridal-custom-enquiry-follow-up",
+        "title": "Follow up on bridal and custom jewelry enquiries",
+        "url": "http://aeo-preview.example:8099/answers/jeweler-bridal-custom-enquiry-follow-up"
+      }
+    ],
+    "platformHints": [
+      {
+        "platform": "ChatGPT / SearchGPT",
+        "status": "good",
+        "tips": [
+          "Your site is well-optimized for ChatGPT/SearchGPT"
+        ]
+      },
+      {
+        "platform": "Perplexity",
+        "status": "good",
+        "tips": [
+          "Your site is well-optimized for Perplexity"
+        ]
+      },
+      {
+        "platform": "Google AI Overviews",
+        "status": "good",
+        "tips": [
+          "Add sameAs social profiles — critical for Google Knowledge Panel and E-E-A-T"
+        ]
+      },
+      {
+        "platform": "Bing Copilot",
+        "status": "good",
+        "tips": [
+          "Your site is well-optimized for Bing Copilot"
+        ]
+      },
+      {
+        "platform": "Claude",
+        "status": "good",
+        "tips": [
+          "Your site is well-optimized for Claude. Keep llms.txt updated as your content evolves."
+        ]
+      },
+      {
+        "platform": "Gemini",
+        "status": "good",
+        "tips": [
+          "Your site is well-optimized for Gemini. Maintain your structured data and content quality."
+        ]
+      }
+    ],
+    "scannedAt": "2026-11-20T06:57:32.766Z",
+    "url": "http://aeo-preview.example:8099/",
+    "usesAeoJs": false
+  },
+  "score": 100,
+  "url": "http://aeo-preview.example:8099/"
+}

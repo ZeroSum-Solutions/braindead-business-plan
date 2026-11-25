@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "video": "media/7707423481985502478.mp4",
+ "start": 0,
+ "end": 8.3,
+ "fps": 30,
+ "cuts": [],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 8.3, "seconds": 8.3 }
+ ],
+ "_meta": { "version": "0.9.72", "updateAvailable": false, "skillsOutdated": 2, "skillsMissing": 0 }
+}

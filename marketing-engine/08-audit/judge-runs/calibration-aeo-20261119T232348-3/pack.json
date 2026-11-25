@@ -1,0 +1,25 @@
+{
+  "brief_sha256": "13cde415d33e86274330a3aa3c3efa307e0ac508c524864882edded99b3cdea0",
+  "created_at": "2026-11-19T23:23:48.969Z",
+  "expected_judges": [
+    {
+      "family": "xai",
+      "judge": "grok"
+    }
+  ],
+  "item_count": 6,
+  "judge_pack_sha256": {
+    "grok": "f0ed69faf02c67a1453c158ecf5b50fd82e5f51a555ae60a6f7159eb129e3110"
+  },
+  "key_commitment": "8842b2afc1f2a9084538e6632f509e355f2e283c02366280c580466d6075145e",
+  "kind": "calibration",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 51
+  },
+  "modality": "text",
+  "pack_id": "calibration-aeo-e7495121",
+  "redactions": 0,
+  "type": "aeo"
+}

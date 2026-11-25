@@ -1,0 +1,20 @@
+{
+ "type": "still",
+ "modality": "frames",
+ "unit": "A single phone-sized screen: one still from a company's site or social post, read on a phone in about two seconds.",
+ "calibration_brief": "Each item is one still image designed to be read on a phone in two seconds: a hero screen, a carousel slide or a cover. Score each as a still that a stranger would stop on, understand and trust.",
+ "dimensions": {
+  "opening_clarity": "In about one second a viewer knows what this is and who it is for. Cite the element that says it (frame file and what is in it). Two competing focal points cap this at 2.",
+  "truthful_proof": "The image shows or states something specific and real (a product, a number, a real moment), not stock decoration. Cite it. Decoration with no proof caps this at 2.",
+  "visual_continuity": "Type, colour, spacing and alignment feel like one system: a clear hierarchy, consistent margins, nothing that looks pasted on. Cite an alignment or hierarchy choice.",
+  "phone_readability": "Text is large enough to read at phone size and 180 px wide, high contrast, inside safe margins. Cite the smallest text and its legibility.",
+  "pacing_structure": "The eye path is clear: one thing first, then the next, then the action. Cite the first, second and third thing you look at.",
+  "voice": "A point of view you can see: a specific choice of words, type or image that only this company would make. Cite it."
+ },
+ "last_third": "the bottom third of the frame: does it close the read with a clear action or a clear final element, or is it empty or cluttered?",
+ "defects": [
+  "a gradient hero with a generic promise and stock imagery: caps truthful_proof at 2",
+  "text under 24 px equivalent at phone size or low contrast: caps phone_readability at 2",
+  "three or more competing focal points: caps opening_clarity at 2"
+ ]
+}

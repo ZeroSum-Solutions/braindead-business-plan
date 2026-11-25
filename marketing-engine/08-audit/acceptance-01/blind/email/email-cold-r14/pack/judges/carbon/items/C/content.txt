@@ -1,0 +1,19 @@
+From: Devin Wiggins <devin@sender.invalid>
+To: [Studio owner] <owner@studio.invalid>
+Subject: Did you know your next client is searching right now?
+X-Draft-Status: rehearsal, placeholders to be replaced before sending
+X-Postal-Address: [postal address line to be added]
+
+Hi [First name],
+
+Did you know that most people choose a designer long before they ever make contact? Good advice for any studio is simple: make it easy to be found, easy to book and easy to hear back from.
+
+Three friends and I are building a company in public. We believe small businesses can run on agents, so they get found, booked and followed up without extra hiring. We would like to build you a website, portfolio and booking page.
+
+Small question: what is the hardest part of getting a new enquiry onto your calendar today?
+
+If this is not for you, reply "no thanks" and I will not write again.
+
+Best,
+Devin Wiggins
+[Postal address line]

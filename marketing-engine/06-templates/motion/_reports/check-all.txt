@@ -1,0 +1,1075 @@
+npx hyperframes@0.9.70 check <stage>/<block>  (one HyperFrames project per block)
+
+===== checklist-reveal: PASS (exit 0, 0 errors, 0 warnings)
+◆  Checking checklist-reveal
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 21/21 text checks pass WCAG AA
+
+Craft
+  ◇ 0 errors, 0 warnings
+
+Audio
+  ℹ audio_none: The film has no sound: no clip in it plays audio.
+    index.html [data-composition-id] t=0s
+  0 error(s), 0 warning(s), 1 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/checklist-reveal/.hyperframes/artifacts/checks/71ec99ac-8fd2-419a-99b4-3e3b8a283489.json
+Revision: none (unversioned)
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/checklist-reveal/.hyperframes/artifacts/checks/71ec99ac-8fd2-419a-99b4-3e3b8a283489.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/36
+[hyperframes] check: craft 2/36
+[hyperframes] check: craft 3/36
+[hyperframes] check: craft 4/36
+[hyperframes] check: craft 5/36
+[hyperframes] check: craft 6/36
+[hyperframes] check: craft 7/36
+[hyperframes] check: craft 8/36
+[hyperframes] check: craft 9/36
+[hyperframes] check: craft 10/36
+[hyperframes] check: craft 11/36
+[hyperframes] check: craft 12/36
+[hyperframes] check: craft 13/36
+[hyperframes] check: craft 14/36
+[hyperframes] check: craft 15/36
+[hyperframes] check: craft 16/36
+[hyperframes] check: craft 17/36
+[hyperframes] check: craft 18/36
+[hyperframes] check: craft 19/36
+[hyperframes] check: craft 20/36
+[hyperframes] check: craft 21/36
+[hyperframes] check: craft 22/36
+[hyperframes] check: craft 23/36
+[hyperframes] check: craft 24/36
+[hyperframes] check: craft 25/36
+[hyperframes] check: craft 26/36
+[hyperframes] check: craft 27/36
+[hyperframes] check: craft 28/36
+[hyperframes] check: craft 29/36
+[hyperframes] check: craft 30/36
+[hyperframes] check: craft 31/36
+[hyperframes] check: craft 32/36
+[hyperframes] check: craft 33/36
+[hyperframes] check: craft 34/36
+[hyperframes] check: craft 35/36
+[hyperframes] check: craft 36/36
+[hyperframes] check: overlap 1/4
+[hyperframes] check: overlap 2/4
+[hyperframes] check: overlap 3/4
+[hyperframes] check: overlap 4/4
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+
+===== counter: PASS (exit 0, 0 errors, 0 warnings)
+◆  Checking counter
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 10/10 text checks pass WCAG AA
+
+Craft
+  ◇ 0 errors, 0 warnings
+
+Audio
+  ℹ audio_none: The film has no sound: no clip in it plays audio.
+    index.html [data-composition-id] t=0s
+  0 error(s), 0 warning(s), 1 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/counter/.hyperframes/artifacts/checks/71a10a27-81b4-4ba9-858f-c476a275e286.json
+Revision: none (unversioned)
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/counter/.hyperframes/artifacts/checks/71a10a27-81b4-4ba9-858f-c476a275e286.json when the check ends, unless a warning says it could not be saved
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: starting Chrome
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/24
+[hyperframes] check: craft 2/24
+[hyperframes] check: craft 3/24
+[hyperframes] check: craft 4/24
+[hyperframes] check: craft 5/24
+[hyperframes] check: craft 6/24
+[hyperframes] check: craft 7/24
+[hyperframes] check: craft 8/24
+[hyperframes] check: craft 9/24
+[hyperframes] check: craft 10/24
+[hyperframes] check: craft 11/24
+[hyperframes] check: craft 12/24
+[hyperframes] check: craft 13/24
+[hyperframes] check: craft 14/24
+[hyperframes] check: craft 15/24
+[hyperframes] check: craft 16/24
+[hyperframes] check: craft 17/24
+[hyperframes] check: craft 18/24
+[hyperframes] check: craft 19/24
+[hyperframes] check: craft 20/24
+[hyperframes] check: craft 21/24
+[hyperframes] check: craft 22/24
+[hyperframes] check: craft 23/24
+[hyperframes] check: craft 24/24
+[hyperframes] check: overlap 1/3
+[hyperframes] check: overlap 2/3
+[hyperframes] check: overlap 3/3
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+
+===== day-label: PASS (exit 0, 0 errors, 0 warnings)
+◆  Checking day-label
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 10/10 text checks pass WCAG AA
+
+Craft
+  ◇ 0 errors, 0 warnings
+
+Audio
+  ℹ audio_none: The film has no sound: no clip in it plays audio.
+    index.html [data-composition-id] t=0s
+  0 error(s), 0 warning(s), 1 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/day-label/.hyperframes/artifacts/checks/7a33e249-6b4c-447d-9d45-1d0e6b510b8e.json
+Revision: none (unversioned)
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/day-label/.hyperframes/artifacts/checks/7a33e249-6b4c-447d-9d45-1d0e6b510b8e.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/24
+[hyperframes] check: craft 2/24
+[hyperframes] check: craft 3/24
+[hyperframes] check: craft 4/24
+[hyperframes] check: craft 5/24
+[hyperframes] check: craft 6/24
+[hyperframes] check: craft 7/24
+[hyperframes] check: craft 8/24
+[hyperframes] check: craft 9/24
+[hyperframes] check: craft 10/24
+[hyperframes] check: craft 11/24
+[hyperframes] check: craft 12/24
+[hyperframes] check: craft 13/24
+[hyperframes] check: craft 14/24
+[hyperframes] check: craft 15/24
+[hyperframes] check: craft 16/24
+[hyperframes] check: craft 17/24
+[hyperframes] check: craft 18/24
+[hyperframes] check: craft 19/24
+[hyperframes] check: craft 20/24
+[hyperframes] check: craft 21/24
+[hyperframes] check: craft 22/24
+[hyperframes] check: craft 23/24
+[hyperframes] check: craft 24/24
+[hyperframes] check: overlap 1/3
+[hyperframes] check: overlap 2/3
+[hyperframes] check: overlap 3/3
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+
+===== end-question: PASS (exit 0, 0 errors, 0 warnings)
+◆  Checking end-question
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 35/35 text checks pass WCAG AA
+
+Craft
+  ◇ 0 errors, 0 warnings
+
+Audio
+  ℹ audio_none: The film has no sound: no clip in it plays audio.
+    index.html [data-composition-id] t=0s
+  0 error(s), 0 warning(s), 1 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/end-question/.hyperframes/artifacts/checks/0b1c4d34-2950-4102-b728-766d5b5dc5c6.json
+Revision: none (unversioned)
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/end-question/.hyperframes/artifacts/checks/0b1c4d34-2950-4102-b728-766d5b5dc5c6.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/32
+[hyperframes] check: craft 2/32
+[hyperframes] check: craft 3/32
+[hyperframes] check: craft 4/32
+[hyperframes] check: craft 5/32
+[hyperframes] check: craft 6/32
+[hyperframes] check: craft 7/32
+[hyperframes] check: craft 8/32
+[hyperframes] check: craft 9/32
+[hyperframes] check: craft 10/32
+[hyperframes] check: craft 11/32
+[hyperframes] check: craft 12/32
+[hyperframes] check: craft 13/32
+[hyperframes] check: craft 14/32
+[hyperframes] check: craft 15/32
+[hyperframes] check: craft 16/32
+[hyperframes] check: craft 17/32
+[hyperframes] check: craft 18/32
+[hyperframes] check: craft 19/32
+[hyperframes] check: craft 20/32
+[hyperframes] check: craft 21/32
+[hyperframes] check: craft 22/32
+[hyperframes] check: craft 23/32
+[hyperframes] check: craft 24/32
+[hyperframes] check: craft 25/32
+[hyperframes] check: craft 26/32
+[hyperframes] check: craft 27/32
+[hyperframes] check: craft 28/32
+[hyperframes] check: craft 29/32
+[hyperframes] check: craft 30/32
+[hyperframes] check: craft 31/32
+[hyperframes] check: craft 32/32
+[hyperframes] check: overlap 1/4
+[hyperframes] check: overlap 2/4
+[hyperframes] check: overlap 3/4
+[hyperframes] check: overlap 4/4
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+
+===== hook-title: PASS (exit 0, 0 errors, 0 warnings)
+◆  Checking hook-title
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 30/30 text checks pass WCAG AA
+
+Craft
+  ◇ 0 errors, 0 warnings
+
+Audio
+  ℹ audio_none: The film has no sound: no clip in it plays audio.
+    index.html [data-composition-id] t=0s
+  0 error(s), 0 warning(s), 1 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/hook-title/.hyperframes/artifacts/checks/e54e5a30-7def-42a2-9b38-d173f04e9718.json
+Revision: none (unversioned)
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/hook-title/.hyperframes/artifacts/checks/e54e5a30-7def-42a2-9b38-d173f04e9718.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/24
+[hyperframes] check: craft 2/24
+[hyperframes] check: craft 3/24
+[hyperframes] check: craft 4/24
+[hyperframes] check: craft 5/24
+[hyperframes] check: craft 6/24
+[hyperframes] check: craft 7/24
+[hyperframes] check: craft 8/24
+[hyperframes] check: craft 9/24
+[hyperframes] check: craft 10/24
+[hyperframes] check: craft 11/24
+[hyperframes] check: craft 12/24
+[hyperframes] check: craft 13/24
+[hyperframes] check: craft 14/24
+[hyperframes] check: craft 15/24
+[hyperframes] check: craft 16/24
+[hyperframes] check: craft 17/24
+[hyperframes] check: craft 18/24
+[hyperframes] check: craft 19/24
+[hyperframes] check: craft 20/24
+[hyperframes] check: craft 21/24
+[hyperframes] check: craft 22/24
+[hyperframes] check: craft 23/24
+[hyperframes] check: craft 24/24
+[hyperframes] check: overlap 1/3
+[hyperframes] check: overlap 2/3
+[hyperframes] check: overlap 3/3
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+
+===== lower-third: PASS (exit 0, 0 errors, 0 warnings)
+◆  Checking lower-third
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 40/40 text checks pass WCAG AA
+
+Craft
+  ◇ 0 errors, 0 warnings
+
+Audio
+  ℹ audio_none: The film has no sound: no clip in it plays audio.
+    index.html [data-composition-id] t=0s
+  0 error(s), 0 warning(s), 1 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/lower-third/.hyperframes/artifacts/checks/d32b12c7-7ee7-41be-b39f-5d5567bd7af2.json
+Revision: none (unversioned)
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/lower-third/.hyperframes/artifacts/checks/d32b12c7-7ee7-41be-b39f-5d5567bd7af2.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/28
+[hyperframes] check: craft 2/28
+[hyperframes] check: craft 3/28
+[hyperframes] check: craft 4/28
+[hyperframes] check: craft 5/28
+[hyperframes] check: craft 6/28
+[hyperframes] check: craft 7/28
+[hyperframes] check: craft 8/28
+[hyperframes] check: craft 9/28
+[hyperframes] check: craft 10/28
+[hyperframes] check: craft 11/28
+[hyperframes] check: craft 12/28
+[hyperframes] check: craft 13/28
+[hyperframes] check: craft 14/28
+[hyperframes] check: craft 15/28
+[hyperframes] check: craft 16/28
+[hyperframes] check: craft 17/28
+[hyperframes] check: craft 18/28
+[hyperframes] check: craft 19/28
+[hyperframes] check: craft 20/28
+[hyperframes] check: craft 21/28
+[hyperframes] check: craft 22/28
+[hyperframes] check: craft 23/28
+[hyperframes] check: craft 24/28
+[hyperframes] check: craft 25/28
+[hyperframes] check: craft 26/28
+[hyperframes] check: craft 27/28
+[hyperframes] check: craft 28/28
+[hyperframes] check: overlap 1/4
+[hyperframes] check: overlap 2/4
+[hyperframes] check: overlap 3/4
+[hyperframes] check: overlap 4/4
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+
+===== name-reveal: PASS (exit 0, 0 errors, 0 warnings)
+◆  Checking name-reveal
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 20/20 text checks pass WCAG AA
+
+Craft
+  ◇ 0 errors, 0 warnings
+
+Audio
+  ℹ audio_none: The film has no sound: no clip in it plays audio.
+    index.html [data-composition-id] t=0s
+  0 error(s), 0 warning(s), 1 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/name-reveal/.hyperframes/artifacts/checks/76e54f54-ec09-496a-9a76-4ce18f012d19.json
+Revision: none (unversioned)
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/name-reveal/.hyperframes/artifacts/checks/76e54f54-ec09-496a-9a76-4ce18f012d19.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/36
+[hyperframes] check: craft 2/36
+[hyperframes] check: craft 3/36
+[hyperframes] check: craft 4/36
+[hyperframes] check: craft 5/36
+[hyperframes] check: craft 6/36
+[hyperframes] check: craft 7/36
+[hyperframes] check: craft 8/36
+[hyperframes] check: craft 9/36
+[hyperframes] check: craft 10/36
+[hyperframes] check: craft 11/36
+[hyperframes] check: craft 12/36
+[hyperframes] check: craft 13/36
+[hyperframes] check: craft 14/36
+[hyperframes] check: craft 15/36
+[hyperframes] check: craft 16/36
+[hyperframes] check: craft 17/36
+[hyperframes] check: craft 18/36
+[hyperframes] check: craft 19/36
+[hyperframes] check: craft 20/36
+[hyperframes] check: craft 21/36
+[hyperframes] check: craft 22/36
+[hyperframes] check: craft 23/36
+[hyperframes] check: craft 24/36
+[hyperframes] check: craft 25/36
+[hyperframes] check: craft 26/36
+[hyperframes] check: craft 27/36
+[hyperframes] check: craft 28/36
+[hyperframes] check: craft 29/36
+[hyperframes] check: craft 30/36
+[hyperframes] check: craft 31/36
+[hyperframes] check: craft 32/36
+[hyperframes] check: craft 33/36
+[hyperframes] check: craft 34/36
+[hyperframes] check: craft 35/36
+[hyperframes] check: craft 36/36
+[hyperframes] check: overlap 1/4
+[hyperframes] check: overlap 2/4
+[hyperframes] check: overlap 3/4
+[hyperframes] check: overlap 4/4
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+
+===== quote-card: PASS (exit 0, 0 errors, 0 warnings)
+◆  Checking quote-card
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 42/42 text checks pass WCAG AA
+
+Craft
+  ◇ 0 errors, 0 warnings
+
+Audio
+  ℹ audio_none: The film has no sound: no clip in it plays audio.
+    index.html [data-composition-id] t=0s
+  0 error(s), 0 warning(s), 1 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/quote-card/.hyperframes/artifacts/checks/daea8c44-3f42-448c-8ebd-d26fa4df15aa.json
+Revision: none (unversioned)
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/quote-card/.hyperframes/artifacts/checks/daea8c44-3f42-448c-8ebd-d26fa4df15aa.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/32
+[hyperframes] check: craft 2/32
+[hyperframes] check: craft 3/32
+[hyperframes] check: craft 4/32
+[hyperframes] check: craft 5/32
+[hyperframes] check: craft 6/32
+[hyperframes] check: craft 7/32
+[hyperframes] check: craft 8/32
+[hyperframes] check: craft 9/32
+[hyperframes] check: craft 10/32
+[hyperframes] check: craft 11/32
+[hyperframes] check: craft 12/32
+[hyperframes] check: craft 13/32
+[hyperframes] check: craft 14/32
+[hyperframes] check: craft 15/32
+[hyperframes] check: craft 16/32
+[hyperframes] check: craft 17/32
+[hyperframes] check: craft 18/32
+[hyperframes] check: craft 19/32
+[hyperframes] check: craft 20/32
+[hyperframes] check: craft 21/32
+[hyperframes] check: craft 22/32
+[hyperframes] check: craft 23/32
+[hyperframes] check: craft 24/32
+[hyperframes] check: craft 25/32
+[hyperframes] check: craft 26/32
+[hyperframes] check: craft 27/32
+[hyperframes] check: craft 28/32
+[hyperframes] check: craft 29/32
+[hyperframes] check: craft 30/32
+[hyperframes] check: craft 31/32
+[hyperframes] check: craft 32/32
+[hyperframes] check: overlap 1/4
+[hyperframes] check: overlap 2/4
+[hyperframes] check: overlap 3/4
+[hyperframes] check: overlap 4/4
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+
+===== screen-frame-zoom: PASS (exit 0, 0 errors, 0 warnings)
+◆  Checking screen-frame-zoom
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 15/15 text checks pass WCAG AA
+
+Craft
+  ◇ 0 errors, 0 warnings
+
+Audio
+  ℹ audio_none: The film has no sound: no clip in it plays audio.
+    index.html [data-composition-id] t=0s
+  0 error(s), 0 warning(s), 1 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/screen-frame-zoom/.hyperframes/artifacts/checks/50606da8-70a7-4d4d-8b2f-6bd4d0ecf72c.json
+Revision: none (unversioned)
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/screen-frame-zoom/.hyperframes/artifacts/checks/50606da8-70a7-4d4d-8b2f-6bd4d0ecf72c.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/36
+[hyperframes] check: craft 2/36
+[hyperframes] check: craft 3/36
+[hyperframes] check: craft 4/36
+[hyperframes] check: craft 5/36
+[hyperframes] check: craft 6/36
+[hyperframes] check: craft 7/36
+[hyperframes] check: craft 8/36
+[hyperframes] check: craft 9/36
+[hyperframes] check: craft 10/36
+[hyperframes] check: craft 11/36
+[hyperframes] check: craft 12/36
+[hyperframes] check: craft 13/36
+[hyperframes] check: craft 14/36
+[hyperframes] check: craft 15/36
+[hyperframes] check: craft 16/36
+[hyperframes] check: craft 17/36
+[hyperframes] check: craft 18/36
+[hyperframes] check: craft 19/36
+[hyperframes] check: craft 20/36
+[hyperframes] check: craft 21/36
+[hyperframes] check: craft 22/36
+[hyperframes] check: craft 23/36
+[hyperframes] check: craft 24/36
+[hyperframes] check: craft 25/36
+[hyperframes] check: craft 26/36
+[hyperframes] check: craft 27/36
+[hyperframes] check: craft 28/36
+[hyperframes] check: craft 29/36
+[hyperframes] check: craft 30/36
+[hyperframes] check: craft 31/36
+[hyperframes] check: craft 32/36
+[hyperframes] check: craft 33/36
+[hyperframes] check: craft 34/36
+[hyperframes] check: craft 35/36
+[hyperframes] check: craft 36/36
+[hyperframes] check: overlap 1/4
+[hyperframes] check: overlap 2/4
+[hyperframes] check: overlap 3/4
+[hyperframes] check: overlap 4/4
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+
+===== split-compare: PASS (exit 0, 0 errors, 0 warnings)
+◆  Checking split-compare
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 16/16 text checks pass WCAG AA
+
+Craft
+  ◇ 0 errors, 0 warnings
+
+Audio
+  ℹ audio_none: The film has no sound: no clip in it plays audio.
+    index.html [data-composition-id] t=0s
+  0 error(s), 0 warning(s), 1 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/split-compare/.hyperframes/artifacts/checks/5dcc293c-31ac-4e34-a4c8-dcd18f4f65cf.json
+Revision: none (unversioned)
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/split-compare/.hyperframes/artifacts/checks/5dcc293c-31ac-4e34-a4c8-dcd18f4f65cf.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/32
+[hyperframes] check: craft 2/32
+[hyperframes] check: craft 3/32
+[hyperframes] check: craft 4/32
+[hyperframes] check: craft 5/32
+[hyperframes] check: craft 6/32
+[hyperframes] check: craft 7/32
+[hyperframes] check: craft 8/32
+[hyperframes] check: craft 9/32
+[hyperframes] check: craft 10/32
+[hyperframes] check: craft 11/32
+[hyperframes] check: craft 12/32
+[hyperframes] check: craft 13/32
+[hyperframes] check: craft 14/32
+[hyperframes] check: craft 15/32
+[hyperframes] check: craft 16/32
+[hyperframes] check: craft 17/32
+[hyperframes] check: craft 18/32
+[hyperframes] check: craft 19/32
+[hyperframes] check: craft 20/32
+[hyperframes] check: craft 21/32
+[hyperframes] check: craft 22/32
+[hyperframes] check: craft 23/32
+[hyperframes] check: craft 24/32
+[hyperframes] check: craft 25/32
+[hyperframes] check: craft 26/32
+[hyperframes] check: craft 27/32
+[hyperframes] check: craft 28/32
+[hyperframes] check: craft 29/32
+[hyperframes] check: craft 30/32
+[hyperframes] check: craft 31/32
+[hyperframes] check: craft 32/32
+[hyperframes] check: overlap 1/4
+[hyperframes] check: overlap 2/4
+[hyperframes] check: overlap 3/4
+[hyperframes] check: overlap 4/4
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+
+===== timeline: PASS (exit 0, 0 errors, 0 warnings)
+◆  Checking timeline
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 24/24 text checks pass WCAG AA
+
+Craft
+  ◇ 0 errors, 0 warnings
+
+Audio
+  ℹ audio_none: The film has no sound: no clip in it plays audio.
+    index.html [data-composition-id] t=0s
+  0 error(s), 0 warning(s), 1 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/timeline/.hyperframes/artifacts/checks/377ed099-759d-4b02-9862-83e5f011bc21.json
+Revision: none (unversioned)
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/timeline/.hyperframes/artifacts/checks/377ed099-759d-4b02-9862-83e5f011bc21.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/40
+[hyperframes] check: craft 2/40
+[hyperframes] check: craft 3/40
+[hyperframes] check: craft 4/40
+[hyperframes] check: craft 5/40
+[hyperframes] check: craft 6/40
+[hyperframes] check: craft 7/40
+[hyperframes] check: craft 8/40
+[hyperframes] check: craft 9/40
+[hyperframes] check: craft 10/40
+[hyperframes] check: craft 11/40
+[hyperframes] check: craft 12/40
+[hyperframes] check: craft 13/40
+[hyperframes] check: craft 14/40
+[hyperframes] check: craft 15/40
+[hyperframes] check: craft 16/40
+[hyperframes] check: craft 17/40
+[hyperframes] check: craft 18/40
+[hyperframes] check: craft 19/40
+[hyperframes] check: craft 20/40
+[hyperframes] check: craft 21/40
+[hyperframes] check: craft 22/40
+[hyperframes] check: craft 23/40
+[hyperframes] check: craft 24/40
+[hyperframes] check: craft 25/40
+[hyperframes] check: craft 26/40
+[hyperframes] check: craft 27/40
+[hyperframes] check: craft 28/40
+[hyperframes] check: craft 29/40
+[hyperframes] check: craft 30/40
+[hyperframes] check: craft 31/40
+[hyperframes] check: craft 32/40
+[hyperframes] check: craft 33/40
+[hyperframes] check: craft 34/40
+[hyperframes] check: craft 35/40
+[hyperframes] check: craft 36/40
+[hyperframes] check: craft 37/40
+[hyperframes] check: craft 38/40
+[hyperframes] check: craft 39/40
+[hyperframes] check: craft 40/40
+[hyperframes] check: overlap 1/5
+[hyperframes] check: overlap 2/5
+[hyperframes] check: overlap 3/5
+[hyperframes] check: overlap 4/5
+[hyperframes] check: overlap 5/5
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+
+===== word-caption: PASS (exit 0, 0 errors, 0 warnings)
+◆  Checking word-caption
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 12/12 text checks pass WCAG AA
+
+Craft
+  ◇ 0 errors, 0 warnings
+
+Audio
+  ℹ audio_none: The film has no sound: no clip in it plays audio.
+    index.html [data-composition-id] t=0s
+  0 error(s), 0 warning(s), 1 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/word-caption/.hyperframes/artifacts/checks/4492dedf-f604-416a-888a-fbb759517162.json
+Revision: none (unversioned)
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/word-caption/.hyperframes/artifacts/checks/4492dedf-f604-416a-888a-fbb759517162.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/36
+[hyperframes] check: craft 2/36
+[hyperframes] check: craft 3/36
+[hyperframes] check: craft 4/36
+[hyperframes] check: craft 5/36
+[hyperframes] check: craft 6/36
+[hyperframes] check: craft 7/36
+[hyperframes] check: craft 8/36
+[hyperframes] check: craft 9/36
+[hyperframes] check: craft 10/36
+[hyperframes] check: craft 11/36
+[hyperframes] check: craft 12/36
+[hyperframes] check: craft 13/36
+[hyperframes] check: craft 14/36
+[hyperframes] check: craft 15/36
+[hyperframes] check: craft 16/36
+[hyperframes] check: craft 17/36
+[hyperframes] check: craft 18/36
+[hyperframes] check: craft 19/36
+[hyperframes] check: craft 20/36
+[hyperframes] check: craft 21/36
+[hyperframes] check: craft 22/36
+[hyperframes] check: craft 23/36
+[hyperframes] check: craft 24/36
+[hyperframes] check: craft 25/36
+[hyperframes] check: craft 26/36
+[hyperframes] check: craft 27/36
+[hyperframes] check: craft 28/36
+[hyperframes] check: craft 29/36
+[hyperframes] check: craft 30/36
+[hyperframes] check: craft 31/36
+[hyperframes] check: craft 32/36
+[hyperframes] check: craft 33/36
+[hyperframes] check: craft 34/36
+[hyperframes] check: craft 35/36
+[hyperframes] check: craft 36/36
+[hyperframes] check: overlap 1/4
+[hyperframes] check: overlap 2/4
+[hyperframes] check: overlap 3/4
+[hyperframes] check: overlap 4/4
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3

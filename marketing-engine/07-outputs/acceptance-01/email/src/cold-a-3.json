@@ -1,0 +1,27 @@
+{
+  "id": "cold-a-3",
+  "kind": "cold",
+  "segment": "cold-interior-design",
+  "step": 3,
+  "recipient_ref": "ref:fixture-cold-a",
+  "to": "studio-a@recipient.invalid",
+  "from_name": "Devin Wiggins",
+  "from_addr": "devin@cold-sender.invalid",
+  "subject": "Last note from me",
+  "date": "2026-11-19T09:00:00+00:00",
+  "body": [
+    "Hi Erica,",
+    "Your home page (https://www.evensendesign.com/) features the Austonian Penthouse project. I have written twice. This is my last note.",
+    "Is there someone else at the studio who handles new enquiries? I will not write again after this one."
+  ],
+  "source": {
+    "url": "https://www.evensendesign.com/",
+    "quote": "Featured Project Austonian Penthouse"
+  },
+  "fixture": true,
+  "blocked_until": [
+    "ZAB-51",
+    "ZAB-40",
+    "ZAB-41"
+  ]
+}

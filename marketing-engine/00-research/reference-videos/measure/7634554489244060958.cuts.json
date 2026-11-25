@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "video": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/7634554489244060958.mp4",
+ "start": 0,
+ "end": 168.367,
+ "fps": 30,
+ "cuts": [
+  { "t": 168.333, "frame": 5050, "change": 15 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 168.333, "seconds": 168.33 },
+  { "start": 168.333, "end": 168.367, "seconds": 0.03 }
+ ],
+ "_meta": { "version": "0.9.72", "latestVersion": "0.9.72", "updateAvailable": false, "checkedAt": "2026-11-20T08:55:19.192Z", "skillsOutdated": 2, "skillsMissing": 0, "updateNotice": "For the user: 2 installed HyperFrames skills are out of date (this run is HyperFrames CLI 0.9.72). To update them, run: npx hyperframes update" }
+}

@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "what we're building is going to be revolutionary",
+          "note": "The first sentence is a stock hype hook with no proof. The speaker and the format come only in the second sentence, and the series is not said to be three friends over 58 days."
+        },
+        "pacing_structure": {
+          "at": "Every track has owners, and next Monday we check paid-ads timing.",
+          "note": "Facts get tacked on after the hype with no turn. The ending question is real, but the middle has no shape."
+        },
+        "phone_readability": {
+          "at": "A daily written check-in on our team board: done, next, stuck.",
+          "note": "The fact lines are short and easy to say. The hype lines are also short, but they add nothing a listener can hold on to."
+        },
+        "truthful_proof": {
+          "at": "this team is unstoppable, and the product will be game-changing",
+          "note": "Superlatives with no proof, and 'Honestly, nobody works like this' is an unprovable claim. The rubric caps this at 2, although the rhythm facts themselves are accurate."
+        },
+        "visual_continuity": {
+          "at": "Nothing has launched yet, but this team is unstoppable",
+          "note": "The tone jumps from a true 'nothing has launched' straight into boasting, which breaks the thread from the factual list before it."
+        },
+        "voice": {
+          "at": "Honestly, nobody works like this.",
+          "note": "Interchangeable hype voice. Nothing marks one specific person with a point of view."
+        }
+      },
+      "last_third": "It closes on a specific, answerable question that ties back to the rejected Tuesday meetings, but it follows unproven boasts.",
+      "last_third_at": "what's the one meeting you'd cancel forever?",
+      "saw": "A four-paragraph script that opens on a hype claim, names the speaker as one of the friends building in public, lists the working rhythm and the rejected Tuesday meetings, adds unproven boasts, and ends on a question about cancelling a meeting.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to the series!",
+          "note": "A throat-clearing greeting opens the video, so a stranger has no hook before the identity line."
+        },
+        "pacing_structure": {
+          "at": "Thanks so much for watching, and stay tuned for more.",
+          "note": "There is no turn. A sign-off and a call to action come before the question, so the ending fades."
+        },
+        "phone_readability": {
+          "at": "Decisions logged the same day.",
+          "note": "Short, plain fragments that are easy to say in one breath."
+        },
+        "truthful_proof": {
+          "at": "Next Monday, we check paid ads timing and then the road to our public launch on 27 January.",
+          "note": "The facts are accurate and the plan is said as a plan. One defect: 'Simple, clear and consistent' is an unbacked self-assessment."
+        },
+        "visual_continuity": {
+          "at": "Simple, clear and consistent.",
+          "note": "A filler line sits between the list and the plan. The thread holds, but it adds nothing."
+        },
+        "voice": {
+          "at": "Thanks so much for watching, and stay tuned for more.",
+          "note": "Stock creator voice that anyone could say."
+        }
+      },
+      "last_third": "It fades into a 'thanks for watching, stay tuned' call to action before a generic alignment question.",
+      "last_third_at": "Thanks so much for watching, and stay tuned for more.",
+      "saw": "A single-paragraph script that opens with a YouTube-style greeting, states Day 8, three friends and 58 days, lists three rhythm items and next Monday's agenda with the 27 January launch, then signs off before asking a team-alignment question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Week one is done, and we have not launched anything yet.",
+          "note": "A plain, honest opener with no stock hook, and the identity follows at once. Minor note: the hook is mild for a stranger who is scrolling."
+        },
+        "pacing_structure": {
+          "at": "So, what's one meeting you'd cut from your week?",
+          "note": "It ends on a real question tied to the rejected Tuesday meetings. Defect: there is no turn, because the middle is a flat list of setup items."
+        },
+        "phone_readability": {
+          "at": "A daily written check-in on our team board with three parts: done, next, and stuck.",
+          "note": "Mostly short lines. This one is a little long for one breath but still easy to follow."
+        },
+        "truthful_proof": {
+          "at": "platform, canvas, market and sell. Each one has a named owner.",
+          "note": "Every claim matches the facts, with the four tracks named, and the launch date is said as a plan. Minor note: the owners are not named on camera."
+        },
+        "visual_continuity": {
+          "at": "We said no to Tuesday meetings.",
+          "note": "This line sets up the closing meeting question, which is a clean join. The tracks paragraph reads as a separate list item."
+        },
+        "voice": {
+          "at": "We said no to Tuesday meetings.",
+          "note": "Plain and honest, but close to a neutral team voice. No phrase is clearly one person's."
+        }
+      },
+      "last_third": "It lands on a dated plan stated as a plan, then a concrete question that echoes the rejected Tuesday meetings.",
+      "last_third_at": "So, what's one meeting you'd cut from your week?",
+      "saw": "A five-paragraph script that opens on 'week one is done, nothing launched', names three friends, 58 days and day eight, lists the rhythm, the rejected Tuesday meetings and the four tracks with owners, states next Monday's plan and the 27 January launch, and asks which meeting the viewer would cut.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How do three people stay aligned?",
+          "note": "The opener is a rhetorical question, which caps this at 2. Who is talking only arrives in line two, and it never says Day 8 or week-one recap."
+        },
+        "pacing_structure": {
+          "at": "(beat) We said no.",
+          "note": "The turn comes at the Tuesday rejection, the 'betting' line pays it off, and the ending is a real either/or question."
+        },
+        "phone_readability": {
+          "at": "What got done.",
+          "note": "One-breath lines throughout. The three-part list is spoken as three tiny sentences, which is easy to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "0:02 Set on Nov 17",
+          "note": "The script facts are accurate, and the A/B ending is gated on what the board shows. Defect: the 'Set on Nov 17' date is not in the given facts."
+        },
+        "visual_continuity": {
+          "at": "0:42 Two of us at the laptop, one shaking their head at a calendar (lines 14-15)",
+          "note": "Each cut is keyed to script lines. The head-shake on the calendar paired with '(beat) We said no.' is a reference moment worth keeping."
+        },
+        "voice": {
+          "at": "We're betting that writing down where we're stuck replaces a second meeting.",
+          "note": "States a specific bet with a stake, which is a point of view and not brand copy."
+        }
+      },
+      "last_third": "The shot plan ends on a concrete closing-question shot, and the checklist makes the spoken ending depend on what the board actually shows.",
+      "last_third_at": "10. Two of us to camera for the closing question",
+      "saw": "A full production pack with frontmatter, a hook, a line-by-line script about the Monday review, the daily done/next/stuck check-in, same-day decisions and the rejected Tuesday meetings, plus a timed cut list, on-screen text, ending variants A and B chosen by board state, a caption, a pre-post checklist and a 10-shot list.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 3,
+        "visual_continuity": 5,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this one might change how you work.",
+          "note": "A stock hook with an implied promise. The identity follows, but the cap applies."
+        },
+        "pacing_structure": {
+          "at": "Small habits add up over time, so build systems that work for you.",
+          "note": "No turn or payoff. It drifts through advice to a generic question."
+        },
+        "phone_readability": {
+          "at": "Progress comes from consistency, and consistency comes from showing up.",
+          "note": "The sentences are short and sayable, but the content is generic and slides past the ear."
+        },
+        "truthful_proof": {
+          "at": "we removed a rule because it wasn't realistic",
+          "note": "The one fact is too vague to prove anything, because the image-credit cap and the job-ID logging are not named. The rest is unsupported advice."
+        },
+        "visual_continuity": {
+          "at": "Now, here's the real advice. Great teams stay focused.",
+          "note": "The script breaks from its own story into stock platitudes, and the thread is lost."
+        },
+        "voice": {
+          "at": "They communicate clearly, keep each other in the loop, and always keep improving.",
+          "note": "Template self-help voice with no recognisable person behind it."
+        }
+      },
+      "last_third": "It fades into generic platitudes and a stock engagement question, with nothing specific or true.",
+      "last_third_at": "So tell me: what's one habit that keeps your team on track?",
+      "saw": "A single-paragraph script that opens with 'Stop scrolling', identifies the speaker and day eight, mentions removing an unnamed rule, then switches to generic team-habit advice and asks about habits.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 87.962
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-script-38b5dc1c",
+  "pack_sha256": "33f540aed5da0f0871f9b8c14884e6cbd29960206c77bb1cbb8465e4055998fd",
+  "ranking": [
+    "D",
+    "C",
+    "B",
+    "A",
+    "E"
+  ],
+  "run_id": "judge-20261120T071612Z-e6ae18"
+}

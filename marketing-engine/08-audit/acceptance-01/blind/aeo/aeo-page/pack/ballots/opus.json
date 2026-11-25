@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Ever wondered how some studios keep clients organised while you chase emails?",
+          "note": "A rhetorical preamble comes before the answer sentence, which caps this dimension at 2. The answer that follows is direct but generic: 'A consultant who works inside the tools you already own'."
+        },
+        "pacing_structure": {
+          "at": "Most of the effort goes into the second one, because the setup can only track what you decide is worth tracking.",
+          "note": "This line adds real insight after the steps. The page has little padding. The opening rhetorical question is the only filler."
+        },
+        "phone_readability": {
+          "at": "1. List the tools you already use and what each one does.",
+          "note": "The numbered list holds short single-line steps, and the paragraphs are two to four sentences each. It scans well on a phone."
+        },
+        "truthful_proof": {
+          "at": "This page does not quote a price, because the cost depends on your tools",
+          "note": "The page invents no numbers or superlatives and explains its mechanisms (form to contact record to booking). It names no provider, example or source, so the claims are honest but not checkable."
+        },
+        "visual_continuity": {
+          "at": "How does it work, step by step?",
+          "note": "The order follows the brief: what gets done, then the steps, then cost and fit. Each section answers its heading. Cost and fit share one heading, but the section stays coherent."
+        },
+        "voice": {
+          "at": "Before you hire anyone, ask to see an earlier setup they built and what the client does with it today.",
+          "note": "This is plain and authoritative advice that sounds like an independent source, not a vendor template."
+        }
+      },
+      "last_third": "The last third finishes the explanation with a clear who-it-suits and who-it-does-not split and a practical hiring check, with no sales pitch.",
+      "last_third_at": "It does not suit an owner who wants a full rebuild on a new platform, has not yet chosen tools",
+      "saw": "A markdown page with a question H2, a rhetorical-question opener, then sections on what gets done, a six-step numbered process, and a combined cost and fit section that quotes no price and ends with advice to ask for an earlier setup.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We can. Our studio-systems team builds your CRM",
+          "note": "The answer is immediate but names no one; 'our studio-systems team' is unidentified. The next sentence turns into hype at once."
+        },
+        "pacing_structure": {
+          "at": "Nothing gets lost, nothing gets forgotten, and your clients feel the difference from their very first click.",
+          "note": "Filler claims pad every section. The page never moves from answer to substance."
+        },
+        "phone_readability": {
+          "at": "It is perfect for ambitious studio owners who want to grow without limits.",
+          "note": "The final section is one dense promotional block. The bullet list of process steps earlier scans acceptably."
+        },
+        "truthful_proof": {
+          "at": "it is the best solution on the market",
+          "note": "This is an unsupported superlative, joined by 'unbeatable' and 'results speak for themselves' with no evidence. It is misleading."
+        },
+        "visual_continuity": {
+          "at": "Remarkably little. Your time commitment is tiny",
+          "note": "The cost section does not answer its heading. It gives no time or money facts, only reassurance."
+        },
+        "voice": {
+          "at": "It is a revolutionary, game-changing way to run a design studio",
+          "note": "This is stock hype language that uses the hype words the brief bans."
+        }
+      },
+      "last_third": "The last third trails into a pure sales pitch and never states who the service does not suit.",
+      "last_third_at": "If you want a system that transforms how your studio wins and keeps clients, this is it.",
+      "saw": "A markdown vendor page that answers 'We can' and then fills every section with superlatives such as revolutionary, best on the market, unbeatable pricing and lightning speed, with no figures or examples.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Setting up a CRM and booking page inside the tools you already use",
+          "note": "The first heading (H1) is a statement, not a question. The first H2 question is answered at once by naming a provider. The answer leads with 'fixes the costliest workflow', not with CRM and booking for a design studio."
+        },
+        "pacing_structure": {
+          "at": "Zero Sum says there is no new system for your team to learn first.",
+          "note": "This line restates the section's answer and adds nothing. The strongest pacing is the start-and-approve section with concrete steps."
+        },
+        "phone_readability": {
+          "at": "Zero Sum is Devin Wiggins, one person accountable from the first call to the handover.",
+          "note": "Each section has a one-sentence or short answer paragraph plus brief support lines. The viewport meta tag and the 42rem column keep it readable on a phone."
+        },
+        "truthful_proof": {
+          "at": "Step 1 of the work is a paid read-only check: five hours on your own systems, a live sample, a written go or no-go and a fixed quote.",
+          "note": "The claims are specific and checkable, and the footer says they are quoted from the studio's own pages. The minor gap: the evidence file and the 'page for small agencies' it cites are not linked."
+        },
+        "visual_continuity": {
+          "at": "The work happens inside the tools you already pay for: your CRM",
+          "note": "The same claim appears again in the 'Do I have to change my software?' section. The page also has no section on who it does not suit, which the brief asks for."
+        },
+        "voice": {
+          "at": "Read-only access comes first, and write access comes only for a build you approved.",
+          "note": "This line has real authority. Elsewhere the third-person reporting about its own company ('Its list of who it works with names') reads awkwardly."
+        }
+      },
+      "last_third": "The last third finishes the explanation with approval steps and how AI agents and human review split the work, then a sourcing note, with no pitch. It never covers who the service does not suit.",
+      "last_third_at": "AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships.",
+      "saw": "A full HTML page with Organization, WebPage and FAQPage JSON-LD and a non-question H1. It has four question H2s that name a specific studio, a free 30-minute call, a paid five-hour read-only check, a four-week aim and a sourcing note in the footer.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A specialist who works inside your existing tools can set up both.",
+          "note": "The answer comes first under the question heading. The minor note: 'a specialist' is generic, and the page switches to 'We' in the next sentence."
+        },
+        "pacing_structure": {
+          "at": "We are committed to delivering solutions tailored to your needs.",
+          "note": "The closing line is stock filler after a substantive fit section."
+        },
+        "phone_readability": {
+          "at": "Streamlined client records in one place",
+          "note": "Short lists and paragraphs scan well. This bullet list is marketing adjectives where prose or no list would be better."
+        },
+        "truthful_proof": {
+          "at": "If a feature needs a higher plan in your software, we tell you before we begin.",
+          "note": "The page gives concrete deliverables (contact fields, pipeline stages, a confirmation message) and an honest plan caveat. The 'Streamlined/Simplified/Reliable' bullets are unsupported claims, and no example is named."
+        },
+        "visual_continuity": {
+          "at": "4. We build the booking page and connect it to your calendar and your CRM.",
+          "note": "The steps follow the 'What is done' section in logical order. Each section answers its heading."
+        },
+        "voice": {
+          "at": "We do not replace your tools or move your data to a new platform.",
+          "note": "This sentence is plain and clear, but the template close and the benefit buzzwords pull the voice toward stock copy."
+        }
+      },
+      "last_third": "The fit section is solid, but the page trails into a generic sales close.",
+      "last_third_at": "Contact us today to discuss your studio.",
+      "saw": "A markdown page with a direct specialist answer, a done-for-you section with a three-item benefit list, six numbered steps, a cost and fit section with no price, and a closing 'Contact us today' line.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A freelance consultant or small agency that works inside your existing tools can do it.",
+          "note": "The answer comes in the first sentence under the question heading. The next lines add account ownership. The minor note: the page shifts to 'We' without saying who 'we' are."
+        },
+        "pacing_structure": {
+          "at": "We quote after the tool review in step one.",
+          "note": "The cost section ties back to the process instead of padding. The page moves from answer to what, how, cost and fit, with no filler."
+        },
+        "phone_readability": {
+          "at": "We make a test booking and check that the record appears and the calendar updates.",
+          "note": "The bolded step labels with one-line explanations scan very well. The paragraphs are short."
+        },
+        "truthful_proof": {
+          "at": "with a stage such as new enquiry, proposal sent or booked",
+          "note": "The page gives clear definitions and mechanisms and invents no figures. It names no provider, past example or source, so the claims cannot be traced."
+        },
+        "visual_continuity": {
+          "at": "We connect the two so a booking creates or updates a client record.",
+          "note": "The sections follow the brief's order exactly, and none repeats. The jump from third person in the answer to 'We' here is the one seam."
+        },
+        "voice": {
+          "at": "If your tools cannot support bookings at all, we will say so and suggest options.",
+          "note": "This is a plain, credible statement of limits that sounds like a source, not a template."
+        }
+      },
+      "last_third": "The last third finishes the explanation with a concrete who-it-suits and who-it-does-not split, and the page ends without a pitch.",
+      "last_third_at": "It does not suit studios that need a custom-built system, or large teams with several sales staff and complex reporting.",
+      "saw": "A markdown page with question H2s throughout, a direct answer naming a freelance consultant or small agency, a CRM definition with named stages, six bolded steps, a cost section with no invented price, and a suits/does-not-suit section.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 71.711
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-aeo-4fb96eca",
+  "pack_sha256": "d0fdd8dd46d5c02428511452eb73fbeacc7afea02c7b02326ddad927dfabd34e",
+  "ranking": [
+    "E",
+    "C",
+    "A",
+    "D",
+    "B"
+  ],
+  "run_id": "judge-20261120T012431Z-a8b95d"
+}

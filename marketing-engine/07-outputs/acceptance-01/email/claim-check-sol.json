@@ -1,0 +1,203 @@
+{
+  "cold-a-1": {
+    "fingerprints": {
+      "C1": "7821fa0ad3d6600f54fbad3f",
+      "C2": "1951b88823a6713d99409010",
+      "C3": "3909ab741457d0bb3934d1c3",
+      "C4": "5dc94e58e63fadb9b097c360",
+      "C5": "58f7d8584145549a556c000e"
+    },
+    "model": "gpt-6.1-sol",
+    "ok": true,
+    "run_id": "email-20261120T065836Z-7e1ece",
+    "verdicts": {
+      "C1": {
+        "id": "C1",
+        "reason": "The quote contains the exact statement attributed to the page.",
+        "verdict": "supported"
+      },
+      "C2": {
+        "id": "C2",
+        "reason": "Together, the quotes support three friends building a company in public.",
+        "verdict": "supported"
+      },
+      "C3": {
+        "id": "C3",
+        "reason": "The quotes support building the site, portfolio and booking, with approval of everything before it goes live.",
+        "verdict": "supported"
+      },
+      "C4": {
+        "id": "C4",
+        "reason": "The quote states exactly that there is no result to cite yet.",
+        "verdict": "supported"
+      },
+      "C5": {
+        "id": "C5",
+        "reason": "The quote supports every stated capability, including operating without hiring; the email presents this as a belief.",
+        "verdict": "supported"
+      }
+    }
+  },
+  "cold-a-2": {
+    "fingerprints": {
+      "C1": "74a2a06e99c2ddae7136ff40",
+      "C2": "24b0dacce95f10899cb75044"
+    },
+    "model": "gpt-6.1-sol",
+    "ok": true,
+    "run_id": "email-20261120T065846Z-5691cd",
+    "verdicts": {
+      "C1": {
+        "id": "C1",
+        "reason": "The about-page quote states exactly that establishing priorities, budgets and expectations early creates clarity.",
+        "verdict": "supported"
+      },
+      "C2": {
+        "id": "C2",
+        "reason": "Both quotes explicitly support building the site, portfolio and booking, with approval of everything before it goes live.",
+        "verdict": "supported"
+      }
+    }
+  },
+  "cold-a-3": {
+    "fingerprints": {
+      "C1": "8561f3356c11012801cb907a"
+    },
+    "model": "gpt-6.1-sol",
+    "ok": true,
+    "run_id": "email-20261120T065848Z-548985",
+    "verdicts": {
+      "C1": {
+        "id": "C1",
+        "reason": "The home page quote explicitly identifies Austonian Penthouse as the featured project.",
+        "verdict": "supported"
+      }
+    }
+  },
+  "cold-b-1": {
+    "fingerprints": {
+      "C1": "f7723d2b988557296b63c0bd",
+      "C2": "0142f5967da364b460deac86"
+    },
+    "model": "gpt-6.1-sol",
+    "ok": true,
+    "run_id": "email-20261120T065848Z-c0e97e",
+    "verdicts": {
+      "C1": {
+        "id": "C1",
+        "reason": "The quote supports both decoration times and the subject line, with no added factual claims.",
+        "verdict": "supported"
+      },
+      "C2": {
+        "id": "C2",
+        "reason": "The email sentence matches the offer brief exactly.",
+        "verdict": "supported"
+      }
+    }
+  },
+  "cold-b-2": {
+    "fingerprints": {
+      "C1": "ec11f9518968837cbb8270b1",
+      "C2": "24b0dacce95f10899cb75044"
+    },
+    "model": "gpt-6.1-sol",
+    "ok": true,
+    "run_id": "email-20261120T065849Z-7d14a3",
+    "verdicts": {
+      "C1": {
+        "id": "C1",
+        "reason": "The quotes require orders by email and request the event theme, must-have designs, preferred colors, inspiration, and helpful photos.",
+        "verdict": "supported"
+      },
+      "C2": {
+        "id": "C2",
+        "reason": "The quotes explicitly promise the site, portfolio and booking build, with approval of everything before it goes live.",
+        "verdict": "supported"
+      }
+    }
+  },
+  "cold-b-3": {
+    "fingerprints": {
+      "C1": "cfa83c1fed787f2f941c905e"
+    },
+    "model": "gpt-6.1-sol",
+    "ok": true,
+    "run_id": "email-20261120T065856Z-868690",
+    "verdicts": {
+      "C1": {
+        "id": "C1",
+        "reason": "The quoted page title identifies the In-Person Classes page, and E2 gives the exact section title stated in the email.",
+        "verdict": "supported"
+      }
+    }
+  },
+  "warm-founding-1": {
+    "fingerprints": {
+      "C1": "0142f5967da364b460deac86",
+      "C2": "38939c912df20d63e527c0d5"
+    },
+    "model": "gpt-6.1-sol",
+    "ok": true,
+    "run_id": "email-20261120T065836Z-7b619c",
+    "verdicts": {
+      "C1": {
+        "id": "C1",
+        "reason": "The quote states exactly that we build your site, portfolio and booking.",
+        "verdict": "supported"
+      },
+      "C2": {
+        "id": "C2",
+        "reason": "The quote confirms three founding clients and a founding price in exchange for a case study, supporting both subject and sentence.",
+        "verdict": "supported"
+      }
+    }
+  },
+  "warm-referral-1": {
+    "fingerprints": {
+      "C1": "1951b88823a6713d99409010",
+      "C2": "d0392913688a09058b1607e6",
+      "C3": "53c12f66bd7281b222d92e7b",
+      "C4": "5dc94e58e63fadb9b097c360"
+    },
+    "model": "gpt-6.1-sol",
+    "ok": true,
+    "run_id": "email-20261120T065836Z-65a9d8",
+    "verdicts": {
+      "C1": {
+        "id": "C1",
+        "reason": "The quotes together state that we are three friends building a company in public.",
+        "verdict": "supported"
+      },
+      "C2": {
+        "id": "C2",
+        "reason": "The quote supports small businesses running on agents to get found, booked and followed up without hiring anyone.",
+        "verdict": "supported"
+      },
+      "C3": {
+        "id": "C3",
+        "reason": "The quote matches every service and promise in the email sentence.",
+        "verdict": "supported"
+      },
+      "C4": {
+        "id": "C4",
+        "reason": "The quote states exactly that we have no result to cite yet.",
+        "verdict": "supported"
+      }
+    }
+  },
+  "warm-tester-1": {
+    "fingerprints": {
+      "C1": "d51d4382ad1f5ab8cc71061a"
+    },
+    "model": "gpt-6.1-sol",
+    "ok": true,
+    "run_id": "email-20261120T065836Z-2caa0f",
+    "verdicts": {
+      "C1": {
+        "id": "C1",
+        "reason": "The quote confirms about twenty free tester places on the portal for the January 14 soft launch.",
+        "verdict": "supported"
+      }
+    }
+  }
+}

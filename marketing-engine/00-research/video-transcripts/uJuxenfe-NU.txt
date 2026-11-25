@@ -1,0 +1,1481 @@
+WARNING: Unable to download video subtitles for 'en': HTTP Error 429: Too Many Requests
+[download] Destination: /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/watch-tlq4eplc/download/video.en-orig.vtt
+[download]    1.00KiB at  Unknown B/s (00:00:00)[download]    3.00KiB at  Unknown B/s (00:00:00)[download]    7.00KiB at  Unknown B/s (00:00:00)[download]   15.00KiB at  939.61KiB/s (00:00:00)[download]   31.00KiB at  950.89KiB/s (00:00:00)[download]   63.00KiB at    1.30MiB/s (00:00:00)[download]  127.00KiB at    1.84MiB/s (00:00:00)[download]  255.00KiB at    2.55MiB/s (00:00:00)[download]  463.66KiB at    3.13MiB/s (00:00:00)[download] 100% of  463.66KiB in 00:00:00 at 1.14MiB/s
+[SubtitlesConvertor] Converting subtitles
+WARNING: Skipping embedding en subtitle because the file is missing
+[SubtitlesConvertor] Subtitle file for vtt is already in the requested format
+
+# watch: video report
+
+- **Source:** https://www.youtube.com/watch?v=uJuxenfe-NU
+- **Title:** AI Agents are too good at marketing now
+- **Uploader:** Greg Isenberg
+- **Duration:** 52:00 (3120.0s)
+- **Detail:** transcript
+- **Frames:** skipped (transcript detail)
+- **Transcript:** 1452 segments (via captions)
+
+## Frames
+
+_No frames extracted._
+
+## Transcript
+
+_Source: captions._
+
+```
+[00:01] If you're anything like me, you want to figure out how you can use AI agents to
+[00:04] figure out how you can use AI agents to go and get you customers that make you
+[00:07] go and get you customers that make you money, that build high ROI, that could
+[00:09] money, that build high ROI, that could just take your company and make it a
+[00:11] just take your company and make it a successful thing. But how do you
+[00:13] successful thing. But how do you actually do it? What are the workflows?
+[00:15] actually do it? What are the workflows? How do you think about the skill files?
+[00:17] How do you think about the skill files? How do you use Claude Code and Grokbot
+[00:19] How do you use Claude Code and Grokbot to actually do [music] all these things?
+[00:20] to actually do [music] all these things? Well, in today's episode, this is a
+[00:22] Well, in today's episode, this is a full-on masterclass for how you can do
+[00:25] full-on masterclass for how you can do that.
+[00:26] that. We have Cody Schneider, and he takes you
+[00:28] We have Cody Schneider, and he takes you through step-by-step in the most clear
+[00:30] through step-by-step in the most clear way I think I've ever heard for how you
+[00:33] way I think I've ever heard for how you can be a marketing engineer, basically a
+[00:35] can be a marketing engineer, basically a fancy way to use AI agents to do
+[00:39] fancy way to use AI agents to do marketing on your behalf so you can make
+[00:41] marketing on your behalf so you can make money 24/7.
+[00:43] money 24/7. We learn how to do static ads. We learn
+[00:46] We learn how to do static ads. We learn how to do AI UGC. We learn just all
+[00:49] how to do AI UGC. We learn just all sorts of things around paid media, AI
+[00:52] sorts of things around paid media, AI content, how to do it. So by the end of
+[00:54] content, how to do it. So by the end of this episode, you're going into 20 27
+[00:58] this episode, you're going into 20 27 understanding how to be the top 0.1%
+[01:01] understanding how to be the top 0.1% marketing engineer on the planet because
+[01:04] marketing engineer on the planet because let's be real, a lot of people don't
+[01:06] let's be real, a lot of people don't know how to use these tools. A lot of
+[01:08] know how to use these tools. A lot of people don't know how to pipeline data
+[01:09] people don't know how to pipeline data into this. A lot of people don't know
+[01:11] into this. A lot of people don't know how to put the full picture together to
+[01:13] how to put the full picture together to actually create gorgeous content,
+[01:16] actually create gorgeous content, gorgeous ads that are going to get you
+[01:18] gorgeous ads that are going to get you paid. But I got good news for you.
+[01:21] paid. But I got good news for you. You're listening to this. This is 100%
+[01:23] You're listening to this. This is 100% free. Like, comment, and subscribe for
+[01:25] free. Like, comment, and subscribe for more, and I'll see you at the end of the
+[01:26] more, and I'll see you at the end of the episode.
+[01:28] episode. &gt;&gt; The startup ideas podcast.
+[01:30] &gt;&gt; The startup ideas podcast. [music]
+[01:32] [music] It's sipping time, baby.
+[01:37] &gt;&gt; What's up, Cody? By the end of this episode, what are people going to learn?
+[01:39] episode, what are people going to learn? &gt;&gt; Totally. I'm going to teach you how to
+[01:41] &gt;&gt; Totally. I'm going to teach you how to make Grokbot the best marketer in the
+[01:43] make Grokbot the best marketer in the world, top 1% for your Claude code.
+[01:45] world, top 1% for your Claude code. Doesn't matter what harness that you're
+[01:46] Doesn't matter what harness that you're using. And then the other thing that
+[01:49] using. And then the other thing that you're going to walk away from is you're
+[01:50] you're going to walk away from is you're going to know how to make static ads
+[01:51] going to know how to make static ads that are on brand, that are talking to
+[01:53] that are on brand, that are talking to the pain points and desired outcomes of
+[01:56] the pain points and desired outcomes of your target customer. And then we're
+[01:57] your target customer. And then we're going to make UGC avatar ads that look
+[02:00] going to make UGC avatar ads that look real, that talk real, that have motion
+[02:02] real, that talk real, that have motion graphics over the top of it. That entire
+[02:05] graphics over the top of it. That entire workflow is going to be just yeah, skill
+[02:07] workflow is going to be just yeah, skill files that you have access to. They're
+[02:09] files that you have access to. They're literally in the description below. Give
+[02:11] literally in the description below. Give it to your agent and it can go and do
+[02:13] it to your agent and it can go and do this work. So that's what they're going
+[02:14] this work. So that's what they're going to walk with G.
+[02:16] to walk with G. &gt;&gt; Okay, so you you're going to teach
+[02:17] &gt;&gt; Okay, so you you're going to teach people about how to use AI to make
+[02:19] people about how to use AI to make static ads, video ads, all these create
+[02:22] static ads, video ads, all these create you know, I've seen just like go viral
+[02:24] you know, I've seen just like go viral all these like AI influencer type ads. I
+[02:27] all these like AI influencer type ads. I also want to know how I can layer on
+[02:29] also want to know how I can layer on human beings into these videos. You
+[02:32] human beings into these videos. You think you can also let let us know about
+[02:34] think you can also let let us know about how to do that?
+[02:35] how to do that? &gt;&gt; Absolutely. Yeah. We'll talk through
+[02:36] &gt;&gt; Absolutely. Yeah. We'll talk through like how do you basically make the
+[02:38] like how do you basically make the coordination layer that enables, you
+[02:40] coordination layer that enables, you know, a person with a Grokbot or a
+[02:42] know, a person with a Grokbot or a Grokbot itself to like be this creator
+[02:45] Grokbot itself to like be this creator manager using a tool like Tribe or Side
+[02:48] manager using a tool like Tribe or Side Shift um to actually like do you know,
+[02:51] Shift um to actually like do you know, the UGC production or layer in the human
+[02:54] the UGC production or layer in the human that's the gate of like, hey, I need
+[02:56] that's the gate of like, hey, I need this human involvement before any of
+[02:59] this human involvement before any of this goes live where that human taste is
+[03:01] this goes live where that human taste is added to the process, to the workflow um
+[03:04] added to the process, to the workflow um rather than it just being this totally
+[03:05] rather than it just being this totally autonomous thing. So how do you co-work
+[03:07] autonomous thing. So how do you co-work with this but solve the labor problem
+[03:09] with this but solve the labor problem for yourself so you don't have to have a
+[03:11] for yourself so you don't have to have a graph designer, you don't have to have a
+[03:12] graph designer, you don't have to have a video editor, you don't have to have a
+[03:14] video editor, you don't have to have a sales development rep. Uh you go down
+[03:16] sales development rep. Uh you go down the list, all these pieces can basically
+[03:18] the list, all these pieces can basically be handled and solved.
+[03:20] be handled and solved. &gt;&gt; So this is the advice that if you had a
+[03:22] &gt;&gt; So this is the advice that if you had a 17-year-old son and your 17-year-old son
+[03:25] 17-year-old son and your 17-year-old son had built a startup and they had no
+[03:27] had built a startup and they had no customers
+[03:28] customers and you know, you sat you sat him down
+[03:30] and you know, you sat you sat him down and you said,
+[03:32] and you said, son,
+[03:33] son, I'm going to teach you in under an hour
+[03:35] I'm going to teach you in under an hour everything you need to know about how
+[03:36] everything you need to know about how you can use AI agents to create ads
+[03:41] you can use AI agents to create ads um and create content that is going to
+[03:44] um and create content that is going to get you customer. Is that is that what
+[03:46] get you customer. Is that is that what we're talking about right now?
+[03:46] we're talking about right now? &gt;&gt; That is exactly what we're talking
+[03:48] &gt;&gt; That is exactly what we're talking about. It ads are one of the most high
+[03:50] about. It ads are one of the most high leverage things that you can do to get
+[03:53] leverage things that you can do to get initial traction and also to validate an
+[03:55] initial traction and also to validate an idea. If you have a business idea that
+[03:57] idea. If you have a business idea that you're trying to get uh like to see if
+[03:59] you're trying to get uh like to see if the market wants uh that this is the way
+[04:02] the market wants uh that this is the way to to basically make the media that's
+[04:05] to to basically make the media that's necessary to sell that product or
+[04:07] necessary to sell that product or advertise that product, right? Um, this
+[04:10] advertise that product, right? Um, this is the exact thing that I would teach
+[04:11] is the exact thing that I would teach somebody. Once you do it this way, you
+[04:12] somebody. Once you do it this way, you will never go back. You will never do it
+[04:14] will never go back. You will never do it the other way because it feels archaic
+[04:17] the other way because it feels archaic to do it any other way than this once
+[04:20] to do it any other way than this once you are in the weeds and basically, you
+[04:22] you are in the weeds and basically, you know, building out these solutions. So
+[04:25] know, building out these solutions. So &gt;&gt; Thank you, Father. Let's get into it.
+[04:27] &gt;&gt; Thank you, Father. Let's get into it. [laughter]
+[04:28] [laughter] All right, let's jump in.
+[04:29] All right, let's jump in. &gt;&gt; So first off, I just want to talk about
+[04:32] &gt;&gt; So first off, I just want to talk about this a little bit deeper and I don't
+[04:33] this a little bit deeper and I don't know if you want to bring up that
+[04:34] know if you want to bring up that diagram that we were kind of working on
+[04:36] diagram that we were kind of working on right before this, Greg, of like what is
+[04:39] right before this, Greg, of like what is happening in this category. So the the
+[04:42] happening in this category. So the the big unlock and I think the the you know,
+[04:45] big unlock and I think the the you know, the mind shift that I want you to get
+[04:47] the mind shift that I want you to get into here of like what what is changing
+[04:49] into here of like what what is changing is you know, historically if I wanted to
+[04:51] is you know, historically if I wanted to go and make for example a static ad,
+[04:53] go and make for example a static ad, right? I would have to go and get a
+[04:56] right? I would have to go and get a graphic designer
+[04:58] graphic designer and I would have to go and like do the
+[05:00] and I would have to go and like do the copywriting, ideate off of, you know,
+[05:02] copywriting, ideate off of, you know, here's these different angles, desired
+[05:04] here's these different angles, desired outcomes, pain points that I want to to
+[05:06] outcomes, pain points that I want to to focus on. Um, now instead that is just
+[05:11] focus on. Um, now instead that is just code and tokens that are being burned,
+[05:13] code and tokens that are being burned, right? And so all marketing is just
+[05:16] right? And so all marketing is just going to this. Like all marketing is now
+[05:18] going to this. Like all marketing is now just code. It's just software and
+[05:20] just code. It's just software and tokens. And so when you look at, you
+[05:23] tokens. And so when you look at, you know, an static image for ads that you
+[05:25] know, an static image for ads that you generate, when you look at
+[05:28] generate, when you look at you know, a seed dance video that you
+[05:29] you know, a seed dance video that you create where before I used to hire or
+[05:32] create where before I used to hire or have to hire an like an avatar sorry,
+[05:35] have to hire an like an avatar sorry, hire a UGC creator to make this and then
+[05:37] hire a UGC creator to make this and then have a video editor to edit it and then
+[05:40] have a video editor to edit it and then have a motion graphics designer to do
+[05:41] have a motion graphics designer to do the motion graphics, right? That whole
+[05:43] the motion graphics, right? That whole thing is just stacked. That work is now
+[05:46] thing is just stacked. That work is now handled by a Grokbot or a Claude code or
+[05:49] handled by a Grokbot or a Claude code or a Dots or whatever it is that you're
+[05:51] a Dots or whatever it is that you're using. There's, you know, all all these
+[05:52] using. There's, you know, all all these different
+[05:54] different vehicles for this coming out.
+[05:56] vehicles for this coming out. But I I think the big thing I want you
+[05:57] But I I think the big thing I want you to understand is that that labor that
+[05:59] to understand is that that labor that was necessary previously is no longer
+[06:02] was necessary previously is no longer gone. Like you there's a renaissance
+[06:04] gone. Like you there's a renaissance that's happening in long form video
+[06:05] that's happening in long form video editing. I imagine your editor, Greg, is
+[06:07] editing. I imagine your editor, Greg, is starting to already do this where like
+[06:10] starting to already do this where like you can literally use a software called
+[06:12] you can literally use a software called Mirage Tesseract
+[06:14] Mirage Tesseract and it will go in one shot edit, you
+[06:16] and it will go in one shot edit, you know, a podcast that's an hour and 30
+[06:18] know, a podcast that's an hour and 30 minutes long. It'll cut out the silence,
+[06:20] minutes long. It'll cut out the silence, it'll cut out the takes, it'll like put
+[06:22] it'll cut out the takes, it'll like put it in frames. It will do the edits of
+[06:25] it in frames. It will do the edits of like showing the screen when it's
+[06:26] like showing the screen when it's appropriate, does the active speaker
+[06:28] appropriate, does the active speaker identification. All of this work that
+[06:31] identification. All of this work that like used to be a human on a computer,
+[06:32] like used to be a human on a computer, we can now get agents to do this. I did
+[06:35] we can now get agents to do this. I did not think it was going to get here this
+[06:36] not think it was going to get here this fast, like to be totally blunt. Like I
+[06:38] fast, like to be totally blunt. Like I did not think long-form video editing or
+[06:40] did not think long-form video editing or like a YouTube video editing was going
+[06:43] like a YouTube video editing was going to get here, uh, you know, this year,
+[06:45] to get here, uh, you know, this year, but here we are. And I think that today
+[06:48] but here we are. And I think that today like the the big thing I want you to
+[06:49] like the the big thing I want you to understand is that all of the work that
+[06:52] understand is that all of the work that used to be a, uh, you know, a human
+[06:55] used to be a, uh, you know, a human touching keys, moving the mouse, that is
+[06:57] touching keys, moving the mouse, that is now that can now be agents that are
+[06:59] now that can now be agents that are basically doing doing this work. But you
+[07:02] basically doing doing this work. But you have to give those agents, like you have
+[07:04] have to give those agents, like you have when I say agents, like you have to give
+[07:06] when I say agents, like you have to give your Grokbot, your Claude code, whatever
+[07:07] your Grokbot, your Claude code, whatever it is that you're using, all of the
+[07:09] it is that you're using, all of the necessary like infrastructure that it
+[07:12] necessary like infrastructure that it needs to be able to do that work, right?
+[07:14] needs to be able to do that work, right? You have to how I've been describing it
+[07:15] You have to how I've been describing it is you have to make like an environment
+[07:17] is you have to make like an environment for it
+[07:18] for it that is like healthy for it to be like
+[07:21] that is like healthy for it to be like to work, right? It's like this petri
+[07:22] to work, right? It's like this petri dish that's like, you know, cozy and
+[07:25] dish that's like, you know, cozy and and whatever, right? That like it it it
+[07:27] and whatever, right? That like it it it can basically like thrive in. And so to
+[07:30] can basically like thrive in. And so to do that, what you need is you need to
+[07:31] do that, what you need is you need to provide it data.
+[07:33] provide it data. So access to your business data. You
+[07:35] So access to your business data. You need to provide it access to tools. So
+[07:39] need to provide it access to tools. So tools when I say that, that's like API
+[07:41] tools when I say that, that's like API calls to, uh, you know, a ChatGPT image
+[07:44] calls to, uh, you know, a ChatGPT image 2.5 endpoint or API calls to Seed Dance
+[07:47] 2.5 endpoint or API calls to Seed Dance or API calls to, uh, you know, you want
+[07:50] or API calls to, uh, you know, you want to scrape your competitor's ad library.
+[07:52] to scrape your competitor's ad library. We're going to do all this today, but
+[07:53] We're going to do all this today, but this is like, you know, that's what I
+[07:54] this is like, you know, that's what I mean when I say tools. And then the
+[07:56] mean when I say tools. And then the other piece is you need to give it
+[07:58] other piece is you need to give it access
+[07:59] access to your ad platforms. For example, your
+[08:01] to your ad platforms. For example, your Facebook ads, your Google ads, your
+[08:04] Facebook ads, your Google ads, your websites, you know, CMS so that it
+[08:06] websites, you know, CMS so that it actually go and publish that content uh
+[08:10] actually go and publish that content uh that it produces or are get the final
+[08:13] that it produces or are get the final product, you know, into the wild
+[08:14] product, you know, into the wild actually, you know, into into the
+[08:15] actually, you know, into into the public. So that's kind of the high
+[08:17] public. So that's kind of the high level. Any questions about that I can
+[08:18] level. Any questions about that I can try to answer before we jump into this
+[08:20] try to answer before we jump into this and actually do these builds?
+[08:22] and actually do these builds? &gt;&gt; I mean the only thing I want to just say
+[08:23] &gt;&gt; I mean the only thing I want to just say is your
+[08:25] is your the whole everything is for you to do
+[08:28] the whole everything is for you to do that job. Like your job now, person
+[08:31] that job. Like your job now, person listening,
+[08:32] listening, is to basically build the system that
+[08:35] is to basically build the system that Cody is describing, the Petri dish that
+[08:38] Cody is describing, the Petri dish that Cody is talking about, the machine
+[08:41] Cody is talking about, the machine around all these models, agents, uh the
+[08:45] around all these models, agents, uh the machine around uh context, the machine
+[08:49] machine around uh context, the machine around
+[08:50] around you know, evals, that whole thinking
+[08:53] you know, evals, that whole thinking is the job of the person who's building
+[08:55] is the job of the person who's building a business in 2027 if you actually care
+[08:59] a business in 2027 if you actually care about it getting customers on day one.
+[09:02] about it getting customers on day one. &gt;&gt; Exactly. And I I think that this is
+[09:06] &gt;&gt; Exactly. And I I think that this is again like the shift that's starting to
+[09:08] again like the shift that's starting to happen is like get out of the way of the
+[09:10] happen is like get out of the way of the agents.
+[09:11] agents. Like you are actually in the way.
+[09:13] Like you are actually in the way. Like your your job is to be a conductor.
+[09:15] Like your your job is to be a conductor. There's this running meme, right, on
+[09:17] There's this running meme, right, on social media of like the best like, you
+[09:19] social media of like the best like, you know, the most effective employees will
+[09:21] know, the most effective employees will be people who played StarCraft
+[09:23] be people who played StarCraft [laughter]
+[09:24] [laughter] which is this like game where you would
+[09:25] which is this like game where you would like coordinate, you know, swarms of
+[09:27] like coordinate, you know, swarms of actions and like, you know, it's
+[09:28] actions and like, you know, it's basically
+[09:30] basically it's that same philosophy that we're
+[09:31] it's that same philosophy that we're applying here. But um okay, so how do
+[09:34] applying here. But um okay, so how do you actually do this? I'm going to talk
+[09:36] you actually do this? I'm going to talk about the open source version that you
+[09:37] about the open source version that you can like monkey patch together uh if you
+[09:39] can like monkey patch together uh if you want to basically build everything that
+[09:41] want to basically build everything that I uh you you know you need for these
+[09:43] I uh you you know you need for these agents. The the other thing uh
+[09:46] agents. The the other thing uh that I'm going to uh talk about is then
+[09:48] that I'm going to uh talk about is then okay, how do you get started today? If
+[09:49] okay, how do you get started today? If you're like an hour from now you want to
+[09:51] you're like an hour from now you want to do this exact thing, how do you go and
+[09:53] do this exact thing, how do you go and you know get this basically live and
+[09:55] you know get this basically live and into the wild? So first off, on the uh
+[09:58] into the wild? So first off, on the uh open source infrastructure
+[10:00] open source infrastructure uh if let's solve the data problem
+[10:02] uh if let's solve the data problem first. So on the data problem side you
+[10:04] first. So on the data problem side you can use a uh software called Airbyte
+[10:08] can use a uh software called Airbyte uh Uh so you need to build two things.
+[10:10] uh Uh so you need to build two things. need to build uh basically a data
+[10:12] need to build uh basically a data pipeline and a data warehouse. Why do I
+[10:15] pipeline and a data warehouse. Why do I need to build these things?
+[10:16] need to build these things? If you're just querying against the APIs
+[10:19] If you're just querying against the APIs of the uh your ad channels or you know
+[10:22] of the uh your ad channels or you know any of the other solutions that you're
+[10:23] any of the other solutions that you're doing, you're going to run into the same
+[10:25] doing, you're going to run into the same problems where it's like a massive
+[10:27] problems where it's like a massive amount of data that are all going into
+[10:29] amount of data that are all going into context and the agent is very likely to
+[10:33] context and the agent is very likely to hallucinate on this or what it's going
+[10:35] hallucinate on this or what it's going to go do is it's going to go write its
+[10:37] to go do is it's going to go write its own like database locally and try to
+[10:40] own like database locally and try to stuff all of that data into there. But
+[10:43] stuff all of that data into there. But then you run into like these duplication
+[10:45] then you run into like these duplication errors and all these pieces. So how do
+[10:46] errors and all these pieces. So how do you solve this? You use infrastructure
+[10:48] you solve this? You use infrastructure that's built specifically for this that
+[10:51] that's built specifically for this that exists for this exact purpose. So the
+[10:53] exists for this exact purpose. So the open source versions of this are a
+[10:55] open source versions of this are a company called Airbyte. Um they are the
+[10:57] company called Airbyte. Um they are the data pipeline. So when you think about
+[10:59] data pipeline. So when you think about them, like what they're doing is they're
+[11:02] them, like what they're doing is they're basically going and they are um uh like
+[11:06] basically going and they are um uh like taking all of these different sources of
+[11:09] taking all of these different sources of data, right? Your Facebook ads, your
+[11:11] data, right? Your Facebook ads, your Google Analytics, your HubSpot CRM,
+[11:14] Google Analytics, your HubSpot CRM, right? Anything that you store data in
+[11:17] right? Anything that you store data in and they are uh basically the pipeline
+[11:21] and they are uh basically the pipeline that is going into uh
+[11:24] that is going into uh this data warehouse, right? So when I uh
+[11:27] this data warehouse, right? So when I uh point to here, this is where Airbyte
+[11:29] point to here, this is where Airbyte fits in, right? So this is Airbyte.
+[11:32] fits in, right? So this is Airbyte. And in contrast,
+[11:35] And in contrast, where this all goes uh is a data
+[11:38] where this all goes uh is a data warehouse. And so that data warehouse,
+[11:40] warehouse. And so that data warehouse, what you can use is a company called
+[11:42] what you can use is a company called ClickHouse. Shout out ClickHouse. They
+[11:44] ClickHouse. Shout out ClickHouse. They are an in awesome partner for us. Uh so
+[11:47] are an in awesome partner for us. Uh so [laughter] we love them
+[11:48] [laughter] we love them for everything that they do. Uh
+[11:51] for everything that they do. Uh and that data warehouse is then where
+[11:53] and that data warehouse is then where all of this data from all of these
+[11:55] all of this data from all of these sources gets stored. So why am I putting
+[11:57] sources gets stored. So why am I putting it all into a single place? It's so that
+[12:00] it all into a single place? It's so that I can look at the data
+[12:02] I can look at the data across the entire organization. I want
+[12:05] across the entire organization. I want to be able to see the ripple effect of I
+[12:07] to be able to see the ripple effect of I ran this ad
+[12:09] ran this ad and I can connect it to my Google
+[12:10] and I can connect it to my Google Analytics. I can connect it to my
+[12:12] Analytics. I can connect it to my HubSpot. I can connect it to my
+[12:14] HubSpot. I can connect it to my post-dog. I can connect it all the way
+[12:16] post-dog. I can connect it all the way down to my payment processor and say,
+[12:18] down to my payment processor and say, hey, when people see ads like this,
+[12:22] hey, when people see ads like this, I get more revenue. So let's go put more
+[12:24] I get more revenue. So let's go put more money into that. The the thing that gets
+[12:27] money into that. The the thing that gets even crazier though, Greg, is like you
+[12:29] even crazier though, Greg, is like you can actually see who's a better customer
+[12:31] can actually see who's a better customer lifetime value. So we can tag an add all
+[12:35] lifetime value. So we can tag an add all the way down to like better customers
+[12:37] the way down to like better customers come out the other side. Like they are a
+[12:39] come out the other side. Like they are a better customer lifetime value for us
+[12:41] better customer lifetime value for us when they see media like this. So not
+[12:44] when they see media like this. So not just like it made revenue, it actually
+[12:46] just like it made revenue, it actually made like more lifetime revenue when we
+[12:50] made like more lifetime revenue when we are doing these activities, right? So
+[12:52] are doing these activities, right? So all this goes into the data warehouse.
+[12:54] all this goes into the data warehouse. And then that data warehouse, you're
+[12:56] And then that data warehouse, you're giving access to that data warehouse
+[12:59] giving access to that data warehouse for your agent. So when you think about
+[13:01] for your agent. So when you think about this, this is where Grokbot is, right?
+[13:04] this, this is where Grokbot is, right? Or Claude code or whatever it is that
+[13:06] Or Claude code or whatever it is that you use as your driver. And this is back
+[13:08] you use as your driver. And this is back and forth. It's basically querying that
+[13:10] and forth. It's basically querying that data. And why you we do this is it's
+[13:13] data. And why you we do this is it's constantly sinking in the background. So
+[13:16] constantly sinking in the background. So this data is constantly streaming in,
+[13:19] this data is constantly streaming in, right? It's constantly streaming in to
+[13:21] right? It's constantly streaming in to the data warehouse. And you can query
+[13:24] the data warehouse. And you can query this data warehouse as much as you want.
+[13:25] this data warehouse as much as you want. You can nuke this data warehouse with
+[13:27] You can nuke this data warehouse with queries, right? And this is something we
+[13:29] queries, right? And this is something we see happen all the time with businesses
+[13:32] see happen all the time with businesses is they're like they're going directly
+[13:33] is they're like they're going directly to these sources
+[13:35] to these sources and they're running into, okay, rate
+[13:36] and they're running into, okay, rate limits from the API or these challenges
+[13:39] limits from the API or these challenges of like collecting it or they have to
+[13:40] of like collecting it or they have to have like a Claude function that's
+[13:42] have like a Claude function that's running on an hourly cadence or you
+[13:44] running on an hourly cadence or you know, you know, some some monkey patch
+[13:46] know, you know, some some monkey patch solution that that that is they're they
+[13:48] solution that that that is they're they built locally to solve this. This is how
+[13:50] built locally to solve this. This is how you get around this problem. So you give
+[13:52] you get around this problem. So you give it the data. So that's the first step of
+[13:54] it the data. So that's the first step of this. That's how you give it the data.
+[13:56] this. That's how you give it the data. The second step is you need to give it
+[13:58] The second step is you need to give it access to these platforms. Let's say
+[14:00] access to these platforms. Let's say this is Facebook ads, right?
+[14:03] this is Facebook ads, right? So Facebook ads,
+[14:05] So Facebook ads, how you give it access is you need to
+[14:07] how you give it access is you need to create what's called a Facebook ads API
+[14:11] create what's called a Facebook ads API token.
+[14:13] token. So it's called the marketing API. And
+[14:15] So it's called the marketing API. And the marketing API, how that's used
+[14:19] the marketing API, how that's used is basically to do rights to the
+[14:26] is basically to do rights to the to the platform. So, I'm never actually
+[14:29] to the platform. So, I'm never actually reading the data from Facebook Ads.
+[14:32] reading the data from Facebook Ads. This is only one directional. I'm only
+[14:34] This is only one directional. I'm only using
+[14:36] using this Facebook Ads API
+[14:38] this Facebook Ads API to upload ad creative,
+[14:41] to upload ad creative, to turn off ads,
+[14:44] to turn off ads, to move ads around. All of the data
+[14:47] to move ads around. All of the data reads are only ever happening from the
+[14:49] reads are only ever happening from the data warehouse. Now, why do I do that?
+[14:51] data warehouse. Now, why do I do that? What is the point? Like, what is the
+[14:53] What is the point? Like, what is the reasoning for this? The reasoning is
+[14:55] reasoning for this? The reasoning is because you're trying not to abuse the
+[14:57] because you're trying not to abuse the Facebook Ads API or the Google Ads API,
+[15:00] Facebook Ads API or the Google Ads API, which they have terms of service. And
+[15:02] which they have terms of service. And agents will go and just like
+[15:04] agents will go and just like do 1,000 requests at once.
+[15:07] do 1,000 requests at once. And this that is against their terms of
+[15:09] And this that is against their terms of service. So, you probably have seen
+[15:10] service. So, you probably have seen these online where like people like,
+[15:12] these online where like people like, okay, Grokbot got my Facebook Ads
+[15:15] okay, Grokbot got my Facebook Ads account banned, right? Like, don't use
+[15:16] account banned, right? Like, don't use agents for this. That's not what's
+[15:18] agents for this. That's not what's happening. Your Grokbot violated the
+[15:20] happening. Your Grokbot violated the terms of service of the API because it
+[15:23] terms of service of the API because it was sending thousands of requests per
+[15:24] was sending thousands of requests per second
+[15:26] second &gt;&gt; Yeah.
+[15:26] &gt;&gt; Yeah. &gt;&gt; it was trying to do some data pull. So,
+[15:28] &gt;&gt; it was trying to do some data pull. So, this
+[15:28] this &gt;&gt; You should just You should assume your
+[15:30] &gt;&gt; You should just You should assume your agents are like drunk patrons at a
+[15:33] agents are like drunk patrons at a restaurant.
+[15:34] restaurant. &gt;&gt; Absolutely. Absolutely. Like, it's your
+[15:36] &gt;&gt; Absolutely. Absolutely. Like, it's your drunk uncle at the like local Irish pub.
+[15:39] drunk uncle at the like local Irish pub. He's eight Guinnesses deep. He's split
+[15:41] He's eight Guinnesses deep. He's split the G four in a row for the last like
+[15:43] the G four in a row for the last like hour. And he's basically like this is
+[15:47] hour. And he's basically like this is that's how he's interacting with the
+[15:48] that's how he's interacting with the Facebook Ads API, right?
+[15:53] This same strategy You want to do this for everyone now, right? You want to do
+[15:55] for everyone now, right? You want to do it for Facebook Ads. You want to do it
+[15:56] it for Facebook Ads. You want to do it for Google Ads, the same thing, their
+[15:58] for Google Ads, the same thing, their API. We have documentation on this. I'll
+[16:01] API. We have documentation on this. I'll send this over to you, G, so that you
+[16:03] send this over to you, G, so that you have it in the notes. It's just a Notion
+[16:04] have it in the notes. It's just a Notion doc. It takes you about 5 minutes to get
+[16:06] doc. It takes you about 5 minutes to get access to this. It's not super hard.
+[16:09] access to this. It's not super hard. You literally can give the Notion to
+[16:10] You literally can give the Notion to your agent and it will just like go and
+[16:12] your agent and it will just like go and walk you through the setup process for
+[16:13] walk you through the setup process for this. So, I'm now solved two things,
+[16:16] this. So, I'm now solved two things, right? I've solved the data. How do I
+[16:19] right? I've solved the data. How do I give that to the agent?
+[16:21] give that to the agent? Let me zoom in so we can see this. So
+[16:23] Let me zoom in so we can see this. So one, how do I get it the data? Two, how
+[16:25] one, how do I get it the data? Two, how do I get it the access it needs? And now
+[16:27] do I get it the access it needs? And now three, this is the thing that people are
+[16:29] three, this is the thing that people are just starting to discover.
+[16:31] just starting to discover. How do I give it the tools that it needs
+[16:34] How do I give it the tools that it needs to go and do the work
+[16:36] to go and do the work that's necessary for it to be able to do
+[16:39] that's necessary for it to be able to do media buying, to function as a sales
+[16:41] media buying, to function as a sales development rep, to function as a video
+[16:43] development rep, to function as a video editor, etc.
+[16:44] editor, etc. And for these tools,
+[16:47] And for these tools, what we like what you can do the again
+[16:49] what we like what you can do the again the open source version of this is like
+[16:51] the open source version of this is like you go and get a Kai AI subscription and
+[16:54] you go and get a Kai AI subscription and you go and get a file subscription or
+[16:57] you go and get a file subscription or put tokens in there and you go and you
+[16:59] put tokens in there and you go and you get an open router credential and you go
+[17:01] get an open router credential and you go and you get a uh
+[17:04] and you get a uh you know an Apollo subscription, right?
+[17:07] you know an Apollo subscription, right? You can go down this list of all of
+[17:09] You can go down this list of all of these different tools that you have to
+[17:10] these different tools that you have to go and basically get access to.
+[17:13] go and basically get access to. And when you have all these tools, all
+[17:15] And when you have all these tools, all these APIs and you provide them to the
+[17:18] these APIs and you provide them to the agent,
+[17:20] agent, it now so I'm just going to take this
+[17:21] it now so I'm just going to take this tool piece and we'll just you know put
+[17:23] tool piece and we'll just you know put this over here of the list of a handful
+[17:25] this over here of the list of a handful of these. So like Kai AI, like Fal for
+[17:28] of these. So like Kai AI, like Fal for transcription, um like open router for
+[17:32] transcription, um like open router for LLMs, um again Apollo or and we'll uh
+[17:37] LLMs, um again Apollo or and we'll uh actually we'll just do like get leads
+[17:38] actually we'll just do like get leads cuz they're a great partner.
+[17:40] cuz they're a great partner. Um or like get leads for your email data
+[17:44] Um or like get leads for your email data provider and like person data.
+[17:46] provider and like person data. When you do these tools and you give it
+[17:49] When you do these tools and you give it access to the agents, it now can do the
+[17:53] access to the agents, it now can do the middle work for you. So for example, it
+[17:56] middle work for you. So for example, it can make an ad using Kai AI,
+[17:59] can make an ad using Kai AI, a static ad and I'm going to show you
+[18:01] a static ad and I'm going to show you literally how to do this. Like it'll
+[18:02] literally how to do this. Like it'll it'll you're going to just paste the
+[18:04] it'll you're going to just paste the skill in and it's going to ship ads.
+[18:06] skill in and it's going to ship ads. It's ridiculous.
+[18:07] It's ridiculous. Um but
+[18:09] Um but when it has all these tools, it can now
+[18:11] when it has all these tools, it can now do this middle work. It has the
+[18:13] do this middle work. It has the environment that it needs. So I was
+[18:16] environment that it needs. So I was talking about this earlier. Like this is
+[18:17] talking about this earlier. Like this is the environment that's necessary for
+[18:20] the environment that's necessary for these coding agents to do this work, to
+[18:22] these coding agents to do this work, to do marketing, right?
+[18:25] do marketing, right? And when you have this environment,
+[18:27] And when you have this environment, suddenly your agent becomes the most
+[18:30] suddenly your agent becomes the most like capable marketer in the world. I'm
+[18:33] like capable marketer in the world. I'm talking like top 0.1%. I've been doing
+[18:36] talking like top 0.1%. I've been doing this 10 years. It will come up with
+[18:37] this 10 years. It will come up with stuff where I'm like, holy like I
+[18:40] stuff where I'm like, holy like I would have never thought about that. An
+[18:42] would have never thought about that. An example of this recently is we have an
+[18:45] example of this recently is we have an agent that runs Google Ads, right? This
+[18:47] agent that runs Google Ads, right? This is like a template that we have within
+[18:48] is like a template that we have within Graft. Um
+[18:50] Graft. Um what we found is that we can in real
+[18:52] what we found is that we can in real time audit the search terms that were
+[18:55] time audit the search terms that were coming up for for paid search.
+[18:58] coming up for for paid search. And we can have an LLM be like is this
+[19:00] And we can have an LLM be like is this search term like is the search intent
+[19:03] search term like is the search intent buyer ready for the landing page it's
+[19:05] buyer ready for the landing page it's sending it to? So we before we're even
+[19:08] sending it to? So we before we're even spending money
+[19:10] spending money we're having like this you know labor
+[19:15] we're having like this you know labor audit whether this is a good thing for
+[19:17] audit whether this is a good thing for us to even be spending money on. Now I
+[19:19] us to even be spending money on. Now I could do this previously, right? I could
+[19:21] could do this previously, right? I could have a human that was running that same
+[19:23] have a human that was running that same process.
+[19:24] process. But
+[19:26] But getting a human to audit 5,000 search
+[19:28] getting a human to audit 5,000 search terms [laughter] in 20 seconds is
+[19:30] terms [laughter] in 20 seconds is impossible and that's the scale that
+[19:32] impossible and that's the scale that we're talking about here. And you can
+[19:34] we're talking about here. And you can get it to do this work and and and
+[19:36] get it to do this work and and and basically function as like a team of
+[19:38] basically function as like a team of people that was necessary. So this is
+[19:40] people that was necessary. So this is the environment that you need to make.
+[19:42] the environment that you need to make. That's the open source way to do this is
+[19:45] That's the open source way to do this is go and get all these pieces. If you
+[19:46] go and get all these pieces. If you don't want to do that, you can use
+[19:49] don't want to do that, you can use our company graft.com. Go to graft.com
+[19:52] our company graft.com. Go to graft.com platform.
+[19:54] platform. It's literally free to get started.
+[19:56] It's literally free to get started. Everything that I just described
+[19:59] Everything that I just described is built into this. The data
+[20:02] is built into this. The data all of the access pieces we handle for
+[20:04] all of the access pieces we handle for you.
+[20:05] you. We also make it so it's multiplayer. So
+[20:07] We also make it so it's multiplayer. So all your team members, for example, can
+[20:10] all your team members, for example, can be you know five people separately using
+[20:12] be you know five people separately using their Grok bot or their Claude code can
+[20:14] their Grok bot or their Claude code can be managing the Facebook Ads account you
+[20:16] be managing the Facebook Ads account you know through this without having to have
+[20:17] know through this without having to have all their own systems set up.
+[20:20] all their own systems set up. And then also all the tools all the
+[20:22] And then also all the tools all the tools that are necessary to do all the
+[20:24] tools that are necessary to do all the that I'm about to show you. Again, you
+[20:25] that I'm about to show you. Again, you can set this up yourself, but that's
+[20:26] can set this up yourself, but that's just the way if you're like 10 minutes
+[20:28] just the way if you're like 10 minutes from now you want to be able to do this,
+[20:29] from now you want to be able to do this, this is how you go do this. All right.
+[20:31] this is how you go do this. All right. &gt;&gt; Two two things, two quick things.
+[20:33] &gt;&gt; Two two things, two quick things. &gt;&gt; Yeah.
+[20:33] &gt;&gt; Yeah. &gt;&gt; One just cuz people always ask, I'm not
+[20:35] &gt;&gt; One just cuz people always ask, I'm not affiliated with Graft at all.
+[20:37] affiliated with Graft at all. &gt;&gt; He is not. Yeah. I'm here just teaching
+[20:39] &gt;&gt; He is not. Yeah. I'm here just teaching this work on how to do this. So.
+[20:42] this work on how to do this. So. &gt;&gt; Two
+[20:43] &gt;&gt; Two There's one piece of this pie
+[20:46] There's one piece of this pie that this marketing environment diagram
+[20:50] that this marketing environment diagram that I feel is missing,
+[20:52] that I feel is missing, which is what I would call a swipe
+[20:55] which is what I would call a swipe warehouse.
+[20:57] warehouse. So
+[20:59] So in order to get the most out of your
+[21:01] in order to get the most out of your Grokbot, your Claude code, whatever it
+[21:03] Grokbot, your Claude code, whatever it is you use,
+[21:04] is you use, you need to have examples of inspiration
+[21:08] you need to have examples of inspiration that is going to help you get
+[21:10] that is going to help you get the top
+[21:12] the top creative because a big part of this
+[21:14] creative because a big part of this game, if you want to be the best
+[21:15] game, if you want to be the best marketer, if you actually want to get
+[21:16] marketer, if you actually want to get people to actually buy whatever it is
+[21:18] people to actually buy whatever it is you're buying, you need good creative
+[21:21] you're buying, you need good creative and the the reality is if you have good
+[21:24] and the the reality is if you have good creative, the algorithms in in terms of
+[21:27] creative, the algorithms in in terms of paid ads, the algorithms are so good now
+[21:30] paid ads, the algorithms are so good now that they'll match your good creative to
+[21:32] that they'll match your good creative to an ICP that'll buy your stuff.
+[21:35] an ICP that'll buy your stuff. So the question becomes how do I like I
+[21:39] So the question becomes how do I like I buy everything I buy the data, I buy the
+[21:41] buy everything I buy the data, I buy the access, I buy the tools, I buy this
+[21:43] access, I buy the tools, I buy this whole marketing environment, but how do
+[21:45] whole marketing environment, but how do you create a
+[21:48] you create a you know, swipe warehouse warehouse? And
+[21:50] you know, swipe warehouse warehouse? And when I say swipe, I'm basically saying a
+[21:51] when I say swipe, I'm basically saying a swipe a swipe file, but swipe files made
+[21:55] swipe a swipe file, but swipe files made sense
+[21:56] sense pre-AI. Now you need like thousands of
+[21:59] pre-AI. Now you need like thousands of swipe files. Okay. What am I looking
+[22:01] swipe files. Okay. What am I looking for?
+[22:01] for? &gt;&gt; just starting to build this. And so as
+[22:04] &gt;&gt; just starting to build this. And so as an example, like you want that Google
+[22:06] an example, like you want that Google Ads agent that I was describing?
+[22:07] Ads agent that I was describing? &gt;&gt; Yeah.
+[22:08] &gt;&gt; Yeah. &gt;&gt; Literally here's the code.
+[22:10] &gt;&gt; Literally here's the code. &gt;&gt; [laughter]
+[22:10] &gt;&gt; [laughter] &gt;&gt; Yeah.
+[22:11] &gt;&gt; Yeah. &gt;&gt; Just paste that into your Claude code
+[22:13] &gt;&gt; Just paste that into your Claude code and out the other side will come out a
+[22:16] and out the other side will come out a Google Ads agent.
+[22:18] Google Ads agent. You want to like we're going to use this
+[22:20] You want to like we're going to use this exact one here, the static ads and UGC.
+[22:23] exact one here, the static ads and UGC. You want to make static ads, same thing,
+[22:26] You want to make static ads, same thing, Just paste it in, and it's going to be
+[22:28] Just paste it in, and it's going to be able to go and like do these builds for
+[22:30] able to go and like do these builds for you. So,
+[22:31] you. So, all right, let's actually build some
+[22:33] all right, let's actually build some Let's get this like
+[22:34] Let's get this like publicly out there.
+[22:36] publicly out there. &gt;&gt; Cool.
+[22:36] &gt;&gt; Cool. &gt;&gt; So, I'm going to make some ads. Greg, is
+[22:38] &gt;&gt; So, I'm going to make some ads. Greg, is there What's a What's a product that
+[22:40] there What's a What's a product that Should we do Idea Browser? We can do a
+[22:42] Should we do Idea Browser? We can do a bunch of them, but like you you rattle
+[22:44] bunch of them, but like you you rattle off some company names and we're just
+[22:45] off some company names and we're just going to start like making creative for
+[22:47] going to start like making creative for them right now.
+[22:49] them right now. &gt;&gt; I'd say Idea Browser and our design and
+[22:52] &gt;&gt; I'd say Idea Browser and our design and strategy agency, latecheckout.agency.
+[22:55] strategy agency, latecheckout.agency. &gt;&gt; Okay, late checkout.
+[22:58] &gt;&gt; Okay, late checkout. &gt;&gt; So, we've never actually done paid ads
+[23:00] &gt;&gt; So, we've never actually done paid ads for it.
+[23:01] for it. &gt;&gt; to see what it does. So, okay.
+[23:03] &gt;&gt; to see what it does. So, okay. So, first off, what we're going to do is
+[23:07] So, first off, what we're going to do is I'm going to take Idea Browser, right?
+[23:10] I'm going to take Idea Browser, right? And I have installed this skill, the
+[23:12] And I have installed this skill, the static ads.
+[23:14] static ads. And again, I'm using Graft for this. You
+[23:15] And again, I'm using Graft for this. You can do everything that I'm about to do
+[23:17] can do everything that I'm about to do with like an open source version of
+[23:20] with like an open source version of patching this all together. This is just
+[23:21] patching this all together. This is just the fastest way to do it.
+[23:23] the fastest way to do it. So,
+[23:24] So, Graft is installed. And what I mean by
+[23:25] Graft is installed. And what I mean by that is we have the Graft CLI installed,
+[23:28] that is we have the Graft CLI installed, which has like all of this knowledge
+[23:31] which has like all of this knowledge like
+[23:32] like stacked in this.
+[23:33] stacked in this. When I say the CLI, what I mean is it's
+[23:36] When I say the CLI, what I mean is it's like
+[23:37] like this tool set. It's just a package
+[23:40] this tool set. It's just a package that has all of the knowledge on how to
+[23:42] that has all of the knowledge on how to use the platform, like the marketing
+[23:44] use the platform, like the marketing engineering cloud is what we're calling
+[23:46] engineering cloud is what we're calling it, stored within that. So, I've already
+[23:48] it, stored within that. So, I've already got this static ad installed.
+[23:50] got this static ad installed. I just do forward slash static ads.
+[23:55] I just do forward slash static ads. And I'm going to drop in
+[23:56] And I'm going to drop in the brand URL and hit enter.
+[23:59] the brand URL and hit enter. And what's about to happen is it's going
+[24:01] And what's about to happen is it's going to go to the website and extract the
+[24:03] to go to the website and extract the brand style guides of the website. It's
+[24:06] brand style guides of the website. It's going to go and find the Facebook ads
+[24:08] going to go and find the Facebook ads library of Idea Browser if it exists.
+[24:12] library of Idea Browser if it exists. It's going to go and then
+[24:14] It's going to go and then research the pain points and desired
+[24:16] research the pain points and desired outcomes that this product
+[24:19] outcomes that this product solves by going and extracting
+[24:21] solves by going and extracting conversations from Reddit and other
+[24:23] conversations from Reddit and other social media.
+[24:24] social media. It's then going to propose five static
+[24:27] It's then going to propose five static ads creative.
+[24:29] ads creative. And then it's going to go and generate
+[24:30] And then it's going to go and generate the ad creative.
+[24:32] the ad creative. Based on all of this information that it
+[24:35] Based on all of this information that it just extracted. And then from there
+[24:37] just extracted. And then from there we're going to be able to go and upload
+[24:39] we're going to be able to go and upload this directly into Facebook ads.
+[24:42] this directly into Facebook ads. Again, going back to that diagram
+[24:44] Again, going back to that diagram because we have all of this setup, all
+[24:47] because we have all of this setup, all of this access, right?
+[24:48] of this access, right? Perfect. So again, what I did is I did I
+[24:51] Perfect. So again, what I did is I did I forward slash static ads ID or browser
+[24:54] forward slash static ads ID or browser and it's now just working. It's running
+[24:56] and it's now just working. It's running the skill. And when I say it's a skill,
+[24:59] the skill. And when I say it's a skill, like I'm not talking about like it moves
+[25:01] like I'm not talking about like it moves some, you know, text around. It's going
+[25:03] some, you know, text around. It's going to actually do real work. It's going to
+[25:05] to actually do real work. It's going to do research. It's going to actually pull
+[25:08] do research. It's going to actually pull in like what the human would do to make
+[25:11] in like what the human would do to make this creative. It's going to go and do
+[25:12] this creative. It's going to go and do that process. So let's go do this for
+[25:14] that process. So let's go do this for another company now. Let's do this
+[25:17] another company now. Let's do this for late checkout, right?
+[25:19] for late checkout, right? So I'm going to create another session.
+[25:23] So I'm going to create another session. So forward slash static ads.
+[25:25] So forward slash static ads. I drop in the business. That's all I
+[25:27] I drop in the business. That's all I have to do. Out the other side is going
+[25:29] have to do. Out the other side is going to come the static
+[25:31] to come the static pieces of ad creative.
+[25:33] pieces of ad creative. So let's come back. We'll see what's
+[25:36] So let's come back. We'll see what's happening. It's extracting the brand
+[25:37] happening. It's extracting the brand here.
+[25:38] here. What other brands G are you guys work or
+[25:40] What other brands G are you guys work or that that we can do right now? Any
+[25:43] that that we can do right now? Any products that you're excited about or
+[25:45] products that you're excited about or like I mean, it could even be e-com
+[25:47] like I mean, it could even be e-com brands as well, like literally anything.
+[25:50] brands as well, like literally anything. &gt;&gt; I would be interested to see like how
+[25:53] &gt;&gt; I would be interested to see like how like, you know, Aime Leon Dore. Do you
+[25:55] like, you know, Aime Leon Dore. Do you know that brand?
+[25:56] know that brand? &gt;&gt; I don't know. How do you spell it?
+[25:58] &gt;&gt; I don't know. How do you spell it? &gt;&gt; A A I M E.
+[26:02] &gt;&gt; A A I M E. There it is.
+[26:02] There it is. &gt;&gt; Aime Leon Dore, cool.
+[26:09] All right. Let's Let's drop that into &gt;&gt; So something like that has like a strong
+[26:10] &gt;&gt; So something like that has like a strong brand and probably has some ads
+[26:12] brand and probably has some ads somewhere.
+[26:13] somewhere. &gt;&gt; Totally.
+[26:16] &gt;&gt; Totally. So we'll do them. Who else?
+[26:24] &gt;&gt; I would be interested to do like a SaaS app probably.
+[26:27] like a SaaS app probably. Um
+[26:29] Um to maybe
+[26:29] to maybe &gt;&gt; a What's a big one that
+[26:31] &gt;&gt; a What's a big one that &gt;&gt; you guys have done recently?
+[26:33] &gt;&gt; you guys have done recently? We can do Cursor.
+[26:35] We can do Cursor. &gt;&gt; Yeah, Cursor's great.
+[26:37] &gt;&gt; Yeah, Cursor's great. &gt;&gt; All right, let's do Cursor.
+[26:39] &gt;&gt; All right, let's do Cursor. All right, we'll do Cursor as well. I'm
+[26:41] All right, we'll do Cursor as well. I'm just firing these off.
+[26:44] just firing these off. And just to come back to this, so Idea
+[26:46] And just to come back to this, so Idea Browser,
+[26:47] Browser, this is what I came up with.
+[26:50] this is what I came up with. So it's going to make five statics
+[26:53] So it's going to make five statics and headlines, stop guessing which idea
+[26:55] and headlines, stop guessing which idea to build.
+[26:56] to build. Every idea is scored on demand, pain,
+[26:59] Every idea is scored on demand, pain, and timing. Get today's free idea.
+[27:02] and timing. Get today's free idea. Headline, build what people already
+[27:03] Headline, build what people already search for. Headline, your ChatGPT ideas
+[27:06] search for. Headline, your ChatGPT ideas are generic.
+[27:08] are generic. Headline, don't waste 6 months on a dud.
+[27:10] Headline, don't waste 6 months on a dud. Headline, 100 and or 1,948 ideas worth
+[27:13] Headline, 100 and or 1,948 ideas worth building. Okay? So
+[27:15] building. Okay? So these are basically the ad ideas or the
+[27:17] these are basically the ad ideas or the concepts that it extracted
+[27:20] concepts that it extracted from going and researching online, like
+[27:24] from going and researching online, like what are the pain points, desired
+[27:26] what are the pain points, desired outcomes of somebody that would buy this
+[27:28] outcomes of somebody that would buy this product, right? So now I said, okay,
+[27:30] product, right? So now I said, okay, generate these ads. And out the other
+[27:32] generate these ads. And out the other side is going to come the actual ad
+[27:35] side is going to come the actual ad creative
+[27:36] creative you know, based off of these concept
+[27:38] you know, based off of these concept points. And this is how you get good
+[27:40] points. And this is how you get good like outcomes to happen is you again,
+[27:43] like outcomes to happen is you again, you have to give the agent [laughter]
+[27:45] you have to give the agent [laughter] what it needs, the environment that it
+[27:48] what it needs, the environment that it needs to do this work, right? So let's
+[27:50] needs to do this work, right? So let's come back to these other ones. We'll see
+[27:51] come back to these other ones. We'll see where they're at. Oh, they have zero
+[27:53] where they're at. Oh, they have zero ads. That's fascinating.
+[27:56] ads. That's fascinating. Cursor, cool. So Cursor, we're pulling
+[27:58] Cursor, cool. So Cursor, we're pulling the Facebook ads libraries. That's
+[28:00] the Facebook ads libraries. That's great.
+[28:01] great. And late checkout, still building the
+[28:04] And late checkout, still building the brand style guide there. So
+[28:07] brand style guide there. So let's do some other brands while we're
+[28:08] let's do some other brands while we're waiting.
+[28:10] waiting. Trying to think.
+[28:12] Trying to think. Let's do David, just like the protein
+[28:14] Let's do David, just like the protein bar.
+[28:15] bar. &gt;&gt; Mhm.
+[28:16] &gt;&gt; Mhm. &gt;&gt; What other brands are you stoked about
+[28:17] &gt;&gt; What other brands are you stoked about right now, G?
+[28:22] &gt;&gt; Stoked about? &gt;&gt; Or just come to mind. [laughter]
+[28:30] &gt;&gt; Let's Let's do an old classic maybe of like
+[28:31] like I I know.
+[28:32] I I know. &gt;&gt; I think Robin Hood's
+[28:33] &gt;&gt; I think Robin Hood's &gt;&gt; a pretty good brand.
+[28:35] &gt;&gt; a pretty good brand. &gt;&gt; Cool. Let's do that.
+[28:37] &gt;&gt; Cool. Let's do that. Robin Hood as well.
+[28:39] Robin Hood as well. All right, these are ready.
+[28:41] All right, these are ready. &gt;&gt; You know what's a really cool brand and
+[28:43] &gt;&gt; You know what's a really cool brand and product? Teenage Engineering.
+[28:45] product? Teenage Engineering. &gt;&gt; Oh, that would be sweet actually, yeah.
+[28:48] &gt;&gt; Oh, that would be sweet actually, yeah. I'm going to say okay, make these.
+[28:55] And let's go to Idea Browser. And here's the statics that are coming to are
+[28:56] the statics that are coming to are starting to come out.
+[28:57] starting to come out. &gt;&gt; Wow.
+[28:58] &gt;&gt; Wow. &gt;&gt; We'll take a look at those in a second.
+[29:01] &gt;&gt; We'll take a look at those in a second. And same deal here. Like make these.
+[29:05] And same deal here. Like make these. And same thing, make these.
+[29:08] And same thing, make these. All right. So got a handful of these.
+[29:11] All right. So got a handful of these. Let's go back to the Idea Browser. Let's
+[29:13] Let's go back to the Idea Browser. Let's look at these pieces of creative, right?
+[29:16] look at these pieces of creative, right? So
+[29:17] So stop guessing which idea to build.
+[29:22] Again, this is just based off of the brand that it's pulling.
+[29:24] brand that it's pulling. &gt;&gt; Mm.
+[29:25] &gt;&gt; Mm. &gt;&gt; You can modify this. You can also give
+[29:27] &gt;&gt; You can modify this. You can also give it the skill files
+[29:29] it the skill files that define your brand style guides.
+[29:31] that define your brand style guides. This is just a markdown file. What are
+[29:32] This is just a markdown file. What are the fonts? What are the colors? Again,
+[29:34] the fonts? What are the colors? Again, this is just extracting from the site,
+[29:36] this is just extracting from the site, going and doing that research. But I've
+[29:38] going and doing that research. But I've made these ads now, right?
+[29:41] made these ads now, right? Once I've made these ads, I can then go
+[29:45] Once I've made these ads, I can then go and because I've already set up the
+[29:47] and because I've already set up the Facebook Ads API, I can say something
+[29:49] Facebook Ads API, I can say something like upload these
+[29:51] like upload these into the graft
+[29:53] into the graft Facebook Ads account
+[29:55] Facebook Ads account into a new ad set, right?
+[29:59] into a new ad set, right? And it's going to go and upload those
+[30:01] And it's going to go and upload those directly into it.
+[30:04] directly into it. I'm just going to stop this for the time
+[30:05] I'm just going to stop this for the time being. And now
+[30:07] being. And now what instead I'm going to do is show you
+[30:09] what instead I'm going to do is show you how to take these same concepts, and
+[30:11] how to take these same concepts, and we're going to turn this into
+[30:14] we're going to turn this into an AI avatar,
+[30:15] an AI avatar, UGC that's doing a script read that also
+[30:19] UGC that's doing a script read that also has motion graphics over the top of it.
+[30:21] has motion graphics over the top of it. So I'm going to do forward slash UGC.
+[30:25] So I'm going to do forward slash UGC. Write a script
+[30:28] Write a script for this
+[30:29] for this based on above.
+[30:31] based on above. So this skill file,
+[30:33] So this skill file, it understands, okay, how do I need to
+[30:35] it understands, okay, how do I need to go make this seed dance ad?
+[30:37] go make this seed dance ad? And I just while this is generating,
+[30:41] And I just while this is generating, uh would just uh do these also or make
+[30:45] uh would just uh do these also or make them. Now
+[30:47] them. Now come back to these.
+[30:50] come back to these. Uh those are still rendering.
+[30:52] Uh those are still rendering. &gt;&gt; So in the example that you used, the
+[30:54] &gt;&gt; So in the example that you used, the static ads were used uh using ChatGPT
+[30:57] static ads were used uh using ChatGPT image two.
+[30:59] image two. The UGC ads are using seed dance. Is
+[31:01] The UGC ads are using seed dance. Is there an opportunity to like let's say I
+[31:03] there an opportunity to like let's say I don't I don't want to use image two. I
+[31:06] don't I don't want to use image two. I get better results on Nano Banana or I
+[31:08] get better results on Nano Banana or I get better results on whatever. Is there
+[31:10] get better results on whatever. Is there a way to
+[31:12] a way to swap models out?
+[31:14] swap models out? &gt;&gt; Yeah, absolutely. So you like
+[31:17] &gt;&gt; Yeah, absolutely. So you like for example, if you get a KAI
+[31:18] for example, if you get a KAI subscription, um you could use Nano
+[31:20] subscription, um you could use Nano Banana, etc.
+[31:22] Banana, etc. Um
+[31:23] Um with the Unified API has all those
+[31:26] with the Unified API has all those endpoints. So you just literally say
+[31:28] endpoints. So you just literally say like you know change this to
+[31:31] like you know change this to Nano Banana from ChatGPT image. ChatGPT
+[31:33] Nano Banana from ChatGPT image. ChatGPT image 2.5 is the best that we've seen.
+[31:35] image 2.5 is the best that we've seen. So like I would suggest it. Um but
+[31:38] So like I would suggest it. Um but anyways. So
+[31:40] anyways. So we're going to make this UGC ad now.
+[31:42] we're going to make this UGC ad now. There's already a pre-built avatar in
+[31:44] There's already a pre-built avatar in here. It just wrote the script. I'm
+[31:45] here. It just wrote the script. I'm going to say okay make the ad.
+[31:48] going to say okay make the ad. And
+[31:50] And what's about to happen
+[31:52] what's about to happen is a couple things. So people we see a
+[31:54] is a couple things. So people we see a lot of people being like I just spent
+[31:56] lot of people being like I just spent $50 to make this UGC ad. Like burning
+[31:59] $50 to make this UGC ad. Like burning like tokens through this.
+[32:01] like tokens through this. So this workflow that we're about to run
+[32:06] So this workflow that we're about to run how we've solved for this is we've done
+[32:07] how we've solved for this is we've done a handful of things. The first thing is
+[32:10] a handful of things. The first thing is that we're taking the script. So imagine
+[32:12] that we're taking the script. So imagine you know this is a long script.
+[32:15] you know this is a long script. And that then goes
+[32:18] And that then goes and we do an ad read using
+[32:22] and we do an ad read using not seed dance. So the audio is actually
+[32:25] not seed dance. So the audio is actually using a foul voice clone.
+[32:29] using a foul voice clone. And then this makes an MP3 file.
+[32:32] And then this makes an MP3 file. This is what you know comes out the
+[32:34] This is what you know comes out the other side.
+[32:35] other side. Is just the MP3.
+[32:38] Is just the MP3. The next piece is we send
+[32:41] The next piece is we send the MP3
+[32:43] the MP3 and also an image,
+[32:47] and also an image, right? So imagine this is like the
+[32:49] right? So imagine this is like the creator image, right?
+[32:51] creator image, right? This is a reference image that we're
+[32:53] This is a reference image that we're sending
+[32:54] sending at the same time with the MP3
+[32:57] at the same time with the MP3 and also the script gets sent as well.
+[33:00] and also the script gets sent as well. So all of this goes to Seed Dance at the
+[33:03] So all of this goes to Seed Dance at the same time.
+[33:04] same time. Why are we doing this? Why am I even
+[33:06] Why are we doing this? Why am I even talking about this? If I just send the
+[33:08] talking about this? If I just send the script
+[33:09] script straight to Seed Dance, it's going to
+[33:11] straight to Seed Dance, it's going to give me just like whatever it invents at
+[33:14] give me just like whatever it invents at that moment. [clears throat]
+[33:15] that moment. [clears throat] So what I have to do is I basically have
+[33:16] So what I have to do is I basically have to be like here's this walled garden
+[33:19] to be like here's this walled garden that you can work within.
+[33:21] that you can work within. The script,
+[33:22] The script, exact script,
+[33:24] exact script, the exact voice example doing the ad
+[33:27] the exact voice example doing the ad read. So you're not like inventing like
+[33:29] read. So you're not like inventing like if you've ever had Seed Dance where it's
+[33:30] if you've ever had Seed Dance where it's like
+[33:32] like and it's like it's not make it's not
+[33:33] and it's like it's not make it's not actually enunciating the words. This is
+[33:35] actually enunciating the words. This is how you can solve for this.
+[33:37] how you can solve for this. And then also the reference image so
+[33:40] And then also the reference image so that the avatar that you get out is what
+[33:43] that the avatar that you get out is what you're looking for. It's not some random
+[33:44] you're looking for. It's not some random thing that Seed Dance thinks Seed Dance
+[33:46] thing that Seed Dance thinks Seed Dance thinks about or you know makes up. So
+[33:49] thinks about or you know makes up. So all this gets sent to Seed Dance
+[33:51] all this gets sent to Seed Dance and then out this other side you get
+[33:54] and then out this other side you get this ad that is ready for you to edit.
+[33:57] this ad that is ready for you to edit. This isn't the final form.
+[33:59] This isn't the final form. This ad that you get
+[34:01] This ad that you get is 480p,
+[34:03] is 480p, right? So we'll say that you know this
+[34:04] right? So we'll say that you know this is the first version, the V1 of the ad,
+[34:07] is the first version, the V1 of the ad, right? That it's this video. This is
+[34:09] right? That it's this video. This is 480p.
+[34:11] 480p. Why are we doing that? It's because if I
+[34:13] Why are we doing that? It's because if I did a you you can use a higher model but
+[34:15] did a you you can use a higher model but uh it just you know if you're trying to
+[34:17] uh it just you know if you're trying to be cost conscious, this is the way to
+[34:19] be cost conscious, this is the way to get around this. So you can do like
+[34:20] get around this. So you can do like 1080p but it costs you I think it's like
+[34:23] 1080p but it costs you I think it's like you know $14 for that. In contrast, I
+[34:25] you know $14 for that. In contrast, I can do a 480p
+[34:27] can do a 480p and then
+[34:28] and then I upscale
+[34:31] I upscale the video
+[34:33] the video and I add blur using what's called
+[34:35] and I add blur using what's called FFmpeg. Again, you don't even know any
+[34:37] FFmpeg. Again, you don't even know any of this. All of this
+[34:39] of this. All of this is happening within the skill that I
+[34:42] is happening within the skill that I just used to make this ad, right? The
+[34:44] just used to make this ad, right? The other thing that it's doing
+[34:47] other thing that it's doing is it's doing word by word transcription
+[34:50] is it's doing word by word transcription and it's matching
+[34:52] and it's matching the script
+[34:54] the script to the transcript,
+[34:56] to the transcript, right? So it's matching the script to
+[34:59] right? So it's matching the script to the to the transcript
+[35:01] the to the transcript to confirm that it's an exact read
+[35:03] to confirm that it's an exact read that's happening. Now, say it
+[35:05] that's happening. Now, say it mispronounces Calendly, right? And it
+[35:07] mispronounces Calendly, right? And it says like Calenla. Right? This is an
+[35:09] says like Calenla. Right? This is an exact example of that like we had
+[35:11] exact example of that like we had happen.
+[35:12] happen. Instead
+[35:14] Instead of that Calenla now being in there, what
+[35:16] of that Calenla now being in there, what it does because I have the word by word
+[35:18] it does because I have the word by word transcript,
+[35:20] transcript, it can isolate, hey, this word
+[35:23] it can isolate, hey, this word is wrong.
+[35:24] is wrong. Calenla is wrong.
+[35:28] Calenla is wrong. Great. Here are the timestamps,
+[35:31] Great. Here are the timestamps, right?
+[35:33] right? of where that is said.
+[35:35] of where that is said. And I'm now going to go and I'm going to
+[35:37] And I'm now going to go and I'm going to replace this
+[35:38] replace this with the correct pronunciation of
+[35:41] with the correct pronunciation of Calendly, right?
+[35:43] Calendly, right? And we can swap basically those
+[35:45] And we can swap basically those mistakes. And this is again this edit,
+[35:47] mistakes. And this is again this edit, this video editing that I just described
+[35:49] this video editing that I just described here. This is not a human.
+[35:51] here. This is not a human. This is the agent that is basically
+[35:54] This is the agent that is basically doing this work, right? Doing this
+[35:56] doing this work, right? Doing this within Cloud Code or your Grokbot.
+[35:58] within Cloud Code or your Grokbot. Everything that I'm describing as well,
+[36:00] Everything that I'm describing as well, I think that that, you know, this is
+[36:01] I think that that, you know, this is kind of the meta
+[36:03] kind of the meta yeah, of this whole thing. This can all
+[36:04] yeah, of this whole thing. This can all run in a cloud.
+[36:07] run in a cloud. So like I can host a Cloud Code harness
+[36:10] So like I can host a Cloud Code harness in the cloud
+[36:11] in the cloud and have it do this entire workflow. So
+[36:13] and have it do this entire workflow. So like our engineers like this is what
+[36:14] like our engineers like this is what they do.
+[36:16] they do. You want a You want a You want 100
+[36:18] You want a You want a You want 100 pieces of creative
+[36:19] pieces of creative using this exact process.
+[36:21] using this exact process. Like this is exactly how it happens.
+[36:23] Like this is exactly how it happens. It's hosted in the cloud. It's not
+[36:24] It's hosted in the cloud. It's not actually on the machine locally that
+[36:26] actually on the machine locally that this is all going on.
+[36:28] this is all going on. So out the other side, what I get from
+[36:30] So out the other side, what I get from this, when it does this whole, you know,
+[36:32] this, when it does this whole, you know, stack of things on the video edit side,
+[36:36] stack of things on the video edit side, I get this complete ad
+[36:38] I get this complete ad that is doing the pronunciation, right?
+[36:42] that is doing the pronunciation, right? that's upscaled
+[36:43] that's upscaled and that looks actually like the like a
+[36:46] and that looks actually like the like a human, like like a human videoed it on
+[36:49] human, like like a human videoed it on their phone. And the reason for that is
+[36:51] their phone. And the reason for that is we use a source image. I forgot to
+[36:54] we use a source image. I forgot to mention this. We use a source image
+[36:56] mention this. We use a source image that is taking a real creator and
+[36:59] that is taking a real creator and remixing their remixing basically that
+[37:02] remixing their remixing basically that creator, right? I'm not saying a
+[37:04] creator, right? I'm not saying a likeness. I'm saying like we're like
+[37:06] likeness. I'm saying like we're like change the background and make this
+[37:08] change the background and make this person, you know, this age, this
+[37:10] person, you know, this age, this ethnicity, uh you know, etc. is
+[37:13] ethnicity, uh you know, etc. is basically what this ends up being.
+[37:15] basically what this ends up being. And if you ever get that like plasticky
+[37:18] And if you ever get that like plasticky like effect on Sea Dance, this is how
+[37:20] like effect on Sea Dance, this is how you solve for this is you give it, you
+[37:22] you solve for this is you give it, you know, a real human version for it to go
+[37:24] know, a real human version for it to go and do that remix. So I now have this
+[37:26] and do that remix. So I now have this video
+[37:27] video that is ready, that is, you know, a UGC
+[37:30] that is ready, that is, you know, a UGC read, but there's things I want to do. I
+[37:31] read, but there's things I want to do. I want to add captions and I want to add
+[37:33] want to add captions and I want to add motion graphics to it.
+[37:35] motion graphics to it. How do I go and I do that?
+[37:37] How do I go and I do that? So this next step is to use a product
+[37:39] So this next step is to use a product called Tesseract from Raj. This is the
+[37:42] called Tesseract from Raj. This is the exact thing that we're about to do.
+[37:45] exact thing that we're about to do. And [snorts]
+[37:46] And [snorts] what it can do is it can take that
+[37:48] what it can do is it can take that word-by-word transcription
+[37:50] word-by-word transcription [clears throat] that we have up here and
+[37:51] [clears throat] that we have up here and it can add captions
+[37:54] it can add captions or
+[37:55] or it can go and add motion graphics to the
+[37:57] it can go and add motion graphics to the video.
+[37:58] video. So let's go and look at this now.
+[38:00] So let's go and look at this now. Video's probably done. You know, takes
+[38:02] Video's probably done. You know, takes about 5 minutes ish to render, so let's
+[38:04] about 5 minutes ish to render, so let's see if it's completed.
+[38:05] see if it's completed. And it's completed, so let's take a
+[38:07] And it's completed, so let's take a look. Uh
+[38:09] look. Uh I'll screen share.
+[38:11] I'll screen share. Cool. So this video is now rendered
+[38:14] Cool. So this video is now rendered and
+[38:16] and this is it doing the lip read,
+[38:19] this is it doing the lip read, doing the sync. It's done those entire
+[38:21] doing the sync. It's done those entire edits.
+[38:23] edits. And I can now go and say, okay, add
+[38:25] And I can now go and say, okay, add motion graphics
+[38:28] motion graphics to this video
+[38:30] to this video using Tesseract.
+[38:37] &gt;&gt; By the way, she looks insanely real. &gt;&gt; I
+[38:39] &gt;&gt; I So we have hundreds of these
+[38:41] So we have hundreds of these and we can make any person type, like
+[38:44] and we can make any person type, like you name it, we can get it. We've got
+[38:45] you name it, we can get it. We've got ones like you're trying to sell to blue
+[38:47] ones like you're trying to sell to blue collar, awesome. You're trying to sell
+[38:49] collar, awesome. You're trying to sell to somebody who's in a corporate office,
+[38:50] to somebody who's in a corporate office, awesome. You're trying to
+[38:52] awesome. You're trying to you you name the demographic and like or
+[38:55] you you name the demographic and like or the psychographic and we can go and hit
+[38:57] the psychographic and we can go and hit it.
+[38:58] it. So this cost $4 to make.
+[39:01] So this cost $4 to make. About $4. I think it was a little bit
+[39:03] About $4. I think it was a little bit more.
+[39:04] more. We'll ask it at the end. That was It
+[39:06] We'll ask it at the end. That was It says 4.75 was the projected.
+[39:09] says 4.75 was the projected. So
+[39:11] So this motion graphic piece will be a
+[39:13] this motion graphic piece will be a couple more cents. So basically I'm
+[39:14] couple more cents. So basically I'm getting this ad out for about $5. We're
+[39:17] getting this ad out for about $5. We're about to work with another provider.
+[39:19] about to work with another provider. We'll be able to get this down to about
+[39:21] We'll be able to get this down to about three is where we think we'll end up be
+[39:22] three is where we think we'll end up be or in that vicinity.
+[39:24] or in that vicinity. But I've got this ad now. So say I
+[39:26] But I've got this ad now. So say I wanted to go and make 100 of these
+[39:30] or we'll say 10 of these, right?
+[39:33] we'll say 10 of these, right? That's 50 bucks. I want to do 100.
+[39:35] That's 50 bucks. I want to do 100. That's 500.
+[39:37] That's 500. [laughter] If I was to go and get this
+[39:38] [laughter] If I was to go and get this made previously and add motion graphics
+[39:40] made previously and add motion graphics to it, I mean you're easily in the range
+[39:42] to it, I mean you're easily in the range of $500 plus in the in the the past,
+[39:45] of $500 plus in the in the the past, right? For just that single ad.
+[39:48] right? For just that single ad. And this is this way around this. Now
+[39:50] And this is this way around this. Now these ads, you don't have to only use
+[39:53] these ads, you don't have to only use these AI avatars. The other thing that
+[39:54] these AI avatars. The other thing that we're starting to do is layering on
+[39:57] we're starting to do is layering on tools for
+[40:00] tools for like example is Tribe where you
+[40:03] like example is Tribe where you basically make a UGC creator network.
+[40:05] basically make a UGC creator network. What's amazing now is instead of having
+[40:08] What's amazing now is instead of having to have a
+[40:11] to have a person that was managing all these
+[40:12] person that was managing all these relationships,
+[40:13] relationships, you can use the API and your Grokbot and
+[40:16] you can use the API and your Grokbot and your Coda code to do to basically be the
+[40:19] your Coda code to do to basically be the social media like social creator
+[40:21] social media like social creator manager, right?
+[40:23] manager, right? The creator management person. So this
+[40:25] The creator management person. So this is like literally how we are doing this.
+[40:26] is like literally how we are doing this. We use that. We also use a company
+[40:28] We use that. We also use a company called Side Shift as well. You know,
+[40:30] called Side Shift as well. You know, just two examples of like how do you run
+[40:32] just two examples of like how do you run these campaigns.
+[40:33] these campaigns. &gt;&gt; So wait, so how would that actually
+[40:34] &gt;&gt; So wait, so how would that actually work? Cuz so what you're saying is Tribe
+[40:37] work? Cuz so what you're saying is Tribe is a network of UGC creators. So you're
+[40:39] is a network of UGC creators. So you're saying I can make
+[40:41] saying I can make &gt;&gt; pay them like $40 a video as an example
+[40:43] &gt;&gt; pay them like $40 a video as an example for a company that we are working with.
+[40:45] for a company that we are working with. I would take this script
+[40:47] I would take this script and I would be like, hey guys, here's
+[40:49] and I would be like, hey guys, here's this script, you know, a variation. Feel
+[40:51] this script, you know, a variation. Feel free to modify it, but this is the, you
+[40:53] free to modify it, but this is the, you know, directionally basically where to
+[40:55] know, directionally basically where to go for this, right?
+[40:57] go for this, right? Um, that via the API of Sideshift or
+[41:00] Um, that via the API of Sideshift or Tribe gets sent to them with, you know,
+[41:01] Tribe gets sent to them with, you know, a prompt and then you pay them on like a
+[41:03] a prompt and then you pay them on like a per video basis or a percentage.
+[41:05] per video basis or a percentage. I I I There's a video that went viral. I
+[41:08] I I I There's a video that went viral. I think his name is Hector.
+[41:10] think his name is Hector. Yeah, I mean, I don't know him, but it's
+[41:13] Yeah, I mean, I don't know him, but it's super legit like what he's doing. This
+[41:15] super legit like what he's doing. This is the exact strategy
+[41:17] is the exact strategy implement. We do it on a per video basis
+[41:19] implement. We do it on a per video basis and then have like a bonus based off of
+[41:20] and then have like a bonus based off of this the spend, but there's tons of ways
+[41:23] this the spend, but there's tons of ways to basically structure these, but
+[41:25] to basically structure these, but um what this turns into is you can have
+[41:27] um what this turns into is you can have the human creators. So you have instead
+[41:29] the human creators. So you have instead of the avatar doing the read, right?
+[41:32] of the avatar doing the read, right? You can have the human creator and then
+[41:34] You can have the human creator and then go to, okay, I want the infographic or I
+[41:36] go to, okay, I want the infographic or I want the motion graphics to be added to
+[41:39] want the motion graphics to be added to that human creator. So just a way to to
+[41:41] that human creator. So just a way to to make this happen, right? The exact
+[41:43] make this happen, right? The exact workflow I just described, we can do
+[41:45] workflow I just described, we can do that for all of these different ones. So
+[41:47] that for all of these different ones. So here's David, right? Built on science,
+[41:49] here's David, right? Built on science, backed by doctors. Cool. For late
+[41:51] backed by doctors. Cool. For late checkout, your product is getting a
+[41:52] checkout, your product is getting a second user.
+[41:54] second user. Your next product is your support
+[41:56] Your next product is your support ticket.
+[41:57] ticket. Every company can have a lab now.
+[42:03] Some examples, cursor,
+[42:05] cursor, finally understand the code nobody wrote
+[42:07] finally understand the code nobody wrote down.
+[42:09] down. Looks like it's rendering the rest of
+[42:10] Looks like it's rendering the rest of them.
+[42:11] them. I'm really curious what it's going to do
+[42:13] I'm really curious what it's going to do here. So here's
+[42:16] here. So here's a May.
+[42:17] a May. So this is add one, pay retail, not
+[42:20] So this is add one, pay retail, not resale.
+[42:21] resale. Bought once, worn for years, the gift
+[42:23] Bought once, worn for years, the gift they'd pick.
+[42:25] they'd pick. Try it on, stay for coffee.
+[42:31] See what it did for So still working on the Robin Hood ones.
+[42:33] the Robin Hood ones. All right,
+[42:34] All right, every one of those, if I wanted to go
+[42:36] every one of those, if I wanted to go and make an AI avatar ad,
+[42:38] and make an AI avatar ad, I could do that. I could also have the
+[42:40] I could do that. I could also have the avatar hold the product. You can like
+[42:42] avatar hold the product. You can like modify the prompt for that. Then you
+[42:44] modify the prompt for that. Then you just tell it, I want you to hold the
+[42:45] just tell it, I want you to hold the product. Here's the image variation,
+[42:47] product. Here's the image variation, etc. And they can do that.
+[42:49] etc. And they can do that. You just provide those as the reference
+[42:50] You just provide those as the reference images.
+[42:51] images. And once those ads are complete, so we
+[42:54] And once those ads are complete, so we have this final ad
+[42:56] have this final ad that's doing the read.
+[42:57] that's doing the read. It sounds human. So it's doing the read,
+[43:00] It sounds human. So it's doing the read, it's adding the motion graphics.
+[43:06] It's doing the pop-up. It's looking at this frame by frame.
+[43:09] It's looking at this frame by frame. It's adding the call to action. And
+[43:11] It's adding the call to action. And again,
+[43:13] again, didn't do this perfect on the first
+[43:14] didn't do this perfect on the first shot. You can have it just like be like
+[43:16] shot. You can have it just like be like vision model, go through this frame by
+[43:18] vision model, go through this frame by frame. You know, we need to basically
+[43:19] frame. You know, we need to basically like have it be aligned, etc. Um that's
+[43:22] like have it be aligned, etc. Um that's something that we actually probably need
+[43:23] something that we actually probably need to build into this, but
+[43:25] to build into this, but anyway, um we've now made those ads.
+[43:27] anyway, um we've now made those ads. Those are created.
+[43:29] Those are created. &gt;&gt; Like does it make sense? I mean, you
+[43:31] &gt;&gt; Like does it make sense? I mean, you could do this on
+[43:33] could do this on Claude, you can do this on Grokbot,
+[43:34] Claude, you can do this on Grokbot, right?
+[43:35] right? Um
+[43:37] Um so doesn't make sense to have a
+[43:41] so doesn't make sense to have a uh
+[43:42] uh like creative director essentially do
+[43:45] like creative director essentially do the first pass and be like
+[43:47] the first pass and be like go and like watch the what comes out as
+[43:49] go and like watch the what comes out as the first pass 480p
+[43:52] the first pass 480p and
+[43:53] and and like score it just like how a code
+[43:58] and like score it just like how a code rabbit or a reptile does
+[44:01] rabbit or a reptile does like code review eval says like this
+[44:03] like code review eval says like this code is ready to push to production.
+[44:06] code is ready to push to production. Um
+[44:08] Um like
+[44:09] like don't even show me the video unless like
+[44:11] don't even show me the video unless like it fixes a lot of those little issues.
+[44:13] it fixes a lot of those little issues. And also go and make sure that it
+[44:16] And also go and make sure that it it's at least an eight on 10 or a nine
+[44:18] it's at least an eight on 10 or a nine on 10.
+[44:19] on 10. &gt;&gt; Absolutely. You can 100% do that. Um I
+[44:22] &gt;&gt; Absolutely. You can 100% do that. Um I wouldn't even like make this person.
+[44:25] wouldn't even like make this person. Like I think people think about this as
+[44:26] Like I think people think about this as like employees, but like I would just
+[44:28] like employees, but like I would just think about it as like jobs to be done.
+[44:31] think about it as like jobs to be done. Like what was the human doing?
+[44:33] Like what was the human doing? And how am I turning that into code,
+[44:34] And how am I turning that into code, right?
+[44:35] right? Like you don't need God in a box to run
+[44:37] Like you don't need God in a box to run a Facebook ads account. It's actually a
+[44:38] a Facebook ads account. It's actually a terrible way to run a Facebook ads
+[44:40] terrible way to run a Facebook ads account.
+[44:41] account. Um how do I know? We did this
+[44:44] Um how do I know? We did this multiple companies and it's absolutely
+[44:46] multiple companies and it's absolutely terrible. Um the better way is like
+[44:48] terrible. Um the better way is like what's the top 1% media buyer doing?
+[44:51] what's the top 1% media buyer doing? How do I go and turn that into code with
+[44:53] How do I go and turn that into code with a thinking loop, with a live data stream
+[44:55] a thinking loop, with a live data stream that it's making decisions on top of.
+[44:57] that it's making decisions on top of. That's actually what an agent, you know,
+[44:59] That's actually what an agent, you know, a live autonomous agent ends up being.
+[45:01] a live autonomous agent ends up being. But to your point, yeah, absolutely.
+[45:03] But to your point, yeah, absolutely. Like you could just add a step to the
+[45:04] Like you could just add a step to the workflow that I just described. I'm
+[45:06] workflow that I just described. I'm going to like ship the skill literally
+[45:07] going to like ship the skill literally right after this. I'm going to make this
+[45:09] right after this. I'm going to make this update where it basically will look at
+[45:11] update where it basically will look at the motion graphics frame by frame and
+[45:13] the motion graphics frame by frame and it's like, oh, here's these adjustments
+[45:14] it's like, oh, here's these adjustments that we need to make so that it matches.
+[45:16] that we need to make so that it matches. Doesn't, you know,
+[45:17] Doesn't, you know, you can have a gate within there as
+[45:18] you can have a gate within there as well. Like if it doesn't meet this
+[45:20] well. Like if it doesn't meet this quality standard, then, you know, it has
+[45:22] quality standard, then, you know, it has to go through another loop.
+[45:23] to go through another loop. This is actually how we do a static
+[45:25] This is actually how we do a static creative generation for um
+[45:27] creative generation for um any like regulated markets. Like for
+[45:29] any like regulated markets. Like for example, we have clients that are in
+[45:30] example, we have clients that are in financial. Um and for them uh like, you
+[45:34] financial. Um and for them uh like, you know, they they basically have all these
+[45:36] know, they they basically have all these approval processes. There's things they
+[45:37] approval processes. There's things they can and can't say. So we have an agent
+[45:39] can and can't say. So we have an agent that like is a
+[45:40] that like is a basically an image model that's like
+[45:42] basically an image model that's like looking at this like
+[45:44] looking at this like here's all these things that we can,
+[45:45] here's all these things that we can, can't do, can't promise, etc. And it
+[45:48] can't do, can't promise, etc. And it goes in a
+[45:49] goes in a like recursive loop modifying the
+[45:51] like recursive loop modifying the creative based off of that. So creative,
+[45:53] creative based off of that. So creative, you know, one gets made
+[45:56] you know, one gets made vision model looks, yes, no.
+[45:58] vision model looks, yes, no. Okay, send it back, make these changes.
+[46:00] Okay, send it back, make these changes. Yes, no, and it just goes, you know. We
+[46:02] Yes, no, and it just goes, you know. We can typically get it in like two to
+[46:03] can typically get it in like two to three. So it's it's like you don't have
+[46:05] three. So it's it's like you don't have a lot. But ChatGPT image
+[46:07] a lot. But ChatGPT image uh 2.5 is like an incredible graphic
+[46:10] uh 2.5 is like an incredible graphic designer like for specific
+[46:12] designer like for specific modifications. Like it it we've just
+[46:14] modifications. Like it it we've just found that it's like very good at
+[46:16] found that it's like very good at keeping like the original image rather
+[46:17] keeping like the original image rather than remixing it again.
+[46:19] than remixing it again. And all of these things are going to get
+[46:21] And all of these things are going to get better, right? Like yeah, is
+[46:23] better, right? Like yeah, is does a random seed dance generation
+[46:26] does a random seed dance generation like, you know, one out of 50 suck and
+[46:28] like, you know, one out of 50 suck and it just like is still garbled nonsense?
+[46:30] it just like is still garbled nonsense? Absolutely. Will this continue to
+[46:31] Absolutely. Will this continue to improve? Yes. Does it matter right now?
+[46:34] improve? Yes. Does it matter right now? Because the cost is so much. Like this
+[46:35] Because the cost is so much. Like this is the discrepancy, right? It's like
+[46:37] is the discrepancy, right? It's like again, I can pay $500
+[46:39] again, I can pay $500 or we'll say 300. Maybe you get this
+[46:41] or we'll say 300. Maybe you get this like all, you know, correctly done.
+[46:43] like all, you know, correctly done. Be $300 to have the UGC creator, a
+[46:45] Be $300 to have the UGC creator, a motion graphics person, you know,
+[46:47] motion graphics person, you know, actually do this. Or in contrast, I can
+[46:50] actually do this. Or in contrast, I can go and pay $4.
+[46:52] go and pay $4. And
+[46:53] And 95% is good out the other side. And the
+[46:55] 95% is good out the other side. And the funniest part with all this is like
+[46:56] funniest part with all this is like we'll see these AI avatars sometimes
+[46:59] we'll see these AI avatars sometimes perform better, same script read,
+[47:02] perform better, same script read, than the human.
+[47:03] than the human. &gt;&gt; Right.
+[47:03] &gt;&gt; Right. &gt;&gt; And it's like people are like, well,
+[47:04] &gt;&gt; And it's like people are like, well, why? And it's like, I don't know why. It
+[47:06] why? And it's like, I don't know why. It just hits. And And that's the game
+[47:08] just hits. And And that's the game anymore, especially on Facebook ads with
+[47:10] anymore, especially on Facebook ads with Andromeda, right? It's like what it
+[47:12] Andromeda, right? It's like what it comes down to is like you're just
+[47:13] comes down to is like you're just feeding the beast. You're feeding the
+[47:14] feeding the beast. You're feeding the machine. It is smarter than you. It is
+[47:16] machine. It is smarter than you. It is more capable than more capable than you.
+[47:18] more capable than more capable than you. And there's more than anybody else in
+[47:21] And there's more than anybody else in this world, right?
+[47:22] this world, right? And it will just show the right ad to
+[47:24] And it will just show the right ad to the right person.
+[47:26] the right person. All you have to do is give it like
+[47:27] All you have to do is give it like creative velocity. I mean, there's a lot
+[47:29] creative velocity. I mean, there's a lot of the work that we're doing right now
+[47:30] of the work that we're doing right now is like companies are like sweet. Like
+[47:32] is like companies are like sweet. Like we were shipping 10 ads a month. And
+[47:34] we were shipping 10 ads a month. And we're like, awesome. Like let's go to
+[47:36] we're like, awesome. Like let's go to 300
+[47:38] 300 tomorrow. [laughter] We'll just ship a
+[47:40] tomorrow. [laughter] We'll just ship a cohort of 30, right? And you know, it it
+[47:43] cohort of 30, right? And you know, it it depends on the ad budget size and all
+[47:45] depends on the ad budget size and all these pieces, but like and your ad
+[47:47] these pieces, but like and your ad budget in the CPL, like there's like a
+[47:49] budget in the CPL, like there's like a formula for like how many ads should I
+[47:50] formula for like how many ads should I ship based off of this that actually
+[47:52] ship based off of this that actually gets through testing and these pieces.
+[47:53] gets through testing and these pieces. But I mean, we'll see this especially
+[47:55] But I mean, we'll see this especially for software companies where it's like
+[47:56] for software companies where it's like we'll ship a cohort of 30 and like an ad
+[47:58] we'll ship a cohort of 30 and like an ad will get like two conversions, like two
+[48:00] will get like two conversions, like two demos booked at like
+[48:02] demos booked at like you know, $50 and maybe their average is
+[48:04] you know, $50 and maybe their average is like 150. And then it would just stop
+[48:06] like 150. And then it would just stop spending on that ad cuz Facebook found
+[48:08] spending on that ad cuz Facebook found the two people that will convert. And
+[48:10] the two people that will convert. And then it's like, all right, cool, we're
+[48:11] then it's like, all right, cool, we're done here, right? Let's move on to the
+[48:13] done here, right? Let's move on to the other set pieces. And so again, you just
+[48:15] other set pieces. And so again, you just have to like feed this machine. And
+[48:17] have to like feed this machine. And everything that I've talked about is how
+[48:18] everything that I've talked about is how you actually feed this machine.
+[48:21] you actually feed this machine. Like how do you give your agent
+[48:23] Like how do you give your agent the necessary resources to be able to go
+[48:26] the necessary resources to be able to go and do this? So now we ship those ads,
+[48:28] and do this? So now we ship those ads, right? We upload those in the Facebook.
+[48:30] right? We upload those in the Facebook. Because I have the data solution,
+[48:32] Because I have the data solution, I can be like,
+[48:34] I can be like, what is working?
+[48:36] what is working? And all of this is just code, right? All
+[48:38] And all of this is just code, right? All this is just code and tokens. When I'm
+[48:40] this is just code and tokens. When I'm sending like here, let we can do this
+[48:41] sending like here, let we can do this right now, but like when I'm sending
+[48:43] right now, but like when I'm sending that prompt to seed dance to generate
+[48:45] that prompt to seed dance to generate the ad, right? It's just a JSON blob.
+[48:49] the ad, right? It's just a JSON blob. It's just code that's being sent.
+[48:51] It's just code that's being sent. I can store that JSON blob in a
+[48:53] I can store that JSON blob in a database.
+[48:55] database. And I have literally like at, you know,
+[48:58] And I have literally like at, you know, the cellular level breakdown of like
+[49:00] the cellular level breakdown of like what is this ad.
+[49:02] what is this ad. I can tie the data on Facebook directly
+[49:05] I can tie the data on Facebook directly to that ad, that JSON blob. And now
+[49:07] to that ad, that JSON blob. And now imagine that for a thousand ads, right?
+[49:09] imagine that for a thousand ads, right? And that's the scale that this is
+[49:10] And that's the scale that this is getting to. This is the game that's
+[49:11] getting to. This is the game that's happening. This is like why you have to
+[49:13] happening. This is like why you have to do this. This is where every company is
+[49:15] do this. This is where every company is going to be in five years. Like you're
+[49:17] going to be in five years. Like you're going to have to do this to compete.
+[49:18] going to have to do this to compete. &gt;&gt; Yeah.
+[49:19] &gt;&gt; Yeah. &gt;&gt; You will not be able to win unless you
+[49:20] &gt;&gt; You will not be able to win unless you do this
+[49:22] do this basically have the infrastructure and
+[49:24] basically have the infrastructure and then like have the engineering talent to
+[49:26] then like have the engineering talent to be able to do this work. So.
+[49:27] be able to do this work. So. &gt;&gt; The the one step I would add
+[49:30] &gt;&gt; The the one step I would add on the creative director piece, like
+[49:32] on the creative director piece, like what I would be doing if I was creating
+[49:34] what I would be doing if I was creating this and I'm I'm going to go and like
+[49:36] this and I'm I'm going to go and like build this system
+[49:38] build this system is
+[49:39] is have your creative director agent go go
+[49:42] have your creative director agent go go and ingest like
+[49:44] and ingest like David Ogilvy's books and a hundred of
+[49:47] David Ogilvy's books and a hundred of the best
+[49:48] the best you know, YouTube podcasts over the last
+[49:50] you know, YouTube podcasts over the last 24 months of the world's best creative
+[49:54] 24 months of the world's best creative ad people and their podcasts and go and
+[49:56] ad people and their podcasts and go and like
+[49:57] like now now you understand all the
+[49:59] now now you understand all the fundamental techniques. That's one. And
+[50:01] fundamental techniques. That's one. And then two,
+[50:02] then two, the human being,
+[50:04] the human being, you know, going back to the swipe
+[50:05] you know, going back to the swipe warehouse, how do you create like a
+[50:07] warehouse, how do you create like a swipe warehouse of just like tons of
+[50:09] swipe warehouse of just like tons of really cool examples and interesting
+[50:11] really cool examples and interesting examples
+[50:12] examples that you're just constantly adding to?
+[50:14] that you're just constantly adding to? And there's a bunch of tools that you
+[50:15] And there's a bunch of tools that you can use to manage that. You can use like
+[50:18] can use to manage that. You can use like I think sublime.app is one.
+[50:20] I think sublime.app is one. Uh you know, Cosmos.
+[50:21] Uh you know, Cosmos. &gt;&gt; want to make it multiplayer, this is In
+[50:23] &gt;&gt; want to make it multiplayer, this is In Graft. Again, I'm going to do this plug.
+[50:25] Graft. Again, I'm going to do this plug. Like sweet. You want to ship a tool to
+[50:26] Like sweet. You want to ship a tool to your whole team. Like we have a Series A
+[50:28] your whole team. Like we have a Series A startup that like five people are
+[50:29] startup that like five people are working on the accounts across marketing
+[50:31] working on the accounts across marketing and sales and like as they discover new
+[50:33] and sales and like as they discover new workflows and things, they just upload
+[50:35] workflows and things, they just upload it into it and it now their whole team
+[50:37] it into it and it now their whole team has access to it and all of the tool
+[50:38] has access to it and all of the tool usage and all of the data usage. All of
+[50:41] usage and all of the data usage. All of that is there. Um yes, that like repo of
+[50:44] that is there. Um yes, that like repo of that storage of knowledge, like that is
+[50:46] that storage of knowledge, like that is one of the most valuable things that you
+[50:47] one of the most valuable things that you can do. So.
+[50:48] can do. So. &gt;&gt; Yeah. Is there anything you haven't
+[50:50] &gt;&gt; Yeah. Is there anything you haven't shown that you want to show or is that
+[50:52] shown that you want to show or is that it?
+[50:53] it? &gt;&gt; Maybe we do another one though, G, of
+[50:55] &gt;&gt; Maybe we do another one though, G, of like I come back and we'll do like an
+[50:56] like I come back and we'll do like an outbound version of this. Like how do I
+[50:58] outbound version of this. Like how do I build a total addressable market map and
+[51:01] build a total addressable market map and how do I go and find all of their emails
+[51:02] how do I go and find all of their emails using a waterfall enrichment? And how do
+[51:04] using a waterfall enrichment? And how do I get an agent like Grockbot to go and
+[51:06] I get an agent like Grockbot to go and cold email all of these people, right?
+[51:08] cold email all of these people, right? What are the What's the environment that
+[51:10] What are the What's the environment that it needs to do that?
+[51:11] it needs to do that? We can do that as well. We can do it for
+[51:13] We can do that as well. We can do it for SEO. Like we can do a whole series on
+[51:15] SEO. Like we can do a whole series on this if that's something that the
+[51:16] this if that's something that the audience is interested in. Let Greg know
+[51:18] audience is interested in. Let Greg know below if that's what you want. I will
+[51:20] below if that's what you want. I will come and teach you literally how to be a
+[51:22] come and teach you literally how to be a marketing engineer anytime that you guys
+[51:25] marketing engineer anytime that you guys want me back on the show. So
+[51:27] want me back on the show. So &gt;&gt; Amazing. All right. Well, thank you,
+[51:28] &gt;&gt; Amazing. All right. Well, thank you, Cody. This has been incredible.
+[51:30] Cody. This has been incredible. &gt;&gt; Yeah. Gee, one other shout out if you
+[51:32] &gt;&gt; Yeah. Gee, one other shout out if you don't mind. I'm in San Francisco for the
+[51:34] don't mind. I'm in San Francisco for the next two weeks. We're raising our seed
+[51:35] next two weeks. We're raising our seed round for Graft.
+[51:37] round for Graft. If any of what I just described
+[51:39] If any of what I just described resonates with you and this idea that
+[51:41] resonates with you and this idea that like there needs to be a cloud for
+[51:43] like there needs to be a cloud for marketing engineering, that is what we
+[51:45] marketing engineering, that is what we are here for and that is what we are
+[51:46] are here for and that is what we are building. Reach out on Twitter. You can
+[51:49] building. Reach out on Twitter. You can find me at @ Cody Schneider and you can
+[51:52] find me at @ Cody Schneider and you can literally ride along as we do this, you
+[51:54] literally ride along as we do this, you know, basically front raise or just
+[51:56] know, basically front raise or just turning it into an event. So cheers.
+[51:57] turning it into an event. So cheers. Thank you, man.
+[51:58] Thank you, man. &gt;&gt; Love it. Thank you, Cody.
+```
+
+---

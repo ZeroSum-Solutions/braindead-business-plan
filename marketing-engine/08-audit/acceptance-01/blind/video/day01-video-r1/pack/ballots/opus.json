@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "At t=0.5s the caption 'Nothing works yet.' and the headline 'Nothing works yet. We start anyway.' state the premise at once. The second headline line is still motion-blurred, and there is no face to tell the viewer who is speaking."
+        },
+        "pacing_structure": {
+          "at": "t=13.0s",
+          "note": "Captions change every 2.5s. The setup (nothing works, three friends, no name) turns at 8–13s to 'Our daily loop: Film, Cut' and 'Checks we ran', then pays off with the question at 20.5s."
+        },
+        "phone_readability": {
+          "at": "010.png",
+          "note": "The smallest text, the mono caps 'TOMORROW: DAY TWO. SAME DESK.' and 'ONE QUESTION', is about 18px on a 720px-wide frame and sits over legible grey code. Busy terminal text behind the captions lowers contrast."
+        },
+        "truthful_proof": {
+          "at": "006.png",
+          "note": "The 'CHECKS WE RAN: Doctor, Secrets scan' list sits over real terminal output ([ok] budget, hosts, child-env). That is a real screen, but the brief's proof is a founder on camera, and no person ever appears."
+        },
+        "visual_continuity": {
+          "at": "004.png",
+          "note": "The DAY 01 chip, purple accent word and lower caption position here match 001.png and 010.png exactly. One system holds throughout. Minor note: the chip sits on top of code lines."
+        },
+        "voice": {
+          "at": "010.png",
+          "note": "'Tomorrow: day two. Same desk.' and 'Nothing works yet. We start anyway.' have a specific point of view. Still, no speaker is on screen and no transcript is supplied, so it reads as edited captions, not a founder talking."
+        }
+      },
+      "last_third": "It lands on a real, single ask: the large serif 'What should we build next?' with a day-two promise underneath.",
+      "last_third_at": "009.png",
+      "saw": "A 22-second vertical video of kinetic serif and sans captions over a dimmed real terminal session (engine doctor, secrets scan, git log). It carries a DAY 01 chip and builds from 'Nothing works yet. We start anyway.' to the closing question 'What should we build next?'. No founder appears on camera at any point.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "It opens on 'THE #1 BEST SOLUTION' / 'The number one best solution in the world'. That misleads a viewer about a company where nothing works yet."
+        },
+        "pacing_structure": {
+          "at": "t=8s",
+          "note": "Static claim cards change every 6s. There is no setup, turn or payoff."
+        },
+        "phone_readability": {
+          "at": "007.png",
+          "note": "This is a landscape frame on a vertical phone. The centered 'JOIN NOW' gets small when letterboxed."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "'TRUSTED BY MILLIONS' is an unproven and, for this brief, false claim with nothing shown."
+        },
+        "visual_continuity": {
+          "at": "005.png",
+          "note": "The yellow-on-black centered type matches 001.png. It is consistent but generic."
+        },
+        "voice": {
+          "at": "004.png",
+          "note": "'Revolutionary, game changing technology' is stock hype, not a founder's voice."
+        }
+      },
+      "last_third": "It ends on 'JOIN NOW', a hard sell CTA instead of the honest question the brief asks for.",
+      "last_third_at": "007.png",
+      "saw": "A landscape 16:9 black slideshow of centered yellow all-caps hype claims: '#1 Best Solution', '10X Your Results', 'Trusted By Millions', 'Guaranteed Success', 'Join Now'. A matching voice-over reads them.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "It opens on a literal 'Company Name' placeholder title card with 'Welcome to Company Name'. That is a title intro with no content."
+        },
+        "pacing_structure": {
+          "at": "t=8s",
+          "note": "Static cards change every 6s in a corporate brochure order. There is no setup, turn or payoff."
+        },
+        "phone_readability": {
+          "at": "007.png",
+          "note": "This is a landscape frame on a vertical phone. The centered dark heading 'Thank You' shrinks when letterboxed."
+        },
+        "truthful_proof": {
+          "at": "004.png",
+          "note": "'Our Services' over the spoken line 'Our services include solutions' shows nothing real."
+        },
+        "visual_continuity": {
+          "at": "006.png",
+          "note": "The white card and blue border match 001.png. It is consistent but an unedited template."
+        },
+        "voice": {
+          "at": "003.png",
+          "note": "'Our values are integrity and innovation' is brand boilerplate, not a person speaking."
+        }
+      },
+      "last_third": "It closes on 'Contact Us' then 'Thank You for watching', fading out with no question.",
+      "last_third_at": "007.png",
+      "saw": "A landscape 16:9 white slide deck with a blue border and placeholder headings: 'Company Name', 'Our Mission', 'Our Values', 'Our Services', 'Why Choose Us', 'Contact Us', 'Thank You'. The voice-over is boilerplate.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "The open is 'Are you READY to level up?' with the line 'Hey guys, are you ready to level up your business?'. It says nothing about a new company or three friends."
+        },
+        "pacing_structure": {
+          "at": "t=8s",
+          "note": "Each static card holds for about 6s from 8s on. There is no turn or payoff, just stacked platitudes."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "The format is landscape, not vertical, so on a phone it letterboxes and the centered type shrinks. The smallest text, 'full potential', ends up small."
+        },
+        "truthful_proof": {
+          "at": "002.png",
+          "note": "A lone rocket emoji on a gradient is pure decoration. Nothing real is shown."
+        },
+        "visual_continuity": {
+          "at": "004.png",
+          "note": "The gradient and centered white type are the same as 001.png. It is consistent but a stock template look."
+        },
+        "voice": {
+          "at": "005.png",
+          "note": "'Success starts with a mindset shift' is generic influencer copy that anyone could say."
+        }
+      },
+      "last_third": "It ends on 'Like and subscribe!', a generic platform CTA, not an honest question.",
+      "last_third_at": "007.png",
+      "saw": "A landscape 16:9 purple-to-blue gradient slideshow of centered white motivational captions plus a rocket emoji. The spoken script is generic ('Hey guys, are you ready to level up your business?… like and subscribe').",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "At t=0.5s the screen is a dense log ('[ok ] child-env … hyperframes-golden-diff … git log --oneline'). A stranger gets no idea what this is or why to stay."
+        },
+        "pacing_structure": {
+          "at": "t=13.0s",
+          "note": "The scrolling output changes, but there is no setup, turn or payoff. 10.5–15.5s is just more log text."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "The smallest text is the roughly 20px pink JSON wrap ('ive': 80, 'rehearsal': 78}). Lines break mid-word ('machin / e') and the frame is wall-to-wall text that no one can read at phone speed."
+        },
+        "truthful_proof": {
+          "at": "006.png",
+          "note": "This is a real CLI listing (gate, handoff, intel, judge, 'qc (no cli.py yet)'), so the screen is real. It shows no founder and does not prove any point the brief asks for."
+        },
+        "visual_continuity": {
+          "at": "007.png",
+          "note": "The same black terminal, mono font and REC 02:22.8 bar match 001.png. Framing is stable, but the jump cuts in the REC clock skip minutes."
+        },
+        "voice": {
+          "at": "005.png",
+          "note": "There is no spoken or written line from any person. The only words are command output such as '$ engine scan secr'."
+        }
+      },
+      "last_third": "It ends on a models-audit JSON allow/deny list with no question or ask, so it fades out.",
+      "last_third_at": "011.png",
+      "saw": "A 25-second vertical screen recording of a terminal scrolling through engine doctor checks, the CLI command list, git log and a models audit. It has no captions, no person and no question.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 116.786
+  },
+  "modality": "frames",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-video-acaeced3",
+  "pack_sha256": "440cc57dc2f427ad4872e5448dd65fb6e44fd844a8a84df952df3aae8db86fbb",
+  "ranking": [
+    "A",
+    "E",
+    "D",
+    "C",
+    "B"
+  ],
+  "run_id": "judge-20261120T033639Z-c517aa"
+}

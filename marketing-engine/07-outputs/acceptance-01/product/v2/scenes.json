@@ -1,0 +1,490 @@
+{
+  "changed_scenes": [
+    "s05-approve",
+    "c03-approve"
+  ],
+  "encode": {
+    "note": "each scene is one cached constant-bitrate segment; a film is their stream-copy join",
+    "recipe": "cbr9000k-x264-slow-high-gop30-nalhrd-v1"
+  },
+  "flags": {
+    "name_approved": false,
+    "price_approved": false
+  },
+  "formats": {
+    "16x9": {
+      "render": {
+        "audio": {
+          "file": "product-bed-65s.m4a",
+          "sha256": "0e2f4e07b94d813a976d97738d0ba00368258679cc874ce8f59de90691aca1bf"
+        },
+        "duration_s": 65.0,
+        "output": "film-16x9.mp4",
+        "output_sha256": "b37833c7ee2748dd4914cf13fecd9afc7bcf5bf5653d506f95bdf8f7a08c36cc",
+        "proxy": {
+          "bytes": 793317,
+          "file": "proxy-16x9.mp4",
+          "sha256": "44c131247b1d3edad7a15b03eb2d9a7da94c3b7f42a27e8933cc3da7b2b38a68"
+        }
+      },
+      "role": "film",
+      "scenes": [
+        {
+          "claims": [
+            "C01"
+          ],
+          "dur": 5,
+          "headline": "A customer asks. A person *decides.*",
+          "id": "s01-hook",
+          "kicker": "Product film",
+          "kind": "hook",
+          "step": "01 / 08",
+          "support": "Drawn from real captures of the pilot build."
+        },
+        {
+          "capture": "inbox-list",
+          "claims": [
+            "C02"
+          ],
+          "dur": 8,
+          "headline": "Every request, *one place.*",
+          "id": "s02-inbox",
+          "kicker": "The inbox",
+          "kind": "inbox",
+          "step": "02 / 08",
+          "support": "Website requests and replies sit in one thread per customer."
+        },
+        {
+          "capture": "thread-open",
+          "claims": [
+            "C03"
+          ],
+          "dur": 9,
+          "headline": "The request arrives *with its context.*",
+          "id": "s03-thread",
+          "kicker": "The thread",
+          "kind": "thread",
+          "step": "03 / 08",
+          "support": "What the customer asked for, and the showroom visit they already booked."
+        },
+        {
+          "capture": "draft-saved",
+          "claims": [
+            "C04"
+          ],
+          "dur": 10,
+          "headline": "A reply is written, then it *waits.*",
+          "id": "s04-draft",
+          "kicker": "The draft",
+          "kind": "draft",
+          "step": "04 / 08",
+          "support": "Saved as a draft first. Approving queues it for delivery by email."
+        },
+        {
+          "capture": "approved-queued",
+          "claims": [
+            "C05"
+          ],
+          "dur": 10,
+          "headline": "Nothing goes out until a *person approves.*",
+          "id": "s05-approve",
+          "kicker": "The approval",
+          "kind": "approve",
+          "ring": "accent",
+          "step": "05 / 08",
+          "support": "One tap on Approve and queue, and the reply is queued."
+        },
+        {
+          "capture": "agents",
+          "claims": [
+            "C06"
+          ],
+          "dur": 9,
+          "headline": "Helpers draft. *Owners approve.*",
+          "id": "s06-agents",
+          "kicker": "The helpers",
+          "kind": "agents",
+          "step": "06 / 08",
+          "support": "Nothing they write reaches a customer until an owner approves it."
+        },
+        {
+          "capture": "phone-inbox",
+          "claims": [
+            "C07"
+          ],
+          "dur": 8,
+          "headline": "The same inbox, *at phone width.*",
+          "id": "s07-phone",
+          "kicker": "On a phone",
+          "kind": "phone",
+          "step": "07 / 08",
+          "support": "The same threads on a phone-width screen."
+        },
+        {
+          "claims": [
+            "C08"
+          ],
+          "dur": 6,
+          "headline": "A *simplified* recreation of the real build.",
+          "id": "s08-close",
+          "kicker": "Pilot build",
+          "kind": "close",
+          "step": "08 / 08",
+          "support": "Invented business, real captures. The name and the price are not shown yet."
+        }
+      ],
+      "timeline": [
+        {
+          "cached": true,
+          "dur": 5.0,
+          "hash": "025a3cfe69f41aef6645c9d48e1838c4afe285f4ab34319ce923ea3388c232a1",
+          "id": "s01-hook",
+          "kind": "hook",
+          "segment": "s01-hook-025a3cfe69f4.mp4",
+          "segment_sha256": "93951cb715c13c3a8510e0f46545d90c02a0d078755a31f5a009b07525ef8fcc",
+          "start": 0.0
+        },
+        {
+          "cached": true,
+          "dur": 8.0,
+          "hash": "7cb0bd7710b838cf8014aaf4b4bce8b595ea9926cdba1e77573f9d00eddd3bc6",
+          "id": "s02-inbox",
+          "kind": "inbox",
+          "segment": "s02-inbox-7cb0bd7710b8.mp4",
+          "segment_sha256": "7801a22629460514ee2428b5dd7fd3ecf92f153db2dc425ef65a0324f4a6f284",
+          "start": 5.0
+        },
+        {
+          "cached": true,
+          "dur": 9.0,
+          "hash": "398c36422cf1f3fcb6fd5334a48e6c6eef4a149e32ceba43498e1e14308ccd84",
+          "id": "s03-thread",
+          "kind": "thread",
+          "segment": "s03-thread-398c36422cf1.mp4",
+          "segment_sha256": "8624d387975837d6dd93655a9600cee9e0682672bc3002ed61de4c0af7ddfdbd",
+          "start": 13.0
+        },
+        {
+          "cached": true,
+          "dur": 10.0,
+          "hash": "8157643172acd76469d5b83a87fd04ee2dfcaa6f980a0e0ec5bf75be9c755ed8",
+          "id": "s04-draft",
+          "kind": "draft",
+          "segment": "s04-draft-8157643172ac.mp4",
+          "segment_sha256": "31e10c92176cda9e607c0d272d310687d1d48ce096ed9064fcdf4639ffb89090",
+          "start": 22.0
+        },
+        {
+          "cached": true,
+          "dur": 10.0,
+          "hash": "4ed6c33594c6f41a164f1ebae407f92e393255fbe563e87fa2b7df16a6d35a81",
+          "id": "s05-approve",
+          "kind": "approve",
+          "segment": "s05-approve-4ed6c33594c6.mp4",
+          "segment_sha256": "840ba0f34f65dde888d7d3fb8d6f0e81534690c876228dd8ad3881421ac1fb43",
+          "start": 32.0
+        },
+        {
+          "cached": true,
+          "dur": 9.0,
+          "hash": "0ed73b331af8513b23fe340246c9fa7b8a26ddf2958f7397c68190a8351820f8",
+          "id": "s06-agents",
+          "kind": "agents",
+          "segment": "s06-agents-0ed73b331af8.mp4",
+          "segment_sha256": "293c7c2606b2963f9712c2eb641244f58628e823cbf4d3684e54bd79e767131d",
+          "start": 42.0
+        },
+        {
+          "cached": true,
+          "dur": 8.0,
+          "hash": "3a6a86adb0d12611a0d3b7ad5fb85d107ada9ef7f5cc1726059f3c3ae8385fe4",
+          "id": "s07-phone",
+          "kind": "phone",
+          "segment": "s07-phone-3a6a86adb0d1.mp4",
+          "segment_sha256": "e18a08354653523e1169f81fce53c821506baa4f211d8cb04d9d77cf9f1ca454",
+          "start": 51.0
+        },
+        {
+          "cached": true,
+          "dur": 6.0,
+          "hash": "3d9eee13511b83a00023202c6f9f3e36aefe50d35a956efde1f50440f3864273",
+          "id": "s08-close",
+          "kind": "close",
+          "segment": "s08-close-3d9eee13511b.mp4",
+          "segment_sha256": "84deb9cacb7c697165b289d66f54c3517ec4a15afe65542ec5f90279de238a22",
+          "start": 59.0
+        }
+      ]
+    },
+    "1x1": {
+      "render": {
+        "audio": {
+          "file": "product-bed-25s.m4a",
+          "sha256": "c95e9ad903503256fdd82354aba9557af1f2b853f488bca4e54bf39ff295e09f"
+        },
+        "duration_s": 25.0,
+        "output": "film-1x1.mp4",
+        "output_sha256": "4c80463d2ba590fb41589d3d176df6af83c05f4ac384c4fcf27c87833b1e528b",
+        "proxy": {
+          "bytes": 396664,
+          "file": "proxy-1x1.mp4",
+          "sha256": "a2367e3243b95ad5b0e9f15e75346276aa8430936f43255d7cbf0bdcabd4f96a"
+        }
+      },
+      "role": "square",
+      "scenes": [
+        {
+          "claims": [
+            "C01"
+          ],
+          "dur": 4,
+          "headline": "A customer asks. A person *decides.*",
+          "id": "c01-hook",
+          "kicker": "Product film",
+          "kind": "hook",
+          "support": "Drawn from real captures of the pilot build."
+        },
+        {
+          "capture": "draft-saved",
+          "claims": [
+            "C04"
+          ],
+          "dur": 6,
+          "headline": "A reply is written, then it *waits.*",
+          "id": "c02-draft",
+          "kicker": "The draft",
+          "kind": "draft",
+          "support": "Saved as a draft first."
+        },
+        {
+          "capture": "approved-queued",
+          "claims": [
+            "C05"
+          ],
+          "dur": 7,
+          "headline": "Nothing goes out until a *person approves.*",
+          "id": "c03-approve",
+          "kicker": "The approval",
+          "kind": "approve",
+          "ring": "accent",
+          "support": "Approve and queue, and it is queued."
+        },
+        {
+          "capture": "agents",
+          "claims": [
+            "C06"
+          ],
+          "dur": 4,
+          "headline": "Helpers draft. *Owners approve.*",
+          "id": "c04-agents",
+          "kicker": "The helpers",
+          "kind": "agents",
+          "support": "Owners approve what the helpers write."
+        },
+        {
+          "claims": [
+            "C08"
+          ],
+          "dur": 4,
+          "headline": "A *simplified* recreation.",
+          "id": "c05-close",
+          "kicker": "Pilot build",
+          "kind": "close",
+          "support": "Invented business. Name and price not shown yet."
+        }
+      ],
+      "timeline": [
+        {
+          "cached": true,
+          "dur": 4.0,
+          "hash": "f283fb8aa47c8cf2915393ff1e64eee4035c8fc0e083c7cc4e7e4f7441004281",
+          "id": "c01-hook",
+          "kind": "hook",
+          "segment": "c01-hook-f283fb8aa47c.mp4",
+          "segment_sha256": "67ce2bf6f41dfbc2788e118d54d42ede5fa7e10dda2fc5dec9de4476f3d7854f",
+          "start": 0.0
+        },
+        {
+          "cached": true,
+          "dur": 6.0,
+          "hash": "a4f068ea87c24da25da2b5ff25d2ab88f426a57fe76dbc8cbef8890bd1e2a6e6",
+          "id": "c02-draft",
+          "kind": "draft",
+          "segment": "c02-draft-a4f068ea87c2.mp4",
+          "segment_sha256": "d33f7e6116d26207e2c23bd5ea782ff40074a757202917abb3195cbd51ac0acb",
+          "start": 4.0
+        },
+        {
+          "cached": true,
+          "dur": 7.0,
+          "hash": "811f54884a5fb2d088f5bffe69da08e4c3ccc6f644bf0b8476a768ab86b8c41f",
+          "id": "c03-approve",
+          "kind": "approve",
+          "segment": "c03-approve-811f54884a5f.mp4",
+          "segment_sha256": "b4aca9f34eca9ac4fd45a96bb039764219704314f3a0360feecb712e877f0bb4",
+          "start": 10.0
+        },
+        {
+          "cached": true,
+          "dur": 4.0,
+          "hash": "04f0cc0920dad3d76310cd535340c6f56aa88ec2ebdec992cccda01f92a6151a",
+          "id": "c04-agents",
+          "kind": "agents",
+          "segment": "c04-agents-04f0cc0920da.mp4",
+          "segment_sha256": "44adc6d676d4c285ae391d15e6d2fb6ac3e394a0023019416d59fd3caf4b233c",
+          "start": 17.0
+        },
+        {
+          "cached": true,
+          "dur": 4.0,
+          "hash": "1650265627961cc32d031aa7cfa61f309a44edb70b7ecdf90dea16c7664b2895",
+          "id": "c05-close",
+          "kind": "close",
+          "segment": "c05-close-165026562796.mp4",
+          "segment_sha256": "3e32dddb456baa2b332f0136a1c82dbce3a06e11acea151cda7c75e64bd93bc3",
+          "start": 21.0
+        }
+      ]
+    },
+    "9x16": {
+      "render": {
+        "audio": {
+          "file": "product-bed-25s.m4a",
+          "sha256": "c95e9ad903503256fdd82354aba9557af1f2b853f488bca4e54bf39ff295e09f"
+        },
+        "duration_s": 25.0,
+        "output": "vertical-9x16.mp4",
+        "output_sha256": "79e0bfab71fcef212b1d6d0aa9b4ff96b0bf48eb91abd1dcb73ded4157acf035",
+        "proxy": {
+          "bytes": 408078,
+          "file": "proxy-9x16.mp4",
+          "sha256": "27c481134840595b2cde6d781789ea326d5ec43ebde6d360ec333e5e862a31ab"
+        }
+      },
+      "role": "cutdown",
+      "scenes": [
+        {
+          "claims": [
+            "C01"
+          ],
+          "dur": 4,
+          "headline": "A customer asks. A person *decides.*",
+          "id": "c01-hook",
+          "kicker": "Product film",
+          "kind": "hook",
+          "support": "Drawn from real captures of the pilot build."
+        },
+        {
+          "capture": "draft-saved",
+          "claims": [
+            "C04"
+          ],
+          "dur": 6,
+          "headline": "A reply is written, then it *waits.*",
+          "id": "c02-draft",
+          "kicker": "The draft",
+          "kind": "draft",
+          "support": "Saved as a draft first."
+        },
+        {
+          "capture": "approved-queued",
+          "claims": [
+            "C05"
+          ],
+          "dur": 7,
+          "headline": "Nothing goes out until a *person approves.*",
+          "id": "c03-approve",
+          "kicker": "The approval",
+          "kind": "approve",
+          "ring": "accent",
+          "support": "Approve and queue, and it is queued."
+        },
+        {
+          "capture": "agents",
+          "claims": [
+            "C06"
+          ],
+          "dur": 4,
+          "headline": "Helpers draft. *Owners approve.*",
+          "id": "c04-agents",
+          "kicker": "The helpers",
+          "kind": "agents",
+          "support": "Owners approve what the helpers write."
+        },
+        {
+          "claims": [
+            "C08"
+          ],
+          "dur": 4,
+          "headline": "A *simplified* recreation.",
+          "id": "c05-close",
+          "kicker": "Pilot build",
+          "kind": "close",
+          "support": "Invented business. Name and price not shown yet."
+        }
+      ],
+      "timeline": [
+        {
+          "cached": true,
+          "dur": 4.0,
+          "hash": "3a624f9d91f70b3d4122045148bd626fee295a13679c8e4fabfa259972351e23",
+          "id": "c01-hook",
+          "kind": "hook",
+          "segment": "c01-hook-3a624f9d91f7.mp4",
+          "segment_sha256": "16d7e6e17ce0a5e6824f0213889099228b16356dc583e4f31d51d0fcbb4995fa",
+          "start": 0.0
+        },
+        {
+          "cached": true,
+          "dur": 6.0,
+          "hash": "cb90c7063adcc4d4eb17d4f3dba854a5e58b42a06d052f54c099f52652b9c9f3",
+          "id": "c02-draft",
+          "kind": "draft",
+          "segment": "c02-draft-cb90c7063adc.mp4",
+          "segment_sha256": "c31316c19d9cd21b069faf3473fc12def6a618a8ee2e31d5a8a332331f688e6f",
+          "start": 4.0
+        },
+        {
+          "cached": true,
+          "dur": 7.0,
+          "hash": "d757e72244b98424ed7f2768f6385220b1adb68cc1197ebbb226d3d4e1fef977",
+          "id": "c03-approve",
+          "kind": "approve",
+          "segment": "c03-approve-d757e72244b9.mp4",
+          "segment_sha256": "7c2d93bf1900bb13b2e69efabdc1837d319ef8198bc2a8b32cdba296e198304e",
+          "start": 10.0
+        },
+        {
+          "cached": true,
+          "dur": 4.0,
+          "hash": "f27100134c6d3d9efbe00bcab016df61a7bcfe7da84abea0a809d89193510204",
+          "id": "c04-agents",
+          "kind": "agents",
+          "segment": "c04-agents-f27100134c6d.mp4",
+          "segment_sha256": "b0f0a4eb1db3e472145a1e561b691f6e0957c6175c013c769b8fc304ed4c482c",
+          "start": 17.0
+        },
+        {
+          "cached": true,
+          "dur": 4.0,
+          "hash": "eda9759d241ccb1a418b522e07413158162061ea130fc938be8c7dd54cf7be6d",
+          "id": "c05-close",
+          "kind": "close",
+          "segment": "c05-close-eda9759d241c.mp4",
+          "segment_sha256": "7b853662206a498203036805210da4dcd60b5688d277b9fcdc8c9dce79423fd5",
+          "start": 21.0
+        }
+      ]
+    }
+  },
+  "fps": 30,
+  "note": "reviewer-note.md",
+  "note_sha256": "4117b589b59a358ca5685b48f1c4f2298410f5c36ab36bab032f042bfabb3db1",
+  "parent": {
+    "scenes_sha256": "a78d51ce043cd89de6739d02949f05ed79bac89479fbca7e647860f3ebf06ddb",
+    "version": "v1"
+  },
+  "schema": "product-scenes-1",
+  "template": "product-v1",
+  "version": "v2"
+}

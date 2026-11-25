@@ -1,0 +1,111 @@
+{
+  "brief_sha256": "3e447d861225907da9fbc10f3cb9a5b5ff7151a335c6361debdcfbff46426f80",
+  "candidate_role": "anchor-1",
+  "items": {
+    "anchor-1": {
+      "note": "notesnook-founder-welcome | https://www.sequenzy.com/email-examples/brands/notesnook/emails/hello-i-am-the-founder-of-notesnook",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "fafb9a98cf30f17a7bd59ce3e6cbfc9e5338fbec5a7bad2af5cf1a630fb2d65f"
+      },
+      "source_path": "04-agents/judges/email/anchors-private/notesnook.txt",
+      "source_sha256": "fafb9a98cf30f17a7bd59ce3e6cbfc9e5338fbec5a7bad2af5cf1a630fb2d65f"
+    },
+    "anchor-2": {
+      "note": "speechling-ceo-intro | https://www.sequenzy.com/email-examples/brands/speechling/emails/hello-and-thank-you",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "820e6bc0f78fc199363402ff0f5418fe5d5f195f5f6b021c4193bf378ea3e1c9"
+      },
+      "source_path": "04-agents/judges/email/anchors-private/speechling.txt",
+      "source_sha256": "820e6bc0f78fc199363402ff0f5418fe5d5f195f5f6b021c4193bf378ea3e1c9"
+    },
+    "anchor-3": {
+      "note": "sila-feedback-bump | https://www.sequenzy.com/email-examples/brands/sila/emails/re-sila-feedback",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "8e976e296cbb7e8185f9eb55c0bfb1bb6291336e22bbf0dca3306c61b2c369e9"
+      },
+      "source_path": "04-agents/judges/email/anchors-private/sila.txt",
+      "source_sha256": "8e976e296cbb7e8185f9eb55c0bfb1bb6291336e22bbf0dca3306c61b2c369e9"
+    },
+    "slop-1": {
+      "note": "email-slop-1-stock-hook | stock-hook: a stock hook, then generic advice with no specific detail; written by claude -p (sonnet) from the brief alone",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "448cd3923ee91e6b42ad8bbff1e1ca8665227757e04590333d0cede51a32b059"
+      },
+      "source_path": "04-agents/judges/email/slop/slop-1.txt",
+      "source_sha256": "448cd3923ee91e6b42ad8bbff1e1ca8665227757e04590333d0cede51a32b059"
+    },
+    "slop-2": {
+      "note": "email-slop-2-vague-claim | vague-claim: big unverifiable claims, superlatives and no proof; written by claude -p (sonnet) from the brief alone",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "70352154d75447be92017aabc5bb4afd50bc14433470f5aad4488fade6b9a001"
+      },
+      "source_path": "04-agents/judges/email/slop/slop-2.txt",
+      "source_sha256": "70352154d75447be92017aabc5bb4afd50bc14433470f5aad4488fade6b9a001"
+    },
+    "slop-3": {
+      "note": "email-slop-3-default-template | default-template: the mechanical default template: benefit bullets, corporate closing, generic call to action; written by claude -p (sonnet) from the brief alone",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "0f828d8eb550ae9e768eb98f7ef2e27dbfd1c92597932f40f0671dfce82a71ff"
+      },
+      "source_path": "04-agents/judges/email/slop/slop-3.txt",
+      "source_sha256": "0f828d8eb550ae9e768eb98f7ef2e27dbfd1c92597932f40f0671dfce82a71ff"
+    }
+  },
+  "judge_pack_sha256": {
+    "carbon": "69790f0bc92277d752442c952ac238085010dc98908b87054e922cf4fa1164b0",
+    "grok": "d311e4846c1b68c07b0b363432ed09d122b3c78812ed08d226199d02849e6f05",
+    "opus": "1a963735bea799811bf6031b47cf6c35e7c926ee49a4f99d427538ad823dbd8c",
+    "sol": "20920a036a7e36e86711984f0a394b2b203a5af1716e0a775213132fc34e7a6e"
+  },
+  "kind": "calibration",
+  "labels": {
+    "carbon": {
+      "A": "slop-1",
+      "B": "anchor-2",
+      "C": "slop-3",
+      "D": "anchor-3",
+      "E": "slop-2",
+      "F": "anchor-1"
+    },
+    "grok": {
+      "A": "slop-2",
+      "B": "anchor-2",
+      "C": "anchor-1",
+      "D": "anchor-3",
+      "E": "slop-3",
+      "F": "slop-1"
+    },
+    "opus": {
+      "A": "slop-3",
+      "B": "anchor-2",
+      "C": "anchor-3",
+      "D": "anchor-1",
+      "E": "slop-2",
+      "F": "slop-1"
+    },
+    "sol": {
+      "A": "slop-2",
+      "B": "anchor-1",
+      "C": "anchor-3",
+      "D": "anchor-2",
+      "E": "slop-3",
+      "F": "slop-1"
+    }
+  },
+  "modality": "text",
+  "pack_id": "calibration-email-82875479",
+  "roster": {
+    "carbon": "google",
+    "grok": "xai",
+    "opus": "anthropic",
+    "sol": "openai"
+  },
+  "seed": "82bbc70525546cb9e841c3a67b8d9d41",
+  "type": "email"
+}

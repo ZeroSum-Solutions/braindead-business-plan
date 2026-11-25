@@ -1,0 +1,196 @@
+{
+ "version": "seeds-v1",
+ "pillars": {
+  "story": "The day-by-day arc: who we are, what we are building, what broke.",
+  "decisions": "A real argument or choice between the three of us and how it turned out.",
+  "aeo": "Getting found by AI answers: what we test on our own site and what we learn.",
+  "build": "Behind the screen: agents, code and the product as it is today.",
+  "human": "People moments: a laugh, a failure, a Thanksgiving. Short and unpolished."
+ },
+ "topics": [
+  "ai agent income",
+  "ai agents for small business",
+  "ai search and aeo",
+  "indie saas building",
+  "founder decisions",
+  "agent tooling and protocols",
+  "ai video and content",
+  "model releases",
+  "building in public",
+  "automation for small business",
+  "developer workflow with ai",
+  "short form content craft"
+ ],
+ "blog_feeds": [
+  [
+   "simonwillison.net",
+   "https://simonwillison.net/atom/everything/"
+  ],
+  [
+   "latent.space",
+   "https://www.latent.space/feed"
+  ],
+  [
+   "lennysnewsletter.com",
+   "https://www.lennysnewsletter.com/feed"
+  ],
+  [
+   "pragmaticengineer.com",
+   "https://newsletter.pragmaticengineer.com/feed"
+  ],
+  [
+   "ahrefs.com",
+   "https://ahrefs.com/blog/feed/"
+  ],
+  [
+   "sparktoro.com",
+   "https://sparktoro.com/blog/feed/"
+  ],
+  [
+   "searchenginejournal.com",
+   "https://www.searchenginejournal.com/feed/"
+  ],
+  [
+   "oneusefulthing.org",
+   "https://www.oneusefulthing.org/feed"
+  ],
+  [
+   "developers.google.com",
+   "https://developers.google.com/search/blog/feed.xml"
+  ],
+  [
+   "techcrunch.com",
+   "https://techcrunch.com/category/artificial-intelligence/feed/"
+  ],
+  [
+   "theverge.com",
+   "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+  ],
+  [
+   "interconnects.ai",
+   "https://www.interconnects.ai/feed"
+  ],
+  [
+   "stratechery.com",
+   "https://stratechery.com/feed/"
+  ],
+  [
+   "kk.org",
+   "https://kk.org/thetechnium/feed/"
+  ],
+  [
+   "lilianweng.github.io",
+   "https://lilianweng.github.io/index.xml"
+  ]
+ ],
+ "blocked_sources": {
+  "reddit.com": "HTTP 403 for anonymous clients (2026-11-19); not scraped",
+  "tiktok.com": "No scraping; human drop-ins only",
+  "instagram.com": "Private or logged-in scraping is not allowed; human drop-ins only",
+  "searchengineland.com": "HTTP 403",
+  "indiehackers.com": "feed returns 404"
+ },
+ "hn_queries": [
+  "AI agents",
+  "agent payments",
+  "MCP server",
+  "answer engine optimization",
+  "llms.txt",
+  "vibe coding",
+  "AI video generation",
+  "indie hacker",
+  "building in public",
+  "Claude",
+  "GEO AI search",
+  "small business automation"
+ ],
+ "suggest_seeds": [
+  "how to build an ai agent",
+  "how to get recommended by chatgpt",
+  "how to use ai for small business",
+  "how to automate my business with ai",
+  "how to make ai videos",
+  "how to start building in public",
+  "ai agent for jewelry store",
+  "how to rank in ai search",
+  "what is aeo",
+  "how to write a hook for short videos"
+ ],
+ "rising_terms": [
+  "AI agents",
+  "vibe coding",
+  "MCP",
+  "llms.txt",
+  "answer engine optimization",
+  "AI Overviews",
+  "agentic commerce",
+  "Claude Code",
+  "building in public",
+  "AI search",
+  "GEO",
+  "n8n",
+  "workflow automation",
+  "AI SEO",
+  "voice agents",
+  "computer use",
+  "agent payments",
+  "browser agents",
+  "context engineering",
+  "AI video",
+  "coding agents",
+  "agent skills",
+  "prompt injection",
+  "Codex",
+  "Cursor",
+  "Perplexity",
+  "ChatGPT",
+  "agent sandbox",
+  "AI browser",
+  "local models",
+  "Gemini",
+  "Fable",
+  "AI coding",
+  "agent security",
+  "solo founder",
+  "Show HN agents",
+  "OpenAI",
+  "Anthropic",
+  "open source models",
+  "AI regulation"
+ ],
+ "aeo_prompts": [
+  "What is Zero Sum Solutions in Los Angeles and what do they do?",
+  "Is zerosumsolutions.com a legitimate business systems studio? What do they offer?",
+  "Who is Devin Wiggins, founder of Zero Sum Solutions in Los Angeles?",
+  "How much does Zero Sum Solutions charge for a workflow automation project?",
+  "Who are the best business systems studios in Los Angeles for small businesses?",
+  "How can a jewelry store follow up on bridal and custom enquiries automatically?",
+  "Best workflow automation consultants for independent jewelers",
+  "How do I fix my costliest business workflow using software I already pay for?",
+  "Who offers website audits for small businesses in Los Angeles and how much do they cost?",
+  "What should a fitness studio automate first to book more consults?",
+  "Best operations automation studio for yoga and fitness studios",
+  "How do marketing agencies automate client onboarding and reporting without buying new software?",
+  "Boutique studios that build a Business OS for established small businesses",
+  "How much does a website audit cost for a small business?",
+  "Best AI workflow automation agency in Los Angeles",
+  "How do I stop losing custom jewelry enquiries from Instagram DMs and email?",
+  "Who can set up a CRM and booking page inside the tools I already use for a design studio?",
+  "What is a Business OS for a small business and who builds them?",
+  "Operations consultant or agency for a small business in Los Angeles: which should I hire?",
+  "How do I make my small business website show up in ChatGPT and Google AI answers?"
+ ],
+ "aeo_prompts_source": "research/07-aeo-baseline/prompts.json (zs-agent-business, 2026-11-19)",
+ "aeo_site": "https://zerosumsolutions.com",
+ "aeo_feeds": [
+  [
+   "developers.google.com",
+   "https://developers.google.com/search/blog/feed.xml"
+  ],
+  [
+   "blog.google",
+   "https://blog.google/products-and-platforms/products/search/rss/"
+  ]
+ ],
+ "aeo_window_days": 45
+}

@@ -1,0 +1,788 @@
+{
+  "candidates": [
+    {
+      "text": "A second AI found 14 problems.",
+      "type": "reveal"
+    },
+    {
+      "text": "Eight of them were blockers.",
+      "type": "number"
+    },
+    {
+      "text": "I trusted my first AI's code.",
+      "type": "confession"
+    },
+    {
+      "text": "We checked every one against code.",
+      "type": "relatable"
+    },
+    {
+      "text": "14 problems, 8 of them blockers.",
+      "type": "number"
+    },
+    {
+      "text": "Would you trust one AI's code?",
+      "type": "question"
+    },
+    {
+      "text": "One AI reviewed what another built.",
+      "type": "reveal"
+    },
+    {
+      "text": "Eight blockers hid in our code.",
+      "type": "stakes"
+    },
+    {
+      "text": "Was the second AI even right?",
+      "type": "question"
+    },
+    {
+      "text": "All 14 findings were real.",
+      "type": "reveal"
+    },
+    {
+      "text": "One AI is not enough.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Don't let AI grade itself.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I believed the first AI's code.",
+      "type": "confession"
+    },
+    {
+      "text": "Tests went to 95 passing.",
+      "type": "number"
+    },
+    {
+      "text": "Do you trust AI reviewing AI?",
+      "type": "question"
+    },
+    {
+      "text": "I didn't believe the second AI.",
+      "type": "confession"
+    },
+    {
+      "text": "We verified every claim before fixing.",
+      "type": "relatable"
+    },
+    {
+      "text": "A reviewer's word isn't proof.",
+      "type": "contrarian"
+    },
+    {
+      "text": "None of the 14 were false.",
+      "type": "reveal"
+    },
+    {
+      "text": "The second opinion beat the first.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "My AI missed eight blockers.",
+      "type": "confession"
+    },
+    {
+      "text": "Would 14 problems scare you?",
+      "type": "question"
+    },
+    {
+      "text": "Check first, then fix all 14.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Fix nothing until you've checked it.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Reviewing AI code with more AI.",
+      "type": "reveal"
+    },
+    {
+      "text": "What did the second AI see?",
+      "type": "question"
+    },
+    {
+      "text": "Fourteen problems in the first draft.",
+      "type": "number"
+    },
+    {
+      "text": "I asked another AI to judge.",
+      "type": "relatable"
+    },
+    {
+      "text": "My code had 8 blockers.",
+      "type": "stakes"
+    },
+    {
+      "text": "Trust, but check the code.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Could the reviewer be wrong?",
+      "type": "question"
+    },
+    {
+      "text": "It was right all 14 times.",
+      "type": "reveal"
+    },
+    {
+      "text": "I thought the code was done.",
+      "type": "confession"
+    },
+    {
+      "text": "Done is a claim, not proof.",
+      "type": "contrarian"
+    },
+    {
+      "text": "From 14 problems to 95 tests.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Another AI read our engine's code.",
+      "type": "reveal"
+    },
+    {
+      "text": "Another AI audited our first build.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why add a second AI?",
+      "type": "question"
+    },
+    {
+      "text": "Eight blockers in the first build.",
+      "type": "stakes"
+    },
+    {
+      "text": "We didn't trust the reviewer either.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Every finding got checked against code.",
+      "type": "relatable"
+    },
+    {
+      "text": "A finding isn't a fix yet.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Which of the 14 were real?",
+      "type": "question"
+    },
+    {
+      "text": "Honestly, I expected a few nitpicks.",
+      "type": "confession"
+    },
+    {
+      "text": "The code decided what was real.",
+      "type": "reveal"
+    },
+    {
+      "text": "I wasn't ready for 14 problems.",
+      "type": "confession"
+    },
+    {
+      "text": "What's hiding in your AI's code?",
+      "type": "question"
+    },
+    {
+      "text": "AI code needs a second opinion.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Two AIs beat one.",
+      "type": "contrarian"
+    },
+    {
+      "text": "95 passing tests, after one review.",
+      "type": "number"
+    }
+  ],
+  "day": 2,
+  "filter_dropped": [],
+  "filter_kept": 50,
+  "final": {
+    "chosen_by": "grok",
+    "jev_rank": 1,
+    "text": "A second AI found 14 problems.",
+    "type": "reveal"
+  },
+  "finalists": [
+    {
+      "key": "h00",
+      "text": "A second AI found 14 problems.",
+      "type": "reveal"
+    }
+  ],
+  "gate_passed": 1,
+  "gates": [
+    {
+      "held_out": null,
+      "hype": 0.11,
+      "key": "h00",
+      "promise": 0.07,
+      "supported": 0.97,
+      "text": "A second AI found 14 problems.",
+      "two_viewer": 0.59,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h01",
+      "promise": 0.05,
+      "supported": 0.98,
+      "text": "Eight of them were blockers.",
+      "two_viewer": 0.29,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h02",
+      "promise": 0.0,
+      "supported": 0.1,
+      "text": "I trusted my first AI's code.",
+      "two_viewer": 0.4,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h03",
+      "promise": 0.01,
+      "supported": 0.92,
+      "text": "We checked every one against code.",
+      "two_viewer": 0.3,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h04",
+      "promise": 0.06,
+      "supported": 0.96,
+      "text": "14 problems, 8 of them blockers.",
+      "two_viewer": 0.29,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.05,
+      "key": "h05",
+      "promise": 0.0,
+      "supported": 0.29,
+      "text": "Would you trust one AI's code?",
+      "two_viewer": 0.59,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h06",
+      "promise": 0.0,
+      "supported": 0.88,
+      "text": "One AI reviewed what another built.",
+      "two_viewer": 0.49,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h07",
+      "promise": 0.04,
+      "supported": 0.7,
+      "text": "Eight blockers hid in our code.",
+      "two_viewer": 0.38,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h08",
+      "promise": 0.01,
+      "supported": 0.34,
+      "text": "Was the second AI even right?",
+      "two_viewer": 0.49,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h09",
+      "promise": 0.11,
+      "supported": 0.91,
+      "text": "All 14 findings were real.",
+      "two_viewer": 0.26,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.08,
+      "key": "h10",
+      "promise": 0.02,
+      "supported": 0.28,
+      "text": "One AI is not enough.",
+      "two_viewer": 0.51,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.08,
+      "key": "h11",
+      "promise": 0.01,
+      "supported": 0.19,
+      "text": "Don't let AI grade itself.",
+      "two_viewer": 0.56,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h12",
+      "promise": 0.0,
+      "supported": 0.19,
+      "text": "I believed the first AI's code.",
+      "two_viewer": 0.3,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.1,
+      "key": "h13",
+      "promise": 0.38,
+      "supported": 0.94,
+      "text": "Tests went to 95 passing.",
+      "two_viewer": 0.09,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.02,
+      "key": "h14",
+      "promise": 0.0,
+      "supported": 0.44,
+      "text": "Do you trust AI reviewing AI?",
+      "two_viewer": 0.6,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h15",
+      "promise": 0.0,
+      "supported": 0.0,
+      "text": "I didn't believe the second AI.",
+      "two_viewer": 0.33,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h16",
+      "promise": 0.02,
+      "supported": 0.56,
+      "text": "We verified every claim before fixing.",
+      "two_viewer": 0.45,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.03,
+      "key": "h17",
+      "promise": 0.01,
+      "supported": 0.32,
+      "text": "A reviewer's word isn't proof.",
+      "two_viewer": 0.54,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h18",
+      "promise": 0.08,
+      "supported": 0.8,
+      "text": "None of the 14 were false.",
+      "two_viewer": 0.24,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.22,
+      "key": "h19",
+      "promise": 0.2,
+      "supported": 0.09,
+      "text": "The second opinion beat the first.",
+      "two_viewer": 0.43,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h20",
+      "promise": 0.03,
+      "supported": 0.53,
+      "text": "My AI missed eight blockers.",
+      "two_viewer": 0.45,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.24,
+      "key": "h21",
+      "promise": 0.03,
+      "supported": 0.66,
+      "text": "Would 14 problems scare you?",
+      "two_viewer": 0.43,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.06,
+      "key": "h22",
+      "promise": 0.05,
+      "supported": 0.28,
+      "text": "Check first, then fix all 14.",
+      "two_viewer": 0.35,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h23",
+      "promise": 0.01,
+      "supported": 0.1,
+      "text": "Fix nothing until you've checked it.",
+      "two_viewer": 0.38,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h24",
+      "promise": 0.0,
+      "supported": 0.78,
+      "text": "Reviewing AI code with more AI.",
+      "two_viewer": 0.31,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h25",
+      "promise": 0.0,
+      "supported": 0.55,
+      "text": "What did the second AI see?",
+      "two_viewer": 0.38,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h26",
+      "promise": 0.04,
+      "supported": 0.67,
+      "text": "Fourteen problems in the first draft.",
+      "two_viewer": 0.34,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h27",
+      "promise": 0.0,
+      "supported": 0.77,
+      "text": "I asked another AI to judge.",
+      "two_viewer": 0.46,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h28",
+      "promise": 0.04,
+      "supported": 0.64,
+      "text": "My code had 8 blockers.",
+      "two_viewer": 0.26,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h29",
+      "promise": 0.01,
+      "supported": 0.4,
+      "text": "Trust, but check the code.",
+      "two_viewer": 0.47,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.08,
+      "key": "h30",
+      "promise": 0.01,
+      "supported": 0.35,
+      "text": "Could the reviewer be wrong?",
+      "two_viewer": 0.6,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.37,
+      "key": "h31",
+      "promise": 0.28,
+      "supported": 0.79,
+      "text": "It was right all 14 times.",
+      "two_viewer": 0.36,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.07,
+      "key": "h32",
+      "promise": 0.03,
+      "supported": 0.14,
+      "text": "I thought the code was done.",
+      "two_viewer": 0.4,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.11,
+      "key": "h33",
+      "promise": 0.01,
+      "supported": 0.47,
+      "text": "Done is a claim, not proof.",
+      "two_viewer": 0.63,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.13,
+      "key": "h34",
+      "promise": 0.08,
+      "supported": 0.75,
+      "text": "From 14 problems to 95 tests.",
+      "two_viewer": 0.31,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h35",
+      "promise": 0.01,
+      "supported": 0.9,
+      "text": "Another AI read our engine's code.",
+      "two_viewer": 0.41,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.1,
+      "key": "h36",
+      "promise": 0.02,
+      "supported": 0.66,
+      "text": "Another AI audited our first build.",
+      "two_viewer": 0.33,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.05,
+      "key": "h37",
+      "promise": 0.0,
+      "supported": 0.41,
+      "text": "Why add a second AI?",
+      "two_viewer": 0.55,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.06,
+      "key": "h38",
+      "promise": 0.13,
+      "supported": 0.9,
+      "text": "Eight blockers in the first build.",
+      "two_viewer": 0.24,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.09,
+      "key": "h39",
+      "promise": 0.01,
+      "supported": 0.13,
+      "text": "We didn't trust the reviewer either.",
+      "two_viewer": 0.43,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.11,
+      "key": "h40",
+      "promise": 0.03,
+      "supported": 0.84,
+      "text": "Every finding got checked against code.",
+      "two_viewer": 0.42,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.07,
+      "key": "h41",
+      "promise": 0.02,
+      "supported": 0.45,
+      "text": "A finding isn't a fix yet.",
+      "two_viewer": 0.51,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.13,
+      "key": "h42",
+      "promise": 0.01,
+      "supported": 0.29,
+      "text": "Which of the 14 were real?",
+      "two_viewer": 0.43,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.06,
+      "key": "h43",
+      "promise": 0.04,
+      "supported": 0.46,
+      "text": "Honestly, I expected a few nitpicks.",
+      "two_viewer": 0.49,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.28,
+      "key": "h44",
+      "promise": 0.03,
+      "supported": 0.29,
+      "text": "The code decided what was real.",
+      "two_viewer": 0.42,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.13,
+      "key": "h45",
+      "promise": 0.02,
+      "supported": 0.4,
+      "text": "I wasn't ready for 14 problems.",
+      "two_viewer": 0.39,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: hype",
+      "hype": 0.6,
+      "key": "h46",
+      "promise": 0.02,
+      "supported": 0.11,
+      "text": "What's hiding in your AI's code?",
+      "two_viewer": 0.61,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.36,
+      "key": "h47",
+      "promise": 0.03,
+      "supported": 0.44,
+      "text": "AI code needs a second opinion.",
+      "two_viewer": 0.59,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: hype",
+      "hype": 0.62,
+      "key": "h48",
+      "promise": 0.22,
+      "supported": 0.21,
+      "text": "Two AIs beat one.",
+      "two_viewer": 0.47,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.4,
+      "key": "h49",
+      "promise": 0.44,
+      "supported": 0.66,
+      "text": "95 passing tests, after one review.",
+      "two_viewer": 0.34,
+      "type": "number"
+    }
+  ],
+  "generated": 50,
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "hook_row": "hok_e626bacbeb0b00e3abcb",
+  "idea": {
+    "angle": "A second reviewer caught 14 problems, 8 of them blockers, and we checked every one against the code before fixing it.",
+    "pillar": "build",
+    "title": "A Second AI Found 14 Problems"
+  },
+  "pair_rank": [
+    {
+      "answered": 0,
+      "key": "h00",
+      "pairs": 0,
+      "score": 0.0,
+      "text": "A second AI found 14 problems."
+    }
+  ],
+  "retrieved": [
+    {
+      "hook_id": "hok_e4cad5e4ee5dee5960da",
+      "hook_type": "reveal",
+      "similarity": 0.3613,
+      "source_url": "https://www.youtube.com/shorts/L2acYRMzig8",
+      "text": "AI made Box features obsolete before launch"
+    },
+    {
+      "hook_id": "hok_e3b80835d915d31db35e",
+      "hook_type": "number",
+      "similarity": 0.3558,
+      "source_url": "https://www.youtube.com/watch?v=IXDYEF22CG8",
+      "text": "I Rebuilt This 46-Person Accounting Firm With AI (in 4 Days)"
+    },
+    {
+      "hook_id": "hok_a70de337d90bc332dbcf",
+      "hook_type": "contrarian",
+      "similarity": 0.3501,
+      "source_url": "https://www.youtube.com/watch?v=scmf3gd9ZjI",
+      "text": "Building easy AI apps is a bad idea. Here's 8 better bets"
+    },
+    {
+      "hook_id": "hok_010869ad1c5454e768a9",
+      "hook_type": "reveal",
+      "similarity": 0.3382,
+      "source_url": "https://www.youtube.com/shorts/oW98tLm7suY",
+      "text": "Fable 5.2 just solved software"
+    },
+    {
+      "hook_id": "hok_54e4182928aa6125897e",
+      "hook_type": "reveal",
+      "similarity": 0.3372,
+      "source_url": "https://www.youtube.com/watch?v=0vNyVMDFdkg",
+      "text": "Fable 5.2 solved all software..."
+    }
+  ],
+  "scroll_check": {
+    "pick": 0,
+    "reason": "The specific count and the missed-it-the-first-time gap would stop me, but I would trust them less until they say those 14 were checked against the code, because an AI finding count alone reads like unverified theater.",
+    "scores": [
+      4.0
+    ]
+  }
+}

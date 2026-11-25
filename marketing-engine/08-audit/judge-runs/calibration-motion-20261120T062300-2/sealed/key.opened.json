@@ -1,0 +1,87 @@
+{
+  "brief_sha256": "a3c0ec38f301e778bc26f5dc682eb8cace53ebc1da51c033627921744c60de6a",
+  "candidate_role": "anchor-1",
+  "items": {
+    "anchor-1": {
+      "note": "anchor-a | https://60fps.design/shots/mymind-onboarding-story; https://60fps.design/shots/particle-news-step-check-animation; https://60fps.design/shots/shuteye-health-risks-analysis-animation; https://60fps.design/shots/one-year-dark-mode-toggle-interaction",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "6ceebd08a611aff3778178d01c906d225cdf4fd1d0715d656b31072a030e80fb",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/motion/anchors-private/anchor-a.png",
+      "source_sha256": "08aff3b891386efa2dd3f51c5c6fc28827730cf1ada0ba0ec200a981cd578b82"
+    },
+    "anchor-2": {
+      "note": "anchor-b | https://60fps.design/shots/mirror-intro-scale-background-particle-animation; https://60fps.design/shots/walk-the-world-steps-on-map-path-animation; https://60fps.design/shots/intowallet-onboarding-torch-focus-effect; https://60fps.design/shots/atlys-roadmap-path-animation",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "2c1b93aa17fb8b2aa77f3dfd498271b3d9b03732c561e2fbe191bd09776fffad",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/motion/anchors-private/anchor-b.png",
+      "source_sha256": "6565ca754890c7cbef5698c430f78799e01de101a1929d2f3882871772bf5e8a"
+    },
+    "anchor-3": {
+      "note": "anchor-c | https://60fps.design/shots/capwords-snap-mask-interaction; https://60fps.design/shots/finma-create-budgets-progress-text-onboarding-animation; https://60fps.design/shots/ultrahuman-movement-score-pulse-animation; https://60fps.design/shots/mimo-onboarding-step-progress-animation",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "392c3bc3a68a461f1068cfb7290f4251135a5326b870ef256c2c5c50fdd897b1",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/motion/anchors-private/anchor-c.png",
+      "source_sha256": "4be84de0bcd6fe979a37e695fe018ede7c1f7185f0cabdb86605c71b0f9ca6b8"
+    },
+    "slop-1": {
+      "note": "motion-slop-1-gradient-fade | gradient-fade: rows of generic fade-in text on a purple gradient with the same layout in all five frames; drawn by capture.py",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "b97242d855d3ed74d157e686cd8e67f21c6bf0826ce4072ae34a34c0f3a2a2cc",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/motion/slop/slop-1.png",
+      "source_sha256": "d3f8693a8df42aa6e92a30a7ff7ea7a3062c81da5e0acd4c92c26494df703c2f"
+    },
+    "slop-2": {
+      "note": "motion-slop-2-dense-low-contrast | dense-low-contrast: rows of dense small light-grey text on a light background, no change between frames; drawn by capture.py",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "acf2904f11a091f7cdf359a5aebb527dd0f8bb947f9c298c26ff76cbfa1b48bc",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/motion/slop/slop-2.png",
+      "source_sha256": "c3fcda6b4e6a384a95dfb638a17699e61fd4d86aae8cc17d836a066242986c96"
+    },
+    "slop-3": {
+      "note": "motion-slop-3-default-template | default-template: rows of a placeholder logo, headline, image box and default blue button, static across frames; drawn by capture.py",
+      "redactions": 0,
+      "shown": {
+        "frames/001.png": "e9125d188c0eb5834c03f8c1b443951259e3e86ba084b919ac45868d19331538",
+        "timeline.json": "3419f50b19a7e1bbb1f05db483355c29063b8630bea5d05bb3180c3611a012f6"
+      },
+      "source_path": "04-agents/judges/motion/slop/slop-3.png",
+      "source_sha256": "965ab19986f13447e4079d79b482bc41078756d40010c0fbef2d010bc446adb9"
+    }
+  },
+  "judge_pack_sha256": {
+    "sol": "5054baa82d4c5cd25e58dea34e948fe7f6e120b9a66428edacb9868e0984754b"
+  },
+  "kind": "calibration",
+  "labels": {
+    "sol": {
+      "A": "slop-3",
+      "B": "slop-2",
+      "C": "anchor-3",
+      "D": "slop-1",
+      "E": "anchor-1",
+      "F": "anchor-2"
+    }
+  },
+  "modality": "frames",
+  "pack_id": "calibration-motion-aee59f85",
+  "roster": {
+    "sol": "openai"
+  },
+  "seed": "30cdab9f0f6573dd2b0a2ac5b7248fa3",
+  "type": "motion"
+}

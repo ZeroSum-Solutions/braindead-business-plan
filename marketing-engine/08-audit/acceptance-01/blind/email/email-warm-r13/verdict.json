@@ -1,0 +1,98 @@
+{
+  "candidate_sha256": "80f46de6b6facc8358f5e443b27cd2464c6ba0e667419172d69e68bd681bd4fa",
+  "checked_at": "2026-11-20T04:40:18.355Z",
+  "example_id": "email-warm",
+  "failures": [
+    "carbon: mean 3.6667 is below 4.4",
+    "carbon: dimension below 4: visual_continuity, pacing_structure",
+    "opus: mean 4.3333 is below 4.4",
+    "only 1 family(ies) passed; at least 3 are needed"
+  ],
+  "families_passed": [
+    "xai"
+  ],
+  "judges": {
+    "carbon": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 4
+      },
+      "candidate_mean": 3.6667,
+      "failures": [
+        "mean 3.6667 is below 4.4",
+        "dimension below 4: visual_continuity, pacing_structure"
+      ],
+      "family": "google",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.6667,
+        "comparison": 3.5,
+        "slop-1": 2.1667,
+        "slop-2": 1.8333,
+        "slop-3": 2.0
+      }
+    },
+    "grok": {
+      "candidate_dimensions": {
+        "opening_clarity": 5,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 5
+      },
+      "candidate_mean": 4.6667,
+      "failures": [],
+      "family": "xai",
+      "passed": true,
+      "scores_by_role": {
+        "candidate": 4.6667,
+        "comparison": 4.0,
+        "slop-1": 2.6667,
+        "slop-2": 2.3333,
+        "slop-3": 2.1667
+      }
+    },
+    "opus": {
+      "candidate_dimensions": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      },
+      "candidate_mean": 4.3333,
+      "failures": [
+        "mean 4.3333 is below 4.4"
+      ],
+      "family": "anthropic",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 4.3333,
+        "comparison": 3.5,
+        "slop-1": 2.6667,
+        "slop-2": 2.3333,
+        "slop-3": 2.5
+      }
+    }
+  },
+  "modality": "text",
+  "pack": "08-audit/acceptance-01/blind/email/email-warm-r13/pack",
+  "pack_id": "run-email-24d6f7f3",
+  "passed": false,
+  "revision": 13,
+  "rule": {
+    "cites": "a position (timestamp, line or frame) per dimension and one observation from the last third",
+    "dimension_min": 4,
+    "forced_choice": "candidate ranks first and has a strictly higher mean than the matched comparison and every slop control; a tie or a missing score fails",
+    "judge_mean_min": 4.4,
+    "min_families": 3
+  },
+  "subject_id": "email-warm-r13",
+  "type": "email"
+}

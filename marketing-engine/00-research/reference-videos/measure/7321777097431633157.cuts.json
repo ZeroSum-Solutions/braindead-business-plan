@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "video": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/7321777097431633157.mp4",
+ "start": 0,
+ "end": 62.5,
+ "fps": 30,
+ "cuts": [
+  { "t": 49.467, "frame": 1484, "change": 14.1 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 49.467, "seconds": 49.47 },
+  { "start": 49.467, "end": 62.5, "seconds": 13.03 }
+ ],
+ "_meta": { "version": "0.9.72", "latestVersion": "0.9.72", "updateAvailable": false, "checkedAt": "2026-11-20T08:55:19.192Z", "skillsOutdated": 2, "skillsMissing": 0 }
+}

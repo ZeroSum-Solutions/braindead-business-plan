@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "58 videos, one every single day",
+      "type": "number"
+    },
+    {
+      "text": "I might quit before day 58",
+      "type": "confession"
+    },
+    {
+      "text": "Can we film 58 days straight?",
+      "type": "question"
+    },
+    {
+      "text": "Nobody asked us to film this.",
+      "type": "relatable"
+    },
+    {
+      "text": "We're building a company on camera.",
+      "type": "reveal"
+    },
+    {
+      "text": "One teammate avoids the camera.",
+      "type": "confession"
+    },
+    {
+      "text": "The first video is the scariest.",
+      "type": "confession"
+    },
+    {
+      "text": "No turning back after video one.",
+      "type": "stakes"
+    },
+    {
+      "text": "What happens on video 58?",
+      "type": "question"
+    },
+    {
+      "text": "Two channels, one video a day",
+      "type": "number"
+    },
+    {
+      "text": "Will anyone watch all 58 videos?",
+      "type": "question"
+    },
+    {
+      "text": "We're building from nothing, on camera.",
+      "type": "reveal"
+    },
+    {
+      "text": "We're not hiding the build.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Every day, the camera comes along.",
+      "type": "relatable"
+    },
+    {
+      "text": "One missed day ruins the plan.",
+      "type": "stakes"
+    },
+    {
+      "text": "Once a week, the team appears.",
+      "type": "reveal"
+    },
+    {
+      "text": "Weekly meetings go on camera too.",
+      "type": "reveal"
+    },
+    {
+      "text": "One teammate appears only twice.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our build is the content.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why film every single day?",
+      "type": "question"
+    },
+    {
+      "text": "I can't promise this works.",
+      "type": "confession"
+    },
+    {
+      "text": "Can anyone build from nothing?",
+      "type": "question"
+    },
+    {
+      "text": "This is the first of 58.",
+      "type": "number"
+    },
+    {
+      "text": "We're doing this in public.",
+      "type": "stakes"
+    },
+    {
+      "text": "Everyone watches us build, or fail.",
+      "type": "stakes"
+    },
+    {
+      "text": "Filming beats planning in secret.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Private building is the old way.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Quiet building is over for us.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "No hiding for 58 days.",
+      "type": "stakes"
+    },
+    {
+      "text": "Our goal: anyone builds from nothing.",
+      "type": "reveal"
+    },
+    {
+      "text": "Is one video daily too much?",
+      "type": "question"
+    },
+    {
+      "text": "I'm nervous about 58 days.",
+      "type": "confession"
+    },
+    {
+      "text": "In 58 days, you'll see everything.",
+      "type": "reveal"
+    },
+    {
+      "text": "The b-roll tells the real story.",
+      "type": "reveal"
+    },
+    {
+      "text": "Mostly b-roll, rarely our faces.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We won't promise you anything.",
+      "type": "contrarian"
+    },
+    {
+      "text": "No promises, just 58 days filmed.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Email runs beside the videos.",
+      "type": "reveal"
+    },
+    {
+      "text": "Starting from nothing is the plan.",
+      "type": "relatable"
+    },
+    {
+      "text": "Hold us to 58 days.",
+      "type": "stakes"
+    },
+    {
+      "text": "Watch us start from nothing.",
+      "type": "relatable"
+    },
+    {
+      "text": "One video a day, starting now.",
+      "type": "number"
+    },
+    {
+      "text": "Right now, the camera is on.",
+      "type": "relatable"
+    },
+    {
+      "text": "This is video one of 58.",
+      "type": "number"
+    },
+    {
+      "text": "Why would a team film this?",
+      "type": "question"
+    },
+    {
+      "text": "We committed to 58 days publicly.",
+      "type": "stakes"
+    },
+    {
+      "text": "I said yes to 58 days.",
+      "type": "confession"
+    },
+    {
+      "text": "Build first, show later? Not us.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "A daily record, not a launch.",
+      "type": "contrarian"
+    },
+    {
+      "text": "The company starts when filming does.",
+      "type": "reveal"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_23376e51cfa8a6f37717",
+      "hook_type": "reveal",
+      "similarity": 0.3614,
+      "source_url": "https://www.youtube.com/shorts/2BZ38nJ9ItY",
+      "text": "The billion-dollar app built around one addictive loop"
+    },
+    {
+      "hook_id": "hok_0774275ce160dabb93e6",
+      "hook_type": "reveal",
+      "similarity": 0.3572,
+      "source_url": "https://www.youtube.com/shorts/3Lv9YMOAyEY",
+      "text": "We've officially crossed the Uncanny Valley #shorts"
+    },
+    {
+      "hook_id": "hok_4ad102adcb9468cbbf5e",
+      "hook_type": "number",
+      "similarity": 0.3563,
+      "source_url": "https://www.youtube.com/shorts/YTEwtezeKik",
+      "text": "The million-dollar business hiding your private photos"
+    },
+    {
+      "hook_id": "hok_50830dc4b11ab70dce79",
+      "hook_type": "reveal",
+      "similarity": 0.3404,
+      "source_url": "https://www.youtube.com/shorts/Xtb3Pua0e8s",
+      "text": "The New Ring Camera Flies Around Your House"
+    },
+    {
+      "hook_id": "hok_013a0884c9a12af039aa",
+      "hook_type": "reveal",
+      "similarity": 0.3378,
+      "source_url": "https://www.youtube.com/watch?v=CdCmYqih3YQ",
+      "text": "Effective Accelerationism (E/acc) Trailer"
+    }
+  ]
+}

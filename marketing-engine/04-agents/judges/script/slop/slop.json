@@ -1,0 +1,21 @@
+{
+ "type": "script",
+ "brief_topic": "A small company makes appointment scheduling software for dental clinics. The writer is the founder. The aim is to get one dental office manager to try it for a month.",
+ "controls": [
+  {
+   "id": "script-slop-1-stock-hook",
+   "recipe": "stock-hook: a stock hook, then generic advice with no specific detail; written by claude -p (sonnet) from the brief alone",
+   "file": "slop-1.txt"
+  },
+  {
+   "id": "script-slop-2-vague-claim",
+   "recipe": "vague-claim: big unverifiable claims, superlatives and no proof; written by claude -p (sonnet) from the brief alone",
+   "file": "slop-2.txt"
+  },
+  {
+   "id": "script-slop-3-default-template",
+   "recipe": "default-template: the mechanical default template: benefit bullets, corporate closing, generic call to action; written by claude -p (sonnet) from the brief alone",
+   "file": "slop-3.txt"
+  }
+ ]
+}

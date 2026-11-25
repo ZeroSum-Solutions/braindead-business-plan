@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-stills-template/cover-v1/params",
+  "title": "cover-v1 parameters",
+  "type": "object",
+  "properties": {
+    "kicker": {
+      "type": "string",
+      "maxLength": 24
+    },
+    "footer": {
+      "type": "string",
+      "maxLength": 24
+    },
+    "num": {
+      "type": "string",
+      "maxLength": 6
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "maxLength": 16
+      }
+    },
+    "title": {
+      "type": "string",
+      "description": "The words a person reads off the cover; Jev reads them back."
+    },
+    "graphic": {
+      "enum": [
+        "phone-outline",
+        null
+      ]
+    },
+    "vars": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "alt": {
+      "type": "string",
+      "minLength": 40
+    },
+    "event": {
+      "type": "string"
+    },
+    "distractors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "event_distractors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "kicker",
+    "footer",
+    "lines",
+    "title",
+    "alt"
+  ],
+  "additionalProperties": false,
+  "x-block": "cover-v1",
+  "x-canvas": "1080x1920"
+}

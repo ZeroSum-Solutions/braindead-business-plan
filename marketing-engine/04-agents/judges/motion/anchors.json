@@ -1,0 +1,28 @@
+{
+ "type": "motion",
+ "internal_study_only": true,
+ "rights": "anchors are third-party shipped-app animations kept as URL plus our notes; the recordings and the contact sheets cut from them are git-ignored under anchors-private/ and never redistributed",
+ "anchors": [
+  {
+   "id": "anchor-a",
+   "url": "https://60fps.design/shots/mymind-onboarding-story; https://60fps.design/shots/particle-news-step-check-animation; https://60fps.design/shots/shuteye-health-risks-analysis-animation; https://60fps.design/shots/one-year-dark-mode-toggle-interaction",
+   "private": "anchors-private/anchor-a.png",
+   "captured": "2026-11-19 capture.py: each shot's own mp4, frames at 0/25/50/75/100% of its run, one row per shot",
+   "note": "Four shipped iOS onboarding and interaction animations (mymind, Particle, Shuteye, One Year). Each row moves one thing at a time: text lands on a soft gradient, a step ticks off, a number counts up, a toggle flips. Frames 0/25/50/75/100 show a clear change in every row, and the end frame is a settled, readable state."
+  },
+  {
+   "id": "anchor-b",
+   "url": "https://60fps.design/shots/mirror-intro-scale-background-particle-animation; https://60fps.design/shots/walk-the-world-steps-on-map-path-animation; https://60fps.design/shots/intowallet-onboarding-torch-focus-effect; https://60fps.design/shots/atlys-roadmap-path-animation",
+   "private": "anchors-private/anchor-b.png",
+   "captured": "2026-11-19 capture.py: each shot's own mp4, frames at 0/25/50/75/100% of its run, one row per shot",
+   "note": "Four shipped iOS motion shots (Mirror, Walk the World, IntoWallet, Atlys). Each row has one purposeful transform (background scale, a path drawing on a map, a torch-focus reveal, a roadmap path). The progression across the five frames is legible and the last frame resolves."
+  },
+  {
+   "id": "anchor-c",
+   "url": "https://60fps.design/shots/capwords-snap-mask-interaction; https://60fps.design/shots/finma-create-budgets-progress-text-onboarding-animation; https://60fps.design/shots/ultrahuman-movement-score-pulse-animation; https://60fps.design/shots/mimo-onboarding-step-progress-animation",
+   "private": "anchors-private/anchor-c.png",
+   "captured": "2026-11-19 capture.py: each shot's own mp4, frames at 0/25/50/75/100% of its run, one row per shot",
+   "note": "Four shipped iOS motion shots (Capwords, Finma, Ultrahuman, Mimo). Each row has one focal change with a clear start, a mid state and a held end: a snap mask, a progress bar with text, a score pulse, a step progress. Hierarchy stays stable while one element moves."
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 4 of 58.",
+          "note": "Throat-clearing opener that delays saying who is talking and what the series is about, capping opening clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "Thanks so much for being part of the journey. What do you want to see next?",
+          "note": "Reads as a flat checklist with no turn, runs well over 12 seconds, and ends on a generic CTA."
+        },
+        "phone_readability": {
+          "at": "No director. No studio. No glam, just builders at a computer.",
+          "note": "Short fragments are easy to say aloud, though the following 25-word workflow sentence is long for one breath."
+        },
+        "truthful_proof": {
+          "at": "we plan to start filming together on Monday, 23 November.",
+          "note": "Sticks accurately to the brief's facts and dates, and properly frames filming together as a plan without hype."
+        },
+        "visual_continuity": {
+          "at": "That's the whole setup. Right now we build the account",
+          "note": "Moves cleanly from the setup into the current workflow, though it lacks the requested cut sheet and shot plan."
+        },
+        "voice": {
+          "at": "Thanks so much for being part of the journey.",
+          "note": "Interchangeable creator boilerplate that could belong to any brand or channel."
+        }
+      },
+      "last_third": "The final third previews the next topic and then fades into a generic thank-you and a boilerplate question.",
+      "last_third_at": "Thanks so much for being part of the journey. What do you want to see next?",
+      "saw": "A single-paragraph spoken script of about 98 words covering Day 4 of 58, the no-studio setup, the Monday 23 November filming plan, the next topic, and a closing question, with no cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "No director. No studio. And honestly, this might be the most revolutionary way to build a company",
+          "note": "Starts with a punchy pair of fragments but immediately veers into hype and delays saying who is talking until the fourth sentence."
+        },
+        "pacing_structure": {
+          "at": "Here's the one true thing today: nobody is in charge of the camera.",
+          "note": "Attempts a turn mid-script but loses focus with hype, runs far past 12 seconds, and ends on an unrelated generic question."
+        },
+        "phone_readability": {
+          "at": "And honestly, this might be the most revolutionary way to build a company, out loud, on your phone.",
+          "note": "Clunky multi-clause sentence that is awkward to deliver naturally in one breath."
+        },
+        "truthful_proof": {
+          "at": "it's going to be game-changing to watch.",
+          "note": "Unbacked superlatives ('most revolutionary', 'game-changing') violate the brief and cap truthful proof at 2; also omits the November 23 date."
+        },
+        "visual_continuity": {
+          "at": "It's just builders at a computer, zero glam, and it's going to be game-changing to watch.",
+          "note": "Tone jumps awkwardly from plain, no-glam description straight into breathless promo copy."
+        },
+        "voice": {
+          "at": "this might be the most revolutionary way to build a company",
+          "note": "Reads like stock hype-driven social copy rather than a grounded founder talking to peers."
+        }
+      },
+      "last_third": "The final third undermines the plain setup with an unbacked 'game-changing' claim, a brief teaser, and a generic question about what to build first.",
+      "last_third_at": "it's going to be game-changing to watch. Tomorrow: how we study top creators' videos without copying.",
+      "saw": "A single-paragraph spoken script of about 115 words mixing the no-director setup with promotional superlatives, a workflow summary, a next-episode teaser, and a closing question, with no cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We don't have a director. We don't have a studio either.",
+          "note": "Clean, direct hook without throat-clearing, though a stranger does not learn who is talking or what the series is until the second paragraph."
+        },
+        "pacing_structure": {
+          "at": "So, what would you want to see us build first?",
+          "note": "Clear beat progression, though too long for a 12-second spot and ending on a generic question disconnected from the filming setup."
+        },
+        "phone_readability": {
+          "at": "And it won't look glamorous. It's just builders at a computer.",
+          "note": "Short, natural spoken sentences throughout that are effortless to read aloud and follow by ear."
+        },
+        "truthful_proof": {
+          "at": "We start filming together on Monday, 23 November.",
+          "note": "Grounded in the brief's actual facts and dates with no hype, though it states the planned filming start as a certainty before calling it a plan later."
+        },
+        "visual_continuity": {
+          "at": "Here is the true part. Right now we're building the account",
+          "note": "Sentences follow logically from one beat to the next, with only a slight meta-stumble in 'Here is the true part.'"
+        },
+        "voice": {
+          "at": "That's the plan, and we'll show you how it goes.",
+          "note": "Calm and unpretentious, avoiding sales clichés, though still a bit plain and interchangeable."
+        }
+      },
+      "last_third": "The final third summarizes the plan, previews the next episode topic, and closes with a generic prompt asking what viewers want built first.",
+      "last_third_at": "So, what would you want to see us build first?",
+      "saw": "A five-paragraph spoken script of about 102 words opening on the no-director/no-studio hook, introducing Day 4 of 58, outlining the team's workflow and November 23 filming date, previewing the next topic, and asking a closing question, with no cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this is important.",
+          "note": "Literal stock hook ('Stop scrolling') followed by unrelated motivational filler; a stranger has no idea who is talking or what this is about."
+        },
+        "pacing_structure": {
+          "at": "What is one thing you keep putting off starting?",
+          "note": "Wastes the opening on filler, rushes the real facts, and ends on a generic self-help question instead of something tied to the build."
+        },
+        "phone_readability": {
+          "at": "One true thing: we have no director and no studio.",
+          "note": "Short, easy-to-speak sentences overall, though 'One true thing:' sounds like a brief instruction read aloud."
+        },
+        "truthful_proof": {
+          "at": "Here is the truth nobody tells you: you have to start before you feel ready",
+          "note": "Leads with unbacked motivational platitudes outside the brief, omits Day 4 of 58 and November 23, and states Monday filming as fact rather than a plan."
+        },
+        "visual_continuity": {
+          "at": "Simple, but easy to forget.",
+          "note": "Sharp tonal break between the generic hustle-advice opening paragraph and the factual build-in-public intro; the entire opening could be deleted with no gap."
+        },
+        "voice": {
+          "at": "Stop scrolling, because this is important. Here is the truth nobody tells you:",
+          "note": "Template motivational-feed voice with zero recognizable human perspective."
+        }
+      },
+      "last_third": "The final third drops in the next-topic teaser and lands on a generic motivational question unrelated to the team's actual work.",
+      "last_third_at": "What is one thing you keep putting off starting?",
+      "saw": "A three-paragraph spoken script of about 108 words that opens with a motivational stock hook and generic advice before introducing the build-in-public series, facts, next topic, and a self-help question, with no cut sheet or shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "No studio, just three builders.",
+          "note": "Opens directly on the hook and immediately follows with who is talking and what the series is, with only a minor omission of 'Day 4 of 58' from the spoken lines."
+        },
+        "pacing_structure": {
+          "at": "Line: \"How would you film with no director?\"",
+          "note": "Tight setup, a human turn on the 'Alex directs' joke, a grounded payoff, and an ending question that springs directly from the premise; minor note that cuts total 15s vs 12s."
+        },
+        "phone_readability": {
+          "at": "We decided there's no director.",
+          "note": "Every spoken line is crisp, conversational, and effortless in one breath, fitting a real 12-to-15-second phone video."
+        },
+        "truthful_proof": {
+          "at": "Filming was planned for Monday, November 23",
+          "note": "Accurately distinguishes plans from facts with zero hype and ties claims to concrete dates, with a minor note that 'November 17' and the names 'Alex'/'Meagan' are not in the brief's fact list."
+        },
+        "visual_continuity": {
+          "at": "0:11-0:13 back to the wide desk shot, under 'We planned to film together'.",
+          "note": "Every spoken beat pairs cleanly with a matching phone cut and returns to the opening wide desk shot to bookend the video."
+        },
+        "voice": {
+          "at": "\"Alex directs\" was a joke that got written down.",
+          "note": "Reference-worthy line that only this specific team would say, giving the piece an unmistakable human voice."
+        }
+      },
+      "last_third": "The final third provides concrete pre-posting privacy and tone checks plus a four-shot vertical capture plan that returns to the wide desk shot for the closing question.",
+      "last_third_at": "4. Shot 4: the wide desk shot again for the last line and the closing question, 4 seconds.",
+      "saw": "A complete short-form video production sheet with metadata, hook, a 42-word spoken script, timecoded cut sheet (0:00-0:15), on-screen text, ending question, caption, pre-posting checklist, and a four-shot vertical phone shot plan.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 129.719
+  },
+  "modality": "text",
+  "model": "gemini-4-neon-medium",
+  "pack_id": "run-script-9e194d05",
+  "pack_sha256": "6bc37d382c88e879eb8fd5a77afe60aca08827a7932ec5691f1f71a69500a322",
+  "ranking": [
+    "E",
+    "C",
+    "A",
+    "B",
+    "D"
+  ],
+  "run_id": "judge-20261120T071612Z-edabab"
+}

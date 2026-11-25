@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because here is the truth nobody tells you about building a company.",
+          "note": "Uses a stock 'Stop scrolling' hook that caps the score at 2 and fails to tell a stranger who is speaking or what happened."
+        },
+        "pacing_structure": {
+          "at": "Soon we go fully public, and that's when the real work begins. Stay tuned, because the journey is just getting started.",
+          "note": "Has no setup-turn-payoff shape around the launch events and fails the brief at the end by giving 'Soon' and 'Stay tuned' instead of a real date or stake."
+        },
+        "phone_readability": {
+          "at": "Don't be afraid to fail, because every mistake is a lesson in disguise.",
+          "note": "Individual sentences are short and easy to say in one breath, though stringing six clichés together makes the cadence sound recited."
+        },
+        "truthful_proof": {
+          "at": "We finished building, launched quietly, and now we're fixing problems as they come up.",
+          "note": "Omits Day 7, January 14, and January 27 completely, leaving vague assertions and motivational truisms with no specific proof."
+        },
+        "visual_continuity": {
+          "at": "now we're fixing problems as they come up. My advice is simple: start before you feel ready",
+          "note": "Jumps abruptly from a one-sentence status update into generic life advice that could be cut without leaving a narrative gap, and provides no shot plan."
+        },
+        "voice": {
+          "at": "Progress beats perfection every time.",
+          "note": "Reads like interchangeable motivational-poster slogans rather than one recognisable founder with a specific point of view."
+        }
+      },
+      "last_third": "The closing paragraph gives no date or stake for the public launch and fades into a 'Stay tuned' plea to keep watching.",
+      "last_third_at": "Stay tuned, because the journey is just getting started.",
+      "saw": "Three short paragraphs of generic startup advice wrapped around a single undated sentence about finishing building, launching quietly, and fixing problems, with no shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most game-changing thing we have ever built, and it is finally real.",
+          "note": "Opens on empty superlative hype that hides who is speaking, what was built, and why a stranger should trust a word of it."
+        },
+        "pacing_structure": {
+          "at": "Yes, a few bugs showed up, and we are crushing every one of them, nonstop.",
+          "note": "Brushes past the potential turn on bugs with more chest-beating and ends on 'you will not believe how good it feels. Unstoppable.' with no date or real stake."
+        },
+        "phone_readability": {
+          "at": "What comes out the other side will be ten times better than anything you have used before, trusted by thousands.",
+          "note": "Stacked promotional clauses and the barked final fragment 'Unstoppable.' sound like ad copy shouted at a lens rather than natural speech."
+        },
+        "truthful_proof": {
+          "at": "will be ten times better than anything you have used before, trusted by thousands.",
+          "note": "Piles up unproved superlatives and promises ('game-changing', 'ten times better', 'trusted by thousands') that contradict a quiet pre-public soft launch and omit all dates."
+        },
+        "visual_continuity": {
+          "at": "We soft-launched it quietly, and it is already the best solution on the market.",
+          "note": "Joins a quiet soft launch directly to 'already the best solution on the market', repeats filler superlatives that could be cut without a gap, and includes no shot plan."
+        },
+        "voice": {
+          "at": "crushing every one of them, nonstop.",
+          "note": "Sounds like stock hype-marketing bravado rather than a believable person reflecting on a launch."
+        }
+      },
+      "last_third": "Instead of naming the January 27 go-live or any real stake, the closing lines escalate into vague promises that 'everything changes' and it will feel 'Unstoppable.'",
+      "last_third_at": "It is going to be massive, and you will not believe how good it feels. Unstoppable.",
+      "saw": "One continuous paragraph of superlative-heavy promotional claims about a quiet soft launch and upcoming public launch, with no dates, no Day 7 reference, and no shot plan.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Everything is built, and we still haven't launched to the public. This is day seven of building our company in public.",
+          "note": "Opens directly on concrete tension without a stock hook and establishes Day 7 of building a company in sentence two, leaving only what was built unnamed."
+        },
+        "pacing_structure": {
+          "at": "It works, but real use turns up bugs we missed",
+          "note": "Clear setup, a clean turn where real use exposes missed bugs, and a dated January 27th public go-live ending, though 'I'll post that day to show you how it went' is a mild stake."
+        },
+        "phone_readability": {
+          "at": "It works, but real use turns up bugs we missed, so we've been fixing them, and we'll keep fixing them until January 27th.",
+          "note": "Natural plain-English cadence paced right around 40 seconds by ear, with only this four-clause middle sentence running slightly long for one breath."
+        },
+        "truthful_proof": {
+          "at": "On January 14th, we released it to a small group of people.",
+          "note": "Backs the timeline with exact dates (Day 7, January 14th, January 27th) and refuses false promises, though 'a small group of people' and 'bugs we missed' stay general."
+        },
+        "visual_continuity": {
+          "at": "That's a soft launch. It works, but real use turns up bugs we missed",
+          "note": "Each sentence follows cleanly from the last with steady tone, but the item omits the shot plan requested by the brief."
+        },
+        "voice": {
+          "at": "I can't promise it will be perfect. I can tell you what we're doing: using it, finding problems, and fixing them.",
+          "note": "Plainspoken first-person builder point of view that explicitly refuses hype, with slightly restrained, general diction."
+        }
+      },
+      "last_third": "Lands on the specific January 27th public go-live date and a plain commitment to report how it went rather than a plea to follow or subscribe.",
+      "last_third_at": "On January 27th, we open it to everyone. That's our public go-live, and I'll post that day to show you how it went.",
+      "saw": "A single-paragraph spoken script of about 100 words recounting Day 7, the January 14 soft launch, ongoing bug fixes, and the January 27 public go-live, without a shot plan.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 7 of our build in public journey!",
+          "note": "Throat-clearing 'welcome back' greeting aimed at returning followers rather than a stranger scrolling, wasting two sentences before saying what happened."
+        },
+        "pacing_structure": {
+          "at": "The public go-live is January 27. Like, follow, and subscribe so you never miss an update.",
+          "note": "Drops all facts into paragraph two with no real turn, pads the middle with filler, and undermines the January 27 date with a 'Like, follow, and subscribe' plea."
+        },
+        "phone_readability": {
+          "at": "Everything is built, and we soft launched on January 14.",
+          "note": "Sentences are short and easy to say in one breath, with the defect that the stacked 'We're making things...' lines sound like read-aloud bullet points."
+        },
+        "truthful_proof": {
+          "at": "We're making things simpler.",
+          "note": "Although paragraph two states the January 14 and January 27 dates, the three benefit claims ('simpler', 'more reliable', 'better for you') have no supporting evidence, capping the score at 2."
+        },
+        "visual_continuity": {
+          "at": "Here's what that means for you:",
+          "note": "Breaks out of a plain launch update into newsletter-style benefit bullets and corporate community filler that could be removed without a gap, with no shot plan."
+        },
+        "voice": {
+          "at": "At the end of the day, we're passionate about delivering value to our community, and we couldn't do it without you.",
+          "note": "Combines stacked benefit bullets with corporate brand-speak, capping voice at 2."
+        }
+      },
+      "last_third": "Briefly names the January 27 public go-live and immediately fades into a generic 'Like, follow, and subscribe' call to action.",
+      "last_third_at": "Like, follow, and subscribe so you never miss an update. See you tomorrow!",
+      "saw": "A spoken update naming Day 7, the January 14 soft launch, and the January 27 public go-live, padded with three generic benefit lines, a community gratitude line, and a like-follow-subscribe sign-off, with no shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Soft launch first, public later.",
+          "note": "Opens directly on its hook line with a clear calendar gesture, but never tells a stranger in speech or on-screen text who 'we' are, what is launching, or that this is Day 7."
+        },
+        "pacing_structure": {
+          "at": "That wasn't the plan at first.",
+          "note": "Builds a clear setup, pivots cleanly at 0:16 on the change between round one and round two, and lands on explicit Jan 27 bug-fix stakes, though the ending remains split into conditional A/B options."
+        },
+        "phone_readability": {
+          "at": "What's at stake next: every bug friends and family find from Jan 15 to 27 has to be fixed before public go-live on Jan 27.",
+          "note": "Most script lines are short, but saying 'target for build complete' and the colon-prefixed label 'What's at stake next:' aloud sounds like reading a template field."
+        },
+        "truthful_proof": {
+          "at": "In our first planning round, Jan 14 was going to open the public portal.",
+          "note": "Backs claims with exact dates, two specific planning rounds, on-screen calendar milestones, and zero hype, though written before Jan 14 as a future target rather than a completed soft launch."
+        },
+        "visual_continuity": {
+          "at": "(Point at Jan 27.) Jan 27 is the target public go-live.",
+          "note": "Locks every spoken beat to a timed 7-shot calendar sequence through 0:36, with minor redundancy when line 28 and the separated Ending restate the three-step schedule."
+        },
+        "voice": {
+          "at": "Jan 15 to 27 is set aside to find and fix bugs.",
+          "note": "Honest and free of hype, but passive, impersonal phrasing with no 'I' reads like a sanitized project schedule rather than a recognisable founder."
+        }
+      },
+      "last_third": "The final third of the sheet holds pre-posting verification rules and the seven-shot plan ending on the builder stating the Jan 27 bug-fix stakes to camera with no call to action.",
+      "last_third_at": "7. Builder to camera for the ending stakes",
+      "saw": "A structured production sheet with YAML metadata, a hook, a spoken script with calendar actions, timed cuts to 36 seconds, on-screen text, two conditional endings, a pre-posting checklist, and a seven-shot list.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 342.732
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-script-2fe076de",
+  "pack_sha256": "108e38d37139ba68bf151a5c206cd5e5806de2406ef7ed161b74d0c64b782f27",
+  "ranking": [
+    "C",
+    "E",
+    "D",
+    "A",
+    "B"
+  ],
+  "run_id": "judge-20261120T032756Z-b987bc"
+}

@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "and what it brought back is wild.",
+          "note": "The opening is a stock hype hook. 'Wild' is a teaser with no content, and the speaker and the series are not named until the second sentence."
+        },
+        "pacing_structure": {
+          "at": "Next up is a pricing decision, and that's a plan, not done yet.",
+          "note": "There is a setup and a fact, but no real turn. The promised 'wild' payoff never arrives, and the ending question is generic."
+        },
+        "phone_readability": {
+          "at": "These aren't checked spoken openings, just text.",
+          "note": "The sentences are short and easy to say in one breath. 'Outliers, videos that beat their own channel's median upload' is the only dense stretch."
+        },
+        "truthful_proof": {
+          "at": "First run, dozens of outliers.",
+          "note": "It replaces the real 59 and 81 with 'dozens', and the opening's 'wild' is never backed. The claims are vague and unsupported, so the cap applies."
+        },
+        "visual_continuity": {
+          "at": "Here's the one true thing today.",
+          "note": "This meta line is a visible seam between the intro and the fact. The pricing line then follows on cleanly."
+        },
+        "voice": {
+          "at": "what it brought back is wild",
+          "note": "The hype phrasing is interchangeable creator voice. 'And this is that video' is the only small personal touch."
+        }
+      },
+      "last_third": "The closing question asks about the viewer's favourite video. It does not tie back to the titles-versus-spoken-openings fact, so the ending fades.",
+      "last_third_at": "So what's the one video you couldn't stop watching, and why?",
+      "saw": "A short spoken script that opens with a hype line about software 'hunting' outlier videos, says the speaker is one of three friends building in public, describes the intel scan using 'dozens' in place of the real counts, mentions pricing as a plan, and ends with a question about a video the viewer couldn't stop watching.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 5 of 58!",
+          "note": "This is a throat-clearing opener with no hook. Who is talking is clear, but there is no reason for a stranger to keep listening."
+        },
+        "pacing_structure": {
+          "at": "First, we scanned public short-video channels. Second,",
+          "note": "The numbered-list shape has no turn. It is setup, list, thanks and question, with no payoff."
+        },
+        "phone_readability": {
+          "at": "First, we scanned public short-video channels.",
+          "note": "The sentences are short and easy to say aloud. The First/Second/Third list is easy to follow by ear, if mechanical."
+        },
+        "truthful_proof": {
+          "at": "we saved 81 lines from them, 59 titles and 22 first description lines",
+          "note": "All numbers match the facts, and the caveat is stated plainly. The minor note is that 'Day 5 of 58' is the only framing and there are no other specifics."
+        },
+        "visual_continuity": {
+          "at": "Thanks so much for watching and for being part of the journey.",
+          "note": "The thank-you lands before the next-step line and breaks the thread, so the pricing plan reads as an afterthought."
+        },
+        "voice": {
+          "at": "Thanks so much for watching and for being part of the journey.",
+          "note": "The corporate closing line and stock welcome make this an interchangeable brand voice, so the cap applies."
+        }
+      },
+      "last_third": "The final third is a stock thank-you followed by a question about what to show at the pricing decision. The question is real but generic.",
+      "last_third_at": "What would you like us to show you when we do?",
+      "saw": "A spoken script that opens 'Hey everyone, welcome back to Day 5 of 58!', lists three numbered steps with the exact 59 and 81 counts, adds a caveat about titles versus spoken openings, thanks viewers, and asks what they want to see at the pricing decision.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because here is the truth nobody tells you.",
+          "note": "This is a named stock hook plus a 'truth nobody tells you' cliché. It says nothing about who is talking or what this is."
+        },
+        "pacing_structure": {
+          "at": "The best advice I can give is simple:",
+          "note": "There is no setup, turn or payoff, only a list of advice. The ending is a generic engagement question."
+        },
+        "phone_readability": {
+          "at": "Everyone starts somewhere, and the small steps really do add up over time.",
+          "note": "The words are plain and easy to say, but the run of abstractions is hard to hold by ear."
+        },
+        "truthful_proof": {
+          "at": "I'm one of a few friends building a company in public",
+          "note": "It says 'a few' where the fact is three, and it states none of the facts (no scan, no 59, no 81). The rest is unsupported advice."
+        },
+        "visual_continuity": {
+          "at": "Stay consistent, stay curious, and keep improving a little at a time.",
+          "note": "The lines are interchangeable platitudes. Any of them could be removed or reordered with no gap."
+        },
+        "voice": {
+          "at": "Building something real is about showing up every single day.",
+          "note": "This is stock motivational copy that any account could post. There is no person and no point of view."
+        }
+      },
+      "last_third": "The script ends on a generic engagement question about habits, with no link to the build or to any fact.",
+      "last_third_at": "What is the one habit that keeps you going?",
+      "saw": "A spoken script that opens with 'Stop scrolling', gives generic advice about consistency and studying patterns, says 'a few friends', states none of the intel facts, and ends by asking about the viewer's habit.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Saving 81 lines, copying zero.",
+          "note": "The hook is concrete and specific, not stock. The minor note is that who is talking arrives in the second line, and 'Day 5' is on screen only."
+        },
+        "pacing_structure": {
+          "at": "So we doubt a title tells the whole story.",
+          "note": "This is the turn: the limit of the data becomes a doubt. It pays off in the closing question about title versus first spoken words, so the ending grows from the fact."
+        },
+        "phone_readability": {
+          "at": "An outlier is a video that beat its own channel's median upload.",
+          "note": "Every line is one breath. 'Median upload' is the one slightly technical phrase, and it is defined in place."
+        },
+        "truthful_proof": {
+          "at": "We haven't checked what anyone says out loud.",
+          "note": "Every number matches the facts: 59 spoken, and 81 with 59+22 on screen. This line restates the 'not checked spoken openings' limit in plain, honest words. I would keep it as a reference."
+        },
+        "visual_continuity": {
+          "at": "count of 59 visible (under 'We scanned public short-video channels' through 'The first run found 59')",
+          "note": "Each cut is tied to the exact lines it sits under, so the picture proves the spoken number at the moment it is said."
+        },
+        "voice": {
+          "at": "So we doubt a title tells the whole story.",
+          "note": "The point of view is sceptical of the team's own data, which a brand voice would not say. The minor note is the plural 'we' with no single named speaker."
+        }
+      },
+      "last_third": "The final third is the checklist and shot list. They end by returning to the saved-lines close-up under the closing question, which keeps the evidence on screen as the video asks its question.",
+      "last_third_at": "Return to the phone close-up of the saved lines for the closing question.",
+      "saw": "A full production sheet with front matter, a hook, a nine-line spoken script, timed cuts mapped to lines, on-screen text, an ending question, a caption, a pre-post checklist and a shot list for a 38-second vertical video about the 59-outlier, 81-line intel run.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 5,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Most videos on a channel do about the same. A few do much better.",
+          "note": "The opening is plain and not stock, and it sets up the topic. The specific defect is that the speaker and the series are not named until the second paragraph."
+        },
+        "pacing_structure": {
+          "at": "Next up, we have to make a pricing decision.",
+          "note": "The setup and fact are clear, but there is no turn. The pricing line and the closing question both sit apart from the main fact."
+        },
+        "phone_readability": {
+          "at": "Our research step scanned public short-video channels and looked for outliers, meaning videos that did better than that channel's usual upload.",
+          "note": "Most lines are short, but this one is long and hard to say in one breath."
+        },
+        "truthful_proof": {
+          "at": "We saved 81 lines from them, 59 titles and 22 first lines of descriptions.",
+          "note": "The counts and split match the facts. The minor note is that 'not the spoken openings' drops the word 'checked' from the fact."
+        },
+        "visual_continuity": {
+          "at": "We wanted to find those.",
+          "note": "This join works: the setup leads directly into the scan description, and each sentence follows from the one before."
+        },
+        "voice": {
+          "at": "Hi, this is day five.",
+          "note": "The voice is clear and honest but interchangeable. No phrase marks one specific person."
+        }
+      },
+      "last_third": "The closing question asks what makes a viewer stop. It is real but generic, and it does not use the titles-versus-spoken-openings fact it just stated.",
+      "last_third_at": "When you see a video that stands out, what makes you stop?",
+      "saw": "A spoken script that opens with a plain three-sentence setup about outlier videos, names Day five and the three friends, states the 59 and 81 counts with the 59/22 split and the not-to-copy caveat, mentions the pricing decision next, and asks what makes the viewer stop on a video.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 88.11
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-script-619e29f5",
+  "pack_sha256": "09fe587506809bf56bf7842da7e0417f253bc82dbb17b037a2bd9c3102fd296e",
+  "ranking": [
+    "D",
+    "E",
+    "B",
+    "A",
+    "C"
+  ],
+  "run_id": "judge-20261120T071612Z-1e31ef"
+}

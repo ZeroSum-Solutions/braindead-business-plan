@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "We have no director.",
+      "type": "contrarian"
+    },
+    {
+      "text": "No studio, just three builders.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Our director was a joke.",
+      "type": "confession"
+    },
+    {
+      "text": "Nobody here directs these videos.",
+      "type": "reveal"
+    },
+    {
+      "text": "60 seconds, no studio, no glam.",
+      "type": "number"
+    },
+    {
+      "text": "Under an hour, a week's videos.",
+      "type": "number"
+    },
+    {
+      "text": "Who films when nobody directs?",
+      "type": "question"
+    },
+    {
+      "text": "We film in under an hour.",
+      "type": "number"
+    },
+    {
+      "text": "Three builders, one weekly meeting.",
+      "type": "number"
+    },
+    {
+      "text": "Builders at a computer are enough.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Do we use an AI avatar?",
+      "type": "question"
+    },
+    {
+      "text": "We haven't decided on an avatar.",
+      "type": "confession"
+    },
+    {
+      "text": "Filming starts at our next meeting.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our first shoot is Monday.",
+      "type": "reveal"
+    },
+    {
+      "text": "Here's the problem I hit today.",
+      "type": "relatable"
+    },
+    {
+      "text": "Nobody directs this, we just build.",
+      "type": "contrarian"
+    },
+    {
+      "text": "What if the whole team films?",
+      "type": "question"
+    },
+    {
+      "text": "We script it together, then film.",
+      "type": "reveal"
+    },
+    {
+      "text": "Scripts first, then one filming session.",
+      "type": "reveal"
+    },
+    {
+      "text": "No glam, just builders working.",
+      "type": "contrarian"
+    },
+    {
+      "text": "This is what builders look like.",
+      "type": "reveal"
+    },
+    {
+      "text": "We're building the calendar now.",
+      "type": "reveal"
+    },
+    {
+      "text": "We build the account together.",
+      "type": "reveal"
+    },
+    {
+      "text": "Can builders make good video?",
+      "type": "question"
+    },
+    {
+      "text": "Can three people share the work?",
+      "type": "question"
+    },
+    {
+      "text": "Do we even need a director?",
+      "type": "question"
+    },
+    {
+      "text": "Directing was a joke here.",
+      "type": "confession"
+    },
+    {
+      "text": "Three of us film together.",
+      "type": "number"
+    },
+    {
+      "text": "A week of 60-second videos.",
+      "type": "number"
+    },
+    {
+      "text": "Our studio is a computer.",
+      "type": "contrarian"
+    },
+    {
+      "text": "No crew, just three builders.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Our production team is us.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our weekly meeting is the shoot.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why film at the weekly meeting?",
+      "type": "question"
+    },
+    {
+      "text": "Under an hour covers a week.",
+      "type": "number"
+    },
+    {
+      "text": "What does no glam look like?",
+      "type": "question"
+    },
+    {
+      "text": "I'd rather show the real work.",
+      "type": "relatable"
+    },
+    {
+      "text": "We share the work, not polish.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Show the problem, skip the glam.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Nobody's the director here.",
+      "type": "reveal"
+    },
+    {
+      "text": "The AI avatar question stays open.",
+      "type": "reveal"
+    },
+    {
+      "text": "Will an avatar replace us?",
+      "type": "question"
+    },
+    {
+      "text": "Nobody directs, so we all do.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Three builders, no directors.",
+      "type": "number"
+    },
+    {
+      "text": "Our only director was a joke.",
+      "type": "confession"
+    },
+    {
+      "text": "No director, so we own it.",
+      "type": "stakes"
+    },
+    {
+      "text": "If we skip glam, what's left?",
+      "type": "question"
+    },
+    {
+      "text": "I'll share the problem I hit.",
+      "type": "relatable"
+    },
+    {
+      "text": "Filming together is the whole plan.",
+      "type": "reveal"
+    },
+    {
+      "text": "One meeting fills a week.",
+      "type": "number"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_b89a7a54f5f8e8b041d1",
+      "hook_type": "question",
+      "similarity": 0.4763,
+      "source_url": "https://www.youtube.com/watch?v=vl7HiMdGfjo",
+      "text": "What Happens When Everyone Can Build Software"
+    },
+    {
+      "hook_id": "hok_ce06fc608219d730792f",
+      "hook_type": "reveal",
+      "similarity": 0.4098,
+      "source_url": "https://www.youtube.com/shorts/emdx7im23ao",
+      "text": "This is the easiest way to build AI agents on easy mode."
+    },
+    {
+      "hook_id": "hok_47c3f9e19cb9703288bd",
+      "hook_type": "question",
+      "similarity": 0.4012,
+      "source_url": "https://www.youtube.com/watch?v=B6FxojoTHCc",
+      "text": "What's left to do when AI can build everything?"
+    },
+    {
+      "hook_id": "hok_7137ed7bd19b3399372a",
+      "hook_type": "reveal",
+      "similarity": 0.3782,
+      "source_url": "https://www.youtube.com/watch?v=y1-9yeYLJUo",
+      "text": "The Rise Of AI Coworkers"
+    },
+    {
+      "hook_id": "hok_397cd4cb089761d1e4f6",
+      "hook_type": "contrarian",
+      "similarity": 0.3713,
+      "source_url": "https://www.youtube.com/shorts/TJ2GD_w-bAY",
+      "text": "LET GO of your $20 tasks."
+    }
+  ]
+}

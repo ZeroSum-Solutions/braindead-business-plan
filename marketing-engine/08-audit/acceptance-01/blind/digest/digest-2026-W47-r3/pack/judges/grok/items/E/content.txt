@@ -1,0 +1,41 @@
+# Weekly Intel Digest: Week of 16 November 2026
+
+This issue finds that videos opening on a finished result are beating videos that open on an opinion. That matters this week because we post daily, and our own screen footage is the one thing other creators cannot copy.
+
+## Outlier videos
+1. **Hook:** "Here is the finished tool, now watch me build it." Payoff first holds viewers. [Link](https://example.com/outlier-1)
+2. **Hook:** "This automation failed three times." Early failure builds trust. [Link](https://example.com/outlier-2)
+3. **Hook:** "I replaced one weekly task with an agent." One narrow task is easy to picture. [Link](https://example.com/outlier-3)
+4. **Hook:** "My screen, no edits." Raw footage reads as proof. [Link](https://example.com/outlier-4)
+5. **Hook:** "Three tools I stopped paying for." A cost cut is concrete. [Link](https://example.com/outlier-5)
+
+## Signals from the last two weeks
+1. Demos are giving way to full workflows. [A](https://example.com/s1a) [B](https://example.com/s1b) [C](https://example.com/s1c)
+2. Viewers ask about setup steps, not features. [A](https://example.com/s2a) [B](https://example.com/s2b) [C](https://example.com/s2c)
+3. Founders publish weekly build logs. [A](https://example.com/s3a) [B](https://example.com/s3b) [C](https://example.com/s3c)
+4. Agents are being scoped to one task. [A](https://example.com/s4a) [B](https://example.com/s4b) [C](https://example.com/s4c)
+5. Cost breakdowns draw more replies than results. [A](https://example.com/s5a) [B](https://example.com/s5b) [C](https://example.com/s5c)
+
+## Rising search terms
+1. ai agent setup: [count] searches. [Data](https://example.com/t1)
+2. ai workflow automation: [count] searches. [Data](https://example.com/t2)
+3. build in public ai: [count] searches. [Data](https://example.com/t3)
+4. ai tools for small business: [count] searches. [Data](https://example.com/t4)
+5. document an ai build: [count] searches. [Data](https://example.com/t5)
+
+## AI search changes
+1. Answer engines cite pages that state the answer in the first paragraph. For us: open each page with a two-sentence answer. [Link](https://example.com/a1)
+2. Cited pages use clear headings and named sources. For us: add headings and link our data. [Link](https://example.com/a2)
+3. Visible authors and update dates appear to help. For us: show both on every page. [Link](https://example.com/a3)
+
+## Ranked video ideas
+1. **Build one agent from an empty folder.** Film: the full screen. Why now: workflows are rising. [Evidence](https://example.com/i1)
+2. **The failed run.** Film: the error and the fix. Why now: failure hooks work. [Evidence](https://example.com/i2)
+3. **Our real monthly tool costs.** Film: billing pages. Why now: cost talk draws replies. [Evidence](https://example.com/i3)
+4. **One task replaced by an agent.** Film: before and after. Why now: narrow scope wins. [Evidence](https://example.com/i4)
+5. **Setup walkthrough.** Film: every click. Why now: viewers want steps. [Evidence](https://example.com/i5)
+6. **Weekly build log.** Film: the team's task board. Why now: logs are common. [Evidence](https://example.com/i6)
+7. **Answer-first page rewrite.** Film: editing our own page. Why now: AI search. [Evidence](https://example.com/i7)
+8. **Search term test.** Film: our search results. Why now: terms are rising. [Evidence](https://example.com/i8)
+9. **Raw screen, no edits.** Film: one work hour. Why now: proof sells. [Evidence](https://example.com/i9)
+10. **A tool we dropped.** Film: the cancel screen. Why now: cost cuts land. [Evidence](https://example.com/i10)

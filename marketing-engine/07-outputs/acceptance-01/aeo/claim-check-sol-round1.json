@@ -1,0 +1,368 @@
+{
+  "crm-booking-inside-tools-you-already-use": {
+    "model": "gpt-6.1-sol",
+    "ok": true,
+    "run_id": "aeo-20261119T115920Z-d4f66b",
+    "verdicts": {
+      "C1": {
+        "id": "C1",
+        "reason": "E1 identifies the studio, its Los Angeles location, and work inside software the business already pays for.",
+        "verdict": "supported"
+      },
+      "C10": {
+        "id": "C10",
+        "reason": "E9 states the four-week aim directly, preserving its status as an aim.",
+        "verdict": "supported"
+      },
+      "C11": {
+        "id": "C11",
+        "reason": "E10 explicitly states both the access dependency and that dates are set in the quote.",
+        "verdict": "supported"
+      },
+      "C12": {
+        "id": "C12",
+        "reason": "E11 directly answers that changing software is unnecessary.",
+        "verdict": "supported"
+      },
+      "C13": {
+        "id": "C13",
+        "reason": "E12 states this directly.",
+        "verdict": "supported"
+      },
+      "C14": {
+        "id": "C14",
+        "reason": "E13 states the access restriction, read-only check, and timing before any build.",
+        "verdict": "supported"
+      },
+      "C15": {
+        "id": "C15",
+        "reason": "E14 explicitly places read-only access first and limits write access to an approved build.",
+        "verdict": "supported"
+      },
+      "C16": {
+        "id": "C16",
+        "reason": "E15 contains exactly the statement attributed to the agency page.",
+        "verdict": "supported"
+      },
+      "C17": {
+        "id": "C17",
+        "reason": "E16 confirms a free 30-minute call with Devin, but supplies neither his surname nor its position as the first step.",
+        "verdict": "unsupported"
+      },
+      "C18": {
+        "id": "C18",
+        "reason": "E17 supports the alternatives, but the claim omits that the suggested first step comes with its price.",
+        "verdict": "partial"
+      },
+      "C19": {
+        "id": "C19",
+        "reason": "E18 supports five hours and the written outcomes, but does not establish that this work follows the call.",
+        "verdict": "unsupported"
+      },
+      "C2": {
+        "id": "C2",
+        "reason": "E2 lists the intake, discovery-call booking link, and proposal reminders described in the claim.",
+        "verdict": "supported"
+      },
+      "C20": {
+        "id": "C20",
+        "reason": "E19 states this directly.",
+        "verdict": "supported"
+      },
+      "C21": {
+        "id": "C21",
+        "reason": "E20 explicitly requires agreement with Devin on the tests before building.",
+        "verdict": "supported"
+      },
+      "C22": {
+        "id": "C22",
+        "reason": "E21 states every detail directly, including agent participation, Devin's checks, and customer approval.",
+        "verdict": "supported"
+      },
+      "C23": {
+        "id": "C23",
+        "reason": "The quotes establish Devin's accountability, but not founder status or founder count; they also do not specify California.",
+        "verdict": "unsupported"
+      },
+      "C24": {
+        "id": "C24",
+        "reason": "E23 states the in-person and remote coverage; E24 explicitly identifies the United States as an area served.",
+        "verdict": "supported"
+      },
+      "C25": {
+        "id": "C25",
+        "reason": "E25 confirms a successful PNG response, but not dimensions, icon designation, or logo identity. A person must confirm logo identity.",
+        "verdict": "unsupported"
+      },
+      "C26": {
+        "id": "C26",
+        "reason": "E26 confirms the website listing, but not ownership of the GitHub organization. A person must confirm the profile's identity.",
+        "verdict": "unsupported"
+      },
+      "C3": {
+        "id": "C3",
+        "reason": "A list of audiences does not establish that no dedicated design-studio page exists.",
+        "verdict": "unsupported"
+      },
+      "C4": {
+        "id": "C4",
+        "reason": "E4 explicitly names existing tools, CRM, email, calendar, and website forms.",
+        "verdict": "supported"
+      },
+      "C5": {
+        "id": "C5",
+        "reason": "E5 explicitly identifies Devin Wiggins and his accountability from first call to handover.",
+        "verdict": "supported"
+      },
+      "C6": {
+        "id": "C6",
+        "reason": "E2 lists three starting items: intake, a booking link, and proposal reminders.",
+        "verdict": "supported"
+      },
+      "C7": {
+        "id": "C7",
+        "reason": "E6 states every detail directly, including enquiry channels, one record, and ownership.",
+        "verdict": "supported"
+      },
+      "C8": {
+        "id": "C8",
+        "reason": "E7 describes a discovery-call booking link that writes the call to the same record.",
+        "verdict": "supported"
+      },
+      "C9": {
+        "id": "C9",
+        "reason": "E8 explicitly gives each open proposal a next step, date, and reminder to its owner.",
+        "verdict": "supported"
+      }
+    }
+  },
+  "fix-costliest-workflow-with-software-you-pay-for": {
+    "model": "gpt-6.1-sol",
+    "ok": true,
+    "run_id": "aeo-20261119T120040Z-a86b36",
+    "verdicts": {
+      "C1": {
+        "id": "C1",
+        "reason": "The quote explicitly supports fixing one costly workflow inside existing tools with no replacement.",
+        "verdict": "supported"
+      },
+      "C10": {
+        "id": "C10",
+        "reason": "The supplied process-page quote states the attributed assertion directly.",
+        "verdict": "supported"
+      },
+      "C11": {
+        "id": "C11",
+        "reason": "The quote explicitly places the access check before any promise.",
+        "verdict": "supported"
+      },
+      "C12": {
+        "id": "C12",
+        "reason": "The quote specifies five hours, read-only work, the customer's systems and a live sample.",
+        "verdict": "supported"
+      },
+      "C13": {
+        "id": "C13",
+        "reason": "The quote explicitly promises a written go or no-go and a fixed quote.",
+        "verdict": "supported"
+      },
+      "C14": {
+        "id": "C14",
+        "reason": "The claim omits 'during the check,' broadening when the stopping and written-reason promise applies.",
+        "verdict": "partial"
+      },
+      "C15": {
+        "id": "C15",
+        "reason": "The quote explicitly states that write access comes later and only for an approved build.",
+        "verdict": "supported"
+      },
+      "C16": {
+        "id": "C16",
+        "reason": "Both unsuitable scenarios and the resulting fit assessment match the quote.",
+        "verdict": "supported"
+      },
+      "C17": {
+        "id": "C17",
+        "reason": "The quote names a feasibility check but does not establish that it is read-only.",
+        "verdict": "unsupported"
+      },
+      "C18": {
+        "id": "C18",
+        "reason": "The quote explicitly rejects industry restrictions and explains that work starts with workflows and their software.",
+        "verdict": "supported"
+      },
+      "C19": {
+        "id": "C19",
+        "reason": "The quotes establish Devin's accountability and Los Angeles location, but do not state founder status or California.",
+        "verdict": "unsupported"
+      },
+      "C2": {
+        "id": "C2",
+        "reason": "The quote identifies Zero Sum as a Los Angeles studio and describes this approach.",
+        "verdict": "supported"
+      },
+      "C20": {
+        "id": "C20",
+        "reason": "The quotes explicitly establish Southern California in-person coverage, remote work elsewhere and United States areaServed.",
+        "verdict": "supported"
+      },
+      "C21": {
+        "id": "C21",
+        "reason": "The response establishes PNG availability, but not dimensions or icon designation. A person must confirm logo identity.",
+        "verdict": "unsupported"
+      },
+      "C22": {
+        "id": "C22",
+        "reason": "The website link supports an association but does not establish studio ownership of the organization. A person must confirm identity before using sameAs.",
+        "verdict": "unsupported"
+      },
+      "C3": {
+        "id": "C3",
+        "reason": "The quote explicitly states all three access, testing and milestone approval requirements.",
+        "verdict": "supported"
+      },
+      "C4": {
+        "id": "C4",
+        "reason": "All five tool categories appear in the quote.",
+        "verdict": "supported"
+      },
+      "C5": {
+        "id": "C5",
+        "reason": "The heading and accompanying text support the attributed statement about hours lost between good software.",
+        "verdict": "supported"
+      },
+      "C6": {
+        "id": "C6",
+        "reason": "The quote explicitly describes scenes in an owner's words.",
+        "verdict": "supported"
+      },
+      "C7": {
+        "id": "C7",
+        "reason": "The quote states both the Friday arrival and the lack of an answer until Tuesday.",
+        "verdict": "supported"
+      },
+      "C8": {
+        "id": "C8",
+        "reason": "The quote describes separate booking and invoice apps and duplicate entry.",
+        "verdict": "supported"
+      },
+      "C9": {
+        "id": "C9",
+        "reason": "The claim matches the quote exactly.",
+        "verdict": "supported"
+      }
+    }
+  },
+  "jeweler-bridal-custom-enquiry-follow-up": {
+    "model": "gpt-6.1-sol",
+    "ok": true,
+    "run_id": "aeo-20261119T120133Z-0a339e",
+    "verdicts": {
+      "C1": {
+        "id": "C1",
+        "reason": "The quotes cover DMs, email, website forms and open quotes; “every enquiry” and “each quiet quote” broaden that scope.",
+        "verdict": "partial"
+      },
+      "C10": {
+        "id": "C10",
+        "reason": "E11 describes the same sequence and explicitly attributes absent follow-up to absent ownership.",
+        "verdict": "supported"
+      },
+      "C11": {
+        "id": "C11",
+        "reason": "E12 explicitly describes consult booking, a confirmation and a reminder before the visit.",
+        "verdict": "supported"
+      },
+      "C12": {
+        "id": "C12",
+        "reason": "E13 describes the booking problem, but does not establish that it is common.",
+        "verdict": "partial"
+      },
+      "C13": {
+        "id": "C13",
+        "reason": "E6 lists three starting offerings, including consult booking; “fixes first” strengthens “starts with.”",
+        "verdict": "partial"
+      },
+      "C14": {
+        "id": "C14",
+        "reason": "E14 explicitly names the existing paid tools and all four listed categories.",
+        "verdict": "supported"
+      },
+      "C15": {
+        "id": "C15",
+        "reason": "E15 states the same access sequence and approval condition.",
+        "verdict": "supported"
+      },
+      "C16": {
+        "id": "C16",
+        "reason": "The attributed statement matches E16 exactly.",
+        "verdict": "supported"
+      },
+      "C17": {
+        "id": "C17",
+        "reason": "E17 supports drafting pending team approval, but does not specify that the recipient is a customer.",
+        "verdict": "partial"
+      },
+      "C18": {
+        "id": "C18",
+        "reason": "The quotes support the studio, Devin, Los Angeles, workflows and audits, but do not establish founder status or explicitly name California.",
+        "verdict": "unsupported"
+      },
+      "C19": {
+        "id": "C19",
+        "reason": "E21 states the in-person and remote coverage; E22 explicitly names the United States as area served.",
+        "verdict": "supported"
+      },
+      "C2": {
+        "id": "C2",
+        "reason": "E3 describes the jeweler enquiry workflow and explicitly places it inside tools already used.",
+        "verdict": "supported"
+      },
+      "C20": {
+        "id": "C20",
+        "reason": "E23 proves successful PNG delivery only; dimensions and icon designation are missing. A person must confirm logo identity.",
+        "verdict": "unsupported"
+      },
+      "C21": {
+        "id": "C21",
+        "reason": "E24 supports the website listing, but does not establish studio ownership of the organization. A person must confirm identity before using sameAs.",
+        "verdict": "unsupported"
+      },
+      "C3": {
+        "id": "C3",
+        "reason": "The claim matches E4 exactly.",
+        "verdict": "supported"
+      },
+      "C4": {
+        "id": "C4",
+        "reason": "The claim matches E5 exactly.",
+        "verdict": "supported"
+      },
+      "C5": {
+        "id": "C5",
+        "reason": "E6 lists all three starting offerings exactly as described.",
+        "verdict": "supported"
+      },
+      "C6": {
+        "id": "C6",
+        "reason": "The claim matches E7 exactly.",
+        "verdict": "supported"
+      },
+      "C7": {
+        "id": "C7",
+        "reason": "The claim matches E8 exactly.",
+        "verdict": "supported"
+      },
+      "C8": {
+        "id": "C8",
+        "reason": "The claim matches E9 exactly.",
+        "verdict": "supported"
+      },
+      "C9": {
+        "id": "C9",
+        "reason": "The claim matches E10 exactly.",
+        "verdict": "supported"
+      }
+    }
+  }
+}

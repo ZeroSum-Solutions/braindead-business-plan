@@ -1,0 +1,388 @@
+{
+  "ai_generated": false,
+  "approval_ref": null,
+  "content_digest": "f76ad9dfcb8ccf2f62c617df813f9feb6a374818637a71db31134eb2768b2140",
+  "created_at": "2026-11-20T06:50:10Z",
+  "higgsfield": [],
+  "inputs": [
+    {
+      "bytes": 10959,
+      "path": "source/beat.json",
+      "role": "story-beat",
+      "sha256": "aa32a86ab2169deba680a79a05a7388a760099a85c529a8af62acbfc39ebd5ef"
+    },
+    {
+      "bytes": 7842,
+      "path": "../../../08-audit/reviews/P01-fixes.md",
+      "role": "review-source",
+      "sha256": "3b7c47aee0b2a34e9ac6bcb10e6dbffde72a961a4d109f8985a1a71353a66eac"
+    },
+    {
+      "bytes": 5455,
+      "path": "../../../08-audit/reviews/P02-fixes.md",
+      "role": "review-source",
+      "sha256": "ff814b2a7fc50f83dd9726bd64be2ea71e8d8b41e5aad311f262e062e270977e"
+    },
+    {
+      "bytes": 11968,
+      "path": "../../../08-audit/reviews/P05-fixes.md",
+      "role": "review-source",
+      "sha256": "38a5a373a2b5917627ce6601e9c4dfb6550858f04d97ca5584e0331ba7aadcec"
+    },
+    {
+      "bytes": 3457,
+      "path": "../../../05-brand/brand.json",
+      "role": "brand-tokens",
+      "sha256": "a5ba46e29020aaa18b80cddde499ed92b5ddfd39579dc28b15110f5b8707b06a"
+    },
+    {
+      "bytes": 695,
+      "path": "../../../06-templates/stills/carousel-v1/template.html",
+      "role": "template:carousel-v1",
+      "sha256": "719f9f8f8568c3b176ada0e724108e0a68ee843da7bdcdac00a05ffa62b774a5"
+    },
+    {
+      "bytes": 5110,
+      "path": "../../../06-templates/stills/carousel-v1/style.css",
+      "role": "style:carousel-v1",
+      "sha256": "0662c967dae9c9fbb40cc9f77d5e6082fb8a4cdd461e16ce78b24fae1b7d9d4f"
+    },
+    {
+      "bytes": 619,
+      "path": "../../../06-templates/stills/cover-v1/template.html",
+      "role": "template:cover-v1",
+      "sha256": "6be870cfa6dde24f248ba44451bef456cea35dfd421a0d8813f37145c88aa247"
+    },
+    {
+      "bytes": 2448,
+      "path": "../../../06-templates/stills/cover-v1/style.css",
+      "role": "style:cover-v1",
+      "sha256": "1639f22fd49a8eb8ce95e173b965d34bf5c7e21801d381c5b9aeec7e15fa9b42"
+    },
+    {
+      "bytes": 179,
+      "path": "../../../06-templates/stills/carousel-v1/layouts/hook.html",
+      "role": "layout:hook",
+      "sha256": "e48d99a9a5c75089523bea771b2ffe5bc41360bc27e1487ec1916bc054448a65"
+    },
+    {
+      "bytes": 110,
+      "path": "../../../06-templates/stills/carousel-v1/layouts/question.html",
+      "role": "layout:question",
+      "sha256": "cf48db61e5b5eb158cfb852feabf4ba3e5fe32c8ad56a968f99a4e905ffca527"
+    },
+    {
+      "bytes": 104,
+      "path": "../../../06-templates/stills/carousel-v1/layouts/rows.html",
+      "role": "layout:rows",
+      "sha256": "38bce3396abdb5bfcb4abb6b17804dc02d8a0d4f7afc62fb277426981bd7371c"
+    },
+    {
+      "bytes": 322,
+      "path": "../../../06-templates/stills/carousel-v1/layouts/stats.html",
+      "role": "layout:stats",
+      "sha256": "cac20012351fb84041df420c4fafff5f47372015c7066025e9c038b4b76b6f3f"
+    },
+    {
+      "bytes": 200,
+      "path": "../../../06-templates/stills/carousel-v1/layouts/tally.html",
+      "role": "layout:tally",
+      "sha256": "de1c2a8f538a86530db884b45d90c1762ba259af17254547d30cc71179c3eead"
+    },
+    {
+      "bytes": 196,
+      "path": "../../../06-templates/stills/carousel-v1/layouts/zero.html",
+      "role": "layout:zero",
+      "sha256": "21fc034371003ce3150160a66274b593f178fbfde833bbff5a3eae407009c64e"
+    },
+    {
+      "bytes": 39304,
+      "path": "../../../05-brand/fonts/CormorantGaramond-italic.woff2",
+      "role": "font",
+      "sha256": "e6d6d1d73858aa9b66f3a3539f9dec22faab2276e61ad1d813bc04dd59c9c122"
+    },
+    {
+      "bytes": 37776,
+      "path": "../../../05-brand/fonts/CormorantGaramond-normal.woff2",
+      "role": "font",
+      "sha256": "5d618c462b7a5b74f442e1548880086af71764d9cc7d35c16ab45353da934621"
+    },
+    {
+      "bytes": 48432,
+      "path": "../../../05-brand/fonts/Inter.woff2",
+      "role": "font",
+      "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4"
+    },
+    {
+      "bytes": 32752,
+      "path": "../../../05-brand/fonts/RobotoMono.woff2",
+      "role": "font",
+      "sha256": "2ed6ac9efae6d21f51b2946176a0eef79a4043d643f9ac976e66d7fc4d57803a"
+    }
+  ],
+  "internal_rehearsal": true,
+  "judge": null,
+  "models": [
+    "claude-opus-5-5",
+    "jev-1.14.0"
+  ],
+  "outputs": [
+    {
+      "bytes": 145039,
+      "path": "cover-01.png",
+      "role": "cover",
+      "sha256": "bd75b6ac2515ede33720a3b7a70f48f35578f3a72aa64dd939212dfe46a1e8fa"
+    },
+    {
+      "bytes": 4222,
+      "path": "source/cover-01.html",
+      "role": "editable-source",
+      "sha256": "958f902e41f7232dbc870036eeda8689cee85461dcedf36d42d719a52fc91726"
+    },
+    {
+      "bytes": 149222,
+      "path": "cover-02.png",
+      "role": "cover",
+      "sha256": "72222dd26d14291cfcca8e00fc144be2aa061e42ed854bba8c90773348de5e26"
+    },
+    {
+      "bytes": 4336,
+      "path": "source/cover-02.html",
+      "role": "editable-source",
+      "sha256": "7c9e85c6be43a884c9614b6e50d464818c028afd051ce6fa4672e03ffd5d0eae"
+    },
+    {
+      "bytes": 172206,
+      "path": "cover-03.png",
+      "role": "cover",
+      "sha256": "b7156d85af0893f6396c5706fe81d3009f13d9fb4a5e9ce444f739558a28d2ec"
+    },
+    {
+      "bytes": 4324,
+      "path": "source/cover-03.html",
+      "role": "editable-source",
+      "sha256": "695804a50aaab8a4a79674084005d8bb0ad6b36cf8e70d31cace7dbea1584845"
+    },
+    {
+      "bytes": 152359,
+      "path": "slide-01.png",
+      "role": "slide",
+      "sha256": "faea900fface6d6fa23ee3c58f44804f18764bde286bd17e41bcb5a92a560592"
+    },
+    {
+      "bytes": 8370,
+      "path": "source/slide-01.html",
+      "role": "editable-source",
+      "sha256": "1aa8e32dcab18cb983eb25129a54984845360324f90c8ebeb3e57b5f05670968"
+    },
+    {
+      "bytes": 81326,
+      "path": "slide-02.png",
+      "role": "slide",
+      "sha256": "27baf7dbf7162a88e8a1e9ee55921f960f4af67d8aa9811baa9e90c4da22929b"
+    },
+    {
+      "bytes": 7485,
+      "path": "source/slide-02.html",
+      "role": "editable-source",
+      "sha256": "ae823421584ffaefc19c2d5181ab4b6605764b3b84c0e6f04d60f3a70b7af255"
+    },
+    {
+      "bytes": 53268,
+      "path": "slide-03.png",
+      "role": "slide",
+      "sha256": "c07b70ee7c5d37e3eb3615bbf8aef94654a48701a6d240b7f0f1ae0309400509"
+    },
+    {
+      "bytes": 7278,
+      "path": "source/slide-03.html",
+      "role": "editable-source",
+      "sha256": "f97de449149b048fb33f1d2d89d0c67c8cf04e7d279318dc766c211ccc8424cf"
+    },
+    {
+      "bytes": 56378,
+      "path": "slide-04.png",
+      "role": "slide",
+      "sha256": "d8ce1609c1ebad657001e993c62039f138083954635d9b1c78f8bdd42c33436d"
+    },
+    {
+      "bytes": 7208,
+      "path": "source/slide-04.html",
+      "role": "editable-source",
+      "sha256": "2a29030679fbc3ac89eecbbfc1d123ecf4f25487f0e247ca5f734e7e9184cd93"
+    },
+    {
+      "bytes": 114054,
+      "path": "slide-05.png",
+      "role": "slide",
+      "sha256": "008d9c1da2653978f0d709cb3219f61fc109d5c35681e02e6e69dbaec40c3e4b"
+    },
+    {
+      "bytes": 8415,
+      "path": "source/slide-05.html",
+      "role": "editable-source",
+      "sha256": "a2111d2499c1f99ba6a100c66a45ae16c9a554417204ecba0694034c66c7afdc"
+    },
+    {
+      "bytes": 148969,
+      "path": "slide-06.png",
+      "role": "slide",
+      "sha256": "b72a340df3025f855aeaa97bbe0399146eb44a7565e4fee0aaae32490338575f"
+    },
+    {
+      "bytes": 7218,
+      "path": "source/slide-06.html",
+      "role": "editable-source",
+      "sha256": "205bfaa1dcb1c9169d9814018b29702907e5ef4e2aa4336fc6f15d39f9b28635"
+    },
+    {
+      "bytes": 7010,
+      "path": "alt.json",
+      "role": "support",
+      "sha256": "121afa14b61c05b443d7af1e5466edc96482c699d4d2d5ce6834fce9d730e266"
+    },
+    {
+      "bytes": 39811,
+      "path": "audit.json",
+      "role": "support",
+      "sha256": "7589dea5f5a205222af5ba65bf0f77b4c0cddb7e6c0b113d659714afe24a8c08"
+    },
+    {
+      "bytes": 685,
+      "path": "rights.json",
+      "role": "support",
+      "sha256": "61e1f17226a65b85ab1b74fde6782ff32cd44e8fd38b47e0f1f39ba273e30bee"
+    },
+    {
+      "bytes": 16393,
+      "path": "jev.json",
+      "role": "support",
+      "sha256": "bfcd4647a56a9ab9fe3b31a4cbb6abf1787106c79ab17aec8df1e243d0fc7d01"
+    },
+    {
+      "bytes": 59674,
+      "path": "readback/cover-01-180x320-x2.png",
+      "role": "support",
+      "sha256": "bad72e66d035aa848d5273a48cfb010104485fc068df2259b1a0e3e0592eee3e"
+    },
+    {
+      "bytes": 19617,
+      "path": "readback/cover-01-180x320.png",
+      "role": "support",
+      "sha256": "4fb78e531acbe2576eedd1b1c5428542be198f8bbe8cad10c4aa5a2f77e84713"
+    },
+    {
+      "bytes": 120379,
+      "path": "readback/cover-01-alt.png",
+      "role": "support",
+      "sha256": "8d3eb1c17086510431b793cbf0e52759c6d4311b14684ed42faa3f7e0df53df0"
+    },
+    {
+      "bytes": 48779,
+      "path": "readback/cover-01-thumb160-x2.png",
+      "role": "support",
+      "sha256": "46607e313c1f1b6b9068697f9910d94511d5d0e6e6586015f3fe4302adca4c67"
+    },
+    {
+      "bytes": 15606,
+      "path": "readback/cover-01-thumb160.png",
+      "role": "support",
+      "sha256": "4b884bcfb3a5c55cebf1a501c691a186b1ba1a29d58d2759d6541e45b781f0da"
+    },
+    {
+      "bytes": 61248,
+      "path": "readback/cover-02-180x320-x2.png",
+      "role": "support",
+      "sha256": "858da3d72d3ca53a0a1e252441569e4adb8415a9426e5382106691f6f41e742f"
+    },
+    {
+      "bytes": 20094,
+      "path": "readback/cover-02-180x320.png",
+      "role": "support",
+      "sha256": "b21e3c6af838528d7b960493dd0b875522f780b4569d3ef0048dd19c54586870"
+    },
+    {
+      "bytes": 125302,
+      "path": "readback/cover-02-alt.png",
+      "role": "support",
+      "sha256": "bb273421b61248982575c863c5825a522274734b6ab7cd2bdd4d5760edfd851d"
+    },
+    {
+      "bytes": 49830,
+      "path": "readback/cover-02-thumb160-x2.png",
+      "role": "support",
+      "sha256": "d9897440eb10c0b6b5c2b325aed3956243ead2c6d3fa9920e76bfafca2fd9439"
+    },
+    {
+      "bytes": 15887,
+      "path": "readback/cover-02-thumb160.png",
+      "role": "support",
+      "sha256": "87566c5199d3a00df335dde8f51b8bce8b004acfdcc77942798490c60648499a"
+    },
+    {
+      "bytes": 59184,
+      "path": "readback/cover-03-180x320-x2.png",
+      "role": "support",
+      "sha256": "9750583988e3bfafe41fe8c6bbd20b70a30d6b62ce68ee9265334237f964ddd1"
+    },
+    {
+      "bytes": 20258,
+      "path": "readback/cover-03-180x320.png",
+      "role": "support",
+      "sha256": "f439ec73c69cae65129664199ea99f9f327534ff9402550fe7c9b0cc3fd2fbed"
+    },
+    {
+      "bytes": 132702,
+      "path": "readback/cover-03-alt.png",
+      "role": "support",
+      "sha256": "179a7e84a280e62ffb3fc4ba1dbfc5a1ea4b89d102918fa771a9fcc07e4bbbdc"
+    },
+    {
+      "bytes": 48008,
+      "path": "readback/cover-03-thumb160-x2.png",
+      "role": "support",
+      "sha256": "5ecbfcb3fe79b34aa2a9a913018be60508d502167fbb0ce9d3432f671669ea72"
+    },
+    {
+      "bytes": 15777,
+      "path": "readback/cover-03-thumb160.png",
+      "role": "support",
+      "sha256": "23756d67f303a9755c149b4b8b998a20145825087a2fc6597171376076603fe0"
+    }
+  ],
+  "pipeline": "stills",
+  "prompt_versions": {
+    "carousel": "carousel-v1",
+    "cover": "cover-v1",
+    "still-designer": "still-designer-v1.0.0"
+  },
+  "qc": {
+    "check": "engine stills check",
+    "note": "run it; it re-reads the PNGs and the audit"
+  },
+  "rights": {
+    "ai_disclosure": "Copy and layout written by Claude (Opus 5.5 design role); numbers computed from the review files; no generated imagery and no people",
+    "inputs": [
+      "08-audit/reviews/P01-fixes.md",
+      "08-audit/reviews/P02-fixes.md",
+      "08-audit/reviews/P05-fixes.md",
+      "05-brand/brand.json",
+      "05-brand/fonts (Cormorant Garamond, Inter, Roboto Mono; OFL 1.1)"
+    ],
+    "licence": "Own work; fonts SIL OFL 1.1; no third-party media in any slide or cover",
+    "scope": "Internal acceptance example. A person reviews before any public post (BRIEF rule 6).",
+    "source": "Own text and layout built from the project's own review files and the origin-nature brand tokens"
+  },
+  "run_id": "stills-20261120T065010Z-699232",
+  "schema_version": 1,
+  "story_beat": "second-reader-45",
+  "tools": {
+    "audit": "render.AUDIT_JS (DOM text, size, box, opacity and generated content)",
+    "renderer": "agent-browser",
+    "versions": {
+      "agent-browser": "0.42.0",
+      "ffmpeg": "9.0.2",
+      "tesseract": "5.5.4"
+    }
+  }
+}

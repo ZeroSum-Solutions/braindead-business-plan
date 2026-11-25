@@ -1,0 +1,10 @@
+{
+  "ai_disclosure": "none",
+  "inputs": [
+    "assets/raw/day-01/phone-assembled-day01.mp4",
+    "assets/raw/day-01/script.json"
+  ],
+  "licence": "owned by ZeroSum Solutions; speaker consent NOT recorded",
+  "scope": "not postable until the speaker's consent is recorded in source.json (cut swap-footage --consent <ticket>)",
+  "source": "team member phone footage"
+}

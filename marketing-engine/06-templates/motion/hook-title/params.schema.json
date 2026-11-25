@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-motion-block/hook-title/params",
+  "title": "hook-title parameters",
+  "description": "First 3 seconds of every daily video. 7 words or fewer; the brand accent word is marked with asterisks.",
+  "type": "object",
+  "properties": {
+    "hook": {
+      "type": "string",
+      "title": "Hook (7 words or fewer)",
+      "default": "Nothing works *yet*. We start anyway.",
+      "maxLength": 80
+    }
+  },
+  "additionalProperties": false,
+  "x-block": "hook-title",
+  "x-duration_s": 3.0,
+  "x-canvas": "1080x1920@30"
+}

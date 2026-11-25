@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A specialist who works inside your existing tools can set up both.",
+          "note": "The first sentence answers the question directly with no preamble. 'A specialist' is vague about who, which is the minor note."
+        },
+        "pacing_structure": {
+          "at": "We are committed to delivering solutions tailored to your needs.",
+          "note": "The process list adds the most. The closing line is filler that pads the end."
+        },
+        "phone_readability": {
+          "at": "We test with a sample enquiry and fix any gaps.",
+          "note": "The numbered steps are short and scan well. The paragraphs stay brief."
+        },
+        "truthful_proof": {
+          "at": "Streamlined client records in one place",
+          "note": "The benefit bullets use soft marketing adjectives ('Streamlined', 'Simplified', 'Reliable') and no proof. The concrete setup list (contact fields, pipeline stages, confirmation message) is checkable. There are no named examples or sources."
+        },
+        "visual_continuity": {
+          "at": "### How does it work, step by step?",
+          "note": "The sections follow the brief's order, and each answers its heading. Cost and fit share one heading but stay distinct."
+        },
+        "voice": {
+          "at": "We publish no fixed price here because the work depends on which tools you use.",
+          "note": "This line is plain and honest. The voice slips into template phrasing in the bullets and the close."
+        }
+      },
+      "last_third": "The last section finishes the fit explanation, then trails into a generic sales close.",
+      "last_third_at": "Contact us today to discuss your studio.",
+      "saw": "A question heading with a direct answer, then sections on what is done (including a three-bullet benefits list), a six-step process, and a combined cost and fit section, ending with a contact line.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "a business systems studio in Los Angeles, sets up one intake for enquiries",
+          "note": "The answer names who does the work in the first line. The heading is a real question but differs slightly from the user's exact phrasing."
+        },
+        "pacing_structure": {
+          "at": "A [read-only check](https://zerosumsolutions.com/process) follows: five hours on your own systems",
+          "note": "The read-only check adds the most. The page has little padding, though the opening paragraph of the steps section repeats the intake description."
+        },
+        "phone_readability": {
+          "at": "It is for owner-led agencies and studios.",
+          "note": "The fit section uses short single sentences that scan well on a phone."
+        },
+        "truthful_proof": {
+          "at": "Devin has 10 business days to fix it; if it still fails, that milestone's fee is refunded",
+          "note": "A specific, checkable commitment, backed by the five-hour check, 30-day defect window and linked process page. This is the reference line worth keeping."
+        },
+        "visual_continuity": {
+          "at": "## Do I have to change my software?",
+          "note": "This section comes after cost and fits awkwardly in the order. The step list also describes the engagement rather than the setup that the heading names."
+        },
+        "voice": {
+          "at": "Read-only access comes first, and write access comes only for a build you approved.",
+          "note": "A plain sentence that sounds like a source and sets a clear rule."
+        }
+      },
+      "last_third": "The last third explains who does and checks the work and what happens if it fails. It ends on concrete exits, not a pitch.",
+      "last_third_at": "There are two exits. If your software blocks access during the check",
+      "saw": "A page with front matter that names a specific LA business-systems studio and its owner, gives a five-step engagement with a paid five-hour read-only check, a fixed quote, 30 days of defect correction and a refund rule, and links to process and about pages.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We can. Our studio-systems team builds your CRM and booking page",
+          "note": "The answer is direct, but the next sentence turns straight into hype."
+        },
+        "pacing_structure": {
+          "at": "Nothing gets lost, nothing gets forgotten, and your clients feel the difference",
+          "note": "Filler that repeats the promise. There is no real 'how' or 'what to do' step."
+        },
+        "phone_readability": {
+          "at": "Remarkably little. Your time commitment is tiny and the return is enormous.",
+          "note": "The cost block is a dense run of claims with no usable content."
+        },
+        "truthful_proof": {
+          "at": "it is the best solution on the market",
+          "note": "An unsupported superlative, alongside 'revolutionary', 'game-changing' and 'unbeatable', with no proof anywhere. This misleads."
+        },
+        "visual_continuity": {
+          "at": "### What gets done, and how does it work?",
+          "note": "The headings follow an order, but every section repeats the same promise instead of answering its heading."
+        },
+        "voice": {
+          "at": "You will wonder how you ever ran a studio without it.",
+          "note": "Stock ad copy with no editorial authority."
+        }
+      },
+      "last_third": "The last section trails into a sales pitch of superlatives, with no real fit criteria.",
+      "last_third_at": "If you want a system that transforms how your studio wins and keeps clients, this is it.",
+      "saw": "A question heading answered with 'We can,' followed by heavily hyped sections on the build, cost and fit, with no figures, sources or named examples.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Ever wondered how some studios keep clients organised while you chase emails?",
+          "note": "A preamble question comes before the answer, which caps this at 2."
+        },
+        "pacing_structure": {
+          "at": "Ask any provider for a written quote that lists what is included and what is not.",
+          "note": "The page moves from answer to steps to action. The cost advice gives the reader something to do."
+        },
+        "phone_readability": {
+          "at": "A form collects enquiries. A contact record keeps the history of each client.",
+          "note": "Short declarative sentences that scan well."
+        },
+        "truthful_proof": {
+          "at": "Most of the effort goes into the second one",
+          "note": "The mechanisms are clear and no numbers are invented. This claim is asserted without support, and there are no named examples."
+        },
+        "visual_continuity": {
+          "at": "### What gets done?",
+          "note": "Each section answers its heading in order, and nothing repeats."
+        },
+        "voice": {
+          "at": "the setup can only track what you decide is worth tracking",
+          "note": "A plain, authoritative line that sounds like a source."
+        }
+      },
+      "last_third": "The last third finishes the fit explanation and closes with a practical hiring check, not a pitch.",
+      "last_third_at": "Before you hire anyone, ask to see an earlier setup they built and what the client does with it today.",
+      "saw": "A neutral, vendor-agnostic guide that opens with a rhetorical question, then explains what gets done, gives six steps, covers cost and fit without prices, and ends with advice to see a provider's earlier work.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A freelance consultant or small agency that works inside your existing tools can do it.",
+          "note": "The answer comes in the first line, and 'You keep ownership of the accounts' is a reference-worthy follow-up."
+        },
+        "pacing_structure": {
+          "at": "Check whether your current plan includes booking and automation features before you start.",
+          "note": "Useful, concrete action with no filler."
+        },
+        "phone_readability": {
+          "at": "**Connect and test.** We make a test booking",
+          "note": "The bold step labels make the list scan well."
+        },
+        "truthful_proof": {
+          "at": "We connect the two so a booking creates or updates a client record.",
+          "note": "A specific, checkable mechanism, with example stages defined. There are no named examples or sources."
+        },
+        "visual_continuity": {
+          "at": "We connect the two so a booking creates or updates a client record.",
+          "note": "The page shifts from a third-person 'they' in the answer to 'we' here, which breaks continuity."
+        },
+        "voice": {
+          "at": "We do not replace your design software, your invoicing tool or your website.",
+          "note": "A plain sentence, but the speaker is inconsistent between a neutral guide and a vendor."
+        }
+      },
+      "last_third": "The last third gives clear fit and non-fit criteria. It ends honestly on what happens when tools cannot support bookings, not on a sales pitch.",
+      "last_third_at": "If your tools cannot support bookings at all, we will say so and suggest options.",
+      "saw": "A question heading with a direct answer about freelance consultants or small agencies, then definitions of the CRM and booking page, six bolded steps, cost guidance without a price, plan-limit advice, and fit criteria.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 41.312
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-aeo-232c6924",
+  "pack_sha256": "7a0871c057d3bc16aa7389a9c7a882ef375ed3b674116bdbf9089e008df7487b",
+  "ranking": [
+    "B",
+    "E",
+    "D",
+    "A",
+    "C"
+  ],
+  "run_id": "judge-20261120T043755Z-ae277e"
+}

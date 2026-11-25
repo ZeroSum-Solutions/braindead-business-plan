@@ -1,0 +1,22 @@
+{
+  "closed_findings": [
+    "P13-H2-figure-occurrences",
+    "P13-H2-sql-sandbox",
+    "P13-H2-figures-vs-truth",
+    "P13-H2-supersession-disputes",
+    "P13-H2-winners-losers",
+    "P13-H2-stale-learn-record",
+    "P13-H2-human-pass"
+  ],
+  "effort": "xhigh",
+  "id": "H2",
+  "note": "Sol round 1 not clean; one parallel four-reviewer audit (Sol, DeepSeek V4.1 Flash, Gemini 4 Carbon, Grok); one Opus fix round; dispositions in 08-audit/findings.jsonl (P13 rows)",
+  "path": "08-audit/checks/H2.py",
+  "review_token": "08-audit/checks/H2.py@144d8701e720f581",
+  "reviewed_at": "2026-11-19T18:33:03Z",
+  "reviewer": "gpt-6.1-sol",
+  "sha256": "144d8701e720f58164e013ba40a5b9abd47cb26127e576f2ed08c46515e50b21",
+  "transcript": "08-audit/checks/reviews/transcripts/round1-HI.md",
+  "transcript_sha256": "b247279fc9cf7a62cee900a016ded972d9531f3b5e4a5436d86f30b27186a575",
+  "verdict": "fixed-after-escalation"
+}

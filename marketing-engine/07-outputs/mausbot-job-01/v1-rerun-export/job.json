@@ -1,0 +1,73 @@
+{
+  "threadId": "acfaac9d-e905-40ed-8e56-d6db4c4a0854",
+  "scope": "job",
+  "since": 1795162287183,
+  "now": 1795162407152,
+  "state": "needs-input",
+  "reason": "Video Editor needs you: may I make that change to `takes.py` (with a test) and run `cut run --day 1 --lane real-footage --local-only --recipe daily` once more? Default: yes, and I report the next refusal as it comes, likely recorded order for L1 and L9.",
+  "version": "3V_S5AWVnQf2I3RY",
+  "conversation": {
+    "kind": "bot",
+    "busy": true,
+    "activity": "working",
+    "queued": 0
+  },
+  "roots": [
+    "f3dd91ab-eb70-42b5-be84-d1b9e65c334f"
+  ],
+  "nodes": [
+    {
+      "id": "f3dd91ab-eb70-42b5-be84-d1b9e65c334f",
+      "rootId": "f3dd91ab-eb70-42b5-be84-d1b9e65c334f",
+      "depth": 0,
+      "botId": "17131a3d-28a2-4f80-b308-99707a3f2b4f",
+      "botName": "Marketing Chief",
+      "threadId": "acfaac9d-e905-40ed-8e56-d6db4c4a0854",
+      "threadTitle": "MAUSBOT-JOB-01 Day 1 founder video",
+      "status": "running",
+      "mode": "work",
+      "reply": "resume",
+      "awaited": true,
+      "createdAt": 1795162287190,
+      "startedAt": 1795162406956,
+      "executions": 2
+    },
+    {
+      "id": "bcdebe27-58c0-40b2-a65f-6ec5f5440b74",
+      "rootId": "f3dd91ab-eb70-42b5-be84-d1b9e65c334f",
+      "parentId": "f3dd91ab-eb70-42b5-be84-d1b9e65c334f",
+      "depth": 1,
+      "botId": "848d9587-cb0a-419a-87a8-ce6c9ccdfdfc",
+      "botName": "Video Editor",
+      "threadId": "5f11a1a5-3f11-44f0-a709-e5b97d361c54",
+      "threadTitle": "MAUSBOT-JOB-01 rerun · Day 1 cut v1",
+      "status": "needs_input",
+      "question": "may I make that change to `takes.py` (with a test) and run `cut run --day 1 --lane real-footage --local-only --recipe daily` once more? Default: yes, and I report the next refusal as it comes, likely recorded order for L1 and L9.",
+      "mode": "work",
+      "reply": "resume",
+      "awaited": true,
+      "createdAt": 1795162307989,
+      "startedAt": 1795162308078,
+      "executions": 1
+    }
+  ],
+  "hidden": 0,
+  "counts": {
+    "queued": 0,
+    "running": 1,
+    "waiting": 0,
+    "needsInput": 1,
+    "completed": 0,
+    "failed": 0,
+    "cancelled": 0
+  },
+  "needsInput": [
+    {
+      "id": "bcdebe27-58c0-40b2-a65f-6ec5f5440b74",
+      "botId": "848d9587-cb0a-419a-87a8-ce6c9ccdfdfc",
+      "botName": "Video Editor",
+      "threadId": "5f11a1a5-3f11-44f0-a709-e5b97d361c54",
+      "question": "may I make that change to `takes.py` (with a test) and run `cut run --day 1 --lane real-footage --local-only --recipe daily` once more? Default: yes, and I report the next refusal as it comes, likely recorded order for L1 and L9."
+    }
+  ]
+}

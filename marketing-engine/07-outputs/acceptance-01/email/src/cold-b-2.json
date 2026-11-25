@@ -1,0 +1,28 @@
+{
+  "id": "cold-b-2",
+  "kind": "cold",
+  "segment": "cold-home-bakery",
+  "step": 2,
+  "recipient_ref": "ref:fixture-cold-b",
+  "to": "bakery-b@recipient.invalid",
+  "from_name": "Devin Wiggins",
+  "from_addr": "devin@cold-sender.invalid",
+  "subject": "Your ordering page",
+  "date": "2026-11-19T09:00:00+00:00",
+  "body": [
+    "Hi Jess,",
+    "Your ordering page (https://www.whiskeycrumbs.com/custom-sugar-cookies/ordering) asks buyers to email their event's theme, must-have designs, preferred colors and inspiration, and says photos would be helpful.",
+    "We build your site, portfolio and booking, and you approve everything before it goes live.",
+    "Would a one-page example built around your own ordering steps be useful to see?"
+  ],
+  "source": {
+    "url": "https://www.whiskeycrumbs.com/custom-sugar-cookies/ordering",
+    "quote": "tell me your event's theme, must-have designs, preferred colors, and inspiration"
+  },
+  "fixture": true,
+  "blocked_until": [
+    "ZAB-51",
+    "ZAB-40",
+    "ZAB-41"
+  ]
+}

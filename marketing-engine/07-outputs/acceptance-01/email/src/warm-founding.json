@@ -1,0 +1,22 @@
+{
+  "id": "warm-founding-1",
+  "kind": "warm",
+  "segment": "warm-founding",
+  "step": 1,
+  "recipient_ref": "ref:fixture-warm-2",
+  "to": "jo.alvarez@recipient.invalid",
+  "from_name": "Devin Wiggins",
+  "from_addr": "devin@zerosumsolutions.com",
+  "subject": "Three founding spots",
+  "date": "2026-11-19T09:00:00+00:00",
+  "body": [
+    "Hi Jo,",
+    "You helped me carry the tent poles at the Eastside makers market last spring, and I have not forgotten it. We build your site, portfolio and booking.",
+    "The founding offer is for our first three clients, in exchange for a case study. Would you want one of those three spots for your business? If you say yes, I will send the terms in writing so you can read them before you decide."
+  ],
+  "relationship": {
+    "ref": "rel:fixture-warm-2",
+    "text": "You helped me carry the tent poles at the Eastside makers market last spring"
+  },
+  "fixture": true
+}

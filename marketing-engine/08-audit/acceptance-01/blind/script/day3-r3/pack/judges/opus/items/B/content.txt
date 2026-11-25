@@ -1,0 +1,11 @@
+Welcome to day 3 of our build in public series!
+
+I'm one of three friends building a company in public, one short video a day for 58 days.
+
+Today we changed our minds about our canvas, a drawing and planning app. It started as a private test app we would never sell. Now it is part of the product, and our decisions file records the reversal.
+
+Here is our plan. We want it lightweight. We want it to help businesses market themselves with websites. We want it to cover video and 3D, not only code.
+
+Thanks for being part of our journey. Next time, how we film.
+
+What should a tool like this do for you?

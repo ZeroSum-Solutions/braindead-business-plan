@@ -1,0 +1,326 @@
+{
+  "ai_generated": false,
+  "approval_ref": null,
+  "batch": {
+    "first_day": 1,
+    "label": "2026-W48",
+    "last_day": 8
+  },
+  "content_digest": "d4791b914d5a89c7d2d2b82098cd8772f7c81526cfeba00ce7baf1401e62fb16",
+  "created_at": "2026-11-20T07:15:39Z",
+  "higgsfield": [],
+  "inputs": [
+    {
+      "bytes": 19680,
+      "path": "_work/facts.json",
+      "role": "facts",
+      "sha256": "79ab3ad9f62c2c1db9452a096757e8ac9da516104bbbf7d5dc62558f0339bd96"
+    },
+    {
+      "bytes": 2836,
+      "path": "../../../04-agents/roles/story-miner.md",
+      "role": "prompt",
+      "sha256": "8fef7d1fff47a417e19d8a0b927bf111c7d82b393d57acc87f54bfbd4f2fdb42"
+    },
+    {
+      "bytes": 3169,
+      "path": "../../../04-agents/roles/planner.md",
+      "role": "prompt",
+      "sha256": "bafaf0814fb71b671afe9b050472a854e006b3a9c63cc4d240f98afa8abbbdb9"
+    },
+    {
+      "bytes": 3089,
+      "path": "../../../04-agents/roles/idea-judge.md",
+      "role": "prompt",
+      "sha256": "d19f216e272c37dd78eda6ba8b41daf6567f449bfa60e1a2fdd9a703a14b619b"
+    },
+    {
+      "bytes": 6793,
+      "path": "../../../04-agents/roles/scriptwriter.md",
+      "role": "prompt",
+      "sha256": "9f1b599707c06cdd97d3d00a089c9706608be713eb3888a73609aa2d6649e966"
+    },
+    {
+      "bytes": 2694,
+      "path": "../../../04-agents/roles/mentor.md",
+      "role": "prompt",
+      "sha256": "f1b372cfc3429361aabba5a22fbb51c6e786724bd0d8204e57196ec52cc99575"
+    },
+    {
+      "bytes": 3753,
+      "path": "../../../03-pipelines/script/rules.json",
+      "role": "rules",
+      "sha256": "13b291d77fff6eaab2aa16fd9fe410d7bf4447f3eb729ffe8b1fd37b58865f16"
+    },
+    {
+      "bytes": 3528,
+      "path": "../../../05-brand/claims.md",
+      "role": "claims",
+      "sha256": "e2df7d3e01ee13937562ce589ece6d2268863de0b72d146395293f6a2449fbd4"
+    },
+    {
+      "bytes": 3457,
+      "path": "../../../05-brand/brand.json",
+      "role": "brand",
+      "sha256": "a5ba46e29020aaa18b80cddde499ed92b5ddfd39579dc28b15110f5b8707b06a"
+    },
+    {
+      "bytes": 3325,
+      "path": "../../../05-brand/people.json",
+      "role": "people",
+      "sha256": "27d5227ecad7749b0b19649b1059a4cc4317fb1ef38def4de2de4acd1d8d7de6"
+    }
+  ],
+  "internal_rehearsal": false,
+  "judge": null,
+  "model_calls": {
+    "run_id": "script-20261120T070335Z-a302fa",
+    "steps": [
+      "mine-events",
+      "hook-variants-day01",
+      "hook-scroll-day01",
+      "draft-day01",
+      "final-day01",
+      "critique-sol-day01",
+      "critique-carbon-day01",
+      "hook-variants-day02",
+      "hook-scroll-day02",
+      "draft-day02",
+      "final-day02",
+      "critique-sol-day02",
+      "critique-carbon-day02",
+      "hook-variants-day03",
+      "hook-scroll-day03",
+      "draft-day03",
+      "final-day03",
+      "critique-sol-day03",
+      "critique-carbon-day03",
+      "hook-variants-day04",
+      "hook-scroll-day04",
+      "draft-day04",
+      "final-day04",
+      "critique-sol-day04",
+      "critique-carbon-day04",
+      "hook-variants-day05",
+      "hook-scroll-day05",
+      "draft-day05",
+      "final-day05",
+      "critique-sol-day05",
+      "critique-carbon-day05",
+      "hook-variants-day06",
+      "hook-scroll-day06",
+      "draft-day06",
+      "final-day06",
+      "critique-sol-day06",
+      "critique-carbon-day06",
+      "hook-variants-day07",
+      "hook-scroll-day07",
+      "draft-day07",
+      "final-day07",
+      "critique-sol-day07",
+      "critique-carbon-day07",
+      "hook-variants-day08",
+      "hook-scroll-day08",
+      "draft-day08",
+      "final-day08",
+      "critique-sol-day08",
+      "critique-carbon-day08"
+    ],
+    "table": "model_calls"
+  },
+  "models": [
+    "claude-sonnet-5-5",
+    "claude-opus-5-5",
+    "gpt-6.1-sol",
+    "gemini-4-neon-medium",
+    "grok",
+    "jev-1.14.0"
+  ],
+  "outputs": [
+    {
+      "bytes": 3386,
+      "path": "day-01.md",
+      "role": "script",
+      "sha256": "3050aa0067ab137ceab7dd71c3a2ef3e4b91f3e4d9ec8d2a05b5517d44935a7a"
+    },
+    {
+      "bytes": 14062,
+      "path": "day-01/critique.json",
+      "role": "critique",
+      "sha256": "ef36dec72c11a88973122bf9e03a6c47be06e59de476b37bae73a93e6f4511d7"
+    },
+    {
+      "bytes": 20371,
+      "path": "day-01/hooks.json",
+      "role": "hooks",
+      "sha256": "9a69e95c979501782bbb4b0336bd5352f9b90c6f1bdcd812fdad13a14cd6801c"
+    },
+    {
+      "bytes": 3038,
+      "path": "day-02.md",
+      "role": "script",
+      "sha256": "7bb9e801527899fb495ecdbbcf3d5de3ea0829c137e3b5589f8ff7e5a574153a"
+    },
+    {
+      "bytes": 11514,
+      "path": "day-02/critique.json",
+      "role": "critique",
+      "sha256": "c666d72dedc7d30e8ff0b072c35fb2f8b6348668b7b5989f80359de7953d550d"
+    },
+    {
+      "bytes": 19678,
+      "path": "day-02/hooks.json",
+      "role": "hooks",
+      "sha256": "625216eedfe5337d7d5b3d9dc6ed9dbd79d19f6a72de300ecec84286842e3d1b"
+    },
+    {
+      "bytes": 2958,
+      "path": "day-03.md",
+      "role": "script",
+      "sha256": "2c92a83ecb48842ddc0bca11023b44bebbddfa7fe7f4bc54e180a371e57132d1"
+    },
+    {
+      "bytes": 13050,
+      "path": "day-03/critique.json",
+      "role": "critique",
+      "sha256": "892d29621a8ee1d1a87d8b31b9915527386fd7eea850580da74e541f5d6dd3c2"
+    },
+    {
+      "bytes": 18340,
+      "path": "day-03/hooks.json",
+      "role": "hooks",
+      "sha256": "756bb8d4c46fa545a8e3294642d08d9c674c421dd7c5072d258fb305329c1485"
+    },
+    {
+      "bytes": 2434,
+      "path": "day-04.md",
+      "role": "script",
+      "sha256": "7c7540ce0e8354495609a236c030c68f3935ed81391cf02b34f37ca2163aa251"
+    },
+    {
+      "bytes": 11865,
+      "path": "day-04/critique.json",
+      "role": "critique",
+      "sha256": "5b660c4552fe81a684063030d1680eeade20b1281bfdf1cca3c3042c8c9ecf5e"
+    },
+    {
+      "bytes": 19679,
+      "path": "day-04/hooks.json",
+      "role": "hooks",
+      "sha256": "e13104d062172567befd6985601d1635c12175c4870e058adf8e5f7aab129ddc"
+    },
+    {
+      "bytes": 3414,
+      "path": "day-05.md",
+      "role": "script",
+      "sha256": "7b24f21214caf319286e2d8229ee252ff00eb751fb25e065f31df1b44a5455ee"
+    },
+    {
+      "bytes": 9730,
+      "path": "day-05/critique.json",
+      "role": "critique",
+      "sha256": "85b8584daa5df3dedad05505a01d61b87dca4b0edf495d86bcf261391a16bb70"
+    },
+    {
+      "bytes": 21222,
+      "path": "day-05/hooks.json",
+      "role": "hooks",
+      "sha256": "59346979a1631c92cccda4e79af8364db5ddbac39c0a780adb83cdda3f2dbcfc"
+    },
+    {
+      "bytes": 2664,
+      "path": "day-06.md",
+      "role": "script",
+      "sha256": "9f88db16124624599f6b8375c2358a979154bcbd7b3a23963147a5998b156edb"
+    },
+    {
+      "bytes": 10265,
+      "path": "day-06/critique.json",
+      "role": "critique",
+      "sha256": "7d8be3c14b97d7833c1653a656e2dd6a651ed328a2e3435c13bef533ed543413"
+    },
+    {
+      "bytes": 19071,
+      "path": "day-06/hooks.json",
+      "role": "hooks",
+      "sha256": "a1ae0103c4041da6f3634d0184de30aae623e9bbc5a6a282e1461b967b406142"
+    },
+    {
+      "bytes": 2905,
+      "path": "day-07.md",
+      "role": "script",
+      "sha256": "99420c4bda3ad702c13e709464224388d47e318d272662a8131aca8aa7767972"
+    },
+    {
+      "bytes": 12380,
+      "path": "day-07/critique.json",
+      "role": "critique",
+      "sha256": "2bbe11a465adb03accf89aae86ab3c647e3f157109b87e9c8a4a74938fb57f90"
+    },
+    {
+      "bytes": 18262,
+      "path": "day-07/hooks.json",
+      "role": "hooks",
+      "sha256": "cde4f08cb90d3e78a4f75e3c009ee7011ec2ce6c682d058921962a49dc7bc23c"
+    },
+    {
+      "bytes": 3808,
+      "path": "day-08.md",
+      "role": "script",
+      "sha256": "23abf95928fbb421a144857d25b214c18c084c9dce0845b8fcdbf4f2b644313a"
+    },
+    {
+      "bytes": 20144,
+      "path": "day-08/critique.json",
+      "role": "critique",
+      "sha256": "a05c89bd24766df11044da4e4e768b29db54cffb7fbbd5b8b89aa9b2b1a8ee78"
+    },
+    {
+      "bytes": 19506,
+      "path": "day-08/hooks.json",
+      "role": "hooks",
+      "sha256": "8cb5497d276d1488e92407e9fca51b424490094b812760d9db7d4adaa5b6eda0"
+    },
+    {
+      "bytes": 5173,
+      "path": "batch.md",
+      "role": "batch-sheet",
+      "sha256": "758dab6febc94cb1e980deaff491493d7c082645690a6c3f0a32954123c4ad37"
+    },
+    {
+      "bytes": 12076,
+      "path": "scripts.json",
+      "role": "index",
+      "sha256": "fe54e3a3da5729a4081836a943f097351d4cf2eb314fd538259c3d8e9f16bb16"
+    },
+    {
+      "bytes": 604,
+      "path": "rights.json",
+      "role": "rights",
+      "sha256": "21a1c1757b003b9384101d41ae1d7ecf6f2e33f4300ca7e8db3b90cce6be56b8"
+    }
+  ],
+  "pipeline": "script",
+  "pipeline_version": "script-v1.0.0",
+  "prompt_versions": {
+    "idea-judge": "idea-judge-v1.1.0 (2026-11-19). Log this line in every manifest the role writes.",
+    "mentor": "mentor-v1.1.0 (2026-11-19). Log this line in every manifest the role writes.",
+    "planner": "planner-v1.1.0 (2026-11-19). Log this line in every manifest the role writes.",
+    "scriptwriter": "scriptwriter-v1.3.0 (2026-11-19). Log this line in every manifest the role writes.",
+    "story-miner": "story-miner-v1.1.0 (2026-11-19). Log this line in every manifest the role writes."
+  },
+  "qc": null,
+  "rights": {
+    "ai_disclosure": "Scripts drafted by Claude Sonnet 5.5 and Opus 5.5, hook variants by Claude Sonnet 5.5 (DeepSeek was not approved for this batch), reviewed by GPT-6.1 Sol and Gemini 4 Neon.",
+    "inputs": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md",
+      "marketing-engine/data/hooks.jsonl (outlier hooks, structure only)"
+    ],
+    "licence": "Our own work",
+    "scope": "internal draft until a person approves each script",
+    "source": "Our own build record, mined into events and scripted by models; outlier hooks shape a line and are never copied."
+  },
+  "run_id": "script-20261120T070335Z-a302fa",
+  "schema_version": 1,
+  "tools": {}
+}

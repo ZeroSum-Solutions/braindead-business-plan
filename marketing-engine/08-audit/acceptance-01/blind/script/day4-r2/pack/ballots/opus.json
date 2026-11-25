@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 4",
+          "note": "A throat-clearing greeting that assumes a returning audience, so it does not hook a stranger and does not stand alone."
+        },
+        "pacing_structure": {
+          "at": "If you like what you see, follow along for more.",
+          "note": "There is no turn. A follow call to action comes before the question, so the ending is diluted, and the script runs past 12 seconds."
+        },
+        "phone_readability": {
+          "at": "It keeps us honest. It keeps us focused.",
+          "note": "The sentences are short and easy to say, but the triple feels rote when heard aloud."
+        },
+        "truthful_proof": {
+          "at": "committed to building with transparency, quality and care",
+          "note": "A values claim with nothing specific behind it: no number, no name, no event from Day 4."
+        },
+        "visual_continuity": {
+          "at": "Sharing the work helps us in three ways.",
+          "note": "The script leaves what happened and moves into a generic benefits list, then into a mission statement. The joins feel stitched together, not continuous."
+        },
+        "voice": {
+          "at": "Thank you for being part of the journey as we continue to grow together.",
+          "note": "Benefit bullets plus a corporate closing line make this an interchangeable brand voice, which caps voice at 2. It is fully generic, so it scores 1."
+        }
+      },
+      "last_third": "The last third fades into a thank-you, a follow request and a generic question. Nothing in it is specific to Day 4.",
+      "last_third_at": "If you like what you see, follow along for more.",
+      "saw": "A seven-paragraph talk-to-camera script that opens with a 'welcome back' greeting, lists three benefits of sharing, makes a commitment statement, thanks viewers, asks them to follow, and ends with a question.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "No studio, just three builders.",
+          "note": "It opens on the hook line, matched by picture and on-screen text. A stranger knows at once who is talking and that there is no production. The next line is needed to explain what the project is."
+        },
+        "pacing_structure": {
+          "at": "0:09 back to wide, hold for the closing question.",
+          "note": "The shape is hook, who we are, how we work, then the question, with timed beats. The turn is mild because nothing in it builds tension."
+        },
+        "phone_readability": {
+          "at": "We're three friends building an AI business in public.",
+          "note": "Each line is one easy breath in plain words, and the whole script fits the 12-second target."
+        },
+        "truthful_proof": {
+          "at": "We write the scripts together and film when we meet.",
+          "note": "The claims are modest and concrete: three friends, an AI business, how they film. They are backed by a linked decisions file and by checks on what may be shown. There is no hype."
+        },
+        "visual_continuity": {
+          "at": "0:06 over-the-shoulder shot of the laptop screen showing script notes",
+          "note": "The cut to the script notes matches the spoken line about writing scripts together, so picture and words hold one thread."
+        },
+        "voice": {
+          "at": "film when we meet",
+          "note": "This detail belongs to this team, but the lines are flat and could come from many small teams. A clear personal point of view is missing."
+        }
+      },
+      "last_third": "The final third is the production checklist and shot list. It specifies a wide hold for the closing question and guards privacy and brand exposure, which supports a truthful, specific ending.",
+      "last_third_at": "Wide hold for the closing question.",
+      "saw": "A full production sheet with front-matter metadata, a hook, a four-line spoken script of about 30 words, timed cuts, on-screen text, a caption, a pre-posting checklist and a four-shot list for a 12-second vertical video.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most game-changing thing we have ever built.",
+          "note": "It opens on a stock superlative and never says who is speaking or what the thing is. A stranger would be misled or would scroll on."
+        },
+        "pacing_structure": {
+          "at": "Stick around, because this is only the beginning.",
+          "note": "There is no turn, only escalating claims, and it ends on a teaser call to action before the question."
+        },
+        "phone_readability": {
+          "at": "Just us at a computer, building something revolutionary",
+          "note": "The sentences are sayable, but the script runs far longer than 12 seconds."
+        },
+        "truthful_proof": {
+          "at": "Teams everywhere already trust it",
+          "note": "Unsupported superlatives and social proof break the brief's ban on hype and promises, so the claims are misleading."
+        },
+        "visual_continuity": {
+          "at": "No director, no fancy lights, no studio.",
+          "note": "The one line about the actual Day 4 setup sits among unrelated boasts, so the thread keeps jumping."
+        },
+        "voice": {
+          "at": "best solution on the market, and nothing else even comes close",
+          "note": "This is generic sales language that any brand could use. There is no founder perspective."
+        }
+      },
+      "last_third": "The last third piles up unproven claims ('huge piece', 'incredible') and a 'stick around' teaser before a generic question.",
+      "last_third_at": "Stick around, because this is only the beginning.",
+      "saw": "A single paragraph of hype that calls the product game-changing, revolutionary and the best on the market, claims that teams everywhere trust it, mentions Day 4 and the lack of a director, and ends by asking what to build next.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this might change how you build.",
+          "note": "This is a stock opening hook, which caps the score at 2. It also hints at a promise and does not say who is talking."
+        },
+        "pacing_structure": {
+          "at": "And honestly, that is enough.",
+          "note": "There is a weak turn toward 'enough', but the setup is filler and the main content arrives late."
+        },
+        "phone_readability": {
+          "at": "Just start, keep going, and trust the process.",
+          "note": "It is easy to say, but it is a cliché, and the full script is far too long for 12 seconds."
+        },
+        "truthful_proof": {
+          "at": "Success takes consistency.",
+          "note": "It offers platitudes with no number, name or event. The only real fact, the no-director setup, has no specifics."
+        },
+        "visual_continuity": {
+          "at": "This is day four of our daily series.",
+          "note": "The script jumps from generic self-help into the series context halfway through, which breaks the thread."
+        },
+        "voice": {
+          "at": "trust the process",
+          "note": "This is interchangeable motivational-poster language with no recognisable speaker."
+        }
+      },
+      "last_third": "The last third finally describes the real setup and then asks a small question about the viewer. The setup line is true, but it is generic.",
+      "last_third_at": "What is one small thing you could share today?",
+      "saw": "A motivational monologue that opens with 'Stop scrolling', gives generic advice about consistency, mentions Day 4 and the no-director setup only halfway through, and ends by asking the viewer what they could share.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "You don't need a film crew to show your work.",
+          "note": "It is a clear statement, not a question, and it fits the topic. However, the speaker and the project are not named until the second paragraph."
+        },
+        "pacing_structure": {
+          "at": "Some of it went well, and some of it didn't.",
+          "note": "The turn toward candour is here, but it pays off nothing concrete. The script ends on a real two-option question."
+        },
+        "phone_readability": {
+          "at": "It's just us, a laptop, and a phone.",
+          "note": "It uses short, plain spoken sentences that are easy to follow by ear, though the total length overshoots 12 seconds."
+        },
+        "truthful_proof": {
+          "at": "Today we worked on our product, the same way we did yesterday.",
+          "note": "The honest tone has nothing specific behind it: no product, number or event. Claims with no support cap this at 2."
+        },
+        "visual_continuity": {
+          "at": "There's no director here. No fancy lighting. No script writer.",
+          "note": "Each line follows from the last, from the premise to the setup to the honesty about the day, and the tone stays steady."
+        },
+        "voice": {
+          "at": "We're not going to dress it up.",
+          "note": "It shows some point of view, but the phrasing could belong to many teams."
+        }
+      },
+      "last_third": "The last third admits the day was mixed without saying what happened, then asks a genuine either-or question about real versus polished footage.",
+      "last_third_at": "Does it help to see the real work, or would you rather see something more polished?",
+      "saw": "A four-paragraph script that opens on the point that no film crew is needed, introduces Day 4 of a small team's series, lists what is missing from the setup, admits vaguely that some work went well and some didn't, and asks whether real or polished footage helps more.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 42.097
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-script-a76ce257",
+  "pack_sha256": "dc60b102720d87a68d7dd59ee0ea38fe9c8c200b94f5f7a036ef0f280dd732fa",
+  "ranking": [
+    "B",
+    "E",
+    "D",
+    "A",
+    "C"
+  ],
+  "run_id": "judge-20261120T044214Z-65b416"
+}

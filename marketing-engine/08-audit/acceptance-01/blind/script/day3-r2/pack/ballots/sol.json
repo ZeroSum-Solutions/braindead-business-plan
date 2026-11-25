@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This tiny canvas just became the most game-changing part of our product.",
+          "note": "The subject appears immediately, but the stock superlative substitutes for a reason to care."
+        },
+        "pacing_structure": {
+          "at": "What comes after that is bigger than anything we have shown so far.",
+          "note": "The ending offers an unsupported teaser with no date, concrete next action or real stake."
+        },
+        "phone_readability": {
+          "at": "It started as a private test app we never planned to sell.",
+          "note": "This sentence is easy to hear, but the surrounding strings of superlatives make the delivery sound like an advertisement."
+        },
+        "truthful_proof": {
+          "at": "honestly the best solution on the market",
+          "note": "No comparison supports this claim or the surrounding performance promises."
+        },
+        "visual_continuity": {
+          "at": "Then we saw what it could really do, and everything changed.",
+          "note": "The causal turn omits what they actually saw; subsequent praise repeats rather than develops it."
+        },
+        "voice": {
+          "at": "This will completely transform how you work.",
+          "note": "Interchangeable advertising language replaces a maker's particular experience."
+        }
+      },
+      "last_third": "The closing lines escalate promises about speed and future scale without specifying what happens next.",
+      "last_third_at": "Next, we make it even faster, and I promise you will not believe the difference.",
+      "saw": "A single paragraph describes the canvas joining the product through superlatives and promises, without a shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this is something every founder needs to hear.",
+          "note": "An explicit stock hook delays the actual subject and does not identify the speaker."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, we'll share the next step, so come back and see what happens.",
+          "note": "Tomorrow supplies timing, but the next step remains unnamed and the ending becomes a return plea."
+        },
+        "phone_readability": {
+          "at": "Keep it simple. Keep it light.",
+          "note": "Short, plain sentences are easy to say and follow."
+        },
+        "truthful_proof": {
+          "at": "Sometimes a tool you made just for yourself ends up becoming something bigger.",
+          "note": "A hypothetical replaces the concrete canvas decision; no specific event supports the general claims."
+        },
+        "visual_continuity": {
+          "at": "Building is a journey, and every day is a chance to learn.",
+          "note": "The script leaves the simplicity thread for detachable motivational advice."
+        },
+        "voice": {
+          "at": "Trust the process, stay consistent, and keep showing up.",
+          "note": "These stock instructions contain no individual experience or distinctive judgment."
+        }
+      },
+      "last_third": "The final section shifts into motivational slogans and a generic invitation to return.",
+      "last_third_at": "Tomorrow, we'll share the next step, so come back and see what happens.",
+      "saw": "A motivational founder monologue discusses simplicity in general and ends by asking viewers to return tomorrow.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 3: the app we built just to test things is now part of our product.",
+          "note": "The builders and concrete change are clear immediately; naming the canvas in this sentence would sharpen the subject."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow, on Day 4, I'll measure how fast it opens and show you the number.",
+          "note": "The turn is the move into the real product, and the ending names a dated, observable next action. A shot plan is missing."
+        },
+        "phone_readability": {
+          "at": "We made a canvas, a simple drawing space, only for ourselves.",
+          "note": "The plain definition makes the technical subject understandable by ear; the full script needs a brisk delivery for 35 seconds."
+        },
+        "truthful_proof": {
+          "at": "So today I started cutting back what it loads, to keep it small.",
+          "note": "This adds implementation work beyond the supplied event, with no named removal, measurement or supporting shot."
+        },
+        "visual_continuity": {
+          "at": "That changes how we treat it. Customers will use it now, so it has to stay light and fast.",
+          "note": "The move into the product leads naturally to responsibility for its weight and speed; some earlier explanation is repetitive."
+        },
+        "voice": {
+          "at": "We can't let it get heavy with extra features.",
+          "note": "This expresses a practical maker's judgment, though the phrasing is familiar rather than distinctive."
+        }
+      },
+      "last_third": "The closing section connects reducing load to a concrete speed measurement tomorrow.",
+      "last_third_at": "Tomorrow, on Day 4, I'll measure how fast it opens and show you the number.",
+      "saw": "A spoken script explains the canvas's move into the product, describes reducing what it loads, and schedules an opening-speed measurement for Day 4.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 3 of our build in public series!",
+          "note": "A throat-clearing welcome assumes returning viewers and postpones the actual event."
+        },
+        "pacing_structure": {
+          "at": "Follow along, and let us know what you think in the comments.",
+          "note": "The product move supplies a turn, but the ending fades into engagement requests instead of a specific stake."
+        },
+        "phone_readability": {
+          "at": "If it ever gets heavy, we will cut it back.",
+          "note": "The sentence is short and easy to follow aloud."
+        },
+        "truthful_proof": {
+          "at": "It is light. It is focused. It is simple.",
+          "note": "These present-tense product qualities have no demonstration or measurement; the brief establishes a requirement to stay light."
+        },
+        "visual_continuity": {
+          "at": "At our company, we are passionate about delivering value to our customers every single day.",
+          "note": "The corporate statement interrupts the concrete thread about keeping the canvas small."
+        },
+        "voice": {
+          "at": "At our company, we are passionate about delivering value to our customers every single day.",
+          "note": "The benefit list and corporate closing language erase any recognisable founder voice."
+        }
+      },
+      "last_third": "The final section moves from corporate sentiment to a vague Day 4 preview and engagement requests.",
+      "last_third_at": "Tomorrow is Day 4, and we will show you how the canvas fits in.",
+      "saw": "A script introduces Day 3, recounts the canvas decision, lists product qualities and closes with follow and comment requests.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Our test app became the product.",
+          "note": "The change is immediate, but the line overstates becoming part of the product and postpones who is speaking until sentence two."
+        },
+        "pacing_structure": {
+          "at": "Tomorrow it matters more, because we use this canvas to market ourselves too.",
+          "note": "The same-day reversal supplies a turn and the team's own use supplies a stake, but tomorrow's actual action remains unspecified."
+        },
+        "phone_readability": {
+          "at": "We wrote that rule and reversed it the same day, in the same decision log.",
+          "note": "This is speakable, but repeats the earlier reversal and leaves 'that rule' ambiguous after the capability list."
+        },
+        "truthful_proof": {
+          "at": "And it has to do everything a business needs to market itself.",
+          "note": "The D11 shot provides a specific proposed source for the reversal, but this universal capability requirement exceeds the brief and has no demonstrated support."
+        },
+        "visual_continuity": {
+          "at": "So it has to become lightweight.\nAnd it has to do everything a business needs to market itself.",
+          "note": "The script jumps from keeping the canvas light to expansive scope without explaining how the two fit together."
+        },
+        "voice": {
+          "at": "We wrote that rule and reversed it the same day, in the same decision log.",
+          "note": "Admitting a documented same-day reversal gives the speaker some individuality, though the surrounding scope language is broad."
+        }
+      },
+      "last_third": "The final shot returns to laptop and hands for the closing stake; the spoken ending names self-use but does not explain what will happen tomorrow.",
+      "last_third_at": "5. Laptop and hands for the closing stakes line.",
+      "saw": "A production package includes a script, timed cuts, a decision-log reference, screen text and a closing line about using the canvas for the team's own marketing.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 47.867
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-af3eb345",
+  "pack_sha256": "3f0c2106483095f490c2b131e27ea6410ae3a4519cd9039e80ffcadf12f72cf7",
+  "ranking": [
+    "C",
+    "E",
+    "D",
+    "B",
+    "A"
+  ],
+  "run_id": "judge-20261120T044214Z-fc4e71"
+}

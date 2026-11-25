@@ -1,0 +1,25 @@
+{
+  "brief_sha256": "21dffe8605fc924a98a02697f57adaafe270be5eea5366d8f054ec6b8d5c4a7f",
+  "created_at": "2026-11-20T06:23:36.795Z",
+  "expected_judges": [
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    }
+  ],
+  "item_count": 6,
+  "judge_pack_sha256": {
+    "opus": "443365846a9aabdc16cddb830fa16427ede1d032497e547ac12a470ad495cf4d"
+  },
+  "key_commitment": "3420a6eabb1b20ea98dac66d817f4ddfbdf4afc885b768aa6b030d03d3a1f4ad",
+  "kind": "calibration",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "text",
+  "pack_id": "calibration-script-51cec6be",
+  "redactions": 0,
+  "type": "script"
+}

@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "files": [
+    ".cursorrules",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "assets",
+    "extracted",
+    "meta.json",
+    "screenshots"
+  ],
+  "mode_note": "capture of the loopback URL is refused by the tool (HTTP 403 access-protection), so the page the live build served was mirrored to a local folder first",
+  "ok": true,
+  "output_dir": "assets/product-capture/hyperframes",
+  "page": "http://127.0.0.1:3231/inbox",
+  "stderr_tail": "hase.v1\",\"phase\":\"scaffold\",\"status\":\"completed\",\"remainingMs\":111049}\nHYPERFRAMES_CAPTURE_PHASE {\"schema\":\"hyperframes.capture.phase.v1\",\"phase\":\"complete\",\"status\":\"completed\",\"remainingMs\":111049}\n",
+  "stdout_tail": "nge\": [\n        200,\n        800\n      ]\n    }\n  ],\n  \"animations\": {\n    \"webAnimations\": 0,\n    \"cssDeclarations\": 22,\n    \"scrollTargets\": 22,\n    \"cdpAnimations\": 16,\n    \"canvases\": 0\n  },\n  \"warnings\": [\n    \"2 referenced asset(s) are not in this capture (2 unavailable). A thin capture with no drops is a thin page; this one was truncated.\"\n  ],\n  \"lastPhase\": {\n    \"schema\": \"hyperframes.capture.phase.v1\",\n    \"phase\": \"complete\",\n    \"status\": \"completed\",\n    \"remainingMs\": 111049\n  }\n}\n",
+  "tool": "hyperframes@0.9.70 capture --local-file"
+}

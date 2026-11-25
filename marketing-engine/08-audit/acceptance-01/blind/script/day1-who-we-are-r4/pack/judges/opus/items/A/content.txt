@@ -1,0 +1,9 @@
+We're going to film our company every single day for 58 days. I'm one of the founders, and this is day one.
+
+We're building a simple booking tool for small local gyms and studios, so owners can fill their classes without chasing people on text messages.
+
+Right now it's early. Some parts work, and a lot of it doesn't.
+
+Most days I'll show you what we're building. Once a week, you'll meet the whole team. No polish, just the real work, as it happens. If it goes well, you'll see it. If it doesn't, you'll see that too.
+
+So here's my question: what would you want to see us build first?

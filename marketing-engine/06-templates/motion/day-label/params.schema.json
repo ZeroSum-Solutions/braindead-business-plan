@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-motion-block/day-label/params",
+  "title": "day-label parameters",
+  "description": "Day counter pill and tick strip, top of frame, held through the video.",
+  "type": "object",
+  "properties": {
+    "day": {
+      "type": "number",
+      "title": "Day number",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 58,
+      "multipleOf": 1
+    },
+    "total": {
+      "type": "number",
+      "title": "Days to launch (tick count)",
+      "default": 58,
+      "minimum": 1,
+      "maximum": 90,
+      "multipleOf": 1
+    }
+  },
+  "additionalProperties": false,
+  "x-block": "day-label",
+  "x-duration_s": 3.0,
+  "x-canvas": "1080x1920@30"
+}

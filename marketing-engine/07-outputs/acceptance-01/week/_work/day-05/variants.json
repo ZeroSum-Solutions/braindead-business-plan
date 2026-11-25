@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "59 videos beat their channel's median",
+      "type": "number"
+    },
+    {
+      "text": "I saved 81 lines, copied none",
+      "type": "confession"
+    },
+    {
+      "text": "81 saved lines, none copied",
+      "type": "number"
+    },
+    {
+      "text": "22 description lines, studied, never copied",
+      "type": "number"
+    },
+    {
+      "text": "59 titles, studied but never copied",
+      "type": "number"
+    },
+    {
+      "text": "We found 59 outliers",
+      "type": "reveal"
+    },
+    {
+      "text": "What do 59 outliers share?",
+      "type": "question"
+    },
+    {
+      "text": "Can 81 lines teach a pattern?",
+      "type": "question"
+    },
+    {
+      "text": "I will not copy these 59",
+      "type": "stakes"
+    },
+    {
+      "text": "Copying is the easy mistake",
+      "type": "contrarian"
+    },
+    {
+      "text": "Study the shape, never the words",
+      "type": "contrarian"
+    },
+    {
+      "text": "I read 59 titles without copying",
+      "type": "confession"
+    },
+    {
+      "text": "Outliers beat their own channel's median",
+      "type": "reveal"
+    },
+    {
+      "text": "Beating your median is the filter",
+      "type": "reveal"
+    },
+    {
+      "text": "Our intel step found 59 outliers",
+      "type": "reveal"
+    },
+    {
+      "text": "The scan saved 81 lines",
+      "type": "reveal"
+    },
+    {
+      "text": "22 first description lines, saved",
+      "type": "number"
+    },
+    {
+      "text": "Why save lines I won't copy?",
+      "type": "question"
+    },
+    {
+      "text": "Copying teaches nothing; shapes do",
+      "type": "contrarian"
+    },
+    {
+      "text": "I scanned public channels for outliers",
+      "type": "reveal"
+    },
+    {
+      "text": "What lifted 59 videos above median?",
+      "type": "question"
+    },
+    {
+      "text": "My intel step never copies",
+      "type": "reveal"
+    },
+    {
+      "text": "Studying 59 winners, stealing nothing",
+      "type": "confession"
+    },
+    {
+      "text": "81 lines I only study",
+      "type": "number"
+    },
+    {
+      "text": "This isn't a swipe file",
+      "type": "contrarian"
+    },
+    {
+      "text": "Saving 81 lines, copying zero",
+      "type": "number"
+    },
+    {
+      "text": "Next, what do 81 lines share?",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "These are titles, not spoken openings",
+      "type": "reveal"
+    },
+    {
+      "text": "Honest limit: titles, not spoken openings",
+      "type": "confession"
+    },
+    {
+      "text": "I haven't checked the spoken openings",
+      "type": "confession"
+    },
+    {
+      "text": "59 outliers, zero copying",
+      "type": "number"
+    },
+    {
+      "text": "The first run found 59",
+      "type": "reveal"
+    },
+    {
+      "text": "First run: 81 lines saved",
+      "type": "number"
+    },
+    {
+      "text": "Would you copy these 59?",
+      "type": "stakes"
+    },
+    {
+      "text": "Each of 59 beat its median",
+      "type": "number"
+    },
+    {
+      "text": "A median is the bar",
+      "type": "reveal"
+    },
+    {
+      "text": "I keep shapes, not sentences",
+      "type": "contrarian"
+    },
+    {
+      "text": "Shapes to study, never to copy",
+      "type": "contrarian"
+    },
+    {
+      "text": "59 titles, shapes only, no words",
+      "type": "number"
+    },
+    {
+      "text": "What would 22 description lines reveal?",
+      "type": "question"
+    },
+    {
+      "text": "Why 22 description lines, not 59?",
+      "type": "question"
+    },
+    {
+      "text": "Our scan kept 81 lines",
+      "type": "reveal"
+    },
+    {
+      "text": "Public channels, 59 outliers, one rule",
+      "type": "reveal"
+    },
+    {
+      "text": "One rule: never copy the outlier",
+      "type": "stakes"
+    },
+    {
+      "text": "Copying an outlier kills the point",
+      "type": "stakes"
+    },
+    {
+      "text": "Why does one upload beat median?",
+      "type": "question"
+    },
+    {
+      "text": "Everyone wants to copy the winners",
+      "type": "relatable"
+    },
+    {
+      "text": "59 outliers and I copied none",
+      "type": "confession"
+    },
+    {
+      "text": "81 lines saved, not one borrowed",
+      "type": "number"
+    },
+    {
+      "text": "Zero copying starts with 59 outliers",
+      "type": "reveal"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_4a0595f8d168eac93b53",
+      "hook_type": "reveal",
+      "similarity": 0.3926,
+      "source_url": "https://www.youtube.com/shorts/RwbnBj7SsfU",
+      "text": "I just built an AI Video Researcher Agent with Microsoft Copilot Studio #shorts"
+    },
+    {
+      "hook_id": "hok_0774275ce160dabb93e6",
+      "hook_type": "reveal",
+      "similarity": 0.3892,
+      "source_url": "https://www.youtube.com/shorts/3Lv9YMOAyEY",
+      "text": "We've officially crossed the Uncanny Valley #shorts"
+    },
+    {
+      "hook_id": "hok_ed81a6232d1cae771832",
+      "hook_type": "reveal",
+      "similarity": 0.3503,
+      "source_url": "https://www.youtube.com/watch?v=B7b_2LaWOzs",
+      "text": "I built this app on the side for fun. It just hit $100K"
+    },
+    {
+      "hook_id": "hok_1f402d0e0202164d8cc0",
+      "hook_type": "reveal",
+      "similarity": 0.3481,
+      "source_url": "https://www.youtube.com/watch?v=HiK0ztFJsm4",
+      "text": "How to Get Rich as a Startup Founder (and How Not To)"
+    },
+    {
+      "hook_id": "hok_4ad102adcb9468cbbf5e",
+      "hook_type": "number",
+      "similarity": 0.3384,
+      "source_url": "https://www.youtube.com/shorts/YTEwtezeKik",
+      "text": "The million-dollar business hiding your private photos"
+    }
+  ]
+}

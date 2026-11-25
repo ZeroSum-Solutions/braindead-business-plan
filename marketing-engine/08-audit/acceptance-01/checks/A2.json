@@ -1,0 +1,721 @@
+{
+  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "artefacts": [],
+  "blocker": "CODE gate: the stored session has supplemental instructions after the review began",
+  "check_file": "08-audit/checks/A2.py",
+  "checked_at": "2026-11-20T17:26:40Z",
+  "code_gate": {
+    "check_sha256": "99dfa42ad2bf78febc37d91e016207686a6403ccc5727ec816cb3d11af77184f",
+    "core_ok": false,
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/__init__.py', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py']",
+    "ok": false,
+    "reason": "the stored session has supplemental instructions after the review began"
+  },
+  "command": "bin/engine verify A2",
+  "commands": [
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-rebuild-3ysh6gi3",
+        "db",
+        "scan"
+      ],
+      "output_sha256": "511df23785192fa905dac075c25c5864f1d4ead2002946baa0a166efd60b6a37",
+      "output_tail": "{\n  \"audit_chain\": \"chain intact\",\n  \"files\": 39,\n  \"problems\": []\n}\n",
+      "rc": 0,
+      "secs": 0.2,
+      "timed_out": false,
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
+        "--root",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-rebuild-3ysh6gi3",
+        "db",
+        "rebuild"
+      ],
+      "output_sha256": "fe996c52af47a7cdd3ff1c76e45ca5f21cad26431283d7a1a60a584fff0632a4",
+      "output_tail": "6,\n      \"rehearsal\": 59\n    },\n    \"posts\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"renders\": {\n      \"live\": 0,\n      \"rehearsal\": 0\n    },\n    \"reviews\": {\n      \"live\": 0,\n      \"rehearsal\": 3\n    },\n    \"runs\": {\n      \"live\": 9995,\n      \"rehearsal\": 630\n    },\n    \"scripts\": {\n      \"live\": 45,\n      \"rehearsal\": 10\n    },\n    \"signals\": {\n      \"live\": 189,\n      \"rehearsal\": 133\n    },\n    \"specs\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"spend\": {\n      \"live\": 9,\n      \"rehearsal\": 1\n    },\n    \"trends\": {\n      \"live\": 99,\n      \"rehearsal\": 45\n    }\n  }\n}\n",
+      "rc": 0,
+      "secs": 0.6,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "A2",
+  "inputs": {
+    "01-plan/SPEC.md": "6537f74e0343426c60a0e7c5ed04bd7cac1f2eee50209f9e1c0531ba2feed8a6"
+  },
+  "inputs_sha256": "8d74bd272bd3585b1b84d9f2809eccdce84a42dbd7cf3973ed5cc96c6cd53bfb",
+  "judge": "CMD",
+  "kind": "row",
+  "observed": "ok SPEC 3.5 names the table list (24 or more) (24 named); ok every SPEC table has a schema (missing []); ok every table has a JSONL file in data/ (no file for []); ok every SPEC table's schema refuses an empty row (accepts {}: []); ok creators: a complete schema probe is valid (valid); ok creators: schema refuses each missing SPEC common field (accepts missing []); ok outliers: a complete schema probe is valid (valid); ok outliers: schema refuses each missing SPEC common field (accepts missing []); ok outliers.views: rejects str and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok outliers.views: rejects float and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok outliers.views: rejects bool and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok outliers.baseline_views: rejects str and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok outliers.baseline_views: rejects float and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok outliers.baseline_views: rejects bool and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok hooks: a complete schema probe is valid (valid); ok hooks: schema refuses each missing SPEC common field (accepts missing []); ok signals: a complete schema probe is valid (valid); ok signals: schema refuses each missing SPEC common field (accepts missing []); ok trends: a complete schema probe is valid (valid); ok trends: schema refuses each missing SPEC common field (accepts missing []); ok trends.signal_count: rejects str and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok trends.signal_count: rejects float and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok trends.signal_count: rejects bool and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok keywords: a complete schema probe is valid (valid); ok keywords: schema refuses each missing SPEC common field (accepts missing []); ok events: a complete schema probe is valid (valid); ok events: schema refuses each missing SPEC common field (accepts missing []); ok ideas: a complete schema probe is valid (valid); ok ideas: schema refuses each missing SPEC common field (accepts missing []); ok scripts: a complete schema probe is valid (valid); ok scripts: schema refuses each missing SPEC common field (accepts missing []); ok scripts.version: rejects str and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok scripts.version: rejects float and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok scripts.version: rejects bool and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok scripts.day: rejects",
+  "parts": [
+    {
+      "detail": "24 named",
+      "name": "SPEC 3.5 names the table list (24 or more)",
+      "ok": true
+    },
+    {
+      "detail": "missing []",
+      "name": "every SPEC table has a schema",
+      "ok": true
+    },
+    {
+      "detail": "no file for []",
+      "name": "every table has a JSONL file in data/",
+      "ok": true
+    },
+    {
+      "detail": "accepts {}: []",
+      "name": "every SPEC table's schema refuses an empty row",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "creators: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "creators: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "outliers: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "outliers: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "outliers.views: rejects str and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "outliers.views: rejects float and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "outliers.views: rejects bool and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "outliers.baseline_views: rejects str and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "outliers.baseline_views: rejects float and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "outliers.baseline_views: rejects bool and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "hooks: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "hooks: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "signals: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "signals: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "trends: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "trends: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "trends.signal_count: rejects str and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "trends.signal_count: rejects float and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "trends.signal_count: rejects bool and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "keywords: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "keywords: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "events: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "events: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "ideas: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "ideas: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "scripts: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "scripts: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "scripts.version: rejects str and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "scripts.version: rejects float and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "scripts.version: rejects bool and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "scripts.day: rejects str and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "scripts.day: rejects float and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "scripts.day: rejects bool and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "specs: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "specs: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "assets: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "assets: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "assets.bytes: rejects str and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "assets.bytes: rejects float and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "assets.bytes: rejects bool and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "renders: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "renders: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "renders.version: rejects str and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "renders.version: rejects float and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "renders.version: rejects bool and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "judgements: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "judgements: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "approvals: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "approvals: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "posts: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "posts: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "metrics: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "metrics: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "metrics.views: rejects str and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "metrics.views: rejects float and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "metrics.views: rejects bool and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "metrics.sends: rejects str and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "metrics.sends: rejects float and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "metrics.sends: rejects bool and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "metrics.saves: rejects str and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "metrics.saves: rejects float and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "metrics.saves: rejects bool and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "metrics.follows: rejects str and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "metrics.follows: rejects float and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "metrics.follows: rejects bool and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "experiments: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "experiments: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "reviews: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "reviews: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "aeo_checks: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "aeo_checks: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "aeo_checks.position: rejects str and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "aeo_checks.position: rejects float and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "aeo_checks.position: rejects bool and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "emails: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "emails: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "emails.step: rejects str and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "emails.step: rejects float and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "emails.step: rejects bool and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "claims: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "claims: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "spend: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "spend: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "runs: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "runs: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "runs.exit_code: rejects str and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "runs.exit_code: rejects float and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "schema rejection True; append refused without byte changes True",
+      "name": "runs.exit_code: rejects bool and preserves JSONL bytes",
+      "ok": true
+    },
+    {
+      "detail": "valid",
+      "name": "audit: a complete schema probe is valid",
+      "ok": true
+    },
+    {
+      "detail": "accepts missing []",
+      "name": "audit: schema refuses each missing SPEC common field",
+      "ok": true
+    },
+    {
+      "detail": "}",
+      "name": "engine db scan: no torn or invalid line in the consistent snapshot",
+      "ok": true
+    },
+    {
+      "detail": "clean",
+      "name": "every live and rehearsal JSONL line parses and validates (read here)",
+      "ok": true
+    },
+    {
+      "detail": "1244 rehearsal rows",
+      "name": "rehearsal rows exist in data/_rehearsal",
+      "ok": true
+    },
+    {
+      "detail": "24 tables, 11670 live and 1244 rehearsal rows",
+      "name": "engine db rebuild recreates engine.sqlite with equal live and rehearsal counts",
+      "ok": true
+    },
+    {
+      "detail": "24 live views match",
+      "name": "live views exclude rehearsal rows and match current live JSONL totals",
+      "ok": true
+    },
+    {
+      "detail": "100 rows, 100 of 100 distinct, exits [0, 0, 0, 0]",
+      "name": "4 concurrent writers: every row landed once",
+      "ok": true
+    },
+    {
+      "detail": "bad [], torn tail False",
+      "name": "4 concurrent writers: no torn or invalid row on disk",
+      "ok": true
+    },
+    {
+      "detail": "10 shared-key rows, 110 rows, exits [0, 0, 0]",
+      "name": "3 concurrent writers with shared keys: each key lands once",
+      "ok": true
+    },
+    {
+      "detail": "1 line(s) with the key on disk; written True/False/False; bytes preserved True/True",
+      "name": "a repeated idempotency key writes once",
+      "ok": true
+    },
+    {
+      "detail": "ScanReport(table='creators', path='/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-6gy0inbu/data/creators.js",
+      "name": "a planted torn last record is detected",
+      "ok": true
+    },
+    {
+      "detail": "quarantine holds exactly the planted torn bytes 1x; live rows 111 -> 112",
+      "name": "the next append quarantines the torn record and writes cleanly",
+      "ok": true
+    },
+    {
+      "detail": "creators row without source_url",
+      "name": "a bad row is refused by the schema and not written",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "creators: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "outliers: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "hooks: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "signals: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "trends: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "keywords: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "events: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "ideas: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "scripts: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "specs: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "assets: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "renders: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "judgements: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "approvals: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "posts: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "metrics: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "experiments: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "reviews: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "aeo_checks: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "emails: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "claims: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "spend: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "runs: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "non-string source_url",
+      "name": "audit: a malformed append is refused and leaves JSONL bytes unchanged",
+      "ok": true
+    },
+    {
+      "detail": "live file unchanged True; rehearsal file holds 1 'reh' row(s); torn tail False",
+      "name": "rehearsal rows sit in data/_rehearsal and stay out of live totals",
+      "ok": true
+    }
+  ],
+  "passed": false,
+  "points": 0,
+  "proof": "`A/checks/A2.json`, `data/`",
+  "requirement": "JSONL tables exist for every table in SPEC 3.5 with schema validation. `engine db rebuild` recreates `data/engine.sqlite` from JSONL with equal row counts. Two concurrent writers produce no lost or torn row; a planted torn last record is quarantined. A repeated idempotency key writes once. Rehearsal rows sit in `data/_rehearsal/` and are excluded from live totals.",
+  "run_id": "verify-20261120T172541Z-e152",
+  "seconds": 1.2,
+  "status": "fail",
+  "weight": 3,
+  "would_pass_without_code_gate": true
+}

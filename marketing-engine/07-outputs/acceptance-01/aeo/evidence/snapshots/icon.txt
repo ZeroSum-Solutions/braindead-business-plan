@@ -1,0 +1,4 @@
+HTTP fetch record, 2026-11-19
+Url: https://zerosumsolutions.com/apple-icon.png
+HTTP 200 content-type image/png
+body sha256 829bdfa7d390c2c9e11985341be834f2211d746365944e4f592c2e579d70cfd4

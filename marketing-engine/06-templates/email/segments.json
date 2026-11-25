@@ -1,0 +1,15 @@
+{
+  "version": "email-segments-1.0.0",
+  "note": "Segments the engine drafts for. A segment fixes the kind, the sequence length and the ask. Drafts name their segment in X-ZS-Segment. New segments are added by a person; nothing here is a list of real people.",
+  "segments": {
+    "warm-referral": {"kind": "warm", "steps": 1, "ask": "one question: who do you know who is starting a business", "needs": "a real relationship the sender states in the first sentence (relationship.text)"},
+    "warm-founding": {"kind": "warm", "steps": 1, "ask": "one yes or no on a founding place", "needs": "a real relationship; a founding place is a number the offer brief states"},
+    "warm-tester": {"kind": "warm", "steps": 1, "ask": "one yes or no on a tester place", "needs": "a real relationship; tester places open at the soft launch"},
+    "cold-interior-design": {"kind": "cold", "steps": 3, "ask": "step 1 a question about the first conversation; step 2 one question about a booking page; step 3 one closing question", "needs": "a public page the first line quotes (evidence/), the blockers cleared, a real postal address"},
+    "cold-home-bakery": {"kind": "cold", "steps": 3, "ask": "step 1 a question about decorating time; step 2 one question about the ordering page; step 3 one closing question", "needs": "a public page the first line quotes (evidence/), the blockers cleared, a real postal address"}
+  },
+  "cold_rules": {
+    "sequence": "step 2 only after step 1 was sent and its recipient has not replied or opted out; step 3 after step 2. The send wrapper enforces the order.",
+    "stop": "any reply of no, any unsubscribe, any bounce: add the recipient to the suppression list at once (`engine email suppress add`)."
+  }
+}

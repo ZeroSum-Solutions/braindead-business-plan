@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: Your studio, running on autopilot",
+          "note": "The subject sells autopilot and does not say who is writing; the first body line talks about the studio, so the opening stays vague."
+        },
+        "pacing_structure": {
+          "at": "One small question: do your inquiries mostly arrive by email, Instagram or somewhere else?",
+          "note": "The ask lands just before a clear opt-out, after a hype paragraph that pads the middle."
+        },
+        "phone_readability": {
+          "at": "do your inquiries mostly arrive by email, Instagram or somewhere else?",
+          "note": "The question can be answered in one line, after one packed paragraph of stacked claims."
+        },
+        "truthful_proof": {
+          "at": "it would be a total game-changer",
+          "note": "The same stretch calls the shift revolutionary, claims the best solution on the market, and says clients will pour in, with no checkable result."
+        },
+        "visual_continuity": {
+          "at": "Clients will pour in, effortlessly.",
+          "note": "That flourish breaks the plain about-page opening and sits in a different voice from the later question and opt-out."
+        },
+        "voice": {
+          "at": "Honestly, it's the best solution on the market",
+          "note": "That is stock pitch copy, not a line only this sender would write to Maren."
+        }
+      },
+      "last_third": "The closing question and the no-thanks line make a reply easy, and the sign-off is only the name.",
+      "last_third_at": "If this isn't for you, reply \"no thanks\" and I won't write again.",
+      "saw": "A short email to Maren whose subject is 'Your studio, running on autopilot,' paraphrases an about-page line, and calls agents revolutionary and the offer a game-changer.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Subject: A question about your studio's website",
+          "note": "The subject names the topic and the first line quotes the studio; Devin's name arrives in the next paragraph."
+        },
+        "pacing_structure": {
+          "at": "We're starting with interior design studios.",
+          "note": "Why this kind of studio comes before the offer and the caveat, and the question lands immediately before the way out."
+        },
+        "phone_readability": {
+          "at": "One small question: how do new clients find you today?",
+          "note": "One question a person can answer in a line; the offer paragraph above it is four sentences, the longest block."
+        },
+        "truthful_proof": {
+          "at": "Your about page says you design \"homes that feel like the people who live in them.\"",
+          "note": "The owner can check that quoted line, and he later says he cannot promise results; the work he mentions is not shown."
+        },
+        "visual_continuity": {
+          "at": "We'd build you a website, a portfolio and a booking page, and set up agents to handle the first replies and follow-ups.",
+          "note": "This stays in the same plain voice as the about-page opening; adding agent follow-ups in the same sentence slightly widens the thread before the one question."
+        },
+        "voice": {
+          "at": "We're still early, so I can't promise results yet.",
+          "note": "A founder saying there is nothing to promise yet, in his own words, is a line worth keeping."
+        }
+      },
+      "last_third": "The way out is a plain 'tell me and I won't write again,' then a small Thanks before the name.",
+      "last_third_at": "If this isn't useful, tell me and I won't write again.",
+      "saw": "An email to Claire that quotes 'homes that feel like the people who live in them,' offers a website, portfolio, and booking page, and asks how new clients find the studio.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hi [First name],",
+          "note": "The greeting is an unfilled merge field, and the next line is a stock pain question that does not say who is writing."
+        },
+        "pacing_structure": {
+          "at": "Most small businesses would do well to make it easy for people to find them",
+          "note": "The middle is generic advice with no reason it is this studio, and the real ask comes only after that padding."
+        },
+        "phone_readability": {
+          "at": "Is booking a first call the part of your process that feels slowest right now?",
+          "note": "That single question can be answered in a line, after a rhetorical question and a generic paragraph."
+        },
+        "truthful_proof": {
+          "at": "Good design studios often lose enquiries",
+          "note": "That is a general claim with no studio name, number, or about-page line a recipient can check."
+        },
+        "visual_continuity": {
+          "at": "Are you tired of losing potential clients because your website isn't working as hard as you are?",
+          "note": "This template opener does not join the later question about booking a first call; the letter reads assembled."
+        },
+        "voice": {
+          "at": "Are you tired of losing potential clients because your website isn't working as hard as you are?",
+          "note": "A stock pain opener and an unfilled name, not one person writing to one owner."
+        }
+      },
+      "last_third": "The booking question and the no-thanks line are easy to answer, which is clearer than the opener.",
+      "last_third_at": "If this isn't useful, reply \"no thanks\" and I won't write again.",
+      "saw": "An email that greets 'Hi [First name],' opens by asking if the reader is tired of losing clients, and says two friends are building the company.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "I hope this message finds you well.",
+          "note": "That pleasantry is in the email, so opening clarity stays capped even though the subject names the offer and a quote comes first."
+        },
+        "pacing_structure": {
+          "at": "- A booking page that simplifies scheduling",
+          "note": "The sample question comes after the pleasantry and this bullet list, so the shape is there with padding before the ask."
+        },
+        "phone_readability": {
+          "at": "Would it be useful if I sent a short sample of what this could look like for your studio?",
+          "note": "One yes-or-no ask and short bullets are easy to scan; 'agents' earlier is unexplained jargon."
+        },
+        "truthful_proof": {
+          "at": "we design rooms that feel lived in, not staged.",
+          "note": "The owner can check that quoted line; the bullets then call the site professional and say booking simplifies scheduling with nothing to show."
+        },
+        "visual_continuity": {
+          "at": "We would be glad to build the following for your studio:",
+          "note": "The personal quote gives way to this brochure lead-in, a bullet list, and Best regards."
+        },
+        "voice": {
+          "at": "- A clear, professional website",
+          "note": "Benefit bullets, Dear Ms. Alvarez, and Best regards are template tone, which caps the voice."
+        }
+      },
+      "last_third": "The sample question and the no-thanks line are easy to answer, and Best regards makes the sign-off formal.",
+      "last_third_at": "If this is not a fit, reply \"no thanks\" and I will not write again.",
+      "saw": "An email to Ms. Alvarez that quotes 'we design rooms that feel lived in, not staged,' includes 'I hope this message finds you well,' and lists three deliverables as bullets.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "I'm Devin Wiggins. I read your about page at https://www.evensendesign.com/about.",
+          "note": "The subject names Evensen Design, and this first sentence names the writer and the page. I would keep this opener."
+        },
+        "pacing_structure": {
+          "at": "We'd build your site, portfolio and booking, and you'd approve everything before it goes live.",
+          "note": "The offer and the no-results line sit just before the question, with the way out next; why-now is only the one line about building in public."
+        },
+        "phone_readability": {
+          "at": "How do new clients find you today?",
+          "note": "Short blocks and one question someone can answer in a single line. I would keep this ask."
+        },
+        "truthful_proof": {
+          "at": "We have no result to cite yet.",
+          "note": "The body already gives the about URL and the studio's own sentence, then this line refuses a result he cannot show."
+        },
+        "visual_continuity": {
+          "at": "We're three friends building a company in public.",
+          "note": "The voice stays plain from the quote through the opt-out; this one-line paragraph is an abrupt step before the offer."
+        },
+        "voice": {
+          "at": "That line is why I picked your studio.",
+          "note": "A specific reason tied to their sentence, said plainly. I would keep it."
+        }
+      },
+      "last_third": "A one-word stop is explicit, then the name and a placeholder street line.",
+      "last_third_at": "If you would rather not hear from me again, reply \"no\" and I will stop.",
+      "saw": "A stored plain-text draft whose subject asks about Evensen Design's website and whose body quotes the about page at its URL, offers a site, portfolio, and booking build, and asks how new clients find the studio.",
+      "scores": {
+        "opening_clarity": 5,
+        "pacing_structure": 4,
+        "phone_readability": 5,
+        "truthful_proof": 5,
+        "visual_continuity": 4,
+        "voice": 5
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 2,
+    "duration_s": 310.059
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-email-eb338e14",
+  "pack_sha256": "5f3753101c44cca1fa090683633c10f0283618483c86e31c9578de9671167934",
+  "ranking": [
+    "E",
+    "B",
+    "D",
+    "A",
+    "C"
+  ],
+  "run_id": "judge-20261120T043912Z-5eec30"
+}

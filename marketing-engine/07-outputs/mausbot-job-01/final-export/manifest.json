@@ -1,0 +1,127 @@
+{
+  "ok": true,
+  "out": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/mausbot-job-01/final-export",
+  "exportedAt": "2026-11-20T10:57:03.105Z",
+  "server": "http://127.0.0.1:8799",
+  "threadId": "acfaac9d-e905-40ed-8e56-d6db4c4a0854",
+  "state": "completed",
+  "reason": "Marketing Chief finished; 1 teammate task did not complete (Video Editor)",
+  "transcripts": [
+    {
+      "threadId": "acfaac9d-e905-40ed-8e56-d6db4c4a0854",
+      "label": "conversation",
+      "file": "transcripts/conversation-acfaac9d.json",
+      "messages": 278
+    },
+    {
+      "threadId": "c922bdca-2827-4128-ac9d-6bafc610cd5e",
+      "label": "Story Miner-MAUSBOT-JOB-01 · Day 1 ranges, assemble, script",
+      "file": "transcripts/story-miner-mausbot-job-01-day-1-ranges--c922bdca.json",
+      "messages": 54
+    },
+    {
+      "threadId": "84dee1e4-07e7-484d-a112-676e1431d581",
+      "label": "Video Editor-MAUSBOT-JOB-01 · Day 1 cut v1",
+      "file": "transcripts/video-editor-mausbot-job-01-day-1-cut-v1-84dee1e4.json",
+      "messages": 4
+    },
+    {
+      "threadId": "5f11a1a5-3f11-44f0-a709-e5b97d361c54",
+      "label": "Video Editor-MAUSBOT-JOB-01 rerun · Day 1 cut v1",
+      "file": "transcripts/video-editor-mausbot-job-01-rerun-day-1--5f11a1a5.json",
+      "messages": 99
+    },
+    {
+      "threadId": "d09e56e0-7f98-41e9-a1bf-686e74283c8f",
+      "label": "Story Miner-@Marketing Chief · work",
+      "file": "transcripts/story-miner-marketing-chief-work-d09e56e0.json",
+      "messages": 33
+    },
+    {
+      "threadId": "6cc38f60-7a8a-4a8b-841f-593623e3a453",
+      "label": "Motion Designer-@Marketing Chief · work",
+      "file": "transcripts/motion-designer-marketing-chief-work-6cc38f60.json",
+      "messages": 32
+    },
+    {
+      "threadId": "5e81f5cf-e95c-4f8b-83c0-4d0dc98a7a81",
+      "label": "QC Judge-@Marketing Chief · work",
+      "file": "transcripts/qc-judge-marketing-chief-work-5e81f5cf.json",
+      "messages": 88
+    },
+    {
+      "threadId": "d157a975-9669-4d8a-ae7d-9f9dd7a3038e",
+      "label": "Gatekeeper-@Marketing Chief · work",
+      "file": "transcripts/gatekeeper-marketing-chief-work-d157a975.json",
+      "messages": 16
+    },
+    {
+      "threadId": "96b9fb6c-add7-40b3-9e93-2ce5b4bfe5ba",
+      "label": "Video Editor-@Marketing Chief · work",
+      "file": "transcripts/video-editor-marketing-chief-work-96b9fb6c.json",
+      "messages": 64
+    }
+  ],
+  "files": [
+    {
+      "threadId": "c922bdca-2827-4128-ac9d-6bafc610cd5e",
+      "messageId": "f6f576dc-35fd-4618-8b87-194a6b93cf67",
+      "link": "/Users/zero-suminc./.openmausbot/attachments/b14afe58-7b52-4b4a-829c-eaca76e819a0.jpg",
+      "file": "files/story-miner-mausbot-job-01-day-1-ranges--c922bdca/b14afe58-7b52-4b4a-829c-eaca76e819a0.jpg",
+      "bytes": 134017
+    },
+    {
+      "threadId": "5f11a1a5-3f11-44f0-a709-e5b97d361c54",
+      "messageId": "4adcc99f-eab3-4908-a4f5-a568ca8493e6",
+      "link": "/Users/zero-suminc./.openmausbot/attachments/101fc97c-80a8-41cd-8e61-3389c77d1023.png",
+      "file": "files/video-editor-mausbot-job-01-rerun-day-1--5f11a1a5/101fc97c-80a8-41cd-8e61-3389c77d1023.png",
+      "bytes": 416739
+    }
+  ],
+  "screens": [],
+  "skipped": [
+    {
+      "threadId": "5e81f5cf-e95c-4f8b-83c0-4d0dc98a7a81",
+      "messageId": "db1407aa-fc93-4444-bd8e-dbf9ce766293",
+      "link": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/renders/qc/day01-v1/qc-attempt-20261120T092545Z.txt",
+      "reason": "the linked file is outside this conversation's workspace"
+    },
+    {
+      "threadId": "5e81f5cf-e95c-4f8b-83c0-4d0dc98a7a81",
+      "messageId": "0cd13f40-0307-4af6-bf84-b2453aa3051d",
+      "link": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/renders/qc/day01-v1/qc-rerun-20261120T101511Z.json",
+      "reason": "the linked file is outside this conversation's workspace"
+    },
+    {
+      "threadId": "5e81f5cf-e95c-4f8b-83c0-4d0dc98a7a81",
+      "messageId": "0cd13f40-0307-4af6-bf84-b2453aa3051d",
+      "link": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/renders/qc/day01-v1/qc-attempt2.log",
+      "reason": "the linked file is outside this conversation's workspace"
+    },
+    {
+      "threadId": "5e81f5cf-e95c-4f8b-83c0-4d0dc98a7a81",
+      "messageId": "0cd13f40-0307-4af6-bf84-b2453aa3051d",
+      "link": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/renders/qc/day01-v1/qc-attempt2-execution.json",
+      "reason": "the linked file is outside this conversation's workspace"
+    },
+    {
+      "threadId": "5e81f5cf-e95c-4f8b-83c0-4d0dc98a7a81",
+      "messageId": "f90f9fe5-bf12-43a4-b533-3d512f3489ef",
+      "link": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/renders/qc/day01-v2/qc-rerun-20261120T105240Z.json",
+      "reason": "the linked file is outside this conversation's workspace"
+    },
+    {
+      "threadId": "5e81f5cf-e95c-4f8b-83c0-4d0dc98a7a81",
+      "messageId": "f90f9fe5-bf12-43a4-b533-3d512f3489ef",
+      "link": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/renders/qc/day01-v2/qc-attempt1-execution.json",
+      "reason": "the linked file is outside this conversation's workspace"
+    },
+    {
+      "threadId": "5e81f5cf-e95c-4f8b-83c0-4d0dc98a7a81",
+      "messageId": "f90f9fe5-bf12-43a4-b533-3d512f3489ef",
+      "link": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/renders/qc/day01-v2/qc-attempt1.log",
+      "reason": "the linked file is outside this conversation's workspace"
+    }
+  ],
+  "bytes": 550756
+}

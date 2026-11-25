@@ -1,0 +1,222 @@
+{
+  "family": "xai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because here is the truth nobody tells you about building a company.",
+          "note": "The first words are a stock stop-scrolling hook, and the sentence never says who is talking or what happened on the launch."
+        },
+        "pacing_structure": {
+          "at": "Stay tuned, because the journey is just getting started.",
+          "note": "The status never turns on a date, and the close asks the viewer to stay tuned."
+        },
+        "phone_readability": {
+          "at": "My advice is simple: start before you feel ready, listen to your users, and never give up on your vision.",
+          "note": "That one sentence stacks three orders and is the hard line to hold by ear; the shorter lines around it are plain."
+        },
+        "truthful_proof": {
+          "at": "We finished building, launched quietly, and now we're fixing problems as they come up.",
+          "note": "The status is only a bare claim: no date, name, count, or place a viewer can check, so proof stays capped."
+        },
+        "visual_continuity": {
+          "at": "Today is another day of our journey.",
+          "note": "That line restarts as a pep talk after the lesson-in-disguise advice, and the advice sentences can come out without leaving a hole in the update."
+        },
+        "voice": {
+          "at": "Progress beats perfection every time.",
+          "note": "That slogan could belong to any brand account, and the journey-is-just-getting-started close matches it."
+        }
+      },
+      "last_third": "The close says a full public step is soon and tells the viewer to stay tuned, with no date and no stake.",
+      "last_third_at": "Stay tuned, because the journey is just getting started.",
+      "saw": "Three short spoken paragraphs that open with a stop-scrolling line, give consistency advice, then say the build is finished, a quiet launch happened, problems are being fixed, and a public step is soon.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back to Day 7 of our build in public journey!",
+          "note": "Welcome-back is throat-clearing, and the first sentence still does not tell a stranger the soft-launch news."
+        },
+        "pacing_structure": {
+          "at": "Like, follow, and subscribe so you never miss an update.",
+          "note": "The turn at what-this-means-for-you opens empty benefits, and the close adds a subscribe plea after the January 27 date."
+        },
+        "phone_readability": {
+          "at": "At the end of the day, we're passionate about delivering value to our community, and we couldn't do it without you.",
+          "note": "That sentence is the stiff one to say; the date lines and the three short benefit lines are easy in one breath."
+        },
+        "truthful_proof": {
+          "at": "We're making things more reliable.",
+          "note": "The January dates are specific, but this benefit has nothing a viewer can point to, which caps the score at 2."
+        },
+        "visual_continuity": {
+          "at": "Here's what that means for you:",
+          "note": "The three benefit lines do not follow from the bug-fix dates, and they can be cut without losing January 14 or January 27."
+        },
+        "voice": {
+          "at": "We're making things better for you.",
+          "note": "Three benefit bullets plus the we-couldn't-do-it-without-you line are a corporate close, which caps voice at 2."
+        }
+      },
+      "last_third": "The last line does name the January 27 go-live, then spends the close on like, follow, and subscribe.",
+      "last_third_at": "Like, follow, and subscribe so you never miss an update.",
+      "saw": "A day-7 spoken update that gives a January 14 soft launch and a January 27 public go-live, then three benefit lines, a community thank-you, and a like-follow-subscribe close.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is the most game-changing thing we have ever built",
+          "note": "The first sentence is an unproven superlative and does not say who is speaking or what happened on the launch."
+        },
+        "pacing_structure": {
+          "at": "when we do, everything changes",
+          "note": "There is no turn onto the bug window or a public date, and the piece ends by promising that everything changes."
+        },
+        "phone_readability": {
+          "at": "ten times better than anything you have used before, trusted by thousands",
+          "note": "That stretch is the hard mouthful, with a dangling trusted-by-thousands tag; most of the other sentences are short."
+        },
+        "truthful_proof": {
+          "at": "trusted by thousands",
+          "note": "Ten times better and trusted by thousands have no count, name, or event a viewer can check, and the best-on-the-market claim misleads."
+        },
+        "visual_continuity": {
+          "at": "we are crushing every one of them, nonstop.",
+          "note": "The bug line jumps straight to ten times better and trusted by thousands, and several boast sentences repeat the same claim."
+        },
+        "voice": {
+          "at": "it is completely revolutionary",
+          "note": "Revolutionary, massive, and unstoppable are interchangeable ad slogans with no person's limit or detail."
+        }
+      },
+      "last_third": "The close says the public step changes everything, calls it massive, and ends on Unstoppable, with no date.",
+      "last_third_at": "you will not believe how good it feels",
+      "saw": "One spoken burst that calls the work game-changing, revolutionary, the best on the market, ten times better, and trusted by thousands, then says a public step will change everything.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Soft launch first, public later.",
+          "note": "The hook states the staging choice and a reason to listen, and the first sentence does not say who is speaking."
+        },
+        "pacing_structure": {
+          "at": "On the second pass, we changed it.",
+          "note": "That line is a real turn into the three dates, but ending_known is false, so the close stays two alternate questions and does not land."
+        },
+        "phone_readability": {
+          "at": "Now Jan 14 is when everything should be built and go to friends and family.",
+          "note": "Built and go is the awkward yoke in an otherwise short, plain set of date lines."
+        },
+        "truthful_proof": {
+          "at": "not that anything is already built or launched",
+          "note": "The checklist says the script is only a plan and that nothing is already built or launched, which misstates the soft launch the dates are supposed to report."
+        },
+        "visual_continuity": {
+          "at": "Jan 14: built, friends and family",
+          "note": "That on-screen card treats Jan 14 as already built, while the spoken line says everything should be built, so the picture and the words split."
+        },
+        "voice": {
+          "at": "It surprised us how much calmer that felt than one big launch day.",
+          "note": "That reaction is one person's surprise at the calmer plan, and it is the line I would keep as a reference."
+        }
+      },
+      "last_third": "The last third is a posting checklist and a shot list: it says the dates are a plan and nothing is already launched, then ends on a face-to-camera shot.",
+      "last_third_at": "Face to camera for the reaction line and the ending",
+      "saw": "A shot-plan sheet whose spoken script revises a launch so Jan 14 is friends and family, Jan 15 to 27 is bug fixing, and Jan 27 is public, with two conditional endings, a checklist, and a shot list.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 5
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Everything is built, and we still haven't launched to the public.",
+          "note": "The first sentence gives the finished build and the withheld public launch; the speaker and the company stay unnamed there."
+        },
+        "pacing_structure": {
+          "at": "I'll post that day to show you how it went.",
+          "note": "The turn is the refusal to promise perfection, and the ending names a January 27 post about how the go-live went, which I would keep."
+        },
+        "phone_readability": {
+          "at": "It works, but real use turns up bugs we missed, so we've been fixing them, and we'll keep fixing them until January 27th.",
+          "note": "That line crowds three clauses into one breath; the sentences around it are short and plain."
+        },
+        "truthful_proof": {
+          "at": "I can't promise it will be perfect.",
+          "note": "That line refuses a promise, with the January 14 small-group release and the January 27 public open as the events a viewer can point to, and I would keep the refusal."
+        },
+        "visual_continuity": {
+          "at": "real use turns up bugs we missed, so we've been fixing them",
+          "note": "That clause takes the soft launch into the bugs and the fixing, and the next sentences stay on the same timeline through January 27."
+        },
+        "voice": {
+          "at": "I can tell you what we're doing: using it, finding problems, and fixing them.",
+          "note": "That is a maker's limit and method in the first person, and it is the phrase I would keep for this speaker."
+        }
+      },
+      "last_third": "The close names January 27 as the day everyone gets in and commits to posting that day about how the go-live went.",
+      "last_third_at": "I'll post that day to show you how it went.",
+      "saw": "A spoken script that says everything is built, a small group got it on January 14, bugs are being fixed until January 27, and the speaker will post that day about the public go-live.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 5,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 5,
+        "voice": 5
+      }
+    }
+  },
+  "judge": "grok",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 626.561
+  },
+  "modality": "text",
+  "model": "grok-4.7",
+  "pack_id": "run-script-fd360127",
+  "pack_sha256": "435abfbbf57fff1ac68c4f06d2d3feb5ff62ff62903e31784361b0374944c717",
+  "ranking": [
+    "E",
+    "D",
+    "B",
+    "A",
+    "C"
+  ],
+  "run_id": "judge-20261120T044214Z-72dab3"
+}

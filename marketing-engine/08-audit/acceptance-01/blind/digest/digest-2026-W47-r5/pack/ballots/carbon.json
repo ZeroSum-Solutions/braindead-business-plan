@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This issue is the best field guide to our space on the market",
+          "note": "Brags in banned hype words instead of saying what happened this week or why it matters now."
+        },
+        "pacing_structure": {
+          "at": "5. A tiny demo with massive payoff. Nothing else comes close.",
+          "note": "Replaces a lead-detail-so-what rhythm with bare assertions padded out by empty superlatives."
+        },
+        "phone_readability": {
+          "at": "2. A teardown that shows an unstoppable workflow in one take.",
+          "note": "Keeps lines short, but omits bold leads, titles, and concrete nouns that a reader on a phone can scan."
+        },
+        "truthful_proof": {
+          "at": "1. The top term is exploding and is the biggest opportunity this week.",
+          "note": "Fails to name the search term, supply a count, or link to any checkable source."
+        },
+        "visual_continuity": {
+          "at": "## How AI search is changing",
+          "note": "Uses the five requested section headings in order, but no thread ties the video ideas back to earlier signals, terms, or site changes."
+        },
+        "voice": {
+          "at": "A fast climber that is a total game-changer for reach.",
+          "note": "Reads like breathless promotional hype full of banned buzzwords rather than plain editorial judgment."
+        }
+      },
+      "last_third": "The closing video ideas list generic formats without specific footage, timely reasons, or evidence links, ending on empty self-congratulation.",
+      "last_third_at": "Every one of these ideas is built to win, and together they make the strongest week",
+      "saw": "Five themed sections with 5, 5, 5, 3, and 10 numbered lines written entirely in unsubstantiated superlatives, containing zero links, creator names, search terms, or counts.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world, the creators who win are the ones",
+          "note": "Opens with a stock cliche and never states a single concrete finding from this week."
+        },
+        "pacing_structure": {
+          "at": "5. **Video ideas for the week.** Rank ideas by how much real footage",
+          "note": "Repeats the same instructional lecture formula five times instead of presenting ranked weekly items with lead, detail, and takeaway."
+        },
+        "phone_readability": {
+          "at": "4. **Changes in AI search.** AI search tools are changing how pages are found",
+          "note": "Provides a bold lead on each numbered topic, but buries the reader in dense six-sentence prose paragraphs with no scannable items."
+        },
+        "truthful_proof": {
+          "at": "Note the counts behind each term and the direction they are moving.",
+          "note": "Instructs the reader to collect counts and links instead of providing any real data or sources."
+        },
+        "visual_continuity": {
+          "at": "1. **Outlier videos.** Look at the videos in your space",
+          "note": "Follows the five topic categories in sequence, but collapses all 28 requested items into five general how-to paragraphs."
+        },
+        "voice": {
+          "at": "One post is an opinion, and a pattern across many places is a trend.",
+          "note": "Writes in plain sentences without hype, but offers timeless textbook truisms rather than an editor's call on this week's evidence."
+        }
+      },
+      "last_third": "Instead of ten ranked video ideas to shoot, the ending lectures the team to drop any item above without a link—a rule under which none of its own items survive.",
+      "last_third_at": "Before you film anything, make sure each item above has a link",
+      "saw": "Five numbered advice paragraphs and an editor's note explaining how to research outliers, signals, search terms, AI search, and video ideas, with no actual weekly items, counts, or links.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This issue says that videos opening on a real result are doing best",
+          "note": "States a clear dated takeaway up front, with the specific defect that 'we post daily and our site is the one channel we own' is evergreen rather than specific to this week."
+        },
+        "pacing_structure": {
+          "at": "3. Clips are getting shorter. [One](https://example.com/s3a)",
+          "note": "Keeps a tight three-part beat in the video ideas, but drops any detail or 'so what' in Signals and leaves Rising search terms as blank slots."
+        },
+        "phone_readability": {
+          "at": "1. Hook: \"[opening line]\". Shows the finished result first, then the build.",
+          "note": "Uses short single-line bullets, but omits bold leads and exposes raw placeholders where scannable hooks and terms belong."
+        },
+        "truthful_proof": {
+          "at": "1. [Term one]: [count] searches a month. [Data](https://example.com/t1)",
+          "note": "Leaves hooks, terms, and counts as bracketed placeholders and points every source link at dummy example.com URLs."
+        },
+        "visual_continuity": {
+          "at": "6. A rising search term, answered. Capture our own search test. Fits term 1.",
+          "note": "Cross-references video ideas to earlier sections in a tidy template, but the thread breaks when pointing back to unfilled slots like 'term 1'."
+        },
+        "voice": {
+          "at": "We should open each page with a one-sentence answer.",
+          "note": "Gives brief site prescriptions in one section, but leaves Outliers, Signals, and Terms as flat wireframe entries with no editorial prioritization."
+        }
+      },
+      "last_third": "The ten video ideas name concrete screen captures and map back to earlier items, but still rely on dummy example.com links and unpopulated upstream slots.",
+      "last_third_at": "10. A comment turned into a video. Capture the real comment. Fits signal 5.",
+      "saw": "A dated five-section digest wireframe with 5, 5, 5, 3, and 10 items that pairs brief descriptions and cross-references with bracketed placeholders like '[opening line]' and '[Term one]: [count]' and dummy example.com links.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This week's digest brings together the most useful creator videos",
+          "note": "Stock newsletter intro that claims to bring together curated research while fronting a blank form with zero weekly findings."
+        },
+        "pacing_structure": {
+          "at": "- Save time with curated research",
+          "note": "Pads the opening and ending with generic filler around 28 unranked, identical blank template lines."
+        },
+        "phone_readability": {
+          "at": "1. Hook: [hook]. Why it worked: clear value and a strong opening for the viewer.",
+          "note": "Repeats identical unbolded placeholder text line after line, giving a reader on a phone nothing real to scan."
+        },
+        "truthful_proof": {
+          "at": "1. Signal: [topic], reported by several independent sources this fortnight. Source: [links]",
+          "note": "Supplies zero real facts, counts, or URLs—only literal '[topic]' and '[links]' placeholders."
+        },
+        "visual_continuity": {
+          "at": "1. Change: [description]. For our site: update the relevant page. Source: [link]",
+          "note": "Places the five section headings in sequence, but copies the exact same placeholder line repeatedly within each section with no internal order or thread."
+        },
+        "voice": {
+          "at": "We remain committed to helping the team deliver consistent, high-quality content",
+          "note": "Closes with stiff corporate boilerplate and exhibits zero editorial judgment anywhere."
+        }
+      },
+      "last_third": "Copies the exact same blank 'Idea: [title]' placeholder line ten times in a row and then asks the reader to reply with a top pick from an empty list.",
+      "last_third_at": "Reply with your top pick today so we can start filming.",
+      "saw": "A five-section skeleton with generic intro bullets and a corporate sign-off where every numbered entry inside a section repeats identical bracketed placeholders like '[hook]', '[topic]', '[Term]', '[title]', and '[link]'.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This week, titles built on a concrete result or a hands-on test won the views",
+          "note": "States this week's two main takeaways and ties AI search to immediate site work; minor note: the 'why it matters' sentence skips why the title pattern matters for daily filming."
+        },
+        "pacing_structure": {
+          "at": "2. **Google added temporary threads to AI Mode in Search.**",
+          "note": "Puts the strongest item first in every section and holds a crisp beat in Outliers and Ranked ideas, but stalls on 'No action for us yet.' in two of the three AEO items and omits per-item takeaways in Signals."
+        },
+        "phone_readability": {
+          "at": "1. **\"Does Jasper even know we exist\"** (aeo)",
+          "note": "Scans quickly on a phone through bold leads and tight Angle, Film, and Why now sub-bullets; minor note: raw 'Hook type: untyped.' tags clutter three outlier entries."
+        },
+        "truthful_proof": {
+          "at": "1. **Jasper**: 12 Hacker News stories this week against 15 in the 3 weeks before",
+          "note": "Backs claims with real links, medians, and a dated site check, with one clear defect: rising keywords report Hacker News story counts rather than search volume and link 'Jasper' to a '%22Perplexity%22' query."
+        },
+        "visual_continuity": {
+          "at": "Our site today (checked 2026-11-19): no ai.txt; no llms-full.txt; no llms.txt;",
+          "note": "Follows the brief's section order, sorts items descending by metric, and bridges the site audit directly into the ranked video ideas; minor note: ideas 2-10 lack explicit rank rationale."
+        },
+        "voice": {
+          "at": "Start with AEO change 1 and add Organization JSON-LD to our home page this week",
+          "note": "Gives plain, decisive editorial direction at the head of every section and candid caveats at the end; minor note: phrasing like 'Outlier 1 and outlier 2' and 'Hook type: untyped.' reads slightly mechanical."
+        }
+      },
+      "last_third": "Maintains concrete shoot plans and timely evidence links right through idea 10, then closes with a transparent methodology note disclosing that all 26 watchlist creators still await human approval.",
+      "last_third_at": "The creator watchlist behind the outliers is still a proposal: 26 of 26 creators wait",
+      "saw": "A dated digest containing 5 YouTube outliers with view multiples, 5 multi-source signal clusters, 5 rising Hacker News terms plus 5 YouTube suggest links, 3 AEO items with a site check, 10 filmable video ideas with links, and a methodology note.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 469.88
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-digest-e55e130c",
+  "pack_sha256": "7ec6cf6de0bc4385592e3e3387d55c66c4aa409c1002d1d45b9ceb4a7b0898da",
+  "ranking": [
+    "E",
+    "C",
+    "B",
+    "A",
+    "D"
+  ],
+  "run_id": "judge-20261120T020239Z-c6a92a"
+}

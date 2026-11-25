@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "In 001.png (top bar and upper-middle headline), 'BUILD LOG' with '01/06' and 'A second AI found 45 problems in our work.' establish slide one of a six-part build log in about a second, but omit both the company name and any cue explaining what swiping will show."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "In 001.png, the eye goes first to the large white serif headline and violet '45', second to the nine-by-five grid of 45 empty rectangles, and third to the six-segment bar along the bottom, stalling without a subhead or explicit swipe prompt."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "In 001.png, the smallest text is the monospace 'BUILD LOG' and '01/06' header, which stays legible on a phone though fine at 180 px wide, whereas the thin dark-grey outlines of the 45 boxes and five inactive bottom segments nearly vanish against black at 180 px."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "In 001.png (headline and lower-middle grid), the headline states the specific count '45 problems in our work', while the nine-by-five grid of 45 rounded rectangles leaves every cell blank and unlabeled instead of showing concrete review evidence."
+        },
+        "visual_continuity": {
+          "at": "top",
+          "note": "In 001.png, the outer edges of 'BUILD LOG' and '01/06', the hairline rule, the nine-column grid, and the six-segment bottom bar share one strict left-and-right margin system unified by a violet accent, with minor stylistic tension between the classical serif headline and UI-like pill cells."
+        },
+        "voice": {
+          "at": "middle",
+          "note": "In 001.png, admitting '45 problems in our work' in editorial serif above a literal 45-box count conveys candor, but the dark background with indigo glow and lack of company sign-off or follow-up copy read as a familiar developer-brand convention."
+        }
+      },
+      "last_third": "In 001.png, the bottom third holds the lower rows of the blank 45-cell grid above a six-segment carousel bar with the first segment lit in violet, marking slide 1 of 6 cleanly but offering no explicit swipe call-to-action or teaser.",
+      "last_third_at": "bottom",
+      "saw": "A dark portrait slide (001.png) with 'BUILD LOG' and '01/06' above a thin horizontal rule, the white serif headline 'A second AI found 45 problems in our work' with '45' in italic violet, a nine-by-five grid of 45 empty outlined rectangles, and a six-segment bottom progress bar with the first segment lit.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "In 001.png (top paragraph), a dense wall of pale grey serif body text starting 'Welcome to our company. We are a leading provider of innovative solutions' gives no headline, audience, or build-log framing in a one-second glance."
+        },
+        "pacing_structure": {
+          "at": "top",
+          "note": "In 001.png, the eye hits the dense first grey paragraph first, drifts into the second values-and-links paragraph second, and trails off into the 'Lorem ipsum' block and blank canvas third with no focal hierarchy or closing action."
+        },
+        "phone_readability": {
+          "at": "middle",
+          "note": "In 001.png, every paragraph—including the smallest 'Lorem ipsum' and legal-links lines—is set well below 24 px phone equivalent in pale grey on off-white, making it unreadable on a phone in two seconds and illegible at 180 px wide."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "In 001.png (second and third paragraphs), generic corporate filler followed by raw 'Lorem ipsum dolor sit amet' placeholder text provides zero real proof and completely omits the 45-problem review result."
+        },
+        "visual_continuity": {
+          "at": "top",
+          "note": "In 001.png, three unstyled blocks of uniform small serif text sit in the top half with no typographic hierarchy, colour system, or visual balance against the empty bottom half."
+        },
+        "voice": {
+          "at": "top",
+          "note": "In 001.png, generic phrases like 'leveraging cutting-edge technology and industry best practices' paired with literal 'Lorem ipsum' filler carry zero human or company voice."
+        }
+      },
+      "last_third": "In 001.png, the entire bottom third is empty off-white space with no closing element, progress indicator, or action.",
+      "last_third_at": "bottom",
+      "saw": "An off-white tall phone screen (001.png) containing three left-aligned paragraphs of small, low-contrast grey serif corporate boilerplate and 'Lorem ipsum' placeholder copy in the upper half, above a completely blank lower half.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 1,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "In 001.png (top header and headline), unreplaced template strings reading 'Your Logo Here' and 'Your Headline Goes Here' tell a viewer nothing about what this is, who made it, or any build-log series."
+        },
+        "pacing_structure": {
+          "at": "top",
+          "note": "In 001.png, the eye looks first at 'Your Headline Goes Here', second at the large '[ Image placeholder ]' box, and third at the four bullets and blue 'Learn More' button, overloading a two-second slide with webpage wireframe sections and no carousel swipe cue."
+        },
+        "phone_readability": {
+          "at": "bottom",
+          "note": "In 001.png, while the bold black headline is clear, the smallest text—'© 2026 Company Name. All rights reserved.' at the bottom and 'Your Logo Here' at the top—falls under 24 px phone equivalent in low-contrast grey and blurs at 180 px wide."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "In 001.png (middle box and bullet list), a dashed grey rectangle labeled '[ Image placeholder ]' above 'Feature one' through 'Benefit goes here' contains no real product, number, or 45-problem finding."
+        },
+        "visual_continuity": {
+          "at": "middle",
+          "note": "In 001.png, left-aligned headings and bullets establish a basic wireframe column, but the dashed '[ Image placeholder ]' box, default blue button, and centered copyright footer read as an unfinished generic template."
+        },
+        "voice": {
+          "at": "top",
+          "note": "In 001.png, literal dummy copy ('Subheading text goes here. Add a short description.' and 'Benefit goes here') expresses zero editorial or company point of view."
+        }
+      },
+      "last_third": "In 001.png, the bottom third holds the last placeholder bullet, a full-width blue 'Learn More' button, and small grey '© 2026 Company Name' copyright text above empty white margin rather than a carousel swipe close.",
+      "last_third_at": "bottom",
+      "saw": "A white tall phone wireframe (001.png) displaying 'Your Logo Here', 'Your Headline Goes Here', a placeholder subhead, a dashed grey '[ Image placeholder ]' box, four generic feature bullets, a blue 'Learn More' button, and a placeholder copyright footer.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "In 001.png (top kicker and headline), 'BUILD LOG · 1 OF 6' and 'A second AI found 45 problems in our work.' establish a six-slide engineering build log in under one second with one dominant focal point, missing only an explicit company name on-slide."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "In 001.png, the eye lands first on the bold black headline and vermilion '45', moves second to the three-line subhead ('Here is what it found and what we did about it.'), and finishes third on the one-of-six bottom progress bar, lacking only an explicit swipe arrow or verb."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "In 001.png, the smallest text is the bold uppercase 'BUILD LOG · 1 OF 6' kicker in dark slate on warm cream, which remains legible on a phone and readable alongside the high-contrast headline and subhead even when scaled to 180 px wide."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "In 001.png (headline and subhead), 'A second AI found 45 problems in our work. We asked another model to review what we built.' states the specific count and real review workflow without stock decoration, though it previews neither the project name nor a concrete finding on slide one."
+        },
+        "visual_continuity": {
+          "at": "top",
+          "note": "In 001.png, the tracked kicker, tight four-line grotesque headline, three-line subhead, and bottom progress bar share one crisp left alignment axis in a disciplined cream, near-black, and vermilion palette, with only a slightly wide open gap above the bottom track."
+        },
+        "voice": {
+          "at": "middle",
+          "note": "In 001.png, blunt, ego-free phrasing ('A second AI found 45 problems in our work... Here is what it found and what we did about it.') set in stark black and vermilion on warm paper establishes a candid builder voice, short only of a named company sign-off."
+        }
+      },
+      "last_third": "In 001.png, the bottom third finishes the subhead ('about it.') above clean cream breathing room and a crisp horizontal progress bar filled one-sixth in near-black, anchoring the carousel cleanly without an explicit 'Swipe' label.",
+      "last_third_at": "bottom",
+      "saw": "A warm cream portrait slide (001.png) with 'BUILD LOG · 1 OF 6' at top left, the bold near-black headline 'A second AI found 45 problems in our work' with '45' in vermilion red, a three-line dark grey subhead explaining the review, and a one-of-six bottom progress bar.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "top",
+          "note": "In 001.png (top kicker and centered headline), 'UNLEASH YOUR POTENTIAL' and 'Unlock your potential with next-generation solutions' repeat vague slogans without saying what the product is, who it serves, or that it is a build log, while competing with the white pill button and bottom emojis."
+        },
+        "pacing_structure": {
+          "at": "middle",
+          "note": "In 001.png, the eye hits the five-line centered headline first, jumps second to the high-contrast white 'Get Started Today' pill button, and drops third to the colourful rocket, sparkles, and lightbulb emojis, scattering focus across landing-page clichés with no swipe cue."
+        },
+        "phone_readability": {
+          "at": "top",
+          "note": "In 001.png, the smallest text—the thin tracked 'UNLEASH YOUR POTENTIAL' kicker—softens at 180 px wide, the headline splits 'next-' awkwardly onto its own line, and white body copy loses contrast over the bright pink-coral gradient band."
+        },
+        "truthful_proof": {
+          "at": "middle",
+          "note": "In 001.png, a purple-magenta-coral gradient hero with generic promises ('takes your business to the next level') and stock 3D emojis offers zero concrete proof and omits the 45-problem review result completely, capping truthful_proof at 2."
+        },
+        "visual_continuity": {
+          "at": "bottom",
+          "note": "In 001.png, center-stacked generic sans-serif copy over a loud neon gradient clashes with three glossy 3D stock emojis (rocket, sparkles, lightbulb) at the bottom that look pasted onto the flat typography and pill button."
+        },
+        "voice": {
+          "at": "middle",
+          "note": "In 001.png, 'Revolutionize the way you work with a powerful, seamless, all-in-one platform that takes your business to the next level' paired with rocket and sparkles emojis is pure stock marketing cliché that any generic template could output."
+        }
+      },
+      "last_third": "In 001.png, the bottom third holds a generic white 'Get Started Today' pill button above three stock 3D emojis (rocket, sparkles, lightbulb) on a coral-pink gradient, cluttering the close with generic ad decoration rather than a carousel swipe action.",
+      "last_third_at": "bottom",
+      "saw": "A tall phone screen (001.png) on a bright purple-to-pink-to-coral gradient showing 'UNLEASH YOUR POTENTIAL', the centered white headline 'Unlock your potential with next-generation solutions', a four-line buzzword paragraph, a white 'Get Started Today' pill button, and rocket, sparkles, and lightbulb emojis along the bottom.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 696.042
+  },
+  "modality": "frames",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-still-8aff0eaf",
+  "pack_sha256": "7440f0089c873d18597cea042cc571831c41ef798f43d6fe7fadc52d9309f5ca",
+  "ranking": [
+    "D",
+    "A",
+    "E",
+    "C",
+    "B"
+  ],
+  "run_id": "judge-20261120T021046Z-21add2"
+}

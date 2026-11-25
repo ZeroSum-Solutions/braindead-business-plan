@@ -1,0 +1,11 @@
+Should you trust a product before you pay for it? Day 6 of building our company in public.
+
+Today we made a decision about how to let people try what we're building. We chose a 14-day money-back promise instead of a free trial.
+
+Here's how it works. You pay up front. If you change your mind within 14 days, you tell us, and we refund you. We won't ask why.
+
+There's one catch, and we want to be upfront about it. When we refund you, we also delete your account data. We think that's fair, but it does mean you can't get it back.
+
+We're not sure it's the right call yet. We'll find out as we go.
+
+Would you rather have a free trial or a refund promise?

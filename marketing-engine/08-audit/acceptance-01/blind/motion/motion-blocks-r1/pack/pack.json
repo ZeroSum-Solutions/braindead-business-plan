@@ -1,0 +1,38 @@
+{
+  "brief_sha256": "fdcb6fc4fd4397fe16fb0b3bdab38047ea7357c6aca8a9ad51b9d7e52551afd2",
+  "created_at": "2026-11-20T04:38:00.772Z",
+  "example_id": "motion-blocks",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    },
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 5,
+  "judge_pack_sha256": {
+    "carbon": "c930407d0c2a7013315d552c67bd4205c8e2bd9c35e8f61443ca6e7aeca7f98e",
+    "opus": "3f2bde08223f419495cc68d3eae7c850e4b7e1a90dfe822d1c9df25fbd745d4c",
+    "sol": "8935f31eb6b3e8d9325a0aac66c83ed0373390fdf64db546b90a925205b01a53"
+  },
+  "key_commitment": "3a2b2d8887b1e446195369d5ca3719afd534ae55dbe95fed72cb79787700c726",
+  "kind": "run",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "frames",
+  "pack_id": "run-motion-ef762282",
+  "redactions": 0,
+  "revision": 1,
+  "subject_id": "motion-blocks-r1",
+  "type": "motion"
+}

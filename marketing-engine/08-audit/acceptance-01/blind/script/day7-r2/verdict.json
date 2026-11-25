@@ -1,0 +1,145 @@
+{
+  "candidate_sha256": "09fdad6390d03cad5db91d30fecae6dfaa4274d8d0bce88646c10ab5af61bab8",
+  "checked_at": "2026-11-20T04:52:41.257Z",
+  "example_id": "day7",
+  "failures": [
+    "carbon: mean 3.5 is below 4.4",
+    "carbon: dimension below 4: opening_clarity, visual_continuity, pacing_structure",
+    "carbon: candidate does not strictly beat comparison (3.5 vs 3.6667)",
+    "carbon: candidate is not ranked first in the forced choice",
+    "grok: mean 3.1667 is below 4.4",
+    "grok: dimension below 4: opening_clarity, truthful_proof, visual_continuity, pacing_structure",
+    "grok: candidate does not strictly beat comparison (3.1667 vs 4.6667)",
+    "grok: candidate is not ranked first in the forced choice",
+    "opus: mean 3.3333 is below 4.4",
+    "opus: dimension below 4: opening_clarity, truthful_proof, pacing_structure, voice",
+    "opus: candidate does not strictly beat comparison (3.3333 vs 4.1667)",
+    "opus: candidate is not ranked first in the forced choice",
+    "sol: mean 2.8333 is below 4.4",
+    "sol: dimension below 4: opening_clarity, truthful_proof, visual_continuity, pacing_structure, voice",
+    "sol: candidate does not strictly beat comparison (2.8333 vs 3.6667)",
+    "sol: candidate is not ranked first in the forced choice",
+    "only 0 family(ies) passed; at least 3 are needed"
+  ],
+  "families_passed": [],
+  "judges": {
+    "carbon": {
+      "candidate_dimensions": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 4
+      },
+      "candidate_mean": 3.5,
+      "failures": [
+        "mean 3.5 is below 4.4",
+        "dimension below 4: opening_clarity, visual_continuity, pacing_structure",
+        "candidate does not strictly beat comparison (3.5 vs 3.6667)",
+        "candidate is not ranked first in the forced choice"
+      ],
+      "family": "google",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.5,
+        "comparison": 3.6667,
+        "slop-1": 1.6667,
+        "slop-2": 1.3333,
+        "slop-3": 2.0
+      }
+    },
+    "grok": {
+      "candidate_dimensions": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 5
+      },
+      "candidate_mean": 3.1667,
+      "failures": [
+        "mean 3.1667 is below 4.4",
+        "dimension below 4: opening_clarity, truthful_proof, visual_continuity, pacing_structure",
+        "candidate does not strictly beat comparison (3.1667 vs 4.6667)",
+        "candidate is not ranked first in the forced choice"
+      ],
+      "family": "xai",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.1667,
+        "comparison": 4.6667,
+        "slop-1": 2.0,
+        "slop-2": 1.6667,
+        "slop-3": 2.1667
+      }
+    },
+    "opus": {
+      "candidate_dimensions": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 3
+      },
+      "candidate_mean": 3.3333,
+      "failures": [
+        "mean 3.3333 is below 4.4",
+        "dimension below 4: opening_clarity, truthful_proof, pacing_structure, voice",
+        "candidate does not strictly beat comparison (3.3333 vs 4.1667)",
+        "candidate is not ranked first in the forced choice"
+      ],
+      "family": "anthropic",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.3333,
+        "comparison": 4.1667,
+        "slop-1": 1.6667,
+        "slop-2": 1.5,
+        "slop-3": 2.0
+      }
+    },
+    "sol": {
+      "candidate_dimensions": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      },
+      "candidate_mean": 2.8333,
+      "failures": [
+        "mean 2.8333 is below 4.4",
+        "dimension below 4: opening_clarity, truthful_proof, visual_continuity, pacing_structure, voice",
+        "candidate does not strictly beat comparison (2.8333 vs 3.6667)",
+        "candidate is not ranked first in the forced choice"
+      ],
+      "family": "openai",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 2.8333,
+        "comparison": 3.6667,
+        "slop-1": 1.6667,
+        "slop-2": 1.5,
+        "slop-3": 2.3333
+      }
+    }
+  },
+  "modality": "text",
+  "pack": "08-audit/acceptance-01/blind/script/day7-r2/pack",
+  "pack_id": "run-script-fd360127",
+  "passed": false,
+  "revision": 2,
+  "rule": {
+    "cites": "a position (timestamp, line or frame) per dimension and one observation from the last third",
+    "dimension_min": 4,
+    "forced_choice": "candidate ranks first and has a strictly higher mean than the matched comparison and every slop control; a tie or a missing score fails",
+    "judge_mean_min": 4.4,
+    "min_families": 3
+  },
+  "subject_id": "day7-r2",
+  "type": "script"
+}

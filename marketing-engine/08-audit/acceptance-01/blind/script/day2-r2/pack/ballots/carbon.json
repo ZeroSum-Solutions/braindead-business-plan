@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Day 2 of building our company in public.",
+          "note": "Opens on an episode-label throat-clearer rather than the hook; within the first sentence a stranger does not know what happened or why to keep listening."
+        },
+        "pacing_structure": {
+          "at": "We didn't just trust the list. We checked every single one against the code first.",
+          "note": "Turns cleanly on checking the list against the code before ending on tomorrow's re-review, but pads the middle with a redundant recap and muddies what remains unfixed."
+        },
+        "phone_readability": {
+          "at": "The rest we looked at, and we only changed what the code backed up.",
+          "note": "Most sentences are short and easy to say in one breath, but this inverted clause clumsily repeats 'We fixed those' right before it."
+        },
+        "truthful_proof": {
+          "at": "Some of those problems turned out to be real. We fixed those.",
+          "note": "Repeats 14 and 8 from the brief, but gives no count of how many findings were real, names no code or test, and contradicts fixing the blockers tomorrow."
+        },
+        "visual_continuity": {
+          "at": "Tomorrow, we fix the blockers and run the review again.",
+          "note": "Includes no shot plan, repeats the check-before-fixing point across three paragraphs, and breaks timeline continuity with 'We fixed those' two paragraphs earlier."
+        },
+        "voice": {
+          "at": "Reviewers can be wrong, and we didn't want to fix things that weren't actually broken.",
+          "note": "Expresses a calm, sceptical engineering point of view without hype, though 'our company' and 'our work' stay generic enough to fit any team."
+        }
+      },
+      "last_third": "Lands on a concrete next-day action (fixing the blockers and re-running the review) rather than begging for follows, but contradicts its earlier statement that the real problems were already fixed.",
+      "last_third_at": "Tomorrow, we fix the blockers and run the review again. I'll show you what comes back.",
+      "saw": "Six short spoken paragraphs with no shot plan recounting Day 2, when a second reviewer found 14 problems including 8 blockers and the team checked each one against the code.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A second reviewer just tore our work apart, and it made us unstoppable!",
+          "note": "Breathless hype hook omits who is speaking and what is being built, substituting 'made us unstoppable!' for plain context."
+        },
+        "pacing_structure": {
+          "at": "Did we panic? Never.",
+          "note": "Substitutes a theatrical rhetorical self-question for a real turn and ends on empty hype ('going to change everything') with no date or concrete stake."
+        },
+        "phone_readability": {
+          "at": "We checked every single one against the actual code before touching a thing, because that's how the best teams on the market work.",
+          "note": "Long, puffed-up promotional clauses and staged self-Q&A ('Did we panic? Never.') sound unnatural spoken aloud to a phone camera."
+        },
+        "truthful_proof": {
+          "at": "That's revolutionary discipline, and it's going to make our product 10x better than anything out there.",
+          "note": "Drops the actual counts (14 and 8) for 'a whole pile' and 'plenty', and stacks unbacked superlatives ('game-changing', '10x better', 'change everything')."
+        },
+        "visual_continuity": {
+          "at": "Seriously, this is the most game-changing way to build anything. They caught a whole pile of problems",
+          "note": "Has no shot plan and repeatedly interrupts the sequence of events with removable self-congratulatory detours."
+        },
+        "voice": {
+          "at": "Seriously, this is the most game-changing way to build anything.",
+          "note": "Reads like interchangeable hype copy ('unstoppable', 'game-changing', 'revolutionary discipline') rather than a believable founder."
+        }
+      },
+      "last_third": "Closes with sweeping, unsupported promises ('the result will be absolutely incredible', 'going to change everything') instead of a concrete date, result, or real stake.",
+      "last_third_at": "What we're building is going to change everything.",
+      "saw": "One spoken paragraph with no shot plan and no numbers describing a review full of unspecified blockers in superlative promotional language.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A second AI found 14 problems.",
+          "note": "Hard-opens on the hook paired with a close shot of the 14 findings, deferring who is speaking ('three friends building an AI business in public') by three seconds to sentence two."
+        },
+        "pacing_structure": {
+          "at": "So we didn't take its word for it.",
+          "note": "Pivots on verifying every finding and subverts expectation with 'All 14 were real', then ends on tomorrow's canvas-reversal stake and a real question rather than a plea to watch, though 'the canvas' is unintroduced."
+        },
+        "phone_readability": {
+          "at": "We checked each one against the code.",
+          "note": "Every script line is four to nine plain words that fit easily in one breath, with only 'reversed our call to never sell the canvas' in the ending requiring prior context."
+        },
+        "truthful_proof": {
+          "at": "Evidence E01 (2026-11-19) matches every number spoken and on screen: 14 problems, 8 blockers, 95 tests passing.",
+          "note": "Backs every spoken claim with counts (14 problems, 8 blockers, 95 passing tests), screen captures, and Evidence E01, though the YAML 'evidence:' field is blank and no individual bug is named."
+        },
+        "visual_continuity": {
+          "at": "(cut to friend to camera) It was reviewing the first code for our engine.",
+          "note": "Holds a tight visual-and-spoken thread through 95 passing tests, except this inline cut cue sits one line later than '0:03 friend to camera for who we are' in Cuts and the ending introduces 'the canvas' cold."
+        },
+        "voice": {
+          "at": "Honestly, that number surprised us.",
+          "note": "Sounds like candid, un-defensive builders willing to admit 'All 14 were real' while still checking every claim, with only 'three friends building an AI business in public' feeling slightly familiar."
+        }
+      },
+      "last_third": "The shot plan finishes on the same builder returning to camera for the last line and a genuine decision question on tomorrow's canvas reversal rather than a call to follow, though a cold viewer is not told what the canvas is.",
+      "last_third_at": "7. Same builder to camera for the last line and the closing question",
+      "saw": "A 40-second production sheet with YAML metadata, hook, spoken script, timed cuts, on-screen text, ending question, verification checklist, and a seven-shot vertical shot list.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Did you know that the biggest mistakes are the ones you can't see yourself?",
+          "note": "Opens with a stock 'Did you know' rhetorical question (capped at 2) and gives a scrolling stranger no idea who is speaking or what happened."
+        },
+        "pacing_structure": {
+          "at": "But here's the part people skip: don't just accept every piece of feedback.",
+          "note": "Pivots on generic feedback advice rather than a real event, pads with motivational imperatives, and ends on a vague promise ('the next step we take') with no stake."
+        },
+        "phone_readability": {
+          "at": "Some of it will be right, some of it won't, and the only way to know is to look.",
+          "note": "Sentences are grammatically short, but canned filler ('Did you know... It's true') and abstract truisms give a listener nothing concrete to picture by ear."
+        },
+        "truthful_proof": {
+          "at": "Fresh eyes catch what tired eyes miss.",
+          "note": "Omits every fact from the brief—no 14 problems, no 8 blockers, no code check, no Day 2—substituting unsupported truisms throughout."
+        },
+        "visual_continuity": {
+          "at": "That's how good work gets built. Tomorrow, I'll share the next step we take.",
+          "note": "Has no shot plan, strings together interchangeable platitudes, and jumps abruptly from second-person 'you' throughout to 'I' and 'we' in the final sentence."
+        },
+        "voice": {
+          "at": "Be honest, stay curious, and keep your standards high. That's how good work gets built.",
+          "note": "Pure interchangeable motivational-poster voice with zero personal detail or recognisable founder perspective."
+        }
+      },
+      "last_third": "Ends on generic imperatives followed by 'Tomorrow, I'll share the next step we take', naming a day ('Tomorrow') without any specific action, event, or stake.",
+      "last_third_at": "Tomorrow, I'll share the next step we take.",
+      "saw": "A single-paragraph second-person advice monologue with no shot plan that omits the 14 problems, 8 blockers, and code check in favour of general aphorisms about feedback.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 2!",
+          "note": "Classic throat-clearing greeting (capped at 2) instead of opening on the hook, telling a scrolling stranger nothing about who is speaking or why to keep listening."
+        },
+        "pacing_structure": {
+          "at": "First, we checked every single problem against the code.",
+          "note": "Flattens the story into a 'First, Second, Third' bulleted list with no dramatic turn and fades into a stock plea to follow and watch despite naming November 20."
+        },
+        "phone_readability": {
+          "at": "So join us tomorrow, November 20, for Day 3, when I report how many blockers are fixed and how many are still open.",
+          "note": "Stiff uncontracted phrasing ('Here is what we did', 'we are telling you'), spoken 'First/Second/Third' numbering, and this 24-word clause read like a press release aloud."
+        },
+        "truthful_proof": {
+          "at": "Quality and transparency come first for our team, and we are committed to getting this right.",
+          "note": "Includes 14 problems, 8 blockers, and November 20, but asserts unbacked corporate values and contradicts 'we fixed each one' by promising to report open blockers tomorrow."
+        },
+        "visual_continuity": {
+          "at": "Second, we fixed each one only after we had checked it.",
+          "note": "Has no shot plan, splices in a removable corporate slogan, shifts from 'we' to 'I report', and contradicts later saying some blockers may still be open."
+        },
+        "voice": {
+          "at": "Third, we are telling you all of it, the good and the bad.",
+          "note": "Enumerated self-praise, corporate values copy ('Quality and transparency come first'), and a 'Follow along, and thanks for watching!' sign-off cap voice at 2."
+        }
+      },
+      "last_third": "Names a real date (November 20) and blocker count update, but undermines it by contradicting its earlier claim that every problem was already fixed and fading into a stock 'Follow along, and thanks for watching!' call to action.",
+      "last_third_at": "Follow along, and thanks for watching!",
+      "saw": "A single-paragraph spoken script with no shot plan that opens with a greeting, lists three steps taken after 14 problems and 8 blockers were found, asserts team values, and invites viewers back on November 20.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 365.931
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-script-d39ee54f",
+  "pack_sha256": "55fd039b629eccf38f00eb9eb95e45f0b185fb20e899f5865c9dfc103adf7746",
+  "ranking": [
+    "C",
+    "A",
+    "E",
+    "D",
+    "B"
+  ],
+  "run_id": "judge-20261120T044214Z-4ceea0"
+}

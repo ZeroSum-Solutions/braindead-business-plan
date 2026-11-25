@@ -1,0 +1,13 @@
+{
+  "editor_model": "model answered",
+  "jev": {
+    "status": "not run"
+  },
+  "panel": {
+    "command": "bin/engine judge pack --asset <final-9x16.mp4> then bin/engine judge run",
+    "status": "not run",
+    "why": "the blind panel (Sol, Carbon, Grok, a fresh Opus) is `engine judge run` and needs a locked key and a calibrated rubric; this package writes the slot and the command"
+  },
+  "schema": "judge-v1",
+  "status": "partial"
+}

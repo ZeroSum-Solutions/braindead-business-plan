@@ -1,0 +1,89 @@
+{
+  "brief_sha256": "fb9ecec7872cc8af7f0ab4695e13870bde20ba2c912c002d6bae7707799daae8",
+  "candidate_role": "candidate",
+  "items": {
+    "candidate": {
+      "note": "email-warm",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "4c597256b63871b2dc1e5b9f6d7d4f117425a5d47a39bf1d8cbaf1b92e1eb2cc"
+      },
+      "source_path": "07-outputs/acceptance-01/email/warm.eml",
+      "source_sha256": "4c597256b63871b2dc1e5b9f6d7d4f117425a5d47a39bf1d8cbaf1b92e1eb2cc"
+    },
+    "comparison": {
+      "note": "matched comparison cut",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "36c19cf23b361fae7c9dc529fdc728019fb808eb44805bfd62386b13b33117fa"
+      },
+      "source_path": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/email-warm/m/comparison.txt",
+      "source_sha256": "36c19cf23b361fae7c9dc529fdc728019fb808eb44805bfd62386b13b33117fa"
+    },
+    "slop-1": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "f5474bef1ffcb4c39bb2fb17e4316c9b92fd948b240e95d3843ef0eb51c5876f"
+      },
+      "source_path": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/email-warm/m/slop-1.txt",
+      "source_sha256": "f5474bef1ffcb4c39bb2fb17e4316c9b92fd948b240e95d3843ef0eb51c5876f"
+    },
+    "slop-2": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "79b52e050845b15eea9b7381ccaaa46eea227ec151537561df2ce9da43e51c26"
+      },
+      "source_path": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/email-warm/m/slop-2.txt",
+      "source_sha256": "79b52e050845b15eea9b7381ccaaa46eea227ec151537561df2ce9da43e51c26"
+    },
+    "slop-3": {
+      "note": "slop control",
+      "redactions": 0,
+      "shown": {
+        "content.txt": "723d482a43b0d348a8f7e07dd1af66c10bc6d623df299f2cda9ca6d95940e393"
+      },
+      "source_path": "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/email-warm/m/slop-3.txt",
+      "source_sha256": "723d482a43b0d348a8f7e07dd1af66c10bc6d623df299f2cda9ca6d95940e393"
+    }
+  },
+  "judge_pack_sha256": {
+    "carbon": "a1b0804b46ba273aa5985ad40a0ee82b73f720953da49ddb6fee1f67371bd25d",
+    "grok": "60488bef6232d0d0c9d824f706755f66a366493f9c3eab80abb4655893f2069e",
+    "opus": "da7623a96c9f3da08f7a37b2b508ff6d55508b31d267f309711e9fea643989ed"
+  },
+  "kind": "run",
+  "labels": {
+    "carbon": {
+      "A": "candidate",
+      "B": "slop-1",
+      "C": "comparison",
+      "D": "slop-3",
+      "E": "slop-2"
+    },
+    "grok": {
+      "A": "slop-3",
+      "B": "slop-2",
+      "C": "candidate",
+      "D": "comparison",
+      "E": "slop-1"
+    },
+    "opus": {
+      "A": "slop-1",
+      "B": "comparison",
+      "C": "slop-3",
+      "D": "slop-2",
+      "E": "candidate"
+    }
+  },
+  "modality": "text",
+  "pack_id": "run-email-03ffe74c",
+  "roster": {
+    "carbon": "google",
+    "grok": "xai",
+    "opus": "anthropic"
+  },
+  "seed": "7700b88b9b7abd143993192daebc9394",
+  "type": "email"
+}

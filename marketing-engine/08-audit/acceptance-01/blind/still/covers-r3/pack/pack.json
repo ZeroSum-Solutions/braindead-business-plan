@@ -1,0 +1,43 @@
+{
+  "brief_sha256": "482a8f02fa14a87000bfc81334d131ee8abf8b8da8eb244d60c79d02db1faaf5",
+  "created_at": "2026-11-20T06:50:44.404Z",
+  "example_id": "covers",
+  "expected_judges": [
+    {
+      "family": "google",
+      "judge": "carbon"
+    },
+    {
+      "family": "xai",
+      "judge": "grok"
+    },
+    {
+      "family": "anthropic",
+      "judge": "opus"
+    },
+    {
+      "family": "openai",
+      "judge": "sol"
+    }
+  ],
+  "item_count": 5,
+  "judge_pack_sha256": {
+    "carbon": "4b3b37f61712eec2122b7cf36050996e4cb8f11af1513456bfcb6c0c33cc0173",
+    "grok": "87905e0d2abd3b6560c345be7f02575ac6355a6ed9b70a079bdfa8b5885718bb",
+    "opus": "85096ed8103ed9ab924e2d8949dfaa17bc53e2f5bfd34aaf2e12211011be10f1",
+    "sol": "42dc3a4013507bb6abc8fce9e596cddf8933518c1e857ed2ba0ca91d9ca077f3"
+  },
+  "key_commitment": "b860180e2b31ab0cc99e712b87486b49cef5b67fc87148554396e890c2525cbe",
+  "kind": "run",
+  "lint": {
+    "findings": 0,
+    "ok": true,
+    "terms_checked": 52
+  },
+  "modality": "frames",
+  "pack_id": "run-still-49e5b823",
+  "redactions": 0,
+  "revision": 3,
+  "subject_id": "covers-r3",
+  "type": "still"
+}

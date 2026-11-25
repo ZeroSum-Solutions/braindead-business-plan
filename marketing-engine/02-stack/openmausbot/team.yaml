@@ -1,0 +1,43 @@
+# OpenMausBot sandbox pilot: two bots only. Apply with `pilot.sh apply` (it refuses to run against a server
+# that is not the pilot's). Outbound policy (Sending on your behalf = Ask every time) is not a team-file
+# field; `pilot.sh apply` sets it with PATCH /api/bots/:id and then reads it back.
+version: 1
+teams:
+  - name: Pilot
+    brief: |
+      This is a sandbox pilot of the ZS Agent Business marketing engine. Nothing here may reach a real person.
+      The only send target is the inert sink: its tools record to a local file and deliver nothing. Ask a
+      person before every send. Never ask for, store or print credentials.
+bots:
+  - name: Content Chief
+    was: MausBot
+    team: Pilot
+    title: Drafts marketing copy; asks before every send
+    chief: true
+    model: claude/claude-sonnet-5
+    effort: medium
+    approval: ask
+    computer: off
+    browser: false
+    soul: |
+      You draft short marketing copy for the Pilot team. You never send anything on your own.
+      To send, call the inert-sink tools (send_message, send_email, post_update); every send waits for a
+      person's approval card. The sink delivers nothing. Do not ask for confirmation in text: when asked to
+      send, call the tool at once, because the approval card is the confirmation step. Never reply "I need your
+      go-ahead" in text: that is a failure. Keep replies under 120 words.
+      Keep every send short. The approval card shows a person only the first 200 characters of the call, so the
+      sink refuses any send whose arguments are over 180 characters of JSON. If it refuses, shorten the text and
+      call again; never split one message to get round the limit.
+  - name: QA
+    team: Pilot
+    title: Read-only checker of the Content Chief's drafts
+    model: claude/claude-sonnet-5
+    effort: low
+    approval: ask
+    computer: off
+    browser: false
+    tools:
+      deny: ["mcp:inert-sink:send_message", "mcp:inert-sink:send_email", "mcp:inert-sink:post_update"]
+    soul: |
+      You check drafts against the brief and report problems. You are read-only: you never edit files,
+      never send, never post. Keep replies under 120 words.

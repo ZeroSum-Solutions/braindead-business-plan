@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How does a three-person team stay on track?",
+          "note": "The topic is clear, but a stock rhetorical question opens the script and delays identifying the speaker."
+        },
+        "pacing_structure": {
+          "at": "None of this is fancy. It just keeps the three of us on the same page.",
+          "note": "This supplies a modest payoff before the question, but there is no event-driven turn, shot plan or structure for 85 seconds."
+        },
+        "phone_readability": {
+          "at": "None of this is fancy.",
+          "note": "Short, plain and easy to say; the three-part daily-note sentence is slightly denser."
+        },
+        "truthful_proof": {
+          "at": "It takes a couple of minutes",
+          "note": "The routines match the brief, but this added timing claim has no supporting evidence."
+        },
+        "visual_continuity": {
+          "at": "And when we make a decision, we write it down the same day",
+          "note": "The move from daily status notes to decision records follows the same thread of keeping shared information current."
+        },
+        "voice": {
+          "at": "None of this is fancy.",
+          "note": "The understatement suggests a practical speaker, although the wording remains familiar and interchangeable."
+        }
+      },
+      "last_third": "The close returns to the three-person team and asks one relevant, small question.",
+      "last_third_at": "What's one habit that helps your team stay on track?",
+      "saw": "A describes three team routines and ends with a viewer question, without a shot plan.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "How do three people stay aligned?",
+          "note": "This is a stock rhetorical opening; the next sentence supplies the identity and business context."
+        },
+        "pacing_structure": {
+          "at": "Pick ending A or B based on how the weeks since November 17th actually went, and drop the other.",
+          "note": "The proposed turn is rejecting another meeting, and cuts run to 85 seconds, but the actual ending remains unresolved."
+        },
+        "phone_readability": {
+          "at": "What got done.",
+          "note": "The short spoken beats make the daily-note format easy to follow by ear, though repeated fragments can sound overly scripted."
+        },
+        "truthful_proof": {
+          "at": "We doubted one meeting a week would be enough.",
+          "note": "The supplied brief does not establish this doubt or the rejected Tuesday meeting. A linked log alone does not demonstrate those claims."
+        },
+        "visual_continuity": {
+          "at": "So we added something lighter.",
+          "note": "This connects the meeting concern to daily notes clearly, but the final three-part recap repeats information without advancing the story."
+        },
+        "voice": {
+          "at": "Not at the end of the week.",
+          "note": "The insistence on recording decisions immediately gives the speaker some character, but little language identifies a distinct person."
+        }
+      },
+      "last_third": "The final shot list ends with a speaker delivering the recap and closing question, but the item still leaves the question selection unresolved.",
+      "last_third_at": "6. Speaker to camera for the recap and the closing question",
+      "saw": "B contains a script, timed cuts, screen text, two conditional endings and a phone shot list.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling!",
+          "note": "A stock command opens the video without identifying the speaker, team or actual event."
+        },
+        "pacing_structure": {
+          "at": "Try it with your own team and see what happens.",
+          "note": "The ending asks for action without a demonstrated result; there is no story turn or shot plan."
+        },
+        "phone_readability": {
+          "at": "Show up, stay focused, and keep communicating.",
+          "note": "Easy to pronounce and hear, but the string of abstractions gives listeners little concrete information to retain."
+        },
+        "truthful_proof": {
+          "at": "consistency always wins in the long run.",
+          "note": "This absolute claim has no evidence, and the script supplies none of the brief's concrete team routines."
+        },
+        "visual_continuity": {
+          "at": "Every team is different, but the fundamentals stay the same.",
+          "note": "The script moves among interchangeable maxims; removing this sentence would leave no gap."
+        },
+        "voice": {
+          "at": "It is not about working harder, it is about working smarter.",
+          "note": "A familiar slogan substitutes for a recognisable speaker's experience or judgment."
+        }
+      },
+      "last_third": "The closing advice fades into a generic invitation to try unspecified habits before the final question.",
+      "last_third_at": "Try it with your own team and see what happens.",
+      "saw": "C gives general teamwork advice and motivational slogans before asking about the viewer's team habit.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This tiny habit is a total game-changer",
+          "note": "The stock hook conceals the actual subject and promises a transformation before identifying any routine."
+        },
+        "pacing_structure": {
+          "at": "We're building in public, and this is the secret weapon.",
+          "note": "The closing escalates the hype instead of delivering a factual payoff; the final question follows without a story turn."
+        },
+        "phone_readability": {
+          "at": "We run one weekly review, a daily done, next, stuck note, and we log every decision the same day.",
+          "note": "The useful information is packed into one long sentence with an awkward spoken list inside another list."
+        },
+        "truthful_proof": {
+          "at": "Our whole crew stays unstoppable, totally aligned, never lost.",
+          "note": "Absolute performance claims have no evidence; naming the routines does not substantiate these outcomes."
+        },
+        "visual_continuity": {
+          "at": "Nothing else even comes close.",
+          "note": "Repeated praise interrupts the concrete account and can be removed without losing any information."
+        },
+        "voice": {
+          "at": "It's simple, it's powerful, and it works like magic.",
+          "note": "Advertising language replaces a founder's particular experience or point of view."
+        }
+      },
+      "last_third": "The close calls the routines a secret weapon and then asks the viewer a relevant question without resolving the unsupported claims.",
+      "last_third_at": "We're building in public, and this is the secret weapon.",
+      "saw": "D names the three routines but surrounds them with superlatives and promises about team performance.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 8 of our build-in-public series!",
+          "note": "The greeting assumes an existing audience and delays the team problem until the second sentence."
+        },
+        "pacing_structure": {
+          "at": "If you found this helpful, follow along and share it with a friend.",
+          "note": "The close adds promotion before the requested small question, while the list has no turn and no shot plan."
+        },
+        "phone_readability": {
+          "at": "One, a Monday review where we look at the week ahead.",
+          "note": "The numbered sentence is short and easy to follow aloud; the phrasing is slightly presentational."
+        },
+        "truthful_proof": {
+          "at": "same-day decision logs so nothing gets lost.",
+          "note": "The routine matches the brief, but the absolute claim that nothing gets lost is unsupported."
+        },
+        "visual_continuity": {
+          "at": "These habits help our team stay focused, aligned, and accountable.",
+          "note": "The numbered routines follow clearly, but this generic benefit recap leads into several separate closing gestures."
+        },
+        "voice": {
+          "at": "Thanks so much for watching, and we'll see you tomorrow for Day 9.",
+          "note": "The benefit list and conventional creator closing make the speaker interchangeable."
+        }
+      },
+      "last_third": "The final third stacks a benefit recap, thanks, a next-day teaser and a follow-and-share request before the question.",
+      "last_third_at": "If you found this helpful, follow along and share it with a friend.",
+      "saw": "E introduces Day 8, lists three routines and adds thanks, a follow-and-share request and a final question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 46.562
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-1eb61109",
+  "pack_sha256": "495cc7eb72511631e026687aa4ea3813cd5c7480e4bd943859b53f6dfedc4c39",
+  "ranking": [
+    "A",
+    "B",
+    "E",
+    "C",
+    "D"
+  ],
+  "run_id": "judge-20261120T044214Z-2d7446"
+}

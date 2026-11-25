@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "There is no intro. The spoken line 'Nothing works yet.' starts over real terminal output at once, but the dense log text does not tell a viewer what the engine is or why to stay."
+        },
+        "pacing_structure": {
+          "at": "t=13.0s",
+          "note": "The screen scrolls to a new command roughly every 2.5 s, so it never stalls. There is no visual turn, though: every frame is the same raw log, and the structure lives only in the captions."
+        },
+        "phone_readability": {
+          "at": "006.png",
+          "note": "The caption 'Every line you see' is small (about 28 px on a 720 px width), centred, and sits directly over the git log lines it covers. The wrapped terminal text is the smallest text and is hard to read on a phone. Known defect: caps the score at 2."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "Real engine doctor output: [ok] budget, hosts, secrets-scan and hyperframes-golden-diff, ending in 'result: PASS'. Red mismatch lines are left in. The proof is genuine but too dense to read at scroll speed."
+        },
+        "visual_continuity": {
+          "at": "007.png",
+          "note": "It matches 001.png: the same REC bar, mono type, black field and caption box. One terminal system holds from start to end."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "'Nothing works yet.' followed by 'Three friends.' and 'We do not have…' sounds spoken and candid. This is a founder admitting where things stand, not brand copy."
+        }
+      },
+      "last_third": "The last caption, 'What should we build', appears at 009.png. The final frame then cuts to raw models-audit JSON with no caption and no end card, so the question never lands.",
+      "last_third_at": "010.png",
+      "saw": "A vertical 22 s screen recording of a dark terminal running engine doctor, engine scan secrets, git log, assets verify and models audit, with small white-on-black spoken captions centred near the lower middle.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "It opens on a 'Company Name' title card with 'Welcome to Company Name.' This is a title intro that says nothing about three friends or an engine."
+        },
+        "pacing_structure": {
+          "at": "t=8s",
+          "note": "From t=2s onward each static card holds for about 6 s. There is no setup, turn or payoff, only a list of section headers."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "A 16:9 frame in a vertical brief. 'Our Values' is a small centred title in a letterboxed card that would shrink on a phone."
+        },
+        "truthful_proof": {
+          "at": "004.png",
+          "note": "An 'Our Services' card with the line 'Our services include solutions.' No product, screen or person is ever shown."
+        },
+        "visual_continuity": {
+          "at": "007.png",
+          "note": "It matches 001.png in the same white-card template. The look is consistent but reads as stock slide output."
+        },
+        "voice": {
+          "at": "005.png",
+          "note": "'Why choose us, we care.' is generic brand boilerplate that any company could say."
+        }
+      },
+      "last_third": "It ends on a static 'Thank You' card with 'Thank you for watching.' The video fades out with no real ask.",
+      "last_third_at": "007.png",
+      "saw": "Seven landscape white title cards with a blue border (Company Name, Our Mission, Our Values, Our Services, Why Choose Us, Contact Us, Thank You), read over a boilerplate voice-over.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "'Are you READY to level up?' with 'Hey guys, are you ready to level up your business?' is a generic hook that is unrelated to the brief and says nothing about the company or engine."
+        },
+        "pacing_structure": {
+          "at": "t=8s",
+          "note": "After the emoji flash at 0.5 s, static text cards hold about 6 s each. Nothing turns or pays off."
+        },
+        "phone_readability": {
+          "at": "004.png",
+          "note": "A landscape frame for a vertical brief. The two-line centred text 'Here is the secret nobody tells you' would be small once letterboxed."
+        },
+        "truthful_proof": {
+          "at": "002.png",
+          "note": "A lone rocket emoji on a gradient is abstract decoration used in place of any proof."
+        },
+        "visual_continuity": {
+          "at": "005.png",
+          "note": "It matches 003.png on the same gradient with the same white bold type. It is consistent, but it is a template."
+        },
+        "voice": {
+          "at": "005.png",
+          "note": "'Success starts with a mindset shift' is a stock motivational line, not a founder speaking."
+        }
+      },
+      "last_third": "It closes on 'Like and subscribe!', a generic platform ask that has nothing to do with the company.",
+      "last_third_at": "007.png",
+      "saw": "Landscape purple-blue gradient cards with motivational white text and a rocket emoji, read over a 'level up your business' influencer voice-over that ends with 'like and subscribe'.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "'THE #1 BEST SOLUTION' with 'The number one best solution in the world' does not say what the product is or who made it."
+        },
+        "pacing_structure": {
+          "at": "t=14s",
+          "note": "Static claim cards every 6 s with no arc. Each one simply escalates the hype."
+        },
+        "phone_readability": {
+          "at": "004.png",
+          "note": "High contrast, but the frame is landscape. The two-line 'REVOLUTIONARY TECHNOLOGY' would sit small in a letterboxed vertical feed."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "'TRUSTED BY MILLIONS' is an unsupported and misleading claim for a company that has no name yet. Nothing real is shown."
+        },
+        "visual_continuity": {
+          "at": "005.png",
+          "note": "It matches 002.png in the same yellow-on-black type. The system is consistent but generic."
+        },
+        "voice": {
+          "at": "005.png",
+          "note": "'Guaranteed success' is ad copy that makes a false promise. No person or point of view comes through."
+        }
+      },
+      "last_third": "It ends on 'JOIN NOW', an ask with no product or destination behind it.",
+      "last_third_at": "007.png",
+      "saw": "Landscape black cards with yellow all-caps hype claims (#1 BEST SOLUTION, 10X YOUR RESULTS, TRUSTED BY MILLIONS, GUARANTEED SUCCESS, JOIN NOW), read over a matching voice-over.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "The first frame shows a DAY 01 tag and a big serif 'Nothing works yet. We start anyway.' over the live terminal, with the spoken caption 'Nothing works yet.' The hook and context are clear at once. Minor note: the headline and the caption repeat the same words."
+        },
+        "pacing_structure": {
+          "at": "t=10.5s",
+          "note": "There is a clear arc. The setup ('Nothing works yet', 'Three friends') runs to 5.5 s. The turn to the daily loop (Film/Cut, 8–10.5 s) and the checks list (13–15.5 s) follows, then the question card from 20.5 s. 008.png is a thin stretch with no overlay."
+        },
+        "phone_readability": {
+          "at": "010.png",
+          "note": "Captions are large, high contrast, left-aligned and inside the safe zone at about y=780. The smallest text is the mono 'TOMORROW: DAY TWO. SAME DESK.' at about 18 px, which is still legible."
+        },
+        "truthful_proof": {
+          "at": "006.png",
+          "note": "'CHECKS WE RAN ✓ Doctor ✓ Secrets scan' sits over the real [ok] doctor output, which ties each claim to the screen. But the terminal is dimmed so heavily (and nearly black in 002.png and 003.png) that the real output reads as texture behind the overlay."
+        },
+        "visual_continuity": {
+          "at": "004.png",
+          "note": "It matches 009.png: the same DAY 01 tag position, serif/sans pairing, purple accent and caption baseline. Small clash: the REC top bar drops out in 002.png, 003.png and 008.png."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "'Nothing works yet. We start anyway.' is a candid founder line that only a team at day one would say."
+        }
+      },
+      "last_third": "It lands on a full end card: 'ONE QUESTION — What should we build next?' plus 'Tomorrow: day two. Same desk.' This gives a real ask and a reason to come back.",
+      "last_third_at": "010.png",
+      "saw": "The same vertical terminal rehearsal recording, dimmed behind an editorial layer: a 'DAY 01' tag, large serif headlines, 'Our daily loop: Film / Cut' and 'Checks we ran: Doctor ✓ Secrets scan ✓' lists, large left-aligned purple-accented captions, and a closing 'What should we build next?' card.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 132.643
+  },
+  "modality": "frames",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-video-05196d54",
+  "pack_sha256": "e96f736429806c072eebef40d4278263ebf660a17a7a3951154cc41e3633de0e",
+  "ranking": [
+    "E",
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "run_id": "judge-20261120T033415Z-549429"
+}

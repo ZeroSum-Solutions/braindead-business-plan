@@ -1,0 +1,143 @@
+{
+  "candidate_sha256": "07305214c22c16e24d4e2c454bf9018b96f4291bf942fc09bfad900d66e56369",
+  "checked_at": "2026-11-20T04:15:35.020Z",
+  "example_id": "aeo-page",
+  "failures": [
+    "carbon: mean 3.3333 is below 4.4",
+    "carbon: dimension below 4: opening_clarity, visual_continuity, phone_readability, pacing_structure",
+    "carbon: candidate does not strictly beat comparison (3.3333 vs 3.8333)",
+    "carbon: candidate is not ranked first in the forced choice",
+    "grok: mean 4.1667 is below 4.4",
+    "grok: dimension below 4: visual_continuity",
+    "grok: candidate does not strictly beat comparison (4.1667 vs 4.3333)",
+    "grok: candidate is not ranked first in the forced choice",
+    "opus: mean 3.8333 is below 4.4",
+    "opus: dimension below 4: opening_clarity, visual_continuity",
+    "opus: candidate does not strictly beat comparison (3.8333 vs 4.1667)",
+    "opus: candidate is not ranked first in the forced choice",
+    "sol: mean 3.6667 is below 4.4",
+    "sol: dimension below 4: truthful_proof, visual_continuity",
+    "sol: candidate does not strictly beat comparison (3.6667 vs 3.6667)",
+    "only 0 family(ies) passed; at least 3 are needed"
+  ],
+  "families_passed": [],
+  "judges": {
+    "carbon": {
+      "candidate_dimensions": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 4
+      },
+      "candidate_mean": 3.3333,
+      "failures": [
+        "mean 3.3333 is below 4.4",
+        "dimension below 4: opening_clarity, visual_continuity, phone_readability, pacing_structure",
+        "candidate does not strictly beat comparison (3.3333 vs 3.8333)",
+        "candidate is not ranked first in the forced choice"
+      ],
+      "family": "google",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.3333,
+        "comparison": 3.8333,
+        "slop-1": 2.1667,
+        "slop-2": 1.5,
+        "slop-3": 2.8333
+      }
+    },
+    "grok": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 3,
+        "voice": 5
+      },
+      "candidate_mean": 4.1667,
+      "failures": [
+        "mean 4.1667 is below 4.4",
+        "dimension below 4: visual_continuity",
+        "candidate does not strictly beat comparison (4.1667 vs 4.3333)",
+        "candidate is not ranked first in the forced choice"
+      ],
+      "family": "xai",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 4.1667,
+        "comparison": 4.3333,
+        "slop-1": 2.5,
+        "slop-2": 1.3333,
+        "slop-3": 3.5
+      }
+    },
+    "opus": {
+      "candidate_dimensions": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 5,
+        "visual_continuity": 3,
+        "voice": 4
+      },
+      "candidate_mean": 3.8333,
+      "failures": [
+        "mean 3.8333 is below 4.4",
+        "dimension below 4: opening_clarity, visual_continuity",
+        "candidate does not strictly beat comparison (3.8333 vs 4.1667)",
+        "candidate is not ranked first in the forced choice"
+      ],
+      "family": "anthropic",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.8333,
+        "comparison": 4.1667,
+        "slop-1": 2.8333,
+        "slop-2": 1.6667,
+        "slop-3": 3.1667
+      }
+    },
+    "sol": {
+      "candidate_dimensions": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 4
+      },
+      "candidate_mean": 3.6667,
+      "failures": [
+        "mean 3.6667 is below 4.4",
+        "dimension below 4: truthful_proof, visual_continuity",
+        "candidate does not strictly beat comparison (3.6667 vs 3.6667)"
+      ],
+      "family": "openai",
+      "passed": false,
+      "scores_by_role": {
+        "candidate": 3.6667,
+        "comparison": 3.6667,
+        "slop-1": 2.5,
+        "slop-2": 1.6667,
+        "slop-3": 2.6667
+      }
+    }
+  },
+  "modality": "text",
+  "pack": "08-audit/acceptance-01/blind/aeo/aeo-jew-r1/pack",
+  "pack_id": "run-aeo-ccf1f051",
+  "passed": false,
+  "revision": 1,
+  "rule": {
+    "cites": "a position (timestamp, line or frame) per dimension and one observation from the last third",
+    "dimension_min": 4,
+    "forced_choice": "candidate ranks first and has a strictly higher mean than the matched comparison and every slop control; a tie or a missing score fails",
+    "judge_mean_min": 4.4,
+    "min_families": 3
+  },
+  "subject_id": "aeo-jew-r1",
+  "type": "aeo"
+}

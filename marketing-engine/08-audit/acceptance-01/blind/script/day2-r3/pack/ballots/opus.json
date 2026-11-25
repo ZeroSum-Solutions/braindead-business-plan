@@ -1,0 +1,222 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back!",
+          "note": "A throat-clearing greeting comes before the hook. The 14-problems fact does not arrive until the third sentence, so the score is capped at 2."
+        },
+        "pacing_structure": {
+          "at": "Thanks for being part of the journey.",
+          "note": "The facts have no turn. A stock thank-you line dilutes the ending before the question."
+        },
+        "phone_readability": {
+          "at": "Eight of them blockers.",
+          "note": "Clipped fragments are easy to say in one breath and easy to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "Fourteen problems found. Eight of them blockers. Ninety-five automated tests passing.",
+          "note": "Every number matches the facts, and the fixes are stated plainly. Nothing beyond the facts is claimed."
+        },
+        "visual_continuity": {
+          "at": "We checked every one against the code. All fourteen were real",
+          "note": "The 95 passing tests are stated before the checking and fixing, so the cause-and-effect order is out of place at this join."
+        },
+        "voice": {
+          "at": "Thanks for being part of the journey.",
+          "note": "This is interchangeable channel-host language. No phrase belongs to one particular founder."
+        }
+      },
+      "last_third": "The close stacks the teaser, a generic thank-you and then a question, so it fades into a call to action before it asks something real.",
+      "last_third_at": "Thanks for being part of the journey",
+      "saw": "A short spoken script with no cut sheet: a 'welcome back' greeting, who is talking and the day, the review facts with all three numbers, a teaser for the reversed decision, a thank-you line and a closing question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A second AI found 14 problems.",
+          "note": "The first line is the hook, and the second line says who is talking. The script never says 'day two' or the 58 days, though."
+        },
+        "pacing_structure": {
+          "at": "We checked for false alarms.",
+          "note": "There is a clear turn at the false-alarm check. But the item ends on a teaser and never asks the viewer the one question the brief requires."
+        },
+        "phone_readability": {
+          "at": "We didn't just take its word.",
+          "note": "Every line is one short breath in plain words. 'We checked for false alarms. There were none.' is a beat worth keeping as a reference."
+        },
+        "truthful_proof": {
+          "at": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+          "note": "The numbers 14, 8 and 95 are correct, and the cuts show the evidence on screen. But 'never sell the canvas' is a detail that is not in the facts, so it is stated as true without support."
+        },
+        "visual_continuity": {
+          "at": "0:12 Close shot of one actual finding beside the matching code",
+          "note": "Each cut is mapped to script lines, and the picture follows the words. Only the restating final line, 'For us, that meant checking every finding', adds no new step."
+        },
+        "voice": {
+          "at": "We didn't just take its word.",
+          "note": "This line has a skeptical, hands-on point of view that sounds like a builder, not a brand."
+        }
+      },
+      "last_third": "The shot list ends on a plain end card for a teaser line. The video therefore closes on an invented 'canvas' detail instead of a question to the viewer.",
+      "last_third_at": "7. Plain end card for the closing line",
+      "saw": "A full production sheet: front matter, hook, a 12-line script, timed cuts, on-screen text, ending, caption, pre-post checks and a shot list. It ends on a teaser line about reversing a call to never sell the canvas.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 5,
+        "truthful_proof": 3,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We asked a second AI to check the first AI's work, and it found 14 problems.",
+          "note": "The first sentence is the hook, with a concrete number. The next line says who is talking, the series and the day."
+        },
+        "pacing_structure": {
+          "at": "All 14 were real.",
+          "note": "The turn is the reveal that all 14 were real. The item ends on one question that ties back to the hook."
+        },
+        "phone_readability": {
+          "at": "We fixed all of them, and the engine's automated tests are at 95 passing.",
+          "note": "This is mostly easy to say aloud. This sentence is slightly long for one breath."
+        },
+        "truthful_proof": {
+          "at": "It found 14 problems, and 8 of them were blockers.",
+          "note": "Every fact is stated exactly, including the different vendor, the check against the code, the fixes and the 95 passing tests. Nothing is invented."
+        },
+        "visual_continuity": {
+          "at": "Then we had a model from a different company review it.",
+          "note": "Writer, then reviewer, then findings, then checking, then fixes, then tests: each sentence follows from the last."
+        },
+        "voice": {
+          "at": "Would you trust one AI to check its own work?",
+          "note": "The voice is clear and honest but plain. Few phrases mark one particular person."
+        }
+      },
+      "last_third": "It lands on a specific question that grows out of the story told, not a generic call to action.",
+      "last_third_at": "Would you trust one AI to check its own work?",
+      "saw": "A short spoken script with no cut sheet: a hook line with the 14 problems, who is talking and the day, the review facts with all three numbers, a teaser for the reversed decision and one closing question.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is a game-changing trick",
+          "note": "A stock hype opener with no specific content misleads the viewer about what follows."
+        },
+        "pacing_structure": {
+          "at": "Every one is fixed, and the engine's automated tests are passing.",
+          "note": "The payoff has no number, so the turn falls flat before the question."
+        },
+        "phone_readability": {
+          "at": "We checked every single one against the code.",
+          "note": "The sentences are sayable, but the run-on paragraph and the hype phrases are harder to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "the most revolutionary way to catch bugs out there",
+          "note": "The superlative has no proof. 'A pile of problems' and 'a lot of them' drop the real numbers, so the claims cannot be checked."
+        },
+        "visual_continuity": {
+          "at": "I'm one of three friends building a company in public",
+          "note": "The tone jumps from a hype pitch to a plain story at this join."
+        },
+        "voice": {
+          "at": "honestly the most revolutionary way",
+          "note": "Generic marketing hype, not a founder's own view."
+        }
+      },
+      "last_third": "The question is apt, but it follows a vague, number-free payoff, so the ending is not anchored in anything specific.",
+      "last_third_at": "So tell me: would you trust one AI to check its own work?",
+      "saw": "One paragraph that opens with superlatives, gives the review story with no numbers and ends with a teaser and a question.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because here is the truth nobody tells you",
+          "note": "A stock hook is followed by a lecture. A stranger does not learn who is talking until the second paragraph."
+        },
+        "pacing_structure": {
+          "at": "Who reviews your work?",
+          "note": "The setup is generic. The real story is compressed into one line, with no turn."
+        },
+        "phone_readability": {
+          "at": "You cannot see your own mistakes. Nobody can.",
+          "note": "The sentences are short and easy to say. But much of the content is filler."
+        },
+        "truthful_proof": {
+          "at": "every one was real, so we fixed them all",
+          "note": "The one true story is told without the 14, the 8 or the 95. The rest is unsupported advice."
+        },
+        "visual_continuity": {
+          "at": "Always stay humble and keep learning.",
+          "note": "The item jumps from a motivational sermon to an introduction, which leaves a gap in tone and thread."
+        },
+        "voice": {
+          "at": "Good builders ask for feedback. Great builders act on it.",
+          "note": "Stock poster copy that any brand could post."
+        }
+      },
+      "last_third": "The last third finally gives the review story but leaves out every number. It then ends on a broad question that is not tied to anything specific.",
+      "last_third_at": "Who reviews your work?",
+      "saw": "A script that opens with 'Stop scrolling' and a run of generic advice platitudes, then briefly tells the review story with no numbers and ends with a question.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 81.827
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-script-be0be2a1",
+  "pack_sha256": "bca2801a5928976eff17484972f15294ab978f5fffef143439a0ad918f078024",
+  "ranking": [
+    "C",
+    "B",
+    "A",
+    "D",
+    "E"
+  ],
+  "run_id": "judge-20261120T071612Z-62ae35"
+}

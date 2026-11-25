@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world, every business owner wants to work smarter, not harder.",
+          "note": "Under '## How do I fix my costliest business workflow using software I already pay for?', this cliché preamble delays 'The short answer is to find the workflow that costs you the most...', capping opening_clarity at 2."
+        },
+        "pacing_structure": {
+          "at": "We note where work waits, where people retype the same information, and where mistakes happen.",
+          "note": "Adds the most value in concrete bottleneck observation, keeping review notes on failure, and post-handover ownership rules, while skipping a standalone 'what is done' section and padding the first and last lines."
+        },
+        "phone_readability": {
+          "at": "First, we watch the workflow as it runs today.",
+          "note": "Paragraphs stay brief and airy, though the four sequential steps ('First,' 'Next,' 'Then,' 'Last,') are set as prose paragraphs rather than a scannable numbered list."
+        },
+        "truthful_proof": {
+          "at": "we have no measured result here that would support a figure.",
+          "note": "Although the page rightly avoids invented numbers, an unnamed 'we' gives no company identity, source, named tool or workflow example, or checkable commitment to support claims like 'you avoid a large new project.'"
+        },
+        "visual_continuity": {
+          "at": "### Who is this for, and who is not?",
+          "note": "Sections progress logically without repeating steps, except this clipped heading ends with 'Do not buy new software until you have checked what the current software can do.', which repeats the opening advice instead of answering fit."
+        },
+        "voice": {
+          "at": "It does not suit a business where no one will own the change once we finish.",
+          "note": "Plain operational lines like this disqualifier are undercut by the stock 'work smarter, not harder' opener, anonymous 'we', and meta-disclaimer phrasing ('This page gives no price and no promised saving')."
+        }
+      },
+      "last_third": "The final section gives concrete disqualifiers on custom builds, internal ownership, and pre-review guarantees, then trails into a one-line generic maxim that repeats the opening instead of finishing the fit explanation.",
+      "last_third_at": "Do not buy new software until you have checked what the current software can do.",
+      "saw": "Four markdown question-headed sections covering the main workflow question, a four-paragraph step-by-step sequence, unpriced cost and review-failure options, and fit criteria followed by a single closing imperative sentence.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Start by finding the one workflow that costs you the most time or money, then map where it breaks.",
+          "note": "Under '## How do I fix my costliest business workflow using software I already pay for?', the first lines answer directly with no preamble; minor note that 'Most of the fix usually comes from' hedges without a concrete example."
+        },
+        "pacing_structure": {
+          "at": "4. **Rebuild the workflow.** We change settings, add automations and connect systems",
+          "note": "Adds the most in the five-step audit-and-handover sequence and vendor-neutral policy, while padding by repeating 'settings, automations' and connecting systems across three sections and leaving the first review undefined."
+        },
+        "phone_readability": {
+          "at": "1. **Choose the workflow.** We agree with you which process is the costliest",
+          "note": "Short paragraphs and a bold-lead five-step numbered list where a sequence belongs scan cleanly on a phone, with only the four-sentence first cost paragraph feeling slightly dense."
+        },
+        "truthful_proof": {
+          "at": "Most of the fix usually comes from settings, automations and integrations in tools you already own.",
+          "note": "This empirical claim has no source or data on the page, and while Step 3 cites 'using the vendors' own documentation' and disavows commissions, an unnamed 'we' leaves claims untraceable to a real company's work."
+        },
+        "visual_continuity": {
+          "at": "### What do you actually do?",
+          "note": "Headings stay in the buyer's voice and follow a clean sequence, with one defect: '### What do you actually do?' and '### How does it work, step by step?' repeat the same review, tool-list, automation, connection, and training sequence."
+        },
+        "voice": {
+          "at": "We do not sell software or take a commission from any vendor. The aim is a workflow your team can run without us.",
+          "note": "Clear, hype-free prose sets a plain commercial boundary, though the unnamed 'we' throughout reads like unbranded service copy rather than a specific founder or named source."
+        }
+      },
+      "last_third": "The final section ('### Who is this for?') finishes the explanation cleanly in two plain sentences naming who it suits and who it does not, without trailing into a summary or sales pitch.",
+      "last_third_at": "It suits established small businesses with a clear process that is slow or error-prone",
+      "saw": "Five markdown sections with buyer-perspective question headings covering a direct answer, what is done, a five-item numbered process list, unpriced cost and fallback terms, and a two-sentence fit paragraph.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Start by finding the one workflow that costs you the most time or money each week.",
+          "note": "Under '## How do I fix my costliest business workflow using software I already pay for?', the first sentence answers without a preamble, though 'set up the missing steps inside those tools' omits any concrete mechanism."
+        },
+        "pacing_structure": {
+          "at": "1. **Choose the workflow.** You and we agree on one process that costs the most.",
+          "note": "The fit and non-fit bullets add the clearest qualification rules, whereas '### How does it work, step by step?' pads the page by restating '### What do we do?' nearly verbatim (capping pacing_structure at 2) before trailing into a CTA."
+        },
+        "phone_readability": {
+          "at": "We map your costliest workflow from start to finish. We list every tool you already pay for.",
+          "note": "Short lines scan easily, but five staccato 'We ...' sentences stacked directly above a five-item numbered list and two bullet lists make the page read like repetitive checklist boilerplate."
+        },
+        "truthful_proof": {
+          "at": "In most cases, you set up the missing steps inside those tools instead of buying new software.",
+          "note": "This frequency claim has no proof on the page, no company or source is named behind 'We', and zero concrete workflow or feature examples appear anywhere in the item."
+        },
+        "visual_continuity": {
+          "at": "### What do we do?",
+          "note": "Shifts heading perspective from 'I' to 'we', repeats the same five actions immediately listed under '### How does it work, step by step?', and ends with '### Ready to start?' as a promotional CTA rather than an answer section."
+        },
+        "voice": {
+          "at": "Book a call and tell us which workflow costs you the most. We will tell you whether your current software can fix it. Contact us today.",
+          "note": "Repetitive 'We' sentences, stiff phrasing like 'You and we agree', and generic 'Contact us today.' copy read like a stock agency template."
+        }
+      },
+      "last_third": "After bulleted fit and non-fit lists, the closing '### Ready to start?' section trails into a generic call-booking sales pitch ending with 'Contact us today.'",
+      "last_third_at": "Book a call and tell us which workflow costs you the most.",
+      "saw": "Six markdown sections containing a direct answer, a 'What do we do?' paragraph, a five-step numbered list, cost and fallback paragraphs, bulleted fit and non-fit lists, and a 'Ready to start?' call-to-action section.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Fix one workflow at a time, inside the tools you already have, with no rip and replace.",
+          "note": "Under '# How do I fix my costliest business workflow using software I already pay for?', sentence one answers directly without prose preamble, though YAML frontmatter precedes the H1 and sentence two pivots to introducing the Los Angeles studio before explaining how."
+        },
+        "pacing_structure": {
+          "at": "Second is a [read-only feasibility check](https://zerosumsolutions.com/process): five hours of work on your own systems",
+          "note": "Adds the most in concrete de-risking mechanics (read-only check, agreed acceptance tests, refund rule, and AI supervision disclosure) with zero prose filler, while leaked YAML frontmatter ('prompt_id: 8') sits at the top and the step section emphasizes commercial milestones over in-tool changes."
+        },
+        "phone_readability": {
+          "at": "- The automation someone set up last year stopped working, and nobody is sure when.",
+          "note": "Short paragraphs and crisp H2 questions scan fast, except for malformed lists: this lone single-bullet item after a prose paragraph, followed in the next section by a five-step sequence split between prose (steps 1-2) and bullets (steps 3-5)."
+        },
+        "truthful_proof": {
+          "at": "if the tests still fail after 10 business days of fixes, that milestone's fee is refunded.",
+          "note": "Claims are anchored to a named company, person, links ('/process', '/about'), and checkable commitments (30-minute call, 5-hour read-only check with live sample and fixed quote, 10-day refund window, at-cost pass-throughs); minor note that 'Most established businesses already pay for good software' is uncited and any fee for the 5-hour check is unstated."
+        },
+        "visual_continuity": {
+          "at": "## What does it cost in time and money?",
+          "note": "Headings progress logically from workflow gaps to accountability, with one defect: this section states calendar target ('within four weeks') and billing rules without saying how much of the owner's time is required, while 'Who is this for' opens by repeating the first sentence."
+        },
+        "voice": {
+          "at": "Zero Sum looks before it touches. Read-only access comes first, and write access comes only for a build you approved.",
+          "note": "Plain, hype-free practitioner authority backed by named individual accountability and candid AI-agent disclosure; this two-sentence formulation of read-only before write access is worth keeping as a reference."
+        }
+      },
+      "last_third": "The final section ('## Who does the work?') finishes the operational explanation by naming the single accountable builder, disclosing supervised AI-agent involvement, and stating who approves what ships rather than pitching.",
+      "last_third_at": "AI agents do parts of the build; Devin checks the result before you see it, and you approve what ships.",
+      "saw": "YAML frontmatter followed by an H1 question and six H2 question sections naming Zero Sum Solutions and Devin Wiggins, concrete workflow gaps, a five-step process with links and refund terms, read-only access rules, timeline and cost rules, fit criteria, and builder accountability.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 3,
+        "truthful_proof": 4,
+        "visual_continuity": 3,
+        "voice": 5
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "It is the best solution on the market, and it is revolutionary.",
+          "note": "Under '## How do I fix my costliest business workflow using software I already pay for?', the first sentence ('You fix it by rebuilding the workflow inside the tools you already own.') is immediately buried by empty hype in sentences two and three instead of a plain explanation."
+        },
+        "pacing_structure": {
+          "at": "Nothing else on the market works this fast. Nothing else makes your existing software feel brand new.",
+          "note": "Only the middle paragraph of 'How does it work, step by step?' sketches a sequence, while boast paragraphs like this pad every section, omit 'what is done', and leave real cost, failure, and non-fit terms unanswered."
+        },
+        "phone_readability": {
+          "at": "First, we find the workflow that costs you the most. Our approach is so sharp that the culprit becomes obvious almost immediately.",
+          "note": "Under '### How does it work, step by step?', all four steps ('First...' 'Next...' 'Then...' 'Finally...') are crammed into one five-sentence prose block flanked by boast paragraphs instead of a scannable list."
+        },
+        "truthful_proof": {
+          "at": "We do not walk away until you are thrilled, and we have never left an owner disappointed.",
+          "note": "Unsupported superlatives ('best solution on the market', 'Nothing else on the market works this fast') and unverifiable guarantees ('feel the difference from the first week', 'never left an owner disappointed') replace checkable facts and mislead the reader."
+        },
+        "visual_continuity": {
+          "at": "It is not for anyone who enjoys wasted hours, lost handoffs and clunky processes. Honestly, who does?",
+          "note": "Although headings match the brief's topics, sections evade their own questions: '### Who is it for, and who is it not for?' replaces real disqualifiers with a rhetorical joke and ends with a pep talk."
+        },
+        "voice": {
+          "at": "Take it today, and watch your whole operation come alive.",
+          "note": "Breathless sales hype ('game-changing', 'revolutionary', 'unstoppable flow', 'unmatched', 'watch your whole operation come alive') directly violates the brief's plain, hype-free source standard."
+        }
+      },
+      "last_third": "After dodging 'who is it not for' with a rhetorical joke, the closing paragraph trails into a breathless motivational sales pitch ('Take it today, and watch your whole operation come alive.').",
+      "last_third_at": "The only thing missing is the push that sends your business into its best chapter yet.",
+      "saw": "Four markdown question-headed sections containing promotional claims about rebuilding workflows, a three-paragraph step section with four steps inside one prose block, unquantified cost and satisfaction promises, and a rhetorical fit section ending in a motivational call to action.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 475.21
+  },
+  "modality": "text",
+  "model": "gemini-4-carbon-high",
+  "pack_id": "run-aeo-1bddb957",
+  "pack_sha256": "6158a465a13b8532f077bb0e82b0483baaa5de240c51f8cccc98a4564fe8a597",
+  "ranking": [
+    "D",
+    "B",
+    "A",
+    "C",
+    "E"
+  ],
+  "run_id": "judge-20261120T042016Z-70c0c5"
+}

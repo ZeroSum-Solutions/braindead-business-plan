@@ -1,0 +1,217 @@
+{
+  "family": "anthropic",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "\"Fifteen names. Three people. We had to pick one today.\"",
+          "note": "The first line gives the stakes, the cast and the deadline with no throat-clearing. Who 'we' are stays unnamed, so it is not a 5."
+        },
+        "pacing_structure": {
+          "at": "\"The one that nearly won, and why it lost. The pick. Buying the domain.\"",
+          "note": "The shape is right: setup, a turn on the near-winner, a payoff on the pick and the domain. But it is outlined, not written, and as written it runs well under 30 seconds."
+        },
+        "phone_readability": {
+          "at": "\"Fifteen names. Three people.\"",
+          "note": "The fragments are very easy to say in one breath. But the middle paragraph would confuse a listener who hears it by ear, and '[NAME]' cannot be spoken."
+        },
+        "truthful_proof": {
+          "at": "\"The one that nearly won, and why it lost.\" / \"[NAME].\"",
+          "note": "The numbers are concrete (fifteen, three, today, January 14). But the proof the script promises (the runner-up, the reason it lost, the chosen name) is never given. It is a placeholder."
+        },
+        "visual_continuity": {
+          "at": "\"Who we are, one line each. What we're building, in one sentence a stranger understands.\"",
+          "note": "The join from the spoken hook into what are really shot-list directions breaks the thread. Read aloud, these lines are stage notes, not speech."
+        },
+        "voice": {
+          "at": "\"We're filming all of it, including the parts that go wrong.\"",
+          "note": "This line shows a point of view (candour about failure). The rest is too skeletal to carry a person."
+        }
+      },
+      "last_third": "It ends on a specific, honest promise ('including the parts that go wrong') after the date, not on a generic call to action. But the name it should land on is an unfilled placeholder.",
+      "saw": "A very short script with three parts: a three-line hook about picking from fifteen names, a middle paragraph that lists beats ('Who we are, one line each... Buying the domain') and a close that holds an unfilled '[NAME]' placeholder, the January 14 date and a promise to film what goes wrong.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "\"Hey everyone, welcome to our channel!\"",
+          "note": "This throat-clearing stock opener has no hook, no names and no topic. A feed scroller leaves here."
+        },
+        "pacing_structure": {
+          "at": "\"Don't forget to like, follow, and subscribe so you never miss an update.\"",
+          "note": "There is no turn, and the name is never revealed. It ends on a generic CTA after the date, so the required ending does not land last."
+        },
+        "phone_readability": {
+          "at": "\"We worked together as a team, shared our thoughts, and chose the name that felt right for us.\"",
+          "note": "The words are plain and easy to say, but the bulleted 'One... Two... Three...' reads like slides, not speech."
+        },
+        "truthful_proof": {
+          "at": "\"At our company, we believe in quality, trust, and innovation.\"",
+          "note": "These are value claims with no support. The only specifics are 'fifteen' and the date."
+        },
+        "visual_continuity": {
+          "at": "\"Three, lessons we learn along the way.\" -> \"On day one, we looked at fifteen name ideas\"",
+          "note": "It jumps from a bullet list to the story, then to a corporate values statement. The tone shifts each block."
+        },
+        "voice": {
+          "at": "\"We are committed to delivering real value.\"",
+          "note": "Benefit bullets plus a corporate closing line cap the score at 2. This is pure brand boilerplate, so it scores 1."
+        }
+      },
+      "last_third": "The date is buried between a corporate values statement and a like-and-subscribe sign-off, so the item ends on a stock call to action.",
+      "saw": "A YouTube-style script with a 'welcome to our channel' opener, three numbered benefit bullets, a vague line about picking from fifteen names 'as a team', 'quality, trust, and innovation' values, the January fourteenth date, and a like-and-subscribe close.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "\"Hey, quick question: what do you call something that's about to change everything?\"",
+          "note": "This is a stock rhetorical-question hook, which caps the score at 2. It does not say who is speaking."
+        },
+        "pacing_structure": {
+          "at": "\"Follow along, because friends and family get it on January 14.\"",
+          "note": "There is no real turn or payoff because the pick is never revealed. It ends on a call to action."
+        },
+        "phone_readability": {
+          "at": "\"Fifteen names, three founders, zero sleep.\"",
+          "note": "This sentence is easy to say. The stacked buzzword sentence that follows is a mouthful, and its content is empty."
+        },
+        "truthful_proof": {
+          "at": "\"this is going to be 10x better than anything you've tried, and thousands of people are going to love it\"",
+          "note": "These are unbacked superlatives and promises that would mislead a viewer. The product and the name are never stated."
+        },
+        "visual_continuity": {
+          "at": "\"And we finally picked the one. I'm so excited to show you.\" -> \"We're building something revolutionary\"",
+          "note": "It says it will show the name, then drops it and jumps to product hype. The naming thread breaks."
+        },
+        "voice": {
+          "at": "\"a total game-changer, the best solution on the market\"",
+          "note": "This is interchangeable hype copy, not one person's view."
+        }
+      },
+      "last_third": "The last third is all unbacked promises ('10x', 'thousands') and ends on a follow call to action, not on anything true or specific.",
+      "saw": "A hype-style script that opens with a rhetorical question, mentions fifteen names, three founders and zero sleep, then piles on 'revolutionary', 'game-changer', '10x' and 'thousands of people' claims, and ends with follow-along and the January 14 date.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "\"Hey, we're three founders, and we just started a company.\"",
+          "note": "It says who is talking, but it opens with 'Hey' and gives a stranger no reason to keep listening. The naming hook comes paragraphs later."
+        },
+        "pacing_structure": {
+          "at": "\"We'll share the next step tomorrow, so stay tuned.\"",
+          "note": "There is no turn: nothing nearly won and nothing went wrong. It fades into 'stay tuned' before the date."
+        },
+        "phone_readability": {
+          "at": "\"We wrote down fifteen candidates and gave ourselves one day to pick.\"",
+          "note": "The words are plain and each sentence fits in one breath, so it is easy to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "\"We've known each other a while\" / \"That's the name we're going with.\"",
+          "note": "There are some numbers (fifteen candidates, one day). But the founders, the candidates and even the chosen name are never given, and 'a while' is unsupported."
+        },
+        "visual_continuity": {
+          "at": "\"kept going until one was left. / That's the name we're going with.\"",
+          "note": "The sentences follow in order. But 'that's the name' points to a name that is never spoken, which leaves a gap."
+        },
+        "voice": {
+          "at": "\"I'm one of the three, and the other two are right here with me.\"",
+          "note": "Any founder could say this. The speaker avoids even naming themselves."
+        }
+      },
+      "last_third": "It fades into 'stay tuned' and a repeated friends-and-family line ('you get it first... get it on January 14') instead of landing on the name.",
+      "saw": "A plain script in which an unnamed founder says three founders started a company, are filming to launch, gave themselves one day to choose from fifteen names, picked one without saying it, and ends with 'stay tuned' and the January 14 date.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "\"Did you know that choosing the right name for your company is one of the most important decisions you will ever make?\"",
+          "note": "This is a stock 'did you know' hook. It never says who is talking, and it frames the video as advice, not a founder's day one, which misleads the viewer."
+        },
+        "pacing_structure": {
+          "at": "\"Don't be afraid to fail, because every journey starts with a single step.\"",
+          "note": "It is a list of platitudes with no setup, turn or payoff. It misses the brief's Day 1 story entirely."
+        },
+        "phone_readability": {
+          "at": "\"Take your time. Think about your values.\"",
+          "note": "The sentences are short and plain, but it is one unbroken block of interchangeable advice."
+        },
+        "truthful_proof": {
+          "at": "\"A great name can make or break a business.\"",
+          "note": "It is a sweeping claim with no support. There are no founders, no fifteen candidates and no chosen name."
+        },
+        "visual_continuity": {
+          "at": "\"Success takes hard work, passion, and a little bit of luck. We are filming this whole journey as we build.\"",
+          "note": "The pivot from generic advice to 'we are filming' is unearned. Nothing before it sets up a 'we' or a journey."
+        },
+        "voice": {
+          "at": "\"always trust your gut\"",
+          "note": "These are fortune-cookie lines that anyone could say. There is no founder perspective."
+        }
+      },
+      "last_third": "The last third strings clichés ('single step', 'a little bit of luck') into a bolted-on follow-and-date line. It lands on nothing specific about this company.",
+      "saw": "A single paragraph of generic advice on naming a company, opening with 'Did you know' and listing platitudes ('trust your gut', 'every journey starts with a single step'), then a closing sentence about filming the journey and the January 14 date.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "opus",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 61.181
+  },
+  "modality": "text",
+  "model": "claude-opus-5-5",
+  "pack_id": "run-script-4d3acdc2",
+  "pack_sha256": "bd5ea90cd9041f6897adc2af8301314c98de25173a5fb2083bf3e552ad04183c",
+  "ranking": [
+    "A",
+    "D",
+    "C",
+    "B",
+    "E"
+  ],
+  "run_id": "judge-20261119T114445Z-6223bc"
+}

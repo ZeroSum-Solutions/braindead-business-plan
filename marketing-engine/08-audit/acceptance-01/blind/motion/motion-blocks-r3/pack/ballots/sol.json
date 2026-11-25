@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": 9,
+    "items": 5,
+    "modality": "frames"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Top row, column 1: dense placeholder text supplies no focal point or indication of the coming action."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Bottom row, columns 1–5: near-identical frames provide no start, development or resolution."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "Every row uses tiny, low-contrast body text that remains unreadable across all five positions."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "Top row, columns 1–5: the same placeholder content repeats without any product state changing."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "Background, margins and text remain fixed throughout; there is no intended moving element to distinguish from that hold."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "Repeated lorem ipsum offers no editorial choice or meaningful motion."
+        }
+      },
+      "last_third": "The bottom rows finish with the same faint placeholder text; the final two columns provide neither resolution nor a next action.",
+      "last_third_at": "001.png",
+      "saw": "Twenty panels repeat faint lorem ipsum text on pale backgrounds with no apparent change.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 1,
+        "phone_readability": 1,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Checklist row, column 1: the heading and first unchecked item establish where to look, although the blurred opening weakens immediate clarity."
+        },
+        "pacing_structure": {
+          "at": "003.png",
+          "note": "Timeline row: Idea establishes the path, Build appears by column 3, Break and Fix develop it, and italic Ship settles the final column."
+        },
+        "phone_readability": {
+          "at": "003.png",
+          "note": "Screen-frame row, columns 1–3: the smallest terminal text is far below comfortable phone reading size. Later zooming helps the conclusion but does not preserve readability across frames."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "Screen-frame row: visible check output includes 30/30 text checks and a disabled-audio condition; the zoom isolates the concluding check result rather than substituting decorative bars."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "Counter row: the number's left anchor and CHECKS PASSED label hold while the value advances from 0 to 30 and the violet rule extends. The background glow also moves, slightly competing with the principal change."
+        },
+        "voice": {
+          "at": "002.png",
+          "note": "Quote-card row: a violet quotation mark precedes the staggered italic sentence, then the monospaced rule lands beneath it. This creates an editorial cadence beyond a uniform text fade."
+        }
+      },
+      "last_third": "The final sheet resolves the comparison and timeline clearly, with Ship visible at the endpoint. The screen zoom ends on a check result, but its tight crop loses surrounding context.",
+      "last_third_at": "003.png",
+      "saw": "Twelve dark motion blocks combine serif headlines, monospaced labels, violet accents, checkmarks, a counter, log content and staged diagrams.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 4,
+        "phone_readability": 2,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Top row, column 1: a logo placeholder and button are visible, but the large empty content area gives no cue about the heading and list to come."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Bottom row: the first two columns are nearly identical, the middle exposes clipped text, and the final column completes a basic slide-in."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "The bullet text and Click here label are small; columns 3–4 also show clipped heading and list fragments during entry."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "Top row: Our Company and Point 1–3 slide into view; no actual product state or supporting record changes."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "The logo and button hold fixed while the heading and list enter together. All four rows repeat this same default layout rather than forming twelve distinct blocks."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "Placeholder branding, generic bullets and Click here supply no founder-specific language or distinctive reveal."
+        }
+      },
+      "last_third": "The bottom rows end with a complete heading and list plus a visible button, but the button's generic label gives no meaningful next action.",
+      "last_third_at": "001.png",
+      "saw": "Four repeated rows show a placeholder logo, a company heading and bullet list entering from the left, and a blue Click here button.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "001.png",
+          "note": "Top row, column 1: Unlock your and Learn more are barely visible, so the opening does not establish a readable deliberate pose."
+        },
+        "pacing_structure": {
+          "at": "001.png",
+          "note": "Be unstoppable row: five positions show a plain opacity ramp on a gradient, without a distinct intermediate event or meaningful progression."
+        },
+        "phone_readability": {
+          "at": "001.png",
+          "note": "Learn more is the smallest text and has very low contrast in the opening columns of every row."
+        },
+        "truthful_proof": {
+          "at": "001.png",
+          "note": "Level up row: only text opacity changes; no number, step, record or product behavior supports the claim."
+        },
+        "visual_continuity": {
+          "at": "001.png",
+          "note": "The gradient and left text anchors hold while headline and secondary text brighten together. The system is consistent but entirely generic."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "Unlock your, full potential and Be unstoppable use stock promotional language with the same default fade."
+        }
+      },
+      "last_third": "The lower rows settle into readable white text by the last two columns, but Learn more remains an unspecified next action.",
+      "last_third_at": "001.png",
+      "saw": "Four rows fade short promotional phrases and Learn more text onto the same purple-to-pink gradient.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "002.png",
+          "note": "Hook-title and name-reveal rows, column 1: both begin empty, leaving no focal point or preview of the action."
+        },
+        "pacing_structure": {
+          "at": "003.png",
+          "note": "Timeline row: Idea starts active, the connector advances by column 2, Build and Break activate at the midpoint, then Fix and Ship complete the path. Other rows rely heavily on simultaneous fades."
+        },
+        "phone_readability": {
+          "at": "002.png",
+          "note": "The small ON SCREEN label and card text begin almost white on white. On the final sheet, the word caption remains clipped in columns 4–5."
+        },
+        "truthful_proof": {
+          "at": "003.png",
+          "note": "Screen-frame row: green bars enlarge above Check output from the real log, but no actual log text is readable. The drawing does not substantiate that claim."
+        },
+        "visual_continuity": {
+          "at": "003.png",
+          "note": "Timeline row: labels and nodes hold their positions while the blue path advances. The word-caption row breaks the otherwise controlled margins as its growing sentence runs beyond the right edge."
+        },
+        "voice": {
+          "at": "001.png",
+          "note": "The checklist uses literal bracket checkmarks and the day badge reveals through a widening crop. These are understandable but read as standard interface treatments."
+        }
+      },
+      "last_third": "The final sheet settles the comparison and timeline into readable complete states, but the word caption ends outside the frame and the enlarged terminal still contains only schematic bars.",
+      "last_third_at": "003.png",
+      "saw": "Twelve pale motion blocks use bold sans-serif text, blue accents, a checklist, counter, day badge, cards, schematic terminal and timeline.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 2,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 54.068
+  },
+  "modality": "frames",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-motion-ae5ddad7",
+  "pack_sha256": "ac796bcc3598e27ace53b6f6b6519e3d1c6ca7ba24bf7d9a5c19a77a6845f613",
+  "ranking": [
+    "B",
+    "E",
+    "C",
+    "D",
+    "A"
+  ],
+  "run_id": "judge-20261120T073241Z-e03145"
+}

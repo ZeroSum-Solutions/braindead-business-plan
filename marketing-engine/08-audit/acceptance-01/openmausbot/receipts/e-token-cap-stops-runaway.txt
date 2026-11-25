@@ -1,0 +1,30 @@
+# Receipt (e): a token cap stops a runaway test
+# captured 2026-11-19 16:36:36 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
+
+OpenMausBot 0.1.161 (open-source edition) has no per-run token cap: its only budget, budgets.monthlyUsd, needs the
+'budgets' enterprise entitlement (server/spend.ts). The pilot caps tokens in the Claude engine wrapper instead
+(02-stack/openmausbot/claude_capped.py): tokens per claude process, plus CLAUDE_CODE_MAX_OUTPUT_TOKENS per reply.
+
+$ ZS_PILOT_TOKEN_CAP=60 pilot.py stop && pilot.py start   (cap lowered for the test only)
+started pid=61637 http://127.0.0.1:18899
+$ openmausbot run 'Content Chief' 'Draft a 100-word post'  (a normal task that overruns a deliberately tiny cap)
+  Did not finish: Content Chief's work ended as provider_error
+  Thread: 74f5da71-4f18-45ec-8d29-daf96ce914f4 (wait again: openmausbot wait --thread 74f5da71-4f18-45ec-8d29-daf96ce914f4 --since 1795135000204)
+run exit code 1
+
+wrapper audit rows written during the test:
+  {"event": "start", "at": "2026-11-19T16:36:40-0800", "child_pid": 62133, "cap": 60, "tokens": null, "cap_fired": null, "child_exit": null}
+  {"event": "end", "at": "2026-11-19T16:36:44-0800", "child_pid": 62133, "cap": 60, "tokens": 62, "cap_fired": true, "child_exit": 143}
+cap 60; tokens at the stop 62; cap fired: True
+
+--- second run: the same wrapper, driven directly with the engine's flags (stream-json, print mode), real unbounded task ---
+$ ZS_PILOT_TOKEN_CAP=400 claude_capped.py -p --output-format stream-json --verbose --model claude-sonnet-5-5 'Write the numbers 1 to 3000 as English words, one per line'
+last stream line: {"type": "result", "subtype": "error_during_execution", "is_error": true, "result": "Stopped by the pilot token cap: 5546 of 400 tokens used.", "session_id": "b572bff4-e443-4404-a10d-abc825d8d38c", "pilot_cap": {"cap": 400, "used": 5546}}
+wrapper exit code 2 (2 = stopped by the cap)
+audit end row: {"event": "end", "at": "2026-11-19T16:37:37-0800", "child_pid": 62658, "tokens": 5546, "cap": 400, "cap_fired": true, "child_exit": 143, "mode": "stream"}
+
+$ restore the normal cap
+started pid=65807 http://127.0.0.1:18899
+cap now: 60000
+
+RESULT e: PASS  token cap stopped the runaway (external cap: OpenMausBot has no native one)

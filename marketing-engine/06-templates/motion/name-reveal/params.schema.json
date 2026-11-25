@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-motion-block/name-reveal/params",
+  "title": "name-reveal parameters",
+  "description": "HG7 gate block. Shows 'No name yet' until brand.json name_approved is true and name is set.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Product name (ignored unless name_approved is true in brand.json)",
+      "default": "",
+      "maxLength": 30
+    }
+  },
+  "additionalProperties": false,
+  "x-block": "name-reveal",
+  "x-duration_s": 4.5,
+  "x-canvas": "1080x1920@30"
+}

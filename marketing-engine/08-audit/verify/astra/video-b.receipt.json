@@ -1,0 +1,11 @@
+{
+ "evidence_digest": "a491f70af635ec970eac4225eb90a42b394e97939fa8038992730d1390343f22",
+ "exit": 0,
+ "finished_at": "2026-11-20T02:56:13Z",
+ "model": "gpt-6.2-astra",
+ "o_digest": "a66e1a1379026d25a751029542b016e2561d9b340d3f1941566863bdb6166296",
+ "rubric_sha256": "6e9f46e354df1ae42e3dabe72d504a24f30df377f3147e1a5825df44a72d0459",
+ "runs_lines": 5978,
+ "section": "video-b",
+ "started_at": "2026-11-20T02:53:18Z"
+}

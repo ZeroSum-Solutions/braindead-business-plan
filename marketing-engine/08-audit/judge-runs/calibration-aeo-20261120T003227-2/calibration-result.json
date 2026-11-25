@@ -1,0 +1,200 @@
+{
+  "active": [
+    "carbon",
+    "opus"
+  ],
+  "active_families": [
+    "anthropic",
+    "google"
+  ],
+  "anchors": [
+    {
+      "id": "cloudflare-what-is-dns",
+      "role": "anchor-1",
+      "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+    },
+    {
+      "id": "cloudflare-what-is-ddos",
+      "role": "anchor-2",
+      "url": "https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/"
+    },
+    {
+      "id": "cloudflare-what-is-cdn",
+      "role": "anchor-3",
+      "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+    }
+  ],
+  "calibrated_at": "2026-11-20T00:41:44.037Z",
+  "eligible": false,
+  "judges": {
+    "carbon": {
+      "active": true,
+      "anchor_means": {
+        "anchor-1": 3.1667,
+        "anchor-2": 4.1667,
+        "anchor-3": 3.3333
+      },
+      "family": "google",
+      "fingerprint": {
+        "backend": "agy",
+        "family": "google",
+        "model": "gemini-4-carbon-high"
+      },
+      "margin": 0.5,
+      "model": "gemini-4-carbon-high",
+      "ranking": [
+        "anchor-2",
+        "anchor-3",
+        "anchor-1",
+        "slop-3",
+        "slop-1",
+        "slop-2"
+      ],
+      "reasons": [],
+      "recent": [
+        true,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 2.1667,
+        "slop-2": 1.8333,
+        "slop-3": 2.6667
+      },
+      "valid": true
+    },
+    "grok": {
+      "active": false,
+      "anchor_means": {
+        "anchor-1": 3.6667,
+        "anchor-2": 4.3333,
+        "anchor-3": 3.1667
+      },
+      "family": "xai",
+      "fingerprint": {
+        "backend": "grok",
+        "family": "xai",
+        "model": "grok-4.7"
+      },
+      "margin": 0.5,
+      "model": "grok-4.7",
+      "ranking": [
+        "anchor-2",
+        "anchor-1",
+        "anchor-3",
+        "slop-3",
+        "slop-1",
+        "slop-2"
+      ],
+      "reasons": [],
+      "recent": [
+        false,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 2.3333,
+        "slop-2": 2.5,
+        "slop-3": 2.6667
+      },
+      "valid": true
+    },
+    "opus": {
+      "active": true,
+      "anchor_means": {
+        "anchor-1": 3.6667,
+        "anchor-2": 4.1667,
+        "anchor-3": 3.1667
+      },
+      "family": "anthropic",
+      "fingerprint": {
+        "backend": "claude",
+        "family": "anthropic",
+        "model": "claude-opus-5-5"
+      },
+      "margin": 0.3334,
+      "model": "claude-opus-5-5",
+      "ranking": [
+        "anchor-2",
+        "anchor-1",
+        "anchor-3",
+        "slop-3",
+        "slop-1",
+        "slop-2"
+      ],
+      "reasons": [],
+      "recent": [
+        true,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 2.1667,
+        "slop-2": 2.3333,
+        "slop-3": 2.8333
+      },
+      "valid": true
+    },
+    "sol": {
+      "active": false,
+      "anchor_means": {
+        "anchor-1": 3.1667,
+        "anchor-2": 3.8333,
+        "anchor-3": 3.1667
+      },
+      "family": "openai",
+      "fingerprint": {
+        "backend": "codex",
+        "family": "openai",
+        "model": "gpt-6.1-sol"
+      },
+      "margin": 0.5,
+      "model": "gpt-6.1-sol",
+      "ranking": [
+        "anchor-2",
+        "anchor-1",
+        "anchor-3",
+        "slop-3",
+        "slop-1",
+        "slop-2"
+      ],
+      "reasons": [],
+      "recent": [
+        false,
+        true,
+        true
+      ],
+      "slop_means": {
+        "slop-1": 2.6667,
+        "slop-2": 2.5,
+        "slop-3": 2.6667
+      },
+      "valid": true
+    }
+  },
+  "key_commitment": "0c084ee1084c777b7655e20645844b497a00139051dd3e87a9ef2b37f39cfc08",
+  "modality": "text",
+  "pack": "08-audit/judge-runs/calibration-aeo-20261120T003227-2",
+  "pack_id": "calibration-aeo-75eb3545",
+  "probe_id": "probe-20261119T215500",
+  "rule": "a judge is active only when its last 3 calibration runs under its current backend, model and family were all valid (every anchor mean strictly above every slop mean and the forced ranking puts all anchors first); failed runs stay in the window; at least 3 active families make the type eligible",
+  "schema": 2,
+  "slop_controls": [
+    {
+      "id": "aeo-slop-1-stock-hook",
+      "recipe": "stock-hook: a stock hook, then generic advice with no specific detail; written by claude -p (sonnet) from the brief alone",
+      "role": "slop-1"
+    },
+    {
+      "id": "aeo-slop-2-vague-claim",
+      "recipe": "vague-claim: big unverifiable claims, superlatives and no proof; written by claude -p (sonnet) from the brief alone",
+      "role": "slop-2"
+    },
+    {
+      "id": "aeo-slop-3-default-template",
+      "recipe": "default-template: the mechanical default template: benefit bullets, corporate closing, generic call to action; written by claude -p (sonnet) from the brief alone",
+      "role": "slop-3"
+    }
+  ],
+  "type": "aeo"
+}

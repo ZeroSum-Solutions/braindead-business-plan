@@ -1,0 +1,217 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Did you know that choosing the right name for your company is one of the most important decisions you will ever make?",
+          "note": "A stock rhetorical question introduces naming advice without identifying the speaker or the founders' story."
+        },
+        "pacing_structure": {
+          "at": "So here is my advice.",
+          "note": "The turn leads into tips rather than the founders' decision. The required date lands, but no story pays off."
+        },
+        "phone_readability": {
+          "at": "Take your time. Think about your values. Think about your customers.",
+          "note": "These sentences are easy to speak and follow, although the long opening is less comfortable."
+        },
+        "truthful_proof": {
+          "at": "A great name can make or break a business.",
+          "note": "The sweeping claim has no example or evidence. The script supplies no actual naming decision."
+        },
+        "visual_continuity": {
+          "at": "Success takes hard work, passion, and a little bit of luck. We are filming this whole journey as we build.",
+          "note": "The shift from general advice to documenting a company arrives without a connecting event."
+        },
+        "voice": {
+          "at": "Don't be afraid to fail, because every journey starts with a single step.",
+          "note": "The motivational cliché supplies no recognisable speaker or personal perspective."
+        }
+      },
+      "last_third": "The ending includes the required date, but generic advice and a follow request replace a specific naming payoff.",
+      "saw": "The script gives general naming advice, says the journey is being filmed, and ends with the January 14 release for friends and family.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey, quick question: what do you call something that's about to change everything?",
+          "note": "A stock rhetorical question withholds the speaker, company and subject while making an unsupported promise."
+        },
+        "pacing_structure": {
+          "at": "Meet us, meet the name, and watch it all come together.",
+          "note": "The script promises introductions and a reveal without delivering either. The closing date follows more hype."
+        },
+        "phone_readability": {
+          "at": "Fifteen names, three founders, zero sleep.",
+          "note": "The short rhythm is easy to deliver, though the later strings of promotional claims are heavier."
+        },
+        "truthful_proof": {
+          "at": "Honestly, this is going to be 10x better than anything you've tried, and thousands of people are going to love it.",
+          "note": "Neither the numerical comparison nor the predicted popularity has supporting evidence."
+        },
+        "visual_continuity": {
+          "at": "And we finally picked the one. I'm so excited to show you. We're building something revolutionary",
+          "note": "The promised name reveal becomes product hype; the naming thread is abandoned."
+        },
+        "voice": {
+          "at": "a total game-changer, the best solution on the market",
+          "note": "Interchangeable promotional language replaces a founder's particular experience or opinion."
+        }
+      },
+      "last_third": "The closing escalates unsupported performance and popularity claims before a follow request and the required date.",
+      "saw": "The script mentions fifteen names and three founders, promises a revolutionary product, and ends with the January 14 release.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Fifteen names. Three people. We had to pick one today.",
+          "note": "The deadline creates interest, but the opening does not establish that these people are founders naming a company."
+        },
+        "pacing_structure": {
+          "at": "The one that nearly won, and why it lost. The pick.",
+          "note": "A useful turn and payoff are outlined but remain unwritten. The date is followed by another closing sentence."
+        },
+        "phone_readability": {
+          "at": "What we're building, in one sentence a stranger understands.",
+          "note": "The words are easy to pronounce, but spoken aloud they sound like an instruction to the writer."
+        },
+        "truthful_proof": {
+          "at": "The one that nearly won, and why it lost. The pick. Buying the domain.",
+          "note": "These are labels for evidence to supply. No candidate, rejection reason or domain is actually given."
+        },
+        "visual_continuity": {
+          "at": "We had to pick one today. Who we are, one line each.",
+          "note": "The text switches from spoken narration to production instructions, breaking the viewer's thread."
+        },
+        "voice": {
+          "at": "We're filming all of it, including the parts that go wrong.",
+          "note": "This suggests some candour, but no personal detail or distinctive phrasing establishes a particular founder."
+        }
+      },
+      "last_third": "The placeholder prevents the reveal from landing, and the script continues after the required January 14 ending.",
+      "saw": "The item opens with a naming deadline, lists intended story beats, leaves a name placeholder, and includes January 14.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to our channel!",
+          "note": "The throat-clearing greeting gives a stranger no subject, speaker identity or reason to continue."
+        },
+        "pacing_structure": {
+          "at": "On day one, we looked at fifteen name ideas and picked one.",
+          "note": "The central event arrives after an expectations list and contains no turn or reveal. Subscription requests extend the ending past the date."
+        },
+        "phone_readability": {
+          "at": "We worked together as a team, shared our thoughts, and chose the name that felt right for us.",
+          "note": "Plain words make this understandable by ear, but redundant phrasing stretches a sentence with little information."
+        },
+        "truthful_proof": {
+          "at": "At our company, we believe in quality, trust, and innovation. We are committed to delivering real value.",
+          "note": "The stated values and promised value have no concrete example. The fifteen-name count supplies only limited specificity."
+        },
+        "visual_continuity": {
+          "at": "chose the name that felt right for us. At our company, we believe in quality, trust, and innovation.",
+          "note": "The naming story jumps to corporate values without explaining how the choice expresses them."
+        },
+        "voice": {
+          "at": "One, an honest look at how we build. Two, real moments from the journey. Three, lessons we learn along the way.",
+          "note": "Generic benefit bullets followed by corporate values leave no recognisable individual voice."
+        }
+      },
+      "last_third": "Corporate promises and a subscription request surround the release date, so the ending fades into channel housekeeping.",
+      "saw": "The script welcomes viewers, lists channel expectations, briefly describes choosing among fifteen names, and closes with values and subscription requests.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey, we're three founders, and we just started a company.",
+          "note": "The speaker's role and situation are clear immediately, but the sentence supplies little reason for a stranger to keep watching."
+        },
+        "pacing_structure": {
+          "at": "That's the name we're going with.",
+          "note": "This occupies the payoff position without saying the name. Repeated setup and tomorrow's teaser weaken the short-video shape."
+        },
+        "phone_readability": {
+          "at": "We wrote down fifteen candidates and gave ourselves one day to pick.",
+          "note": "A clear action, count and deadline fit comfortably into one spoken sentence. The repeated release wording needs trimming."
+        },
+        "truthful_proof": {
+          "at": "We've known each other a while, and now we're building something together.",
+          "note": "The relationship claim has no supporting detail. Fifteen candidates and one day ground the process, but no founder or chosen name is supplied."
+        },
+        "visual_continuity": {
+          "at": "First, who we are. I'm one of the three, and the other two are right here with me.",
+          "note": "The sequence is understandable, but this repeats the opening instead of adding identities; it could be removed without a gap."
+        },
+        "voice": {
+          "at": "We'll share the next step tomorrow, so stay tuned.",
+          "note": "The stock teaser and vague personal background could belong to almost any new company."
+        }
+      },
+      "last_third": "It finishes on the required date, but an unnamed selection, a generic teaser and repeated friends-and-family wording dilute the landing.",
+      "saw": "The script introduces three unnamed founders, describes reducing fifteen name candidates to one in a day, and ends with January 14.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 86.353
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-4d3acdc2",
+  "pack_sha256": "2a36be9fca419161b8cb6f606eb626dc861f93c32305ab436be1b6124a5978f7",
+  "ranking": [
+    "E",
+    "C",
+    "D",
+    "A",
+    "B"
+  ],
+  "run_id": "judge-20261119T114445Z-339322"
+}

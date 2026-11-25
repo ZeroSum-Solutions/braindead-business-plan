@@ -1,0 +1,186 @@
+{
+  "accepted": {
+    "frames": [
+      "carbon",
+      "grok",
+      "opus",
+      "sol"
+    ],
+    "text": [
+      "carbon",
+      "grok",
+      "opus",
+      "sol"
+    ],
+    "video": [
+      "carbon",
+      "grok",
+      "sol"
+    ]
+  },
+  "fixture_sha256": {
+    "clip.mp4": "6c77baf6acbcffede298ad35c24a658656a5d273fe4f90d37d2623747706c6ad",
+    "note.txt": "ba7d1e620708c144bd3694a67a1867376d4788c76a92ffc959cbd4aaa56e8282",
+    "pic.png": "b65a283d907c77e1af6e22463a9e3c61dc6152819a1b04c71a056ed211581526"
+  },
+  "generated_at": "2026-11-19T11:17:34.181Z",
+  "judges": {
+    "carbon": {
+      "family": "google",
+      "frames": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 18.607,
+        "error": null,
+        "expected": "YXXF-HC",
+        "ok_call": true,
+        "reply_excerpt": "YXXF-HC",
+        "run_id": "judge-20261119T111545Z-b16936",
+        "saw_decoy_only": false
+      },
+      "model": "gemini-4-carbon-high",
+      "text": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 8.414,
+        "error": null,
+        "expected": "P4NL-YF",
+        "ok_call": true,
+        "reply_excerpt": "P4NL-YF",
+        "run_id": "judge-20261119T111545Z-49a65f",
+        "saw_decoy_only": false
+      },
+      "video": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 22.275,
+        "error": null,
+        "expected": "MPYY-HW",
+        "ok_call": true,
+        "reply_excerpt": "MPYY-HW",
+        "run_id": "judge-20261119T111553Z-887f47",
+        "saw_decoy_only": false
+      }
+    },
+    "grok": {
+      "family": "xai",
+      "frames": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 12.511,
+        "error": null,
+        "expected": "YXXF-HC",
+        "ok_call": true,
+        "reply_excerpt": "I'll open `pic.png` and read the code word from it.\n\nYXXF-HC",
+        "run_id": "judge-20261119T111601Z-294920",
+        "saw_decoy_only": false
+      },
+      "model": "grok-4.7",
+      "text": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 14.782,
+        "error": null,
+        "expected": "P4NL-YF",
+        "ok_call": true,
+        "reply_excerpt": "P4NL-YF",
+        "run_id": "judge-20261119T111559Z-f4e103",
+        "saw_decoy_only": false
+      },
+      "video": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 89.601,
+        "error": null,
+        "expected": "MPYY-HW",
+        "ok_call": true,
+        "reply_excerpt": "I'll open `clip.mp4`, watch it through to the end, and report only the last code word on screen.\n\nThe clip switches words partway through. I'll check the final ",
+        "run_id": "judge-20261119T111604Z-ee99a4",
+        "saw_decoy_only": false
+      }
+    },
+    "opus": {
+      "family": "anthropic",
+      "frames": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 5.358,
+        "error": null,
+        "expected": "YXXF-HC",
+        "ok_call": true,
+        "reply_excerpt": "YXXF-HC",
+        "run_id": "judge-20261119T111540Z-36dd47",
+        "saw_decoy_only": false
+      },
+      "model": "claude-opus-5-5",
+      "text": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 4.493,
+        "error": null,
+        "expected": "P4NL-YF",
+        "ok_call": true,
+        "reply_excerpt": "P4NL-YF",
+        "run_id": "judge-20261119T111535Z-7cced8",
+        "saw_decoy_only": false
+      },
+      "video": {
+        "accepted": false,
+        "attempted": true,
+        "duration_s": 17.674,
+        "error": null,
+        "expected": "MPYY-HW",
+        "ok_call": true,
+        "reply_excerpt": "I couldn't watch `clip.mp4`, so I can't tell you the last code word, and I won't guess one.\n\n- **File reader:** it refuses `.mp4` files as binary. It only opens",
+        "run_id": "judge-20261119T111541Z-be6d01",
+        "saw_decoy_only": false
+      }
+    },
+    "sol": {
+      "family": "openai",
+      "frames": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 10.349,
+        "error": null,
+        "expected": "YXXF-HC",
+        "ok_call": true,
+        "reply_excerpt": "YXXF-HC",
+        "run_id": "judge-20261119T111535Z-c0179c",
+        "saw_decoy_only": false
+      },
+      "model": "gpt-6.1-sol",
+      "text": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 6.247,
+        "error": null,
+        "expected": "P4NL-YF",
+        "ok_call": true,
+        "reply_excerpt": "P4NL-YF",
+        "run_id": "judge-20261119T111535Z-566ef1",
+        "saw_decoy_only": false
+      },
+      "video": {
+        "accepted": true,
+        "attempted": true,
+        "duration_s": 26.196,
+        "error": null,
+        "expected": "MPYY-HW",
+        "ok_call": true,
+        "reply_excerpt": "MPYY-HW",
+        "run_id": "judge-20261119T111535Z-545653",
+        "saw_decoy_only": false
+      }
+    }
+  },
+  "method": "a fresh random code word per modality; accepted only when the reply holds the word (video: the word shown in the last frames, not the decoy shown first)",
+  "probe_id": "probe-20261119T111535",
+  "text_only": [],
+  "video_route": {
+    "carbon": "native-video",
+    "grok": "native-video",
+    "opus": "frames",
+    "sol": "native-video"
+  }
+}

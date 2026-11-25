@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "In today's fast-paced world",
+          "note": "The generic opening gives no finding or reason specific to this week."
+        },
+        "pacing_structure": {
+          "at": "A signal is only worth acting on when several independent sources point the same way.",
+          "note": "General methodology replaces the findings and decisions the reader needs."
+        },
+        "phone_readability": {
+          "at": "4. **Changes in AI search.**",
+          "note": "The bold lead helps, but the long paragraph contains several undifferentiated instructions."
+        },
+        "truthful_proof": {
+          "at": "Save each link so the team can return to it when planning.",
+          "note": "It instructs the reader to save sources but supplies none."
+        },
+        "visual_continuity": {
+          "at": "3. **Rising search terms.**",
+          "note": "The categories follow the requested order, but no actual findings connect them."
+        },
+        "voice": {
+          "at": "Copy the structure, never the words.",
+          "note": "This offers a judgment, but it is stock advice without an observed example."
+        }
+      },
+      "last_third": "The editor's note repeats the demand for evidence without delivering any, so the ending leaves the research undone.",
+      "last_third_at": "Before you film anything, make sure each item above has a link",
+      "saw": "The item contains five paragraphs of digest-writing advice and an editor's note, with no actual videos, research counts or source links.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "The Most Game-Changing Edition Yet",
+          "note": "The title promotes the digest instead of naming its finding."
+        },
+        "pacing_structure": {
+          "at": "A fast climber that is a total game-changer for reach.",
+          "note": "Repeated praise substitutes for lead, detail and consequence."
+        },
+        "phone_readability": {
+          "at": "2. Capture a real mistake and the fix.",
+          "note": "Short numbered entries scan easily, though they lack bold leads and useful evidence."
+        },
+        "truthful_proof": {
+          "at": "Short, honest videos beat polished ones every time.",
+          "note": "An absolute performance claim has no source or supporting count."
+        },
+        "visual_continuity": {
+          "at": "## Rising search terms",
+          "note": "The required section order exists, but this section names no terms to connect with the ideas."
+        },
+        "voice": {
+          "at": "Every one of these ideas is built to win",
+          "note": "Indiscriminate endorsement provides no credible editorial selection."
+        }
+      },
+      "last_third": "The final ideas remain readable filming prompts, but the closing declares success without evidence or a defensible priority.",
+      "last_third_at": "together they make the strongest week of content we have ever planned.",
+      "saw": "The item supplies the requested section counts, unsupported trend assertions and ten filming suggestions, using repeated superlatives and no links.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Videos that promise a concrete, hands-on result beat their channels' usual views this week",
+          "note": "A dated issue leads with a finding and connects it to filming real work; the AI-search takeaway is less specific."
+        },
+        "pacing_structure": {
+          "at": "No action for us yet: it touches no file or markup that we check.",
+          "note": "The idea entries have a useful angle-film-why rhythm, but weak AI-search implications interrupt the actionable sequence."
+        },
+        "phone_readability": {
+          "at": "Rise score 2.17x = (12 + 1) / (5.0 + 1).",
+          "note": "Bold leads help navigation, but repeated calculations and nested bullets slow phone reading."
+        },
+        "truthful_proof": {
+          "at": "Counts are Hacker News stories, not search volume.",
+          "note": "The limitation is clearly disclosed, but story counts do not establish rising searches. Several signals also lack an individual so-what, and the site-check claims have no inspectable site source."
+        },
+        "visual_continuity": {
+          "at": "Start with idea 1, the Jasper check, because it ties our own site to the fastest-rising term",
+          "note": "The ideas explicitly reuse earlier evidence, carrying a research-to-filming thread through the required order."
+        },
+        "voice": {
+          "at": "Watch AI in developer workflows first",
+          "note": "The editor sets a priority tied to the team's work, though source frequency is a thin basis for importance and some later recommendations lack a causal bridge."
+        }
+      },
+      "last_third": "The final backlog idea gives a concrete filming sequence worth using, but the production notes and unapproved-watchlist status weaken the finish.",
+      "last_third_at": "Screen recording of the backlog task, the prompt, Fern 5.2's full run, the diff, and our review of the output.",
+      "saw": "The item contains linked outlier measurements, five source groups, Hacker News keyword counts, three AI-search entries and ten ranked ideas with capture instructions.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "our site is the one channel we own.",
+          "note": "The opening connects two stated findings to the team, but gives no concrete development that makes them urgent this week."
+        },
+        "pacing_structure": {
+          "at": "Hook: \"[opening line]\".",
+          "note": "The repeated skeleton establishes rhythm without supplying a strongest real example."
+        },
+        "phone_readability": {
+          "at": "A failed task and its fix. Capture the error and the repair.",
+          "note": "Compact entries scan quickly, but lack bold leads and enough detail to distinguish the actual stories."
+        },
+        "truthful_proof": {
+          "at": "[Term one]: [count] searches a month.",
+          "note": "The central data is missing, and example.com links provide no evidence for the claims."
+        },
+        "visual_continuity": {
+          "at": "Before and after on our site. Capture the page edit. Fits change 1.",
+          "note": "The ideas refer back to earlier sections, although those references rest on unfinished research."
+        },
+        "voice": {
+          "at": "We should open each page with a one-sentence answer.",
+          "note": "There is a recommendation, but it is generic and unsupported by a particular page or observed change."
+        }
+      },
+      "last_third": "The ending connects site edits and a comment-based video to earlier sections, but placeholder evidence leaves none ready to select.",
+      "last_third_at": "A comment turned into a video. Capture the real comment. Fits signal 5.",
+      "saw": "The item follows the requested section counts with placeholder hooks and search counts, example.com links and ten brief filming ideas.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Your Update for the Week",
+          "note": "The title and introduction describe the format without stating any weekly finding."
+        },
+        "pacing_structure": {
+          "at": "Save time with curated research",
+          "note": "Generic benefit bullets delay an already empty sequence of repeated fields."
+        },
+        "phone_readability": {
+          "at": "Why it worked: clear value and a strong opening for the viewer.",
+          "note": "Entries are short, but identical wording makes them hard to distinguish while scanning."
+        },
+        "truthful_proof": {
+          "at": "Source: [links]",
+          "note": "Source labels are placeholders, with no checkable evidence."
+        },
+        "visual_continuity": {
+          "at": "## Changes in AI Search",
+          "note": "The section order matches the brief, but empty entries create no substantive thread."
+        },
+        "voice": {
+          "at": "We remain committed to helping the team deliver consistent, high-quality content every day.",
+          "note": "Institutional reassurance replaces editorial judgment about what to film."
+        }
+      },
+      "last_third": "The closing asks for a top pick even though the final ideas contain no titles, footage or reasons to choose.",
+      "last_third_at": "Reply with your top pick today so we can start filming.",
+      "saw": "The item is an unfilled digest template containing repeated placeholders, generic introductory benefits and a closing request to choose an idea.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 1,
+        "phone_readability": 2,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 48.952
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-digest-7d0f9bce",
+  "pack_sha256": "98f0addc3e5e29d26ed79aa4a0b537c12564e7597876d9cadc6b431b09a82790",
+  "ranking": [
+    "C",
+    "D",
+    "A",
+    "B",
+    "E"
+  ],
+  "run_id": "judge-20261120T035611Z-722e4e"
+}

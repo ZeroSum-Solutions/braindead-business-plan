@@ -1,0 +1,11 @@
+{
+  "note": "Example ids each type must have passed blind (SPEC 6.2, RUBRIC I2). `bin/engine judge summary` sets i2_all_types_pass only when the latest revision of every id listed here passes and no judged example of the type is failing. An example id is the subject without a -rN tail; add an id here before its asset exists so a missing example reads as a failure, not as nothing to judge.",
+  "required": {
+    "script": ["day1-who-we-are"],
+    "email": ["email-warm", "email-cold"],
+    "aeo": ["aeo-page"],
+    "digest": ["digest-2026-W47"],
+    "still": ["carousel", "covers"],
+    "video": ["day01-video", "product-film"]
+  }
+}

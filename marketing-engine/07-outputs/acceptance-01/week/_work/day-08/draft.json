@@ -1,0 +1,76 @@
+{
+  "front": {
+    "date": "2026-11-30",
+    "day": 8,
+    "ending_known": false,
+    "ending_type": "question",
+    "event": "evt_080adf69b3f62bb79744",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "recap",
+    "pillar": "human",
+    "target_seconds": 85
+  },
+  "lint_rounds": [
+    {
+      "errors": [
+        "S15: `## Shots` puts Meagan in the picture on Day 8; she is on camera only on no video until she says yes to the first or the last one"
+      ],
+      "round": 0
+    },
+    {
+      "errors": [],
+      "round": 1
+    }
+  ],
+  "sections": {
+    "caption": "Three friends, one Monday review and a short daily note. How do you keep a small team on track?",
+    "check_before_posting": [
+      "Pick ending A or B from what the board shows: were all daily check-ins and Monday reviews done since Nov 17?",
+      "Check that no product name, board name, client name or other business is visible in any shot.",
+      "Check that only the two of us filming appear in any frame.",
+      "Check that the board shows real done, next and stuck notes and a decision log entry before you film them."
+    ],
+    "cuts": "0:00 Close shot of the board on a laptop screen showing a daily check-in with done, next and stuck (line 1) | 0:02 Two of us at the laptop, talking to camera (lines 2-3) | 0:11 Wide on the two of us at the table, laptop open between us (lines 4-5) | 0:16 Over-the-shoulder on the laptop during the Monday review, scrolling the board (lines 6-7) | 0:20 Close on the board's done, next and stuck notes (lines 8-11) | 0:32 Close on the decision log with an entry being typed (lines 12-14) | 0:43 Two of us at the laptop, one shaking their head at a calendar (lines 15-16) | 0:46 Close on a stuck note on the board (lines 17-20) | 1:01 Close shot of the board, slow push in (lines 21-24) | 1:13 Two of us to camera for the question (ending)",
+    "endings": [
+      {
+        "label": "A",
+        "text": "So far, it has held. What keeps your team on track: a daily note or a meeting?",
+        "when": "The Monday review and the daily check-ins have held since we set them."
+      },
+      {
+        "label": "B",
+        "text": "So far, part of it slipped. What keeps your team on track: a daily note or a meeting?",
+        "when": "A daily check-in or a Monday review was missed or slipped."
+      }
+    ],
+    "first_line": "How do three people stay aligned?",
+    "onscreen_hook": "How do three people stay aligned?",
+    "onscreen_text": [
+      "0:02 Set on Nov 17",
+      "0:32 Decision log",
+      "0:43 Tuesday meetings: rejected",
+      "1:13 What keeps your team on track: a daily note or a meeting?"
+    ],
+    "picture": "Close shot of the board on a laptop screen showing a daily check-in with done, next and stuck.",
+    "script": "How do three people stay aligned? We're three friends building a company in public, one video a day. We sat down for a grill session and set how we work together. It came out smaller than we expected. Honestly, we thought we'd need more meetings than that. One meeting a week, on Monday. We call it our Monday review. The rest of the week, we write instead of talk. Every day, a short check-in goes on our board. It has three parts. What got done. What comes next. Where we're stuck. And when we decide something, it goes in the log that same day. So a decision never waits a week for Monday. Nothing gets decided at the table and then forgotten. We also looked at adding Tuesday meetings. (beat) We said no. The stuck part does the work a second meeting would do. If one of us is blocked midweek, the other two see it that day. Nobody has to wait for a meeting to ask. They can jump in the same afternoon. That's our bet for a team of three. If your team is small, try that part first. Write the blocker down where everyone can see it. Keep the one meeting for the big calls.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical, tight on the screen and hands, two of us at the laptop.",
+      "list": [
+        "Close shot of the board on a laptop screen showing a daily check-in with done, next and stuck",
+        "Two of us at the laptop, talking to camera",
+        "Wide on the two of us at the table, laptop open between us",
+        "Over-the-shoulder on the laptop during the Monday review, scrolling the board",
+        "Close on the board's done, next and stuck notes",
+        "Close on the decision log with an entry being typed",
+        "Two of us at the laptop, one shaking their head at a calendar",
+        "Close on a stuck note on the board",
+        "Close shot of the board, slow push in",
+        "Two of us to camera for the closing question"
+      ],
+      "location": "Where we work, at the laptop with the board open."
+    }
+  }
+}

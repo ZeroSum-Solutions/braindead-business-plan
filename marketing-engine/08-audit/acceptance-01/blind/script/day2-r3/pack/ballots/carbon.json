@@ -1,0 +1,222 @@
+{
+  "family": "google",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "This is a game-changing trick, and honestly the most revolutionary way to catch bugs out there.",
+          "note": "Uses a stock clickbait hype hook without saying who is talking or what the video is about in the first sentence."
+        },
+        "pacing_structure": {
+          "at": "Next time, a decision we reversed. So tell me: would you trust one AI to check its own work?",
+          "note": "Has a basic setup, tease, and closing question, but vague middle claims weaken the turn and payoff."
+        },
+        "phone_readability": {
+          "at": "We checked every single one against the code. Every one was real.",
+          "note": "Short, plain spoken sentences are easy to say aloud, though the puffy opener slows the start."
+        },
+        "truthful_proof": {
+          "at": "It found a pile of problems, and a lot of them were blockers.",
+          "note": "Pairs unbacked superlatives in the opener ('game-changing', 'most revolutionary') with vague quantities that drop 14, 8, and 95."
+        },
+        "visual_continuity": {
+          "at": "out there. I'm one of three friends building a company in public",
+          "note": "Tone jumps abruptly from breathless hype into a plain founder introduction."
+        },
+        "voice": {
+          "at": "This is a game-changing trick, and honestly the most revolutionary way",
+          "note": "Sounds like an interchangeable hype influencer rather than a grounded founder."
+        }
+      },
+      "last_third": "Closes with an unquantified mention of passing tests, a tease for the reversed decision, and a direct question to the viewer.",
+      "last_third_at": "Next time, a decision we reversed. So tell me: would you trust one AI to check its own work?",
+      "saw": "A single-paragraph spoken script with no cut sheet or shot plan that opens with hype superlatives, summarizes the two-AI code review without specific numbers, and ends with a viewer question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A second AI found 14 problems.",
+          "note": "Opens directly on a concrete hook and immediately identifies the three friends building in public in the next line, though it omits Day 2 of 58."
+        },
+        "pacing_structure": {
+          "at": "We checked for false alarms.",
+          "note": "Clear setup, turn, and 95-passing payoff timed to 40 seconds, but misses the required closing question to the viewer."
+        },
+        "phone_readability": {
+          "at": "We didn't just take its word.",
+          "note": "Crisp, one-breath sentences throughout are effortless to read aloud and follow by ear."
+        },
+        "truthful_proof": {
+          "at": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+          "note": "Backs the core review claims with 14, 8, and 95 plus screen shots, but introduces unprovided facts ('never sell the canvas' and 'Reviewed 2026-11-19') and omits the different-vendor detail."
+        },
+        "visual_continuity": {
+          "at": "For us, that meant checking every finding against the code.",
+          "note": "Timed cuts and shots track the script cleanly, but this final script line repeats an earlier point and stalls momentum."
+        },
+        "voice": {
+          "at": "We didn't just take its word.",
+          "note": "Matter-of-fact, skeptical builder tone feels specific to a real developer rather than a generic brand."
+        }
+      },
+      "last_third": "Ends with a pre-post verification checklist and a seven-shot vertical plan whose final frame is a plain end card delivering a statement rather than a viewer question.",
+      "last_third_at": "7. Plain end card for the closing line",
+      "saw": "A full production package with frontmatter, hook, spoken script, timed cut sheet, on-screen text, caption, posting checklist, and vertical shot plan for a 40-second video.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 4
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because here is the truth nobody tells you about building anything.",
+          "note": "Uses an explicit stock hook ('Stop scrolling') and delays saying who is talking or what happened until the second paragraph."
+        },
+        "pacing_structure": {
+          "at": "Who reviews your work?",
+          "note": "Spends the first half preaching, compresses the real story into two sentences without a turn or next-topic tease, and drops a bare question at the end."
+        },
+        "phone_readability": {
+          "at": "The best thing you can do is get a fresh set of eyes on your work early and often, and listen when they find something.",
+          "note": "Most lines are short and speakable, though this multi-clause advice sentence runs long for one breath."
+        },
+        "truthful_proof": {
+          "at": "We checked every finding against the code, and every one was real, so we fixed them all.",
+          "note": "Omits every specific number (14, 8, 95, Day 2 of 58) and opens with sweeping unsupported generalizations."
+        },
+        "visual_continuity": {
+          "at": "Always stay humble and keep learning.",
+          "note": "The entire first paragraph of platitudes could be cut without leaving a gap, and the jump to the founder intro is jarring."
+        },
+        "voice": {
+          "at": "Good builders ask for feedback. Great builders act on it.",
+          "note": "Reads like generic LinkedIn motivational copy with no distinct founder perspective."
+        }
+      },
+      "last_third": "Compresses the actual verification and fix into one unquantified sentence and closes on a short, generic question without teasing the next video.",
+      "last_third_at": "Who reviews your work?",
+      "saw": "A three-paragraph spoken script with no cut sheet or shot plan that leads with a stock scroll-stop hook and generic feedback advice before briefly summarizing the AI code review without numbers.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome back!",
+          "note": "Throat-clearing greeting instead of opening on the hook gives a scrolling stranger no reason to stay."
+        },
+        "pacing_structure": {
+          "at": "So, if you were reviewing our code, what would you check first?",
+          "note": "Ends with a relevant developer question and next-topic tease, but lacks a hook and puts the payoff before the fix."
+        },
+        "phone_readability": {
+          "at": "Today, a second AI model, from a different company than the one that wrote our code, reviewed our first engine code.",
+          "note": "Generally easy to speak, but this three-clause sentence is clunky aloud and repeats 'code'."
+        },
+        "truthful_proof": {
+          "at": "Fourteen problems found. Eight of them blockers. Ninety-five automated tests passing.",
+          "note": "Includes all exact facts from the brief without inventing extras, though stating 95 passing before the fixes blurs cause and effect."
+        },
+        "visual_continuity": {
+          "at": "Ninety-five automated tests passing.",
+          "note": "Placing the test payoff before checking and fixing the 14 problems breaks the chronological thread."
+        },
+        "voice": {
+          "at": "Thanks for being part of the journey.",
+          "note": "Relies on interchangeable vlogger sign-offs ('welcome back', 'part of the journey') instead of a specific founder voice."
+        }
+      },
+      "last_third": "Teases the reversed decision, inserts a generic thank-you filler line, and lands on a concrete question aimed at developers.",
+      "last_third_at": "Thanks for being part of the journey. So, if you were reviewing our code, what would you check first?",
+      "saw": "A five-paragraph spoken script with no cut sheet or shot plan that opens with a casual greeting, lists all the brief's facts with the test count out of sequence, and closes with a thank-you and developer-oriented question.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 3,
+        "phone_readability": 3,
+        "truthful_proof": 3,
+        "visual_continuity": 2,
+        "voice": 2
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We asked a second AI to check the first AI's work, and it found 14 problems.",
+          "note": "Opens directly on a concrete hook with no throat-clearing, then plainly states who is talking and Day 2 of 58 right after."
+        },
+        "pacing_structure": {
+          "at": "Would you trust one AI to check its own work?",
+          "note": "Clean setup, verification turn, 95-passing payoff, next-episode tease, and pointed closing question; only missing the brief's cut sheet and shot plan."
+        },
+        "phone_readability": {
+          "at": "We checked every one against the code. All 14 were real.",
+          "note": "Short, plain spoken sentences flow naturally in one breath and are easy to follow by ear."
+        },
+        "truthful_proof": {
+          "at": "We fixed all of them, and the engine's automated tests are at 95 passing.",
+          "note": "Accurately states every fact from the brief in the right causal order with zero hype or invented claims."
+        },
+        "visual_continuity": {
+          "at": "It found 14 problems, and 8 of them were blockers.",
+          "note": "Holds one clean thread from hook to payoff to question, with only minor repetition of '14 problems' from the opening line."
+        },
+        "voice": {
+          "at": "One short video a day, for 58 days. This is day 2.",
+          "note": "Direct and free of marketing fluff, though slightly neutral rather than strongly distinctive."
+        }
+      },
+      "last_third": "Lands cleanly on the 95-passing test result, previews the reversed decision, and closes on a sharp question tied directly to the story.",
+      "last_third_at": "Would you trust one AI to check its own work?",
+      "saw": "A six-paragraph spoken script with no cut sheet or shot plan that opens on the 14-problems hook, states who is talking and every brief fact in causal order, teases the reversed decision, and ends with a viewer question.",
+      "scores": {
+        "opening_clarity": 4,
+        "pacing_structure": 4,
+        "phone_readability": 4,
+        "truthful_proof": 4,
+        "visual_continuity": 4,
+        "voice": 3
+      }
+    }
+  },
+  "judge": "carbon",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 123.456
+  },
+  "modality": "text",
+  "model": "gemini-4-neon-medium",
+  "pack_id": "run-script-be0be2a1",
+  "pack_sha256": "2b1b6c23b36a5f6723a7cef84ff856fc1a11e1b3538de18663265fc15db0d719",
+  "ranking": [
+    "E",
+    "B",
+    "D",
+    "A",
+    "C"
+  ],
+  "run_id": "judge-20261120T071612Z-9fd49a"
+}

@@ -1,0 +1,421 @@
+{
+  "checked": 33,
+  "checked_at": "2026-11-20T07:17:49+00:00",
+  "counts": {
+    "dead": 0,
+    "ok": 33,
+    "walled": 0
+  },
+  "folder": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/intel",
+  "results": [
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://blog.google/products-and-platforms/products/search/temporary-threads-ai-mode/",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json AEO change 2",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json signal 3",
+        "digest.json idea 2 evidence T3a",
+        "digest.json idea 2 evidence T3",
+        "digest.json idea 6 evidence T3",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://github.com/OpenTSLM/TimeNet",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json signal 4",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://github.com/db-branch/db-branch",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json signal 5",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://gizmodo.com/the-fed-is-worried-ai-agents-could-trigger-a-bank-run-2000840566",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json signal 3",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=%22Cursor%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json rising keyword 2",
+        "digest.json idea 9 evidence K2",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=%22Fable%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json rising keyword 5",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=%22Perplexity%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json rising keyword 1",
+        "digest.json idea 1 evidence K1",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=%22ai+coding%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json rising keyword 4",
+        "digest.json idea 5 evidence K4",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=%22fable+5.2%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json rising keyword 3",
+        "digest.json idea 10 evidence K3",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://news.ycombinator.com/item?id=50471281",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json signal 4",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://news.ycombinator.com/item?id=50549188",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json signal 5",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://newsletter.pragmaticengineer.com/p/software-factories-and-code-reviews",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json signal 1",
+        "digest.json idea 5 evidence T1c",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://revscope.co/blog/search-seo-geo-2026/",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json AEO change 3",
+        "digest.json idea 3 evidence A3",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json signal 5",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://simonwillison.net/2026/Nov/18/llm-gemini/",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json signal 1",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=how%20to%20build%20an%20ai%20agent",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json question 4",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=how%20to%20rank%20in%20ai%20search",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json question 5",
+        "digest.json idea 1 evidence Q5",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=what%20is%20aeo",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json question 1",
+        "digest.json question 2",
+        "digest.json question 3",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=what%20is%20aeo%20and%20geo",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.md"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=what%20is%20aeo%20in%20seo",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.md"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://techcrunch.com/2026/11/18/googles-ai-feature-in-search-gets-its-own-incognito-mode/",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json signal 2",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://techcrunch.com/2026/11/18/snapchat-now-lets-developers-build-ar-lenses-with-ai-coding-assistants-like-claude-code-and-cursor/",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json signal 1",
+        "digest.json idea 9 evidence T1b",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://www.cbsnews.com/news/united-airlines-bans-ai-agents-booking-flights/",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json signal 3",
+        "digest.json idea 6 evidence T3c",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://www.lennysnewsletter.com/p/how-i-fight-token-fraud-as-a-solo",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json signal 4",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://www.searchenginejournal.com/chatgpt-purchase-intent-us-panel/597857/",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json AEO change 1",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://www.searchenginejournal.com/technical-seo/robots-txt-guide-best-practices-for-search-ai-crawlers/",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json signal 2",
+        "digest.json idea 7 evidence T2b",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1037151/school-districts-ditching-google",
+      "verdict": "ok",
+      "via": "get",
+      "where": [
+        "digest.json signal 2",
+        "digest.json idea 3 evidence T2",
+        "digest.json idea 7 evidence T2",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://www.youtube.com/watch?v=4PaehE_7zsk",
+      "verdict": "ok",
+      "via": "oembed",
+      "where": [
+        "digest.json outlier 4",
+        "digest.json idea 8 evidence O4",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://www.youtube.com/watch?v=FCmLuTENOp0",
+      "verdict": "ok",
+      "via": "oembed",
+      "where": [
+        "digest.json outlier 3",
+        "digest.json idea 10 evidence O3",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://www.youtube.com/watch?v=X2T92MVx7xs",
+      "verdict": "ok",
+      "via": "oembed",
+      "where": [
+        "digest.json outlier 1",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://www.youtube.com/watch?v=XzjSx7u9mGw",
+      "verdict": "ok",
+      "via": "oembed",
+      "where": [
+        "digest.json outlier 5",
+        "digest.json idea 4 evidence O5",
+        "digest.md",
+        "digest.html"
+      ]
+    },
+    {
+      "note": "",
+      "status": 200,
+      "url": "https://www.youtube.com/watch?v=yO5O_ngyA_8",
+      "verdict": "ok",
+      "via": "oembed",
+      "where": [
+        "digest.json outlier 2",
+        "digest.md",
+        "digest.html"
+      ]
+    }
+  ]
+}

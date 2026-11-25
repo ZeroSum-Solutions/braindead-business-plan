@@ -1,0 +1,222 @@
+{
+  "family": "openai",
+  "inputs_consumed": {
+    "images_attached": null,
+    "items": 5,
+    "modality": "text"
+  },
+  "items": {
+    "A": {
+      "cites": {
+        "opening_clarity": {
+          "at": "A daily record, not a launch.",
+          "note": "The slogan withholds the speaker, company and product; the next sentence still only specifies an AI business."
+        },
+        "pacing_structure": {
+          "at": "Does a daily record still count if day one slips?",
+          "note": "The alternative ending introduces a posting problem instead of paying off a demonstrated build moment; neither ending resolves the missing product explanation."
+        },
+        "phone_readability": {
+          "at": "We're three friends building an AI business in public.",
+          "note": "Short, plain and easy to say; the longer sentence about camera participation is the minor stumble."
+        },
+        "truthful_proof": {
+          "at": "We decided to post one short video every day for 58 days.",
+          "note": "The concrete commitment matches the brief and has a named decision-document source, but the proposed code footage establishes little about the actual business."
+        },
+        "visual_continuity": {
+          "at": "One of us doesn't want to be on camera",
+          "note": "The script shifts from documenting the build to an internal participation arrangement without connecting that detail to the viewer's interest."
+        },
+        "voice": {
+          "at": "One of us doesn't want to be on camera",
+          "note": "This gives the team a particular human constraint, although the speaker expresses little personal point of view."
+        }
+      },
+      "last_third": "The final shot list ends with a hold for the question, but supplies no specific build result to land on.",
+      "last_third_at": "Final hold on the team for the ending question.",
+      "saw": "The item contains a daily filming plan, team and laptop shots, a camera participation boundary, and two conditional endings.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 3,
+        "visual_continuity": 3,
+        "voice": 3
+      }
+    },
+    "B": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We're going to film our company every single day for 58 days.",
+          "note": "The first sentence establishes the series, but delays both the speaker's role and what the company builds."
+        },
+        "pacing_structure": {
+          "at": "Right now it's early. Some parts work, and a lot of it doesn't.",
+          "note": "This provides a modest turn from announcement to uncertainty, followed by a relevant question; the script runs long for 35 seconds and lacks a shot plan."
+        },
+        "phone_readability": {
+          "at": "Right now it's early.",
+          "note": "The short spoken sentences are easy to follow, with only the product explanation carrying several ideas in one breath."
+        },
+        "truthful_proof": {
+          "at": "Some parts work, and a lot of it doesn't.",
+          "note": "No working part, failed task or observable example supports this status claim or the promised customer benefit."
+        },
+        "visual_continuity": {
+          "at": "Most days I'll show you what we're building.",
+          "note": "The early product status leads naturally into what viewers will see; the repeated promises of transparency could be shortened."
+        },
+        "voice": {
+          "at": "No polish, just the real work, as it happens.",
+          "note": "The transparency language is interchangeable build-in-public phrasing, with no personal incident or distinctive judgment."
+        }
+      },
+      "last_third": "The closing transparency promises lead into a relevant but broad question about what viewers want built first.",
+      "last_third_at": "what would you want to see us build first?",
+      "saw": "A founder announces 58 daily videos, describes a booking tool for gyms and studios, and asks what to build first.",
+      "scores": {
+        "opening_clarity": 3,
+        "pacing_structure": 3,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 4,
+        "voice": 2
+      }
+    },
+    "C": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Stop scrolling, because this one is for you.",
+          "note": "The stock command supplies no speaker, subject or concrete reason to listen."
+        },
+        "pacing_structure": {
+          "at": "We're a small team building our company",
+          "note": "The actual announcement arrives after most of the motivational setup; the final question returns to generic inspiration rather than a specific build."
+        },
+        "phone_readability": {
+          "at": "Don't wait for the perfect moment, because it never comes.",
+          "note": "The words and sentence construction are easy to say and hear, although the accumulation of slogans becomes repetitive."
+        },
+        "truthful_proof": {
+          "at": "Small steps every day add up to something big over time.",
+          "note": "The claimed outcome has no example or evidence; the motivational assertions dominate the script."
+        },
+        "visual_continuity": {
+          "at": "So that's why we're starting today.",
+          "note": "This attempts to connect generic advice to the company announcement, but no particular company experience establishes the connection."
+        },
+        "voice": {
+          "at": "Believe in yourself, surround yourself with good people, and never give up on your vision.",
+          "note": "This is stock motivational language with no recognisable founder perspective."
+        }
+      },
+      "last_third": "The closing section finally announces the series, but still leaves the company undefined and ends on a generic hypothetical.",
+      "last_third_at": "What would you build if you just started?",
+      "saw": "The script opens with motivational advice, then announces daily company filming without explaining the product or the 58-day commitment.",
+      "scores": {
+        "opening_clarity": 1,
+        "pacing_structure": 2,
+        "phone_readability": 4,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    },
+    "D": {
+      "cites": {
+        "opening_clarity": {
+          "at": "We're building the most powerful scheduling app ever made",
+          "note": "The product category is clear immediately, but the unsupported superlative and promise to show every minute make the opening misleading."
+        },
+        "pacing_structure": {
+          "at": "Stick around, because this is going to be huge.",
+          "note": "The closing escalates the hype instead of delivering a concrete payoff; the useful chore question follows without a demonstrated problem."
+        },
+        "phone_readability": {
+          "at": "Our app runs a whole small business from one screen: bookings, payments, reminders, everything.",
+          "note": "The list is understandable by ear, but the packed assertion and repeated intensifiers make the delivery feel like an advertisement."
+        },
+        "truthful_proof": {
+          "at": "It's the best solution on the market",
+          "note": "No comparison, demonstration or result supports this claim or the other superiority promises."
+        },
+        "visual_continuity": {
+          "at": "So we're filming the build every day.",
+          "note": "The product pitch moves into the filming plan coherently, but the transition supplies no reason the preceding claims warrant this series."
+        },
+        "voice": {
+          "at": "No filters, no fluff, just the fastest-moving build you've ever seen.",
+          "note": "Stock promotional phrasing replaces a personal perspective or particular experience."
+        }
+      },
+      "last_third": "The closing promises speed and scale without evidence, then asks a specific enough question about an unwanted chore.",
+      "last_third_at": "What's the one chore you'd love an app to just handle for you?",
+      "saw": "The script promotes a scheduling app with unsupported superlatives, announces daily filming, and asks which chore viewers want automated.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 1,
+        "visual_continuity": 3,
+        "voice": 1
+      }
+    },
+    "E": {
+      "cites": {
+        "opening_clarity": {
+          "at": "Hey everyone, welcome to Day 1 of our build in public journey!",
+          "note": "The greeting and journey announcement delay the subject and give a stranger no concrete reason to stay."
+        },
+        "pacing_structure": {
+          "at": "Follow along and hit subscribe so you never miss an update.",
+          "note": "There is no meaningful turn or payoff, and this extra request competes with the final viewer question."
+        },
+        "phone_readability": {
+          "at": "Achieve results that move your business forward.",
+          "note": "The sentence is easy to pronounce but abstract; listeners get no concrete action or product to picture."
+        },
+        "truthful_proof": {
+          "at": "With our platform, you get more time, more clarity, and more results.",
+          "note": "None of these benefits has an example, measurement or demonstrated feature."
+        },
+        "visual_continuity": {
+          "at": "Most days you will see the build",
+          "note": "The script returns to filming logistics after a removable run of benefit statements, breaking the announcement's thread."
+        },
+        "voice": {
+          "at": "We are excited to deliver real value every step of the way.",
+          "note": "The corporate closing follows benefit bullets expressed as sentences, leaving no distinctive founder voice."
+        }
+      },
+      "last_third": "The ending moves from team-video logistics into a corporate value statement, a subscription request and a broad build question.",
+      "last_third_at": "What would you like to see us build first?",
+      "saw": "The script announces a 58-day series around an undefined team platform, lists broad benefits, and closes with subscription and feature requests.",
+      "scores": {
+        "opening_clarity": 2,
+        "pacing_structure": 2,
+        "phone_readability": 3,
+        "truthful_proof": 2,
+        "visual_continuity": 2,
+        "voice": 1
+      }
+    }
+  },
+  "judge": "sol",
+  "meta": {
+    "attempts": 1,
+    "duration_s": 46.03
+  },
+  "modality": "text",
+  "model": "gpt-6.1-sol",
+  "pack_id": "run-script-1195a767",
+  "pack_sha256": "2bbfad1a643efb2ac719b7a8915ead88ac84ac858b51de41aa5f1e80096cc633",
+  "ranking": [
+    "B",
+    "A",
+    "E",
+    "C",
+    "D"
+  ],
+  "run_id": "judge-20261120T044214Z-e08587"
+}
