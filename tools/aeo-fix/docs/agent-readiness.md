@@ -14,9 +14,10 @@ ready when an assistant can read what it sells, what it costs and how to book or
 
 ## Next, in order
 
-1. **ZeroSum first.** Fill `services` for zerosumsolutions.com (read-only check, audit, assessment, first
-   workflow, Care) with the booking link, ship the bundle, and track whether assistants quote the right
-   price and link the booking page.
+1. **Our own site first, once it exists.** The new company has no website yet (its name is open, ZAB-51).
+   When it launches, fill `services` (read-only check, audit, assessment, first workflow, Care) with the
+   booking link, ship the bundle with the site, and track whether assistants quote the right price and link
+   the booking page. Until then, alexsceramics.com is the test site.
 2. **Booking endpoint (MCP).** A small read-only MCP server per client, generated from the facts file:
    `list_services`, `get_service`, `availability` (from the booking tool), and `book` that returns the booking
    link instead of booking directly. A direct `book` action comes later and only with the owner's approval of
