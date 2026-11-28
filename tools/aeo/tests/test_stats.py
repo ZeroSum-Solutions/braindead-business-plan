@@ -69,6 +69,11 @@ class Verdict(unittest.TestCase):
     def test_same_rate_is_noise(self):
         self.assertEqual(change_verdict((3, 12), (3, 12)), "within noise")
 
+    def test_touching_intervals_are_noise(self):
+        # z=2: 0/2 has high z^2/(n+z^2)=4/6; 8/8 has low n/(n+z^2)=8/12. Both are 2/3, so they only touch.
+        self.assertEqual(change_verdict((0, 2), (8, 8), z=2), "within noise")
+        self.assertEqual(change_verdict((8, 8), (0, 2), z=2), "within noise")
+
     def test_empty_run_is_noise(self):
         self.assertEqual(change_verdict((0, 0), (10, 10)), "within noise")
 
@@ -86,6 +91,17 @@ class Facts(unittest.TestCase):
 
     def test_alternate_spelling_accepted(self):
         self.assertEqual(facts_accuracy({"hours": "9AM - 5PM"}, self.VERIFIED)["correct"], ["hours"])
+
+    def test_price_decimal_is_kept(self):
+        self.assertEqual(facts_accuracy({"price": "$19.99"}, {"price": "$1999"})["wrong"], ["price"])
+        self.assertEqual(facts_accuracy({"price": "$1,999"}, {"price": "1,999"})["correct"], ["price"])
+
+    def test_non_ascii_letters_are_kept(self):
+        self.assertEqual(facts_accuracy({"city": "東京"}, {"city": "大阪"})["wrong"], ["city"])
+
+    def test_unicode_encodings_match(self):
+        # "Qu\u00e9bec" is one code point for e-acute; "Que\u0301bec" is e plus a combining accent.
+        self.assertEqual(facts_accuracy({"city": "Que\u0301bec"}, {"city": "Qu\u00e9bec"})["correct"], ["city"])
 
     def test_nothing_checked_has_no_accuracy(self):
         r = facts_accuracy({"founded": "2019"}, self.VERIFIED)

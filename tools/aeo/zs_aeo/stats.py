@@ -1,10 +1,11 @@
-"""Plain, pure statistics helpers (SS-041, ZAB-161): noise band, change verdict, facts-accuracy check.
+"""Plain, pure statistics helpers (SS-041, ZAB-162): noise band, change verdict, facts-accuracy check.
 
 Standard library only. Nothing here reads files or the network, and no command calls it yet."""
-import re
+import unicodedata
 from math import sqrt
 
 Z95 = 1.96  # two-sided 95 percent
+EPS = 1e-9  # intervals that only touch (up to float error) count as overlapping
 
 
 def wilson_interval(successes, n, z=Z95):
@@ -34,20 +35,27 @@ def change_verdict(old, new, z=Z95):
     otherwise "within noise" (the intervals overlap or touch, or either run has no samples)."""
     lo_old, hi_old = wilson_interval(*old, z=z)
     lo_new, hi_new = wilson_interval(*new, z=z)
-    if lo_new > hi_old:
+    if lo_new > hi_old + EPS:
         return "improved"
-    if hi_new < lo_old:
+    if hi_new < lo_old - EPS:
         return "worse"
     return "within noise"
 
 
 def _norm(value):
-    return re.sub(r"[^0-9a-z]+", "", str(value).casefold())
+    """NFKC and casefold; keep letters (any script) and digits, and keep "." or "," only between two digits,
+    so $19.99 and $1999 differ while spacing, symbols and other punctuation are ignored."""
+    t = unicodedata.normalize("NFKC", str(value)).casefold()
+    out = []
+    for i, ch in enumerate(t):
+        if ch.isalnum() or (ch in ".," and 0 < i < len(t) - 1 and t[i - 1].isdigit() and t[i + 1].isdigit()):
+            out.append(ch)
+    return "".join(out)
 
 
 def facts_accuracy(observed, verified):
     """Compare facts an engine stated (`observed`) with verified facts (`verified`), both {name: value}.
-    A value is compared after case, spacing and punctuation are ignored; a verified value may be a list of
+    A value is compared after Unicode, case, spacing and punctuation are normalized (see `_norm`); a verified value may be a list of
     accepted spellings. Returns lists of names:
       correct      stated and equal to the verified value
       wrong        stated and different from the verified value (the only finding a report may call wrong)
