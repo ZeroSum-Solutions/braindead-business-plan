@@ -146,9 +146,8 @@ class TestHostAudit(RootCase):
         rep = runlog.host_audit(Ledger([row("2026-11-27T09:00:00.000Z")]))
         self.assertFalse(rep["ok"])
         self.assertIn("not on the host allow-list", rep["violations"][0]["problem"])
-        from _lib import envsafe
         self.assertEqual(envsafe.retired_since("localhost:%d" % 11458), "2026-11-27")
-        for odd in ("localhost:1145\u00b2", "localhost:0" + "11458", "127.0.0.1:"):
+        for odd in ("localhost:1145\u00b2", "localhost:0" + "11458", "127.0.0.1:", "127.0.0.2:%d" % 11458, "[::1]:%d" % 11458):
             self.assertIsNone(envsafe.retired_since(odd), odd)
         for bad in ("", "yesterday", "2026-11-19T12:00:00"):  # missing, malformed, no zone
             self.assertFalse(runlog.host_audit(Ledger([row(bad) if bad else {**row("x"), "created_at": None}]))["ok"], bad)

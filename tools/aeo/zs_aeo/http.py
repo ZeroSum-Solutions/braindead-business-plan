@@ -111,14 +111,38 @@ def same_site(start: str, target: str) -> bool:
     return bool(a) and a == b
 
 
+MAX_INTERVAL = 3600.0  # seconds; the longest wait a fetcher will pace
+
+
+def pace_key(host: str) -> str:
+    """One pacing key per site: lowercase IDNA (Punycode) name, trailing dot and a leading `www.` removed, so
+    apex, www and Unicode spellings of one site share one Crawl-delay."""
+    h = (host or "").strip().lower().rstrip(".")
+    try:
+        h = h.encode("idna").decode("ascii")
+    except UnicodeError:
+        pass
+    return h[4:] if h.startswith("www.") else h
+
+
+def check_interval(v, name="interval") -> float:
+    """A wait must be a finite number of seconds from 0 to MAX_INTERVAL."""
+    v = float(v)
+    if not (0 <= v <= MAX_INTERVAL):  # also false for NaN and inf
+        raise ValueError(f"{name} must be a number of seconds from 0 to {MAX_INTERVAL:g}")
+    return v + 0.0  # -0.0 -> 0.0
+
+
 class Fetcher:
     def __init__(self, timeout: int = 30, allow_private_origin: str = None, deadline: float = 60.0,
                  min_interval: float = 0.5, clock=time.monotonic, sleep=time.sleep):
         self.timeout = timeout
         self.allow_private_origin = allow_private_origin
         self.deadline = deadline  # seconds for one request (each redirect hop gets its own)
-        self.min_interval = min_interval  # default seconds between two requests to the same host
-        self.host_interval = {}  # {host: seconds}: a site's own Crawl-delay, set by the audit for that host only
+        # Default seconds between two requests to one site (pace_key). One audit at a time per Fetcher: the audit
+        # sets host_interval {pace_key: seconds} from the site's Crawl-delay; other sites keep the default.
+        self.min_interval = check_interval(min_interval, "min_interval")
+        self.host_interval = {}
         self._clock, self._sleep = clock, sleep
         self._last = {}
         self._locks = {}
@@ -128,16 +152,17 @@ class Fetcher:
         with self._locks_guard:
             return self._locks.setdefault(host, threading.Lock())
 
-    def _pace(self, host):
-        """Wait until this host's interval has passed since its last request started (the clock is read again
-        after each sleep, so an oversleep never shortens the next gap). Call with the host's lock held."""
-        interval = self.host_interval.get(host, self.min_interval)
+    def _pace(self, key):
+        """Wait until the site's interval has passed since its last request ended (the clock is read again after
+        each sleep, so an oversleep never shortens the gap). Call with the site's lock held."""
+        if key not in self._last:
+            return
+        interval = self.host_interval.get(key, self.min_interval)
         while True:
-            wait = self._last.get(host, float("-inf")) + interval - self._clock()
+            wait = self._last[key] + interval - self._clock()
             if wait <= 0:
                 break
             self._sleep(wait)
-        self._last[host] = self._clock()
 
     def _once(self, url, origin, ip, headers):
         scheme, host, port = origin
@@ -193,13 +218,15 @@ class Fetcher:
             ok = resolve(url, self.allow_private_origin)
             if not ok:
                 return Resp(0, "", {"error": "blocked address, scheme or port"})
-            host = ok[0][1]
-            try:
-                with self._host_lock(host):  # one request at a time per host; other hosts are not held up
-                    self._pace(host)
+            key = pace_key(ok[0][1])
+            with self._host_lock(key):  # one request at a time per site; other sites are not held up
+                self._pace(key)
+                try:
                     status, raw, hdrs = self._once(url, ok[0], ok[1], headers)
-            except Exception as e:  # network error: status 0 keeps the audit going
-                return Resp(0, "", {"error": type(e).__name__})
+                except Exception as e:  # network error: status 0 keeps the audit going
+                    return Resp(0, "", {"error": type(e).__name__})
+                finally:
+                    self._last[key] = self._clock()  # the gap runs from the end of this request
             if status in (301, 302, 303, 307, 308) and hdrs.get("location"):
                 try:
                     url = urljoin(url, hdrs["location"])

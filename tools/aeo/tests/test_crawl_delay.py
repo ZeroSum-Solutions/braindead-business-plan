@@ -20,13 +20,15 @@ class Clock:
         self.t += s
 
 
-def fake_fetcher(robots, clock):
+def fake_fetcher(robots, clock, pages=None):
     """A real Fetcher (real pacing) whose network call is stubbed; records (time, url) per request."""
     calls = []
 
     class F(Fetcher):
         def _once(self, url, origin, ip, headers):
             calls.append((clock.t, url))
+            if pages and url in pages:
+                return pages[url]
             if url.endswith("/robots.txt"):
                 return 200, robots.encode(), {}
             return 200, b"<html><head><title>x</title></head><body>hi</body></html>", {}
@@ -35,18 +37,18 @@ def fake_fetcher(robots, clock):
 
 
 class CrawlDelay(unittest.TestCase):
-    def run_audit(self, robots, **kw):
+    def run_audit(self, robots, pages=None, base="https://z.example", **kw):
         clock = Clock()
-        f, calls, patcher = fake_fetcher(robots, clock)
+        f, calls, patcher = fake_fetcher(robots, clock, pages)
         with patcher:
-            report = audit.audit_site("https://z.example", fetch=f, max_pages=3, **kw)
+            report = audit.audit_site(base, fetch=f, max_pages=3, **kw)
         return report, calls, clock
 
     def test_parse_prefers_own_group_then_star(self):
         self.assertEqual(parse_crawl_delay("User-agent: *\nCrawl-delay: 4\n\nUser-agent: zs-aeo\nCrawl-delay: 2\n"), 2.0)
         self.assertEqual(parse_crawl_delay("User-agent: GPTBot\nCrawl-delay: 9\n\nUser-agent: *\nCrawl-delay: 3\n"), 3.0)
         self.assertIsNone(parse_crawl_delay("User-agent: GPTBot\nCrawl-delay: 9\n"))
-        for bad in ("abc", "-1", "nan", "inf"):
+        for bad in ("abc", "-1", "nan"):
             self.assertIsNone(parse_crawl_delay(f"User-agent: *\nCrawl-delay: {bad}\n"), bad)
 
     def test_crawl_delay_is_waited_between_requests(self):
@@ -56,7 +58,7 @@ class CrawlDelay(unittest.TestCase):
         gaps = [b - a for a, b in zip(times, times[1:])]
         self.assertTrue(all(g >= 5 - 1e-9 for g in gaps), gaps)
         self.assertEqual(report["crawl_delay"], {"robots_crawl_delay": 5.0, "cap": 30.0, "default_interval": 0.5,
-                                                 "interval_used": 5.0, "capped": False})
+                                                 "interval_used": 5.0, "applied": True, "capped": False})
         self.assertFalse(any("Crawl-delay" in w for w in report["warnings"]))
 
     def test_default_interval_without_crawl_delay(self):
@@ -71,11 +73,35 @@ class CrawlDelay(unittest.TestCase):
         gaps = [b - a for a, b in zip(times, times[1:])]
         self.assertTrue(all(10 - 1e-9 <= g < 11 for g in gaps), gaps)
         self.assertEqual(report["crawl_delay"], {"robots_crawl_delay": 120.0, "cap": 10.0, "default_interval": 0.5,
-                                                 "interval_used": 10.0, "capped": True})
-        self.assertTrue(any("Crawl-delay of 120 s" in w and "10 s" in w for w in report["warnings"]))
+                                                 "interval_used": 10.0, "applied": True, "capped": True})
+        self.assertTrue(any("Crawl-delay of 120 s" in w and "waited 10 s" in w for w in report["warnings"]))
+
+    def test_cap_below_default_waits_the_default_and_says_so(self):
+        report, _, _ = self.run_audit("User-agent: *\nCrawl-delay: 5\n", crawl_delay_max=0.1)
+        self.assertEqual((report["crawl_delay"]["interval_used"], report["crawl_delay"]["capped"]), (0.5, True))
+        self.assertTrue(any("waited 0.5 s" in w and "--crawl-delay-max 0.1 s" in w and "default interval 0.5 s" in w
+                            for w in report["warnings"]))
+        report, _, _ = self.run_audit("User-agent: *\nCrawl-delay: 0.2\n", crawl_delay_max=0)
+        self.assertFalse(report["crawl_delay"]["capped"])  # 0.5 s is longer than the 0.2 s asked: not capped
+
+    def test_apex_and_www_share_the_delay(self):
+        www = "https://www.z.example"
+        pages = {"https://z.example/robots.txt": (301, b"", {"location": www + "/robots.txt"}),
+                 www + "/robots.txt": (200, b"User-agent: *\nCrawl-delay: 5\n", {}),
+                 "https://z.example/": (301, b"", {"location": www + "/"})}
+        report, calls, _ = self.run_audit("", pages=pages)
+        times = [t for t, _ in calls]  # apex and www requests, redirect hops included
+        self.assertGreater(len(times), 4)
+        self.assertGreaterEqual(sum(u.startswith(www) for _, u in calls), 2)
+        self.assertTrue(all(b - a >= 5 - 1e-9 for a, b in zip(times[2:], times[3:])), calls)  # after robots.txt
+        self.assertEqual(report["crawl_delay"]["interval_used"], 5.0)
 
     def test_parse_handles_bom_and_sitemap_inside_a_group(self):
         self.assertEqual(parse_crawl_delay("\ufeffUser-agent: *\nCrawl-delay: 3\n"), 3.0)
+        self.assertEqual(parse_crawl_delay("User-agent: zs-aeo\nHost: z.example\nUser-agent: o\nCrawl-delay: 6\n"), 6.0)
+        self.assertEqual(parse_crawl_delay("User-agent: *\nCrawl-delay: 1\n\nUser-agent: *\nCrawl-delay: 10\n"), 10.0)
+        self.assertEqual(parse_crawl_delay("User-agent: *\nCrawl-delay: " + "9" * 400 + "\n"), audit.MAX_DELAY_SEEN)
+        self.assertEqual(str(parse_crawl_delay("User-agent: *\nCrawl-delay: -0\n")), "0.0")
         text = "User-agent: zs-aeo\nSitemap: https://z.example/s.xml\nUser-agent: other\nCrawl-delay: 4\n"
         self.assertEqual(parse_crawl_delay(text), 4.0)
         self.assertIn("zs-aeo", audit.parse_robots(text.replace("Crawl-delay: 4", "Disallow: /x")))
@@ -88,59 +114,78 @@ class CrawlDelay(unittest.TestCase):
             clock.slept.append(s)
             clock.t += s + 1
         f = Fetcher(min_interval=5, clock=clock.now, sleep=slow_sleep)
-        starts = []
-        for _ in range(3):
-            f._pace("z.example")
-            starts.append(clock.t)
-            clock.t += 0.1  # the request itself
-        self.assertTrue(all(b - a >= 5 for a, b in zip(starts, starts[1:])), starts)
+        spans = []
+
+        class Slow(Fetcher):
+            def _once(self, url, origin, ip, headers):
+                start = clock.t
+                clock.t += 2  # a slow TLS handshake and transfer
+                spans.append((start, clock.t))
+                return 200, b"ok", {}
+        f = Slow(min_interval=5, clock=clock.now, sleep=slow_sleep)
+        with mock.patch("zs_aeo.http.resolve", lambda url, allow=None: (_origin(url), "1.2.3.4")):
+            for _ in range(3):
+                f.get("https://z.example/")
+        # each request starts at least 5 s after the previous one ended
+        self.assertTrue(all(b[0] - a[1] >= 5 for a, b in zip(spans, spans[1:])), spans)
 
     def test_crawl_delay_applies_to_the_audited_host_only_and_is_reset_per_audit(self):
         clock = Clock()
         f = Fetcher(clock=clock.now, sleep=clock.sleep)
-        audit.apply_crawl_delay(f, "https://z.example", Resp(200, "User-agent: *\nCrawl-delay: 20\n", {}), 30)
+        audit.apply_crawl_delay(f, "https://www.z.example", Resp(200, "User-agent: *\nCrawl-delay: 20\n", {}), 30)
         self.assertEqual(f.host_interval, {"z.example": 20.0})
+        f._last["cdn.other.example"] = clock.t
         f._pace("cdn.other.example")
-        before = clock.t
-        f._pace("cdn.other.example")
-        self.assertEqual(clock.t - before, 0.5)  # a redirect target keeps the default
+        self.assertEqual(clock.slept, [0.5])  # another site keeps the default
         audit.apply_crawl_delay(f, "https://z.example", Resp(200, "User-agent: *\nCrawl-delay: 20\n", {}), 3)
         self.assertEqual(f.host_interval["z.example"], 3.0)  # a reused fetcher takes the new audit's cap
         audit.apply_crawl_delay(f, "https://z.example", Resp(404, "", {}), 3)
         self.assertEqual(f.host_interval["z.example"], 0.5)
+        audit.reset_pacing(f, "https://z.example")
+        self.assertNotIn("z.example", f.host_interval)
+
+    def test_pace_key_joins_spellings_of_one_site(self):
+        from zs_aeo.http import pace_key
+        self.assertEqual(pace_key("WWW.Z.example."), "z.example")
+        self.assertEqual(pace_key("bücher.example"), pace_key("xn--bcher-kva.example"))
+        self.assertNotEqual(pace_key("cdn.z.example"), pace_key("z.example"))
+
+    def test_fetcher_without_pacing_is_reported_as_not_applied(self):
+        r = audit.apply_crawl_delay(object(), "https://z.example", Resp(200, "User-agent: *\nCrawl-delay: 5\n", {}), 30)
+        self.assertFalse(r["applied"])
 
     def test_same_host_requests_do_not_overlap_and_other_hosts_are_not_held(self):
         import threading
-        import time as _t
         active, peak, order = {"z": 0}, {"z": 0}, []
-        gate = threading.Event()
+        entered, gate = threading.Event(), threading.Event()
 
         class F(Fetcher):
             def _once(self, url, origin, ip, headers):
-                h = origin[1]
-                if h == "z.example":
+                if origin[1] == "z.example":
                     active["z"] += 1
                     peak["z"] = max(peak["z"], active["z"])
-                    gate.wait(2)
+                    entered.set()
+                    gate.wait(5)
                     active["z"] -= 1
-                order.append(h)
+                order.append(origin[1])
                 return 200, b"ok", {}
         f = F(min_interval=0)
         with mock.patch("zs_aeo.http.resolve", lambda url, allow=None: (_origin(url), "1.2.3.4")):
             ts = [threading.Thread(target=f.get, args=("https://z.example/%d" % i,)) for i in range(2)]
             for t in ts:
                 t.start()
-            _t.sleep(0.2)
-            f.get("https://other.example/")  # returns while z.example is still blocked
+            self.assertTrue(entered.wait(5))
+            f.get("https://other.example/")  # returns while a z.example request is still blocked
             self.assertEqual(order, ["other.example"])
             gate.set()
             for t in ts:
-                t.join(3)
-        self.assertEqual(peak["z"], 1)
+                t.join(5)
+        self.assertFalse(any(t.is_alive() for t in ts))
+        self.assertEqual((order.count("z.example"), peak["z"]), (2, 1))
 
     def test_bad_cap_is_refused(self):
         from zs_aeo import cli
-        for bad in ("nan", "inf", "-1"):
+        for bad in ("nan", "inf", "-1", "1e100", "3601"):
             with self.assertRaises(SystemExit), mock.patch("sys.stderr"):
                 cli.main(["audit", "--url", "https://z.example", "--crawl-delay-max", bad, "--out", "/dev/null"])
             with self.assertRaises(ValueError):
