@@ -41,3 +41,8 @@ Rules:
   `ZS_AEO_EVIDENCE`. Tests use local HTML files; none touches Google.
 
 Exit codes: 0 done, 75 budget, CAPTCHA, block or sign-in stop, 2 bad arguments, 1 other failure.
+
+Google's JS-check page (a noscript refresh to `/httpservice/retry/enablejs`, then a script reload of `/search`) is
+followed: the guard lets at most 2 extra top-level navigations through, only to the same host's `/search` with the
+granted `q` or to the enablejs path, and everything else is aborted. If the page is still the JS-check page (no
+`#search` or `#rso`), the row is `blocked`: exit 75, no budget trip.

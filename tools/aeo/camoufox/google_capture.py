@@ -23,7 +23,7 @@ import sys
 import time
 import unicodedata
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 from zoneinfo import ZoneInfo
 
 AEO = Path(__file__).resolve().parent.parent
@@ -95,6 +95,7 @@ PROBE_JS = """() => ({
   recaptcha: document.querySelectorAll('iframe[src*="recaptcha"], .g-recaptcha, [data-sitekey]').length > 0,
   form: !!document.querySelector('#captcha-form'),
   results: !!document.querySelector('#search, #rso'),
+  jscheck: document.documentElement.innerHTML.includes('/httpservice/retry/enablejs'),
   text: ((document.body && document.body.innerText) || '').slice(0, 3000)})"""
 UNUSUAL = re.compile(r"unusual traffic|our systems have detected", re.I)
 CONSENT_TEXT = re.compile(r"before you continue to google|before you continue", re.I)
@@ -138,7 +139,7 @@ def is_google_host(host):
     return host == "google.com" or host.endswith(".google.com")
 
 
-def classify_page(url, text, status=200, recaptcha=False, form=False, results=False):
+def classify_page(url, text, status=200, recaptcha=False, form=False, results=False, jscheck=False):
     """A stop state ('captcha', 'blocked', 'signin_redirect'), 'consent_wall', or None. Structure decides:
     the /sorry/ or /httpservice/retry path, 429, a reCAPTCHA iframe or sitekey (`recaptcha`), #captcha-form (`form`).
     The "unusual traffic" and consent phrases count only when the page has no results container (`results`).
@@ -146,6 +147,9 @@ def classify_page(url, text, status=200, recaptcha=False, form=False, results=Fa
     u = urlsplit(url or "")
     host, path = (u.hostname or "").lower().rstrip("."), u.path or ""
     head = (text or "")[:3000]
+    if path.startswith("/httpservice/retry/enablejs") or (jscheck and not results and not recaptcha and not form
+                                                          and not path.startswith("/sorry") and status != 429):
+        return "blocked"   # the JS-check page: not a CAPTCHA, never trips the budget
     if (path.startswith("/sorry") or path.startswith("/httpservice/retry") or status == 429 or recaptcha or form
             or (not results and UNUSUAL.search(head))):
         return "captcha"
@@ -423,18 +427,37 @@ def new_context(browser):
     return browser.new_context(locale="en-US", accept_downloads=False)
 
 
-class NavGuard:
-    """One grant, one navigation: after the granted goto, every top-level navigation is aborted and counted."""
+MAX_CHALLENGE_NAVS = 2
 
-    def __init__(self, ctx, page):
-        self.open, self.blocked = True, 0
+
+class NavGuard:
+    """One grant, one navigation. After the granted goto every top-level navigation is aborted and counted, except at
+    most MAX_CHALLENGE_NAVS Google JS-check hops: the same host's /search with the granted `q` (other params may
+    differ) or its /httpservice/retry/enablejs path."""
+
+    def __init__(self, ctx, page, url=""):
+        self.open, self.blocked, self.extra = True, 0, 0
+        g = urlsplit(url)
+        self.netloc, self.q = g.netloc.lower(), (parse_qs(g.query).get("q") or [""])[0]
         page.route("**/*", self._route)
         ctx.on("page", self._new_page)
         self.page = page
 
+    def allowed(self, url):
+        u = urlsplit(url)
+        if u.netloc.lower() != self.netloc or not self.netloc:
+            return False
+        if u.path == "/httpservice/retry/enablejs":
+            return True
+        return u.path == "/search" and (parse_qs(u.query).get("q") or [""])[0] == self.q
+
     def _route(self, route):
         req = route.request
         if not self.open and req.is_navigation_request() and req.frame == self.page.main_frame:
+            if self.extra < MAX_CHALLENGE_NAVS and self.allowed(req.url):
+                self.extra += 1
+                route.continue_()
+                return
             self.blocked += 1
             route.abort()
         else:
@@ -464,11 +487,30 @@ class Guard:
         try:
             p = self.page.evaluate(PROBE_JS)
         except Exception:
-            p = {"recaptcha": False, "form": False, "results": False, "text": ""}
-        state = classify_page(self.page.url, p["text"], self.status, p["recaptcha"], p["form"], p["results"])
+            p = {"recaptcha": False, "form": False, "results": False, "jscheck": False, "text": ""}
+        state = classify_page(self.page.url, p["text"], self.status, p["recaptcha"], p["form"], p["results"],
+                              p.get("jscheck", False))
         if state in STOP_STATES:
             self.latched = state
         return state
+
+
+def wait_past_jscheck(page, settle_ms):
+    """If the page is Google's JS-check page, give its reload time to land, then wait for the results as for a normal load."""
+    deadline = time.monotonic() + min(max_wait_s(), 12)
+    while time.monotonic() < deadline:
+        try:
+            p = page.evaluate(PROBE_JS)
+            if p["results"] or not p["jscheck"]:
+                return
+        except Exception:
+            pass   # mid-navigation
+        page.wait_for_timeout(500)
+        try:
+            page.wait_for_load_state("domcontentloaded", timeout=3000)
+        except Exception:
+            pass
+    return
 
 
 def tag_answer_block(page, surface):
@@ -598,10 +640,18 @@ def capture_one(browser, url, cell, run, names, surface, close=lambda state: Non
     ctx = new_context(browser)
     try:
         page = ctx.new_page()
-        nav = NavGuard(ctx, page)
+        nav = NavGuard(ctx, page, url)
         resp = page.goto(url, wait_until="domcontentloaded", timeout=30000)
         nav.lock()
-        page.wait_for_timeout(int(os.environ.get("ZS_CAPTURE_SETTLE_MS", "2500")))
+        settle = int(os.environ.get("ZS_CAPTURE_SETTLE_MS", "2500"))
+        page.wait_for_timeout(settle)
+        try:
+            maybe_js = page.evaluate("document.documentElement.innerHTML.includes('/httpservice/retry/enablejs')")
+        except Exception:
+            maybe_js = True   # the page was mid-navigation
+        if nav.extra or maybe_js:
+            wait_past_jscheck(page, settle)
+            page.wait_for_timeout(settle)   # then settle as for a normal load
         row = empty_row()
         guard = Guard(page, resp.status if resp else 0)
         expand, tag_status, answer, loc_ok = row["expanded"], "ok", "", None

@@ -35,6 +35,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         q = (parse_qs(u.query).get("q") or [""])[0]
         if u.path == "/search":
             Handler.log.append((self.path, self.headers.get("Cookie")))
+        if "sei=" in u.query and "jsreload" in q:
+            q = ""   # the reload after the JS check is a normal results page
         status, name = 200, ("mode.html" if "udm=50" in self.path else "overview.html")
         for key, page, st in (("captcha", "captcha.html", 429), ("status403", "no_overview.html", 403),
                               ("status503", "no_overview.html", 503), ("delayedcaptcha", "delayed_captcha.html", 200),
@@ -42,7 +44,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
                               ("navbutton", "nav_button.html", 200), ("navlink", "nav_link.html", 200),
                               ("stream", "stream.html", 200), ("consent", "consent.html", 200),
                               ("nooverview", "no_overview.html", 200), ("failexpand", "failing_expand.html", 200),
-                              ("cookie", "cookie.html", 200)):
+                              ("cookie", "cookie.html", 200),
+                              ("jsreload", "jscheck.html", 200), ("jsotherq", "jscheck_otherq.html", 200),
+                              ("jsotherhost", "jscheck_otherhost.html", 200), ("jschain", "jscheck_chain.html", 200),
+                              ("jsnever", "jscheck_never.html", 200)):
             if key in q:
                 name, status = page, st
         body = (FIX / name).read_bytes()
@@ -70,7 +75,10 @@ class PureTests(unittest.TestCase):
         self.assertEqual(gc.classify_page("https://accounts.google.com./signin", "x"), "signin_redirect")
         for st in (400, 404, 418):
             self.assertEqual(gc.classify_page("https://www.google.com/search", "x", st), "blocked")
-        self.assertEqual(gc.classify_page("https://www.google.com/httpservice/retry/enablejs", "x"), "captcha")
+        self.assertEqual(gc.classify_page("https://www.google.com/httpservice/retry/other", "x"), "captcha")
+        self.assertEqual(gc.classify_page("https://www.google.com/httpservice/retry/enablejs", "x"), "blocked")
+        self.assertEqual(gc.classify_page("https://www.google.com/search", "x", 200, jscheck=True), "blocked")
+        self.assertIsNone(gc.classify_page("https://www.google.com/search", "x", 200, results=True, jscheck=True))
         # phrases count only when the page has no results container
         self.assertIsNone(gc.classify_page("https://www.google.com/search", "unusual traffic here", 200, results=True))
         self.assertIsNone(gc.classify_page("https://www.google.com/search", "Before you continue", 200, results=True))
@@ -416,6 +424,30 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(len(Handler.log), 3)
         self.assertEqual([(x["id"], x["state"]) for x in self.raw(run)["results"]], [("a", "answer"), ("b", "answer")])
+
+    def test_js_check_reload_is_followed_and_captured(self):
+        r, run = self.capture(["jsreload pottery"], env={"ZS_CAPTURE_MAX_WAIT_S": "20"})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.raw(run)["results"][0]["state"], "answer")
+        self.assertEqual(len(Handler.log), 2)
+        self.assertEqual(self.status()["used"], 1)
+
+    def test_js_check_reload_to_other_query_host_or_third_hop_is_aborted(self):
+        for q, n in (("jsotherq", 1), ("jsotherhost", 1), ("jschain", 3)):
+            Handler.log = []
+            r, run = self.capture([q], env={"ZS_CAPTURE_MAX_WAIT_S": "6"})
+            self.assertEqual(r.returncode, 75, (q, r.stderr))
+            self.assertEqual(self.raw(run)["results"][0]["state"], "blocked", q)
+            self.assertEqual(len(Handler.log), n, q)
+            self.assertIsNone(self.status()["cooldown_until"])
+
+    def test_js_check_that_never_resolves_is_blocked_without_tripping(self):
+        r, run = self.capture(["jsnever", "second"], env={"ZS_CAPTURE_MAX_WAIT_S": "6"})
+        self.assertEqual(r.returncode, 75, r.stderr)
+        self.assertEqual([x["state"] for x in self.raw(run)["results"]], ["blocked"])
+        self.assertIsNone(self.status()["cooldown_until"])
+        self.assertEqual(self.status()["captcha_per_day"], {})
+        self.assertEqual(len(Handler.log), 1)
 
     def test_resume_skips_completed_prompts(self):
         r, run = self.capture(["pottery a", "pottery b"], ids=["a", "b"])
