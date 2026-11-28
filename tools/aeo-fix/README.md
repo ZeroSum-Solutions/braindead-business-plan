@@ -11,7 +11,13 @@ python3 -m zs_aeo_fix llms --url https://example.com --name "Business Name" > ll
 python3 -m unittest discover -s tests -t .
 ```
 
+```bash
+python3 -m zs_aeo_fix jsonld --facts facts.json [--homefacts home.json] [--script] > ld.json
+```
+
 ## What it does
+
+- **jsonld** (ZAB-153) prints a schema.org `Organization` or `LocalBusiness` block from verified facts. A field is written only when it has a fact with a value, a `source_url` and a `confirmed_by`; anything else is left out and named on stderr. Values from `zs_aeo homefacts` are candidates only: a person's `{"confirmed_by": "..."}` entry, with no `value`, takes the single candidate (all of them for `sameAs`); several candidates for a one-value field are not guessed. Input shape: `tests/fixtures/facts.example.json`. Fields: name (required), url, description, logo, telephone, email, address (text or PostalAddress object), openingHours, priceRange, sameAs. `--script` wraps the block in a `<script>` tag.
 
 - **plan** writes a work order in markdown:
   - First, any pages the audit found not live (needs the not-live check in tools/aeo, PR #12). The owner decides on those before anything else.
