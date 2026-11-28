@@ -1,4 +1,4 @@
-"""CLI: python -m zs_aeo <audit|track|import-ui|compare|evidence> ..."""
+"""CLI: python -m zs_aeo <audit|track|import-ui|compare|evidence|outreach> ..."""
 import argparse
 import json
 import os
@@ -6,7 +6,7 @@ import shutil
 import sys
 
 from . import compare as cmp
-from . import engines, evidence, track
+from . import engines, evidence, outreach, track
 from .audit import audit_site
 from .http import Fetcher
 from .brand import load_brand
@@ -80,9 +80,13 @@ def main(argv=None):
     ev = sub.add_parser("evidence", help="evidence store: init | verify <run dir> | path")
     ev.add_argument("action", choices=["init", "verify", "path"])
     ev.add_argument("run_dir", nargs="?")
+    ol = sub.add_parser("outreach", help="outreach log (records only; never sends mail)")
+    outreach.add_arguments(ol)
     args = ap.parse_args(argv)
     if args.cmd == "evidence":
         return _evidence(args)
+    if args.cmd == "outreach":
+        return outreach.run(args)
     brand = load_brand(args.brand)
 
     if args.cmd == "audit":
