@@ -103,8 +103,13 @@ The weak alias "zero sum" no longer counts as the brand. The ChatGPT lane now ne
 ## Re-run weekly
 
 ```bash
-cd /Users/zero-suminc./projects/zs-agent-business/research/07-aeo-baseline
+cd /Users/zerosum1/projects/zs-agent-business/research/07-aeo-baseline
 # once: CODEX_HOME=~/.config/zs-aeo/codex-home codex login   (the chatgpt lane refuses an API-key login)
-zsvault run --env ZS_GEMINI_PROXY_KEY=zs_gemini_proxy_key -- python3 run_baseline.py raw-llm-isolated-$(date +%F).json
+../../tools/aeo/agy/setup-agy-home.sh   # once
+python3 run_baseline.py raw-llm-isolated-$(date +%F).json
 python3 check_site.py > site-checks-$(date +%F).json
 ```
+
+## Rechecks
+
+- 2026-11-27 Bing index recheck: the home page is indexed (https://zerosumsolutions.com is the first organic result for the query "zerosumsolutions.com", anonymous Camoufox, en-US). An anonymous `site:zerosumsolutions.com` query returned 0 organic results, so the indexed page count is not known from public search; Bing Webmaster Tools holds it.
