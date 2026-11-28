@@ -457,5 +457,86 @@ class Cli(unittest.TestCase):
         self.assertEqual(main(["homefacts", "--url", "ftp://x.example", "--out", "/dev/null"]), 2)
 
 
+class VerifyRound(unittest.TestCase):
+    """Regression tests for the verify-round fixes (ZAB-143)."""
+
+    def test_encoding_allow_list(self):
+        from zs_aeo.http import decode_body
+        raw = "caf\u00e9".encode("latin-1")
+        self.assertEqual(decode_body(raw, {"content-type": "text/html; charset=iso-8859-1"}), "caf\u00e9")
+        self.assertEqual(decode_body("\u3042".encode("shift_jis"), {"content-type": "text/html; charset=shift_jis"}), "\u3042")
+        for bad in ("rot13", "utf-16", "idna", "punycode", "unicode_escape", "base64", "zlib"):
+            self.assertEqual(decode_body(b"ab\xffc", {"content-type": "text/html; charset=" + bad}), "ab\ufffdc", bad)
+
+    def test_hidden_head_child_text_neither_closes_head_nor_shows(self):
+        f = extract_facts("<html><head><style>.a{}</style><script>var x=1</script><noscript>Call (202) 555-0199</noscript>"
+                          "<template>$9.00</template><title>T</title></head><body><p>hello</p></body></html>")
+        self.assertFalse(f["prices_found"])
+        self.assertNotIn("(202) 555-0199", json.dumps(f))
+        p = htmlparse._FactsParser()
+        p.feed("<head><style>body{}</style>")
+        self.assertTrue(p._open.get("head"))
+
+    def test_multiline_address_keeps_word_breaks(self):
+        f = extract_facts("<footer><address>12 Example Street<br><div>Testville</div><p>ZZ 00000</p></address></footer>")
+        self.assertIn("12 Example Street Testville ZZ 00000", json.dumps(f).replace("\\n", " "))
+
+    def test_capped_end_tag_never_pops_an_ancestor(self):
+        deep = "<div>" * htmlparse.MAX_DEPTH
+        p = htmlparse._FactsParser()
+        p.feed(deep + "<div hidden><p>$7.00</p></div>" + "<span>")
+        self.assertEqual(len(p._stack), htmlparse.MAX_DEPTH)
+        self.assertEqual(p._hide, 0)
+        self.assertFalse(extract_facts(deep + "<div hidden><p>$7.00</p></div>")["prices_found"])
+        p = htmlparse._FactsParser()
+        p.feed("<div>" * (htmlparse.MAX_DEPTH + 3) + "</div></div></div>")
+        self.assertEqual(len(p._stack), htmlparse.MAX_DEPTH)  # the three skipped divs absorbed three end tags
+        p.feed("</div>")
+        self.assertEqual(len(p._stack), htmlparse.MAX_DEPTH - 1)
+
+    def test_over_limit_path_and_rule_fail_closed(self):
+        self.assertFalse(audit.robots_allows({"*": []}, "zs-aeo", "/" + "a" * (audit.MAX_PATH_LEN + 1)))
+        with self.assertRaises(ValueError):
+            audit.canon_path("/" + "a" * audit.MAX_PATH_LEN)
+        self.assertFalse(audit.robots_allows({"*": [(False, "/" + "x" * audit.MAX_RULE_LEN)]}, "zs-aeo", "/ok"))
+        self.assertFalse(audit.robots_allows({"*": [(False, "/a" + "*b" * (audit.MAX_WILDCARDS + 1))]}, "zs-aeo", "/ok"))
+        res, calls = Hops().go({"https://shop.example/": (302, b"", {"location": "/" + "a" * 9000}),
+                                "https://shop.example/robots.txt": (200, b"User-agent: *\nAllow: /\n", {})})
+        self.assertEqual(res["state"], "disallowed")
+        self.assertEqual(calls, ["https://shop.example/robots.txt", "https://shop.example/"])
+
+    def test_percent_and_utf8_forms_match(self):
+        self.assertFalse(audit.robots_allows(audit.parse_robots("User-agent: *\nDisallow: /caf\u00e9\n"), "zs-aeo", "/caf%C3%A9"))
+        self.assertFalse(audit.robots_allows(audit.parse_robots("User-agent: *\nDisallow: /caf%c3%a9\n"), "zs-aeo", "/caf\u00e9"))
+        # precedence by canonical length: the escaped Allow (7 chars canonical) beats a 6-char Disallow
+        g = audit.parse_robots("User-agent: *\nDisallow: /caf\u00e9\nAllow: /caf%C3%A9/x\n")
+        self.assertTrue(audit.robots_allows(g, "zs-aeo", "/caf\u00e9/x"))
+
+    def test_robots_redirect_invalid_port_or_downgrade_fails_closed(self):
+        for loc in ("https://shop.example:99999/robots.txt", "http://shop.example/robots.txt", "https://shop.example:8443/robots.txt"):
+            res, calls = Hops().go({"https://shop.example/robots.txt": (301, b"", {"location": loc}),
+                                    "https://shop.example/": (200, HOME.encode(), HTML)})
+            if loc.endswith(":8443/robots.txt"):
+                self.assertEqual(res["robots_note"], "robots.txt redirects to another site", loc)
+            else:
+                self.assertEqual(res["state"], "disallowed", loc)
+                self.assertNotEqual(res["robots_status"], 404, loc)
+        self.assertEqual(audit._robots_hop("http://shop.example", "https://shop.example/robots.txt"), "same")
+        self.assertEqual(audit._robots_hop("http://shop.example:8080", "https://shop.example/robots.txt"), "other")
+        self.assertEqual(audit._robots_hop("https://shop.example", "http://shop.example/robots.txt"), "downgrade")
+
+    def test_policy_and_request_use_the_same_canonical_target(self):
+        res, calls = Hops().go({"https://shop.example/": (302, b"", {"location": "/a/./b/../%7Ehome"}),
+                                "https://shop.example/a/~home": (200, HOME.encode(), HTML),
+                                "https://shop.example/robots.txt": (200, b"User-agent: *\nDisallow: /a/~home\n", {})})
+        self.assertEqual(res["state"], "disallowed")
+        self.assertNotIn("https://shop.example/a/./b/../%7Ehome", calls)
+
+    def test_agents_share_rule_groups(self):
+        g = audit.parse_robots("User-agent: a\nUser-agent: b\nDisallow: /x\n\nUser-agent: a\nUser-agent: b\nDisallow: /y\n")
+        self.assertIs(g["a"], g["b"])
+        self.assertEqual(g["a"], [(False, "/x"), (False, "/y")])
+
+
 if __name__ == "__main__":
     unittest.main()

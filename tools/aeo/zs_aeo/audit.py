@@ -204,7 +204,13 @@ def parse_robots(text: str):
                 mine.append(rules)
         elif k in ("allow", "disallow") and v:
             rules.append((k == "allow", v))
-    return {ag: ls[0] if len(ls) == 1 else [x for r in ls for x in r] for ag, ls in lists.items()}
+    merged, out = {}, {}  # agents with the same groups share one merged list instead of each getting a copy
+    for ag, ls in lists.items():
+        if len(ls) == 1:
+            out[ag] = ls[0]
+        else:
+            out[ag] = merged.setdefault(tuple(id(r) for r in ls), [x for r in ls for x in r])
+    return out
 
 
 def parse_crawl_delay(text: str):
@@ -270,14 +276,17 @@ def apply_crawl_delay(fetch, base: str, robots, crawl_delay_max: float = 30.0) -
             "applied": applied, "capped": applied and asked is not None and used < asked}
 
 
-MAX_RULE_LEN = 1024  # a longer robots rule, or one with more wildcards than MAX_WILDCARDS, is ignored
+MAX_RULE_LEN = 1024  # a Disallow longer than this, or with more wildcards than MAX_WILDCARDS, fails closed
 MAX_WILDCARDS = 32
 MAX_PATH_LEN = 8192
 _UNRESERVED = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
 
 
 def _norm_pct(s: str) -> str:
-    """Percent-escapes of unreserved characters are decoded; the other escapes get upper-case hex."""
+    """One UTF-8 percent-encoded form: characters outside printable ASCII become %XX, escapes of unreserved
+    characters are decoded, the other escapes get upper-case hex."""
+    s = "".join(c if 32 < ord(c) < 127 else "".join(f"%{b:02X}" for b in c.encode("utf-8", "replace")) for c in s)
+
     def fix(m):
         c = chr(int(m.group(1), 16))
         return c if c in _UNRESERVED else "%" + m.group(1).upper()
@@ -287,7 +296,9 @@ def _norm_pct(s: str) -> str:
 def canon_path(target: str) -> str:
     """Path (and query) the way robots rules are compared: unreserved escapes decoded, other escapes upper-cased,
     dot segments removed (RFC 3986 5.2.4). Linear in the length of the input."""
-    path, sep, query = target[:MAX_PATH_LEN].partition("?")
+    if len(target) > MAX_PATH_LEN:
+        raise ValueError("request path too long")  # never truncated: the caller refuses the request
+    path, sep, query = target.partition("?")
     path = _norm_pct(path)
     out = []
     segs = path.split("/")
@@ -338,7 +349,10 @@ def _rule_match(pattern: str, path: str) -> bool:
 def robots_allows(groups: dict, agent: str, path: str = "/") -> bool:
     """Longest matching rule wins; Allow wins a tie (RFC 9309 2.2.2). Agent match is a case-insensitive product token."""
     a = agent.lower()
-    path = canon_path(path)
+    try:
+        path = canon_path(path)
+    except ValueError:
+        return False  # fail closed
     rules = None
     for name, rs in groups.items():
         if name != "*" and name == a:
@@ -348,8 +362,12 @@ def robots_allows(groups: dict, agent: str, path: str = "/") -> bool:
         rules = groups.get("*", [])
     best = None  # (length, allow)
     for allow, pat in rules:
-        if _rule_match(_norm_pct(pat), path):
-            cand = (len(pat), allow)
+        pat = _norm_pct(pat)
+        if not allow and (len(pat) > MAX_RULE_LEN or pat.count("*") > MAX_WILDCARDS and
+                          len(re.sub(r"\*+", "*", pat).split("*")) - 1 > MAX_WILDCARDS):
+            return False  # a Disallow too complex to check fails closed for this agent group
+        if _rule_match(pat, path):
+            cand = (len(pat), allow)  # precedence by canonical length
             if best is None or cand[0] > best[0] or (cand[0] == best[0] and allow):
                 best = cand
     return True if best is None else best[1]
@@ -680,15 +698,28 @@ def _root_allowed(groups: dict, target: str) -> bool:
     return robots_allows(groups, "zs-aeo", path) and robots_allows(groups, "*", path)
 
 
+def _canon_target(home: str, target: str) -> str:
+    """A same-origin target in canonical form (escapes normalised, dot segments removed); ValueError when too long."""
+    u = urlsplit(target)
+    return home.rstrip("/") + canon_path((u.path or "/") + ("?" + u.query if u.query else ""))
+
+
 REDIRECTS = (301, 302, 303, 307, 308)
 
 
-def _same_robots_site(origin: str, target: str) -> bool:
-    """The robots.txt of a site may be served by its apex or www name, over http or https (RFC 9309 2.3.1.2)."""
+def _robots_hop(origin: str, target: str) -> str:
+    """"same" (apex or www, same port, or the default http 80 to https 443 upgrade), "downgrade" (https to http),
+    "invalid" (not a valid URL or port) or "other" (another site)."""
     a, b = _origin(origin), _origin(target)
     if not (a and b):
-        return False
-    return pace_key(a[1]) == pace_key(b[1]) and (a[2] == b[2] or (a[0], b[0]) == ("http", "https"))
+        return "invalid"
+    if pace_key(a[1]) != pace_key(b[1]):
+        return "other"
+    if a[0] == "https" and b[0] == "http":
+        return "downgrade"
+    if (a[0], a[2]) == (b[0], b[2]) or ((a[0], a[2]) == ("http", 80) and (b[0], b[2]) == ("https", 443)):
+        return "same"
+    return "other"
 
 
 def _is_text(r) -> bool:
@@ -713,7 +744,11 @@ def _fetch_robots(fetch, origin: str):
                 nxt = urldefrag(urljoin(url, r.headers["location"]))[0]
             except ValueError:
                 return Resp(0, "", {"error": "bad redirect target"}, 0, url), url, "bad redirect target", None
-            if not _same_robots_site(origin, nxt):
+            kind = _robots_hop(origin, nxt)
+            if kind in ("invalid", "downgrade"):  # fail closed
+                why = "bad redirect target" if kind == "invalid" else "https to http downgrade refused"
+                return Resp(0, "", {"error": why}, 0, url), url, why, None
+            if kind == "other":
                 return Resp(404, "", {}, 0, url), nxt, "robots.txt redirects to another site", None
             if nxt in seen:
                 return Resp(0, "", {"error": "redirect loop"}, 0, url), url, "redirect loop", None
@@ -764,6 +799,10 @@ def homefacts(base: str, fetch: Fetcher = None, crawl_delay_max: float = 30.0) -
                 return stop("fetch_failed", "bad redirect target", r.status)
             if not same_site(home, target):
                 return stop("redirected_off_site", "redirected off site", r.status, redirect_target=target)
+            try:
+                target = _canon_target(home, target)  # the request carries exactly what the policy was checked on
+            except ValueError:
+                return stop("disallowed", "redirect target too long to check; refused", r.status, redirect_target=target[:200])
             if not _root_allowed(groups, target):
                 return stop("disallowed", "robots.txt disallows the redirect target", r.status, redirect_target=target)
             if target in seen:

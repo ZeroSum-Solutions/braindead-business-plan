@@ -265,6 +265,15 @@ class _FactsParser(HTMLParser):
         self._hide = self._tpl = 0
         self._ld = None
         self._toks, self._addrs = [], []  # open token and address buffers
+        self._capped = {}  # tag -> hiding flags of open elements skipped because the stack was full
+
+    def _brk(self):
+        """A block boundary: a newline in the page text, a space in the open token and address buffers."""
+        self.text.append("\n")
+        for buf in self._toks:
+            buf.append(" ")
+        for buf in self._addrs:
+            buf.append(" ")
 
     def _pop_to(self, tag):
         if not self._open.get(tag):
@@ -313,15 +322,17 @@ class _FactsParser(HTMLParser):
             self._pop_to("head")  # <body> or the first body content ends an unclosed <head>
         self._implied_close(tag)
         if tag in _BLOCKS:
-            self.text.append("\n")
+            self._brk()
         hides = int(tag in _HIDDEN or "hidden" in a or a.get("aria-hidden", "").lower() == "true"
                     or bool(_HIDE_STYLE.search(a.get("style", ""))))
         if tag == "a" and a.get("href") and not (self._hide or hides):
             self.hrefs.append(a["href"].strip())
         if tag in _VOID:
             return
-        if not (len(self._stack) < MAX_DEPTH or hides):
-            return  # deeper plain markup is not tracked
+        if len(self._stack) >= MAX_DEPTH:  # not tracked, hidden or not; a hidden one still hides until its end tag
+            self._capped.setdefault(tag, []).append(hides)
+            self._hide += hides
+            return
         tok = addr = None
         if not (self._hide or hides):
             if tag in _TOKENS and len(self._toks) < MAX_TOKENS:
@@ -337,20 +348,25 @@ class _FactsParser(HTMLParser):
         self._tpl += tpl
 
     def handle_endtag(self, tag):
+        if self._capped.get(tag):  # closes a skipped element, never a tracked ancestor
+            self._hide -= self._capped[tag].pop()
+            if tag in _BLOCKS:
+                self._brk()
+            return
         if tag == "script" and self._ld is not None:
             self.ld_raw.append("".join(self._ld))
             self._ld = None
             return
         self._pop_to(tag)
         if tag in _BLOCKS:
-            self.text.append("\n")
+            self._brk()
 
     def handle_data(self, data):
         if self._ld is not None:
             self._ld.append(data)
             return
-        if self._open.get("head") and data.strip() and not self._open.get("title"):
-            self._pop_to("head")  # text in the head ends it
+        if self._open.get("head") and data.strip() and self._hide <= self._open["head"]:
+            self._pop_to("head")  # visible text outside any hidden head child (title, style, script...) ends the head
         if self._hide:
             return
         data = re.sub(r"[\r\n]+", " ", data.replace(" ", " "))

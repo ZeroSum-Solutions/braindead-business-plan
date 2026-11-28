@@ -139,18 +139,22 @@ def check_interval(v, name="interval") -> float:
 _CHARSET = re.compile(rb"charset\s*=\s*[\"']?([A-Za-z0-9_.:-]{1,40})", re.I)
 
 
+ALLOWED_CODECS = {"utf-8", "ascii", "shift_jis", "euc_jp", "euc_kr", "gb18030", "gbk", "gb2312", "big5", "koi8-r", "koi8-u"} \
+    | {f"cp125{i}" for i in range(9)} | {f"iso8859-{i}" for i in range(1, 17)}  # windows-125x, iso-8859-x
+
+
 def decode_body(raw: bytes, headers: dict) -> str:
     """Decode with the charset the Content-Type header declares, else the HTML meta charset, else UTF-8.
-    An unknown name or an ASCII-incompatible one (UTF-16/32) falls back to UTF-8."""
+    Only ALLOWED_CODECS are used; any other name falls back to UTF-8."""
     m = re.search(r"charset\s*=\s*[\"']?([A-Za-z0-9_.:-]{1,40})", headers.get("content-type", ""), re.I)
     name = m.group(1) if m else None
     if name is None:
         m2 = _CHARSET.search(raw[:2048])
         name = m2.group(1).decode("ascii", "ignore") if m2 else None
-    if name and not name.lower().replace("_", "-").startswith(("utf-16", "utf-32", "utf16", "utf32")):
+    if name:
         try:
-            codecs.lookup(name)
-            return raw.decode(name, "replace")
+            if codecs.lookup(name).name in ALLOWED_CODECS:
+                return raw.decode(name, "replace")
         except (LookupError, ValueError):
             pass
     return raw.decode("utf-8", "replace")
