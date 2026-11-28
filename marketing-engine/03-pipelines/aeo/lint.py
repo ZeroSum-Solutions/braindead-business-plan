@@ -149,13 +149,13 @@ def _has_type(node: dict, t: str) -> bool:
     return t in ty if isinstance(ty, list) else ty == t
 
 
-def lint_page(page_dir: Path, *, out_root: Path, require_tick: bool = False) -> dict:
+def lint_page(page_dir: Path, *, out_root: Path, require_tick: bool = False, org: dict | None = None) -> dict:
     checks: list[dict] = []
 
     def add(name: str, ok: bool, detail: str = "") -> None:
         checks.append({"check": name, "pass": bool(ok), "detail": detail if not ok else (detail or "ok")})
 
-    org = pagebuild.load_org()
+    org = org if org is not None else pagebuild.load_org()
     rules = brand_rules()
     try:
         md = (page_dir / "page.md").read_text(encoding="utf-8")

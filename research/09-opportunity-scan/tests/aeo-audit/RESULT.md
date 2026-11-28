@@ -1,10 +1,10 @@
 # Test result: AEO audit "Find the leaks"
 
 Date: 2026-11-19 (agent clock 01:34:55 to about 02:02 PST). Tester: Claude Sonnet 5.5 subagent.
-Test dir: /Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/aeo-audit/
+Test dir: /Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/aeo-audit/
 
 Name note: the task named `candidates/aeo-audit.md`. That file does not exist. The real doc is
-/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/candidates/codex-aeo-audit-find-the-leaks.md
+/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/candidates/codex-aeo-audit-find-the-leaks.md
 and I updated that one.
 
 ## Verdict
@@ -130,7 +130,7 @@ engagement would reuse the tooling: my estimate (a guess) is 10 to 15 min of age
   runs: 0 (the system prompt now forbids local context).
 - Site fetches: 8, 8 and 6 pages, read-only; the own site also ran the 14-bot UA matrix (all 200).
 - No containers started. Test dir size 3.2 MB. Headless browser closed after the screenshots.
-- Nothing contacted, nothing posted, no git edits in `/Users/zero-suminc./projects/zs-agent-business`.
+- Nothing contacted, nothing posted, no git edits in `/Users/zerosum1/projects/zs-agent-business`.
 
 ## Results table
 

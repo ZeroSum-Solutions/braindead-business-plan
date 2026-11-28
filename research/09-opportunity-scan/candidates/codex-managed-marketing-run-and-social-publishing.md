@@ -10,7 +10,7 @@ Origin: Codex thread 01a14a25 (offer 8), 01a1b438 (I05, I10). ZAB channel decisi
 
 ## Links
 
-- Codex offers note (offer 8 and guardrails): /Users/zero-suminc./Inbox/notes/_unassigned/2026-10/2026-10-17-cloudflare-local-business-offers.md
+- Codex offers note (offer 8 and guardrails): /Users/zerosum1/Inbox/notes/_unassigned/2026-10/2026-10-17-cloudflare-local-business-offers.md
 - Postiz: https://github.com/gitroomhq/postiz-app
 - listmonk: https://github.com/knadh/listmonk
 - Ghost: https://github.com/TryGhost/Ghost

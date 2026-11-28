@@ -8,8 +8,8 @@ Study only. Local and private. Media is git-ignored and never republished.
 - Uploaded: 2026-11-15 | Duration: 58.2 s | 608x1080 (AV1 source), 30 fps
 - Views: 177,111 | Likes: 9,579 | Comments: 162 | Like rate: 5.4 percent
 - Creator median views (from the pick list): 3,850 -> outlier_x = 177,111 / 3,850 = 46.0
-- Local file: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/ODALZ_iIjRM.mp4
-- Cuts JSON: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/ODALZ_iIjRM.cuts.json
+- Local file: marketing-engine/00-research/reference-videos/media/ODALZ_iIjRM.mp4
+- Cuts JSON: marketing-engine/00-research/reference-videos/measure/ODALZ_iIjRM.cuts.json
 - Transcript: none. YouTube has no captions for it and Whisper was off (--no-whisper). The story is carried by on-screen text, which is read from frames below.
 
 ## Hook (0-2.2 s)
@@ -91,5 +91,5 @@ Note: the shot list from the cuts tool and the frame order above can differ by a
 7. **Small, readable text over real footage.** Body size about 3 percent of height, white with a thin shadow, centered, no color. Works on any iPhone footage with no template.
 
 ## Files
-- Poster: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/ODALZ_iIjRM.jpg
-- Preview (whole video, 540x960, h264+aac): /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/ODALZ_iIjRM.preview.mp4
+- Poster: marketing-engine/00-research/reference-videos/gallery/ODALZ_iIjRM.jpg
+- Preview (whole video, 540x960, h264+aac): marketing-engine/00-research/reference-videos/gallery/ODALZ_iIjRM.preview.mp4

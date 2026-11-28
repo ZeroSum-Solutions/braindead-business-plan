@@ -10,9 +10,9 @@ Origin: Codex thread 01a14a25 (2026-10-17), 01a14983, 01a1610b (2026-10-21); Bus
 
 ## Links
 
-- Codex offers note (full 8 offers, rankings, guardrails): /Users/zero-suminc./Inbox/notes/_unassigned/2026-10/2026-10-17-cloudflare-local-business-offers.md
-- ZAB brief (Launch Kit price and dates): /Users/zero-suminc./projects/zs-agent-business/BRIEF.md
-- Business OS master plan: /Users/zero-suminc./Inbox/plans/_unassigned/2026-10/2026-10-16-business-os-master-plan/master-plan.md
+- Codex offers note (full 8 offers, rankings, guardrails): /Users/zerosum1/Inbox/notes/_unassigned/2026-10/2026-10-17-cloudflare-local-business-offers.md
+- ZAB brief (Launch Kit price and dates): BRIEF.md
+- Business OS master plan: /Users/zerosum1/Inbox/plans/_unassigned/2026-10/2026-10-16-business-os-master-plan/master-plan.md
 
 ## Licence and repo health (gh read-only, 2026-11-19)
 

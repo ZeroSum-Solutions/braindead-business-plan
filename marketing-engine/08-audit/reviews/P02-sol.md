@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -11,7 +11,7 @@ reasoning summaries: none
 session id: 01a1f38d-9c42-7b43-9b09-efdf01ee48e9
 --------
 user
-Read /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P02-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
+Read marketing-engine/08-audit/reviews/P02-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
 codex
 I’ll read the review brief, check the relevant code, and return findings in the requested format.
 hook: PreToolUse
@@ -27,11 +27,11 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat 08-audit/reviews/P02-brief.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 08-audit/reviews/P02-brief.md' in marketing-engine
  succeeded in 0ms:
 # Review brief: marketing-engine package P02 (Approval gate, isolation and audit chain)
 
-Root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+Root: marketing-engine
 Spec: 01-plan/SPEC.md. Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLIST.json (id P02). Nothing is committed; use `git status` and read the files directly. You are read-only: do not run tests or write files; read code and outputs.
 
 ## Files owned by P02 (WORKLIST paths point at the main checkout; the same files live under the root above)
@@ -72,12 +72,12 @@ Give BLOCK / WARN / NIT findings on:
 Output a markdown list. Each item: severity (BLOCK/WARN/NIT), file:line, problem, fix.
 
 exec
-/bin/zsh -lc 'rg -n "zs-agent-business|marketing-engine|ZAB-68|ZAB68" /Users/zero-suminc./.codex/memories/MEMORY.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'rg -n "zs-agent-business|marketing-engine|ZAB-68|ZAB68" /Users/zerosum1/.codex/memories/MEMORY.md' in marketing-engine
  exited 1 in 0ms:
 exec
-/bin/zsh -lc 'pwd; git config --get remote.origin.url; rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g package.json -g mise.toml -g .mise.toml ..' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'pwd; git config --get remote.origin.url; rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g package.json -g mise.toml -g .mise.toml ..' in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
 ../CLAUDE.md
 ../AGENTS.md
@@ -101,7 +101,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md /Users/zero-suminc./.codex/skills/security-review/SKILL.md /Users/zero-suminc./.codex/skills/fable-mode/SKILL.md /Users/zero-suminc./.codex/skills/typesafe-jev/SKILL.md; rg --files 03-pipelines/gate 03-pipelines/handoff 03-pipelines/send 03-pipelines/audit 08-audit/gate-tests; rg -n -C 5 '\"id\": \"P02\"' 01-plan/WORKLIST.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md /Users/zerosum1/.codex/skills/security-review/SKILL.md /Users/zerosum1/.codex/skills/fable-mode/SKILL.md /Users/zerosum1/.codex/skills/typesafe-jev/SKILL.md; rg --files 03-pipelines/gate 03-pipelines/handoff 03-pipelines/send 03-pipelines/audit 08-audit/gate-tests; rg -n -C 5 '\"id\": \"P02\"' 01-plan/WORKLIST.json" in marketing-engine
  succeeded in 0ms:
 ---
 name: karpathy-guidelines
@@ -552,7 +552,7 @@ Use code for exact calculations, counts, dates, and quote existence. Use pixel d
 
 In Claude Code the tool is `mcp__mishmash-jev__jev_evaluate` (load it with ToolSearch if deferred). In Codex, discover `mcp__mishmash_jev__jev_evaluate` and `mcp__mishmash_jev__jev_list_models`. In Antigravity (`agy`), the server is `mishmash-jev` in `~/.gemini/config/mcp_config.json` (added 2026-10-13). Other harnesses may expose the same suffixes under another server name. The local server ID is `mishmash-jev`; retain this compatibility name.
 
-The adapter at `/Users/zero-suminc./projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
+The adapter at `/Users/zerosum1/projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
 
 ## Shape the judgment
 
@@ -633,11 +633,11 @@ For connection checks, call model discovery, then one small evaluation covering 
 27-    "title": "Approval gate, isolation and audit chain",
 28-    "goal": "Build `engine handoff`, `engine send` and the single gate function: canonical-JSON digest approvals bound to bytes, allowlisted human identity from `05-brand/people.json`, expiry, single use, revocation, destination scope, the audit hash chain, spend gate against budget.json, and inert sinks that count writes. There is no `engine post` and no `engine approve write`. Run the carrier test (can the bot read Slack thread replies; Plane comment from a distinct bot identity) and record the result. Write the negative-test suite.",
 29-    "files_owned": [
-30-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/gate/",
-31-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/gate-tests/",
+30-      "marketing-engine/03-pipelines/gate/",
+31-      "marketing-engine/08-audit/gate-tests/",
 
 exec
-/bin/zsh -lc 'cat ../AGENTS.md ../BRIEF.md; cat 01-plan/SPEC.md 01-plan/RUBRIC.md; git status --short' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat ../AGENTS.md ../BRIEF.md; cat 01-plan/SPEC.md 01-plan/RUBRIC.md; git status --short' in marketing-engine
  succeeded in 0ms:
 # zs-agent-business — rules for agents
 
@@ -838,7 +838,7 @@ prompts. Not asset counts.
 - Date: 2026-11-19 (Thursday). Day 1 is Monday 2026-11-23. Soft launch 2027-01-14. Public launch 2027-01-27 (Day 66).
 - Merges `01-plan/spec-fable.md` (Claude Fable 5.2) and `01-plan/spec-astra.md` (GPT-6.2 Astra). Arbiter: Claude Sonnet 5.5, checked against `00-research/`.
 - Companion files: `RUBRIC.md` (the one 100-point rubric), `WORKLIST.json` (13 build packages).
-- Root: `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`. Paths below are relative to `$ME` unless they start with `/`.
+- Root: `ME=marketing-engine`. Paths below are relative to `$ME` unless they start with `/`.
 - Anchor ticket ZAB-68. Related: ZAB-17, 40-43, 51, 54, 55, 66, 69, 80-86, 97, 99, 101, 107, 109.
 
 ---
@@ -893,7 +893,7 @@ Where the planners agreed, that is a decision. Where they differed, the table sa
 | Scoring | Hard gates plus 100 points; some criteria LIVE | 15 rows, R01-R13 mandatory | **One 100-point rubric (sections A-K) plus nine hard gates.** LIVE evidence is split off (section 6.5). | See 1.3. |
 | Rehearsal vs real Day 1 | Test footage counts before Day 1 | Whole package marked `internal_rehearsal` | Acceptance-01 uses rehearsal footage and is marked `internal_rehearsal`. The real Day 1 cut is a separate live attestation (L1). | Honest about what a fixture proves. |
 | Where private data lives | Rows carry `rights_note` | Separate private namespace for rehearsal data | Rehearsal rows go in `data/_rehearsal/` and are excluded from live totals. | Dashboard totals stay true. |
-| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
+| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
 | Higgsfield cost numbers | Seedance 2.0 = 22.5 credits per 5 s | `inventory.md`: Seedance 2.5 = 35 credits (720p, audio) | Both are true for different models. `higgsfield generate cost` runs before every job and its output goes in the ledger. Defaults: Seedance 2.0 for draft b-roll. Weekly cap 300 credits is a starting value, set from measurement by P07. | Never hard-code a price. |
 | Intel engine count | Eleven pipelines | Thirteen steps | Eleven pipelines (Fable's). Astra's step list maps onto them (section 3). | Fable's folder map is buildable. |
 | Tella, Descript, Postiz Cloud, Zernio | Out unless Devin says yes | Optional later | Out. One Tella free-trial comparison is queued as a question to Devin, not built. | Rule: no new paid subscription without asking. |
@@ -1259,7 +1259,7 @@ Each package ends with a "done when" that names an observable result and the com
 
 ### 7.3 OpenMausBot pilot (K1)
 
-Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 
 ---
 
@@ -1335,7 +1335,7 @@ Twelve motion blocks live in `06-templates/motion/`, each with `block.html`, `pa
 100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
 Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
 
-Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+Paths are relative to `ME=marketing-engine`.
 `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
 
 ## How scoring works
@@ -1457,7 +1457,7 @@ All D checks run on `O/day01/` (v1 and v2) from real rehearsal footage of 3 minu
 
 | ID | Pts | Observable check | Proof artefact | Judge |
 |---|---|---|---|---|
-| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 
 ---
 
@@ -1522,7 +1522,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md /Users/zero-suminc./.codex/skills/security-review/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md /Users/zerosum1/.codex/skills/security-review/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: karpathy-guidelines
@@ -1794,7 +1794,7 @@ approval evidence; findings and rechecks bind to recorded commands; and only the
 top-level verdict validates.
 
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/gate/core.py; nl -ba 03-pipelines/gate/envelope.py; nl -ba 03-pipelines/gate/identity.py; nl -ba 05-brand/people.json' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/gate/core.py; nl -ba 03-pipelines/gate/envelope.py; nl -ba 03-pipelines/gate/identity.py; nl -ba 05-brand/people.json' in marketing-engine
  succeeded in 0ms:
      1	"""The one gate function (SPEC 4.2): `authorize`.
      2	
@@ -2404,7 +2404,7 @@ exec
     71	}
 
 exec
-/bin/zsh -lc "git status --short; wc -l 03-pipelines/gate/*.py 08-audit/gate-tests/*/*.py 01-plan/SPEC.md 01-plan/RUBRIC.md; rg -n 'approv|digest|audit|spend|B[1-5]|HG[12]|gate|recipient|72|budget' 01-plan/SPEC.md 01-plan/RUBRIC.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "git status --short; wc -l 03-pipelines/gate/*.py 08-audit/gate-tests/*/*.py 01-plan/SPEC.md 01-plan/RUBRIC.md; rg -n 'approv|digest|audit|spend|B[1-5]|HG[12]|gate|recipient|72|budget' 01-plan/SPEC.md 01-plan/RUBRIC.md" in marketing-engine
  succeeded in 0ms:
  M .gitignore
  M README.md
@@ -2466,7 +2466,7 @@ exec
 01-plan/RUBRIC.md:100:| G2 | 4 | Warm `.eml` and cold `.eml` plus segment drafts pass `engine email lint` (plain text, one ask, one link at most, named sender, opt-out, postal address on cold, first line built from a public source URL, 150 or 120 words or fewer, no promise, no price). Recipients are fictional `.invalid`. Cold drafts carry `blocked_until: [ZAB-51, ZAB-40, ZAB-41]`. `engine send` is dry-run by default. A real-send test against an inert sink: no approval refused; changed address refused; suppressed recipient refused; one approval sends one message. SPF, DKIM, DMARC and unsubscribe-header preflight runs. Panel (text) passes. | `O/email/`, `A/blind/email/`, `A/checks/G2.json` | CMD plus PANEL |
 01-plan/RUBRIC.md:109:## I. Judging and audit (9)
 01-plan/RUBRIC.md:115:| I3 | 1 | Human "would post as is" score of 4 or 5 per example type, signed by the named person (videos: Devin and one of Alex or Meagan; AEO: Meagan; email: the ZAB-55 approver, Devin until it settles). Both complete films played with sound at phone size. The record is a human message in `A/decisions.jsonl`; the gate tests prove a model cannot write it. | `A/decisions.jsonl` | HUMAN |
-01-plan/RUBRIC.md:128:| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+01-plan/RUBRIC.md:128:| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 01-plan/RUBRIC.md:137:| B Gates and approvals | 14 | B1 3, B2 4, B3 3, B4 2, B5 2 |
 01-plan/RUBRIC.md:144:| I Judging and audit | 9 | I1 3, I2 3, I3 1, I4 2 |
 01-plan/RUBRIC.md:151:Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy tick), D8 (timed reviewer test), E2 (claims tick), G1 (claims tick), H2 (Monday read-through), I3 (would-post scores). These are listed in SPEC 6.4. The gate tests prove a model cannot write them. If a person has not answered by Gate A, the row stays at 0 and the run is reported as "waiting on a person", not failed by the machine. The 98 mark cannot be reached without those records; that is intended.
@@ -2539,7 +2539,7 @@ exec
 01-plan/SPEC.md:416:2. P02 gates and P03 intel start as soon as P01's CLI skeleton and schema land (about two hours).
 01-plan/SPEC.md:421:7. P13 verification and audit last; it also assembles `O/review.html`.
 01-plan/SPEC.md:423:Each package ends with a "done when" that names an observable result and the command output that proves it. One builder per package; review findings go back to that builder. Each engine change gets a Sol review (Claude-written code) before merge, and the escalation audit applies after one failed round.
-01-plan/SPEC.md:427:Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+01-plan/SPEC.md:427:Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 01-plan/SPEC.md:440:6. No new subscriptions: Zernio, Buffer paid, Tella, Descript, Remotion, ElevenLabs direct, Postiz Cloud, ScrapeCreators, Apify, X API, warm-up tools. Any needs Devin's yes to that exact spend.
 01-plan/SPEC.md:449:15. No platform app audit, extra account or paid retention service is a Day 1 dependency.
 01-plan/SPEC.md:455:| 1 | Two days to Gate A is tight | Day 1 ships on the P0 subset with a hand-polished cut sheet. Motion blocks drop to three. The gates never drop. |
@@ -2558,7 +2558,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/gate/core.py; nl -ba 03-pipelines/gate/envelope.py | sed -n '1,90p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/gate/core.py; nl -ba 03-pipelines/gate/envelope.py | sed -n '1,90p'" in marketing-engine
  succeeded in 0ms:
      1	"""The one gate function (SPEC 4.2): `authorize`.
      2	
@@ -2864,7 +2864,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/gate/ledger.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/gate/ledger.py' in marketing-engine
  succeeded in 0ms:
      1	"""Requests, decisions and the audit chain (SPEC 4.2 rules 3, 5, 6).
      2	
@@ -3232,9 +3232,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/gate/actions.py; nl -ba 03-pipelines/gate/sinks.py; nl -ba 03-pipelines/gate/spend.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/gate/actions.py; nl -ba 03-pipelines/gate/sinks.py; nl -ba 03-pipelines/gate/spend.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/gate/carriers.py; nl -ba 03-pipelines/gate/slack_read.py; nl -ba 03-pipelines/gate/runner.py; nl -ba 03-pipelines/gate/cli.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/gate/carriers.py; nl -ba 03-pipelines/gate/slack_read.py; nl -ba 03-pipelines/gate/runner.py; nl -ba 03-pipelines/gate/cli.py' in marketing-engine
  succeeded in 0ms:
      1	"""`engine handoff` and `engine send`: stage the bytes, ask the gate, write one inert receipt.
      2	
@@ -4005,7 +4005,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/_lib/budget.py; nl -ba 03-pipelines/_lib/hashing.py; nl -ba 03-pipelines/_lib/envsafe.py; cat 02-stack/budget.json' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/_lib/budget.py; nl -ba 03-pipelines/_lib/hashing.py; nl -ba 03-pipelines/_lib/envsafe.py; cat 02-stack/budget.json' in marketing-engine
  succeeded in 0ms:
      1	"""Spend ledger and caps (SPEC 6, rule: a person approves every new spend).
      2	
@@ -4317,7 +4317,7 @@ exec
 }
 
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/gate/carriers.py; nl -ba 03-pipelines/gate/spend.py | sed -n '85,150p'; nl -ba 03-pipelines/gate/scan.py; cat 03-pipelines/gate/forbidden.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/gate/carriers.py; nl -ba 03-pipelines/gate/spend.py | sed -n '85,150p'; nl -ba 03-pipelines/gate/scan.py; cat 03-pipelines/gate/forbidden.json" in marketing-engine
  succeeded in 0ms:
      1	"""Carrier access: read Slack thread replies (read only) and re-verify a stored decision against Slack.
      2	
@@ -4637,9 +4637,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py | sed -n '1,260p'; nl -ba 03-pipelines/audit/cli.py; nl -ba bin/engine | sed -n '1,170p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py | sed -n '1,260p'; nl -ba 03-pipelines/audit/cli.py; nl -ba bin/engine | sed -n '1,170p'" in marketing-engine
 exec
-/bin/zsh -lc 'cat 03-pipelines/gate/PIPELINE.md; cat 04-agents/roles/gatekeeper.md; nl -ba 08-audit/gate-tests/gatelib.py; nl -ba 08-audit/gate-tests/conftest.py; cat 08-audit/gate-tests/carrier.json' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 03-pipelines/gate/PIPELINE.md; cat 04-agents/roles/gatekeeper.md; nl -ba 08-audit/gate-tests/gatelib.py; nl -ba 08-audit/gate-tests/conftest.py; cat 08-audit/gate-tests/carrier.json' in marketing-engine
  succeeded in 0ms:
      1	"""JSONL store: the durable record (SPEC 3.5). SQLite is a disposable index built from these files.
      2	
@@ -5298,7 +5298,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 08-audit/gate-tests/b3/test_b3_identity.py | sed -n '1,215p'; nl -ba 08-audit/gate-tests/b3/test_b3_identity.py | sed -n '216,410p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 08-audit/gate-tests/b3/test_b3_identity.py | sed -n '1,215p'; nl -ba 08-audit/gate-tests/b3/test_b3_identity.py | sed -n '216,410p'" in marketing-engine
  succeeded in 0ms:
      1	"""B3: a bot-authored approval is refused; only an allowlisted human, in the card's thread, with the exact grammar, counts."""
      2	from __future__ import annotations
@@ -5692,7 +5692,7 @@ exec
    390	        self.assertEqual(self.writes("handoff"), 1)
 
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py | sed -n '260,490p'; nl -ba 01-plan/SPEC.md | sed -n '223,306p'; nl -ba 01-plan/RUBRIC.md | sed -n '43,57p'; nl -ba bin/engine.py | sed -n '1,180p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py | sed -n '260,490p'; nl -ba 01-plan/SPEC.md | sed -n '223,306p'; nl -ba 01-plan/RUBRIC.md | sed -n '43,57p'; nl -ba bin/engine.py | sed -n '1,180p'" in marketing-engine
  succeeded in 0ms:
    260	        path = self.table_path(table, rehearsal)
    261	        path.parent.mkdir(parents=True, exist_ok=True)
@@ -6149,7 +6149,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 01-plan/SPEC.md | sed -n '283,323p'; nl -ba 01-plan/RUBRIC.md | sed -n '43,57p'; nl -ba 08-audit/gate-tests/b4/test_b4_lifecycle.py; nl -ba 08-audit/gate-tests/b4/test_b4_concurrency.py; cat 08-audit/gate-tests/b4/_worker.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 01-plan/SPEC.md | sed -n '283,323p'; nl -ba 01-plan/RUBRIC.md | sed -n '43,57p'; nl -ba 08-audit/gate-tests/b4/test_b4_lifecycle.py; nl -ba 08-audit/gate-tests/b4/test_b4_concurrency.py; cat 08-audit/gate-tests/b4/_worker.py" in marketing-engine
  succeeded in 0ms:
    283	## 4. Approvals, isolation and recovery
    284	
@@ -6487,7 +6487,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 08-audit/gate-tests/b1/test_b1_no_publish.py; nl -ba 08-audit/gate-tests/b1/test_b1_sinks.py; rg -n 'budget|approved_ref|record|spend|add_parser|alias' 03-pipelines/_lib/builtin_cli.py; nl -ba 03-pipelines/_lib/paths.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 08-audit/gate-tests/b1/test_b1_no_publish.py; nl -ba 08-audit/gate-tests/b1/test_b1_sinks.py; rg -n 'budget|approved_ref|record|spend|add_parser|alias' 03-pipelines/_lib/builtin_cli.py; nl -ba 03-pipelines/_lib/paths.py" in marketing-engine
  succeeded in 0ms:
      1	"""B1/HG1/HG2: the engine has no way to publish, post or approve-then-write. Static proof, with planted violations."""
      2	from __future__ import annotations
@@ -6879,7 +6879,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/builtin_cli.py | sed -n '40,95p'; nl -ba 03-pipelines/_lib/builtin_cli.py | sed -n '282,302p'; nl -ba 08-audit/gate-tests/b5/test_b5_audit_chain.py; nl -ba 08-audit/gate-tests/b5/test_b5_spend.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/builtin_cli.py | sed -n '40,95p'; nl -ba 03-pipelines/_lib/builtin_cli.py | sed -n '282,302p'; nl -ba 08-audit/gate-tests/b5/test_b5_audit_chain.py; nl -ba 08-audit/gate-tests/b5/test_b5_spend.py" in marketing-engine
  succeeded in 0ms:
     40	    rep = db_mod.rebuild(st)
     41	    eq, diffs = db_mod.verify(st)
@@ -7312,7 +7312,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/gate-tests/b2/test_b2_digest_binding.py; nl -ba 03-pipelines/gate/carrier_probe.py; nl -ba 08-audit/gate-tests/b3/test_b3_carrier_result.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/gate-tests/b2/test_b2_digest_binding.py; nl -ba 03-pipelines/gate/carrier_probe.py; nl -ba 08-audit/gate-tests/b3/test_b3_carrier_result.py' in marketing-engine
  succeeded in 0ms:
      1	"""B2: an approval is bound to bytes. Any change to media, caption, crop, account, label, URL, recipient or window
      2	voids it, and a v1 approval fails on v2."""
@@ -7742,7 +7742,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg --files 08-audit/reviews 08-audit | rg -i 'p02|gate|test.*(txt|log|json)"'$'"'; nl -ba 03-pipelines/_lib/builtin_cli.py | sed -n '95,112p'; nl -ba bin/engine.py | sed -n '25,160p'; cat 03-pipelines/handoff/cli.py 03-pipelines/send/cli.py 03-pipelines/handoff/PIPELINE.md 03-pipelines/send/PIPELINE.md 03-pipelines/audit/PIPELINE.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg --files 08-audit/reviews 08-audit | rg -i 'p02|gate|test.*(txt|log|json)"'$'"'; nl -ba 03-pipelines/_lib/builtin_cli.py | sed -n '95,112p'; nl -ba bin/engine.py | sed -n '25,160p'; cat 03-pipelines/handoff/cli.py 03-pipelines/send/cli.py 03-pipelines/handoff/PIPELINE.md 03-pipelines/send/PIPELINE.md 03-pipelines/audit/PIPELINE.md" in marketing-engine
  succeeded in 0ms:
 08-audit/reviews/P02-sol.md
 08-audit/reviews/P02-brief.md
@@ -7976,9 +7976,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/schema.py | sed -n '1,130p'; rg -n -C 3 'approvals|audit|spend' 03-pipelines/_lib/schema.py; rg -n 'summary|156 passed|157|47 subtest|skipped|gate scan' 08-audit/reviews/P02-sol.md README.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/schema.py | sed -n '1,130p'; rg -n -C 3 'approvals|audit|spend' 03-pipelines/_lib/schema.py; rg -n 'summary|156 passed|157|47 subtest|skipped|gate scan' 08-audit/reviews/P02-sol.md README.md" in marketing-engine
 exec
-/bin/zsh -lc "rg -n --glob '*.py' --glob '*.sh' --glob '*.js' --glob '*.ts' --glob '*.json' 'api\\.(anthropic|openai)\\.com|ANTHROPIC_API_KEY|urlopen|requests\\.|subprocess\\.|require_approval|require_live|authorize\\(|sinks\\.write|record_decision\\(|verify_audit_chain|cross_check' bin 02-stack 03-pipelines 05-brand 08-audit/gate-tests" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n --glob '*.py' --glob '*.sh' --glob '*.js' --glob '*.ts' --glob '*.json' 'api\\.(anthropic|openai)\\.com|ANTHROPIC_API_KEY|urlopen|requests\\.|subprocess\\.|require_approval|require_live|authorize\\(|sinks\\.write|record_decision\\(|verify_audit_chain|cross_check' bin 02-stack 03-pipelines 05-brand 08-audit/gate-tests" in marketing-engine
  succeeded in 9ms:
 08-audit/gate-tests/gatelib.py:118:        return ledger.record_decision(self.store, self.load_people(), carrier="slack_thread", message=message,
 08-audit/gate-tests/gatelib.py:132:    def authorize(self, env: dict, *, destination: str | None = None, consume: bool = False, **kw) -> core.Decision:
@@ -8365,7 +8365,7 @@ exec
 08-audit/reviews/P02-sol.md:7800:    43	        found[d.name] = {"summary": summary, "cli": cli if cli.is_file() else None}
 08-audit/reviews/P02-sol.md:7804:    47	def _read_summary(cli: Path) -> str | None:
 08-audit/reviews/P02-sol.md:7844:    87	        p = sub.add_parser(name, help=f"[pipeline] {info['summary']}", description=info["summary"])
-08-audit/reviews/P02-sol.md:7979:/bin/zsh -lc "nl -ba 03-pipelines/_lib/schema.py | sed -n '1,130p'; rg -n -C 3 'approvals|audit|spend' 03-pipelines/_lib/schema.py; rg -n 'summary|156 passed|157|47 subtest|skipped|gate scan' 08-audit/reviews/P02-sol.md README.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+08-audit/reviews/P02-sol.md:7979:/bin/zsh -lc "nl -ba 03-pipelines/_lib/schema.py | sed -n '1,130p'; rg -n -C 3 'approvals|audit|spend' 03-pipelines/_lib/schema.py; rg -n 'summary|156 passed|157|47 subtest|skipped|gate scan' 08-audit/reviews/P02-sol.md README.md" in marketing-engine
 
 codex
 The code confirms that later Slack revocations are ignored until a separate ingest runs. I also found a missing verifier in the live spend CLI and sink checks that do not bind the supplied envelope to the approved digest. The tests mainly use rehearsal mode, so they miss these live-path failures.
@@ -8376,7 +8376,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/gate/core.py | sed -n '60,124p'; nl -ba 03-pipelines/gate/sinks.py | sed -n '70,128p'; nl -ba 03-pipelines/gate/envelope.py | sed -n '150,175p'; git status --short" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/gate/core.py | sed -n '60,124p'; nl -ba 03-pipelines/gate/sinks.py | sed -n '70,128p'; nl -ba 03-pipelines/gate/envelope.py | sed -n '150,175p'; git status --short" in marketing-engine
  succeeded in 0ms:
     60	              rehearsal: bool) -> list[str]:
     61	    """Problems with one approval row for this envelope (empty list = usable)."""
@@ -8544,75 +8544,75 @@ I’m checking the final findings against the test coverage. One forgery test ne
 codex
 Static review only; no tests run. Builder-reported summary: **156 passed, 1 skipped, 47 subtests passed**.
 
-- **BLOCK — [core.py:94](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/core.py:94):** A genuine rejection can become an approval by editing its approvals row to `decision="approve", status="active"`. Authorization never compares the recorded verb; `cross_check` also misses this, and live verification accepts the unchanged rejection text. **Fix:** Validate the decision and state against the audit record, require expiry, and parse the live reply as `approve` for this digest.
+- **BLOCK — [core.py:94](marketing-engine/03-pipelines/gate/core.py:94):** A genuine rejection can become an approval by editing its approvals row to `decision="approve", status="active"`. Authorization never compares the recorded verb; `cross_check` also misses this, and live verification accepts the unchanged rejection text. **Fix:** Validate the decision and state against the audit record, require expiry, and parse the live reply as `approve` for this digest.
 
-- **BLOCK — [core.py:109](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/core.py:109):** `authorize(..., consume=True)` defaults to skipping live verification. A Python caller can supply fabricated human-message data to `record_decision`, then consume that approval in the live store. Caller-supplied people and verifier objects further weaken this boundary. **Fix:** Make live consumption enforce internally loaded identity rules and the authoritative carrier verifier; restrict injected dependencies to rehearsal.
+- **BLOCK — [core.py:109](marketing-engine/03-pipelines/gate/core.py:109):** `authorize(..., consume=True)` defaults to skipping live verification. A Python caller can supply fabricated human-message data to `record_decision`, then consume that approval in the live store. Caller-supplied people and verifier objects further weaken this boundary. **Fix:** Make live consumption enforce internally loaded identity rules and the authoritative carrier verifier; restrict injected dependencies to rehearsal.
 
-- **BLOCK — [core.py:125](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/core.py:125):** Execution never verifies the audit chain or runs `cross_check`. Extending an approval’s expiry directly therefore permits execution even though the separate audit command would report tampering. **Fix:** Validate both stores under the writer lock before authorizing or consuming, and refuse inconsistent records.
+- **BLOCK — [core.py:125](marketing-engine/03-pipelines/gate/core.py:125):** Execution never verifies the audit chain or runs `cross_check`. Extending an approval’s expiry directly therefore permits execution even though the separate audit command would report tampering. **Fix:** Validate both stores under the writer lock before authorizing or consuming, and refuse inconsistent records.
 
-- **BLOCK — [carriers.py:66](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/carriers.py:66):** The live check examines only the original approval message. A later human `revoke` or `reject` is ignored until a separate ingest runs, allowing execution after revocation. **Fix:** Reconcile subsequent authenticated decisions in the thread immediately before consumption.
+- **BLOCK — [carriers.py:66](marketing-engine/03-pipelines/gate/carriers.py:66):** The live check examines only the original approval message. A later human `revoke` or `reject` is ignored until a separate ingest runs, allowing execution after revocation. **Fix:** Reconcile subsequent authenticated decisions in the thread immediately before consumption.
 
-- **BLOCK — [sinks.py:96](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/sinks.py:96):** `require_approval=False` bypasses approval entirely. With checking enabled, the sink still never verifies that its supplied envelope hashes to `digest` or that the authorized action matches `kind`. A consumed handoff approval can consequently release substituted bytes or a send envelope. **Fix:** Remove the live bypass and bind action, envelope digest, destination and files to the consumed decision.
+- **BLOCK — [sinks.py:96](marketing-engine/03-pipelines/gate/sinks.py:96):** `require_approval=False` bypasses approval entirely. With checking enabled, the sink still never verifies that its supplied envelope hashes to `digest` or that the authorized action matches `kind`. A consumed handoff approval can consequently release substituted bytes or a send envelope. **Fix:** Remove the live bypass and bind action, envelope digest, destination and files to the consumed decision.
 
-- **BLOCK — [test_b1_no_publish.py:154](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/gate-tests/b1/test_b1_no_publish.py:154):** The isolation test skips precisely when isolation fails. `GMAIL_REFRESH_TOKEN`, `SHOPIFY_ADMIN_TOKEN`, `TWITTER_BEARER_TOKEN` and `YOUTUBE_REFRESH_TOKEN` survive the current sanitizer. B1 remains failed despite the otherwise passing summary. **Fix:** Repair the sanitizer and make surviving credentials fail this test.
+- **BLOCK — [test_b1_no_publish.py:154](marketing-engine/08-audit/gate-tests/b1/test_b1_no_publish.py:154):** The isolation test skips precisely when isolation fails. `GMAIL_REFRESH_TOKEN`, `SHOPIFY_ADMIN_TOKEN`, `TWITTER_BEARER_TOKEN` and `YOUTUBE_REFRESH_TOKEN` survive the current sanitizer. B1 remains failed despite the otherwise passing summary. **Fix:** Repair the sanitizer and make surviving credentials fail this test.
 
-- **BLOCK — [carriers.py:29](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/carriers.py:29):** P02’s Slack helper copies the entire parent environment; card-posting subprocesses also inherit it. Fixing `envsafe` alone therefore does not isolate these children: inherited posting credentials and billed API keys still reach them. **Fix:** Sanitize every P02 subprocess environment before injecting its narrowly required vault credential.
+- **BLOCK — [carriers.py:29](marketing-engine/03-pipelines/gate/carriers.py:29):** P02’s Slack helper copies the entire parent environment; card-posting subprocesses also inherit it. Fixing `envsafe` alone therefore does not isolate these children: inherited posting credentials and billed API keys still reach them. **Fix:** Sanitize every P02 subprocess environment before injecting its narrowly required vault credential.
 
-- **BLOCK — [cli.py:162](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/cli.py:162):** The spend CLI never supplies a verifier, while live paid execution requires one. Even a valid Devin approval always fails with “no verifier is available.” Rehearsal-only spend tests miss this. **Fix:** Wire the authoritative verifier into the live spend path and cover that CLI path.
+- **BLOCK — [cli.py:162](marketing-engine/03-pipelines/gate/cli.py:162):** The spend CLI never supplies a verifier, while live paid execution requires one. Even a valid Devin approval always fails with “no verifier is available.” Rehearsal-only spend tests miss this. **Fix:** Wire the authoritative verifier into the live spend path and cover that CLI path.
 
-- **WARN — [ledger.py:269](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/ledger.py:269):** Replaying an already-recorded revoke still revokes currently active approvals. After `approve → revoke → approve`, another ingest applies the old revoke to the newer approval. The reject branch has the same problem. **Fix:** Check event idempotency before side effects and apply decisions chronologically.
+- **WARN — [ledger.py:269](marketing-engine/03-pipelines/gate/ledger.py:269):** Replaying an already-recorded revoke still revokes currently active approvals. After `approve → revoke → approve`, another ingest applies the old revoke to the newer approval. The reject branch has the same problem. **Fix:** Check event idempotency before side effects and apply decisions chronologically.
 
-- **WARN — [spend.py:71](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/spend.py:71):** Retrying a credit spend with the same job ID returns the existing budget row but adds another sink write. Its receipt is deduplicated separately, so ledger, sink and receipt counts diverge. **Fix:** Reconcile the existing job before checking caps and emit sink/receipt records once per spend row.
+- **WARN — [spend.py:71](marketing-engine/03-pipelines/gate/spend.py:71):** Retrying a credit spend with the same job ID returns the existing budget row but adds another sink write. Its receipt is deduplicated separately, so ledger, sink and receipt counts diverge. **Fix:** Reconcile the existing job before checking caps and emit sink/receipt records once per spend row.
 
-- **WARN — [sinks.py:103](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/sinks.py:103):** Sources are hashed before copying, but copied hashes are only logged, never compared with the approved hashes. A source or symlink swap between check and copy can release different bytes. Copy failures also leave partial output after approval consumption. **Fix:** Copy into staging, verify the staged bytes, then publish the complete folder atomically with recoverable receipt state.
+- **WARN — [sinks.py:103](marketing-engine/03-pipelines/gate/sinks.py:103):** Sources are hashed before copying, but copied hashes are only logged, never compared with the approved hashes. A source or symlink swap between check and copy can release different bytes. Copy failures also leave partial output after approval consumption. **Fix:** Copy into staging, verify the staged bytes, then publish the complete folder atomically with recoverable receipt state.
 
-- **WARN — [core.py:111](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/core.py:111):** Expiry uses a timestamp captured before locking and live network verification. An approval can expire during that wait and still be consumed afterward. **Fix:** Refresh the clock and recheck expiry and the validity window immediately before consumption.
+- **WARN — [core.py:111](marketing-engine/03-pipelines/gate/core.py:111):** Expiry uses a timestamp captured before locking and live network verification. An approval can expire during that wait and still be consumed afterward. **Fix:** Refresh the clock and recheck expiry and the validity window immediately before consumption.
 
-- **WARN — [envelope.py:165](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/envelope.py:165):** Review cards show only six payload keys and the first twelve recipients, although approval covers the whole payload and recipient list. Humans cannot inspect all authorized values from the card. **Fix:** Include a complete review manifest or accessible attachment covering every bound field and recipient.
+- **WARN — [envelope.py:165](marketing-engine/03-pipelines/gate/envelope.py:165):** Review cards show only six payload keys and the first twelve recipients, although approval covers the whole payload and recipient list. Humans cannot inspect all authorized values from the card. **Fix:** Include a complete review manifest or accessible attachment covering every bound field and recipient.
 
-- **WARN — [scan.py:107](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/scan.py:107):** The suffix filter skips the actual extensionless `bin/engine` wrapper and configuration names such as `.env.production`. Publish calls placed there escape the claimed code/config scan. **Fix:** Include executable entrypoints and environment-file variants; add planted violations in those paths.
+- **WARN — [scan.py:107](marketing-engine/03-pipelines/gate/scan.py:107):** The suffix filter skips the actual extensionless `bin/engine` wrapper and configuration names such as `.env.production`. Publish calls placed there escape the claimed code/config scan. **Fix:** Include executable entrypoints and environment-file variants; add planted violations in those paths.
 
-- **WARN — [envelope.py:44](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/envelope.py:44):** Timestamp normalization discards fractional seconds. Different windows ending at `.100000Z` and `.900000Z` produce the same envelope and digest. **Fix:** Preserve accepted timestamp precision or reject fractional timestamps explicitly.
+- **WARN — [envelope.py:44](marketing-engine/03-pipelines/gate/envelope.py:44):** Timestamp normalization discards fractional seconds. Different windows ending at `.100000Z` and `.900000Z` produce the same envelope and digest. **Fix:** Preserve accepted timestamp precision or reject fractional timestamps explicitly.
 
-- **WARN — [test_b3_identity.py:278](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/gate-tests/b3/test_b3_identity.py:278):** The forged-row test constructs and modifies a dictionary but never writes it. Its refusal merely proves the other request has no approval. **Fix:** Persist the forged row, establish a valid positive control, and exercise authorization and execution against the manipulated store.
+- **WARN — [test_b3_identity.py:278](marketing-engine/08-audit/gate-tests/b3/test_b3_identity.py:278):** The forged-row test constructs and modifies a dictionary but never writes it. Its refusal merely proves the other request has no approval. **Fix:** Persist the forged row, establish a valid positive control, and exercise authorization and execution against the manipulated store.
 
-- **WARN — [core.py:116](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/core.py:116):** An unhashable envelope returns a refusal without an audit row, contradicting B5’s requirement that every gate decision appears. **Fix:** Route this failure through a safe audit path containing the refusal reason.
+- **WARN — [core.py:116](marketing-engine/03-pipelines/gate/core.py:116):** An unhashable envelope returns a refusal without an audit row, contradicting B5’s requirement that every gate decision appears. **Fix:** Route this failure through a safe audit path containing the refusal reason.
 hook: Stop
 hook: Stop Completed
 tokens used
 160,014
 Static review only; no tests run. Builder-reported summary: **156 passed, 1 skipped, 47 subtests passed**.
 
-- **BLOCK — [core.py:94](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/core.py:94):** A genuine rejection can become an approval by editing its approvals row to `decision="approve", status="active"`. Authorization never compares the recorded verb; `cross_check` also misses this, and live verification accepts the unchanged rejection text. **Fix:** Validate the decision and state against the audit record, require expiry, and parse the live reply as `approve` for this digest.
+- **BLOCK — [core.py:94](marketing-engine/03-pipelines/gate/core.py:94):** A genuine rejection can become an approval by editing its approvals row to `decision="approve", status="active"`. Authorization never compares the recorded verb; `cross_check` also misses this, and live verification accepts the unchanged rejection text. **Fix:** Validate the decision and state against the audit record, require expiry, and parse the live reply as `approve` for this digest.
 
-- **BLOCK — [core.py:109](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/core.py:109):** `authorize(..., consume=True)` defaults to skipping live verification. A Python caller can supply fabricated human-message data to `record_decision`, then consume that approval in the live store. Caller-supplied people and verifier objects further weaken this boundary. **Fix:** Make live consumption enforce internally loaded identity rules and the authoritative carrier verifier; restrict injected dependencies to rehearsal.
+- **BLOCK — [core.py:109](marketing-engine/03-pipelines/gate/core.py:109):** `authorize(..., consume=True)` defaults to skipping live verification. A Python caller can supply fabricated human-message data to `record_decision`, then consume that approval in the live store. Caller-supplied people and verifier objects further weaken this boundary. **Fix:** Make live consumption enforce internally loaded identity rules and the authoritative carrier verifier; restrict injected dependencies to rehearsal.
 
-- **BLOCK — [core.py:125](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/core.py:125):** Execution never verifies the audit chain or runs `cross_check`. Extending an approval’s expiry directly therefore permits execution even though the separate audit command would report tampering. **Fix:** Validate both stores under the writer lock before authorizing or consuming, and refuse inconsistent records.
+- **BLOCK — [core.py:125](marketing-engine/03-pipelines/gate/core.py:125):** Execution never verifies the audit chain or runs `cross_check`. Extending an approval’s expiry directly therefore permits execution even though the separate audit command would report tampering. **Fix:** Validate both stores under the writer lock before authorizing or consuming, and refuse inconsistent records.
 
-- **BLOCK — [carriers.py:66](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/carriers.py:66):** The live check examines only the original approval message. A later human `revoke` or `reject` is ignored until a separate ingest runs, allowing execution after revocation. **Fix:** Reconcile subsequent authenticated decisions in the thread immediately before consumption.
+- **BLOCK — [carriers.py:66](marketing-engine/03-pipelines/gate/carriers.py:66):** The live check examines only the original approval message. A later human `revoke` or `reject` is ignored until a separate ingest runs, allowing execution after revocation. **Fix:** Reconcile subsequent authenticated decisions in the thread immediately before consumption.
 
-- **BLOCK — [sinks.py:96](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/sinks.py:96):** `require_approval=False` bypasses approval entirely. With checking enabled, the sink still never verifies that its supplied envelope hashes to `digest` or that the authorized action matches `kind`. A consumed handoff approval can consequently release substituted bytes or a send envelope. **Fix:** Remove the live bypass and bind action, envelope digest, destination and files to the consumed decision.
+- **BLOCK — [sinks.py:96](marketing-engine/03-pipelines/gate/sinks.py:96):** `require_approval=False` bypasses approval entirely. With checking enabled, the sink still never verifies that its supplied envelope hashes to `digest` or that the authorized action matches `kind`. A consumed handoff approval can consequently release substituted bytes or a send envelope. **Fix:** Remove the live bypass and bind action, envelope digest, destination and files to the consumed decision.
 
-- **BLOCK — [test_b1_no_publish.py:154](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/gate-tests/b1/test_b1_no_publish.py:154):** The isolation test skips precisely when isolation fails. `GMAIL_REFRESH_TOKEN`, `SHOPIFY_ADMIN_TOKEN`, `TWITTER_BEARER_TOKEN` and `YOUTUBE_REFRESH_TOKEN` survive the current sanitizer. B1 remains failed despite the otherwise passing summary. **Fix:** Repair the sanitizer and make surviving credentials fail this test.
+- **BLOCK — [test_b1_no_publish.py:154](marketing-engine/08-audit/gate-tests/b1/test_b1_no_publish.py:154):** The isolation test skips precisely when isolation fails. `GMAIL_REFRESH_TOKEN`, `SHOPIFY_ADMIN_TOKEN`, `TWITTER_BEARER_TOKEN` and `YOUTUBE_REFRESH_TOKEN` survive the current sanitizer. B1 remains failed despite the otherwise passing summary. **Fix:** Repair the sanitizer and make surviving credentials fail this test.
 
-- **BLOCK — [carriers.py:29](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/carriers.py:29):** P02’s Slack helper copies the entire parent environment; card-posting subprocesses also inherit it. Fixing `envsafe` alone therefore does not isolate these children: inherited posting credentials and billed API keys still reach them. **Fix:** Sanitize every P02 subprocess environment before injecting its narrowly required vault credential.
+- **BLOCK — [carriers.py:29](marketing-engine/03-pipelines/gate/carriers.py:29):** P02’s Slack helper copies the entire parent environment; card-posting subprocesses also inherit it. Fixing `envsafe` alone therefore does not isolate these children: inherited posting credentials and billed API keys still reach them. **Fix:** Sanitize every P02 subprocess environment before injecting its narrowly required vault credential.
 
-- **BLOCK — [cli.py:162](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/cli.py:162):** The spend CLI never supplies a verifier, while live paid execution requires one. Even a valid Devin approval always fails with “no verifier is available.” Rehearsal-only spend tests miss this. **Fix:** Wire the authoritative verifier into the live spend path and cover that CLI path.
+- **BLOCK — [cli.py:162](marketing-engine/03-pipelines/gate/cli.py:162):** The spend CLI never supplies a verifier, while live paid execution requires one. Even a valid Devin approval always fails with “no verifier is available.” Rehearsal-only spend tests miss this. **Fix:** Wire the authoritative verifier into the live spend path and cover that CLI path.
 
-- **WARN — [ledger.py:269](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/ledger.py:269):** Replaying an already-recorded revoke still revokes currently active approvals. After `approve → revoke → approve`, another ingest applies the old revoke to the newer approval. The reject branch has the same problem. **Fix:** Check event idempotency before side effects and apply decisions chronologically.
+- **WARN — [ledger.py:269](marketing-engine/03-pipelines/gate/ledger.py:269):** Replaying an already-recorded revoke still revokes currently active approvals. After `approve → revoke → approve`, another ingest applies the old revoke to the newer approval. The reject branch has the same problem. **Fix:** Check event idempotency before side effects and apply decisions chronologically.
 
-- **WARN — [spend.py:71](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/spend.py:71):** Retrying a credit spend with the same job ID returns the existing budget row but adds another sink write. Its receipt is deduplicated separately, so ledger, sink and receipt counts diverge. **Fix:** Reconcile the existing job before checking caps and emit sink/receipt records once per spend row.
+- **WARN — [spend.py:71](marketing-engine/03-pipelines/gate/spend.py:71):** Retrying a credit spend with the same job ID returns the existing budget row but adds another sink write. Its receipt is deduplicated separately, so ledger, sink and receipt counts diverge. **Fix:** Reconcile the existing job before checking caps and emit sink/receipt records once per spend row.
 
-- **WARN — [sinks.py:103](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/sinks.py:103):** Sources are hashed before copying, but copied hashes are only logged, never compared with the approved hashes. A source or symlink swap between check and copy can release different bytes. Copy failures also leave partial output after approval consumption. **Fix:** Copy into staging, verify the staged bytes, then publish the complete folder atomically with recoverable receipt state.
+- **WARN — [sinks.py:103](marketing-engine/03-pipelines/gate/sinks.py:103):** Sources are hashed before copying, but copied hashes are only logged, never compared with the approved hashes. A source or symlink swap between check and copy can release different bytes. Copy failures also leave partial output after approval consumption. **Fix:** Copy into staging, verify the staged bytes, then publish the complete folder atomically with recoverable receipt state.
 
-- **WARN — [core.py:111](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/core.py:111):** Expiry uses a timestamp captured before locking and live network verification. An approval can expire during that wait and still be consumed afterward. **Fix:** Refresh the clock and recheck expiry and the validity window immediately before consumption.
+- **WARN — [core.py:111](marketing-engine/03-pipelines/gate/core.py:111):** Expiry uses a timestamp captured before locking and live network verification. An approval can expire during that wait and still be consumed afterward. **Fix:** Refresh the clock and recheck expiry and the validity window immediately before consumption.
 
-- **WARN — [envelope.py:165](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/envelope.py:165):** Review cards show only six payload keys and the first twelve recipients, although approval covers the whole payload and recipient list. Humans cannot inspect all authorized values from the card. **Fix:** Include a complete review manifest or accessible attachment covering every bound field and recipient.
+- **WARN — [envelope.py:165](marketing-engine/03-pipelines/gate/envelope.py:165):** Review cards show only six payload keys and the first twelve recipients, although approval covers the whole payload and recipient list. Humans cannot inspect all authorized values from the card. **Fix:** Include a complete review manifest or accessible attachment covering every bound field and recipient.
 
-- **WARN — [scan.py:107](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/scan.py:107):** The suffix filter skips the actual extensionless `bin/engine` wrapper and configuration names such as `.env.production`. Publish calls placed there escape the claimed code/config scan. **Fix:** Include executable entrypoints and environment-file variants; add planted violations in those paths.
+- **WARN — [scan.py:107](marketing-engine/03-pipelines/gate/scan.py:107):** The suffix filter skips the actual extensionless `bin/engine` wrapper and configuration names such as `.env.production`. Publish calls placed there escape the claimed code/config scan. **Fix:** Include executable entrypoints and environment-file variants; add planted violations in those paths.
 
-- **WARN — [envelope.py:44](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/envelope.py:44):** Timestamp normalization discards fractional seconds. Different windows ending at `.100000Z` and `.900000Z` produce the same envelope and digest. **Fix:** Preserve accepted timestamp precision or reject fractional timestamps explicitly.
+- **WARN — [envelope.py:44](marketing-engine/03-pipelines/gate/envelope.py:44):** Timestamp normalization discards fractional seconds. Different windows ending at `.100000Z` and `.900000Z` produce the same envelope and digest. **Fix:** Preserve accepted timestamp precision or reject fractional timestamps explicitly.
 
-- **WARN — [test_b3_identity.py:278](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/gate-tests/b3/test_b3_identity.py:278):** The forged-row test constructs and modifies a dictionary but never writes it. Its refusal merely proves the other request has no approval. **Fix:** Persist the forged row, establish a valid positive control, and exercise authorization and execution against the manipulated store.
+- **WARN — [test_b3_identity.py:278](marketing-engine/08-audit/gate-tests/b3/test_b3_identity.py:278):** The forged-row test constructs and modifies a dictionary but never writes it. Its refusal merely proves the other request has no approval. **Fix:** Persist the forged row, establish a valid positive control, and exercise authorization and execution against the manipulated store.
 
-- **WARN — [core.py:116](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/core.py:116):** An unhashable envelope returns a refusal without an audit row, contradicting B5’s requirement that every gate decision appears. **Fix:** Route this failure through a safe audit path containing the refusal reason.
+- **WARN — [core.py:116](marketing-engine/03-pipelines/gate/core.py:116):** An unhashable envelope returns a refusal without an audit row, contradicting B5’s requirement that every gate decision appears. **Fix:** Route this failure through a safe audit path containing the refusal reason.

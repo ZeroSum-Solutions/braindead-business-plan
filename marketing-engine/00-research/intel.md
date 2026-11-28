@@ -189,5 +189,5 @@ Caveats: RSS covers 15 uploads and mixes Shorts with long videos, so the baselin
 - Outlier score method: https://outlierkit.com/resources/outlier-finder-tool/ , https://intercom.help/getvamos/en/articles/16934858-the-outlier-score
 - Plane API limits: https://developers.plane.so/api-reference/introduction
 - NotebookLM limits: https://elephas.app/blog/notebooklm-source-limits
-- Video briefs: `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/video-briefs/`
-- Prototype: `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/intel-prototypes/outlier_scan.py`
+- Video briefs: `marketing-engine/00-research/video-briefs/`
+- Prototype: `marketing-engine/00-research/intel-prototypes/outlier_scan.py`

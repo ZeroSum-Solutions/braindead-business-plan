@@ -9,7 +9,7 @@ This is the central local folder for the video research, literature, YouTube sou
 - `videos/`: captured Watch Later/Design inventories, full captions for 37 unique candidates, metadata/description links and timestamped cohort reviews.
 - `architecture/`: existing zs-design code audit and proposed build map.
 - `benchmarks/`: permitted owned/public-docs measurements and explicit exclusion of Refero/60fps benchmarking.
-- `tests/`: runnable offline checks and a source snapshot. Live service remains at `/Users/zero-suminc./projects/services/executor-pilot`; no credential values are copied here.
+- `tests/`: runnable offline checks and a source snapshot. Live service remains at `/Users/zerosum1/projects/services/executor-pilot`; no credential values are copied here.
 - `repository/`: primary source review of relevant public repositories. The user clarified that no repository watch was requested.
 
 The inventories are private account data. Full creator captions are local research material, not a redistribution license. The code and test snapshot contains our glue code and upstream references; vendor libraries/assets retain their original rights. Service credentials remain in ZS Vault/Executor.

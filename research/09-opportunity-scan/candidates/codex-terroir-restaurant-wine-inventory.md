@@ -10,7 +10,7 @@ Origin: Codex thread 01a1bf06 (2026-11-09 to 11-16); earlier wine threads 019fe5
 
 ## Links
 
-- Terroir pilot README: /Users/zero-suminc./projects/terroir-rebuild/README.md
+- Terroir pilot README: /Users/zerosum1/projects/terroir-rebuild/README.md
 - Vinify features: https://home.vinify.app/features/
 - InVintory hospitality: https://invintory.com/hospitality/
 - WineBox: https://github.com/jdrumgoole/winebox

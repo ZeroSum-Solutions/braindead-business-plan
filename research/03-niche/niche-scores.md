@@ -23,7 +23,7 @@ Also screened and not scored in full: agencies (38 kit rows; they resell what we
 
 ## What the kit holds (counts from local files)
 
-Source files: `/Users/zero-suminc./Inbox/misc/zs-business/2026-11/gtm-week/prospects/jewelry-crafts.csv` (82 rows) and `.../prospects/fitness-agencies.csv` (100 rows). Total 182. Counts below come from the CSVs and `reports/A-prospects.md`, `reports/B-prospects.md`.
+Source files: `/Users/zerosum1/Inbox/misc/zs-business/2026-11/gtm-week/prospects/jewelry-crafts.csv` (82 rows) and `.../prospects/fitness-agencies.csv` (100 rows). Total 182. Counts below come from the CSVs and `reports/A-prospects.md`, `reports/B-prospects.md`.
 
 | Segment | Rows | Of which `top=true` | Notes |
 |---|---|---|---|

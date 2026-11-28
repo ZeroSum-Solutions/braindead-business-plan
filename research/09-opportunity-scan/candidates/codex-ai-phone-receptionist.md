@@ -10,7 +10,7 @@ Origin: Codex thread 01a1b438 (2026-11-07), output 2026-11-11. Saved videos: 'Bu
 
 ## Links
 
-- Codex 30-idea doc (I02): /Users/zero-suminc./Documents/Codex/2026-11-06/hey-can-you-go-ahead-and/outputs/2026-11-11-youtube-repositories-and-business-ideas.md
+- Codex 30-idea doc (I02): /Users/zerosum1/Documents/Codex/2026-11-06/hey-can-you-go-ahead-and/outputs/2026-11-11-youtube-repositories-and-business-ideas.md
 - Dograh: https://github.com/dograh-hq/dograh
 - Pipecat: https://github.com/pipecat-ai/pipecat
 - LiveKit Agents: https://github.com/livekit/agents

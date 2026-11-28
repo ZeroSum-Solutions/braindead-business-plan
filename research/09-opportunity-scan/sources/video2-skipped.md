@@ -1,6 +1,6 @@
 # Video 2: items with no business angle (one line each)
 
-Transcript: `/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/sources/video2-transcript.txt`
+Transcript: `/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/sources/video2-transcript.txt`
 
 - PULP DAW (AlexAtFF/pulp-daw-public, 07:30-09:00): a native Windows music tool in C++20 and JUCE, AGPL-3.0, 63 stars, created 2026-11-09, last push 2026-11-10, 1 open issue (gh API, 2026-11-19; see `video2-evidence/github-repo-health-2026-11-19.txt`). It is a hobby music app on Windows; our customers and our Mac do not fit, and AGPL blocks resale. Skip.
 - Trillions visualizer (Emily Li, 09:00-10:30): a vibe-coded page that stacks a trillion dollars in $100 bills; reached a quarter million views on X per the host. A viral demo, not a product. The lesson (a simple visual can get reach) is marketing, not an offer. Skip.

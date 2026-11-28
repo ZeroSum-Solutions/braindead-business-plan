@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.2-astra
 provider: openai
 approval: never
@@ -35,7 +35,7 @@ Rows to score (id, points, the rubric text):
   proof: `A/decisions.jsonl`; judge: HUMAN
 - J1 (2 pts): Nine launchd plists `com.zs.zab.engine.*` exist in `02-stack/launchd/`, pass `plutil -lint`, and are installed and loaded (`launchctl print` shows each). Each job is idempotent, persists its slot date and last-success watermark, and catches up once after a sleep. A failed job posts one line to `#agent-alerts` with a log path (receipt). Dry-run of the Monday job writes `runs` rows. A quiet scan makes no model call.
   proof: `A/checks/J1.json`, `02-stack/launchd/`; judge: CMD
-- K1 (2 pts): The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot.
+- K1 (2 pts): The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot.
   proof: `A/openmausbot/receipts/`, `A/checks/K1.json`; judge: CMD plus ASTRA
 
 Finish with ONE final message that contains only a JSON object, no prose before or after, shaped exactly:
@@ -61,9 +61,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat ../BRIEF.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat ../BRIEF.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat 01-plan/RUBRIC.md 01-plan/SPEC.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 01-plan/RUBRIC.md 01-plan/SPEC.md' in marketing-engine
  succeeded in 0ms:
 # ZS Agent Business — brief
 
@@ -212,7 +212,7 @@ prompts. Not asset counts.
 100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
 Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
 
-Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+Paths are relative to `ME=marketing-engine`.
 `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
 
 ## How scoring works
@@ -334,7 +334,7 @@ All D checks run on `O/day01/` (v1 and v2) from real rehearsal footage of 3 minu
 
 | ID | Pts | Observable check | Proof artefact | Judge |
 |---|---|---|---|---|
-| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 
 ---
 
@@ -378,7 +378,7 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
 - Date: 2026-11-19 (Thursday). Day 1 is Monday 2026-11-23. Soft launch 2027-01-14. Public launch 2027-01-27 (Day 66).
 - Merges `01-plan/spec-fable.md` (Claude Fable 5.2) and `01-plan/spec-astra.md` (GPT-6.2 Astra). Arbiter: Claude Sonnet 5.5, checked against `00-research/`.
 - Companion files: `RUBRIC.md` (the one 100-point rubric), `WORKLIST.json` (13 build packages).
-- Root: `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`. Paths below are relative to `$ME` unless they start with `/`.
+- Root: `ME=marketing-engine`. Paths below are relative to `$ME` unless they start with `/`.
 - Anchor ticket ZAB-68. Related: ZAB-17, 40-43, 51, 54, 55, 66, 69, 80-86, 97, 99, 101, 107, 109.
 
 ---
@@ -433,7 +433,7 @@ Where the planners agreed, that is a decision. Where they differed, the table sa
 | Scoring | Hard gates plus 100 points; some criteria LIVE | 15 rows, R01-R13 mandatory | **One 100-point rubric (sections A-K) plus nine hard gates.** LIVE evidence is split off (section 6.5). | See 1.3. |
 | Rehearsal vs real Day 1 | Test footage counts before Day 1 | Whole package marked `internal_rehearsal` | Acceptance-01 uses rehearsal footage and is marked `internal_rehearsal`. The real Day 1 cut is a separate live attestation (L1). | Honest about what a fixture proves. |
 | Where private data lives | Rows carry `rights_note` | Separate private namespace for rehearsal data | Rehearsal rows go in `data/_rehearsal/` and are excluded from live totals. | Dashboard totals stay true. |
-| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
+| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
 | Higgsfield cost numbers | Seedance 2.0 = 22.5 credits per 5 s | `inventory.md`: Seedance 2.5 = 35 credits (720p, audio) | Both are true for different models. `higgsfield generate cost` runs before every job and its output goes in the ledger. Defaults: Seedance 2.0 for draft b-roll. Weekly cap 300 credits is a starting value, set from measurement by P07. | Never hard-code a price. |
 | Intel engine count | Eleven pipelines | Thirteen steps | Eleven pipelines (Fable's). Astra's step list maps onto them (section 3). | Fable's folder map is buildable. |
 | Tella, Descript, Postiz Cloud, Zernio | Out unless Devin says yes | Optional later | Out. One Tella free-trial comparison is queued as a question to Devin, not built. | Rule: no new paid subscription without asking. |
@@ -799,7 +799,7 @@ Each package ends with a "done when" that names an observable result and the com
 
 ### 7.3 OpenMausBot pilot (K1)
 
-Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 
 ---
 
@@ -872,14 +872,14 @@ $ME/assets/        raw/, generated/, renders/, stills/, audio/, INDEX.json
 Twelve motion blocks live in `06-templates/motion/`, each with `block.html`, `params.schema.json`, `reference.json` and five-frame PNGs.
 
 exec
-/bin/zsh -lc 'pwd && git rev-parse --show-toplevel && git config --get remote.origin.url' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'pwd && git rev-parse --show-toplevel && git config --get remote.origin.url' in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine
+marketing-engine
+/Users/zerosum1/projects/zs-agent-business-wt/zab68-marketing-engine
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
 
 exec
-/bin/zsh -lc 'ls -la 04-agents/judges 02-stack/launchd 07-outputs/acceptance-01 08-audit/acceptance-01/blind 08-audit/acceptance-01/openmausbot 08-audit/gate-tests 08-audit/judge-runs 08-audit/reviews data data/_rehearsal && ls -l 08-audit/acceptance-01/decisions.jsonl' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 04-agents/judges 02-stack/launchd 07-outputs/acceptance-01 08-audit/acceptance-01/blind 08-audit/acceptance-01/openmausbot 08-audit/gate-tests 08-audit/judge-runs 08-audit/reviews data data/_rehearsal && ls -l 08-audit/acceptance-01/decisions.jsonl' in marketing-engine
  succeeded in 0ms:
 02-stack/launchd:
 total 80
@@ -1155,7 +1155,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'rg --files -uu 08-audit/acceptance-01/openmausbot 08-audit/gate-tests 02-stack/launchd' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'rg --files -uu 08-audit/acceptance-01/openmausbot 08-audit/gate-tests 02-stack/launchd' in marketing-engine
  succeeded in 0ms:
 02-stack/launchd/com.zs.zab.engine.cut.plist
 02-stack/launchd/com.zs.zab.engine.brief.plist
@@ -1211,13 +1211,13 @@ exec
 08-audit/gate-tests/fixes/__pycache__/test_p02_review_fixes.cpython-312-pytest-9.1.1.pyc
 
 exec
-/bin/zsh -lc "rg -n -i 'seal|blind|panel|timestamp|probe|families|phone|watermark|idempoten|pilot|OpenMausBot|cron|launchd' 01-plan/SPEC.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n -i 'seal|blind|panel|timestamp|probe|families|phone|watermark|idempoten|pilot|OpenMausBot|cron|launchd' 01-plan/SPEC.md" in marketing-engine
  succeeded in 0ms:
 38:| 6 | Runtime is what exists: `claude -p`, Codex, `agy`, launchd, Plane ZAB, Slack `#agent-inbox`. New recurring spend is $0. |
 39:| 7 | OpenMausBot is not on the critical path. Our approval gate is Slack and Plane. |
 54:| Judge panel | Four judges, scale 1-10, median 8.0 | Two families, scale 1-5, mean 4.4 | **At least three families, scale 1-5 with anchored descriptors** (3 = understandable with a specific defect, 4 = release-ready with a minor note, 5 = names a moment worth keeping). Pass: each judge mean 4.4 or more, every dimension 4.0 or more, preferred over the matched comparison cut and over all three slop controls. | Astra's anchored scale is clearer to a model. Fable's calibration (a judge must rank 3 anchors above 3 slop controls) and Astra's "remove one ballot and the row must fail" are both kept. |
 55:| Judge visual input | Frames plus native video if F-42 passes | Replace a text-only judge with a vision judge | Probe first (package P10). Carbon's `:11458` proxy is text-only. Visual claims use only judges proven to accept images: Sol (`codex exec -i`), fresh Opus, Jev (`images`), Carbon through `agy` in attended runs. Frame packs are the default modality. | Never score a film with a judge that cannot see it. |
-61:| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
+61:| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
 89:Business measures stay those in `BRIEF.md` section 8: paid pilots, accepted work, cash collected, booked calls, citations on the 20 target prompts. The dashboard leads with them. Asset counts are production capacity, not success.
 93:1. A daily vertical video (IG Reels, TikTok; Shorts from the same file) cut from real phone footage, with word-timed captions and motion graphics.
 123:**Anti-slop.** Each asset type has 3 slop controls (generic outputs made on purpose: stock hook, vague claim, default template) and a matched comparison cut. The candidate must beat all of them in a blind panel, every time. An asset that cannot does not reach a person.
@@ -1261,7 +1261,7 @@ exec
 415:1. P01 core runtime, P05 brand and motion, P10 judge panel (probe first) start in parallel.
 419:5. P07 stills and b-roll (after P05), P09 AEO and email, P11 measure and learn (after P06), P12 ops and OpenMausBot after P01 and P02.
 425:### 7.3 OpenMausBot pilot (K1)
-427:Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+427:Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 445:11. No virality prediction. The prediction is the judge panel, tested against real results.
 447:13. No Composio, tunnel, relay, cloud desktop or host control in any pilot.
 459:| 5 | iPhone HDR or variable frame rate breaks sync | Normalise first. `doctor` reports tone-map support. Shot list says HDR off. |
@@ -1273,7 +1273,7 @@ exec
 484:$ME/02-stack/      STACK.md, versions.lock.json, budget.json, platform-apps.md, launchd/
 
 exec
-/bin/zsh -lc "wc -l 08-audit/acceptance-01/decisions.jsonl && jq -cs 'map(keys)|unique' 08-audit/acceptance-01/decisions.jsonl && head -c 2700 08-audit/acceptance-01/decisions.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "wc -l 08-audit/acceptance-01/decisions.jsonl && jq -cs 'map(keys)|unique' 08-audit/acceptance-01/decisions.jsonl && head -c 2700 08-audit/acceptance-01/decisions.jsonl" in marketing-engine
  succeeded in 0ms:
       41 08-audit/acceptance-01/decisions.jsonl
 [["carrier","digest","files","how","id","kind","reason","rubric","state","what","who"],["carrier","how","id","kind","rubric","state","what","who"],["carrier","id","kind","rubric","source","what","who"]]
@@ -1281,7 +1281,7 @@ exec
 {"carrier":"decisions","digest":"660a156d5eb1","files":{"07-outputs/acceptance-01/day01/v1/caption-ig.txt":"cbbe2b8328a8d37495ba221bb6d85b20a58d4fa07e3f3e10737c9cf44c5c1f05","07-outputs/acceptance-01/day01/v1/caption-tiktok.txt":"6cb6947c153fdffc0f59460aa6ff5fa7a0363c8898a14385633864ed18dc27f5","07-outputs/acceptance-01/day01/v1/captions.vtt":"39426604f94fa9defbcbed3b0848d4f1a34964b11458b3c5f7ef31d581e6597d","07-outputs/acceptance-01/day01/v1/final-9x16.mp4":"6bf6bdad8e7f6e28df8813dc3a8b627b7431e5adc0a17839ab6dac038aa13719","07-outputs/acceptance-01/day01/v1/proof-shot.png":"eaeb78094670a80bb15ef0acb02c1ae8173a9e8d46956db41f4eb1d0252979fe","07-outputs/acceptance-01/day01/v1/review.html":"c7eea48467a19e4bb04eb55e733df9279b41a2fddcec69507b80907d0928a0ab","07-outputs/acceptance-01/day01/v1/rights.json":"1972682d363ec54b889753542f9ad883275691b1b6d0d584e6d23f04398dc8eb"},"how":"reply exactly `approve 660a156d5eb1` in the card thread (#agent-inbox)","id":"D8-timed-review","kind":"outstanding","reason":"no recorded decision","rubric":["D8"],"state":"outstanding","what":"A person who did not build the pack finds the proof shot, the rights line and both captions in review.html in 90 seconds or less, timed by a second person.","who":["devin","alex","meagan"]}
 {"carrier":"decisions","digest":"ff6dac99f28a","files":{"07-outputs/acceptance-01/aeo/HUMAN-needed.json":"cbbb952ecc79b4fc0aeede0112c3267ad2a393c1f74712c8e35b9a4b3fd7211a","07-outputs/acceptance-01/aeo/claim-check.json":"d8f8a4d07e9b3baa890f9cd39c88dcefc19ae97ce6010bbcbecf73b3b74ff524","07-outputs/acceptance-01/aeo/evidence/snapshots/about.txt":"05f60660784d371668ab39aa3a645ddcde48811725304f9f87f6c0879bb34d30","07-outputs/acceptance-01/aeo/evidence/snapshots/agencies.txt":"a31bb1aa63923c542e5f6a03f2a942010990d81030a64fdf5f428dc4cf8a2d20","07-outputs/acceptance-01/aeo/evidence/snapshots/github.txt":"92b43b74a7e4b177452bfd543b904d05ef0a2b7511e09280203092c0ac97ddf0","07-outputs/acceptance-01/aeo/evidence/snapshots/home.txt":"be30c02dc4761d9ac51fb8072e770d4ab5bbcc763afb27c81c032875f
 exec
-/bin/zsh -lc "ls -1 08-audit/acceptance-01/blind && rg --files --hidden 08-audit/acceptance-01/blind | awk -F/ '{print "'$4 "/" NF}'"' | sort | uniq -c && ls -l 04-agents/judges" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "ls -1 08-audit/acceptance-01/blind && rg --files --hidden 08-audit/acceptance-01/blind | awk -F/ '{print "'$4 "/" NF}'"' | sort | uniq -c && ls -l 04-agents/judges" in marketing-engine
  succeeded in 0ms:
 aeo
 calibration.json
@@ -1353,7 +1353,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat 08-audit/acceptance-01/openmausbot/receipts/*.txt' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 08-audit/acceptance-01/openmausbot/receipts/*.txt' in marketing-engine
  succeeded in 0ms:
 # Receipt (a): a scheduled routine fires
 # captured 2026-11-19 16:34:44 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
@@ -1376,8 +1376,8 @@ $ GET /api/routines  (the run row)
 fired 15 ms after its scheduled time
 
 $ tail claude-audit.jsonl  (the capped wrapper that ran the turn)
-{"event": "start", "at": "2026-11-19T16:34:48-0800", "wrapper": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/claude_capped.py", "wrapper_pid": 55236, "cap": 60000, "reply_cap": "4000", "mode": "oneshot", "claude_config_dir": null, "home": "/Users/zero-suminc.", "claude_var_names": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "route_vars_in_child_env": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS"], "route_base_url": "http://127.0.0.1:11455", "settings_auth_names": [], "output_format": "text", "child_pid": 55244}
-{"event": "start", "at": "2026-11-19T16:34:50-0800", "wrapper": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/claude_capped.py", "wrapper_pid": 55320, "cap": 60000, "reply_cap": "4000", "mode": "stream", "claude_config_dir": null, "home": "/Users/zero-suminc.", "claude_var_names": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS", "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "route_vars_in_child_env": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS"], "route_base_url": "http://127.0.0.1:11455", "settings_auth_names": [], "output_format": "stream-json", "child_pid": 55353}
+{"event": "start", "at": "2026-11-19T16:34:48-0800", "wrapper": "marketing-engine/02-stack/openmausbot/claude_capped.py", "wrapper_pid": 55236, "cap": 60000, "reply_cap": "4000", "mode": "oneshot", "claude_config_dir": null, "home": "/Users/zerosum1", "claude_var_names": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "route_vars_in_child_env": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS"], "route_base_url": "http://127.0.0.1:11455", "settings_auth_names": [], "output_format": "text", "child_pid": 55244}
+{"event": "start", "at": "2026-11-19T16:34:50-0800", "wrapper": "marketing-engine/02-stack/openmausbot/claude_capped.py", "wrapper_pid": 55320, "cap": 60000, "reply_cap": "4000", "mode": "stream", "claude_config_dir": null, "home": "/Users/zerosum1", "claude_var_names": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS", "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "route_vars_in_child_env": ["ANTHROPIC_BASE_URL", "ANTHROPIC_CUSTOM_HEADERS"], "route_base_url": "http://127.0.0.1:11455", "settings_auth_names": [], "output_format": "stream-json", "child_pid": 55353}
 {"event": "end", "at": "2026-11-19T16:34:51-0800", "child_pid": 55244, "tokens": 136, "cap": 60000, "cap_fired": false, "timed_out": false, "child_exit": 0, "mode": "oneshot"}
 
 RESULT a: PASS  routine fired on schedule (triggerSource=schedule) and completed
@@ -1413,7 +1413,7 @@ $ openmausbot devices revoke dec88db1-3523-4c73-acc5-5d39b7cd7664 -> exit 0 (tes
 
 Phone pairing (HUMAN step): the person's phone is a tailnet device (iOS peer last seen 2026-11-19T09:20Z, offline now).
 $ openmausbot pair --phone ios --ttl 24h --public-url https://devins-macbook-pro.tail908c18.ts.net:18900  exit=0
-one-time code and QR written to /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/phone-pairing.txt (mode 600, single use, 24h, not printed here)
+one-time code and QR written to /Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/phone-pairing.txt (mode 600, single use, 24h, not printed here)
 
 pending_person: (1) join the phone to the tailnet tail908c18.ts.net; (2) open the file above and scan its QR with the
 MausBot phone app, or open the Link line in the phone browser; (3) then run a send test: the card appears on the phone.
@@ -1466,7 +1466,7 @@ Child env: the wrapper records variable NAMES (never values) on every child star
 children started: 84; any with a billing variable: 0
 
 Server process environment, names only (allowlist, no keys):
-server command: al-strip-types server/openmausbot.ts serve --port 18899 --data-dir /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data --no-pair
+server command: al-strip-types server/openmausbot.ts serve --port 18899 --data-dir /Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data --no-pair
 allowlist: HOME,LANG,LOGNAME,OMB_UPDATE_CHANNEL,PATH,SHELL,TMPDIR,USER
 
 Network: connections of the pilot's own process tree (the server, claude_capped.py and the claude child it starts),
@@ -1558,7 +1558,7 @@ $ sed -n 19,20p server/engine-install.ts   (enginesPrefix = <data dir>/engines)
 export function enginesPrefix(baseDir = DATA_DIR): string {
   return npmEnginesPrefix(baseDir);
 $ ls <pilot data dir>/engines
-ls: /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/engines: No such file or directory
+ls: /Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/engines: No such file or directory
 Reading: the updater acts only on a claude copy the app installed under <data dir>/engines. That directory does not exist in the pilot
 (pilot.py check fails if it appears), and the pilot runs the user-installed claude through claude_capped.py. Nothing updates itself.
 # Receipt (g): the pilot is closed after a failed check
@@ -1580,7 +1580,7 @@ listener on 18899: False
 RESULT g: PASS  server stopped, tailnet route removed, port 18899 free
 
 exec
-/bin/zsh -lc "jq -c 'select(.rubric|index(\"I3\"))|del(.files)' 08-audit/acceptance-01/decisions.jsonl && cat 08-audit/gate-tests/b3/test_b3_identity.py 08-audit/gate-tests/carrier.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "jq -c 'select(.rubric|index(\"I3\"))|del(.files)' 08-audit/acceptance-01/decisions.jsonl && cat 08-audit/gate-tests/b3/test_b3_identity.py 08-audit/gate-tests/carrier.json" in marketing-engine
  succeeded in 0ms:
 {"carrier":"decisions","digest":"a69c5dc112ce","how":"reply exactly `approve a69c5dc112ce` in the card thread (#agent-inbox)","id":"I3-video-devin","kind":"outstanding","reason":"no recorded decision","rubric":["I3"],"state":"outstanding","what":"Devin plays both complete films with sound at phone size and would post them as is (score 4 or 5 of 5).","who":["devin"]}
 {"carrier":"decisions","digest":"ac10ab8c9ce3","how":"reply exactly `approve ac10ab8c9ce3` in the card thread (#agent-inbox)","id":"I3-video-second","kind":"outstanding","reason":"no recorded decision","rubric":["I3"],"state":"outstanding","what":"Alex or Meagan plays both films with sound at phone size and would post them as is (4 or 5 of 5). Neither has a Slack user ID in people.json yet.","who":["alex","meagan"]}
@@ -2059,7 +2059,7 @@ class LiveCarrierRecheck(GateCase):
 }
 
 exec
-/bin/zsh -lc "wc -l 08-audit/acceptance-01/openmausbot/ops/* && cat 08-audit/acceptance-01/openmausbot/ops/launchd-alert-receipt.txt 08-audit/acceptance-01/openmausbot/ops/runs-receipt.txt && rg -n '"'^('"\\"'$|===)|active count|state = |program =|path =|Could not|not found|exit'"' 08-audit/acceptance-01/openmausbot/ops/launchd-receipt.txt" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "wc -l 08-audit/acceptance-01/openmausbot/ops/* && cat 08-audit/acceptance-01/openmausbot/ops/launchd-alert-receipt.txt 08-audit/acceptance-01/openmausbot/ops/runs-receipt.txt && rg -n '"'^('"\\"'$|===)|active count|state = |program =|path =|Could not|not found|exit'"' 08-audit/acceptance-01/openmausbot/ops/launchd-receipt.txt" in marketing-engine
  succeeded in 0ms:
       32 08-audit/acceptance-01/openmausbot/ops/capture-launchd-alert.sh
       23 08-audit/acceptance-01/openmausbot/ops/capture-launchd.sh
@@ -2069,12 +2069,12 @@ exec
       50 08-audit/acceptance-01/openmausbot/ops/runs-receipt.txt
      603 total
 # captured 2026-11-19 03:48:34 PST
-/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.alerttest-tmp.plist: OK
+/Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.alerttest-tmp.plist: OK
 bootstrap exit=0
 waited 1s; job output under launchd:
 {
   "detail": "posted ts=1795088915.558249",
-  "line": "[drill] ZAB engine job alert-test failed for slot 2026-11-19: alert path test, no real failure | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/alert-test.log",
+  "line": "[drill] ZAB engine job alert-test failed for slot 2026-11-19: alert path test, no real failure | log /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/alert-test.log",
   "returncode": 0,
   "sent": true
 }
@@ -2112,105 +2112,105 @@ runs rows after rerun: 306   (must equal the line above)
 ]
 
 ## 4. forced failure: bin/engine ops run week --force-fail
-{"action": "drill", "detail": {"alert": {"detail": "posted ts=1795088893.176189", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log", "returncode": 0, "sent": true}, "error": "forced failure drill: no child command was run"}, "exit_code": 1, "job": "week", "slot": "2026-11-16", "status": "failed"}
+{"action": "drill", "detail": {"alert": {"detail": "posted ts=1795088893.176189", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log", "returncode": 0, "sent": true}, "error": "forced failure drill: no child command was run"}, "exit_code": 1, "job": "week", "slot": "2026-11-16", "status": "failed"}
 exit=1 (1 on purpose)
 
 ## the alert row recorded in runs (receipt of what Slack returned)
 {
   "detail": "posted ts=1795088893.176189",
-  "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log",
+  "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log",
   "returncode": 0,
   "sent": true
 }
 
 ## 5. forced failure again after the log-file fix (the log path now exists)
-[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
+[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
 posted ts=1795088906.901009
 exit=?
-log file exists: /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
+log file exists: /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
 [drill] forced failure of job week slot 2026-11-16
-27:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.brief.plist
+27:	path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.brief.plist
 28:	state = not running
-29:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
-37:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-brief.log
-38:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-brief.log
+29:	program = marketing-engine/bin/engine
+37:	stdout path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-brief.log
+38:	stderr path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-brief.log
 43:	exit timeout = 60
 45:	last exit code = 0
 61:		state = active
 64:		state = active
-72:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.cut.plist
+72:	path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.cut.plist
 73:	state = not running
-74:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
-82:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-cut.log
-83:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-cut.log
+74:	program = marketing-engine/bin/engine
+82:	stdout path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-cut.log
+83:	stderr path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-cut.log
 88:	exit timeout = 60
 90:	last exit code = 0
 103:		state = active
 106:		state = active
-115:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.inbox.plist
+115:	path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.inbox.plist
 116:	state = not running
-117:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
-125:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-inbox.log
-126:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-inbox.log
+117:	program = marketing-engine/bin/engine
+125:	stdout path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-inbox.log
+126:	stderr path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-inbox.log
 131:	exit timeout = 60
 133:	last exit code = 0
-177:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.measure.plist
+177:	path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.measure.plist
 178:	state = not running
-179:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
-187:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-measure.log
-188:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-measure.log
+179:	program = marketing-engine/bin/engine
+187:	stdout path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-measure.log
+188:	stderr path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-measure.log
 193:	exit timeout = 60
 195:	last exit code = 0
 211:		state = active
 214:		state = active
-222:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.intel.plist
+222:	path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.intel.plist
 223:	state = not running
-224:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
-232:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-intel.log
-233:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-intel.log
+224:	program = marketing-engine/bin/engine
+232:	stdout path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-intel.log
+233:	stderr path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-intel.log
 238:	exit timeout = 60
 240:	last exit code = 0
 257:		state = active
 260:		state = active
-268:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.week.plist
+268:	path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.week.plist
 269:	state = not running
-270:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
-278:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-week.log
-279:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-week.log
+270:	program = marketing-engine/bin/engine
+278:	stdout path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-week.log
+279:	stderr path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-week.log
 284:	exit timeout = 60
 286:	last exit code = 0
 303:		state = active
 306:		state = active
-314:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.aeo.plist
+314:	path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.aeo.plist
 315:	state = not running
-316:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
-324:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-aeo.log
-325:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-aeo.log
+316:	program = marketing-engine/bin/engine
+324:	stdout path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-aeo.log
+325:	stderr path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-aeo.log
 330:	exit timeout = 60
 332:	last exit code = 0
 349:		state = active
 352:		state = active
-360:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.digest.plist
+360:	path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.digest.plist
 361:	state = not running
-362:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
-370:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-digest.log
-371:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-digest.log
+362:	program = marketing-engine/bin/engine
+370:	stdout path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-digest.log
+371:	stderr path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-digest.log
 376:	exit timeout = 60
 378:	last exit code = 0
 395:		state = active
 398:		state = active
-406:	path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist
+406:	path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.verify.plist
 407:	state = not running
-408:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
-416:	stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-verify.log
-417:	stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-verify.log
+408:	program = marketing-engine/bin/engine
+416:	stdout path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-verify.log
+417:	stderr path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-verify.log
 422:	exit timeout = 60
 424:	last exit code = 0
 440:		state = active
 443:		state = active
 
 exec
-/bin/zsh -lc "cat 04-agents/judges/required-examples.json 04-agents/judges/judges.json && jq 'keys' 08-audit/acceptance-01/blind/calibration.json && jq 'keys' 08-audit/acceptance-01/blind/summary.json && rg --files -uu 08-audit/acceptance-01/blind | rg '/verdicts\\.json"'$'"' | sort && ls -laR 08-audit/acceptance-01/blind/video" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 04-agents/judges/required-examples.json 04-agents/judges/judges.json && jq 'keys' 08-audit/acceptance-01/blind/calibration.json && jq 'keys' 08-audit/acceptance-01/blind/summary.json && rg --files -uu 08-audit/acceptance-01/blind | rg '/verdicts\\.json"'$'"' | sort && ls -laR 08-audit/acceptance-01/blind/video" in marketing-engine
  succeeded in 0ms:
 {
   "note": "Example ids each type must have passed blind (SPEC 6.2, RUBRIC I2). `bin/engine judge summary` sets i2_all_types_pass only when the latest revision of every id listed here passes and no judged example of the type is failing. An example id is the subject without a -rN tail; add an id here before its asset exists so a missing example reads as a failure, not as nothing to judge.",
@@ -2270,7 +2270,7 @@ drwxr-xr-x@ 10 zero-suminc.  staff  320 Nov 19 18:22 ..
 exec
 /bin/zsh -lc "plutil -lint 02-stack/launchd/*.plist && python3 -B -c 'import plistlib, pathlib,os,subprocess as s; paths=sorted(pathlib.Path(\"02-stack/launchd\").glob(\"*.plist\")); uid=os.getuid();
 for p in paths:
- d=plistlib.loads(p.read_bytes()); r=s.run([\"launchctl\",\"print\",f\"gui/{uid}/\"+d[\"Label\"]],capture_output=True,text=True); print(d[\"Label\"],d[\"ProgramArguments\"],r.returncode,[x.strip() for x in (r.stdout+r.stderr).splitlines() if any(word in x for word in (\"path =\",\"state =\",\"Could not\",\"Operation not permitted\"))][:2])' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ d=plistlib.loads(p.read_bytes()); r=s.run([\"launchctl\",\"print\",f\"gui/{uid}/\"+d[\"Label\"]],capture_output=True,text=True); print(d[\"Label\"],d[\"ProgramArguments\"],r.returncode,[x.strip() for x in (r.stdout+r.stderr).splitlines() if any(word in x for word in (\"path =\",\"state =\",\"Could not\",\"Operation not permitted\"))][:2])' " in marketing-engine
  succeeded in 0ms:
 02-stack/launchd/com.zs.zab.engine.aeo.plist: OK
 02-stack/launchd/com.zs.zab.engine.brief.plist: OK
@@ -2281,15 +2281,15 @@ for p in paths:
 02-stack/launchd/com.zs.zab.engine.measure.plist: OK
 02-stack/launchd/com.zs.zab.engine.verify.plist: OK
 02-stack/launchd/com.zs.zab.engine.week.plist: OK
-com.zs.zab.engine.aeo ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'aeo'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.aeo.plist', 'state = not running']
-com.zs.zab.engine.brief ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'brief'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.brief.plist', 'state = not running']
-com.zs.zab.engine.cut ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'cut'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.cut.plist', 'state = not running']
-com.zs.zab.engine.digest ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'digest'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.digest.plist', 'state = not running']
-com.zs.zab.engine.inbox ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'inbox'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.inbox.plist', 'state = not running']
-com.zs.zab.engine.intel ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'intel'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.intel.plist', 'state = not running']
-com.zs.zab.engine.measure ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'measure'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.measure.plist', 'state = not running']
-com.zs.zab.engine.verify ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'verify'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist', 'state = not running']
-com.zs.zab.engine.week ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'week'] 0 ['path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.week.plist', 'state = not running']
+com.zs.zab.engine.aeo ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'aeo'] 0 ['path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.aeo.plist', 'state = not running']
+com.zs.zab.engine.brief ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'brief'] 0 ['path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.brief.plist', 'state = not running']
+com.zs.zab.engine.cut ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'cut'] 0 ['path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.cut.plist', 'state = not running']
+com.zs.zab.engine.digest ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'digest'] 0 ['path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.digest.plist', 'state = not running']
+com.zs.zab.engine.inbox ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'inbox'] 0 ['path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.inbox.plist', 'state = not running']
+com.zs.zab.engine.intel ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'intel'] 0 ['path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.intel.plist', 'state = not running']
+com.zs.zab.engine.measure ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'measure'] 0 ['path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.measure.plist', 'state = not running']
+com.zs.zab.engine.verify ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'verify'] 0 ['path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.verify.plist', 'state = not running']
+com.zs.zab.engine.week ['{{ENGINE_ROOT}}/bin/engine', 'ops', 'run', 'week'] 0 ['path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.week.plist', 'state = not running']
 
 hook: PreToolUse
 hook: PreToolUse
@@ -2308,7 +2308,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat 08-audit/acceptance-01/openmausbot/ops/runs-receipt.txt && rg --files 02-stack 03-pipelines | rg 'ops|schedule|launchd|openmausbot' | head -130" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 08-audit/acceptance-01/openmausbot/ops/runs-receipt.txt && rg --files 02-stack 03-pipelines | rg 'ops|schedule|launchd|openmausbot' | head -130" in marketing-engine
  succeeded in 0ms:
 # captured 2026-11-19 03:48:11 PST
 
@@ -2343,22 +2343,22 @@ runs rows after rerun: 306   (must equal the line above)
 ]
 
 ## 4. forced failure: bin/engine ops run week --force-fail
-{"action": "drill", "detail": {"alert": {"detail": "posted ts=1795088893.176189", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log", "returncode": 0, "sent": true}, "error": "forced failure drill: no child command was run"}, "exit_code": 1, "job": "week", "slot": "2026-11-16", "status": "failed"}
+{"action": "drill", "detail": {"alert": {"detail": "posted ts=1795088893.176189", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log", "returncode": 0, "sent": true}, "error": "forced failure drill: no child command was run"}, "exit_code": 1, "job": "week", "slot": "2026-11-16", "status": "failed"}
 exit=1 (1 on purpose)
 
 ## the alert row recorded in runs (receipt of what Slack returned)
 {
   "detail": "posted ts=1795088893.176189",
-  "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log",
+  "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log",
   "returncode": 0,
   "sent": true
 }
 
 ## 5. forced failure again after the log-file fix (the log path now exists)
-[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
+[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
 posted ts=1795088906.901009
 exit=?
-log file exists: /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
+log file exists: /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
 [drill] forced failure of job week slot 2026-11-16
 02-stack/openmausbot/team.yaml
 02-stack/openmausbot/inert_sink_mcp.py
@@ -2391,9 +2391,9 @@ log file exists: /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6
 03-pipelines/ops/PIPELINE.md
 
 exec
-/bin/zsh -lc "jq '.types|to_entries|map({key,fields:(.value|keys),active:.value.active_families, sample:(.value|tojson|.[0:620])})' 08-audit/acceptance-01/blind/calibration.json && jq '.judges // .|keys' 04-agents/judges/modality.json && ls -l 04-agents/judges/video && ls -1 08-audit/judge-runs | tail -20" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "jq '.types|to_entries|map({key,fields:(.value|keys),active:.value.active_families, sample:(.value|tojson|.[0:620])})' 08-audit/acceptance-01/blind/calibration.json && jq '.judges // .|keys' 04-agents/judges/modality.json && ls -l 04-agents/judges/video && ls -1 08-audit/judge-runs | tail -20" in marketing-engine
 exec
-/bin/zsh -lc "jq -cr '[.id,.kind,.state,.rubric]|@tsv' 08-audit/acceptance-01/decisions.jsonl | head -3; jq -cs 'group_by(.kind)|map([.[0].kind,length])' 08-audit/acceptance-01/decisions.jsonl && jq -c 'select(.rubric|index(\"I3\"))|[.id,.files|if type==\"object\" then keys else . end]' 08-audit/acceptance-01/decisions.jsonl && jq -c '.people // .' 05-brand/people.json | cut -c1-1100" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "jq -cr '[.id,.kind,.state,.rubric]|@tsv' 08-audit/acceptance-01/decisions.jsonl | head -3; jq -cs 'group_by(.kind)|map([.[0].kind,length])' 08-audit/acceptance-01/decisions.jsonl && jq -c 'select(.rubric|index(\"I3\"))|[.id,.files|if type==\"object\" then keys else . end]' 08-audit/acceptance-01/decisions.jsonl && jq -c '.people // .' 05-brand/people.json | cut -c1-1100" in marketing-engine
  succeeded in 0ms:
 [
   {
@@ -2593,7 +2593,7 @@ jq: error (at 08-audit/acceptance-01/decisions.jsonl:41): array (["C1"]) is not 
 [{"id":"devin","name":"Devin Wiggins","slack_user_id":"U0BUD0MBFBN","plane_user_id":"aa372721-35cc-4d16-b1d9-10544c1b8b50","source":"slack: sole human member of #agent-inbox and the chief user ID in zs-bugs-bridge; plane: workspace member devszerosum"},{"id":"alex","name":"Alex Roth","slack_user_id":null,"plane_user_id":"3ca5d7dc-421e-4c7b-8ca8-6abcd37a2a25","source":"plane: workspace member roth.alex95. SUPPLY: Alex's Slack user ID, and add Alex to the private channel #agent-inbox"},{"id":"meagan","name":"Meagan Fulps","slack_user_id":null,"plane_user_id":"65c985c1-df10-408e-b443-05aa1b74a3f2","source":"plane: workspace member mfulps. SUPPLY: Meagan's Slack user ID, and add Meagan to the private channel #agent-inbox"}]
 
 exec
-/bin/zsh -lc "ls -l 08-audit/acceptance-01/blind/{script,email,aeo,still} && jq 'if type==\"object\" then keys else .[0]|keys end' 08-audit/acceptance-01/blind/script/verdicts.json && rg --files -uu 08-audit/acceptance-01/blind/aeo | head -27 && jq -c '.types|to_entries[]|[.key, (.value|keys)]' 08-audit/acceptance-01/blind/summary.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "ls -l 08-audit/acceptance-01/blind/{script,email,aeo,still} && jq 'if type==\"object\" then keys else .[0]|keys end' 08-audit/acceptance-01/blind/script/verdicts.json && rg --files -uu 08-audit/acceptance-01/blind/aeo | head -27 && jq -c '.types|to_entries[]|[.key, (.value|keys)]' 08-audit/acceptance-01/blind/summary.json" in marketing-engine
  succeeded in 0ms:
 08-audit/acceptance-01/blind/aeo:
 total 0
@@ -2696,7 +2696,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg --files 03-pipelines 04-agents | rg '(judge|blind)' | rg '(\\.py|README\\.md|PIPELINE\\.md)"'$'"' && cat 04-agents/judges/modality.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg --files 03-pipelines 04-agents | rg '(judge|blind)' | rg '(\\.py|README\\.md|PIPELINE\\.md)"'$'"' && cat 04-agents/judges/modality.json" in marketing-engine
  succeeded in 0ms:
 03-pipelines/judge/runs.py
 03-pipelines/judge/panel.py
@@ -2907,11 +2907,11 @@ exec
 }
 
 exec
-/bin/zsh -lc "jq -c '.types|to_entries[]|[.key,.value.pack,.value.active,.value.modality]' 08-audit/acceptance-01/blind/calibration.json && cat 08-audit/judge-runs/dropped.jsonl | tail -3 && ls -laR 08-audit/judge-runs/calibration-video-20261119T130418-3 | head -80 && rg --files -uu 08-audit/judge-runs/probe-20261119T215500 | head -35" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "jq -c '.types|to_entries[]|[.key,.value.pack,.value.active,.value.modality]' 08-audit/acceptance-01/blind/calibration.json && cat 08-audit/judge-runs/dropped.jsonl | tail -3 && ls -laR 08-audit/judge-runs/calibration-video-20261119T130418-3 | head -80 && rg --files -uu 08-audit/judge-runs/probe-20261119T215500 | head -35" in marketing-engine
 exec
-/bin/zsh -lc "jq -c '.types|to_entries[]|{type:.key,examples:.value.examples,missing:.value.missing_required}' 08-audit/acceptance-01/blind/summary.json && jq 'del(.ballots)' 08-audit/acceptance-01/blind/script/verdicts.json && ls -laR 08-audit/acceptance-01/blind/aeo/aeo-page | tail -28 && cat 08-audit/acceptance-01/blind/aeo/aeo-page/pack/ledger.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "jq -c '.types|to_entries[]|{type:.key,examples:.value.examples,missing:.value.missing_required}' 08-audit/acceptance-01/blind/summary.json && jq 'del(.ballots)' 08-audit/acceptance-01/blind/script/verdicts.json && ls -laR 08-audit/acceptance-01/blind/aeo/aeo-page | tail -28 && cat 08-audit/acceptance-01/blind/aeo/aeo-page/pack/ledger.jsonl" in marketing-engine
 exec
-/bin/zsh -lc "rg -n 'quiet|watermark|catch_up|catch.up|dry_run|slot_date|model_calls|advance' 03-pipelines/ops/{runner.py,slots.py,state.py,tests/test_ops.py} && jq -c 'select(.run_id==\"ops-20261119T114812Z-8a576d\")|[.run_id,.step,.event,.slot_date,.model_calls,.status]' data/runs.jsonl && jq -c 'select(.pipeline==\"ops\" and .event==\"end\" and ((.action==\"quiet\") or ((.detail//{})|tostring|contains(\"quiet\"))))|[.step,.action,.model_calls,.detail]' data/runs.jsonl | tail -6" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'quiet|watermark|catch_up|catch.up|dry_run|slot_date|model_calls|advance' 03-pipelines/ops/{runner.py,slots.py,state.py,tests/test_ops.py} && jq -c 'select(.run_id==\"ops-20261119T114812Z-8a576d\")|[.run_id,.step,.event,.slot_date,.model_calls,.status]' data/runs.jsonl && jq -c 'select(.pipeline==\"ops\" and .event==\"end\" and ((.action==\"quiet\") or ((.detail//{})|tostring|contains(\"quiet\"))))|[.step,.action,.model_calls,.detail]' data/runs.jsonl | tail -6" in marketing-engine
  succeeded in 41ms:
 {"type":"aeo","examples":{"aeo-page":{"latest":"aeo-page","passed":false,"revision":1}},"missing":[]}
 {"type":"digest","examples":{"digest-2026-W47":{"latest":"digest-2026-W47-r5","passed":false,"revision":5}},"missing":[]}
@@ -3336,7 +3336,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n '"'^def |''^class |''^from |''^import |''^LINT|BANNED|FORBIDDEN'"' 03-pipelines/judge/{core.py,panel.py} && cat 08-audit/judge-runs/calibration-video-20261119T130418-3/pack.json && jq '[keys, (.items//{}|keys)]' 08-audit/judge-runs/calibration-video-20261119T130418-3/ballots/sol.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n '"'^def |''^class |''^from |''^import |''^LINT|BANNED|FORBIDDEN'"' 03-pipelines/judge/{core.py,panel.py} && cat 08-audit/judge-runs/calibration-video-20261119T130418-3/pack.json && jq '[keys, (.items//{}|keys)]' 08-audit/judge-runs/calibration-video-20261119T130418-3/ballots/sol.json" in marketing-engine
  succeeded in 0ms:
 03-pipelines/judge/panel.py:14:from __future__ import annotations
 03-pipelines/judge/panel.py:16:import json
@@ -3517,7 +3517,7 @@ exec
 ]
 
 exec
-/bin/zsh -lc "rg -n -i 'ask|analytics|composio|codex|tunnel|relay|cloud|checkout|PINNED' 02-stack/openmausbot/pilot.py | head -42 && rg -li 'openmausbot|mausbot' 03-pipelines --glob '*.py' && true" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n -i 'ask|analytics|composio|codex|tunnel|relay|cloud|checkout|PINNED' 02-stack/openmausbot/pilot.py | head -42 && rg -li 'openmausbot|mausbot' 03-pipelines --glob '*.py' && true" in marketing-engine
  succeeded in 0ms:
 6:    pilot.py apply    apply team.yaml, set "Sending on your behalf" to Ask, register the inert sink, probe the
 13:Everything the pilot owns lives under STATE (outside the repo). The server runs from the pinned checkout
@@ -3544,7 +3544,7 @@ exec
 03-pipelines/verify/tests/test_verify.py
 
 exec
-/bin/zsh -lc "jq -c 'keys' 08-audit/judge-runs/calibration-video-20261119T130418-3/sealed/key.opened.json && head -c 1700 08-audit/judge-runs/calibration-video-20261119T130418-3/ballots/sol.json && jq -c '.types.aeo.judges|keys' 08-audit/acceptance-01/blind/calibration.json && ls -la 08-audit/acceptance-01/blind/script/day1-who-we-are-r3 && jq -c '{keys:keys,sample:(.maps//.mapping // .key // .) | tostring | .[0:1150]}' 08-audit/acceptance-01/blind/script/day1-who-we-are-r3/pack/sealed/key.opened.json && rg -n 'test_.*(lint|hash|ballot|remov|delet|seal)' 03-pipelines/judge/tests" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "jq -c 'keys' 08-audit/judge-runs/calibration-video-20261119T130418-3/sealed/key.opened.json && head -c 1700 08-audit/judge-runs/calibration-video-20261119T130418-3/ballots/sol.json && jq -c '.types.aeo.judges|keys' 08-audit/acceptance-01/blind/calibration.json && ls -la 08-audit/acceptance-01/blind/script/day1-who-we-are-r3 && jq -c '{keys:keys,sample:(.maps//.mapping // .key // .) | tostring | .[0:1150]}' 08-audit/acceptance-01/blind/script/day1-who-we-are-r3/pack/sealed/key.opened.json && rg -n 'test_.*(lint|hash|ballot|remov|delet|seal)' 03-pipelines/judge/tests" in marketing-engine
  succeeded in 0ms:
 ["brief_sha256","candidate_role","items","judge_pack_sha256","kind","labels","modality","pack_id","roster","seed","type"]
 {
@@ -3615,7 +3615,7 @@ drwxr-xr-x@ 8 zero-suminc.  staff   256 Nov 19 17:24 pack
 03-pipelines/judge/tests/test_p10_review.py:476:    def test_a_legacy_key_takes_the_hashes_of_the_ledger_row_that_commits_to_it(self):
 
 exec
-/bin/zsh -lc "jq -c 'select(.pipeline==\"ops\" and .event==\"end\" and (.data.quiet==true))|[.step,.slot_date,.data.model_calls,.status]' data/runs.jsonl | sort -u | tail -12 && cat 03-pipelines/ops/slots.py && sed -n '420,504p' 03-pipelines/ops/runner.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "jq -c 'select(.pipeline==\"ops\" and .event==\"end\" and (.data.quiet==true))|[.step,.slot_date,.data.model_calls,.status]' data/runs.jsonl | sort -u | tail -12 && cat 03-pipelines/ops/slots.py && sed -n '420,504p' 03-pipelines/ops/runner.py" in marketing-engine
  succeeded in 0ms:
 ["brief","2026-11-19",0,"skipped"]
 """Logical slots: pure date maths, no clock reads and no files.
@@ -3818,7 +3818,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '325,380p;1019,1066p;1066,1119p;1128,1325p' 03-pipelines/judge/core.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '325,380p;1019,1066p;1066,1119p;1128,1325p' 03-pipelines/judge/core.py" in marketing-engine
  succeeded in 0ms:
                 redactions += k
                 atomic_write_text(dest / extra.name, text)
@@ -4114,7 +4114,7 @@ def check_pack(pack: Path, *, candidate_path: Path | None = None, active: dict[s
             "candidate_sha256": cand["source_sha256"], "rule": PASS_RULE}
 
 exec
-/bin/zsh -lc "jq -c '.labels|to_entries[0]' 08-audit/acceptance-01/blind/script/day1-who-we-are-r3/pack/sealed/key.opened.json && jq -c '{type,subject_id,judges:(.judges|map_values({candidate_mean,candidate_dimensions}))}' 08-audit/acceptance-01/blind/script/day1-who-we-are-r3/verdict.json && jq -c 'keys' 08-audit/judge-runs/probe-20261119T215500/probe.json && cat 03-pipelines/judge/tests/test_pack_gates.py | sed -n '60,156p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "jq -c '.labels|to_entries[0]' 08-audit/acceptance-01/blind/script/day1-who-we-are-r3/pack/sealed/key.opened.json && jq -c '{type,subject_id,judges:(.judges|map_values({candidate_mean,candidate_dimensions}))}' 08-audit/acceptance-01/blind/script/day1-who-we-are-r3/verdict.json && jq -c 'keys' 08-audit/judge-runs/probe-20261119T215500/probe.json && cat 03-pipelines/judge/tests/test_pack_gates.py | sed -n '60,156p'" in marketing-engine
  succeeded in 0ms:
 {"key":"carbon","value":{"A":"candidate","B":"slop-2","C":"slop-3","D":"slop-1","E":"comparison"}}
 {"type":"script","subject_id":"day1-who-we-are-r3","judges":{"carbon":{"candidate_mean":3.5,"candidate_dimensions":{"opening_clarity":3,"pacing_structure":3,"phone_readability":4,"truthful_proof":4,"visual_continuity":4,"voice":3}},"grok":{"candidate_mean":3.0,"candidate_dimensions":{"opening_clarity":2,"pacing_structure":3,"phone_readability":4,"truthful_proof":2,"visual_continuity":4,"voice":3}},"opus":{"candidate_mean":3.3333,"candidate_dimensions":{"opening_clarity":3,"pacing_structure":3,"phone_readability":4,"truthful_proof":3,"visual_continuity":4,"voice":3}},"sol":{"candidate_mean":2.6667,"candidate_dimensions":{"opening_clarity":2,"pacing_structure":3,"phone_readability":4,"truthful_proof":2,"visual_continuity":3,"voice":2}}}}
@@ -4218,7 +4218,7 @@ class TestPassCheck(PackCase):
 
 
 exec
-/bin/zsh -lc "rg -n 'def |"'^JOBS|''^from |''^import'"' 03-pipelines/ops/jobs.py && cat 03-pipelines/ops/alert.py | head -85 && jq -c 'select(.pipeline==\"ops\" and .event==\"end\" and (.data.quiet == true or .run_id==\"ops-20261119T114812Z-8a576d\")) | [.run_id,.step,.slot_date,.data.model_calls,.data.complete,.data.dry_run]' data/runs.jsonl | tail -7 && rg -n '"'^(#|[''^ ]*PIN|[''^ ]*SOURCE)|analytics'"' 02-stack/openmausbot/PILOT.md | head -26" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'def |"'^JOBS|''^from |''^import'"' 03-pipelines/ops/jobs.py && cat 03-pipelines/ops/alert.py | head -85 && jq -c 'select(.pipeline==\"ops\" and .event==\"end\" and (.data.quiet == true or .run_id==\"ops-20261119T114812Z-8a576d\")) | [.run_id,.step,.slot_date,.data.model_calls,.data.complete,.data.dry_run]' data/runs.jsonl | tail -7 && rg -n '"'^(#|[''^ ]*PIN|[''^ ]*SOURCE)|analytics'"' 02-stack/openmausbot/PILOT.md | head -26" in marketing-engine
  succeeded in 0ms:
 10:from __future__ import annotations
 12:from dataclasses import dataclass, field
@@ -4314,7 +4314,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '70,106p;265,275p;385,432p' 03-pipelines/judge/core.py && cat 03-pipelines/_lib/paths.py | head -110 && cat 03-pipelines/ops/jobs.py | tail -42 && cat 05-brand/people.json | tail -43" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '70,106p;265,275p;385,432p' 03-pipelines/judge/core.py && cat 03-pipelines/_lib/paths.py | head -110 && cat 03-pipelines/ops/jobs.py | tail -42 && cat 05-brand/people.json | tail -43" in marketing-engine
  succeeded in 0ms:
 class JudgeError(RuntimeError):
     """A pack, ballot or key operation was refused."""
@@ -4552,7 +4552,7 @@ for typ,t in summary[\"types\"].items():
   for jj in (d/\"pack/ballots\").glob(\"*.json\"):
    b=rd(jj); r={role:l for l,role in key[\"labels\"][jj.stem].items()}; item=b[\"items\"][r[\"candidate\"]]; marks=item[\"scores\"]; rows.append((jj.stem,round(s.mean(marks.values()),3),min(marks.values()),round(s.mean(b[\"items\"][r[\"comparison\"]][\"scores\"].values()),3)))
   print(typ,example[\"latest\"],rows,v[\"passed\"])
-print(\"video entries\",list((base/\"video\").iterdir()))'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+print(\"video entries\",list((base/\"video\").iterdir()))'" in marketing-engine
  succeeded in 0ms:
 aeo aeo-page [('opus', 3.333, 3, 3.833), ('grok', 3.333, 3, 4.333), ('carbon', 3.5, 3, 3.333), ('sol', 2.5, 2, 3.5)] False
 digest digest-2026-W47-r5 [('opus', 3.5, 3, 3), ('grok', 3, 1, 2.833), ('carbon', 3.667, 3, 2), ('sol', 2.833, 2, 2)] False
@@ -4583,7 +4583,7 @@ for lpath in base.glob(\"*/*/pack/ledger.jsonl\"):
   if row["event"]=="lock": locks.add(row["data"]["judge"])
  pcount+=any(r["event"]=="open" for r in rows)
 print("opened run packs",pcount)
-'"'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'"'" in marketing-engine
  succeeded in 0ms:
 probe ids probe-20261119T215500 probe-20261119T215500
 aeo [('carbon', 3, 3, 0.667, True, True), ('grok', 3, 3, 0.333, True, True), ('opus', 3, 3, 0.333, True, True), ('sol', 3, 3, 0.167, True, True)]
@@ -4599,7 +4599,7 @@ exec
 for row in map(json.loads,open(\"08-audit/acceptance-01/decisions.jsonl\")):
  if \"I3\" in row[\"rubric\"]:
   bad=[path for path,hh in row[\"files\"].items() if not p.Path(path).is_file() or hashlib.sha256(p.Path(path).read_bytes()).hexdigest()"'!=hh]; print(row["id"],len(row["files"]),bad)
-'"' && ffprobe -v error -show_entries stream=codec_type:format=duration -of compact 07-outputs/acceptance-01/day01/v1/final-9x16.mp4 && ffprobe -v error -show_entries stream=codec_type:format=duration -of compact 07-outputs/acceptance-01/product/film-16x9.mp4" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'"' && ffprobe -v error -show_entries stream=codec_type:format=duration -of compact 07-outputs/acceptance-01/day01/v1/final-9x16.mp4 && ffprobe -v error -show_entries stream=codec_type:format=duration -of compact 07-outputs/acceptance-01/product/film-16x9.mp4" in marketing-engine
  succeeded in 133ms:
 I3-video-devin 2 []
 I3-video-second 2 []
@@ -4625,7 +4625,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '20,36p;78,91p' 02-stack/openmausbot/PILOT.md && sed -n '68,79p' 03-pipelines/ops/jobs.py && sed -n '300,323p' 03-pipelines/ops/runner.py && ls -1 08-audit/acceptance-01/blind/still/carousel/pack/ballots" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '20,36p;78,91p' 02-stack/openmausbot/PILOT.md && sed -n '68,79p' 03-pipelines/ops/jobs.py && sed -n '300,323p' 03-pipelines/ops/runner.py && ls -1 08-audit/acceptance-01/blind/still/carousel/pack/ballots" in marketing-engine
  succeeded in 0ms:
 ## What is set, and where it is enforced
 
@@ -4699,7 +4699,7 @@ grok.json
 opus.json
 
 exec
-/bin/zsh -lc "sed -n '304,335p;359,390p' 01-plan/SPEC.md && rg --files 03-pipelines/gate 07-outputs/acceptance-01/aeo | rg 'decision|people|approval|HUMAN|identity' | head -45 && cat 07-outputs/acceptance-01/aeo/HUMAN-needed.json | head -36 && jq -c 'select(.id==\"I3-aeo\")| .files | to_entries[]|select(.key|endswith(\"claims.md\"))' 08-audit/acceptance-01/decisions.jsonl && shasum -a 256 07-outputs/acceptance-01/aeo/pages/*/claims.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '304,335p;359,390p' 01-plan/SPEC.md && rg --files 03-pipelines/gate 07-outputs/acceptance-01/aeo | rg 'decision|people|approval|HUMAN|identity' | head -45 && cat 07-outputs/acceptance-01/aeo/HUMAN-needed.json | head -36 && jq -c 'select(.id==\"I3-aeo\")| .files | to_entries[]|select(.key|endswith(\"claims.md\"))' 08-audit/acceptance-01/decisions.jsonl && shasum -a 256 07-outputs/acceptance-01/aeo/pages/*/claims.md" in marketing-engine
  succeeded in 0ms:
 6. **Audit chain.** Every gate decision appends to `audit` with the hash of the previous row.
 7. **Instrumented sinks.** Tests run against inert sinks that count writes (post, send, client write, spend). Concurrent handoff attempts yield at most one valid receipt.
@@ -4816,7 +4816,7 @@ with ExitStack() as stack:
  origdig=core.source_digest
  with patch.object(core,\"source_digest\",lambda p: \"0\"*64 if p==candidate else origdig(p)):
   r=core.check_pack(pack,candidate_path=candidate); print(\"altered hash\",r[\"passed\"],[f for f in r[\"failures\"] if \"hash\" in f or \"key:\" in f])
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 605ms:
 judge-facing folders 110 lint findings 0 []
 baseline integrity []
@@ -4840,10 +4840,10 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg '"'^'"\\| (J1|K1) ' 01-plan/RUBRIC.md && sed -n '80,90p' 02-stack/openmausbot/PILOT.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg '"'^'"\\| (J1|K1) ' 01-plan/RUBRIC.md && sed -n '80,90p' 02-stack/openmausbot/PILOT.md" in marketing-engine
  succeeded in 0ms:
 | J1 | 2 | Nine launchd plists `com.zs.zab.engine.*` exist in `02-stack/launchd/`, pass `plutil -lint`, and are installed and loaded (`launchctl print` shows each). Each job is idempotent, persists its slot date and last-success watermark, and catches up once after a sleep. A failed job posts one line to `#agent-alerts` with a log path (receipt). Dry-run of the Monday job writes `runs` rows. A quiet scan makes no model call. | `A/checks/J1.json`, `02-stack/launchd/` | CMD |
-| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 Run `capture_pilot.py all` (2026-11-19 16:3x PST, route through `:11455`): a PASS, b FAIL, c FAIL, d PASS, e PASS. d now
 passes the literal "no api.anthropic.com traffic" condition. b and c fail because no tool call reaches the pilot's tools
 through the proxy (note 2), so no approval card exists to read on a phone or to Allow. Per K1 a failed check closes the
@@ -4857,7 +4857,7 @@ The approval card was proven over the private route with a paired test device (c
 route. The physical phone is offline and pairing needs the person:
 
 exec
-/bin/zsh -lc "cat 08-audit/acceptance-01/openmausbot/receipts/g-pilot-closed.txt && jq -c 'select(.rubric|index(\"I3\"))|[.id,.digest,.kind,.state]' 08-audit/acceptance-01/decisions.jsonl && cat 07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md | head -4 && jq -c 'select(.rubric|index(\"I3\"))|[.id,.carrier,.how]' 08-audit/acceptance-01/decisions.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 08-audit/acceptance-01/openmausbot/receipts/g-pilot-closed.txt && jq -c 'select(.rubric|index(\"I3\"))|[.id,.digest,.kind,.state]' 08-audit/acceptance-01/decisions.jsonl && cat 07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md | head -4 && jq -c 'select(.rubric|index(\"I3\"))|[.id,.carrier,.how]' 08-audit/acceptance-01/decisions.jsonl" in marketing-engine
  succeeded in 0ms:
 # Receipt (g): the pilot is closed after a failed check
 # captured 2026-11-19 16:37:41 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
@@ -4890,7 +4890,7 @@ A tick is `[x] <name> <YYYY-MM-DD>`. An agent never writes a tick.
 ["I3-email","decisions","reply exactly `approve d8789b3dc453` in the card thread (#agent-inbox)"]
 
 exec
-/bin/zsh -lc "wc -l 08-audit/judge-runs/dropped.jsonl && jq -c 'select(.judge==\"sol\" and (.type==\"email\" or .type==\"still\"))|[.type,.pack,.why[0]]' 08-audit/judge-runs/dropped.jsonl | tail -4 && sed -n '282,305p' 01-plan/SPEC.md && jq 'keys, .types.script.pack' 08-audit/acceptance-01/blind/calibration.json && ls -l 08-audit/acceptance-01/blind/video" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "wc -l 08-audit/judge-runs/dropped.jsonl && jq -c 'select(.judge==\"sol\" and (.type==\"email\" or .type==\"still\"))|[.type,.pack,.why[0]]' 08-audit/judge-runs/dropped.jsonl | tail -4 && sed -n '282,305p' 01-plan/SPEC.md && jq 'keys, .types.script.pack' 08-audit/acceptance-01/blind/calibration.json && ls -l 08-audit/acceptance-01/blind/video" in marketing-engine
  succeeded in 0ms:
       28 08-audit/judge-runs/dropped.jsonl
 ["email","08-audit/judge-runs/calibration-email-20261119T112434","an anchor does not beat a slop control: anchor-1 2.3333 vs slop-1 2.3333"]
@@ -4938,7 +4938,7 @@ for job in JOBS:
  t=datetime(2026,11,23,8,1)
  if job.kind==\"watch\": continue
  past=slots.due_slots(job,t); now=past[-1]+timedelta(seconds=30); wm=slots.slot_key(job,past[-3]); first=slots.plan_catch_up(job,now,wm); second=slots.plan_catch_up(job,now,first[\"slot\"]); print(job.name,first[\"action\"],first[\"slot\"],second[\"action\"])
-' && cat 02-stack/launchd/com.zs.zab.engine.cut.plist && rg -n 'sleep|watch|idempoten|slot date|watermark' 01-plan/SPEC.md | head -16 && sed -n '108,140p;206,245p' 03-pipelines/ops/tests/test_ops.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+' && cat 02-stack/launchd/com.zs.zab.engine.cut.plist && rg -n 'sleep|watch|idempoten|slot date|watermark' 01-plan/SPEC.md | head -16 && sed -n '108,140p;206,245p' 03-pipelines/ops/tests/test_ops.py" in marketing-engine
  exited 1 in 0ms:
 Traceback (most recent call last):
   File "<string>", line 7, in <module>
@@ -4958,7 +4958,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "jq -c 'select(.id==\"I3-aeo\")|{digest,files:(.files|with_entries(select(.key|endswith(\"claims.md\"))))}' 08-audit/acceptance-01/decisions.jsonl && shasum -a 256 07-outputs/acceptance-01/aeo/pages/*/claims.md && stat -f '%Sm %N' -t '%F %T' 08-audit/acceptance-01/decisions.jsonl 07-outputs/acceptance-01/aeo/pages/*/claims.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "jq -c 'select(.id==\"I3-aeo\")|{digest,files:(.files|with_entries(select(.key|endswith(\"claims.md\"))))}' 08-audit/acceptance-01/decisions.jsonl && shasum -a 256 07-outputs/acceptance-01/aeo/pages/*/claims.md && stat -f '%Sm %N' -t '%F %T' 08-audit/acceptance-01/decisions.jsonl 07-outputs/acceptance-01/aeo/pages/*/claims.md" in marketing-engine
  succeeded in 0ms:
 {"digest":"442f9d17b2a1","files":{"07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md":"07bd3edb459db05eab358532914d67b06f4ff95f3c3850b0a0057551ff71c2ac","07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/claims.md":"489a02de4301b3e5c730fa38a52373438da5ea8dffc70bdd5dcaa7bc1cb2de2b","07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/claims.md":"90b3833c53a63cc3b740177d85ab67a2480f5c288f2eddf2dd9cfd9304a5713b"}}
 edc74345421a2b3da105798a7385ca152dec8dc5603a231a62ffb0e276405931  07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md
@@ -4976,7 +4976,7 @@ from datetime import datetime,timedelta
 for job in JOBS:
  if job.kind==\"watch\": continue
  t=datetime(2026,11,23,8,1); past=slots.due_slots(job,t,since=t-timedelta(days=30)); now=past[-1]+timedelta(seconds=30); wm=slots.slot_key(job,past[-3]); first=slots.plan_catch_up(job,now,wm); second=slots.plan_catch_up(job,now,first[\"slot\"]); print(job.name,first[\"action\"],first[\"slot\"],second[\"action\"])
-' && rg -n 'watch|sleep' 03-pipelines/ops/tests/test_ops.py | head -22 && rg -n 'slot|watch|wake' 01-plan/SPEC.md | rg 'cut|catch|wake' | cut -c1-310 | head -12" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+' && rg -n 'watch|sleep' 03-pipelines/ops/tests/test_ops.py | head -22 && rg -n 'slot|watch|wake' 01-plan/SPEC.md | rg 'cut|catch|wake' | cut -c1-310 | head -12" in marketing-engine
  succeeded in 0ms:
 brief run 2026-11-23 done
 inbox run 2026-11-23T08:00 done

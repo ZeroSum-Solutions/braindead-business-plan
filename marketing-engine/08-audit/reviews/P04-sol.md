@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -11,7 +11,7 @@ reasoning summaries: none
 session id: 01a1f44d-e7b5-7081-823c-e97a70e8c7fb
 --------
 user
-Read /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P04-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
+Read marketing-engine/08-audit/reviews/P04-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
 codex
 I’ll read the review brief and project rules, then check the requested files and report concrete findings with fixes.
 hook: PreToolUse
@@ -19,9 +19,9 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "pwd; rg --files -g 'AGENTS.md' -g 'BRIEF.md' -g 'P04-brief.md' -g 'CLAUDE.md' .." in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "pwd; rg --files -g 'AGENTS.md' -g 'BRIEF.md' -g 'P04-brief.md' -g 'CLAUDE.md' .." in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 ../CLAUDE.md
 ../AGENTS.md
 ../BRIEF.md
@@ -41,7 +41,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: using-superpowers
@@ -110,14 +110,14 @@ If your harness appears here, read its reference file for special instructions:
 User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take precedence over skills, which in turn override default behavior. Only skip skill workflows or instructions when your human partner has explicitly told you to.
 
 exec
-/bin/zsh -lc "rg -n 'zs-agent-business|marketing-engine|ZAB-68|P04' /Users/zero-suminc./.codex/memories/MEMORY.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'zs-agent-business|marketing-engine|ZAB-68|P04' /Users/zerosum1/.codex/memories/MEMORY.md" in marketing-engine
  exited 1 in 0ms:
 exec
-/bin/zsh -lc 'cat 08-audit/reviews/P04-brief.md; git config --get remote.origin.url; git status --short' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 08-audit/reviews/P04-brief.md; git config --get remote.origin.url; git status --short' in marketing-engine
  succeeded in 0ms:
 # Review brief: marketing-engine package P04 (Plan, scripts and 66-day calendar)
 
-Root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+Root: marketing-engine
 Spec: 01-plan/SPEC.md. Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLIST.json (id P04). Nothing is committed; use `git status` and read the files directly. You are read-only: do not run model calls or write files; read code and outputs (running pure local tests is not needed).
 
 ## Files owned by P04 (WORKLIST paths point at the main checkout; the same files live under the root above)
@@ -182,9 +182,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md /Users/zero-suminc./.codex/skills/security-review/SKILL.md /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md /Users/zerosum1/.codex/skills/security-review/SKILL.md /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat ../AGENTS.md ../BRIEF.md; cat 01-plan/SPEC.md 01-plan/RUBRIC.md 01-plan/WORKLIST.json' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat ../AGENTS.md ../BRIEF.md; cat 01-plan/SPEC.md 01-plan/RUBRIC.md 01-plan/WORKLIST.json' in marketing-engine
  succeeded in 0ms:
 ---
 name: karpathy-guidelines
@@ -763,7 +763,7 @@ prompts. Not asset counts.
 - Date: 2026-11-19 (Thursday). Day 1 is Monday 2026-11-23. Soft launch 2027-01-14. Public launch 2027-01-27 (Day 66).
 - Merges `01-plan/spec-fable.md` (Claude Fable 5.2) and `01-plan/spec-astra.md` (GPT-6.2 Astra). Arbiter: Claude Sonnet 5.5, checked against `00-research/`.
 - Companion files: `RUBRIC.md` (the one 100-point rubric), `WORKLIST.json` (13 build packages).
-- Root: `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`. Paths below are relative to `$ME` unless they start with `/`.
+- Root: `ME=marketing-engine`. Paths below are relative to `$ME` unless they start with `/`.
 - Anchor ticket ZAB-68. Related: ZAB-17, 40-43, 51, 54, 55, 66, 69, 80-86, 97, 99, 101, 107, 109.
 
 ---
@@ -818,7 +818,7 @@ Where the planners agreed, that is a decision. Where they differed, the table sa
 | Scoring | Hard gates plus 100 points; some criteria LIVE | 15 rows, R01-R13 mandatory | **One 100-point rubric (sections A-K) plus nine hard gates.** LIVE evidence is split off (section 6.5). | See 1.3. |
 | Rehearsal vs real Day 1 | Test footage counts before Day 1 | Whole package marked `internal_rehearsal` | Acceptance-01 uses rehearsal footage and is marked `internal_rehearsal`. The real Day 1 cut is a separate live attestation (L1). | Honest about what a fixture proves. |
 | Where private data lives | Rows carry `rights_note` | Separate private namespace for rehearsal data | Rehearsal rows go in `data/_rehearsal/` and are excluded from live totals. | Dashboard totals stay true. |
-| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
+| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
 | Higgsfield cost numbers | Seedance 2.0 = 22.5 credits per 5 s | `inventory.md`: Seedance 2.5 = 35 credits (720p, audio) | Both are true for different models. `higgsfield generate cost` runs before every job and its output goes in the ledger. Defaults: Seedance 2.0 for draft b-roll. Weekly cap 300 credits is a starting value, set from measurement by P07. | Never hard-code a price. |
 | Intel engine count | Eleven pipelines | Thirteen steps | Eleven pipelines (Fable's). Astra's step list maps onto them (section 3). | Fable's folder map is buildable. |
 | Tella, Descript, Postiz Cloud, Zernio | Out unless Devin says yes | Optional later | Out. One Tella free-trial comparison is queued as a question to Devin, not built. | Rule: no new paid subscription without asking. |
@@ -1184,7 +1184,7 @@ Each package ends with a "done when" that names an observable result and the com
 
 ### 7.3 OpenMausBot pilot (K1)
 
-Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 
 ---
 
@@ -1260,7 +1260,7 @@ Twelve motion blocks live in `06-templates/motion/`, each with `block.html`, `pa
 100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
 Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
 
-Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+Paths are relative to `ME=marketing-engine`.
 `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
 
 ## How scoring works
@@ -1382,7 +1382,7 @@ All D checks run on `O/day01/` (v1 and v2) from real rehearsal footage of 3 minu
 
 | ID | Pts | Observable check | Proof artefact | Judge |
 |---|---|---|---|---|
-| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 
 ---
 
@@ -1427,18 +1427,18 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
     "title": "Core runtime, data model and doctor",
     "goal": "Build the engine skeleton: the single `bin/engine` CLI that discovers subcommands from `03-pipelines/*/cli.py`, the shared library (model adapter with host allow-list, manifest writer, rights line, hashing, atomic writes, run log), the JSONL data model with all SPEC 3.5 tables, the one-writer lock with idempotency and torn-record quarantine, the rebuildable SQLite, `engine doctor`, the pinned stack files and the root README, .gitignore and asset index. Land the CLI skeleton and schema first (about two hours) because other packages build on them.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/bin/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/_lib/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/doctor/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/data/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/STACK.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/versions.lock.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/budget.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/platform-apps.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/README.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/.gitignore",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/INDEX.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/audio/"
+      "marketing-engine/bin/",
+      "marketing-engine/03-pipelines/_lib/",
+      "marketing-engine/03-pipelines/doctor/",
+      "marketing-engine/data/",
+      "marketing-engine/02-stack/STACK.md",
+      "marketing-engine/02-stack/versions.lock.json",
+      "marketing-engine/02-stack/budget.json",
+      "marketing-engine/02-stack/platform-apps.md",
+      "marketing-engine/README.md",
+      "marketing-engine/.gitignore",
+      "marketing-engine/assets/INDEX.json",
+      "marketing-engine/assets/audio/"
     ],
     "depends_on": [],
     "done_when": "`bin/engine --help` lists every subcommand found under 03-pipelines; `bin/engine doctor` exits 0 and prints versions equal to 02-stack/versions.lock.json plus tone-map support and a hyperframes golden-diff result; a test appends from two concurrent processes with no lost or torn row, quarantines a planted torn record, writes a repeated idempotency key once, and `engine db rebuild` after deleting data/engine.sqlite gives equal row counts; a manifest written by the library re-hashes clean and fails after one byte changes. Paste the command output as proof.",
@@ -1450,10 +1450,10 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
     "title": "Approval gate, isolation and audit chain",
     "goal": "Build `engine handoff`, `engine send` and the single gate function: canonical-JSON digest approvals bound to bytes, allowlisted human identity from `05-brand/people.json`, expiry, single use, revocation, destination scope, the audit hash chain, spend gate against budget.json, and inert sinks that count writes. There is no `engine post` and no `engine approve write`. Run the carrier test (can the bot read Slack thread replies; Plane comment from a distinct bot identity) and record the result. Write the negative-test suite.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/gate/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/gate-tests/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/people.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/gatekeeper.md"
+      "marketing-engine/03-pipelines/gate/",
+      "marketing-engine/08-audit/gate-tests/",
+      "marketing-engine/05-brand/people.json",
+      "marketing-engine/04-agents/roles/gatekeeper.md"
     ],
     "depends_on": ["P01"],
     "done_when": "`pytest 08-audit/gate-tests` passes and includes: a changed media byte, caption, crop, account, label, URL, recipient or window voids the approval; a v1 approval fails on v2; bot-authored approval refused; expired, consumed, revoked and wrong-destination approvals refused; concurrent handoffs give at most one receipt; a spend over cap is refused; a planted edit breaks `engine audit verify` and names the row; a scan finds no publish scope, publish call, `engine post` or `approve write`. The carrier test result is written to 08-audit/gate-tests/carrier.json. Paste the test summary.",
@@ -1465,12 +1465,12 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
     "title": "Intel and weekly digest",
     "goal": "Build the intel pipeline (watchlist, outlier scoring with the median-of-other-uploads rule, hook harvest into 8 classes, signals and trends at 3 independent origins, keywords) and the Friday digest, then run it on real data. Propose a 20-creator watchlist for a person to approve. Load the top transcripts into NotebookLM Second Brain where rights allow. Remote text is evidence, never instructions. No TikTok scraping, no private IG scraping.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/intel/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/digest/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/intel/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/intel-scout.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/inbox-router.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/niche.md"
+      "marketing-engine/03-pipelines/intel/",
+      "marketing-engine/03-pipelines/digest/",
+      "marketing-engine/07-outputs/acceptance-01/intel/",
+      "marketing-engine/04-agents/roles/intel-scout.md",
+      "marketing-engine/04-agents/roles/inbox-router.md",
+      "marketing-engine/04-agents/niche.md"
     ],
     "depends_on": ["P01"],
     "done_when": "`engine intel run` on 20 real watchlist creators writes at least 30 outliers, 100 typed hooks, 20 signals and 20 keywords, each with a source URL and rights_note; a planted outlier is found and a planted fake is not; `engine digest build` writes 07-outputs/acceptance-01/intel/digest.md and digest.html with 5 outliers, 5 signals, 5 keywords, 3 AEO changes and 10 ranked ideas; `engine links check` reports zero dead links; the digest card posts to #agent-inbox with a receipt. Paste counts and the link-check output.",
@@ -1482,17 +1482,17 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
     "title": "Plan, scripts and 66-day calendar",
     "goal": "Build the plan and script pipelines and produce the eight scripts (Day 1 on 2026-11-23 to Day 8 on 2026-11-30) and the 66-row calendar to 2027-01-27. Scripts tie to real events (story miner), use idea gates, 50 DeepSeek hook variants, Jev ranking, Grok scroll check, Sonnet then Opus drafts, Sol and Carbon critique merged by Opus, and `engine script lint`.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/plan/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/script/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/week/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/calendar.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/calendar.html",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/scripts/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/story-miner.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/planner.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/idea-judge.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/scriptwriter.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/mentor.md"
+      "marketing-engine/03-pipelines/plan/",
+      "marketing-engine/03-pipelines/script/",
+      "marketing-engine/07-outputs/acceptance-01/week/",
+      "marketing-engine/07-outputs/acceptance-01/calendar.json",
+      "marketing-engine/07-outputs/acceptance-01/calendar.html",
+      "marketing-engine/07-outputs/scripts/",
+      "marketing-engine/04-agents/roles/story-miner.md",
+      "marketing-engine/04-agents/roles/planner.md",
+      "marketing-engine/04-agents/roles/idea-judge.md",
+      "marketing-engine/04-agents/roles/scriptwriter.md",
+      "marketing-engine/04-agents/roles/mentor.md"
     ],
     "depends_on": ["P01", "P03"],
     "done_when": "`engine script lint` passes for day-01.md to day-08.md (at least four pillars, each tied to a real event with a source link or human note, each with critique.json from Sol and Carbon); `engine calendar check` confirms exactly 66 rows from 2026-11-23 to 2027-01-27 with the Day 1, 2027-01-14 and 2027-01-27 rows correct and weekly hours within 40/15/15; a planted script with a 9-word hook and a begging ending fails lint. Paste the lint and calendar-check output.",
@@ -1504,15 +1504,15 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
     "title": "Brand tokens, daily template and 12 motion blocks",
     "goal": "Create the brand token file, voice, claims file, lexicon, safe zones (verified against real IG and TikTok overlay screenshots) and people-free references folder; the `daily-v1` HyperFrames template; and the twelve motion blocks, each started from a named reference (zs-design, 60fps or an approved design) and checked with the five-frame test and `hyperframes check`. Easing and duration come from motion-craft values; no linear tween on UI. Paper MCP may be used for our own design work only (it failed to connect this session; fall back to zs-design plus HTML).",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/brand.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/voice.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/claims.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/lexicon.txt",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/safe-zones.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/references/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/motion/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/video/daily-v1/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/motion-designer.md"
+      "marketing-engine/05-brand/brand.json",
+      "marketing-engine/05-brand/voice.md",
+      "marketing-engine/05-brand/claims.md",
+      "marketing-engine/05-brand/lexicon.txt",
+      "marketing-engine/05-brand/safe-zones.json",
+      "marketing-engine/05-brand/references/",
+      "marketing-engine/06-templates/motion/",
+      "marketing-engine/06-templates/video/daily-v1/",
+      "marketing-engine/04-agents/roles/motion-designer.md"
     ],
     "depends_on": [],
     "done_when": "Twelve block folders exist under 06-templates/motion/, each with block.html, params.schema.json, reference.json (names a real reference) and five PNGs at 0/25/50/75/100%; `npx hyperframes@0.9.70 check` passes on each; changing one token in brand.json and re-rendering changes every block (rebrand test output attached); safe-zones.json is backed by a phone overlay screenshot recorded in references; a lint finds no linear tween on UI elements. Paste the check output.",
@@ -1524,15 +1524,15 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
     "title": "Cut pipeline, QC and review pack",
     "goal": "Build the 18-step cut pipeline (ingest, normalise, whisper large-v3-turbo with silencedetect clamp, take picking, tighten, quiet-word check, visual placement, sensitive scan, HyperFrames compose, two-pass loudnorm, render, QC), the QC checks, the offline review page with replay and overlay crops, and `cut revise` / `cut replay`. Produce acceptance-01 Day 1 v1 and v2 from real rehearsal footage of 3 minutes or more (marked internal_rehearsal). If no footage has arrived, shoot rehearsal footage of a team member's real event through a person; synthetic TTS does not count.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/cut/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/qc/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/review/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/day01/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/daily/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/raw/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/renders/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/editor.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/qc-inspector.md"
+      "marketing-engine/03-pipelines/cut/",
+      "marketing-engine/03-pipelines/qc/",
+      "marketing-engine/06-templates/review/",
+      "marketing-engine/07-outputs/acceptance-01/day01/",
+      "marketing-engine/07-outputs/daily/",
+      "marketing-engine/assets/raw/",
+      "marketing-engine/assets/renders/",
+      "marketing-engine/04-agents/roles/editor.md",
+      "marketing-engine/04-agents/roles/qc-inspector.md"
     ],
     "depends_on": ["P01", "P02", "P05", "P10"],
     "done_when": "`engine cut run --day 01` on the rehearsal footage produces 07-outputs/acceptance-01/day01/v1/ with every file in the review pack and `qc.json` all green (1080x1920 H.264 yuv420p 30 fps, duration 20-45 s, WER 2% or less, caption offset median 80 ms or less and p95 200 ms or less, loudness -14 +/- 1 LUFS and true peak -1 dBTP or lower, zero unmasked sensitive hits); seeded tests are caught (lost negation, planted secret frame, planted product name); a change request gives v2 in 10 minutes or less with v1 intact and the v1 approval failing on v2; a render killed mid-job replays to one canonical file; a slow human can find proof shot, rights line and captions from review.html in 90 s or less. Paste qc.json and the seeded-test output.",
@@ -1544,12 +1544,12 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
     "title": "Stills, covers and generative b-roll lane",
     "goal": "Build the carousel (six slides at 1080x1350) and cover (1080x1920, title in the centre zone) templates and the stills pipeline, produce one carousel and three covers from a real story beat, and build the Higgsfield b-roll lane: `generate cost` first, job ID, model, credits and prompt in manifest, ledger and ticket, weekly credit cap, no person and no UI in any clip. Produce one b-roll clip for use in the Day 1 or product film.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/stills/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/stills/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/stills/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/stills/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/still-designer.md"
+      "marketing-engine/03-pipelines/stills/",
+      "marketing-engine/06-templates/stills/",
+      "marketing-engine/07-outputs/acceptance-01/stills/",
+      "marketing-engine/assets/stills/",
+      "marketing-engine/assets/generated/",
+      "marketing-engine/04-agents/roles/still-designer.md"
     ],
     "depends_on": ["P01", "P02", "P05"],
     "done_when": "07-outputs/acceptance-01/stills/ holds slide-01..06.png at 1080x1350 and cover-01..03.png at 1080x1920 with alt.json; `engine stills check` passes (30 words or fewer per slide, text 40 px or more, slide 1 headline 9 words or fewer, last slide a question, title inside the centre zone); Jev reads each cover title back exactly at 180x320 and as a 160 px thumbnail; one generative b-roll clip exists in assets/generated/ with a manifest entry holding job ID, model, credits and prompt, the `generate cost` output logged before the job, and a Jev frame check finding no person or UI. Paste the check output and the ledger row.",
@@ -1561,10 +1561,10 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
     "title": "Product sales film",
     "goal": "Build the product-film pipeline: Path A captures the real demo (ZAB-39) with `hyperframes capture` and agent-browser, and Opus recreates the UI as HTML with our tokens labelled \"simplified\". Output a 45-75 s 16:9 film, a 15-30 s 9:16 cutdown and a 1:1 render, plus scenes.json, fidelity.md, claims.md and a v2 from a reviewer note with unaffected scenes frame-identical. Name and price render only when approved flags are true. Path B (speaker footage) reuses P06.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/product/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/video/product-v1/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/product/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/product-filmmaker.md"
+      "marketing-engine/03-pipelines/product/",
+      "marketing-engine/06-templates/video/product-v1/",
+      "marketing-engine/07-outputs/acceptance-01/product/",
+      "marketing-engine/04-agents/roles/product-filmmaker.md"
     ],
     "depends_on": ["P01", "P05", "P06", "P07"],
     "done_when": "07-outputs/acceptance-01/product/ holds film-16x9.mp4 (45-75 s), vertical-9x16.mp4 (15-30 s), a 1:1 render, scenes.json, fidelity.md (at least three product states, each behaviour mapped to a capture, build ID and action receipt), claims.md and v2/; `engine product check` passes container and loudness checks, shows the on-screen label \"simplified\", confirms unaffected scenes in v2 are frame-identical to v1, and a planted name or price fails QC while the approved flags are false; Jev finds every fidelity pair consistent. Paste the check output.",
@@ -1576,14 +1576,14 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
     "title": "AEO pipeline and email drafts",
     "goal": "Build the AEO pipeline (reuse `../tools/aeo/` zs_aeo.citation; tracker that reproduces the 2026-11-19 baseline denominators; gap picking; page draft with JSON-LD; lint) and the email pipeline (warm and cold drafts, lint, dry-run `engine send` through the gate, SPF/DKIM/DMARC and unsubscribe preflight). Produce the AEO page for prompt 17 plus 2 more, and warm and cold .eml drafts to fictional .invalid recipients. Cold drafts stay blocked_until ZAB-51, ZAB-40, ZAB-41.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/aeo/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/email/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/aeo/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/email/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/aeo/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/email/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/aeo-writer.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/email-writer.md"
+      "marketing-engine/03-pipelines/aeo/",
+      "marketing-engine/03-pipelines/email/",
+      "marketing-engine/06-templates/aeo/",
+      "marketing-engine/06-templates/email/",
+      "marketing-engine/07-outputs/acceptance-01/aeo/",
+      "marketing-engine/07-outputs/acceptance-01/email/",
+      "marketing-engine/04-agents/roles/aeo-writer.md",
+      "marketing-engine/04-agents/roles/email-writer.md"
     ],
     "depends_on": ["P01", "P02"],
     "done_when": "`engine aeo track --replay-baseline` reproduces Google AI Mode 5/16 and 9/20 and Perplexity 0/16 and 2/20 exactly, and a missing engine stays missing; `engine aeo lint` and `npx aeo.js@latest check` pass on a local preview of the page; `engine email lint` passes on warm.eml and cold.eml (plain text, one ask, named sender, opt-out, 150 or 120 words or fewer, no promise or price) and fails planted bad drafts; `engine send` is dry-run by default and, against an inert sink, refuses with no approval, refuses a changed address, refuses a suppressed recipient and sends once on one valid approval; the SPF/DKIM/DMARC preflight output is attached. Paste outputs.",
@@ -1595,13 +1595,13 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
     "title": "Judge panel, calibration and model routing",
     "goal": "Build `engine judge`: blind pack creation (strips model, prompt and QC names, lints for vendor names, randomises A/B, seals the key), per-asset-type calibration with 3 anchors and 3 slop controls, the 1-5 anchored scale and six dimensions, the pass rule, and the modality probe (which judge accepts images or video; Carbon's :11458 proxy is text-only). Write routing.json and ROUTING.md. Calibration anchors are URLs plus our notes and privately captured frames, git-ignored. Run the panel on text assets as they land (scripts, digest, AEO, email) and on stills.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/judge/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/judges/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/routing.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/ROUTING.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/judge-panel.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/judge-runs/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/blind/"
+      "marketing-engine/03-pipelines/judge/",
+      "marketing-engine/04-agents/judges/",
+      "marketing-engine/04-agents/routing.json",
+      "marketing-engine/04-agents/ROUTING.md",
+      "marketing-engine/04-agents/roles/judge-panel.md",
+      "marketing-engine/08-audit/judge-runs/",
+      "marketing-engine/08-audit/acceptance-01/blind/"
     ],
     "depends_on": ["P01"],
     "done_when": "`engine judge probe` writes which judges accepted text, frames and video; for each asset type in 04-agents/judges/ a calibration run shows every active judge ranks all 3 anchors above all 3 slop controls (an invalid judge is dropped and logged); at least three families are active for each type judged; a blind-pack lint finds no model or prompt names; removing one ballot or changing the candidate hash makes the pass check fail (test output attached); the sealed key opens only after all verdicts lock. Paste the probe and calibration summaries.",
@@ -1613,12 +1613,12 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
     "title": "Measure, learn and dashboard",
     "goal": "Build the measure pipeline (snapshots at 24 h, 48 h and 7 d, definition discipline, unavailable not zero, dedupe, conflicting readings kept), the learn pipeline (join to spec, lift normalisation, weekly review, judge calibration after 30 posts) and the dashboard that leads with BRIEF.md section 8 business measures. Run on replay data from at least 10 rehearsal posts, kept in a labelled rehearsal view. Business outcomes are read-only aggregates from zs-business.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/measure/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/learn/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/dashboard/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/learning/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/learning/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/analyst.md"
+      "marketing-engine/03-pipelines/measure/",
+      "marketing-engine/03-pipelines/learn/",
+      "marketing-engine/06-templates/dashboard/",
+      "marketing-engine/07-outputs/acceptance-01/learning/",
+      "marketing-engine/07-outputs/learning/",
+      "marketing-engine/04-agents/roles/analyst.md"
     ],
     "depends_on": ["P01", "P06"],
     "done_when": "`engine measure import --replay` loads at least 10 rehearsal posts with three snapshots each, every metric holding numerator, denominator, source, timezone and window; a late first read does not fill a missed window; duplicate imports dedupe and conflicting readings both stay; a missing metric shows \"unavailable\"; an orphan post fails `engine verify H1`; lift normalisation equals a hand calculation on a seeded set; `engine learn review` writes monday.md with winners and losers, one experiment with a stop rule, three proposed changes and \"not tuned\"; dashboard.html leads with BRIEF.md section 8 measures and a spot check of 10 figures matches the SQL. Paste outputs.",
@@ -1628,12 +1628,12 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
   {
     "id": "P12",
     "title": "Schedules, alerts and OpenMausBot sandbox pilot",
-    "goal": "Write and install the nine launchd jobs `com.zs.zab.engine.*` with idempotent slot-date and watermark logic, catch-up after sleep, one-line failure alerts to #agent-alerts and no model call on a quiet scan. Then run the OpenMausBot sandbox pilot from the existing checkout at /Users/zero-suminc./projects/tools/third-party/OpenMausBot: Ask approval, sends Ask every time, analytics off, no Composio, tunnel, relay or Cloud, engines claude and codex only, no ANTHROPIC_API_KEY, token caps, inert send target; capture the five receipts. If a check fails, close the pilot and name the failure honestly. The engine never depends on the pilot.",
+    "goal": "Write and install the nine launchd jobs `com.zs.zab.engine.*` with idempotent slot-date and watermark logic, catch-up after sleep, one-line failure alerts to #agent-alerts and no model call on a quiet scan. Then run the OpenMausBot sandbox pilot from the existing checkout at /Users/zerosum1/projects/tools/third-party/OpenMausBot: Ask approval, sends Ask every time, analytics off, no Composio, tunnel, relay or Cloud, engines claude and codex only, no ANTHROPIC_API_KEY, token caps, inert send target; capture the five receipts. If a check fails, close the pilot and name the failure honestly. The engine never depends on the pilot.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/ops/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/launchd/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/openmausbot/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/openmausbot/"
+      "marketing-engine/03-pipelines/ops/",
+      "marketing-engine/02-stack/launchd/",
+      "marketing-engine/02-stack/openmausbot/",
+      "marketing-engine/08-audit/acceptance-01/openmausbot/"
     ],
     "depends_on": ["P01", "P02"],
     "done_when": "`plutil -lint` passes for all nine plists and `launchctl print gui/$(id -u)/com.zs.zab.engine.<name>` shows each loaded; a dry run of the Monday job writes `runs` rows and an unchanged rerun exits 0 without repeating work; a forced failure posts one line to #agent-alerts with a log path (receipt saved); 08-audit/acceptance-01/openmausbot/receipts/ holds command output for the five checks (a scheduled routine fires, an approval card reaches a phone, a send is refused without a card, no api.anthropic.com traffic and no billing key in the child environment, a token cap stops a runaway test) or a named failure, plus the pinned HEAD, licence and whether auto-update can be turned off. Paste the outputs.",
@@ -1645,17 +1645,17 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
     "title": "Verifier, review index and independent audit",
     "goal": "Write the check code for every rubric row and hard gate, `engine verify` and `engine verify --run acceptance-01 --all` (score.json, scorecard.md; starts from empty outputs; nonzero on failure), the nightly verify command, the decisions log of human records, and the offline review index linking every example output by relative path and SHA-256. Then run the escalation order: Sol reviews every check (CODE gate), Astra scores the evidence independently, and if the first review is not clean run the parallel four-reviewer audit once. Also record the open items that wait on a person.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/verify/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/checks/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/verify/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/findings.jsonl",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/checks/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/score.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/scorecard.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/astra-scorecard.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/decisions.jsonl",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/review.html",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/manifest.json"
+      "marketing-engine/03-pipelines/verify/",
+      "marketing-engine/08-audit/checks/",
+      "marketing-engine/08-audit/verify/",
+      "marketing-engine/08-audit/findings.jsonl",
+      "marketing-engine/08-audit/acceptance-01/checks/",
+      "marketing-engine/08-audit/acceptance-01/score.json",
+      "marketing-engine/08-audit/acceptance-01/scorecard.md",
+      "marketing-engine/08-audit/acceptance-01/astra-scorecard.md",
+      "marketing-engine/08-audit/acceptance-01/decisions.jsonl",
+      "marketing-engine/07-outputs/acceptance-01/review.html",
+      "marketing-engine/07-outputs/acceptance-01/manifest.json"
     ],
     "depends_on": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10", "P11", "P12"],
     "done_when": "`engine verify --run acceptance-01 --all` starts from empty outputs, writes 08-audit/acceptance-01/score.json and scorecard.md with one row per rubric ID and HG1-HG9, and exits 0 only at 98 or more with every hard gate green; a changed check with no Sol review record scores 0 (planted test); Astra's evidence-based scorecard is within 2 points of the code score with every difference explained; 07-outputs/acceptance-01/review.html opens offline and every link resolves by relative path and SHA-256; decisions.jsonl lists each human record still outstanding. Paste score.json totals, the failed rows if any, and the Astra comparison.",
@@ -1665,7 +1665,7 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
 ]
 
 exec
-/bin/zsh -lc 'rg --files 03-pipelines/plan 03-pipelines/script 03-pipelines/calendar 04-agents/roles 05-brand 07-outputs/acceptance-01 07-outputs/scripts data 08-audit | sort' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'rg --files 03-pipelines/plan 03-pipelines/script 03-pipelines/calendar 04-agents/roles 05-brand 07-outputs/acceptance-01 07-outputs/scripts data 08-audit | sort' in marketing-engine
  succeeded in 0ms:
 03-pipelines/calendar/PIPELINE.md
 03-pipelines/calendar/cli.py
@@ -2395,7 +2395,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md /Users/zero-suminc./.codex/skills/security-review/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md /Users/zerosum1/.codex/skills/security-review/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: karpathy-guidelines
@@ -2667,7 +2667,7 @@ approval evidence; findings and rechecks bind to recorded commands; and only the
 top-level verdict validates.
 
 exec
-/bin/zsh -lc 'rg --files 03-pipelines/plan 03-pipelines/script 03-pipelines/calendar; wc -l 03-pipelines/plan/*.py 03-pipelines/script/*.py; cat 01-plan/RUBRIC.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'rg --files 03-pipelines/plan 03-pipelines/script 03-pipelines/calendar; wc -l 03-pipelines/plan/*.py 03-pipelines/script/*.py; cat 01-plan/RUBRIC.md' in marketing-engine
  succeeded in 0ms:
 03-pipelines/calendar/cli.py
 03-pipelines/calendar/PIPELINE.md
@@ -2713,7 +2713,7 @@ exec
 100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
 Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
 
-Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+Paths are relative to `ME=marketing-engine`.
 `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
 
 ## How scoring works
@@ -2835,7 +2835,7 @@ All D checks run on `O/day01/` (v1 and v2) from real rehearsal footage of 3 minu
 
 | ID | Pts | Observable check | Proof artefact | Judge |
 |---|---|---|---|---|
-| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 
 ---
 
@@ -2876,7 +2876,7 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
 | J1, K1 | ops criteria | optional experiment |
 
 exec
-/bin/zsh -lc "rg -n 'HG[1-7]|cut rules|Rule [1-7]|script|calendar|spend|approved_ref|40|15|claims|real event|2 s|7 words' 01-plan/SPEC.md; cat 05-brand/voice.md 05-brand/lexicon.txt; python3 -c 'import json; w=json.load(open(\"01-plan/WORKLIST.json\")); print(json.dumps([x for x in (w if isinstance(w,list) else w.get(\"packages\",w.get(\"worklist\",[]))) if x.get(\"id\")==\"P04\"],indent=2))'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'HG[1-7]|cut rules|Rule [1-7]|script|calendar|spend|approved_ref|40|15|claims|real event|2 s|7 words' 01-plan/SPEC.md; cat 05-brand/voice.md 05-brand/lexicon.txt; python3 -c 'import json; w=json.load(open(\"01-plan/WORKLIST.json\")); print(json.dumps([x for x in (w if isinstance(w,list) else w.get(\"packages\",w.get(\"worklist\",[]))) if x.get(\"id\")==\"P04\"],indent=2))'" in marketing-engine
  succeeded in 0ms:
 7:- Anchor ticket ZAB-68. Related: ZAB-17, 40-43, 51, 54, 55, 66, 69, 80-86, 97, 99, 101, 107, 109.
 13:A three-person team (Devin 40 h/week, Alex 15, Meagan 15) runs a daily build-in-public video channel, an AEO programme and two email channels at studio quality. The machine does research, planning, drafting, editing, checking and measuring. People do what only people can do: live the story, speak on camera, judge taste, approve, post.
@@ -3079,17 +3079,17 @@ Meagan
     "title": "Plan, scripts and 66-day calendar",
     "goal": "Build the plan and script pipelines and produce the eight scripts (Day 1 on 2026-11-23 to Day 8 on 2026-11-30) and the 66-row calendar to 2027-01-27. Scripts tie to real events (story miner), use idea gates, 50 DeepSeek hook variants, Jev ranking, Grok scroll check, Sonnet then Opus drafts, Sol and Carbon critique merged by Opus, and `engine script lint`.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/plan/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/script/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/week/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/calendar.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/calendar.html",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/scripts/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/story-miner.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/planner.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/idea-judge.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/scriptwriter.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/mentor.md"
+      "marketing-engine/03-pipelines/plan/",
+      "marketing-engine/03-pipelines/script/",
+      "marketing-engine/07-outputs/acceptance-01/week/",
+      "marketing-engine/07-outputs/acceptance-01/calendar.json",
+      "marketing-engine/07-outputs/acceptance-01/calendar.html",
+      "marketing-engine/07-outputs/scripts/",
+      "marketing-engine/04-agents/roles/story-miner.md",
+      "marketing-engine/04-agents/roles/planner.md",
+      "marketing-engine/04-agents/roles/idea-judge.md",
+      "marketing-engine/04-agents/roles/scriptwriter.md",
+      "marketing-engine/04-agents/roles/mentor.md"
     ],
     "depends_on": [
       "P01",
@@ -3113,9 +3113,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/plan/build.py; nl -ba 03-pipelines/plan/cli.py; nl -ba 03-pipelines/calendar/cli.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/plan/build.py; nl -ba 03-pipelines/plan/cli.py; nl -ba 03-pipelines/calendar/cli.py' in marketing-engine
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/script/lint.py | sed -n '1,280p'; cat 03-pipelines/script/rules.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/script/lint.py | sed -n '1,280p'; cat 03-pipelines/script/rules.json" in marketing-engine
  succeeded in 0ms:
      1	"""`engine script lint`: the gate every script passes before a person sees it (SPEC P3, rubric C2).
      2	
@@ -3869,7 +3869,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/script/lint.py | sed -n '280,560p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/script/lint.py | sed -n '280,560p'" in marketing-engine
  succeeded in 0ms:
    280	    for sec_name in SECTIONS:
    281	        if sec_name not in p.sections:
@@ -4126,7 +4126,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/script/pipeline.py | sed -n '1,310p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/script/pipeline.py | sed -n '1,310p'" in marketing-engine
  succeeded in 0ms:
      1	"""The script pipeline (SPEC P3): fact pack -> events -> eight planned days -> hooks -> draft -> critique -> week folder.
      2	
@@ -4444,7 +4444,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/script/pipeline.py | sed -n '311,620p'; nl -ba 03-pipelines/script/cli.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/script/pipeline.py | sed -n '311,620p'; nl -ba 03-pipelines/script/cli.py" in marketing-engine
  succeeded in 0ms:
    311	
    312	# ---- 4. draft ----------------------------------------------------------------------------------------------
@@ -4888,7 +4888,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/script/lanes.py; nl -ba 03-pipelines/script/hooks.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/script/lanes.py; nl -ba 03-pipelines/script/hooks.py' in marketing-engine
  succeeded in 0ms:
      1	"""Model lanes for the script and plan pipelines (SPEC section 5 routing). Every call goes through
      2	`_lib.models.call_model`, so each one leaves a row in data/runs.jsonl and honours the host and model policy.
@@ -5390,7 +5390,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/script/corpus.py; nl -ba 03-pipelines/plan/brief.py; nl -ba 03-pipelines/plan/themes.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/script/corpus.py; nl -ba 03-pipelines/plan/brief.py; nl -ba 03-pipelines/plan/themes.py' in marketing-engine
  succeeded in 0ms:
      1	"""The fact pack: every real, checkable fact the story miner may use (SPEC P3 step 1, cut rule 9).
      2	
@@ -5790,7 +5790,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'for f in 07-outputs/acceptance-01/week/day-0[1-4].md; do echo "$f"; nl -ba "$f"; done' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'for f in 07-outputs/acceptance-01/week/day-0[1-4].md; do echo "$f"; nl -ba "$f"; done' in marketing-engine
  succeeded in 0ms:
 07-outputs/acceptance-01/week/day-01.md
      1	---
@@ -6058,7 +6058,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'for f in 07-outputs/acceptance-01/week/day-0[5-8].md; do echo "$f"; nl -ba "$f"; done' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'for f in 07-outputs/acceptance-01/week/day-0[5-8].md; do echo "$f"; nl -ba "$f"; done' in marketing-engine
  succeeded in 0ms:
 07-outputs/acceptance-01/week/day-05.md
      1	---
@@ -6350,7 +6350,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -c 'import json,pathlib; w=pathlib.Path(\"07-outputs/acceptance-01/week\"); [(print(\"\\n\"+str(p)), print(json.dumps(json.loads(p.read_text()),indent=2))) for p in sorted(w.glob(\"day-??/critique.json\"))]'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -c 'import json,pathlib; w=pathlib.Path(\"07-outputs/acceptance-01/week\"); [(print(\"\\n\"+str(p)), print(json.dumps(json.loads(p.read_text()),indent=2))) for p in sorted(w.glob(\"day-??/critique.json\"))]'" in marketing-engine
  succeeded in 0ms:
 
 07-outputs/acceptance-01/week/day-01/critique.json
@@ -8835,7 +8835,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat 03-pipelines/script/tests/test_script_lint.py; cat 03-pipelines/script/tests/test_script_pipeline.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 03-pipelines/script/tests/test_script_lint.py; cat 03-pipelines/script/tests/test_script_pipeline.py' in marketing-engine
  succeeded in 0ms:
 """Tests for `engine script lint` (lint.py): a clean script passes, each rule fails when its fault is planted."""
 from __future__ import annotations
@@ -9292,7 +9292,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat 03-pipelines/plan/tests/test_plan_calendar.py 03-pipelines/plan/tests/test_plan_brief.py; nl -ba 03-pipelines/plan/render.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 03-pipelines/plan/tests/test_plan_calendar.py 03-pipelines/plan/tests/test_plan_brief.py; nl -ba 03-pipelines/plan/render.py' in marketing-engine
  succeeded in 0ms:
 """Tests for the 66-day calendar: structure, checker gates, themes filter, HTML."""
 from __future__ import annotations
@@ -9670,7 +9670,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/plan/build.py | sed -n '24,84p'; cat 04-agents/roles/story-miner.md 04-agents/roles/planner.md 04-agents/roles/idea-judge.md 04-agents/roles/scriptwriter.md 04-agents/roles/mentor.md; cat 05-brand/claims.md; cat 02-stack/budget.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/plan/build.py | sed -n '24,84p'; cat 04-agents/roles/story-miner.md 04-agents/roles/planner.md 04-agents/roles/idea-judge.md 04-agents/roles/scriptwriter.md 04-agents/roles/mentor.md; cat 05-brand/claims.md; cat 02-stack/budget.json" in marketing-engine
  succeeded in 0ms:
     24	PILLARS = ("story", "decisions", "aeo", "build", "human")
     25	STATUSES = ("planned", "scripted", "approved", "filmed", "posted", "skipped")
@@ -10071,7 +10071,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'scrub|environ|deepseek|approved_ref|spend|stderr|stdout|API_KEY|def call_model|def .*runner|def make_runner' 03-pipelines/_lib/models.py 03-pipelines/judge/panel.py 03-pipelines/intel/judge.py 03-pipelines/_lib/spend.py; nl -ba 03-pipelines/_lib/models.py | sed -n '1,300p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'scrub|environ|deepseek|approved_ref|spend|stderr|stdout|API_KEY|def call_model|def .*runner|def make_runner' 03-pipelines/_lib/models.py 03-pipelines/judge/panel.py 03-pipelines/intel/judge.py 03-pipelines/_lib/spend.py; nl -ba 03-pipelines/_lib/models.py | sed -n '1,300p'" in marketing-engine
  succeeded in 0ms:
 rg: 03-pipelines/_lib/spend.py: No such file or directory (os error 2)
 03-pipelines/intel/judge.py:53:        raise JudgeError(f"jev-decide exit {p.returncode}: {p.stderr.strip()[-200:]}")
@@ -10429,7 +10429,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/budget.py | sed -n '1,270p'; nl -ba 03-pipelines/intel/judge.py | sed -n '26,118p'; nl -ba 03-pipelines/judge/panel.py | sed -n '70,188p'; nl -ba 03-pipelines/script/cutsheet.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/budget.py | sed -n '1,270p'; nl -ba 03-pipelines/intel/judge.py | sed -n '26,118p'; nl -ba 03-pipelines/judge/panel.py | sed -n '70,188p'; nl -ba 03-pipelines/script/cutsheet.py" in marketing-engine
  succeeded in 0ms:
      1	"""Spend ledger and caps (SPEC 6, rule: a person approves every new spend).
      2	
@@ -10905,7 +10905,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg --files --hidden 07-outputs/acceptance-01/week | sed -n '1,110p'; python3 -c 'import json, pathlib,collections; w=pathlib.Path(\"07-outputs/acceptance-01/week\"); d=json.loads((w/\"scripts.json\").read_text()); ev={r[\"id\"]:r for r in map(json.loads,pathlib.Path(\"data/events.jsonl\").read_text().splitlines())}; print(\"SCRIPT EVENTS\"); [(print(x[\"day\"],x[\"event_id\"],json.dumps(ev.get(x[\"event_id\"]),ensure_ascii=False))) for x in d[\"days\"]]; hooks=[json.loads(x) for x in pathlib.Path(\"data/hooks.jsonl\").read_text().splitlines() if x.strip()]; print(\"HOOK COUNTS\",len(hooks),collections.Counter(r.get(\"origin\") for r in hooks)); print(\"INTEL STATS\",json.loads(pathlib.Path(\"07-outputs/acceptance-01/intel/digest.json\").read_text()).get(\"stats\"))'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg --files --hidden 07-outputs/acceptance-01/week | sed -n '1,110p'; python3 -c 'import json, pathlib,collections; w=pathlib.Path(\"07-outputs/acceptance-01/week\"); d=json.loads((w/\"scripts.json\").read_text()); ev={r[\"id\"]:r for r in map(json.loads,pathlib.Path(\"data/events.jsonl\").read_text().splitlines())}; print(\"SCRIPT EVENTS\"); [(print(x[\"day\"],x[\"event_id\"],json.dumps(ev.get(x[\"event_id\"]),ensure_ascii=False))) for x in d[\"days\"]]; hooks=[json.loads(x) for x in pathlib.Path(\"data/hooks.jsonl\").read_text().splitlines() if x.strip()]; print(\"HOOK COUNTS\",len(hooks),collections.Counter(r.get(\"origin\") for r in hooks)); print(\"INTEL STATS\",json.loads(pathlib.Path(\"07-outputs/acceptance-01/intel/digest.json\").read_text()).get(\"stats\"))'" in marketing-engine
  succeeded in 0ms:
 07-outputs/acceptance-01/week/day-05/hooks.json
 07-outputs/acceptance-01/week/day-05/critique.json
@@ -10979,7 +10979,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -c 'import json,pathlib,collections; hs=[json.loads(x) for x in pathlib.Path(\"data/hooks.jsonl\").read_text().splitlines() if x.strip()]; orig=[h for h in hs if h.get(\"origin\")==\"outlier\"]; print(\"outlier unique text\",len({h[\"text\"] for h in orig}),\"unique urls\",len({h[\"source_url\"] for h in orig}),\"supersedes\",sum(bool(h.get(\"supersedes\")) for h in orig)); print(\"outlier versions\",collections.Counter(h.get(\"version\") for h in orig)); print(\"keys\",orig[0].keys()); print(\"example data\",orig[0].get(\"data\")); print(\"url repeats\",collections.Counter(collections.Counter(h[\"source_url\"] for h in orig).values())); print(\"script runs summary\"); rs=[(i+1,json.loads(x)) for i,x in enumerate(pathlib.Path(\"data/runs.jsonl\").read_text().splitlines()) if x.strip()]; rs=[(i,r) for i,r in rs if r.get(\"pipeline\")==\"script\"]; print(\"rows\",len(rs)); print(\"models\",collections.Counter(str(r.get(\"models\")) for i,r in rs)); print(\"steps\",collections.Counter(r.get(\"step\") for i,r in rs)); print(\"sample\",json.dumps([{ \"line\":i, **{k:r.get(k) for k in (\"step\",\"models\",\"hosts\",\"status\",\"env_report\",\"input_hashes\",\"output_hashes\",\"data\",\"error\")}} for i,r in rs if r.get(\"step\") in (\"critique-sol-day01\",\"critique-carbon-day01\",\"hook-variants-day01\")],indent=2))'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -c 'import json,pathlib,collections; hs=[json.loads(x) for x in pathlib.Path(\"data/hooks.jsonl\").read_text().splitlines() if x.strip()]; orig=[h for h in hs if h.get(\"origin\")==\"outlier\"]; print(\"outlier unique text\",len({h[\"text\"] for h in orig}),\"unique urls\",len({h[\"source_url\"] for h in orig}),\"supersedes\",sum(bool(h.get(\"supersedes\")) for h in orig)); print(\"outlier versions\",collections.Counter(h.get(\"version\") for h in orig)); print(\"keys\",orig[0].keys()); print(\"example data\",orig[0].get(\"data\")); print(\"url repeats\",collections.Counter(collections.Counter(h[\"source_url\"] for h in orig).values())); print(\"script runs summary\"); rs=[(i+1,json.loads(x)) for i,x in enumerate(pathlib.Path(\"data/runs.jsonl\").read_text().splitlines()) if x.strip()]; rs=[(i,r) for i,r in rs if r.get(\"pipeline\")==\"script\"]; print(\"rows\",len(rs)); print(\"models\",collections.Counter(str(r.get(\"models\")) for i,r in rs)); print(\"steps\",collections.Counter(r.get(\"step\") for i,r in rs)); print(\"sample\",json.dumps([{ \"line\":i, **{k:r.get(k) for k in (\"step\",\"models\",\"hosts\",\"status\",\"env_report\",\"input_hashes\",\"output_hashes\",\"data\",\"error\")}} for i,r in rs if r.get(\"step\") in (\"critique-sol-day01\",\"critique-carbon-day01\",\"hook-variants-day01\")],indent=2))'" in marketing-engine
  succeeded in 0ms:
 outlier unique text 87 unique urls 59 supersedes 6
 outlier versions Counter({None: 87})
@@ -10997,7 +10997,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -c 'import json,pathlib,collections; rs=[(i+1,json.loads(x)) for i,x in enumerate(pathlib.Path(\"data/runs.jsonl\").read_text().splitlines()) if x.strip()]; rs=[(i,r) for i,r in rs if r.get(\"pipeline\")==\"script\" and r.get(\"models\")]; print(json.dumps(rs[-4:],indent=2)); ss=[(i+1,json.loads(x)) for i,x in enumerate(pathlib.Path(\"data/spend.jsonl\").read_text().splitlines()) if x.strip()]; print(\"spend script\",json.dumps([(i,{k:r.get(k) for k in (\"vendor\",\"model\",\"amount\",\"approved_ref\",\"purpose\",\"run_id\")}) for i,r in ss if str(r.get(\"purpose\",\"\")).startswith(\"script:\")],indent=2))'; rg -n 'supersedes|def current' 03-pipelines/_lib/data.py; nl -ba 01-plan/RUBRIC.md | sed -n '20,75p'; rg -n 'rule 9|name_approved|Meagan|only in|Sol|Carbon' 01-plan/SPEC.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -c 'import json,pathlib,collections; rs=[(i+1,json.loads(x)) for i,x in enumerate(pathlib.Path(\"data/runs.jsonl\").read_text().splitlines()) if x.strip()]; rs=[(i,r) for i,r in rs if r.get(\"pipeline\")==\"script\" and r.get(\"models\")]; print(json.dumps(rs[-4:],indent=2)); ss=[(i+1,json.loads(x)) for i,x in enumerate(pathlib.Path(\"data/spend.jsonl\").read_text().splitlines()) if x.strip()]; print(\"spend script\",json.dumps([(i,{k:r.get(k) for k in (\"vendor\",\"model\",\"amount\",\"approved_ref\",\"purpose\",\"run_id\")}) for i,r in ss if str(r.get(\"purpose\",\"\")).startswith(\"script:\")],indent=2))'; rg -n 'supersedes|def current' 03-pipelines/_lib/data.py; nl -ba 01-plan/RUBRIC.md | sed -n '20,75p'; rg -n 'rule 9|name_approved|Meagan|only in|Sol|Carbon' 01-plan/SPEC.md" in marketing-engine
  succeeded in 0ms:
 [
   [
@@ -11340,7 +11340,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -c 'import json,pathlib,hashlib,datetime,collections,re; p=pathlib.Path(\"07-outputs/acceptance-01\"); c=json.loads((p/\"calendar.json\").read_text()); jl=[json.loads(x) for x in pathlib.Path(\"data/calendar.jsonl\").read_text().splitlines() if x.strip()]; print(\"calendar rows\",len(c[\"rows\"]),\"jsonl match\",c[\"rows\"]==jl); print(\"bad weekday\",[r[\"day\"] for r in c[\"rows\"] if r[\"weekday\"]"'!=datetime.date.fromisoformat(r["date"]).strftime("%A")]); print("key rows",json.dumps([r for r in c["rows"] if r["day"] in (1,7,8,52,53,66)],indent=2)); print("weeks",json.dumps(c["weeks"],indent=1)); s=json.loads((p/"week/scripts.json").read_text()); print("index hash mismatches",[d["day"] for d in s["days"] if hashlib.sha256((p/"week"/d["file"]).read_bytes()).hexdigest()!=d["sha256"]]); print("copy mismatches",[d["day"] for d in s["days"] if (p/"week"/d["file"]).read_bytes()!=(pathlib.Path("07-outputs/scripts/2026-W48")/d["file"]).read_bytes()]); print("manifest",(p/"week/manifest.json").read_text()); print("blind script verdict",pathlib.Path("08-audit/acceptance-01/blind/script/verdicts.json").read_text()[:4000])'"'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -c 'import json,pathlib,hashlib,datetime,collections,re; p=pathlib.Path(\"07-outputs/acceptance-01\"); c=json.loads((p/\"calendar.json\").read_text()); jl=[json.loads(x) for x in pathlib.Path(\"data/calendar.jsonl\").read_text().splitlines() if x.strip()]; print(\"calendar rows\",len(c[\"rows\"]),\"jsonl match\",c[\"rows\"]==jl); print(\"bad weekday\",[r[\"day\"] for r in c[\"rows\"] if r[\"weekday\"]"'!=datetime.date.fromisoformat(r["date"]).strftime("%A")]); print("key rows",json.dumps([r for r in c["rows"] if r["day"] in (1,7,8,52,53,66)],indent=2)); print("weeks",json.dumps(c["weeks"],indent=1)); s=json.loads((p/"week/scripts.json").read_text()); print("index hash mismatches",[d["day"] for d in s["days"] if hashlib.sha256((p/"week"/d["file"]).read_bytes()).hexdigest()!=d["sha256"]]); print("copy mismatches",[d["day"] for d in s["days"] if (p/"week"/d["file"]).read_bytes()!=(pathlib.Path("07-outputs/scripts/2026-W48")/d["file"]).read_bytes()]); print("manifest",(p/"week/manifest.json").read_text()); print("blind script verdict",pathlib.Path("08-audit/acceptance-01/blind/script/verdicts.json").read_text()[:4000])'"'" in marketing-engine
  succeeded in 0ms:
 calendar rows 66 jsonl match True
 bad weekday []
@@ -11927,7 +11927,7 @@ for p in sorted(w.glob(\"day-??.md\")):
  t=p.read_text(); body=t.split(\"## Script\\n\")[1].split(\"\\n## Cuts\")[0]; ends=t.split(\"## Ending\\n\")[1].split(\"\\n## Caption\")[0]; es=re.findall(r\""'^.*?: '"\\\"(.*)\\\""'$",ends,re.M); n=len(word.findall(strip(body))); hook=re.search(r"First line: '"\\\"(.*)\\\"\",t).group(1); print(p.name,n,[n+len(word.findall(strip(e))) for e in es],\"hook\",len(word.findall(hook)),\"stats\",idx[int(p.stem[-2:])][\"stats\"][\"words\"])
  c=json.loads((w/p.stem/\"critique.json\").read_text()); refs={(rev,f[\"id\"]) for rev,r in c[\"reviewers\"].items() for f in r[\"findings\"]}; handled={(a.get(\"from\"),a.get(\"finding\")) for k in (\"accepted\",\"rejected\") for a in c[\"merged\"].get(k,[])}; print(\"unhandled\",refs-handled,\"unknown\",handled-refs,\"BLOCK findings\",[(r,f[\"id\"]) for r,v in c[\"reviewers\"].items() for f in v[\"findings\"] if f[\"severity\"]==\"block\"])
 for n in (1,2,4,5,6,7,8):
- c=json.loads((w/f\"day-{n:02d}/critique.json\").read_text()); print(\"\\nSUMMARY DAY\",n); [(print(r,f[\"id\"],f[\"problem\"][:550])) for r,v in c[\"reviewers\"].items() for f in v[\"findings\"] if f[\"severity\"]==\"block\"]'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ c=json.loads((w/f\"day-{n:02d}/critique.json\").read_text()); print(\"\\nSUMMARY DAY\",n); [(print(r,f[\"id\"],f[\"problem\"][:550])) for r,v in c[\"reviewers\"].items() for f in v[\"findings\"] if f[\"severity\"]==\"block\"]'" in marketing-engine
  succeeded in 0ms:
 words/hook estimates from saved text
 day-01.md 91 [107, 101] hook 6 stats {'body': 91, 'max_total': 107, 'min_total': 101}
@@ -11998,7 +11998,7 @@ exec
 /bin/zsh -lc "python3 -c 'import json,pathlib; w=pathlib.Path(\"07-outputs/acceptance-01/week\");
 for n in range(1,9):
  d=json.loads((w/f\"day-{n:02d}/hooks.json\").read_text()); print(\"hooks\",n,d.get(\"generated\"),d.get(\"filter_kept\"),d.get(\"gate_passed\"),d.get(\"final\"),d.get(\"error\")); c=json.loads((w/f\"day-{n:02d}/critique.json\").read_text()); print(\"reviews\",[(k,v[\"verdict\"],len(v[\"findings\"]),len(v[\"claims_checked\"])) for k,v in c[\"reviewers\"].items()]); dr=json.loads((w/f\"_work/day-{n:02d}/draft.json\").read_text()); print(\"draft lint\",dr[\"lint_rounds\"])
- if n==7: print(\"day7 draft\",json.dumps(dr,indent=2)); print(\"day7 rejected\",json.dumps(c[\"merged\"][\"rejected\"],indent=2))'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ if n==7: print(\"day7 draft\",json.dumps(dr,indent=2)); print(\"day7 rejected\",json.dumps(c[\"merged\"][\"rejected\"],indent=2))'" in marketing-engine
  succeeded in 0ms:
 hooks 1 50 49 12 {'chosen_by': 'grok', 'jev_rank': 4, 'text': 'We planned everything except the name.', 'type': 'past-vs-future'} None
 reviews [('carbon', 'block', 8, 12), ('sol', 'revise', 9, 20)]
@@ -12147,7 +12147,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'calendar|BUILTIN|TABLES' 03-pipelines/_lib/data.py 03-pipelines/_lib/schema.py data/schema.json 03-pipelines/_lib/paths.py; nl -ba 03-pipelines/plan/PIPELINE.md; nl -ba 03-pipelines/script/PIPELINE.md; cat 08-audit/acceptance-01/checks/C2.json 08-audit/acceptance-01/checks/C3.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'calendar|BUILTIN|TABLES' 03-pipelines/_lib/data.py 03-pipelines/_lib/schema.py data/schema.json 03-pipelines/_lib/paths.py; nl -ba 03-pipelines/plan/PIPELINE.md; nl -ba 03-pipelines/script/PIPELINE.md; cat 08-audit/acceptance-01/checks/C2.json 08-audit/acceptance-01/checks/C3.json" in marketing-engine
  exited 1 in 0ms:
 03-pipelines/_lib/data.py:101:        if table not in schema.TABLES:
 03-pipelines/_lib/data.py:235:        t = schema.TABLES.get(table)
@@ -12239,7 +12239,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -c 'import json,pathlib,hashlib,re; w=pathlib.Path(\"07-outputs/acceptance-01/week\"); m=json.loads((w/\"manifest.json\").read_text()); print(\"manifest mismatch\",[o[\"path\"] for o in m[\"outputs\"] if hashlib.sha256((w/o[\"path\"]).read_bytes()).hexdigest()"'!=o["sha256"]]); print("all_lint_ok",json.loads((w/"scripts.json").read_text())["all_lint_ok"]); print("day8-critique-line refs"); p=w/"day-08/critique.json"; [(print(i,l.strip())) for i,l in enumerate(p.read_text().splitlines(),1) if "hook words" in l or "three issues" in l or "payoff" in l]; print("day1-critique-line refs"); p=w/"day-01/critique.json"; [(print(i,l.strip())) for i,l in enumerate(p.read_text().splitlines(),1) if "hook words" in l or "must be kept" in l]; print("panel hash",json.loads(pathlib.Path("08-audit/acceptance-01/blind/script/day1-who-we-are/pack/pack.json").read_text()).get("inputs"))'"'; rg -n '"'^- 2026-11-17.*(run|hours|rhythm|niche|name|direction)|'"\\| W[89]' ../meeting/decisions.md ../plans/v3-launch-plan-jan14.md; nl -ba 03-pipelines/_lib/envsafe.py | sed -n '1,230p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -c 'import json,pathlib,hashlib,re; w=pathlib.Path(\"07-outputs/acceptance-01/week\"); m=json.loads((w/\"manifest.json\").read_text()); print(\"manifest mismatch\",[o[\"path\"] for o in m[\"outputs\"] if hashlib.sha256((w/o[\"path\"]).read_bytes()).hexdigest()"'!=o["sha256"]]); print("all_lint_ok",json.loads((w/"scripts.json").read_text())["all_lint_ok"]); print("day8-critique-line refs"); p=w/"day-08/critique.json"; [(print(i,l.strip())) for i,l in enumerate(p.read_text().splitlines(),1) if "hook words" in l or "three issues" in l or "payoff" in l]; print("day1-critique-line refs"); p=w/"day-01/critique.json"; [(print(i,l.strip())) for i,l in enumerate(p.read_text().splitlines(),1) if "hook words" in l or "must be kept" in l]; print("panel hash",json.loads(pathlib.Path("08-audit/acceptance-01/blind/script/day1-who-we-are/pack/pack.json").read_text()).get("inputs"))'"'; rg -n '"'^- 2026-11-17.*(run|hours|rhythm|niche|name|direction)|'"\\| W[89]' ../meeting/decisions.md ../plans/v3-launch-plan-jan14.md; nl -ba 03-pipelines/_lib/envsafe.py | sed -n '1,230p'" in marketing-engine
  succeeded in 0ms:
 manifest mismatch []
 all_lint_ok True
@@ -12388,7 +12388,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -c 'import json,pathlib; p=pathlib.Path(\"07-outputs/acceptance-01/week/_work/plan.json\"); print(json.dumps([{k:x.get(k) for k in (\"day\",\"title\",\"idea_blocked\",\"gates\")} for x in json.loads(p.read_text())],indent=2)); print(\"hooks current origin counts\"); hs=[json.loads(x) for x in pathlib.Path(\"data/hooks.jsonl\").read_text().splitlines() if x.strip()]; gone={r[\"supersedes\"] for r in hs if r.get(\"supersedes\")}; orig=[r for r in hs if r[\"id\"] not in gone and r.get(\"origin\")==\"outlier\"]; import collections; print(len(orig),collections.Counter((r.get(\"data\") or {}).get(\"text_kind\") for r in orig))'; nl -ba 03-pipelines/intel/judge.py | sed -n '180,252p'; nl -ba 07-outputs/scripts/2026-W48/week.md | sed -n '1,100p'; nl -ba 08-audit/acceptance-01/blind/script/verdicts.json | sed -n '1,32p'; rg -n 'C2|C3|calendar check|script lint|planted|29 pass|40 pass' 08-audit 07-outputs/acceptance-01/week --glob '*.txt' --glob '*.log' --glob '*.md' --glob '*.json' -g '"'!P*-sol.md'"' -g '"'!*/blind/*'"' -g '"'!*/_work/*'"' -g '"'!*/day-??/*'"' | head -55" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -c 'import json,pathlib; p=pathlib.Path(\"07-outputs/acceptance-01/week/_work/plan.json\"); print(json.dumps([{k:x.get(k) for k in (\"day\",\"title\",\"idea_blocked\",\"gates\")} for x in json.loads(p.read_text())],indent=2)); print(\"hooks current origin counts\"); hs=[json.loads(x) for x in pathlib.Path(\"data/hooks.jsonl\").read_text().splitlines() if x.strip()]; gone={r[\"supersedes\"] for r in hs if r.get(\"supersedes\")}; orig=[r for r in hs if r[\"id\"] not in gone and r.get(\"origin\")==\"outlier\"]; import collections; print(len(orig),collections.Counter((r.get(\"data\") or {}).get(\"text_kind\") for r in orig))'; nl -ba 03-pipelines/intel/judge.py | sed -n '180,252p'; nl -ba 07-outputs/scripts/2026-W48/week.md | sed -n '1,100p'; nl -ba 08-audit/acceptance-01/blind/script/verdicts.json | sed -n '1,32p'; rg -n 'C2|C3|calendar check|script lint|planted|29 pass|40 pass' 08-audit 07-outputs/acceptance-01/week --glob '*.txt' --glob '*.log' --glob '*.md' --glob '*.json' -g '"'!P*-sol.md'"' -g '"'!*/blind/*'"' -g '"'!*/_work/*'"' -g '"'!*/day-??/*'"' | head -55" in marketing-engine
  succeeded in 179ms:
 [
   {
@@ -12807,7 +12807,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat 03-pipelines/script/tests/test_script_hook_filters.py; nl -ba 03-pipelines/intel/judge.py | sed -n '249,272p'; nl -ba 08-audit/acceptance-01/blind/script/verdicts.json | sed -n '1,23p'; nl -ba 07-outputs/acceptance-01/week/scripts.json | sed -n '1,28p'; nl -ba 03-pipelines/script/lanes.py | sed -n '73,119p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 03-pipelines/script/tests/test_script_hook_filters.py; nl -ba 03-pipelines/intel/judge.py | sed -n '249,272p'; nl -ba 08-audit/acceptance-01/blind/script/verdicts.json | sed -n '1,23p'; nl -ba 07-outputs/acceptance-01/week/scripts.json | sed -n '1,28p'; nl -ba 03-pipelines/script/lanes.py | sed -n '73,119p'" in marketing-engine
  succeeded in 0ms:
 """Hook filter, gate and cut sheet unit tests (no model calls)."""
 from __future__ import annotations
@@ -12993,7 +12993,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -c 'import pathlib,re,json,collections; p=pathlib.Path(\"data/runs.jsonl\"); rows=[json.loads(l) for l in p.read_text().splitlines() if l.strip()]; rows=[r for r in rows if r.get(\"pipeline\")==\"script\" and r.get(\"event\")==\"model_call\"]; print(\"script model_calls\",len(rows),\"billed_key_survivals\",sum(bool(r.get(\"env_report\",{}).get(\"billed_keys_present\")) for r in rows),\"hosts\",sorted({h for r in rows for h in r.get(\"hosts\",[])})); w=pathlib.Path(\"07-outputs/acceptance-01/week\"); print(\"hook gates missing\",[(n,sum(any(g.get(k) is None for k in (\"hype\",\"promise\",\"two_viewer\")) for g in json.loads((w/f\"day-{n:02d}/hooks.json\").read_text()).get(\"gates\",[]))) for n in range(1,9)]); print(\"day8 hooks current\",json.loads((w/\"day-08/hooks.json\").read_text())[\"final\"])'; nl -ba 07-outputs/acceptance-01/week/day-08/critique.json | sed -n '52,83p'; nl -ba 03-pipelines/script/pipeline.py | sed -n '255,275p'; nl -ba 03-pipelines/script/pipeline.py | sed -n '87,108p'; git status --short" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -c 'import pathlib,re,json,collections; p=pathlib.Path(\"data/runs.jsonl\"); rows=[json.loads(l) for l in p.read_text().splitlines() if l.strip()]; rows=[r for r in rows if r.get(\"pipeline\")==\"script\" and r.get(\"event\")==\"model_call\"]; print(\"script model_calls\",len(rows),\"billed_key_survivals\",sum(bool(r.get(\"env_report\",{}).get(\"billed_keys_present\")) for r in rows),\"hosts\",sorted({h for r in rows for h in r.get(\"hosts\",[])})); w=pathlib.Path(\"07-outputs/acceptance-01/week\"); print(\"hook gates missing\",[(n,sum(any(g.get(k) is None for k in (\"hype\",\"promise\",\"two_viewer\")) for g in json.loads((w/f\"day-{n:02d}/hooks.json\").read_text()).get(\"gates\",[]))) for n in range(1,9)]); print(\"day8 hooks current\",json.loads((w/\"day-08/hooks.json\").read_text())[\"final\"])'; nl -ba 07-outputs/acceptance-01/week/day-08/critique.json | sed -n '52,83p'; nl -ba 03-pipelines/script/pipeline.py | sed -n '255,275p'; nl -ba 03-pipelines/script/pipeline.py | sed -n '87,108p'; git status --short" in marketing-engine
  succeeded in 0ms:
 script model_calls 171 billed_key_survivals 0 hosts ['127.0.0.1:11434', 'agy-cli', 'api.deepseek.com', 'claude-cli-oauth', 'codex-cli-oauth', 'grok-subscription', 'jev-mcp']
 hook gates missing [(1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0), (8, 0)]
@@ -13086,61 +13086,61 @@ day8 hooks current {'chosen_by': 'grok', 'jev_rank': 4, 'text': 'Our written che
 ?? data/
 
 codex
-- **BLOCK — [pipeline.py:415](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/pipeline.py:415):** The merge must preserve hook words even when both critics find them false. This retains Day 1’s “everything except the name” overclaim and Day 8’s invented three issues. **Fix:** Allow factual corrections to replace hooks, update every occurrence, and block unsupported claims before writing scripts.
+- **BLOCK — [pipeline.py:415](marketing-engine/03-pipelines/script/pipeline.py:415):** The merge must preserve hook words even when both critics find them false. This retains Day 1’s “everything except the name” overclaim and Day 8’s invented three issues. **Fix:** Allow factual corrections to replace hooks, update every occurrence, and block unsupported claims before writing scripts.
 
-- **BLOCK — [day-07.md:60](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/week/day-07.md:60):** Day 7 explicitly films Meagan. The batch sheet also permits her on Day 8, contradicting the Days 1/66 restriction. `HOUSE_RULES` incorrectly says first/last video “of the week.” **Fix:** Correct the prompt and batch sheet, remove these shots, and validate script participants against the calendar and people policy.
+- **BLOCK — [day-07.md:60](marketing-engine/07-outputs/acceptance-01/week/day-07.md:60):** Day 7 explicitly films Meagan. The batch sheet also permits her on Day 8, contradicting the Days 1/66 restriction. `HOUSE_RULES` incorrectly says first/last video “of the week.” **Fix:** Correct the prompt and batch sheet, remove these shots, and validate script participants against the calendar and people policy.
 
-- **BLOCK — [lanes.py:37](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/lanes.py:37):** Every DeepSeek charge supplies a hardcoded standing-default string as approval, although the budget requires approval above $0. The saved spend rows contain this string without a scoped human approval. **Fix:** Require a verifiable approval covering the charge or batch, or a person-approved budget policy explicitly authorizing these calls.
+- **BLOCK — [lanes.py:37](marketing-engine/03-pipelines/script/lanes.py:37):** Every DeepSeek charge supplies a hardcoded standing-default string as approval, although the budget requires approval above $0. The saved spend rows contain this string without a scoped human approval. **Fix:** Require a verifiable approval covering the charge or batch, or a person-approved budget policy explicitly authorizing these calls.
 
-- **BLOCK — [corpus.py:128](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/corpus.py:128):** E02 counts every historical hook row and describes them as videos’ opening lines. The current outlier records contain titles and description lines, including six superseded versions; rerunning now also counts eight generated hooks. Day 5 repeats the unsupported “87 opening lines” claim. **Fix:** Count current records from the relevant intel run, distinguish metadata from verified spoken hooks, and regenerate the affected facts and script.
+- **BLOCK — [corpus.py:128](marketing-engine/03-pipelines/script/corpus.py:128):** E02 counts every historical hook row and describes them as videos’ opening lines. The current outlier records contain titles and description lines, including six superseded versions; rerunning now also counts eight generated hooks. Day 5 repeats the unsupported “87 opening lines” claim. **Fix:** Count current records from the relevant intel run, distinguish metadata from verified spoken hooks, and regenerate the affected facts and script.
 
-- **BLOCK — [pipeline.py:263](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/pipeline.py:263):** Failed or unresolved idea gates are recorded but never stop drafting. At line 293, failure of every hook candidate also falls back to an ungated planner seed. **Fix:** Refuse blocked ideas and require fallback hooks to pass the same filters and Jev gates. Add outage and all-candidates-rejected tests.
+- **BLOCK — [pipeline.py:263](marketing-engine/03-pipelines/script/pipeline.py:263):** Failed or unresolved idea gates are recorded but never stop drafting. At line 293, failure of every hook candidate also falls back to an ungated planner seed. **Fix:** Refuse blocked ideas and require fallback hooks to pass the same filters and Jev gates. Add outage and all-candidates-rejected tests.
 
-- **BLOCK — [lanes.py:101](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/lanes.py:101):** JSON salvage can discard an incomplete `findings` field while preserving `claims_checked`. `norm_review` then substitutes an empty findings list, allowing an incomplete critique through. **Fix:** Require complete, schema-valid reviewer responses; retry truncated reviews instead of treating salvaged prefixes as complete evidence.
+- **BLOCK — [lanes.py:101](marketing-engine/03-pipelines/script/lanes.py:101):** JSON salvage can discard an incomplete `findings` field while preserving `claims_checked`. `norm_review` then substitutes an empty findings list, allowing an incomplete critique through. **Fix:** Require complete, schema-valid reviewer responses; retry truncated reviews instead of treating salvaged prefixes as complete evidence.
 
-- **BLOCK — [scripts.json:2](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/week/scripts.json:2):** C2 has no passing blind-panel evidence for these eight final scripts. The existing panel covers a different candidate hash and reports failure. **Fix:** Run the panel against the final script bytes and retain hash-bound results meeting every C2 threshold.
+- **BLOCK — [scripts.json:2](marketing-engine/07-outputs/acceptance-01/week/scripts.json:2):** C2 has no passing blind-panel evidence for these eight final scripts. The existing panel covers a different candidate hash and reports failure. **Fix:** Run the panel against the final script bytes and retain hash-bound results meeting every C2 threshold.
 
-- **WARN — [pipeline.py:90](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/pipeline.py:90):** Cache reuse depends only on filename. Changes to facts, prompts, rules, brand flags or rehearsal mode do not invalidate dependent drafts and critiques. Live and rehearsal runs also share the default cache. **Fix:** Separate modes and fingerprint each step’s inputs, configuration and dependencies.
+- **WARN — [pipeline.py:90](marketing-engine/03-pipelines/script/pipeline.py:90):** Cache reuse depends only on filename. Changes to facts, prompts, rules, brand flags or rehearsal mode do not invalidate dependent drafts and critiques. Live and rehearsal runs also share the default cache. **Fix:** Separate modes and fingerprint each step’s inputs, configuration and dependencies.
 
-- **WARN — [lint.py:447](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/lint.py:447):** Critique validation permits findings to disappear: it checks neither complete disposition coverage nor valid reviewer/finding references. Any nonempty model ID passes. Additionally, `write_scripts` computes success using `lint_text`, which excludes S14. **Fix:** Validate reviewer identities and exhaustive dispositions, then include S14 in the pipeline’s final success result.
+- **WARN — [lint.py:447](marketing-engine/03-pipelines/script/lint.py:447):** Critique validation permits findings to disappear: it checks neither complete disposition coverage nor valid reviewer/finding references. Any nonempty model ID passes. Additionally, `write_scripts` computes success using `lint_text`, which excludes S14. **Fix:** Validate reviewer identities and exhaustive dispositions, then include S14 in the pipeline’s final success result.
 
-- **WARN — [build.py:185](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/plan/build.py:185):** Weekly totals trust each row’s supplied `hours_week`. Relabelling rows can split one actual week into several groups and conceal hours above the cap. **Fix:** Derive Monday from `date`, validate the stored label, and test incorrect grouping and negative/nonfinite hours.
+- **WARN — [build.py:185](marketing-engine/03-pipelines/plan/build.py:185):** Weekly totals trust each row’s supplied `hours_week`. Relabelling rows can split one actual week into several groups and conceal hours above the cap. **Fix:** Derive Monday from `date`, validate the stored label, and test incorrect grouping and negative/nonfinite hours.
 
-- **WARN — [lint.py:519](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/lint.py:519):** Week lint checks only that at least eight matching files exist. It does not require Days 1–8 exactly once or validate their corresponding dates; date validation accepts impossible dates matching the regex. **Fix:** Parse dates and enforce the exact filename/day/date sequence. Add duplicate, missing-day, extra-day and invalid-date tests.
+- **WARN — [lint.py:519](marketing-engine/03-pipelines/script/lint.py:519):** Week lint checks only that at least eight matching files exist. It does not require Days 1–8 exactly once or validate their corresponding dates; date validation accepts impossible dates matching the regex. **Fix:** Parse dates and enforce the exact filename/day/date sequence. Add duplicate, missing-day, extra-day and invalid-date tests.
 
-- **WARN — [pipeline.py:542](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/pipeline.py:542):** The manifest has empty input hashes and omits hooks and critiques from its outputs. Those evidence files can change without invalidating the manifest. **Fix:** Hash the consumed facts, policy and prompt files, include hook/critique outputs, and link reviews to their model-call records.
+- **WARN — [pipeline.py:542](marketing-engine/03-pipelines/script/pipeline.py:542):** The manifest has empty input hashes and omits hooks and critiques from its outputs. Those evidence files can change without invalidating the manifest. **Fix:** Hash the consumed facts, policy and prompt files, include hook/critique outputs, and link reviews to their model-call records.
 
-- **WARN — [lanes.py:126](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/lanes.py:126):** Claude JSON failures raise `intel.judge.JudgeError`, while `pipeline.retry` catches only `LaneError` and `StepError`. These failures bypass the promised retry and can escape CLI error handling. **Fix:** Translate adapter exceptions into `LaneError` and test malformed responses and failed calls.
+- **WARN — [lanes.py:126](marketing-engine/03-pipelines/script/lanes.py:126):** Claude JSON failures raise `intel.judge.JudgeError`, while `pipeline.retry` catches only `LaneError` and `StepError`. These failures bypass the promised retry and can escape CLI error handling. **Fix:** Translate adapter exceptions into `LaneError` and test malformed responses and failed calls.
 
-- **WARN — [cli.py:79](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/cli.py:79):** Every later `script week --from` date is refused, while daily briefs promise that the next run will write missing scripts. The scheduled workflow stops producing new scripts after Day 8. **Fix:** Support subsequent date ranges with fresh events and separate output folders, and test a later week and the final partial week.
+- **WARN — [cli.py:79](marketing-engine/03-pipelines/script/cli.py:79):** Every later `script week --from` date is refused, while daily briefs promise that the next run will write missing scripts. The scheduled workflow stops producing new scripts after Day 8. **Fix:** Support subsequent date ranges with fresh events and separate output folders, and test a later week and the final partial week.
 hook: Stop
 hook: Stop Completed
 tokens used
 187,005
-- **BLOCK — [pipeline.py:415](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/pipeline.py:415):** The merge must preserve hook words even when both critics find them false. This retains Day 1’s “everything except the name” overclaim and Day 8’s invented three issues. **Fix:** Allow factual corrections to replace hooks, update every occurrence, and block unsupported claims before writing scripts.
+- **BLOCK — [pipeline.py:415](marketing-engine/03-pipelines/script/pipeline.py:415):** The merge must preserve hook words even when both critics find them false. This retains Day 1’s “everything except the name” overclaim and Day 8’s invented three issues. **Fix:** Allow factual corrections to replace hooks, update every occurrence, and block unsupported claims before writing scripts.
 
-- **BLOCK — [day-07.md:60](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/week/day-07.md:60):** Day 7 explicitly films Meagan. The batch sheet also permits her on Day 8, contradicting the Days 1/66 restriction. `HOUSE_RULES` incorrectly says first/last video “of the week.” **Fix:** Correct the prompt and batch sheet, remove these shots, and validate script participants against the calendar and people policy.
+- **BLOCK — [day-07.md:60](marketing-engine/07-outputs/acceptance-01/week/day-07.md:60):** Day 7 explicitly films Meagan. The batch sheet also permits her on Day 8, contradicting the Days 1/66 restriction. `HOUSE_RULES` incorrectly says first/last video “of the week.” **Fix:** Correct the prompt and batch sheet, remove these shots, and validate script participants against the calendar and people policy.
 
-- **BLOCK — [lanes.py:37](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/lanes.py:37):** Every DeepSeek charge supplies a hardcoded standing-default string as approval, although the budget requires approval above $0. The saved spend rows contain this string without a scoped human approval. **Fix:** Require a verifiable approval covering the charge or batch, or a person-approved budget policy explicitly authorizing these calls.
+- **BLOCK — [lanes.py:37](marketing-engine/03-pipelines/script/lanes.py:37):** Every DeepSeek charge supplies a hardcoded standing-default string as approval, although the budget requires approval above $0. The saved spend rows contain this string without a scoped human approval. **Fix:** Require a verifiable approval covering the charge or batch, or a person-approved budget policy explicitly authorizing these calls.
 
-- **BLOCK — [corpus.py:128](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/corpus.py:128):** E02 counts every historical hook row and describes them as videos’ opening lines. The current outlier records contain titles and description lines, including six superseded versions; rerunning now also counts eight generated hooks. Day 5 repeats the unsupported “87 opening lines” claim. **Fix:** Count current records from the relevant intel run, distinguish metadata from verified spoken hooks, and regenerate the affected facts and script.
+- **BLOCK — [corpus.py:128](marketing-engine/03-pipelines/script/corpus.py:128):** E02 counts every historical hook row and describes them as videos’ opening lines. The current outlier records contain titles and description lines, including six superseded versions; rerunning now also counts eight generated hooks. Day 5 repeats the unsupported “87 opening lines” claim. **Fix:** Count current records from the relevant intel run, distinguish metadata from verified spoken hooks, and regenerate the affected facts and script.
 
-- **BLOCK — [pipeline.py:263](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/pipeline.py:263):** Failed or unresolved idea gates are recorded but never stop drafting. At line 293, failure of every hook candidate also falls back to an ungated planner seed. **Fix:** Refuse blocked ideas and require fallback hooks to pass the same filters and Jev gates. Add outage and all-candidates-rejected tests.
+- **BLOCK — [pipeline.py:263](marketing-engine/03-pipelines/script/pipeline.py:263):** Failed or unresolved idea gates are recorded but never stop drafting. At line 293, failure of every hook candidate also falls back to an ungated planner seed. **Fix:** Refuse blocked ideas and require fallback hooks to pass the same filters and Jev gates. Add outage and all-candidates-rejected tests.
 
-- **BLOCK — [lanes.py:101](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/lanes.py:101):** JSON salvage can discard an incomplete `findings` field while preserving `claims_checked`. `norm_review` then substitutes an empty findings list, allowing an incomplete critique through. **Fix:** Require complete, schema-valid reviewer responses; retry truncated reviews instead of treating salvaged prefixes as complete evidence.
+- **BLOCK — [lanes.py:101](marketing-engine/03-pipelines/script/lanes.py:101):** JSON salvage can discard an incomplete `findings` field while preserving `claims_checked`. `norm_review` then substitutes an empty findings list, allowing an incomplete critique through. **Fix:** Require complete, schema-valid reviewer responses; retry truncated reviews instead of treating salvaged prefixes as complete evidence.
 
-- **BLOCK — [scripts.json:2](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/week/scripts.json:2):** C2 has no passing blind-panel evidence for these eight final scripts. The existing panel covers a different candidate hash and reports failure. **Fix:** Run the panel against the final script bytes and retain hash-bound results meeting every C2 threshold.
+- **BLOCK — [scripts.json:2](marketing-engine/07-outputs/acceptance-01/week/scripts.json:2):** C2 has no passing blind-panel evidence for these eight final scripts. The existing panel covers a different candidate hash and reports failure. **Fix:** Run the panel against the final script bytes and retain hash-bound results meeting every C2 threshold.
 
-- **WARN — [pipeline.py:90](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/pipeline.py:90):** Cache reuse depends only on filename. Changes to facts, prompts, rules, brand flags or rehearsal mode do not invalidate dependent drafts and critiques. Live and rehearsal runs also share the default cache. **Fix:** Separate modes and fingerprint each step’s inputs, configuration and dependencies.
+- **WARN — [pipeline.py:90](marketing-engine/03-pipelines/script/pipeline.py:90):** Cache reuse depends only on filename. Changes to facts, prompts, rules, brand flags or rehearsal mode do not invalidate dependent drafts and critiques. Live and rehearsal runs also share the default cache. **Fix:** Separate modes and fingerprint each step’s inputs, configuration and dependencies.
 
-- **WARN — [lint.py:447](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/lint.py:447):** Critique validation permits findings to disappear: it checks neither complete disposition coverage nor valid reviewer/finding references. Any nonempty model ID passes. Additionally, `write_scripts` computes success using `lint_text`, which excludes S14. **Fix:** Validate reviewer identities and exhaustive dispositions, then include S14 in the pipeline’s final success result.
+- **WARN — [lint.py:447](marketing-engine/03-pipelines/script/lint.py:447):** Critique validation permits findings to disappear: it checks neither complete disposition coverage nor valid reviewer/finding references. Any nonempty model ID passes. Additionally, `write_scripts` computes success using `lint_text`, which excludes S14. **Fix:** Validate reviewer identities and exhaustive dispositions, then include S14 in the pipeline’s final success result.
 
-- **WARN — [build.py:185](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/plan/build.py:185):** Weekly totals trust each row’s supplied `hours_week`. Relabelling rows can split one actual week into several groups and conceal hours above the cap. **Fix:** Derive Monday from `date`, validate the stored label, and test incorrect grouping and negative/nonfinite hours.
+- **WARN — [build.py:185](marketing-engine/03-pipelines/plan/build.py:185):** Weekly totals trust each row’s supplied `hours_week`. Relabelling rows can split one actual week into several groups and conceal hours above the cap. **Fix:** Derive Monday from `date`, validate the stored label, and test incorrect grouping and negative/nonfinite hours.
 
-- **WARN — [lint.py:519](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/lint.py:519):** Week lint checks only that at least eight matching files exist. It does not require Days 1–8 exactly once or validate their corresponding dates; date validation accepts impossible dates matching the regex. **Fix:** Parse dates and enforce the exact filename/day/date sequence. Add duplicate, missing-day, extra-day and invalid-date tests.
+- **WARN — [lint.py:519](marketing-engine/03-pipelines/script/lint.py:519):** Week lint checks only that at least eight matching files exist. It does not require Days 1–8 exactly once or validate their corresponding dates; date validation accepts impossible dates matching the regex. **Fix:** Parse dates and enforce the exact filename/day/date sequence. Add duplicate, missing-day, extra-day and invalid-date tests.
 
-- **WARN — [pipeline.py:542](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/pipeline.py:542):** The manifest has empty input hashes and omits hooks and critiques from its outputs. Those evidence files can change without invalidating the manifest. **Fix:** Hash the consumed facts, policy and prompt files, include hook/critique outputs, and link reviews to their model-call records.
+- **WARN — [pipeline.py:542](marketing-engine/03-pipelines/script/pipeline.py:542):** The manifest has empty input hashes and omits hooks and critiques from its outputs. Those evidence files can change without invalidating the manifest. **Fix:** Hash the consumed facts, policy and prompt files, include hook/critique outputs, and link reviews to their model-call records.
 
-- **WARN — [lanes.py:126](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/lanes.py:126):** Claude JSON failures raise `intel.judge.JudgeError`, while `pipeline.retry` catches only `LaneError` and `StepError`. These failures bypass the promised retry and can escape CLI error handling. **Fix:** Translate adapter exceptions into `LaneError` and test malformed responses and failed calls.
+- **WARN — [lanes.py:126](marketing-engine/03-pipelines/script/lanes.py:126):** Claude JSON failures raise `intel.judge.JudgeError`, while `pipeline.retry` catches only `LaneError` and `StepError`. These failures bypass the promised retry and can escape CLI error handling. **Fix:** Translate adapter exceptions into `LaneError` and test malformed responses and failed calls.
 
-- **WARN — [cli.py:79](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/script/cli.py:79):** Every later `script week --from` date is refused, while daily briefs promise that the next run will write missing scripts. The scheduled workflow stops producing new scripts after Day 8. **Fix:** Support subsequent date ranges with fresh events and separate output folders, and test a later week and the final partial week.
+- **WARN — [cli.py:79](marketing-engine/03-pipelines/script/cli.py:79):** Every later `script week --from` date is refused, while daily briefs promise that the next run will write missing scripts. The scheduled workflow stops producing new scripts after Day 8. **Fix:** Support subsequent date ranges with fresh events and separate output folders, and test a later week and the final partial week.

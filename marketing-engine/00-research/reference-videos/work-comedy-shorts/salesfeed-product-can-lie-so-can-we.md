@@ -12,7 +12,7 @@ Study only. Local and private. Techniques, not content.
 - File: 576x1024 HEVC (TikTok served only a 540p rendition), 30 fps, AAC audio.
 - Track: "original sound" (artist field: "ellouise's overlays"). Description: "If product can lie about it so can we
   #saassales #accountexecutive #techsaleslife #techlife #startuplife".
-- Media: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/7441695696979381560.mp4`
+- Media: `marketing-engine/00-research/reference-videos/media/7441695696979381560.mp4`
 
 ## Check against the pick brief
 The brief says "a deadpan caption and a quick cut". Measured: 2 cuts, 3 shots, none quick (6.8 s, 6.3 s, 3.3 s). The
@@ -40,7 +40,7 @@ and a return to the desk for a sheepish smile.
 | 13.1 to 16.3 | Glances off left, a sheepish wince, ends on a small grin at the lens. Loops back to the start look |
 
 ## Cut data (HyperFrames `measure cuts`)
-- JSON: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/7441695696979381560.cuts.json`
+- JSON: `marketing-engine/00-research/reference-videos/measure/7441695696979381560.cuts.json`
 - Cuts: 2 (at 6.833 s, frame 205, change 54.2; at 13.100 s, frame 393, change 59.3). No false cuts listed.
 - Shots: 3 = 6.83 s, 6.27 s, 3.25 s. Average 5.45 s. Median 6.27 s. Longest hold 6.83 s.
 - Both cuts are hard cuts with no transition, no flash and no whoosh in the frames. They change the whole look

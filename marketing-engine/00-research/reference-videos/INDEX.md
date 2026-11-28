@@ -56,7 +56,7 @@ Buckets: `founder-shorts`, `founder-longform`, `ai-product-shorts`, `work-comedy
 `sales-call-niche` (real or staged sales calls).
 
 Review page (rate Love / Like / Skip):
-`/Users/zero-suminc./Inbox/html/zs-agent-business/2026-11/2026-11-20-zs-agent-business-reference-gallery.html`
+`/Users/zerosum1/Inbox/html/zs-agent-business/2026-11/2026-11-20-zs-agent-business-reference-gallery.html`
 
 | # | Video | Platform | Creator | Form | Views | Likes | Uploaded | Length | Outlier x | Cuts | Bucket | Breakdown |
 |---|---|---|---|---|---:|---:|---|---:|---:|---:|---|---|

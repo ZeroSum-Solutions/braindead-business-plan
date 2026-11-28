@@ -2,7 +2,7 @@
 
 **Marketing Chief:**
 
-@Video Editor Video Editor: Job MAUSBOT-JOB-01 rerun, step 4, cut v1 of the Day 1 founder video from real phone footage. Your earlier run failed at start-up because computer control was on; it is now off. This job is shell only: bin/engine in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine. No screen, browser or app control needed.
+@Video Editor Video Editor: Job MAUSBOT-JOB-01 rerun, step 4, cut v1 of the Day 1 founder video from real phone footage. Your earlier run failed at start-up because computer control was on; it is now off. This job is shell only: bin/engine in marketing-engine. No screen, browser or app control needed.
 
 Ready inputs (Story Miner, verified by me; do NOT assemble again): assets/raw/real-footage/day-01/ holds phone-assembled-day01.mp4 (50.9 s, SDR), assembly.json, source.json, transcript.txt and script.json (loaded, exit 0). Script: hook L1 "Oh my gosh, that was... Terrible.", lines L2-L8, ending {type: question, line: L9} "You want to direct our social media campaign?". Content limits are already applied: IMG_0310 is out, with no money claim and no lead details. Nothing exists yet under 07-outputs/real-footage.
 
@@ -573,7 +573,7 @@ Something broke the "nothing leaves this Mac" rule during this run. The QC step 
 | `bin/engine cut run --day 1 --lane real-footage --local-only --recipe daily` | **1** (pack built, QC FAIL) | `v1 done in 2064 s: QC FAIL (44/54)` |
 | `bin/engine cut status --day 1 --lane real-footage` | 1 | `latest v1`, manifest check ok (23 files, none missing), `qc_passed: false`, `required 44/54`; needs a person for `rules.other_business`, `rules.consent`, `rules.staged`, `sensitive.human_tick` |
 
-**Pack:** `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v1/` holds:
+**Pack:** `marketing-engine/07-outputs/real-footage/day01/v1/` holds:
 - the five you asked for: final-9x16.mp4, review.html, qc.json, rights.json, manifest.json
 - everything else: blocks.json, caption-ig.txt, caption-schedule.json, caption-tiktok.txt, captions.vtt, cover.png, cut-sheet.md, edl.json, excerpts.json, inputs.json, judge.json, original-excerpts-360.mp4, post-checklist.md, proof-shot.png, proxy-480.mp4, redactions.json, render.json
 

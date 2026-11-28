@@ -1,7 +1,7 @@
 # Video 1 claims: "Open Source projects guaranteed to grow your business"
 
 Video: https://www.youtube.com/watch?v=-rcNy4nN2lM (The Next New Thing, 44 min).
-Transcript: `/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/sources/video1-transcript.txt`
+Transcript: `/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/sources/video1-transcript.txt`
 (raw captions: `video1-raw.vtt`).
 
 Written 2026-11-19 by the part-one agent. This file covers 00:00 to 26:00 (Sellbird, marketingskills, Novu,

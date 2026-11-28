@@ -1,6 +1,6 @@
 # Executor local read-only pilot
 
-Inherits /Users/zero-suminc./.claude/AGENTS.md. Existing upstream product installation, not an Executor fork.
+Inherits /Users/zerosum1/.claude/AGENTS.md. Existing upstream product installation, not an Executor fork.
 
 Outcome: healthy localhost Executor, five existing MCP sources, enforced read-only scope, observed direct versus gateway comparison.
 

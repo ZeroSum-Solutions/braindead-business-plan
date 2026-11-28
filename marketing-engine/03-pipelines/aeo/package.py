@@ -17,7 +17,7 @@ def _j(p: Path):
     return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
 
 
-def run(root: Path, out: Path) -> dict:
+def run(root: Path, out: Path, org_file: Path | None = None) -> dict:
     repo = root.parent
     lint, aeojs, cc, summ = _j(out / "lint.json"), _j(out / "aeojs-check.json"), _j(out / "claim-check.json"), _j(out / "track-summary.json")
     replay, drop = _j(out / "replay-baseline.json"), _j(out / "replay-baseline-drop-perplexity.json")
@@ -70,14 +70,22 @@ def run(root: Path, out: Path) -> dict:
     mb.prompt_versions = {"aeo-writer": ROLE_VERSION, "claim-check-sol": "aeo-claimcheck-v1"}
     mb.tools = {"build": "03-pipelines/aeo/build.py", "lint": "03-pipelines/aeo/lint.py", "aeo.js": "npx aeo.js@latest check (0.0.14) on a local preview"}
     for rel in ("06-templates/aeo/answer-page.html", "06-templates/aeo/hub-page.html", "06-templates/aeo/page-skeleton.md", "05-brand/claims.md",
-                "05-brand/voice.md", "03-pipelines/aeo/evidence-map.json", "03-pipelines/aeo/org.json"):
+                "05-brand/voice.md", "03-pipelines/aeo/evidence-map.json"):
         mb.add_input(root / rel, "input")
+    # the Organization file actually used: a custom one is copied beside the outputs so the manifest hashes those exact bytes
+    if org_file is None:
+        mb.add_input(root / "03-pipelines/aeo/org.json", "input")
+    else:
+        used = out / "org-used.json"
+        used.write_bytes(Path(org_file).read_bytes())
+        mb.add_input(used, "org-config")
+        mb.extra_org = "custom (--org), copied to org-used.json"
     for rel in ("BRIEF.md", "sell/offer-brief.md"):
         mb.add_input(repo / rel, "internal-source")
     skip = {"manifest.json"}
     for f in sorted(out.rglob("*")):
         if f.is_file() and f.name not in skip and "__pycache__" not in f.parts:
             mb.add_output(f, "output")
-    mb.extra = {"pages": len(pages)}
+    mb.extra = {"pages": len(pages), "org": getattr(mb, "extra_org", "03-pipelines/aeo/org.json")}
     p = mb.write()
     return {"manifest": str(p), "inputs": len(mb._inputs), "outputs": len(mb._outputs), "pending_ticks": pending}

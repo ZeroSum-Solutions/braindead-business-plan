@@ -3,7 +3,7 @@
 - Date: 2026-11-19 (Thursday). Day 1 is Monday 2026-11-23.
 - Author: Claude Fable 5.2, planner. Co-planner: GPT-6.2 Astra (`01-plan/spec-astra.md`). The two specs merge into `01-plan/SPEC.md`, `01-plan/RUBRIC.md` and `01-plan/WORKLIST.json`.
 - Anchor ticket: ZAB-68 "Set up the marketing workflow".
-- Root: `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`. Every path below starts at `$ME` unless it is written in full.
+- Root: `ME=marketing-engine`. Every path below starts at `$ME` unless it is written in full.
 - Inputs read: `$ME/01-plan/brief-fable.md`, all files in `$ME/00-research/` (video, intel, distribution, inventory, mousebot, owner note, four video briefs, test artefacts), `BRIEF.md`, `AGENTS.md`, `market/content-pillars-and-scripts.md`, the `cut-build-video` skill, `sell/offer-brief.md`, `sell/leads-brief.md`, `research/06-aeo-tools`, `research/07-aeo-baseline`, `~/.claude/billing-lanes.md`, and ZAB tickets 3, 4, 6, 17, 39–43, 51, 54, 55, 66, 68, 69, 80–86, 97, 99, 101, 107, 109.
 
 ## 0. Decisions this spec makes
@@ -523,7 +523,7 @@ Priorities are dates. **P0** = ready by Sunday 2026-11-22 18:00 (Gate A, Day 1 c
 
 | ID | Feature |
 |---|---|
-| F-60 | OpenMausBot pilot (weekend 2026-11-28/29) from the existing clone at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot`: five checks from `00-research/mousebot.md`; decision by 2026-12-14 |
+| F-60 | OpenMausBot pilot (weekend 2026-11-28/29) from the existing clone at `/Users/zerosum1/projects/tools/third-party/OpenMausBot`: five checks from `00-research/mousebot.md`; decision by 2026-12-14 |
 | F-61 | "Edit like this" style profiles from reference videos with `reverse-any-video` (study only, private) |
 | F-62 | Cold sends go live after ZAB-51, 40, 41 and warm-up |
 | F-63 | Buffer drafts as a hand-off option, only if a live test proves a draft cannot publish without a person, and a person changes rule 1 on record |
@@ -548,7 +548,7 @@ Priorities are dates. **P0** = ready by Sunday 2026-11-22 18:00 (Gate A, Day 1 c
 Shell setup for the proofs:
 
 ```bash
-ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine
+ME=marketing-engine
 X=$ME/07-outputs/_examples
 DB=$ME/data/engine.sqlite
 E=$ME/bin/engine

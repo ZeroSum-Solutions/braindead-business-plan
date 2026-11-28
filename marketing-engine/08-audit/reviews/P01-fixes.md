@@ -2,7 +2,7 @@
 
 Verdict key: REAL = confirmed in the code and fixed; every one of the 14 was real. No finding was false.
 Regression tests: `03-pipelines/_lib/tests/test_review_fixes.py` (37 new tests). `bin/engine test`: 95 tests, OK.
-All paths are under `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/`.
+All paths are under `marketing-engine/`.
 
 | # | Finding | Verdict | Fix | Evidence |
 |---|---|---|---|---|

@@ -10,7 +10,7 @@ One bundle for one kind of small business: a site, AEO answer pages (so AI assis
 
 ## Links and license
 
-Parts and their license (`gh api`, 2026-11-19): Formbricks (AGPL-3.0, MIT widget; add-on score 25 in `formbricks.md`), Meilisearch (MIT core; 24 in `meilisearch.md`), Zapier MCP (24 in `zapier-mcp.md`), `zs-business` (ours, proprietary). Site and AEO work come from our brief (`/Users/zero-suminc./projects/zs-agent-business/BRIEF.md`, `research/06-aeo-tools`, `07-aeo-baseline`, `08-ai-recommendations`).
+Parts and their license (`gh api`, 2026-11-19): Formbricks (AGPL-3.0, MIT widget; add-on score 25 in `formbricks.md`), Meilisearch (MIT core; 24 in `meilisearch.md`), Zapier MCP (24 in `zapier-mcp.md`), `zs-business` (ours, proprietary). Site and AEO work come from our brief (`BRIEF.md`, `research/06-aeo-tools`, `07-aeo-baseline`, `08-ai-recommendations`).
 
 ## What it does for an SMB
 
@@ -64,10 +64,10 @@ No contact needed: (1) choose three trades; for each, count how many local busin
 ## Sources
 
 - Video 1 (The Next New Thing, 44:14): https://www.youtube.com/watch?v=-rcNy4nN2lM
-- Transcript with 30-second time marks: `/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/sources/video1-transcript.txt`
+- Transcript with 30-second time marks: `/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/sources/video1-transcript.txt`
 - GitHub stats: `gh api repos/<owner>/<repo>` and `.../releases`, run 2026-11-19.
 - Google Trends via `pytrends` (US, last 12 months, 2026-11-19). Each number is a relative index inside one group of five terms, not search volume. Compare only inside a group. Trends is a weak signal here: every term is small.
-- Our brief: `/Users/zero-suminc./projects/zs-agent-business/BRIEF.md`; research READMEs 06, 07, 08 in `/Users/zero-suminc./projects/zs-agent-business/research/`.
+- Our brief: `BRIEF.md`; research READMEs 06, 07, 08 in `research/`.
 - Component docs in the candidates folder: `formbricks.md`, `meilisearch.md`, `zapier-mcp.md`, `model-niche-custom-crm.md`.
 
 ## Current INDEX scores (synced 2026-11-19, after the review pass)

@@ -1,7 +1,7 @@
 # Picks analysis: Devin's 91 ratings vs the edit playbook
 
 Date: 2026-11-20. Inputs: `picks.json` (42 LOVE, 23 LIKE, 26 SKIP), the per-video breakdowns and cut data in
-`/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/`,
+`marketing-engine/00-research/reference-videos/`,
 `PLAYBOOK.md`, `03-pipelines/cut/recipes.py`, `05-brand/voice.md`, `05-brand/claims.md`.
 
 House rules win over everything below. We copy techniques, never content, and never money numbers.

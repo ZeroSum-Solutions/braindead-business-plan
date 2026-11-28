@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -26,7 +26,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
  succeeded in 96ms:
      1  ---
      2  name: using-superpowers
@@ -99,16 +99,16 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc pwd in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc pwd in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 
 hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la' in marketing-engine
  succeeded in 0ms:
 total 24
 drwxr-xr-x@ 18 zero-suminc.  staff   576 Nov 20 03:27 .
@@ -126,7 +126,7 @@ drwxr-xr-x@  9 zero-suminc.  staff   288 Nov 20 00:12 07-outputs
 drwxr-xr-x@ 11 zero-suminc.  staff   352 Nov 20 03:08 08-audit
 drwxr-xr-x@  9 zero-suminc.  staff   288 Nov 20 00:09 09-mausbot
 -rw-r--r--@  1 zero-suminc.  staff  8048 Nov 20 00:23 README.md
-lrwxr-xr-x@  1 zero-suminc.  staff    70 Nov 19 02:25 assets -> /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets
+lrwxr-xr-x@  1 zero-suminc.  staff    70 Nov 19 02:25 assets -> marketing-engine/assets
 drwxr-xr-x@  5 zero-suminc.  staff   160 Nov 19 04:30 bin
 drwxr-xr-x@ 34 zero-suminc.  staff  1088 Nov 19 23:00 data
 
@@ -153,7 +153,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la ..' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la ..' in marketing-engine
  succeeded in 0ms:
 total 64
 drwxr-xr-x@ 19 zero-suminc.  staff    608 Nov 19 02:25 .
@@ -177,7 +177,7 @@ drwxr-xr-x@  4 zero-suminc.  staff    128 Nov 19 02:25 sell
 drwxr-xr-x@  3 zero-suminc.  staff     96 Nov 19 02:25 tools
 
 exec
-/bin/zsh -lc 'ls -la 03-pipelines/verify' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 03-pipelines/verify' in marketing-engine
  succeeded in 0ms:
 total 536
 drwxr-xr-x@ 20 zero-suminc.  staff    640 Nov 20 05:49 .
@@ -204,13 +204,13 @@ drwxr-xr-x@ 13 zero-suminc.  staff    416 Nov 20 06:20 tests
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md' in marketing-engine
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'HG4|HG-4|hard.gate' 01-plan/RUBRIC.md 08-audit/findings.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'HG4|HG-4|hard.gate' 01-plan/RUBRIC.md 08-audit/findings.jsonl" in marketing-engine
 exec
-/bin/zsh -lc 'git config --get remote.origin.url' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'git config --get remote.origin.url' in marketing-engine
  succeeded in 0ms:
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
 
@@ -1312,7 +1312,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la 03-pipelines/verify/tests' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 03-pipelines/verify/tests' in marketing-engine
  succeeded in 0ms:
 total 344
 drwxr-xr-x@ 13 zero-suminc.  staff    416 Nov 20 06:20 .
@@ -1330,18 +1330,18 @@ drwxr-xr-x@ 14 zero-suminc.  staff    448 Nov 20 06:21 __pycache__
 -rw-r--r--@  1 zero-suminc.  staff  66652 Nov 20 05:35 test_verify.py
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/findings.jsonl 457 464' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/findings.jsonl 457 464' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 290 520' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 290 520' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 01-plan/RUBRIC.md 1 48' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 01-plan/RUBRIC.md 1 48' in marketing-engine
  succeeded in 9ms:
      1  # ZS Marketing Engine: the one rubric (ZAB-68)
      2  
      3  100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
      4  Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
      5  
-     6  Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+     6  Paths are relative to `ME=marketing-engine`.
      7  `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
      8  
      9  ## How scoring works
@@ -1645,13 +1645,13 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py ../BRIEF.md 1 85' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py ../BRIEF.md 1 85' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 731 906' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 731 906' in marketing-engine
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'HG4|_py_hits|_js_hits|network_part|config_part' 03-pipelines/verify/tests/*.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'HG4|_py_hits|_js_hits|network_part|config_part' 03-pipelines/verify/tests/*.py" in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 518 730' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 518 730' in marketing-engine
  succeeded in 15ms:
      1  # ZS Agent Business — brief
      2  
@@ -2157,7 +2157,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la 08-audit' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 08-audit' in marketing-engine
  succeeded in 0ms:
 total 696
 drwxr-xr-x@  11 zero-suminc.  staff     352 Nov 20 03:08 .
@@ -2173,7 +2173,7 @@ drwxr-xr-x@  55 zero-suminc.  staff    1760 Nov 19 20:48 reviews
 drwxr-xr-x@   4 zero-suminc.  staff     128 Nov 19 13:16 verify
 
 exec
-/bin/zsh -lc 'ls -la 03-pipelines' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 03-pipelines' in marketing-engine
  succeeded in 0ms:
 total 0
 drwxr-xr-x@ 26 zero-suminc.  staff  832 Nov 19 19:31 .
@@ -2204,11 +2204,11 @@ drwxr-xr-x@ 17 zero-suminc.  staff  544 Nov 20 03:29 stills
 drwxr-xr-x@ 20 zero-suminc.  staff  640 Nov 20 05:49 verify
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/verify/ctx.py 1 220' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/verify/ctx.py 1 220' in marketing-engine
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'HG4.py|HG4|_network_part|_py_hits|_js_hits' 08-audit/findings.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'HG4.py|HG4|_network_part|_py_hits|_js_hits' 08-audit/findings.jsonl" in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/verify/tests/test_verify.py 1060 1190' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/verify/tests/test_verify.py 1060 1190' in marketing-engine
  succeeded in 38ms:
      1  """What a check sees: one context per run, shared by every check.
      2  
@@ -2597,7 +2597,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la 08-audit/gate-tests' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 08-audit/gate-tests' in marketing-engine
  succeeded in 0ms:
 total 40
 drwxr-xr-x@  14 zero-suminc.  staff   448 Nov 20 03:25 .
@@ -2616,7 +2616,7 @@ drwxr-xr-x@ 198 zero-suminc.  staff  6336 Nov 20 06:50 fixes
 -rw-r--r--@   1 zero-suminc.  staff  8656 Nov 20 03:25 gatelib.py
 
 exec
-/bin/zsh -lc 'ls -la 03-pipelines/_lib' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 03-pipelines/_lib' in marketing-engine
  succeeded in 0ms:
 total 368
 drwxr-xr-x@ 21 zero-suminc.  staff    672 Nov 19 22:49 .
@@ -2642,11 +2642,11 @@ drwxr-xr-x@ 15 zero-suminc.  staff    480 Nov 19 22:51 tests
 -rw-r--r--@  1 zero-suminc.  staff   4574 Nov 19 02:56 versions.py
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/verify/ctx.py 228 396' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/verify/ctx.py 228 396' in marketing-engine
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'model_call|audit|env_report' 03-pipelines/_lib/models.py 03-pipelines/_lib/envsafe.py 03-pipelines/verify/runner.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'model_call|audit|env_report' 03-pipelines/_lib/models.py 03-pipelines/_lib/envsafe.py 03-pipelines/verify/runner.py" in marketing-engine
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'HG4|network|billing' 01-plan/SPEC.md 09-mausbot/*.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'HG4|network|billing' 01-plan/SPEC.md 09-mausbot/*.py" in marketing-engine
  succeeded in 26ms:
    228          base = self.path(rel)
    229          return sorted(p for p in base.glob(pattern) if p.is_file()) if base.is_dir() else []
@@ -2796,7 +2796,7 @@ exec
 03-pipelines/verify/runner.py:361:                         "points": recs[r.id]["points"], "passed": recs[r.id]["passed"], "record": f"08-audit/{name}/checks/{r.id}.json",
 
  exited 1 in 27ms:
-01-plan/SPEC.md:429:Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat
+01-plan/SPEC.md:429:Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat
 Traceback (most recent call last):
   File "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py", line 30, in <module>
     for i, ln in lines(p):
@@ -2825,7 +2825,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls 08-audit/gate-tests/fixes' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls 08-audit/gate-tests/fixes' in marketing-engine
  succeeded in 0ms:
 __pycache__
 test_a3_directory_symlinks.py
@@ -3025,13 +3025,13 @@ test_zab68_k1_scope.py
 test_zab68_sol_release.py
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 01-plan/SPEC.md 429 457' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 01-plan/SPEC.md 429 457' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/models.py 257 342' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/models.py 257 342' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/envsafe.py 1 174' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/envsafe.py 1 174' in marketing-engine
  succeeded in 39ms:
-   429  Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no billed `api.anthropic.com`/`api.openai.com` use: no billing key in the child environment and no metered call (subscription CLI traffic is allowed); (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+   429  Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no billed `api.anthropic.com`/`api.openai.com` use: no billing key in the child environment and no metered call (subscription CLI traffic is allowed); (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
    430  
    431  ---
    432  
@@ -3312,7 +3312,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'wc -l 08-audit/gate-tests/fixes/test_hg4*.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'wc -l 08-audit/gate-tests/fixes/test_hg4*.py' in marketing-engine
  succeeded in 0ms:
      184 08-audit/gate-tests/fixes/test_hg4_acceptance.py
      144 08-audit/gate-tests/fixes/test_hg4_child_windows_and_destinations.py
@@ -3335,11 +3335,11 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/gate-tests/fixes/test_hg4_sol_findings.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/gate-tests/fixes/test_hg4_sol_findings.py' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/gate-tests/fixes/test_hg4_run_binding_and_sinks.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/gate-tests/fixes/test_hg4_run_binding_and_sinks.py' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/gate-tests/fixes/test_hg4_child_windows_and_destinations.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/gate-tests/fixes/test_hg4_child_windows_and_destinations.py' in marketing-engine
  succeeded in 69ms:
      1  """HG4 Sol findings: static scans and inert, run-scoped evidence only."""
      2  import importlib.util
@@ -3872,11 +3872,11 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/gate-tests/fixes/test_hg4_acceptance.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/gate-tests/fixes/test_hg4_acceptance.py' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/gate-tests/fixes/test_hg4_findings.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/gate-tests/fixes/test_hg4_findings.py' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/gate-tests/fixes/test_hg4_review_regressions.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/gate-tests/fixes/test_hg4_review_regressions.py' in marketing-engine
  succeeded in 104ms:
      1  """HG4 review regressions: static source and temporary receipt/configuration sinks."""
      2  import importlib.util
@@ -4330,7 +4330,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la 02-stack/launchd' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 02-stack/launchd' in marketing-engine
  succeeded in 0ms:
 total 80
 drwxr-xr-x@ 11 zero-suminc.  staff   352 Nov 19 03:47 .
@@ -4346,11 +4346,11 @@ drwxr-xr-x@  8 zero-suminc.  staff   256 Nov 19 21:30 ..
 -rw-r--r--@  1 zero-suminc.  staff  1455 Nov 19 03:47 com.zs.zab.engine.week.plist
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 1 180' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 1 180' in marketing-engine
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'model_call|run_id|created_at|duration_s' data/runs.jsonl data/_rehearsal/runs.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'model_call|run_id|created_at|duration_s' data/runs.jsonl data/_rehearsal/runs.jsonl" in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/runlog.py 1 167' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/runlog.py 1 167' in marketing-engine
  succeeded in 49ms:
      1  """HG4: no billed Anthropic/OpenAI use, allow-listed model routes, clean child environments."""
      2  import ast
@@ -4965,12 +4965,12 @@ data/runs.jsonl:305:{"created_at": "2026-11-19T11:48:12.131Z", "data": {"attempt
 data/runs.jsonl:306:{"created_at": "2026-11-19T11:48:12.136Z", "data": {"attempt": 1, "dry_run": true, "missed": [], "model_calls": 0, "quiet": false, "scheduled": false, "slot": "2026-11-16", "steps": [{"argv": ["engine", "learn", "weekly"], "models": true, "status": "not_built"}, {"argv": ["engine", "plan", "week", "--from", "2026-11-16"], "models": true, "status": "not_built"}, {"argv": ["engine", "script", "week"
 data/runs.jsonl:307:{"created_at": "2026-11-19T11:48:12.575Z", "data": {"attempt": 1, "drill": true, "missed": [], "scheduled": false, "slot": "2026-11-16"}, "event": "start", "id": "run_a21afbfba9c6a07e76b3", "idempotency_key": "ops-20261119T114812Z-344b57:week:start", "pipeline": "ops", "rights_note": "internal record; no third-party material", "run_id": "ops-20261119T114812Z-344b57", "slot_date": "2026-11-16", "so
 data/runs.jsonl:308:{"created_at": "2026-11-19T11:48:12.579Z", "data": {"attempt": 1, "drill": true, "missed": [], "model_calls": 0, "quiet": false, "scheduled": false, "slot": "2026-11-16", "steps": [{"argv": ["engine", "learn", "weekly"], "models": true, "status": "not_built"}, {"argv": ["engine", "plan", "week", "--from", "2026-11-16"], "models": true, "status": "not_built"}, {"argv": ["engine", "script", "week", 
-data/runs.jsonl:309:{"created_at": "2026-11-19T11:48:13.247Z", "data": {"alert": {"detail": "posted ts=1795088893.176189", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log", "returncode": 0, "sent": true}, "note": "alert receipt"}, "event": "end", "finished_
+data/runs.jsonl:309:{"created_at": "2026-11-19T11:48:13.247Z", "data": {"alert": {"detail": "posted ts=1795088893.176189", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log", "returncode": 0, "sent": true}, "note": "alert receipt"}, "event": "end", "finished_
 data/runs.jsonl:310:{"created_at": "2026-11-19T11:48:17.844Z", "event": "start", "id": "run_2a35b9ee5d5632d4da68", "idempotency_key": "stills-20261119T114817Z-1cdf0c:build:start", "pipeline": "stills", "rights_note": "internal record; no third-party material", "run_id": "stills-20261119T114817Z-1cdf0c", "source_url": "internal:engine", "started_at": "2026-11-19T11:48:17.844Z", "status": "started", "step": "build"}
 data/runs.jsonl:311:{"created_at": "2026-11-19T11:48:22.846Z", "duration_s": 5.002, "event": "end", "finished_at": "2026-11-19T11:48:22.846Z", "id": "run_76a97c2a5113216b1496", "idempotency_key": "stills-20261119T114817Z-1cdf0c:build:end", "pipeline": "stills", "rights_note": "internal record; no third-party material", "run_id": "stills-20261119T114817Z-1cdf0c", "source_url": "internal:engine", "started_at": "2026-11
 data/runs.jsonl:312:{"created_at": "2026-11-19T11:48:26.269Z", "data": {"attempt": 2, "drill": true, "missed": [], "scheduled": false, "slot": "2026-11-16"}, "event": "start", "id": "run_09846d446916c1d582f0", "idempotency_key": "ops-20261119T114826Z-00f9b6:week:start", "pipeline": "ops", "rights_note": "internal record; no third-party material", "run_id": "ops-20261119T114826Z-00f9b6", "slot_date": "2026-11-16", "so
 data/runs.jsonl:313:{"created_at": "2026-11-19T11:48:26.274Z", "data": {"attempt": 2, "drill": true, "missed": [], "model_calls": 0, "quiet": false, "scheduled": false, "slot": "2026-11-16", "steps": [{"argv": ["engine", "learn", "weekly"], "models": true, "status": "not_built"}, {"argv": ["engine", "plan", "week", "--from", "2026-11-16"], "models": true, "status": "not_built"}, {"argv": ["engine", "script", "week", 
-data/runs.jsonl:314:{"created_at": "2026-11-19T11:48:26.982Z", "data": {"alert": {"detail": "posted ts=1795088906.901009", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log", "returncode": 0, "sent": true}, "note": "alert receipt"}, "event": "end", "finished_
+data/runs.jsonl:314:{"created_at": "2026-11-19T11:48:26.982Z", "data": {"alert": {"detail": "posted ts=1795088906.901009", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log", "returncode": 0, "sent": true}, "note": "alert receipt"}, "event": "end", "finished_
 data/runs.jsonl:315:{"created_at": "2026-11-19T11:48:40.459Z", "event": "start", "id": "run_1467c5a9f3912b6ffe30", "idempotency_key": "stills-20261119T114840Z-2cc87f:build:start", "pipeline": "stills", "rights_note": "internal record; no third-party material", "run_id": "stills-20261119T114840Z-2cc87f", "source_url": "internal:engine", "started_at": "2026-11-19T11:48:40.459Z", "status": "started", "step": "build"}
 data/runs.jsonl:316:{"created_at": "2026-11-19T11:48:44.823Z", "duration_s": 4.363, "event": "end", "finished_at": "2026-11-19T11:48:44.823Z", "id": "run_0612ebac1a37a09f335c", "idempotency_key": "stills-20261119T114840Z-2cc87f:build:end", "pipeline": "stills", "rights_note": "internal record; no third-party material", "run_id": "stills-20261119T114840Z-2cc87f", "source_url": "internal:engine", "started_at": "2026-11
 data/runs.jsonl:317:{"created_at": "2026-11-19T11:49:30.262Z", "event": "start", "id": "run_d4f89c3950907bf88baa", "idempotency_key": "digest-20261119T114930Z-700605:build:start", "pipeline": "digest", "rights_note": "internal record; no third-party material", "run_id": "digest-20261119T114930Z-700605", "source_url": "internal:engine", "started_at": "2026-11-19T11:49:30.262Z", "status": "started", "step": "build"}
@@ -5529,7 +5529,7 @@ data/runs.jsonl:869:{"created_at": "2026-11-19T12:40:01.515Z", "duration_s": 13.
 data/runs.jsonl:870:{"created_at": "2026-11-19T12:40:01.521Z", "event": "start", "id": "run_0223f425ec2a7ff40ab8", "idempotency_key": "email-20261119T124001Z-b15bbd:claim-check-sol:start", "pipeline": "email", "rights_note": "internal record; no third-party material", "run_id": "email-20261119T124001Z-b15bbd", "source_url": "internal:engine", "started_at": "2026-11-19T12:40:01.521Z", "status": "started", "step": "cla
 data/runs.jsonl:871:{"created_at": "2026-11-19T12:40:14.926Z", "data": {"attempt": 3, "drill": true, "missed": [], "scheduled": false, "slot": "2026-11-16"}, "event": "start", "id": "run_76631261adaff28fbf50", "idempotency_key": "ops-20261119T124014Z-511826:week:start", "pipeline": "ops", "rights_note": "internal record; no third-party material", "run_id": "ops-20261119T124014Z-511826", "slot_date": "2026-11-16", "so
 data/runs.jsonl:872:{"created_at": "2026-11-19T12:40:14.938Z", "data": {"attempt": 3, "complete": false, "drill": true, "missed": [], "model_calls": 0, "quiet": false, "scheduled": false, "slot": "2026-11-16", "steps": [{"argv": ["engine", "learn", "weekly"], "models": true, "status": "not_built"}, {"argv": ["engine", "plan", "week", "--from", "2026-11-16"], "models": true, "status": "not_built"}, {"argv": ["engine",
-data/runs.jsonl:873:{"created_at": "2026-11-19T12:40:15.642Z", "data": {"alert": {"detail": "posted ts=1795092015.537139", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-[masked:17].log", "returncode": 0, "sent": true}, "complete": false, "note": "alert receipt"}, "event": "end
+data/runs.jsonl:873:{"created_at": "2026-11-19T12:40:15.642Z", "data": {"alert": {"detail": "posted ts=1795092015.537139", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-[masked:17].log", "returncode": 0, "sent": true}, "complete": false, "note": "alert receipt"}, "event": "end
 data/runs.jsonl:874:{"created_at": "2026-11-19T12:40:22.366Z", "data": {"backend": "agy", "output_chars": 13861, "output_sha256": "6d712f635e920ce0cf660314ab92d2f8fced1e9358c860896eaefb7d6fa301ce", "prompt_chars": 31595, "prompt_sha256": "cf97dde8dd6017ece5e272edda43b7e2fca6cdfe6f2c9e98a6b73fe2d12190fc"}, "duration_s": 500.846, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
 data/runs.jsonl:875:{"created_at": "2026-11-19T12:40:22.366Z", "duration_s": 500.851, "event": "end", "exit_code": 0, "finished_at": "2026-11-19T12:40:22.366Z", "id": "run_d2aed4025326b44b8b41", "idempotency_key": "judge-20261119T123201Z-94ecd7:score:carbon:end", "pipeline": "judge", "rights_note": "internal record; no third-party material", "run_id": "judge-20261119T123201Z-94ecd7", "source_url": "internal:engine", 
 data/runs.jsonl:876:{"created_at": "2026-11-19T12:40:24.341Z", "data": {"backend": "codex", "output_chars": 195, "output_sha256": "055fc478e8dde5aea0313c19a08462e5ec821e7fddd9b295bc81eb406a728628", "prompt_chars": 1189, "prompt_sha256": "6201cd35833a7d38c74986202d478fb318368a6476d0b59b0c2f6c14b589de11"}, "duration_s": 22.82, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "p
@@ -6188,8 +6188,8 @@ data/runs.jsonl:9584:{"created_at": "2026-11-20T09:16:32.634Z", "duration_s": 0.
 data/runs.jsonl:9585:{"created_at": "2026-11-20T09:16:32.654Z", "event": "start", "id": "run_4850e4eded66ba3e3ea1", "idempotency_key": "script-20261120T091632Z-3d147f:hook-gate-supported:start", "pipeline": "script", "rights_note": "internal record; no third-party material", "run_id": "script-20261120T091632Z-3d147f", "source_url": "internal:engine", "started_at": "2026-11-20T09:16:32.654Z", "status": "started", "step
 data/runs.jsonl:9586:{"created_at": "2026-11-20T09:16:32.675Z", "data": {"backend": "external", "prompt_chars": 2173, "prompt_sha256": "b6447ebadc5a4fe8bb7b36ee39aa4d2d4b1941a0512886d3ce7d246cd2623ba6"}, "env_report": {"billed_keys_present": false, "external": true}, "event": "model_call", "hosts": ["jev-mcp"], "id": "run_e898ee014da6f7f40cd0", "idempotency_key": "script-20261120T091632Z-3d147f:hook-gate-supported:cal
 data/runs.jsonl:9587:{"created_at": "2026-11-20T09:16:32.704Z", "duration_s": 0.05, "event": "end", "finished_at": "2026-11-20T09:16:32.704Z", "id": "run_070bf001c9f2afa15922", "idempotency_key": "script-20261120T091632Z-3d147f:hook-gate-supported:end", "pipeline": "script", "rights_note": "internal record; no third-party material", "run_id": "script-20261120T091632Z-3d147f", "source_url": "internal:engine", "started_
-data/runs.jsonl:9588:{"created_at": "2026-11-20T09:33:27.533Z", "data": {"attempt": 1, "complete": false, "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/verify-2026-11-19-c900c0.log", "missed": [], "model_calls": 317, "quiet": false, "scheduled": true, "slot": "2026-11-19", "steps": [{"argv": ["engine", "verify", "--all"], "error": "timeout after 7200s", "exit_code": 124, "models": true, "st
-data/runs.jsonl:9589:{"created_at": "2026-11-20T09:37:29.849Z", "data": {"alert": {"detail": "TimeoutExpired: Command '['/Users/zero-suminc./bin/zs-slack', '--key', 'zab-engine:verify:2026-11-19', '--every', '21600', 'alerts', \"ZAB engine job verify failed for slot 2026-11-19: step 'verify' exit 124: timeout after 7200s | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/verify-2026-11-19-c900c0.l
+data/runs.jsonl:9588:{"created_at": "2026-11-20T09:33:27.533Z", "data": {"attempt": 1, "complete": false, "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/verify-2026-11-19-c900c0.log", "missed": [], "model_calls": 317, "quiet": false, "scheduled": true, "slot": "2026-11-19", "steps": [{"argv": ["engine", "verify", "--all"], "error": "timeout after 7200s", "exit_code": 124, "models": true, "st
+data/runs.jsonl:9589:{"created_at": "2026-11-20T09:37:29.849Z", "data": {"alert": {"detail": "TimeoutExpired: Command '['/Users/zerosum1/bin/zs-slack', '--key', 'zab-engine:verify:2026-11-19', '--every', '21600', 'alerts', \"ZAB engine job verify failed for slot 2026-11-19: step 'verify' exit 124: timeout after 7200s | log /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/verify-2026-11-19-c900c0.l
 data/runs.jsonl:9590:{"created_at": "2026-11-20T10:29:05.748Z", "event": "start", "id": "run_0939de408b431890bcf4", "idempotency_key": "cut-20261120T102905Z-c94ff1:day01-v2:start", "pipeline": "cut", "rights_note": "internal record; no third-party material", "run_id": "cut-20261120T102905Z-c94ff1", "source_url": "internal:engine", "started_at": "2026-11-20T10:29:05.748Z", "status": "started", "step": "day01-v2"}
 data/runs.jsonl:9591:{"created_at": "2026-11-20T10:29:07.042Z", "duration_s": 1.293, "error": "CutError: the transcript cache no longer matches the stored take L1-t1; revise from a new run instead", "event": "end", "finished_at": "2026-11-20T10:29:07.041Z", "id": "run_ce39faf7374dde9d6240", "idempotency_key": "cut-20261120T102905Z-c94ff1:day01-v2:end", "pipeline": "cut", "rights_note": "internal record; no third-party
 data/runs.jsonl:9592:{"created_at": "2026-11-20T10:30:36.449Z", "event": "start", "id": "run_68e632840ebd8acb7878", "idempotency_key": "cut-20261120T103036Z-38adde:day01-v2:start", "pipeline": "cut", "rights_note": "internal record; no third-party material", "run_id": "cut-20261120T103036Z-38adde", "source_url": "internal:engine", "started_at": "2026-11-20T10:30:36.449Z", "status": "started", "step": "day01-v2"}
@@ -6986,7 +6986,7 @@ data/_rehearsal/runs.jsonl:480:{"created_at": "2026-11-19T22:06:22.590Z", "data"
 data/_rehearsal/runs.jsonl:481:{"created_at": "2026-11-19T22:06:22.680Z", "data": {"backend": "external", "prompt_chars": 445, "prompt_sha256": "8abf534017ab276afe8b9eee6841774bb4ca165d96adc2b10249139fbf7d1d4d"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 165}, "event": "model_call", "hosts": ["j
 data/_rehearsal/runs.jsonl:482:{"created_at": "2026-11-19T22:06:23.014Z", "data": {"backend": "external", "prompt_chars": 445, "prompt_sha256": "1b517e50d8d4877b9e27d22c12593b4aaf923414e7a65cd781aa4b533e9dd6ec"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 165}, "event": "model_call", "hosts": ["j
 data/_rehearsal/runs.jsonl:483:{"created_at": "2026-11-19T22:06:23.264Z", "data": {"backend": "external", "prompt_chars": 445, "prompt_sha256": "448b3484ef71f44bf083eadcae01717c10071afc6c6b01cd7a4acf86fca6d335"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 165}, "event": "model_call", "hosts": ["j
-data/_rehearsal/runs.jsonl:484:{"created_at": "2026-11-19T22:06:49.556Z", "duration_s": 60.279, "error": "CutError: ffmpeg failed (exit 254): rror opening output /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/renders/day-01/v1/provenance/src8k.wav: No such file or directory\nError opening output file /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/market
+data/_rehearsal/runs.jsonl:484:{"created_at": "2026-11-19T22:06:49.556Z", "duration_s": 60.279, "error": "CutError: ffmpeg failed (exit 254): rror opening output marketing-engine/assets/renders/day-01/v1/provenance/src8k.wav: No such file or directory\nError opening output file market
 data/_rehearsal/runs.jsonl:485:{"created_at": "2026-11-19T22:07:08.152Z", "event": "start", "id": "run_0446e618ed36432e82be", "idempotency_key": "cut-20261119T220708Z-dc6617:day01-v1:start", "pipeline": "cut", "rehearsal": true, "rights_note": "internal record; no third-party material", "run_id": "cut-20261119T220708Z-dc6617", "source_url": "internal:engine", "started_at": "2026-11-19T22:07:08.152Z", "status": "started", "step"
 data/_rehearsal/runs.jsonl:486:{"created_at": "2026-11-19T22:07:16.915Z", "data": {"backend": "claude", "output_chars": 672, "output_sha256": "a9a968b10b5b738fe13ccd822a749f0a4fe035be3df5505672e822525eb605f5", "prompt_chars": 7022, "prompt_sha256": "badff46da15034f0327c85b8f6e4061a0d1327c821a178c86fc16147d9f61901"}, "duration_s": 8.361, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "
 data/_rehearsal/runs.jsonl:487:{"created_at": "2026-11-19T22:07:33.495Z", "event": "start", "id": "run_f8b09a6b9b00dde895a6", "idempotency_key": "learn-20261119T220733Z-e3cd7a:build:start", "pipeline": "learn", "rehearsal": true, "rights_note": "internal record; no third-party material", "run_id": "learn-20261119T220733Z-e3cd7a", "source_url": "internal:engine", "started_at": "2026-11-19T22:07:33.495Z", "status": "started", "st
@@ -7199,7 +7199,7 @@ def network(call_start, child_start, created=6, duration=2):
     return ns['\\''_network_part'\\''](ctx)
 print('\\''network child starts with job control: '\\'' + str(network(4,4)[1:]))
 print('\\''network child starts after job setup: '\\'' + str(network(0,4)[1:]))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 235ms:
 safe control: []
 global destination mutation: []
@@ -7226,14 +7226,14 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG4.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG4.py' in marketing-engine
  succeeded in 0ms:
 337b9edd9f8cef13e23a348fb3273ea05ae3b0fa66e25ea69e6b5d638211d834  08-audit/checks/HG4.py
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 686 696' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 686 696' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 131 140' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 131 140' in marketing-engine
  succeeded in 17ms:
    131          def scope(self, body, inherited, bindings=None, parents=()):
    132              saved = self.env, self.frames, self.local, self.returns
@@ -7324,7 +7324,7 @@ clean_config = {'\\''ProgramArguments'\\'': ['\\''bin/engine'\\'']}
 literal_config = {'\\''ProgramArguments'\\'': ['\\''/usr/bin/env'\\'', ns['\\''BILLED_KEYS'\\''][0] + '\\''=x'\\'', '\\''bin/engine'\\'']}
 print('\\''clean configuration control: '\\'' + str(ns['\\''_config_part'\\''](MemoryCtx(plists=[MemoryPlist(clean_config)]))[1]))
 print('\\''literal environment injection control: '\\'' + str(ns['\\''_config_part'\\''](MemoryCtx(plists=[MemoryPlist(literal_config)]))[1]))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 405ms:
 safe control: []
 global destination mutation: []

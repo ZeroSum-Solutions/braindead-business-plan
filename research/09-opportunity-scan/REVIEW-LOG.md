@@ -4,7 +4,7 @@ Two cross-family reviews read the whole scan: GPT-6.2 Sol (5 BLOCK, 8 WARN, 2 NI
 
 Evidence fetched for the review: `sources/review-evidence/` (crawl4ai pages for BrightLocal, Goodcall, Smith.ai, Shopify agentic storefronts, Front Run pricing, Google search updates; SuperDupr returned a bot challenge, so its figures come from its blog and the Sol review). Trends re-run: `market/data/trends_rerun_nogeo.py` and `.json`.
 
-Self-correction found during the check: `BIGGER-IDEA.md` point 3 said engines learn about small businesses "mostly from other sites". ZAB-50 says 869 of 1,002 answer links point to the business's own site (`/Users/zero-suminc./projects/zs-agent-business/research/08-ai-recommendations/README.md`, line 46); the third-party lead is in the search results the engines retrieved (line 51). Both reviews leaned on the same overstatement. Fixed in `BIGGER-IDEA.md`, `INDEX.md` (Bottom line 2) and `candidates/entity-and-listing-fix-sprint.md`.
+Self-correction found during the check: `BIGGER-IDEA.md` point 3 said engines learn about small businesses "mostly from other sites". ZAB-50 says 869 of 1,002 answer links point to the business's own site (`research/08-ai-recommendations/README.md`, line 46); the third-party lead is in the search results the engines retrieved (line 51). Both reviews leaned on the same overstatement. Fixed in `BIGGER-IDEA.md`, `INDEX.md` (Bottom line 2) and `candidates/entity-and-listing-fix-sprint.md`.
 
 ## GPT-6.2 Sol
 

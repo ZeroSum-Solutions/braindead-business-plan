@@ -1,6 +1,6 @@
 # P10 review brief: judge panel, calibration and model routing
 
-Reviewer: independent cross-family review (code and output). Repo root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine (git worktree; nothing is committed yet, so read files directly, and use `git status` / `git diff` to see the change).
+Reviewer: independent cross-family review (code and output). Repo root: marketing-engine (git worktree; nothing is committed yet, so read files directly, and use `git status` / `git diff` to see the change).
 
 ## Package goal
 Build `engine judge`: blind pack creation (strips model, prompt and QC names, lints for vendor names, randomises A/B, seals the key), per-asset-type calibration with 3 anchors and 3 slop controls, the 1-5 anchored scale and six dimensions, the pass rule, and the modality probe (Carbon's :11458 proxy is text-only). Writes routing.json and ROUTING.md. Runs the panel on text assets (scripts, digest, AEO, email) and stills.

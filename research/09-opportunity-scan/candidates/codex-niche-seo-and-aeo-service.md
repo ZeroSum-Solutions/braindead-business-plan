@@ -10,10 +10,10 @@ Origin: Codex thread 01a1b438 (2026-11-07). ZAB niche research folder exists (re
 
 ## Links
 
-- Codex 30-idea doc (I04): /Users/zero-suminc./Documents/Codex/2026-11-06/hey-can-you-go-ahead-and/outputs/2026-11-11-youtube-repositories-and-business-ideas.md
+- Codex 30-idea doc (I04): /Users/zerosum1/Documents/Codex/2026-11-06/hey-can-you-go-ahead-and/outputs/2026-11-11-youtube-repositories-and-business-ideas.md
 - open-seo: https://github.com/every-app/open-seo
 - marketingskills: https://github.com/coreyhaines31/marketingskills
-- ZAB niche research: /Users/zero-suminc./projects/zs-agent-business/research/03-niche
+- ZAB niche research: research/03-niche
 
 ## Licence and repo health (gh read-only, 2026-11-19)
 

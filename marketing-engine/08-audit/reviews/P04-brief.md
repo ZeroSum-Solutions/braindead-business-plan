@@ -1,6 +1,6 @@
 # Review brief: marketing-engine package P04 (Plan, scripts and 66-day calendar)
 
-Root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+Root: marketing-engine
 Spec: 01-plan/SPEC.md. Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLIST.json (id P04). Nothing is committed; use `git status` and read the files directly. You are read-only: do not run model calls or write files; read code and outputs (running pure local tests is not needed).
 
 ## Files owned by P04 (WORKLIST paths point at the main checkout; the same files live under the root above)
