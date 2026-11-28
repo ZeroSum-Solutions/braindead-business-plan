@@ -151,3 +151,24 @@ creation, and one `.lock` file per directory serves every writer, reader, seal a
   links and images, `Content-Transfer-Encoding`.
 - Suppression is by `contact_ref` plus every 64-hex `mailbox_tag` ever logged for it. It does not read `ZS_EMAIL_DIRECTORY` or
   the engine's suppression store (follow-up).
+
+## Capture queue (SS-033, ZAB-154)
+
+`python3 -m zs_aeo queue add | list | drain`. The queue is `<evidence>/queue/jobs.jsonl`: append-only events, state
+derived on every read, every event validated on replay (a bad line stops the drain and alerts). Spec 2.9 has the rules.
+
+- `add --priority paid_audit|care|own_site|prospecting --client <slug> | --cell <cell> [--spec FILE] [--consent-ref REF]`.
+  A paid audit needs `clients/<slug>/consent/<YYYY-MM-DD>-<REF>.pdf`. Paid audits and care jobs always have 2 runs; a
+  care job is due on `1 + sha256(slug) mod 28`. The spec is checked by `google_capture.validate_job`.
+- `drain` takes `queue/.drain.lock`, repairs leftovers (dead mid-job, unsealed runs, missing care recurrence), then runs
+  jobs through `camoufox/google_capture.py` in its own process group (45 minute limit; SIGTERM, SIGINT, a timeout or an
+  exception terminate the group before the lock drops). A paid audit's run 1 first runs `zs_aeo audit`, with
+  `--bot-probe-with-written-consent` only while the consent file exists.
+- Day = America/Los_Angeles, the day `zs-google-budget` uses. Exit codes: 0 done or cap, 1 error, 3 another drain
+  running, 75 cool-down, CAPTCHA or capture stop.
+- Admission counts a run's queries against `remaining` (and `remaining - reserve_paid` for jobs other than paid audits).
+  **Another budget user can still take slots after admission.** The capture then stops at a `take` refusal (exit 75), the
+  job stays queued, and the next drain resumes on the same run folder; resume skips only scored rows.
+- A job over `hard_ceiling` is blocked; one over today's cap but under the ceiling is deferred. `reserve_paid` and
+  `hard_ceiling` come from `~/.config/zs-google-budget/config.json` (the status JSON does not carry them).
+- A failed Slack post is recorded as a pending alert and retried by the next drain.
