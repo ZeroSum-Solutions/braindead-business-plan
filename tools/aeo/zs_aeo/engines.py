@@ -14,7 +14,7 @@
               blocks outbound connections to loopback addresses.
 - gemini:     `agy -p` (Ultra subscription) from a minimal HOME (~/.config/zs-aeo/agy-home, built by
               agy/setup-agy-home.sh): no MCP, plugins or ~/.agents skills, and a PreToolUse hook that denies
-              every tool but search_web. No retrieval is asked for. The :11458 proxy was retired 2026-11-27.
+              every tool, search_web included (no retrieval). The lane checks the home before each call. The :11458 proxy was retired 2026-11-27.
 - openrouter: OpenRouter chat completions with the `:online` suffix (metered, on the OK list). Needs OPENROUTER_API_KEY.
 No lane calls api.openai.com or api.anthropic.com. Credential-bearing HTTP requests never follow
 redirects and ignore proxy variables. Errors are stored as short codes, never as raw output.
@@ -221,28 +221,56 @@ def agy_args(q, model=None):
             "--print-timeout", "300s", "--output-format", "json", "-p", SYSTEM + "\n\n" + q]
 
 
+DENY_HOOK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "agy", "agy-deny-local-tools.sh")
+
+
 def parse_agy(stdout: str) -> str:
-    """agy --output-format json prints one object; only status SUCCESS with a response counts."""
-    for line in reversed(stdout.strip().splitlines()):
-        line = line.strip()
-        if line.startswith("{"):
-            try:
-                d = json.loads(line)
-            except ValueError:
-                continue
-            if d.get("status") != "SUCCESS":
-                raise LaneError("agy_status")
-            text = (d.get("response") or "").strip()
-            if not text:
-                raise LaneError("agy_empty")
-            return text
-    raise LaneError("agy_no_json")
+    """agy --output-format json prints one JSON object (after any warning lines); only status SUCCESS with a
+    non-empty string response counts. The object is decoded whole, so a line break inside it cannot split it."""
+    dec = json.JSONDecoder()
+    d = None
+    for i in [m for m in range(len(stdout)) if stdout.startswith('{"', m)][::-1]:
+        try:
+            d, _ = dec.raw_decode(stdout, i)
+        except ValueError:
+            continue
+        if isinstance(d, dict) and "status" in d:
+            break
+        d = None
+    if d is None:
+        raise LaneError("agy_no_json")
+    if d.get("status") != "SUCCESS":
+        raise LaneError("agy_status")
+    text = d.get("response")
+    if not isinstance(text, str) or not text.strip():
+        raise LaneError("agy_empty")
+    return text.strip()
+
+
+def check_agy_home(home: str) -> None:
+    """Refuse a home that does not hold exactly our deny hook, no MCP servers, no user skills and an empty
+    workspace. Raises LaneError("agy_home_missing") or LaneError("agy_home_unsafe")."""
+    cfg = os.path.join(home, ".gemini", "config")
+    try:
+        with open(os.path.join(cfg, "hooks.json")) as f:
+            hooks = json.load(f)
+        with open(os.path.join(cfg, "mcp_config.json")) as f:
+            mcp = json.load(f)
+    except FileNotFoundError:
+        raise LaneError("agy_home_missing") from None
+    except (OSError, ValueError):
+        raise LaneError("agy_home_unsafe") from None
+    want = {"zs-aeo-deny-local-tools": {"PreToolUse": [{"matcher": ".*", "hooks": [
+        {"type": "command", "command": DENY_HOOK, "timeout": 10}]}]}}
+    work = os.path.join(home, "work")
+    if (hooks != want or mcp != {"mcpServers": {}} or not os.access(DENY_HOOK, os.X_OK)
+            or os.path.exists(os.path.join(home, ".agents")) or not os.path.isdir(work) or os.listdir(work)):
+        raise LaneError("agy_home_unsafe")
 
 
 def run_gemini(q, timeout=360, home=None):
     home = home or AGY_HOME
-    if not os.path.isfile(os.path.join(home, ".gemini", "config", "hooks.json")):
-        raise LaneError("agy_home_missing")
+    check_agy_home(home)
     p = subprocess.run(agy_args(q), text=True, capture_output=True, cwd=os.path.join(home, "work"),
                        env=clean_env({"HOME": home}), stdin=subprocess.DEVNULL, timeout=timeout)
     if p.returncode != 0:

@@ -43,7 +43,17 @@ def rjson(ctx, rel, default):
 def answer_flags(row):
     text = EMAIL.sub(" ", r_text(row))
     linked = any(host_ok(u) for u in (row.get("links") or []))
-    cited = linked or any(host_ok(u) for u in URLS.findall(text)) or bool(BARE.search(URLS.sub(" ", text)))
+    # Same rule as the strict scorer (tools/aeo/zs_aeo/citation.py) and the corrected baseline (Perplexity
+    # 1/20): a link counts; a URL with a path counts from a sentence that does not deny; a bare root mention of
+    # the domain (an echo of the prompt) does not count when the answer denies knowing the brand anywhere.
+    sentences = re.split(r"(?<=[.!?])\s+|\n+", text)
+    any_denial = any(DENIAL.search(s) for s in sentences)
+
+    def path_url(u):
+        return host_ok(u) and urlsplit(u).path not in ("", "/")
+
+    cited = linked or any(any(path_url(u) for u in URLS.findall(s)) and not DENIAL.search(s) for s in sentences) \
+        or (not any_denial and (any(host_ok(u) for u in URLS.findall(text)) or bool(BARE.search(URLS.sub(" ", text)))))
     scrub = URLS.sub(lambda m: " zerosumsolutions.com " if host_ok(m.group()) else " ", text)
     affirmative = any((BRAND.search(s) or BARE.search(s)) and not DENIAL.search(s)
                       for s in re.split(r"(?<=[.!?])\s+|\n+", scrub))

@@ -3,7 +3,7 @@
 # Adapted from zs-gemini-proxy/scripts/setup-agy-home.sh after the :11458 proxy was retired.
 #
 # The lane is text-only, so the home keeps only what agy needs to sign in, plus one
-# PreToolUse hook that denies every tool but search_web and finish. No MCP servers,
+# PreToolUse hook that denies every tool (search_web included; only `finish` passes). No MCP servers,
 # no plugins, no ~/.agents skills, no AGENTS.md. agy keeps its login in the macOS
 # login keychain, so the home links ~/Library/Keychains and nothing else from ~/Library.
 # Idempotent. Usage: agy/setup-agy-home.sh [home]   (default ~/.config/zs-aeo/agy-home)
@@ -29,6 +29,11 @@ if [ "$(cd "$H/.gemini" && pwd -P)" = "$(cd "$REAL" && pwd -P)" ]; then
   echo "refusing: $H/.gemini is the real agy config" >&2
   exit 1
 fi
+
+# The workspace must be empty on every run: a file left in it is something a prompt could ask about.
+find "$H/work" -mindepth 1 -delete
+# No user skills or agent customizations in this home.
+rm -rf "$H/.agents" "$H/.gemini/antigravity-cli/skills" "$H/AGENTS.md" "$H/GEMINI.md"
 
 STAGE=$(mktemp -d "$H/.stage.XXXXXX")
 trap 'rm -rf "$STAGE"' EXIT

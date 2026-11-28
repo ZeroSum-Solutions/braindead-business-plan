@@ -65,6 +65,27 @@ class Audit(unittest.TestCase):
         self.assertTrue(all(v["http_status"] is None for v in r["bots"].values()))
         self.assertTrue(r["bots"]["GPTBot"]["ok"])  # robots allows; the 403 is not probed without consent
 
+    def test_bot_probe_stops_at_a_redirect_to_another_site(self):
+        from zs_aeo.http import Fetcher
+        f = Fetcher()
+        calls = []
+
+        def once(url, ip, port, headers):
+            calls.append((url, headers["User-Agent"]))
+            if "z.example" in url:
+                return 302, b"", {"location": "https://other.example/"}
+            return 200, b"ok", {}
+        f._once = once
+        import zs_aeo.http as h
+        real = h.resolve
+        h.resolve = lambda url, allow=None: ("1.2.3.4", 443)
+        try:
+            r = f.get_same_site("https://www.z.example/", "GPTBot/1.0")
+        finally:
+            h.resolve = real
+        self.assertEqual(r.status, 0)
+        self.assertEqual([u for u, _ in calls], ["https://www.z.example/"])  # other.example never got the spoofed UA
+
     def test_llms_txt_and_markdown_earn_no_points(self):
         bare = {k: v for k, v in FILES.items() if k != "/llms.txt"}
         with_llms, without = audit_site("https://z.example", FakeFetch(FILES)), audit_site("https://z.example", FakeFetch(bare))

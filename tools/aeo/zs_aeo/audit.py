@@ -222,7 +222,7 @@ def bot_matrix(fetch: Fetcher, base: str, probe: bool = False):
             allowed = robots_allows(groups, name, "/")
         else:
             allowed = 400 <= robots.status < 500
-        status = fetch.get(base + "/", ua=ua).status if probe else None
+        status = getattr(fetch, "get_same_site", fetch.get)(base + "/", ua=ua).status if probe else None
         matrix[name] = {"robots_allows": allowed, "http_status": status,
                         "ok": allowed and (status == 200 if probe else True)}
     return robots, matrix

@@ -154,7 +154,7 @@ def _is_category(o: dict) -> bool:
 
 # ---- live run ----------------------------------------------------------------------------------
 LANE_HOSTS = {"chatgpt": ("codex-cli-oauth", "gpt-6.1-sol"), "claude": ("claude-cli-oauth", "claude-sonnet-5-5"),
-              "claude_web": ("claude-cli-oauth", "claude-sonnet-5-5"), "gemini": ("127.0.0.1:11458", "gemini-3.8-flash")}
+              "claude_web": ("claude-cli-oauth", "claude-sonnet-5-5"), "gemini": ("agy-cli", "gemini-3.8-flash")}
 
 
 def import_capture(path: Path, prompts: dict) -> dict:
