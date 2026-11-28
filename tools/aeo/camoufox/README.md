@@ -46,3 +46,8 @@ Google's JS-check page (a noscript refresh to `/httpservice/retry/enablejs`, the
 followed: the guard lets at most 2 extra top-level navigations through, only to the same host's `/search` with the
 granted `q` or to the enablejs path, and everything else is aborted. If the page is still the JS-check page (no
 `#search` or `#rso`), the row is `blocked`: exit 75, no budget trip.
+
+The answer block is the AI Overview container only: the visible "AI Overview" heading inside `#rcnt`, `#center_col` or `#search`
+(not the nav), climbed and widened but never into an ancestor that holds `#rso`, `#searchform`, a navigation role or
+two linked `h3` results, and its text must start with "AI Overview". If a heading exists but no such block does, the row
+is `incomplete` with `tag: "unbounded"` (not `no_ai_overview`). "Show all related results" is not an expander.

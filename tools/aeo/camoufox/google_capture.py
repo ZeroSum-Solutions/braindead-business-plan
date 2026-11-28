@@ -49,31 +49,42 @@ AI_BLOCK = '[data-capture="ai-answer"]'   # tagged by TAG_JS; the fixtures carry
 PLACES_BLOCK = '[data-capture="places"], .Qq3Lb, [jscontroller="AtSb"]'
 PLACE_ROW = '[data-place], .VkpGBb'
 # Expand controls live inside the answer block, are buttons or role=button, never links.
-_BTN = ('{b} button:text-is("{t}"), {b} button[aria-label^="{t}"], '
-        '{b} [role="button"]:not(a):text-is("{t}"), {b} [role="button"]:not(a)[aria-label^="{t}"]')
+_BTN = ('{b} button:text-is("{t}"), {b} button[aria-label^="{t}"]:not([aria-label*="related" i]), '
+        '{b} [role="button"]:not(a):text-is("{t}"), '
+        '{b} [role="button"]:not(a)[aria-label^="{t}"]:not([aria-label*="related" i])')
 SHOW_MORE = _BTN.format(b=AI_BLOCK, t="Show more")
 SHOW_ALL = _BTN.format(b=AI_BLOCK, t="Show all")
 # JS: tag the answer container. Overview: climb from the "AI Overview" heading to the first ancestor with real text.
 # AI Mode: the main column. Returns false when there is no such block.
 TAG_JS = """(mode) => {
   document.querySelectorAll('[data-capture="ai-answer"]').forEach(e => e.removeAttribute('data-capture'));
+  const text = e => (e.innerText || '').trim();
+  const linked = e => [...e.querySelectorAll('h3')].filter(h => h.closest('a') || h.querySelector('a')).length;
+  // an ancestor that holds the page chrome or the organic results is never the answer block
+  const wide = e => e.matches('[role="navigation"]') || !!e.querySelector('#rso, #searchform, [role="navigation"]')
+    || linked(e) >= 2;
+  const up = e => e.parentElement && !['BODY', 'HTML'].includes(e.parentElement.tagName) && !wide(e.parentElement);
   let el = null;
   if (mode === 'mode') { el = document.querySelector('[data-container-id="main-col"]'); }
   else {
-    const h = [...document.querySelectorAll('[role="heading"], h1, h2')]
-      .find(e => (e.innerText || '').trim() === 'AI Overview');
-    if (!h) return false;
+    const hs = [...document.querySelectorAll('[role="heading"], h1, h2')]
+      .filter(e => text(e) === 'AI Overview');
+    if (!hs.length) return false;
+    const h = hs.find(e => e.getClientRects().length > 0 && e.closest('#rcnt, #center_col, #search')
+      && !e.closest('[role="navigation"]'));
+    if (!h) return 'unbounded';
     el = h;
-    for (let i = 0; i < 10 && el.parentElement && !['BODY', 'HTML'].includes(el.parentElement.tagName); i++) {
+    for (let i = 0; i < 10 && up(el); i++) {
       el = el.parentElement;
-      if ((el.innerText || '').trim().length > 'AI Overview'.length + 80) break;
+      if (text(el).length > 'AI Overview'.length + 80) break;
     }
+    if (wide(el) || !/^[\\s\\S]{0,40}?AI Overview/.test(el.innerText || '')) return 'unbounded';
   }
   if (!el) return false;
   // widen over wrappers that add no visible text: Google keeps the expand buttons beside the answer text
-  const len = (el.innerText || '').trim().length;
-  for (let i = 0; i < 30 && el.parentElement && !['BODY', 'HTML'].includes(el.parentElement.tagName); i++) {
-    if ((el.parentElement.innerText || '').trim().length !== len) break;
+  const len = text(el).length;
+  for (let i = 0; i < 30 && up(el); i++) {
+    if (text(el.parentElement).length !== len) break;
     el = el.parentElement;
   }
   el.setAttribute('data-capture', 'ai-answer');
@@ -522,6 +533,8 @@ def tag_answer_block(page, surface):
     while time.monotonic() < deadline:
         try:
             found = page.evaluate(TAG_JS, mode)
+            if found == "unbounded":
+                return "", "unbounded"   # a heading exists but no block can be bounded safely
             text = (page.locator(AI_BLOCK).first.inner_text(timeout=3000) if found else "").strip()
         except Exception:
             found, text = False, ""
@@ -693,7 +706,9 @@ def capture_one(browser, url, cell, run, names, surface, close=lambda state: Non
                 row["text"] = page.inner_text("body", timeout=3000)[:20000]
             except Exception:
                 pass
-        row["state"] = decide_state(stop, bool(row["answer"]), expand, loc_ok, tag_status != "unstable",
+        if tag_status == "unbounded":
+            row["tag"] = "unbounded"
+        row["state"] = decide_state(stop, bool(row["answer"]), expand, loc_ok, tag_status not in ("unstable", "unbounded"),
                                     nav.blocked > 0)
         row["complete"] = row["state"] == "answer"
         row["location_ok"] = True if loc_ok is None else loc_ok

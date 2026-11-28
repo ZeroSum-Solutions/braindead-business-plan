@@ -44,7 +44,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                               ("navbutton", "nav_button.html", 200), ("navlink", "nav_link.html", 200),
                               ("stream", "stream.html", 200), ("consent", "consent.html", 200),
                               ("nooverview", "no_overview.html", 200), ("failexpand", "failing_expand.html", 200),
-                              ("cookie", "cookie.html", 200),
+                              ("cookie", "cookie.html", 200), ("scoped", "scoped.html", 200), ("unbounded", "unbounded.html", 200),
                               ("jsreload", "jscheck.html", 200), ("jsotherq", "jscheck_otherq.html", 200),
                               ("jsotherhost", "jscheck_otherhost.html", 200), ("jschain", "jscheck_chain.html", 200),
                               ("jsnever", "jscheck_never.html", 200)):
@@ -210,6 +210,9 @@ class PureTests(unittest.TestCase):
                 code = gc.run_job(job, run, None, "http://127.0.0.1:1/search")
             self.assertEqual(code, 1)
             take.assert_not_called()
+
+    def test_related_results_control_is_not_an_expander(self):
+        self.assertIn('not([aria-label*="related" i])', gc.SHOW_ALL)
 
     def test_search_base_must_be_google_or_loopback(self):
         self.assertTrue(gc.check_base_url(gc.GOOGLE_SEARCH))
@@ -448,6 +451,24 @@ class BrowserTests(unittest.TestCase):
         self.assertIsNone(self.status()["cooldown_until"])
         self.assertEqual(self.status()["captcha_per_day"], {})
         self.assertEqual(len(Handler.log), 1)
+
+    def test_tag_stays_inside_the_overview(self):
+        r, run = self.capture(["scoped serp"])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        row = self.raw(run)["results"][0]
+        self.assertEqual(row["state"], "answer")
+        self.assertTrue(row["answer"].startswith("AI Overview"), row["answer"][:60])
+        self.assertNotIn("Skip to main content", row["answer"])
+        self.assertNotIn("Sample Wheel House\nShow all", row["answer"])
+        self.assertLess(len(row["answer"]), 400)
+        self.assertEqual(row["expanded"]["show_more"], "clicked")
+        self.assertEqual(row["expanded"]["show_all"], "absent")   # the Show all below the Overview is out of scope
+
+    def test_unbounded_overview_is_incomplete_with_a_reason(self):
+        r, run = self.capture(["unbounded serp"])
+        row = self.raw(run)["results"][0]
+        self.assertEqual(row["state"], "incomplete")
+        self.assertEqual(row["tag"], "unbounded")
 
     def test_resume_skips_completed_prompts(self):
         r, run = self.capture(["pottery a", "pottery b"], ids=["a", "b"])
