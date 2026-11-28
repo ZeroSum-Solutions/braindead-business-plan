@@ -251,5 +251,15 @@ class Scrubber(unittest.TestCase):
             self.assertFalse(f.exists(), f.name)
 
 
+class ShownText(unittest.TestCase):
+    PAGE = ('<body><div data-capture="ai-answer"><h2>AI Overview</h2><div>First line.</div>'
+            '<div style="display:none"><div>Hidden chip</div></div><div hidden>Also hidden</div>'
+            '<template><div>Inert</div></template><div>Last <b>line</b>.</div></div><div>Outside</div></body>')
+
+    def test_answer_and_text_leave_out_hidden_and_inert_content(self):
+        self.assertEqual(sf.block_answer(self.PAGE), "AI Overview\nFirst line.\nLast line.")
+        self.assertEqual(sf.visible_text(self.PAGE), "AI Overview\nFirst line.\nLast line.\nOutside")
+
+
 if __name__ == "__main__":
     unittest.main()

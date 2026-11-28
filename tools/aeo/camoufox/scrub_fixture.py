@@ -47,7 +47,7 @@ HIDDEN_STYLE = re.compile(r"\s*display\s*:\s*none\s*;?\s*$", re.I)
 UI_WORDS = frozenset("""ai overview mode replied copy share helpful clear comprehensive other incorrect inappropriate submit unhelpful feedback
 more shop buy book menu hours photos reviews website sponsored show all less learn sources source images videos news maps shopping web results tools yesterday today live final
 monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october
-november december people also ask related searches places local open closed call directions website map terms privacy policy""".split())
+november december people also ask related searches places local open closed call directions website map terms privacy policy studio""".split())
 STOP_WORDS = frozenset("the a an and of in on at to for with by from or vs is are how what why best".split())
 NOT_NAME_LINE = re.compile(r"^[\d:.,+\s·\-–—]*$|\b(?:views?|comments?|answers?|posts?|ago|reviews?|followers)\b|^\d", re.I)
 VOID_OUT = frozenset(("br", "meta"))
@@ -661,13 +661,34 @@ def scrub_row(row, m, fixture_id, fixture_q, html_name, page=""):
 BLOCK_TAG = re.compile(r"</?(?:body|br|div|h[1-4]|li|ol|p|section|table|tbody|td|th|thead|tr|ul|button)\b[^>]*>", re.I)
 
 
+def _shown_lines(node):
+    """Lines of text a reader sees under `node`: block tags break lines, inline tags join, and an element that is
+    `hidden` or `display:none` (and everything in it) is left out, as a browser's innerText leaves it out."""
+    out, stack = [], [node]
+    while stack:
+        n = stack.pop()
+        if isinstance(n, str):
+            out.append(n)
+        elif n.tag == "#text":
+            out.append(n.text)
+        else:
+            if n is not node and ("hidden" in n.attrs or HIDDEN_STYLE.search(n.attrs.get("style") or "")):
+                continue
+            if n.tag in domtree.RAW or n.tag in ("template", "noscript"):
+                continue
+            if n.tag in BLOCK:
+                stack.append("\n")
+                out.append("\n")
+            stack.extend(reversed(n.kids))
+    lines = [" ".join(x.split()) for x in "".join(out).split("\n")]
+    return [x for x in lines if x]
+
+
 def visible_text(page):
-    """The text a reader sees in a fixture page: block tags break lines, inline tags join, head and title are left out."""
-    body = page[page.find("<body"):] if "<body" in page else page
-    t = BLOCK_TAG.sub("\n", body)
-    t = htmllib.unescape(re.sub(r"<[^>]+>", "", t))
-    lines = [" ".join(x.split()) for x in t.split("\n")]
-    return "\n".join(x for x in lines if x)
+    """The text a reader sees in a fixture page (its body): the fixture row's own `text`."""
+    root = domtree.parse(page)
+    body = next((n for n in domtree.walk(root) if n.tag == "body"), root)
+    return "\n".join(_shown_lines(body))
 
 
 def block_answer(page):
@@ -676,21 +697,7 @@ def block_answer(page):
     blk = [n for n in domtree.walk(root) if n.tag != "#text" and n.attrs.get("data-capture") == "ai-answer"]
     if not blk:
         return ""
-    out, stack = [], [blk[0]]
-    while stack:
-        n = stack.pop()
-        if isinstance(n, str):
-            out.append(n)
-        elif n.tag == "#text":
-            out.append(n.text)
-        else:
-            blockish = n.tag in BLOCK
-            if blockish:
-                stack.append("\n")
-                out.append("\n")
-            stack.extend(reversed(n.kids))
-    lines = [" ".join(x.split()) for x in "".join(out).split("\n")]
-    lines = [x for x in lines if x]
+    lines = _shown_lines(blk[0])
     if "AI Overview" in lines:   # the capture's own answer starts at the heading; the block can hold chrome before it
         lines = lines[lines.index("AI Overview"):]
     return "\n".join(lines)
