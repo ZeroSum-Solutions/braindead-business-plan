@@ -44,7 +44,7 @@ An iPhone app, Social Studio, where Devin runs his whole short-video loop withou
 | Where work runs | Split. The phone films and previews. The Mac transcribes, picks takes, cuts and renders the master. |
 | Phone client | Native SwiftUI, iOS 26. |
 | Phone to Mac | One new small HTTP service on the Mac, `studio-bridge`, reached over Tailscale Serve. It runs under launchd. |
-| Engine | The existing marketing engine, in its own git worktree at a pinned commit. The worktree exists because the cut code needs three small changes (section 5.1). |
+| Engine | The existing marketing engine, in its own git worktree at a pinned commit. The worktree exists because the cut code needs two small changes, and so that a trend refresh never writes to the live engine (section 5.1). |
 | Edit model | `timeline-v1`. Words, takes and pads are the truth. Clips and captions are computed on the Mac. One list of edits is shared by thumb and agent. |
 | Agent | One agent the user talks to, **Reel**. Four internal roles do the work and show as status chips. |
 | Trends | Free sources only in v1: engine data on disk, `intel run`, and a creator watchlist through `yt-dlp`. |
@@ -65,7 +65,7 @@ Both members read the same brief and answered alone. Where they differed, the pi
 | Edit model (R) | One track, integer frames | Three tracks, 120,000 ticks per second | Ticks; words, takes and pads as the truth | Ticks cost nothing. The review showed that storing clips and word flags side by side lets them disagree, so clips are now computed. |
 | Agents | One "Producer" | One chief plus four workers | One visible agent, four internal roles | Devin talks to one agent. The roles are prompts and tool sets in the bridge. |
 | Stand-in for metrics (R) | Seeded rehearsal data | Thumb diffs, judges, simulated metrics | Edits and ratings first, public creator numbers second, simulated third | The first two are real. Simulated numbers only test the measure code. |
-| Storage (R) | Separate store, engine read-only | Inside the engine's `data/_sandbox/` | Worktree for cut code; learned values in the prototype's own store | The worktree carries code changes only. Learned values never go into tracked engine files. |
+| Storage (R) | Separate store, engine read-only | Inside the engine's `data/_sandbox/` | Worktree for cut code and trend rows; learned values in the prototype's own store | Learned values never go into tracked engine files. The live engine is never written to. |
 | Transcript on the phone | None | iOS `SpeechAnalyzer` draft | None in v1 | The Mac transcribes the real clip in 1.2 s. |
 | Agent transport | Bridge | Bridge | Bridge. The OpenMausBot relay is not used | The relay has no video upload or resume. The engine's MausBot team is left alone. |
 | Inventive idea | Film the missing shot | Thumb-diff distillation | Both | Thumb-diff is in phase 5. The missing shot is v2. |
@@ -84,9 +84,10 @@ Each fact was checked with a command on 2026-11-28, on Devin's MacBook Pro. "Eng
 | Engine time unit | `edl-v1` stores float seconds. |
 | Engine layout | Work is keyed by a lane and an integer day (`--lane`, `--day NN`), not by project. Real footage must sit in a lane named `real-footage` or `real-footage-<name>`. |
 | Cut settings | In `03-pipelines/cut/edl.py`, `PRE_ROLL = 0.25`, `LINE_PAD = 0.12` and `KEEP_PAD = 0.15` are constants. `build_edl` takes `max_pause`, `zoom_alternate`, `tight_lines`, `picks`, `cut` and `restore` as arguments. A `TIGHT` set (0.15, 0.06, 0.08) can be switched on per line. |
-| No-model cut | `bin/engine cut run --no-model` picks takes by score with no Opus call. A private lane forces local-only mode. |
+| No-model cut | `bin/engine cut run --no-model` picks takes by score with no Opus call. Real footage in a private lane also forces this (`force_local_only` in `cut/common.py`). |
+| Learn and brand files | `03-pipelines/learn/lift.py`, `03-pipelines/learn/experiments.py` and `05-brand/lexicon.txt` exist. Recipes `daily`, `one-take` and `retake-ladder` are in `cut/recipes.py`. Caption phrases are grouped by `phrases()` in `cut/pack.py` (4 words at most). `cut seeded` and `cut recipes` are real subcommands. |
 | Engine edit commands | `cut revise` takes `--cut A-B`, `--pick L3=L3-t2`, `--hook`, `--decide` and `--note`. `cut replay` rebuilds a cut from stored inputs with no model call. |
-| Script format | The engine wants `script-v1` JSON with keys `schema, day, title, hook, ending, lines`. The ending must be a question card. |
+| Script format | The engine wants `script-v1` JSON with keys `schema, day, title, hook, ending, lines`. `ending` names the line used for the end card (70 characters at most). |
 | Brand files | `05-brand/brand.json`, `05-brand/fonts/` (four `.woff2` files), `safe-zones.json`. iOS cannot load `.woff2`. |
 | Engine roles | `04-agents/roles/` already has `intel-scout.md`, `scriptwriter.md`, `planner.md`, `editor.md` and `analyst.md`. |
 | Ratings | `00-research/reference-videos/picks.json` holds 42 LOVE, 23 LIKE and 26 SKIP ratings from Devin, each with measured pacing. |
@@ -109,7 +110,7 @@ Not checked, treat as unknown: the time of the alignment step, the time of a mas
  │ Local store: clips,       │            │ Analyst (subscription model CLIs)   │
  │ last timeline, uploads    │            ├─────────────────────────────────────┤
  └───────────────────────────┘            │ Engine worktree (cut code, pinned)  │
-                                          │ Live engine data (read only)        │
+                                          │ Its own copy of the intel data      │
                                           ├─────────────────────────────────────┤
                                           │ whisper-cli · ffmpeg · HyperFrames  │
                                           │ yt-dlp                              │
@@ -121,15 +122,18 @@ Not checked, treat as unknown: the time of the alignment step, the time of a mas
 | Thing | Path |
 |---|---|
 | New repo: app and bridge | `/Users/zero-suminc./projects/social-studio/` with `ios/` and `bridge/` |
-| Engine worktree | `/Users/zero-suminc./projects/social-studio-engine/`, a detached worktree of `/Users/zero-suminc./projects/zs-agent-business` at a pinned commit. The engine sits at `marketing-engine/` inside it. It is outside the new repo, so no checkout is nested in another. |
+| Engine worktree | `/Users/zero-suminc./projects/social-studio-engine/`, a worktree of `/Users/zero-suminc./projects/zs-agent-business` on a local branch `social-studio`, cut from a pinned commit. The two code changes are commits on that branch. The engine sits at `marketing-engine/` inside it. It is outside the new repo, so no checkout is nested in another. |
 | Media, state, learned values | `/Users/zero-suminc./Library/Application Support/Social Studio/` (uploads, proxies, masters, `studio.sqlite`, `overrides.json`) |
 | Borrowed code list | `/Users/zero-suminc./projects/social-studio/THIRD_PARTY.md` |
 
-**Why a worktree.** The cut code needs three changes that must not touch the live engine:
+**Why a worktree.** Two reasons.
+
+The cut code needs two changes that must not touch the live engine:
 
 1. `build_edl` gets `pre_roll`, `line_pad` and `keep_pad` as arguments (today they are constants).
 2. `build_edl` gets a per-line pad override, so a thumb can set the air before and after one line.
-3. The intel rows get a `hook_format` field.
+
+And a trend refresh (`bin/engine intel run`) appends rows to `data/*.jsonl`. It runs in the worktree, so those rows land there and not in the live engine.
 
 **Rules for the worktree.**
 
@@ -137,7 +141,8 @@ Not checked, treat as unknown: the time of the alignment step, the time of a mas
 - Before each job the bridge checks a hash of the protected files (`recipes.py` and the truth rules). A changed hash stops the job.
 - `/assets` is git-ignored, so the worktree starts without it. The bridge creates a private `assets/` there. Fonts come from the tracked `05-brand/fonts/`.
 - Each project is one engine day in lane `real-footage-studio`. The bridge allocates the next unused day and keeps `project_id → (lane, day)` in `studio.sqlite`. A re-take is a new project.
-- Discover and Plan read the **live** engine's `data/*.jsonl`, read only, so they stay fresh. The worktree's own copies of those rows are not used.
+- Discover and Plan read the **worktree's** `data/*.jsonl`. Those rows start as the live engine's rows at the pinned commit, and Refresh adds to them. Rows the live engine gains later do not show until the branch is moved to a newer commit. That is accepted for a prototype.
+- `hook_format` labels live in `studio.sqlite`, keyed by the hook's row id. The engine's row format is not changed.
 - The live engine is never written to. Phase 0 proves it with a hash of the live tree before and after one draft and one master.
 
 ### 5.2 studio-bridge
@@ -319,9 +324,9 @@ Four tabs: **Today, Discover, Plan, Learn.** One bottom bar per screen. It holds
 
 | Version | Feature |
 |---|---|
-| v1 | Outlier list from the live engine data (26 creators, 136 outliers, 145 hooks on disk today). Each card: thumbnail, hook text, hook class, hook format, views against the creator's median, and the engine's flag (2x notable, 10x exceptional). |
+| v1 | Outlier list from the engine data (26 creators, 136 outliers, 145 hooks on disk today). Each card: thumbnail, hook text, hook class, hook format, views against the creator's median, and the engine's flag (2x notable, 10x exceptional). |
 | v1 | Filter by hook class (the engine's 8 `HOOK_TYPES`) and by hook format (the new 4-value field: problem, list, contrarian, secret reveal). |
-| v1 | "Rising" list from the engine's `trends` and `keywords` rows. Refresh runs `bin/engine intel run` and the `yt-dlp` watchlist read. Each row shows the date it was fetched. |
+| v1 | "Rising" list from the engine's `trends` and `keywords` rows. Refresh runs `bin/engine intel run` and the `yt-dlp` watchlist read, both in the worktree. Each row shows the date it was fetched. |
 | v1 | "Turn into today's script" on any outlier. |
 | v2 | Share a link into the app (the engine's `intel intake` already files public video links). Per-format baselines, spike or steady chip, comments per view, "travels" badge, SEEN or INFERRED pill, hook bank as structures. |
 | Optional, needs spend | Monid or ScrapeCreators for Instagram and TikTok numbers. |
@@ -359,7 +364,7 @@ Two parts: Campaigns and Feed. The queue of posts lives on Today.
 | v1 | Campaign: a goal, a pillar mix (a pillar is one of the content themes in the engine's calendar) and seven days of script cards made by Director. The engine has 66 calendar rows to start from. Edit or regenerate a day. |
 | v1 | **Hook builder:** Devin picks one of the four formats and gets three variants on the script card. A code linter checks each: 7 words or fewer, a number or a named thing, no hype word from `05-brand/lexicon.txt`, and the on-screen text does not repeat the spoken line word for word. Every script is validated as `script-v1` before the phone shows it. |
 | v1 | Schedule: pick a slot, edit one caption, hold to approve. The approval is bound by SHA-256 to the video (master or draft, section 5.3) and the caption. Changing one character voids it. |
-| v1 | Feed: a vertical swipe player of "posted" videos. Demo clock: +24 h, +48 h, +7 d. After a post lands, Devin rates it **LOVE, LIKE or SKIP**. |
+| v1 | Feed: a vertical swipe player of "posted" videos. Demo clock: +24 h, +48 h, +7 d. After a post lands, Devin rates it **LOVE, LIKE or SKIP**. The cover of each post is the frame where the hook title is fully on screen. No model picks it. |
 | v2 | Per-platform captions with limit checks. Drag to reschedule. Best-time hints. The NEW slot in each week. A 3-turn script review loop. |
 | Cut | Real posting. Postiz. Comment inbox. |
 
@@ -410,6 +415,8 @@ These three are the complete set of automatic cut defaults in v1. The ranges are
 4. After a Revert, that default is frozen for five videos and its evidence is dropped.
 5. Before a change applies, the Analyst checks it on past projects it was not learned from (section 9.3). The card shows the result.
 
+**If per-line pads fail in phase 0.** Risk 4 tests whether a per-line pad can keep the engine's quiet-frame cut placement. If it cannot, `set_pad` is dropped and the edge drag becomes "tighten this line". The loop then learns from those toggles: when Devin tightens line 1 in three of four videos, the opening default moves from the standard value (0.25 s) to the engine's `TIGHT` value (0.15 s). The demo card then reads "0.15 s (was 0.25 s)".
+
 `studio-bridge seed-diffs` writes three finished edit histories, so the demo and a unit test run without filming three videos.
 
 ### 9.2 What the loop may change
@@ -422,7 +429,7 @@ These three are the complete set of automatic cut defaults in v1. The ranges are
 | 2, Devin taps | New or retired writing rules, for example "cap the hook at five words" | Edit diffs | Proposed as a card. Append-only, retire in one tap. |
 | Never | Truth rules (no invented words, no dropped negation), contrast 4.5:1, safe zones, loudness | None | Fixed in the engine's `recipes.py`. The hash check in 5.1 guards them. |
 
-The engine's rule "under 30 posts, not tuned" blocks only rules learned from **post results**. Rules learned from Devin's edits and ratings are allowed from day one, with the tiers above. Scheduled posts keep their approved video; a learned default never re-renders them.
+The engine's "not tuned" rule (`learn/PIPELINE.md`: until 30 posts hold both a judge score and a lift) is about judge calibration and post results. It blocks only rules learned from **post results**. Rules learned from Devin's edits and ratings are allowed from day one, with the tiers above. Scheduled posts keep their approved video; a learned default never re-renders them.
 
 All learned values live in one file, `overrides.json`, in the prototype's store.
 
@@ -452,9 +459,9 @@ Days are rough working days for one builder. Total: about 18.5.
 **Phase 0: checks before code.**
 - Create the repo, the worktree and the xcodegen project from `/Users/zero-suminc./projects/plant-stager-ios/ios/project.yml`.
 - Make an SDR copy of `IMG_0306.MOV` with the engine's own converter, and film one 60 s SDR clip.
-- Make the three engine changes from section 5.1 in the worktree.
+- Make the two engine changes from section 5.1 on the worktree branch.
 - Run the tests for risks 1, 2, 4 and 9 in section 11, in the order 4, 1, 9, 2.
-- **Done when:** a short script prints the draft time (cold and warm) and the master time for the 60 s clip, `git status` in the live repo shows no change, and the fallback in 5.3 is chosen or ruled out.
+- **Done when:** a short script prints the draft time (cold and warm) and the master time for the 60 s clip, a hash of the whole live engine tree (ignored files included) is the same before and after, and the fallback in 5.3 is chosen or ruled out.
 
 **Phase 1: film, cut, watch.**
 - Mac: bridge under launchd with health, brand, today's script (fixture), projects, upload, draft, timeline, media and events. Pairing. The warm alignment worker.
@@ -584,7 +591,7 @@ Six fresh-context reviewers read revision 1 on 2026-11-28: comprehension, implem
 | 9 | Readiness | No mapping from edits to engine calls; master not tied to a revision. | Fixed in 6.2 and 5.3. **New design.** |
 | 10 | Codebase | The test clip is HDR and the engine refuses HDR. | Verified. Fixed in section 4, 8.3 and phase 0. |
 | 11 | Codebase | The engine has no "project". | Verified. Fixed in 5.1. |
-| 12 | Codebase | The "safe ranges" do not exist, and the cut defaults are constants. | Verified. Fixed in 5.1 and 9.1: three engine arguments and a new range table. **New design.** |
+| 12 | Codebase | The "safe ranges" do not exist, and the cut defaults are constants. | Verified. Fixed in 5.1 and 9.1: three new `build_edl` arguments and a new range table. **New design.** |
 | 13 | Codebase | The worktree path was wrong and it lacks untracked files. | Verified. Fixed in 5.1. |
 | 14 | Design critic | Draft and master can drift in time and layout; the test came too late. | Fixed in 5.3 and 6.1; risk 2 now starts in phase 0. |
 | 15 | Design critic | One edit list had no rule for two writers; a stale master could look final. | Fixed in 6.2 and 5.3, with the simpler option: reject on any conflict, and agent output as proposals. **New design.** |
@@ -610,7 +617,9 @@ Six fresh-context reviewers read revision 1 on 2026-11-28: comprehension, implem
 | How much wire detail belongs in the plan | Readiness wanted full protocols; zoom out wanted them out | Decisions here, wire formats in `BUILD-SPEC.md` | Both get what they asked for. |
 | The simulated generator | Catalyst: drop it. Zoom out: make it feed something | Keep it small, with a planted preference | It then tests real code, and the scope asks for a named stand-in. It still changes no real rule. |
 | Proof of learning | Blind hold-out, fixed baseline, or replay on old videos | Fixed day-1 baseline, also used as the check before a change | One mechanism does both jobs and needs no secret from Devin. |
-| Worktree or import from the live engine | Design critic and Sol: import read-only | Worktree | The cut code needs three changes. Discover reads live data, so nothing freezes. |
+| Worktree or import from the live engine | Design critic and Sol: import read-only | Worktree | The cut code needs two changes, and a trend refresh must not write to the live engine. The cost: trend rows start from the pinned commit. |
+| How heavy phase 1 is | Zoom out: plain upload and plain captions in phase 1; resume, event replay and the brand kit in phase 2 | Partly taken | The upload test moved to the end of phase 1 and phase 1 grew from 3 to 5 days. Resume and the brand kit stay in phase 1, because the offset protocol is simpler than chunks and the Mac-owned caption layout needs the fonts from day one. |
+| A cover for each post | Zoom out: the brief's step 4 includes a cover; revision 1 had none in v1 | A fixed-rule cover in v1 | The frame where the hook title is on screen. The picker and variants stay in v2. |
 | One renderer or two | Design critic: let the phone export the master | Two, with the Mac owning layout; one as the fallback | Risk 9 in phase 0 decides with a measurement. |
 
 ### 14.4 Ideas from the inventive reviewer

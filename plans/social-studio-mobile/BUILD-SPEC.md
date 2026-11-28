@@ -40,7 +40,7 @@ iOS design: one background-session `uploadTask(with:fromFile:)` for the remainin
 | `POST /v1/projects/:id/draft` | `{source_id}` | `202 {job_id}`. Stages in events: `ingest`, `transcript`, `align`, `takes`, `cut`, `captions`. |
 | `GET /v1/projects/:id/timeline` | none | `200 timeline-v1` |
 
-Caption layout (bridge): phrases come from the engine's phrase-card grouping (`recipes.py`). Each caption holds explicit lines as lists of word ids, with `start` and `end` in output ticks. The phone draws each line as given, scaled to fit the safe zone, and never wraps.
+Caption layout (bridge): phrases come from the engine's own grouping (`phrases()` in `03-pipelines/cut/pack.py`, 4 words at most). Each caption holds explicit lines as lists of word ids, with `start` and `end` in output ticks. The phone draws each line as given, scaled to fit the safe zone, and never wraps.
 
 Output time of a kept word = the sum of the lengths of the clips before its clip, plus its offset inside its clip.
 
@@ -75,7 +75,7 @@ A repeated `op_id` is ignored, so a retry is safe.
 
 Other calls: `POST …/undo {base_rev}` and `POST …/redo {base_rev}` act on the caller's last batch and answer like `ops`. `POST …/final {rev}` marks "Looks good". `POST …/proposals/:pid/keep {base_rev}` turns a proposal into a batch with `actor: "reel"`; `…/drop` discards it.
 
-Engine inputs (confirm units in phase 0): `cut_word` becomes a time range in `build_edl(cut=…)`; `restore_word` an entry in `restore`; `swap_take` an entry in `picks`; `set_tight` an entry in `tight_lines`; `set_pad` an entry in the new per-line pad argument. If per-line pads cannot keep the engine's quiet-frame placement, `set_pad` is dropped from v1 and the edge drag becomes `set_tight`.
+Engine inputs (confirm units in phase 0): `cut_word` becomes a time range in `build_edl(cut=…)`; `restore_word` an entry in `restore`; `swap_take` an entry in `picks`; `set_tight` an entry in `tight_lines`; `set_pad` an entry in the new per-line pad argument. If per-line pads cannot keep the engine's quiet-frame placement, `set_pad` is dropped from v1 and the edge drag becomes `set_tight`. The learning loop then reads the tight toggles (PLAN.md section 9.1).
 
 ## 6. Master
 
