@@ -344,7 +344,7 @@ class CliTests(Base):
                      "--sender-domain", "zerosumsolutions.com", "--message-sha256", SHA)
         self.assertEqual(r.returncode, 1)
         self.assertIn("refused", r.stderr)
-        self.assertFalse((self.root / "outreach" / "log.jsonl").exists())
+        self.assertEqual((self.root / "outreach" / "log.jsonl").stat().st_size, 0)   # init makes it empty; a refusal adds nothing
 
     def test_full_flow_through_the_cli(self):
         f = Path(self.tmp.name) / "draft.txt"
