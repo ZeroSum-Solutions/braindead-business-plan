@@ -110,6 +110,7 @@ def init(environ=None):
     ensure_dir(r)
     for d in SUBDIRS:
         safe_dir(r, d)
+    os.close(os.open(r / "outreach" / "log.jsonl", os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600))   # retention needs it
     studio = r / "config" / "studio.json"
     if not studio.exists():
         atomic_write(studio, (json.dumps(STUDIO_DEFAULT, indent=1) + "\n").encode())
@@ -132,10 +133,10 @@ def _check_date(value):
 
 # ---- locking and ledger io ----
 @contextlib.contextmanager
-def dir_lock(directory, shared=False, optional=False, timeout=LOCK_TIMEOUT_S, name=LOCKNAME):
+def dir_lock(directory, shared=False, optional=False, timeout=LOCK_TIMEOUT_S, name=LOCKNAME, create=True):
     """The one lock protocol: flock on <directory>/.lock. `optional` skips locking on a read-only folder."""
     try:
-        fd = os.open(Path(directory) / name, os.O_RDWR | os.O_CREAT, 0o600)
+        fd = os.open(Path(directory) / name, os.O_RDWR | (os.O_CREAT if create else 0), 0o600)
     except OSError:
         if optional:
             yield

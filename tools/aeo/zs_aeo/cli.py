@@ -1,4 +1,4 @@
-"""CLI: python -m zs_aeo <audit|homefacts|track|import-ui|compare|evidence|outreach> ..."""
+"""CLI: python -m zs_aeo <audit|homefacts|track|import-ui|compare|evidence|outreach|retention> ..."""
 import argparse
 import json
 import os
@@ -6,7 +6,7 @@ import shutil
 import sys
 
 from . import compare as cmp
-from . import engines, evidence, outreach, track
+from . import engines, evidence, outreach, retention, track
 from .audit import audit_site, homefacts
 from .http import Fetcher
 from .brand import load_brand
@@ -87,7 +87,11 @@ def main(argv=None):
     ev.add_argument("run_dir", nargs="?")
     ol = sub.add_parser("outreach", help="outreach log (records only; never sends mail)")
     outreach.add_arguments(ol)
+    rt = sub.add_parser("retention", allow_abbrev=False, help="move prospect runs sealed over 90 days ago to trash (not cells with a reply or a client)")
+    retention.add_arguments(rt)
     args = ap.parse_args(argv)
+    if args.cmd == "retention":
+        return retention.main(args)
     if args.cmd == "evidence":
         return _evidence(args)
     if args.cmd == "outreach":
