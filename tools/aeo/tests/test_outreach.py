@@ -71,6 +71,7 @@ class OutreachTests(Base):
         self.approve()
         self.draft(data=OTHER)
         self.refused(self.send, sha=outreach.sha256_bytes(OTHER))   # approval is for one message
+        self.draft("c-002")
         self.refused(self.send, ref="c-002")                          # one contact
         self.refused(self.send, sender="Someone Else")                # one sender
         self.assertEqual(self.send()["event"], "sent")
@@ -136,7 +137,8 @@ class OutreachTests(Base):
         self.refused(self.send, warm=True, sender_domain="outreach.example")     # cold approval, warm send
         self.refused(self.send, warm=False, sender_domain="other.example")
         self.refused(self.send, warm=False, sender_domain="outreach.example", sender="Someone Else")
-        self.refused(self.send, warm=False, sender_domain="outreach.example", sha="c" * 64)
+        self.draft(data=OTHER)
+        self.refused(self.send, warm=False, sender_domain="outreach.example", sha=outreach.sha256_bytes(OTHER))
         self.assertEqual(self.send(warm=False, sender_domain="outreach.example")["event"], "sent")
 
     def test_stored_approval_with_blank_or_revoked_approver_is_refused(self):
@@ -151,6 +153,51 @@ class OutreachTests(Base):
         (self.root / "outreach" / "log.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
         self.refused(self.send)   # approver was removed from the list
         self.assertTrue(row["approval_id"])
+
+    def test_sent_row_carries_the_approvers_name(self):
+        self.set_policy(approvers=["Pat Example", "Lee Example"])
+        self.draft()
+        self.approve()
+        self.refused(self.send, approver="Lee Example")          # a different person than the one who approved
+        self.assertEqual(self.send()["approver"], "Pat Example")   # copied from the approval
+        self.approve()
+        self.assertEqual(self.send(approver="pat example")["approver"], "Pat Example")
+
+    def test_empty_approval_id_is_an_error_not_a_wildcard(self):
+        self.draft()
+        self.approve()
+        for bad in ("", "  "):
+            self.refused(self.send, approval_id=bad)
+        self.refused(self.send, approval_id="nope")
+        self.assertEqual(self.send()["event"], "sent")
+
+    def test_suppression_is_transitive(self):
+        ta, tb = "aa" * 32, "bb" * 32
+        self.draft("c-001")
+        self.approve("c-001")
+        self.log.add(event="reply", contact_ref="c-001", mailbox_tag=ta)
+        self.log.add(event="reply", contact_ref="c-002", mailbox_tag=ta)    # c-001 and c-002 share ta
+        self.log.add(event="reply", contact_ref="c-002", mailbox_tag=tb)    # c-002 also carries tb
+        self.log.add(event="opt_out", contact_ref="c-003", mailbox_tag=tb)  # untagged-or-tagged opt-out of the far end
+        self.refused(self.send, ref="c-001")                                # c-001 -> ta -> c-002 -> tb -> c-003
+        self.assertIsNotNone(self.log.suppressed("c-002"))
+        self.assertIsNone(self.log.suppressed("c-099"))
+
+    def test_untagged_manual_suppress_reaches_the_group(self):
+        tag = "ee" * 32
+        self.log.add(event="reply", contact_ref="c-001", mailbox_tag=tag)
+        self.log.add(event="reply", contact_ref="c-002", mailbox_tag=tag)
+        self.log.suppress("c-002", "stop")
+        self.assertIsNotNone(self.log.suppressed("c-001"))
+
+    def test_outreach_dir_symlink_into_a_repo_is_refused(self):
+        repo = Path(self.tmp.name).resolve() / "checkout"
+        (repo / ".git").mkdir(parents=True)
+        os.rename(self.root / "outreach", self.root / "outreach.bak")
+        os.symlink(repo, self.root / "outreach")
+        with self.assertRaises(evidence.EvidenceError):
+            outreach.Log(self.root)
+        self.assertEqual([p.name for p in repo.iterdir()], [".git"])
 
     def test_suppression_sees_every_tag_logged_for_the_contact(self):
         tag = "ab" * 32

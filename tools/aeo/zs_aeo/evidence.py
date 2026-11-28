@@ -42,12 +42,35 @@ class EvidenceError(Exception):
 
 
 # ---- containment and git ----
+def _is_bare(p):
+    return (p / "HEAD").is_file() and (p / "objects").is_dir() and (p / "refs").is_dir()
+
+
 def _no_git(path):
     """Refuse a path inside a git work tree or bare repo (a `.git` entry, or HEAD + objects/ + refs/)."""
     path = Path(path)
     for p in (path, *path.parents):
-        if os.path.lexists(p / ".git") or ((p / "HEAD").is_file() and (p / "objects").is_dir() and (p / "refs").is_dir()):
+        if os.path.lexists(p / ".git") or _is_bare(p):
             raise EvidenceError(f"{path} is inside a git repository ({p}); refused (R7)")
+
+
+def safe_dir(base, *parts):
+    """Create base/parts one directory at a time (mode 0700), refusing a symlink on the way and any git repo above it.
+    The one helper for every directory the store creates or writes into. The result must resolve inside base."""
+    base = Path(base)
+    p = base
+    for part in parts:
+        p = p / part
+        if p.is_symlink():
+            raise EvidenceError(f"symlink in evidence path: {p}; refused")
+        _no_git(p.parent)
+        if not p.exists():
+            p.mkdir(mode=0o700, exist_ok=True)
+    real = p.resolve()
+    if real != base.resolve() and base.resolve() not in real.parents:
+        raise EvidenceError(f"{p} resolves outside the evidence root; refused")
+    _no_git(real)
+    return p
 
 
 def check_root(path, environ=None):
@@ -86,7 +109,7 @@ def init(environ=None):
     r = root(environ)
     ensure_dir(r)
     for d in SUBDIRS:
-        ensure_dir(r / d)
+        safe_dir(r, d)
     studio = r / "config" / "studio.json"
     if not studio.exists():
         atomic_write(studio, (json.dumps(STUDIO_DEFAULT, indent=1) + "\n").encode())
@@ -143,9 +166,12 @@ def _append_unlocked(path, obj):
             if os.write(fd, line) != len(line):
                 raise OSError("short write")
             os.fsync(fd)
-        except OSError as e:
-            os.ftruncate(fd, size)
-            raise EvidenceError(f"append failed and was rolled back: {e}")
+        except BaseException as e:
+            with contextlib.suppress(OSError):
+                os.ftruncate(fd, size)
+            if isinstance(e, Exception):
+                raise EvidenceError(f"append failed and was rolled back: {e}")
+            raise
     finally:
         os.close(fd)
 
@@ -176,11 +202,11 @@ def read_lines(path, timeout=LOCK_TIMEOUT_S):
     return out
 
 
-def atomic_write(path, data):
+def atomic_write(path, data, mode=0o600):
     path = Path(path)
     ensure_dir(path.parent)
     tmp = path.with_name(f".{path.name}.{os.getpid()}.{uuid.uuid4().hex[:6]}.tmp")
-    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, mode)
     try:
         with os.fdopen(fd, "wb") as f:
             f.write(data)
@@ -250,16 +276,19 @@ def _inventory(run_dir):
     def walk(d, prefix):
         for e in sorted(os.scandir(d), key=lambda e: e.name):
             rel = prefix + e.name
+            low = e.name.lower()
+            if prefix == "" and e.name in (MANIFEST, LOCKNAME):
+                continue
             if e.is_symlink():
                 raise EvidenceError(f"symlink in run: {rel}")
-            if e.name == ".git":
+            if low == ".git":
                 raise EvidenceError(f"git metadata in run: {rel}")
+            if low.endswith(".tmp"):
+                raise EvidenceError(f"leftover staging or .tmp name in run: {rel}")
             if e.is_dir():
+                if _is_bare(Path(e.path)):
+                    raise EvidenceError(f"bare git repository in run: {rel}")
                 walk(e.path, rel + "/")
-            elif prefix == "" and e.name in (MANIFEST, LOCKNAME):
-                continue
-            elif e.name.startswith(".") and e.name.endswith(".tmp"):
-                raise EvidenceError(f"leftover staging file: {rel}")
             else:
                 data = Path(e.path).read_bytes()
                 inv[rel] = (hashlib.sha256(data).hexdigest(), len(data))
@@ -297,6 +326,7 @@ class Run:
         """Write bytes atomically under raw/, shots/ or out/ and record sha256 and size in the manifest."""
         if not isinstance(data, (bytes, bytearray)):
             raise EvidenceError("write takes bytes")
+        data = bytes(data)
         parts = relpath.split("/") if isinstance(relpath, str) else []
         if (len(parts) < 2 or parts[0] not in ARTIFACT_DIRS
                 or any(p in ("", ".", "..") or p.startswith(".") or p.lower().endswith(".tmp") for p in parts)):
@@ -307,11 +337,10 @@ class Run:
                 raise EvidenceError(f"run {self.path} is sealed; no new writes")
             if any(k.lower() == relpath.lower() and k != relpath for k in m["files"]):
                 raise EvidenceError(f"{relpath} collides with a file that differs only in case")
-            target = self.path.joinpath(*parts)
-            _no_git(target.parent)
+            target = safe_dir(self.base, *self.path.relative_to(self.base).parts, *parts[:-1]) / parts[-1]
             if target.is_symlink():
                 raise EvidenceError(f"{relpath} is a symlink; refused")
-            atomic_write(target, bytes(data))
+            atomic_write(target, data)
             m["files"][relpath] = {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
             atomic_write(self.path / MANIFEST, _dump(m))
 
@@ -325,13 +354,13 @@ class Run:
             for rel, meta in m["files"].items():
                 if inv.get(rel) != (meta["sha256"], meta["bytes"]):
                     raise EvidenceError(f"{rel} changed or vanished since it was written; seal refused")
-            for rel in inv:
-                os.chmod(self.path / rel, 0o400)
             m["files"] = {rel: {"sha256": s, "bytes": b} for rel, (s, b) in inv.items()}
             m["sealed_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             m["sealed"] = True
-            atomic_write(self.path / MANIFEST, _dump(_check_manifest(m)))
-            os.chmod(self.path / MANIFEST, 0o400)
+            manifest = _dump(_check_manifest(m))   # validated before anything is changed
+            for rel in inv:
+                os.chmod(self.path / rel, 0o400)
+            atomic_write(self.path / MANIFEST, manifest, mode=0o400)
             return m
 
 
@@ -344,12 +373,17 @@ def open_run(scope, name, date, environ=None):
     base = root(environ)
     if not base.is_dir():
         raise EvidenceError(f"evidence root {base} does not exist; run `python3 -m zs_aeo evidence init`")
-    run_id = f"{time.strftime('%H%M%S', time.gmtime())}-{uuid.uuid4().hex[:6]}"
-    path = base / scope / name / "runs" / date / run_id
-    _no_git(path)
-    ensure_dir(path)
+    parent = safe_dir(base, scope, name, "runs", date)
+    while True:   # reserve the folder; a collision gets a new id
+        run_id = f"{time.strftime('%H%M%S', time.gmtime())}-{uuid.uuid4().hex[:6]}"
+        try:
+            (parent / run_id).mkdir(mode=0o700, exist_ok=False)
+            break
+        except FileExistsError:
+            continue
+    path = safe_dir(base, scope, name, "runs", date, run_id)
     for d in ARTIFACT_DIRS:
-        ensure_dir(path / d)
+        safe_dir(base, scope, name, "runs", date, run_id, d)
     os.close(os.open(path / OBS, os.O_CREAT | os.O_WRONLY, 0o600))
     sha, warn = _git_sha()
     manifest = {"run_id": run_id, "scope": scope, "name": name, "date": date, "sealed": False, "files": {},

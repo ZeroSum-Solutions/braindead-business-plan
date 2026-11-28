@@ -111,7 +111,7 @@ class Log:
         self.base = evidence.check_root(base) if base is not None else evidence.root()
         if not self.base.is_dir():
             raise OutreachError(f"evidence root {self.base} does not exist; run `python3 -m zs_aeo evidence init`")
-        self.dir = evidence.ensure_dir(self.base / "outreach")
+        self.dir = evidence.safe_dir(self.base, "outreach")
         self.path = self.dir / "log.jsonl"
         self.suppression_path = self.dir / "suppression.jsonl"
 
@@ -138,16 +138,28 @@ class Log:
         return rows + evidence.read_lines(self.suppression_path)
 
     def suppressed(self, contact_ref, mailbox_tag=None, rows=None):
-        """The suppressing row for this contact, or None. Every tag ever logged for the contact counts."""
+        """The suppressing row for this contact, or None. Suppression is transitive: contact refs and mailbox tags
+        linked by any logged event form a group, and a group is suppressed when any member is."""
         allrows = self._known(self.rows() if rows is None else rows)
-        tags = {r["mailbox_tag"] for r in allrows if r.get("contact_ref") == contact_ref and r.get("mailbox_tag")}
-        if mailbox_tag:
-            tags.add(mailbox_tag)
+        parent = {}
+
+        def find(x):
+            parent.setdefault(x, x)
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+
+        for ref, tag in [(r.get("contact_ref"), r.get("mailbox_tag")) for r in allrows] + [(contact_ref, mailbox_tag)]:
+            if ref:
+                find(("r", ref))
+            if ref and tag:
+                parent[find(("r", ref))] = find(("t", tag))
+        hits = {}
         for r in allrows:
-            if r.get("event", "suppress") in SUPPRESSING + ("suppress",) and (
-                    r.get("contact_ref") == contact_ref or (r.get("mailbox_tag") and r["mailbox_tag"] in tags)):
-                return r
-        return None
+            if r.get("event", "suppress") in SUPPRESSING + ("suppress",) and r.get("contact_ref"):
+                hits.setdefault(find(("r", r["contact_ref"])), r)
+        return hits.get(find(("r", contact_ref)))
 
     # ---- writing: everything runs under one log lock ----
     def _locked(self):
@@ -218,7 +230,8 @@ class Log:
         if mb is not None:
             if not isinstance(mb, (bytes, bytearray)):
                 raise OutreachError("message_bytes must be bytes")
-            digest = sha256_bytes(bytes(mb))
+            mb = bytes(mb)
+            digest = sha256_bytes(mb)
             if row["message_sha256"] and row["message_sha256"] != digest:
                 raise OutreachError("message_sha256 does not match the message bytes")
             row["message_sha256"] = digest
@@ -239,7 +252,7 @@ class Log:
             if message_bytes is None:
                 raise OutreachError("a drafted event needs the message text so it can be linted")
             try:
-                text = bytes(message_bytes).decode("utf-8")
+                text = message_bytes.decode("utf-8")
             except UnicodeDecodeError:
                 raise OutreachError("message is not UTF-8 text")
             first = not any(r["event"] == "sent" and r["contact_ref"] == ref for r in rows)
@@ -269,7 +282,7 @@ class Log:
 
     def _check_sent(self, row, rows):
         ref = row["contact_ref"]
-        primary, _ = self.policy()
+        primary, approvers = self.policy()
         if self.suppressed(ref, row["mailbox_tag"], rows):
             raise OutreachError(f"contact {ref} is suppressed; send refused")
         domain = row["sender_domain"]
@@ -277,18 +290,22 @@ class Log:
             raise OutreachError(f"cold contact on the primary domain {domain}; send refused")
         used = {r.get("approval_id") for r in rows if r["event"] == "sent"}
         want = row.get("approval_id")
-        _, approvers = self.policy()
+        if want is not None and (not isinstance(want, str) or not want.strip()):
+            raise OutreachError("approval_id is empty; name an approval or leave it out")
         keys = ("contact_ref", "message_sha256", "channel", "sender", "sender_domain", "warm")
+        given = (row.get("approver") or "").strip().casefold()
         cands = [r for r in rows if r["event"] == "approved" and r.get("approval_id")
                  and all(r.get(k) == row[k] for k in keys)
                  and (r.get("approver") or "").strip().casefold() in approvers
-                 and (not want or r["approval_id"] == want)]
+                 and (want is None or r["approval_id"] == want)
+                 and (not given or given == (r["approver"] or "").strip().casefold())]
         if not cands:
             raise OutreachError("no approval that matches contact, message, channel, sender, sender domain, warm and approver (R5); send refused")
         free = [r for r in cands if r["approval_id"] not in used]
         if not free:
             raise OutreachError("the approval was already used; each send needs its own approval")
         row["approval_id"] = free[0]["approval_id"]
+        row["approver"] = free[0]["approver"]
 
     def report(self):
         """Counts by ISO week: list of (week, {event: n})."""

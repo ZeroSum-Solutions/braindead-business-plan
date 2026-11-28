@@ -338,6 +338,77 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaises(evidence.EvidenceError):
             r.write("raw/a.txt", b"2")
 
+    def test_symlinked_destinations_are_refused_everywhere(self):
+        repo = Path(self.tmp.name).resolve() / "checkout"
+        (repo / ".git").mkdir(parents=True)
+        # open_run: a symlinked scope folder
+        os.symlink(repo, self.root / "prospects" / "linked.example")
+        with self.assertRaises(evidence.EvidenceError):
+            evidence.open_run("prospects", "linked.example", "2026-12-01", self.env)
+        self.assertEqual([p.name for p in repo.iterdir()], [".git"])
+        # Run.write: raw/ replaced by a symlink into the checkout
+        r = self.run_()
+        os.rmdir(r.path / "raw")
+        os.symlink(repo, r.path / "raw")
+        with self.assertRaises(evidence.EvidenceError):
+            r.write("raw/a.txt", b"x")
+        self.assertEqual([p.name for p in repo.iterdir()], [".git"])
+        # init: config/ is a symlink
+        os.rename(self.root / "config", self.root / "config.bak")
+        os.symlink(repo, self.root / "config")
+        with self.assertRaises(evidence.EvidenceError):
+            evidence.init(self.env)
+        self.assertEqual([p.name for p in repo.iterdir()], [".git"])
+
+    def test_inventory_catches_case_variants_tmp_dirs_and_bare_repos(self):
+        for make in (lambda p: (p / "raw" / ".GIT").mkdir(),
+                     lambda p: (p / "raw" / "x.TMP").write_bytes(b"x"),
+                     lambda p: (p / "raw" / "d.tmp").mkdir(),
+                     lambda p: [(p / "raw" / "bare" / d).mkdir(parents=True) for d in ("objects", "refs")]
+                     + [(p / "raw" / "bare" / "HEAD").write_text("ref")]):
+            r = self.run_()
+            make(r.path)
+            with self.assertRaises(evidence.EvidenceError):
+                r.seal()
+            self.assertFalse(r.sealed)
+
+    def test_seal_validates_before_chmod(self):
+        r = self.run_()
+        r.write("raw/a.txt", b"x")
+        with mock.patch("zs_aeo.evidence._check_manifest", side_effect=evidence.EvidenceError("bad")):
+            with self.assertRaises(evidence.EvidenceError):
+                r.seal()
+        self.assertEqual(stat.S_IMODE((r.path / "raw" / "a.txt").stat().st_mode), 0o600)
+        r.seal()
+        self.assertEqual(stat.S_IMODE((r.path / "manifest.json").stat().st_mode), 0o400)
+
+    def test_run_id_collision_retries(self):
+        import uuid as _uuid
+        taken = self.root / "prospects" / "cell-a.example" / "runs" / "2026-12-01" / "000000-cccccc"
+        taken.mkdir(parents=True)
+        (taken / "keep.txt").write_text("mine")
+        calls = []
+        real = _uuid.uuid4
+
+        def fake():
+            calls.append(1)
+            return type("U", (), {"hex": "cccccc" + "0" * 26})() if len(calls) == 1 else real()
+
+        with mock.patch("zs_aeo.evidence.uuid.uuid4", side_effect=fake), \
+                mock.patch("zs_aeo.evidence.time.strftime", return_value="000000"):
+            r = self.run_()
+        self.assertNotEqual(r.path, taken)
+        self.assertEqual((taken / "keep.txt").read_text(), "mine")
+
+    def test_interrupt_during_append_is_rolled_back(self):
+        p = self.root / "queue" / "jobs.jsonl"
+        evidence.append_line(p, {"a": 1})
+        before = p.read_bytes()
+        with mock.patch("zs_aeo.evidence.os.fsync", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                evidence.append_line(p, {"b": 2})
+        self.assertEqual(p.read_bytes(), before)
+
     def test_cli_verify_exit_codes(self):
         r = self.run_()
         r.write("raw/a.txt", b"hi")
