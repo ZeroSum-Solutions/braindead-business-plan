@@ -76,7 +76,7 @@ def main(argv=None):
     t.add_argument("--workers", type=int, default=4)
     t.add_argument("--out", required=True)
     u = sub.add_parser("import-ui", help="score answers captured from a web UI (EGO Lite)")
-    u.add_argument("--engine", required=True, choices=["perplexity", "google_ai_mode"])
+    u.add_argument("--engine", required=True, choices=["perplexity", "google_ai_mode", "google_ai_overview"])
     u.add_argument("--raw", required=True, help="raw JSON from ego/*.mjs or a baseline raw file")
     u.add_argument("--prompts", default=DEFAULT_PROMPTS)
     u.add_argument("--out", required=True)
@@ -159,10 +159,21 @@ def main(argv=None):
     elif args.cmd == "import-ui":
         prompts = {p["id"]: p for p in _load(args.prompts)}
         raw = _load(args.raw)
-        rows = track.ui_rows(args.engine, load_ui_rows(args.engine, raw["results"]), prompts, brand)
+        if raw.get("engine") not in (None, args.engine) and args.engine in ("google_ai_overview", "google_ai_mode"):
+            print(f"error: {args.raw} holds engine {raw.get('engine')!r}, not --engine {args.engine!r}", file=sys.stderr)
+            return 2
+        raw_path = os.path.abspath(args.raw)
+        base = os.path.dirname(raw_path)
+        if os.path.basename(base) == "raw":   # capture layout: raw/<surface>-run<n>.json, pages at raw/<surface>-run<n>/<id>.html
+            base = os.path.dirname(base)      # relative to the evidence run root
+        cell = (raw.get("capture") or {}).get("cell") if isinstance(raw.get("capture"), dict) else None
+        rows = track.ui_rows(args.engine, load_ui_rows(args.engine, raw["results"], base=base, cell=cell), prompts, brand)
         track.save(args.out, rows, brand)
         d = track.summarize(rows)[args.engine]
         print(f"{args.engine}: category visible {d['category']['visible']}/{d['category']['n']}, branded visible {d['branded']['visible']}/{d['branded']['n']}")
+        if any("surface_state" in r for r in rows):
+            print(f"{args.engine}: answers {d['all']['n']}, no AI Overview {d['all']['no_ai_overview']} (reported apart), "
+                  f"incomplete {d['all']['incomplete']}, citations shown {d['all']['n_shown']}")
     elif args.cmd == "compare":
         print(cmp.table(_load(args.baseline)["results"], _load(args.new)["results"], brand))
     return 0

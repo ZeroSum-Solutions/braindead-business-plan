@@ -44,6 +44,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                               ("navbutton", "nav_button.html", 200), ("navlink", "nav_link.html", 200),
                               ("stream", "stream.html", 200), ("consent", "consent.html", 200),
                               ("nooverview", "no_overview.html", 200), ("failexpand", "failing_expand.html", 200),
+                              ("boundexp", "bound_expander.html", 200), ("noopexp", "noop_expander.html", 200),
+                              ("stuckexp", "stuck_expander.html", 200),
                               ("cookie", "cookie.html", 200), ("scoped", "scoped.html", 200), ("unbounded", "unbounded.html", 200),
                               ("jsreload", "jscheck.html", 200), ("jsotherq", "jscheck_otherq.html", 200),
                               ("jsotherhost", "jscheck_otherhost.html", 200), ("jschain", "jscheck_chain.html", 200),
@@ -65,8 +67,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
 class PureTests(unittest.TestCase):
     def test_show_more_selector_reaches_the_expander_beside_the_block(self):
         # Google keeps "Show more AI Overview" outside the answer block (aria-controls points at the block).
-        self.assertIn('aria-label="Show more AI Overview"', gc.SHOW_MORE)
-        self.assertIn('aria-expanded="false"', gc.SHOW_MORE)
+        # TAG_JS marks only the control bound to the tagged block; a competing control is never selected.
+        self.assertIn('data-capture-expander="more"', gc.SHOW_MORE)
+        self.assertNotIn('aria-label="Show more AI Overview"', gc.SHOW_MORE)
+        self.assertIn('aria-controls', gc.TAG_JS)
 
     def test_classify_page(self):
         self.assertEqual(gc.classify_page("https://www.google.com/sorry/index", "x"), "captcha")
@@ -405,6 +409,21 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(row["state"], "incomplete")
         self.assertEqual(row["expanded"]["show_more"], "failed")
 
+    def test_the_expander_bound_to_the_block_is_clicked_and_a_competing_control_is_not(self):
+        r, run = self.capture(["boundexp here"])
+        row = self.raw(run)["results"][0]
+        self.assertEqual((row["state"], row["expanded"]["show_more"]), ("answer", "clicked"))
+        self.assertIn("Extra detail revealed", row["answer"])
+        self.assertNotIn("WRONG CONTROL CLICKED", row["text"])
+        self.assertEqual(self.raw(run)["capture"]["cell"], {"id": "x", "kind": "maker"})   # the job cell is saved for the parser
+
+    def test_a_click_that_changes_nothing_or_leaves_aria_expanded_false_is_failed(self):
+        for q in ("noopexp here", "stuckexp here"):
+            r, run = self.capture([q])
+            row = self.raw(run)["results"][0]
+            self.assertEqual(row["expanded"]["show_more"], "failed", q)
+            self.assertEqual(row["state"], "incomplete", q)
+
     def test_consent_wall_is_not_clicked_through_and_two_stop(self):
         r, run = self.capture(["consent one", "consent two", "consent three"])
         self.assertEqual(r.returncode, 1)
@@ -429,7 +448,7 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(r.returncode, 75, r.stderr)
         rows = self.raw(run)["results"]
         self.assertEqual([x["state"] for x in rows], ["captcha"])
-        self.assertEqual(rows[0]["expanded"]["show_more"], "clicked")
+        self.assertEqual(rows[0]["expanded"]["show_more"], "failed")   # the click only raised the challenge: the text did not grow
         self.assertIsNotNone(self.status()["cooldown_until"])
         self.assertTrue((run.path / rows[0]["shot"]).is_file())   # best-effort artifacts still written
 
