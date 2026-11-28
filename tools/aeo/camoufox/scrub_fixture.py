@@ -302,8 +302,9 @@ def pick(root, kind):
             raise SystemExit("no tagged AI answer block in the page")
         a = ai[0]
         keep.append(a)
-        if a.attrs.get("id"):
-            keep += [n for n in domtree.walk(root) if n.tag != "#text" and n.attrs.get("aria-controls") == a.attrs["id"] and n.attrs.get("role") == "button"]
+        # The Overview's own expander sits beside the block; its aria-controls is the fixed id "m-x-content".
+        keep += [n for n in domtree.walk(root) if n.tag != "#text" and n.attrs.get("role") == "button" and not domtree.inside(n, a)
+                 and (n.attrs.get("aria-label") == "Show more AI Overview" or (a.attrs.get("id") and n.attrs.get("aria-controls") == a.attrs["id"]))]
         cards = rso
     elif kind == "mode":
         cards = []
