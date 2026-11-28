@@ -35,7 +35,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         q = (parse_qs(u.query).get("q") or [""])[0]
         if u.path == "/search":
             Handler.log.append((self.path, self.headers.get("Cookie")))
-        status, name = 200, "overview.html"
+        status, name = 200, ("mode.html" if "udm=50" in self.path else "overview.html")
         for key, page, st in (("captcha", "captcha.html", 429), ("status403", "no_overview.html", 403),
                               ("status503", "no_overview.html", 503), ("delayedcaptcha", "delayed_captcha.html", 200),
                               ("iframecaptcha", "iframe_captcha.html", 200), ("serprecaptcha", "serp_recaptcha.html", 200),
@@ -67,6 +67,15 @@ class PureTests(unittest.TestCase):
         for st in (403, 500, 503, 0, None):
             self.assertEqual(gc.classify_page("https://www.google.com/search", "x", st), "blocked")
         self.assertEqual(gc.classify_page("https://accounts.google.com/signin", "x"), "signin_redirect")
+        self.assertEqual(gc.classify_page("https://accounts.google.com./signin", "x"), "signin_redirect")
+        for st in (400, 404, 418):
+            self.assertEqual(gc.classify_page("https://www.google.com/search", "x", st), "blocked")
+        self.assertEqual(gc.classify_page("https://www.google.com/httpservice/retry/enablejs", "x"), "captcha")
+        # phrases count only when the page has no results container
+        self.assertIsNone(gc.classify_page("https://www.google.com/search", "unusual traffic here", 200, results=True))
+        self.assertIsNone(gc.classify_page("https://www.google.com/search", "Before you continue", 200, results=True))
+        self.assertEqual(gc.classify_page("https://www.google.com/search", "Before you continue to Google"), "consent_wall")
+        self.assertEqual(gc.classify_page("https://www.google.com/search", "x", 200, True, False, True), "captcha")
         self.assertIsNone(gc.classify_page("https://www.google.com/search", "How to add reCAPTCHA to a form"))
         self.assertEqual(gc.classify_page("https://consent.google.com/m", "x"), "consent_wall")
         self.assertIsNone(gc.classify_page("https://www.google.com/search", "results"))
@@ -104,6 +113,14 @@ class PureTests(unittest.TestCase):
         self.assertFalse(gc.location_ok(cell, "Portland, Maine"))
         self.assertFalse(gc.location_ok({"kind": "local", "city": "Port"}, "Portland, Oregon"))   # no substring match
         self.assertFalse(gc.location_ok(cell, ""))
+        for label in ("Portland, OR, USA", "Portland, OR 97201 - From your IP address",
+                      "Portland, Oregon\nFrom your IP address", "Portland, OR \u00b7 From your IP address",
+                      "Portland, OR 97201-1234, United States"):
+            self.assertTrue(gc.location_ok(cell, label), label)
+        self.assertTrue(gc.location_ok({"kind": "local", "city": "Los Angeles", "region": "CA"}, "Los Angeles, CA, USA"))
+        self.assertFalse(gc.location_ok(cell, "Portland"))            # regionless label, cell has a region
+        self.assertTrue(gc.location_ok({"kind": "local", "city": "Portland"}, "Portland"))
+        self.assertFalse(gc.location_ok(cell, "Portland, ME"))
 
     def test_google_host_match_is_on_domain_boundary(self):
         self.assertTrue(gc.is_google_host("www.google.com"))
@@ -132,7 +149,9 @@ class PureTests(unittest.TestCase):
         self.assertEqual(gc.validate_job(base)["run"], 1)
         bad = [dict(base, job_id=""), dict(base, run=0), dict(base, run="1"), dict(base, run=True),
                dict(base, surfaces=["google_ai_mode", "google_ai_mode"]), dict(base, surfaces=["bing"]),
-               dict(base, hl=""), dict(base, gl=5), dict(base, priority="x"),
+               dict(base, hl=""), dict(base, surfaces=[]), dict(base, job_id="-x"), dict(base, job_id="a b"),
+               dict(base, cell={"kind": "local", "city": "Portland"}),
+               dict(base, cell={"kind": "local", "city": "", "region": "OR"}), dict(base, gl=5), dict(base, priority="x"),
                dict(base, prompts=[{"id": 1, "q": "a"}, {"id": "1", "q": "b"}]),
                dict(base, prompts=[{"id": "../x", "q": "a"}]), dict(base, prompts=[{"id": "A", "q": "a"}]),
                dict(base, prompts=[{"id": 1, "q": " "}]), dict(base, prompts=[])]
@@ -152,6 +171,37 @@ class PureTests(unittest.TestCase):
         for k in gc.TEST_ONLY_ENV:
             self.assertTrue(gc.env_problems(gc.GOOGLE_SEARCH, {k: "x"}), k)
         self.assertEqual(gc.env_problems(gc.GOOGLE_SEARCH, {}), [])
+        self.assertTrue(gc.env_problems(gc.GOOGLE_SEARCH, {"ZS_GOOGLE_BUDGET_BIN": ""}))   # present even if empty
+
+    def test_finish_closes_a_captcha_with_one_call(self):
+        from unittest import mock
+        ok = mock.MagicMock(returncode=0, stderr="")
+        with mock.patch.object(gc, "budget", return_value=ok) as b:
+            self.assertTrue(gc.finish("tok", "captcha"))
+        self.assertEqual([c.args for c in b.call_args_list], [("done", "--token", "tok", "--outcome", "captcha")])
+        bad = mock.MagicMock(returncode=3, stderr="x")
+        with mock.patch.object(gc, "budget", return_value=bad) as b, mock.patch.object(gc.sys, "stderr", mock.MagicMock()):
+            self.assertFalse(gc.finish("tok", "captcha"))
+        self.assertEqual([c.args[0] for c in b.call_args_list], ["done", "trip"])   # trip only as the fallback
+
+    def test_resume_state(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            ev = {evidence.ENV_ROOT: str(Path(d).resolve() / "ev")}
+            evidence.init(ev)
+            run = evidence.open_run("prospects", "cell-r", "2026-12-01", ev)
+            for pid, st in (("a", "answer"), ("b", "captcha"), ("c", "blocked"), ("d", "no_ai_overview"),
+                            ("e", "incomplete"), ("f", "consent_wall"), ("g", "location_mismatch")):
+                run.append({"engine": "google_ai_overview", "run": 1, "id": pid, "state": st})
+            self.assertEqual(sorted(k[2] for k in gc.done_keys(run)), ["a", "d", "g"])
+            (run.path / "observations.jsonl").write_bytes(b"not json\n")
+            with self.assertRaises(gc.ResumeError):
+                gc.done_keys(run)
+            job = gc.validate_job({"job_id": "j", "priority": "own_site", "prompts": [{"id": 1, "q": "x"}]})
+            with mock.patch.object(gc, "take") as take, mock.patch.object(gc.sys, "stderr", mock.MagicMock()):
+                code = gc.run_job(job, run, None, "http://127.0.0.1:1/search")
+            self.assertEqual(code, 1)
+            take.assert_not_called()
 
     def test_search_base_must_be_google_or_loopback(self):
         self.assertTrue(gc.check_base_url(gc.GOOGLE_SEARCH))
@@ -277,6 +327,9 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(self.status()["used"], 2)
         self.assertTrue((run.path / "raw" / "google_ai_mode-run1.json").is_file())
         self.assertEqual(["udm=50" in p for p, _ in Handler.log], [False, True])
+        self.assertEqual(self.raw(run, "google_ai_mode")["results"][0]["state"], "answer")   # main-col answer
+        self.assertEqual(self.raw(run)["results"][0]["state"], "answer")
+
     def test_delayed_captcha_after_expand_trips_and_stops(self):
         r, run = self.capture(["delayedcaptcha one", "second"])
         self.assertEqual(r.returncode, 75, r.stderr)
@@ -324,12 +377,45 @@ class BrowserTests(unittest.TestCase):
 
     def test_failed_trip_exits_nonzero(self):
         wrapper = self.t / "budget-wrap.sh"
-        wrapper.write_text(f'#!/bin/sh\n[ "$1" = trip ] && {{ echo no >&2; exit 3; }}\nexec {BUDGET} "$@"\n')
+        wrapper.write_text(f'#!/bin/sh\n[ "$1" = done ] && [ "$5" = captcha ] && {{ echo no >&2; exit 3; }}\nexec {BUDGET} "$@"\n')
         wrapper.chmod(0o755)
         r, run = self.capture(["captcha now"], env={"ZS_GOOGLE_BUDGET_BIN": str(wrapper)})
         self.assertEqual(r.returncode, 1, r.stderr)
-        self.assertIn("trip FAILED", r.stderr)
+        self.assertIn("done FAILED", r.stderr)
         self.assertEqual(self.raw(run)["results"][0]["state"], "captcha")
+
+    def test_captcha_closes_with_one_call_and_one_alert(self):
+        alerts = self.t / "alerts.log"
+        script = self.t / "alert.sh"
+        script.write_text(f'#!/bin/sh\necho "$@" >> {alerts}\n')
+        script.chmod(0o755)
+        r, run = self.capture(["delayedcaptcha one"], env={"ZS_GOOGLE_BUDGET_SLACK_CMD": str(script)})
+        self.assertEqual(r.returncode, 75, r.stderr)
+        st = self.status()
+        self.assertEqual(sum(st["captcha_per_day"].values()), 1)
+        self.assertEqual(len(alerts.read_text().strip().splitlines()), 1)
+        self.assertEqual(st["used"], 1)
+
+    def test_write_failure_after_captcha_still_exits_75_with_grant_closed(self):
+        run = evidence.open_run("prospects", "smoke-cell", "2026-12-01", self.ev)
+        for d in ("raw", "shots"):
+            os.rmdir(run.path / d)
+            (run.path / d).write_bytes(b"in the way")   # every artifact and summary write fails
+        r, run = self.capture(["iframecaptcha"], run=run)
+        self.assertEqual(r.returncode, 75, r.stderr)
+        self.assertIn("write failed", r.stderr)
+        st = self.status()
+        self.assertIsNotNone(st["cooldown_until"])
+        self.assertEqual(sum(st["captcha_per_day"].values()), 1)
+        self.assertIn('"captcha"', (run.path / "observations.jsonl").read_text())
+
+    def test_unscored_rows_are_retried_on_resume(self):
+        r, run = self.capture(["status403 x", "other"], ids=["a", "b"])
+        self.assertEqual(r.returncode, 75)
+        r, run = self.capture(["pottery a", "pottery b"], ids=["a", "b"], run=run)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(len(Handler.log), 3)
+        self.assertEqual([(x["id"], x["state"]) for x in self.raw(run)["results"]], [("a", "answer"), ("b", "answer")])
 
     def test_resume_skips_completed_prompts(self):
         r, run = self.capture(["pottery a", "pottery b"], ids=["a", "b"])
