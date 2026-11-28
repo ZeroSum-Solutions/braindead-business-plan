@@ -1,4 +1,4 @@
-"""CLI: python -m zs_aeo <audit|track|import-ui|compare|evidence|outreach> ..."""
+"""CLI: python -m zs_aeo <audit|homefacts|track|import-ui|compare|evidence|outreach> ..."""
 import argparse
 import json
 import os
@@ -7,7 +7,7 @@ import sys
 
 from . import compare as cmp
 from . import engines, evidence, outreach, track
-from .audit import audit_site
+from .audit import audit_site, homefacts
 from .http import Fetcher
 from .brand import load_brand
 from .uiimport import load_ui_rows
@@ -64,6 +64,11 @@ def main(argv=None):
     a.add_argument("--crawl-delay-max", type=_cap, default=30.0,
                    help="cap on the robots.txt Crawl-delay this audit honours, in seconds (default 30); a capped delay is a warning")
     a.add_argument("--out", required=True)
+    h = sub.add_parser("homefacts", help="home-page facts for one site: fetches robots.txt and the home page only", allow_abbrev=False)
+    h.add_argument("--url", required=True)
+    h.add_argument("--allow-private", action="store_true", help="allow the --url origin even when it is private (local dev server)")
+    h.add_argument("--crawl-delay-max", type=_cap, default=30.0, help="cap on the robots.txt Crawl-delay honoured, in seconds (default 30)")
+    h.add_argument("--out", required=True)
     t = sub.add_parser("track", help="run prompts on engine lanes and score the answers")
     t.add_argument("--prompts", default=DEFAULT_PROMPTS)
     t.add_argument("--lanes", nargs="+", default=["chatgpt", "claude", "gemini"], choices=list(engines.LANES))
@@ -87,7 +92,7 @@ def main(argv=None):
         return _evidence(args)
     if args.cmd == "outreach":
         return outreach.run(args)
-    brand = load_brand(args.brand)
+    brand = load_brand(args.brand) if args.cmd != "homefacts" else None  # homefacts needs no brand file
 
     if args.cmd == "audit":
         res = audit_site(args.url or f"https://{brand.domain}", max_pages=args.max_pages, bot_probe=args.bot_probe, crawl_delay_max=args.crawl_delay_max, fetch=Fetcher(allow_private_origin=(args.url or f"https://{brand.domain}") if args.allow_private else None))
@@ -100,6 +105,20 @@ def main(argv=None):
             print(f"  fix (-{fx['points_lost']}): {fx['fix']}")
         if not res.get("pages_ok"):
             print("error: no page returned 200; the score is not meaningful", file=sys.stderr)
+            return 2
+    elif args.cmd == "homefacts":
+        try:
+            res = homefacts(args.url, fetch=Fetcher(allow_private_origin=args.url if args.allow_private else None), crawl_delay_max=args.crawl_delay_max)
+        except ValueError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 2
+        with open(args.out, "w") as f:
+            json.dump(res, f, indent=1)
+        print(f"{res['url']}: {res['state']}" + (f" ({res['reason']})" if res.get("reason") else ""))
+        for w in res.get("warnings", []):
+            print(f"  WARNING: {w}")
+        if res["state"] not in ("ok", "disallowed"):
+            print(f"error: no home page facts: {res.get('facts_skipped')}", file=sys.stderr)
             return 2
     elif args.cmd == "track":
         prompts = _load(args.prompts)

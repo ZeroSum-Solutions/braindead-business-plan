@@ -14,8 +14,10 @@ SSRF guard (an audited site controls sitemap and redirect targets):
 `allow_private_origin` ("http://localhost:3000") lets exactly that scheme, host and port through, for
 auditing a local dev server. Every other private target stays blocked.
 """
+import codecs
 import http.client
 import ipaddress
+import re
 import socket
 import ssl
 import threading
@@ -134,6 +136,30 @@ def check_interval(v, name="interval") -> float:
     return v + 0.0  # -0.0 -> 0.0
 
 
+_CHARSET = re.compile(rb"charset\s*=\s*[\"']?([A-Za-z0-9_.:-]{1,40})", re.I)
+
+
+ALLOWED_CODECS = {"utf-8", "ascii", "shift_jis", "euc_jp", "euc_kr", "gb18030", "gbk", "gb2312", "big5", "koi8-r", "koi8-u"} \
+    | {f"cp125{i}" for i in range(9)} | {f"iso8859-{i}" for i in range(1, 17)}  # windows-125x, iso-8859-x
+
+
+def decode_body(raw: bytes, headers: dict) -> str:
+    """Decode with the charset the Content-Type header declares, else the HTML meta charset, else UTF-8.
+    Only ALLOWED_CODECS are used; any other name falls back to UTF-8."""
+    m = re.search(r"charset\s*=\s*[\"']?([A-Za-z0-9_.:-]{1,40})", headers.get("content-type", ""), re.I)
+    name = m.group(1) if m else None
+    if name is None:
+        m2 = _CHARSET.search(raw[:2048])
+        name = m2.group(1).decode("ascii", "ignore") if m2 else None
+    if name:
+        try:
+            if codecs.lookup(name).name in ALLOWED_CODECS:
+                return raw.decode(name, "replace")
+        except (LookupError, ValueError):
+            pass
+    return raw.decode("utf-8", "replace")
+
+
 class Fetcher:
     def __init__(self, timeout: int = 30, allow_private_origin: str = None, deadline: float = 60.0,
                  min_interval: float = 0.5, clock=time.monotonic, sleep=time.sleep):
@@ -211,7 +237,9 @@ class Fetcher:
         return self.get(url, ua, stay_on_site=True)
 
     def get(self, url: str, ua: str = "Mozilla/5.0 (compatible; zs-aeo/0.2)", accept: str = "*/*",
-            stay_on_site: bool = False) -> Resp:
+            stay_on_site: bool = False, follow: bool = True) -> Resp:
+        """follow=False returns a redirect answer as it is (status, Location header, requested url) so the caller
+        can judge each hop itself."""
         start = url
         headers = {"User-Agent": ua, "Accept": accept, "Accept-Encoding": "identity"}
         hops = []
@@ -229,6 +257,8 @@ class Fetcher:
                 finally:
                     self._last[key] = self._clock()  # the gap runs from the end of this request
             if status in (301, 302, 303, 307, 308) and hdrs.get("location"):
+                if not follow:
+                    return Resp(status, "", hdrs, 0, url, hops)
                 try:
                     url = urljoin(url, hdrs["location"])
                 except ValueError:  # a Location such as "http://[bad" is not a URL
@@ -237,6 +267,6 @@ class Fetcher:
                 if stay_on_site and not same_site(start, url):
                     return Resp(0, "", {"error": "redirect to another site not followed"}, 0, url, hops)
                 continue
-            body = raw.decode("utf-8", "replace") if status < 400 else ""
+            body = decode_body(raw, hdrs) if status < 400 else ""
             return Resp(status, body, hdrs, len(raw) if status < 400 else 0, url, hops)
         return Resp(0, "", {"error": "too many redirects"}, 0, url, hops)

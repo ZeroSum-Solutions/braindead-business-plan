@@ -10,10 +10,10 @@ is added on top of robots.txt: a robots allow with a 403 for the bot is a fail. 
 import html
 import re
 import xml.etree.ElementTree as ET
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urldefrag, urljoin, urlsplit
 
-from .htmlparse import analyze_page
-from .http import Fetcher, check_interval, pace_key
+from .htmlparse import analyze_page, extract_facts, facts_from, faq_from, parse_facts, types_from
+from .http import MAX_REDIRECTS, Fetcher, Resp, _origin, check_interval, pace_key, same_site
 
 BOTS = {  # name -> user-agent string used for the real fetch
     "GPTBot": "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)",
@@ -204,7 +204,13 @@ def parse_robots(text: str):
                 mine.append(rules)
         elif k in ("allow", "disallow") and v:
             rules.append((k == "allow", v))
-    return {ag: ls[0] if len(ls) == 1 else [x for r in ls for x in r] for ag, ls in lists.items()}
+    merged, out = {}, {}  # agents with the same groups share one merged list instead of each getting a copy
+    for ag, ls in lists.items():
+        if len(ls) == 1:
+            out[ag] = ls[0]
+        else:
+            out[ag] = merged.setdefault(tuple(id(r) for r in ls), [x for r in ls for x in r])
+    return out
 
 
 def parse_crawl_delay(text: str):
@@ -246,7 +252,7 @@ def _pacing_warnings(p: dict) -> list:
         return [f"robots.txt asks for a Crawl-delay of {p['robots_crawl_delay']:g} s; this fetcher does not pace "
                 "requests, so the audit did not wait"]
     if p.get("capped"):
-        return [f"robots.txt asks for a Crawl-delay of {p['robots_crawl_delay']:g} s; this audit waited "
+        return [f"robots.txt asks for a Crawl-delay of {p['robots_crawl_delay']:g} s; this audit's interval is set to "
                 f"{p['interval_used']:g} s between requests (--crawl-delay-max {p['cap']:g} s, default interval "
                 f"{p['default_interval']:g} s)"]
     return []
@@ -270,16 +276,83 @@ def apply_crawl_delay(fetch, base: str, robots, crawl_delay_max: float = 30.0) -
             "applied": applied, "capped": applied and asked is not None and used < asked}
 
 
+MAX_RULE_LEN = 1024  # a Disallow longer than this, or with more wildcards than MAX_WILDCARDS, fails closed
+MAX_WILDCARDS = 32
+MAX_PATH_LEN = 8192
+_UNRESERVED = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
+
+
+def _norm_pct(s: str) -> str:
+    """One UTF-8 percent-encoded form: characters outside printable ASCII become %XX, escapes of unreserved
+    characters are decoded, the other escapes get upper-case hex."""
+    s = "".join(c if 32 < ord(c) < 127 else "".join(f"%{b:02X}" for b in c.encode("utf-8", "replace")) for c in s)
+
+    def fix(m):
+        c = chr(int(m.group(1), 16))
+        return c if c in _UNRESERVED else "%" + m.group(1).upper()
+    return re.sub(r"%([0-9A-Fa-f]{2})", fix, s)
+
+
+def canon_path(target: str) -> str:
+    """Path (and query) the way robots rules are compared: unreserved escapes decoded, other escapes upper-cased,
+    dot segments removed (RFC 3986 5.2.4). Linear in the length of the input."""
+    if len(target) > MAX_PATH_LEN:
+        raise ValueError("request path too long")  # never truncated: the caller refuses the request
+    path, sep, query = target.partition("?")
+    path = _norm_pct(path)
+    out = []
+    segs = path.split("/")
+    for i, seg in enumerate(segs):
+        last = i == len(segs) - 1
+        if seg == ".":
+            if last:
+                out.append("")
+        elif seg == "..":
+            if len(out) > 1:
+                out.pop()
+            if last:
+                out.append("")
+        else:
+            out.append(seg)
+    path = "/".join(out)
+    if not path.startswith("/"):
+        path = "/" + path
+    return path + (sep + _norm_pct(query) if sep else "")
+
+
 def _rule_match(pattern: str, path: str) -> bool:
-    if not pattern:
+    """Robots pattern (`*` = any run, trailing `$` = end) against a path, without regex backtracking:
+    literal pieces are found left to right, so the work is bounded by pattern length times path length."""
+    if not pattern or len(pattern) > MAX_RULE_LEN:
         return False
-    rx = "".join(".*" if c == "*" else re.escape(c) for c in pattern.rstrip("$"))
-    return re.match(rx + ("$" if pattern.endswith("$") else ""), path) is not None
+    anchored = pattern.endswith("$")
+    parts = re.sub(r"\*+", "*", pattern[:-1] if anchored else pattern).split("*")
+    if len(parts) - 1 > MAX_WILDCARDS:
+        return False
+    first = parts[0]
+    if not path.startswith(first):
+        return False
+    pos = len(first)
+    if len(parts) == 1:
+        return pos == len(path) if anchored else True
+    for mid in parts[1:-1]:
+        i = path.find(mid, pos)
+        if i < 0:
+            return False
+        pos = i + len(mid)
+    last = parts[-1]
+    if anchored:
+        return len(path) - len(last) >= pos and path.endswith(last)
+    return path.find(last, pos) >= 0
 
 
 def robots_allows(groups: dict, agent: str, path: str = "/") -> bool:
     """Longest matching rule wins; Allow wins a tie (RFC 9309 2.2.2). Agent match is a case-insensitive product token."""
     a = agent.lower()
+    try:
+        path = canon_path(path)
+    except ValueError:
+        return False  # fail closed
     rules = None
     for name, rs in groups.items():
         if name != "*" and name == a:
@@ -289,8 +362,12 @@ def robots_allows(groups: dict, agent: str, path: str = "/") -> bool:
         rules = groups.get("*", [])
     best = None  # (length, allow)
     for allow, pat in rules:
+        pat = _norm_pct(pat)
+        if not allow and (len(pat) > MAX_RULE_LEN or pat.count("*") > MAX_WILDCARDS and
+                          len(re.sub(r"\*+", "*", pat).split("*")) - 1 > MAX_WILDCARDS):
+            return False  # a Disallow too complex to check fails closed for this agent group
         if _rule_match(pat, path):
-            cand = (len(pat), allow)
+            cand = (len(pat), allow)  # precedence by canonical length
             if best is None or cand[0] > best[0] or (cand[0] == best[0] and allow):
                 best = cand
     return True if best is None else best[1]
@@ -486,11 +563,19 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe:
     home_r = fetch.get(base + "/")
     home = home_r.url or base + "/"
     home_html = home_r.body
+    home_analysis = None
     for u in urls or [base + "/"]:
         r = home_r if _norm(u) == _norm(base + "/") else fetch.get(u)
         state = page_state(base, u, r, home)
-        pages[u] = {"status": r.status, "state": state, **analyze_page(r.body)}
+        an = analyze_page(r.body)
+        if r is home_r:
+            home_analysis = an
+        pages[u] = {"status": r.status, "state": state, **an}
         states[u] = {"state": state, "status": r.status, "final_url": r.url or u}
+    facts_skip = facts_skip_reason(home_r)
+    facts = None
+    if not facts_skip:  # same body as above, no extra request
+        facts = extract_facts(home_html, (home_analysis or analyze_page(home_html))["words"])
     cov = coverage(fetch, base, home_html, urls, states if urls else {}, home=home)
     llms = llms_txt(fetch, base)
     rss = rss_found(fetch, base, home_html)
@@ -578,7 +663,161 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe:
         "checks": checks, "bots": matrix, "llms_txt": llms, "rss": rss, "markdown": md,
         "sitemap": {"urls": len(urls), "lastmod": lastmod, "skipped_locations": sm_report.get("skipped", [])}, "pages": pages,
         "pages_ok": len(ok_pages), "content_pages": len(content),
-        "coverage": cov, "crawl_delay": pacing,
+        "coverage": cov, "crawl_delay": pacing, "facts": facts, "facts_skipped": facts_skip, "facts_source_url": home_r.url or base + "/",
         "warnings": cov["warnings"] + _pacing_warnings(pacing),
         "top_fixes": [{"fix": c["fix"], "points_lost": round(c["points"] - c["earned"], 1), "check": c["id"]} for c in fixes[:8]],
     }
+
+
+def facts_skip_reason(r):
+    """None when `r` is a final 200 text/html response; else why no facts are read from it."""
+    if r.status != 200:
+        return f"home page status {r.status}"
+    ctype = (r.headers.get("content-type") or "").split(";")[0].strip().lower()
+    if ctype not in ("text/html", "application/xhtml+xml"):
+        return f"home page content type is {ctype or 'missing'}, not text/html"
+    return None
+
+
+def robots_origin(url: str) -> str:
+    """http(s) origin (scheme, host, port) of a URL, nothing else of it; ValueError when it is not a valid one."""
+    try:
+        u = urlsplit((url or "").strip())
+        host, port = u.hostname, u.port
+    except ValueError as e:
+        raise ValueError(f"invalid URL: {e}")
+    if u.scheme.lower() not in ("http", "https") or not host:
+        raise ValueError("invalid URL: need an http or https URL with a host")
+    host = f"[{host}]" if ":" in host else host
+    return f"{u.scheme.lower()}://{host}" + (f":{port}" if port else "")
+
+
+def _root_allowed(groups: dict, target: str) -> bool:
+    u = urlsplit(target)
+    path = (u.path or "/") + ("?" + u.query if u.query else "")
+    return robots_allows(groups, "zs-aeo", path) and robots_allows(groups, "*", path)
+
+
+def _canon_target(home: str, target: str) -> str:
+    """A same-origin target in canonical form (escapes normalised, dot segments removed); ValueError when too long."""
+    u = urlsplit(target)
+    return home.rstrip("/") + canon_path((u.path or "/") + ("?" + u.query if u.query else ""))
+
+
+REDIRECTS = (301, 302, 303, 307, 308)
+
+
+def _robots_hop(origin: str, target: str) -> str:
+    """"same" (apex or www, same port, or the default http 80 to https 443 upgrade), "downgrade" (https to http),
+    "invalid" (not a valid URL or port) or "other" (another site)."""
+    a, b = _origin(origin), _origin(target)
+    if not (a and b):
+        return "invalid"
+    if pace_key(a[1]) != pace_key(b[1]):
+        return "other"
+    if a[0] == "https" and b[0] == "http":
+        return "downgrade"
+    if (a[0], a[2]) == (b[0], b[2]) or ((a[0], a[2]) == ("http", 80) and (b[0], b[2]) == ("https", 443)):
+        return "same"
+    return "other"
+
+
+def _is_text(r) -> bool:
+    ctype = (r.headers.get("content-type") or "").split(";")[0].strip().lower()
+    head = r.body.lstrip()[:15].lower()
+    if head.startswith(("<!doctype", "<html")):
+        return False  # a home page or an error page, never rules
+    return not ctype or (ctype.startswith("text/") and "html" not in ctype)
+
+
+def _fetch_robots(fetch, origin: str):
+    """robots.txt, following redirects on the same site (apex and www included) one hop at a time through the
+    SSRF guard. A redirect to another site, or a 2xx that is not text, means no rules, like a 4xx. Returns
+    (Resp that the rules are read from, final url, why there are no rules or None, last response when it is a
+    page that was fetched on the way)."""
+    url, seen = origin + "/robots.txt", set()
+    for _ in range(MAX_REDIRECTS + 1):
+        seen.add(url)
+        r = fetch.get(url, follow=False)
+        if r.status in REDIRECTS and r.headers.get("location"):
+            try:
+                nxt = urldefrag(urljoin(url, r.headers["location"]))[0]
+            except ValueError:
+                return Resp(0, "", {"error": "bad redirect target"}, 0, url), url, "bad redirect target", None
+            kind = _robots_hop(origin, nxt)
+            if kind in ("invalid", "downgrade"):  # fail closed
+                why = "bad redirect target" if kind == "invalid" else "https to http downgrade refused"
+                return Resp(0, "", {"error": why}, 0, url), url, why, None
+            if kind == "other":
+                return Resp(404, "", {}, 0, url), nxt, "robots.txt redirects to another site", None
+            if nxt in seen:
+                return Resp(0, "", {"error": "redirect loop"}, 0, url), url, "redirect loop", None
+            url = nxt
+            continue
+        if 200 <= r.status < 300 and not _is_text(r):
+            return Resp(404, "", {}, 0, url), url, "robots.txt is not text", r
+        return r, r.url or url, None, None
+    return Resp(0, "", {"error": "too many redirects"}, 0, url), url, "too many redirects", None
+
+
+def homefacts(base: str, fetch: Fetcher = None, crawl_delay_max: float = 30.0) -> dict:
+    """Home-page facts for a competitor in a check (SS-015). robots.txt, then the home page, one hop at a time:
+    each home redirect is checked against robots.txt first, and one that leaves the origin is not followed.
+    Nothing else is fetched, whatever the page links to."""
+    check_cap(crawl_delay_max)
+    origin = robots_origin(base)
+    fetch = fetch or Fetcher()
+    reset_pacing(fetch, origin)
+    robots, robots_final, robots_note, landed = _fetch_robots(fetch, origin)
+    ok2xx = 200 <= robots.status < 300  # an empty 2xx body is empty rules: open
+    groups = parse_robots(robots.body) if ok2xx else {}
+    # The same body feeds the rules and the Crawl-delay, whatever 2xx it came with.
+    pacing = apply_crawl_delay(fetch, origin, Resp(200, robots.body, {}, 0, robots.url) if ok2xx else Resp(404), crawl_delay_max)
+    home = origin + "/"
+    out = {"url": home, "final_url": None, "robots_status": robots.status, "robots_final_url": robots_final,
+           "robots_note": robots_note, "crawl_delay": pacing, "warnings": _pacing_warnings(pacing)}
+
+    def stop(state, why, status=None, **extra):
+        return {**out, "state": state, "reason": why, "home_status": status, "facts": None, "facts_skipped": why, **extra}
+
+    if not (ok2xx or 400 <= robots.status < 500):
+        err = robots.headers.get("error") or ""
+        return stop("disallowed", f"robots.txt unavailable (status {robots.status}{': ' + err if err else ''}); fail closed")
+    if not _root_allowed(groups, home):
+        return stop("disallowed", "robots.txt disallows the home page")
+    url, seen = home, set()
+    prefetched = {landed.url: landed} if landed is not None and landed.url else {}
+    for _ in range(MAX_REDIRECTS + 1):
+        seen.add(url)
+        r = prefetched.pop(url, None) or fetch.get(url, follow=False)
+        if r.status in REDIRECTS and r.headers.get("location"):
+            try:
+                target = urldefrag(urljoin(url, r.headers["location"]))[0]
+            except ValueError:
+                target = None
+            if target is None or not _origin(target):
+                return stop("fetch_failed", "bad redirect target", r.status)
+            if not same_site(home, target):
+                return stop("redirected_off_site", "redirected off site", r.status, redirect_target=target)
+            try:
+                target = _canon_target(home, target)  # the request carries exactly what the policy was checked on
+            except ValueError:
+                return stop("disallowed", "redirect target too long to check; refused", r.status, redirect_target=target[:200])
+            if not _root_allowed(groups, target):
+                return stop("disallowed", "robots.txt disallows the redirect target", r.status, redirect_target=target)
+            if target in seen:
+                return stop("fetch_failed", "redirect loop", r.status)
+            url = target
+            continue
+        break
+    else:
+        return stop("fetch_failed", "too many redirects", 0)
+    out["final_url"] = r.url or url
+    skip = facts_skip_reason(r)
+    if skip:
+        return stop("fetch_failed", skip, r.status)
+    page = analyze_page(r.body)
+    parsed = parse_facts(r.body)
+    return {**out, "state": "ok", "reason": None, "home_status": 200, "home_words": page["words"],
+            "ld_types": types_from(parsed), "faq_present": bool(faq_from(parsed)),
+            "facts": facts_from(parsed, page["words"]), "facts_skipped": None}
