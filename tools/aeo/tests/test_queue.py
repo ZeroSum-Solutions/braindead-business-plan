@@ -98,10 +98,21 @@ class Base(unittest.TestCase):
         p.write_text(json.dumps(data))
         return str(p)
 
-    def consent(self, client, ref="c1"):
+    def consent(self, client, ref="c1", origin="auto"):
+        """The consent PDF, and (unless origin is None) its sidecar naming the origin the probes may hit."""
         d = self.root / "clients" / client / "consent"
         d.mkdir(parents=True, exist_ok=True)
         (d / f"2026-11-20-{ref}.pdf").write_bytes(b"%PDF")
+        if origin is not None:
+            origin = f"https://{client}.example" if origin == "auto" else origin
+            (d / f"2026-11-20-{ref}.json").write_text(json.dumps({"date": "2026-11-20", "origin": origin}))
+
+    def hand_start(self, jid, name, scope="prospects", run_no=1, date="2026-12-01"):
+        """Leave a job `started`, as a dead drain would have: run folder, job file, start event."""
+        run = evidence.open_run(scope, name, date, self.env)
+        run.write(f"out/job-run{run_no}.json", json.dumps(queue._job_json(self.jobs()[jid], run_no)).encode())
+        self.raw({"ev": "start", "job_id": jid, "run": run_no, "date": date, "run_dir": str(run.path)})
+        return run
 
     def add(self, priority, name, n=2, spec_extra=None, **kw):
         key = "cell" if priority == "prospecting" else "client"
@@ -224,18 +235,13 @@ class OrderingAndFit(Base):
         self.drain(D(2026, 12, 2))
         self.assertEqual(len(self.runner.calls), 1)
 
-    def test_index_query_counts_on_run1_of_a_paid_audit_only(self):
+    def test_index_queries_are_not_admitted_until_indexcheck_is_wired_in(self):
         self.consent("acme")
-        jid = self.add("paid_audit", "acme", n=2, consent_ref="c1", spec_extra={"index_queries": 1})
-        self.budget.used = 28    # 2 left: the capture needs 2, run 1 needs 3 with the index query
-        self.drain()
-        self.assertEqual(self.runner.calls, [])
-        self.budget.used = 0
+        self.add("paid_audit", "acme", n=2, consent_ref="c1", spec_extra={"index_queries": 5})
+        self.budget.used = 28    # 2 left: the 2 capture queries fit; the 5 index queries would not run anyway
         self.drain()
         self.assertEqual(len(self.runner.calls), 1)
-        self.budget.used = 28    # run 2 needs only its 2 capture queries
-        self.drain(D(2026, 12, 2))
-        self.assertEqual(self.jobs()[jid]["status"], "complete")
+        self.assertEqual(queue.run_queries(next(iter(self.jobs().values())), 1), 2)
 
     def test_candidates_are_refreshed_after_the_budget_read(self):
         self.add("prospecting", "cell-a", runs=1)
@@ -253,7 +259,9 @@ class OrderingAndFit(Base):
         a = self.add("prospecting", "cell-a")
         self.runner.codes = [75]
         self.assertEqual(self.drain(), 75)
-        self.assertEqual((self.jobs()[a]["status"], self.jobs()[a]["due"]), ("queued", "2026-12-01"))
+        self.assertEqual((self.jobs()[a]["status"], self.jobs()[a]["due"]), ("queued", "2026-12-02"))   # next Studio day
+        self.assertEqual(self.drain(), 0)         # the same day: nothing is due
+        self.assertEqual(len(self.runner.calls), 1)
         self.budget.cooldown = "2026-12-02T08:00"
         self.assertEqual(self.drain(), 75)
         self.assertEqual(len(self.runner.calls), 1)
@@ -428,7 +436,7 @@ class Care(Base):
         self.drain(D(2026, 12, 6))
         queued = [j for j in self.jobs().values() if j["status"] == "queued"]
         self.assertEqual([j["due"] for j in queued], ["2027-01-05"])
-        self.assertTrue(any(c == "inbox" and "report not built yet" in m for c, m in self.msgs))
+        self.assertTrue(any(c == "inbox" and "draft build needed" in m for c, m in self.msgs))
         self.assertFalse(any("draft waits" in m for _, m in self.msgs))
         # a late job: due 5 Dec, run in late January; the next one is never on or before that day
         t = self.slug_on(10)
@@ -493,9 +501,8 @@ class Finalize(Base):
 
     def test_complete_but_unsealed_run_is_repaired(self):
         jid = self.add("prospecting", "cell-a", runs=1)
-        run = evidence.open_run("prospects", "cell-a", "2026-12-01", self.env)
-        self.raw({"ev": "start", "job_id": jid, "run": 1, "date": "2026-12-01", "run_dir": str(run.path)},
-                 {"ev": "done", "job_id": jid, "run": 1, "date": "2026-12-01"})
+        run = self.hand_start(jid, "cell-a")
+        self.raw({"ev": "done", "job_id": jid, "run": 1, "date": "2026-12-01"})
         self.assertFalse(run.sealed)
         self.drain()
         self.assertTrue(evidence.Run(run.path, self.root).sealed)
@@ -708,8 +715,7 @@ class Errors(Base):
             self.drain(runner=dying)
         # a second dead job: start it by hand, as a second dead drain would have left it
         b = self.add("prospecting", "cell-b")
-        run = evidence.open_run("prospects", "cell-b", "2026-12-01", self.env)
-        self.raw({"ev": "start", "job_id": b, "run": 1, "date": "2026-12-01", "run_dir": str(run.path)})
+        self.hand_start(b, "cell-b")
         c = self.add("prospecting", "cell-c")
         self.assertEqual(self.drain(D(2026, 12, 2)), 1)
         self.assertEqual(self.runner.calls, [])
@@ -733,7 +739,7 @@ class Errors(Base):
 
     def test_os_and_evidence_errors_exit_1_and_alert(self):
         self.add("prospecting", "cell-a")
-        with mock.patch.object(evidence, "read_lines", side_effect=PermissionError("denied")):
+        with mock.patch.object(queue, "_parse_unlocked", side_effect=PermissionError("denied")):
             self.assertEqual(self.drain(), 1)
         self.assertTrue(any(c == "alerts" for c, _ in self.msgs))
         self.msgs.clear()
@@ -777,6 +783,301 @@ class Errors(Base):
             queue._notify(self.root, self.slack, "alerts", "m", "k1")
             queue._notify(self.root, self.slack, "alerts", "m", "k1")
         self.assertEqual(len([r for r in self.rows() if r["ev"] == "alert_pending"]), 1)
+
+
+class FinalRound(Base):
+    """Regression tests for the verify round on 0da1031 (one per fixed item)."""
+    # 1. ledger framing and type
+    def test_torn_last_record_is_corrupt_and_nothing_starts(self):
+        self.add("prospecting", "cell-a")
+        path = queue.queue_file(self.root)
+        path.write_bytes(path.read_bytes().rstrip(b"\n"))
+        self.assertEqual(self.drain(), 1)
+        self.assertEqual(self.runner.calls, [])
+        self.assertTrue(any(c == "alerts" for c, _ in self.msgs))
+        with self.assertRaises(queue.QueueError):
+            queue.load_all(self.root)
+        with self.assertRaises(queue.QueueError):
+            self.add("prospecting", "cell-b")
+        self.assertFalse(path.read_bytes().endswith(b"\n"))   # nothing was appended onto the torn line
+
+    def test_symlinked_or_special_ledger_is_refused_everywhere(self):
+        self.add("prospecting", "cell-a")
+        path = queue.queue_file(self.root)
+        outside = self.root.parent / "outside.jsonl"
+        outside.write_bytes(path.read_bytes())
+        before = outside.read_bytes()
+        path.unlink()
+        path.symlink_to(outside)
+        for fn in (lambda: queue.load_all(self.root), lambda: self.add("prospecting", "cell-b")):
+            with self.assertRaises(queue.QueueError):
+                fn()
+        self.assertEqual(self.drain(), 1)
+        self.assertEqual(self.runner.calls, [])
+        path.unlink()
+        path.symlink_to(self.root.parent / "does-not-exist.jsonl")    # a broken link too
+        with self.assertRaises(queue.QueueError):
+            self.add("prospecting", "cell-c")
+        self.assertFalse((self.root.parent / "does-not-exist.jsonl").exists())
+        self.assertEqual(outside.read_bytes(), before)
+        path.unlink()
+        path.mkdir()                                                    # not a regular file
+        with self.assertRaises(queue.QueueError):
+            queue.load_all(self.root)
+
+    def test_queue_dir_symlink_is_refused_on_read(self):
+        self.add("prospecting", "cell-a")
+        real = self.root.parent / "elsewhere"
+        (self.root / "queue").rename(real)
+        (self.root / "queue").symlink_to(real)
+        with self.assertRaises((queue.QueueError, evidence.EvidenceError)):
+            queue.load_all(self.root)
+
+    # 2. signals and the lock
+    def test_second_signal_during_shutdown_is_ignored(self):
+        old = signal.getsignal(signal.SIGTERM)
+        with self.assertRaises(SystemExit):
+            with queue._signals():
+                os.kill(os.getpid(), signal.SIGTERM)
+                time.sleep(1)
+        self.assertEqual(signal.getsignal(signal.SIGTERM), old)    # restored after unwinding
+        seen = []
+        try:
+            with queue._signals():
+                try:
+                    os.kill(os.getpid(), signal.SIGTERM)
+                    time.sleep(1)
+                except SystemExit:
+                    seen = [signal.getsignal(signal.SIGTERM), signal.getsignal(signal.SIGINT)]
+                    os.kill(os.getpid(), signal.SIGTERM)    # a repeat signal while the group is being killed
+                    os.kill(os.getpid(), signal.SIGINT)
+                    time.sleep(0.2)
+        finally:
+            pass
+        self.assertEqual(seen, [signal.SIG_IGN, signal.SIG_IGN])
+
+    def test_kill_group_kills_a_term_ignoring_group_without_spinning(self):
+        p = subprocess.Popen(["sh", "-c", "trap '' TERM; sleep 60"], start_new_session=True)
+        time.sleep(0.3)
+        cpu, t0 = time.process_time(), time.monotonic()
+        queue._kill_group(p, grace=1.0)
+        self.assertLess(time.monotonic() - t0, 6)
+        self.assertGreaterEqual(time.monotonic() - t0, 0.9)     # TERM was ignored: it waited the grace, then KILLed
+        self.assertFalse(queue._group_alive(p.pid))
+        self.assertLess(time.process_time() - cpu, 0.5)          # slept, did not busy-wait
+
+    def test_orphaned_capture_keeps_the_drain_lock_after_the_drain_is_killed(self):
+        pf = self.root.parent / "child.pid"
+        script = f"""
+import datetime, sys
+sys.path.insert(0, {str(AEO)!r})
+from zs_aeo import queue, evidence
+root = evidence.root()
+queue.add_job(root, "prospecting", cell="cell-a", spec_path={self.spec()!r}, today=datetime.date(2026, 12, 1))
+def runner(job, run):
+    return queue.run_child(["sh", "-c", "echo $$ > {pf}; sleep 120"], timeout=300, grace=3)
+budget = lambda: {{"cap": 30, "remaining": 30, "cooldown_until": None}}
+queue.drain(root, runner=runner, budget=budget, slack=lambda c, m: 0,
+            clock=lambda: datetime.datetime(2026, 12, 1, 9, tzinfo=queue.STUDIO_TZ))
+"""
+        p = subprocess.Popen([sys.executable, "-c", script], env=dict(os.environ, **self.env))
+        self.addCleanup(lambda: p.poll() is None and p.kill())
+        end = time.time() + 20
+        while time.time() < end and not (pf.exists() and pf.read_text().strip()):
+            time.sleep(0.05)
+        child = int(pf.read_text())
+        self.addCleanup(lambda: queue._group_alive(child) and os.killpg(child, signal.SIGKILL))
+        p.kill()
+        p.wait(timeout=10)
+        self.assertTrue(queue._group_alive(child))
+        with self.assertRaises(evidence.EvidenceError):    # a second drain cannot start while the capture lives
+            with evidence.dir_lock(self.root / "queue", name=".drain.lock", timeout=0.3):
+                pass
+        self.assertEqual(self.drain(D(2026, 12, 1)), 3)
+        os.killpg(child, signal.SIGKILL)
+        end = time.time() + 10
+        while queue._group_alive(child) and time.time() < end:
+            time.sleep(0.05)
+        with evidence.dir_lock(self.root / "queue", name=".drain.lock", timeout=2):
+            pass
+
+    # 3. seal before done
+    def test_sealed_started_job_is_completed_not_failed(self):
+        jid = self.add("prospecting", "cell-a", runs=1)
+        run = self.hand_start(jid, "cell-a")
+        run.seal()
+        self.assertEqual(self.drain(D(2026, 12, 2)), 0)
+        j = self.jobs()[jid]
+        self.assertEqual((j["status"], j["fails"], j["last_done"]), ("complete", 0, "2026-12-02"))
+        self.assertEqual(self.runner.calls, [])
+        self.assertEqual(self.drain(D(2026, 12, 3)), 0)       # idempotent: nothing more happens
+        self.assertEqual([r["ev"] for r in self.rows()].count("done"), 1)
+
+    def test_sealed_run_of_another_job_is_not_adopted(self):
+        a = self.add("prospecting", "cell-a", runs=1)
+        other = self.add("prospecting", "cell-b", runs=1)
+        # the folder's job file names another job: not this job's own
+        run2 = evidence.open_run("prospects", "cell-a", "2026-12-01", self.env)
+        run2.write("out/job-run1.json", json.dumps({"job_id": f"{other}-r1"}).encode())
+        run2.seal()
+        with self.assertRaises(queue.QueueError):
+            queue._owned_run(self.root, self.jobs()[a], 1, str(run2.path))
+
+    # 4. run-dir ownership
+    def test_start_with_another_subject_run_dir_is_corrupt(self):
+        a = self.add("prospecting", "cell-a")
+        self.add("prospecting", "cell-b")
+        foreign = evidence.open_run("prospects", "cell-b", "2026-12-01", self.env)
+        self.raw({"ev": "start", "job_id": a, "run": 1, "date": "2026-12-01", "run_dir": str(foreign.path)})
+        with self.assertRaises(queue.QueueError):
+            queue.load_all(self.root)
+        self.assertEqual(self.drain(D(2026, 12, 2)), 1)
+        self.assertEqual(self.runner.calls, [])
+
+    def test_manifest_naming_another_job_is_refused_before_reuse(self):
+        a = self.add("prospecting", "cell-a")
+        run = self.hand_start(a, "cell-a")
+        run.write("out/job-run1.json", json.dumps({"job_id": "aeo-other-r1"}).encode())   # not this job's folder
+        self.assertEqual(self.drain(D(2026, 12, 2)), 1)
+        self.assertEqual(self.runner.calls, [])
+        self.assertEqual(self.jobs()[a]["status"], "started")     # nothing was failed, resumed or sealed
+        self.assertFalse(run.sealed)
+
+    # 6. consent
+    def test_probes_need_a_valid_consent_record_for_the_same_origin(self):
+        pdf = self.root / "clients" / "acme" / "consent"
+        url = "https://acme.example/page"
+        self.consent("acme", origin=None)
+        self.assertFalse(queue.probe_authorized(self.root, "acme", "c1", url))       # PDF alone: no probes
+        side = pdf / "2026-11-20-c1.json"
+        for body in ("", "not json", "[]", json.dumps({"origin": "https://acme.example"}),
+                     json.dumps({"date": "2026-11-20"}), json.dumps({"date": "2026-11-20", "origin": "https://other.example"}),
+                     json.dumps({"date": "2026-11-20", "origin": "http://acme.example"}),
+                     json.dumps({"date": "2026-13-45", "origin": "https://acme.example"})):
+            side.write_text(body)
+            self.assertFalse(queue.probe_authorized(self.root, "acme", "c1", url), body)
+        side.write_text(json.dumps({"date": "2026-11-20", "origin": "https://ACME.example/"}))
+        self.assertTrue(queue.probe_authorized(self.root, "acme", "c1", url))
+        self.assertFalse(queue.probe_authorized(self.root, "acme", "c1", "https://acme.example:8443/"))
+        self.assertFalse(queue.probe_authorized(self.root, "acme", "c1", "https://www.acme.example/"))
+
+    def test_audit_gets_the_probe_flag_only_for_the_consented_origin(self):
+        self.consent("acme", origin="https://other.example")
+        self.add("paid_audit", "acme", consent_ref="c1")
+        self.drain()
+        self.assertEqual(self.auditor.calls, [("https://acme.example/", False)])
+
+    # 7. chronology and parse errors
+    def test_events_dated_before_their_start_are_corrupt(self):
+        for ev in ("done", "fail", "stopped"):
+            self.setUp()
+            a = self.add("prospecting", "cell-a")
+            self.hand_start(a, "cell-a", date="2026-12-05")
+            self.raw({"ev": ev, "job_id": a, "run": 1, "date": "2026-12-01", "reason": "x"})
+            with self.assertRaises(queue.QueueError, msg=ev):
+                queue.load_all(self.root)
+
+    def test_overflowing_dates_and_bad_urls_become_queue_errors(self):
+        a = self.add("prospecting", "cell-a")
+        self.hand_start(a, "cell-a", date="2026-12-01")
+        self.raw({"ev": "done", "job_id": a, "run": 1, "date": "9999-12-31"})
+        with self.assertRaises(queue.QueueError):
+            queue.load_all(self.root)
+        self.assertEqual(self.drain(), 1)               # an alert, not a traceback
+        self.assertTrue(any(c == "alerts" for c, _ in self.msgs))
+        self.setUp()
+        self.consent("acme")
+        for url in ("https://[::1", "https://acme.example:99999/", "https://acme.example:bad/", "https://:443/",
+                    "https://acme .example/", "https://user:pw@acme.example/"):
+            with self.assertRaises(queue.QueueError, msg=url):
+                self.add("paid_audit", "acme", consent_ref="c1", spec_extra={"site_url": url})
+
+    def test_run2_is_due_the_day_after_run1_done(self):
+        self.consent("acme")
+        jid = self.add("paid_audit", "acme", consent_ref="c1")
+        self.clock.set(D(2026, 12, 1), 23, 59)
+        queue.drain(self.root, runner=self.runner, budget=self.budget, slack=self.slack, clock=self.clock,
+                    auditor=self.auditor, out=lambda s: None)
+        self.assertEqual((self.jobs()[jid]["next_run"], self.jobs()[jid]["due"]), (2, "2026-12-02"))
+
+    # 9. admission
+    def test_budget_snapshot_for_another_studio_day_is_not_used(self):
+        self.add("prospecting", "cell-a")
+        stale = lambda: {"date": "2026-11-30", "cap": 30, "remaining": 30, "cooldown_until": None}   # noqa: E731
+        self.assertEqual(self.drain(budget=stale), 1)
+        self.assertEqual(self.runner.calls, [])
+
+    # 10. audit timeout
+    def test_audit_timeout_covers_the_page_cap_at_the_crawl_delay_cap(self):
+        self.assertGreaterEqual(queue.audit_timeout(), 15 * 60)
+        self.assertGreater(queue.audit_timeout(), 38.5 * 60)    # a 30-page audit paced at 30 s took 38.5 minutes
+
+    # 11. budget config path
+    def test_budget_config_path_follows_zs_google_budget(self):
+        import pwd
+        home = Path(pwd.getpwuid(os.getuid()).pw_dir)
+        with mock.patch.dict("os.environ", {"HOME": "/nonexistent-home"}):
+            os.environ.pop("ZS_GOOGLE_BUDGET_CONFIG", None)
+            self.assertEqual(queue.budget_config_path(), home / ".config/zs-google-budget/config.json")
+        cfg = self.root.parent / "budget.json"
+        cfg.write_text(json.dumps({"reserve_paid": 7, "hard_ceiling": 44}))
+        status = subprocess.CompletedProcess([], 0, stdout=json.dumps({"date": "2026-12-01", "cap": 30, "remaining": 30}))
+        with mock.patch.dict("os.environ", {"ZS_GOOGLE_BUDGET_CONFIG": str(cfg)}), \
+                mock.patch.object(subprocess, "run", return_value=status):
+            self.assertEqual(queue.budget_config_path(), cfg)
+            st = queue.default_budget()
+        self.assertEqual((st["reserve_paid"], st["hard_ceiling"]), (7, 44))
+
+    # 12. alert intent
+    def test_alert_intent_is_recorded_before_the_post(self):
+        seen = []
+
+        def slack(channel, msg):
+            seen.append([r["ev"] for r in self.rows()])
+            return 0
+        self.add("prospecting", "cell-a")
+        self.runner.codes = [1, 1]
+        queue.drain(self.root, runner=self.runner, budget=self.budget, slack=slack, clock=self.clock,
+                    auditor=self.auditor, out=lambda s: None)
+        self.clock.set(D(2026, 12, 2))
+        queue.drain(self.root, runner=self.runner, budget=self.budget, slack=slack, clock=self.clock,
+                    auditor=self.auditor, out=lambda s: None)
+        self.assertEqual(len(seen), 1)
+        self.assertEqual(seen[0].count("alert_pending"), 1)       # on the ledger when the post was made
+        self.assertEqual([r["ev"] for r in self.rows()].count("alert_sent"), 1)
+
+    def test_terminal_alert_lost_to_a_crash_is_sent_by_the_next_drain(self):
+        jid = self.add("prospecting", "cell-a")
+        self.runner.codes = [1, 1]
+        with mock.patch.object(queue, "_notify", return_value=False):   # the drain died right after the `fail` event
+            self.drain()
+            self.drain(D(2026, 12, 2))
+        self.assertEqual(self.jobs()[jid]["status"], "failed")
+        self.assertEqual(self.msgs, [])
+        self.drain(D(2026, 12, 3))
+        self.assertEqual(len([m for c, m in self.msgs if c == "alerts" and "failed twice" in m]), 1)
+        self.drain(D(2026, 12, 4))
+        self.assertEqual(len([m for c, m in self.msgs if "failed twice" in m]), 1)
+
+    def test_misconfigured_evidence_root_still_alerts(self):
+        import argparse
+        with mock.patch.object(evidence, "root", side_effect=evidence.EvidenceError("inside a git repo")), \
+                mock.patch.object(queue, "default_slack", return_value=0) as sl, \
+                contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(queue.main(argparse.Namespace(qcmd="drain")), 1)
+        sl.assert_called_once()
+        self.assertEqual(sl.call_args.args[0], "alerts")
+
+    # 13. wording
+    def test_inbox_does_not_claim_a_draft_is_waiting(self):
+        self.consent("acme")
+        self.add("paid_audit", "acme", consent_ref="c1")
+        self.drain()
+        self.drain(D(2026, 12, 2))
+        inbox = [m for c, m in self.msgs if c == "inbox"]
+        self.assertEqual(len(inbox), 1)
+        self.assertIn("capture finished; draft build needed", inbox[0])
+        self.assertNotIn("waiting", inbox[0])
 
 
 if __name__ == "__main__":

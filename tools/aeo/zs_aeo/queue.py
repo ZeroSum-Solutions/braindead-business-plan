@@ -31,12 +31,15 @@ import hashlib
 import importlib.util
 import json
 import os
+import pwd
 import re
 import signal
+import stat
 import subprocess
 import sys
 import tempfile
 import threading
+import time
 import uuid
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -53,7 +56,8 @@ MAX_FAILS = 2
 EXIT_OK, EXIT_ERROR, EXIT_LOCKED, EXIT_STOP = 0, 1, 3, 75
 STUDIO_TZ = ZoneInfo("America/Los_Angeles")   # the same clock as zs-google-budget
 CHILD_TIMEOUT_S = 45 * 60
-AUDIT_TIMEOUT_S = 15 * 60
+AUDIT_MIN_TIMEOUT_S = 15 * 60
+AUDIT_MAX_PAGES, AUDIT_CRAWL_DELAY_MAX = 30, 30.0
 KILL_GRACE_S = 10.0
 DEFAULT_HARD_CEILING = 60
 
@@ -61,12 +65,12 @@ HERE = Path(__file__).resolve().parent.parent
 CAPTURE = HERE / "camoufox" / "google_capture.py"
 CAMOUFOX_PY = Path.home() / ".local/share/uv/tools/camoufox/bin/python"
 BUDGET_BIN = "/Users/zerosum1/bin/zs-google-budget"
-BUDGET_CONFIG = Path.home() / ".config/zs-google-budget/config.json"
 SLACK_BIN = "/Users/zerosum1/bin/zs-slack"
 _REF = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,80}")
 _JOB = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,60}")
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 CHANNELS = ("alerts", "inbox")
+_LOCK_FD = None   # the drain lock's fd while a drain runs; children inherit it
 
 
 class QueueError(Exception):
@@ -95,7 +99,7 @@ def _date(s):
         if not isinstance(s, str) or not _DATE.fullmatch(s):
             raise ValueError
         return datetime.date.fromisoformat(s)
-    except ValueError:
+    except (ValueError, OverflowError):
         raise QueueError(f"bad date: {s!r}")
 
 
@@ -168,6 +172,32 @@ def consent_file(root, client, ref):
     return None
 
 
+def _origin(url):
+    u = urlsplit(url)
+    if u.scheme != "https" or not u.hostname or u.username is not None or u.password is not None:
+        return None
+    port = u.port   # ValueError on a bad port
+    return f"https://{u.hostname.lower()}" + (f":{port}" if port not in (None, 443) else "")
+
+
+def probe_authorized(root, client, ref, site_url):
+    """True only when the consent PDF exists AND its sidecar `<date>-<ref>.json` is valid JSON holding a date and an
+    `origin` equal to the site_url origin. Anything else: no bot probes. (The PDF alone allows the audit, not probes.)"""
+    pdf = consent_file(root, client, ref)
+    if pdf is None:
+        return False
+    side = pdf.with_suffix(".json")
+    try:
+        if side.is_symlink() or not side.is_file() or side.resolve().parent != pdf.parent:
+            return False
+        data = json.loads(side.read_text())
+        _date(data.get("date"))
+        want = _origin(data["origin"])
+        return want is not None and want == _origin(site_url) and urlsplit(data["origin"]).path in ("", "/")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, QueueError):
+        return False
+
+
 # ---- the one spec validator (shared by add, replay and the capture contract) ----
 _capture = None
 
@@ -224,9 +254,14 @@ def validate_spec(raw, priority, subject, label="spec"):
     if type(iq) is not int or iq < 0 or (iq and priority != "paid_audit"):
         raise QueueError(f"{label}: index_queries must be a whole number, and only a paid_audit has any")
     if priority == "paid_audit":
-        url = urlsplit(raw.get("site_url") or "") if isinstance(raw.get("site_url"), str) else None
-        if not url or url.scheme != "https" or not url.netloc:
-            raise QueueError(f"{label}: a paid_audit spec needs site_url (https)")
+        try:
+            ok = isinstance(raw.get("site_url"), str) and _origin(raw["site_url"]) is not None
+            host = urlsplit(raw["site_url"]).hostname if ok else None
+            ok = ok and re.fullmatch(r"[a-z0-9]([a-z0-9.-]*[a-z0-9])?", host or "") is not None
+        except ValueError:
+            ok = False
+        if not ok:
+            raise QueueError(f"{label}: a paid_audit spec needs a valid https site_url (host and port)")
         spec["site_url"] = raw["site_url"]
     return spec
 
@@ -251,9 +286,11 @@ def _queries(spec):
 
 
 def run_queries(j, run_no):
-    """Queries a run needs from the budget: its capture queries, plus the index queries on run 1 of a paid audit."""
-    extra = j["index_queries"] if j["priority"] == "paid_audit" and run_no == 1 else 0
-    return j["queries"] + extra
+    """Queries a run needs from the budget: its capture queries.
+
+    TODO(SS-031 / ZAB-152): the paid audit's index check (`index_queries`, spec 2.9: +1 on run 1) is not wired in, so
+    it is not admitted. When indexcheck runs inside run 1, add `j["index_queries"]` here for run 1 of a paid audit."""
+    return j["queries"]
 
 
 # ---- derive state from events (strict) ----
@@ -342,11 +379,17 @@ def _derive(rows):
                 if (j["status"] != "queued" or not isinstance(r.get("run_dir"), str) or not r["run_dir"]
                         or str(date) < j["due"]):
                     raise QueueError("start needs a queued job that is due, and a run_dir")
+                parts = Path(r["run_dir"]).parts
+                scope, subject = ("prospects", j["cell"]) if j["priority"] == "prospecting" else ("clients", j["client"])
+                if len(parts) < 5 or parts[-5:-3] != (scope, subject) or parts[-3] != "runs":
+                    raise QueueError("run_dir is not this job's own scope/subject/runs folder")
                 j["status"], j["open"] = "started", {"run": run, "date": str(date)}
                 j["run_dirs"][str(run)] = r["run_dir"]
                 continue
             if j["status"] != "started" or not j["open"] or j["open"]["run"] != run:
                 raise QueueError(f"{ev} without a prior start")
+            if str(date) < j["open"]["date"]:
+                raise QueueError(f"{ev} is dated before its start")
             if ev == "done":
                 j["open"], j["last_done"], j["next_run"] = None, str(date), run + 1
                 if j["next_run"] > j["runs"]:
@@ -364,19 +407,56 @@ def _derive(rows):
             else:   # stopped
                 if not isinstance(r.get("reason"), str):
                     raise QueueError("stopped needs a reason")
+                # exit 75: the job keeps its run number and folder, and waits for the next Studio day
                 j["open"], j["status"], j["reason"] = None, "queued", r["reason"]
-        except (QueueError, TypeError, AttributeError) as e:
+                j["due"] = str(date + datetime.timedelta(days=1))
+        except (QueueError, TypeError, AttributeError, ValueError, OverflowError) as e:
             raise QueueError(f"jobs.jsonl: line {n} is not a valid event ({e})")
     return jobs, alerts
 
 
-def _parse_unlocked(path):
-    """Same rules as evidence.read_lines, for use while this process already holds the exclusive lock."""
+def _check_framing(path):
+    """Refuse a jobs.jsonl that is a symlink or not a regular file, or whose last byte is not a newline (a torn write:
+    the next append would fuse two records on one line). A missing or empty file is fine."""
     p = Path(path)
+    try:
+        st = os.lstat(p)
+    except FileNotFoundError:
+        return
+    except OSError as e:
+        raise QueueError(f"queue unreadable: {e}")
+    if not stat.S_ISREG(st.st_mode):
+        raise QueueError(f"{p} is not a regular file; refused")
+    if st.st_size:
+        try:
+            fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW)
+        except OSError as e:
+            raise QueueError(f"queue unreadable: {e}")
+        try:
+            if os.pread(fd, 1, st.st_size - 1) != b"\n":
+                raise QueueError(f"{p}: the last record has no newline (torn write); fix it by hand")
+        finally:
+            os.close(fd)
+
+
+def _parse_unlocked(path):
+    """Same rules as evidence.read_lines, for use while this process already holds the lock, plus the file type and
+    framing checks of _check_framing."""
+    p = Path(path)
+    _check_framing(p)
     if not p.exists():
         return []
     try:
-        data = p.read_bytes()
+        fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW)
+        try:
+            data = b""
+            while True:
+                chunk = os.read(fd, 1 << 20)
+                if not chunk:
+                    break
+                data += chunk
+        finally:
+            os.close(fd)
     except OSError as e:
         raise QueueError(f"queue unreadable: {e}")
     out = []
@@ -393,9 +473,12 @@ def _parse_unlocked(path):
 
 
 def load_all(root):
-    """(jobs, alerts). A missing file is an empty queue; a corrupt or invalid line raises."""
+    """(jobs, alerts). A missing file is an empty queue; a corrupt or invalid line, a symlink or a torn last record
+    raises. Same directory checks and shared lock as every other reader."""
+    qdir = _ensure_queue_dir(root)
     try:
-        rows = evidence.read_lines(queue_file(root))
+        with evidence.dir_lock(qdir, shared=True, optional=True):
+            rows = _parse_unlocked(queue_file(root))
     except evidence.EvidenceError as e:
         raise QueueError(str(e))
     except OSError as e:
@@ -426,8 +509,11 @@ def _stamp(row):
 
 
 def _append(root, row):
+    qdir = _ensure_queue_dir(root)
     try:
-        evidence.append_line(queue_file(root), _stamp(row))
+        with evidence.dir_lock(qdir):
+            _check_framing(queue_file(root))
+            evidence._append_unlocked(queue_file(root), _stamp(row))
     except evidence.EvidenceError as e:
         raise QueueError(str(e))
 
@@ -441,6 +527,7 @@ class _Txn:
 
     def append(self, row):
         try:
+            _check_framing(self.path)
             evidence._append_unlocked(self.path, _stamp(row))
         except evidence.EvidenceError as e:
             raise QueueError(str(e))
@@ -462,8 +549,15 @@ def _txn(root):
 
 
 # ---- add ----
-def add_job(root, priority, client=None, cell=None, spec_path=None, consent_ref=None, due=None, runs=None,
-            today=None):
+def add_job(*args, **kw):
+    try:
+        return _add_job(*args, **kw)
+    except (ValueError, OverflowError) as e:   # date maths, URL parsing
+        raise QueueError(f"bad value: {e}")
+
+
+def _add_job(root, priority, client=None, cell=None, spec_path=None, consent_ref=None, due=None, runs=None,
+             today=None):
     """Append an `add` event and return the job id. Refuses a paid audit without a consent file (R5)."""
     today = today or studio_today()
     if priority not in PRIORITIES:
@@ -530,26 +624,33 @@ def _group_alive(pgid):
 
 
 def _kill_group(p, grace=KILL_GRACE_S):
-    """SIGTERM the child's process group, wait up to `grace` seconds, then SIGKILL what is left."""
+    """SIGTERM the child's process group, wait up to `grace` seconds (sleeping, on the monotonic clock), then SIGKILL
+    what is left and wait for it to be gone."""
     pgid = p.pid
     with contextlib.suppress(ProcessLookupError, PermissionError):
         os.killpg(pgid, signal.SIGTERM)
-    deadline = datetime.datetime.now() + datetime.timedelta(seconds=grace)
+    deadline = time.monotonic() + grace
     with contextlib.suppress(subprocess.TimeoutExpired):
-        p.wait(timeout=grace)
-    while _group_alive(pgid) and datetime.datetime.now() < deadline:
-        with contextlib.suppress(subprocess.TimeoutExpired):
-            p.wait(timeout=0.05)
+        p.wait(timeout=grace)   # the leader is reaped here, so the group check below sees only the rest
+    while _group_alive(pgid) and time.monotonic() < deadline:
+        time.sleep(0.05)
     if _group_alive(pgid):
         with contextlib.suppress(ProcessLookupError, PermissionError):
             os.killpg(pgid, signal.SIGKILL)
+        with contextlib.suppress(subprocess.TimeoutExpired):
+            p.wait(timeout=5)   # reap the leader first: a zombie leader keeps the group looking alive
+        end = time.monotonic() + 5
+        while _group_alive(pgid) and time.monotonic() < end:
+            time.sleep(0.05)
     p.wait()
 
 
 def run_child(argv, timeout=CHILD_TIMEOUT_S, cwd=None, grace=KILL_GRACE_S):
     """Run a command in its own session. On a timeout or any exception (including a signal that ends the drain) the
-    whole process group is terminated before this returns or raises, so the drain lock outlives the child."""
-    p = subprocess.Popen([str(a) for a in argv], start_new_session=True, cwd=cwd)
+    whole process group is terminated before this returns or raises, so the drain lock outlives the child. The child
+    also inherits the drain lock's fd: if the drain is SIGKILLed, the lock stays held until the whole group exits."""
+    fds = (_LOCK_FD,) if _LOCK_FD is not None else ()
+    p = subprocess.Popen([str(a) for a in argv], start_new_session=True, cwd=cwd, pass_fds=fds)
     try:
         return p.wait(timeout=timeout)
     except subprocess.TimeoutExpired:
@@ -561,6 +662,14 @@ def run_child(argv, timeout=CHILD_TIMEOUT_S, cwd=None, grace=KILL_GRACE_S):
 
 
 # ---- default collaborators ----
+def budget_config_path():
+    """Where zs-google-budget reads its config: ZS_GOOGLE_BUDGET_CONFIG, else <passwd home>/.config/..., not $HOME."""
+    v = os.environ.get("ZS_GOOGLE_BUDGET_CONFIG")
+    if v:
+        return Path(v)
+    return Path(pwd.getpwuid(os.getuid()).pw_dir) / ".config/zs-google-budget/config.json"
+
+
 def default_budget():
     """The zs-google-budget status as a dict, plus reserve_paid and hard_ceiling from its config (the status JSON
     does not carry them). Any failure raises QueueError (the drain then refuses and alerts)."""
@@ -571,9 +680,10 @@ def default_budget():
         raise QueueError(f"budget status unreadable: {e}")
     if p.returncode != 0 or not isinstance(data, dict):
         raise QueueError(f"budget status failed (exit {p.returncode})")
-    if BUDGET_CONFIG.exists():
+    cfg_path = budget_config_path()
+    if cfg_path.exists():
         try:
-            cfg = json.loads(BUDGET_CONFIG.read_text())
+            cfg = json.loads(cfg_path.read_text())
         except (OSError, ValueError) as e:
             raise QueueError(f"budget config unreadable: {e}")
         for k in ("reserve_paid", "hard_ceiling"):
@@ -586,12 +696,18 @@ def default_runner(job_path, run_dir):
     return run_child([CAMOUFOX_PY, CAPTURE, "--job", job_path, "--run-dir", run_dir])
 
 
+def audit_timeout():
+    """Seconds an audit may run: its page cap plus about 60 other requests (robots, sitemaps, bot matrix), each paced by
+    the Crawl-delay cap, plus 10 minutes of slack; never under 15 minutes."""
+    return max(AUDIT_MIN_TIMEOUT_S, (AUDIT_MAX_PAGES + 60) * AUDIT_CRAWL_DELAY_MAX + 600)
+
+
 def default_auditor(site_url, out_path, bot_probe):
     """The existing `python3 -m zs_aeo audit`; the bot-probe flag only when the caller proved written consent."""
     argv = [sys.executable, "-m", "zs_aeo", "audit", "--url", site_url, "--out", out_path]
     if bot_probe:
         argv.append("--bot-probe-with-written-consent")
-    return run_child(argv, timeout=AUDIT_TIMEOUT_S, cwd=HERE)
+    return run_child(argv, timeout=audit_timeout(), cwd=HERE)
 
 
 def default_slack(channel, msg):
@@ -629,17 +745,26 @@ def _send(slack, channel, msg):
 
 
 def _notify(root, slack, channel, msg, key):
-    """Post to Slack. A failed post goes to stderr and is recorded as a pending alert the next drain retries."""
-    if _send(slack, channel, msg):
-        return True
-    print(f"warning: zs-slack {channel} failed; will retry: {msg}", file=sys.stderr)
+    """Record the alert as pending FIRST, then post it, then record it sent. A crash or a failed post leaves a pending
+    record that the next drain resends. A key already sent is not sent twice."""
+    recorded = False
     try:
         with _txn(root) as t:
             _, alerts = t.state()
-            if key not in alerts:
+            if key in alerts:
+                if alerts[key]["sent"]:
+                    return True
+            else:
                 t.append({"ev": "alert_pending", "key": key, "channel": channel, "msg": msg})
+        recorded = True
     except (QueueError, evidence.EvidenceError, OSError):
         pass   # a corrupt or unwritable queue cannot hold the record; stderr has it
+    if _send(slack, channel, msg):
+        if recorded:
+            with contextlib.suppress(QueueError, evidence.EvidenceError, OSError):
+                _append(root, {"ev": "alert_sent", "key": key})
+        return True
+    print(f"warning: zs-slack {channel} failed; will retry: {msg}", file=sys.stderr)
     return False
 
 
@@ -657,12 +782,15 @@ def _order(j):
 
 @contextlib.contextmanager
 def _signals():
-    """SIGTERM and SIGINT end the drain with an exception, so run_child terminates its group before the lock drops."""
+    """SIGTERM and SIGINT end the drain with an exception, so run_child terminates its group before the lock drops.
+    After the first one both are ignored until the drain has finished unwinding."""
     if threading.current_thread() is not threading.main_thread():
         yield
         return
 
     def stop(signum, frame):
+        for sig in (signal.SIGTERM, signal.SIGINT):   # once shutting down, a repeat signal must not cut the group kill short
+            signal.signal(sig, signal.SIG_IGN)
         raise SystemExit(128 + signum)
     old = {s: signal.signal(s, stop) for s in (signal.SIGTERM, signal.SIGINT)}
     try:
@@ -689,19 +817,22 @@ def drain(root, runner=None, budget=None, slack=None, clock=None, auditor=None, 
     except (QueueError, evidence.EvidenceError, OSError) as e:
         return fatal(e)
     with _signals():
+        global _LOCK_FD
         lock = evidence.dir_lock(qdir, name=".drain.lock", timeout=1.0)
         try:
-            lock.__enter__()
+            fd = lock.__enter__()
         except evidence.EvidenceError as e:   # contention only: dir_lock raises this when the lock is not taken in time
             out(f"drain not started: another drain holds the lock ({e})")
             return EXIT_LOCKED
         except OSError as e:
             return fatal(e)
+        old_fd, _LOCK_FD = _LOCK_FD, fd
         try:
             return _drain_locked(root, runner, budget, slack, clock, auditor, out)
         except (QueueError, evidence.EvidenceError, OSError) as e:
             return fatal(e)
         finally:
+            _LOCK_FD = old_fd
             lock.__exit__(None, None, None)
 
 
@@ -716,10 +847,16 @@ def _drain_locked(root, runner, budget, slack, clock, auditor, out):
         out("stop: two failed jobs in a row")
         _notify(root, slack, "alerts", "AEO drain stopped: two failed jobs in a row", f"consecutive:{today}")
         return EXIT_ERROR
+    stale = 0
     while True:
         today = _day(clock())    # refreshed before every admission
         st = _status(budget)
-        jobs = load(root)        # candidates refreshed after the budget read, under the drain lock
+        if st.get("date") not in (None, str(today)):   # the budget's Studio day must be the due list's day
+            stale += 1
+            if stale > 3:
+                raise QueueError(f"budget status is for {st.get('date')}, the Studio day is {today}")
+            continue
+        stale = 0
         if st.get("cooldown_until"):
             out(f"stop: cool-down until {st['cooldown_until']}")
             code = EXIT_STOP
@@ -727,41 +864,15 @@ def _drain_locked(root, runner, budget, slack, clock, auditor, out):
         if st["remaining"] <= 0:
             out("stop: daily cap reached")
             break
-        due = sorted((j for j in jobs.values() if j["status"] == "queued" and j["due"] <= str(today)), key=_order)
-        job, again = None, False
-        for j in due:
-            need = run_queries(j, j["next_run"])
-            if need > st["hard_ceiling"]:
-                _append(root, {"ev": "block", "job_id": j["job_id"], "date": str(today),
-                               "reason": f"needs {need} queries; the hard ceiling is {st['hard_ceiling']}"})
-                _notify(root, slack, "alerts",
-                        f"AEO job {j['job_id']} needs {need} queries, over the hard ceiling of {st['hard_ceiling']}; blocked",
-                        f"block:{j['job_id']}")
-                _post_terminal(root, j["job_id"], slack, clock, out)
-                again = True
-                break
-            if need > st["cap"]:
-                out(f"defer {j['job_id']}: needs {need} queries, today's cap is {st['cap']}")
-                continue
-            if j["priority"] == "paid_audit" and consent_file(root, j["client"], j["consent_ref"]) is None:
-                _append(root, {"ev": "block", "job_id": j["job_id"], "date": str(today),
-                               "reason": "consent file missing; refused (R5)"})
-                _notify(root, slack, "alerts", f"AEO paid audit {j['job_id']} ({j['client']}) has no consent file; blocked",
-                        f"block:{j['job_id']}")
-                _post_terminal(root, j["job_id"], slack, clock, out)
-                again = True
-                break
-            avail = st["remaining"] if j["priority"] == "paid_audit" else st["remaining"] - st["reserve_paid"]
-            if need <= avail:
-                job = j
-                break
-            out(f"skip {j['job_id']}: needs {need} queries, {avail} usable today")
-        if again:
+        job, run, blocked, due = _claim(root, st, today, out)
+        for jid in blocked:
+            _post_terminal(root, jid, slack, clock, out)
+        if blocked:
             continue
         if job is None:
             out("stop: no job due that fits the budget left today" if due else "stop: nothing due")
             break
-        outcome = _run_job(root, job, runner, auditor, slack, clock, out)
+        outcome = _run_job(root, job, run, runner, auditor, slack, clock, out)
         if outcome == "done":
             consecutive = 0
         elif outcome == "fail":
@@ -777,31 +888,125 @@ def _drain_locked(root, runner, budget, slack, clock, auditor, out):
     return code
 
 
+def _claim(root, st, today, out):
+    """Pick the next job and claim it (run folder, job file, `start` event) inside ONE enqueue-lock transaction, so a
+    job added meanwhile cannot lose its slots to a lower priority. Returns (job, run, ids blocked, due list)."""
+    blocked, job, run = [], None, None
+    with _txn(root) as t:
+        jobs, _ = t.state()
+        due = sorted((j for j in jobs.values() if j["status"] == "queued" and j["due"] <= str(today)), key=_order)
+        for j in due:
+            need = run_queries(j, j["next_run"])
+            if need > st["hard_ceiling"]:
+                t.append({"ev": "block", "job_id": j["job_id"], "date": str(today),
+                          "reason": f"needs {need} queries; the hard ceiling is {st['hard_ceiling']}"})
+                blocked.append(j["job_id"])
+                break
+            if need > st["cap"]:
+                out(f"defer {j['job_id']}: needs {need} queries, today's cap is {st['cap']}")
+                continue
+            if j["priority"] == "paid_audit" and consent_file(root, j["client"], j["consent_ref"]) is None:
+                t.append({"ev": "block", "job_id": j["job_id"], "date": str(today),
+                          "reason": "consent file missing; refused (R5)"})
+                blocked.append(j["job_id"])
+                break
+            avail = st["remaining"] if j["priority"] == "paid_audit" else st["remaining"] - st["reserve_paid"]
+            if need <= avail:
+                job = j
+                break
+            out(f"skip {j['job_id']}: needs {need} queries, {avail} usable today")
+        if job is not None:
+            run_no = job["next_run"]
+            run = _open_run(root, job, run_no, today)
+            run.write(f"out/job-run{run_no}.json", json.dumps(_job_json(job, run_no), indent=1).encode())
+            t.append({"ev": "start", "job_id": job["job_id"], "run": run_no, "date": str(today),
+                      "run_dir": str(run.path)})
+    return job, run, blocked, due
+
+
+def _scope_subject(j):
+    return ("prospects", j["cell"]) if j["priority"] == "prospecting" else ("clients", j["client"])
+
+
+def _owned_run(root, j, run_no, rd):
+    """The Run at `rd`, only when it is this job's own: inside the evidence root, a manifest that names the job's scope
+    and subject, and a job file that names this job id and run. Anything else raises QueueError (fail closed)."""
+    if not Path(rd).exists():
+        raise evidence.EvidenceError(f"run folder {rd} is missing")
+    run = evidence.Run(rd, root)
+    scope, subject = _scope_subject(j)
+    try:
+        m = evidence._load_manifest(run.path)
+        jf = json.loads((run.path / "out" / f"job-run{run_no}.json").read_text())
+        ok = m["scope"] == scope and m["name"] == subject and jf.get("job_id") == f"{j['job_id']}-r{run_no}"
+    except (evidence.EvidenceError, OSError, ValueError, AttributeError):
+        ok = False
+    if not ok:
+        raise QueueError(f"run folder {rd} does not belong to job {j['job_id']} run {run_no}")
+    return run
+
+
+def _event_day(root, jid, clock):
+    """Today (Studio), but never before the open run's start date: a clock that stepped back must not write an event
+    that replay rejects."""
+    d = _day(clock())
+    j = load(root)[jid]
+    if j["open"] and str(d) < j["open"]["date"]:
+        d = _date(j["open"]["date"])
+    return d
+
+
 def _recover(root, jobs, slack, clock, out):
-    """Under the drain lock no other drain is alive, so a job still `started` belongs to a dead one. Returns how
-    many jobs it failed."""
+    """Under the drain lock no other drain is alive, so a job still `started` belongs to a dead one. A run that was
+    sealed (and verifies, and is this job's own) before the drain died is completed with `done`; any other is failed.
+    Returns how many jobs it failed."""
     n = 0
     for j in list(jobs.values()):
-        if j["status"] == "started":
-            _fail(root, j["job_id"], j["open"]["run"], "the drain died mid-job", slack, clock, out)
-            n += 1
+        if j["status"] != "started":
+            continue
+        jid, run_no = j["job_id"], j["open"]["run"]
+        rd = j["run_dirs"][str(run_no)]
+        try:
+            sealed = _owned_run(root, j, run_no, rd).sealed and not evidence.verify(rd, root)
+        except evidence.EvidenceError:
+            sealed = False
+        if sealed:
+            _append(root, {"ev": "done", "job_id": jid, "run": run_no, "date": str(_event_day(root, jid, clock))})
+            out(f"recovered {jid} run {run_no}: sealed before the drain died; recorded done")
+            _finish_job(root, jid, slack, clock, out)
+            continue
+        _fail(root, jid, run_no, "the drain died mid-job", slack, clock, out)
+        n += 1
     return n
 
 
 def _fail(root, jid, run_no, reason, slack, clock, out):
-    _append(root, {"ev": "fail", "job_id": jid, "run": run_no, "date": str(_day(clock())), "reason": reason})
+    _append(root, {"ev": "fail", "job_id": jid, "run": run_no, "date": str(_event_day(root, jid, clock)),
+                   "reason": reason})
     out(f"failed {jid} run {run_no}: {reason}")
     _post_terminal(root, jid, slack, clock, out)
+
+
+def _terminal_alert(j):
+    """(channel, key, message) of the alert a job's terminal state owes, or None."""
+    who = j["client"] or j["cell"]
+    if j["status"] == "failed":
+        return "alerts", f"fail2:{j['job_id']}", f"AEO job {j['job_id']} ({j['priority']}, {who}) failed twice; a person must look"
+    if j["status"] == "blocked":
+        return "alerts", f"block:{j['job_id']}", f"AEO job {j['job_id']} ({j['priority']}, {who}) blocked: {j['reason']}"
+    if j["status"] == "complete" and j["priority"] in ("paid_audit", "care"):
+        return "inbox", f"inbox:{j['job_id']}", f"AEO {j['priority']} capture finished; draft build needed for {j['client']}"
+    return None
 
 
 def _post_terminal(root, jid, slack, clock, out):
     """After a fail or a block: a job that ended gets its alert, its run folder finalized as failed and, for care, next
     month's job."""
     j = load(root)[jid]
+    alert = _terminal_alert(j)
+    if alert:
+        _notify(root, slack, alert[0], alert[2], alert[1])
     if j["status"] == "failed":
-        _notify(root, slack, "alerts",
-                f"AEO job {jid} ({j['priority']}, {j['client'] or j['cell']}) failed twice; a person must look",
-                f"fail2:{jid}")
         _finalize_failed(root, j, slack, out)
     if j["status"] in ("failed", "blocked") and j["priority"] == "care":
         _schedule_next_care(root, j, _day(clock()), out)
@@ -813,7 +1018,7 @@ def _finalize_failed(root, j, slack, out):
     if not rd:
         return
     try:
-        run = evidence.Run(rd, root)
+        run = _owned_run(root, j, j["next_run"], rd)
         if run.sealed:
             return
         run.write("out/failed.json", json.dumps({"state": "failed", "reason": j["reason"]}).encode())
@@ -823,13 +1028,17 @@ def _finalize_failed(root, j, slack, out):
 
 
 def _repair(root, slack, clock, out):
-    """Idempotent repair on every drain start: complete runs sealed, failed runs finalized, care recurrence present."""
-    jobs = load(root)
+    """Idempotent repair on every drain start: complete runs sealed, failed runs finalized, care recurrence present,
+    and any terminal alert whose intent was never recorded (a crash right after the event) recorded and sent."""
+    jobs, alerts = load_all(root)
     for j in jobs.values():
+        alert = _terminal_alert(j)
+        if alert and alert[1] not in alerts:
+            _notify(root, slack, alert[0], alert[2], alert[1])
         if j["status"] == "complete":
-            for rd in j["run_dirs"].values():
+            for run_no, rd in j["run_dirs"].items():
                 try:
-                    run = evidence.Run(rd, root)
+                    run = _owned_run(root, j, int(run_no), rd)
                     if not run.sealed:
                         run.seal()
                         out(f"repair: sealed {rd}")
@@ -849,7 +1058,10 @@ def _schedule_next_care(root, j, today, out):
         if any(k["first_due"] > j["first_due"] for k in mine):
             return
         done_d = _date(j["last_done"]) if j["last_done"] else today
-        nxt = next_care_due(j["client"], _date(j["first_due"]), max(today, done_d))
+        try:
+            nxt = next_care_due(j["client"], _date(j["first_due"]), max(today, done_d))
+        except (ValueError, OverflowError) as e:
+            raise QueueError(f"next care date out of range: {e}")
         if any(k["first_due"][:7] == str(nxt)[:7] for k in mine):
             return
         t.append({"ev": "add", "job_id": f"aeo-{uuid.uuid4().hex[:12]}", "priority": "care", "client": j["client"],
@@ -872,13 +1084,13 @@ def _job_json(j, run_no):
 def _open_run(root, j, run_no, today):
     scope, name = ("prospects", j["cell"]) if j["priority"] == "prospecting" else ("clients", j["client"])
     prev = j["run_dirs"].get(str(run_no))
-    if prev:   # a retry of the same run resumes in its folder
+    if prev:   # a retry of the same run resumes in its folder, if it is this job's own
         try:
-            run = evidence.Run(prev, root)
+            run = _owned_run(root, j, run_no, prev)
             if not run.sealed:
                 return run
         except evidence.EvidenceError:
-            pass
+            pass   # the folder is gone: start a new one
     return evidence.open_run(scope, name, str(today), {evidence.ENV_ROOT: str(root)})
 
 
@@ -887,7 +1099,7 @@ def _site_audit(root, j, run, auditor):
     file, re-checked now. Returns an error text or None."""
     if (run.path / "out" / "audit.json").exists():
         return None   # a resumed run already has it
-    bot = consent_file(root, j["client"], j["consent_ref"]) is not None
+    bot = probe_authorized(root, j["client"], j["consent_ref"], j["spec"]["site_url"])
     with tempfile.TemporaryDirectory() as d:
         target = Path(d) / "audit.json"
         rc = auditor(j["spec"]["site_url"], str(target), bot)
@@ -900,13 +1112,9 @@ def _site_audit(root, j, run, auditor):
     return None
 
 
-def _run_job(root, j, runner, auditor, slack, clock, out):
+def _run_job(root, j, run, runner, auditor, slack, clock, out):
     run_no = j["next_run"]
-    today = _day(clock())
     name = j["cell"] if j["priority"] == "prospecting" else j["client"]
-    run = _open_run(root, j, run_no, today)
-    run.write(f"out/job-run{run_no}.json", json.dumps(_job_json(j, run_no), indent=1).encode())
-    _append(root, {"ev": "start", "job_id": j["job_id"], "run": run_no, "date": str(today), "run_dir": str(run.path)})
     out(f"start {j['job_id']} ({j['priority']}, {name}) run {run_no}")
     try:
         if j["priority"] == "paid_audit" and run_no == 1:
@@ -923,13 +1131,15 @@ def _run_job(root, j, runner, auditor, slack, clock, out):
         except (evidence.EvidenceError, OSError) as e:
             _fail(root, j["job_id"], run_no, f"seal failed: {e}", slack, clock, out)
             return "fail"
-        done_day = _day(clock())     # sampled at completion: a run that crossed midnight is due the day after this
-        _append(root, {"ev": "done", "job_id": j["job_id"], "run": run_no, "date": str(done_day)})
+        # sampled at completion: a run that crossed midnight is due the day after this
+        _append(root, {"ev": "done", "job_id": j["job_id"], "run": run_no,
+                       "date": str(_event_day(root, j["job_id"], clock))})
         out(f"done {j['job_id']} run {run_no}")
         _finish_job(root, j["job_id"], slack, clock, out)
         return "done"
     if rc == EXIT_STOP:
-        _append(root, {"ev": "stopped", "job_id": j["job_id"], "run": run_no, "date": str(_day(clock())),
+        _append(root, {"ev": "stopped", "job_id": j["job_id"], "run": run_no,
+                       "date": str(_event_day(root, j["job_id"], clock)),
                        "reason": "capture stopped (exit 75): budget, CAPTCHA, block or sign-in"})
         out(f"stopped {j['job_id']} run {run_no}: capture exit 75")
         return "stopped"
@@ -942,9 +1152,9 @@ def _finish_job(root, jid, slack, clock, out):
     j = load(root)[jid]
     if j["status"] != "complete":
         return
-    if j["priority"] in ("paid_audit", "care"):
-        _notify(root, slack, "inbox", f"AEO {j['priority']} capture finished for {j['client']}, report not built yet",
-                f"inbox:{jid}")
+    alert = _terminal_alert(j)
+    if alert:
+        _notify(root, slack, alert[0], alert[2], alert[1])
     if j["priority"] == "care":
         _schedule_next_care(root, j, _day(clock()), out)
 
@@ -968,7 +1178,12 @@ def add_arguments(ap):
 
 def main(args):
     try:
-        root = evidence.root()
+        try:
+            root = evidence.root()
+        except evidence.EvidenceError as e:
+            if args.qcmd == "drain":   # no ledger to drain, but the stop must still reach #agent-alerts
+                default_slack("alerts", f"AEO queue drain stopped: {e}")
+            raise
         if args.qcmd == "add":
             jid = add_job(root, args.priority, args.client, args.cell, args.spec, args.consent_ref, args.due, args.runs)
             print(jid)
