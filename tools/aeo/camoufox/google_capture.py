@@ -92,7 +92,9 @@ TAG_JS = """(mode) => {
   el.setAttribute('data-capture', 'ai-answer');
   return true;
 }"""
-ORGANIC_JS = """() => [...document.querySelectorAll('h3')].map(h => {
+# Result cards live in #rso; titles inside the AI answer block or outside #rso (widgets, side panels) are not organic results.
+ORGANIC_JS = """() => [...(document.querySelector('#rso') || document).querySelectorAll('h3')]
+  .filter(h => !h.closest('[data-capture="ai-answer"]')).map(h => {
   const a = h.closest('a') || h.querySelector('a') || (h.parentElement && h.parentElement.closest('a'));
   if (!a) return null;
   let url = a.href, shown = '';

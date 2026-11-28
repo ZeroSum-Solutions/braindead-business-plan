@@ -5,6 +5,8 @@ Page links are matched by exact hostname. See ego/*.mjs for the capture scripts.
 """
 import re
 
+from . import google
+
 
 def perplexity_answer(page_text: str, q: str = None):
     """Answer = text after a line that is exactly 'Finished' (after the prompt line when `q` is given), up to
@@ -46,15 +48,35 @@ def google_ai_mode_answer(page_text: str, q: str = None):
     return body, bool(body)
 
 
-PARSERS = {"perplexity": perplexity_answer, "google_ai_mode": google_ai_mode_answer}
+def google_ai_overview_answer(page_text: str, q: str = None):
+    """Page text alone cannot show that the Overview was fully expanded, that its block is bounded or that the page is
+    not a CAPTCHA, so a text-only row never scores. Capture rows (with `state` and `html`) go through
+    `zs_aeo.google.ai_overview`."""
+    return "", False
 
 
-def load_ui_rows(engine: str, rows: list):
+PARSERS = {"perplexity": perplexity_answer, "google_ai_mode": google_ai_mode_answer,
+           "google_ai_overview": google_ai_overview_answer}
+GOOGLE_SURFACES = {"google_ai_overview": google.ai_overview, "google_ai_mode": google.ai_mode}
+
+
+def load_ui_rows(engine: str, rows: list, base=None, cells=None):
     """rows: [{id, q, text|answer, links, captcha?}] -> [{id, q, text, links, complete, captcha}].
-    A row is complete only with a found answer boundary, a non-empty answer and no CAPTCHA."""
+    A row is complete only with a found answer boundary, a non-empty answer and no CAPTCHA.
+
+    A Google capture row (it has `state` and `html`) is judged by `zs_aeo.google` against its saved page, found
+    relative to `base`; `cells` maps a row id to its cell for the local-location check. Those rows also carry
+    `surface_state` (answer | no_ai_overview | incomplete), `n_shown` and `reason`."""
     parse = PARSERS[engine]
     out = []
     for r in rows:
+        if engine in GOOGLE_SURFACES and "state" in r and "html" in r:
+            g = GOOGLE_SURFACES[engine](r, base, (cells or {}).get(r["id"]))
+            ok = g["state"] == "answer"
+            out.append({"id": r["id"], "q": r.get("q", ""), "text": g["text"] if ok else "", "links": g["links"] if ok else [],
+                        "complete": ok, "captcha": g["captcha"], "surface_state": g["state"], "n_shown": g["n_shown"] if ok else 0,
+                        "reason": g["reason"]})
+            continue
         if "answer" in r:
             text, ok = r["answer"] or "", bool(r.get("complete", True))
         else:
