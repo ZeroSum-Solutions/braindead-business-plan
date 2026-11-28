@@ -128,6 +128,8 @@ Tools plus IndexNow.
 `python3 -m zs_aeo evidence init | verify <run dir> | path` and `python3 -m zs_aeo outreach log | suppress | check | report`.
 The store lives in `~/zs-evidence/aeo` (or `ZS_AEO_EVIDENCE`), outside any git repo. Nothing about prospects or clients goes into this repo.
 
+Retention (SS-044): `python3 -m zs_aeo retention [--dry-run]` deletes prospect run folders older than 90 days. A cell is kept when the outreach log shows a reply, call or payment for it, or when one of its subjects became a client. Run `--dry-run` first. Deletions are logged (cell, date, run id, counts) in `<root>/retention/log.jsonl`.
+
 **Threat model.** One trusted user (Devin) on his own Mac. The risks are agent mistakes: a wrong path, a git repo, two of our
 own processes racing, a skipped approval step, a suppressed contact. A hostile local process is out of scope, so there are no
 hard-link, FIFO or path-swap defences. What is checked: the root and every run sit inside the store and outside any git repo
