@@ -4,21 +4,36 @@ Anonymous capture of Google AI Overview and AI Mode answers, Places and ordinary
 anonymous, 30 queries a day (at most 60 after clean days), no proxies, stop at the first CAPTCHA, never in ZSB,
 never resold.
 
+Both commands run from `tools/aeo` (`cd ~/projects/zs-agent-business/tools/aeo`):
+
 ```bash
 python3 -m zs_aeo evidence init                      # once
-camoufox-session run --minutes 45 -- ~/.local/share/uv/tools/camoufox/bin/python \
-  tools/aeo/camoufox/google_capture.py --job job.json --run-dir <evidence run dir>
+~/.local/share/uv/tools/camoufox/bin/python camoufox/google_capture.py --job job.json --run-dir <evidence run dir>
 ```
 
-`job.json` shape: spec 2.1 (`job_id`, `priority`, `cell`, `run`, `surfaces`, `prompts`). The run dir comes from
-`zs_aeo.evidence.open_run`. Output: `raw/<surface>-run<n>.json`, shots, page HTML and `observations.jsonl` in the
-evidence store, never in git.
+The script starts its own headless Camoufox and closes it when it ends. It does not use `camoufox-session` or
+`CAMOUFOX_WS`: only a browser it launches itself carries the no-proxy preference.
+
+`job.json` shape: spec 2.1 (`job_id`, `priority`, `cell`, `run`, `surfaces`, `prompts`). Prompt ids are unique and
+match `[a-z0-9-]+` (or are integers). The run dir comes from `zs_aeo.evidence.open_run`. Output:
+`raw/<surface>-run<n>.json` (rewritten after every query), shots, page HTML and `observations.jsonl` in the evidence
+store, never in git. Run the same command again on the same run dir to resume: queries already in
+`observations.jsonl` are skipped before any grant is taken. SIGTERM closes the open grant and stops.
 
 Rules:
-- Never signs in. Every query opens a new context with no storage state and no cookies (R1).
-- Every query first takes a grant from `zs-google-budget take --wait`. A refusal exits 75 and writes no row.
-- A CAPTCHA or "unusual traffic" page writes the row, trips the budget and exits 75.
-- A consent wall is not clicked through. A failed expand click is `incomplete`; no Overview is `no_ai_overview`.
-- `--search-url` accepts only Google or a loopback `http` URL (tests). Tests use local HTML files; none touches Google.
+- Never signs in. Every query opens a new context with no storage state, no cookies and no downloads (R1).
+- No proxies: the browser starts with the proxy off, and the script refuses to start when `HTTP_PROXY`,
+  `HTTPS_PROXY` or `ALL_PROXY` is set (any case).
+- Every query first takes a grant from `zs-google-budget take --wait`. Exit 75 is a refusal (job stops, no row);
+  any other failure stops the job with exit 1. One grant allows one navigation: later top-level navigations are
+  aborted and the row is `incomplete`. Expand controls are buttons inside the answer block, never links.
+- A CAPTCHA (`/sorry/`, 429, a reCAPTCHA iframe, the captcha form, "unusual traffic") trips the budget first, then
+  saves artifacts best-effort, and exits 75. A 403, a 5xx, no response or a redirect to `accounts.google.com`
+  writes the row and exits 75 without tripping. The page is re-checked after every expand click.
+- A consent wall is not clicked through. A failed expand click, a blocked navigation or an answer that never stops
+  streaming is `incomplete`; no Overview is `no_ai_overview`.
+- Google runs refuse the test-only variables (`ZS_GOOGLE_BUDGET_*`, `ZS_CAPTURE_*`). `--search-url` accepts only
+  Google or a plain loopback `http` URL, and a loopback run needs an isolated `ZS_GOOGLE_BUDGET_DIR` and
+  `ZS_AEO_EVIDENCE`. Tests use local HTML files; none touches Google.
 
-Exit codes: 0 done, 75 budget or CAPTCHA stop, 2 bad arguments, 1 other failure.
+Exit codes: 0 done, 75 budget, CAPTCHA, block or sign-in stop, 2 bad arguments, 1 other failure.

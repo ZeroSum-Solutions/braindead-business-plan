@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Anonymous Google capture lane (spec 2.1, ZAB-140; decision D1).
 
-Runs under the Camoufox tool's Python (Playwright). It never signs in: every query opens a NEW browser context with
-no storage state and no cookies (R1). Every query first takes a grant from `zs-google-budget take` (R6: no proxies,
-no new spend). A CAPTCHA or "unusual traffic" page writes the row, trips the budget and exits 75.
-Output goes to an evidence run (raw/, shots/, observations.jsonl), never into git (R7).
+Runs under the Camoufox tool's Python (Playwright) and starts its own headless Camoufox. It never signs in: every
+query opens a NEW browser context with no storage state and no cookies (R1). No proxies: the browser is launched with
+the proxy off and the script refuses to start when a proxy variable is set (D1). Every query first takes a grant from
+`zs-google-budget take` (R6); one grant allows exactly one navigation (the `goto`; later top-level navigations are
+aborted). A CAPTCHA page trips the budget first, then the artifacts are saved best-effort. Output goes to an evidence
+run (raw/, shots/, observations.jsonl), never into git (R7).
 
-Exit codes: 0 done, 75 stopped by budget or CAPTCHA, 2 bad arguments, 1 other failure.
+Exit codes: 0 done, 75 stopped by budget, CAPTCHA, block or sign-in redirect, 2 bad arguments, 1 other failure.
 """
 import argparse
 import datetime
@@ -14,11 +16,14 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
+import unicodedata
 from pathlib import Path
 from urllib.parse import quote, urlsplit
+from zoneinfo import ZoneInfo
 
 AEO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(AEO))
@@ -28,17 +33,22 @@ EX_OK, EX_FAIL, EX_USAGE, EX_STOP = 0, 1, 2, 75
 GOOGLE_SEARCH = "https://www.google.com/search"
 SURFACES = {"google_ai_overview": "", "google_ai_mode": "udm=50"}
 PRIORITIES = ("paid_audit", "care", "own_site", "prospecting")
-STATES = ("answer", "no_ai_overview", "captcha", "consent_wall", "incomplete", "location_mismatch")
-LOOPBACK = ("127.0.0.1", "localhost", "[::1]")
+STOP_STATES = ("captcha", "blocked", "signin_redirect")   # write the row and stop the job with exit 75
+PROXY_VARS = ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY")
+TEST_ONLY_ENV = ("ZS_GOOGLE_BUDGET_BIN", "ZS_GOOGLE_BUDGET_DIR", "ZS_GOOGLE_BUDGET_CONFIG", "ZS_GOOGLE_BUDGET_NOW",
+                 "ZS_GOOGLE_BUDGET_SLACK_CMD", "ZS_CAPTURE_SETTLE_MS", "ZS_CAPTURE_MAX_WAIT_S")
 MAX_OTHER_ERRORS = 2   # two unscored rows in a row stop the job
+PROMPT_ID = re.compile(r"[a-z0-9-]+")
 
 # Selectors are heuristics: Google's markup moves. SS-014 owns the parser; this lane saves the evidence.
-AI_BLOCK = '[data-capture="ai-answer"]'   # tagged by tag_answer_block(); the fixtures carry the tag themselves
+AI_BLOCK = '[data-capture="ai-answer"]'   # tagged by TAG_JS; the fixtures carry the tag themselves
 PLACES_BLOCK = '[data-capture="places"], .Qq3Lb, [jscontroller="AtSb"]'
 PLACE_ROW = '[data-place], .VkpGBb'
-SHOW_MORE = '[aria-label^="Show more"], button:text-is("Show more"), [role="button"]:text-is("Show more")'
-SHOW_ALL = '[aria-label^="Show all"], button:text-is("Show all"), [role="button"]:text-is("Show all")'
-MAX_WAIT_S = 40
+# Expand controls live inside the answer block, are buttons or role=button, never links.
+_BTN = ('{b} button:text-is("{t}"), {b} button[aria-label^="{t}"], '
+        '{b} [role="button"]:not(a):text-is("{t}"), {b} [role="button"]:not(a)[aria-label^="{t}"]')
+SHOW_MORE = _BTN.format(b=AI_BLOCK, t="Show more")
+SHOW_ALL = _BTN.format(b=AI_BLOCK, t="Show all")
 # JS: tag the answer container. Overview: climb from the "AI Overview" heading to the first ancestor with real text.
 # AI Mode: the main column. Returns false when there is no such block.
 TAG_JS = """(mode) => {
@@ -56,6 +66,12 @@ TAG_JS = """(mode) => {
     }
   }
   if (!el) return false;
+  // widen over wrappers that add no visible text: Google keeps the expand buttons beside the answer text
+  const len = (el.innerText || '').trim().length;
+  for (let i = 0; i < 30 && el.parentElement && el.parentElement.tagName !== 'BODY'; i++) {
+    if ((el.parentElement.innerText || '').trim().length !== len) break;
+    el = el.parentElement;
+  }
   el.setAttribute('data-capture', 'ai-answer');
   return true;
 }"""
@@ -68,25 +84,70 @@ ORGANIC_JS = """() => [...document.querySelectorAll('h3')].map(h => {
     el = el.parentElement;
     const t = el && [...el.querySelectorAll('cite, span, div')].map(e => (e.innerText || '').trim())
       .find(x => x.length < 200 && !x.includes('\\n') && /^https?:\\/\\//.test(x));
-    if (t) shown = t.split(/\\s+[\u203a>]/)[0].trim();
+    if (t) shown = t.split(/\\s+[\\u203a>]/)[0].trim();
   }
   return {title: (h.innerText || '').trim(), url: url, shown: shown}; }).filter(Boolean)"""
-CAPTCHA_TEXT = re.compile(r"unusual traffic|not a robot|recaptcha|our systems have detected", re.I)
+PROBE_JS = """() => ({
+  iframe: document.querySelectorAll('iframe[src*="recaptcha"], iframe[title*="reCAPTCHA"]').length > 0,
+  form: !!document.querySelector('form#captcha-form, form[action*="/sorry/"]'),
+  text: ((document.body && document.body.innerText) || '').slice(0, 3000)})"""
+UNUSUAL = re.compile(r"unusual traffic|our systems have detected", re.I)
 CONSENT_TEXT = re.compile(r"before you continue to google|before you continue", re.I)
+
+US_STATES = {
+    "al": "alabama", "ak": "alaska", "az": "arizona", "ar": "arkansas", "ca": "california", "co": "colorado",
+    "ct": "connecticut", "de": "delaware", "dc": "district of columbia", "fl": "florida", "ga": "georgia",
+    "hi": "hawaii", "id": "idaho", "il": "illinois", "in": "indiana", "ia": "iowa", "ks": "kansas",
+    "ky": "kentucky", "la": "louisiana", "me": "maine", "md": "maryland", "ma": "massachusetts",
+    "mi": "michigan", "mn": "minnesota", "ms": "mississippi", "mo": "missouri", "mt": "montana",
+    "ne": "nebraska", "nv": "nevada", "nh": "new hampshire", "nj": "new jersey", "nm": "new mexico",
+    "ny": "new york", "nc": "north carolina", "nd": "north dakota", "oh": "ohio", "ok": "oklahoma",
+    "or": "oregon", "pa": "pennsylvania", "ri": "rhode island", "sc": "south carolina", "sd": "south dakota",
+    "tn": "tennessee", "tx": "texas", "ut": "utah", "vt": "vermont", "va": "virginia", "wa": "washington",
+    "wv": "west virginia", "wi": "wisconsin", "wy": "wyoming"}
+STATE_NAMES = {v: k for k, v in US_STATES.items()}
 
 
 def now_iso():
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def max_wait_s():
+    try:
+        return float(os.environ.get("ZS_CAPTURE_MAX_WAIT_S") or 40)
+    except ValueError:
+        return 40.0
+
+
+class Terminated(BaseException):
+    """SIGTERM arrived: flush what exists and finish."""
+
+
+class BudgetError(Exception):
+    pass
+
+
 # ---- pure helpers (no browser; unit-testable) ----
-def classify_page(url, text, status=200):
-    """'captcha', 'consent_wall' or None for the page the browser landed on."""
-    host = urlsplit(url).hostname or ""
-    path = urlsplit(url).path
-    if "/sorry/" in path or path.startswith("/sorry") or status == 429 or CAPTCHA_TEXT.search(text or ""):
+def is_google_host(host):
+    host = (host or "").lower().rstrip(".")
+    return host == "google.com" or host.endswith(".google.com")
+
+
+def classify_page(url, text, status=200, recaptcha=False, form=False):
+    """A stop state ('captcha', 'blocked', 'signin_redirect'), 'consent_wall', or None.
+
+    Only a CAPTCHA (429, /sorry/, a reCAPTCHA iframe, the captcha form, "unusual traffic") trips the cooldown.
+    Words like "reCAPTCHA" inside ordinary result text do not count."""
+    u = urlsplit(url or "")
+    host, path = (u.hostname or "").lower(), u.path or ""
+    head = (text or "")[:3000]
+    if path.startswith("/sorry") or status == 429 or recaptcha or form or UNUSUAL.search(head):
         return "captcha"
-    if host.startswith("consent.") or CONSENT_TEXT.search((text or "")[:2000]):
+    if host == "accounts.google.com":
+        return "signin_redirect"
+    if not status or status == 403 or status >= 500:
+        return "blocked"
+    if host.startswith("consent.") or CONSENT_TEXT.search(head[:2000]):
         return "consent_wall"
     return None
 
@@ -104,20 +165,47 @@ def parse_rating(text):
     return float(m.group(1)), reviews
 
 
+def _norm(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", s)).strip()
+
+
+def _state_code(s):
+    n = _norm(s)
+    if n in US_STATES:
+        return n
+    return STATE_NAMES.get(n, n)
+
+
+def parse_label(label):
+    """(city, region) from a label such as '90036, Los Angeles, CA - From your IP address'; region may be ''."""
+    head = re.split(r"\s[-–·]\s", label or "")[0]
+    parts = [p.strip() for p in head.split(",") if p.strip() and not re.fullmatch(r"\d{5}(-\d{4})?", p.strip())]
+    if not parts:
+        return "", ""
+    if len(parts) == 1:
+        return _norm(parts[0]), ""
+    return _norm(parts[-2]), _state_code(parts[-1])
+
+
 def location_ok(cell, label):
-    """True/False for a local cell (the label must name the cell city); None when the cell is not local."""
+    """True/False for a local cell (same normalized city, and the same region when both name one); None otherwise."""
     if (cell or {}).get("kind") != "local":
         return None
-    city = (cell.get("city") or "").strip().lower()
-    return bool(label) and bool(city) and city in label.lower()
+    city = _norm(cell.get("city"))
+    lcity, lregion = parse_label(label)
+    if not city or not lcity or city != lcity:
+        return False
+    region = _state_code(cell.get("region") or "")
+    return not (region and lregion and region != lregion)
 
 
-def decide_state(page_state, has_answer, expand, loc_ok):
+def decide_state(page_state, has_answer, expand, loc_ok, stream_ok=True, nav_blocked=False):
     if page_state:
         return page_state
     if loc_ok is False:
         return "location_mismatch"
-    if "failed" in (expand.get("show_more"), expand.get("show_all")):
+    if "failed" in (expand.get("show_more"), expand.get("show_all")) or nav_blocked or not stream_ok:
         return "incomplete"
     return "answer" if has_answer else "no_ai_overview"
 
@@ -127,9 +215,102 @@ def budget_outcome(state):
             "captcha": "captcha"}.get(state, "error")
 
 
+def parse_base_url(url):
+    """The normalized search base for Google or a loopback http URL, or None. No userinfo, backslash, query,
+    fragment, odd path or port outside 1-65535."""
+    if url == GOOGLE_SEARCH:
+        return url
+    if not isinstance(url, str) or re.search(r"[\\\s\x00-\x1f\x7f?#@]", url):
+        return None
+    try:
+        u = urlsplit(url)
+        port = u.port
+    except ValueError:
+        return None
+    if u.netloc.endswith(":") or u.scheme != "http" or u.username is not None or u.password is not None or u.query or u.fragment:
+        return None
+    host = u.hostname
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        return None
+    if port is not None and not 1 <= port <= 65535:
+        return None
+    if not re.fullmatch(r"/[A-Za-z0-9/_.-]*", u.path or ""):
+        return None
+    h = f"[{host}]" if ":" in host else host
+    return f"http://{h}:{port or 80}{u.path}"
+
+
+def check_base_url(url):
+    return parse_base_url(url) is not None
+
+
 def search_url(base, q, surface, hl, gl):
     extra = SURFACES[surface]
     return f"{base}?hl={quote(hl)}&gl={quote(gl)}&q={quote(q)}" + (f"&{extra}" if extra else "")
+
+
+def validate_job(job):
+    """The cleaned job, or ValueError. Runs before any grant is taken."""
+    if not isinstance(job, dict):
+        raise ValueError("job must be an object")
+    if not isinstance(job.get("job_id"), str) or not job["job_id"].strip():
+        raise ValueError("job_id must be a non-empty string")
+    if job.get("priority") not in PRIORITIES:
+        raise ValueError("priority must be one of " + ", ".join(PRIORITIES))
+    run = job.get("run", 1)
+    if type(run) is not int or run < 1:
+        raise ValueError("run must be a positive integer")
+    surfaces = job.get("surfaces") or list(SURFACES)
+    if (not isinstance(surfaces, list) or any(not isinstance(s, str) or s not in SURFACES for s in surfaces)
+            or len(set(surfaces)) != len(surfaces)):
+        raise ValueError("surfaces must be unique and from: " + ", ".join(SURFACES))
+    for k in ("hl", "gl"):
+        if k in job and (not isinstance(job[k], str) or not job[k].strip()):
+            raise ValueError(f"{k} must be a non-empty string")
+    if job.get("cell") is not None and not isinstance(job["cell"], dict):
+        raise ValueError("cell must be an object")
+    prompts, seen = job.get("prompts"), set()
+    if not isinstance(prompts, list) or not prompts:
+        raise ValueError("job needs prompts")
+    for p in prompts:
+        if not isinstance(p, dict) or "id" not in p or type(p["id"]) not in (int, str):
+            raise ValueError("each prompt needs an id")
+        pid = str(p["id"])
+        if not PROMPT_ID.fullmatch(pid) or pid in seen:
+            raise ValueError(f"prompt id {pid!r} must be unique and match [a-z0-9-]+")
+        seen.add(pid)
+        if not isinstance(p.get("q"), str) or not p["q"].strip():
+            raise ValueError(f"prompt {pid}: q must be a non-empty string")
+    return dict(job, run=run, surfaces=surfaces)
+
+
+def load_job(path):
+    return validate_job(json.loads(Path(path).read_text()))
+
+
+def proxy_vars_set(environ=None):
+    environ = os.environ if environ is None else environ
+    return sorted(k for k, v in environ.items() if k.upper() in PROXY_VARS and v)
+
+
+def default_budget_dir():
+    return Path.home() / ".local" / "state" / "zs-google-budget"
+
+
+def env_problems(base, environ=None):
+    """Reasons the run must not start (empty list = fine)."""
+    environ = os.environ if environ is None else environ
+    out = [f"proxy variable set: {k} (D1: no proxies)" for k in proxy_vars_set(environ)]
+    if base == GOOGLE_SEARCH:
+        out += [f"{k} is a test-only override; refused for a Google run" for k in TEST_ONLY_ENV if environ.get(k)]
+    else:
+        d = environ.get("ZS_GOOGLE_BUDGET_DIR")
+        if not d or Path(d).expanduser().resolve() == default_budget_dir().resolve():
+            out.append("a loopback run needs ZS_GOOGLE_BUDGET_DIR set to an isolated directory")
+        e = environ.get(evidence.ENV_ROOT)
+        if not e or Path(e).expanduser().resolve() == Path(evidence.DEFAULT_ROOT).expanduser().resolve():
+            out.append(f"a loopback run needs {evidence.ENV_ROOT} set to an isolated directory")
+    return out
 
 
 # ---- budget ----
@@ -142,48 +323,132 @@ def budget(*args, timeout=600):
     return subprocess.run([budget_bin(), *args], capture_output=True, text=True, timeout=timeout)
 
 
+def stale_grant(grant, today=None):
+    """True when a grant carries a date that is neither today's UTC date nor today's Studio date."""
+    d = grant.get("date")
+    if d is None:
+        return False
+    now = datetime.datetime.now(datetime.timezone.utc)
+    ok = {now.date().isoformat(), now.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat()}
+    ok.update(today or ())
+    return d not in ok
+
+
 def take(job_id, priority):
-    """Token string, or None when the budget refuses (cap, cool-down, reserve, corrupt state)."""
-    r = budget("take", "--job", job_id, "--priority", priority, "--wait")
-    if r.returncode != 0:
-        return None
+    """Token string, or None when the budget refuses (exit 75). Any other failure raises BudgetError."""
     try:
-        tok = json.loads(r.stdout.strip().splitlines()[-1]).get("token")
-    except (ValueError, IndexError, AttributeError):
+        r = budget("take", "--job", job_id, "--priority", priority, "--wait")
+    except (OSError, subprocess.SubprocessError) as e:
+        raise BudgetError(f"zs-google-budget take could not run: {e}")
+    if r.returncode == 75:
         return None
-    return tok or None
+    if r.returncode != 0:
+        raise BudgetError(f"zs-google-budget take exited {r.returncode}: {r.stderr.strip()[:300]}")
+    try:
+        grant = json.loads(r.stdout.strip().splitlines()[-1])
+        tok = grant["token"]
+    except (ValueError, IndexError, KeyError, TypeError):
+        raise BudgetError(f"zs-google-budget take printed no grant: {r.stdout.strip()[:200]}")
+    if not isinstance(tok, str) or not tok:
+        raise BudgetError("zs-google-budget take printed an empty token")
+    if stale_grant(grant):
+        finish(tok, "error")   # close it so it does not sit open; it is not used
+        print(f"stale grant dated {grant.get('date')} discarded", file=sys.stderr)
+        return None
+    return tok
 
 
 def finish(token, outcome):
-    if outcome == "captcha":
-        budget("trip", "--reason", "captcha")
-    budget("done", "--token", token, "--outcome", outcome)
+    """Run trip (for a CAPTCHA) and done. True only when every call exited 0; failures print loudly."""
+    ok = True
+    steps = ([("trip", "--reason", "captcha")] if outcome == "captcha" else []) + [
+        ("done", "--token", token, "--outcome", outcome)]
+    for step in steps:
+        try:
+            r = budget(*step)
+            rc, err = r.returncode, r.stderr.strip()[:300]
+        except (OSError, subprocess.SubprocessError) as e:
+            rc, err = -1, str(e)
+        if rc != 0:
+            ok = False
+            print(f"!!! zs-google-budget {step[0]} FAILED (exit {rc}): {err}", file=sys.stderr)
+    return ok
 
 
 # ---- browser ----
 def new_context(browser):
-    """A fresh context: no storage_state, no cookies, nothing carried over (R1)."""
-    return browser.new_context(locale="en-US")
+    """A fresh context: no storage_state, no cookies, no downloads (R1)."""
+    return browser.new_context(locale="en-US", accept_downloads=False)
+
+
+class NavGuard:
+    """One grant, one navigation: after the granted goto, every top-level navigation is aborted and counted."""
+
+    def __init__(self, ctx, page):
+        self.open, self.blocked = True, 0
+        page.route("**/*", self._route)
+        ctx.on("page", self._new_page)
+        self.page = page
+
+    def _route(self, route):
+        req = route.request
+        if not self.open and req.is_navigation_request() and req.frame == self.page.main_frame:
+            self.blocked += 1
+            route.abort()
+        else:
+            route.continue_()
+
+    def _new_page(self, p):
+        if p != self.page:
+            self.blocked += 1
+            try:
+                p.close()
+            except Exception:
+                pass
+
+    def lock(self):
+        self.open = False
+
+
+class Guard:
+    """Re-checks the page for a stop state; once tripped it stays tripped."""
+
+    def __init__(self, page, status):
+        self.page, self.status, self.latched = page, status, None
+
+    def check(self):
+        if self.latched:
+            return self.latched
+        try:
+            p = self.page.evaluate(PROBE_JS)
+        except Exception:
+            p = {"iframe": False, "form": False, "text": ""}
+        state = classify_page(self.page.url, p["text"], self.status, p["iframe"], p["form"])
+        if state in STOP_STATES:
+            self.latched = state
+        return state
 
 
 def tag_answer_block(page, surface):
-    """Tag the answer block and wait until its text stops changing (Google streams it). Returns the text, or ''."""
+    """Tag the answer block and wait until its text stops changing (Google streams it).
+    Returns (text, stable). No block at all is ('', True); a block that never settles is (text, False)."""
     mode = "mode" if surface == "google_ai_mode" else "overview"
-    deadline, last, stable = time.monotonic() + MAX_WAIT_S, None, 0
+    t0 = time.monotonic()
+    deadline, last, stable = t0 + max_wait_s(), None, 0
     while time.monotonic() < deadline:
         try:
             found = page.evaluate(TAG_JS, mode)
             text = (page.locator(AI_BLOCK).first.inner_text(timeout=3000) if found else "").strip()
         except Exception:
             found, text = False, ""
-        if not found and mode == "overview" and time.monotonic() > deadline - MAX_WAIT_S + 3:
-            return ""   # no AI Overview heading three seconds after load: do not wait
+        if not found and mode == "overview" and time.monotonic() - t0 > 3:
+            return "", True   # no AI Overview heading three seconds after load: do not wait
         stable = stable + 1 if (found and text and text == last) else 0
         last = text
         if stable >= 2 and len(text) > 40:
-            return text
+            return text, True
         page.wait_for_timeout(1500)
-    return last or ""
+    return (last or ""), not last
 
 
 def click_expand(page, selector):
@@ -238,9 +503,9 @@ def read_organic(page):
     try:
         for r in page.evaluate(ORGANIC_JS):
             url = r["url"]
-            if not url.startswith("http") or (urlsplit(url).hostname or "").endswith("google.com"):
+            if not url.startswith("http") or is_google_host(urlsplit(url).hostname):
                 url = r.get("shown") or ""
-            if r["title"] and url.startswith("http") and not (urlsplit(url).hostname or "").endswith("google.com"):
+            if r["title"] and url.startswith("http") and not is_google_host(urlsplit(url).hostname):
                 out.append({"title": r["title"], "url": url})
             if len(out) == 10:
                 break
@@ -260,79 +525,106 @@ def read_location_label(page, text):
     return m.group(1).strip() if m else ""
 
 
-def capture_one(browser, url, cell, run, stem, surface):
-    """Open a new context, load the page, expand, read it, save the evidence. Returns the result row (no budget calls)."""
+def empty_row(state="incomplete"):
+    return {"state": state, "answer": "", "complete": False, "text": "", "links": [], "places": [],
+            "organic": [], "location_label": "", "location_ok": True,
+            "expanded": {"show_more": "absent", "show_all": "absent", "places_scrolled": False},
+            "shot": None, "crop": None, "html": None, "signed_in": False}
+
+
+def save_artifacts(page, run, stem, crop):
+    """(shot, crop, html) relative paths. Raises on a write failure."""
+    run.write(f"shots/{stem}.png", page.screenshot(full_page=True))
+    shot, cropped = f"shots/{stem}.png", None
+    if crop:
+        try:
+            run.write(f"shots/{stem}-crop.png", page.locator(AI_BLOCK).first.screenshot(timeout=5000))
+            cropped = f"shots/{stem}-crop.png"
+        except Exception:
+            cropped = None
+    run.write(f"raw/{stem}.html", page.content().encode())
+    return shot, cropped, f"raw/{stem}.html"
+
+
+def capture_one(browser, url, cell, run, stem, surface, on_captcha=lambda: None):
+    """Open a new context, load the page once, expand, read it, save the evidence. Returns the result row.
+    On a CAPTCHA `on_captcha` (trip the budget) runs BEFORE any artifact is written."""
     t0 = time.monotonic()
     ctx = new_context(browser)
     try:
         page = ctx.new_page()
+        nav = NavGuard(ctx, page)
         resp = page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        nav.lock()
         page.wait_for_timeout(int(os.environ.get("ZS_CAPTURE_SETTLE_MS", "2500")))
-        status = resp.status if resp else 0
-        text = page.inner_text("body", timeout=5000)
-        page_state = classify_page(page.url, text, status)
-        expand = {"show_more": "absent", "show_all": "absent", "places_scrolled": False}
-        answer, links, places, organic, label = "", [], [], [], ""
-        if not page_state:
-            answer = tag_answer_block(page, surface)
-            has_block = page.locator(AI_BLOCK).count() > 0
-            expand["show_more"] = click_expand(page, SHOW_MORE) if has_block else "absent"
-            expand["show_all"] = click_expand(page, SHOW_ALL) if has_block else "absent"
+        row = empty_row()
+        guard = Guard(page, resp.status if resp else 0)
+        stop = guard.check()
+        expand, stable, answer, loc_ok = row["expanded"], True, "", None
+        if not stop:
+            answer, stable = tag_answer_block(page, surface)
+            stop = guard.check()
+        if not stop and page.locator(AI_BLOCK).count() > 0:
+            expand["show_more"] = click_expand(page, SHOW_MORE)
+            stop = guard.check()
+            if not stop:
+                expand["show_all"] = click_expand(page, SHOW_ALL)
+                stop = guard.check()
+        if not stop:
             expand["places_scrolled"] = scroll_places(page)
+            stop = guard.check()
+        if stop == "consent_wall":
+            stop_state, stop = "consent_wall", None
+        else:
+            stop_state = stop
+        if stop == "captcha":
+            on_captcha()   # trip first; artifacts are best-effort below
+        if not stop and not stop_state:
             text = page.inner_text("body", timeout=5000)
-            if has_block:
+            if page.locator(AI_BLOCK).count() > 0:
                 page.evaluate(TAG_JS, "mode" if surface == "google_ai_mode" else "overview")   # re-tag after expand
                 answer = (page.locator(AI_BLOCK).first.inner_text(timeout=4000) or "").strip() or answer
-                links = [h for h in page.locator(AI_BLOCK).first.locator("a").evaluate_all("els => els.map(e => e.href)")
-                         if h.startswith("http") and "google.com" not in (urlsplit(h).hostname or "")]
-            places, organic = read_places(page), read_organic(page)
-            label = read_location_label(page, text)
-        loc_ok = location_ok(cell, label)
-        state = decide_state(page_state, bool(answer), expand, loc_ok)
-        shot = crop = html = None
-        png = page.screenshot(full_page=True)
-        run.write(f"shots/{stem}.png", png)
-        shot = f"shots/{stem}.png"
-        if not page_state and answer:
+                row["links"] = [h for h in page.locator(AI_BLOCK).first.locator("a").evaluate_all(
+                    "els => els.map(e => e.href)") if h.startswith("http") and not is_google_host(urlsplit(h).hostname)]
+            row["places"], row["organic"] = read_places(page), read_organic(page)
+            row["location_label"] = read_location_label(page, text)
+            row["text"], row["answer"] = text, answer
+            loc_ok = location_ok(cell, row["location_label"])
+            stop = guard.check()   # last look before the evidence is written
+            stop_state = stop
+            if stop == "captcha":
+                on_captcha()
+        else:
             try:
-                run.write(f"shots/{stem}-crop.png", page.locator(AI_BLOCK).first.screenshot(timeout=5000))
-                crop = f"shots/{stem}-crop.png"
+                row["text"] = page.inner_text("body", timeout=3000)[:20000]
             except Exception:
-                crop = None
-        run.write(f"raw/{stem}.html", page.content().encode())
-        html = f"raw/{stem}.html"
-        return {"state": state, "answer": answer, "complete": state == "answer", "text": text, "links": links,
-                "places": places, "organic": organic, "location_label": label,
-                "location_ok": loc_ok if loc_ok is not None else True, "expanded": expand,
-                "shot": shot, "crop": crop, "html": html, "signed_in": False,
-                "captured_at": now_iso(), "secs": round(time.monotonic() - t0, 1)}
+                pass
+        row["state"] = decide_state(stop_state, bool(row["answer"]), expand, loc_ok, stable, nav.blocked > 0)
+        row["complete"] = row["state"] == "answer"
+        row["location_ok"] = True if loc_ok is None else loc_ok
+        if row["state"] in STOP_STATES:
+            try:   # best-effort: the stop already stands
+                row["shot"], row["crop"], row["html"] = save_artifacts(page, run, stem, False)
+            except Exception as e:
+                row["artifact_error"] = str(e)[:200]
+        else:
+            row["shot"], row["crop"], row["html"] = save_artifacts(page, run, stem, bool(row["answer"]))
+        row["captured_at"], row["secs"] = now_iso(), round(time.monotonic() - t0, 1)
+        return row
     finally:
-        ctx.close()
+        try:
+            ctx.close()
+        except Exception:
+            pass
 
 
 def failed_row(err, t0):
-    return {"state": "incomplete", "answer": "", "complete": False, "text": "", "links": [], "places": [],
-            "organic": [], "location_label": "", "location_ok": True,
-            "expanded": {"show_more": "absent", "show_all": "absent", "places_scrolled": False},
-            "shot": None, "crop": None, "html": None, "signed_in": False, "error": str(err)[:300],
-            "captured_at": now_iso(), "secs": round(time.monotonic() - t0, 1)}
+    row = empty_row()
+    row.update({"error": str(err)[:300], "captured_at": now_iso(), "secs": round(time.monotonic() - t0, 1)})
+    return row
 
 
 # ---- job ----
-def load_job(path):
-    job = json.loads(Path(path).read_text())
-    if not isinstance(job, dict) or not job.get("job_id") or job.get("priority") not in PRIORITIES:
-        raise ValueError("job needs job_id and a priority of " + ", ".join(PRIORITIES))
-    surfaces = job.get("surfaces") or list(SURFACES)
-    if any(s not in SURFACES for s in surfaces):
-        raise ValueError("unknown surface; allowed: " + ", ".join(SURFACES))
-    prompts = job.get("prompts")
-    if not prompts or any(not isinstance(p, dict) or not p.get("q") or "id" not in p for p in prompts):
-        raise ValueError("job needs prompts with id and q")
-    job["surfaces"] = surfaces
-    return job
-
-
 def studio_info():
     try:
         return json.loads((evidence.root() / "config" / "studio.json").read_text())
@@ -340,60 +632,104 @@ def studio_info():
         return {}
 
 
+def done_keys(run):
+    """(engine, run, prompt id) already observed in this run."""
+    try:
+        rows = evidence.read_lines(run.path / evidence.OBS)
+    except (OSError, evidence.EvidenceError):
+        return set()
+    return {(r.get("engine"), r.get("run"), str(r.get("id"))) for r in rows}
+
+
+def load_raw(run, surface, run_no):
+    try:
+        return json.loads((run.path / "raw" / f"{surface}-run{run_no}.json").read_text()).get("results", [])
+    except (OSError, ValueError, AttributeError):
+        return []
+
+
 def run_job(job, run, browser, base_url, out=sys.stderr):
     date = datetime.date.today().isoformat()
     studio = studio_info()
     hl, gl = job.get("hl") or studio.get("hl") or "en", job.get("gl") or studio.get("gl") or "us"
-    cell, run_no = job.get("cell") or {}, int(job.get("run") or 1)
-    code, other_errors = EX_OK, 0
-    by_surface = {s: [] for s in job["surfaces"]}
+    cell, run_no = job.get("cell") or {}, job["run"]
+    done = done_keys(run)
+    by_surface = {s: load_raw(run, s, run_no) for s in job["surfaces"]}
+    other_errors, token, closed = 0, None, [False]
 
-    def flush():
-        for s, rows in by_surface.items():
-            if not rows:
-                continue
-            doc = {"date": date, "engine": s,
-                   "capture": {"tool": "camoufox", "signed_in": False, "hl": hl, "gl": gl,
-                               "studio_region": studio.get("studio_region", "")},
-                   "results": rows}
-            run.write(f"raw/{s}-run{run_no}.json", (json.dumps(doc, indent=1) + "\n").encode())
+    def flush(s):
+        doc = {"date": date, "engine": s,
+               "capture": {"tool": "camoufox", "signed_in": False, "hl": hl, "gl": gl,
+                           "studio_region": studio.get("studio_region", "")},
+               "results": by_surface[s]}
+        run.write(f"raw/{s}-run{run_no}.json", (json.dumps(doc, indent=1) + "\n").encode())
+
+    trip_ok = [True]
+
+    def on_captcha():
+        if not closed[0]:
+            closed[0] = True
+            trip_ok[0] = finish(token, "captcha")
 
     try:
         for p in job["prompts"]:
+            pid = str(p["id"])
             for s in job["surfaces"]:
-                token = take(job["job_id"], job["priority"])
+                if (s, run_no, pid) in done:
+                    print(f"skip {s} prompt {pid}: already observed", file=out)
+                    continue
+                try:
+                    token = take(job["job_id"], job["priority"])
+                except BudgetError as e:
+                    print(f"budget error: {e}", file=out)
+                    return EX_FAIL
                 if token is None:
                     print("budget refused; job stopped, stays queued", file=out)
                     return EX_STOP
+                closed[0] = False
                 t0 = time.monotonic()
-                stem = f"{s}-run{run_no}-p{p['id']}"
                 try:
-                    row = capture_one(browser, search_url(base_url, p["q"], s, hl, gl), cell, run, stem, s)
+                    row = capture_one(browser, search_url(base_url, p["q"], s, hl, gl), cell, run,
+                                      f"{s}-run{run_no}-p{pid}", s, on_captcha)
+                except Terminated:
+                    raise
                 except Exception as e:  # any other error: an unscored row
                     row = failed_row(e, t0)
                 row.update({"id": p["id"], "q": p["q"]})
                 by_surface[s].append(row)
+                flush(s)
                 run.append({"engine": s, "run": run_no, "captured_at": row["captured_at"], "id": p["id"],
                             "q": p["q"], "state": row["state"], "signed_in": False, "expanded": row["expanded"],
                             "shot": row["shot"], "html": row["html"]})
-                finish(token, budget_outcome(row["state"]))
+                if not closed[0]:
+                    closed[0] = True
+                    if not finish(token, budget_outcome(row["state"])):
+                        print("budget done failed; stopping", file=out)
+                        return EX_FAIL
+                token = None
                 if row["state"] == "captcha":
+                    if not trip_ok[0]:
+                        print("!!! CAPTCHA seen but the budget trip FAILED; stopping with an error", file=out)
+                        return EX_FAIL
                     print("CAPTCHA: budget tripped; stopping", file=out)
+                    return EX_STOP
+                if row["state"] in STOP_STATES:
+                    print(f"{row['state']}: stopping (budget not tripped)", file=out)
                     return EX_STOP
                 other_errors = other_errors + 1 if row["state"] in ("incomplete", "consent_wall") else 0
                 if other_errors >= MAX_OTHER_ERRORS:
                     print("two unscored rows in a row; stopping", file=out)
                     return EX_FAIL
-    finally:
-        flush()
-    return code
+    except Terminated:
+        print("SIGTERM: closing the open grant and stopping", file=out)
+        if token and not closed[0]:
+            finish(token, "error")
+        return EX_FAIL
+    return EX_OK
 
 
-def check_base_url(url):
-    if url == GOOGLE_SEARCH:
-        return True
-    u = urlsplit(url)
-    return u.scheme == "http" and u.hostname in ("127.0.0.1", "localhost", "::1")
+def _term(signum, frame):
+    raise Terminated()
 
 
 def main(argv=None):
@@ -405,8 +741,13 @@ def main(argv=None):
         a = ap.parse_args(argv)
     except SystemExit:
         return EX_USAGE
-    if not check_base_url(a.search_url):
-        print("--search-url must be Google or a loopback http URL", file=sys.stderr)
+    base = parse_base_url(a.search_url)
+    if base is None:
+        print("--search-url must be Google or a plain loopback http URL", file=sys.stderr)
+        return EX_USAGE
+    problems = env_problems(base)
+    if problems:
+        print("refusing to start: " + "; ".join(problems), file=sys.stderr)
         return EX_USAGE
     try:
         job = load_job(a.job)
@@ -416,15 +757,15 @@ def main(argv=None):
     except (OSError, ValueError, evidence.EvidenceError) as e:
         print(f"bad arguments: {e}", file=sys.stderr)
         return EX_USAGE
+    signal.signal(signal.SIGTERM, _term)
     try:
-        if os.environ.get("CAMOUFOX_WS"):
-            from playwright.sync_api import sync_playwright
-            with sync_playwright() as pw:
-                browser = pw.firefox.connect(os.environ["CAMOUFOX_WS"])
-                return run_job(job, run, browser, a.search_url)
         from camoufox.sync_api import Camoufox
-        with Camoufox(headless=True, os="macos", block_webrtc=True, i_know_what_im_doing=True) as browser:
-            return run_job(job, run, browser, a.search_url)
+        # CAMOUFOX_WS is not used: only a browser we start ourselves carries the no-proxy preference.
+        with Camoufox(headless=True, os="macos", block_webrtc=True, i_know_what_im_doing=True,
+                      firefox_user_prefs={"network.proxy.type": 0}) as browser:
+            return run_job(job, run, browser, base)
+    except Terminated:
+        return EX_FAIL
     except Exception as e:
         print(f"capture failed: {e}", file=sys.stderr)
         return EX_FAIL

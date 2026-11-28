@@ -36,7 +36,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if u.path == "/search":
             Handler.log.append((self.path, self.headers.get("Cookie")))
         status, name = 200, "overview.html"
-        for key, page, st in (("captcha", "captcha.html", 429), ("consent", "consent.html", 200),
+        for key, page, st in (("captcha", "captcha.html", 429), ("status403", "no_overview.html", 403),
+                              ("status503", "no_overview.html", 503), ("delayedcaptcha", "delayed_captcha.html", 200),
+                              ("iframecaptcha", "iframe_captcha.html", 200), ("serprecaptcha", "serp_recaptcha.html", 200),
+                              ("navbutton", "nav_button.html", 200), ("navlink", "nav_link.html", 200),
+                              ("stream", "stream.html", 200), ("consent", "consent.html", 200),
                               ("nooverview", "no_overview.html", 200), ("failexpand", "failing_expand.html", 200),
                               ("cookie", "cookie.html", 200)):
             if key in q:
@@ -57,6 +61,13 @@ class PureTests(unittest.TestCase):
     def test_classify_page(self):
         self.assertEqual(gc.classify_page("https://www.google.com/sorry/index", "x"), "captcha")
         self.assertEqual(gc.classify_page("https://www.google.com/search", "unusual traffic from"), "captcha")
+        self.assertEqual(gc.classify_page("https://www.google.com/search", "x", 429), "captcha")
+        self.assertEqual(gc.classify_page("https://www.google.com/search", "x", 200, recaptcha=True), "captcha")
+        self.assertEqual(gc.classify_page("https://www.google.com/search", "x", 200, form=True), "captcha")
+        for st in (403, 500, 503, 0, None):
+            self.assertEqual(gc.classify_page("https://www.google.com/search", "x", st), "blocked")
+        self.assertEqual(gc.classify_page("https://accounts.google.com/signin", "x"), "signin_redirect")
+        self.assertIsNone(gc.classify_page("https://www.google.com/search", "How to add reCAPTCHA to a form"))
         self.assertEqual(gc.classify_page("https://consent.google.com/m", "x"), "consent_wall")
         self.assertIsNone(gc.classify_page("https://www.google.com/search", "results"))
 
@@ -84,7 +95,63 @@ class PureTests(unittest.TestCase):
         self.assertNotIn("add_cookies", code)
         self.assertNotIn("launch_persistent_context", code)
         self.assertNotIn("user_data_dir", code)
-        self.assertEqual(re.findall(r"browser\.new_context\(([^)]*)\)", code), ['locale="en-US"'])
+        self.assertEqual(re.findall(r"browser\.new_context\(([^)]*)\)", code), ['locale="en-US", accept_downloads=False'])
+
+    def test_location_needs_city_and_region(self):
+        cell = {"kind": "local", "city": "Portland", "region": "OR"}
+        self.assertTrue(gc.location_ok(cell, "Portland, OR - From your IP address"))
+        self.assertTrue(gc.location_ok(cell, "97201, Portland, Oregon - From your IP address"))
+        self.assertFalse(gc.location_ok(cell, "Portland, Maine"))
+        self.assertFalse(gc.location_ok({"kind": "local", "city": "Port"}, "Portland, Oregon"))   # no substring match
+        self.assertFalse(gc.location_ok(cell, ""))
+
+    def test_google_host_match_is_on_domain_boundary(self):
+        self.assertTrue(gc.is_google_host("www.google.com"))
+        self.assertFalse(gc.is_google_host("notgoogle.com"))
+        self.assertFalse(gc.is_google_host("google.com.evil.example"))
+
+    def test_budget_outcomes_and_stream(self):
+        ok = {"show_more": "absent", "show_all": "absent"}
+        self.assertEqual(gc.decide_state(None, True, ok, True, stream_ok=False), "incomplete")
+        self.assertEqual(gc.decide_state(None, True, ok, True, nav_blocked=True), "incomplete")
+        self.assertEqual(gc.budget_outcome("blocked"), "error")
+
+    def test_url_rejections(self):
+        good = "http://127.0.0.1:8000/search"
+        self.assertEqual(gc.parse_base_url(good), good)
+        self.assertEqual(gc.parse_base_url("http://localhost/search"), "http://localhost:80/search")
+        for bad in ("http://user@127.0.0.1:8000/search", "http://user:pw@127.0.0.1/search", "http://127.0.0.1:8000\\search",
+                    "http://127.0.0.1:8000/search?x=1", "http://127.0.0.1:8000/search#f", "http://127.0.0.1:0/search",
+                    "http://127.0.0.1:70000/search", "http://127.0.0.1:/search", "https://127.0.0.1:8000/search",
+                    "http://127.0.0.1.evil.example/search", "http://127.0.0.1@evil.example/search",
+                    "http://127.0.0.1:8000/a b", "https://www.google.com/search?q=x", "https://www.google.com/other"):
+            self.assertIsNone(gc.parse_base_url(bad), bad)
+
+    def test_job_validation(self):
+        base = {"job_id": "j", "priority": "own_site", "prompts": [{"id": 1, "q": "x"}]}
+        self.assertEqual(gc.validate_job(base)["run"], 1)
+        bad = [dict(base, job_id=""), dict(base, run=0), dict(base, run="1"), dict(base, run=True),
+               dict(base, surfaces=["google_ai_mode", "google_ai_mode"]), dict(base, surfaces=["bing"]),
+               dict(base, hl=""), dict(base, gl=5), dict(base, priority="x"),
+               dict(base, prompts=[{"id": 1, "q": "a"}, {"id": "1", "q": "b"}]),
+               dict(base, prompts=[{"id": "../x", "q": "a"}]), dict(base, prompts=[{"id": "A", "q": "a"}]),
+               dict(base, prompts=[{"id": 1, "q": " "}]), dict(base, prompts=[])]
+        for job in bad:
+            with self.assertRaises(ValueError, msg=str(job)):
+                gc.validate_job(job)
+
+    def test_env_problems(self):
+        iso = {"ZS_GOOGLE_BUDGET_DIR": "/tmp/zsb-iso", evidence.ENV_ROOT: "/tmp/ev-iso"}
+        loop = "http://127.0.0.1:8000/search"
+        self.assertEqual(gc.env_problems(loop, iso), [])
+        for k in ("HTTP_PROXY", "https_proxy", "ALL_PROXY", "all_proxy"):
+            self.assertTrue(gc.env_problems(loop, dict(iso, **{k: "http://p:1"})), k)
+        self.assertTrue(gc.env_problems(loop, {}))   # no isolated budget dir or evidence root
+        self.assertTrue(gc.env_problems(loop, {"ZS_GOOGLE_BUDGET_DIR": str(gc.default_budget_dir()),
+                                               evidence.ENV_ROOT: "/tmp/ev-iso"}))
+        for k in gc.TEST_ONLY_ENV:
+            self.assertTrue(gc.env_problems(gc.GOOGLE_SEARCH, {k: "x"}), k)
+        self.assertEqual(gc.env_problems(gc.GOOGLE_SEARCH, {}), [])
 
     def test_search_base_must_be_google_or_loopback(self):
         self.assertTrue(gc.check_base_url(gc.GOOGLE_SEARCH))
@@ -117,20 +184,23 @@ class BrowserTests(unittest.TestCase):
                         ZS_GOOGLE_BUDGET_CONFIG=str(t / "budget-config.json"), ZS_GOOGLE_BUDGET_SLACK_CMD="true",
                         ZS_GOOGLE_BUDGET_BIN=BUDGET, ZS_CAPTURE_SETTLE_MS="100")
         self.env.pop("CAMOUFOX_WS", None)
+        for k in list(self.env):
+            if k.upper() in gc.PROXY_VARS:
+                del self.env[k]
         self.ev = {evidence.ENV_ROOT: str(t / "ev")}
         evidence.init(self.ev)
         self.t = t
 
-    def capture(self, queries, cell=None, surfaces=("google_ai_overview",)):
+    def capture(self, queries, cell=None, surfaces=("google_ai_overview",), run=None, env=None, ids=None):
         job = {"job_id": "job-1", "priority": "own_site", "cell": cell or {"id": "x", "kind": "maker"}, "run": 1,
-               "surfaces": list(surfaces), "prompts": [{"id": i + 1, "type": "category", "q": q, "subject": None}
+               "surfaces": list(surfaces), "prompts": [{"id": (ids[i] if ids else i + 1), "type": "category", "q": q, "subject": None}
                                                        for i, q in enumerate(queries)]}
         jp = self.t / "job.json"
         jp.write_text(json.dumps(job))
-        run = evidence.open_run("prospects", "smoke-cell", "2026-12-01", self.ev)
+        run = run or evidence.open_run("prospects", "smoke-cell", "2026-12-01", self.ev)
         r = subprocess.run([str(CF_PY), str(SCRIPT), "--job", str(jp), "--run-dir", str(run.path),
                             "--search-url", f"http://127.0.0.1:{self.port}/search"],
-                           env=self.env, capture_output=True, text=True, timeout=240)
+                           env=dict(self.env, **(env or {})), capture_output=True, text=True, timeout=240)
         return r, run
 
     def status(self):
@@ -207,6 +277,108 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(self.status()["used"], 2)
         self.assertTrue((run.path / "raw" / "google_ai_mode-run1.json").is_file())
         self.assertEqual(["udm=50" in p for p, _ in Handler.log], [False, True])
+    def test_delayed_captcha_after_expand_trips_and_stops(self):
+        r, run = self.capture(["delayedcaptcha one", "second"])
+        self.assertEqual(r.returncode, 75, r.stderr)
+        rows = self.raw(run)["results"]
+        self.assertEqual([x["state"] for x in rows], ["captcha"])
+        self.assertEqual(rows[0]["expanded"]["show_more"], "clicked")
+        self.assertIsNotNone(self.status()["cooldown_until"])
+        self.assertTrue((run.path / rows[0]["shot"]).is_file())   # best-effort artifacts still written
+
+    def test_iframe_captcha_trips(self):
+        r, run = self.capture(["iframecaptcha"])
+        self.assertEqual(r.returncode, 75, r.stderr)
+        self.assertEqual(self.raw(run)["results"][0]["state"], "captcha")
+        self.assertIsNotNone(self.status()["cooldown_until"])
+
+    def test_403_and_503_stop_without_tripping(self):
+        for q in ("status403 x", "status503 x"):
+            r, run = self.capture([q, "second"])
+            self.assertEqual(r.returncode, 75, r.stderr)
+            rows = self.raw(run)["results"]
+            self.assertEqual([x["state"] for x in rows], ["blocked"])
+            self.assertIsNone(self.status()["cooldown_until"])
+
+    def test_serp_mentioning_recaptcha_does_not_trip(self):
+        r, run = self.capture(["serprecaptcha"])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.raw(run)["results"][0]["state"], "answer")
+        self.assertIsNone(self.status()["cooldown_until"])
+
+    def test_expand_that_navigates_is_blocked(self):
+        r, run = self.capture(["navbutton"])
+        row = self.raw(run)["results"][0]
+        self.assertEqual(row["state"], "incomplete")
+        self.assertEqual(len(Handler.log), 1)   # the hijack request never reached the server
+
+    def test_expand_link_is_never_clicked(self):
+        r, run = self.capture(["navlink"])
+        row = self.raw(run)["results"][0]
+        self.assertEqual(row["expanded"], {"show_more": "absent", "show_all": "absent", "places_scrolled": False})
+        self.assertEqual(len(Handler.log), 1)
+
+    def test_stream_that_never_settles_is_incomplete(self):
+        r, run = self.capture(["stream"], env={"ZS_CAPTURE_MAX_WAIT_S": "6"})
+        self.assertEqual(self.raw(run)["results"][0]["state"], "incomplete")
+
+    def test_failed_trip_exits_nonzero(self):
+        wrapper = self.t / "budget-wrap.sh"
+        wrapper.write_text(f'#!/bin/sh\n[ "$1" = trip ] && {{ echo no >&2; exit 3; }}\nexec {BUDGET} "$@"\n')
+        wrapper.chmod(0o755)
+        r, run = self.capture(["captcha now"], env={"ZS_GOOGLE_BUDGET_BIN": str(wrapper)})
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("trip FAILED", r.stderr)
+        self.assertEqual(self.raw(run)["results"][0]["state"], "captcha")
+
+    def test_resume_skips_completed_prompts(self):
+        r, run = self.capture(["pottery a", "pottery b"], ids=["a", "b"])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(len(Handler.log), 2)
+        r, run = self.capture(["pottery a", "pottery b", "pottery c"], ids=["a", "b", "c"], run=run)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(len(Handler.log), 3)   # only c was fetched
+        self.assertEqual(self.status()["used"], 3)
+        self.assertEqual([x["id"] for x in self.raw(run)["results"]], ["a", "b", "c"])
+
+    def test_invalid_job_spends_no_grant(self):
+        r, run = self.capture(["x", "y"], ids=["same", "same"])
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertEqual(self.status()["used"], 0)
+        self.assertEqual(Handler.log, [])
+
+    def test_proxy_variables_refuse_to_start(self):
+        for k in ("HTTPS_PROXY", "all_proxy"):
+            r, run = self.capture(["pottery"], env={k: "http://127.0.0.1:9"})
+            self.assertEqual(r.returncode, 2, r.stderr)
+            self.assertIn("proxy", r.stderr)
+        self.assertEqual(Handler.log, [])
+        self.assertEqual(self.status()["used"], 0)
+
+    def test_loopback_run_needs_isolated_dirs(self):
+        env = {k: v for k, v in self.env.items() if k not in ("ZS_GOOGLE_BUDGET_DIR",)}
+        jp = self.t / "job.json"
+        jp.write_text(json.dumps({"job_id": "j", "priority": "own_site", "prompts": [{"id": 1, "q": "x"}]}))
+        r = subprocess.run([str(CF_PY), str(SCRIPT), "--job", str(jp), "--run-dir", str(self.t),
+                            "--search-url", f"http://127.0.0.1:{self.port}/search"],
+                           env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2)
+
+    def test_signin_redirect_stops_without_tripping(self):
+        # in-process: the redirect target is a real Google host, so the page itself is stubbed
+        from unittest import mock
+        env = {k: self.env[k] for k in ("ZS_GOOGLE_BUDGET_DIR", "ZS_GOOGLE_BUDGET_CONFIG", "ZS_GOOGLE_BUDGET_SLACK_CMD",
+                                        "ZS_GOOGLE_BUDGET_BIN", "ZS_AEO_EVIDENCE")}
+        row = gc.empty_row("signin_redirect")
+        row.update({"captured_at": gc.now_iso(), "secs": 0.1})
+        job = gc.validate_job({"job_id": "j", "priority": "own_site", "prompts": [{"id": 1, "q": "x"}, {"id": 2, "q": "y"}]})
+        run = evidence.open_run("prospects", "smoke-cell", "2026-12-01", self.ev)
+        with mock.patch.dict(os.environ, env), mock.patch.object(gc, "capture_one", return_value=row), \
+                mock.patch.object(gc.sys, "stderr", mock.MagicMock()):
+            code = gc.run_job(job, evidence.Run(run.path, evidence.root(self.ev)), None, "http://127.0.0.1:1/search")
+        self.assertEqual(code, 75)
+        self.assertEqual(self.status()["used"], 1)
+        self.assertIsNone(self.status()["cooldown_until"])
 
     def test_non_loopback_search_url_is_a_usage_error(self):
         r = subprocess.run([str(CF_PY), str(SCRIPT), "--job", "x", "--run-dir", "y", "--search-url", "https://example.com/s"],
