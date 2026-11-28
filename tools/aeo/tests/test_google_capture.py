@@ -234,6 +234,70 @@ class PureTests(unittest.TestCase):
             self.assertEqual(code, 1)
             take.assert_not_called()
 
+    def test_explicit_captcha_signals_beat_the_js_check_blocked_state(self):
+        enablejs = "https://www.google.com/httpservice/retry/enablejs"
+        self.assertEqual(gc.classify_page(enablejs, "x"), "blocked")
+        self.assertEqual(gc.classify_page(enablejs, "x", 429), "captcha")
+        self.assertEqual(gc.classify_page(enablejs, "x", 200, recaptcha=True), "captcha")
+        self.assertEqual(gc.classify_page(enablejs, "x", 200, form=True), "captcha")
+        self.assertEqual(gc.classify_page("https://www.google.com/search", "x", 429, jscheck=True), "captcha")
+        self.assertEqual(gc.classify_page("https://www.google.com/search", "x", 200, recaptcha=True, jscheck=True), "captcha")
+        self.assertEqual(gc.classify_page("https://www.google.com/sorry/index", "x", 200, jscheck=True), "captcha")
+
+    def test_unusual_traffic_and_other_retry_paths_beat_the_js_check(self):
+        g = "https://www.google.com/search"
+        self.assertEqual(gc.classify_page(g, "Our systems have detected unusual traffic", 200, jscheck=True), "captcha")
+        self.assertEqual(gc.classify_page("https://www.google.com/httpservice/retry/other", "x", 200, jscheck=True), "captcha")
+        self.assertEqual(gc.classify_page("https://www.google.com/httpservice/retry/enablejs", "Unusual traffic from your network"), "captcha")
+        self.assertEqual(gc.classify_page(g, "x", 200, results=True, jscheck=True), None)
+
+    def test_js_check_probe_uses_the_visible_state_not_a_noscript_link(self):
+        self.assertIn("offsetParent", gc.PROBE_JS)
+        self.assertNotIn("innerHTML.includes", gc.PROBE_JS)
+
+    def test_capture_lock_is_exclusive_across_processes_and_released_on_close(self):
+        import fcntl
+        import os
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"ZS_GOOGLE_BUDGET_DIR": d}), \
+                mock.patch.object(gc, "GOOGLE_RUN", [False]):
+            lock = gc.CaptureLock()
+            lock.acquire()
+            fd = os.open(gc.CaptureLock.path(), os.O_RDWR)
+            with self.assertRaises(BlockingIOError):
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock.release()
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)   # free once the grant has closed
+            os.close(fd)
+
+    def test_cooldown_after_take_closes_the_grant_and_sends_no_query(self):
+        from unittest import mock
+        cool = mock.MagicMock(returncode=0, stdout=json.dumps({"cooldown_until": "2999-01-01T00:00:00Z"}), stderr="")
+        free = mock.MagicMock(returncode=0, stdout=json.dumps({"cooldown_until": None}), stderr="")
+        past = mock.MagicMock(returncode=0, stdout=json.dumps({"cooldown_until": "2000-01-01T00:00:00Z"}), stderr="")
+        broken = mock.MagicMock(returncode=3, stdout="", stderr="boom")
+        for r, want in ((cool, True), (free, False), (past, False)):
+            with mock.patch.object(gc, "budget", return_value=r):
+                self.assertEqual(gc.cooldown_active(), want)
+        with mock.patch.object(gc, "budget", return_value=broken), self.assertRaises(gc.BudgetError):
+            gc.cooldown_active()
+        with tempfile.TemporaryDirectory() as d:
+            ev = {evidence.ENV_ROOT: str(Path(d).resolve() / "ev")}
+            evidence.init(ev)
+            run = evidence.open_run("prospects", "cell-c", "2026-12-01", ev)
+            job = gc.validate_job({"job_id": "j", "priority": "own_site", "prompts": [{"id": 1, "q": "x"}]})
+            for status, code in ((cool, 75), (broken, 1)):
+                calls = []
+
+                def fake_budget(*a, **k):
+                    calls.append(a[0])
+                    return status if a[0] == "status" else mock.MagicMock(returncode=0, stdout="", stderr="")
+                with mock.patch.object(gc, "take", return_value="tok"), mock.patch.object(gc, "budget", side_effect=fake_budget), \
+                        mock.patch.object(gc, "capture_one") as cap, mock.patch.object(gc.sys, "stderr", mock.MagicMock()):
+                    self.assertEqual(gc.run_job(job, run, None, "http://127.0.0.1:1/search"), code)
+                cap.assert_not_called()   # never reached the page
+                self.assertEqual(calls, ["status", "done"])   # the grant is closed, as `error` (the budget has no "not run")
+
     def test_related_results_control_is_not_an_expander(self):
         self.assertIn('not([aria-label*="related" i])', gc.SHOW_ALL)
 
@@ -471,10 +535,10 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.raw(run)["results"][0]["state"], "answer")
         self.assertEqual(len(Handler.log), 2)
-        self.assertEqual(self.status()["used"], 1)
+        self.assertEqual(self.status()["used"], 2)   # the reload is a second request: it took its own grant
 
     def test_js_check_reload_to_other_query_host_or_third_hop_is_aborted(self):
-        for q, n in (("jsotherq", 1), ("jsotherhost", 1), ("jschain", 3)):
+        for q, n in (("jsotherq", 1), ("jsotherhost", 1), ("jschain", 2)):
             Handler.log = []
             r, run = self.capture([q], env={"ZS_CAPTURE_MAX_WAIT_S": "6"})
             self.assertEqual(r.returncode, 75, (q, r.stderr))
