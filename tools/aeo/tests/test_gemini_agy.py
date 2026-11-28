@@ -67,7 +67,8 @@ class AgyHome(unittest.TestCase):
             self.assertEqual(decide('{"toolCall":{"name":"%s"}}' % name), "deny")
         self.assertEqual(decide('{"toolCall":{"name":"finish"}}'), "allow")
         for bad in ('{"toolCall":{"name":"finish"}} {bad', "junk", "",
-                    '{"toolCall":{"name":"finish"}}{"toolCall":{"name":"finish"}}'):
+                    '{"toolCall":{"name":"finish"}}{"toolCall":{"name":"finish"}}',
+                    '{"toolCall":{"name":"finish\\n"}}', '{"toolCall":"finish"}', '[{"toolCall":{"name":"finish"}}]'):
             self.assertEqual(decide(bad), "deny")
 
 

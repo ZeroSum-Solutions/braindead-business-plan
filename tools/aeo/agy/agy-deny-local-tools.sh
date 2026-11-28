@@ -4,8 +4,7 @@
 # answers with no retrieval, so every tool is denied, search_web included. `finish` stays allowed: it only
 # hands the final text back. Anything that is not exactly one parsable JSON object is denied.
 payload=$(cat)
-name=$(printf '%s' "$payload" | jq -e -s -r 'if length == 1 and (.[0] | type) == "object" then (.[0].toolCall.name // "") else error("bad") end' 2>/dev/null)
-if [ $? -eq 0 ] && [ "$name" = "finish" ]; then
+if printf '%s' "$payload" | jq -e -s 'length == 1 and (.[0] | type) == "object" and (.[0].toolCall | type) == "object" and .[0].toolCall.name == "finish"' >/dev/null 2>&1; then
   printf '%s\n' '{"decision":"allow"}'
 else
   printf '%s\n' '{"decision":"deny","reason":"Tools are disabled for this lane. Answer from your own knowledge."}'

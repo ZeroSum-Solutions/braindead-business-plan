@@ -130,7 +130,7 @@ Three rules hold the shape together:
 | Design | zs-design MCP for references, Paper MCP for our own design work, `design-style` for Devin's pages | Paper never goes inside the canvas product |
 | Browser | `agent-browser` for anonymous capture and QA. `ego-browser` only where Devin's login is needed | The machine never signs in to a social account to post |
 
-Unattended jobs never drive Antigravity or Cursor. Scheduled Gemini calls go through the `:11458` proxy.
+Unattended jobs never drive Antigravity or Cursor. Gemini calls go through `agy -p` (the `:11458` proxy was retired 2026-11-27).
 
 ### 2.3 Model routing: every model to its strength
 

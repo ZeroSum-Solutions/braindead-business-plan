@@ -146,6 +146,8 @@ class TestHostAudit(RootCase):
         rep = runlog.host_audit(Ledger([row("2026-11-27T09:00:00.000Z")]))
         self.assertFalse(rep["ok"])
         self.assertIn("not on the host allow-list", rep["violations"][0]["problem"])
+        for bad in ("", "yesterday", "2026-11-19T12:00:00"):  # missing, malformed, no zone
+            self.assertFalse(runlog.host_audit(Ledger([row(bad) if bad else {**row("x"), "created_at": None}]))["ok"], bad)
 
     def test_run_context_records_failure(self):
         with self.assertRaises(RuntimeError):

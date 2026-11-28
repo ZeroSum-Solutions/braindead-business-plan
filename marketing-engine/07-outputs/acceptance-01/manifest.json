@@ -15,10 +15,10 @@
       "sha256": "c403e96edf2fddc579900cf7e7caa08bceedffbc207934045c0258555979dd40"
     },
     {
-      "bytes": 28067,
+      "bytes": 28352,
       "kind": "data",
       "path": "../../08-audit/acceptance-01/decisions.jsonl",
-      "sha256": "f1617c25067dd95d9db6c4dbdf28dc58bcac1004253d2ebc35ef802e7f2cfc5d"
+      "sha256": "f8f4b4815b8c672e51b7483aa47a0b20390abd1c7e2ad127e01c26f93274e13f"
     },
     {
       "bytes": 19149,

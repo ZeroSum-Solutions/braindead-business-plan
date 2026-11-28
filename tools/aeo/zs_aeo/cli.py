@@ -79,7 +79,7 @@ def main(argv=None):
         for e, d in track.summarize(rows).items():
             print(f"{e}: category visible {d['category']['visible']}/{d['category']['n']}, branded visible {d['branded']['visible']}/{d['branded']['n']}, "
                   f"citations {d['all']['citation']}, denials {d['all']['denial']}, errors {d['all']['errors']}")
-            if d["all"]["errors"] and d["all"]["errors"] >= d["category"]["n"] + d["branded"]["n"]:
+            if d["all"]["n"] and d["all"]["errors"] >= d["all"]["n"]:
                 dead.append(e)
         if dead:
             print(f"error: every prompt failed on {', '.join(dead)}; those counts are not measurements", file=sys.stderr)

@@ -105,15 +105,10 @@ class _PinnedHTTPS(http.client.HTTPSConnection):
 
 
 def same_site(start: str, target: str) -> bool:
-    """True when `target` is the consented site of `start`: the same host (with or without www., trailing dot
-    ignored) on the same scheme and port, or an upgrade from http on port 80 to https on port 443."""
+    """True when `target` has exactly the origin of `start` (scheme, host, port; trailing dot ignored). The consent
+    covers the origin the person named; a www/apex or http/https redirect is another origin and stops the probe."""
     a, b = _origin(start), _origin(target)
-    if not a or not b:
-        return False
-    bare = lambda h: h[4:] if h.startswith("www.") else h  # noqa: E731
-    if bare(a[1]) != bare(b[1]):
-        return False
-    return (a[0], a[2]) == (b[0], b[2]) or ((a[0], a[2]) == ("http", 80) and (b[0], b[2]) == ("https", 443))
+    return bool(a) and a == b
 
 
 class Fetcher:

@@ -90,19 +90,18 @@ class Audit(unittest.TestCase):
 
     def test_bot_probe_stops_at_a_redirect_to_another_site(self):
         from zs_aeo.audit import BOTS, bot_matrix
-        for location in ("https://other.example/", "https://z.example:8443/", "http://z.example/"):
+        for location in ("https://other.example/", "https://z.example/", "https://z.example:8443/", "http://z.example/"):
             f, calls = self._redirecting_fetcher(location)
             bot_matrix(f, "https://www.z.example", probe=True)
             bot_calls = [u for u, ua in calls if ua in BOTS.values()]
             self.assertTrue(bot_calls, location)
             self.assertEqual(set(bot_calls), {"https://www.z.example/"}, location)  # never sent past the redirect
 
-    def test_bot_probe_follows_www_to_apex_on_the_same_origin(self):
-        from zs_aeo.audit import BOTS, bot_matrix
-        f, calls = self._redirecting_fetcher("https://z.example./")
-        _, matrix = bot_matrix(f, "https://www.z.example", probe=True)
-        self.assertIn("https://z.example./", {u for u, ua in calls if ua in BOTS.values()})
-        self.assertTrue(all(v["http_status"] == 200 for v in matrix.values()))
+    def test_bot_probe_follows_a_redirect_only_on_the_exact_origin(self):
+        from zs_aeo.http import same_site
+        self.assertTrue(same_site("https://www.z.example/", "https://www.z.example./a"))
+        for other in ("https://z.example/", "http://www.z.example/", "https://www.z.example:8443/"):
+            self.assertFalse(same_site("https://www.z.example/", other), other)
 
     def test_abbreviated_consent_flag_is_refused(self):
         from zs_aeo import cli
