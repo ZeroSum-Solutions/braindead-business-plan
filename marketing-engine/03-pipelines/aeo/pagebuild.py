@@ -35,9 +35,46 @@ class PageError(ValueError):
     pass
 
 
+_REQUIRED_STR = ("site", "site_lastmod", "og_image")
+_REQUIRED_ORG_STR = ("@id", "name", "url", "description", "disambiguatingDescription")
+COPY_KEYS = ("hub_title", "hub_description", "hub_intro", "footer_blurb", "apply_text")
+
+
+def validate_org(data, label: str = "org") -> dict:
+    """Check every field the builders read, with its type, before any output is written."""
+    def bad(msg: str):
+        raise PageError(f"{label}: {msg}")
+
+    if not isinstance(data, dict):
+        bad("must be a JSON object")
+    for k in _REQUIRED_STR:
+        if not isinstance(data.get(k), str) or not data[k].strip():
+            bad(f"{k!r} must be a non-empty string")
+    pages = data.get("site_pages")
+    if not isinstance(pages, list) or not all(
+            isinstance(x, (list, tuple)) and len(x) == 2 and all(isinstance(y, str) and y for y in x) for x in pages):
+        bad("'site_pages' must be a list of [path, label] string pairs")
+    o = data.get("organization")
+    if not isinstance(o, dict):
+        bad("'organization' must be an object")
+    for k in _REQUIRED_ORG_STR:
+        if not isinstance(o.get(k), str) or not o[k].strip():
+            bad(f"organization.{k} must be a non-empty string")
+    logo = o.get("logo")
+    if not isinstance(logo, dict) or not isinstance(logo.get("url"), str) or not logo["url"]:
+        bad("organization.logo.url must be a non-empty string")
+    addr = o.get("address")
+    if not isinstance(addr, dict) or not isinstance(addr.get("addressLocality"), str) or not addr["addressLocality"]:
+        bad("organization.address.addressLocality must be a non-empty string")
+    copy_ = data.get("copy", {})
+    if not isinstance(copy_, dict) or any(k not in COPY_KEYS or not isinstance(v, str) for k, v in copy_.items()):
+        bad(f"'copy' must be an object of strings with keys from {', '.join(COPY_KEYS)}")
+    return data
+
+
 def load_org(path: str | Path | None = None) -> dict:
     """The shared Organization entity. No argument: the org.json beside this file (the default). A path
-    (the CLI's --org) must be a regular file holding a JSON object with the keys the builders read."""
+    (the CLI's --org) must be a regular file that passes validate_org. Nothing is kept between calls."""
     if path is None:
         return json.loads(ORG_FILE.read_text(encoding="utf-8"))
     p = Path(path).expanduser()
@@ -47,18 +84,28 @@ def load_org(path: str | Path | None = None) -> dict:
         data = json.loads(p.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise PageError(f"--org {path}: unreadable or not JSON ({exc})") from exc
-    missing = [k for k in ("organization", "site") if not isinstance(data, dict) or k not in data]
-    if missing:
-        raise PageError(f"--org {path}: missing key(s) {', '.join(missing)}")
-    return data
+    return validate_org(data, f"--org {path}")
 
 
-def use_org(path: str | Path | None) -> None:
-    """Point every later load_org() in this process at --org PATH; None keeps the default org.json."""
-    global ORG_FILE
-    if path is not None:
-        load_org(path)  # validate now, fail before any page is built
-        ORG_FILE = Path(path).expanduser()
+def org_copy(org: dict, key: str) -> str:
+    """Text the builders print around the facts. The org file's own `copy` entry wins; a file without it
+    gets neutral wording built from its name and city, never another client's text."""
+    given = (org.get("copy") or {}).get(key)
+    if given:
+        return given
+    name = org["organization"]["name"]
+    city = org["organization"]["address"]["addressLocality"]
+    site = org["site"]
+    return {
+        "hub_title": f"Answers from {name}",
+        "hub_description": f"Short answers to questions people ask about {name}, with the public source of every fact.",
+        "hub_intro": "Questions owners ask, with a short direct answer under each and the public source of every fact.",
+        "footer_blurb": f"{name} is based in {city}.",
+        "apply_text": (f"Site fixes for {site}. A person publishes these; nothing here has been posted.\n\n"
+                       "llms.txt, sitemap.xml, rss.xml, robots.txt: place at the site root.\n"
+                       "organization.jsonld: use it as the one shared Organization entity in the site head.\n"
+                       "Answer pages: publish pages/<slug>/index.html at /answers/<slug> only after a person ticks every row in claims.md.\n"),
+    }[key]
 
 
 def parse(md: str) -> dict:
@@ -181,6 +228,7 @@ def render_html(page: dict, org: dict, *, template: str) -> str:
             "OG_IMAGE": org["og_image"], "LOGO": org["organization"]["logo"]["url"],
             "PUBLISHED": meta["published"], "MODIFIED": meta["modified"], "JSONLD_SCRIPTS": ld_scripts(graph(page, org)),
             "BODY": "\n".join(body), "ORG_NAME": html.escape(org["organization"]["name"]),
+            "ORG_BLURB": html.escape(org_copy(org, "footer_blurb")),
             "ORG_CITY": html.escape(org["organization"]["address"]["addressLocality"])}
     out = template
     for k, v in subs.items():

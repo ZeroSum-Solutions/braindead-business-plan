@@ -6,6 +6,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+ORG_HELP = ("Organization JSON to use instead of the org.json beside pagebuild.py. Needs an explicit --out that is outside "
+            "any git checkout, so client identity never lands in tracked files")
 SUMMARY = "track AI answer visibility, pick gaps, build answer pages with evidence, lint them and check claims"
 
 
@@ -39,7 +41,7 @@ def register(parser) -> None:
     p.add_argument("--out", help="aeo output folder")
     p.add_argument("--preview-origin", default="http://aeo-preview.example:8099",
                    help="origin written into the local preview files (aeo.js refuses loopback names, so preview-check maps this name to 127.0.0.1)")
-    p.add_argument("--org", help="Organization JSON to use instead of the org.json beside pagebuild.py")
+    p.add_argument("--org", help=ORG_HELP)
     p.set_defaults(func=cmd_build)
 
     p = sub.add_parser("lint", help="check pages: question headings, 40-60 word answers, JSON-LD, claims, banned words")
@@ -47,7 +49,7 @@ def register(parser) -> None:
     p.add_argument("--out", help="aeo output folder")
     p.add_argument("--require-tick", action="store_true", help="also fail while a person's tick is missing")
     p.add_argument("--json", action="store_true")
-    p.add_argument("--org", help="Organization JSON to use instead of the org.json beside pagebuild.py")
+    p.add_argument("--org", help=ORG_HELP)
     p.set_defaults(func=cmd_lint)
 
     p = sub.add_parser("evidence-check", help="re-find every evidence quote in its stored snapshot and check the SHA-256")
@@ -71,11 +73,12 @@ def register(parser) -> None:
 
     p = sub.add_parser("site-fixes", help="write the site-wide fixes (llms.txt, RSS, sitemap lastmod, entity text) with real URLs")
     p.add_argument("--out", help="aeo output folder")
-    p.add_argument("--org", help="Organization JSON to use instead of the org.json beside pagebuild.py")
+    p.add_argument("--org", help=ORG_HELP)
     p.set_defaults(func=cmd_site_fixes)
 
     p = sub.add_parser("package", help="write review.json, rights.json, HUMAN-needed.json and manifest.json for the aeo output folder")
     p.add_argument("--out", help="aeo output folder")
+    p.add_argument("--org", help=ORG_HELP)
     p.set_defaults(func=cmd_package)
 
     parser.set_defaults(func=lambda a: (parser.print_help(), 2)[1])
@@ -188,15 +191,32 @@ def cmd_gaps(args) -> int:
 
 
 # ---- build / lint / evidence / claims / preview / fixes ----------------------------------------
-def _use_org(args) -> None:
+def _inside_checkout(path: Path) -> bool:
+    p = path.resolve()
+    return any((q / ".git").exists() for q in (p, *p.parents))
+
+
+def _org(args) -> dict | None:
+    """The Organization for this command: None means the shipped default. A custom one is loaded here and
+    passed on explicitly; nothing is kept in the process afterwards."""
     from aeo import pagebuild
-    pagebuild.use_org(getattr(args, "org", None))
+    given = getattr(args, "org", None)
+    if given is None:
+        return None
+    if not getattr(args, "out", None):
+        raise SystemExit("error: --org needs an explicit --out folder outside any git checkout")
+    if _inside_checkout(Path(args.out)):
+        raise SystemExit(f"error: --out {args.out} is inside a git checkout; --org output must not be tracked")
+    try:
+        return pagebuild.load_org(given)
+    except pagebuild.PageError as exc:
+        raise SystemExit(f"error: {exc}")
 
 
 def cmd_build(args) -> int:
-    _use_org(args)
+    org = _org(args)
     from aeo import build
-    res = build.build_all(_out(args), preview_origin=args.preview_origin)
+    res = build.build_all(_out(args), preview_origin=args.preview_origin, org=org)
     for p in res["pages"]:
         print(f"built {p}")
     print(f"preview site: {res['preview']} ({res['files']} files)")
@@ -204,14 +224,14 @@ def cmd_build(args) -> int:
 
 
 def cmd_lint(args) -> int:
-    _use_org(args)
+    org = _org(args)
     from aeo import lint
     out = _out(args)
     dirs = [Path(p) for p in args.pages] or lint.page_dirs(out)
     if not dirs:
         print("no pages found", file=sys.stderr)
         return 2
-    results = [lint.lint_page(d, out_root=out, require_tick=args.require_tick) for d in dirs]
+    results = [lint.lint_page(d, out_root=out, require_tick=args.require_tick, org=org) for d in dirs]
     if args.json:
         print(json.dumps(results, indent=1))
     else:
@@ -258,9 +278,9 @@ def cmd_preview(args) -> int:
 
 
 def cmd_site_fixes(args) -> int:
-    _use_org(args)
+    org = _org(args)
     from aeo import build
-    res = build.site_fixes(_out(args))
+    res = build.site_fixes(_out(args), org=org)
     for f in res:
         print(f"wrote {f}")
     return 0
@@ -268,6 +288,7 @@ def cmd_site_fixes(args) -> int:
 
 def cmd_package(a) -> int:
     from aeo import package
+    _org(a)  # same guard: a custom org needs an --out outside any checkout
     out = Path(a.out) if getattr(a, "out", None) else _root() / "07-outputs" / "acceptance-01" / "aeo"
-    print(json.dumps(package.run(_root(), out), indent=2))
+    print(json.dumps(package.run(_root(), out, org_file=Path(a.org) if getattr(a, "org", None) else None), indent=2))
     return 0

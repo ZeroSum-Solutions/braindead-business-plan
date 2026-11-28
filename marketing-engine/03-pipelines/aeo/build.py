@@ -35,16 +35,16 @@ def hub_html(pages: list[dict], org: dict, origin: str) -> str:
         f'<span class="d">{html.escape(p["meta"]["description"])}</span></li>' for p in pages)
     o = org["organization"]
     ld = {"@context": "https://schema.org", "@graph": [
-        o, {"@type": "WebPage", "@id": f"{origin}/#webpage", "url": f"{origin}/", "name": "Answers from Zero Sum Solutions",
-            "description": "Short answers to questions owners ask about fixing one costly workflow inside software they already pay for.",
+        o, {"@type": "WebPage", "@id": f"{origin}/#webpage", "url": f"{origin}/", "name": pagebuild.org_copy(org, "hub_title"),
+            "description": pagebuild.org_copy(org, "hub_description"),
             "inLanguage": "en-US", "about": {"@id": o["@id"]}, "publisher": {"@id": o["@id"]}}]}
-    subs = {"TITLE": "Answers from Zero Sum Solutions",
-            "DESCRIPTION": "Short answers to questions owners ask about fixing one costly workflow inside software they already pay for.",
+    subs = {"TITLE": html.escape(pagebuild.org_copy(org, "hub_title")),
+            "DESCRIPTION": html.escape(pagebuild.org_copy(org, "hub_description"), quote=True),
             "CANONICAL": f"{origin}/", "SITE_NAME": html.escape(o["name"]), "OG_IMAGE": org["og_image"],
             "JSONLD_SCRIPTS": pagebuild.ld_scripts(ld), "LIST": items,
             "LOGO": o["logo"]["url"], "ORG_NAME": html.escape(o["name"]),
-            "ORG_CITY": html.escape(o["address"]["addressLocality"]), "H1": "Answers from Zero Sum Solutions",
-            "INTRO": "Questions owners ask, with a short direct answer under each and the public source of every fact."}
+            "ORG_CITY": html.escape(o["address"]["addressLocality"]), "H1": html.escape(pagebuild.org_copy(org, "hub_title")),
+            "INTRO": html.escape(pagebuild.org_copy(org, "hub_intro"))}
     out = _tpl("hub-page.html")
     for k, v in subs.items():
         out = out.replace("{{" + k + "}}", v)
@@ -53,9 +53,9 @@ def hub_html(pages: list[dict], org: dict, origin: str) -> str:
     return out
 
 
-def build_all(out: Path, *, preview_origin: str) -> dict:
+def build_all(out: Path, *, preview_origin: str, org: dict | None = None) -> dict:
     from _lib.atomic import atomic_write_text
-    org = pagebuild.load_org()
+    org = org if org is not None else pagebuild.load_org()
     tpl = _tpl("answer-page.html")
     built = []
     pages = []
@@ -80,10 +80,10 @@ def build_all(out: Path, *, preview_origin: str) -> dict:
     return {"pages": built, "preview": str(prev), "files": n}
 
 
-def site_fixes(out: Path) -> list[str]:
+def site_fixes(out: Path, org: dict | None = None) -> list[str]:
     """Files for the live site (real URLs). A person publishes them; nothing here posts anything."""
     from _lib.atomic import atomic_write_text
-    org = pagebuild.load_org()
+    org = org if org is not None else pagebuild.load_org()
     pages = [p for _, p in load_pages(out)]
     d = out / "site-fixes"
     files = {
@@ -92,13 +92,7 @@ def site_fixes(out: Path) -> list[str]:
         "rss.xml": pagebuild.rss_xml(pages, org),
         "robots.txt": pagebuild.robots_txt(org),
         "organization.jsonld": json.dumps({"@context": "https://schema.org", **org["organization"]}, indent=2, ensure_ascii=False) + "\n",
-        "APPLY.txt": (
-            "Site fixes for zerosumsolutions.com, found by 'npx aeo.js@latest check' on 2026-11-19 (score 73).\n"
-            "A person publishes these (Meagan, ZAB-69). Nothing here has been posted.\n\n"
-            "llms.txt, sitemap.xml, rss.xml, robots.txt: place at the site root. The sitemap adds lastmod to every URL.\n"
-            "organization.jsonld: replace the one-line ProfessionalService block in the site head with this shared entity. It adds\n"
-            "an @id, a logo, sameAs and a disambiguating sentence so engines do not confuse the studio with other 'Zero Sum' names.\n"
-            "Answer pages: publish pages/<slug>/index.html at /answers/<slug> only after a person ticks every row in claims.md.\n"),
+        "APPLY.txt": pagebuild.org_copy(org, "apply_text"),
     }
     written = []
     for name, text in files.items():
