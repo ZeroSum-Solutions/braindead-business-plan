@@ -1,7 +1,7 @@
 # Ticket 10 — Timeline ops, undo and redo, fix log
 
 Tier: **High** (real timeline writes, undo/redo), per `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/constraints.md`. Phase 2. Estimate 1.5 d.
-Blocked by: 08. Blocks: 11, 12.
+Blocked by: 08, 09. Blocks: 11, 12.
 Read: A4 and L8 in `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/05-spec.md`; BUILD-SPEC §5; `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/04-risk-review.md` fix 4.
 
 ## Build

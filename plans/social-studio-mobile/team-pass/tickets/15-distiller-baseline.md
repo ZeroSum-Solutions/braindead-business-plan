@@ -17,4 +17,4 @@ Read: R2, R3, K1 and §5 gate in `/Users/zero-suminc./projects/zs-agent-business
 `python3 -m unittest discover -s bridge/tests -p test_distill.py` passes (gate and cadence cases apart, and the read endpoint returns labelled rows and accepts no writes); the day-1 replay equals the baseline EDL; `git -C /Users/zero-suminc./projects/social-studio-engine status --porcelain --untracked-files=all` is empty after the learn run.
 
 ## Created by this ticket
-`test_distill.py` and `overrides.json` are created by this ticket.
+`test_distill.py`, `overrides.json` and the read endpoint `GET /v1/learn/summary` are created by this ticket.

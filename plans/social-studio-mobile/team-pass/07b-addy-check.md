@@ -48,10 +48,10 @@ HOLD
 
 ## Board close-out (2026-11-28)
 
-The verify pass ended HOLD on changes 2, 4 and 5. The two-bounce cap bars another round, so the board applied the named fixes directly:
+The verify pass ended HOLD on changes 2, 4 and 5. The two-bounce cap bars another round, so the board wrote and applied fixes for the defects Addy named (the fixes are the board's design, not Addy's):
 - Ticket 03: the script path is quoted; the day-01 check lists `v1` and `v2` and checks tracked files are unmodified.
-- Ticket 02: the ignore rule covers new `real-footage-*` lanes only; the 38 tracked day-01 files stay tracked and unmodified.
+- Ticket 02: the ignore rule stays `real-footage*/`; the 38 tracked day-01 files stay tracked and must be unmodified.
 - Tickets 15 and 17: ticket 15 now creates the read endpoint `GET /v1/learn/summary` that ticket 17 uses.
-- Tickets 08 and 09: the Done-tap-to-first-captioned-frame timing moved to ticket 09, where the player exists. Ticket 08 logs the bridge-side time.
+- Tickets 08 and 09: the Done-tap-to-first-captioned-frame timing moved to ticket 09, where the player exists. Ticket 08 logs the bridge-side time. Ticket 09 is now High and blocks ticket 10, so the 60 s gate cannot be skipped.
 - Ticket 14: the done check names changed caption, changed media and changed destination as three cases.
 Addy has not re-read these edits. Lauren's verify pass was PASS.

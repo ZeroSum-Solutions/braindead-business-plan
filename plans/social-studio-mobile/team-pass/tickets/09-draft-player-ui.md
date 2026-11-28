@@ -1,7 +1,7 @@
 # Ticket 09 — Draft player, progress, accessible controls, device loop
 
-Tier: **Medium** (UI on fixtures, caption painter, progress, accessibility), per `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/constraints.md`. Phase 1. Estimate 1 d.
-Blocked by: 08. Blocks: 13.
+Tier: **High** (the timed 60 s gate runs on three real takes; the rest is UI on fixtures, caption painter, progress, accessibility), per `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/constraints.md`. Phase 1. Estimate 1 d.
+Blocked by: 08. Blocks: 10, 13.
 Read: `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/constraints.md` (accessibility); `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/04-risk-review.md` fix 3.
 
 ## Build
