@@ -13,6 +13,7 @@ Exit codes: 0 done, 75 stopped by budget, CAPTCHA, block or sign-in redirect, 2 
 import argparse
 import contextlib
 import datetime
+import fcntl
 import json
 import os
 import re
@@ -108,7 +109,7 @@ PROBE_JS = """() => ({
   recaptcha: document.querySelectorAll('iframe[src*="recaptcha"], .g-recaptcha, [data-sitekey]').length > 0,
   form: !!document.querySelector('#captcha-form'),
   results: !!document.querySelector('#search, #rso'),
-  jscheck: document.documentElement.innerHTML.includes('/httpservice/retry/enablejs'),
+  jscheck: [...document.querySelectorAll('a[href*="/httpservice/retry/enablejs"]')].some(a => a.offsetParent !== null),
   text: ((document.body && document.body.innerText) || '').slice(0, 3000)})"""
 UNUSUAL = re.compile(r"unusual traffic|our systems have detected", re.I)
 CONSENT_TEXT = re.compile(r"before you continue to google|before you continue", re.I)
@@ -160,12 +161,11 @@ def classify_page(url, text, status=200, recaptcha=False, form=False, results=Fa
     u = urlsplit(url or "")
     host, path = (u.hostname or "").lower().rstrip("."), u.path or ""
     head = (text or "")[:3000]
-    if path.startswith("/httpservice/retry/enablejs") or (jscheck and not results and not recaptcha and not form
-                                                          and not path.startswith("/sorry") and status != 429):
+    if (path.startswith("/sorry") or (path.startswith("/httpservice/retry") and not path.startswith("/httpservice/retry/enablejs"))
+            or status == 429 or recaptcha or form or (not results and UNUSUAL.search(head))):
+        return "captcha"   # every CAPTCHA signal wins over the JS-check "blocked" below
+    if path.startswith("/httpservice/retry/enablejs") or (jscheck and not results):
         return "blocked"   # the JS-check page: not a CAPTCHA, never trips the budget
-    if (path.startswith("/sorry") or path.startswith("/httpservice/retry") or status == 429 or recaptcha or form
-            or (not results and UNUSUAL.search(head))):
-        return "captcha"
     if host == "accounts.google.com":
         return "signin_redirect"
     if not status or status >= 400:
@@ -379,6 +379,62 @@ def stale_grant(grant, today=None):
     return d not in ok
 
 
+class CaptureLock:
+    """One cross-process lock from before `take` to after the grant closes: captures run one at a time, so a CAPTCHA
+    recorded by one is seen by the next before it navigates."""
+
+    def __init__(self):
+        self.fd = None
+
+    @staticmethod
+    def path():
+        d = None if GOOGLE_RUN[0] else os.environ.get("ZS_GOOGLE_BUDGET_DIR")
+        if d:   # a loopback run keeps its lock in its isolated budget dir
+            return Path(d) / "google-capture.lock"
+        return Path.home() / ".local" / "state" / "zs-aeo" / "google-capture.lock"
+
+    def acquire(self):
+        if self.fd is not None:
+            return
+        p = self.path()
+        p.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(p, os.O_RDWR | os.O_CREAT, 0o600)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+        except BaseException:
+            os.close(fd)
+            raise
+        self.fd = fd
+
+    def release(self):
+        if self.fd is not None:
+            os.close(self.fd)   # also drops the flock
+            self.fd = None
+
+
+LOCK = CaptureLock()
+
+
+def cooldown_active():
+    """True when the budget reports a cool-down that has not ended. An unreadable status raises BudgetError (fail closed)."""
+    try:
+        r = budget("status", "--json")
+        if r.returncode != 0:
+            raise BudgetError(f"zs-google-budget status exited {r.returncode}: {r.stderr.strip()[:200]}")
+        until = json.loads(r.stdout).get("cooldown_until")
+    except (OSError, subprocess.SubprocessError, ValueError, AttributeError) as e:
+        raise BudgetError(f"zs-google-budget status unreadable: {e}")
+    if until in (None, ""):
+        return False
+    try:
+        end = datetime.datetime.fromisoformat(str(until).replace("Z", "+00:00"))
+        if end.tzinfo is None:
+            end = end.replace(tzinfo=datetime.timezone.utc)
+        return end > datetime.datetime.now(datetime.timezone.utc)
+    except ValueError:
+        return True   # a cool-down value we cannot read still counts as active
+
+
 def take(job_id, priority):
     """Token string, or None when the budget refuses (exit 75). Any other failure raises BudgetError."""
     try:
@@ -440,7 +496,7 @@ def new_context(browser):
     return browser.new_context(locale="en-US", accept_downloads=False)
 
 
-MAX_CHALLENGE_NAVS = 2
+MAX_CHALLENGE_NAVS = 1   # each hop is a second request to Google and takes its own grant
 
 
 class NavGuard:
@@ -448,8 +504,9 @@ class NavGuard:
     most MAX_CHALLENGE_NAVS Google JS-check hops: the same host's /search with the granted `q` (other params may
     differ) or its /httpservice/retry/enablejs path."""
 
-    def __init__(self, ctx, page, url=""):
+    def __init__(self, ctx, page, url="", regrant=lambda: True):
         self.open, self.blocked, self.extra = True, 0, 0
+        self.regrant = regrant
         g = urlsplit(url)
         self.netloc, self.q = g.netloc.lower(), (parse_qs(g.query).get("q") or [""])[0]
         page.route("**/*", self._route)
@@ -467,7 +524,7 @@ class NavGuard:
     def _route(self, route):
         req = route.request
         if not self.open and req.is_navigation_request() and req.frame == self.page.main_frame:
-            if self.extra < MAX_CHALLENGE_NAVS and self.allowed(req.url):
+            if self.extra < MAX_CHALLENGE_NAVS and self.allowed(req.url) and self.regrant():
                 self.extra += 1
                 route.continue_()
                 return
@@ -647,7 +704,7 @@ def attempt(label, fn, errors):
         return None
 
 
-def capture_one(browser, url, cell, run, names, surface, close=lambda state: None):
+def capture_one(browser, url, cell, run, names, surface, close=lambda state: None, regrant=lambda: True):
     """Open a new context, load the page once, expand, read it. Returns the result row.
     The grant is closed (`close(state)`) as soon as the state is known and BEFORE any evidence is written; a CAPTCHA
     closes it the moment it shows. Each artifact write is separate and best-effort for a stop state."""
@@ -655,13 +712,13 @@ def capture_one(browser, url, cell, run, names, surface, close=lambda state: Non
     ctx = new_context(browser)
     try:
         page = ctx.new_page()
-        nav = NavGuard(ctx, page, url)
+        nav = NavGuard(ctx, page, url, regrant)
         resp = page.goto(url, wait_until="domcontentloaded", timeout=30000)
         nav.lock()
         settle = int(os.environ.get("ZS_CAPTURE_SETTLE_MS", "2500"))
         page.wait_for_timeout(settle)
         try:
-            maybe_js = page.evaluate("document.documentElement.innerHTML.includes('/httpservice/retry/enablejs')")
+            maybe_js = bool(page.evaluate(PROBE_JS)["jscheck"])   # the visible JS-check state, not a <noscript> link
         except Exception:
             maybe_js = True   # the page was mid-navigation
         if nav.extra or maybe_js:
@@ -821,6 +878,45 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
         with sigterm_blocked():
             if not finish(token, budget_outcome(state)):
                 close_ok[0] = False
+        LOCK.release()
+
+    stop_flag = [None]
+
+    def regrant():
+        """A JS-check reload is a second request to Google: it needs its own grant. The first grant closes as an
+        error; the new one is taken under the same lock and cool-down check. False means no reload."""
+        nonlocal token
+        try:
+            with sigterm_blocked():
+                if token is None or closed[0]:
+                    return False
+                closed[0] = True
+                old, token = token, None
+                if not finish(old, "error"):
+                    close_ok[0] = False
+                    stop_flag[0] = "fail"
+                    return False
+                new = take(job["job_id"], job["priority"])
+                if new is None:
+                    stop_flag[0] = "stop"
+                    return False
+                try:
+                    cooling = cooldown_active()
+                except BudgetError:
+                    finish(new, "error")
+                    stop_flag[0] = "fail"
+                    return False
+                if cooling:
+                    finish(new, "error")
+                    stop_flag[0] = "stop"
+                    return False
+                token = new
+                closed[0] = False
+                return True
+        except Exception as e:
+            print(f"regrant failed: {e}", file=out)
+            stop_flag[0] = "fail"
+            return False
 
     try:
         for p in job["prompts"]:
@@ -829,6 +925,11 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                 if (s, run_no, pid) in done:
                     print(f"skip {s} prompt {pid}: already scored", file=out)
                     continue
+                try:
+                    LOCK.acquire()
+                except OSError as e:
+                    print(f"capture lock unavailable: {e}", file=out)
+                    return EX_FAIL
                 with sigterm_blocked():   # a grant and its "open" flag change hands together
                     try:
                         token = take(job["job_id"], job["priority"])
@@ -839,11 +940,23 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                         print("budget refused; job stopped, stays queued", file=out)
                         return EX_STOP
                     closed[0], close_ok[0] = False, True
+                try:   # a cool-down that started after the grant was queued: do not query. The budget has no "not run"
+                    cooling = cooldown_active()   # outcome, so the grant closes as `error` (it still counts as used).
+                except BudgetError as e:
+                    close("error")
+                    token = None
+                    print(f"budget error: {e}", file=out)
+                    return EX_FAIL
+                if cooling:
+                    close("error")
+                    token = None
+                    print("cool-down is active after the grant; no query sent; job stopped", file=out)
+                    return EX_STOP
                 t0 = time.monotonic()
                 names = {"full": f"shots/{s}-run{run_no}/{pid}.full.png", "crop": f"shots/{s}-run{run_no}/{pid}.crop.png",
                          "html": f"raw/{s}-run{run_no}/{pid}.html"}
                 try:
-                    row = capture_one(browser, search_url(base_url, p["q"], s, hl, gl), cell, run, names, s, close)
+                    row = capture_one(browser, search_url(base_url, p["q"], s, hl, gl), cell, run, names, s, close, regrant)
                 except Exception as e:  # any other error: an unscored row
                     row = failed_row(e, t0)
                 close(row["state"])   # no-op when capture_one already closed it
@@ -860,6 +973,9 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                 if not close_ok[0]:
                     loud("the budget call that closes the grant FAILED; stopping with an error")
                     return EX_FAIL
+                if stop_flag[0]:
+                    print("budget stop after a JS-check reload grant; stopping", file=out)
+                    return EX_STOP if stop_flag[0] == "stop" else EX_FAIL
                 if row["state"] == "captcha":
                     print("CAPTCHA: budget stop recorded; stopping", file=out)
                     return EX_STOP
