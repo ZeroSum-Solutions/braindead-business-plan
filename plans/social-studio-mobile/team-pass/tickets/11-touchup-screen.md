@@ -1,7 +1,7 @@
 # Ticket 11 — Touch-up screen, pause and filler list
 
 Tier: **High** (real timeline writes on user media), per `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/constraints.md`. Phase 2. Estimate 1.25 d.
-Blocked by: 10. Blocks: none.
+Blocked by: 10. Blocks: 14.
 Read: A5 and S1 in `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/05-spec.md`; PLAN §§6.3, 8.4.
 
 ## Build

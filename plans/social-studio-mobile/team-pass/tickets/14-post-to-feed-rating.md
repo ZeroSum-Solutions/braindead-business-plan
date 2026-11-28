@@ -1,7 +1,7 @@
 # Ticket 14 — Post to local feed and rating
 
 Tier: **High** (approval snapshot, feed pinning, rating writes), per `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/constraints.md`. Phase 4. Estimate 1 d.
-Blocked by: 12. Blocks: 15.
+Blocked by: 11, 12. Blocks: 15.
 Read: A4 and L12 in `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/05-spec.md`; BUILD-SPEC §8.
 
 ## Build

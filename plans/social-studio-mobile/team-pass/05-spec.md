@@ -74,7 +74,7 @@ DECISION Rick: real filming starts at the end of phase 2, one video a day for th
 - **L12** `B` L96 → "The digest is `gate/envelope.py` `digest()` over an envelope with `payload.caption`, `destination = <platform>:<account>` and `files` hashed by the bridge from the stored draft or master. The phone's `video_sha256` is not trusted." One fixed test vector. Do not use `verify/decisions.py` or `intel/approval.py`.
 - **L13** `B` §9: replace the table list with `bridge/migrations/0001.sql`, `PRAGMA user_version=1`, and a test that applies it to an empty database.
 - **L14** `B` §10 "Prints" → "exits non-zero when a warm engine step exceeds 30 s, a master exceeds 5 min, the live-tree hash changes, or a step is missing". Cold = new process; warm = second job in the same process. Live-tree hash = `git ls-files` content hash plus (path, size, mtime) of ignored files.
-- **L15** `P` L95 "ffmpeg 9.0.2" → "the versions in the social-studio branch's own `versions.lock.json` (installed: ffmpeg 9.1, whisper-cli 1.9.6)"; one reviewed commit on that branch only.
+- **L15** `P` L95 "ffmpeg 9.0.2" → "the versions in the social-studio branch's own `02-stack/versions.lock.json` (installed: ffmpeg 9.1, ffprobe 9.1, whisper-cli 1.9.6)"; one reviewed commit on that branch only.
 - **L16** `P` §5.1: add `social-studio/ENGINE_PIN` (SHA), `checks/known-failures.txt` (`test_review_fixes.py:259 test_intact_pack_verifies`), `checks/fixtures.sha256`, and `scripts/verify.sh` as in `03-verify.proposal.sh`.
 
 ### Addy (`04-risk-review.md`)

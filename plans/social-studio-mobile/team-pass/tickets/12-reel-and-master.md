@@ -14,7 +14,7 @@ Read: A1, A3, A4 in `/Users/zero-suminc./projects/zs-agent-business-wt/social-st
 - No private payload reaches a provider call, a log or Git.
 
 ## Done check
-`python3 -m unittest discover -s bridge/tests -p test_master.py` passes; `bridge/.venv/bin/python bridge/scripts/phase0.py` exits 0 with the master and fallback times and an unchanged live-tree hash after a draft and a master. Device step: the master plays; a forced QC failure shows the label. Then Devin films the three real videos.
+`python3 -m unittest discover -s bridge/tests -p test_master.py` passes; `bridge/.venv/bin/python bridge/scripts/phase0.py` exits 0 with the master and fallback times and an unchanged live-tree hash after a draft and a master. Device step: the master plays; a forced QC failure shows the label. Devin films the three real videos only after tickets 11 and 12 are both done.
 
 ## Created by this ticket
 `test_master.py` and the Reel endpoints are created by this ticket.

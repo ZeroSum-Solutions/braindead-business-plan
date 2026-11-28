@@ -1,7 +1,7 @@
 # Ticket 17 — Learn tab with two charts (fixture UI)
 
 Tier: **Medium** (read-only charts behind the reviewed endpoint of ticket 15), per `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/constraints.md`. Phase 5. Estimate 0.5 d.
-Blocked by: 15. Blocks: none.
+Blocked by: 15, 16. Blocks: none.
 Read: PLAN §8.6; `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/constraints.md` (accessibility).
 
 ## Build

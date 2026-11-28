@@ -1,7 +1,7 @@
 # Ticket 16 — Revert, change log, freeze
 
 Tier: **High** (mutation and revert of real overrides), per `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/constraints.md`. Phase 5. Estimate 0.75 d.
-Blocked by: 15. Blocks: none.
+Blocked by: 15. Blocks: 17.
 Read: PLAN §9.2; `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/05-spec.md` §5.
 
 ## Build

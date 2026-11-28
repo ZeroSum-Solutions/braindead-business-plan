@@ -15,7 +15,7 @@ Read: `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass
 - Audio and video `start_time` differ by under 33 ms.
 
 ## Done check
-`xcrun devicectl list devices` prints `available` for the phone. For each camera's clip, `ffprobe` shows h264, yuv420p, 1080x1920, 30 fps, aac, 1 channel, 48000; `bin/engine cut swap-footage '/Users/zero-suminc./Library/Application Support/Social Studio/captures/<clip>' --day 60 --lane real-footage-ss-p0` ingests it with no re-encode (about 0.2 s). `scripts/verify.sh --ticket 05` exits 0 (install and capture only). Owner step: connect and unlock the iPhone, tap Trust, record 30 s on each camera saying one two three with a clap (10 min).
+`xcrun devicectl list devices` prints `available` for the phone. For each camera's clip, `ffprobe` shows h264, yuv420p, 1080x1920, 30 fps, aac, 1 channel, 48000; `bin/engine cut swap-footage '/Users/zero-suminc./Library/Application Support/Social Studio/captures/<clip>' --day 60 --lane real-footage-ss-p0` copies it in; then `cut.ingest.ingest()` on day 60, run in a child process (`uv run --no-project --python 3.12 python -c …`), reports no normalisation (`swap-footage` alone does not test this). `scripts/verify.sh --ticket 05` exits 0 (install and capture only). Owner step: connect and unlock the iPhone, tap Trust, record 30 s on each camera saying one two three with a clap (10 min).
 
 ## Created by this ticket
 The bundle ID, capture view and `checks/05.sh` are created by this ticket.

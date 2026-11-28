@@ -5,7 +5,7 @@ Blocked by: 02. Blocks: 06, 08.
 Read: §4 L14, A3 and §5 of `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio-team-pass/plans/social-studio-mobile/team-pass/05-spec.md`; BUILD-SPEC §10.
 
 ## Build
-- Create `bridge/scripts/phase0.py`. Each engine step runs in a child process (`uv run --no-project --python 3.12 python -m …`) with `ZS_CUT_LANE` and `ZS_ENGINE_ROOT` set only there.
+- Create `bridge/scripts/phase0.py` with an optional `--fixture <path>` (default `sdr60.mov`), as `verify.sh --tier mac` calls it. Each engine step runs in a child process (`uv run --no-project --python 3.12 python -m …`) with `ZS_CUT_LANE` and `ZS_ENGINE_ROOT` set only there.
 - Fixture day 70 in lane `real-footage-ss-p0`: `bin/engine cut swap-footage <sdr60.mov> --day 70 --script <fixture script.json> --lane real-footage-ss-p0`, then `cut run --day 70 --no-model --local-only --lane real-footage-ss-p0`. Log cold, warm and busy runs (busy = a master running; the draft waits, then goes next), cache hit, aligner, upload and queue-wait seconds, and the slowest stage.
 - L1 round trip: `cut studio --day 70`, `cut where --day 70 --at 5-8`, `cut studio-apply --day 70 --dry-run`, each with `--lane real-footage-ss-p0`. Compare with the fixture EDL.
 - Pad regression: `bin/engine cut replay --day 70 --lane real-footage-ss-p0` matches; PRE_ROLL 0.25 and LINE_PAD 0.12 unchanged.

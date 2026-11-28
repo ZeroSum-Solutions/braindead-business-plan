@@ -18,7 +18,7 @@ Rick cut the approval-hash demo. Addy and Lauren need Post to pin the exact vide
 - Funnel on port 10000 is the Claude proxy; left alone. The bridge uses tailnet Serve only.
 - First cut removes pauses and fillers, as a list that restores in one tap.
 - App Store plus Hacker News is enough research.
-- The build branch keeps its own `versions.lock.json` for ffmpeg and whisper-cli.
+- The build branch keeps its own `versions.lock.json` for ffmpeg, ffprobe and whisper-cli.
 - The bridge runs on this MacBook Pro, lid open, on power.
 - Capture is 8-bit H.264, 30 fps, mono AAC 48 kHz.
 - Transcription takes 16 to 19 s for a 58 s clip.
