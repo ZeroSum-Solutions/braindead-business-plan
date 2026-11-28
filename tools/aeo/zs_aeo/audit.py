@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 from urllib.parse import urljoin, urlsplit
 
 from .htmlparse import analyze_page
-from .http import Fetcher
+from .http import Fetcher, check_interval, pace_key
 
 BOTS = {  # name -> user-agent string used for the real fetch
     "GPTBot": "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)",
@@ -167,11 +167,16 @@ def markdown_negotiation(fetch: Fetcher, base: str):
         twin.status == 200 and twin.body.strip() != "" and not twin.body.lstrip()[:15].lower().startswith(("<!doctype", "<html")))
 
 
-def parse_robots(text: str):
-    """RFC 9309 groups: {agent (lowercase): [(allow, pattern)]}. Consecutive user-agent lines share a
-    group; groups that name the same agent are merged."""
-    groups, agents, rules, last_ua = {}, [], None, False
-    for raw in text.splitlines():
+GROUP_RULES = ("allow", "disallow", "crawl-delay")  # other records (Sitemap, Host, ...) neither join nor end a group
+OWN_AGENTS = ("zs-aeo", "*")
+MAX_DELAY_SEEN = 1e9  # an absurd Crawl-delay is kept as this, so it is still reported and capped
+
+
+def _records(text: str):
+    """(key, value, group) for each line that matters; group = (agent set, rule list) of its RFC 9309 group,
+    shared by all its lines, so the walk is linear in the file size."""
+    group, last_ua = (set(), []), False
+    for raw in text.lstrip("\ufeff").splitlines():
         line = raw.split("#", 1)[0].strip()
         if ":" not in line:
             continue
@@ -179,16 +184,90 @@ def parse_robots(text: str):
         k = k.lower()
         if k == "user-agent":
             if not last_ua:
-                agents, rules = [], []
-            agents.append(v.lower())
-            groups.setdefault(v.lower(), [])
+                group = (set(), [])
+            group[0].add(v.lower())
             last_ua = True
-        else:
+            yield k, v.lower(), group
+        elif k in GROUP_RULES:
             last_ua = False
-            if k in ("allow", "disallow") and rules is not None and v:
-                for ag in agents:
-                    groups[ag].append((k == "allow", v))
-    return groups
+            yield k, v, group
+
+
+def parse_robots(text: str):
+    """RFC 9309 groups: {agent (lowercase): [(allow, pattern)]}. Consecutive user-agent lines share a
+    group; groups that name the same agent are merged."""
+    lists = {}  # agent -> the rule lists of its groups (each list stored once, shared by the group's agents)
+    for k, v, (agents, rules) in _records(text):
+        if k == "user-agent":
+            mine = lists.setdefault(v, [])
+            if not any(r is rules for r in mine[-1:]):
+                mine.append(rules)
+        elif k in ("allow", "disallow") and v:
+            rules.append((k == "allow", v))
+    return {ag: ls[0] if len(ls) == 1 else [x for r in ls for x in r] for ag, ls in lists.items()}
+
+
+def parse_crawl_delay(text: str):
+    """Crawl-delay in seconds for the `zs-aeo` group, else the `*` group (the largest when a group repeats it);
+    None when neither sets a valid one."""
+    found = {}
+    for k, v, (agents, _) in _records(text):
+        if k != "crawl-delay":
+            continue
+        try:
+            d = float(v)
+        except ValueError:
+            continue
+        if not d >= 0 or (d == float("inf") and not v.isdigit()):  # negative, NaN, or an "inf" literal
+            continue
+        d = min(d, MAX_DELAY_SEEN) + 0.0
+        for ag in OWN_AGENTS:
+            if ag in agents:
+                found[ag] = max(found.get(ag, 0.0), d)
+    for ag in OWN_AGENTS:
+        if ag in found:
+            return found[ag]
+    return None
+
+
+def check_cap(crawl_delay_max) -> float:
+    """A Crawl-delay cap must be a number of seconds from 0 to http.MAX_INTERVAL."""
+    return check_interval(crawl_delay_max, "crawl_delay_max")
+
+
+def reset_pacing(fetch, base: str):
+    """Before an audit's first request: the audited site goes back to the fetcher default."""
+    if isinstance(getattr(fetch, "host_interval", None), dict):
+        fetch.host_interval.pop(pace_key(urlsplit(base).hostname or ""), None)
+
+
+def _pacing_warnings(p: dict) -> list:
+    if p.get("robots_crawl_delay") is not None and not p.get("applied"):
+        return [f"robots.txt asks for a Crawl-delay of {p['robots_crawl_delay']:g} s; this fetcher does not pace "
+                "requests, so the audit did not wait"]
+    if p.get("capped"):
+        return [f"robots.txt asks for a Crawl-delay of {p['robots_crawl_delay']:g} s; this audit waited "
+                f"{p['interval_used']:g} s between requests (--crawl-delay-max {p['cap']:g} s, default interval "
+                f"{p['default_interval']:g} s)"]
+    return []
+
+
+def apply_crawl_delay(fetch, base: str, robots, crawl_delay_max: float = 30.0) -> dict:
+    """Set the audited site's interval (apex and www share it, see http.pace_key): its Crawl-delay capped at
+    crawl_delay_max, never below the fetcher's default. Other sites keep the default."""
+    cap = check_cap(crawl_delay_max)
+    asked = parse_crawl_delay(robots.body) if robots.status == 200 else None
+    applied = isinstance(getattr(fetch, "host_interval", None), dict)
+    default = getattr(fetch, "min_interval", 0.0)
+    used = default if asked is None else max(default, min(asked, cap))
+    if applied:
+        keys = {pace_key(urlsplit(base).hostname or "")}
+        if robots.url and _site_key(robots.url) == _site_key(base):
+            keys.add(pace_key(urlsplit(robots.url).hostname or ""))
+        for key in keys - {""}:
+            fetch.host_interval[key] = used
+    return {"robots_crawl_delay": asked, "cap": cap, "default_interval": default, "interval_used": used,
+            "applied": applied, "capped": applied and asked is not None and used < asked}
 
 
 def _rule_match(pattern: str, path: str) -> bool:
@@ -217,14 +296,19 @@ def robots_allows(groups: dict, agent: str, path: str = "/") -> bool:
     return True if best is None else best[1]
 
 
-def bot_matrix(fetch: Fetcher, base: str, probe: bool = False):
+def bot_matrix(fetch: Fetcher, base: str, probe: bool = False, crawl_delay_max: float = 30.0, pacing: dict = None):
     """robots.txt per RFC 9309: 4xx = no restrictions; 5xx or unreachable = everything disallowed.
 
     The live fetch per bot user agent (14 requests that claim to be GPTBot, Googlebot and others) runs only
     when probe is True, which the CLI sets only with --bot-probe-with-written-consent. Without it the matrix is
     robots.txt only and http_status is None: a site owner who did not agree to it must not see fake bot traffic."""
+    check_cap(crawl_delay_max)  # refuse a bad cap before any request
+    reset_pacing(fetch, base)  # a reused fetcher does not carry the last audit's delay into this robots.txt
     robots = fetch.get(urljoin(base, "/robots.txt"))
     groups = parse_robots(robots.body) if robots.status == 200 else {}
+    paced = apply_crawl_delay(fetch, base, robots, crawl_delay_max)  # before any other request, the probe included
+    if pacing is not None:
+        pacing.update(paced)
     matrix = {}
     for name, ua in BOTS.items():
         if robots.status == 200:
@@ -387,10 +471,13 @@ def coverage(fetch: Fetcher, base: str, home_html: str, sitemap: list, sitemap_s
     return {"not_live": found, "unlisted": unlisted, "probed": checked, "catch_all_redirect": catch_all, "warnings": warnings}
 
 
-def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe: bool = False) -> dict:
+def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe: bool = False,
+               crawl_delay_max: float = 30.0) -> dict:
+    check_cap(crawl_delay_max)  # refuse a bad cap before any request
     fetch = fetch or Fetcher()
     base = base.rstrip("/")
-    robots, matrix = bot_matrix(fetch, base, probe=bot_probe)
+    pacing = {}
+    robots, matrix = bot_matrix(fetch, base, probe=bot_probe, crawl_delay_max=crawl_delay_max, pacing=pacing)
     sm_report = {}
     urls, lastmod, sm_status = sitemap_urls(fetch, base, max_pages, sm_report)
     pages, states = {}, {}
@@ -491,6 +578,7 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe:
         "checks": checks, "bots": matrix, "llms_txt": llms, "rss": rss, "markdown": md,
         "sitemap": {"urls": len(urls), "lastmod": lastmod, "skipped_locations": sm_report.get("skipped", [])}, "pages": pages,
         "pages_ok": len(ok_pages), "content_pages": len(content),
-        "coverage": cov, "warnings": cov["warnings"],
+        "coverage": cov, "crawl_delay": pacing,
+        "warnings": cov["warnings"] + _pacing_warnings(pacing),
         "top_fixes": [{"fix": c["fix"], "points_lost": round(c["points"] - c["earned"], 1), "check": c["id"]} for c in fixes[:8]],
     }

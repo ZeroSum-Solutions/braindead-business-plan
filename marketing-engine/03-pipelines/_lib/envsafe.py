@@ -20,9 +20,18 @@ HOST_ALLOW: frozenset[str] = frozenset({
     # approved metered lane (billing-lanes.md): DeepSeek
     "api.deepseek.com",
 })
-# Hosts that were allowed when a receipt was written and are refused for new calls: {host: retirement date}.
-# The ledger audit accepts them only on rows created before that date.
-HOST_RETIRED: dict[str, str] = {"127.0.0.1:11458": "2026-11-27", "localhost:11458": "2026-11-27"}
+# Loopback ports that were allowed when a receipt was written and are refused for new calls: {port: retirement
+# date}. The ledger audit accepts them only on rows created before that date. 11458: the Gemini proxy.
+PORT_RETIRED: dict[int, str] = {11458: "2026-11-27"}
+
+
+def retired_since(h: str) -> str | None:
+    """The retirement date when `h` is 127.0.0.1 or localhost (the two names the old allow-list held; other
+    loopback aliases were never allowed) on a retired port, else None."""
+    name, _, port = h.rpartition(":")
+    if name in ("127.0.0.1", "localhost") and re.fullmatch(r"[1-9][0-9]{0,4}", port):  # canonical ASCII port
+        return PORT_RETIRED.get(int(port))
+    return None
 
 _SECRET_NAME = re.compile(r"(API[_-]?KEY|AUTH[_-]?TOKEN|ACCESS[_-]?TOKEN|SECRET|PASSWORD|PASSWD|PRIVATE[_-]?KEY"
                           r"|(?:^|[_-])(?:TOKEN|KEY)(?:[_-]|$)|REFRESH|BEARER|CREDENTIAL)", re.I)

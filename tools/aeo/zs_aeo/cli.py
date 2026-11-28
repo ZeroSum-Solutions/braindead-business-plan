@@ -22,6 +22,14 @@ def _load(path):
         return json.load(f)
 
 
+def _cap(text):
+    from .audit import check_cap
+    try:
+        return check_cap(text)
+    except ValueError as e:
+        raise argparse.ArgumentTypeError(str(e))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="zs_aeo")
     ap.add_argument("--brand", default=DEFAULT_BRAND, help="brand config JSON")
@@ -32,6 +40,8 @@ def main(argv=None):
     a.add_argument("--allow-private", action="store_true", help="allow the --url origin (scheme, host, port) even when it is private, e.g. a local dev server; every other private target stays blocked")
     a.add_argument("--bot-probe-with-written-consent", action="store_true", dest="bot_probe",
                    help="also fetch the home page once per AI bot user agent (14 requests that claim to be GPTBot, Googlebot and others); only with the site owner's written consent")
+    a.add_argument("--crawl-delay-max", type=_cap, default=30.0,
+                   help="cap on the robots.txt Crawl-delay this audit honours, in seconds (default 30); a capped delay is a warning")
     a.add_argument("--out", required=True)
     t = sub.add_parser("track", help="run prompts on engine lanes and score the answers")
     t.add_argument("--prompts", default=DEFAULT_PROMPTS)
@@ -50,7 +60,7 @@ def main(argv=None):
     brand = load_brand(args.brand)
 
     if args.cmd == "audit":
-        res = audit_site(args.url or f"https://{brand.domain}", max_pages=args.max_pages, bot_probe=args.bot_probe, fetch=Fetcher(allow_private_origin=(args.url or f"https://{brand.domain}") if args.allow_private else None))
+        res = audit_site(args.url or f"https://{brand.domain}", max_pages=args.max_pages, bot_probe=args.bot_probe, crawl_delay_max=args.crawl_delay_max, fetch=Fetcher(allow_private_origin=(args.url or f"https://{brand.domain}") if args.allow_private else None))
         with open(args.out, "w") as f:
             json.dump(res, f, indent=1)
         print(f"{res['base']}: {res['score']}/100 ({res['grade']}); " + ", ".join(f"{k} {v['earned']}/{v['points']}" for k, v in res["categories"].items()))

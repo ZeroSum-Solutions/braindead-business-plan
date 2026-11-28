@@ -86,7 +86,7 @@ class Audit(unittest.TestCase):
         patcher = unittest.mock.patch("zs_aeo.http.resolve", lambda url, allow=None: (_origin(url), "1.2.3.4"))
         patcher.start()
         self.addCleanup(patcher.stop)
-        return F(), calls
+        return F(min_interval=0), calls
 
     def test_bot_probe_stops_at_a_redirect_to_another_site(self):
         from zs_aeo.audit import BOTS, bot_matrix
