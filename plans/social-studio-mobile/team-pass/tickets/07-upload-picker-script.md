@@ -15,7 +15,7 @@ Read: A2, A3 in `/Users/zero-suminc./projects/zs-agent-business-wt/social-studio
 - Mismatched retransmission, invalid media, wrong project and low disk make no runnable source.
 
 ## Done check
-`python3 -m unittest discover -s bridge/tests -p test_upload.py` passes, with overlapping retries and an interrupt between commit and enqueue. Device step: lock the iPhone mid-upload of the 250 MB file, reattach before resuming, finish; sha256 matches `checks/fixtures.sha256`. Owner step: about 10 min.
+`python3 -m unittest discover -s bridge/tests -p test_upload.py` passes, with overlapping retries and an interrupt between commit and enqueue. Device step: lock the iPhone mid-upload of the 250 MB file, reattach before resuming, finish; sha256 matches `checks/250mb.sha256`. Owner step: about 10 min.
 
 ## Created by this ticket
 `test_upload.py`, `bridge/migrations/0001.sql`, `checks/make-250mb.sh` and the picker and Film screens are created by this ticket.
