@@ -1,0 +1,29 @@
+[
+ {
+  "created_at": "2026-11-27T05:42:35.896724Z",
+  "display_name": "Nano Banana Pro",
+  "id": "56482d2a-c768-4889-92bf-164c426b7474",
+  "job_type": "nano_banana_pro",
+  "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_054235_56482d2a-c768-4889-92bf-164c426b7474_min.webp",
+  "params": {
+   "application": null,
+   "aspect_ratio": "1:1",
+   "batch_size": 1,
+   "height": 2048,
+   "input_image": null,
+   "input_images": [
+    {
+     "id": "674c8992-94bc-4458-8da0-b8e2df9a83cd",
+     "type": "media_input",
+     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/674c8992-94bc-4458-8da0-b8e2df9a83cd.png"
+    }
+   ],
+   "prompt": "Match ONLY the render style, materials and lighting of the reference image. Do NOT copy the reference helmet, species or face: a different character with a clearly different helmet. No orange light anywhere. soft 3D animated companion character, premium plush vinyl toy look, matte clay-like fur, soft studio key light. Head and shoulders centred, three-quarter view, white space suit collar. Pure solid black background, no gradient, no stars, no text, no logo. Bold simple silhouette that reads at 24px avatar size. Strong readable facial expression. Character: FORGE, the builder: a young CHIMPANZEE, the tool user, with big ears and a light tan face. Helmet: a chunky industrial hard-shell helmet in matte gunmetal grey with a square welding visor flipped up, side bolts and a short antenna. Expression: focused and determined, brows knitted, tip of the tongue poking out in concentration.",
+   "resolution": "2k",
+   "surface": null,
+   "width": 2048
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_054235_56482d2a-c768-4889-92bf-164c426b7474.png",
+  "status": "completed"
+ }
+]

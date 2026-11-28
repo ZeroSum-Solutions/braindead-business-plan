@@ -1,0 +1,9 @@
+# Generated media stays local (248 MB); backup on the Mac Studio: ~/Backups/ape-ship-mobile/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+*.mov
+.netlify/
+.DS_Store

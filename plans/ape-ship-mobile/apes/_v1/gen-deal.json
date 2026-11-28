@@ -1,0 +1,29 @@
+[
+  {
+    "created_at": "2026-11-26T08:41:52.185369Z",
+    "display_name": "Nano Banana Pro",
+    "id": "9fb61c92-06aa-4355-8bcb-c8edb733aa5b",
+    "job_type": "nano_banana_pro",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261126_084152_9fb61c92-06aa-4355-8bcb-c8edb733aa5b_min.webp",
+    "params": {
+      "application": null,
+      "aspect_ratio": "1:1",
+      "batch_size": 1,
+      "height": 2048,
+      "input_image": null,
+      "input_images": [
+        {
+          "id": "5bed0173-f2b4-4ef7-ac70-476e0274d232",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/5bed0173-f2b4-4ef7-ac70-476e0274d232.png"
+        }
+      ],
+      "prompt": "Same exact character style, render, materials, lighting, framing and helmet design as the reference image: soft 3D animated companion character, premium plush vinyl toy look, matte clay-like fur, clear round glass space helmet with soft white rim, white suit collar, head and shoulders centred, three-quarter view, lovable and friendly. Pure solid black background, no gradient, no stars, no text, no logo, NO orange light on the helmet. Simple silhouette that reads as a 24px avatar. Character: DEAL, the partnerships lead, a charming older chimpanzee with a hint of grey on the chin, warm knowing smile and one raised eyebrow, a small white bow tie under the suit collar.",
+      "resolution": "2k",
+      "surface": null,
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261126_084152_9fb61c92-06aa-4355-8bcb-c8edb733aa5b.png",
+    "status": "completed"
+  }
+]

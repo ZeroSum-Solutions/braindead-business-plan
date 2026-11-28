@@ -1,0 +1,29 @@
+[
+ {
+  "created_at": "2026-11-27T05:37:02.578187Z",
+  "display_name": "Nano Banana Pro",
+  "id": "8d5937c3-104b-476f-8ffc-6e34c0fdc5aa",
+  "job_type": "nano_banana_pro",
+  "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_053702_8d5937c3-104b-476f-8ffc-6e34c0fdc5aa_min.webp",
+  "params": {
+   "application": null,
+   "aspect_ratio": "1:1",
+   "batch_size": 1,
+   "height": 2048,
+   "input_image": null,
+   "input_images": [
+    {
+     "id": "839c6b0e-77b7-4b07-890b-29d3e34e6f79",
+     "type": "media_input",
+     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/839c6b0e-77b7-4b07-890b-29d3e34e6f79.png"
+    }
+   ],
+   "prompt": "Match ONLY the render style, materials and lighting of the reference image: soft 3D animated companion character, premium plush vinyl toy look, matte clay-like fur, soft studio key light. Do NOT copy the reference helmet, species or face: this is a different character with a clearly different helmet. Head and shoulders centred, three-quarter view, lovable and friendly, white space suit collar. Pure solid black background, no gradient, no stars, no text, no logo, no orange light. Bold simple silhouette that reads at 24px avatar size. Character: FORGE, the builder: a big silverback GORILLA with a broad dark face and heavy brow. Helmet: a chunky industrial hard-shell helmet in matte gunmetal grey with a flat rectangular visor window, side bolts and a short antenna. Calm, strong, dependable look.",
+   "resolution": "2k",
+   "surface": null,
+   "width": 2048
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_053702_8d5937c3-104b-476f-8ffc-6e34c0fdc5aa.png",
+  "status": "completed"
+ }
+]
