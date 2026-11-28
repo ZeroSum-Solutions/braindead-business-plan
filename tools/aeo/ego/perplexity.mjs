@@ -1,9 +1,16 @@
 // Capture Perplexity (free web UI) answers in EGO Lite. Run: ego-browser nodejs < perplexity.mjs
-// Edit PROMPTS_JSON and OUT first. Slow and polite on purpose: one query per ~33 s, free account, no API.
+// Set the prompts path and output path first (see usage below); both are required. Slow and polite on purpose: one query per ~33 s, free account, no API.
 // Streaming answers can be cut off at 25 s: re-open the saved session URL later and read again.
 // Afterwards finish the task space in a separate script: task.finish({keep:[]}).
-const PROMPTS_JSON = "/ABS/PATH/tools/aeo/configs/prompts-zerosumsolutions.json";
-const OUT = "/ABS/PATH/raw-perplexity.json";
+// Paths come from the command line or the environment. The script is piped to ego-browser, so the
+// environment form is the usual one: ZS_AEO_PROMPTS=<prompts.json> ZS_AEO_OUT=<raw.json> ego-browser nodejs < perplexity.mjs
+const argv = process.argv.slice(2).filter(a => !a.endsWith(".mjs"));
+const PROMPTS_JSON = argv[0] || process.env.ZS_AEO_PROMPTS;
+const OUT = argv[1] || process.env.ZS_AEO_OUT;
+if (!PROMPTS_JSON || !OUT) {
+  console.error("usage: ZS_AEO_PROMPTS=<prompts.json> ZS_AEO_OUT=<raw-output.json> ego-browser nodejs < perplexity.mjs\n   or: node perplexity.mjs <prompts.json> <raw-output.json>   (both paths are required)");
+  process.exit(2);
+}
 const fs = await import("node:fs/promises");
 const prompts = JSON.parse(await fs.readFile(PROMPTS_JSON, "utf8"));
 const task = await taskSpace("perplexity free baseline");

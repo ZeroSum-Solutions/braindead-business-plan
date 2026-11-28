@@ -50,6 +50,10 @@ python3 -m unittest discover -s tests -t .                          # tests
   shows a different question than the configured prompt. Source links are saved in `source_links` and matched by exact hostname.
 - **compare**: rescores both files with the current scorer, using saved `source_links`. UI rows without saved links are flagged
   and the table prints a warning, because their citations cannot be rebuilt from the text.
+- **EGO Lite capture scripts** (`ego/google_ai_mode.mjs`, `ego/perplexity.mjs`): started by a person, paid audits only. They need the
+  dedicated agency accounts from decision D11; until those exist, paid audits use the CLI lanes and Camoufox only. Both paths are
+  required and there are no defaults: `ZS_AEO_PROMPTS=<prompts.json> ZS_AEO_OUT=<raw.json> ego-browser nodejs < tools/aeo/ego/google_ai_mode.mjs`
+  (or pass the two paths as arguments). A run with either path missing exits 2 with a usage line.
 
 ## Citation logic (`zs_aeo/citation.py`)
 
