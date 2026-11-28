@@ -8,7 +8,7 @@ isolation. In short:
               read, linked or copied. Shell, apps, browser, plugins, memories and hooks are off.
 - claude:     `claude -p` (Max login), --safe-mode --restricted, empty temp dir, no tools.
 - claude_web: same with WebSearch and WebFetch only, permission mode dontAsk, loopback blocked.
-- gemini:     `agy -p` under a minimal HOME (tools/aeo/agy/setup-agy-home.sh), every tool denied.
+- gemini:     `agy -p --sandbox` with a fresh temp HOME per call, every tool denied (tools/aeo/zs_aeo/engines.py).
 - perplexity / Google AI Mode: not run here. Captured in EGO Lite; see the raw-*-ui files.
 
 Never calls api.openai.com or api.anthropic.com. Errors are stored as short codes.

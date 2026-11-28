@@ -77,7 +77,7 @@ Rule: retry once on the same model, then step down one tier; log the step-down i
 
 - Host: `agy-cli`. Billing: Google Ultra subscription via agy.
 - Jobs: Blind judge 2 (family google): text, and frames through agy where the probe proves it; Mentor critique B; Whole-corpus reads of outlier transcripts; Creative reviewer.
-- Limits: Text-only through the :11458 proxy (scheduled jobs). Frames and video only through agy, and only where `engine judge probe` shows them accepted.
+- Limits: All calls through agy -p (the :11458 proxy was retired 2026-11-27). Frames and video only, and only where `engine judge probe` shows them accepted.
 
 ### Gemini 3.8 Flash (`flash-3.8`)
 

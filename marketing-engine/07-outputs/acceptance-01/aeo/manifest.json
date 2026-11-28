@@ -1,8 +1,8 @@
 {
   "ai_generated": false,
   "approval_ref": null,
-  "content_digest": "dab944e68fa2c324b742a2efa51856056dc68bd609646c5e983e5d27ebf5a91a",
-  "created_at": "2026-11-20T06:57:47Z",
+  "content_digest": "9b7c6c7ce8eb0e27799e21b6bbcc6c235143bcdc61222c3b0b73d64f8e37eea6",
+  "created_at": "2026-11-28T06:20:15Z",
   "higgsfield": [],
   "inputs": [
     {
@@ -48,16 +48,16 @@
       "sha256": "e88cfd4113999a73565baf8c19c677cba79ad4f173a09a096a793fea07d7610f"
     },
     {
-      "bytes": 10114,
+      "bytes": 11623,
       "path": "../../../../BRIEF.md",
       "role": "internal-source",
-      "sha256": "87cf99aedec512c501be65af9444e060fd99d07fa6cbc63326ae76a74545cb20"
+      "sha256": "6c0371b84026b0f701e00a08c1d4a2330cbd24bd0f6a904ceba45a82b33d8158"
     },
     {
-      "bytes": 6665,
+      "bytes": 8130,
       "path": "../../../../sell/offer-brief.md",
       "role": "internal-source",
-      "sha256": "4f7859767807ed474564889905aaea690e2b0517f4a2bbfaddddf2b475fa92d7"
+      "sha256": "78b4ca280c3772c59087fbf39a8a86fa44a97aa9368722b3200099ae7af86a0c"
     }
   ],
   "internal_rehearsal": true,
@@ -171,10 +171,10 @@
       "sha256": "e4aa7a3c932212f6d7a6b31ebea505bd10eb861f981e3f99da1b273e6146d520"
     },
     {
-      "bytes": 32542,
+      "bytes": 30129,
       "path": "observations-baseline.jsonl",
       "role": "output",
-      "sha256": "f5ee36e37cbe5a49c22a80a672b0d6b151fef5c7c3960ca82832b9135031b2b3"
+      "sha256": "2a4307f3dc260f734f7ba3bd052c4eed1bd8b3dbca5daa706b0d383e3bf97681"
     },
     {
       "bytes": 41750,
@@ -336,7 +336,7 @@
       "bytes": 5233,
       "path": "review.json",
       "role": "output",
-      "sha256": "b65e4256e55e187740f57474068fd63c9023cbded333acbed4f8c6902a1f389c"
+      "sha256": "238194270bf70ab9fa9b12ca197eda631ed793037a52b838d2f1043a909a62c9"
     },
     {
       "bytes": 809,
@@ -409,7 +409,7 @@
     "scope": "Internal acceptance example and a local preview. A person ticks every claim and approves publishing (ZAB-69); the engine publishes nothing.",
     "source": "Own text. Evidence is quoted from public pages with the URL, the quote and a dated snapshot for each."
   },
-  "run_id": "aeo-20261120T065747Z-7f496d",
+  "run_id": "aeo-20261128T062015Z-312fbb",
   "schema_version": 1,
   "tools": {
     "aeo.js": "npx aeo.js@latest check (0.0.14) on a local preview",

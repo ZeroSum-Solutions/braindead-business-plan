@@ -105,7 +105,6 @@ The weak alias "zero sum" no longer counts as the brand. The ChatGPT lane now ne
 ```bash
 cd /Users/zerosum1/projects/zs-agent-business/research/07-aeo-baseline
 # once: CODEX_HOME=~/.config/zs-aeo/codex-home codex login   (the chatgpt lane refuses an API-key login)
-../../tools/aeo/agy/setup-agy-home.sh   # once
 python3 run_baseline.py raw-llm-isolated-$(date +%F).json
 python3 check_site.py > site-checks-$(date +%F).json
 ```

@@ -131,6 +131,22 @@ class TestHostAudit(RootCase):
         for needle in ("billed API host", "no host record", "billed key", "banned model"):
             self.assertIn(needle, problems)
 
+    def test_retired_proxy_is_accepted_only_on_receipts_written_before_retirement(self):
+        def row(created):
+            return {"event": "model_call", "id": "run_" + created[:10], "created_at": created, "hosts": ["127.0.0.1:11458"],
+                    "env_report": {"billed_keys_present": False}, "models": ["gemini-3.8-flash"]}
+
+        class Ledger:
+            def __init__(self, rows):
+                self.rows = rows
+
+            def read(self, *_a, **_k):
+                return self.rows
+        self.assertTrue(runlog.host_audit(Ledger([row("2026-11-19T12:18:15.834Z")]))["ok"])
+        rep = runlog.host_audit(Ledger([row("2026-11-27T09:00:00.000Z")]))
+        self.assertFalse(rep["ok"])
+        self.assertIn("not on the host allow-list", rep["violations"][0]["problem"])
+
     def test_run_context_records_failure(self):
         with self.assertRaises(RuntimeError):
             with runlog.run("audit-test", "boom", store=self.store):

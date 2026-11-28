@@ -1,4 +1,5 @@
 import unittest
+import unittest.mock
 
 from tests.helpers import HERE  # noqa: F401
 from zs_aeo.audit import audit_site, grade
@@ -26,6 +27,9 @@ class FakeFetch:
         if path in self.files:
             return Resp(200, self.files[path], {"content-type": "text/html"})
         return Resp(404)
+
+    def get_same_site(self, url, ua):
+        return self.get(url, ua)
 
 
 FILES = {
@@ -65,35 +69,67 @@ class Audit(unittest.TestCase):
         self.assertTrue(all(v["http_status"] is None for v in r["bots"].values()))
         self.assertTrue(r["bots"]["GPTBot"]["ok"])  # robots allows; the 403 is not probed without consent
 
-    def test_bot_probe_stops_at_a_redirect_to_another_site(self):
-        from zs_aeo.http import Fetcher
-        f = Fetcher()
+    def _redirecting_fetcher(self, location):
+        """A real Fetcher whose network hop is faked: the home page redirects to `location`, which serves 200.
+        Returns (fetcher, calls) where calls lists (url, user agent) for every request sent."""
+        from zs_aeo.http import Fetcher, _origin
         calls = []
 
-        def once(url, ip, port, headers):
-            calls.append((url, headers["User-Agent"]))
-            if "z.example" in url:
-                return 302, b"", {"location": "https://other.example/"}
-            return 200, b"ok", {}
-        f._once = once
-        import zs_aeo.http as h
-        real = h.resolve
-        h.resolve = lambda url, allow=None: ("1.2.3.4", 443)
-        try:
-            r = f.get_same_site("https://www.z.example/", "GPTBot/1.0")
-        finally:
-            h.resolve = real
-        self.assertEqual(r.status, 0)
-        self.assertEqual([u for u, _ in calls], ["https://www.z.example/"])  # other.example never got the spoofed UA
+        class F(Fetcher):
+            def _once(self, url, origin, ip, headers):
+                calls.append((url, headers["User-Agent"]))
+                if url == "https://www.z.example/":
+                    return 302, b"", {"location": location}
+                if url.endswith("/robots.txt"):
+                    return 200, FILES["/robots.txt"].encode(), {}
+                return 200, b"<html></html>", {}
+        patcher = unittest.mock.patch("zs_aeo.http.resolve", lambda url, allow=None: (_origin(url), "1.2.3.4"))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        return F(), calls
+
+    def test_bot_probe_stops_at_a_redirect_to_another_site(self):
+        from zs_aeo.audit import BOTS, bot_matrix
+        for location in ("https://other.example/", "https://z.example:8443/", "http://z.example/"):
+            f, calls = self._redirecting_fetcher(location)
+            bot_matrix(f, "https://www.z.example", probe=True)
+            bot_calls = [u for u, ua in calls if ua in BOTS.values()]
+            self.assertTrue(bot_calls, location)
+            self.assertEqual(set(bot_calls), {"https://www.z.example/"}, location)  # never sent past the redirect
+
+    def test_bot_probe_follows_www_to_apex_on_the_same_origin(self):
+        from zs_aeo.audit import BOTS, bot_matrix
+        f, calls = self._redirecting_fetcher("https://z.example./")
+        _, matrix = bot_matrix(f, "https://www.z.example", probe=True)
+        self.assertIn("https://z.example./", {u for u, ua in calls if ua in BOTS.values()})
+        self.assertTrue(all(v["http_status"] == 200 for v in matrix.values()))
+
+    def test_abbreviated_consent_flag_is_refused(self):
+        from zs_aeo import cli
+        with self.assertRaises(SystemExit), unittest.mock.patch("sys.stderr"):
+            cli.main(["audit", "--url", "https://z.example", "--bot-probe"])
+
+    def test_report_records_score_version_and_probe_mode(self):
+        r = audit_site("https://z.example", FakeFetch(FILES))
+        self.assertEqual((r["score_version"], r["bot_probe"]), (2, False))
+        fix = next(c for c in r["checks"] if c["id"] == "bots")["label"]
+        self.assertIn("needs written consent", fix)
 
     def test_llms_txt_and_markdown_earn_no_points(self):
+        class NoMarkdown(FakeFetch):
+            def get(self, url, ua="x", accept="*/*"):
+                return super().get(url, ua, "*/*" if accept == "text/markdown" else accept)
+
         bare = {k: v for k, v in FILES.items() if k != "/llms.txt"}
-        with_llms, without = audit_site("https://z.example", FakeFetch(FILES)), audit_site("https://z.example", FakeFetch(bare))
-        self.assertEqual(with_llms["score"], without["score"])
-        for r in (with_llms, without):
+        full = audit_site("https://z.example", FakeFetch(FILES))
+        none = audit_site("https://z.example", NoMarkdown(bare))
+        self.assertEqual(full["score"], none["score"])
+        for r, present in ((full, True), (none, False)):
             ids = {c["id"]: c for c in r["checks"]}
-            self.assertEqual((ids["llms_txt"]["points"], ids["markdown"]["points"]), (0, 0))
+            for cid in ("llms_txt", "markdown"):
+                self.assertEqual((ids[cid]["points"], ids[cid]["info_only"], ids[cid]["passed"]), (0, True, present), cid)
             self.assertFalse(any(f["check"] in ("llms_txt", "markdown") for f in r["top_fixes"]))
+        self.assertFalse(none["markdown"])
 
     def test_robots_disallow(self):
         files = dict(FILES, **{"/robots.txt": "User-agent: GPTBot\nDisallow: /\n"})

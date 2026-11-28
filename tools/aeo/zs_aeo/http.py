@@ -104,9 +104,16 @@ class _PinnedHTTPS(http.client.HTTPSConnection):
         self.sock = self.live_sock = self._context.wrap_socket(sock, server_hostname=self.host)
 
 
-def _site(url: str) -> str:
-    host = (urlsplit(url).hostname or "").lower()
-    return host[4:] if host.startswith("www.") else host
+def same_site(start: str, target: str) -> bool:
+    """True when `target` is the consented site of `start`: the same host (with or without www., trailing dot
+    ignored) on the same scheme and port, or an upgrade from http on port 80 to https on port 443."""
+    a, b = _origin(start), _origin(target)
+    if not a or not b:
+        return False
+    bare = lambda h: h[4:] if h.startswith("www.") else h  # noqa: E731
+    if bare(a[1]) != bare(b[1]):
+        return False
+    return (a[0], a[2]) == (b[0], b[2]) or ((a[0], a[2]) == ("http", 80) and (b[0], b[2]) == ("https", 443))
 
 
 class Fetcher:
@@ -157,12 +164,13 @@ class Fetcher:
 
     def get_same_site(self, url: str, ua: str) -> Resp:
         """Like get, but a redirect to another site is not followed: the consented bot probe sends spoofed bot
-        user agents only to the audited site (its host, with or without www., on any scheme)."""
-        return self.get(url, ua, same_site=True)
+        user agents only to the audited site: same host (with or without www.) on the same scheme and port, or an
+        http-to-https upgrade."""
+        return self.get(url, ua, stay_on_site=True)
 
     def get(self, url: str, ua: str = "Mozilla/5.0 (compatible; zs-aeo/0.2)", accept: str = "*/*",
-            same_site: bool = False) -> Resp:
-        site = _site(url)
+            stay_on_site: bool = False) -> Resp:
+        start = url
         headers = {"User-Agent": ua, "Accept": accept, "Accept-Encoding": "identity"}
         hops = []
         for _ in range(MAX_REDIRECTS + 1):
@@ -179,7 +187,7 @@ class Fetcher:
                 except ValueError:  # a Location such as "http://[bad" is not a URL
                     return Resp(0, "", {"error": "bad redirect target"}, 0, url, hops)
                 hops.append((status, url))
-                if same_site and _site(url) != site:
+                if stay_on_site and not same_site(start, url):
                     return Resp(0, "", {"error": "redirect to another site not followed"}, 0, url, hops)
                 continue
             body = raw.decode("utf-8", "replace") if status < 400 else ""

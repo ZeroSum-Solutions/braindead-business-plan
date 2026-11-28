@@ -13,6 +13,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import Iterator
 
+from . import envsafe
 from .data import Store, default_store, utc_now
 from .manifest import new_run_id
 from .secrets_scan import redact
@@ -107,6 +108,8 @@ def host_audit(store: Store | None = None) -> dict:
         for h in hosts:
             host_counts[h] = host_counts.get(h, 0) + 1
             why = models.host_problem(h)
+            if why and h in envsafe.HOST_RETIRED and str(row.get("created_at", "")) < envsafe.HOST_RETIRED[h]:
+                why = None  # allowed when the call was made; retired since
             if why:
                 violations.append({"id": row["id"], "host": h, "problem": why})
         env = row.get("env_report") or {}

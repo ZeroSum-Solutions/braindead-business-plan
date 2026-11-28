@@ -8,7 +8,6 @@ gtm-engineer-skills ideas. Attribution: `NOTICE.md`.
 cd ~/projects/zs-agent-business/tools/aeo
 python3 -m zs_aeo audit --out runs/audit.json                       # 0-100 site audit, 5 categories (exit 2 if no page returns 200)
 CODEX_HOME=~/.config/zs-aeo/codex-home codex login                  # once, ChatGPT login for the chatgpt lane
-agy/setup-agy-home.sh                                               # once, minimal agy home for the gemini lane
 python3 -m zs_aeo track --lanes chatgpt claude gemini --out runs/track.json
 python3 -m zs_aeo import-ui --engine perplexity --raw raw-perplexity.json --out runs/perplexity.json
 python3 -m zs_aeo compare --baseline old.json --new new.json        # both rescored with the same logic
@@ -42,7 +41,7 @@ python3 -m unittest discover -s tests -t .                          # tests
   - `claude` (no tools) and `claude_web` (WebSearch and WebFetch only): `claude -p --safe-mode --restricted`, no CLAUDE.md,
     settings or MCP. `claude_web` uses permission mode `dontAsk` (never `bypassPermissions`), denies WebFetch to loopback and
     metadata hosts, and on macOS runs under a `sandbox-exec` profile that blocks connections to loopback.
-  - `gemini` (`agy -p` from the minimal home `~/.config/zs-aeo/agy-home`: no MCP, plugins or user skills, a hook denies every local tool; no retrieval) and `openrouter` (`:online`, metered, opt-in). Credential requests never follow
+  - `gemini` (`agy -p --sandbox` with a fresh temp HOME per call: no MCP, plugins, user settings or skills, no state between calls, a hook denies every tool including web search; no retrieval; needs `agy` logged in once) and `openrouter` (`:online`, metered, opt-in). Credential requests never follow
     redirects and ignore proxy variables.
   Never calls api.openai.com or api.anthropic.com. Errors are stored as short codes (`codex_exit_1`, `http_502`, `timeout`),
   never raw output. The lane table is stored in every output file.
@@ -88,7 +87,7 @@ Files: `runs/audit-2026-11-19.json`, `runs/track-2026-11-19.json`, `runs/track-p
 Against the first, non-isolated run (`research/07-aeo-baseline/raw-llm-2026-11-19.json`, rescored with the same logic): ChatGPT
 unchanged (citations 1/20, branded visible 1/4), Claude unchanged (0/20, 0/4), Gemini category visibility 1/16 to 0/16, citations
 3/20 to 2/20, branded visible 3/4 to 2/4. The first run's workspace leak was in the ChatGPT (Codex) lane, prompt 1, not Claude.
-Top fixes (2026-11-19 scoring; /llms.txt no longer scores): 40-60 word direct answers, question-style headings, /llms.txt, FAQPage markup, page dates, alt text, sitemap lastmod, an RSS feed.
+Top fixes (2026-11-19 scoring; /llms.txt was on this list and no longer scores): 40-60 word direct answers, question-style headings, FAQPage markup, page dates, alt text, sitemap lastmod, an RSS feed.
 
 ## Corrections (audit 2), 2026-11-19
 

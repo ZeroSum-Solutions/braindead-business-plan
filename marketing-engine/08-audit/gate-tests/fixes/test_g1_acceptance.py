@@ -84,7 +84,7 @@ class Replay(unittest.TestCase):
     def setUp(self):
         self.summaries = {
             "google_ai_mode": {"state": "observed", "observed": 20, "visible": 9, "citation": 9, "category_visible": "5/16"},
-            "perplexity": {"state": "observed", "observed": 20, "visible": 4, "citation": 2, "category_visible": "0/16"},
+            "perplexity": {"state": "observed", "observed": 20, "visible": 3, "citation": 1, "category_visible": "0/16"},
         }
 
     def report(self, dropped=False):

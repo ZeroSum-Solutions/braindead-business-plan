@@ -15,10 +15,10 @@
       "sha256": "c403e96edf2fddc579900cf7e7caa08bceedffbc207934045c0258555979dd40"
     },
     {
-      "bytes": 28352,
+      "bytes": 28067,
       "kind": "data",
       "path": "../../08-audit/acceptance-01/decisions.jsonl",
-      "sha256": "f8f4b4815b8c672e51b7483aa47a0b20390abd1c7e2ad127e01c26f93274e13f"
+      "sha256": "f1617c25067dd95d9db6c4dbdf28dc58bcac1004253d2ebc35ef802e7f2cfc5d"
     },
     {
       "bytes": 19149,
@@ -183,10 +183,10 @@
       "sha256": "52c42658e13e8e1d87f74963149169842ef89265f612d815ff12b172824a283a"
     },
     {
-      "bytes": 29655,
+      "bytes": 26062,
       "kind": "data",
       "path": "../../08-audit/acceptance-01/checks/G1.json",
-      "sha256": "ea6adb863108724fa38bfe17d9807a759f7bea030ad0abd64048913819e7f134"
+      "sha256": "52954801c0a9ffc744f958e19bafe3fc89dfff912f4bc4314fec557954f29708"
     },
     {
       "bytes": 53753,
@@ -387,13 +387,13 @@
       "bytes": 13629,
       "kind": "data",
       "path": "aeo/manifest.json",
-      "sha256": "110002d830fe6d6e74ace0842f4b595af13c26d51ac483f70c4a6e4ba1086531"
+      "sha256": "963bca0c74b6279e73d3f24bfe42adcd3317d2c6a533f036a0ee5f4cba064d00"
     },
     {
-      "bytes": 32542,
+      "bytes": 30129,
       "kind": "data",
       "path": "aeo/observations-baseline.jsonl",
-      "sha256": "f5ee36e37cbe5a49c22a80a672b0d6b151fef5c7c3960ca82832b9135031b2b3"
+      "sha256": "2a4307f3dc260f734f7ba3bd052c4eed1bd8b3dbca5daa706b0d383e3bf97681"
     },
     {
       "bytes": 41750,
@@ -417,7 +417,7 @@
       "bytes": 5233,
       "kind": "data",
       "path": "aeo/review.json",
-      "sha256": "b65e4256e55e187740f57474068fd63c9023cbded333acbed4f8c6902a1f389c"
+      "sha256": "238194270bf70ab9fa9b12ca197eda631ed793037a52b838d2f1043a909a62c9"
     },
     {
       "bytes": 809,
@@ -3433,7 +3433,7 @@
     }
   ],
   "note": "paths are relative to the folder holding review.html; ../../ reaches the repo root evidence",
-  "o_digest": "7222f3dc9bfe3c9e8ef12ebfbd4d4c9c271344b1266b51e5df5867fa6cb128b2",
+  "o_digest": "b927f0a2bb3dda6e15e0c55aa1a331e85d0ad384a3c83ee272be01d6a3512d2b",
   "phase": 2,
   "schema": "review-manifest-v1"
 }

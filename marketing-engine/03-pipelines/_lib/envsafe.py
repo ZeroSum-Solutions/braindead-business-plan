@@ -20,6 +20,9 @@ HOST_ALLOW: frozenset[str] = frozenset({
     # approved metered lane (billing-lanes.md): DeepSeek
     "api.deepseek.com",
 })
+# Hosts that were allowed when a receipt was written and are refused for new calls: {host: retirement date}.
+# The ledger audit accepts them only on rows created before that date.
+HOST_RETIRED: dict[str, str] = {"127.0.0.1:11458": "2026-11-27", "localhost:11458": "2026-11-27"}
 
 _SECRET_NAME = re.compile(r"(API[_-]?KEY|AUTH[_-]?TOKEN|ACCESS[_-]?TOKEN|SECRET|PASSWORD|PASSWD|PRIVATE[_-]?KEY"
                           r"|(?:^|[_-])(?:TOKEN|KEY)(?:[_-]|$)|REFRESH|BEARER|CREDENTIAL)", re.I)
