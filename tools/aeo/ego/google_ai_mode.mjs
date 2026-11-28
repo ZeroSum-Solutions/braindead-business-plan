@@ -1,8 +1,15 @@
 // Capture Google AI Mode answers in EGO Lite (signed in). Run: ego-browser nodejs < google_ai_mode.mjs
-// Edit PROMPTS_JSON and OUT first. If a dialog intercepts clicks, use page.mouse.click(x, y).
+// Set the prompts path and output path first (see usage below); both are required. If a dialog intercepts clicks, use page.mouse.click(x, y).
 // A CAPTCHA page is recorded as captcha:true and skipped; hand it to a person.
-const PROMPTS_JSON = "/ABS/PATH/tools/aeo/configs/prompts-zerosumsolutions.json";
-const OUT = "/ABS/PATH/raw-google-ai-mode.json";
+// Paths come from the command line or the environment. The script is piped to ego-browser, so the
+// environment form is the usual one: ZS_AEO_PROMPTS=<prompts.json> ZS_AEO_OUT=<raw.json> ego-browser nodejs < google_ai_mode.mjs
+const argv = process.argv.slice(2).filter(a => !a.endsWith(".mjs"));
+const PROMPTS_JSON = argv[0] || process.env.ZS_AEO_PROMPTS;
+const OUT = argv[1] || process.env.ZS_AEO_OUT;
+if (!PROMPTS_JSON || !OUT) {
+  console.error("usage: ZS_AEO_PROMPTS=<prompts.json> ZS_AEO_OUT=<raw-output.json> ego-browser nodejs < google_ai_mode.mjs\n   or: node google_ai_mode.mjs <prompts.json> <raw-output.json>   (both paths are required)");
+  process.exit(2);
+}
 const fs = await import("node:fs/promises");
 const prompts = JSON.parse(await fs.readFile(PROMPTS_JSON, "utf8"));
 const task = await taskSpace("google ai mode baseline");
