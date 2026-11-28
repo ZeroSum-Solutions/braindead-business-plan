@@ -67,7 +67,7 @@ class GeminiAgyLane(unittest.TestCase):
     def test_no_proxy_left(self):
         import inspect
         src = inspect.getsource(engines)
-        self.assertNotIn("127.0.0.1:11458", src)
+        self.assertNotIn("127.0.0.1:" + "11458", src)
         self.assertNotIn("ZS_GEMINI_PROXY_KEY", src)
 
 
