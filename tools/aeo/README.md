@@ -122,3 +122,26 @@ as a nutrition-planning company. Its web tool returns "Internal Error … not ac
 zerosumsolutions.com URL, while example.com and nextjs.org load. Bing returns no zerosumsolutions.com pages for
 `site:zerosumsolutions.com`. Likely cause: the site is not in Bing's index, which ChatGPT search uses. Fix: Bing Webmaster
 Tools plus IndexNow.
+
+## Evidence store and outreach log (ZAB-139, ZAB-145)
+
+`python3 -m zs_aeo evidence init | verify <run dir> | path` and `python3 -m zs_aeo outreach log | suppress | check | report`.
+The store lives in `~/zs-evidence/aeo` (or `ZS_AEO_EVIDENCE`), outside any git repo. Nothing about prospects or clients goes into this repo.
+
+**Threat model.** One trusted user (Devin) on his own Mac. The risks are agent mistakes: a wrong path, a git repo, two of our
+own processes racing, a skipped approval step, a suppressed contact. A hostile local process is out of scope, so there are no
+hard-link, FIFO or path-swap defences. What is checked: the root and every run sit inside the store and outside any git repo
+(including `GIT_DIR`, `GIT_WORK_TREE`, bare repos), symlinks at the root and run level are refused, modes are 0700/0600 at
+creation, and one `.lock` file per directory serves every writer, reader, seal and verify.
+
+- The outreach log records; it never sends mail. An `approved` event **records** that a person on the `approvers` list in
+  `config/studio.json` approved one exact send. It does **not prove** it: anyone who can run the tool can type that name. The
+  real check is that a person runs the approve command. Each approval is bound to contact, message bytes, channel, sender,
+  sender domain, warm and approver, and one `sent` event uses it up.
+- Cold contacts may not use the primary domain or any subdomain of it.
+- Draft lint copies the warm rules of `marketing-engine/03-pipelines/email/rules.py` that need no engine code (plain text,
+  one link, opt-out, 150 words, no promise, no price, no attachment). Not copied: E02 signature match, E03 one ask,
+  E12 fake familiarity, E13 brand and voice files, E15 subject rules, E16 relationship reference, E17 headers, Markdown
+  links and images, `Content-Transfer-Encoding`.
+- Suppression is by `contact_ref` plus every 64-hex `mailbox_tag` ever logged for it. It does not read `ZS_EMAIL_DIRECTORY` or
+  the engine's suppression store (follow-up).
