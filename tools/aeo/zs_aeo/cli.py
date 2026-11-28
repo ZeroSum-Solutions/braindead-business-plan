@@ -62,7 +62,7 @@ def main(argv=None):
     c.add_argument("--baseline", required=True)
     c.add_argument("--new", required=True)
     args = ap.parse_args(argv)
-    brand = load_brand(args.brand)
+    brand = load_brand(args.brand) if args.cmd != "homefacts" else None  # homefacts needs no brand file
 
     if args.cmd == "audit":
         res = audit_site(args.url or f"https://{brand.domain}", max_pages=args.max_pages, bot_probe=args.bot_probe, crawl_delay_max=args.crawl_delay_max, fetch=Fetcher(allow_private_origin=(args.url or f"https://{brand.domain}") if args.allow_private else None))
@@ -77,7 +77,11 @@ def main(argv=None):
             print("error: no page returned 200; the score is not meaningful", file=sys.stderr)
             return 2
     elif args.cmd == "homefacts":
-        res = homefacts(args.url, fetch=Fetcher(allow_private_origin=args.url if args.allow_private else None), crawl_delay_max=args.crawl_delay_max)
+        try:
+            res = homefacts(args.url, fetch=Fetcher(allow_private_origin=args.url if args.allow_private else None), crawl_delay_max=args.crawl_delay_max)
+        except ValueError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 2
         with open(args.out, "w") as f:
             json.dump(res, f, indent=1)
         print(f"{res['url']}: {res['state']}")

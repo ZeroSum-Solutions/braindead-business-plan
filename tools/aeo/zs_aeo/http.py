@@ -211,7 +211,9 @@ class Fetcher:
         return self.get(url, ua, stay_on_site=True)
 
     def get(self, url: str, ua: str = "Mozilla/5.0 (compatible; zs-aeo/0.2)", accept: str = "*/*",
-            stay_on_site: bool = False) -> Resp:
+            stay_on_site: bool = False, follow: bool = True) -> Resp:
+        """follow=False returns a redirect answer as it is (status, Location header, requested url) so the caller
+        can judge each hop itself."""
         start = url
         headers = {"User-Agent": ua, "Accept": accept, "Accept-Encoding": "identity"}
         hops = []
@@ -229,6 +231,8 @@ class Fetcher:
                 finally:
                     self._last[key] = self._clock()  # the gap runs from the end of this request
             if status in (301, 302, 303, 307, 308) and hdrs.get("location"):
+                if not follow:
+                    return Resp(status, "", hdrs, 0, url, hops)
                 try:
                     url = urljoin(url, hdrs["location"])
                 except ValueError:  # a Location such as "http://[bad" is not a URL

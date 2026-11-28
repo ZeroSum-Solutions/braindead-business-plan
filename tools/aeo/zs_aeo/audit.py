@@ -12,8 +12,8 @@ import re
 import xml.etree.ElementTree as ET
 from urllib.parse import urljoin, urlsplit
 
-from .htmlparse import analyze_page, extract_facts
-from .http import Fetcher, check_interval, pace_key
+from .htmlparse import analyze_page, extract_facts, facts_from, faq_from, parse_facts
+from .http import MAX_REDIRECTS, Fetcher, Resp, check_interval, pace_key, same_site
 
 BOTS = {  # name -> user-agent string used for the real fetch
     "GPTBot": "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)",
@@ -246,7 +246,7 @@ def _pacing_warnings(p: dict) -> list:
         return [f"robots.txt asks for a Crawl-delay of {p['robots_crawl_delay']:g} s; this fetcher does not pace "
                 "requests, so the audit did not wait"]
     if p.get("capped"):
-        return [f"robots.txt asks for a Crawl-delay of {p['robots_crawl_delay']:g} s; this audit waited "
+        return [f"robots.txt asks for a Crawl-delay of {p['robots_crawl_delay']:g} s; this audit's interval is set to "
                 f"{p['interval_used']:g} s between requests (--crawl-delay-max {p['cap']:g} s, default interval "
                 f"{p['default_interval']:g} s)"]
     return []
@@ -486,13 +486,19 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe:
     home_r = fetch.get(base + "/")
     home = home_r.url or base + "/"
     home_html = home_r.body
+    home_analysis = None
     for u in urls or [base + "/"]:
         r = home_r if _norm(u) == _norm(base + "/") else fetch.get(u)
         state = page_state(base, u, r, home)
-        pages[u] = {"status": r.status, "state": state, **analyze_page(r.body)}
+        an = analyze_page(r.body)
+        if r is home_r:
+            home_analysis = an
+        pages[u] = {"status": r.status, "state": state, **an}
         states[u] = {"state": state, "status": r.status, "final_url": r.url or u}
-    home_page = analyze_page(home_html)
-    facts = extract_facts(home_html, home_page["words"])  # same body as above, no extra request
+    facts_skip = facts_skip_reason(home_r)
+    facts = None
+    if not facts_skip:  # same body as above, no extra request
+        facts = extract_facts(home_html, (home_analysis or analyze_page(home_html))["words"])
     cov = coverage(fetch, base, home_html, urls, states if urls else {}, home=home)
     llms = llms_txt(fetch, base)
     rss = rss_found(fetch, base, home_html)
@@ -580,38 +586,101 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe:
         "checks": checks, "bots": matrix, "llms_txt": llms, "rss": rss, "markdown": md,
         "sitemap": {"urls": len(urls), "lastmod": lastmod, "skipped_locations": sm_report.get("skipped", [])}, "pages": pages,
         "pages_ok": len(ok_pages), "content_pages": len(content),
-        "coverage": cov, "crawl_delay": pacing, "facts": facts,
+        "coverage": cov, "crawl_delay": pacing, "facts": facts, "facts_skipped": facts_skip,
         "warnings": cov["warnings"] + _pacing_warnings(pacing),
         "top_fixes": [{"fix": c["fix"], "points_lost": round(c["points"] - c["earned"], 1), "check": c["id"]} for c in fixes[:8]],
     }
 
 
-def robots_blocks_root(robots, groups: dict) -> bool:
-    """True when robots.txt shuts this tool out of "/": a 5xx or an unreachable robots.txt (RFC 9309), or a
-    Disallow that covers "/" for `zs-aeo` (its own group, else `*`) or for `*` itself."""
-    if robots.status != 200:
-        return not (400 <= robots.status < 500)
-    return not (robots_allows(groups, "zs-aeo", "/") and robots_allows(groups, "*", "/"))
+def facts_skip_reason(r):
+    """None when `r` is a final 200 text/html response; else why no facts are read from it."""
+    if r.status != 200:
+        return f"home page status {r.status}"
+    ctype = (r.headers.get("content-type") or "").split(";")[0].strip().lower()
+    if ctype not in ("text/html", "application/xhtml+xml"):
+        return f"home page content type is {ctype or 'missing'}, not text/html"
+    return None
+
+
+def robots_origin(url: str) -> str:
+    """http(s) origin (scheme, host, port) of a URL, nothing else of it; ValueError when it is not a valid one."""
+    try:
+        u = urlsplit((url or "").strip())
+        host, port = u.hostname, u.port
+    except ValueError as e:
+        raise ValueError(f"invalid URL: {e}")
+    if u.scheme.lower() not in ("http", "https") or not host:
+        raise ValueError("invalid URL: need an http or https URL with a host")
+    host = f"[{host}]" if ":" in host else host
+    return f"{u.scheme.lower()}://{host}" + (f":{port}" if port else "")
+
+
+def _root_allowed(groups: dict, target: str) -> bool:
+    u = urlsplit(target)
+    path = (u.path or "/") + ("?" + u.query if u.query else "")
+    return robots_allows(groups, "zs-aeo", path) and robots_allows(groups, "*", path)
+
+
+def _fetch_robots(fetch, origin: str):
+    """robots.txt one hop at a time. A redirect that leaves a /robots.txt path is "no rules" (like a 4xx): the
+    target is not fetched. Returns (Resp, final_url) with status 404 for that case."""
+    url = origin + "/robots.txt"
+    for _ in range(MAX_REDIRECTS + 1):
+        r = fetch.get(url, follow=False)
+        if r.status in (301, 302, 303, 307, 308) and r.headers.get("location"):
+            try:
+                url = urljoin(url, r.headers["location"])
+            except ValueError:
+                return Resp(0, "", {"error": "bad redirect target"}, 0, url), url
+            if urlsplit(url).path != "/robots.txt":
+                return Resp(404, "", {}, 0, url), url
+            continue
+        return r, r.url or url
+    return Resp(0, "", {"error": "too many redirects"}, 0, url), url
 
 
 def homefacts(base: str, fetch: Fetcher = None, crawl_delay_max: float = 30.0) -> dict:
-    """Home-page facts for a competitor in a check (SS-015). Two requests at most: robots.txt, then the home
-    page (redirect hops of the home page excepted). Nothing else is fetched, whatever the page links to."""
+    """Home-page facts for a competitor in a check (SS-015). robots.txt, then the home page, one hop at a time:
+    each home redirect is checked against robots.txt first, and one that leaves the origin is not followed.
+    Nothing else is fetched, whatever the page links to."""
     check_cap(crawl_delay_max)
+    origin = robots_origin(base)
     fetch = fetch or Fetcher()
-    base = base.rstrip("/")
-    reset_pacing(fetch, base)
-    robots = fetch.get(urljoin(base, "/robots.txt"))
-    groups = parse_robots(robots.body) if robots.status == 200 else {}
-    pacing = apply_crawl_delay(fetch, base, robots, crawl_delay_max)
-    out = {"url": base + "/", "robots_status": robots.status, "crawl_delay": pacing,
-           "warnings": _pacing_warnings(pacing)}
-    if robots_blocks_root(robots, groups):
-        return {**out, "state": "disallowed", "home_status": None}
-    r = fetch.get(base + "/")
-    if r.status != 200:
-        return {**out, "state": "fetch_failed", "home_status": r.status}
+    reset_pacing(fetch, origin)
+    robots, robots_final = _fetch_robots(fetch, origin)
+    ok2xx = 200 <= robots.status < 300  # an empty 2xx body is empty rules: open
+    groups = parse_robots(robots.body) if ok2xx else {}
+    pacing = apply_crawl_delay(fetch, origin, robots if robots.status == 200 else Resp(404), crawl_delay_max)
+    home = origin + "/"
+    out = {"url": home, "final_url": None, "robots_status": robots.status, "robots_final_url": robots_final,
+           "crawl_delay": pacing, "warnings": _pacing_warnings(pacing)}
+    if not (ok2xx or 400 <= robots.status < 500) or not _root_allowed(groups, home):
+        return {**out, "state": "disallowed", "home_status": None, "facts": None, "facts_skipped": "not fetched"}
+    url = home
+    for _ in range(MAX_REDIRECTS + 1):
+        r = fetch.get(url, follow=False)
+        if r.status in (301, 302, 303, 307, 308) and r.headers.get("location"):
+            try:
+                target = urljoin(url, r.headers["location"])
+            except ValueError:
+                target = None
+            if target is None or not same_site(home, target):
+                return {**out, "state": "redirected_off_site", "home_status": r.status, "redirect_target": target,
+                        "facts": None, "facts_skipped": "redirected off site"}
+            if not _root_allowed(groups, target):
+                return {**out, "state": "disallowed", "home_status": r.status, "redirect_target": target,
+                        "facts": None, "facts_skipped": "not fetched"}
+            url = target
+            continue
+        break
+    else:
+        return {**out, "state": "fetch_failed", "home_status": 0, "facts": None, "facts_skipped": "too many redirects"}
+    out["final_url"] = r.url or url
+    skip = facts_skip_reason(r)
+    if skip:
+        return {**out, "state": "fetch_failed", "home_status": r.status, "facts": None, "facts_skipped": skip}
     page = analyze_page(r.body)
+    parsed = parse_facts(r.body)
     return {**out, "state": "ok", "home_status": 200, "home_words": page["words"], "ld_types": page["ld_types"],
-            "faq_present": bool(page["has_faqpage"] or page["has_details_faq"]),
-            "facts": extract_facts(r.body, page["words"])}
+            "faq_present": bool(page["has_faqpage"] or faq_from(parsed)),
+            "facts": facts_from(parsed, page["words"]), "facts_skipped": None}

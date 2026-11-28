@@ -74,12 +74,12 @@ class CrawlDelay(unittest.TestCase):
         self.assertTrue(all(10 - 1e-9 <= g < 11 for g in gaps), gaps)
         self.assertEqual(report["crawl_delay"], {"robots_crawl_delay": 120.0, "cap": 10.0, "default_interval": 0.5,
                                                  "interval_used": 10.0, "applied": True, "capped": True})
-        self.assertTrue(any("Crawl-delay of 120 s" in w and "waited 10 s" in w for w in report["warnings"]))
+        self.assertTrue(any("Crawl-delay of 120 s" in w and "set to 10 s" in w for w in report["warnings"]))
 
     def test_cap_below_default_waits_the_default_and_says_so(self):
         report, _, _ = self.run_audit("User-agent: *\nCrawl-delay: 5\n", crawl_delay_max=0.1)
         self.assertEqual((report["crawl_delay"]["interval_used"], report["crawl_delay"]["capped"]), (0.5, True))
-        self.assertTrue(any("waited 0.5 s" in w and "--crawl-delay-max 0.1 s" in w and "default interval 0.5 s" in w
+        self.assertTrue(any("set to 0.5 s" in w and "--crawl-delay-max 0.1 s" in w and "default interval 0.5 s" in w
                             for w in report["warnings"]))
         report, _, _ = self.run_audit("User-agent: *\nCrawl-delay: 0.2\n", crawl_delay_max=0)
         self.assertFalse(report["crawl_delay"]["capped"])  # 0.5 s is longer than the 0.2 s asked: not capped
