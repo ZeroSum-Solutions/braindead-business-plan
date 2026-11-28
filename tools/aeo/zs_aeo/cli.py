@@ -1,4 +1,4 @@
-"""CLI: python -m zs_aeo <audit|homefacts|track|import-ui|compare> ..."""
+"""CLI: python -m zs_aeo <audit|homefacts|track|import-ui|compare|evidence|outreach> ..."""
 import argparse
 import json
 import os
@@ -6,7 +6,7 @@ import shutil
 import sys
 
 from . import compare as cmp
-from . import engines, track
+from . import engines, evidence, outreach, track
 from .audit import audit_site, homefacts
 from .http import Fetcher
 from .brand import load_brand
@@ -28,6 +28,27 @@ def _cap(text):
         return check_cap(text)
     except ValueError as e:
         raise argparse.ArgumentTypeError(str(e))
+
+
+def _evidence(args):
+    try:
+        if args.action == "init":
+            print(evidence.init())
+        elif args.action == "path":
+            print(evidence.root())
+        else:
+            if not args.run_dir:
+                print("error: verify needs a run dir", file=sys.stderr)
+                return 2
+            bad = evidence.verify(args.run_dir)
+            for b in bad:
+                print(f"MISMATCH {b}")
+            print("OK" if not bad else f"{len(bad)} mismatch(es)")
+            return 1 if bad else 0
+    except evidence.EvidenceError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    return 0
 
 
 def main(argv=None):
@@ -61,7 +82,16 @@ def main(argv=None):
     c = sub.add_parser("compare", help="rescore two run files with the same strict logic and print a table")
     c.add_argument("--baseline", required=True)
     c.add_argument("--new", required=True)
+    ev = sub.add_parser("evidence", help="evidence store: init | verify <run dir> | path")
+    ev.add_argument("action", choices=["init", "verify", "path"])
+    ev.add_argument("run_dir", nargs="?")
+    ol = sub.add_parser("outreach", help="outreach log (records only; never sends mail)")
+    outreach.add_arguments(ol)
     args = ap.parse_args(argv)
+    if args.cmd == "evidence":
+        return _evidence(args)
+    if args.cmd == "outreach":
+        return outreach.run(args)
     brand = load_brand(args.brand) if args.cmd != "homefacts" else None  # homefacts needs no brand file
 
     if args.cmd == "audit":
