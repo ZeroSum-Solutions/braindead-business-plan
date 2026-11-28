@@ -259,7 +259,7 @@ class Mapper:
                     return self.url(dest, link)
             if sp.path.startswith("/aclk"):
                 return None
-            if sp.path.startswith("/search") and host.endswith("google.com"):
+            if sp.path.startswith("/search") and (host == "google.com" or host.endswith(".google.com")):
                 return f"https://{host}/search?q={self._q()}"
             return f"https://{host}/"
         host = self.fake_host(sp.hostname)

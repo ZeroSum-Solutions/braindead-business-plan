@@ -138,7 +138,7 @@ class Scrubber(unittest.TestCase):
         m = self.mapper()
         self.assertTrue(m.href("//cdn.realsite.com/x.png").split("/")[2].endswith(".example"))
         self.assertTrue(m.href("http://realsite.com/x").split("/")[2].endswith(".example"))
-        self.assertTrue(m.href("//www.google.com/images/a.png").endswith("google.com/"))
+        self.assertEqual(m.href("//www.google.com/images/a.png"), "https://www.google.com/")
 
     def test_short_result_names_are_mapped(self):
         m = self.mapper()
