@@ -62,7 +62,7 @@
       "name": "Gemini 4 Neon", "model_id": "gemini-4-neon-medium", "effort": "medium", "backend": "agy",
       "host": "agy-cli", "status": "active", "billing": "Google Ultra subscription via agy",
       "jobs": ["Blind judge 2 (family google): text, and frames through agy where the probe proves it", "Mentor critique B", "Whole-corpus reads of outlier transcripts", "Creative reviewer"],
-      "limits": "Text-only through the :11458 proxy (scheduled jobs). Frames and video only through agy, and only where `engine judge probe` shows them accepted.",
+      "limits": "All calls through agy -p (the :11458 proxy was retired 2026-11-27). Frames and video only, and only where `engine judge probe` shows them accepted.",
       "fallback": ["sol-6.1", "sonnet-5.5"]
     },
     "flash-3.8": {

@@ -34,7 +34,7 @@ points) do not depend on drop mode.
 | Claude, no tools — `track-claude-2026-11-19.json` | 0 | 0 | Does not know the business; declines to guess |
 | Claude with web search | 0 | 0 | Search finds no site or shop under the name; one answer did read alexsceramics.com but would not vouch for it |
 | ChatGPT | not run | not run | Needs the dedicated `CODEX_HOME` login (README) and codex is not installed on Alex's Mac |
-| Gemini | not run | not run | The :11458 proxy is on Devin's Mac mini only |
+| Gemini | not run | not run | Not run: the :11458 proxy was on the Mac mini only (retired 2026-11-27; the lane is now `agy -p`) |
 | Perplexity | not run | not run | The free UI now shows "Sign up and repeat your request" for logged-out queries; the capture got no answers |
 
 Category queries are won by Etsy, Ceramicah, Studio Jed, Loram Ceramics, Salt Stone, Oblist, Artful Home,

@@ -21,7 +21,7 @@ each carry their own evidence, and checks them. It publishes nothing. A person t
 
 | step | tool | inputs | output | owner | approval |
 |---|---|---|---|---|---|
-| 1 replay | `aeo/tracker.py replay_baseline` | `research/07-aeo-baseline` raw captures | `replay-baseline.json`: Google AI Mode 5/16 and 9/20, Perplexity 0/16 and 2/20; an engine not run stays `missing`, never 0 | engine | none |
+| 1 replay | `aeo/tracker.py replay_baseline` | `research/07-aeo-baseline` raw captures | `replay-baseline.json`: Google AI Mode 5/16 and 9/20, Perplexity 0/16 and 1/20; an engine not run stays `missing`, never 0 | engine | none |
 | 2 observe | `aeo/tracker.py` over `claude -p`, `agy`, `codex exec` | the 20 prompts, `--ui` browser captures | `observations.jsonl`, `track-summary.json`, `aeo_checks` rows | engine | none |
 | 3 gaps | `aeo/gaps.py` | observations, `evidence-map.json` | `gaps.json`: prompt 17 and two more, each with public evidence | engine | none |
 | 4 write | aeo-writer role (Sonnet 5.5) | gap, evidence snapshots, `05-brand` | `pages/<slug>/page.md`, `evidence.md`, `claims.md` | agent | none |
@@ -42,6 +42,6 @@ each carry their own evidence, and checks them. It publishes nothing. A person t
 
 ## Done check
 
-`bin/engine aeo track --replay-baseline` prints Google AI Mode 5/16 and 9/20 and Perplexity 0/16 and 2/20 and exits 0;
+`bin/engine aeo track --replay-baseline` prints Google AI Mode 5/16 and 9/20 and Perplexity 0/16 and 1/20 and exits 0;
 with `--drop perplexity` Perplexity prints `missing` and the run exits 1. `bin/engine aeo lint` exits 0 and
 `bin/engine aeo preview-check` reports a score of 90 or more.

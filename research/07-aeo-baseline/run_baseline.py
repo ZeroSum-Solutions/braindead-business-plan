@@ -8,11 +8,11 @@ isolation. In short:
               read, linked or copied. Shell, apps, browser, plugins, memories and hooks are off.
 - claude:     `claude -p` (Max login), --safe-mode --restricted, empty temp dir, no tools.
 - claude_web: same with WebSearch and WebFetch only, permission mode dontAsk, loopback blocked.
-- gemini:     Gemini proxy :11458. Needs ZS_GEMINI_PROXY_KEY.
+- gemini:     `agy -p --sandbox` with a fresh temp HOME per call, every tool denied (tools/aeo/zs_aeo/engines.py).
 - perplexity / Google AI Mode: not run here. Captured in EGO Lite; see the raw-*-ui files.
 
 Never calls api.openai.com or api.anthropic.com. Errors are stored as short codes.
-Run: zsvault run --env ZS_GEMINI_PROXY_KEY=zs_gemini_proxy_key -- python3 run_baseline.py out.json [lane ...]
+Run: python3 run_baseline.py out.json [lane ...]
 """
 import json
 import os

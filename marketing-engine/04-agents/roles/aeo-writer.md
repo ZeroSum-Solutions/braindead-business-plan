@@ -37,4 +37,4 @@ Lint proves the page is well formed and that each quote is in its snapshot. It c
 
 ## Done check
 
-`bin/engine aeo lint` exits 0 on every page; `bin/engine aeo claim-check` shows 0 unsourced claims; `bin/engine aeo preview-check` scores 100 (or the stated threshold); `bin/engine aeo track --replay-baseline` still prints Google AI Mode 5/16 and 9/20 and Perplexity 0/16 and 2/20. Paste the output.
+`bin/engine aeo lint` exits 0 on every page; `bin/engine aeo claim-check` shows 0 unsourced claims; `bin/engine aeo preview-check` scores 100 (or the stated threshold); `bin/engine aeo track --replay-baseline` still prints Google AI Mode 5/16 and 9/20 and Perplexity 0/16 and 1/20. Paste the output.

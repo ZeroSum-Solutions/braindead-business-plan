@@ -4,7 +4,8 @@ Five categories of 20 points, 100 in total, every check listed with its points a
 Idea sources, reimplemented (no code copied):
 - aeo.js (MIT): crawler access matrix, five 20-point categories, citability heuristics.
 - gtm-engineer-skills audit-website-aeo (MIT): llms.txt validity, RSS/Atom, freshness, prioritised fixes.
-Real fetch per crawler user agent is added on top of robots.txt: a robots allow with a 403 for the bot is a fail.
+With the site owner's written consent (--bot-probe-with-written-consent), a real fetch per crawler user agent
+is added on top of robots.txt: a robots allow with a 403 for the bot is a fail. Without it the matrix is robots.txt only.
 """
 import html
 import re
@@ -37,9 +38,17 @@ def grade(score: float) -> str:
     return next(g for t, g in GRADES if score >= t)
 
 
-def _check(cat, cid, label, points, earned, detail, fix=None):
-    return {"category": cat, "id": cid, "label": label, "points": points, "earned": round(earned, 2),
-            "passed": earned >= points - 1e-9, "detail": detail, "fix": fix}
+SCORE_VERSION = 2  # 2026-11-27: llms.txt and markdown information only; sitemap, lastmod, rss, dates reweighted
+
+
+def _check(cat, cid, label, points, earned, detail, fix=None, present=None):
+    """`present` is given only for an information-only check (0 points): it records what was observed, and
+    `passed` is that observation instead of a score comparison that a 0-point check would always pass."""
+    c = {"category": cat, "id": cid, "label": label, "points": points, "earned": round(earned, 2),
+         "passed": earned >= points - 1e-9 if present is None else bool(present), "detail": detail, "fix": fix}
+    if present is not None:
+        c["info_only"] = True
+    return c
 
 
 LEGAL = re.compile(r"/(?:privacy|terms|accessibility|legal|cookies?|cookie-policy|imprint|disclaimer)(?:[-/.]|$)", re.I)
@@ -208,8 +217,12 @@ def robots_allows(groups: dict, agent: str, path: str = "/") -> bool:
     return True if best is None else best[1]
 
 
-def bot_matrix(fetch: Fetcher, base: str):
-    """robots.txt per RFC 9309: 4xx = no restrictions; 5xx or unreachable = everything disallowed."""
+def bot_matrix(fetch: Fetcher, base: str, probe: bool = False):
+    """robots.txt per RFC 9309: 4xx = no restrictions; 5xx or unreachable = everything disallowed.
+
+    The live fetch per bot user agent (14 requests that claim to be GPTBot, Googlebot and others) runs only
+    when probe is True, which the CLI sets only with --bot-probe-with-written-consent. Without it the matrix is
+    robots.txt only and http_status is None: a site owner who did not agree to it must not see fake bot traffic."""
     robots = fetch.get(urljoin(base, "/robots.txt"))
     groups = parse_robots(robots.body) if robots.status == 200 else {}
     matrix = {}
@@ -218,8 +231,9 @@ def bot_matrix(fetch: Fetcher, base: str):
             allowed = robots_allows(groups, name, "/")
         else:
             allowed = 400 <= robots.status < 500
-        status = fetch.get(base + "/", ua=ua).status
-        matrix[name] = {"robots_allows": allowed, "http_status": status, "ok": allowed and status == 200}
+        status = fetch.get_same_site(base + "/", ua=ua).status if probe else None
+        matrix[name] = {"robots_allows": allowed, "http_status": status,
+                        "ok": allowed and (status == 200 if probe else True)}
     return robots, matrix
 
 
@@ -373,10 +387,10 @@ def coverage(fetch: Fetcher, base: str, home_html: str, sitemap: list, sitemap_s
     return {"not_live": found, "unlisted": unlisted, "probed": checked, "catch_all_redirect": catch_all, "warnings": warnings}
 
 
-def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30) -> dict:
+def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe: bool = False) -> dict:
     fetch = fetch or Fetcher()
     base = base.rstrip("/")
-    robots, matrix = bot_matrix(fetch, base)
+    robots, matrix = bot_matrix(fetch, base, probe=bot_probe)
     sm_report = {}
     urls, lastmod, sm_status = sitemap_urls(fetch, base, max_pages, sm_report)
     pages, states = {}, {}
@@ -413,9 +427,11 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30) -> dict:
     # A. AI crawler access (20)
     ok_bots = sum(1 for v in matrix.values() if v["ok"])
     blocked = [k for k, v in matrix.items() if not v["ok"]]
-    checks.append(_check("crawler_access", "bots", "AI crawlers allowed by robots.txt and served 200", 16,
+    checks.append(_check("crawler_access", "bots", "AI crawlers allowed by robots.txt and served 200" if bot_probe
+                         else "AI crawlers allowed by robots.txt (live bot fetch not run: needs written consent)", 16,
                          16 * ok_bots / len(matrix), f"{ok_bots}/{len(matrix)} bots ok" + (f"; blocked: {', '.join(blocked)}" if blocked else ""),
-                         "Allow the listed bots in robots.txt and stop 403/429 for their user agents." if blocked else None))
+                         ("Allow the listed bots in robots.txt and stop 403/429 for their user agents." if bot_probe
+                          else "Allow the listed bots in robots.txt.") if blocked else None))
     checks.append(_check("crawler_access", "robots", "robots.txt present and lists a sitemap", 4,
                          (2 if robots.status == 200 else 0) + (2 if re.search(r"(?im)^sitemap:", robots.body) else 0),
                          f"robots.txt status {robots.status}", "Add robots.txt with a Sitemap line."))
@@ -442,12 +458,12 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30) -> dict:
     # D. Discovery and freshness (20)
     llms_ok = llms["found"] and llms["has_h1"] and llms["links"] > 0 and llms["bytes"] > 100
     dates = share("has_date")
-    checks.append(_check("discovery_freshness", "llms_txt", "Valid llms.txt (heading, links, over 100 bytes)", 6, 6 if llms_ok else (2 if llms["found"] else 0), "valid" if llms_ok else ("present but incomplete" if llms["found"] else f"missing (status {llms['status']})"), "Publish /llms.txt with a # heading and links."))
-    checks.append(_check("discovery_freshness", "sitemap", "sitemap.xml present", 2, 2 if sm_status == 200 and urls else 0, f"{len(urls)} URLs", "Publish sitemap.xml."))
-    checks.append(_check("discovery_freshness", "lastmod", "Sitemap lastmod dates", 3, 3 if lastmod else 0, "present" if lastmod else "missing", "Add lastmod to sitemap entries."))
-    checks.append(_check("discovery_freshness", "rss", "RSS or Atom feed", 3, 3 if rss else 0, "found" if rss else "missing", "Add a feed (RSS or Atom)."))
-    checks.append(_check("discovery_freshness", "dates", "Pages carry date signals", 4, 4 * dates, f"{round(dates * 100)}% of pages", "Add datePublished/dateModified or <time> to content pages."))
-    checks.append(_check("discovery_freshness", "markdown", "Markdown version served (Accept: text/markdown or /index.md)", 2, 2 if md else 0, "yes" if md else "no", "Serve a markdown twin for agents."))
+    checks.append(_check("discovery_freshness", "llms_txt", "Valid llms.txt (heading, links, over 100 bytes); information only", 0, 0, "valid" if llms_ok else ("present but incomplete" if llms["found"] else f"missing (status {llms['status']})"), None, present=llms_ok))
+    checks.append(_check("discovery_freshness", "sitemap", "sitemap.xml present", 4, 4 if sm_status == 200 and urls else 0, f"{len(urls)} URLs", "Publish sitemap.xml."))
+    checks.append(_check("discovery_freshness", "lastmod", "Sitemap lastmod dates", 5, 5 if lastmod else 0, "present" if lastmod else "missing", "Add lastmod to sitemap entries."))
+    checks.append(_check("discovery_freshness", "rss", "RSS or Atom feed", 4, 4 if rss else 0, "found" if rss else "missing", "Add a feed (RSS or Atom)."))
+    checks.append(_check("discovery_freshness", "dates", "Pages carry date signals", 7, 7 * dates, f"{round(dates * 100)}% of pages", "Add datePublished/dateModified or <time> to content pages."))
+    checks.append(_check("discovery_freshness", "markdown", "Markdown version served (Accept: text/markdown or /index.md); information only", 0, 0, "yes" if md else "no", None, present=bool(md)))
     # E. Entity and meta (20)
     title_ok = sum(1 for p in ok_pages if 20 <= p.get("title_len", 0) <= 65) / n
     desc_ok = sum(1 for p in ok_pages if 70 <= p.get("description_len", 0) <= 160) / n
@@ -470,7 +486,7 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30) -> dict:
     score = round(sum(c["earned"] for c in checks))
     fixes = sorted((c for c in checks if c["fix"] and not c["passed"]), key=lambda c: c["earned"] - c["points"])
     return {
-        "base": base, "score": score, "grade": grade(score),
+        "base": base, "score_version": SCORE_VERSION, "bot_probe": bool(bot_probe), "score": score, "grade": grade(score),
         "categories": {k: {"points": v["points"], "earned": round(v["earned"], 1)} for k, v in cats.items()},
         "checks": checks, "bots": matrix, "llms_txt": llms, "rss": rss, "markdown": md,
         "sitemap": {"urls": len(urls), "lastmod": lastmod, "skipped_locations": sm_report.get("skipped", [])}, "pages": pages,

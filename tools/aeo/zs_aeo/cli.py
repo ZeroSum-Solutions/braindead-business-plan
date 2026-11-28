@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import shutil
 import sys
 
 from . import compare as cmp
@@ -25,10 +26,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="zs_aeo")
     ap.add_argument("--brand", default=DEFAULT_BRAND, help="brand config JSON")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    a = sub.add_parser("audit", help="site audit (0-100, five categories)")
+    a = sub.add_parser("audit", help="site audit (0-100, five categories)", allow_abbrev=False)
     a.add_argument("--url", default=None, help="default: https://<brand domain>")
     a.add_argument("--max-pages", type=int, default=30)
     a.add_argument("--allow-private", action="store_true", help="allow the --url origin (scheme, host, port) even when it is private, e.g. a local dev server; every other private target stays blocked")
+    a.add_argument("--bot-probe-with-written-consent", action="store_true", dest="bot_probe",
+                   help="also fetch the home page once per AI bot user agent (14 requests that claim to be GPTBot, Googlebot and others); only with the site owner's written consent")
     a.add_argument("--out", required=True)
     t = sub.add_parser("track", help="run prompts on engine lanes and score the answers")
     t.add_argument("--prompts", default=DEFAULT_PROMPTS)
@@ -47,7 +50,7 @@ def main(argv=None):
     brand = load_brand(args.brand)
 
     if args.cmd == "audit":
-        res = audit_site(args.url or f"https://{brand.domain}", max_pages=args.max_pages, fetch=Fetcher(allow_private_origin=(args.url or f"https://{brand.domain}") if args.allow_private else None))
+        res = audit_site(args.url or f"https://{brand.domain}", max_pages=args.max_pages, bot_probe=args.bot_probe, fetch=Fetcher(allow_private_origin=(args.url or f"https://{brand.domain}") if args.allow_private else None))
         with open(args.out, "w") as f:
             json.dump(res, f, indent=1)
         print(f"{res['base']}: {res['score']}/100 ({res['grade']}); " + ", ".join(f"{k} {v['earned']}/{v['points']}" for k, v in res["categories"].items()))
@@ -67,11 +70,20 @@ def main(argv=None):
                 print("chatgpt lane refused: the dedicated CODEX_HOME has no ChatGPT login (an API-key login would bill "
                       f"api.openai.com). Run once: CODEX_HOME={engines.CODEX_HOME} codex login", file=sys.stderr)
                 return 3
+        if "gemini" in args.lanes and not shutil.which("agy"):
+            print("gemini lane refused: the agy CLI is not on PATH (install Antigravity CLI and log in once)", file=sys.stderr)
+            return 3
         rows = track.run_lanes(prompts, brand, args.lanes, args.workers)
         track.save(args.out, rows, brand)
+        dead = []
         for e, d in track.summarize(rows).items():
             print(f"{e}: category visible {d['category']['visible']}/{d['category']['n']}, branded visible {d['branded']['visible']}/{d['branded']['n']}, "
                   f"citations {d['all']['citation']}, denials {d['all']['denial']}, errors {d['all']['errors']}")
+            if d["all"]["n"] and d["all"]["errors"] >= d["all"]["n"]:
+                dead.append(e)
+        if dead:
+            print(f"error: every prompt failed on {', '.join(dead)}; those counts are not measurements", file=sys.stderr)
+            return 4
     elif args.cmd == "import-ui":
         prompts = {p["id"]: p for p in _load(args.prompts)}
         raw = _load(args.raw)

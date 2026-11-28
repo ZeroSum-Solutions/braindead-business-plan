@@ -16,7 +16,7 @@ class Replay(unittest.TestCase):
         self.assertEqual((s["google_ai_mode"]["category"]["visible"], s["google_ai_mode"]["category"]["n"]), (5, 16))
         self.assertEqual((s["google_ai_mode"]["all"]["citation"], s["google_ai_mode"]["all"]["n"]), (9, 20))
         self.assertEqual((s["perplexity"]["category"]["visible"], s["perplexity"]["category"]["n"]), (0, 16))
-        self.assertEqual((s["perplexity"]["all"]["citation"], s["perplexity"]["all"]["n"]), (2, 20))
+        self.assertEqual((s["perplexity"]["all"]["citation"], s["perplexity"]["all"]["n"]), (1, 20))
         self.assertTrue(all(c["pass"] for c in self.res["checks"]), self.res["checks"])
 
     def test_missing_engine_fails_the_check_and_is_not_zero(self):

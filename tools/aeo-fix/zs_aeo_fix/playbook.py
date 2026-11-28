@@ -49,9 +49,8 @@ FIXES = {
                "Owner approves every answer before it goes live."]),
     "faq_content": dict(who="both", minutes=45, title="Publish an FAQ",
         steps=["Collect 6-10 real questions with the owner's answers; publish them on an FAQ page or section that is live."]),
-    # D. Discovery and freshness
-    "llms_txt": dict(who="agent", minutes=15, title="Publish /llms.txt",
-        steps=["Generate it with `python3 -m zs_aeo_fix llms` from the live sitemap, review, publish at the site root."]),
+    # D. Discovery and freshness. llms_txt and markdown are information only (ZAB-50: Shopify writes
+    # llms.txt on every store, so it is no signal); they are never a work item.
     "sitemap": dict(who="agent", minutes=15, title="Publish sitemap.xml",
         steps=["List every live, indexable page; leave out cart, account and noindex pages."]),
     "lastmod": dict(who="agent", minutes=30, title="Add lastmod dates to the sitemap",
@@ -60,8 +59,6 @@ FIXES = {
         steps=["Publish an RSS or Atom feed of dated news (drops, launches, posts) and link it from every page's head."]),
     "dates": dict(who="agent", minutes=20, title="Date every content page",
         steps=["Add dateModified (and datePublished where known) to each page's WebPage JSON-LD."]),
-    "markdown": dict(who="agent", minutes=30, title="Serve a markdown twin",
-        steps=["Serve /index.md (or answer Accept: text/markdown) with the page's text."]),
     # E. Entity and meta
     "title": dict(who="agent", minutes=20, title="Fix title lengths", steps=["Rewrite titles to 20-65 characters: what, for whom, brand."]),
     "description": dict(who="agent", minutes=30, title="Fix meta descriptions", steps=["Rewrite descriptions to 70-160 characters from the page's own facts."]),

@@ -58,7 +58,7 @@ Perplexity free web UI (not a repo): run in EGO Lite on a free account for all 2
 ## How to rerun (no billed APIs)
 
 Proxies speak OpenAI `chat/completions` with a bearer key from ZS Vault: Claude :11455 (`zs_proxy_key`), Codex :11456 (`zs_codex_proxy_key`),
-Gemini :11458 (`zs_gemini_proxy_key`). Pass keys with `zsvault run --env NAME=<id> -- cmd`.
+Gemini through `agy -p` (the :11458 proxy and `zs_gemini_proxy_key` were retired 2026-11-27). Pass keys with `zsvault run --env NAME=<id> -- cmd`.
 
 ```bash
 npx aeo.js@latest check zerosumsolutions.com

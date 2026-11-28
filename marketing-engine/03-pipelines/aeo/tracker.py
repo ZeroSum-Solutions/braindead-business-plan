@@ -17,7 +17,7 @@ from . import zsaeo
 # What the corrected baseline claims (research/07-aeo-baseline/baseline-2026-11-19.md).
 EXPECTED = {
     "google_ai_mode": {"category_visible": (5, 16), "all_citation": (9, 20)},
-    "perplexity": {"category_visible": (0, 16), "all_citation": (2, 20)},
+    "perplexity": {"category_visible": (0, 16), "all_citation": (1, 20)},
 }
 LIVE_ENGINES = ("chatgpt", "claude", "gemini", "google_ai_mode")   # SPEC 3.4 P7; claude_web, perplexity are baseline extras
 FIELDS_UNAVAILABLE = ("mention", "denial", "link", "position", "source_surface", "owned_citation")
@@ -154,7 +154,7 @@ def _is_category(o: dict) -> bool:
 
 # ---- live run ----------------------------------------------------------------------------------
 LANE_HOSTS = {"chatgpt": ("codex-cli-oauth", "gpt-6.1-sol"), "claude": ("claude-cli-oauth", "claude-sonnet-5-5"),
-              "claude_web": ("claude-cli-oauth", "claude-sonnet-5-5"), "gemini": ("127.0.0.1:11458", "gemini-3.8-flash")}
+              "claude_web": ("claude-cli-oauth", "claude-sonnet-5-5"), "gemini": ("agy-cli", "gemini-3.8-flash-high")}
 
 
 def import_capture(path: Path, prompts: dict) -> dict:

@@ -14,12 +14,15 @@ HOST_DENY: frozenset[str] = frozenset({"api.anthropic.com", "api.openai.com"})
 HOST_ALLOW: frozenset[str] = frozenset({
     # subscription CLIs (their own OAuth transport is the subscription lane)
     "claude-cli-oauth", "codex-cli-oauth", "agy-cli", "grok-subscription", "jev-mcp",
-    # loopback proxies: Claude 11455, Codex 11456, Gemini 11458; Ollama 11434
-    "127.0.0.1:11455", "127.0.0.1:11456", "127.0.0.1:11458", "127.0.0.1:11434",
-    "localhost:11455", "localhost:11456", "localhost:11458", "localhost:11434",
+    # loopback proxies: Claude 11455, Codex 11456; Ollama 11434 (the Gemini proxy :11458 was retired 2026-11-27; Gemini runs as agy-cli)
+    "127.0.0.1:11455", "127.0.0.1:11456", "127.0.0.1:11434",
+    "localhost:11455", "localhost:11456", "localhost:11434",
     # approved metered lane (billing-lanes.md): DeepSeek
     "api.deepseek.com",
 })
+# Hosts that were allowed when a receipt was written and are refused for new calls: {host: retirement date}.
+# The ledger audit accepts them only on rows created before that date.
+HOST_RETIRED: dict[str, str] = {"127.0.0.1:11458": "2026-11-27", "localhost:11458": "2026-11-27"}
 
 _SECRET_NAME = re.compile(r"(API[_-]?KEY|AUTH[_-]?TOKEN|ACCESS[_-]?TOKEN|SECRET|PASSWORD|PASSWD|PRIVATE[_-]?KEY"
                           r"|(?:^|[_-])(?:TOKEN|KEY)(?:[_-]|$)|REFRESH|BEARER|CREDENTIAL)", re.I)

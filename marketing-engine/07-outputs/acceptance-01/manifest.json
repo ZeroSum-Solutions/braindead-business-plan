@@ -183,10 +183,10 @@
       "sha256": "52c42658e13e8e1d87f74963149169842ef89265f612d815ff12b172824a283a"
     },
     {
-      "bytes": 29655,
+      "bytes": 26062,
       "kind": "data",
       "path": "../../08-audit/acceptance-01/checks/G1.json",
-      "sha256": "ea6adb863108724fa38bfe17d9807a759f7bea030ad0abd64048913819e7f134"
+      "sha256": "52954801c0a9ffc744f958e19bafe3fc89dfff912f4bc4314fec557954f29708"
     },
     {
       "bytes": 53753,
@@ -387,13 +387,13 @@
       "bytes": 13629,
       "kind": "data",
       "path": "aeo/manifest.json",
-      "sha256": "f3dd2b5ef2e64be3076707f04e9e03bddc5676b2bb08a2818c744afe2f6f4aa9"
+      "sha256": "963bca0c74b6279e73d3f24bfe42adcd3317d2c6a533f036a0ee5f4cba064d00"
     },
     {
-      "bytes": 32542,
+      "bytes": 30129,
       "kind": "data",
       "path": "aeo/observations-baseline.jsonl",
-      "sha256": "f5ee36e37cbe5a49c22a80a672b0d6b151fef5c7c3960ca82832b9135031b2b3"
+      "sha256": "2a4307f3dc260f734f7ba3bd052c4eed1bd8b3dbca5daa706b0d383e3bf97681"
     },
     {
       "bytes": 41750,
@@ -405,19 +405,19 @@
       "bytes": 1745,
       "kind": "data",
       "path": "aeo/replay-baseline-drop-perplexity.json",
-      "sha256": "43174bfc1a2b59b3e9886ff7b035dbb0968b253e74571d994284348788b7eb04"
+      "sha256": "f4c6d5dac411c8e5642e14941071264beda4f9354e3081e26e886ec34450e83f"
     },
     {
       "bytes": 1764,
       "kind": "data",
       "path": "aeo/replay-baseline.json",
-      "sha256": "2b996134a4a3c8e29d0e66bd778e135d4797d85a1877587bf78e7eb802104dad"
+      "sha256": "6961f2078ccfda32b2783d297aa019c2a9c5fce465276d9313f6c8cd77ae5326"
     },
     {
       "bytes": 5233,
       "kind": "data",
       "path": "aeo/review.json",
-      "sha256": "b65e4256e55e187740f57474068fd63c9023cbded333acbed4f8c6902a1f389c"
+      "sha256": "238194270bf70ab9fa9b12ca197eda631ed793037a52b838d2f1043a909a62c9"
     },
     {
       "bytes": 809,
@@ -3433,7 +3433,7 @@
     }
   ],
   "note": "paths are relative to the folder holding review.html; ../../ reaches the repo root evidence",
-  "o_digest": "7222f3dc9bfe3c9e8ef12ebfbd4d4c9c271344b1266b51e5df5867fa6cb128b2",
+  "o_digest": "b927f0a2bb3dda6e15e0c55aa1a331e85d0ad384a3c83ee272be01d6a3512d2b",
   "phase": 2,
   "schema": "review-manifest-v1"
 }
