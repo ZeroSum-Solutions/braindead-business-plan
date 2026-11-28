@@ -102,6 +102,20 @@ class CrawlDelay(unittest.TestCase):
         self.assertEqual(parse_crawl_delay("User-agent: *\nCrawl-delay: 1\n\nUser-agent: *\nCrawl-delay: 10\n"), 10.0)
         self.assertEqual(parse_crawl_delay("User-agent: *\nCrawl-delay: " + "9" * 400 + "\n"), audit.MAX_DELAY_SEEN)
         self.assertEqual(str(parse_crawl_delay("User-agent: *\nCrawl-delay: -0\n")), "0.0")
+        self.assertEqual(parse_crawl_delay("User-agent: *\nCrawl-delay: 2\nCrawl-delay: inf\n"), 2.0)
+
+    def test_parsing_is_linear(self):
+        import time as _t
+        def cost(n):
+            text = "".join("User-agent: a%d\n" % i for i in range(n)) + "User-agent: *\n" + "Crawl-delay: 1\nDisallow: /x\n" * n
+            t0 = _t.perf_counter()
+            parse_crawl_delay(text)
+            audit.parse_robots(text)
+            return _t.perf_counter() - t0
+        small, big = cost(4000), cost(16000)
+        self.assertLess(big, small * 10)  # quadratic work would be about 16x
+        g = audit.parse_robots("User-agent: a\nUser-agent: b\nDisallow: /x\n\nUser-agent: a\nAllow: /y\n")
+        self.assertEqual(g, {"a": [(False, "/x"), (True, "/y")], "b": [(False, "/x")]})
         text = "User-agent: zs-aeo\nSitemap: https://z.example/s.xml\nUser-agent: other\nCrawl-delay: 4\n"
         self.assertEqual(parse_crawl_delay(text), 4.0)
         self.assertIn("zs-aeo", audit.parse_robots(text.replace("Crawl-delay: 4", "Disallow: /x")))
@@ -148,11 +162,18 @@ class CrawlDelay(unittest.TestCase):
         from zs_aeo.http import pace_key
         self.assertEqual(pace_key("WWW.Z.example."), "z.example")
         self.assertEqual(pace_key("bücher.example"), pace_key("xn--bcher-kva.example"))
+        self.assertEqual(pace_key("bücher.example\u3002"), pace_key("xn--bcher-kva.example"))
         self.assertNotEqual(pace_key("cdn.z.example"), pace_key("z.example"))
 
     def test_fetcher_without_pacing_is_reported_as_not_applied(self):
-        r = audit.apply_crawl_delay(object(), "https://z.example", Resp(200, "User-agent: *\nCrawl-delay: 5\n", {}), 30)
-        self.assertFalse(r["applied"])
+        r = audit.apply_crawl_delay(object(), "https://z.example", Resp(200, "User-agent: *\nCrawl-delay: 50\n", {}), 30)
+        self.assertEqual((r["applied"], r["capped"]), (False, False))
+        self.assertIn("did not wait", audit._pacing_warnings(r)[0])
+
+        class OnlyDict:
+            host_interval = {}
+        r = audit.apply_crawl_delay(OnlyDict(), "https://z.example", Resp(200, "User-agent: *\nCrawl-delay: 5\n", {}), 30)
+        self.assertEqual(r["interval_used"], 5.0)
 
     def test_same_host_requests_do_not_overlap_and_other_hosts_are_not_held(self):
         import threading
@@ -169,12 +190,31 @@ class CrawlDelay(unittest.TestCase):
                     active["z"] -= 1
                 order.append(origin[1])
                 return 200, b"ok", {}
+        waiting = threading.Event()
+        attempts = {"z.example": 0}
+
+        class Counted:
+            def __init__(self, key, real):
+                self.key, self.real = key, real
+
+            def __enter__(self):
+                if self.key in attempts:
+                    attempts[self.key] += 1
+                    if attempts[self.key] == 2:
+                        waiting.set()
+                return self.real.__enter__()
+
+            def __exit__(self, *a):
+                return self.real.__exit__(*a)
         f = F(min_interval=0)
+        real_lock = f._host_lock
+        f._host_lock = lambda key: Counted(key, real_lock(key))
         with mock.patch("zs_aeo.http.resolve", lambda url, allow=None: (_origin(url), "1.2.3.4")):
             ts = [threading.Thread(target=f.get, args=("https://z.example/%d" % i,)) for i in range(2)]
             for t in ts:
                 t.start()
             self.assertTrue(entered.wait(5))
+            self.assertTrue(waiting.wait(5))  # the second worker is blocked on the site lock
             f.get("https://other.example/")  # returns while a z.example request is still blocked
             self.assertEqual(order, ["other.example"])
             gate.set()

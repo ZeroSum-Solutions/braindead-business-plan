@@ -173,8 +173,9 @@ MAX_DELAY_SEEN = 1e9  # an absurd Crawl-delay is kept as this, so it is still re
 
 
 def _records(text: str):
-    """(key, value, agents) for each rule line, with the agents of its RFC 9309 group."""
-    agents, last_ua = [], False
+    """(key, value, group) for each line that matters; group = (agent set, rule list) of its RFC 9309 group,
+    shared by all its lines, so the walk is linear in the file size."""
+    group, last_ua = (set(), []), False
     for raw in text.lstrip("\ufeff").splitlines():
         line = raw.split("#", 1)[0].strip()
         if ":" not in line:
@@ -183,40 +184,41 @@ def _records(text: str):
         k = k.lower()
         if k == "user-agent":
             if not last_ua:
-                agents = []
-            agents.append(v.lower())
+                group = (set(), [])
+            group[0].add(v.lower())
             last_ua = True
-            yield k, v, agents
+            yield k, v.lower(), group
         elif k in GROUP_RULES:
             last_ua = False
-            yield k, v, agents
+            yield k, v, group
 
 
 def parse_robots(text: str):
     """RFC 9309 groups: {agent (lowercase): [(allow, pattern)]}. Consecutive user-agent lines share a
     group; groups that name the same agent are merged."""
-    groups = {}
-    for k, v, agents in _records(text):
+    lists = {}  # agent -> the rule lists of its groups (each list stored once, shared by the group's agents)
+    for k, v, (agents, rules) in _records(text):
         if k == "user-agent":
-            groups.setdefault(agents[-1], [])
+            mine = lists.setdefault(v, [])
+            if not any(r is rules for r in mine[-1:]):
+                mine.append(rules)
         elif k in ("allow", "disallow") and v:
-            for ag in agents:
-                groups[ag].append((k == "allow", v))
-    return groups
+            rules.append((k == "allow", v))
+    return {ag: ls[0] if len(ls) == 1 else [x for r in ls for x in r] for ag, ls in lists.items()}
 
 
 def parse_crawl_delay(text: str):
     """Crawl-delay in seconds for the `zs-aeo` group, else the `*` group (the largest when a group repeats it);
     None when neither sets a valid one."""
     found = {}
-    for k, v, agents in _records(text):
+    for k, v, (agents, _) in _records(text):
         if k != "crawl-delay":
             continue
         try:
             d = float(v)
         except ValueError:
             continue
-        if not d >= 0:  # negative or NaN
+        if not d >= 0 or (d == float("inf") and not v.isdigit()):  # negative, NaN, or an "inf" literal
             continue
         d = min(d, MAX_DELAY_SEEN) + 0.0
         for ag in OWN_AGENTS:
@@ -239,13 +241,24 @@ def reset_pacing(fetch, base: str):
         fetch.host_interval.pop(pace_key(urlsplit(base).hostname or ""), None)
 
 
+def _pacing_warnings(p: dict) -> list:
+    if p.get("robots_crawl_delay") is not None and not p.get("applied"):
+        return [f"robots.txt asks for a Crawl-delay of {p['robots_crawl_delay']:g} s; this fetcher does not pace "
+                "requests, so the audit did not wait"]
+    if p.get("capped"):
+        return [f"robots.txt asks for a Crawl-delay of {p['robots_crawl_delay']:g} s; this audit waited "
+                f"{p['interval_used']:g} s between requests (--crawl-delay-max {p['cap']:g} s, default interval "
+                f"{p['default_interval']:g} s)"]
+    return []
+
+
 def apply_crawl_delay(fetch, base: str, robots, crawl_delay_max: float = 30.0) -> dict:
     """Set the audited site's interval (apex and www share it, see http.pace_key): its Crawl-delay capped at
     crawl_delay_max, never below the fetcher's default. Other sites keep the default."""
     cap = check_cap(crawl_delay_max)
     asked = parse_crawl_delay(robots.body) if robots.status == 200 else None
     applied = isinstance(getattr(fetch, "host_interval", None), dict)
-    default = fetch.min_interval if applied else 0.0
+    default = getattr(fetch, "min_interval", 0.0)
     used = default if asked is None else max(default, min(asked, cap))
     if applied:
         keys = {pace_key(urlsplit(base).hostname or "")}
@@ -254,7 +267,7 @@ def apply_crawl_delay(fetch, base: str, robots, crawl_delay_max: float = 30.0) -
         for key in keys - {""}:
             fetch.host_interval[key] = used
     return {"robots_crawl_delay": asked, "cap": cap, "default_interval": default, "interval_used": used,
-            "applied": applied, "capped": asked is not None and used < asked}
+            "applied": applied, "capped": applied and asked is not None and used < asked}
 
 
 def _rule_match(pattern: str, path: str) -> bool:
@@ -566,9 +579,6 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe:
         "sitemap": {"urls": len(urls), "lastmod": lastmod, "skipped_locations": sm_report.get("skipped", [])}, "pages": pages,
         "pages_ok": len(ok_pages), "content_pages": len(content),
         "coverage": cov, "crawl_delay": pacing,
-        "warnings": cov["warnings"] + ([f"robots.txt asks for a Crawl-delay of {pacing['robots_crawl_delay']:g} s; this audit "
-                                        f"waited {pacing['interval_used']:g} s between requests (--crawl-delay-max "
-                                        f"{pacing['cap']:g} s, default interval {pacing['default_interval']:g} s)"]
-                                       if pacing.get("capped") else []),
+        "warnings": cov["warnings"] + _pacing_warnings(pacing),
         "top_fixes": [{"fix": c["fix"], "points_lost": round(c["points"] - c["earned"], 1), "check": c["id"]} for c in fixes[:8]],
     }

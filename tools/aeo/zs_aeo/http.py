@@ -117,11 +117,12 @@ MAX_INTERVAL = 3600.0  # seconds; the longest wait a fetcher will pace
 def pace_key(host: str) -> str:
     """One pacing key per site: lowercase IDNA (Punycode) name, trailing dot and a leading `www.` removed, so
     apex, www and Unicode spellings of one site share one Crawl-delay."""
-    h = (host or "").strip().lower().rstrip(".")
+    h = (host or "").strip().lower()
     try:
-        h = h.encode("idna").decode("ascii")
+        h = h.encode("idna").decode("ascii")  # also maps the Unicode full stops (。．｡) to "."
     except UnicodeError:
         pass
+    h = h.rstrip(".")
     return h[4:] if h.startswith("www.") else h
 
 
