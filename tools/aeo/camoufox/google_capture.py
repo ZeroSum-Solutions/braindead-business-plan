@@ -158,7 +158,8 @@ def classify_page(url, text, status=200, recaptcha=False, form=False, results=Fa
     u = urlsplit(url or "")
     host, path = (u.hostname or "").lower().rstrip("."), u.path or ""
     head = (text or "")[:3000]
-    if path.startswith("/httpservice/retry/enablejs") or (jscheck and not results and not recaptcha and not form
+    explicit = path.startswith("/sorry") or status == 429 or recaptcha or form   # these always win over the JS-check "blocked"
+    if (path.startswith("/httpservice/retry/enablejs") and not explicit) or (jscheck and not results and not recaptcha and not form
                                                           and not path.startswith("/sorry") and status != 429):
         return "blocked"   # the JS-check page: not a CAPTCHA, never trips the budget
     if (path.startswith("/sorry") or path.startswith("/httpservice/retry") or status == 429 or recaptcha or form
@@ -375,6 +376,26 @@ def stale_grant(grant, today=None):
     ok = {now.date().isoformat(), now.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat()}
     ok.update(today or ())
     return d not in ok
+
+
+def cooldown_active():
+    """True when the budget reports a cool-down that has not ended. An unreadable status raises BudgetError (fail closed)."""
+    try:
+        r = budget("status", "--json")
+        if r.returncode != 0:
+            raise BudgetError(f"zs-google-budget status exited {r.returncode}: {r.stderr.strip()[:200]}")
+        until = json.loads(r.stdout).get("cooldown_until")
+    except (OSError, subprocess.SubprocessError, ValueError, AttributeError) as e:
+        raise BudgetError(f"zs-google-budget status unreadable: {e}")
+    if until in (None, ""):
+        return False
+    try:
+        end = datetime.datetime.fromisoformat(str(until).replace("Z", "+00:00"))
+        if end.tzinfo is None:
+            end = end.replace(tzinfo=datetime.timezone.utc)
+        return end > datetime.datetime.now(datetime.timezone.utc)
+    except ValueError:
+        return True   # a cool-down value we cannot read still counts as active
 
 
 def take(job_id, priority):
@@ -819,6 +840,18 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                         print("budget refused; job stopped, stays queued", file=out)
                         return EX_STOP
                     closed[0], close_ok[0] = False, True
+                try:   # a cool-down that started after the grant was queued: do not query. The budget has no "not run"
+                    cooling = cooldown_active()   # outcome, so the grant closes as `error` (it still counts as used).
+                except BudgetError as e:
+                    close("error")
+                    token = None
+                    print(f"budget error: {e}", file=out)
+                    return EX_FAIL
+                if cooling:
+                    close("error")
+                    token = None
+                    print("cool-down is active after the grant; no query sent; job stopped", file=out)
+                    return EX_STOP
                 t0 = time.monotonic()
                 names = {"full": f"shots/{s}-run{run_no}/{pid}.full.png", "crop": f"shots/{s}-run{run_no}/{pid}.crop.png",
                          "html": f"raw/{s}-run{run_no}/{pid}.html"}
