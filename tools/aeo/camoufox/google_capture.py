@@ -52,7 +52,9 @@ PLACE_ROW = '[data-place], .VkpGBb'
 _BTN = ('{b} button:text-is("{t}"), {b} button[aria-label^="{t}"]:not([aria-label*="related" i]), '
         '{b} [role="button"]:not(a):text-is("{t}"), '
         '{b} [role="button"]:not(a)[aria-label^="{t}"]:not([aria-label*="related" i])')
-SHOW_MORE = _BTN.format(b=AI_BLOCK, t="Show more")
+# Google keeps the Overview's own expander beside the answer block (aria-controls points at the block), not inside it.
+SHOW_MORE = (_BTN.format(b=AI_BLOCK, t="Show more")
+             + ', [role="button"][aria-label="Show more AI Overview"][aria-expanded="false"]')
 SHOW_ALL = _BTN.format(b=AI_BLOCK, t="Show all")
 # JS: tag the answer container. Overview: climb from the "AI Overview" heading to the first ancestor with real text.
 # AI Mode: the main column. Returns false when there is no such block.

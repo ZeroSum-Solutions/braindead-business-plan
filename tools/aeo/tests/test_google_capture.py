@@ -63,6 +63,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 
 class PureTests(unittest.TestCase):
+    def test_show_more_selector_reaches_the_expander_beside_the_block(self):
+        # Google keeps "Show more AI Overview" outside the answer block (aria-controls points at the block).
+        self.assertIn('aria-label="Show more AI Overview"', gc.SHOW_MORE)
+        self.assertIn('aria-expanded="false"', gc.SHOW_MORE)
+
     def test_classify_page(self):
         self.assertEqual(gc.classify_page("https://www.google.com/sorry/index", "x"), "captcha")
         self.assertEqual(gc.classify_page("https://www.google.com/search", "unusual traffic from"), "captcha")
