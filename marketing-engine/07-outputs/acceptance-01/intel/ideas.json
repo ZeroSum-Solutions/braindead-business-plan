@@ -1,243 +1,231 @@
 {
   "binding": {
-    "evidence_sha": "f8d8b3e25a0b89f9",
+    "evidence_sha": "ef24f1d804bbb5a2",
     "pillars_sha": "04a7c4814ae00740",
     "policy_sha": "5b8a3604969faef1",
-    "week": "2026-11-16"
+    "week": "2026-11-23"
   },
   "ideas": [
     {
-      "angle": "We each try to explain AEO to a family member in one minute, and keep the confused looks in.",
+      "angle": "We give an agent and each of us the same brief, compare the questions, and keep the funny or awkward moments.",
       "evidence_links": [
         {
-          "key": "Q1",
-          "kind": "viewer-question",
-          "label": "People type into YouTube: \"what is aeo\"",
-          "url": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=what%20is%20aeo"
+          "key": "T4a",
+          "kind": "trend-headline",
+          "label": "under T4: \"AI agents ask better questions than KPMG accountants in audit trial\" (europeanbusinessmagazine.com)",
+          "url": "https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/"
         },
         {
-          "key": "Q2",
-          "kind": "viewer-question",
-          "label": "People type into YouTube: \"what is aeo in seo\"",
-          "url": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=what%20is%20aeo"
-        },
-        {
-          "key": "T2",
-          "kind": "trend",
-          "label": "ai search and aeo: 8 independent sources in 14 days",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1037151/school-districts-ditching-google"
-        }
-      ],
-      "gates": {
-        "hype": {
-          "no": 0.99,
-          "yes": 0.01
-        },
-        "promise": {
-          "no": 1.0,
-          "yes": 0.0
-        },
-        "strength": {
-          "ok": 0.11,
-          "strong": 0.86,
-          "weak": 0.03
-        }
-      },
-      "hook": "Can we explain AEO to family",
-      "idea_row": "ide_4c265d5f523c9541a29f",
-      "needs_footage": "Short clips of each of us explaining AEO to a family member, their honest reactions, and our own reaction afterwards.",
-      "pillar": "human",
-      "rank": 1,
-      "score": 0.915,
-      "title": "Explaining AEO to our families",
-      "why_now": "AI search and AEO drew 8 independent sources in 14 days, and people type 'what is aeo' into YouTube."
-    },
-    {
-      "angle": "We ask an agent to grill our plan, then decide which of its questions change anything.",
-      "evidence_links": [
-        {
-          "key": "T3",
+          "key": "T4",
           "kind": "trend",
           "label": "ai agents in industry: 4 independent sources in 14 days",
           "url": "https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/"
-        },
-        {
-          "key": "T3a",
-          "kind": "trend-headline",
-          "label": "under T3: \"AI agents ask better questions than KPMG accountants in audit trial\" (europeanbusinessmagazine.com)",
-          "url": "https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/"
         }
       ],
       "gates": {
         "hype": {
-          "no": 0.99,
-          "yes": 0.01
+          "no": 0.81,
+          "yes": 0.19
         },
         "promise": {
           "no": 1.0,
           "yes": 0.0
         },
         "strength": {
-          "ok": 0.15,
-          "strong": 0.84,
+          "ok": 0.09,
+          "strong": 0.9,
           "weak": 0.01
         }
       },
-      "hook": "We let an agent question our plan.",
-      "idea_row": "ide_5503981478c9282423ee",
-      "needs_footage": "Screen of the prompt and the agent's questions, the three of us answering them, and any change we make to the plan.",
-      "pillar": "decisions",
-      "rank": 2,
-      "score": 0.915,
-      "title": "We let an agent question our plan",
-      "why_now": "AI agents in industry showed up in 4 sources in 14 days, including an audit trial where agents asked better questions than accountants."
+      "hook": "Can our agent out-question us?",
+      "idea_row": "ide_2cbc6485bf4964c6a5a3",
+      "needs_footage": "Screen recording of the agent's questions, each person writing theirs, and our reactions when we compare the lists.",
+      "pillar": "human",
+      "rank": 1,
+      "score": 0.945,
+      "title": "Can our agent ask better questions than us",
+      "why_now": "reported AI agents asked better questions than KPMG accountants, one of 4 industry-agent sources in 14 days."
     },
     {
-      "angle": "We agree on the actions our agents may never take alone, and explain each line we draw.",
+      "angle": "We hand one real, low-risk task to a computer-use agent and film what it does well and where it stalls.",
       "evidence_links": [
         {
-          "key": "T3",
-          "kind": "trend",
-          "label": "ai agents in industry: 4 independent sources in 14 days",
-          "url": "https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/"
+          "key": "K3",
+          "kind": "rising-keyword",
+          "label": "\"computer use\": 10 Hacker News stories this week against 19 in the 3 weeks before, a weekly average of 6.3 (rise score 1.5x)",
+          "url": "https://hn.algolia.com/api/v1/search_by_date?query=%22computer+use%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794794409%2Ccreated_at_i%3C1795399209"
         },
         {
-          "key": "T3c",
+          "key": "T2c",
           "kind": "trend-headline",
-          "label": "under T3: \"United Airlines bans AI agents from booking flights on behalf of travelers\" (cbsnews.com)",
-          "url": "https://www.cbsnews.com/news/united-airlines-bans-ai-agents-booking-flights/"
+          "label": "under T2: \"Apple may be developing its own AI agent that runs your Mac\" (techcrunch.com)",
+          "url": "https://techcrunch.com/2026/11/19/apple-may-be-developing-its-own-ai-agent-that-runs-your-mac/"
         }
       ],
       "gates": {
         "hype": {
-          "no": 0.95,
-          "yes": 0.05
+          "no": 0.99,
+          "yes": 0.01
         },
         "promise": {
           "no": 1.0,
           "yes": 0.0
         },
         "strength": {
-          "ok": 0.13,
+          "ok": 0.14,
           "strong": 0.84,
+          "weak": 0.02
+        }
+      },
+      "hook": "I let an agent drive my Mac.",
+      "idea_row": "ide_3c349116db1aff96b3dc",
+      "needs_footage": "Screen recording of the agent working, a face cam of the person watching, and the final result checked on screen.",
+      "pillar": "build",
+      "rank": 2,
+      "score": 0.91,
+      "title": "Letting an agent use our computer",
+      "why_now": "Computer use had 10 Hacker News stories this week, a rise score of 1.5x."
+    },
+    {
+      "angle": "A CEO said goodbye to SEO while his company's own guide disagreed; we look at what still applies to our site.",
+      "evidence_links": [
+        {
+          "key": "T3a",
+          "kind": "trend-headline",
+          "label": "under T3: \"Salesforce CEO Says ‘Goodbye SEO.’ Salesforce’s SEO Guide Disagrees via @sejournal, @MattGSouthern\" (searchenginejournal.com)",
+          "url": "https://www.searchenginejournal.com/salesforce-ceo-goodbye-seo-salesforce-seo-guide/598343/"
+        },
+        {
+          "key": "T3",
+          "kind": "trend",
+          "label": "ai search and aeo: 6 independent sources in 14 days",
+          "url": "https://www.searchenginejournal.com/salesforce-ceo-goodbye-seo-salesforce-seo-guide/598343/"
+        }
+      ],
+      "gates": {
+        "hype": {
+          "no": 0.57,
+          "yes": 0.43
+        },
+        "promise": {
+          "no": 1.0,
+          "yes": 0.0
+        },
+        "strength": {
+          "ok": 0.23,
+          "strong": 0.75,
+          "weak": 0.02
+        }
+      },
+      "hook": "Is SEO dead? We check.",
+      "idea_row": "ide_dde11d5d462fe02ee445",
+      "needs_footage": "Screen shot of the headline, a scroll through our site's titles and headings, and a short talk to camera about what we keep.",
+      "pillar": "aeo",
+      "rank": 3,
+      "score": 0.865,
+      "title": "Is SEO over? We check our own pages",
+      "why_now": "is one of 6 independent AI-search sources in 14 days."
+    },
+    {
+      "angle": "We pick one real feature and argue whether to vibe code it or write it carefully, then show what we chose.",
+      "evidence_links": [
+        {
+          "key": "K5",
+          "kind": "rising-keyword",
+          "label": "\"vibe coding\": 9 Hacker News stories this week against 20 in the 3 weeks before, a weekly average of 6.7 (rise score 1.3x)",
+          "url": "https://hn.algolia.com/api/v1/search_by_date?query=%22vibe+coding%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794794409%2Ccreated_at_i%3C1795399209"
+        },
+        {
+          "key": "T1",
+          "kind": "trend",
+          "label": "developer workflow with ai: 13 independent sources in 14 days",
+          "url": "https://www.theverge.com/column/1039139/vibe-coding-gadgets-tv-camera"
+        }
+      ],
+      "gates": {
+        "hype": {
+          "no": 0.99,
+          "yes": 0.01
+        },
+        "promise": {
+          "no": 1.0,
+          "yes": 0.0
+        },
+        "strength": {
+          "ok": 0.25,
+          "strong": 0.72,
           "weak": 0.03
         }
       },
-      "hook": "What we won't let agents do",
-      "idea_row": "ide_c5613a9575344a66d965",
-      "needs_footage": "Footage of the three of us writing the list on a whiteboard, then screen capture of the rules added to our agent config.",
+      "hook": "Should we vibe code this?",
+      "idea_row": "ide_0841d49eb21606a1af39",
+      "needs_footage": "Recording of the three of us debating, the vote, and screen footage of the feature being built the chosen way.",
       "pillar": "decisions",
-      "rank": 3,
-      "score": 0.905,
-      "title": "What we won't let our agents do",
-      "why_now": "AI agents in industry drew 4 sources in 14 days, including United Airlines banning AI agents from booking flights."
+      "rank": 4,
+      "score": 0.845,
+      "title": "Should we vibe code this feature",
+      "why_now": "Vibe coding had 9 Hacker News stories this week, a rise score of 1.3x."
     },
     {
-      "angle": "We ask Perplexity the questions our customers might ask and check whether it cites us.",
+      "angle": "We record a first baseline of AI answers for our topic so later videos can show what changed or did not.",
       "evidence_links": [
-        {
-          "key": "K1",
-          "kind": "rising-keyword",
-          "label": "\"Perplexity\": 12 Hacker News stories this week against 15 in the 3 weeks before, a weekly average of 5.0 (rise score 2.17x)",
-          "url": "https://hn.algolia.com/api/v1/search_by_date?query=%22Perplexity%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457"
-        },
         {
           "key": "Q5",
           "kind": "viewer-question",
           "label": "People type into YouTube: \"how to rank in ai search\"",
           "url": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=how%20to%20rank%20in%20ai%20search"
+        },
+        {
+          "key": "A3",
+          "kind": "aeo-change",
+          "label": "A U.S. panel study found that 6.9% of ChatGPT conversations showed purchase intent. For our site: Some people use ChatGPT when they are ready to buy, but no site fact relates to this result, so we only note it and change nothing this week.",
+          "url": "https://www.searchenginejournal.com/chatgpt-purchase-intent-us-panel/597857/"
         }
       ],
       "gates": {
         "hype": {
-          "no": 0.97,
-          "yes": 0.03
+          "no": 0.89,
+          "yes": 0.11
         },
         "promise": {
           "no": 1.0,
           "yes": 0.0
         },
         "strength": {
-          "ok": 0.21,
-          "strong": 0.78,
-          "weak": 0.01
+          "ok": 0.27,
+          "strong": 0.7,
+          "weak": 0.03
         }
       },
-      "hook": "Does Perplexity know we exist?",
-      "idea_row": "ide_35dba41e1be67d6b47bd",
-      "needs_footage": "Screen recording of five questions typed into Perplexity, the answers and sources on screen, and our reactions to what it cites.",
+      "hook": "Do AI answers know we exist?",
+      "idea_row": "ide_5f6988b57978261c191d",
+      "needs_footage": "Screen recording of the same questions asked in ChatGPT and AI Mode, the raw answers, and a spreadsheet where we log each result.",
       "pillar": "aeo",
-      "rank": 4,
-      "score": 0.885,
-      "title": "Does Perplexity know we exist",
-      "why_now": "Perplexity had 12 Hacker News stories this week against a weekly average of 5.0."
-    },
-    {
-      "angle": "We show how one of us reviews a change an agent wrote before it ships.",
-      "evidence_links": [
-        {
-          "key": "T1",
-          "kind": "trend",
-          "label": "developer workflow with ai: 13 independent sources in 14 days",
-          "url": "https://simonwillison.net/2026/Nov/18/llm-gemini/"
-        },
-        {
-          "key": "T1c",
-          "kind": "trend-headline",
-          "label": "under T1: \"Software factories and code reviews with Harjot Gill\" (pragmaticengineer.com)",
-          "url": "https://newsletter.pragmaticengineer.com/p/software-factories-and-code-reviews"
-        },
-        {
-          "key": "K4",
-          "kind": "rising-keyword",
-          "label": "\"ai coding\": 32 Hacker News stories this week against 71 in the 3 weeks before, a weekly average of 23.7 (rise score 1.34x)",
-          "url": "https://hn.algolia.com/api/v1/search_by_date?query=%22ai+coding%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457"
-        }
-      ],
-      "gates": {
-        "hype": {
-          "no": 1.0,
-          "yes": 0.0
-        },
-        "promise": {
-          "no": 1.0,
-          "yes": 0.0
-        },
-        "strength": {
-          "ok": 0.26,
-          "strong": 0.73,
-          "weak": 0.01
-        }
-      },
-      "hook": "Who checks the code agents write?",
-      "idea_row": "ide_285284cb1fd14961ba18",
-      "needs_footage": "Screen of an agent opening a code change, one of us reviewing it line by line, the comments left, and the merge or rejection.",
-      "pillar": "build",
       "rank": 5,
-      "score": 0.86,
-      "title": "Who reviews the agents' code",
-      "why_now": "Developer workflow with AI appeared in 13 independent sources in 14 days, including a talk on software factories and code reviews."
+      "score": 0.835,
+      "title": "Baseline: do AI answers know we exist",
+      "why_now": "A U.S. panel study found 6.9% of ChatGPT conversations showed purchase intent, so being found there matters."
     },
     {
-      "angle": "The three of us test a new model on one real task and argue about switching.",
+      "angle": "We answer 'how to build an AI agent' by building one small real agent on screen, including the parts that fail.",
       "evidence_links": [
         {
-          "key": "K3",
-          "kind": "rising-keyword",
-          "label": "\"fable 5.2\": 21 Hacker News stories this week against 39 in the 3 weeks before, a weekly average of 13.0 (rise score 1.57x)",
-          "url": "https://hn.algolia.com/api/v1/search_by_date?query=%22fable+5.2%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457"
+          "key": "Q4",
+          "kind": "viewer-question",
+          "label": "People type into YouTube: \"how to build an ai agent\"",
+          "url": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=how%20to%20build%20an%20ai%20agent"
         },
         {
-          "key": "K5",
-          "kind": "rising-keyword",
-          "label": "\"Fable\": 29 Hacker News stories this week against 65 in the 3 weeks before, a weekly average of 21.7 (rise score 1.32x)",
-          "url": "https://hn.algolia.com/api/v1/search_by_date?query=%22Fable%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457"
+          "key": "T2",
+          "kind": "trend",
+          "label": "agent tooling and protocols: 8 independent sources in 14 days",
+          "url": "https://www.pandex.io"
         }
       ],
       "gates": {
         "hype": {
-          "no": 1.0,
-          "yes": 0.0
+          "no": 0.87,
+          "yes": 0.13
         },
         "promise": {
           "no": 1.0,
@@ -249,29 +237,29 @@
           "weak": 0.03
         }
       },
-      "hook": "Do we switch to Fable 5.2?",
-      "idea_row": "ide_9aefa79bbbeab516d0f1",
-      "needs_footage": "Side-by-side screen test on one of our real tasks, the three of us debating at a table, and the final choice said on camera.",
-      "pillar": "decisions",
+      "hook": "Watch us build one agent today.",
+      "idea_row": "ide_0deb839214c6fa8e2266",
+      "needs_footage": "Full screen recording of the build, sped up, with the first failed run, the fix, and the first working run.",
+      "pillar": "build",
       "rank": 6,
       "score": 0.82,
-      "title": "Do we switch to Fable 5.2",
-      "why_now": "Fable 5.2 had 21 Hacker News stories this week against a weekly average of 13.0."
+      "title": "Building one agent from blank file to working",
+      "why_now": "Agent tooling and protocols showed up in 8 independent sources in 14 days."
     },
     {
-      "angle": "Each of us does the same real work task with a different AI tool, and we show honestly how it went.",
+      "angle": "One of us explains a single AI headline to a family member and we keep their honest reaction.",
       "evidence_links": [
         {
-          "key": "O2",
+          "key": "O3",
           "kind": "outlier",
-          "label": "Codie Sanchez: \"I Tried The “Easiest” Ways To Make Money With AI\" (untyped) got 32.1x its median views. Likely reason: Probably won by pairing a hands-on test ('I Tried') with the 'easiest' ways to make money with AI, a broad, high-interest promise; 32x median in 8 days.",
-          "url": "https://www.youtube.com/watch?v=yO5O_ngyA_8"
+          "label": "Matthew Berman: \"Gemini Carbon, NVIDIA CEO AFFAIR, Fable 5.2, Meta Muse Ember, GPT Image 2.6, Minimax H3: AI NEWS\" (reveal) got 13.8x its median views. Likely reason: Likely beat the usual views by packing many named, new items (Gemini Carbon, Fable 5.2, GPT Image 2.6) and a gossip hook, an NVIDIA CEO affair, into one title.",
+          "url": "https://www.youtube.com/watch?v=FCmLuTENOp0"
         },
         {
-          "key": "T1",
+          "key": "T5",
           "kind": "trend",
-          "label": "developer workflow with ai: 13 independent sources in 14 days",
-          "url": "https://simonwillison.net/2026/Nov/18/llm-gemini/"
+          "label": "model releases: 8 independent sources in 14 days",
+          "url": "https://simonwillison.net/2026/Nov/20/llm-gemini/"
         }
       ],
       "gates": {
@@ -289,63 +277,81 @@
           "weak": 0.03
         }
       },
-      "hook": "We each tried a different tool",
-      "idea_row": "ide_ed3e0928394cb8ba36aa",
-      "needs_footage": "Screen recordings of each person doing the same task, a timer on screen, and the three of us comparing results at the end.",
-      "pillar": "story",
+      "hook": "Explaining AI news to my family.",
+      "idea_row": "ide_12e4784fdfa440deb5ad",
+      "needs_footage": "Phone footage at a kitchen table of the explanation, the family member's questions, and their reaction, with their consent.",
+      "pillar": "human",
       "rank": 7,
       "score": 0.78,
-      "title": "Three of us, three tools, one task",
-      "why_now": "Codie Sanchez's hands-on 'I Tried' format got 32.1x its median views in 8 days."
+      "title": "Explaining this week's AI news to family",
+      "why_now": ", an AI news roundup, got 13.8x its median views, and model releases had 8 sources in 14 days."
     },
     {
-      "angle": "A short, unpolished look at the three of us stepping away from the work for a holiday.",
+      "angle": "We run one real task on two new models side by side and decide together which one we keep using.",
       "evidence_links": [
         {
-          "key": "O4",
-          "kind": "outlier",
-          "label": "Think Media: \"How to Film Yourself With Your Phone (Like a Pro)\" (untyped) got 11.6x its median views. Likely reason: Likely won because it promises a pro-looking result with gear viewers already own (a phone), a low-barrier how-to; 11.6x median in 17 days.",
-          "url": "https://www.youtube.com/watch?v=4PaehE_7zsk"
+          "key": "K2",
+          "kind": "rising-keyword",
+          "label": "\"fable 5.2\": 21 Hacker News stories this week against 39 in the 3 weeks before, a weekly average of 13.0 (rise score 1.57x)",
+          "url": "https://hn.algolia.com/api/v1/search_by_date?query=%22fable+5.2%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794520657%2Ccreated_at_i%3C1795125457"
+        },
+        {
+          "key": "T5b",
+          "kind": "trend-headline",
+          "label": "under T5: \"[AINews] Gemini 4 Neon: GDM's Opus/Sol Contender\" (latent.space)",
+          "url": "https://latent.space/p/ainews-gemini-4-neon-gdm-s-opus-sol-contender/"
+        },
+        {
+          "key": "T5",
+          "kind": "trend",
+          "label": "model releases: 8 independent sources in 14 days",
+          "url": "https://simonwillison.net/2026/Nov/20/llm-gemini/"
         }
       ],
       "gates": {
         "hype": {
-          "no": 1.0,
-          "yes": 0.0
+          "no": 0.99,
+          "yes": 0.01
         },
         "promise": {
           "no": 1.0,
           "yes": 0.0
         },
         "strength": {
-          "ok": 0.42,
-          "strong": 0.56,
+          "ok": 0.43,
+          "strong": 0.55,
           "weak": 0.02
         }
       },
-      "hook": "Thanksgiving, filmed on one phone.",
-      "idea_row": "ide_cb3e6ae2d1e5112f731b",
-      "needs_footage": "Handheld phone clips of the three of us at Thanksgiving, one honest line each about the week, and the laptop staying closed.",
-      "pillar": "human",
+      "hook": "Which model gets our daily work?",
+      "idea_row": "ide_d3483adf1f3bc81658f8",
+      "needs_footage": "Split-screen recording of the same task on both models, the outputs, and the three of us making the call.",
+      "pillar": "decisions",
       "rank": 8,
-      "score": 0.77,
-      "title": "Thanksgiving, filmed on one phone",
-      "why_now": "A how-to on filming yourself with your phone got 11.6x its median views in 17 days."
+      "score": 0.765,
+      "title": "Picking the model for our daily work",
+      "why_now": "Fable 5.2 had 21 Hacker News stories this week, and covers Gemini 4 Neon as a contender."
     },
     {
-      "angle": "We open our robots.txt, argue over which AI crawlers to allow, and ship the change.",
+      "angle": "We answer the search 'what is AEO' in plain words, then show one real check of how AI answers treat our site.",
       "evidence_links": [
         {
-          "key": "T2",
-          "kind": "trend",
-          "label": "ai search and aeo: 8 independent sources in 14 days",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1037151/school-districts-ditching-google"
+          "key": "Q1",
+          "kind": "viewer-question",
+          "label": "People type into YouTube: \"what is aeo\"",
+          "url": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=what%20is%20aeo"
         },
         {
-          "key": "T2b",
-          "kind": "trend-headline",
-          "label": "under T2: \"Robots.txt Guide – Best Practices For Search & AI Crawlers via @sejournal, @vahandev\" (searchenginejournal.com)",
-          "url": "https://www.searchenginejournal.com/technical-seo/robots-txt-guide-best-practices-for-search-ai-crawlers/"
+          "key": "Q2",
+          "kind": "viewer-question",
+          "label": "People type into YouTube: \"what is aeo in seo\"",
+          "url": "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=what%20is%20aeo"
+        },
+        {
+          "key": "T3",
+          "kind": "trend",
+          "label": "ai search and aeo: 6 independent sources in 14 days",
+          "url": "https://www.searchenginejournal.com/salesforce-ceo-goodbye-seo-salesforce-seo-guide/598343/"
         }
       ],
       "gates": {
@@ -358,115 +364,60 @@
           "yes": 0.0
         },
         "strength": {
-          "ok": 0.42,
-          "strong": 0.55,
-          "weak": 0.03
+          "ok": 0.36,
+          "strong": 0.58,
+          "weak": 0.06
         }
       },
-      "hook": "Should AI crawlers read our site?",
-      "idea_row": "ide_ce7e06a65e05d4207ea7",
-      "needs_footage": "Screen of our current robots.txt, the three of us choosing which crawlers to allow, and the edited file going live.",
+      "hook": "What is AEO? We test it.",
+      "idea_row": "ide_37ce2869106d1ed16b69",
+      "needs_footage": "Screen recording of us asking two AI assistants about our topic, the answers on screen, and one of us explaining AEO to camera.",
       "pillar": "aeo",
       "rank": 9,
       "score": 0.76,
-      "title": "Should AI crawlers read our site",
-      "why_now": "A robots.txt guide for search and AI crawlers is one of 8 sources on AI search in 14 days."
+      "title": "What AEO is, tested on our own site",
+      "why_now": "AI search and AEO showed up in 6 independent sources in 14 days, and people type 'what is aeo' into YouTube."
     },
     {
-      "angle": "We take one small feature from idea to deployed in a single video, with nothing skipped or staged.",
+      "angle": "We show how the three of us track several agents running at once and where context switching hurts.",
       "evidence_links": [
         {
-          "key": "O5",
-          "kind": "outlier",
-          "label": "Dave Ebbelaar: \"AI Engineering Full Course - Build and Deploy a Real AI App\" (reveal) got 6.5x its median views. Likely reason: Likely gained views from a full-course format promising to build and deploy a real app, a concrete end-to-end outcome rather than theory.",
-          "url": "https://www.youtube.com/watch?v=XzjSx7u9mGw"
+          "key": "T1",
+          "kind": "trend",
+          "label": "developer workflow with ai: 13 independent sources in 14 days",
+          "url": "https://www.theverge.com/column/1039139/vibe-coding-gadgets-tv-camera"
+        },
+        {
+          "key": "T1b",
+          "kind": "trend-headline",
+          "label": "under T1: \"🧠 Community Wisdom: Handling context switching with multiple agents, giving feedback on AI-generated designs, getting AI to write less like AI, why PMs don’t share what they’re really working on\" (lennysnewsletter.com)",
+          "url": "https://www.lennysnewsletter.com/p/community-wisdom-handling-context"
         }
       ],
       "gates": {
         "hype": {
-          "no": 0.9,
-          "yes": 0.1
+          "no": 0.98,
+          "yes": 0.02
         },
         "promise": {
-          "no": 0.99,
-          "yes": 0.01
+          "no": 1.0,
+          "yes": 0.0
         },
         "strength": {
-          "ok": 0.39,
-          "strong": 0.56,
-          "weak": 0.05
+          "ok": 0.42,
+          "strong": 0.54,
+          "weak": 0.04
         }
       },
-      "hook": "One feature, start to finish",
-      "idea_row": "ide_f279d3e2d646849f54f0",
-      "needs_footage": "Screen recording of the plan, the code, the test run, the deploy, and the feature working live on the product.",
+      "hook": "How we juggle too many agents.",
+      "idea_row": "ide_b27069b78c02d375d64f",
+      "needs_footage": "Screen recording of our open agent sessions, our task board, and each of us describing one switch that cost time.",
       "pillar": "build",
       "rank": 10,
-      "score": 0.755,
-      "title": "One feature, start to finish",
-      "why_now": "Dave Ebbelaar's build-and-deploy course got 6.5x its median views by showing a concrete end-to-end outcome."
+      "score": 0.75,
+      "title": "Three people, too many agents",
+      "why_now": "covers context switching with multiple agents, inside a trend with 13 independent sources in 14 days."
     }
   ],
-  "rejects": [
-    {
-      "hook": "We tested AEO on our own site",
-      "reasons": [
-        "Jev gate: held out, not counted: unresolved"
-      ]
-    },
-    {
-      "hook": "We opened our robots.txt file",
-      "reasons": [
-        "Jev gate: held out, not counted: unresolved"
-      ]
-    },
-    {
-      "hook": "Are AI answers taking our clicks",
-      "reasons": [
-        "Jev gate: held out, not counted: unresolved"
-      ]
-    },
-    {
-      "hook": "We asked Perplexity about us",
-      "reasons": [
-        "Jev gate: held out, not counted: unresolved"
-      ]
-    },
-    {
-      "hook": "Watch us build one agent",
-      "reasons": [
-        "Jev gate: held out, not counted: unresolved"
-      ]
-    },
-    {
-      "hook": "Where our coding agent runs",
-      "reasons": [
-        "Jev gate: held out, not counted: unresolved"
-      ]
-    },
-    {
-      "hook": "We argued over which model",
-      "reasons": [
-        "Jev gate: held out, not counted: unresolved"
-      ]
-    },
-    {
-      "hook": "How we actually code each day",
-      "reasons": [
-        "Jev gate: held out, not counted: unresolved"
-      ]
-    },
-    {
-      "hook": "Who reviews the agent's code",
-      "reasons": [
-        "Jev gate: held out, not counted: unresolved"
-      ]
-    },
-    {
-      "hook": "What we lock down before launch",
-      "reasons": [
-        "Jev gate: held out, not counted: unresolved"
-      ]
-    }
-  ]
+  "rejects": []
 }

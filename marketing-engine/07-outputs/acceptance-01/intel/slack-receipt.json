@@ -1,11 +1,11 @@
 {
   "channel": "agent-inbox",
   "command": "zs-slack inbox <card text>",
-  "digest_md_sha256": "dde65d0ead2d4bca6d58a650ee365eca00c6afee0b2cd215b848c796d7be4a25",
+  "digest_md_sha256": "dcb65bcda292848a5f751986a8272c4007a6fc349e0760c7a133b04bbb35ea02",
   "ok": true,
-  "posted_at": "2026-11-20T23:00:08Z",
-  "response": "posted ts=1795215787.341239",
-  "text": "Weekly intel digest, week of 2026-11-16\nTop outlier: Starter Story, \"How I Made $1M Building 30 Micro-Apps\", 40.19x its median.\nTop idea: \"Can we explain AEO to family\" (human). Footage needed: Short clips of each of us explaining AEO to a family member, their honest reactions, and our own reaction afterwards.\nInside: 5 outliers, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas.\nWaiting on a person: approve the creator watchlist by replying 'approve <digest>' in the thread of the watchlist card in #agent-inbox.\nOpen: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/intel/digest.html",
-  "text_sha256": "088064eaddb2d79f966f4da6e2f86e6855976c38095c2443fa155c5d4f287238",
-  "ts": "1795215787.341239"
+  "posted_at": "2026-11-27T23:00:10Z",
+  "response": "posted ts=1795820545.972819",
+  "text": "Weekly intel digest, week of 2026-11-23\nTop outlier: Starter Story, \"How I Made $1M Building 30 Micro-Apps\", 40.19x its median.\nTop idea: \"Can our agent out-question us?\" (human). Footage needed: Screen recording of the agent's questions, each person writing theirs, and our reactions when we compare the lists.\nInside: 5 outliers, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas.\nWaiting on a person: approve the creator watchlist by replying 'approve <digest>' in the thread of the watchlist card in #agent-inbox.\nOpen: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/intel/digest.html",
+  "text_sha256": "f10cde143add07f918bd1713aa0e75c31a4999e96b3fc8579fa77125d5c9be41",
+  "ts": "1795820545.972819"
 }

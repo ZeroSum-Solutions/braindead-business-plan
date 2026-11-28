@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261124T070008Z-e147)",
+  "actor": "engine verify (verify-20261127T070008Z-6eca)",
   "artefacts": [],
   "blocker": "  File \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/D2.py\", line 120, in overlay_only;     from PIL import Image, ImageChops, ImageFilter; ModuleNotFoundError: No module named 'PIL'",
   "check_file": "08-audit/checks/D2.py",
-  "checked_at": "2026-11-24T07:09:53Z",
+  "checked_at": "2026-11-27T07:27:22Z",
   "code_gate": {
     "check_sha256": "aaf63f9994bb4b74f6fe782ca65639e9c543f3bc5935696aacc3534681ea86bd",
     "core_ok": false,
@@ -27,7 +27,7 @@
       "output_sha256": "a8d2daa8df727c21f49064a2728c131b12ba09ad7479b36d489f440869cdc8ee",
       "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.900000\",\n        \"size\": \"24786580\",\n        \"bit_rate\": \"9054458\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -44,10 +44,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "28ed71c989a44b7143a949688ca63d0148d92dbf978b2d2a15aaf2cf74dcb107",
-      "output_tail": "channels:1 chlayout:mono rate:48000 nb_samples:1024 checksum:00000000 plane_checksums: [ 00000000 ]\n[Parsed_ashowinfo_2 @ 0x74a2c26040] n:1026 pts:1050624 pts_time:21.888 fmt:fltp channels:1 chlayout:mono rate:48000 nb_samples:576 checksum:00000000 plane_checksums: [ 00000000 ]\n[Parsed_silencedetect_0 @ 0x74a2c25ec0] silence_end: 21.9 | silence_duration: 1.142042\n[out#0/null @ 0x74a2c24300] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps=225 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed= 7.5x elapsed=0:00:02.91    \n",
+      "output_sha256": "a300173cb5a1459dfe2b21220d3b365812fe4809ffc16bbe03ebdf2ccaf714c7",
+      "output_tail": "channels:1 chlayout:mono rate:48000 nb_samples:1024 checksum:00000000 plane_checksums: [ 00000000 ]\n[Parsed_ashowinfo_2 @ 0x7543042040] n:1026 pts:1050624 pts_time:21.888 fmt:fltp channels:1 chlayout:mono rate:48000 nb_samples:576 checksum:00000000 plane_checksums: [ 00000000 ]\n[Parsed_silencedetect_0 @ 0x7543041ec0] silence_end: 21.9 | silence_duration: 1.142042\n[out#0/null @ 0x7543040300] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps= 22 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed=0.73x elapsed=0:00:30.01    \n",
       "rc": 0,
-      "secs": 3.1,
+      "secs": 30.3,
       "timed_out": false,
       "truncated": false
     },
@@ -70,7 +70,7 @@
       "output_sha256": "a8fa51a284ca5205491031b8cc8ff91f9333800ac468d520e24c122dd7448aec",
       "output_tail": "tats.UAVG=0.462722\nlavfi.signalstats.UHIGH=2\nlavfi.signalstats.UMAX=11\nlavfi.signalstats.VMIN=0\nlavfi.signalstats.VLOW=0\nlavfi.signalstats.VAVG=0.301842\nlavfi.signalstats.VHIGH=2\nlavfi.signalstats.VMAX=3\nlavfi.signalstats.SATMIN=173\nlavfi.signalstats.SATLOW=178\nlavfi.signalstats.SATAVG=180.363\nlavfi.signalstats.SATHIGH=181\nlavfi.signalstats.SATMAX=181\nlavfi.signalstats.HUEMED=45\nlavfi.signalstats.HUEAVG=44.8823\nlavfi.signalstats.YDIF=1.03694\nlavfi.signalstats.UDIF=0.242766\nlavfi.signalstats.VDIF=0.215808\nlavfi.signalstats.YBITDEPTH=6\nlavfi.signalstats.UBITDEPTH=4\nlavfi.signalstats.VBITDEPTH=2\n",
       "rc": 0,
-      "secs": 4.2,
+      "secs": 92.7,
       "timed_out": false,
       "truncated": false
     },
@@ -94,33 +94,33 @@
         "yuv444p",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-m5k_50ic/small.yuv",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-k048dqok/small.yuv",
         "-map",
         "[large]",
         "-fps_mode",
         "passthrough",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-m5k_50ic/frame-%04d.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-k048dqok/frame-%04d.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 10.1,
+      "secs": 128.5,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-m5k_50ic/frames.txt",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-k048dqok/frames.txt",
         "stdout",
         "--psm",
         "11",
         "tsv"
       ],
-      "output_sha256": "02b1eeba0bc7d8892138f0c01972f6df1d3f49dafec037c62cba60212e15f1e5",
-      "output_tail": "ion as 467\nDetected 1 diacritics\nPage 253 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-m5k_50ic/frame-0254.png\nEstimating resolution as 471\nDetected 1 diacritics\nPage 254 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-m5k_50ic/frame-0255.png\nEstimating resolution as 471\nDetected 1 diacritics\nPage 255 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-m5k_50ic/frame-0256.png\nEstimating resolution as 253\nPage 256 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-m5k_50ic/frame-0257.png\nEstimating resolution as 251\nDetected 19 diacritics\n",
+      "output_sha256": "1acf72247122da135b3f68ccd086fb28f9430e305a6d7af2ea357a5015754a57",
+      "output_tail": "ion as 467\nDetected 1 diacritics\nPage 253 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-k048dqok/frame-0254.png\nEstimating resolution as 471\nDetected 1 diacritics\nPage 254 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-k048dqok/frame-0255.png\nEstimating resolution as 471\nDetected 1 diacritics\nPage 255 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-k048dqok/frame-0256.png\nEstimating resolution as 253\nPage 256 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-k048dqok/frame-0257.png\nEstimating resolution as 251\nDetected 19 diacritics\n",
       "rc": 0,
-      "secs": 81.1,
+      "secs": 86.9,
       "timed_out": false,
       "truncated": false
     }
@@ -140,8 +140,8 @@
   "points": 0,
   "proof": "`O/day01/v1/qc.json`, `edl.json`",
   "requirement": "Every cut sits in silence. No dead air over 0.6 s. `blackdetect` and `freezedetect` empty. No repeated take (text similarity under 0.8 between kept segments). A visible change at least every 4 s.",
-  "run_id": "verify-20261124T070008Z-e147",
-  "seconds": 100.1,
+  "run_id": "verify-20261127T070008Z-6eca",
+  "seconds": 342.3,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": false

@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261124T070008Z-e147)",
+  "actor": "engine verify (verify-20261127T070008Z-6eca)",
   "artefacts": [],
   "blocker": "digest.html visibly renders all 5, 5, 5, 3 and 10 items in the corresponding sections, each with its own source links; outliers show hook and why, ideas retain rank, and no external assets load: visible counts []; mismatches []; render error ModuleNotFoundError; external 0; the card is in #agent-inbox (read back from Slack, same text), opens this run's digest.html, names this digest.md SHA-256, and matches its counts, week, top outlier and top ranked idea: the posted text or digest hash differs from current evidence; receipt digest matches file True; posted digest matches file False; card counts [5, 5, 5, 3, 10] vs [5, 5, 5, 3, 10]; current highlights True; current destination True; a fresh `engine links check` (temp output, no billed or private hosts) checked every URL in digest.md and digest.html and found none dead: input error ; forbidden hosts ['////PTSpjaFO2tAUBUdXp/H+hZmYeWbxMkksUg6gSjR4sJp1OluyFAZzHknNZFfcOC/jkm4TBTvWYFyAlzqJGm4RoBKtiTp9mkyGfCzYwC/BDbocpQqUSQIhMa7ygZvA0U75Y4LFTHnT/aGZJWR6pLqVniIDetGuXwgUe8/POsOsP1Q9VUiWTp72izbt5tKtLgWhoWrfh09M7RFpXf5QIFuBDxYUkcftGuBj4EcUodLrLBqOES28ulU2C4bvURfopCwxHk8sX8DGo2D5LQadmFhKB7no9F66EECKF6kb1LqY15mIYK93FNtnkyduuV/xNv9PH6x75G9MA70vGml6p8vX9jTf8AlMyEzuyoIG97E5cYX23aa9Hhfa/gh+rhMr0p6hG3V/wUX/4bg8BtusHxJhISTNsDu+T58G6+P7cJFXdA5Grx9UI3uHDWFqdI9Ktmb2SSyGEEKqU0AMiIERQ9DXQRVFERKTZsDREnyYqQuzAK/KWiqiIvCLvK49+s1SK7ysqomJ9xU6RIlJyVj8G+727t4KYRiKJ6Uw3iRAa2bRlQiZEItHsW/vD03T+u+jlcsnF5JJcVJs03iStI4UWK6LFbFo+M0LKTNmHjYkoait4BVakjq+l1KiQpkOg",
   "check_file": "08-audit/checks/C4.py",
-  "checked_at": "2026-11-24T07:08:12Z",
+  "checked_at": "2026-11-27T07:21:39Z",
   "code_gate": {
     "check_sha256": "37ad6a5c547b84ab25284bf9ec04638da06f364bef352d70d4067586d37ef128",
     "core_ok": false,
@@ -22,10 +22,10 @@
         "--only",
         "digest"
       ],
-      "output_sha256": "67a8537472912cda0c987f59f9faf3227b182e887a664399b6292b7d47f4a26e",
-      "output_tail": ".................................\n----------------------------------------------------------------------\nRan 33 tests in 1.339s\n\nOK\n",
+      "output_sha256": "f14392ce792700457a5a6ac48bf48c6a9f3282be2acae5368dfea215434aea85",
+      "output_tail": ".................................\n----------------------------------------------------------------------\nRan 33 tests in 1.383s\n\nOK\n",
       "rc": 0,
-      "secs": 2.1,
+      "secs": 2.2,
       "timed_out": false,
       "truncated": false
     }
@@ -103,8 +103,8 @@
   "points": 0,
   "proof": "`O/intel/digest.md`, `A/blind/digest/`",
   "requirement": "`O/intel/digest.md` and `digest.html` hold 5 outliers with hook and why, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas. Every item has a URL; `engine links check` finds zero dead links. Posted as a card to `#agent-inbox` (receipt recorded). Panel (text) passes the section 6.3 rule.",
-  "run_id": "verify-20261124T070008Z-e147",
-  "seconds": 3.9,
+  "run_id": "verify-20261127T070008Z-6eca",
+  "seconds": 5.4,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": false
