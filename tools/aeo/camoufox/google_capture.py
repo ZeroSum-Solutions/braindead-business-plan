@@ -33,10 +33,44 @@ LOOPBACK = ("127.0.0.1", "localhost", "[::1]")
 MAX_OTHER_ERRORS = 2   # two unscored rows in a row stop the job
 
 # Selectors are heuristics: Google's markup moves. SS-014 owns the parser; this lane saves the evidence.
-AI_BLOCK = ('[data-attrid="AIOverview"], [data-capture="ai-answer"], div[jsname="N760b"], '
-            'div[data-subtree="aimc"], div[data-container-id="main-col"]')
-PLACES_BLOCK = '[data-capture="places"], div[data-hveid] .VkpGBb, div.Qq3Lb, [jscontroller="AtSb"]'
-PLACE_ROW = '[data-place], .VkpGBb, .uMdZh'
+AI_BLOCK = '[data-capture="ai-answer"]'   # tagged by tag_answer_block(); the fixtures carry the tag themselves
+PLACES_BLOCK = '[data-capture="places"], .Qq3Lb, [jscontroller="AtSb"]'
+PLACE_ROW = '[data-place], .VkpGBb'
+SHOW_MORE = '[aria-label^="Show more"], button:text-is("Show more"), [role="button"]:text-is("Show more")'
+SHOW_ALL = '[aria-label^="Show all"], button:text-is("Show all"), [role="button"]:text-is("Show all")'
+MAX_WAIT_S = 40
+# JS: tag the answer container. Overview: climb from the "AI Overview" heading to the first ancestor with real text.
+# AI Mode: the main column. Returns false when there is no such block.
+TAG_JS = """(mode) => {
+  document.querySelectorAll('[data-capture="ai-answer"]').forEach(e => e.removeAttribute('data-capture'));
+  let el = null;
+  if (mode === 'mode') { el = document.querySelector('[data-container-id="main-col"]'); }
+  else {
+    const h = [...document.querySelectorAll('[role="heading"], h1, h2')]
+      .find(e => (e.innerText || '').trim() === 'AI Overview');
+    if (!h) return false;
+    el = h;
+    for (let i = 0; i < 10 && el.parentElement; i++) {
+      el = el.parentElement;
+      if ((el.innerText || '').trim().length > 'AI Overview'.length + 80) break;
+    }
+  }
+  if (!el) return false;
+  el.setAttribute('data-capture', 'ai-answer');
+  return true;
+}"""
+ORGANIC_JS = """() => [...document.querySelectorAll('h3')].map(h => {
+  const a = h.closest('a') || h.querySelector('a') || (h.parentElement && h.parentElement.closest('a'));
+  if (!a) return null;
+  let url = a.href, shown = '';
+  let el = a;
+  for (let i = 0; i < 6 && el && !shown; i++) {
+    el = el.parentElement;
+    const t = el && [...el.querySelectorAll('cite, span, div')].map(e => (e.innerText || '').trim())
+      .find(x => x.length < 200 && !x.includes('\\n') && /^https?:\\/\\//.test(x));
+    if (t) shown = t.split(/\\s+[\u203a>]/)[0].trim();
+  }
+  return {title: (h.innerText || '').trim(), url: url, shown: shown}; }).filter(Boolean)"""
 CAPTCHA_TEXT = re.compile(r"unusual traffic|not a robot|recaptcha|our systems have detected", re.I)
 CONSENT_TEXT = re.compile(r"before you continue to google|before you continue", re.I)
 
@@ -132,16 +166,35 @@ def new_context(browser):
     return browser.new_context(locale="en-US")
 
 
-def click_expand(page, label_re, scope):
-    """'clicked' | 'absent' | 'failed' for a button or link whose visible text matches label_re inside the scope."""
+def tag_answer_block(page, surface):
+    """Tag the answer block and wait until its text stops changing (Google streams it). Returns the text, or ''."""
+    mode = "mode" if surface == "google_ai_mode" else "overview"
+    deadline, last, stable = time.monotonic() + MAX_WAIT_S, None, 0
+    while time.monotonic() < deadline:
+        try:
+            found = page.evaluate(TAG_JS, mode)
+            text = (page.locator(AI_BLOCK).first.inner_text(timeout=3000) if found else "").strip()
+        except Exception:
+            found, text = False, ""
+        if not found and mode == "overview" and time.monotonic() > deadline - MAX_WAIT_S + 3:
+            return ""   # no AI Overview heading three seconds after load: do not wait
+        stable = stable + 1 if (found and text and text == last) else 0
+        last = text
+        if stable >= 2 and len(text) > 40:
+            return text
+        page.wait_for_timeout(1500)
+    return last or ""
+
+
+def click_expand(page, selector):
+    """'clicked' | 'absent' | 'failed' for the first visible control that matches the selector."""
     try:
-        loc = page.locator(scope).get_by_text(re.compile(label_re, re.I)).first if scope else \
-            page.get_by_text(re.compile(label_re, re.I)).first
-        if loc.count() == 0:
+        loc = page.locator(selector).first
+        if loc.count() == 0 or not loc.is_visible():
             return "absent"
         try:
             loc.click(timeout=4000)
-            page.wait_for_timeout(600)
+            page.wait_for_timeout(800)
             return "clicked"
         except Exception:
             return "failed"
@@ -162,13 +215,16 @@ def scroll_places(page):
 
 
 def read_places(page):
-    rows = []
+    rows, seen = [], set()
     try:
-        for el in page.locator(PLACE_ROW).all()[:20]:
+        for el in page.locator(PLACE_ROW).all()[:30]:
             text = (el.inner_text(timeout=2000) or "").strip()
-            if not text:
+            if not text or text.lower().startswith("sponsored"):
                 continue
             name = (el.get_attribute("data-name") or text.splitlines()[0]).strip()
+            if name in seen:
+                continue
+            seen.add(name)
             rating, reviews = parse_rating(text)
             rows.append({"name": name, "rating": rating, "reviews": reviews})
     except Exception:
@@ -177,14 +233,15 @@ def read_places(page):
 
 
 def read_organic(page):
+    """First ten ordinary results. Google links often go through google.com/goto; then the shown URL is kept."""
     out = []
     try:
-        for a in page.locator("a:has(h3)").all():
-            href = a.get_attribute("href") or ""
-            host = urlsplit(href).hostname or ""
-            if not href.startswith("http") or host.endswith("google.com"):
-                continue
-            out.append({"title": a.locator("h3").first.inner_text(timeout=2000).strip(), "url": href})
+        for r in page.evaluate(ORGANIC_JS):
+            url = r["url"]
+            if not url.startswith("http") or (urlsplit(url).hostname or "").endswith("google.com"):
+                url = r.get("shown") or ""
+            if r["title"] and url.startswith("http") and not (urlsplit(url).hostname or "").endswith("google.com"):
+                out.append({"title": r["title"], "url": url})
             if len(out) == 10:
                 break
     except Exception:
@@ -203,7 +260,7 @@ def read_location_label(page, text):
     return m.group(1).strip() if m else ""
 
 
-def capture_one(browser, url, cell, run, stem):
+def capture_one(browser, url, cell, run, stem, surface):
     """Open a new context, load the page, expand, read it, save the evidence. Returns the result row (no budget calls)."""
     t0 = time.monotonic()
     ctx = new_context(browser)
@@ -217,16 +274,17 @@ def capture_one(browser, url, cell, run, stem):
         expand = {"show_more": "absent", "show_all": "absent", "places_scrolled": False}
         answer, links, places, organic, label = "", [], [], [], ""
         if not page_state:
-            block = page.locator(AI_BLOCK).first
-            has_block = block.count() > 0
-            expand["show_more"] = click_expand(page, r"^\s*show more\s*$", AI_BLOCK) if has_block else "absent"
-            expand["show_all"] = click_expand(page, r"^\s*show all\s*$", AI_BLOCK) if has_block else "absent"
+            answer = tag_answer_block(page, surface)
+            has_block = page.locator(AI_BLOCK).count() > 0
+            expand["show_more"] = click_expand(page, SHOW_MORE) if has_block else "absent"
+            expand["show_all"] = click_expand(page, SHOW_ALL) if has_block else "absent"
             expand["places_scrolled"] = scroll_places(page)
             text = page.inner_text("body", timeout=5000)
             if has_block:
-                answer = (block.inner_text(timeout=4000) or "").strip()
-                links = [h for h in block.locator("a").evaluate_all("els => els.map(e => e.href)")
-                         if h.startswith("http")]
+                page.evaluate(TAG_JS, "mode" if surface == "google_ai_mode" else "overview")   # re-tag after expand
+                answer = (page.locator(AI_BLOCK).first.inner_text(timeout=4000) or "").strip() or answer
+                links = [h for h in page.locator(AI_BLOCK).first.locator("a").evaluate_all("els => els.map(e => e.href)")
+                         if h.startswith("http") and "google.com" not in (urlsplit(h).hostname or "")]
             places, organic = read_places(page), read_organic(page)
             label = read_location_label(page, text)
         loc_ok = location_ok(cell, label)
@@ -310,7 +368,7 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                 t0 = time.monotonic()
                 stem = f"{s}-run{run_no}-p{p['id']}"
                 try:
-                    row = capture_one(browser, search_url(base_url, p["q"], s, hl, gl), cell, run, stem)
+                    row = capture_one(browser, search_url(base_url, p["q"], s, hl, gl), cell, run, stem, s)
                 except Exception as e:  # any other error: an unscored row
                     row = failed_row(e, t0)
                 row.update({"id": p["id"], "q": p["q"]})
