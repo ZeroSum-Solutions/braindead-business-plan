@@ -1,4 +1,4 @@
-"""CLI: python -m zs_aeo <audit|homefacts|track|import-ui|compare|evidence|outreach|retention> ..."""
+"""CLI: python -m zs_aeo <audit|homefacts|track|import-ui|compare|evidence|outreach|retention|indexcheck> ..."""
 import argparse
 import json
 import os
@@ -6,7 +6,7 @@ import shutil
 import sys
 
 from . import compare as cmp
-from . import engines, evidence, outreach, retention, track
+from . import engines, evidence, indexcheck, outreach, retention, track
 from .audit import audit_site, homefacts
 from .http import Fetcher
 from .brand import load_brand
@@ -89,6 +89,8 @@ def main(argv=None):
     outreach.add_arguments(ol)
     rt = sub.add_parser("retention", allow_abbrev=False, help="move prospect runs sealed over 90 days ago to trash (not cells with a reply or a client)")
     retention.add_arguments(rt)
+    ic = sub.add_parser("indexcheck", allow_abbrev=False, help="is the domain indexed on Google and Bing (one site: query each)")
+    indexcheck.add_arguments(ic)
     args = ap.parse_args(argv)
     if args.cmd == "retention":
         return retention.main(args)
@@ -96,6 +98,8 @@ def main(argv=None):
         return _evidence(args)
     if args.cmd == "outreach":
         return outreach.run(args)
+    if args.cmd == "indexcheck":
+        return indexcheck.run(args)
     brand = load_brand(args.brand) if args.cmd != "homefacts" else None  # homefacts needs no brand file
 
     if args.cmd == "audit":
