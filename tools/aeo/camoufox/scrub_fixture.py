@@ -307,7 +307,8 @@ def pick(root, kind):
         cards = rso
     elif kind == "mode":
         cards = []
-        mc = _attr_nodes(root, **{"data-container-id": "main-col"})
+        # The capture tag sits on a block that contains main-col; keep the tagged block so the saved page keeps its tag.
+        mc = _attr_nodes(root, **{"data-capture": "ai-answer"}) or _attr_nodes(root, **{"data-container-id": "main-col"})
         if not mc:
             raise SystemExit("no main-col block in the page")
         keep.append(mc[0])
