@@ -3,7 +3,9 @@
 Counts, not scores. Idea source: aeo.js (MIT) page checks, reimplemented. Stdlib only.
 """
 import json
+import re
 from html.parser import HTMLParser
+from urllib.parse import urlsplit
 
 # <header> is not skipped: many sites put the page h1 in a hero <header>.
 SKIP = {"script", "style", "nav", "footer", "noscript", "template"}
@@ -194,4 +196,116 @@ def analyze_page(html: str) -> dict:
         "has_og": "og:title" in meta, "has_canonical": "canonical" in rels,
         "has_author_byline": has_author,
         "has_date": "time" in p.tags or bool(keys & {"datePublished", "dateModified"}) or "article:published_time" in meta or bool(p.itemprops & {"datepublished", "datemodified"}),
+    }
+
+
+# ---- Footer-aware facts (SS-015): a second pass over the whole page, footer and nav included. -------------
+SOCIAL_HOSTS = ("facebook.com", "instagram.com", "x.com", "twitter.com", "linkedin.com", "youtube.com", "youtu.be",
+                "tiktok.com", "pinterest.com", "threads.net", "bsky.app", "mastodon.social", "yelp.com")
+PHONE_RE = re.compile(r"(?<![\d.])(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?![\d])")
+PRICE_RE = re.compile(r"(?:[$£€]\s?\d[\d,]*(?:\.\d{1,2})?)")
+STREET_RE = re.compile(
+    r"\b\d{1,6}\s+(?:[A-Z][\w.'-]*\s+){1,4}(?:St|Street|Ave|Avenue|Blvd|Boulevard|Rd|Road|Dr|Drive|Ln|Lane|Way|Ct|Court|Pl|Place)\b\.?"
+    r"(?:,?\s+(?:Suite|Ste|Unit|#)\s*\w+)?(?:,?\s+[A-Z][A-Za-z .]+,?\s+[A-Z]{2}\s+\d{5}(?:-\d{4})?)?")
+FACT_CAP = 10
+_HIDDEN = {"script", "style", "noscript", "template"}
+
+
+class _FactsParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.text, self.hrefs, self.ld_raw, self.addresses = [], [], [], []
+        self._hide = 0
+        self._ld = None
+        self._addr = None  # open <address> text parts
+
+    def handle_starttag(self, tag, attrs):
+        a = {k.lower(): (v or "") for k, v in attrs}
+        if tag == "script" and a.get("type", "").split(";")[0].strip().lower() == "application/ld+json":
+            self._ld = []
+            return
+        if tag in _HIDDEN:
+            self._hide += 1
+        if tag == "a" and a.get("href"):
+            self.hrefs.append(a["href"].strip())
+        if tag == "address" and self._addr is None:
+            self._addr = []
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._ld is not None:
+            self.ld_raw.append("".join(self._ld))
+            self._ld = None
+            return
+        if tag in _HIDDEN and self._hide:
+            self._hide -= 1
+        if tag == "address" and self._addr is not None:
+            s = " ".join("".join(self._addr).split())
+            if s:
+                self.addresses.append(s)
+            self._addr = None
+
+    def handle_data(self, data):
+        if self._ld is not None:
+            self._ld.append(data)
+        elif not self._hide:
+            self.text.append(data)
+            if self._addr is not None:
+                self._addr.append(data + " ")
+
+
+def _uniq(items, key=lambda x: x):
+    seen, out = set(), []
+    for x in items:
+        k = key(x)
+        if k and k not in seen:
+            seen.add(k)
+            out.append(x)
+    return out[:FACT_CAP]
+
+
+def _digits(s):
+    d = re.sub(r"\D", "", s)
+    return d[1:] if len(d) == 11 and d[0] == "1" else d
+
+
+def extract_facts(html: str, home_words: int = 0) -> dict:
+    """Phone numbers, postal addresses, visible prices and social links (href values only) from the full page,
+    footer included. Information only."""
+    p = _FactsParser()
+    p.feed(html)
+    p.close()
+    text = " ".join(" ".join(p.text).split())
+    phones = [h[4:].split("?")[0].strip() for h in p.hrefs if h.lower().startswith("tel:")]
+    phones += [m.group(0).strip() for m in PHONE_RE.finditer(text)]
+    nodes, _ = parse_jsonld(p.ld_raw)
+    addrs = list(p.addresses)
+    price_ld = False
+    for n in nodes:
+        if n.get("telephone") and isinstance(n["telephone"], str):
+            phones.append(n["telephone"].strip())
+        ad = n.get("address")
+        if isinstance(ad, dict):
+            parts = [str(ad.get(k, "")).strip() for k in ("streetAddress", "addressLocality", "addressRegion", "postalCode")]
+            addrs.append(", ".join(x for x in parts if x))
+        elif isinstance(ad, str):
+            addrs.append(ad.strip())
+        if n.get("price") not in (None, ""):
+            price_ld = True
+    addrs += [m.group(0).strip() for m in STREET_RE.finditer(text)]
+    social = []
+    for h in p.hrefs:
+        try:
+            host = (urlsplit(h).hostname or "").lower()
+        except ValueError:
+            continue
+        if host.startswith("www."):
+            host = host[4:]
+        if any(host == d or host.endswith("." + d) for d in SOCIAL_HOSTS):
+            social.append(h)
+    return {
+        "phone": _uniq(phones, _digits),
+        "address": _uniq(addrs, lambda s: re.sub(r"\W+", "", s.lower())),
+        "prices_found": bool(PRICE_RE.search(text)) or price_ld,
+        "social_links": _uniq(social, lambda s: s.rstrip("/").lower()),
+        "home_words": int(home_words),
     }

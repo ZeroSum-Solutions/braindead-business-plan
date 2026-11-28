@@ -1,4 +1,4 @@
-"""CLI: python -m zs_aeo <audit|track|import-ui|compare> ..."""
+"""CLI: python -m zs_aeo <audit|homefacts|track|import-ui|compare> ..."""
 import argparse
 import json
 import os
@@ -7,7 +7,7 @@ import sys
 
 from . import compare as cmp
 from . import engines, track
-from .audit import audit_site
+from .audit import audit_site, homefacts
 from .http import Fetcher
 from .brand import load_brand
 from .uiimport import load_ui_rows
@@ -43,6 +43,11 @@ def main(argv=None):
     a.add_argument("--crawl-delay-max", type=_cap, default=30.0,
                    help="cap on the robots.txt Crawl-delay this audit honours, in seconds (default 30); a capped delay is a warning")
     a.add_argument("--out", required=True)
+    h = sub.add_parser("homefacts", help="home-page facts for one site: fetches robots.txt and the home page only", allow_abbrev=False)
+    h.add_argument("--url", required=True)
+    h.add_argument("--allow-private", action="store_true", help="allow the --url origin even when it is private (local dev server)")
+    h.add_argument("--crawl-delay-max", type=_cap, default=30.0, help="cap on the robots.txt Crawl-delay honoured, in seconds (default 30)")
+    h.add_argument("--out", required=True)
     t = sub.add_parser("track", help="run prompts on engine lanes and score the answers")
     t.add_argument("--prompts", default=DEFAULT_PROMPTS)
     t.add_argument("--lanes", nargs="+", default=["chatgpt", "claude", "gemini"], choices=list(engines.LANES))
@@ -70,6 +75,16 @@ def main(argv=None):
             print(f"  fix (-{fx['points_lost']}): {fx['fix']}")
         if not res.get("pages_ok"):
             print("error: no page returned 200; the score is not meaningful", file=sys.stderr)
+            return 2
+    elif args.cmd == "homefacts":
+        res = homefacts(args.url, fetch=Fetcher(allow_private_origin=args.url if args.allow_private else None), crawl_delay_max=args.crawl_delay_max)
+        with open(args.out, "w") as f:
+            json.dump(res, f, indent=1)
+        print(f"{res['url']}: {res['state']}")
+        for w in res.get("warnings", []):
+            print(f"  WARNING: {w}")
+        if res["state"] == "fetch_failed":
+            print("error: the home page did not return 200", file=sys.stderr)
             return 2
     elif args.cmd == "track":
         prompts = _load(args.prompts)

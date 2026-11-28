@@ -12,7 +12,7 @@ import re
 import xml.etree.ElementTree as ET
 from urllib.parse import urljoin, urlsplit
 
-from .htmlparse import analyze_page
+from .htmlparse import analyze_page, extract_facts
 from .http import Fetcher, check_interval, pace_key
 
 BOTS = {  # name -> user-agent string used for the real fetch
@@ -491,6 +491,8 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe:
         state = page_state(base, u, r, home)
         pages[u] = {"status": r.status, "state": state, **analyze_page(r.body)}
         states[u] = {"state": state, "status": r.status, "final_url": r.url or u}
+    home_page = analyze_page(home_html)
+    facts = extract_facts(home_html, home_page["words"])  # same body as above, no extra request
     cov = coverage(fetch, base, home_html, urls, states if urls else {}, home=home)
     llms = llms_txt(fetch, base)
     rss = rss_found(fetch, base, home_html)
@@ -578,7 +580,38 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe:
         "checks": checks, "bots": matrix, "llms_txt": llms, "rss": rss, "markdown": md,
         "sitemap": {"urls": len(urls), "lastmod": lastmod, "skipped_locations": sm_report.get("skipped", [])}, "pages": pages,
         "pages_ok": len(ok_pages), "content_pages": len(content),
-        "coverage": cov, "crawl_delay": pacing,
+        "coverage": cov, "crawl_delay": pacing, "facts": facts,
         "warnings": cov["warnings"] + _pacing_warnings(pacing),
         "top_fixes": [{"fix": c["fix"], "points_lost": round(c["points"] - c["earned"], 1), "check": c["id"]} for c in fixes[:8]],
     }
+
+
+def robots_blocks_root(robots, groups: dict) -> bool:
+    """True when robots.txt shuts this tool out of "/": a 5xx or an unreachable robots.txt (RFC 9309), or a
+    Disallow that covers "/" for `zs-aeo` (its own group, else `*`) or for `*` itself."""
+    if robots.status != 200:
+        return not (400 <= robots.status < 500)
+    return not (robots_allows(groups, "zs-aeo", "/") and robots_allows(groups, "*", "/"))
+
+
+def homefacts(base: str, fetch: Fetcher = None, crawl_delay_max: float = 30.0) -> dict:
+    """Home-page facts for a competitor in a check (SS-015). Two requests at most: robots.txt, then the home
+    page (redirect hops of the home page excepted). Nothing else is fetched, whatever the page links to."""
+    check_cap(crawl_delay_max)
+    fetch = fetch or Fetcher()
+    base = base.rstrip("/")
+    reset_pacing(fetch, base)
+    robots = fetch.get(urljoin(base, "/robots.txt"))
+    groups = parse_robots(robots.body) if robots.status == 200 else {}
+    pacing = apply_crawl_delay(fetch, base, robots, crawl_delay_max)
+    out = {"url": base + "/", "robots_status": robots.status, "crawl_delay": pacing,
+           "warnings": _pacing_warnings(pacing)}
+    if robots_blocks_root(robots, groups):
+        return {**out, "state": "disallowed", "home_status": None}
+    r = fetch.get(base + "/")
+    if r.status != 200:
+        return {**out, "state": "fetch_failed", "home_status": r.status}
+    page = analyze_page(r.body)
+    return {**out, "state": "ok", "home_status": 200, "home_words": page["words"], "ld_types": page["ld_types"],
+            "faq_present": bool(page["has_faqpage"] or page["has_details_faq"]),
+            "facts": extract_facts(r.body, page["words"])}
