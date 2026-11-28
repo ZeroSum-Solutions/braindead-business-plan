@@ -150,7 +150,15 @@ def main(argv=None):
     elif args.cmd == "import-ui":
         prompts = {p["id"]: p for p in _load(args.prompts)}
         raw = _load(args.raw)
-        rows = track.ui_rows(args.engine, load_ui_rows(args.engine, raw["results"], base=os.path.dirname(os.path.abspath(args.raw))), prompts, brand)
+        if raw.get("engine") not in (None, args.engine) and args.engine in ("google_ai_overview", "google_ai_mode"):
+            print(f"error: {args.raw} holds engine {raw.get('engine')!r}, not --engine {args.engine!r}", file=sys.stderr)
+            return 2
+        raw_path = os.path.abspath(args.raw)
+        base = os.path.dirname(raw_path)
+        if os.path.basename(base) == "raw":   # capture layout: raw/<surface>-run<n>.json, pages at raw/<surface>-run<n>/<id>.html
+            base = os.path.dirname(base)      # relative to the evidence run root
+        cell = (raw.get("capture") or {}).get("cell") if isinstance(raw.get("capture"), dict) else None
+        rows = track.ui_rows(args.engine, load_ui_rows(args.engine, raw["results"], base=base, cell=cell), prompts, brand)
         track.save(args.out, rows, brand)
         d = track.summarize(rows)[args.engine]
         print(f"{args.engine}: category visible {d['category']['visible']}/{d['category']['n']}, branded visible {d['branded']['visible']}/{d['branded']['n']}")

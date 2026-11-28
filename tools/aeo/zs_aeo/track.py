@@ -49,7 +49,9 @@ def ui_rows(engine, rows, prompts_by_id, brand):
         elif not r["complete"] or not (r.get("text") or "").strip():
             err = "incomplete capture: no answer" + (f" ({r['reason']})" if r.get("reason") else "")
         if err:
-            out.append({**row(engine, p, "", brand, {"complete": False}, error=err, model="ui"), **extra, **({"n_shown": 0} if extra else {})})
+            if extra:   # a rejected Google row is incomplete before summarize: never in the denominator, never no_ai_overview
+                extra = {"surface_state": "incomplete", "n_shown": 0}
+            out.append({**row(engine, p, "", brand, {"complete": False}, error=err, model="ui"), **extra})
             continue
         out.append({**row(engine, p, r["text"], brand, {"complete": True, "source_links": len(r["links"])}, links=r["links"], model="ui"), **extra})
     return out

@@ -2,11 +2,15 @@
 
 `parse(html)` returns a root Node. Text nodes have tag "#text". Script and style content is kept as one text node,
 never parsed. The tree is not an HTML5 parser: it relies on the browser having serialised well-formed markup.
+
+`<template>` and `<noscript>` contents are inert: `walk`, `text_of` and `find_all` yield the element itself but never
+what is inside it (a browser does not render either), whichever Python version parsed the page.
 """
 from html.parser import HTMLParser
 
 VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
 RAW = frozenset(("script", "style"))
+INERT = frozenset(("template", "noscript"))
 
 
 class Node:
@@ -53,12 +57,14 @@ def parse(html):
 
 
 def walk(node):
-    """Depth-first, without recursion (saved pages nest deeply)."""
+    """Depth-first, without recursion (saved pages nest deeply). An inert element (template, noscript) is yielded but its
+    contents are not; a node that is itself inside an inert element can still be walked when it is the start."""
     stack = [node]
     while stack:
         n = stack.pop()
         yield n
-        stack.extend(reversed(n.kids))
+        if n.tag not in INERT:
+            stack.extend(reversed(n.kids))
 
 
 def inside(node, ancestor):

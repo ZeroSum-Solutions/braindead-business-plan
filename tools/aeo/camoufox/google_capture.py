@@ -52,14 +52,17 @@ PLACE_ROW = '[data-place], .VkpGBb'
 _BTN = ('{b} button:text-is("{t}"), {b} button[aria-label^="{t}"]:not([aria-label*="related" i]), '
         '{b} [role="button"]:not(a):text-is("{t}"), '
         '{b} [role="button"]:not(a)[aria-label^="{t}"]:not([aria-label*="related" i])')
-# Google keeps the Overview's own expander beside the answer block (aria-controls points at the block), not inside it.
-SHOW_MORE = (_BTN.format(b=AI_BLOCK, t="Show more")
-             + ', [role="button"][aria-label="Show more AI Overview"][aria-expanded="false"]')
+# Google keeps the Overview's own expander beside the answer block, not inside it: TAG_JS marks the one control bound to the
+# tagged block (aria-controls names an element that holds the block or sits inside it, or the control is inside the block)
+# with data-capture-expander. A competing "Show more AI Overview" control that points elsewhere is never clicked.
+EXPANDER = '[data-capture-expander="more"]:not([aria-expanded="true"])'
+SHOW_MORE = _BTN.format(b=AI_BLOCK, t="Show more") + ", " + EXPANDER
 SHOW_ALL = _BTN.format(b=AI_BLOCK, t="Show all")
 # JS: tag the answer container. Overview: climb from the "AI Overview" heading to the first ancestor with real text.
 # AI Mode: the main column. Returns false when there is no such block.
 TAG_JS = """(mode) => {
   document.querySelectorAll('[data-capture="ai-answer"]').forEach(e => e.removeAttribute('data-capture'));
+  document.querySelectorAll('[data-capture-expander]').forEach(e => e.removeAttribute('data-capture-expander'));
   const text = e => (e.innerText || '').trim();
   const linked = e => [...e.querySelectorAll('h3')].filter(h => h.closest('a') || h.querySelector('a')).length;
   // an ancestor that holds the page chrome or the organic results is never the answer block
@@ -90,22 +93,27 @@ TAG_JS = """(mode) => {
     el = el.parentElement;
   }
   el.setAttribute('data-capture', 'ai-answer');
+  const lab = c => c.getAttribute('aria-label') || '';
+  [...document.querySelectorAll('[role="button"], button')]
+    .filter(c => lab(c).startsWith('Show more AI Overview') && c.getClientRects().length > 0 && !c.closest('a[href]'))
+    .filter(c => { const id = c.getAttribute('aria-controls'); const t = id ? document.getElementById(id) : null;
+      return el.contains(c) || (!!t && (t.contains(el) || el.contains(t))); })
+    .forEach(c => c.setAttribute('data-capture-expander', 'more'));
   return true;
 }"""
-# Result cards live in #rso; titles inside the AI answer block or outside #rso (widgets, side panels) are not organic results.
-ORGANIC_JS = """() => [...(document.querySelector('#rso') || document).querySelectorAll('h3')]
-  .filter(h => !h.closest('[data-capture="ai-answer"]')).map(h => {
-  const a = h.closest('a') || h.querySelector('a') || (h.parentElement && h.parentElement.closest('a'));
-  if (!a) return null;
-  let url = a.href, shown = '';
-  let el = a;
-  for (let i = 0; i < 6 && el && !shown; i++) {
-    el = el.parentElement;
-    const t = el && [...el.querySelectorAll('cite, span, div')].map(e => (e.innerText || '').trim())
-      .find(x => x.length < 200 && !x.includes('\\n') && /^https?:\\/\\//.test(x));
-    if (t) shown = t.split(/\\s+[\\u203a>]/)[0].trim();
-  }
-  return {title: (h.innerText || '').trim(), url: url, shown: shown}; }).filter(Boolean)"""
+BLOCK_LEN_JS = """(s) => { const b = document.querySelector(s); return b ? (b.innerText || '').trim().length : -1; }"""
+EXPANDER_JS = """() => { const e = document.querySelector('[data-capture-expander]'); return e ? e.getAttribute('aria-expanded') : null; }"""
+# Result cards: the innermost div.MjjYud inside the first #rso, at most 10, each with a title link (div.yuRUbf a h3). The
+# parser (zs_aeo/google.py result_cards) uses the same scope. There is no document-wide fallback.
+ORGANIC_JS = """() => { const rso = document.querySelector('#rso'); if (!rso) return [];
+  const cards = [...rso.querySelectorAll('div.MjjYud')].filter(c => !c.querySelector('div.MjjYud')).slice(0, 10);
+  return cards.map(c => {
+    if (c.closest('[data-capture="ai-answer"]')) return null;
+    const h = c.querySelector('div.yuRUbf a h3'); const a = h && h.closest('a');
+    if (!a) return null;
+    const shown = [...c.querySelectorAll('cite, span, div')].map(e => (e.innerText || '').trim())
+      .find(x => x.length < 200 && !x.includes('\\n') && /^https?:\\/\\//.test(x)) || '';
+    return {title: (h.innerText || '').trim(), url: a.href, shown: shown.split(/\\s+[\\u203a>]/)[0].trim()}; }).filter(Boolean); }"""
 PROBE_JS = """() => ({
   recaptcha: document.querySelectorAll('iframe[src*="recaptcha"], .g-recaptcha, [data-sitekey]').length > 0,
   form: !!document.querySelector('#captcha-form'),
@@ -553,15 +561,41 @@ def tag_answer_block(page, surface):
     return last, ("unstable" if seen else "none")
 
 
-def click_expand(page, selector):
-    """'clicked' | 'absent' | 'failed' for the first VISIBLE control that matches and is not inside a link."""
+def settled_len(page):
+    """Length of the tagged block's text once it stops changing; -1 for no block, -2 when it never settles."""
+    try:
+        last = page.evaluate(BLOCK_LEN_JS, AI_BLOCK)
+        for _ in range(8):
+            page.wait_for_timeout(500)
+            cur = page.evaluate(BLOCK_LEN_JS, AI_BLOCK)
+            if cur == last:
+                return cur
+            last = cur
+    except Exception:
+        return -1
+    return -2
+
+
+def click_expand(page, selector, mode="overview"):
+    """'clicked' | 'absent' | 'failed' for the first VISIBLE control that matches and is not inside a link.
+
+    'clicked' means it worked: the block's text grew and settled, and the Overview's own expander (the one bound to the
+    block) now says aria-expanded="true" when it still exists. A click that changes nothing is 'failed'."""
     try:
         for loc in page.locator(selector).all():
             if not loc.is_visible() or loc.evaluate("e => !!e.closest('a[href]')"):
                 continue
             try:
+                bound = loc.get_attribute("data-capture-expander") is not None
+                before = page.evaluate(BLOCK_LEN_JS, AI_BLOCK)
                 loc.click(timeout=4000)
                 page.wait_for_timeout(800)
+                after = settled_len(page)
+                page.evaluate(TAG_JS, mode)   # the click can re-render the block and its expander
+                if after < 0 or after <= before:
+                    return "failed"
+                if bound and page.evaluate(EXPANDER_JS) not in (None, "true"):
+                    return "failed"
                 return "clicked"
             except Exception:
                 return "failed"
@@ -600,12 +634,26 @@ def read_places(page):
     return rows
 
 
+def redirect_target(url):
+    """The destination named by an absolute google.com `/url?q=` or `/url?url=` redirect; anything else is unchanged."""
+    try:
+        u = urlsplit(url)
+        if is_google_host(u.hostname) and u.path in ("/url", "/goto"):
+            for k in ("q", "url"):
+                for v in parse_qs(u.query).get(k, []):
+                    if urlsplit(v).scheme in ("http", "https") and not is_google_host(urlsplit(v).hostname):
+                        return v
+    except ValueError:
+        return ""
+    return url
+
+
 def read_organic(page):
     """First ten ordinary results. Google links often go through google.com/goto; then the shown URL is kept."""
     out = []
     try:
         for r in page.evaluate(ORGANIC_JS):
-            url = r["url"]
+            url = redirect_target(r["url"])
             if not url.startswith("http") or is_google_host(urlsplit(url).hostname):
                 url = r.get("shown") or ""
             if r["title"] and url.startswith("http") and not is_google_host(urlsplit(url).hostname):
@@ -685,10 +733,10 @@ def capture_one(browser, url, cell, run, names, surface, close=lambda state: Non
             answer, tag_status = tag_answer_block(page, surface)
             look()
         if not stop and page.locator(AI_BLOCK).count() > 0:
-            expand["show_more"] = click_expand(page, SHOW_MORE)
+            expand["show_more"] = click_expand(page, SHOW_MORE, "mode" if surface == "google_ai_mode" else "overview")
             look()
             if not stop:
-                expand["show_all"] = click_expand(page, SHOW_ALL)
+                expand["show_all"] = click_expand(page, SHOW_ALL, "mode" if surface == "google_ai_mode" else "overview")
                 look()
         if not stop:
             expand["places_scrolled"] = scroll_places(page)
@@ -793,7 +841,7 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
     def flush(s):
         doc = {"date": date, "engine": s,
                "capture": {"tool": "camoufox", "signed_in": False, "hl": hl, "gl": gl,
-                           "studio_region": studio.get("studio_region", "")},
+                           "studio_region": studio.get("studio_region", ""), "cell": cell},
                "results": by_surface[s]}
         run.write(f"raw/{s}-run{run_no}.json", (json.dumps(doc, indent=1) + "\n").encode())
 
