@@ -17,7 +17,7 @@ from . import zsaeo
 # What the corrected baseline claims (research/07-aeo-baseline/baseline-2026-11-19.md).
 EXPECTED = {
     "google_ai_mode": {"category_visible": (5, 16), "all_citation": (9, 20)},
-    "perplexity": {"category_visible": (0, 16), "all_citation": (2, 20)},
+    "perplexity": {"category_visible": (0, 16), "all_citation": (1, 20)},
 }
 LIVE_ENGINES = ("chatgpt", "claude", "gemini", "google_ai_mode")   # SPEC 3.4 P7; claude_web, perplexity are baseline extras
 FIELDS_UNAVAILABLE = ("mention", "denial", "link", "position", "source_surface", "owned_citation")

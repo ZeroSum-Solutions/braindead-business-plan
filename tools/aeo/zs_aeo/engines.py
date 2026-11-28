@@ -12,7 +12,9 @@
 - claude_web: same, with only WebSearch and WebFetch, permission mode dontAsk (never bypassPermissions),
               WebFetch to loopback and metadata hosts denied, and on macOS a sandbox-exec profile that
               blocks outbound connections to loopback addresses.
-- gemini:     Gemini proxy :11458 (agy from a stripped HOME), no retrieval. Needs ZS_GEMINI_PROXY_KEY.
+- gemini:     `agy -p` (Ultra subscription) from a minimal HOME (~/.config/zs-aeo/agy-home, built by
+              agy/setup-agy-home.sh): no MCP, plugins or ~/.agents skills, and a PreToolUse hook that denies
+              every tool but search_web. No retrieval is asked for. The :11458 proxy was retired 2026-11-27.
 - openrouter: OpenRouter chat completions with the `:online` suffix (metered, on the OK list). Needs OPENROUTER_API_KEY.
 No lane calls api.openai.com or api.anthropic.com. Credential-bearing HTTP requests never follow
 redirects and ignore proxy variables. Errors are stored as short codes, never as raw output.
@@ -33,7 +35,7 @@ LANES = {
     "chatgpt": {"model": "gpt-6.1-sol", "via": "codex exec (dedicated CODEX_HOME, ChatGPT login only)", "retrieval": "web_search live"},
     "claude": {"model": "claude-sonnet-5-5", "via": "claude -p --safe-mode --restricted", "retrieval": "none"},
     "claude_web": {"model": "claude-sonnet-5-5", "via": "claude -p --safe-mode --restricted, dontAsk, loopback denied", "retrieval": "WebSearch, WebFetch"},
-    "gemini": {"model": "gemini-3.8-flash", "via": "proxy :11458 (agy, stripped HOME)", "retrieval": "none"},
+    "gemini": {"model": "gemini-3.8-flash", "via": "agy -p, minimal HOME, local tools denied", "retrieval": "none"},
     "openrouter": {"model": "openai/gpt-5-mini:online", "via": "OpenRouter chat completions", "retrieval": "web plugin"},
 }
 BASE_ENV_KEYS = ["PATH", "HOME", "USER", "LOGNAME", "SHELL", "TMPDIR", "TERM", "LANG", "TZ"]
@@ -211,10 +213,41 @@ def _post_chat(url, key, body, timeout=300):
         raise LaneError("http_%d" % e.code) from None
 
 
-def run_gemini(q):
-    r = _post_chat("http://127.0.0.1:11458/v1/chat/completions", os.environ["ZS_GEMINI_PROXY_KEY"], {
-        "model": "gemini-3.8-flash", "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": q}]})
-    return r["choices"][0]["message"]["content"], {}
+AGY_HOME = os.environ.get("ZS_AEO_AGY_HOME") or os.path.expanduser("~/.config/zs-aeo/agy-home")
+
+
+def agy_args(q, model=None):
+    return ["agy", "--model", model or LANES["gemini"]["model"], "--disable-slash-commands",
+            "--print-timeout", "300s", "--output-format", "json", "-p", SYSTEM + "\n\n" + q]
+
+
+def parse_agy(stdout: str) -> str:
+    """agy --output-format json prints one object; only status SUCCESS with a response counts."""
+    for line in reversed(stdout.strip().splitlines()):
+        line = line.strip()
+        if line.startswith("{"):
+            try:
+                d = json.loads(line)
+            except ValueError:
+                continue
+            if d.get("status") != "SUCCESS":
+                raise LaneError("agy_status")
+            text = (d.get("response") or "").strip()
+            if not text:
+                raise LaneError("agy_empty")
+            return text
+    raise LaneError("agy_no_json")
+
+
+def run_gemini(q, timeout=360, home=None):
+    home = home or AGY_HOME
+    if not os.path.isfile(os.path.join(home, ".gemini", "config", "hooks.json")):
+        raise LaneError("agy_home_missing")
+    p = subprocess.run(agy_args(q), text=True, capture_output=True, cwd=os.path.join(home, "work"),
+                       env=clean_env({"HOME": home}), stdin=subprocess.DEVNULL, timeout=timeout)
+    if p.returncode != 0:
+        raise LaneError("agy_exit_%d" % p.returncode)
+    return parse_agy(p.stdout), {}
 
 
 def run_openrouter(q, model=None):

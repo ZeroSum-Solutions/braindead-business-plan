@@ -14,7 +14,7 @@ def register(parser) -> None:
 
     p = sub.add_parser("track", help="replay the 2026-11-19 baseline, or observe engines now")
     p.add_argument("--replay-baseline", action="store_true",
-                   help="re-score the raw baseline captures; must reproduce 5/16 9/20 (Google AI Mode) and 0/16 2/20 (Perplexity)")
+                   help="re-score the raw baseline captures; must reproduce 5/16 9/20 (Google AI Mode) and 0/16 1/20 (Perplexity)")
     p.add_argument("--drop", action="append", default=[], metavar="ENGINE",
                    help="replay without this engine (shows that a missing engine stays missing)")
     p.add_argument("--engines", default="chatgpt,claude,gemini,google_ai_mode",

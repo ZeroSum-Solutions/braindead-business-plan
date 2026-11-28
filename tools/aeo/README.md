@@ -5,11 +5,11 @@ One tool we own. Stdlib Python 3.9+, no installs. Built after a real run of ever
 gtm-engineer-skills ideas. Attribution: `NOTICE.md`.
 
 ```bash
-cd /Users/zero-suminc./projects/zs-agent-business/tools/aeo
+cd ~/projects/zs-agent-business/tools/aeo
 python3 -m zs_aeo audit --out runs/audit.json                       # 0-100 site audit, 5 categories (exit 2 if no page returns 200)
 CODEX_HOME=~/.config/zs-aeo/codex-home codex login                  # once, ChatGPT login for the chatgpt lane
-zsvault run --env ZS_GEMINI_PROXY_KEY=zs_gemini_proxy_key -- \
-  python3 -m zs_aeo track --lanes chatgpt claude gemini --out runs/track.json
+agy/setup-agy-home.sh                                               # once, minimal agy home for the gemini lane
+python3 -m zs_aeo track --lanes chatgpt claude gemini --out runs/track.json
 python3 -m zs_aeo import-ui --engine perplexity --raw raw-perplexity.json --out runs/perplexity.json
 python3 -m zs_aeo compare --baseline old.json --new new.json        # both rescored with the same logic
 python3 -m unittest discover -s tests -t .                          # tests
@@ -17,10 +17,11 @@ python3 -m unittest discover -s tests -t .                          # tests
 
 ## What it does
 
-- **audit** (`zs_aeo/audit.py`, `http.py`): AI crawler matrix (robots.txt per RFC 9309 plus a real fetch per bot user agent),
+- **audit** (`zs_aeo/audit.py`, `http.py`): AI crawler matrix (robots.txt per RFC 9309; the real fetch per bot user agent runs only with
+  `--bot-probe-with-written-consent`, because it sends 14 requests that claim to be GPTBot, Googlebot and others),
   structured data (real HTML parser: any attribute order, JSON-LD arrays, `@graph`), answer readiness on content pages (privacy,
-  terms, accessibility and other legal pages are excluded), llms.txt validity, sitemap `lastmod`, RSS/Atom, date signals, markdown
-  negotiation, titles, descriptions, alt text. Every check lists its points and a fix. Pages that do not return 200 earn nothing.
+  terms, accessibility and other legal pages are excluded), sitemap `lastmod`, RSS/Atom, date signals, titles, descriptions, alt text. Every check lists its points and a fix. llms.txt validity and markdown negotiation are reported at 0 points
+  (information only, since 2026-11-27: ZAB-50 found Shopify writes llms.txt on every store, so it is no signal). Pages that do not return 200 earn nothing.
   **Not-live pages** (`coverage` in the output, printed as WARNING lines, not scored): sitemap entries, home-page links and
   common paths (/about, /faq, /shop and similar) that redirect to the home page, are noindex or fail. This catches a site in a
   launch, drop or maintenance mode, whose score covers only its live part. A made-up address is probed first; when it also
@@ -41,7 +42,7 @@ python3 -m unittest discover -s tests -t .                          # tests
   - `claude` (no tools) and `claude_web` (WebSearch and WebFetch only): `claude -p --safe-mode --restricted`, no CLAUDE.md,
     settings or MCP. `claude_web` uses permission mode `dontAsk` (never `bypassPermissions`), denies WebFetch to loopback and
     metadata hosts, and on macOS runs under a `sandbox-exec` profile that blocks connections to loopback.
-  - `gemini` (proxy :11458, no retrieval) and `openrouter` (`:online`, metered, opt-in). Credential requests never follow
+  - `gemini` (`agy -p` from the minimal home `~/.config/zs-aeo/agy-home`: no MCP, plugins or user skills, a hook denies every local tool; no retrieval) and `openrouter` (`:online`, metered, opt-in). Credential requests never follow
     redirects and ignore proxy variables.
   Never calls api.openai.com or api.anthropic.com. Errors are stored as short codes (`codex_exit_1`, `http_502`, `timeout`),
   never raw output. The lane table is stored in every output file.
@@ -87,7 +88,7 @@ Files: `runs/audit-2026-11-19.json`, `runs/track-2026-11-19.json`, `runs/track-p
 Against the first, non-isolated run (`research/07-aeo-baseline/raw-llm-2026-11-19.json`, rescored with the same logic): ChatGPT
 unchanged (citations 1/20, branded visible 1/4), Claude unchanged (0/20, 0/4), Gemini category visibility 1/16 to 0/16, citations
 3/20 to 2/20, branded visible 3/4 to 2/4. The first run's workspace leak was in the ChatGPT (Codex) lane, prompt 1, not Claude.
-Top fixes: 40-60 word direct answers, question-style headings, /llms.txt, FAQPage markup, page dates, alt text, sitemap lastmod, an RSS feed.
+Top fixes (2026-11-19 scoring; /llms.txt no longer scores): 40-60 word direct answers, question-style headings, /llms.txt, FAQPage markup, page dates, alt text, sitemap lastmod, an RSS feed.
 
 ## Corrections (audit 2), 2026-11-19
 

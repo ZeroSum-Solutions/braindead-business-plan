@@ -26,9 +26,10 @@ TRACK = {"domain": "z.example", "results": [
 class Plan(unittest.TestCase):
     def test_every_audit_check_has_a_playbook_entry(self):
         ids = {"alt", "answer_blocks", "author", "bots", "breadcrumb", "canonical", "dates", "description", "faq",
-               "faq_content", "h1", "lastmod", "llms_txt", "logo", "markdown", "og", "org", "person",
+               "faq_content", "h1", "lastmod", "logo", "og", "org", "person",
                "question_headings", "robots", "rss", "sameas", "sitemap", "title", "webpage"}
         self.assertEqual(ids - set(FIXES), set())
+        self.assertFalse({"llms_txt", "markdown"} & set(FIXES))  # information only, never a work item
         for f in FIXES.values():
             self.assertIn(f["who"], ("agent", "owner", "both"))
 

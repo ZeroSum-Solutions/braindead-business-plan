@@ -46,10 +46,33 @@ class Audit(unittest.TestCase):
         self.assertEqual(sum(v["points"] for v in r["categories"].values()), 100)
 
     def test_blocked_bot_is_a_fail_even_if_robots_allows(self):
-        r = audit_site("https://z.example", FakeFetch(FILES, ua_status={"GPTBot": 403}))
+        r = audit_site("https://z.example", FakeFetch(FILES, ua_status={"GPTBot": 403}), bot_probe=True)
         self.assertFalse(r["bots"]["GPTBot"]["ok"])
         self.assertTrue(r["bots"]["ClaudeBot"]["ok"])
         self.assertTrue(any(f["check"] == "bots" for f in r["top_fixes"]))
+
+    def test_default_audit_sends_no_spoofed_bot_requests(self):
+        from zs_aeo.audit import BOTS
+        seen = []
+
+        class Recording(FakeFetch):
+            def get(self, url, ua="x", accept="*/*"):
+                seen.append(ua)
+                return super().get(url, ua, accept)
+
+        r = audit_site("https://z.example", Recording(FILES, ua_status={"GPTBot": 403}))
+        self.assertFalse(set(seen) & set(BOTS.values()))
+        self.assertTrue(all(v["http_status"] is None for v in r["bots"].values()))
+        self.assertTrue(r["bots"]["GPTBot"]["ok"])  # robots allows; the 403 is not probed without consent
+
+    def test_llms_txt_and_markdown_earn_no_points(self):
+        bare = {k: v for k, v in FILES.items() if k != "/llms.txt"}
+        with_llms, without = audit_site("https://z.example", FakeFetch(FILES)), audit_site("https://z.example", FakeFetch(bare))
+        self.assertEqual(with_llms["score"], without["score"])
+        for r in (with_llms, without):
+            ids = {c["id"]: c for c in r["checks"]}
+            self.assertEqual((ids["llms_txt"]["points"], ids["markdown"]["points"]), (0, 0))
+            self.assertFalse(any(f["check"] in ("llms_txt", "markdown") for f in r["top_fixes"]))
 
     def test_robots_disallow(self):
         files = dict(FILES, **{"/robots.txt": "User-agent: GPTBot\nDisallow: /\n"})

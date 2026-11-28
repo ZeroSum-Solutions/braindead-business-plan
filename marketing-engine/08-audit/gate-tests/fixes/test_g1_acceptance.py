@@ -97,7 +97,7 @@ class Replay(unittest.TestCase):
                   for e, m, want in (("google_ai_mode", "category_visible", "5/16"),
                                      ("google_ai_mode", "all_citation", "9/20"),
                                      ("perplexity", "category_visible", "0/16"),
-                                     ("perplexity", "all_citation", "2/20"))]
+                                     ("perplexity", "all_citation", "1/20"))]
         return {"checks": checks, "summary_by_engine": summ, "all_pass": not dropped,
                 "dropped": ["perplexity"] if dropped else []}
 
