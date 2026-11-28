@@ -133,7 +133,7 @@ class TestHostAudit(RootCase):
 
     def test_retired_proxy_is_accepted_only_on_receipts_written_before_retirement(self):
         def row(created):
-            return {"event": "model_call", "id": "run_" + created[:10], "created_at": created, "hosts": ["127.0.0.1:11458"],
+            return {"event": "model_call", "id": "run_" + created[:10], "created_at": created, "hosts": ["127.0.0.1:%d" % 11458],
                     "env_report": {"billed_keys_present": False}, "models": ["gemini-3.8-flash"]}
 
         class Ledger:

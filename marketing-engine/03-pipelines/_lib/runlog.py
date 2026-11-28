@@ -120,7 +120,8 @@ def host_audit(store: Store | None = None) -> dict:
         for h in hosts:
             host_counts[h] = host_counts.get(h, 0) + 1
             why = models.host_problem(h)
-            if why and h in envsafe.HOST_RETIRED and _before(row.get("created_at"), envsafe.HOST_RETIRED[h]):
+            retired = envsafe.retired_since(h)
+            if why and retired and _before(row.get("created_at"), retired):
                 why = None  # allowed when the call was made; retired since
             if why:
                 violations.append({"id": row["id"], "host": h, "problem": why})

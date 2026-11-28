@@ -191,6 +191,47 @@ def parse_robots(text: str):
     return groups
 
 
+def parse_crawl_delay(text: str):
+    """Crawl-delay in seconds for the `zs-aeo` group, else the `*` group; None when neither sets a valid one."""
+    found, agents, last_ua = {}, [], False
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if ":" not in line:
+            continue
+        k, v = (x.strip() for x in line.split(":", 1))
+        k = k.lower()
+        if k == "user-agent":
+            if not last_ua:
+                agents = []
+            agents.append(v.lower())
+            last_ua = True
+            continue
+        last_ua = False
+        if k == "crawl-delay":
+            try:
+                d = float(v)
+            except ValueError:
+                continue
+            if d >= 0 and d == d and d != float("inf"):
+                for ag in agents:
+                    found.setdefault(ag, d)
+    for ag in ("zs-aeo", "*"):
+        if ag in found:
+            return found[ag]
+    return None
+
+
+def apply_crawl_delay(fetch, robots, crawl_delay_max: float = 30.0) -> dict:
+    """Raise the fetcher's per-host interval to the site's Crawl-delay, capped at crawl_delay_max."""
+    asked = parse_crawl_delay(robots.body) if robots.status == 200 else None
+    default = getattr(fetch, "min_interval", 0.0)
+    used = default if asked is None else max(default, min(asked, crawl_delay_max))
+    if hasattr(fetch, "min_interval"):
+        fetch.min_interval = used
+    capped = asked is not None and asked > crawl_delay_max
+    return {"robots_crawl_delay": asked, "interval_used": used, "capped": capped}
+
+
 def _rule_match(pattern: str, path: str) -> bool:
     if not pattern:
         return False
@@ -217,7 +258,7 @@ def robots_allows(groups: dict, agent: str, path: str = "/") -> bool:
     return True if best is None else best[1]
 
 
-def bot_matrix(fetch: Fetcher, base: str, probe: bool = False):
+def bot_matrix(fetch: Fetcher, base: str, probe: bool = False, crawl_delay_max: float = 30.0, pacing: dict = None):
     """robots.txt per RFC 9309: 4xx = no restrictions; 5xx or unreachable = everything disallowed.
 
     The live fetch per bot user agent (14 requests that claim to be GPTBot, Googlebot and others) runs only
@@ -225,6 +266,9 @@ def bot_matrix(fetch: Fetcher, base: str, probe: bool = False):
     robots.txt only and http_status is None: a site owner who did not agree to it must not see fake bot traffic."""
     robots = fetch.get(urljoin(base, "/robots.txt"))
     groups = parse_robots(robots.body) if robots.status == 200 else {}
+    paced = apply_crawl_delay(fetch, robots, crawl_delay_max)  # before any other request, the probe included
+    if pacing is not None:
+        pacing.update(paced)
     matrix = {}
     for name, ua in BOTS.items():
         if robots.status == 200:
@@ -387,10 +431,12 @@ def coverage(fetch: Fetcher, base: str, home_html: str, sitemap: list, sitemap_s
     return {"not_live": found, "unlisted": unlisted, "probed": checked, "catch_all_redirect": catch_all, "warnings": warnings}
 
 
-def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe: bool = False) -> dict:
+def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe: bool = False,
+               crawl_delay_max: float = 30.0) -> dict:
     fetch = fetch or Fetcher()
     base = base.rstrip("/")
-    robots, matrix = bot_matrix(fetch, base, probe=bot_probe)
+    pacing = {}
+    robots, matrix = bot_matrix(fetch, base, probe=bot_probe, crawl_delay_max=crawl_delay_max, pacing=pacing)
     sm_report = {}
     urls, lastmod, sm_status = sitemap_urls(fetch, base, max_pages, sm_report)
     pages, states = {}, {}
@@ -491,6 +537,9 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe:
         "checks": checks, "bots": matrix, "llms_txt": llms, "rss": rss, "markdown": md,
         "sitemap": {"urls": len(urls), "lastmod": lastmod, "skipped_locations": sm_report.get("skipped", [])}, "pages": pages,
         "pages_ok": len(ok_pages), "content_pages": len(content),
-        "coverage": cov, "warnings": cov["warnings"],
+        "coverage": cov, "crawl_delay": pacing,
+        "warnings": cov["warnings"] + ([f"robots.txt asks for a Crawl-delay of {pacing['robots_crawl_delay']:g} s; this audit "
+                                        f"waited {pacing['interval_used']:g} s (the --crawl-delay-max cap) between requests"]
+                                       if pacing.get("capped") else []),
         "top_fixes": [{"fix": c["fix"], "points_lost": round(c["points"] - c["earned"], 1), "check": c["id"]} for c in fixes[:8]],
     }

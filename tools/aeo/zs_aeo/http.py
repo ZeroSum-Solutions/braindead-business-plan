@@ -112,10 +112,25 @@ def same_site(start: str, target: str) -> bool:
 
 
 class Fetcher:
-    def __init__(self, timeout: int = 30, allow_private_origin: str = None, deadline: float = 60.0):
+    def __init__(self, timeout: int = 30, allow_private_origin: str = None, deadline: float = 60.0,
+                 min_interval: float = 0.5, clock=time.monotonic, sleep=time.sleep):
         self.timeout = timeout
         self.allow_private_origin = allow_private_origin
         self.deadline = deadline  # seconds for one request (each redirect hop gets its own)
+        self.min_interval = min_interval  # seconds between two requests to the same host (Crawl-delay raises it)
+        self._clock, self._sleep = clock, sleep
+        self._last = {}
+        self._pace_lock = threading.Lock()
+
+    def _pace(self, host):
+        """Wait until min_interval has passed since the last request to this host, then claim the slot."""
+        with self._pace_lock:
+            now = self._clock()
+            wait = self._last.get(host, float("-inf")) + self.min_interval - now
+            if wait > 0:
+                self._sleep(wait)
+                now += wait
+            self._last[host] = now
 
     def _once(self, url, origin, ip, headers):
         scheme, host, port = origin
@@ -158,9 +173,8 @@ class Fetcher:
             conn.close()
 
     def get_same_site(self, url: str, ua: str) -> Resp:
-        """Like get, but a redirect to another site is not followed: the consented bot probe sends spoofed bot
-        user agents only to the audited site: same host (with or without www.) on the same scheme and port, or an
-        http-to-https upgrade."""
+        """Like get, but a redirect off the exact origin (scheme, host, port) is not followed: the consented bot
+        probe sends spoofed bot user agents only to the origin the person named."""
         return self.get(url, ua, stay_on_site=True)
 
     def get(self, url: str, ua: str = "Mozilla/5.0 (compatible; zs-aeo/0.2)", accept: str = "*/*",
@@ -172,6 +186,7 @@ class Fetcher:
             ok = resolve(url, self.allow_private_origin)
             if not ok:
                 return Resp(0, "", {"error": "blocked address, scheme or port"})
+            self._pace(ok[0][1])
             try:
                 status, raw, hdrs = self._once(url, ok[0], ok[1], headers)
             except Exception as e:  # network error: status 0 keeps the audit going
