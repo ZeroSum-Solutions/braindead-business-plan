@@ -45,7 +45,7 @@ Only one real reversal: "no no no no" at the open to "I can't believe these pict
 - Average shot 1.42 s, median 1.20 s, longest hold 3.84 s (the opening walk-in). Next longest 3.32 s (the "opportunity" line) and 3.12 s (B&W flashback).
 - Shortest 0.52 s (studio "photo shoot" insert). Most shots sit 0.8-1.7 s.
 - Pace: a cut roughly every 1.2-1.5 s. Cuts follow phrase edges, not breaths. Final two shots at 0.84 s and 1.4 s slow slightly for the reaction.
-- Full JSON: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/7706212255561551126.cuts.json
+- Full JSON: marketing-engine/00-research/reference-videos/measure/7706212255561551126.cuts.json
 
 ## Captions
 - Hook text: two-tier. Blue rounded pill (white bold small text) over a white box with black bold text. Sentence case with one caps word (FAMOUS) as emphasis, plus an emoji at the end (😱). Top centre.

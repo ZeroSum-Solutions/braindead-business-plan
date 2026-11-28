@@ -1,6 +1,6 @@
 # Business, agent operations and marketing MCP: owned-code reuse audit
 
-Inspected November 17, 2026. This is a bounded static audit of `/Users/zero-suminc./projects/zs-business`, HEAD `638a492cc21275791decf473a742d346b67af1dd`. No hosted API, production database, mailbox, Plane action or credential was accessed. No tests were run because this assignment is source investigation, not a code change or a deployed-service test.
+Inspected November 17, 2026. This is a bounded static audit of `/Users/zerosum1/projects/zs-business`, HEAD `638a492cc21275791decf473a742d346b67af1dd`. No hosted API, production database, mailbox, Plane action or credential was accessed. No tests were run because this assignment is source investigation, not a code change or a deployed-service test.
 
 The working tree already contained unrelated untracked `docs/zs-one-stop-architecture-copy/`; it was left untouched. Repo instructions and `docs/licenses.md` were read. No `.codegraph/` directory was present. No existing files were edited.
 

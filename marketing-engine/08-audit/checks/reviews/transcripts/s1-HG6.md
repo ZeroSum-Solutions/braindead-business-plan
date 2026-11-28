@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -26,7 +26,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
  succeeded in 0ms:
      1  ---
      2  name: using-superpowers
@@ -107,7 +107,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la . ..' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la . ..' in marketing-engine
  succeeded in 0ms:
 .:
 total 24
@@ -125,7 +125,7 @@ drwxr-xr-x@  9 zero-suminc.  staff   288 Nov 19 07:31 06-templates
 drwxr-xr-x@  5 zero-suminc.  staff   160 Nov 19 07:31 07-outputs
 drwxr-xr-x@ 10 zero-suminc.  staff   320 Nov 19 17:37 08-audit
 -rw-r--r--@  1 zero-suminc.  staff  5825 Nov 19 14:00 README.md
-lrwxr-xr-x@  1 zero-suminc.  staff    70 Nov 19 02:25 assets -> /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets
+lrwxr-xr-x@  1 zero-suminc.  staff    70 Nov 19 02:25 assets -> marketing-engine/assets
 drwxr-xr-x@  5 zero-suminc.  staff   160 Nov 19 04:30 bin
 drwxr-xr-x@ 34 zero-suminc.  staff  1088 Nov 19 16:50 data
 
@@ -152,7 +152,7 @@ drwxr-xr-x@  4 zero-suminc.  staff    128 Nov 19 02:25 sell
 drwxr-xr-x@  3 zero-suminc.  staff     96 Nov 19 02:25 tools
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 08-audit/checks/HG6.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 08-audit/checks/HG6.py' in marketing-engine
  succeeded in 0ms:
      1  """HG6: no generated person, voice or product screen in any shipped file; every generated clip names its job ID, cost and prompt.
      2  Checked here: the clip's record bytes (hashes), a fresh Jev frame call on the clip and on Day 1 frames, ffprobe for audio, and every
@@ -362,7 +362,7 @@ exec
    206      return ctx.all_of(parts)
 
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'HG6|HG-6|HG 6' 01-plan/RUBRIC.md 08-audit/findings.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'HG6|HG-6|HG 6' 01-plan/RUBRIC.md 08-audit/findings.jsonl" in marketing-engine
  succeeded in 0ms:
 01-plan/RUBRIC.md:29:| HG6 | No generated person or product UI | Jev frame check finds no generated face, voice or product screen in any shipped file. Any generated clip names its job ID, cost and prompt. | `A/checks/HG6.json` | CMD plus Jev on frames |
 08-audit/findings.jsonl:118:{"fix":"`judge_frames(..., has_audio, meta_problems)` fails the verdict on an audio stream, a wrong size or a wrong duration; `jev-frames.json` and the manifest `hg6` block record `has_audio` and the limits.","id":"P07-B7","package":"P07","severity":"BLOCK","source":"08-audit/reviews/P07-fixes.md","status":"fixed","title":"broll.py:279 audio blocks registration only, not the HG6 verdict","verdict"
@@ -391,7 +391,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la 03-pipelines/verify 03-pipelines/cut 08-audit 08-audit/checks' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 03-pipelines/verify 03-pipelines/cut 08-audit 08-audit/checks' in marketing-engine
  succeeded in 0ms:
 03-pipelines/cut:
 total 504
@@ -509,7 +509,7 @@ drwxr-xr-x@ 48 zero-suminc.  staff   1536 Nov 19 17:39 __pycache__
 drwxr-xr-x@ 50 zero-suminc.  staff   1600 Nov 19 12:41 reviews
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py ../BRIEF.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py ../BRIEF.md' in marketing-engine
  succeeded in 0ms:
      1  # ZS Agent Business — brief
      2  
@@ -653,7 +653,7 @@ exec
    140  - Research: `research/02-meeting-questions/answers.md`, `research/01-mcp-discovery/`.
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 08-audit/findings.jsonl 462 480' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 08-audit/findings.jsonl 462 480' in marketing-engine
  succeeded in 0ms:
    462  {"file":"08-audit/checks/HG4.py","finding_ids":["R132","R314","R501","R675"],"fix":"The probe now starts a real child through ctx.sh without env -i and lists which billed key names it sees (must be []). Every model_call row's env_report.billed_keys_present must be exactly false. No launchd plist or .env file may name a billed key.","id":"P13-HG4-6","package":"P13","severity":"BLOCK","source":"08-audit/checks/reviews/transcripts/round1-HGa.md; 08-audit/checks/reviews/transcripts/audit-carbon-HGa.md; 08-audit/checks/reviews/transcripts/audit-deepseek-HGa.md; 08-audit/checks/reviews/transcripts/audit-grok-HGa.md","status":"fixed","title":"`env -i` clears the env inside the probe, so 'absent' is always printed","verdict":"Real"}
    463  {"file":"08-audit/checks/HG4.py","finding_ids":["R133","R316","R498","R674"],"fix":"Zero hits are now required across bin, 02-stack, 03-pipelines and 04-agents. Python is checked by AST: billed URLs or host literals anywhere except deny-named assignments and docstrings, plus Anthropic/OpenAI clients without base_url. Shell/JS and bin scripts are checked for scheme URLs, case-insensitively.","id":"P13-HG4-7","package":"P13","severity":"BLOCK","source":"08-audit/checks/reviews/transcripts/round1-HGa.md; 08-audit/checks/reviews/transcripts/audit-carbon-HGa.md; 08-audit/checks/reviews/transcripts/audit-deepseek-HGa.md; 08-audit/checks/reviews/transcripts/audit-grok-HGa.md","status":"fixed","title":"len(code) <= 3 lets up to three files call billed hosts, and bin/02-stack/04-agents and SDK clients are not scanned","verdict":"Real"}
@@ -676,14 +676,14 @@ exec
    480  {"file":"08-audit/checks/HG7.py","finding_ids":["R142"],"fix":"Each Day 1 final's audio is now transcribed with whisper-cli and the pipeline's pinned model (cut.common.whisper_model) into the temp folder, then scanned for names and prices. A failed or empty transcript fails the part. Product films carry only a music bed and are not transcribed.","id":"P13-HGb-7.5","package":"P13","severity":"BLOCK","source":"08-audit/checks/reviews/transcripts/round1-HGb.md","status":"fixed","title":"No fresh transcript of shipped audio","verdict":"Real"}
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 01-plan/RUBRIC.md 1 135' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 01-plan/RUBRIC.md 1 135' in marketing-engine
  succeeded in 0ms:
      1  # ZS Marketing Engine: the one rubric (ZAB-68)
      2  
      3  100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
      4  Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
      5  
-     6  Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+     6  Paths are relative to `ME=marketing-engine`.
      7  `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
      8  
      9  ## How scoring works
@@ -805,7 +805,7 @@ exec
    125  
    126  | ID | Pts | Observable check | Proof artefact | Judge |
    127  |---|---|---|---|---|
-   128  | K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+   128  | K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
    129  
    130  ---
    131  
@@ -827,7 +827,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la 03-pipelines/verify/tests 03-pipelines/cut/tests 07-outputs/acceptance-01 assets/generated 08-audit/gate-tests' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 03-pipelines/verify/tests 03-pipelines/cut/tests 07-outputs/acceptance-01 assets/generated 08-audit/gate-tests' in marketing-engine
  succeeded in 0ms:
 03-pipelines/cut/tests:
 total 64
@@ -893,7 +893,7 @@ drwxr-xr-x@ 11 zero-suminc.  staff     352 Nov 19 03:26 p05-safe-zone-proof
 drwxr-xr-x@  7 zero-suminc.  staff     224 Nov 19 02:37 p05-tmp-snap
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/cut/provenance.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/cut/provenance.py' in marketing-engine
  succeeded in 0ms:
      1  """Audio provenance, measured from the bytes by the cut pipeline (HG6, P13-HGb-6.6).
      2  
@@ -1016,7 +1016,7 @@ exec
    119              shutil.rmtree(tmp, ignore_errors=True)
 
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep '"'^def |''^    def |HG6|hg6'"' 03-pipelines/verify/checklib.py 03-pipelines/verify/daylib.py 03-pipelines/verify/ctx.py 03-pipelines/verify/runner.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep '"'^def |''^    def |HG6|hg6'"' 03-pipelines/verify/checklib.py 03-pipelines/verify/daylib.py 03-pipelines/verify/ctx.py 03-pipelines/verify/runner.py" in marketing-engine
  succeeded in 0ms:
 03-pipelines/verify/checklib.py:23:def parts(cmd, *, warn_ok: bool = True) -> list[tuple[str, bool, str]]:
 03-pipelines/verify/checklib.py:48:def probe(ctx, path) -> dict | None:
@@ -1123,11 +1123,11 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/cut/tests/test_provenance.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/cut/tests/test_provenance.py' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/checklib.py 1 135' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/checklib.py 1 135' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/daylib.py 1 83' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/daylib.py 1 83' in marketing-engine
  succeeded in 0ms:
      1  """Audio provenance (HG6, P13-HGb-6.6): the measured match must say synthetic for the master's own audio and unmatched for any other audio."""
      2  from __future__ import annotations
@@ -1433,9 +1433,9 @@ exec
     83  def caption_file_parts(ctx, v: str) -> list[tuple[str, bool, str]]:
 
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'HG6|provenance|generated|filmed|human' 03-pipelines/verify/tests/test_verify.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'HG6|provenance|generated|filmed|human' 03-pipelines/verify/tests/test_verify.py" in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/checklib.py 207 257' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/checklib.py 207 257' in marketing-engine
  succeeded in 0ms:
 03-pipelines/verify/tests/test_verify.py:1:"""engine verify: rubric parse, score arithmetic, the CODE gate (a changed check scores 0), the review index, human records
 03-pipelines/verify/tests/test_verify.py:357:    def test_a_human_row_needs_its_reverified_records_even_when_the_check_passes(self):
@@ -1519,7 +1519,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la 07-outputs/acceptance-01/day01 07-outputs/acceptance-01/product 07-outputs/acceptance-01/stills assets/raw/day-01' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 07-outputs/acceptance-01/day01 07-outputs/acceptance-01/product 07-outputs/acceptance-01/stills assets/raw/day-01' in marketing-engine
  succeeded in 0ms:
 07-outputs/acceptance-01/day01:
 total 64
@@ -1593,13 +1593,13 @@ drwxr-xr-x@ 3 zero-suminc.  staff        96 Nov 19 05:04 ..
 -rw-r--r--@ 1 zero-suminc.  staff     14018 Nov 19 05:05 terminal-capture.json
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/ctx.py 166 208' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/ctx.py 166 208' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/runner.py 92 140' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/runner.py 92 140' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/ctx.py 315 347' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/ctx.py 315 347' in marketing-engine
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'source-footage|audio_provenance|source_sha256|final_sha256|voice|matched|higgsfield|postable' 07-outputs/acceptance-01/day01/v1/manifest.json 07-outputs/acceptance-01/day01/v1/render.json 07-outputs/acceptance-01/day01/v1/rights.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'source-footage|audio_provenance|source_sha256|final_sha256|voice|matched|higgsfield|postable' 07-outputs/acceptance-01/day01/v1/manifest.json 07-outputs/acceptance-01/day01/v1/render.json 07-outputs/acceptance-01/day01/v1/rights.json" in marketing-engine
  succeeded in 0ms:
    166      def path(self, rel: str | Path) -> Path:
    167          p = Path(rel)
@@ -1880,7 +1880,7 @@ human=ns['\\''run'\\''](ctx)
 print('\\''legitimate_recorded_person_pass:'\\'',human['\\''passed'\\''])
 print('\\''recorded_person_failures:'\\'',[name for name,ok,detail in human['\\''parts'\\''] if not ok])
 assert not human['\\''passed'\\'']
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 baseline_pass: True
 forbidden_product_and_still_pass: True
@@ -1906,11 +1906,11 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/cut/common.py 1 150' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/cut/common.py 1 150' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/ctx.py 245 298' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/ctx.py 245 298' in marketing-engine
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'HG6.py|HG6.*master|master.*HG6|HG6.*final|final.*HG6|HG6.*recorded' 08-audit/findings.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'HG6.py|HG6.*master|master.*HG6|HG6.*final|final.*HG6|HG6.*recorded' 08-audit/findings.jsonl" in marketing-engine
  succeeded in 0ms:
      1  """Shared helpers of the cut pipeline: paths, the sanitised subprocess, ffprobe, whisper, WAV maths.
      2  
@@ -2133,7 +2133,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG6.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG6.py' in marketing-engine
  succeeded in 0ms:
 9ac0d1e1fa58dfa0c7d9e240667ae04b96264e14167f3a82ca67341a3c456f09  08-audit/checks/HG6.py
 

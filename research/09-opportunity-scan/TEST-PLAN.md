@@ -11,7 +11,7 @@
 Ranks in the table below are the ranks before the review pass. Current ranks are in `INDEX.md`.
 
 Date: 2026-11-19. Phase 3 of the plan. Each test is free, runs on this Mac (Docker 29.8.2 and OrbStack are installed, checked 2026-11-19), contacts no one, and should take under about 2 hours.
-Write all test output under `/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/<test-slug>/`. Do not edit git in `/Users/zero-suminc./projects/zs-agent-business`. Copy any script you need to change into the test folder first.
+Write all test output under `/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/<test-slug>/`. Do not edit git in `/Users/zerosum1/projects/zs-agent-business`. Copy any script you need to change into the test folder first.
 
 ## How I picked the three
 

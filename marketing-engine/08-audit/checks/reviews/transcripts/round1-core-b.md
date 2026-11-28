@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -30,18 +30,18 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc pwd in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc pwd in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 
 hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/.system/../using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/.system/../using-superpowers/SKILL.md' in marketing-engine
  exited 1 in 0ms:
-cat: /Users/zero-suminc./.codex/skills/.system/../using-superpowers/SKILL.md: No such file or directory
+cat: /Users/zerosum1/.codex/skills/.system/../using-superpowers/SKILL.md: No such file or directory
 
 hook: PreToolUse
 hook: PreToolUse
@@ -56,7 +56,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: using-superpowers
@@ -125,10 +125,10 @@ If your harness appears here, read its reference file for special instructions:
 User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take precedence over skills, which in turn override default behavior. Only skip skill workflows or instructions when your human partner has explicitly told you to.
 
 exec
-/bin/zsh -lc "rg -n 'zs-agent-business|Marketing Engine|marketing-engine|ZAB-68' /Users/zero-suminc./.codex/memories/MEMORY.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'zs-agent-business|Marketing Engine|marketing-engine|ZAB-68' /Users/zerosum1/.codex/memories/MEMORY.md" in marketing-engine
  exited 1 in 0ms:
 exec
-/bin/zsh -lc "git config --get remote.origin.url && git status --short && rg --files -g AGENTS.md -g BRIEF.md -g CLAUDE.md -g '*test*' -g 'RUBRIC.md' -g 'daylib.py' -g 'decisions.py' -g 'findings.py' -g 'index.py' -g 'runner.py' -g 'vrubric.py' -g 'ctx.py' -g 'checklib.py' -g 'codegate.py' . .. ../.." in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "git config --get remote.origin.url && git status --short && rg --files -g AGENTS.md -g BRIEF.md -g CLAUDE.md -g '*test*' -g 'RUBRIC.md' -g 'daylib.py' -g 'decisions.py' -g 'findings.py' -g 'index.py' -g 'runner.py' -g 'vrubric.py' -g 'ctx.py' -g 'checklib.py' -g 'codegate.py' . .. ../.." in marketing-engine
  succeeded in 0ms:
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
  M .gitignore
@@ -457,7 +457,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md && cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md && cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: karpathy-guidelines
@@ -636,9 +636,9 @@ The agent can still run tests, stage files, and output suggested branch
 names, commit messages, and PR descriptions for the user to copy.
 
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/index.py && nl -ba 03-pipelines/verify/runner.py && nl -ba 03-pipelines/verify/vrubric.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/index.py && nl -ba 03-pipelines/verify/runner.py && nl -ba 03-pipelines/verify/vrubric.py' in marketing-engine
 exec
-/bin/zsh -lc 'cat ../BRIEF.md && cat ../AGENTS.md && cat ../CLAUDE.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat ../BRIEF.md && cat ../AGENTS.md && cat ../CLAUDE.md' in marketing-engine
  succeeded in 0ms:
 # ZS Agent Business — brief
 
@@ -1419,7 +1419,7 @@ into another project's namespace.
     71	    return {r.id: r for r in rows}
 
 exec
-/bin/zsh -lc 'wc -l 03-pipelines/verify/*.py 03-pipelines/verify/tests/test_verify.py 01-plan/RUBRIC.md && nl -ba 03-pipelines/verify/daylib.py && nl -ba 03-pipelines/verify/decisions.py && nl -ba 03-pipelines/verify/findings.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'wc -l 03-pipelines/verify/*.py 03-pipelines/verify/tests/test_verify.py 01-plan/RUBRIC.md && nl -ba 03-pipelines/verify/daylib.py && nl -ba 03-pipelines/verify/decisions.py && nl -ba 03-pipelines/verify/findings.py' in marketing-engine
  succeeded in 0ms:
        0 03-pipelines/verify/__init__.py
      250 03-pipelines/verify/astra.py
@@ -2045,7 +2045,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'wc -l 03-pipelines/verify/*.py 03-pipelines/verify/tests/test_verify.py 01-plan/RUBRIC.md && nl -ba 03-pipelines/verify/daylib.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'wc -l 03-pipelines/verify/*.py 03-pipelines/verify/tests/test_verify.py 01-plan/RUBRIC.md && nl -ba 03-pipelines/verify/daylib.py' in marketing-engine
  succeeded in 0ms:
        0 03-pipelines/verify/__init__.py
      250 03-pipelines/verify/astra.py
@@ -2134,7 +2134,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/decisions.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/decisions.py' in marketing-engine
  succeeded in 0ms:
      1	"""The decisions log: human records the rubric cannot score without (RUBRIC "Where a human is the only way to score").
      2	
@@ -2460,7 +2460,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/findings.py && nl -ba 03-pipelines/verify/index.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/findings.py && nl -ba 03-pipelines/verify/index.py' in marketing-engine
  succeeded in 0ms:
      1	"""08-audit/findings.jsonl: every Sol review finding for the build, with its severity and its state.
      2	
@@ -2951,14 +2951,14 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 01-plan/RUBRIC.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 01-plan/RUBRIC.md' in marketing-engine
  succeeded in 0ms:
      1	# ZS Marketing Engine: the one rubric (ZAB-68)
      2	
      3	100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
      4	Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
      5	
-     6	Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+     6	Paths are relative to `ME=marketing-engine`.
      7	`O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
      8	
      9	## How scoring works
@@ -3080,7 +3080,7 @@ exec
    125	
    126	| ID | Pts | Observable check | Proof artefact | Judge |
    127	|---|---|---|---|---|
-   128	| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+   128	| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
    129	
    130	---
    131	
@@ -3127,7 +3127,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/ctx.py && nl -ba 03-pipelines/verify/checklib.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/ctx.py && nl -ba 03-pipelines/verify/checklib.py' in marketing-engine
  succeeded in 0ms:
      1	"""What a check sees: one context per run, shared by every check.
      2	
@@ -3640,7 +3640,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/tests/test_verify.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/tests/test_verify.py' in marketing-engine
  succeeded in 0ms:
      1	"""engine verify: rubric parse, score arithmetic, the CODE gate (a changed check scores 0), the review index, human records
      2	(forged replies are refused), the findings parse and the Astra comparison and staleness."""
@@ -4095,7 +4095,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/D1.py && nl -ba 08-audit/checks/D2.py && nl -ba 08-audit/checks/D3.py && nl -ba 08-audit/checks/D4.py && nl -ba 08-audit/checks/D5.py && nl -ba 08-audit/checks/D6.py && nl -ba 08-audit/checks/D8.py && nl -ba 08-audit/checks/HG9.py && nl -ba 08-audit/checks/HG8.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/D1.py && nl -ba 08-audit/checks/D2.py && nl -ba 08-audit/checks/D3.py && nl -ba 08-audit/checks/D4.py && nl -ba 08-audit/checks/D5.py && nl -ba 08-audit/checks/D6.py && nl -ba 08-audit/checks/D8.py && nl -ba 08-audit/checks/HG9.py && nl -ba 08-audit/checks/HG8.py' in marketing-engine
  succeeded in 0ms:
      1	"""D1: the final's container, measured here with ffprobe on every version; proxy size; original footage unchanged."""
      2	from verify import daylib
@@ -4627,7 +4627,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/codegate.py && nl -ba 03-pipelines/verify/cli.py && nl -ba 03-pipelines/gate/carriers.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/codegate.py && nl -ba 03-pipelines/verify/cli.py && nl -ba 03-pipelines/gate/carriers.py' in marketing-engine
  succeeded in 0ms:
      1	"""Gate CODE (SPEC 4.1, 6.1): a changed check with no Sol review record scores 0.
      2	
@@ -5121,7 +5121,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'qc_part|human_tick_pending|findings\\.|decisions\\.|index\\.|engine\\(|def check|def run' 08-audit/checks/{H2,I3,G1,I4,E2}.py 03-pipelines/product/cli.py 03-pipelines/product/gates.py 03-pipelines/product/*.py && rg -n '"'^'"\\|.*(Real|REAL|CONFIRMED|Partly|PART|False|False|fixed|FIXED)|"'^B[0-9]|''^- (BLOCK|WARN|NIT)|''^tokens used|''^codex|''^model:|''^sandbox:'"' 08-audit/reviews/{P01,P02,P03,P04,P05,P06,P07,P08,P09,P10,P11,P12}-fixes.md 08-audit/checks/reviews/transcripts/P11-sol.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'qc_part|human_tick_pending|findings\\.|decisions\\.|index\\.|engine\\(|def check|def run' 08-audit/checks/{H2,I3,G1,I4,E2}.py 03-pipelines/product/cli.py 03-pipelines/product/gates.py 03-pipelines/product/*.py && rg -n '"'^'"\\|.*(Real|REAL|CONFIRMED|Partly|PART|False|False|fixed|FIXED)|"'^B[0-9]|''^- (BLOCK|WARN|NIT)|''^tokens used|''^codex|''^model:|''^sandbox:'"' 08-audit/reviews/{P01,P02,P03,P04,P05,P06,P07,P08,P09,P10,P11,P12}-fixes.md 08-audit/checks/reviews/transcripts/P11-sol.md" in marketing-engine
  exited 2 in 0ms:
 rg: 03-pipelines/product/gates.py: No such file or directory (os error 2)
 03-pipelines/product/checks.py:352:    (proj / "index.html").write_text(PLANTED_HTML)
@@ -5163,7 +5163,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 08-audit/checks/I3.py && nl -ba 08-audit/checks/G1.py && nl -ba 03-pipelines/product/qc.py | sed -n '195,300p' && rg -n '"'^'"\\|.*(Real|REAL|CONFIRMED|Partly|PART|False|fixed|FIXED)|"'^B[0-9]|''^- (BLOCK|WARN|NIT)|''^tokens used|''^codex|''^model:|''^sandbox:'"' 08-audit/reviews/P{01,02,03,04,05,06,07,08,09,10,11,12}-fixes.md 08-audit/checks/reviews/transcripts/P11-sol.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 08-audit/checks/I3.py && nl -ba 08-audit/checks/G1.py && nl -ba 03-pipelines/product/qc.py | sed -n '195,300p' && rg -n '"'^'"\\|.*(Real|REAL|CONFIRMED|Partly|PART|False|fixed|FIXED)|"'^B[0-9]|''^- (BLOCK|WARN|NIT)|''^tokens used|''^codex|''^model:|''^sandbox:'"' 08-audit/reviews/P{01,02,03,04,05,06,07,08,09,10,11,12}-fixes.md 08-audit/checks/reviews/transcripts/P11-sol.md" in marketing-engine
  succeeded in 0ms:
      1	"""I3 (HUMAN): a person's 'would post as is' record for each example type. The machine half checks that the four records exist with the right people and
      2	bytes, that the film, pages and emails the person must judge exist, and runs a forgery test on the record verifier: a genuine-shaped reply is accepted
@@ -5615,45 +5615,45 @@ exec
 08-audit/checks/reviews/transcripts/P11-sol.md:9156:codex
 08-audit/checks/reviews/transcripts/P11-sol.md:9675:codex
 08-audit/checks/reviews/transcripts/P11-sol.md:9677:codex
-08-audit/checks/reviews/transcripts/P11-sol.md:9680:- BLOCK [measure/cli.py:13](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/measure/cli.py:13): The scheduler invokes `measure run --due` and `learn weekly`; both CLIs reject these commands with exit 2. The scheduler test stops at the earlier cut failure, masking these P11 failures. Fix: implement the scheduled commands or update their callers, and test every scheduled command independently.
-08-audit/checks/reviews/transcripts/P11-sol.md:9681:- BLOCK [learn/review.py:279](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/review.py:279): Review files are overwritten before checking whether the week was decided. A probe rewrote the approved content while returning the existing decision IDs. Fix: check decisions before writing and preserve approved bytes; changed proposals need a new version and decision.
-08-audit/checks/reviews/transcripts/P11-sol.md:9682:- BLOCK [learn/spotcheck.py:176](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/spotcheck.py:176): Spot checking validates Monday views only and ignores `dashboard.json` values. With a clean positive control, changing Monday lifts to `99.99` or a JSON value to `999` still passed. Fix: compare every reported figure across HTML, JSON, Monday text, facts and independently computed SQL results.
-08-audit/checks/reviews/transcripts/P11-sol.md:9683:- WARN [learn/dashboard.py:188](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/dashboard.py:188): Totals count readings rather than unique post snapshots. An agreeing second source increased Instagram views from 76,342 to 84,219 without adding a post. Fix: select one reconciled value per post, window and metric before aggregation.
-08-audit/checks/reviews/transcripts/P11-sol.md:9684:- WARN [learn/join.py:65](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/join.py:65): Only the first reading supplies metrics. A later nonconflicting reading containing a previously missing hold value leaves hold unavailable. Fix: reconcile complementary readings per metric while retaining provenance and dispute handling.
-08-audit/checks/reviews/transcripts/P11-sol.md:9685:- WARN [learn/lift.py:51](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/lift.py:51): Comparable posts are sorted by timestamp text rather than UTC time. Mixed offsets produced lift 1.308 instead of 1.545, changing the winner classification; the SQL recomputation repeats this error. Fix: sort both paths by parsed timestamps.
-08-audit/checks/reviews/transcripts/P11-sol.md:9686:- WARN [learn/review.py:140](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/review.py:140): Weekly winners and losers include the entire post history. Advancing the clock two weeks returned identical winners; all rehearsal posts predate the reported week. Fix: define the weekly reporting cohort separately from historical baseline posts.
-08-audit/checks/reviews/transcripts/P11-sol.md:9687:- WARN [learn/calibrate.py:43](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/calibrate.py:43): Calibration averages judges together, contrary to SPEC §5’s per-judge correlation. Opposing judges collapsed into an undefined panel correlation, concealing the negatively correlated judge. Fix: calculate each judge’s correlation and eligible-post count independently.
-08-audit/checks/reviews/transcripts/P11-sol.md:9688:- WARN [learn/review.py:149](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/review.py:149): Each review designs a fresh experiment without reading previous experiments or results. Stop rules remain prose and previous changes are never revisited. Fix: report the existing experiment’s progress/result against its registered rules before proposing the next experiment.
-08-audit/checks/reviews/transcripts/P11-sol.md:9689:- WARN [learn/spotcheck.py:132](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/spotcheck.py:132): The checker bypasses business-export validation. Invalid JSON raises `JSONDecodeError`, a JSON list raises `AttributeError`, and rejected negative values become mismatches instead of unavailable values. Fix: apply the validated export contract throughout checking and add end-to-end malformed-export tests.
-08-audit/checks/reviews/transcripts/P11-sol.md:9690:- WARN [learn/dashboard.py:221](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/dashboard.py:221): Export staleness and validation problems are omitted from the rendered business tiles. Collection also ignores its supplied clock when loading the export. Fix: pass `now` to the loader and display stale/error reasons beside affected measures.
-08-audit/checks/reviews/transcripts/P11-sol.md:9691:- WARN [learn/dashboard.py:152](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/dashboard.py:152): With no citation observations, the headline reports `0` cited prompts while individual engines correctly report unavailable. Fix: make the headline unavailable until observations exist, with coverage shown separately.
-08-audit/checks/reviews/transcripts/P11-sol.md:9692:- WARN [measure/store.py:193](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/measure/store.py:193): A naive publication timestamp still crashes snapshots, joins and window closing. Such timestamps pass the shared schema; only ingestion handles them safely. Fix: validate publication times before window processing and report invalid posts consistently.
-08-audit/checks/reviews/transcripts/P11-sol.md:9693:- WARN [measure/parsers.py:247](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/measure/parsers.py:247): Valid JSON with an invalid outer shape is not handled. JSON `null` crashes all three JSON parsers with `TypeError`. Fix: validate root and collection types before iteration and return structured parse errors.
-08-audit/checks/reviews/transcripts/P11-sol.md:9694:- WARN [learn/verify.py:85](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/verify.py:85): H2 requires positive winner and loser counts, proposed experiments and an untuned calibration unconditionally. Valid empty weeks, running experiments and successful calibration at 30 posts therefore fail. Fix: separate rehearsal demonstration requirements from live invariants and evaluate calibration according to eligible counts.
-08-audit/checks/reviews/transcripts/P11-sol.md:9695:- WARN [learn/spotcheck.py:59](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/spotcheck.py:59): SQL lift and Monday-view checks always query rehearsal tables, including for documented live builds. Fix: select the cohort from the report and use the corresponding tables consistently.
-08-audit/checks/reviews/transcripts/P11-sol.md:9696:- WARN [learn/cli.py:142](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/cli.py:142): Rights always identify rehearsal inputs, even for live builds, and the manifest registers no input hashes. Changes to source data cannot invalidate the manifest. Fix: register the actual input files and hashes, including business and citation sources, and generate cohort-accurate provenance.
-08-audit/checks/reviews/transcripts/P11-sol.md:9697:- WARN [manifest.json:8](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/learning/manifest.json:8): The bundle retains `h2_cmd_ok: true`, but its current spot check fails (`prod_assets`: page 2, SQL 4), and `spotcheck.json` no longer matches its manifest hash. Fix: regenerate the complete evidence bundle together and verify its hashes before retaining PASS claims.
-08-audit/checks/reviews/transcripts/P11-sol.md:9698:- WARN [learn/review.py:174](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/review.py:174): Markdown escaping handles pipes and newlines but preserves raw HTML; shared-field and proposal text is also interpolated directly. Fix: escape HTML and active Markdown syntax in all untrusted values, with hostile-text rendering tests.
+08-audit/checks/reviews/transcripts/P11-sol.md:9680:- BLOCK [measure/cli.py:13](marketing-engine/03-pipelines/measure/cli.py:13): The scheduler invokes `measure run --due` and `learn weekly`; both CLIs reject these commands with exit 2. The scheduler test stops at the earlier cut failure, masking these P11 failures. Fix: implement the scheduled commands or update their callers, and test every scheduled command independently.
+08-audit/checks/reviews/transcripts/P11-sol.md:9681:- BLOCK [learn/review.py:279](marketing-engine/03-pipelines/learn/review.py:279): Review files are overwritten before checking whether the week was decided. A probe rewrote the approved content while returning the existing decision IDs. Fix: check decisions before writing and preserve approved bytes; changed proposals need a new version and decision.
+08-audit/checks/reviews/transcripts/P11-sol.md:9682:- BLOCK [learn/spotcheck.py:176](marketing-engine/03-pipelines/learn/spotcheck.py:176): Spot checking validates Monday views only and ignores `dashboard.json` values. With a clean positive control, changing Monday lifts to `99.99` or a JSON value to `999` still passed. Fix: compare every reported figure across HTML, JSON, Monday text, facts and independently computed SQL results.
+08-audit/checks/reviews/transcripts/P11-sol.md:9683:- WARN [learn/dashboard.py:188](marketing-engine/03-pipelines/learn/dashboard.py:188): Totals count readings rather than unique post snapshots. An agreeing second source increased Instagram views from 76,342 to 84,219 without adding a post. Fix: select one reconciled value per post, window and metric before aggregation.
+08-audit/checks/reviews/transcripts/P11-sol.md:9684:- WARN [learn/join.py:65](marketing-engine/03-pipelines/learn/join.py:65): Only the first reading supplies metrics. A later nonconflicting reading containing a previously missing hold value leaves hold unavailable. Fix: reconcile complementary readings per metric while retaining provenance and dispute handling.
+08-audit/checks/reviews/transcripts/P11-sol.md:9685:- WARN [learn/lift.py:51](marketing-engine/03-pipelines/learn/lift.py:51): Comparable posts are sorted by timestamp text rather than UTC time. Mixed offsets produced lift 1.308 instead of 1.545, changing the winner classification; the SQL recomputation repeats this error. Fix: sort both paths by parsed timestamps.
+08-audit/checks/reviews/transcripts/P11-sol.md:9686:- WARN [learn/review.py:140](marketing-engine/03-pipelines/learn/review.py:140): Weekly winners and losers include the entire post history. Advancing the clock two weeks returned identical winners; all rehearsal posts predate the reported week. Fix: define the weekly reporting cohort separately from historical baseline posts.
+08-audit/checks/reviews/transcripts/P11-sol.md:9687:- WARN [learn/calibrate.py:43](marketing-engine/03-pipelines/learn/calibrate.py:43): Calibration averages judges together, contrary to SPEC §5’s per-judge correlation. Opposing judges collapsed into an undefined panel correlation, concealing the negatively correlated judge. Fix: calculate each judge’s correlation and eligible-post count independently.
+08-audit/checks/reviews/transcripts/P11-sol.md:9688:- WARN [learn/review.py:149](marketing-engine/03-pipelines/learn/review.py:149): Each review designs a fresh experiment without reading previous experiments or results. Stop rules remain prose and previous changes are never revisited. Fix: report the existing experiment’s progress/result against its registered rules before proposing the next experiment.
+08-audit/checks/reviews/transcripts/P11-sol.md:9689:- WARN [learn/spotcheck.py:132](marketing-engine/03-pipelines/learn/spotcheck.py:132): The checker bypasses business-export validation. Invalid JSON raises `JSONDecodeError`, a JSON list raises `AttributeError`, and rejected negative values become mismatches instead of unavailable values. Fix: apply the validated export contract throughout checking and add end-to-end malformed-export tests.
+08-audit/checks/reviews/transcripts/P11-sol.md:9690:- WARN [learn/dashboard.py:221](marketing-engine/03-pipelines/learn/dashboard.py:221): Export staleness and validation problems are omitted from the rendered business tiles. Collection also ignores its supplied clock when loading the export. Fix: pass `now` to the loader and display stale/error reasons beside affected measures.
+08-audit/checks/reviews/transcripts/P11-sol.md:9691:- WARN [learn/dashboard.py:152](marketing-engine/03-pipelines/learn/dashboard.py:152): With no citation observations, the headline reports `0` cited prompts while individual engines correctly report unavailable. Fix: make the headline unavailable until observations exist, with coverage shown separately.
+08-audit/checks/reviews/transcripts/P11-sol.md:9692:- WARN [measure/store.py:193](marketing-engine/03-pipelines/measure/store.py:193): A naive publication timestamp still crashes snapshots, joins and window closing. Such timestamps pass the shared schema; only ingestion handles them safely. Fix: validate publication times before window processing and report invalid posts consistently.
+08-audit/checks/reviews/transcripts/P11-sol.md:9693:- WARN [measure/parsers.py:247](marketing-engine/03-pipelines/measure/parsers.py:247): Valid JSON with an invalid outer shape is not handled. JSON `null` crashes all three JSON parsers with `TypeError`. Fix: validate root and collection types before iteration and return structured parse errors.
+08-audit/checks/reviews/transcripts/P11-sol.md:9694:- WARN [learn/verify.py:85](marketing-engine/03-pipelines/learn/verify.py:85): H2 requires positive winner and loser counts, proposed experiments and an untuned calibration unconditionally. Valid empty weeks, running experiments and successful calibration at 30 posts therefore fail. Fix: separate rehearsal demonstration requirements from live invariants and evaluate calibration according to eligible counts.
+08-audit/checks/reviews/transcripts/P11-sol.md:9695:- WARN [learn/spotcheck.py:59](marketing-engine/03-pipelines/learn/spotcheck.py:59): SQL lift and Monday-view checks always query rehearsal tables, including for documented live builds. Fix: select the cohort from the report and use the corresponding tables consistently.
+08-audit/checks/reviews/transcripts/P11-sol.md:9696:- WARN [learn/cli.py:142](marketing-engine/03-pipelines/learn/cli.py:142): Rights always identify rehearsal inputs, even for live builds, and the manifest registers no input hashes. Changes to source data cannot invalidate the manifest. Fix: register the actual input files and hashes, including business and citation sources, and generate cohort-accurate provenance.
+08-audit/checks/reviews/transcripts/P11-sol.md:9697:- WARN [manifest.json:8](marketing-engine/07-outputs/acceptance-01/learning/manifest.json:8): The bundle retains `h2_cmd_ok: true`, but its current spot check fails (`prod_assets`: page 2, SQL 4), and `spotcheck.json` no longer matches its manifest hash. Fix: regenerate the complete evidence bundle together and verify its hashes before retaining PASS claims.
+08-audit/checks/reviews/transcripts/P11-sol.md:9698:- WARN [learn/review.py:174](marketing-engine/03-pipelines/learn/review.py:174): Markdown escaping handles pipes and newlines but preserves raw HTML; shared-field and proposal text is also interpolated directly. Fix: escape HTML and active Markdown syntax in all untrusted values, with hostile-text rendering tests.
 08-audit/checks/reviews/transcripts/P11-sol.md:9701:tokens used
-08-audit/checks/reviews/transcripts/P11-sol.md:9705:- BLOCK [measure/cli.py:13](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/measure/cli.py:13): The scheduler invokes `measure run --due` and `learn weekly`; both CLIs reject these commands with exit 2. The scheduler test stops at the earlier cut failure, masking these P11 failures. Fix: implement the scheduled commands or update their callers, and test every scheduled command independently.
-08-audit/checks/reviews/transcripts/P11-sol.md:9706:- BLOCK [learn/review.py:279](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/review.py:279): Review files are overwritten before checking whether the week was decided. A probe rewrote the approved content while returning the existing decision IDs. Fix: check decisions before writing and preserve approved bytes; changed proposals need a new version and decision.
-08-audit/checks/reviews/transcripts/P11-sol.md:9707:- BLOCK [learn/spotcheck.py:176](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/spotcheck.py:176): Spot checking validates Monday views only and ignores `dashboard.json` values. With a clean positive control, changing Monday lifts to `99.99` or a JSON value to `999` still passed. Fix: compare every reported figure across HTML, JSON, Monday text, facts and independently computed SQL results.
-08-audit/checks/reviews/transcripts/P11-sol.md:9708:- WARN [learn/dashboard.py:188](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/dashboard.py:188): Totals count readings rather than unique post snapshots. An agreeing second source increased Instagram views from 76,342 to 84,219 without adding a post. Fix: select one reconciled value per post, window and metric before aggregation.
-08-audit/checks/reviews/transcripts/P11-sol.md:9709:- WARN [learn/join.py:65](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/join.py:65): Only the first reading supplies metrics. A later nonconflicting reading containing a previously missing hold value leaves hold unavailable. Fix: reconcile complementary readings per metric while retaining provenance and dispute handling.
-08-audit/checks/reviews/transcripts/P11-sol.md:9710:- WARN [learn/lift.py:51](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/lift.py:51): Comparable posts are sorted by timestamp text rather than UTC time. Mixed offsets produced lift 1.308 instead of 1.545, changing the winner classification; the SQL recomputation repeats this error. Fix: sort both paths by parsed timestamps.
-08-audit/checks/reviews/transcripts/P11-sol.md:9711:- WARN [learn/review.py:140](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/review.py:140): Weekly winners and losers include the entire post history. Advancing the clock two weeks returned identical winners; all rehearsal posts predate the reported week. Fix: define the weekly reporting cohort separately from historical baseline posts.
-08-audit/checks/reviews/transcripts/P11-sol.md:9712:- WARN [learn/calibrate.py:43](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/calibrate.py:43): Calibration averages judges together, contrary to SPEC §5’s per-judge correlation. Opposing judges collapsed into an undefined panel correlation, concealing the negatively correlated judge. Fix: calculate each judge’s correlation and eligible-post count independently.
-08-audit/checks/reviews/transcripts/P11-sol.md:9713:- WARN [learn/review.py:149](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/review.py:149): Each review designs a fresh experiment without reading previous experiments or results. Stop rules remain prose and previous changes are never revisited. Fix: report the existing experiment’s progress/result against its registered rules before proposing the next experiment.
-08-audit/checks/reviews/transcripts/P11-sol.md:9714:- WARN [learn/spotcheck.py:132](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/spotcheck.py:132): The checker bypasses business-export validation. Invalid JSON raises `JSONDecodeError`, a JSON list raises `AttributeError`, and rejected negative values become mismatches instead of unavailable values. Fix: apply the validated export contract throughout checking and add end-to-end malformed-export tests.
-08-audit/checks/reviews/transcripts/P11-sol.md:9715:- WARN [learn/dashboard.py:221](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/dashboard.py:221): Export staleness and validation problems are omitted from the rendered business tiles. Collection also ignores its supplied clock when loading the export. Fix: pass `now` to the loader and display stale/error reasons beside affected measures.
-08-audit/checks/reviews/transcripts/P11-sol.md:9716:- WARN [learn/dashboard.py:152](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/dashboard.py:152): With no citation observations, the headline reports `0` cited prompts while individual engines correctly report unavailable. Fix: make the headline unavailable until observations exist, with coverage shown separately.
-08-audit/checks/reviews/transcripts/P11-sol.md:9717:- WARN [measure/store.py:193](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/measure/store.py:193): A naive publication timestamp still crashes snapshots, joins and window closing. Such timestamps pass the shared schema; only ingestion handles them safely. Fix: validate publication times before window processing and report invalid posts consistently.
-08-audit/checks/reviews/transcripts/P11-sol.md:9718:- WARN [measure/parsers.py:247](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/measure/parsers.py:247): Valid JSON with an invalid outer shape is not handled. JSON `null` crashes all three JSON parsers with `TypeError`. Fix: validate root and collection types before iteration and return structured parse errors.
-08-audit/checks/reviews/transcripts/P11-sol.md:9719:- WARN [learn/verify.py:85](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/verify.py:85): H2 requires positive winner and loser counts, proposed experiments and an untuned calibration unconditionally. Valid empty weeks, running experiments and successful calibration at 30 posts therefore fail. Fix: separate rehearsal demonstration requirements from live invariants and evaluate calibration according to eligible counts.
-08-audit/checks/reviews/transcripts/P11-sol.md:9720:- WARN [learn/spotcheck.py:59](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/spotcheck.py:59): SQL lift and Monday-view checks always query rehearsal tables, including for documented live builds. Fix: select the cohort from the report and use the corresponding tables consistently.
-08-audit/checks/reviews/transcripts/P11-sol.md:9721:- WARN [learn/cli.py:142](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/cli.py:142): Rights always identify rehearsal inputs, even for live builds, and the manifest registers no input hashes. Changes to source data cannot invalidate the manifest. Fix: register the actual input files and hashes, including business and citation sources, and generate cohort-accurate provenance.
-08-audit/checks/reviews/transcripts/P11-sol.md:9722:- WARN [manifest.json:8](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/learning/manifest.json:8): The bundle retains `h2_cmd_ok: true`, but its current spot check fails (`prod_assets`: page 2, SQL 4), and `spotcheck.json` no longer matches its manifest hash. Fix: regenerate the complete evidence bundle together and verify its hashes before retaining PASS claims.
-08-audit/checks/reviews/transcripts/P11-sol.md:9723:- WARN [learn/review.py:174](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/learn/review.py:174): Markdown escaping handles pipes and newlines but preserves raw HTML; shared-field and proposal text is also interpolated directly. Fix: escape HTML and active Markdown syntax in all untrusted values, with hostile-text rendering tests.
+08-audit/checks/reviews/transcripts/P11-sol.md:9705:- BLOCK [measure/cli.py:13](marketing-engine/03-pipelines/measure/cli.py:13): The scheduler invokes `measure run --due` and `learn weekly`; both CLIs reject these commands with exit 2. The scheduler test stops at the earlier cut failure, masking these P11 failures. Fix: implement the scheduled commands or update their callers, and test every scheduled command independently.
+08-audit/checks/reviews/transcripts/P11-sol.md:9706:- BLOCK [learn/review.py:279](marketing-engine/03-pipelines/learn/review.py:279): Review files are overwritten before checking whether the week was decided. A probe rewrote the approved content while returning the existing decision IDs. Fix: check decisions before writing and preserve approved bytes; changed proposals need a new version and decision.
+08-audit/checks/reviews/transcripts/P11-sol.md:9707:- BLOCK [learn/spotcheck.py:176](marketing-engine/03-pipelines/learn/spotcheck.py:176): Spot checking validates Monday views only and ignores `dashboard.json` values. With a clean positive control, changing Monday lifts to `99.99` or a JSON value to `999` still passed. Fix: compare every reported figure across HTML, JSON, Monday text, facts and independently computed SQL results.
+08-audit/checks/reviews/transcripts/P11-sol.md:9708:- WARN [learn/dashboard.py:188](marketing-engine/03-pipelines/learn/dashboard.py:188): Totals count readings rather than unique post snapshots. An agreeing second source increased Instagram views from 76,342 to 84,219 without adding a post. Fix: select one reconciled value per post, window and metric before aggregation.
+08-audit/checks/reviews/transcripts/P11-sol.md:9709:- WARN [learn/join.py:65](marketing-engine/03-pipelines/learn/join.py:65): Only the first reading supplies metrics. A later nonconflicting reading containing a previously missing hold value leaves hold unavailable. Fix: reconcile complementary readings per metric while retaining provenance and dispute handling.
+08-audit/checks/reviews/transcripts/P11-sol.md:9710:- WARN [learn/lift.py:51](marketing-engine/03-pipelines/learn/lift.py:51): Comparable posts are sorted by timestamp text rather than UTC time. Mixed offsets produced lift 1.308 instead of 1.545, changing the winner classification; the SQL recomputation repeats this error. Fix: sort both paths by parsed timestamps.
+08-audit/checks/reviews/transcripts/P11-sol.md:9711:- WARN [learn/review.py:140](marketing-engine/03-pipelines/learn/review.py:140): Weekly winners and losers include the entire post history. Advancing the clock two weeks returned identical winners; all rehearsal posts predate the reported week. Fix: define the weekly reporting cohort separately from historical baseline posts.
+08-audit/checks/reviews/transcripts/P11-sol.md:9712:- WARN [learn/calibrate.py:43](marketing-engine/03-pipelines/learn/calibrate.py:43): Calibration averages judges together, contrary to SPEC §5’s per-judge correlation. Opposing judges collapsed into an undefined panel correlation, concealing the negatively correlated judge. Fix: calculate each judge’s correlation and eligible-post count independently.
+08-audit/checks/reviews/transcripts/P11-sol.md:9713:- WARN [learn/review.py:149](marketing-engine/03-pipelines/learn/review.py:149): Each review designs a fresh experiment without reading previous experiments or results. Stop rules remain prose and previous changes are never revisited. Fix: report the existing experiment’s progress/result against its registered rules before proposing the next experiment.
+08-audit/checks/reviews/transcripts/P11-sol.md:9714:- WARN [learn/spotcheck.py:132](marketing-engine/03-pipelines/learn/spotcheck.py:132): The checker bypasses business-export validation. Invalid JSON raises `JSONDecodeError`, a JSON list raises `AttributeError`, and rejected negative values become mismatches instead of unavailable values. Fix: apply the validated export contract throughout checking and add end-to-end malformed-export tests.
+08-audit/checks/reviews/transcripts/P11-sol.md:9715:- WARN [learn/dashboard.py:221](marketing-engine/03-pipelines/learn/dashboard.py:221): Export staleness and validation problems are omitted from the rendered business tiles. Collection also ignores its supplied clock when loading the export. Fix: pass `now` to the loader and display stale/error reasons beside affected measures.
+08-audit/checks/reviews/transcripts/P11-sol.md:9716:- WARN [learn/dashboard.py:152](marketing-engine/03-pipelines/learn/dashboard.py:152): With no citation observations, the headline reports `0` cited prompts while individual engines correctly report unavailable. Fix: make the headline unavailable until observations exist, with coverage shown separately.
+08-audit/checks/reviews/transcripts/P11-sol.md:9717:- WARN [measure/store.py:193](marketing-engine/03-pipelines/measure/store.py:193): A naive publication timestamp still crashes snapshots, joins and window closing. Such timestamps pass the shared schema; only ingestion handles them safely. Fix: validate publication times before window processing and report invalid posts consistently.
+08-audit/checks/reviews/transcripts/P11-sol.md:9718:- WARN [measure/parsers.py:247](marketing-engine/03-pipelines/measure/parsers.py:247): Valid JSON with an invalid outer shape is not handled. JSON `null` crashes all three JSON parsers with `TypeError`. Fix: validate root and collection types before iteration and return structured parse errors.
+08-audit/checks/reviews/transcripts/P11-sol.md:9719:- WARN [learn/verify.py:85](marketing-engine/03-pipelines/learn/verify.py:85): H2 requires positive winner and loser counts, proposed experiments and an untuned calibration unconditionally. Valid empty weeks, running experiments and successful calibration at 30 posts therefore fail. Fix: separate rehearsal demonstration requirements from live invariants and evaluate calibration according to eligible counts.
+08-audit/checks/reviews/transcripts/P11-sol.md:9720:- WARN [learn/spotcheck.py:59](marketing-engine/03-pipelines/learn/spotcheck.py:59): SQL lift and Monday-view checks always query rehearsal tables, including for documented live builds. Fix: select the cohort from the report and use the corresponding tables consistently.
+08-audit/checks/reviews/transcripts/P11-sol.md:9721:- WARN [learn/cli.py:142](marketing-engine/03-pipelines/learn/cli.py:142): Rights always identify rehearsal inputs, even for live builds, and the manifest registers no input hashes. Changes to source data cannot invalidate the manifest. Fix: register the actual input files and hashes, including business and citation sources, and generate cohort-accurate provenance.
+08-audit/checks/reviews/transcripts/P11-sol.md:9722:- WARN [manifest.json:8](marketing-engine/07-outputs/acceptance-01/learning/manifest.json:8): The bundle retains `h2_cmd_ok: true`, but its current spot check fails (`prod_assets`: page 2, SQL 4), and `spotcheck.json` no longer matches its manifest hash. Fix: regenerate the complete evidence bundle together and verify its hashes before retaining PASS claims.
+08-audit/checks/reviews/transcripts/P11-sol.md:9723:- WARN [learn/review.py:174](marketing-engine/03-pipelines/learn/review.py:174): Markdown escaping handles pipes and newlines but preserves raw HTML; shared-field and proposal text is also interpolated directly. Fix: escape HTML and active Markdown syntax in all untrusted values, with hostile-text rendering tests.
 
 hook: PreToolUse
 hook: PreToolUse
@@ -5664,12 +5664,12 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '1,85p' 08-audit/reviews/P03-fixes.md && sed -n '1,65p' 08-audit/reviews/P04-fixes.md && rg -n '\"kind\": \"review\"|\"status\": \"(fixed|tracked|open|partial)\"' 08-audit/findings.jsonl | head -n 12 && cat 07-outputs/acceptance-01/aeo/HUMAN-needed.json && cat 07-outputs/acceptance-01/email/HUMAN-needed.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '1,85p' 08-audit/reviews/P03-fixes.md && sed -n '1,65p' 08-audit/reviews/P04-fixes.md && rg -n '\"kind\": \"review\"|\"status\": \"(fixed|tracked|open|partial)\"' 08-audit/findings.jsonl | head -n 12 && cat 07-outputs/acceptance-01/aeo/HUMAN-needed.json && cat 07-outputs/acceptance-01/email/HUMAN-needed.json" in marketing-engine
  succeeded in 0ms:
 # P03 fixes after the Sol review
 
-Review: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P03-sol.md` (6 BLOCK, 10 WARN, 1 NIT).
-Fixed on 2026-11-19. Nothing committed. Root: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine`.
+Review: `marketing-engine/08-audit/reviews/P03-sol.md` (6 BLOCK, 10 WARN, 1 NIT).
+Fixed on 2026-11-19. Nothing committed. Root: `marketing-engine`.
 Tests after the fixes: `bin/engine test --only links` 10 OK, `--only intel` 72 OK, `--only digest` 31 OK.
 Full `bin/engine test`: 444 run, 4 fail, none in P03 files: the known email lint failure (`_lib...test_lint_passes_for_the_pipelines_here`, lint says `intel` is clean), `test_email_lint.GoodDrafts` (email) and two `test_aeo_pages.Claims` (AEO pages).
 
@@ -5715,8 +5715,8 @@ A new digest card was not posted: the build refuses to post when counts are shor
 - Orchestrator: add `03-pipelines/links/` to P03 `files_owned` in `01-plan/WORKLIST.json`.
 # P04 fixes after the Sol review
 
-Review: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P04-sol.md` (7 BLOCK, 7 WARN).
-Fixed on 2026-11-19. Nothing committed. Root: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine`.
+Review: `marketing-engine/08-audit/reviews/P04-sol.md` (7 BLOCK, 7 WARN).
+Fixed on 2026-11-19. Nothing committed. Root: `marketing-engine`.
 Tests after the fixes: `bin/engine test --only script` 80 OK, `--only plan` 34 OK. The week was regenerated live (`bin/engine script week --fresh`, Sonnet 5.5, Opus 5.5, Sol, Carbon, Grok, Jev; no DeepSeek spend), then `calendar build`.
 
 Verdict key: REAL = confirmed in code and fixed. PARTIAL = the code part is fixed, a person or another package holds the rest. All 14 were checked against the code; none was false.
@@ -5826,7 +5826,7 @@ Verdict key: REAL = confirmed in code and fixed. PARTIAL = the code part is fixe
 }
 
 exec
-/bin/zsh -lc "rg --files -g '.mise.toml' -g 'mise.toml' -g '.tool-versions' -g 'pyproject.toml' -g 'pytest.ini' -g 'conftest.py' -g '__init__.py' . ../.mise.toml ../mise.toml && command -v python3 && command -v mise && sed -n '1,90p' 03-pipelines/_lib/tests/helpers.py && sed -n '1,180p' 03-pipelines/gate/identity.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg --files -g '.mise.toml' -g 'mise.toml' -g '.tool-versions' -g 'pyproject.toml' -g 'pytest.ini' -g 'conftest.py' -g '__init__.py' . ../.mise.toml ../mise.toml && command -v python3 && command -v mise && sed -n '1,90p' 03-pipelines/_lib/tests/helpers.py && sed -n '1,180p' 03-pipelines/gate/identity.py" in marketing-engine
  exited 2 in 0ms:
 rg: ../.mise.toml: No such file or directory (os error 2)
 rg: ../mise.toml: No such file or directory (os error 2)
@@ -5869,9 +5869,9 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "command -v python3; command -v mise; sed -n '1,80p' 03-pipelines/_lib/tests/helpers.py; sed -n '1,175p' 03-pipelines/gate/identity.py; sed -n '1,100p' 03-pipelines/_lib/atomic.py; sed -n '1,90p' bin/engine" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "command -v python3; command -v mise; sed -n '1,80p' 03-pipelines/_lib/tests/helpers.py; sed -n '1,175p' 03-pipelines/gate/identity.py; sed -n '1,100p' 03-pipelines/_lib/atomic.py; sed -n '1,90p' bin/engine" in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./.local/share/mise/shims/python3
+/Users/zerosum1/.local/share/mise/shims/python3
 /opt/homebrew/bin/mise
 """Shared test helpers: a throwaway engine root with the stack files copied in."""
 from __future__ import annotations
@@ -6228,7 +6228,7 @@ def rowrec(shared,row,**kw):return {'\\''passed'\\'':True,'\\''points'\\'':row.w
 with patch.object(runner.vrubric,'\\''load'\\'',return_value=small),patch.object(runner.codegate,'\\''check_core'\\'',return_value=SimpleNamespace(ok=True,reason='\\''ok'\\'')),patch.object(runner,'\\''clear_outputs'\\'',return_value=[]),patch.object(Path,'\\''mkdir'\\''),patch.object(runner.decisions,'\\''refresh'\\'',return_value={}),patch.object(runner,'\\''SLOW'\\'',()),patch.object(runner,'\\''run_check'\\'',side_effect=rowrec),patch.object(runner.findings,'\\''read'\\'',return_value=[]),patch.object(runner,'\\''sha256_file'\\'',return_value='\\''0'\\''*64),patch.object(runner,'\\''atomic_write_json'\\''),patch.object(runner,'\\''atomic_write_bytes'\\''),patch.object(runner,'\\''scorecard_md'\\'',return_value='\\'''\\''),patch.object(index,'\\''build'\\'',side_effect=[{'\\''ok'\\'':True},{'\\''ok'\\'':False,'\\''bad'\\'':['\\''broken link'\\'']} ]):
     doc,rc=runner.run_all(fake,rebuild_db=False,say=lambda x:None)
     print('\\''FINAL_INDEX_FAILURE'\\'',{'\\''pass'\\'':doc['\\''totals'\\'']['\\''pass'\\''],'\\''index'\\'':doc['\\''index'\\''],'\\''exit'\\'':rc})
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 RUBRIC 46 rows 100 points 9 gates
 ACTUAL_FINDINGS {"by_severity": {"BLOCK": {"closed-after-escalation": 0, "false": 0, "fixed": 68, "open": 3, "partial": 0, "tracked": 4}, "NIT": {"closed-after-escalation": 0, "false": 0, "fixed": 2, "open": 0, "partial": 0, "tracked": 0}, "WARN": {"closed-after-escalation": 0, "false": 5, "fixed": 114, "open": 16, "partial": 2, "tracked": 0}}, "findings": 214, "open_block": ["P11R-B1", "P11R-B2", "P11R-B3"], "reviews": 12, "reviews_incomplete": [], "tracked_block": ["P03-B5", "P03-B6", "P04-B3", "P04-B7"]}
@@ -6249,7 +6249,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat 07-outputs/acceptance-01/day01/v1/manifest.json | head -n 90 && nl -ba 03-pipelines/verify/runner.py | sed -n '78,115p;186,245p' && nl -ba 03-pipelines/verify/decisions.py | sed -n '47,74p;92,112p;300,318p' && nl -ba 03-pipelines/verify/findings.py | sed -n '115,137p;158,190p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 07-outputs/acceptance-01/day01/v1/manifest.json | head -n 90 && nl -ba 03-pipelines/verify/runner.py | sed -n '78,115p;186,245p' && nl -ba 03-pipelines/verify/decisions.py | sed -n '47,74p;92,112p;300,318p' && nl -ba 03-pipelines/verify/findings.py | sed -n '115,137p;158,190p'" in marketing-engine
  succeeded in 0ms:
 {
   "ai_generated": true,
@@ -6613,12 +6613,12 @@ from verify import runner
 with patch.object(Path,'\\''is_dir'\\'',return_value=True),patch.object(Path,'\\''glob'\\'',return_value=[root/'\\''08-audit/acceptance-01/checks/A1.json'\\'']),patch.object(Path,'\\''is_file'\\'',return_value=True),patch.object(Path,'\\''unlink'\\'') as unlink:
     runner.clear_outputs(root)
     print('\\''CLEAR_OUTPUTS_UNLINK_COUNT'\\'',unlink.call_count,'\\''video outputs are not traversed'\\'')
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 INDEX_PROBE a.txt external_css True {'page': '07-outputs/acceptance-01/review.html', 'ok': True, 'links': 1, 'resolved': 1, 'hash_ok': 1, 'bad': [], 'unlinked': [], 'external': [], 'scripts': 0}
 INDEX_PROBE a#b.txt external_css False {'page': '07-outputs/acceptance-01/review.html', 'ok': True, 'links': 1, 'resolved': 1, 'hash_ok': 1, 'bad': [], 'unlinked': [], 'external': [], 'scripts': 0}
 NO_ORIGINAL_FOOTAGE_REQUIRED ('v1 original footage and script re-hash to the manifest', True, '1 inputs; changed []')
-POST_CARD_COMMAND ['/Users/zero-suminc./bin/zs-slack', 'inbox', 'a request to a real person']
+POST_CARD_COMMAND ['/Users/zerosum1/bin/zs-slack', 'inbox', 'a request to a real person']
 CLEAR_OUTPUTS_UNLINK_COUNT 5 video outputs are not traversed
 
 codex
@@ -6628,7 +6628,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'index.check|idx.check|index-check|daylib|D1|versions\\(' 08-audit/checks/A3.py 08-audit/checks/A4.py 08-audit/checks/HG{3,5,6,7}.py 08-audit/checks/D7.py && nl -ba 03-pipelines/verify/daylib.py && nl -ba 03-pipelines/verify/findings.py | sed -n '44,59p;200,219p' && git status --short" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'index.check|idx.check|index-check|daylib|D1|versions\\(' 08-audit/checks/A3.py 08-audit/checks/A4.py 08-audit/checks/HG{3,5,6,7}.py 08-audit/checks/D7.py && nl -ba 03-pipelines/verify/daylib.py && nl -ba 03-pipelines/verify/findings.py | sed -n '44,59p;200,219p' && git status --short" in marketing-engine
  succeeded in 0ms:
 08-audit/checks/HG7.py:6:from verify import checklib, daylib
 08-audit/checks/HG7.py:26:    for v in daylib.versions(ctx):
@@ -6771,7 +6771,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/A3.py && nl -ba 03-pipelines/verify/vrubric.py && shasum -a 256 03-pipelines/verify/daylib.py 03-pipelines/verify/decisions.py 03-pipelines/verify/findings.py 03-pipelines/verify/index.py 03-pipelines/verify/runner.py 03-pipelines/verify/vrubric.py 01-plan/RUBRIC.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/A3.py && nl -ba 03-pipelines/verify/vrubric.py && shasum -a 256 03-pipelines/verify/daylib.py 03-pipelines/verify/decisions.py 03-pipelines/verify/findings.py 03-pipelines/verify/index.py 03-pipelines/verify/runner.py 03-pipelines/verify/vrubric.py 01-plan/RUBRIC.md' in marketing-engine
  succeeded in 0ms:
      1	"""A3: every run folder has a manifest; re-hashing matches; an edited file fails; O/manifest.json and the index agree."""
      2	import shutil

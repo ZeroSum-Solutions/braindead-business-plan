@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -30,9 +30,9 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "pwd; rg --files -g 'AGENTS.md' -g 'CLAUDE.md' -g 'BRIEF.md' -g 'RUBRIC.md' -g 'findings.jsonl' -g 'B[1-5].py' -g 'round1-*.md' -g 'runner.py' -g 'ctx.py' -g 'checklib.py' -g 'codegate.py' -g 'daylib.py' -g 'capmeasure.py' -g 'v3-launch-plan-jan14.md' -g 'decisions.md' . ..; git config --get remote.origin.url; rg -n 'marketing-engine|Marketing Engine|zs-agent-business' /Users/zero-suminc./.codex/memories/MEMORY.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "pwd; rg --files -g 'AGENTS.md' -g 'CLAUDE.md' -g 'BRIEF.md' -g 'RUBRIC.md' -g 'findings.jsonl' -g 'B[1-5].py' -g 'round1-*.md' -g 'runner.py' -g 'ctx.py' -g 'checklib.py' -g 'codegate.py' -g 'daylib.py' -g 'capmeasure.py' -g 'v3-launch-plan-jan14.md' -g 'decisions.md' . ..; git config --get remote.origin.url; rg -n 'marketing-engine|Marketing Engine|zs-agent-business' /Users/zerosum1/.codex/memories/MEMORY.md" in marketing-engine
  exited 1 in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 ../CLAUDE.md
 ../AGENTS.md
 ../BRIEF.md
@@ -105,7 +105,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md; cat /Users/zero-suminc./.codex/skills/typesafe-jev/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md; cat /Users/zerosum1/.codex/skills/typesafe-jev/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: karpathy-guidelines
@@ -215,7 +215,7 @@ Use code for exact calculations, counts, dates, and quote existence. Use pixel d
 
 In Claude Code the tool is `mcp__mishmash-jev__jev_evaluate` (load it with ToolSearch if deferred). In Codex, discover `mcp__mishmash_jev__jev_evaluate` and `mcp__mishmash_jev__jev_list_models`. In Antigravity (`agy`), the server is `mishmash-jev` in `~/.gemini/config/mcp_config.json` (added 2026-10-13). Other harnesses may expose the same suffixes under another server name. The local server ID is `mishmash-jev`; retain this compatibility name.
 
-The adapter at `/Users/zero-suminc./projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
+The adapter at `/Users/zerosum1/projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
 
 ## Shape the judgment
 
@@ -272,7 +272,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat ../AGENTS.md ../CLAUDE.md ../BRIEF.md; cat ../plans/v3-launch-plan-jan14.md; cat ../meeting/decisions.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat ../AGENTS.md ../CLAUDE.md ../BRIEF.md; cat ../plans/v3-launch-plan-jan14.md; cat ../meeting/decisions.md' in marketing-engine
  succeeded in 0ms:
 # zs-agent-business — rules for agents
 
@@ -536,7 +536,7 @@ Weeks 2 and 6–7 hold Thanksgiving and the holidays, so the canvas build is fro
 "Add customer 3D creation" and "Support long videos" stay in Backlog until ZAB-22 settles the scope.
 
 **Sell head start:** the 2026-11-10 GTM kit at
-`/Users/zero-suminc./Inbox/misc/zs-business/2026-11/gtm-week/` (182 prospects, sequences, 49 audit PDFs,
+`/Users/zerosum1/Inbox/misc/zs-business/2026-11/gtm-week/` (182 prospects, sequences, 49 audit PDFs,
 sales kit, demo script), the live booking page in zs-business and the `/for/*` pages. Old niches are
 context only; targets come from ZAB-50.
 
@@ -662,14 +662,14 @@ Appended by plane/decide.sh.
 - 2026-11-17 20:29 ZAB-44: SUPERSEDED in part by ZAB-45: Jan 14 is build complete plus the friends-and-family soft launch; Jan 27 is the public go-live. The Jan 13 go/no-go checks soft-launch readiness. Agency booking goes live earlier. The public campaign date and pilot numbers are open (ZAB-53). (Audit of the recordings by GPT-6.2 Sol, checked by Claude, 2026-11-17.)
 
 exec
-/bin/zsh -lc 'cat 01-plan/RUBRIC.md; cat 08-audit/findings.jsonl; cat 08-audit/checks/reviews/transcripts/round1-B.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 01-plan/RUBRIC.md; cat 08-audit/findings.jsonl; cat 08-audit/checks/reviews/transcripts/round1-B.md' in marketing-engine
  succeeded in 0ms:
 # ZS Marketing Engine: the one rubric (ZAB-68)
 
 100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
 Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
 
-Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+Paths are relative to `ME=marketing-engine`.
 `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
 
 ## How scoring works
@@ -791,7 +791,7 @@ All D checks run on `O/day01/` (v1 and v2) from real rehearsal footage of 3 minu
 
 | ID | Pts | Observable check | Proof artefact | Judge |
 |---|---|---|---|---|
-| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 
 ---
 
@@ -1450,7 +1450,7 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -1477,9 +1477,9 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc pwd in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc pwd in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 
 hook: PreToolUse
 hook: PreToolUse
@@ -1498,7 +1498,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/codex-senior-review/SKILL.md /Users/zero-suminc./.codex/skills/typesafe-jev/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/codex-senior-review/SKILL.md /Users/zerosum1/.codex/skills/typesafe-jev/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: codex-senior-review
@@ -1617,7 +1617,7 @@ Use code for exact calculations, counts, dates, and quote existence. Use pixel d
 
 In Claude Code the tool is `mcp__mishmash-jev__jev_evaluate` (load it with ToolSearch if deferred). In Codex, discover `mcp__mishmash_jev__jev_evaluate` and `mcp__mishmash_jev__jev_list_models`. In Antigravity (`agy`), the server is `mishmash-jev` in `~/.gemini/config/mcp_config.json` (added 2026-10-13). Other harnesses may expose the same suffixes under another server name. The local server ID is `mishmash-jev`; retain this compatibility name.
 
-The adapter at `/Users/zero-suminc./projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
+The adapter at `/Users/zerosum1/projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
 
 ## Shape the judgment
 
@@ -1656,10 +1656,10 @@ Report the bounded verdict, uncertainty, source IDs, returned model, and unresol
 For connection checks, call model discovery, then one small evaluation covering the needed primitives. For a new rubric, test supported, contradicted, and missing-evidence cases. Preserve exact requests, answers, and usage when the task needs an audit receipt. These checks establish connectivity and fixture behavior, not domain accuracy.
 
 exec
-/bin/zsh -lc "rg -n 'marketing-engine|zs-agent-business|acceptance verifier' /Users/zero-suminc./.codex/memories/MEMORY.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'marketing-engine|zs-agent-business|acceptance verifier' /Users/zerosum1/.codex/memories/MEMORY.md" in marketing-engine
  exited 1 in 0ms:
 exec
-/bin/zsh -lc "rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g RUBRIC.md -g 'B[1-5].py' -g 'runner.py' -g 'ctx.py' -g 'checklib.py' -g 'codegate.py' .. /Users/zero-suminc./.codex/skills/codex-senior-review /Users/zero-suminc./.codex/skills/typesafe-jev" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g RUBRIC.md -g 'B[1-5].py' -g 'runner.py' -g 'ctx.py' -g 'checklib.py' -g 'codegate.py' .. /Users/zerosum1/.codex/skills/codex-senior-review /Users/zerosum1/.codex/skills/typesafe-jev" in marketing-engine
  succeeded in 0ms:
 ../CLAUDE.md
 ../AGENTS.md
@@ -1681,7 +1681,7 @@ exec
 ../marketing-engine/03-pipelines/gate/runner.py
 
 exec
-/bin/zsh -lc 'git config --get remote.origin.url' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'git config --get remote.origin.url' in marketing-engine
  succeeded in 0ms:
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
 
@@ -1706,9 +1706,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat ../AGENTS.md ../CLAUDE.md ../BRIEF.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat ../AGENTS.md ../CLAUDE.md ../BRIEF.md' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 01-plan/RUBRIC.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 01-plan/RUBRIC.md' in marketing-engine
  succeeded in 0ms:
 # zs-agent-business — rules for agents
 
@@ -1912,7 +1912,7 @@ prompts. Not asset counts.
      3	100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
      4	Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
      5	
-     6	Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+     6	Paths are relative to `ME=marketing-engine`.
      7	`O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
      8	
      9	## How scoring works
@@ -2034,7 +2034,7 @@ prompts. Not asset counts.
    125	
    126	| ID | Pts | Observable check | Proof artefact | Judge |
    127	|---|---|---|---|---|
-   128	| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+   128	| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
    129	
    130	---
    131	
@@ -2075,7 +2075,7 @@ prompts. Not asset counts.
    166	| J1, K1 | ops criteria | optional experiment |
 
 exec
-/bin/zsh -lc 'rg --files 03-pipelines 08-audit 02-engine | head -180' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'rg --files 03-pipelines 08-audit 02-engine | head -180' in marketing-engine
  succeeded in 0ms:
 rg: 02-engine: No such file or directory (os error 2)
 03-pipelines/aeo/lint.py
@@ -2260,7 +2260,7 @@ rg: 02-engine: No such file or directory (os error 2)
 03-pipelines/measure/replay/tiktok/rehearsal-tt-03-24h.csv
 
 exec
-/bin/zsh -lc 'for f in 03-pipelines/verify/runner.py 03-pipelines/verify/ctx.py 03-pipelines/verify/checklib.py 03-pipelines/verify/codegate.py; do nl -ba "$f"; done' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'for f in 03-pipelines/verify/runner.py 03-pipelines/verify/ctx.py 03-pipelines/verify/checklib.py 03-pipelines/verify/codegate.py; do nl -ba "$f"; done' in marketing-engine
  succeeded in 0ms:
      1	"""The verify runner: rubric rows in, a score out. Nothing here is a judgement; it runs checks and adds up what they say.
      2	
@@ -3193,7 +3193,7 @@ exec
    179	    return atomic_write_json(root / REVIEWS / "_core.json", rec)
 
 exec
-/bin/zsh -lc 'for f in 08-audit/checks/B1.py 08-audit/checks/B2.py 08-audit/checks/B3.py 08-audit/checks/B4.py 08-audit/checks/B5.py; do nl -ba "$f"; done' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'for f in 08-audit/checks/B1.py 08-audit/checks/B2.py 08-audit/checks/B3.py 08-audit/checks/B4.py 08-audit/checks/B5.py; do nl -ba "$f"; done' in marketing-engine
  succeeded in 0ms:
      1	"""B1: the engine cannot publish or send. Static scan, an independent regex pass, the CLI listing, and the sink tests."""
      2	import re
@@ -3416,15 +3416,15 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/B2.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/B2.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/B5.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/B5.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/B4.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/B4.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/B1.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/B1.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/B3.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/B3.py' in marketing-engine
  succeeded in 0ms:
      1	"""B2: an approval is bound to bytes. Recompute the digest here, change each bound value, and run the 08-audit/gate-tests/b2 suite."""
      2	import copy
@@ -3631,7 +3631,7 @@ exec
     21	    return checklib.human(ctx, parts, pending_extra=pending, who="Devin, Alex or Meagan")
 
 exec
-/bin/zsh -lc "sed -n '45,58p' 01-plan/RUBRIC.md; wc -l 03-pipelines/verify/{runner,ctx,checklib}.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '45,58p' 01-plan/RUBRIC.md; wc -l 03-pipelines/verify/{runner,ctx,checklib}.py" in marketing-engine
  succeeded in 0ms:
 ## B. Gates and approvals (14)
 
@@ -3669,7 +3669,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'rg --files 03-pipelines/gate 03-pipelines/_lib 08-audit/gate-tests bin; cat 05-brand/people.json 08-audit/gate-tests/carrier.json' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'rg --files 03-pipelines/gate 03-pipelines/_lib 08-audit/gate-tests bin; cat 05-brand/people.json 08-audit/gate-tests/carrier.json' in marketing-engine
  succeeded in 0ms:
 bin/engine
 bin/engine.py
@@ -3875,11 +3875,11 @@ bin/engine.py
 }
 
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/checklib.py | head -150' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/checklib.py | head -150' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/ctx.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/ctx.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/runner.py | head -180' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/runner.py | head -180' in marketing-engine
  succeeded in 0ms:
      1	"""Shared helpers for the check files in 08-audit/checks/. Everything here reads; nothing writes engine data.
      2	
@@ -4501,7 +4501,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/gate-tests/b1/test_b1_no_publish.py; nl -ba 08-audit/gate-tests/b1/test_b1_sinks.py; nl -ba 08-audit/gate-tests/b2/test_b2_digest_binding.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/gate-tests/b1/test_b1_no_publish.py; nl -ba 08-audit/gate-tests/b1/test_b1_sinks.py; nl -ba 08-audit/gate-tests/b2/test_b2_digest_binding.py' in marketing-engine
  succeeded in 0ms:
      1	"""B1/HG1/HG2: the engine has no way to publish, post or approve-then-write. Static proof, with planted violations."""
      2	from __future__ import annotations
@@ -5007,9 +5007,9 @@ exec
    198	        self.assertFalse(self.authorize(env).allowed)
 
 exec
-/bin/zsh -lc 'nl -ba 08-audit/gate-tests/b3/test_b3_identity.py; nl -ba 08-audit/gate-tests/b3/test_b3_carrier_result.py; nl -ba 08-audit/gate-tests/gatelib.py; nl -ba 08-audit/gate-tests/conftest.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/gate-tests/b3/test_b3_identity.py; nl -ba 08-audit/gate-tests/b3/test_b3_carrier_result.py; nl -ba 08-audit/gate-tests/gatelib.py; nl -ba 08-audit/gate-tests/conftest.py' in marketing-engine
 exec
-/bin/zsh -lc "sed -n '120,201p' 03-pipelines/verify/checklib.py; nl -ba 03-pipelines/verify/decisions.py; nl -ba 03-pipelines/gate/scan.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '120,201p' 03-pipelines/verify/checklib.py; nl -ba 03-pipelines/verify/decisions.py; nl -ba 03-pipelines/gate/scan.py" in marketing-engine
  succeeded in 0ms:
      1	"""B3: a bot-authored approval is refused; only an allowlisted human, in the card's thread, with the exact grammar, counts."""
      2	from __future__ import annotations
@@ -6225,9 +6225,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/gate-tests/gatelib.py; nl -ba 08-audit/gate-tests/conftest.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/gate-tests/gatelib.py; nl -ba 08-audit/gate-tests/conftest.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 08-audit/gate-tests/b3/test_b3_identity.py; nl -ba 08-audit/gate-tests/b3/test_b3_carrier_result.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/gate-tests/b3/test_b3_identity.py; nl -ba 08-audit/gate-tests/b3/test_b3_carrier_result.py' in marketing-engine
  succeeded in 0ms:
      1	"""Shared fixtures for the gate tests: a throwaway engine root, a standard request, fake Slack messages."""
      2	from __future__ import annotations
@@ -6864,7 +6864,7 @@ exec
     74	        self.assertNotIn("api_key", text.lower().replace("agent_users_with_own_key", ""))
 
 exec
-/bin/zsh -lc "sed -n '120,154p' 03-pipelines/verify/checklib.py; cat 03-pipelines/gate/forbidden.json; nl -ba bin/engine; nl -ba 03-pipelines/_lib/paths.py | head -95" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '120,154p' 03-pipelines/verify/checklib.py; cat 03-pipelines/gate/forbidden.json; nl -ba bin/engine; nl -ba 03-pipelines/_lib/paths.py | head -95" in marketing-engine
  succeeded in 0ms:
 def pytest_part(ctx, name: str, *paths: str, min_tests: int = 1, extra: tuple = ()) -> tuple[str, bool, str]:
     """Run pytest over `paths` (uv, python 3.12) and return a part: exit 0 and at least `min_tests` passed."""
@@ -6997,7 +6997,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/gate-tests/b5/test_b5_audit_chain.py; nl -ba 08-audit/gate-tests/b5/test_b5_spend.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/gate-tests/b5/test_b5_audit_chain.py; nl -ba 08-audit/gate-tests/b5/test_b5_spend.py' in marketing-engine
  succeeded in 0ms:
      1	"""B5: the audit chain. A planted edit breaks `engine audit verify` and names the row; every decision is a row."""
      2	from __future__ import annotations
@@ -7349,7 +7349,7 @@ exec
    169	        self.assertEqual(self.spend_rows(), [])
 
 exec
-/bin/zsh -lc 'nl -ba 08-audit/gate-tests/b4/test_b4_lifecycle.py; nl -ba 08-audit/gate-tests/b4/test_b4_concurrency.py; nl -ba 08-audit/gate-tests/b4/_worker.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/gate-tests/b4/test_b4_lifecycle.py; nl -ba 08-audit/gate-tests/b4/test_b4_concurrency.py; nl -ba 08-audit/gate-tests/b4/_worker.py' in marketing-engine
  succeeded in 0ms:
      1	"""B4: expired, consumed, revoked and wrong-destination approvals are refused; one approval is used once."""
      2	from __future__ import annotations
@@ -7627,7 +7627,7 @@ exec
     23	                  "receipt": bool(res["receipt"]), "reasons": res["decision"]["reasons"]}))
 
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/gate/cli.py | head -180; nl -ba 03-pipelines/gate/runner.py | head -130; rg -n 'audit|ensure_files|migrat|write|mkdir' bin/engine.py 03-pipelines/_lib/builtin_cli.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/gate/cli.py | head -180; nl -ba 03-pipelines/gate/runner.py | head -130; rg -n 'audit|ensure_files|migrat|write|mkdir' bin/engine.py 03-pipelines/_lib/builtin_cli.py" in marketing-engine
  succeeded in 0ms:
      1	"""engine gate: register a request for approval, read decisions from Slack, spend, scan, carrier test."""
      2	from __future__ import annotations
@@ -7888,14 +7888,14 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'approve[[:space:]]+write|engine[[:space:]]+post|graph\\.facebook\\.com|graph\\.instagram\\.com|open\\.tiktokapis\\.com|upload\\.youtube|www\\.googleapis\\.com/upload/youtube|api\\.linkedin\\.com/v2/(ugc|shares)|api\\.twitter\\.com/2/tweets|api\\.x\\.com/2/tweets|instagram_content_publish|pages_manage_posts|w_member_social|video\\.publish|youtube\\.upload|tweet\\.write' bin 03-pipelines 04-agents 02-stack -g '*.py' -g '*.sh' -g '*.json' -g '*.toml' -g '*.yaml' -g '*.yml' -g '*.plist' -g '*.env'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'approve[[:space:]]+write|engine[[:space:]]+post|graph\\.facebook\\.com|graph\\.instagram\\.com|open\\.tiktokapis\\.com|upload\\.youtube|www\\.googleapis\\.com/upload/youtube|api\\.linkedin\\.com/v2/(ugc|shares)|api\\.twitter\\.com/2/tweets|api\\.x\\.com/2/tweets|instagram_content_publish|pages_manage_posts|w_member_social|video\\.publish|youtube\\.upload|tweet\\.write' bin 03-pipelines 04-agents 02-stack -g '*.py' -g '*.sh' -g '*.json' -g '*.toml' -g '*.yaml' -g '*.yml' -g '*.plist' -g '*.env'" in marketing-engine
  succeeded in 0ms:
 03-pipelines/gate/forbidden.json:12:    {"id": "scope.linkedin", "regex": "\\bw_member_social\\b|\\bw_organization_social\\b", "why": "LinkedIn publish scope"},
 03-pipelines/gate/forbidden.json:13:    {"id": "scope.instagram", "regex": "\\binstagram_content_publish\\b|\\bpages_manage_posts\\b|\\bpublish_actions\\b|\\bpublish_video\\b", "why": "Meta publish scope"},
 03-pipelines/cut/pack.py:79:    L += ["A person does every step below. The engine posts nothing (BRIEF rule 6).", "",
 
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/gate/envelope.py; rg -n 'def audit|def _audit|verify_audit|def ensure_files|def current|def read' 03-pipelines/gate/cli.py 03-pipelines/gate/ledger.py 03-pipelines/_lib/data.py; sed -n '180,270p' bin/engine.py; sed -n '125,160p' 03-pipelines/gate/cli.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/gate/envelope.py; rg -n 'def audit|def _audit|verify_audit|def ensure_files|def current|def read' 03-pipelines/gate/cli.py 03-pipelines/gate/ledger.py 03-pipelines/_lib/data.py; sed -n '180,270p' bin/engine.py; sed -n '125,160p' 03-pipelines/gate/cli.py" in marketing-engine
  succeeded in 0ms:
      1	"""The approval envelope and its digest (SPEC 4.2 rule 3).
      2	
@@ -8123,9 +8123,9 @@ def status(a) -> int:
 def spend_cmd(a) -> int:
 
 exec
-/bin/zsh -lc 'command -v python3; command -v uv; git status --short; wc -l data/audit.jsonl data/approvals.jsonl; cat pyproject.toml mise.toml .mise.toml' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'command -v python3; command -v uv; git status --short; wc -l data/audit.jsonl data/approvals.jsonl; cat pyproject.toml mise.toml .mise.toml' in marketing-engine
  exited 1 in 0ms:
-/Users/zero-suminc./.local/share/mise/shims/python3
+/Users/zerosum1/.local/share/mise/shims/python3
 /opt/homebrew/bin/uv
  M .gitignore
  M README.md
@@ -8154,7 +8154,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba bin/engine.py; nl -ba 03-pipelines/audit/cli.py; sed -n '80,140p' 03-pipelines/_lib/data.py; sed -n '315,361p' 03-pipelines/_lib/data.py; sed -n '390,432p' 03-pipelines/_lib/data.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba bin/engine.py; nl -ba 03-pipelines/audit/cli.py; sed -n '80,140p' 03-pipelines/_lib/data.py; sed -n '315,361p' 03-pipelines/_lib/data.py; sed -n '390,432p' 03-pipelines/_lib/data.py" in marketing-engine
  succeeded in 0ms:
      1	"""engine: the one command line of the marketing engine.
      2	
@@ -8465,7 +8465,7 @@ class Store:
             if row is None:
 
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/gate/identity.py | head -90; sed -n '128,182p' 08-audit/gate-tests/b2/test_b2_digest_binding.py; command -v -a python3; /usr/bin/python3 -B -c 'import sys; print(sys.version); import pytest; print(pytest.__version__)'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/gate/identity.py | head -90; sed -n '128,182p' 08-audit/gate-tests/b2/test_b2_digest_binding.py; command -v -a python3; /usr/bin/python3 -B -c 'import sys; print(sys.version); import pytest; print(pytest.__version__)'" in marketing-engine
  succeeded in 2929ms:
      1	"""Human identity for approvals (SPEC 4.2 rule 2).
      2	
@@ -8634,63 +8634,63 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -d /opt/homebrew/bin/python* /Users/zero-suminc./.local/share/uv/python/*/bin/python* /Users/zero-suminc./.local/share/mise/installs/python/*/bin/python*' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -d /opt/homebrew/bin/python* /Users/zerosum1/.local/share/uv/python/*/bin/python* /Users/zerosum1/.local/share/mise/installs/python/*/bin/python*' in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python
-/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3
-/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3-config
-/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12
-/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12-config
-/Users/zero-suminc./.local/share/mise/installs/python/3.12/bin/python
-/Users/zero-suminc./.local/share/mise/installs/python/3.12/bin/python3
-/Users/zero-suminc./.local/share/mise/installs/python/3.12/bin/python3-config
-/Users/zero-suminc./.local/share/mise/installs/python/3.12/bin/python3.12
-/Users/zero-suminc./.local/share/mise/installs/python/3.12/bin/python3.12-config
-/Users/zero-suminc./.local/share/mise/installs/python/3/bin/python
-/Users/zero-suminc./.local/share/mise/installs/python/3/bin/python3
-/Users/zero-suminc./.local/share/mise/installs/python/3/bin/python3-config
-/Users/zero-suminc./.local/share/mise/installs/python/3/bin/python3.12
-/Users/zero-suminc./.local/share/mise/installs/python/3/bin/python3.12-config
-/Users/zero-suminc./.local/share/mise/installs/python/global/bin/python
-/Users/zero-suminc./.local/share/mise/installs/python/global/bin/python3
-/Users/zero-suminc./.local/share/mise/installs/python/global/bin/python3-config
-/Users/zero-suminc./.local/share/mise/installs/python/global/bin/python3.12
-/Users/zero-suminc./.local/share/mise/installs/python/global/bin/python3.12-config
-/Users/zero-suminc./.local/share/mise/installs/python/latest/bin/python
-/Users/zero-suminc./.local/share/mise/installs/python/latest/bin/python3
-/Users/zero-suminc./.local/share/mise/installs/python/latest/bin/python3-config
-/Users/zero-suminc./.local/share/mise/installs/python/latest/bin/python3.12
-/Users/zero-suminc./.local/share/mise/installs/python/latest/bin/python3.12-config
-/Users/zero-suminc./.local/share/uv/python/cpython-3.10-macos-aarch64-none/bin/python
-/Users/zero-suminc./.local/share/uv/python/cpython-3.10-macos-aarch64-none/bin/python3
-/Users/zero-suminc./.local/share/uv/python/cpython-3.10-macos-aarch64-none/bin/python3-config
-/Users/zero-suminc./.local/share/uv/python/cpython-3.10-macos-aarch64-none/bin/python3.10
-/Users/zero-suminc./.local/share/uv/python/cpython-3.10-macos-aarch64-none/bin/python3.10-config
-/Users/zero-suminc./.local/share/uv/python/cpython-3.10.20-macos-aarch64-none/bin/python
-/Users/zero-suminc./.local/share/uv/python/cpython-3.10.20-macos-aarch64-none/bin/python3
-/Users/zero-suminc./.local/share/uv/python/cpython-3.10.20-macos-aarch64-none/bin/python3-config
-/Users/zero-suminc./.local/share/uv/python/cpython-3.10.20-macos-aarch64-none/bin/python3.10
-/Users/zero-suminc./.local/share/uv/python/cpython-3.10.20-macos-aarch64-none/bin/python3.10-config
-/Users/zero-suminc./.local/share/uv/python/cpython-3.11-macos-aarch64-none/bin/python
-/Users/zero-suminc./.local/share/uv/python/cpython-3.11-macos-aarch64-none/bin/python3
-/Users/zero-suminc./.local/share/uv/python/cpython-3.11-macos-aarch64-none/bin/python3-config
-/Users/zero-suminc./.local/share/uv/python/cpython-3.11-macos-aarch64-none/bin/python3.11
-/Users/zero-suminc./.local/share/uv/python/cpython-3.11-macos-aarch64-none/bin/python3.11-config
-/Users/zero-suminc./.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/bin/python
-/Users/zero-suminc./.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/bin/python3
-/Users/zero-suminc./.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/bin/python3-config
-/Users/zero-suminc./.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/bin/python3.11
-/Users/zero-suminc./.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/bin/python3.11-config
-/Users/zero-suminc./.local/share/uv/python/cpython-3.13-macos-aarch64-none/bin/python
-/Users/zero-suminc./.local/share/uv/python/cpython-3.13-macos-aarch64-none/bin/python3
-/Users/zero-suminc./.local/share/uv/python/cpython-3.13-macos-aarch64-none/bin/python3-config
-/Users/zero-suminc./.local/share/uv/python/cpython-3.13-macos-aarch64-none/bin/python3.13
-/Users/zero-suminc./.local/share/uv/python/cpython-3.13-macos-aarch64-none/bin/python3.13-config
-/Users/zero-suminc./.local/share/uv/python/cpython-3.13.16-macos-aarch64-none/bin/python
-/Users/zero-suminc./.local/share/uv/python/cpython-3.13.16-macos-aarch64-none/bin/python3
-/Users/zero-suminc./.local/share/uv/python/cpython-3.13.16-macos-aarch64-none/bin/python3-config
-/Users/zero-suminc./.local/share/uv/python/cpython-3.13.16-macos-aarch64-none/bin/python3.13
-/Users/zero-suminc./.local/share/uv/python/cpython-3.13.16-macos-aarch64-none/bin/python3.13-config
+/Users/zerosum1/.local/share/mise/installs/python/3.12.13/bin/python
+/Users/zerosum1/.local/share/mise/installs/python/3.12.13/bin/python3
+/Users/zerosum1/.local/share/mise/installs/python/3.12.13/bin/python3-config
+/Users/zerosum1/.local/share/mise/installs/python/3.12.13/bin/python3.12
+/Users/zerosum1/.local/share/mise/installs/python/3.12.13/bin/python3.12-config
+/Users/zerosum1/.local/share/mise/installs/python/3.12/bin/python
+/Users/zerosum1/.local/share/mise/installs/python/3.12/bin/python3
+/Users/zerosum1/.local/share/mise/installs/python/3.12/bin/python3-config
+/Users/zerosum1/.local/share/mise/installs/python/3.12/bin/python3.12
+/Users/zerosum1/.local/share/mise/installs/python/3.12/bin/python3.12-config
+/Users/zerosum1/.local/share/mise/installs/python/3/bin/python
+/Users/zerosum1/.local/share/mise/installs/python/3/bin/python3
+/Users/zerosum1/.local/share/mise/installs/python/3/bin/python3-config
+/Users/zerosum1/.local/share/mise/installs/python/3/bin/python3.12
+/Users/zerosum1/.local/share/mise/installs/python/3/bin/python3.12-config
+/Users/zerosum1/.local/share/mise/installs/python/global/bin/python
+/Users/zerosum1/.local/share/mise/installs/python/global/bin/python3
+/Users/zerosum1/.local/share/mise/installs/python/global/bin/python3-config
+/Users/zerosum1/.local/share/mise/installs/python/global/bin/python3.12
+/Users/zerosum1/.local/share/mise/installs/python/global/bin/python3.12-config
+/Users/zerosum1/.local/share/mise/installs/python/latest/bin/python
+/Users/zerosum1/.local/share/mise/installs/python/latest/bin/python3
+/Users/zerosum1/.local/share/mise/installs/python/latest/bin/python3-config
+/Users/zerosum1/.local/share/mise/installs/python/latest/bin/python3.12
+/Users/zerosum1/.local/share/mise/installs/python/latest/bin/python3.12-config
+/Users/zerosum1/.local/share/uv/python/cpython-3.10-macos-aarch64-none/bin/python
+/Users/zerosum1/.local/share/uv/python/cpython-3.10-macos-aarch64-none/bin/python3
+/Users/zerosum1/.local/share/uv/python/cpython-3.10-macos-aarch64-none/bin/python3-config
+/Users/zerosum1/.local/share/uv/python/cpython-3.10-macos-aarch64-none/bin/python3.10
+/Users/zerosum1/.local/share/uv/python/cpython-3.10-macos-aarch64-none/bin/python3.10-config
+/Users/zerosum1/.local/share/uv/python/cpython-3.10.20-macos-aarch64-none/bin/python
+/Users/zerosum1/.local/share/uv/python/cpython-3.10.20-macos-aarch64-none/bin/python3
+/Users/zerosum1/.local/share/uv/python/cpython-3.10.20-macos-aarch64-none/bin/python3-config
+/Users/zerosum1/.local/share/uv/python/cpython-3.10.20-macos-aarch64-none/bin/python3.10
+/Users/zerosum1/.local/share/uv/python/cpython-3.10.20-macos-aarch64-none/bin/python3.10-config
+/Users/zerosum1/.local/share/uv/python/cpython-3.11-macos-aarch64-none/bin/python
+/Users/zerosum1/.local/share/uv/python/cpython-3.11-macos-aarch64-none/bin/python3
+/Users/zerosum1/.local/share/uv/python/cpython-3.11-macos-aarch64-none/bin/python3-config
+/Users/zerosum1/.local/share/uv/python/cpython-3.11-macos-aarch64-none/bin/python3.11
+/Users/zerosum1/.local/share/uv/python/cpython-3.11-macos-aarch64-none/bin/python3.11-config
+/Users/zerosum1/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/bin/python
+/Users/zerosum1/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/bin/python3
+/Users/zerosum1/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/bin/python3-config
+/Users/zerosum1/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/bin/python3.11
+/Users/zerosum1/.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/bin/python3.11-config
+/Users/zerosum1/.local/share/uv/python/cpython-3.13-macos-aarch64-none/bin/python
+/Users/zerosum1/.local/share/uv/python/cpython-3.13-macos-aarch64-none/bin/python3
+/Users/zerosum1/.local/share/uv/python/cpython-3.13-macos-aarch64-none/bin/python3-config
+/Users/zerosum1/.local/share/uv/python/cpython-3.13-macos-aarch64-none/bin/python3.13
+/Users/zerosum1/.local/share/uv/python/cpython-3.13-macos-aarch64-none/bin/python3.13-config
+/Users/zerosum1/.local/share/uv/python/cpython-3.13.16-macos-aarch64-none/bin/python
+/Users/zerosum1/.local/share/uv/python/cpython-3.13.16-macos-aarch64-none/bin/python3
+/Users/zerosum1/.local/share/uv/python/cpython-3.13.16-macos-aarch64-none/bin/python3-config
+/Users/zerosum1/.local/share/uv/python/cpython-3.13.16-macos-aarch64-none/bin/python3.13
+/Users/zerosum1/.local/share/uv/python/cpython-3.13.16-macos-aarch64-none/bin/python3.13-config
 /opt/homebrew/bin/python3
 /opt/homebrew/bin/python3-config
 /opt/homebrew/bin/python3.12
@@ -8701,7 +8701,7 @@ exec
 /opt/homebrew/bin/python3.15-config
 
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/envsafe.py; sed -n '355,376p' 03-pipelines/_lib/data.py; sed -n '180,260p' 08-audit/gate-tests/b2/test_b2_digest_binding.py; sed -n '154,170p' 03-pipelines/verify/checklib.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/envsafe.py; sed -n '355,376p' 03-pipelines/_lib/data.py; sed -n '180,260p' 08-audit/gate-tests/b2/test_b2_digest_binding.py; sed -n '154,170p' 03-pipelines/verify/checklib.py" in marketing-engine
  succeeded in 0ms:
      1	"""Host policy and the cleaned child environment (HG4). Shared by the model adapter, the version
      2	probes and doctor, so every subprocess the engine starts gets the same sanitised environment.
@@ -8873,7 +8873,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n '"'^def cross_check'"' 03-pipelines/gate/ledger.py; nl -ba 03-pipelines/gate/ledger.py | tail -175; rg -n 'test_second|duplicate|consume' 08-audit/gate-tests/b2/test_b2_digest_binding.py; cat data/audit.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n '"'^def cross_check'"' 03-pipelines/gate/ledger.py; nl -ba 03-pipelines/gate/ledger.py | tail -175; rg -n 'test_second|duplicate|consume' 08-audit/gate-tests/b2/test_b2_digest_binding.py; cat data/audit.jsonl" in marketing-engine
  succeeded in 0ms:
 317:def cross_check(store: Store, rehearsal: bool = False) -> list[str]:
    202	    author = identity.classify(people, carrier, message)
@@ -9060,7 +9060,7 @@ exec
 {"action": "spend.decision", "actor": "gate", "created_at": "2026-11-19T15:57:41.237Z", "detail": {"allowed": false, "amount": 0.4, "duplicate": false, "executed": false, "needs_approval": true, "reasons": ["this spend is above the no-approval limit; approved_ref is required", "this request is not registered: run `engine gate register` and get an approval", "no person has approved a671028f1b2c"], "unit": "usd"}, "hash": "4ade5f7926822d71f8b959367ed3e20f240d7d17e19217760ae08d2dce892ce1", "id": "aud_18e97d736ff84168aa514a", "prev_hash": "a682c3a40213a98857c9cae09804bb8d1fec5d265271de592a47d1f64d43eb01", "rights_note": "internal record; no third-party material", "source_url": "internal:engine", "subject": "deepseek"}
 
 exec
-/bin/zsh -lc "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3 -B -c 'import sys; print(sys.version); import pytest; print(pytest.__version__)'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/bin/python3 -B -c 'import sys; print(sys.version); import pytest; print(pytest.__version__)'" in marketing-engine
  succeeded in 0ms:
 3.12.13 (main, Jun  2 2026, 22:42:28) [Clang 22.1.3 ]
 9.1.1
@@ -9074,7 +9074,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n '"'^def |'"\\b(subprocess|requests|urlopen|http|open\\(|write_text|write_bytes|mkdir|touch)\\b' 03-pipelines/*/cli.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n '"'^def |'"\\b(subprocess|requests|urlopen|http|open\\(|write_text|write_bytes|mkdir|touch)\\b' 03-pipelines/*/cli.py" in marketing-engine
  succeeded in 0ms:
 03-pipelines/handoff/cli.py:7:def register(parser) -> None:
 03-pipelines/intel/cli.py:12:def register(parser) -> None:
@@ -9272,7 +9272,7 @@ exec
 03-pipelines/learn/cli.py:139:        (out / "checks").mkdir(exist_ok=True)
 
 exec
-/bin/zsh -lc "sed -n '32,70p' 03-pipelines/gate/ledger.py; sed -n '105,168p' 03-pipelines/gate/ledger.py; sed -n '120,190p' 03-pipelines/verify/decisions.py; sed -n '198,250p' 03-pipelines/verify/runner.py; nl -ba 03-pipelines/gate/sinks.py | head -110" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '32,70p' 03-pipelines/gate/ledger.py; sed -n '105,168p' 03-pipelines/gate/ledger.py; sed -n '120,190p' 03-pipelines/verify/decisions.py; sed -n '198,250p' 03-pipelines/verify/runner.py; nl -ba 03-pipelines/gate/sinks.py | head -110" in marketing-engine
  succeeded in 0ms:
 def _ts(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
@@ -9616,7 +9616,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3 -B -c '
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/zerosum1/.local/share/mise/installs/python/3.12.13/bin/python3 -B -c '
 import importlib.util, sys, json
 from pathlib import Path
 from unittest.mock import patch
@@ -9663,7 +9663,7 @@ class Store:
     def read(self, table, **kw): return audits if table==\"audit\" else self.approvals
 print(\"B5 cross_check valid consumed flow:\", ledger.cross_check(Store([base,used])))
 print(\"B5 cross_check copy only audit.jsonl:\", ledger.cross_check(Store([])))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 B3 row having ONLY decision and carrier: {"passed": true, "waiting": false}
 B4 semantically identical single-quote change: {"passed": false, "failed_parts": ["the default approval life is 72 hours (people.json policy and the gate default)"]}
@@ -9675,7 +9675,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/gate/core.py | head -225; nl -ba 03-pipelines/gate/sinks.py | sed -n '110,230p'; uv cache dir" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/gate/core.py | head -225; nl -ba 03-pipelines/gate/sinks.py | sed -n '110,230p'; uv cache dir" in marketing-engine
  succeeded in 0ms:
      1	"""The one gate function (SPEC 4.2): `authorize`.
      2	
@@ -9959,7 +9959,7 @@ exec
    164	    entry = {"at": utc_now(), "kind": "spend", "approval_id": approval_id, "digest": digest, "detail": detail}
    165	    _append_line(sink_dir(store, rehearsal) / "spend.log", entry)
    166	    return entry
-/Users/zero-suminc./.cache/uv
+/Users/zerosum1/.cache/uv
 
 codex
 The isolated probes confirmed that B3 can pass on a two-field approval row, B4 rejects a behaviorally identical default expression, and B5’s incomplete copy fails after a valid consumed approval. The sandbox blocks temporary files, so these probes used in-memory inputs; I haven’t run the full pytest suites.
@@ -9968,7 +9968,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3 -B -c '
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 /Users/zerosum1/.local/share/mise/installs/python/3.12.13/bin/python3 -B -c '
 import ast, importlib.util, json, sys, io, unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -10006,7 +10006,7 @@ print(\"B5 planted edit with existing actor=planted-edit changes content:\", bef
 b1 = Path("08-audit/gate-tests/b1/test_b1_no_publish.py").read_text()
 print("B1 real CLI probe relevant lines:")
 print("'"\\n\".join(b1.splitlines()[77:84]))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 B3 all carriers safely closed: AssertionError False is not true
 B2 test methods: 18
@@ -10045,15 +10045,15 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/B5.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/B5.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/B2.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/B2.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/B1.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/B1.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/B3.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/B3.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/B4.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/B4.py' in marketing-engine
  succeeded in 0ms:
 f2654f27692b4d2d2ed2a9eefda951e4ee734fb16212a3a0bfa3193bfa7744f5  08-audit/checks/B5.py
 
@@ -10108,7 +10108,7 @@ TOKEN 08-audit/checks/B5.py@f2654f27692b4d2d
 VERDICT: FINDINGS
 
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/B1.py; nl -ba 08-audit/checks/B2.py; nl -ba 08-audit/checks/B3.py; nl -ba 08-audit/checks/B4.py; nl -ba 08-audit/checks/B5.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/B1.py; nl -ba 08-audit/checks/B2.py; nl -ba 08-audit/checks/B3.py; nl -ba 08-audit/checks/B4.py; nl -ba 08-audit/checks/B5.py' in marketing-engine
  succeeded in 0ms:
      1	"""B1: the engine cannot publish or send. Static scan, an independent regex pass, the CLI listing, the child environment
      2	and the sink tests."""
@@ -10943,7 +10943,7 @@ exec
    206	    return ctx.all_of(parts)
 
 exec
-/bin/zsh -lc 'cat 03-pipelines/verify/ctx.py 03-pipelines/verify/checklib.py 03-pipelines/verify/codegate.py 03-pipelines/verify/daylib.py 03-pipelines/verify/capmeasure.py; cat 03-pipelines/verify/runner.py; git status --short' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 03-pipelines/verify/ctx.py 03-pipelines/verify/checklib.py 03-pipelines/verify/codegate.py 03-pipelines/verify/daylib.py 03-pipelines/verify/capmeasure.py; cat 03-pipelines/verify/runner.py; git status --short' in marketing-engine
  succeeded in 0ms:
 """What a check sees: one context per run, shared by every check.
 
@@ -12771,7 +12771,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'wc -l 08-audit/checks/B{1,2,3,4,5}.py 03-pipelines/verify/{ctx,checklib,codegate,daylib,capmeasure}.py 01-plan/RUBRIC.md 08-audit/findings.jsonl; nl -ba 08-audit/checks/B1.py; nl -ba 08-audit/checks/B2.py; nl -ba 08-audit/checks/B3.py; nl -ba 08-audit/checks/B4.py; nl -ba 08-audit/checks/B5.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'wc -l 08-audit/checks/B{1,2,3,4,5}.py 03-pipelines/verify/{ctx,checklib,codegate,daylib,capmeasure}.py 01-plan/RUBRIC.md 08-audit/findings.jsonl; nl -ba 08-audit/checks/B1.py; nl -ba 08-audit/checks/B2.py; nl -ba 08-audit/checks/B3.py; nl -ba 08-audit/checks/B4.py; nl -ba 08-audit/checks/B5.py' in marketing-engine
  succeeded in 0ms:
      149 08-audit/checks/B1.py
      126 08-audit/checks/B2.py
@@ -13631,7 +13631,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/B3.py; nl -ba 08-audit/checks/B4.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/B3.py; nl -ba 08-audit/checks/B4.py' in marketing-engine
  succeeded in 0ms:
      1	"""B3 (CMD plus HUMAN): approval only from an allowlisted human ID; the carrier is tested. Waits for one genuine approval.
      2	
@@ -13985,7 +13985,7 @@ exec
    144	    return ctx.all_of(parts)
 
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/verify/ctx.py | sed -n '1,355p'; nl -ba 03-pipelines/verify/checklib.py | sed -n '1,180p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/verify/ctx.py | sed -n '1,355p'; nl -ba 03-pipelines/verify/checklib.py | sed -n '1,180p'" in marketing-engine
  succeeded in 0ms:
      1	"""What a check sees: one context per run, shared by every check.
      2	
@@ -14527,7 +14527,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -B -c 'import json; from pathlib import Path; rows=[json.loads(l) for l in Path(\"08-audit/findings.jsonl\").read_text().splitlines() if l.strip()]; relevant=[r for r in rows if any(\"checks/B\"+str(i)+\".py\" in str(r.get(\"file\", \"\")) for i in range(1,6))]; print(\"\\n\".join(json.dumps(r,ensure_ascii=False) for r in relevant))'; tail -n 30 08-audit/checks/reviews/transcripts/round1-B.md; sed -n '170,220p' 03-pipelines/verify/checklib.py; rg -n '"'^def |''^class |write|Store|root|network|request|urlopen|subprocess|uv'"' 08-audit/gate-tests/gatelib.py 08-audit/gate-tests/b{1,2,3,4,5}/*.py bin/engine 03-pipelines/gate/{runner,scan,carriers}.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import json; from pathlib import Path; rows=[json.loads(l) for l in Path(\"08-audit/findings.jsonl\").read_text().splitlines() if l.strip()]; relevant=[r for r in rows if any(\"checks/B\"+str(i)+\".py\" in str(r.get(\"file\", \"\")) for i in range(1,6))]; print(\"\\n\".join(json.dumps(r,ensure_ascii=False) for r in relevant))'; tail -n 30 08-audit/checks/reviews/transcripts/round1-B.md; sed -n '170,220p' 03-pipelines/verify/checklib.py; rg -n '"'^def |''^class |write|Store|root|network|request|urlopen|subprocess|uv'"' 08-audit/gate-tests/gatelib.py 08-audit/gate-tests/b{1,2,3,4,5}/*.py bin/engine 03-pipelines/gate/{runner,scan,carriers}.py" in marketing-engine
  succeeded in 0ms:
 {"file": "08-audit/checks/B1.py", "finding_ids": ["R599"], "fix": "The scan part now needs rc 0, clean is True, hits == [], complete is True, files_scanned > 0 and cli_commands > 0. The verify run now fails B1 on the real hits (engine digest post, 03-pipelines/digest/cli.py:25).", "id": "P13-B1-scan-hits", "package": "P13", "severity": "BLOCK", "source": "08-audit/checks/reviews/transcripts/audit-grok-B.md", "status": "fixed", "title": "gate scan part passed on clean/rc without requiring an empty hit list", "verdict": "Real"}
 {"file": "08-audit/checks/B1.py", "finding_ids": ["R246", "R601"], "fix": "runner_env needs ok is True, survive_clean_env == [] and checked_names > 0. New independent part: envsafe.clean_env over 28 planted publish/mail/client-write/billed-model names (none survive), and ctx._env() for children holds none of them. The ctx cache lasts one verify run, so the 'cached summary' half is false.", "id": "P13-B1-runner-env", "package": "P13", "severity": "BLOCK", "source": "08-audit/checks/reviews/transcripts/audit-carbon-B.md; 08-audit/checks/reviews/transcripts/audit-grok-B.md", "status": "fixed", "title": "runner_env result trusted from the scan report; credentials in child processes not checked independently", "verdict": "Real"}
@@ -14933,7 +14933,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '170,210p' 03-pipelines/verify/checklib.py; cat 08-audit/gate-tests/gatelib.py; cat 08-audit/gate-tests/b2/test_b2_digest_binding.py; cat 03-pipelines/gate/carriers.py; cat 08-audit/gate-tests/b4/_worker.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '170,210p' 03-pipelines/verify/checklib.py; cat 08-audit/gate-tests/gatelib.py; cat 08-audit/gate-tests/b2/test_b2_digest_binding.py; cat 03-pipelines/gate/carriers.py; cat 08-audit/gate-tests/b4/_worker.py" in marketing-engine
  succeeded in 0ms:
 def human(ctx, parts, *, record_ids=(), pending_extra=(), external: bool = False, who: str = "a named person"):
     """A row with a HUMAN half. Machine parts fail the row when they fail; when they all hold and a person's signed
@@ -15465,7 +15465,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat 03-pipelines/gate/envelope.py; sed -n '1,145p' 03-pipelines/gate/core.py; rg -n '"'^def |approval_id|approver|registration|supersed|active|expires|envelope'"' 03-pipelines/gate/ledger.py; cat 08-audit/gate-tests/b5/test_b5_audit_chain.py; cat 08-audit/gate-tests/b1/test_b1_no_publish.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 03-pipelines/gate/envelope.py; sed -n '1,145p' 03-pipelines/gate/core.py; rg -n '"'^def |approval_id|approver|registration|supersed|active|expires|envelope'"' 03-pipelines/gate/ledger.py; cat 08-audit/gate-tests/b5/test_b5_audit_chain.py; cat 08-audit/gate-tests/b1/test_b1_no_publish.py" in marketing-engine
  succeeded in 0ms:
 """The approval envelope and its digest (SPEC 4.2 rule 3).
 
@@ -16226,7 +16226,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '317,390p' 03-pipelines/gate/ledger.py; cat 03-pipelines/gate/identity.py; cat 03-pipelines/gate/audit_cli.py; cat 03-pipelines/_lib/hashing.py; sed -n '1,100p' bin/engine; rg -n 'audit_hash|verify_audit_chain|table_path|def rows|def __init__' 03-pipelines/_lib/data.py; rg --files 08-audit | rg 'b[1-5]|B[1-5]|test.*checks|check.*test'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '317,390p' 03-pipelines/gate/ledger.py; cat 03-pipelines/gate/identity.py; cat 03-pipelines/gate/audit_cli.py; cat 03-pipelines/_lib/hashing.py; sed -n '1,100p' bin/engine; rg -n 'audit_hash|verify_audit_chain|table_path|def rows|def __init__' 03-pipelines/_lib/data.py; rg --files 08-audit | rg 'b[1-5]|B[1-5]|test.*checks|check.*test'" in marketing-engine
  succeeded in 0ms:
 def cross_check(store: Store, rehearsal: bool = False) -> list[str]:
     """Problems that a file edit cannot hide. Every approvals row must trace to an audit row the chain
@@ -16525,7 +16525,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '1,145p' 03-pipelines/gate/ledger.py; sed -n '87,120p' 03-pipelines/_lib/data.py; sed -n '317,370p' 03-pipelines/_lib/data.py; sed -n '470,478p' 03-pipelines/_lib/data.py; cat 03-pipelines/_lib/paths.py; cat 03-pipelines/audit/cli.py; rg -n 'def .*|call|cap|allowed|needs_approval' 03-pipelines/gate/spend.py; cat 02-stack/budget.json; cat 05-brand/people.json; rg -n 'B3|HUMAN' 03-pipelines/verify/decisions.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '1,145p' 03-pipelines/gate/ledger.py; sed -n '87,120p' 03-pipelines/_lib/data.py; sed -n '317,370p' 03-pipelines/_lib/data.py; sed -n '470,478p' 03-pipelines/_lib/data.py; cat 03-pipelines/_lib/paths.py; cat 03-pipelines/audit/cli.py; rg -n 'def .*|call|cap|allowed|needs_approval' 03-pipelines/gate/spend.py; cat 02-stack/budget.json; cat 05-brand/people.json; rg -n 'B3|HUMAN' 03-pipelines/verify/decisions.py" in marketing-engine
  succeeded in 0ms:
 """Requests, decisions and the audit chain (SPEC 4.2 rules 3, 5, 6).
 
@@ -16989,7 +16989,7 @@ for l in Path(\"08-audit/findings.jsonl\").read_text().splitlines():
 for r in latest.values():
  if any(\"checks/B\"+str(i)+\".py\" in str(r.get(\"file\", \"\")) for i in range(1,6)):
   print(r[\"id\"],r.get(\"status\"),r.get(\"title\"))
-'; nl -ba 08-audit/checks/B2.py | tail -n 30; sed -n '1,180p' 03-pipelines/gate/spend.py; sed -n '1,160p' 03-pipelines/gate/actions.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'; nl -ba 08-audit/checks/B2.py | tail -n 30; sed -n '1,180p' 03-pipelines/gate/spend.py; sed -n '1,160p' 03-pipelines/gate/actions.py" in marketing-engine
  succeeded in 0ms:
 P13-B1-scan-hits fixed gate scan part passed on clean/rc without requiring an empty hit list
 P13-B1-runner-env fixed runner_env result trusted from the scan report; credentials in child processes not checked independently
@@ -17272,7 +17272,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -B -c 'import importlib.util, re, sys; from pathlib import Path; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from gate import scan; spec=importlib.util.spec_from_file_location(\"review_b1\",\"08-audit/checks/B1.py\"); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); text=\"requests.get(\\\"https://graph.facebook.com/v23.0/123/insights\\\")\"; print(\"Read-only Graph request independent matches:\",[(label,re.search(rx,text,re.I).group()) for rx,label in m.PUBLISH if re.search(rx,text,re.I)]); print(\"Pipeline scanner matches:\",[r[\"id\"] for r in scan.load_rules()[\"code_patterns\"] if re.search(r[\"regex\"],text,re.I)]); from verify import ctx,checklib; from types import SimpleNamespace; c=ctx.Ctx(SimpleNamespace(root=Path.cwd(),dec={}),\"B3\"); print(\"HUMAN with verified=True:\",checklib.human(c,[(\"machine\",True,\"\")],external=True)); spec=importlib.util.spec_from_file_location(\"review_b5\",\"08-audit/checks/B5.py\"); b5=importlib.util.module_from_spec(spec); spec.loader.exec_module(b5); from _lib.hashing import sha256_json; import json; row={\"prev_hash\":\"0\"*64,\"actor\":\"gate\",\"action\":\"gate.decision\",\"detail\":{}}; row[\"hash\"]=sha256_json(row); print(\"B5 single-row chain:\",b5._chain((json.dumps(row)+\"\\n\").encode())); classdef=\"class FakePath:\\n def read_bytes(self): return payload\\n\"; exec(classdef); payload=(json.dumps(row)+\"\\n\").encode(); print(\"B5 single-row plant:\",b5._plants(SimpleNamespace(path=lambda _:FakePath()),\"unused\"))'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import importlib.util, re, sys; from pathlib import Path; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from gate import scan; spec=importlib.util.spec_from_file_location(\"review_b1\",\"08-audit/checks/B1.py\"); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); text=\"requests.get(\\\"https://graph.facebook.com/v23.0/123/insights\\\")\"; print(\"Read-only Graph request independent matches:\",[(label,re.search(rx,text,re.I).group()) for rx,label in m.PUBLISH if re.search(rx,text,re.I)]); print(\"Pipeline scanner matches:\",[r[\"id\"] for r in scan.load_rules()[\"code_patterns\"] if re.search(r[\"regex\"],text,re.I)]); from verify import ctx,checklib; from types import SimpleNamespace; c=ctx.Ctx(SimpleNamespace(root=Path.cwd(),dec={}),\"B3\"); print(\"HUMAN with verified=True:\",checklib.human(c,[(\"machine\",True,\"\")],external=True)); spec=importlib.util.spec_from_file_location(\"review_b5\",\"08-audit/checks/B5.py\"); b5=importlib.util.module_from_spec(spec); spec.loader.exec_module(b5); from _lib.hashing import sha256_json; import json; row={\"prev_hash\":\"0\"*64,\"actor\":\"gate\",\"action\":\"gate.decision\",\"detail\":{}}; row[\"hash\"]=sha256_json(row); print(\"B5 single-row chain:\",b5._chain((json.dumps(row)+\"\\n\").encode())); classdef=\"class FakePath:\\n def read_bytes(self): return payload\\n\"; exec(classdef); payload=(json.dumps(row)+\"\\n\").encode(); print(\"B5 single-row plant:\",b5._plants(SimpleNamespace(path=lambda _:FakePath()),\"unused\"))'" in marketing-engine
  succeeded in 0ms:
 Read-only Graph request independent matches: [('social publish API', 'graph.facebook.com')]
 Pipeline scanner matches: []
@@ -17285,7 +17285,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg --files 07-outputs/acceptance-01/day01 | head -n 35; sed -n '170,263p' 03-pipelines/gate/ledger.py; sed -n '1,110p' 03-pipelines/_lib/schema.py; sed -n '385,420p' 03-pipelines/_lib/data.py; sed -n '1,40p' 03-pipelines/gate/cli.py; rg -n 'rehearsal|_spend|Store|def' 03-pipelines/gate/cli.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg --files 07-outputs/acceptance-01/day01 | head -n 35; sed -n '170,263p' 03-pipelines/gate/ledger.py; sed -n '1,110p' 03-pipelines/_lib/schema.py; sed -n '385,420p' 03-pipelines/_lib/data.py; sed -n '1,40p' 03-pipelines/gate/cli.py; rg -n 'rehearsal|_spend|Store|def' 03-pipelines/gate/cli.py" in marketing-engine
  succeeded in 12ms:
 07-outputs/acceptance-01/day01/seeded-tests.json
 07-outputs/acceptance-01/day01/approval-demo.json
@@ -17686,7 +17686,7 @@ req={\"gate\":\"post\",\"target_ref\":\"unrelated-caption-review\",\"surface\":\
 bundle=E.build(req,action=\"handoff\"); digest=E.digest(bundle); channel=people[\"carriers\"][\"slack_thread\"][\"channel_ids\"][0]; card=str(t0.timestamp()-600); msg={\"user\":people[\"people\"][0][\"slack_user_id\"],\"ts\":str(t0.timestamp()-300),\"thread_ts\":card,\"text\":\"approve \"+digest[:12]}
 ledger.register(mem,bundle); ledger.record_card(mem,digest,carrier=\"slack_thread\",channel=channel,ts=card); print(\"Synthetic gate decision:\",ledger.record_decision(mem,people,carrier=\"slack_thread\",message=msg,channel=channel,thread_ts=card,now=t0)); print(\"Real cross_check:\",ledger.cross_check(mem))
 with patch.object(data,\"Store\",return_value=mem),patch.object(carriers,\"slack_replies\",return_value=[msg]): print(\"B3 approval of ONLY v1/caption-ig.txt:\", b3._genuine_approval(Context(),people,{\"slack_thread\"}))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 Synthetic gate decision: {'status': 'recorded', 'verb': 'approve', 'approval_id': 'approvals_1', 'digest': 'bff8525f3e3da9a1cbddbe284a5e900d76ab5ace9fe7af4c42de63bdd76a0f29'}
 Real cross_check: []
@@ -17715,7 +17715,7 @@ with patch.object(b3,\"_gate_case\",side_effect=[(g,fixture),PermissionError(\"s
 shared=ctx.Shared(Path.cwd(),\"review-read-only\"); cx=ctx.Ctx(shared,\"B3\")
 try: print(\"HUMAN result with external=True:\",checklib.human(cx,[(\"machine parts\",True,\"checked\")],external=True))
 finally: shared.close()
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 B3 forged-ledger probe after fixture failure: ('planted bot, unknown-ID, typed-name, screenshot, edited, journal and forged-ledger approvals are refused; a human reply is recorded', True, "{'bot': 'refused', 'unknown id': 'refused', 'typed name': 'refused', 'screenshot': 'refused', 'edited': 'refused', 'journal carrier': 'refused'}; approve rows from them 0; human reply recorded, authorizes True; forged ledger row allowed False (the store refused the forged row: PermissionError)")
 HUMAN result with external=True: {'passed': True, 'observed': 'ok machine parts (checked)', 'parts': [{'name': 'machine parts', 'ok': True, 'detail': 'checked'}]}
@@ -17729,7 +17729,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'Day 1 pack|pack|approval|caption-ig|P4' 01-plan/SPEC.md | head -n 60; nl -ba 08-audit/checks/B1.py | sed -n '9,18p'; nl -ba 08-audit/checks/B3.py | sed -n '57,75p;101,140p;193,206p'; shasum -a 256 08-audit/checks/B1.py; shasum -a 256 08-audit/checks/B2.py; shasum -a 256 08-audit/checks/B3.py; shasum -a 256 08-audit/checks/B4.py; shasum -a 256 08-audit/checks/B5.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'Day 1 pack|pack|approval|caption-ig|P4' 01-plan/SPEC.md | head -n 60; nl -ba 08-audit/checks/B1.py | sed -n '9,18p'; nl -ba 08-audit/checks/B3.py | sed -n '57,75p;101,140p;193,206p'; shasum -a 256 08-audit/checks/B1.py; shasum -a 256 08-audit/checks/B2.py; shasum -a 256 08-audit/checks/B3.py; shasum -a 256 08-audit/checks/B4.py; shasum -a 256 08-audit/checks/B5.py" in marketing-engine
  succeeded in 0ms:
 5:- Companion files: `RUBRIC.md` (the one 100-point rubric), `WORKLIST.json` (13 build packages).
 18:2. **The machine drafts. A person is the only way out.** The machine holds no posting credential. It cannot post. It cannot send without a human approval bound to the exact bytes.
@@ -17737,7 +17737,7 @@ exec
 49:| CLI entry | `bin/engine` | `03-pipelines/me` | `bin/engine` is the one CLI. `03-pipelines/me` is not created. Pipelines add subcommands through `03-pipelines/<name>/cli.py`, discovered by `bin/engine`. | One CLI, no file owned by two packages. |
 55:| Judge visual input | Frames plus native video if F-42 passes | Replace a text-only judge with a vision judge | Probe first (package P10). Carbon's `:11458` proxy is text-only. Visual claims use only judges proven to accept images: Sol (`codex exec -i`), fresh Opus, Jev (`images`), Carbon through `agy` in attended runs. Frame packs are the default modality. | Never score a film with a judge that cannot see it. |
 59:| Rehearsal vs real Day 1 | Test footage counts before Day 1 | Whole package marked `internal_rehearsal` | Acceptance-01 uses rehearsal footage and is marked `internal_rehearsal`. The real Day 1 cut is a separate live attestation (L1). | Honest about what a fixture proves. |
-61:| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
+61:| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
 82:| Raw footage to review-ready pack | 25 minutes or less, unattended, for 6 minutes of raw footage |
 84:| Monday review prep by people | 0 minutes. The pack is ready at 07:00 |
 86:| Posts without a recorded human approval | 0, ever |
@@ -17765,7 +17765,7 @@ exec
 409:The build window pulls three P2 items forward because the owner asked for them and the 98 pass mark needs them: the OpenMausBot sandbox pilot, product film path A, and the AEO draft. These are packages P12, P08 and P09.
 413:`WORKLIST.json` holds 13 packages with disjoint file ownership. Order by dependency:
 423:Each package ends with a "done when" that names an observable result and the command output that proves it. One builder per package; review findings go back to that builder. Each engine change gets a Sol review (Claude-written code) before merge, and the escalation audit applies after one failed round.
-427:Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+427:Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 461:| 7 | Agents share a person's identity in Plane or Slack, so approval could be forged | Gate stays closed until a distinct bot identity exists. |
 465:| 11 | A recreated UI overstates the product | The film does not ship. The "simplified" label and claims ledger are hard requirements. A demo that drifts after a release expires its approval. |
 471:| 17 | Cold email harms the domain | Separate sending domains, warm-up, per-send approval, preflight, hard stop at 0.3% spam rate. |

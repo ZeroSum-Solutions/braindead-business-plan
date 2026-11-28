@@ -1,6 +1,6 @@
 # Review brief: marketing-engine package P06 (Cut pipeline, QC and review pack)
 
-Root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+Root: marketing-engine
 Spec: 01-plan/SPEC.md (section 3.4 P4 lists the review pack). Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLIST.json (id P06). Nothing is committed; use `git status` and read files directly. You are read-only: do not run renders, whisper, torch workers or anything that spends money; read code and outputs.
 
 ## Files owned by P06 (WORKLIST paths point at the main checkout; the same files live under the root above)

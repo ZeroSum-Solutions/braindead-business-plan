@@ -72,6 +72,6 @@ No result in this lane ranks vendors by actual output quality. No current accoun
 
 - `design-sources-ledger.json`: primary-source inventory, retrieval metadata, exact-matched excerpts and file hashes.
 - `design-sources-paper-tools.json`: selected tool definitions exposed in this Codex session, with the live-call limitation stated.
-- Full local harvests: `/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/work/design-sources/harvest/`.
+- Full local harvests: `/Users/zerosum1/Documents/Codex/2026-11-16/can-x20-2/work/design-sources/harvest/`.
 
 Research used local crawl4ai and public web discovery. Paid calls: none. No provider content library was copied into this dossier; the harvests are public documentation and published terms.

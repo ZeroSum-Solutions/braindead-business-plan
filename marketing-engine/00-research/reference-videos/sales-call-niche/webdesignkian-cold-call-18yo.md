@@ -71,7 +71,7 @@ A real call with a real stake, labelled in one line at frame 0, filmed like a ph
 7. Keep audio honest: no music bed under real calls. If we add any, keep it off the call audio.
 
 ## Files
-- Media: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/7321777097431633157.mp4 (and .info.json)
-- Cuts JSON: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/7321777097431633157.cuts.json
-- Poster: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/7321777097431633157.jpg
-- Preview: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/7321777097431633157.preview.mp4
+- Media: marketing-engine/00-research/reference-videos/media/7321777097431633157.mp4 (and .info.json)
+- Cuts JSON: marketing-engine/00-research/reference-videos/measure/7321777097431633157.cuts.json
+- Poster: marketing-engine/00-research/reference-videos/gallery/7321777097431633157.jpg
+- Preview: marketing-engine/00-research/reference-videos/gallery/7321777097431633157.preview.mp4

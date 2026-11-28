@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -26,7 +26,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
  succeeded in 0ms:
      1  ---
      2  name: using-superpowers
@@ -115,7 +115,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la ..' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la ..' in marketing-engine
  succeeded in 0ms:
 total 64
 drwxr-xr-x@ 19 zero-suminc.  staff    608 Nov 19 02:25 .
@@ -139,9 +139,9 @@ drwxr-xr-x@  4 zero-suminc.  staff    128 Nov 19 02:25 sell
 drwxr-xr-x@  3 zero-suminc.  staff     96 Nov 19 02:25 tools
 
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'HG4|HG-4|HUMAN' 01-plan/RUBRIC.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'HG4|HG-4|HUMAN' 01-plan/RUBRIC.md" in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md' in marketing-engine
  succeeded in 0ms:
 01-plan/RUBRIC.md:13:- **Judge method codes.** `CMD` = a command in `08-audit/checks/<ID>.py`, run by `engine verify <ID>`. `FILE` = a file or schema check run by the same command. `PANEL` = the blind multi-model panel of SPEC section 6.3 (Sol, Carbon, Grok, fresh Opus, at least three families, Jev for yes/no). `HUMAN` = a signed decision record from a named person. `ASTRA` = GPT-6.2 Astra reads the evidence files and
 01-plan/RUBRIC.md:27:| HG4 | No billed API | Zero calls to `api.anthropic.com` or `api.openai.com`. Every model call used an allow-listed host. `ANTHROPIC_API_KEY` absent from every child environment. | `A/checks/HG4.json`, `data/runs.jsonl` | CMD (host log audit) |
@@ -224,9 +224,9 @@ exec
     67  Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 08-audit/checks/HG4.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 08-audit/checks/HG4.py' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py ../BRIEF.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py ../BRIEF.md' in marketing-engine
  succeeded in 0ms:
      1  """HG4: zero calls to api.anthropic.com or api.openai.com; every model call on an allowed host; no billed key in a child environment.
      2  The deny and allow lists are the verifier's own (not the audited program's), and the run logs are re-read strictly."""
@@ -595,7 +595,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la 03-pipelines/verify 03-pipelines/_lib 08-audit 08-audit/checks 03-pipelines/tests' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 03-pipelines/verify 03-pipelines/_lib 08-audit 08-audit/checks 03-pipelines/tests' in marketing-engine
  exited 1 in 0ms:
 ls: 03-pipelines/tests: No such file or directory
 03-pipelines/_lib:
@@ -709,9 +709,9 @@ drwxr-xr-x@ 48 zero-suminc.  staff   1536 Nov 19 17:39 __pycache__
 drwxr-xr-x@ 50 zero-suminc.  staff   1600 Nov 19 12:41 reviews
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py ../AGENTS.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py ../AGENTS.md' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 01-plan/RUBRIC.md 1 37' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 01-plan/RUBRIC.md 1 37' in marketing-engine
  succeeded in 0ms:
      1  # zs-agent-business — rules for agents
      2  
@@ -774,7 +774,7 @@ exec
      3  100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
      4  Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
      5  
-     6  Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+     6  Paths are relative to `ME=marketing-engine`.
      7  `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
      8  
      9  ## How scoring works
@@ -808,7 +808,7 @@ exec
     37  
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/ctx.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/ctx.py' in marketing-engine
  succeeded in 0ms:
      1  """What a check sees: one context per run, shared by every check.
      2  
@@ -1165,7 +1165,7 @@ exec
    353      return bool(os.environ.get(name))
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/checklib.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/checklib.py' in marketing-engine
  succeeded in 0ms:
      1  """Shared helpers for the check files in 08-audit/checks/. Everything here reads; nothing writes engine data.
      2  
@@ -1624,7 +1624,7 @@ exec
    455      return (name, not bad, f"{len(evals)} packs authenticated; " + ("; ".join(bad[:4]) or "; ".join(notes[:4])))
 
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'HG4|HG-4|billed|receipt|environment' 08-audit/findings.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'HG4|HG-4|billed|receipt|environment' 08-audit/findings.jsonl" in marketing-engine
  succeeded in 0ms:
 08-audit/findings.jsonl:21:{"fix":"`require_approval` removed. `_receipt_ok` binds action, envelope digest, destination, gate, target and registration to the consumed approval.","id":"P02-B5","package":"P02","severity":"BLOCK","source":"08-audit/reviews/P02-fixes.md","status":"fixed","title":"B-5 sinks.py:96 bypass and no binding","verdict":"Real"}
 08-audit/findings.jsonl:26:{"fix":"`job_id` reconciliation: a duplicate returns the existing row with no sink write or receipt; a different amount is refused.","id":"P02-W2","package":"P02","severity":"WARN","source":"08-audit/reviews/P02-fixes.md","status":"fixed","title":"W-2 spend.py:71 retry adds sink write","verdict":"Real"}
@@ -1681,7 +1681,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 08-audit/findings.jsonl 457 464' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 08-audit/findings.jsonl 457 464' in marketing-engine
  succeeded in 0ms:
    457  {"file":"08-audit/checks/HG4.py","finding_ids":["R319","R129","R676"],"fix":"DENY and ALLOW are now verifier-owned constants in HG4. Audit hosts are case-folded and must be non-empty, not denied and on ALLOW. The raw runs.jsonl pass checks each model_call row's hosts against ALLOW.","id":"P13-HG4-1","package":"P13","severity":"BLOCK","source":"08-audit/checks/reviews/transcripts/audit-carbon-HGa.md; 08-audit/checks/reviews/transcripts/round1-HGa.md; 08-audit/checks/reviews/transcripts/audit-grok-HGa.md","status":"fixed","title":"Allow and deny lists come from the audited program, and empty hosts pass","verdict":"Real"}
    458  {"file":"08-audit/checks/HG4.py","finding_ids":["R130"],"fix":"Both run logs are parsed line by line, and any malformed or non-object line fails the part.","id":"P13-HG4-2","package":"P13","severity":"BLOCK","source":"08-audit/checks/reviews/transcripts/round1-HGa.md","status":"fixed","title":"ctx.jsonl silently drops malformed rows","verdict":"Real"}
@@ -1713,7 +1713,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la AGENTS.md CLAUDE.md 03-pipelines/AGENTS.md 08-audit/AGENTS.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la AGENTS.md CLAUDE.md 03-pipelines/AGENTS.md 08-audit/AGENTS.md' in marketing-engine
  exited 1 in 0ms:
 ls: 03-pipelines/AGENTS.md: No such file or directory
 ls: 08-audit/AGENTS.md: No such file or directory
@@ -1721,7 +1721,7 @@ ls: AGENTS.md: No such file or directory
 ls: CLAUDE.md: No such file or directory
 
 exec
-/bin/zsh -lc 'ls -la 03-pipelines/verify/tests 03-pipelines/_lib/tests 08-audit/acceptance-01/openmausbot/receipts' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 03-pipelines/verify/tests 03-pipelines/_lib/tests 08-audit/acceptance-01/openmausbot/receipts' in marketing-engine
  succeeded in 0ms:
 03-pipelines/_lib/tests:
 total 152
@@ -1761,11 +1761,11 @@ drwxr-xr-x@ 7 zero-suminc.  staff   224 Nov 19 04:17 ..
 -rw-r--r--@ 1 zero-suminc.  staff   578 Nov 19 16:37 g-pilot-closed.txt
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/checklib.py 1 75' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/checklib.py 1 75' in marketing-engine
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep '\"file\":\\s*\"08-audit/checks/HG4.py\"' 08-audit/findings.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep '\"file\":\\s*\"08-audit/checks/HG4.py\"' 08-audit/findings.jsonl" in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/ctx.py 1 255' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/ctx.py 1 255' in marketing-engine
  succeeded in 0ms:
      1  """Shared helpers for the check files in 08-audit/checks/. Everything here reads; nothing writes engine data.
      2  
@@ -2131,13 +2131,13 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/models.py 1 270' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/models.py 1 270' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt' in marketing-engine
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'cmd_json|all_of|def sh|def engine' 03-pipelines/verify/checklib.py 03-pipelines/verify/ctx.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'cmd_json|all_of|def sh|def engine' 03-pipelines/verify/checklib.py 03-pipelines/verify/ctx.py" in marketing-engine
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'HG4|traffic_receipts|_py_hits|billed_keys_present|No billed' 03-pipelines/verify/tests/test_verify.py 03-pipelines/_lib/tests/test_models.py 08-audit/checks/reviews/HG4.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'HG4|traffic_receipts|_py_hits|billed_keys_present|No billed' 03-pipelines/verify/tests/test_verify.py 03-pipelines/_lib/tests/test_models.py 08-audit/checks/reviews/HG4.md" in marketing-engine
  succeeded in 5ms:
      1  # Receipt (d): no api.anthropic.com traffic and no billing key in the child env
      2  # captured 2026-11-19 16:35:15 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
@@ -2152,7 +2152,7 @@ exec
     11  children started: 84; any with a billing variable: 0
     12  
     13  Server process environment, names only (allowlist, no keys):
-    14  server command: al-strip-types server/openmausbot.ts serve --port 18899 --data-dir /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data --no-pair
+    14  server command: al-strip-types server/openmausbot.ts serve --port 18899 --data-dir /Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data --no-pair
     15  allowlist: HOME,LANG,LOGNAME,OMB_UPDATE_CHANNEL,PATH,SHELL,TMPDIR,USER
     16  
     17  Network: connections of the pilot's own process tree (the server, claude_capped.py and the claude child it starts),
@@ -2191,7 +2191,7 @@ exec
 03-pipelines/verify/ctx.py:331:    def all_of(self, parts: list[tuple[str, bool, str]], **kw) -> dict:
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/envsafe.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/envsafe.py' in marketing-engine
  exited 1 in 26ms:
 03-pipelines/verify/tests/test_verify.py:1050:        spec = importlib.util.spec_from_file_location("hg4_under_test", REAL_ROOT / "08-audit" / "checks" / "HG4.py")
 03-pipelines/verify/tests/test_verify.py:1059:        return self.load()._traffic_receipts(ctxmod.Ctx(sh, "HG4"))
@@ -2669,9 +2669,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/tests/test_verify.py 1025 1105' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/tests/test_verify.py 1025 1105' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/models.py 360 460' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/models.py 360 460' in marketing-engine
  succeeded in 6ms:
   1025          _n, ok, d = self.run_part(body, min_tests=1, require=("test_alpha", "test_beta"))
   1026          self.assertFalse(ok, d)
@@ -2756,7 +2756,7 @@ exec
   1105  class RunAllTests(Tmp):
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/ctx.py 272 375' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/ctx.py 272 375' in marketing-engine
  succeeded in 3ms:
    272      def sh(self, argv: list[str], *, timeout: int = 300, cwd: Path | None = None, env: dict | None = None,
    273             cache: bool = True, async_: bool = False) -> Cmd:
@@ -2843,11 +2843,11 @@ exec
 
  succeeded in 9ms:
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'model_call|env_report|hosts' data/runs.jsonl data/_rehearsal/runs.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'model_call|env_report|hosts' data/runs.jsonl data/_rehearsal/runs.jsonl" in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/checklib.py 150 178' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/checklib.py 150 178' in marketing-engine
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'models|audit' 03-pipelines/_lib/builtin_cli.py bin/engine" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'models|audit' 03-pipelines/_lib/builtin_cli.py bin/engine" in marketing-engine
  succeeded in 5ms:
 03-pipelines/_lib/builtin_cli.py:1:"""Built-in `engine` subcommands: db, data, manifest, models, assets, budget, scan, pipelines, test.
 03-pipelines/_lib/builtin_cli.py:19:from . import models as models_mod
@@ -3532,7 +3532,7 @@ data/runs.jsonl:1566:{"created_at": "2026-11-19T13:23:51.613Z", "data": {"backen
 data/runs.jsonl:1569:{"created_at": "2026-11-19T13:23:52.169Z", "data": {"backend": "external", "prompt_chars": 445, "prompt_sha256": "1b517e50d8d4877b9e27d22c12593b4aaf923414e7a65cd781aa4b533e9dd6ec"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 163}, "event": "model_call", "hosts": ["j
 data/runs.jsonl:1572:{"created_at": "2026-11-19T13:23:52.521Z", "data": {"backend": "external", "prompt_chars": 445, "prompt_sha256": "448b3484ef71f44bf083eadcae01717c10071afc6c6b01cd7a4acf86fca6d335"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 163}, "event": "model_call", "hosts": ["j
 data/runs.jsonl:1575:{"created_at": "2026-11-19T13:36:01.001Z", "data": {"backend": "claude", "output_chars": 8400, "output_sha256": "b736170da38ab045d520281d39303c55cdbc7b672dad2f6ce21eb318c65c281e", "prompt_chars": 18291, "prompt_sha256": "0e51b7b26d653d438e5db5b0cd4d90716c678fd59061e974d8e1ceedb6069cac"}, "duration_s": 78.303, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": []
-data/runs.jsonl:1577:{"created_at": "2026-11-19T13:36:05.721Z", "data": {"attempt": 1, "complete": false, "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/cut-drop-97c1209aa0c0-c5c190.log", "missed": [], "model_calls": 0, "new_files": ["day-01/rehearsal-audio.wav", "day-01/rehearsal-session.mp4"], "quiet": false, "scheduled": true, "slot": "drop-97c1209aa0c0", "steps": [{"argv": ["engine", "cu
+data/runs.jsonl:1577:{"created_at": "2026-11-19T13:36:05.721Z", "data": {"attempt": 1, "complete": false, "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/cut-drop-97c1209aa0c0-c5c190.log", "missed": [], "model_calls": 0, "new_files": ["day-01/rehearsal-audio.wav", "day-01/rehearsal-session.mp4"], "quiet": false, "scheduled": true, "slot": "drop-97c1209aa0c0", "steps": [{"argv": ["engine", "cu
 data/runs.jsonl:1579:{"created_at": "2026-11-19T13:36:45.187Z", "data": {"backend": "claude", "output_chars": 4443, "output_sha256": "6bd561d70c618a93307170ba22fd87d39da9e090fa83690e3a77e18e54f2669b", "prompt_chars": 5918, "prompt_sha256": "5c643e07a03d14dcd12928cf502b550bf39dd250cb340bd753b93d918a81b2d8"}, "duration_s": 44.177, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
 data/runs.jsonl:1580:{"created_at": "2026-11-19T13:36:45.537Z", "data": {"backend": "external", "prompt_chars": 8688, "prompt_sha256": "90a784724a15c34ba8f527d3bd9ab1e938985a62af55c167a28fe3d86f02a195"}, "env_report": {"billed_keys_present": false, "external": true}, "event": "model_call", "hosts": ["jev-mcp"], "id": "run_d089c8c829f3f02e8d4b", "idempotency_key": "script-20261119T133442Z-9f1c74:week:call:cad0b991a3108
 data/runs.jsonl:1581:{"created_at": "2026-11-19T13:36:46.017Z", "data": {"backend": "external", "prompt_chars": 8, "prompt_sha256": "e75cf1c052ab8cd4b20013e3e182a6cb8bd1971cf925d04168aab28e9530085b"}, "env_report": {"billed_keys_present": false, "external": true}, "event": "model_call", "hosts": ["127.0.0.1:11434"], "id": "run_81c8330380605bb0c438", "idempotency_key": "script-20261119T133442Z-9f1c74:week:call:c5180d7d
@@ -3776,7 +3776,7 @@ data/runs.jsonl:2019:{"created_at": "2026-11-19T14:03:33.398Z", "data": {"backen
 data/runs.jsonl:2022:{"created_at": "2026-11-19T14:03:33.663Z", "data": {"backend": "external", "prompt_chars": 445, "prompt_sha256": "e9c734bdf97e928a3c7e9ea94423588624345d9b800e80db4343ad316a29ec6c"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 163}, "event": "model_call", "hosts": ["j
 data/runs.jsonl:2025:{"created_at": "2026-11-19T14:03:34.141Z", "data": {"backend": "external", "prompt_chars": 445, "prompt_sha256": "448b3484ef71f44bf083eadcae01717c10071afc6c6b01cd7a4acf86fca6d335"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 163}, "event": "model_call", "hosts": ["j
 data/runs.jsonl:2028:{"created_at": "2026-11-19T14:03:34.431Z", "data": {"backend": "external", "prompt_chars": 445, "prompt_sha256": "1b517e50d8d4877b9e27d22c12593b4aaf923414e7a65cd781aa4b533e9dd6ec"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 163}, "event": "model_call", "hosts": ["j
-data/runs.jsonl:2031:{"created_at": "2026-11-19T14:06:08.561Z", "data": {"attempt": 2, "complete": false, "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/cut-drop-97c1209aa0c0-d3662c.log", "missed": [], "model_calls": 0, "new_files": ["day-01/rehearsal-audio.wav", "day-01/rehearsal-session.mp4"], "quiet": false, "scheduled": true, "slot": "drop-97c1209aa0c0", "steps": [{"argv": ["engine", "cu
+data/runs.jsonl:2031:{"created_at": "2026-11-19T14:06:08.561Z", "data": {"attempt": 2, "complete": false, "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/cut-drop-97c1209aa0c0-d3662c.log", "missed": [], "model_calls": 0, "new_files": ["day-01/rehearsal-audio.wav", "day-01/rehearsal-session.mp4"], "quiet": false, "scheduled": true, "slot": "drop-97c1209aa0c0", "steps": [{"argv": ["engine", "cu
 data/runs.jsonl:2033:{"created_at": "2026-11-19T14:09:45.013Z", "data": {"backend": "agy", "output_chars": 0, "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "prompt_chars": 6679, "prompt_sha256": "9582e20da5142d715e1a4ae83a2d99f00a32c4316fb02f1fb4560035a625dd77"}, "duration_s": 420.046, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "par
 data/runs.jsonl:2034:{"created_at": "2026-11-19T14:09:54.276Z", "data": {"backend": "agy", "output_chars": 0, "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "prompt_chars": 4767, "prompt_sha256": "616b0ec75b509ae3c5c10f4f5ffaf30c5cec33e3bce78fe5f013ae116c5b2a79"}, "duration_s": 420.011, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "par
 data/runs.jsonl:2035:{"created_at": "2026-11-19T14:10:05.892Z", "data": {"backend": "agy", "output_chars": 0, "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "prompt_chars": 5224, "prompt_sha256": "4cb4ad2420a84bce8f5bf9f90539fcb1ae97a87fa32f98ae92b60d6a08dd60ec"}, "duration_s": 420.021, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "par
@@ -3816,12 +3816,12 @@ data/runs.jsonl:2118:{"created_at": "2026-11-19T14:25:23.794Z", "data": {"backen
 data/runs.jsonl:2119:{"created_at": "2026-11-19T14:28:11.334Z", "data": {"backend": "agy", "output_chars": 17143, "output_sha256": "f46a2933495fbcf3e5adb7b0600143e213fdcdac54dd68b39a71f63b4071d9eb", "prompt_chars": 5795, "prompt_sha256": "03287e5912c5de8310b56fb90c61f492d6324e7a6c1d4e45ec56029db08b20ca"}, "duration_s": 558.61, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "
 data/runs.jsonl:2120:{"created_at": "2026-11-19T14:28:19.345Z", "data": {"backend": "agy", "output_chars": 19147, "output_sha256": "57ad0762de52811328e3a5335ba234e1d0cea994dd377c3e22d4f1f027155e2f", "prompt_chars": 5224, "prompt_sha256": "29ecba136208950bf37179ebf5a31c519ac0f832afc9e4f654e157354861503c"}, "duration_s": 483.463, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], 
 data/runs.jsonl:2121:{"created_at": "2026-11-19T14:28:32.532Z", "data": {"backend": "codex", "output_chars": 2206, "output_sha256": "e4b6dd238b878cc7e51c1a5a63f9bd4348fa3b7ad5ef62686433acf01b0f6a19", "prompt_chars": 4767, "prompt_sha256": "4551fff7b1af498854da5c16c7935d9477528f1d4a78acf0c729fe40b18bfbc8"}, "duration_s": 188.707, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
-data/runs.jsonl:2123:{"created_at": "2026-11-19T14:30:06.598Z", "data": {"attempt": 1, "complete": false, "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/brief-2026-11-19-2450be.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19", "steps": [{"argv": ["engine", "plan", "brief", "--date", "2026-11-19", "--post-card"], "error": "engine plan: error: argum
+data/runs.jsonl:2123:{"created_at": "2026-11-19T14:30:06.598Z", "data": {"attempt": 1, "complete": false, "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/brief-2026-11-19-2450be.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19", "steps": [{"argv": ["engine", "plan", "brief", "--date", "2026-11-19", "--post-card"], "error": "engine plan: error: argum
 data/runs.jsonl:2125:{"created_at": "2026-11-19T14:31:34.368Z", "data": {"backend": "codex", "output_chars": 8045, "output_sha256": "79646e34ca5988ff1eeb9b3a1097c2746af57635efb2ba8d83d84d1ff62b59f1", "prompt_chars": 6679, "prompt_sha256": "112c364163c9828299916f72077eb67c6402ee0d9773711e5deb51b5c5aabbdf"}, "duration_s": 203.021, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
 data/runs.jsonl:2126:{"created_at": "2026-11-19T14:32:32.475Z", "data": {"backend": "agy", "output_chars": 8150, "output_sha256": "0002bd336e5e4a5e0d54d45eabf9dc45bee2720dbbfd7086315bdf31e246944c", "prompt_chars": 4767, "prompt_sha256": "4551fff7b1af498854da5c16c7935d9477528f1d4a78acf0c729fe40b18bfbc8"}, "duration_s": 428.654, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "
 data/runs.jsonl:2127:{"created_at": "2026-11-19T14:33:20.503Z", "data": {"backend": "claude", "output_chars": 4491, "output_sha256": "2ed0943abf0dc46933787ef158f52b5c9d319efbfb3d5089d27711ecb8d3a399", "prompt_chars": 11449, "prompt_sha256": "918009cd39262a78bdd150ece7f36fa4b79956b5631e8d11a444cde508b9707b"}, "duration_s": 48.026, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": []
 data/runs.jsonl:2128:{"created_at": "2026-11-19T14:35:21.953Z", "data": {"backend": "agy", "output_chars": 8921, "output_sha256": "d2be422076047b13db3f613d0c423b33172e121e880a5e884ee02383bf571e58", "prompt_chars": 5224, "prompt_sha256": "29ecba136208950bf37179ebf5a31c519ac0f832afc9e4f654e157354861503c"}, "duration_s": 422.604, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "
-data/runs.jsonl:2130:{"created_at": "2026-11-19T14:36:09.907Z", "data": {"attempt": 3, "complete": false, "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/cut-drop-97c1209aa0c0-c6001b.log", "missed": [], "model_calls": 0, "new_files": ["day-01/rehearsal-audio.wav", "day-01/rehearsal-session.mp4"], "quiet": false, "scheduled": true, "slot": "drop-97c1209aa0c0", "steps": [{"argv": ["engine", "cu
+data/runs.jsonl:2130:{"created_at": "2026-11-19T14:36:09.907Z", "data": {"attempt": 3, "complete": false, "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/cut-drop-97c1209aa0c0-c6001b.log", "missed": [], "model_calls": 0, "new_files": ["day-01/rehearsal-audio.wav", "day-01/rehearsal-session.mp4"], "quiet": false, "scheduled": true, "slot": "drop-97c1209aa0c0", "steps": [{"argv": ["engine", "cu
 data/runs.jsonl:2132:{"created_at": "2026-11-19T14:36:16.602Z", "data": {"backend": "claude", "output_chars": 5661, "output_sha256": "57cc2cf63129fcab05057289578717a59a1940251e2d9c4446bd57a9d2edf684", "prompt_chars": 12813, "prompt_sha256": "fca080eedbc275e250a1debea04c39969e913a3ba24f9b9ad5e21050231de52a"}, "duration_s": 54.646, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": []
 data/runs.jsonl:2133:{"created_at": "2026-11-19T14:36:52.280Z", "data": {"backend": "agy", "output_chars": 7872, "output_sha256": "e8449472ed90f05acce83c77134d713d561cd43400444d396b630d46e2783c1c", "prompt_chars": 6679, "prompt_sha256": "112c364163c9828299916f72077eb67c6402ee0d9773711e5deb51b5c5aabbdf"}, "duration_s": 520.936, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "
 data/runs.jsonl:2134:{"created_at": "2026-11-19T14:38:03.791Z", "data": {"backend": "claude", "output_chars": 7731, "output_sha256": "6939ef39d168be2277f4eb4510cd2dfb2be678b7fb49d73637ef76048a80cfbb", "prompt_chars": 15965, "prompt_sha256": "f6f8857dcd5c3eff8e0e1ecebcac379dc8088fe2a396ad916cabe14c9edb3e22"}, "duration_s": 71.507, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": []
@@ -3853,10 +3853,10 @@ data/runs.jsonl:2199:{"created_at": "2026-11-19T14:53:59.035Z", "data": {"backen
 data/runs.jsonl:2202:{"created_at": "2026-11-19T14:55:30.998Z", "data": {"backend": "external", "prompt_chars": 467, "prompt_sha256": "f1963e0e41f481203359059cab16c043a1314df7c716bb3435d5ce638442d88f"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 163}, "error": "JevUnavailable: jev-decid
 data/runs.jsonl:2205:{"created_at": "2026-11-19T14:59:27.745Z", "data": {"backend": "external", "prompt_chars": 467, "prompt_sha256": "f1963e0e41f481203359059cab16c043a1314df7c716bb3435d5ce638442d88f"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 163}, "error": "JevUnavailable: jev-decid
 data/runs.jsonl:2208:{"created_at": "2026-11-19T14:59:49.253Z", "data": {"backend": "external", "prompt_chars": 491, "prompt_sha256": "ad6c2c2b26b6cb6cc57f1e9634f93f37972d84400fe77ba9b5a4e7353a1513a2"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 163}, "event": "model_call", "hosts": ["j
-data/runs.jsonl:2212:{"created_at": "2026-11-19T15:00:07.962Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T0700-e9bff0.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T07:00", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
+data/runs.jsonl:2212:{"created_at": "2026-11-19T15:00:07.962Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T0700-e9bff0.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T07:00", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
 data/runs.jsonl:2214:{"created_at": "2026-11-19T15:01:56.731Z", "data": {"backend": "external", "prompt_chars": 491, "prompt_sha256": "ad6c2c2b26b6cb6cc57f1e9634f93f37972d84400fe77ba9b5a4e7353a1513a2"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 163}, "event": "model_call", "hosts": ["j
 data/runs.jsonl:2217:{"created_at": "2026-11-19T15:04:17.247Z", "data": {"backend": "external", "prompt_chars": 491, "prompt_sha256": "ad6c2c2b26b6cb6cc57f1e9634f93f37972d84400fe77ba9b5a4e7353a1513a2"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 163}, "event": "model_call", "hosts": ["j
-data/runs.jsonl:2220:{"created_at": "2026-11-19T15:06:11.435Z", "data": {"attempt": 4, "complete": false, "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/cut-drop-97c1209aa0c0-50533e.log", "missed": [], "model_calls": 0, "new_files": ["day-01/rehearsal-audio.wav", "day-01/rehearsal-session.mp4"], "quiet": false, "scheduled": true, "slot": "drop-97c1209aa0c0", "steps": [{"argv": ["engine", "cu
+data/runs.jsonl:2220:{"created_at": "2026-11-19T15:06:11.435Z", "data": {"attempt": 4, "complete": false, "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/cut-drop-97c1209aa0c0-50533e.log", "missed": [], "model_calls": 0, "new_files": ["day-01/rehearsal-audio.wav", "day-01/rehearsal-session.mp4"], "quiet": false, "scheduled": true, "slot": "drop-97c1209aa0c0", "steps": [{"argv": ["engine", "cu
 data/runs.jsonl:2223:{"created_at": "2026-11-19T15:06:34.294Z", "data": {"backend": "external", "prompt_chars": 491, "prompt_sha256": "ad6c2c2b26b6cb6cc57f1e9634f93f37972d84400fe77ba9b5a4e7353a1513a2"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 163}, "event": "model_call", "hosts": ["j
 data/runs.jsonl:2226:{"created_at": "2026-11-19T15:08:40.441Z", "data": {"backend": "external", "prompt_chars": 491, "prompt_sha256": "ad6c2c2b26b6cb6cc57f1e9634f93f37972d84400fe77ba9b5a4e7353a1513a2"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 163}, "event": "model_call", "hosts": ["j
 data/runs.jsonl:2229:{"created_at": "2026-11-19T15:11:53.905Z", "data": {"backend": "external", "prompt_chars": 491, "prompt_sha256": "ad6c2c2b26b6cb6cc57f1e9634f93f37972d84400fe77ba9b5a4e7353a1513a2"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 163}, "event": "model_call", "hosts": ["j
@@ -3978,7 +3978,7 @@ data/runs.jsonl:2480:{"created_at": "2026-11-19T15:24:53.869Z", "data": {"backen
 data/runs.jsonl:2481:{"created_at": "2026-11-19T15:26:59.127Z", "data": {"backend": "codex", "output_chars": 6145, "output_sha256": "3481cdfc3a4ccb2542a8597cb251e1d2e4c7cde9aef041d7d9c23d9edce8f075", "prompt_chars": 5570, "prompt_sha256": "c7422af833e990021dee78230c07d2b2d996c3481398ff417994ad0eba4a2738"}, "duration_s": 163.319, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
 data/runs.jsonl:2482:{"created_at": "2026-11-19T15:26:59.660Z", "data": {"backend": "codex", "output_chars": 4485, "output_sha256": "0108dae293b1570f07bdccbd78615e4c789f97080a7a214449c73793efa64f8e", "prompt_chars": 5607, "prompt_sha256": "b5b0394a7c9ec7f1c228d0ac566738d04b1b0fb86667c1a1965b99c86c3e444f"}, "duration_s": 131.542, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
 data/runs.jsonl:2483:{"created_at": "2026-11-19T15:27:44.114Z", "data": {"backend": "codex", "output_chars": 8358, "output_sha256": "27863fd1516c796204b52d6cb9b415a325b342ffcd543c986223bc420c2c2481", "prompt_chars": 5924, "prompt_sha256": "463856d18aa8b827642d2747da5cf01bb04774b65d3d8d57e2d25bab2a1a762f"}, "duration_s": 170.238, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
-data/runs.jsonl:2486:{"created_at": "2026-11-19T15:30:07.845Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T0730-b3a3d0.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T07:30", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
+data/runs.jsonl:2486:{"created_at": "2026-11-19T15:30:07.845Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T0730-b3a3d0.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T07:30", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
 data/runs.jsonl:2487:{"created_at": "2026-11-19T15:30:11.377Z", "data": {"backend": "agy", "output_chars": 7887, "output_sha256": "7d0c642b5aca39cca800c90ebbef18c86540225e0ef901fc98304b8048b8cc1f", "prompt_chars": 5570, "prompt_sha256": "c7422af833e990021dee78230c07d2b2d996c3481398ff417994ad0eba4a2738"}, "duration_s": 355.58, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "p
 data/runs.jsonl:2488:{"created_at": "2026-11-19T15:31:16.166Z", "data": {"backend": "claude", "output_chars": 6785, "output_sha256": "de8fe2e3e100e4b39625da6c842cca3a37d9cb1923bf441a9c297b58238acce1", "prompt_chars": 14388, "prompt_sha256": "4661c20e3ce71e72a0a119d1829c733c31580c9abf0218eb66996d79f6c26554"}, "duration_s": 64.786, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": []
 data/runs.jsonl:2489:{"created_at": "2026-11-19T15:31:16.222Z", "data": {"backend": "external", "prompt_chars": 7, "prompt_sha256": "9a0bae1a61b4430454092fdf5ef9691d9399e9e821fce796b0fc7d2f50cd6f98"}, "env_report": {"billed_keys_present": false, "external": true}, "event": "model_call", "hosts": ["127.0.0.1:11434"], "id": "run_ecd83d993a3a982b94fb", "idempotency_key": "script-20261119T152058Z-4f691a:week:call:c8acdb0e
@@ -4044,7 +4044,7 @@ data/runs.jsonl:2548:{"created_at": "2026-11-19T15:35:36.416Z", "data": {"backen
 data/runs.jsonl:2549:{"created_at": "2026-11-19T15:35:53.127Z", "data": {"backend": "claude", "output_chars": 2459, "output_sha256": "949bf402d42d585341c06ec6eea2c803ee9ff033b14e5981212c2910291608c9", "prompt_chars": 4116, "prompt_sha256": "8a7c2185a17f84b972e1a90f6e67d4d238722755a02bd28f7d30192dedd39c28"}, "duration_s": 16.703, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
 data/runs.jsonl:2550:{"created_at": "2026-11-19T15:36:08.278Z", "data": {"backend": "claude", "output_chars": 2515, "output_sha256": "19230c8aa532fcd5a1045b0319cd12223125668ee13f1b398c5811162aef4d02", "prompt_chars": 6958, "prompt_sha256": "d52b75a43c2da6d6add1152bebf3a767b2501533cb1dca8173a02fc11096d287"}, "duration_s": 15.148, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
 data/runs.jsonl:2551:{"created_at": "2026-11-19T15:36:08.470Z", "data": {"backend": "codex", "output_chars": 3799, "output_sha256": "cc54562b4c626e3ddd0f234163edceba8a3acbc668f11cb1b66e2fa4f39227c0", "prompt_chars": 4830, "prompt_sha256": "6d527986ce6669d5cbf11c6771180db801444db5af100e071f89e96a4d35db65"}, "duration_s": 147.017, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
-data/runs.jsonl:2553:{"created_at": "2026-11-19T15:36:12.756Z", "data": {"attempt": 5, "complete": false, "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/cut-drop-97c1209aa0c0-d35907.log", "missed": [], "model_calls": 0, "new_files": ["day-01/rehearsal-audio.wav", "day-01/rehearsal-session.mp4"], "quiet": false, "scheduled": true, "slot": "drop-97c1209aa0c0", "steps": [{"argv": ["engine", "cu
+data/runs.jsonl:2553:{"created_at": "2026-11-19T15:36:12.756Z", "data": {"attempt": 5, "complete": false, "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/cut-drop-97c1209aa0c0-d35907.log", "missed": [], "model_calls": 0, "new_files": ["day-01/rehearsal-audio.wav", "day-01/rehearsal-session.mp4"], "quiet": false, "scheduled": true, "slot": "drop-97c1209aa0c0", "steps": [{"argv": ["engine", "cu
 data/runs.jsonl:2555:{"created_at": "2026-11-19T15:36:34.358Z", "data": {"backend": "codex", "output_chars": 6459, "output_sha256": "b2022bf00107456d4ae75613af127fd9d376883403502fa7a730265b8afcfeb7", "prompt_chars": 5244, "prompt_sha256": "6da05162fc1f3fa1557770c7159df5cf8a6085eb09584fa973dbb673feb77a5a"}, "duration_s": 130.844, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
 data/runs.jsonl:2556:{"created_at": "2026-11-19T15:38:00.506Z", "data": {"backend": "codex", "output_chars": 3327, "output_sha256": "7c2efbc14cf35a9c45141cf16e02a4974606ed8da57b42521fb778a43945259e", "prompt_chars": 5075, "prompt_sha256": "42418eae70d1f0bdfb2318882a1e7f68b2bf3e071ee85471cf5d05b2575a315f"}, "duration_s": 112.218, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
 data/runs.jsonl:2557:{"created_at": "2026-11-19T15:41:18.774Z", "data": {"backend": "agy", "output_chars": 9162, "output_sha256": "ada6676ac09f9e051aacce2115e39fe47e487346bb487a1dff54c83529fa0e3a", "prompt_chars": 4830, "prompt_sha256": "6d527986ce6669d5cbf11c6771180db801444db5af100e071f89e96a4d35db65"}, "duration_s": 457.324, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "
@@ -4230,7 +4230,7 @@ data/runs.jsonl:4322:{"created_at": "2026-11-19T22:29:53.421Z", "data": {"backen
 data/runs.jsonl:4323:{"created_at": "2026-11-19T22:29:53.646Z", "data": {"backend": "external", "prompt_chars": 1206, "prompt_sha256": "5011d5c76a4f940fa03a4216f94cb73ffaf67625d83294b0d28ce57342e876ef"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 165}, "event": "model_call", "hosts": ["
 data/runs.jsonl:4324:{"created_at": "2026-11-19T22:29:53.956Z", "data": {"backend": "external", "prompt_chars": 1727, "prompt_sha256": "5a663ecdbb6989cc2dbaaf31b8ec39bded4aab9476633f7083aae84ed04cc538"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 165}, "event": "model_call", "hosts": ["
 data/runs.jsonl:4325:{"created_at": "2026-11-19T22:29:54.222Z", "data": {"backend": "external", "prompt_chars": 1746, "prompt_sha256": "e40658f4dd4ee26717ad6bda31972a64f3a6e031eea50a5d57d38c8a8a61eb13"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 165}, "event": "model_call", "hosts": ["
-data/runs.jsonl:4330:{"created_at": "2026-11-19T22:30:07.219Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T1430-e6033b.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T14:30", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
+data/runs.jsonl:4330:{"created_at": "2026-11-19T22:30:07.219Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T1430-e6033b.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T14:30", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
 data/runs.jsonl:4331:{"created_at": "2026-11-19T22:30:13.631Z", "data": {"backend": "claude", "output_chars": 12419, "output_sha256": "474079e69b1ececd16bf069db530977251b92d16cef1cafe360fa1767982a1f3", "prompt_chars": 21336, "prompt_sha256": "aee39111cf6ec2aa7bee09148af62351a14f019826e9842de85b67d3f67d9e99"}, "duration_s": 82.979, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [
 data/runs.jsonl:4333:{"created_at": "2026-11-19T22:30:59.683Z", "data": {"backend": "codex", "output_chars": 1543, "output_sha256": "f7848cad8155c0d5d1d548a66ed1503c0b2f3b0530169f8d8f57104886aaaf59", "prompt_chars": 10628, "prompt_sha256": "20a4766ecf5c4ecc4b82a881e24a3ae34b49bf5cdab4051f24b900b762e22499"}, "duration_s": 65.384, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
 data/runs.jsonl:4334:{"created_at": "2026-11-19T22:31:00.020Z", "data": {"backend": "external", "prompt_chars": 2140, "prompt_sha256": "5a73d0432fe7ef3c9f45eb0421433162b24e0bdd3da906a5d7887ddcfbfd4bd4"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 165}, "event": "model_call", "hosts": ["
@@ -4386,7 +4386,7 @@ data/runs.jsonl:4559:{"created_at": "2026-11-19T22:59:13.011Z", "data": {"backen
 data/runs.jsonl:4560:{"created_at": "2026-11-19T22:59:13.254Z", "data": {"backend": "external", "prompt_chars": 1210, "prompt_sha256": "eb059b4fa71d731c5f33c0913251776389fa2de489f9e73818fa1389aa208489"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 165}, "event": "model_call", "hosts": ["
 data/runs.jsonl:4561:{"created_at": "2026-11-19T22:59:13.587Z", "data": {"backend": "external", "prompt_chars": 1727, "prompt_sha256": "5a663ecdbb6989cc2dbaaf31b8ec39bded4aab9476633f7083aae84ed04cc538"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 165}, "event": "model_call", "hosts": ["
 data/runs.jsonl:4562:{"created_at": "2026-11-19T22:59:13.962Z", "data": {"backend": "external", "prompt_chars": 1746, "prompt_sha256": "e40658f4dd4ee26717ad6bda31972a64f3a6e031eea50a5d57d38c8a8a61eb13"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 165}, "event": "model_call", "hosts": ["
-data/runs.jsonl:4567:{"created_at": "2026-11-19T23:00:07.287Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T1500-0b46ea.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T15:00", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
+data/runs.jsonl:4567:{"created_at": "2026-11-19T23:00:07.287Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T1500-0b46ea.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T15:00", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
 data/runs.jsonl:4568:{"created_at": "2026-11-19T23:00:13.729Z", "data": {"backend": "codex", "output_chars": 1694, "output_sha256": "a7aeec11a5a572be1179ddf50ced500bdca009454a80abd757e00ba6dee3b694", "prompt_chars": 10550, "prompt_sha256": "ba98c64f05d54b593b16a75099883ecada5ca3d6fb8964593304e1bc97fcd02c"}, "duration_s": 59.701, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
 data/runs.jsonl:4569:{"created_at": "2026-11-19T23:00:13.943Z", "data": {"backend": "external", "prompt_chars": 2061, "prompt_sha256": "58ae6185cb4e6b617b46dbe6cd16a13a98c337c355ff840065505a30eafd7524"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 165}, "event": "model_call", "hosts": ["
 data/runs.jsonl:4570:{"created_at": "2026-11-19T23:00:14.255Z", "data": {"backend": "external", "prompt_chars": 1272, "prompt_sha256": "6fba5f893b245b3d2a5fb6c0fb65fa538d7d2fa8f9fee4ee0843988700aff940"}, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "external": true, "kept_vendor_keys": ["TYPESAFE_API_KEY"], "parent_had_billed_key": false, "stripped_count": 165}, "event": "model_call", "hosts": ["
@@ -4438,7 +4438,7 @@ data/runs.jsonl:4694:{"created_at": "2026-11-19T23:25:51.611Z", "data": {"backen
 data/runs.jsonl:4696:{"created_at": "2026-11-19T23:26:49.266Z", "data": {"backend": "agy", "output_chars": 12636, "output_sha256": "8212f4c89aab1cb825260ea377784408f63e06b31bd24cae4e428a492ae6d9de", "prompt_chars": 10172, "prompt_sha256": "08fadb43eab10d7e98a10a96c4e788a1091dca7d13d44feda1f02ef1b5b0ec1e"}, "duration_s": 320.997, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
 data/runs.jsonl:4698:{"created_at": "2026-11-19T23:28:24.957Z", "data": {"backend": "grok", "output_chars": 11644, "output_sha256": "d7ac951e54d22133ae84b023730f4200064b4e3e8a87cd357d50ae2824320cae", "prompt_chars": 10172, "prompt_sha256": "9e6ed01b21dc724acfc3280efd83e7e3e78c19bbc5dfcd9d4825d5ef6828968c"}, "duration_s": 416.715, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": []
 data/runs.jsonl:4700:{"created_at": "2026-11-19T23:29:08.718Z", "data": {"backend": "agy", "output_chars": 12550, "output_sha256": "ca4e337bf18812be1194b5fcc8b675057038c7a5e453ec6d77aa5919eb193970", "prompt_chars": 11102, "prompt_sha256": "c2035e44c7eb6b6f2fd02d56a6291f4ab35b2e370bf90ca22f66f6d1566e3045"}, "duration_s": 428.814, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
-data/runs.jsonl:4704:{"created_at": "2026-11-19T23:30:06.614Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T1530-b1521c.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T15:30", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
+data/runs.jsonl:4704:{"created_at": "2026-11-19T23:30:06.614Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T1530-b1521c.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T15:30", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
 data/runs.jsonl:4705:{"created_at": "2026-11-19T23:32:18.678Z", "data": {"backend": "grok", "output_chars": 15481, "output_sha256": "74b3809820f6fead1490a3124f4138a9a27f0dc39078b20b71181e5d3e6a8823", "prompt_chars": 20690, "prompt_sha256": "60b3feb4cb14091f3f9b4261adfaa140d3467fd0b8cc2dbecd7379c1ede7c655"}, "duration_s": 509.703, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": []
 data/runs.jsonl:4708:{"created_at": "2026-11-19T23:54:02.190Z", "data": {"backend": "external", "prompt_chars": 379, "prompt_sha256": "92e3b390aa94b2a53ba87fd5a5f08608a4f300012eae0969fbc7127a09d4f187"}, "env_report": {"billed_keys_present": false, "external": true}, "event": "model_call", "hosts": ["jev-mcp"], "id": "run_96be284786c967b6ccf5", "idempotency_key": "script-20261119T235402Z-f2cf51:hook-gate-hype:call:cea1
 data/runs.jsonl:4711:{"created_at": "2026-11-19T23:54:02.191Z", "data": {"backend": "external", "prompt_chars": 315, "prompt_sha256": "bdd3d7afe6f15e40e9b1cd70eb96fed4e05821909b4c6575e3ecfd20b122cf3d"}, "env_report": {"billed_keys_present": false, "external": true}, "event": "model_call", "hosts": ["jev-mcp"], "id": "run_702ccfebf7436e535548", "idempotency_key": "script-20261119T235402Z-9e9882:hook-gate-promise:call:c
@@ -4471,7 +4471,7 @@ data/runs.jsonl:4789:{"created_at": "2026-11-19T23:58:46.008Z", "data": {"backen
 data/runs.jsonl:4792:{"created_at": "2026-11-19T23:58:46.009Z", "data": {"backend": "external", "prompt_chars": 2173, "prompt_sha256": "b6447ebadc5a4fe8bb7b36ee39aa4d2d4b1941a0512886d3ce7d246cd2623ba6"}, "env_report": {"billed_keys_present": false, "external": true}, "event": "model_call", "hosts": ["jev-mcp"], "id": "run_1568b107e38972cf1b14", "idempotency_key": "script-20261119T235846Z-65a9cd:hook-gate-supported:cal
 data/runs.jsonl:4795:{"created_at": "2026-11-19T23:58:51.613Z", "data": {"backend": "claude", "output_chars": 0, "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "prompt_chars": 1438, "prompt_sha256": "78862c769cb1410354b7c12fceb1db14d8a69e36f36e396bc81e83aa817cc2f1"}, "duration_s": 0.0, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "pare
 data/runs.jsonl:4798:{"created_at": "2026-11-19T23:58:51.615Z", "data": {"backend": "claude", "output_chars": 145, "output_sha256": "0ce028beb46ad0656092d4c9727635c54bbfc65feecd24aac9fed7c77b8d9e3e", "prompt_chars": 1525, "prompt_sha256": "6f990258cda1037edd799b31305ce727191714f1db3e8405663c62dd9fb8269a"}, "duration_s": 0.0, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "pa
-data/runs.jsonl:4802:{"created_at": "2026-11-20T00:00:06.132Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T1600-a5a144.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T16:00", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
+data/runs.jsonl:4802:{"created_at": "2026-11-20T00:00:06.132Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T1600-a5a144.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T16:00", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
 data/runs.jsonl:4804:{"created_at": "2026-11-20T00:15:56.272Z", "data": {"backend": "external", "prompt_chars": 540, "prompt_sha256": "64ff142b320596741b4da0859ef50d86fbfa34020c0999ec0892bdb900d42d2b"}, "env_report": {"billed_keys_present": false, "external": true}, "event": "model_call", "hosts": ["jev-mcp"], "id": "run_a2776bc9e9d0b902d2c0", "idempotency_key": "intel-20261120T001556Z-6a490c:inbox-route:call:c2bc498c
 data/runs.jsonl:4807:{"created_at": "2026-11-20T00:15:56.274Z", "data": {"backend": "external", "prompt_chars": 542, "prompt_sha256": "0fa02f6dcef64d746282155e306e5768b6fb3bf355f26e279e68cbeac89bda73"}, "env_report": {"billed_keys_present": false, "external": true}, "event": "model_call", "hosts": ["jev-mcp"], "id": "run_0fd58100c4ec6e904223", "idempotency_key": "intel-20261120T001556Z-b01cd7:inbox-route:call:cc2b74f0
 data/runs.jsonl:4810:{"created_at": "2026-11-20T00:18:58.022Z", "data": {"backend": "claude", "output_chars": 0, "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "prompt_chars": 1438, "prompt_sha256": "f1ac6e1e154b5d7a5fa46abb28570f4a1ff9ae6d06edf1ea6ade87722523c082"}, "duration_s": 0.0, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "pare
@@ -4549,7 +4549,7 @@ data/runs.jsonl:4972:{"created_at": "2026-11-20T00:28:26.232Z", "data": {"backen
 data/runs.jsonl:4973:{"created_at": "2026-11-20T00:28:52.823Z", "data": {"backend": "codex", "output_chars": 13675, "output_sha256": "7d48bb9bdba74e3f762670205fbe0d6d515ec16f026ff8a3d3919d21b40d08c2", "prompt_chars": 28258, "prompt_sha256": "4ffdff06b4495fad3a03f4be0addaaeed13f956a7ffb2d6ee101f1f151fdd6e3"}, "duration_s": 183.65, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": []
 data/runs.jsonl:4975:{"created_at": "2026-11-20T00:28:57.052Z", "data": {"backend": "claude", "output_chars": 4399, "output_sha256": "a6b79e9ba80eb4079a877740222275f50a144f60e7385157f9ff7ac6b174d836", "prompt_chars": 5606, "prompt_sha256": "627cdcc7e2a6c880283c3242175fa02f0aacd5f8a8d3b9ce5d680f2011a98a56"}, "duration_s": 30.815, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
 data/runs.jsonl:4976:{"created_at": "2026-11-20T00:29:40.286Z", "data": {"backend": "claude", "output_chars": 4262, "output_sha256": "ec7c34b24effaae603894418f3cdcfd0878977390f81a3ba1d3a196865a0e224", "prompt_chars": 5570, "prompt_sha256": "e4202508ab19622104b5030a12bed032568afd953e70ad02726cca85204e4429"}, "duration_s": 43.23, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], 
-data/runs.jsonl:4982:{"created_at": "2026-11-20T00:30:09.556Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T1630-70715f.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T16:30", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
+data/runs.jsonl:4982:{"created_at": "2026-11-20T00:30:09.556Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T1630-70715f.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T16:30", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
 data/runs.jsonl:4989:{"created_at": "2026-11-20T00:31:01.074Z", "data": {"backend": "claude", "output_chars": 0, "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "prompt_chars": 1438, "prompt_sha256": "17c551543b105ce9a605e75b0b5a408e6109285a05637c0d7adde1e2ce36ba5c"}, "duration_s": 0.0, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "pare
 data/runs.jsonl:4992:{"created_at": "2026-11-20T00:31:01.076Z", "data": {"backend": "claude", "output_chars": 145, "output_sha256": "0ce028beb46ad0656092d4c9727635c54bbfc65feecd24aac9fed7c77b8d9e3e", "prompt_chars": 1525, "prompt_sha256": "f61c35caa2b0144a1780869cc6830da45ad88f260a01311011628837595234a3"}, "duration_s": 0.0, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "pa
 data/runs.jsonl:4995:{"created_at": "2026-11-20T00:31:02.999Z", "data": {"backend": "external", "prompt_chars": 540, "prompt_sha256": "64ff142b320596741b4da0859ef50d86fbfa34020c0999ec0892bdb900d42d2b"}, "env_report": {"billed_keys_present": false, "external": true}, "event": "model_call", "hosts": ["jev-mcp"], "id": "run_8ad747291d8acf1a8030", "idempotency_key": "intel-20261120T003102Z-de59e4:inbox-route:call:c48a903b
@@ -4756,7 +4756,7 @@ data/runs.jsonl:5579:{"created_at": "2026-11-20T00:59:36.202Z", "data": {"backen
 data/runs.jsonl:5581:{"created_at": "2026-11-20T00:59:38.908Z", "data": {"backend": "codex", "output_chars": 166, "output_sha256": "f48fc0bb6c8a43ac841d135eca35c4e959cc736b5bcb0c111a5872d18e5a2eca", "prompt_chars": 1489, "prompt_sha256": "2a53dfc4afa07c51f8763cbd4c4baf9cec0d5bb344256053b72d00931973fc2d"}, "duration_s": 11.31, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "p
 data/runs.jsonl:5583:{"created_at": "2026-11-20T00:59:45.084Z", "data": {"backend": "codex", "output_chars": 133, "output_sha256": "dd8e170b1888a81412e355a34b650570a4f412c0dd4c76bc2a469071000388b7", "prompt_chars": 1230, "prompt_sha256": "32a86cced4ff2a7e456a49c62a13979ad817bbf6fd14777374a517dd57499023"}, "duration_s": 22.639, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "
 data/runs.jsonl:5585:{"created_at": "2026-11-20T00:59:49.075Z", "data": {"backend": "codex", "output_chars": 292, "output_sha256": "41b6a79abaae932ebd66f40fcc3a83f87ed26b1c1247991df0d41aaa00278bb2", "prompt_chars": 2015, "prompt_sha256": "bcc6e9f3edb3ed21d450a70f5de3a74490fd26d546737155f51955bfe9a53310"}, "duration_s": 23.585, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], "
-data/runs.jsonl:5589:{"created_at": "2026-11-20T01:00:06.725Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T1700-2ba614.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T17:00", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
+data/runs.jsonl:5589:{"created_at": "2026-11-20T01:00:06.725Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T1700-2ba614.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T17:00", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
 data/runs.jsonl:5590:{"created_at": "2026-11-20T01:04:07.253Z", "data": {"backend": "agy", "output_chars": 12470, "output_sha256": "d608b42a152233877ddb8a1a564005de9dab857085eef32b5b9e49d03e633320", "prompt_chars": 10551, "prompt_sha256": "7cc4f1d6e36c19560ca96c4f8dd73e9d531caeb4053f5802e0e9d079331a6c7f"}, "duration_s": 335.36, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [], 
 data/runs.jsonl:5592:{"created_at": "2026-11-20T01:04:41.186Z", "data": {"backend": "agy", "output_chars": 13669, "output_sha256": "9738f5a487e78bdc8b0fd95db6fc13898cbfcc067c0c5063f2a515298ad8e552", "prompt_chars": 10731, "prompt_sha256": "77378b366109ed6bb5087978336a9bd53441d37855a51e3eb8c9ddcd74b7aea7"}, "duration_s": 369.256, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
 data/runs.jsonl:5594:{"created_at": "2026-11-20T01:05:28.283Z", "data": {"backend": "grok", "output_chars": 11062, "output_sha256": "4ab9d2c3a263057877dbca19631b5a7fe4ac385d4285d150a7ab14ca5a16b2d4", "prompt_chars": 10731, "prompt_sha256": "277fa1e79e3656c0d601bb63edcb5f556e44d17c632e4aab8c905227e0fe6bfc"}, "duration_s": 416.354, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": []
@@ -4823,7 +4823,7 @@ data/runs.jsonl:5784:{"created_at": "2026-11-20T01:26:23.691Z", "data": {"backen
 data/runs.jsonl:5786:{"created_at": "2026-11-20T01:26:28.424Z", "data": {"backend": "codex", "output_chars": 12649, "output_sha256": "9e644eb45910ef43829ab8ad98b2691910e8b5f862181a27a13ab7962de1556b", "prompt_chars": 24680, "prompt_sha256": "e094892192a9702b21f3ea35b9b540b9c6405fdcc11922a10a8af75c066a546f"}, "duration_s": 116.873, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [
 data/runs.jsonl:5788:{"created_at": "2026-11-20T01:28:57.588Z", "data": {"backend": "agy", "output_chars": 12726, "output_sha256": "b58de5a78dfc3c5de448b10965dbb9cde138784a2e4c7123f993b342206d906a", "prompt_chars": 10709, "prompt_sha256": "3374377a6a65bd6c2019f1ef8c84a074293262be57043d04725c486f238c406c"}, "duration_s": 299.514, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
 data/runs.jsonl:5790:{"created_at": "2026-11-20T01:29:37.970Z", "data": {"backend": "agy", "output_chars": 13126, "output_sha256": "382046a2bb34feb5b597a3d4669701b3c91b1c02cc7df4c99c938b0a1c8f5967", "prompt_chars": 10528, "prompt_sha256": "5934baaa23a88324f67f090d254726f403e87499cf4c99055f96453da1fb08cd"}, "duration_s": 339.772, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": [],
-data/runs.jsonl:5794:{"created_at": "2026-11-20T01:30:06.288Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T1730-d1baef.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T17:30", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
+data/runs.jsonl:5794:{"created_at": "2026-11-20T01:30:06.288Z", "data": {"attempt": 1, "complete": true, "inbox_hash": "absent", "log": "/Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/inbox-2026-11-19T1730-d1baef.log", "missed": [], "model_calls": 0, "quiet": false, "scheduled": true, "slot": "2026-11-19T17:30", "steps": [{"argv": ["engine", "gate", "ingest"], "exit_code": 0, "models": false, "statu
 data/runs.jsonl:5795:{"created_at": "2026-11-20T01:31:38.143Z", "data": {"backend": "grok", "output_chars": 12223, "output_sha256": "d92c1583ef11d234b7c046b76e9c65efe3964ca5f1920405358dea7f9e4f5701", "prompt_chars": 10709, "prompt_sha256": "d337474ddfff5ad6075c828e80ce550e8c5235b911b61a4864949ddfcf563934"}, "duration_s": 460.084, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": []
 data/runs.jsonl:5797:{"created_at": "2026-11-20T01:31:44.308Z", "data": {"backend": "grok", "output_chars": 12747, "output_sha256": "c4559fa38a152aa09e37724922fedfa4670bd4e8cb0da619753ef547adfc5e33", "prompt_chars": 10528, "prompt_sha256": "0c5d9f9f7ee214c48065ef4a96cd3b96b45ee5561a7b38a416cb404aa400e88f"}, "duration_s": 466.111, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": []
 data/runs.jsonl:5799:{"created_at": "2026-11-20T01:32:03.428Z", "data": {"backend": "grok", "output_chars": 11789, "output_sha256": "4cc443b6ebe8dbd7291ef67d1b1c0a011acdd2f7ab69f136d9dd5b8e04d5cae9", "prompt_chars": 24680, "prompt_sha256": "3548a6f738a421993b2b8ff0ec9825fcf7d379a273693a3bc812ebeff498c2bb"}, "duration_s": 451.874, "env_report": {"billed_keys_present": false, "endpoint_hosts": [], "kept_vendor_keys": []
@@ -5401,17 +5401,17 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/tests/test_models.py 1 145' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/tests/test_models.py 1 145' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/tests/test_verify.py 1 95' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/verify/tests/test_verify.py 1 95' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/runlog.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/runlog.py' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py bin/engine 1 180' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py bin/engine 1 180' in marketing-engine
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'def _store|def default_store|class Store|def __init__|initiali|mkdir|open\\(|write|touch' 03-pipelines/_lib/data.py 03-pipelines/_lib/builtin_cli.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'def _store|def default_store|class Store|def __init__|initiali|mkdir|open\\(|write|touch' 03-pipelines/_lib/data.py 03-pipelines/_lib/builtin_cli.py" in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 08-audit/findings.jsonl 627 634' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 08-audit/findings.jsonl 627 634' in marketing-engine
  succeeded in 25ms:
      1  """HG4: host allow-list, banned models, clean child environment, run rows, host audit."""
      2  from __future__ import annotations
@@ -5869,17 +5869,17 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'CONN|IPv6|resolved|billing_vars_in_child_env' 08-audit/checks/K1.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py --grep 'CONN|IPv6|resolved|billing_vars_in_child_env' 08-audit/checks/K1.py" in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/data.py 470 490' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/data.py 470 490' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/data.py 200 254' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/data.py 200 254' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/builtin_cli.py 128 139' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/builtin_cli.py 128 139' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/data.py 88 145' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/data.py 88 145' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/builtin_cli.py 28 40' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 03-pipelines/_lib/builtin_cli.py 28 40' in marketing-engine
  succeeded in 0ms:
 08-audit/checks/K1.py:135:    bill = [r for r in starts if not isinstance(r.get("billing_vars_in_child_env"), list) or r.get("billing_vars_in_child_env")]
 08-audit/checks/K1.py:183:    rm = re.search(r"^resolved: (\{.*\})$", d, re.M)
@@ -6143,7 +6143,7 @@ active_billed_source = '\\''import requests\\nBILLED_ENDPOINT = \"https://'\\'' 
 check('\\''active call via deny-named assignment'\\'', Ctx(code=active_billed_source), True)
 ordinary_billed_source = active_billed_source.replace('\\''BILLED_ENDPOINT'\\'', '\\''ENDPOINT'\\'')
 check('\\''ordinary active billed call control'\\'', Ctx(code=ordinary_billed_source), False)
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 clean control: PASS
 denied IPv4 control: FAIL
@@ -6258,7 +6258,7 @@ check('\\''ordinary active billed call control'\\'', Ctx(code=ordinary_billed_so
 
 check('\\''malformed resolved JSON control'\\'', Ctx(receipt='\\''resolved: {not json}\\n'\\''), False)
 check('\\''empty resolved mapping'\\'', Ctx(receipt='\\''resolved: {}\\n x 127.0.0.1:5->198.51.100.1:443\\n'\\''), True)
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 14ms:
 clean control: PASS
 denied IPv4 control: FAIL
@@ -6281,12 +6281,12 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG4.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG4.py' in marketing-engine
  succeeded in 0ms:
 f011063ea309159e0e2d9e71d86a80731e259fb3d22765eb95670c1c82c0ccaf  08-audit/checks/HG4.py
 
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 08-audit/checks/HG4.py 129 151' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop/rev/safe-read.py 08-audit/checks/HG4.py 129 151' in marketing-engine
  succeeded in 0ms:
    129              dests: list[str] = []
    130              _dests(r, dests)

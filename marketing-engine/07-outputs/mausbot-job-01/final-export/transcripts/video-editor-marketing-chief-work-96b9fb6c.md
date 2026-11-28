@@ -381,7 +381,7 @@ I built v2, and it meets Devin's note. The opening ends at 2.947 s and the quest
 
 **Run** (once, exactly as given): `bin/engine cut revise --day 1 --lane real-footage --local-only --note "tighten the opening to under 3 s and end on the question card"`
 - **Exit code:** 1. The build finished; the 1 is the QC result.
-- **v2 path:** `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v2`. It has 23 files, including `final-9x16.mp4`, and the manifest checks out.
+- **v2 path:** `marketing-engine/07-outputs/real-footage/day01/v2`. It has 23 files, including `final-9x16.mp4`, and the manifest checks out.
 - **Engine output:** `[cut] opening tightened: ['L1', 'L2'] end at 2.95 s (asked: under 3 s)`
 - **End-card check:** passed. The card runs 22.007–26.899 s against a cut length of 26.9 s.
 - **Build time:** 724 s, over the engine's 600 s limit (`within_limit: false`).

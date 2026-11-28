@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -11,7 +11,7 @@ reasoning summaries: none
 session id: 01a1f4a0-47db-7123-a5a7-7db2c5f21aea
 --------
 user
-Read /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P08-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
+Read marketing-engine/08-audit/reviews/P08-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
 codex
 I’ll read the brief, check the requested scope, and return findings with severity, file and line, problem, and fix.
 hook: PreToolUse
@@ -35,15 +35,15 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat 08-audit/reviews/P08-brief.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 08-audit/reviews/P08-brief.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/.system/../superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/.system/../superpowers/SKILL.md' in marketing-engine
  succeeded in 0ms:
 # Review brief: marketing-engine package P08 (Product sales film)
 
-Root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+Root: marketing-engine
 Spec: 01-plan/SPEC.md. Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLIST.json (id P08). Nothing is committed; use `git status` and read the files directly. You are read-only: do not run renders, `bin/engine product build/capture`, browsers or anything that spends credits; read code and outputs.
 
 ## Files owned by P08 (WORKLIST paths point at the main checkout; the same files live under the root above)
@@ -151,15 +151,15 @@ If your harness appears here, read its reference file for special instructions:
 User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take precedence over skills, which in turn override default behavior. Only skip skill workflows or instructions when your human partner has explicitly told you to.
 
  exited 1 in 0ms:
-cat: /Users/zero-suminc./.codex/skills/.system/../superpowers/SKILL.md: No such file or directory
+cat: /Users/zerosum1/.codex/skills/.system/../superpowers/SKILL.md: No such file or directory
 
 exec
-/bin/zsh -lc "rg -n 'marketing-engine|zs-agent-business|ZAB-68|ZAB68' /Users/zero-suminc./.codex/memories/MEMORY.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'marketing-engine|zs-agent-business|ZAB-68|ZAB68' /Users/zerosum1/.codex/memories/MEMORY.md" in marketing-engine
  exited 1 in 0ms:
 exec
-/bin/zsh -lc "pwd && git config --get remote.origin.url && rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g package.json -g '*lock*' -g mise.toml -g .mise.toml . .. ../.." in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "pwd && git config --get remote.origin.url && rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g package.json -g '*lock*' -g mise.toml -g .mise.toml . .. ../.." in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
 ../CLAUDE.md
 ../AGENTS.md
@@ -347,7 +347,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md /Users/zero-suminc./.codex/skills/security-review/SKILL.md /Users/zero-suminc./.codex/skills/typesafe-jev/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md /Users/zerosum1/.codex/skills/security-review/SKILL.md /Users/zerosum1/.codex/skills/typesafe-jev/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: karpathy-guidelines
@@ -658,7 +658,7 @@ Use code for exact calculations, counts, dates, and quote existence. Use pixel d
 
 In Claude Code the tool is `mcp__mishmash-jev__jev_evaluate` (load it with ToolSearch if deferred). In Codex, discover `mcp__mishmash_jev__jev_evaluate` and `mcp__mishmash_jev__jev_list_models`. In Antigravity (`agy`), the server is `mishmash-jev` in `~/.gemini/config/mcp_config.json` (added 2026-10-13). Other harnesses may expose the same suffixes under another server name. The local server ID is `mishmash-jev`; retain this compatibility name.
 
-The adapter at `/Users/zero-suminc./projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
+The adapter at `/Users/zerosum1/projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
 
 ## Shape the judgment
 
@@ -697,7 +697,7 @@ Report the bounded verdict, uncertainty, source IDs, returned model, and unresol
 For connection checks, call model discovery, then one small evaluation covering the needed primitives. For a new rubric, test supported, contradicted, and missing-evidence cases. Preserve exact requests, answers, and usage when the task needs an audit receipt. These checks establish connectivity and fixture behavior, not domain accuracy.
 
 exec
-/bin/zsh -lc 'cat ../AGENTS.md ../BRIEF.md ../plans/v3-launch-plan-jan14.md ../meeting/decisions.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat ../AGENTS.md ../BRIEF.md ../plans/v3-launch-plan-jan14.md ../meeting/decisions.md' in marketing-engine
  succeeded in 0ms:
 # zs-agent-business — rules for agents
 
@@ -960,7 +960,7 @@ Weeks 2 and 6–7 hold Thanksgiving and the holidays, so the canvas build is fro
 "Add customer 3D creation" and "Support long videos" stay in Backlog until ZAB-22 settles the scope.
 
 **Sell head start:** the 2026-11-10 GTM kit at
-`/Users/zero-suminc./Inbox/misc/zs-business/2026-11/gtm-week/` (182 prospects, sequences, 49 audit PDFs,
+`/Users/zerosum1/Inbox/misc/zs-business/2026-11/gtm-week/` (182 prospects, sequences, 49 audit PDFs,
 sales kit, demo script), the live booking page in zs-business and the `/for/*` pages. Old niches are
 context only; targets come from ZAB-50.
 
@@ -1086,7 +1086,7 @@ Appended by plane/decide.sh.
 - 2026-11-17 20:29 ZAB-44: SUPERSEDED in part by ZAB-45: Jan 14 is build complete plus the friends-and-family soft launch; Jan 27 is the public go-live. The Jan 13 go/no-go checks soft-launch readiness. Agency booking goes live earlier. The public campaign date and pilot numbers are open (ZAB-53). (Audit of the recordings by GPT-6.2 Sol, checked by Claude, 2026-11-17.)
 
 exec
-/bin/zsh -lc 'cat 03-pipelines/product/PIPELINE.md 04-agents/roles/product-filmmaker.md && rg --files 07-outputs/acceptance-01/product' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 03-pipelines/product/PIPELINE.md 04-agents/roles/product-filmmaker.md && rg --files 07-outputs/acceptance-01/product' in marketing-engine
  succeeded in 0ms:
 # product
 
@@ -1236,7 +1236,7 @@ planted name and price, fidelity and Jev all pass. Paste its tail as proof.
 07-outputs/acceptance-01/product/scenes.json
 
 exec
-/bin/zsh -lc 'git status --short && wc -l 03-pipelines/product/*.py 03-pipelines/product/tests/test_product.py 06-templates/video/product-v1/* && cat 01-plan/SPEC.md 01-plan/RUBRIC.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'git status --short && wc -l 03-pipelines/product/*.py 03-pipelines/product/tests/test_product.py 06-templates/video/product-v1/* && cat 01-plan/SPEC.md 01-plan/RUBRIC.md' in marketing-engine
  exited 1 in 0ms:
  M .gitignore
  M README.md
@@ -1290,7 +1290,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/product/qc.py && nl -ba 03-pipelines/product/checks.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/product/qc.py && nl -ba 03-pipelines/product/checks.py' in marketing-engine
  succeeded in 0ms:
      1	"""`engine product check`: measure the shipped files and the records, one verdict per rubric id.
      2	
@@ -1701,9 +1701,9 @@ exec
    280	    return {"ok": not fails, "passed": len(checks) - len(fails), "total": len(checks), "failed": fails}
 
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/product/capture.py && nl -ba 03-pipelines/product/plan.py && nl -ba 03-pipelines/product/procs.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/product/capture.py && nl -ba 03-pipelines/product/plan.py && nl -ba 03-pipelines/product/procs.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/product/build.py && nl -ba 03-pipelines/product/render.py && nl -ba 03-pipelines/product/revise.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/product/build.py && nl -ba 03-pipelines/product/render.py && nl -ba 03-pipelines/product/revise.py' in marketing-engine
  succeeded in 0ms:
      1	"""Path A, step 1: capture the real product with agent-browser and `hyperframes capture`.
      2	
@@ -2636,7 +2636,7 @@ exec
    155	    return "\n".join(L)
 
 exec
-/bin/zsh -lc "cat ../BRIEF.md ../AGENTS.md && rg -n 'Product|E1|E2|E3|E4|HG[1-7]|D1|D5|approval|safe.zone|caption' 01-plan/SPEC.md 01-plan/RUBRIC.md && python3 -c 'import json; x=json.load(open(\"01-plan/WORKLIST.json\")); print(json.dumps(x,indent=2) if not isinstance(x,(dict,list)) else \"\"); a=x if isinstance(x,list) else x.get(\"packages\",x.get(\"tasks\",[])); print(json.dumps([i for i in a if i.get(\"id\")==\"P08\"],indent=2))'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat ../BRIEF.md ../AGENTS.md && rg -n 'Product|E1|E2|E3|E4|HG[1-7]|D1|D5|approval|safe.zone|caption' 01-plan/SPEC.md 01-plan/RUBRIC.md && python3 -c 'import json; x=json.load(open(\"01-plan/WORKLIST.json\")); print(json.dumps(x,indent=2) if not isinstance(x,(dict,list)) else \"\"); a=x if isinstance(x,list) else x.get(\"packages\",x.get(\"tasks\",[])); print(json.dumps([i for i in a if i.get(\"id\")==\"P08\"],indent=2))'" in marketing-engine
  succeeded in 0ms:
 # ZS Agent Business — brief
 
@@ -2853,7 +2853,7 @@ into another project's namespace.
 01-plan/RUBRIC.md:85:| E3 | 1 | Name and price render only when `name_approved` and `price_approved` are true. The planted-name test (HG7) fails QC on the unapproved path. Canvas-made claims carry a project ID, export receipt and tool trace, or the claim is absent. | `A/checks/E3.json` | CMD |
 01-plan/RUBRIC.md:86:| E4 | 1 | At least one generative b-roll clip is used in `O/day01/` or `O/product/`. `generate cost` ran first and its output is in the ledger. Manifest holds job ID, model, credits and prompt. Jev finds no person and no UI in the clip. Weekly credit cap recorded. | `O/product/manifest.json`, `data/spend.jsonl`, `A/checks/E4.json` | CMD plus Jev |
 01-plan/RUBRIC.md:100:| G2 | 4 | Warm `.eml` and cold `.eml` plus segment drafts pass `engine email lint` (plain text, one ask, one link at most, named sender, opt-out, postal address on cold, first line built from a public source URL, 150 or 120 words or fewer, no promise, no price). Recipients are fictional `.invalid`. Cold drafts carry `blocked_until: [ZAB-51, ZAB-40, ZAB-41]`. `engine send` is dry-run by default. A real-send test against an inert sink: no approval refused; changed address refused; suppressed recipient refused; one approval sends one message. SPF, DKIM, DMARC and unsubscribe-header preflight runs. Panel (text) passes. | `O/email/`, `A/blind/email/`, `A/checks/G2.json` | CMD plus PANEL |
-01-plan/RUBRIC.md:128:| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+01-plan/RUBRIC.md:128:| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 01-plan/RUBRIC.md:137:| B Gates and approvals | 14 | B1 3, B2 4, B3 3, B4 2, B5 2 |
 01-plan/RUBRIC.md:139:| D Founder video | 24 | D1 2, D2 3, D3 4, D4 3, D5 2, D6 4, D7 3, D8 3 |
 01-plan/RUBRIC.md:140:| E Product film | 8 | E1 3, E2 3, E3 1, E4 1 |
@@ -2893,7 +2893,7 @@ into another project's namespace.
 01-plan/SPEC.md:332:- One rubric, `RUBRIC.md`: 100 points in sections A-K, plus nine hard gates (HG1-HG9). **Pass: 98 or more, every hard gate green, no open BLOCK finding.**
 01-plan/SPEC.md:365:**Blind pack.** The judge sees the asset and the brief it had to meet. It does not see the model, prompts, manifest, QC or iteration history. `engine judge` strips them, lints the pack for vendor and model names, randomises A/B per judge and seals the key until all verdicts lock. For video the pack holds frames at 0, 0.5, 1, 2 s then every 2 s plus every cut and caption boundary, the first three seconds, the final spoken sentence, the timed caption track, the transcript, and loudness numbers. The exact inputs and modalities each judge consumed are recorded. A producer who made neither cut registers each pair.
 01-plan/SPEC.md:404:- **P0, by Sunday 2026-11-22 18:00 (Gate A, Day 1 can run):** doctor, data, ingest and normalise, transcribe, takes, EDL, `daily-v1` with six blocks (`hook-title`, `day-label`, `word-caption`, `lower-third`, `name-reveal`, `end-question`), QC core, review card, human approval read, hand-off, sensitive scan, scripts for Days 1-8, calendar seed, rules lint, gate negative tests, judge-lite, rehearsal, safe-zone check on a real phone.
-01-plan/SPEC.md:427:Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+01-plan/SPEC.md:427:Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 01-plan/SPEC.md:461:| 7 | Agents share a person's identity in Plane or Slack, so approval could be forged | Gate stays closed until a distinct bot identity exists. |
 01-plan/SPEC.md:465:| 11 | A recreated UI overstates the product | The film does not ship. The "simplified" label and claims ledger are hard requirements. A demo that drifts after a release expires its approval. |
 01-plan/SPEC.md:471:| 17 | Cold email harms the domain | Separate sending domains, warm-up, per-send approval, preflight, hard stop at 0.3% spam rate. |
@@ -2905,10 +2905,10 @@ into another project's namespace.
     "title": "Product sales film",
     "goal": "Build the product-film pipeline: Path A captures the real demo (ZAB-39) with `hyperframes capture` and agent-browser, and Opus recreates the UI as HTML with our tokens labelled \"simplified\". Output a 45-75 s 16:9 film, a 15-30 s 9:16 cutdown and a 1:1 render, plus scenes.json, fidelity.md, claims.md and a v2 from a reviewer note with unaffected scenes frame-identical. Name and price render only when approved flags are true. Path B (speaker footage) reuses P06.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/product/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/video/product-v1/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/product/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/product-filmmaker.md"
+      "marketing-engine/03-pipelines/product/",
+      "marketing-engine/06-templates/video/product-v1/",
+      "marketing-engine/07-outputs/acceptance-01/product/",
+      "marketing-engine/04-agents/roles/product-filmmaker.md"
     ],
     "depends_on": [
       "P01",
@@ -2931,7 +2931,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/product/capture.py && nl -ba 03-pipelines/product/plan.py && nl -ba 03-pipelines/product/procs.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/product/capture.py && nl -ba 03-pipelines/product/plan.py && nl -ba 03-pipelines/product/procs.py' in marketing-engine
  succeeded in 0ms:
      1	"""Path A, step 1: capture the real product with agent-browser and `hyperframes capture`.
      2	
@@ -3373,7 +3373,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/product/build.py && nl -ba 03-pipelines/product/render.py && nl -ba 03-pipelines/product/revise.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/product/build.py && nl -ba 03-pipelines/product/render.py && nl -ba 03-pipelines/product/revise.py' in marketing-engine
  succeeded in 0ms:
      1	"""Build the product film set: validate and gate the plan, make the audio beds, render three formats, write the records.
      2	
@@ -3874,7 +3874,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/product/qc.py && nl -ba 03-pipelines/product/fidelity.py && nl -ba 03-pipelines/product/claims.py && nl -ba 03-pipelines/product/jevcheck.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/product/qc.py && nl -ba 03-pipelines/product/fidelity.py && nl -ba 03-pipelines/product/claims.py && nl -ba 03-pipelines/product/jevcheck.py' in marketing-engine
  succeeded in 0ms:
      1	"""`engine product check`: measure the shipped files and the records, one verdict per rubric id.
      2	
@@ -4344,7 +4344,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/product/footage.py && nl -ba 03-pipelines/product/music.py && nl -ba 03-pipelines/product/cli.py && nl -ba 06-templates/video/product-v1/template.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/product/footage.py && nl -ba 03-pipelines/product/music.py && nl -ba 03-pipelines/product/cli.py && nl -ba 06-templates/video/product-v1/template.py' in marketing-engine
  succeeded in 0ms:
      1	"""Path B: put real footage behind the hook, in one command.
      2	
@@ -5135,7 +5135,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/product/tests/test_product.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/product/tests/test_product.py' in marketing-engine
  succeeded in 0ms:
      1	"""Product film pipeline: gates fail on bad input, pure helpers, scene hashing, reviewer notes and the footage swap.
      2	No network, no model, no Higgsfield call, no spend. The ffmpeg tests use a synthetic clip and skip when ffmpeg is absent."""
@@ -5513,7 +5513,7 @@ exec
    374	    unittest.main()
 
 exec
-/bin/zsh -lc "nl -ba 06-templates/video/product-v1/template.py | sed -n '24,178p' && cat 06-templates/video/product-v1/template.json 06-templates/video/product-v1/README.md && cat assets/audio/LICENCES.md 05-brand/brand.json 05-brand/safe-zones.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 06-templates/video/product-v1/template.py | sed -n '24,178p' && cat 06-templates/video/product-v1/template.json 06-templates/video/product-v1/README.md && cat assets/audio/LICENCES.md 05-brand/brand.json 05-brand/safe-zones.json" in marketing-engine
  succeeded in 0ms:
     24	LABEL_LINES = ("SIMPLIFIED RECREATION", "PILOT BUILD  /  INVENTED BUSINESS")
     25	
@@ -6055,7 +6055,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 06-templates/video/product-v1/template.py | sed -n '24,142p'; nl -ba 03-pipelines/product/tests/test_product.py | sed -n '320,380p'; rg -n 'P5|product film|Product film|Path A|Path B|prototype|claims' 01-plan/SPEC.md; rg -n 'P08|product' 01-plan/WORKLIST.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 06-templates/video/product-v1/template.py | sed -n '24,142p'; nl -ba 03-pipelines/product/tests/test_product.py | sed -n '320,380p'; rg -n 'P5|product film|Product film|Path A|Path B|prototype|claims' 01-plan/SPEC.md; rg -n 'P08|product' 01-plan/WORKLIST.json" in marketing-engine
  succeeded in 0ms:
     24	LABEL_LINES = ("SIMPLIFIED RECREATION", "PILOT BUILD  /  INVENTED BUSINESS")
     25	
@@ -6250,10 +6250,10 @@ exec
 122:    "goal": "Build the carousel (six slides at 1080x1350) and cover (1080x1920, title in the centre zone) templates and the stills pipeline, produce one carousel and three covers from a real story beat, and build the Higgsfield b-roll lane: `generate cost` first, job ID, model, credits and prompt in manifest, ledger and ticket, weekly credit cap, no person and no UI in any clip. Produce one b-roll clip for use in the Day 1 or product film.",
 137:    "id": "P08",
 139:    "goal": "Build the product-film pipeline: Path A captures the real demo (ZAB-39) with `hyperframes capture` and agent-browser, and Opus recreates the UI as HTML with our tokens labelled \"simplified\". Output a 45-75 s 16:9 film, a 15-30 s 9:16 cutdown and a 1:1 render, plus scenes.json, fidelity.md, claims.md and a v2 from a reviewer note with unaffected scenes frame-identical. Name and price render only when approved flags are true. Path B (speaker footage) reuses P06.",
-141:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/product/",
-142:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/video/product-v1/",
-143:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/product/",
-144:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/product-filmmaker.md"
+141:      "marketing-engine/03-pipelines/product/",
+142:      "marketing-engine/06-templates/video/product-v1/",
+143:      "marketing-engine/07-outputs/acceptance-01/product/",
+144:      "marketing-engine/04-agents/roles/product-filmmaker.md"
 147:    "done_when": "07-outputs/acceptance-01/product/ holds film-16x9.mp4 (45-75 s), vertical-9x16.mp4 (15-30 s), a 1:1 render, scenes.json, fidelity.md (at least three product states, each behaviour mapped to a capture, build ID and action receipt), claims.md and v2/; `engine product check` passes container and loudness checks, shows the on-screen label \"simplified\", confirms unaffected scenes in v2 are frame-identical to v1, and a planted name or price fails QC while the approved flags are false; Jev finds every fidelity pair consistent. Paste the check output.",
 237:    "depends_on": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10", "P11", "P12"],
 
@@ -6266,7 +6266,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat 07-outputs/acceptance-01/product/capture/receipts.json 07-outputs/acceptance-01/product/capture/hyperframes-capture.json && nl -ba 07-outputs/acceptance-01/product/claims.md && cat 07-outputs/acceptance-01/product/v2/identity.json' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 07-outputs/acceptance-01/product/capture/receipts.json 07-outputs/acceptance-01/product/capture/hyperframes-capture.json && nl -ba 07-outputs/acceptance-01/product/claims.md && cat 07-outputs/acceptance-01/product/v2/identity.json' in marketing-engine
  succeeded in 0ms:
 {
   "build": {
@@ -6706,7 +6706,7 @@ exec
 }
 
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/envsafe.py && nl -ba 06-templates/motion/_tools/hg7.py | sed -n '1,280p' && rg -n 'post|publish|ANTHROPIC_API_KEY|api\\.anthropic\\.com|api\\.openai\\.com|subprocess|requests|urllib|token|password|secret|argv' 03-pipelines/product 06-templates/video/product-v1 -g '*.py' && rg --files assets/product-work assets/product-capture 08-audit | rg 'product|P08|E[1-4]|qc' | head -100" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/envsafe.py && nl -ba 06-templates/motion/_tools/hg7.py | sed -n '1,280p' && rg -n 'post|publish|ANTHROPIC_API_KEY|api\\.anthropic\\.com|api\\.openai\\.com|subprocess|requests|urllib|token|password|secret|argv' 03-pipelines/product 06-templates/video/product-v1 -g '*.py' && rg --files assets/product-work assets/product-capture 08-audit | rg 'product|P08|E[1-4]|qc' | head -100" in marketing-engine
  succeeded in 0ms:
      1	"""Host policy and the cleaned child environment (HG4). Shared by the model adapter, the version
      2	probes and doctor, so every subprocess the engine starts gets the same sanitised environment.
@@ -7076,7 +7076,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat 03-pipelines/_lib/paths.py && nl -ba 03-pipelines/_lib/envsafe.py | sed -n '1,64p' && cat 07-outputs/acceptance-01/product/manifest.json 07-outputs/acceptance-01/product/rights.json && rg -n 'film_sha256|consistent|total|passed|created_at' 07-outputs/acceptance-01/product/jev.json && nl -ba 07-outputs/acceptance-01/product/v2/diff.md && rg --files assets/product-capture/hyperframes | head -35" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 03-pipelines/_lib/paths.py && nl -ba 03-pipelines/_lib/envsafe.py | sed -n '1,64p' && cat 07-outputs/acceptance-01/product/manifest.json 07-outputs/acceptance-01/product/rights.json && rg -n 'film_sha256|consistent|total|passed|created_at' 07-outputs/acceptance-01/product/jev.json && nl -ba 07-outputs/acceptance-01/product/v2/diff.md && rg --files assets/product-capture/hyperframes | head -35" in marketing-engine
  succeeded in 0ms:
 """Engine root and folder map (SPEC 9). Override the root with ZS_ENGINE_ROOT (tests do)."""
 from __future__ import annotations
@@ -7475,7 +7475,7 @@ for a,n in names.items():
         rows.append({\"scene\":s[\"id\"],\"changed\":s[\"id\"] in changed,\"frames\":en-st,\"equal\":x==y and len(x)==en-st,\"different\":sum(i"'!=j for i,j in zip(x,y))})
     print(json.dumps({"aspect":a,"decoded_frames":[len(frames[(v,a)]) for v in ("","v2")],"comparison":rows}))
 print(json.dumps({"jev_film_current":hashlib.sha256((out/"film-16x9.mp4").read_bytes()).hexdigest()==json.loads((out/"jev.json").read_text())["film_sha256"]}))
-'"'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'"'" in marketing-engine
  succeeded in 16640ms:
 {"aspect": "16x9", "decoded_frames": [1950, 1950], "comparison": [{"scene": "s01-hook", "changed": false, "frames": 150, "equal": true, "different": 0}, {"scene": "s02-inbox", "changed": false, "frames": 240, "equal": true, "different": 0}, {"scene": "s03-thread", "changed": false, "frames": 270, "equal": true, "different": 0}, {"scene": "s04-draft", "changed": false, "frames": 300, "equal": true, "different": 0}, {"scene": "s05-approve", "changed": true, "frames": 300, "equal": false, "different": 297}, {"scene": "s06-agents", "changed": false, "frames": 270, "equal": true, "different": 0}, {"scene": "s07-phone", "changed": false, "frames": 240, "equal": true, "different": 0}, {"scene": "s08-close", "changed": false, "frames": 180, "equal": true, "different": 0}]}
 {"aspect": "9x16", "decoded_frames": [750, 750], "comparison": [{"scene": "c01-hook", "changed": false, "frames": 120, "equal": true, "different": 0}, {"scene": "c02-draft", "changed": false, "frames": 180, "equal": true, "different": 0}, {"scene": "c03-approve", "changed": true, "frames": 210, "equal": false, "different": 206}, {"scene": "c04-agents", "changed": false, "frames": 120, "equal": true, "different": 0}, {"scene": "c05-close", "changed": false, "frames": 120, "equal": true, "different": 0}]}
@@ -7487,7 +7487,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'Looks for website|Draft saved|Approved\\.|after 24|source' 07-outputs/acceptance-01/product/capture/dom/agents.txt 07-outputs/acceptance-01/product/fidelity.md && rg -n 'generateBuildId|BUILD_ID|git.*status|git.*diff|content.*hash|createHash' /Users/zero-suminc./projects/zs-business/apps/dashboard/next.config.* && cat 02-stack/versions.lock.json | head -45 && nl -ba 03-pipelines/stills/jevlib.py | sed -n '1,220p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'Looks for website|Draft saved|Approved\\.|after 24|source' 07-outputs/acceptance-01/product/capture/dom/agents.txt 07-outputs/acceptance-01/product/fidelity.md && rg -n 'generateBuildId|BUILD_ID|git.*status|git.*diff|content.*hash|createHash' /Users/zerosum1/projects/zs-business/apps/dashboard/next.config.* && cat 02-stack/versions.lock.json | head -45 && nl -ba 03-pipelines/stills/jevlib.py | sed -n '1,220p'" in marketing-engine
  succeeded in 0ms:
 07-outputs/acceptance-01/product/fidelity.md:52:| B09 | Saving shows a notice (transient; held by the product's own spec) | source: `Draft saved. Approve it to queue it for delivery.` | ok |
 07-outputs/acceptance-01/product/fidelity.md:66:| B12 | Approving shows a notice (transient; held by the product's own spec) | source: `Approved. The reply is queued for delivery.` | ok |
@@ -7700,7 +7700,7 @@ spec=plan.default_scenes()[\"formats\"][\"16x9\"][\"scenes\"][1]
 with patch.object(plan,\"sha256_file\",return_value=\"unchanged\"):
     a=plan.scene_hash(spec,\"16x9\")
 print(json.dumps({\"claims_lines\":len(claims.lines_of(json.loads((out/\"scenes.json\").read_text())))}))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 183ms:
 {"version": "v1", "manifest_output_mismatches": []}
 {"version": "v2", "manifest_output_mismatches": []}
@@ -7716,7 +7716,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg --files assets/generated/broll-01 && rg -n 'broll-01|25e3ae18|ast_7501ab0efcc7ac80ed0b|product-bed' assets/INDEX.json data/spend.jsonl data/assets.jsonl data/runs.jsonl | head -35 && nl -ba /Users/zero-suminc./projects/zs-business/apps/dashboard/next.config.ts | head -62 && git rev-parse --short HEAD && rg -n 'devszerosum|claims-tick|CLAIM' 03-pipelines/_lib/gates.py 03-pipelines/gates -g '*.py'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg --files assets/generated/broll-01 && rg -n 'broll-01|25e3ae18|ast_7501ab0efcc7ac80ed0b|product-bed' assets/INDEX.json data/spend.jsonl data/assets.jsonl data/runs.jsonl | head -35 && nl -ba /Users/zerosum1/projects/zs-business/apps/dashboard/next.config.ts | head -62 && git rev-parse --short HEAD && rg -n 'devszerosum|claims-tick|CLAIM' 03-pipelines/_lib/gates.py 03-pipelines/gates -g '*.py'" in marketing-engine
  exited 2 in 0ms:
 assets/generated/broll-01/create.raw.txt
 assets/generated/broll-01/manifest.json
@@ -7821,7 +7821,7 @@ def inspect(item):
     return {\"version\":ver or \"v1\",\"aspect\":aspect,\"duration\":info[\"format\"][\"duration\"],\"loudness\":loud,\"failed\":[c[\"id\"] for c in cs if not c[\"pass\"]]}
 with ThreadPoolExecutor(max_workers=3) as pool:
     for result in pool.map(inspect,[(v,a) for v in (\"\",\"v2\") for a in build.OUT_NAMES]): print(json.dumps(result),flush=True)
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 617ms:
 {"version": "v1", "aspect": "16x9", "duration": "65.000000", "loudness": {"integrated": -13.9, "true_peak": -4.6}, "failed": []}
 {"version": "v1", "aspect": "9x16", "duration": "25.000000", "loudness": {"integrated": -13.9, "true_peak": -5.1}, "failed": []}
@@ -7835,7 +7835,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat 05-brand/claims.md && cat assets/generated/broll-01/jev-frames.json && nl -ba 07-outputs/acceptance-01/product/v2/identity.json | head -60 && rg --files 03-pipelines | rg 'gate|approv|claims|manifest' && rg -n 'CLAIM|claims' 03-pipelines/approval* 03-pipelines/gate* -g '*.py'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 05-brand/claims.md && cat assets/generated/broll-01/jev-frames.json && nl -ba 07-outputs/acceptance-01/product/v2/identity.json | head -60 && rg --files 03-pipelines | rg 'gate|approv|claims|manifest' && rg -n 'CLAIM|claims' 03-pipelines/approval* 03-pipelines/gate* -g '*.py'" in marketing-engine
  exited 2 in 0ms:
 # Claims
 
@@ -8095,82 +8095,82 @@ print(json.dumps({\"unsupported_result_promise_findings\":plan.scan_scenes(doc)[
 p=Path.cwd()/\"assets/product-capture/mirror\"
 ref=\"/_next/../../outside-mirror.txt\"
 print(json.dumps({\"mirror_untrusted_ref\":ref,\"resolved_sink\":str((p/ref.lstrip(\"/\")).resolve()),\"is_inside_mirror\":(p/ref.lstrip(\"/\")).resolve().is_relative_to(p.resolve())}))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 52ms:
 {"ocr_subprocess_environment": [{"program": "ffmpeg", "has_explicit_env": false, "would_inherit_billed_key": true}, {"program": "tesseract", "has_explicit_env": false, "would_inherit_billed_key": true}]}
 {"unsupported_result_promise_findings": [], "gate_strings_scanned": 1104}
-{"mirror_untrusted_ref": "/_next/../../outside-mirror.txt", "resolved_sink": "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/product-capture/outside-mirror.txt", "is_inside_mirror": false}
+{"mirror_untrusted_ref": "/_next/../../outside-mirror.txt", "resolved_sink": "marketing-engine/assets/product-capture/outside-mirror.txt", "is_inside_mirror": false}
 
 codex
 The read-only media checks pass for all six films, and the current fidelity calculation reports 15/15. The negative probes confirm gaps: empty forged Jev evidence is accepted, three missing capture states leave a passing 9/9 result, and a result promise with an unknown claim ID passes the build gate. I’m finishing the findings list.
 codex
 Read-only review completed. All six films pass container and loudness checks. Decoded frames confirm unaffected v2 scenes are identical. The current human claims tick remains open.
 
-- **BLOCK — [claims.py:75](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/claims.py:75):** The pipeline generates a human tick from arbitrary `claims-tick.json` fields. Revisions also reuse v1’s tick without binding it to revised bytes. **Fix:** require an authenticated human CLAIM approval bound to the film and claims digests; invalidate it after changes.
+- **BLOCK — [claims.py:75](marketing-engine/03-pipelines/product/claims.py:75):** The pipeline generates a human tick from arbitrary `claims-tick.json` fields. Revisions also reuse v1’s tick without binding it to revised bytes. **Fix:** require an authenticated human CLAIM approval bound to the film and claims digests; invalidate it after changes.
 
-- **BLOCK — [qc.py:100](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/qc.py:100):** Claims validation only searches for text fragments. A document containing `evidence ok` passes without claim rows, and any `- [x]` closes the human item. A probe also passed “You will double your bookings in a week” with an unknown claim ID through the build gate. **Fix:** validate structured claims against every rendered line, require resolvable proof, and verify the human approval separately.
+- **BLOCK — [qc.py:100](marketing-engine/03-pipelines/product/qc.py:100):** Claims validation only searches for text fragments. A document containing `evidence ok` passes without claim rows, and any `- [x]` closes the human item. A probe also passed “You will double your bookings in a week” with an unknown claim ID through the build gate. **Fix:** validate structured claims against every rendered line, require resolvable proof, and verify the human approval separately.
 
-- **BLOCK — [qc.py:95](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/qc.py:95):** Jev validation trusts `passed` and the public film hash. A forged result with zero pairs satisfies this check. Capture hashes, probabilities, coverage, and judge provenance are unchecked; only v1’s landscape film is covered. **Fix:** require authenticated judge evidence covering the exact expected pairs and current capture, scene, and film digests for every delivered version and format.
+- **BLOCK — [qc.py:95](marketing-engine/03-pipelines/product/qc.py:95):** Jev validation trusts `passed` and the public film hash. A forged result with zero pairs satisfies this check. Capture hashes, probabilities, coverage, and judge provenance are unchecked; only v1’s landscape film is covered. **Fix:** require authenticated judge evidence covering the exact expected pairs and current capture, scene, and film digests for every delivered version and format.
 
-- **BLOCK — [qc.py:73](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/qc.py:73):** v2 receives container, loudness, label, and identity checks, but no HG7 frame scan, safe-zone check, recorded-film hash check, or claims validation. The revised scene can contain defects that v1’s checks cannot detect. **Fix:** run the complete artifact checks against both versions.
+- **BLOCK — [qc.py:73](marketing-engine/03-pipelines/product/qc.py:73):** v2 receives container, loudness, label, and identity checks, but no HG7 frame scan, safe-zone check, recorded-film hash check, or claims validation. The revised scene can contain defects that v1’s checks cannot detect. **Fix:** run the complete artifact checks against both versions.
 
-- **BLOCK — [checks.py:199](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/checks.py:199):** HG7 delegates to a helper that starts FFmpeg and Tesseract with inherited environments. An in-memory probe confirmed both would inherit `ANTHROPIC_API_KEY`, violating HG4 despite `product.procs` cleaning its own calls. **Fix:** route these subprocesses through the cleaned wrapper, including timeouts and error handling.
+- **BLOCK — [checks.py:199](marketing-engine/03-pipelines/product/checks.py:199):** HG7 delegates to a helper that starts FFmpeg and Tesseract with inherited environments. An in-memory probe confirmed both would inherit `ANTHROPIC_API_KEY`, violating HG4 despite `product.procs` cleaning its own calls. **Fix:** route these subprocesses through the cleaned wrapper, including timeouts and error handling.
 
-- **BLOCK — [capture.py:131](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/capture.py:131):** Capture accepts an arbitrary URL, then saves a draft and clicks “Approve and queue” without verifying a fictional tenant or demo adapter. Every receipt nevertheless declares fictional data. **Fix:** verify the destination and demo mode before mutations; refuse live environments without the required exact-action approval.
+- **BLOCK — [capture.py:131](marketing-engine/03-pipelines/product/capture.py:131):** Capture accepts an arbitrary URL, then saves a draft and clicks “Approve and queue” without verifying a fictional tenant or demo adapter. Every receipt nevertheless declares fictional data. **Fix:** verify the destination and demo mode before mutations; refuse live environments without the required exact-action approval.
 
-- **BLOCK — [capture.py:186](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/capture.py:186):** Mirrored HTML controls filesystem paths. A reference such as `/_next/../../outside-mirror.txt` resolves outside the mirror and can overwrite another file with fetched bytes. **Fix:** normalize and containment-check every destination, reject traversal, and constrain fetched URLs and redirects to the approved origin.
+- **BLOCK — [capture.py:186](marketing-engine/03-pipelines/product/capture.py:186):** Mirrored HTML controls filesystem paths. A reference such as `/_next/../../outside-mirror.txt` resolves outside the mirror and can overwrite another file with fetched bytes. **Fix:** normalize and containment-check every destination, reject traversal, and constrain fetched URLs and redirects to the approved origin.
 
-- **BLOCK — [fidelity.py:78](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/fidelity.py:78):** Missing receipts remove their behaviours from the denominator. Removing thread, agents, and phone receipts produced 9/9 behaviours and three states, satisfying both QC predicates despite missing evidence for shown scenes. **Fix:** derive required states from the delivered scenes and fail every missing receipt or behaviour.
+- **BLOCK — [fidelity.py:78](marketing-engine/03-pipelines/product/fidelity.py:78):** Missing receipts remove their behaviours from the denominator. Removing thread, agents, and phone receipts produced 9/9 behaviours and three states, satisfying both QC predicates despite missing evidence for shown scenes. **Fix:** derive required states from the delivered scenes and fail every missing receipt or behaviour.
 
-- **WARN — [capture.py:76](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/capture.py:76):** Build provenance comes from the local checkout regardless of the captured URL. The Next build ID is randomly generated, and toast evidence reads current source rather than the recorded revision. **Fix:** record the served artifact’s digest and revision, verify their relationship, and evaluate immutable source from that revision.
+- **WARN — [capture.py:76](marketing-engine/03-pipelines/product/capture.py:76):** Build provenance comes from the local checkout regardless of the captured URL. The Next build ID is randomly generated, and toast evidence reads current source rather than the recorded revision. **Fix:** record the served artifact’s digest and revision, verify their relationship, and evaluate immutable source from that revision.
 
-- **WARN — [plan.py:173](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/plan.py:173):** Scene hashes omit font bytes and renderer dependencies. Replacing the licensed font can reuse old cached segments. Audio caching similarly depends only on rounded duration. **Fix:** hash all rendering dependencies and the synthesis recipe, and make forced builds refresh their dependent caches.
+- **WARN — [plan.py:173](marketing-engine/03-pipelines/product/plan.py:173):** Scene hashes omit font bytes and renderer dependencies. Replacing the licensed font can reuse old cached segments. Audio caching similarly depends only on rounded duration. **Fix:** hash all rendering dependencies and the synthesis recipe, and make forced builds refresh their dependent caches.
 
-- **WARN — [checks.py:176](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/checks.py:176):** Identity comparison silently truncates through `zip` and does not validate v2’s scene intervals. A probe with three v1 scenes and two v2 scenes passed both identity checks while leaving the third scene unverified. **Fix:** require matching scene coverage, valid complete timelines, and a changed-scene set derived from the reviewer note.
+- **WARN — [checks.py:176](marketing-engine/03-pipelines/product/checks.py:176):** Identity comparison silently truncates through `zip` and does not validate v2’s scene intervals. A probe with three v1 scenes and two v2 scenes passed both identity checks while leaving the third scene unverified. **Fix:** require matching scene coverage, valid complete timelines, and a changed-scene set derived from the reviewer note.
 
-- **WARN — [identity.json:14](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/identity.json:14):** Saved identity evidence contradicts the current films: it marks every landscape scene different, while fresh decoding confirms all seven unaffected scenes match. `diff.md` repeats the stale results. **Fix:** regenerate both records together and bind them to both film digests.
+- **WARN — [identity.json:14](marketing-engine/07-outputs/acceptance-01/product/v2/identity.json:14):** Saved identity evidence contradicts the current films: it marks every landscape scene different, while fresh decoding confirms all seven unaffected scenes match. `diff.md` repeats the stale results. **Fix:** regenerate both records together and bind them to both film digests.
 
-- **WARN — [checks.py:153](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/checks.py:153):** Safe-zone QC skips hook scenes entirely. The label OCR check establishes text presence, not caption position, so hook captions outside the safe zone escape validation. **Fix:** check text geometry independently of full-bleed footage and include animation-boundary samples.
+- **WARN — [checks.py:153](marketing-engine/03-pipelines/product/checks.py:153):** Safe-zone QC skips hook scenes entirely. The label OCR check establishes text presence, not caption position, so hook captions outside the safe zone escape validation. **Fix:** check text geometry independently of full-bleed footage and include animation-boundary samples.
 
-- **WARN — [build.py:134](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/build.py:134):** After a footage swap, rights and manifest inputs still declare broll-01 as used; E4 checks those declarations rather than actual media. Replacement footage lacks its own complete rights provenance. **Fix:** generate inputs, disclosures, rights, and E4 evidence from the media actually rendered.
+- **WARN — [build.py:134](marketing-engine/03-pipelines/product/build.py:134):** After a footage swap, rights and manifest inputs still declare broll-01 as used; E4 checks those declarations rather than actual media. Replacement footage lacks its own complete rights provenance. **Fix:** generate inputs, disclosures, rights, and E4 evidence from the media actually rendered.
 
-- **WARN — [procs.py:15](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/procs.py:15):** Timeouts terminate the immediate subprocess, without managing descendants. Timing out `npx` can leave renderer processes running. **Fix:** create an owned process group and terminate, escalate, and reap that group on timeout or cancellation.
+- **WARN — [procs.py:15](marketing-engine/03-pipelines/product/procs.py:15):** Timeouts terminate the immediate subprocess, without managing descendants. Timing out `npx` can leave renderer processes running. **Fix:** create an owned process group and terminate, escalate, and reap that group on timeout or cancellation.
 
-- **WARN — [test_product.py:361](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/tests/test_product.py:361):** Label tests inspect HTML strings; other media tests use synthetic clips. The suite does not exercise full QC against forged claims/Jev evidence, missing receipts, truncated timelines, stale evidence, or v2 safety defects. **Fix:** add acceptance tests using existing media fixtures and focused negative tests for each gate above.
+- **WARN — [test_product.py:361](marketing-engine/03-pipelines/product/tests/test_product.py:361):** Label tests inspect HTML strings; other media tests use synthetic clips. The suite does not exercise full QC against forged claims/Jev evidence, missing receipts, truncated timelines, stale evidence, or v2 safety defects. **Fix:** add acceptance tests using existing media fixtures and focused negative tests for each gate above.
 hook: Stop
 hook: Stop Completed
 tokens used
 153,577
 Read-only review completed. All six films pass container and loudness checks. Decoded frames confirm unaffected v2 scenes are identical. The current human claims tick remains open.
 
-- **BLOCK — [claims.py:75](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/claims.py:75):** The pipeline generates a human tick from arbitrary `claims-tick.json` fields. Revisions also reuse v1’s tick without binding it to revised bytes. **Fix:** require an authenticated human CLAIM approval bound to the film and claims digests; invalidate it after changes.
+- **BLOCK — [claims.py:75](marketing-engine/03-pipelines/product/claims.py:75):** The pipeline generates a human tick from arbitrary `claims-tick.json` fields. Revisions also reuse v1’s tick without binding it to revised bytes. **Fix:** require an authenticated human CLAIM approval bound to the film and claims digests; invalidate it after changes.
 
-- **BLOCK — [qc.py:100](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/qc.py:100):** Claims validation only searches for text fragments. A document containing `evidence ok` passes without claim rows, and any `- [x]` closes the human item. A probe also passed “You will double your bookings in a week” with an unknown claim ID through the build gate. **Fix:** validate structured claims against every rendered line, require resolvable proof, and verify the human approval separately.
+- **BLOCK — [qc.py:100](marketing-engine/03-pipelines/product/qc.py:100):** Claims validation only searches for text fragments. A document containing `evidence ok` passes without claim rows, and any `- [x]` closes the human item. A probe also passed “You will double your bookings in a week” with an unknown claim ID through the build gate. **Fix:** validate structured claims against every rendered line, require resolvable proof, and verify the human approval separately.
 
-- **BLOCK — [qc.py:95](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/qc.py:95):** Jev validation trusts `passed` and the public film hash. A forged result with zero pairs satisfies this check. Capture hashes, probabilities, coverage, and judge provenance are unchecked; only v1’s landscape film is covered. **Fix:** require authenticated judge evidence covering the exact expected pairs and current capture, scene, and film digests for every delivered version and format.
+- **BLOCK — [qc.py:95](marketing-engine/03-pipelines/product/qc.py:95):** Jev validation trusts `passed` and the public film hash. A forged result with zero pairs satisfies this check. Capture hashes, probabilities, coverage, and judge provenance are unchecked; only v1’s landscape film is covered. **Fix:** require authenticated judge evidence covering the exact expected pairs and current capture, scene, and film digests for every delivered version and format.
 
-- **BLOCK — [qc.py:73](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/qc.py:73):** v2 receives container, loudness, label, and identity checks, but no HG7 frame scan, safe-zone check, recorded-film hash check, or claims validation. The revised scene can contain defects that v1’s checks cannot detect. **Fix:** run the complete artifact checks against both versions.
+- **BLOCK — [qc.py:73](marketing-engine/03-pipelines/product/qc.py:73):** v2 receives container, loudness, label, and identity checks, but no HG7 frame scan, safe-zone check, recorded-film hash check, or claims validation. The revised scene can contain defects that v1’s checks cannot detect. **Fix:** run the complete artifact checks against both versions.
 
-- **BLOCK — [checks.py:199](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/checks.py:199):** HG7 delegates to a helper that starts FFmpeg and Tesseract with inherited environments. An in-memory probe confirmed both would inherit `ANTHROPIC_API_KEY`, violating HG4 despite `product.procs` cleaning its own calls. **Fix:** route these subprocesses through the cleaned wrapper, including timeouts and error handling.
+- **BLOCK — [checks.py:199](marketing-engine/03-pipelines/product/checks.py:199):** HG7 delegates to a helper that starts FFmpeg and Tesseract with inherited environments. An in-memory probe confirmed both would inherit `ANTHROPIC_API_KEY`, violating HG4 despite `product.procs` cleaning its own calls. **Fix:** route these subprocesses through the cleaned wrapper, including timeouts and error handling.
 
-- **BLOCK — [capture.py:131](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/capture.py:131):** Capture accepts an arbitrary URL, then saves a draft and clicks “Approve and queue” without verifying a fictional tenant or demo adapter. Every receipt nevertheless declares fictional data. **Fix:** verify the destination and demo mode before mutations; refuse live environments without the required exact-action approval.
+- **BLOCK — [capture.py:131](marketing-engine/03-pipelines/product/capture.py:131):** Capture accepts an arbitrary URL, then saves a draft and clicks “Approve and queue” without verifying a fictional tenant or demo adapter. Every receipt nevertheless declares fictional data. **Fix:** verify the destination and demo mode before mutations; refuse live environments without the required exact-action approval.
 
-- **BLOCK — [capture.py:186](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/capture.py:186):** Mirrored HTML controls filesystem paths. A reference such as `/_next/../../outside-mirror.txt` resolves outside the mirror and can overwrite another file with fetched bytes. **Fix:** normalize and containment-check every destination, reject traversal, and constrain fetched URLs and redirects to the approved origin.
+- **BLOCK — [capture.py:186](marketing-engine/03-pipelines/product/capture.py:186):** Mirrored HTML controls filesystem paths. A reference such as `/_next/../../outside-mirror.txt` resolves outside the mirror and can overwrite another file with fetched bytes. **Fix:** normalize and containment-check every destination, reject traversal, and constrain fetched URLs and redirects to the approved origin.
 
-- **BLOCK — [fidelity.py:78](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/fidelity.py:78):** Missing receipts remove their behaviours from the denominator. Removing thread, agents, and phone receipts produced 9/9 behaviours and three states, satisfying both QC predicates despite missing evidence for shown scenes. **Fix:** derive required states from the delivered scenes and fail every missing receipt or behaviour.
+- **BLOCK — [fidelity.py:78](marketing-engine/03-pipelines/product/fidelity.py:78):** Missing receipts remove their behaviours from the denominator. Removing thread, agents, and phone receipts produced 9/9 behaviours and three states, satisfying both QC predicates despite missing evidence for shown scenes. **Fix:** derive required states from the delivered scenes and fail every missing receipt or behaviour.
 
-- **WARN — [capture.py:76](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/capture.py:76):** Build provenance comes from the local checkout regardless of the captured URL. The Next build ID is randomly generated, and toast evidence reads current source rather than the recorded revision. **Fix:** record the served artifact’s digest and revision, verify their relationship, and evaluate immutable source from that revision.
+- **WARN — [capture.py:76](marketing-engine/03-pipelines/product/capture.py:76):** Build provenance comes from the local checkout regardless of the captured URL. The Next build ID is randomly generated, and toast evidence reads current source rather than the recorded revision. **Fix:** record the served artifact’s digest and revision, verify their relationship, and evaluate immutable source from that revision.
 
-- **WARN — [plan.py:173](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/plan.py:173):** Scene hashes omit font bytes and renderer dependencies. Replacing the licensed font can reuse old cached segments. Audio caching similarly depends only on rounded duration. **Fix:** hash all rendering dependencies and the synthesis recipe, and make forced builds refresh their dependent caches.
+- **WARN — [plan.py:173](marketing-engine/03-pipelines/product/plan.py:173):** Scene hashes omit font bytes and renderer dependencies. Replacing the licensed font can reuse old cached segments. Audio caching similarly depends only on rounded duration. **Fix:** hash all rendering dependencies and the synthesis recipe, and make forced builds refresh their dependent caches.
 
-- **WARN — [checks.py:176](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/checks.py:176):** Identity comparison silently truncates through `zip` and does not validate v2’s scene intervals. A probe with three v1 scenes and two v2 scenes passed both identity checks while leaving the third scene unverified. **Fix:** require matching scene coverage, valid complete timelines, and a changed-scene set derived from the reviewer note.
+- **WARN — [checks.py:176](marketing-engine/03-pipelines/product/checks.py:176):** Identity comparison silently truncates through `zip` and does not validate v2’s scene intervals. A probe with three v1 scenes and two v2 scenes passed both identity checks while leaving the third scene unverified. **Fix:** require matching scene coverage, valid complete timelines, and a changed-scene set derived from the reviewer note.
 
-- **WARN — [identity.json:14](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/identity.json:14):** Saved identity evidence contradicts the current films: it marks every landscape scene different, while fresh decoding confirms all seven unaffected scenes match. `diff.md` repeats the stale results. **Fix:** regenerate both records together and bind them to both film digests.
+- **WARN — [identity.json:14](marketing-engine/07-outputs/acceptance-01/product/v2/identity.json:14):** Saved identity evidence contradicts the current films: it marks every landscape scene different, while fresh decoding confirms all seven unaffected scenes match. `diff.md` repeats the stale results. **Fix:** regenerate both records together and bind them to both film digests.
 
-- **WARN — [checks.py:153](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/checks.py:153):** Safe-zone QC skips hook scenes entirely. The label OCR check establishes text presence, not caption position, so hook captions outside the safe zone escape validation. **Fix:** check text geometry independently of full-bleed footage and include animation-boundary samples.
+- **WARN — [checks.py:153](marketing-engine/03-pipelines/product/checks.py:153):** Safe-zone QC skips hook scenes entirely. The label OCR check establishes text presence, not caption position, so hook captions outside the safe zone escape validation. **Fix:** check text geometry independently of full-bleed footage and include animation-boundary samples.
 
-- **WARN — [build.py:134](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/build.py:134):** After a footage swap, rights and manifest inputs still declare broll-01 as used; E4 checks those declarations rather than actual media. Replacement footage lacks its own complete rights provenance. **Fix:** generate inputs, disclosures, rights, and E4 evidence from the media actually rendered.
+- **WARN — [build.py:134](marketing-engine/03-pipelines/product/build.py:134):** After a footage swap, rights and manifest inputs still declare broll-01 as used; E4 checks those declarations rather than actual media. Replacement footage lacks its own complete rights provenance. **Fix:** generate inputs, disclosures, rights, and E4 evidence from the media actually rendered.
 
-- **WARN — [procs.py:15](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/procs.py:15):** Timeouts terminate the immediate subprocess, without managing descendants. Timing out `npx` can leave renderer processes running. **Fix:** create an owned process group and terminate, escalate, and reap that group on timeout or cancellation.
+- **WARN — [procs.py:15](marketing-engine/03-pipelines/product/procs.py:15):** Timeouts terminate the immediate subprocess, without managing descendants. Timing out `npx` can leave renderer processes running. **Fix:** create an owned process group and terminate, escalate, and reap that group on timeout or cancellation.
 
-- **WARN — [test_product.py:361](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/tests/test_product.py:361):** Label tests inspect HTML strings; other media tests use synthetic clips. The suite does not exercise full QC against forged claims/Jev evidence, missing receipts, truncated timelines, stale evidence, or v2 safety defects. **Fix:** add acceptance tests using existing media fixtures and focused negative tests for each gate above.
+- **WARN — [test_product.py:361](marketing-engine/03-pipelines/product/tests/test_product.py:361):** Label tests inspect HTML strings; other media tests use synthetic clips. The suite does not exercise full QC against forged claims/Jev evidence, missing receipts, truncated timelines, stale evidence, or v2 safety defects. **Fix:** add acceptance tests using existing media fixtures and focused negative tests for each gate above.

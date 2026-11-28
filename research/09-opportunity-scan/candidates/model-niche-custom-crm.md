@@ -10,7 +10,7 @@ A CRM shaped for one trade: its fields, stages, reminders and follow-up. Example
 
 ## What we already have
 
-`/Users/zero-suminc./projects/zs-business` is our own business system: CRM, booking, inbox, automations, approvals, owner dashboard, an HTTP API and an MCP adapter (README). It runs on Supabase, Vercel and Resend. Status: implemented, but "pilot data only (the invented Halden & Rowe tenant)" in the README, so no real client uses it yet. Copyright is ours ("All rights reserved"), so there is no AGPL duty. That is the big edge over building on an open-source CRM.
+`/Users/zerosum1/projects/zs-business` is our own business system: CRM, booking, inbox, automations, approvals, owner dashboard, an HTTP API and an MCP adapter (README). It runs on Supabase, Vercel and Resend. Status: implemented, but "pilot data only (the invented Halden & Rowe tenant)" in the README, so no real client uses it yet. Copyright is ours ("All rights reserved"), so there is no AGPL duty. That is the big edge over building on an open-source CRM.
 
 ## Open-source bases (if we did not use ours)
 
@@ -72,10 +72,10 @@ Local, no real data, no contact: configure `zs-business` for one invented trade 
 ## Sources
 
 - Video 1 (The Next New Thing, 44:14): https://www.youtube.com/watch?v=-rcNy4nN2lM
-- Transcript with 30-second time marks: `/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/sources/video1-transcript.txt`
+- Transcript with 30-second time marks: `/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/sources/video1-transcript.txt`
 - GitHub stats: `gh api repos/<owner>/<repo>` and `.../releases`, run 2026-11-19.
 - Google Trends via `pytrends` (US, last 12 months, 2026-11-19). Each number is a relative index inside one group of five terms, not search volume. Compare only inside a group. Trends is a weak signal here: every term is small.
-- Our system: `/Users/zero-suminc./projects/zs-business/README.md`, `NOTICE`
+- Our system: `/Users/zerosum1/projects/zs-business/README.md`, `NOTICE`
 - CRM price anchors (third-party): https://agiled.app/blog/hubspot-pricing
 - Custom CRM build costs (agency blog): https://www.raftlabs.com/blog/crm-development-cost
 - Twenty license text: `gh api repos/twentyhq/twenty/contents/LICENSE`

@@ -1,9 +1,9 @@
 You are a planner defining an extremely ambitious but buildable "marketing machine" and video-production engine for ZS Agent Business, and exactly what DONE looks like. Context:
-Project: ZS Agent Business (repo /Users/zero-suminc./projects/zs-agent-business, Plane project ZAB in ZS LazyGurl; read its BRIEF.md and AGENTS.md first). We are building a "marketing machine" + video-production engine for it, in /Users/zero-suminc./projects/zs-agent-business/marketing-engine. Anchor ticket ZAB-68 "Set up the marketing workflow"; related ZAB-17, 66, 80-86, 97, 99, 107, 40-43, 69, 109. Existing: market/content-pillars-and-scripts.md, .claude/skills/cut-build-video/ (Instagram Edits for Mac MCP 'metapilot-native' connected on Alex's Mac, not this one), research/06-aeo-tools, sell/. Channel plan: daily build-in-public vertical video on IG+TikTok from Day 1 = Mon 2026-11-23, AEO pages, warm then cold email; soft launch 2027-01-14, public 2027-01-27. Video research briefs (read them): /Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/video-briefs/*.md — Greg Isenberg x Louise (Grok Bot + Notion + Tella + VidIQ media machine), Mousebot (open-source Grok Bot copy, the owner calls it "OpenMouse" and started setting it up), Sizzle/Hyper Agent sales-video agent, Cody Schneider paid-ads agent (warehouse + static/UGC ad skills). Hard rules: a person approves every public post, send to a real person and new spend; no new paid subscription without asking; never billed api.anthropic.com/api.openai.com; metered vendors only from ~/.claude/billing-lanes.md OK list; Higgsfield subscription credits are the first media route (log job IDs); Paper MCP may be used for our own design work but NOT inside the canvas product (ToS). Machine: M4 Max 48GB macOS; tools on PATH include higgsfield CLI, claude, codex, agy/carbon, grok-subscription, kimi-k3, codex-deepseek, ffmpeg; skills include hyperframes*, higgsfield-*, media-use, general-video, last30days, 100m-leads/offers, design-taste-frontend, typesafe-jev.
+Project: ZS Agent Business (repo /Users/zerosum1/projects/zs-agent-business, Plane project ZAB in ZS LazyGurl; read its BRIEF.md and AGENTS.md first). We are building a "marketing machine" + video-production engine for it, in marketing-engine. Anchor ticket ZAB-68 "Set up the marketing workflow"; related ZAB-17, 66, 80-86, 97, 99, 107, 40-43, 69, 109. Existing: market/content-pillars-and-scripts.md, .claude/skills/cut-build-video/ (Instagram Edits for Mac MCP 'metapilot-native' connected on Alex's Mac, not this one), research/06-aeo-tools, sell/. Channel plan: daily build-in-public vertical video on IG+TikTok from Day 1 = Mon 2026-11-23, AEO pages, warm then cold email; soft launch 2027-01-14, public 2027-01-27. Video research briefs (read them): marketing-engine/00-research/video-briefs/*.md — Greg Isenberg x Louise (Grok Bot + Notion + Tella + VidIQ media machine), Mousebot (open-source Grok Bot copy, the owner calls it "OpenMouse" and started setting it up), Sizzle/Hyper Agent sales-video agent, Cody Schneider paid-ads agent (warehouse + static/UGC ad skills). Hard rules: a person approves every public post, send to a real person and new spend; no new paid subscription without asking; never billed api.anthropic.com/api.openai.com; metered vendors only from ~/.claude/billing-lanes.md OK list; Higgsfield subscription credits are the first media route (log job IDs); Paper MCP may be used for our own design work but NOT inside the canvas product (ToS). Machine: M4 Max 48GB macOS; tools on PATH include higgsfield CLI, claude, codex, agy/carbon, grok-subscription, kimi-k3, codex-deepseek, ffmpeg; skills include hyperframes*, higgsfield-*, media-use, general-video, last30days, 100m-leads/offers, design-taste-frontend, typesafe-jev.
 
-Research summaries (full files in /Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/):
+Research summaries (full files in marketing-engine/00-research/):
 ### mousebot
-Findings are written to `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/mousebot.md`. Nothing was installed. I used only read-only commands, and I did not commit the file.
+Findings are written to `marketing-engine/00-research/mousebot.md`. Nothing was installed. I used only read-only commands, and I did not commit the file.
 
 **Identity**
 - "Mousebot" and "OpenMouse" are the real project **OpenMausBot** (brand MausBot, formerly OpenGrokBot). The captions misheard "mausbot.com". "Maus" is German for mouse.
@@ -97,7 +97,7 @@ Findings are written to `/Users/zero-suminc./projects/zs-agent-business/marketin
 All fetched 2026-11-19. The report also cites local files.
 
 ### video
-I wrote the full findings to `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/video.md`. Here is the dense summary.
+I wrote the full findings to `marketing-engine/00-research/video.md`. Here is the dense summary.
 
 ## Verdict
 Run the daily video pipeline locally and free. Use paid tools only where they save a human review step. I ran the local chain end to end today. Claims from the briefs and the web that I did not run are marked as claims in the file.
@@ -190,16 +190,16 @@ Run the daily video pipeline locally and free. Use paid tools only where they sa
 5. A Tella trial, which needs approval.
 
 ## Files
-- `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/video.md`
-- `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/video-tests/seedance2-broll-9x16-5s.mp4`
-- `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/video-tests/hyperframes-captioned-test-9x16.mp4`
-- `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/video-tests/hyperframes-captioned-test.index.html`
-- `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/video-tests/rough-cut-pipeline.py`
+- `marketing-engine/00-research/video.md`
+- `marketing-engine/00-research/video-tests/seedance2-broll-9x16-5s.mp4`
+- `marketing-engine/00-research/video-tests/hyperframes-captioned-test-9x16.mp4`
+- `marketing-engine/00-research/video-tests/hyperframes-captioned-test.index.html`
+- `marketing-engine/00-research/video-tests/rough-cut-pipeline.py`
 
 I did not commit the new files. Per the repo rules, docs and research go to `main`, so the parent run should commit them.
 
 ### distribution
-Findings are in `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/distribution.md`. Nothing is committed. I ran no live tests, so every tool claim below comes from vendor docs, not from use. The unverified items are listed in section 9 of that file.
+Findings are in `marketing-engine/00-research/distribution.md`. Nothing is committed. I ran no live tests, so every tool claim below comes from vendor docs, not from use. The unverified items are listed in section 9 of that file.
 
 **Recommended stack: $0 new money**
 - **Scheduler:** Buffer free plan (3 channels: IG, TikTok, YouTube). It has a GraphQL API at https://api.buffer.com, an API key on every plan, an MCP server and a CLI. `createPost` with `mode: addToQueue` accepts a public video URL, so the agent can drop a post in the queue but cannot publish it. That matches the approval rule.
@@ -272,7 +272,7 @@ Findings are in `/Users/zero-suminc./projects/zs-agent-business/marketing-engine
 **Sources:** the full list with dates is in section 10 of the file. They are the Buffer developer docs and API/MCP pages, the Zernio TikTok analytics docs, the Postiz docs, the TikTok, Meta, YouTube and X developer docs, and Google's bulk-sender guidance.
 
 ### intel
-Full findings are in `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/intel.md`. A prototype script and a real scan output sit in `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/intel-prototypes/`. Nothing is committed. The repo has other writers, so the orchestrator should commit it.
+Full findings are in `marketing-engine/00-research/intel.md`. A prototype script and a real scan output sit in `marketing-engine/00-research/intel-prototypes/`. Nothing is committed. The repo has other writers, so the orchestrator should commit it.
 
 **Verdict**
 
@@ -346,7 +346,7 @@ I also add an automatic rules gate on every idea and script. It checks the cut-b
 The Paper MCP failed to connect this session. It isn't needed for this layer.
 
 ### inventory
-Inventory is written to `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/inventory.md` (full table, evidence, gotchas, source URLs). I did not commit it; the environment reports no git repo at the project root.
+Inventory is written to `marketing-engine/00-research/inventory.md` (full table, evidence, gotchas, source URLs). I did not commit it; the environment reports no git repo at the project root.
 
 ## What works today (each checked with a command)
 
@@ -393,4 +393,4 @@ Inventory is written to `/Users/zero-suminc./projects/zs-agent-business/marketin
 
 Sources: https://hyperframes.heygen.com/guides/hyperframes-vs-remotion , https://docs.postiz.com/public-api/introduction , https://developers.tiktok.com/docs/en/content-posting-api-reference-direct-post , https://www.tella.com/docs/mcp-server , https://aisuccesslabjuliangoldie.com/blog/openmausbot/ , https://github.com/milind-soni/OpenMausBot (all fetched 2026-11-19). The Postiz, TikTok and Tella details are from docs plus third-party guides, and the OpenMausBot review is a promotional blog.
 
-Write a spec with: (1) the outcome and the bar (world-class quality, not generic AI slop; think top build-in-public founders and top motion-design studios), (2) the system: agents/roles and which model does what (play every model to its strength: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5, GPT-6.1 Sol, GPT-6.2 Astra, Gemini 4 Carbon, Gemini 3.8 Flash, Grok, Kimi K3, DeepSeek V4.1 Flash, TypeSafe Jev), tools per step, data model, schedules, approval gates, learning loop, (3) feature list with priority, (4) a DONE definition: a 100-point weighted rubric of observable, testable criteria, each with the exact check/command/artifact that proves it, including REAL example outputs that must exist (e.g. rendered Day-1 video cut from real or test footage with captions and motion graphics, a week of scripts, a generated product/sales video, carousel/cover stills, an AEO page draft, warm and cold email drafts, a research digest, a populated content calendar, an analytics dashboard page) and a quality gate (blind multi-model judge scores, human-approval artefacts). The machine passes at 98/100. (5) explicit non-goals and risks. Be concrete about file paths under /Users/zero-suminc./projects/zs-agent-business/marketing-engine. Must respect the hard rules (no public posts/sends/new spend without a person).
+Write a spec with: (1) the outcome and the bar (world-class quality, not generic AI slop; think top build-in-public founders and top motion-design studios), (2) the system: agents/roles and which model does what (play every model to its strength: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5, GPT-6.1 Sol, GPT-6.2 Astra, Gemini 4 Carbon, Gemini 3.8 Flash, Grok, Kimi K3, DeepSeek V4.1 Flash, TypeSafe Jev), tools per step, data model, schedules, approval gates, learning loop, (3) feature list with priority, (4) a DONE definition: a 100-point weighted rubric of observable, testable criteria, each with the exact check/command/artifact that proves it, including REAL example outputs that must exist (e.g. rendered Day-1 video cut from real or test footage with captions and motion graphics, a week of scripts, a generated product/sales video, carousel/cover stills, an AEO page draft, warm and cold email drafts, a research digest, a populated content calendar, an analytics dashboard page) and a quality gate (blind multi-model judge scores, human-approval artefacts). The machine passes at 98/100. (5) explicit non-goals and risks. Be concrete about file paths under marketing-engine. Must respect the hard rules (no public posts/sends/new spend without a person).

@@ -10,7 +10,7 @@ Origin: Codex thread 01a14a25 (2026-10-17). Related real work: Shopify, Lightspe
 
 ## Links
 
-- Codex offers note (offer 2): /Users/zero-suminc./Inbox/notes/_unassigned/2026-10/2026-10-17-cloudflare-local-business-offers.md
+- Codex offers note (offer 2): /Users/zerosum1/Inbox/notes/_unassigned/2026-10/2026-10-17-cloudflare-local-business-offers.md
 - Docling (PDF and doc parsing): https://github.com/docling-project/docling
 
 ## Licence and repo health (gh read-only, 2026-11-19)

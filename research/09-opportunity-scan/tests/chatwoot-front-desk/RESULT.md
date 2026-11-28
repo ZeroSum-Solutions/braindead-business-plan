@@ -6,10 +6,10 @@
 
 **Would we sell it?** Not "Chatwoot". Yes to a "website chat front desk" as a small add-on to the Launch Kit and Care plan, where our FAQ bot is the product and the inbox is the plumbing. Details in "Verdict" below.
 
-Folder: `/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/chatwoot-front-desk/`
+Folder: `/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/chatwoot-front-desk/`
 
 ## What was tested
-- Software: `chatwoot/chatwoot:latest` = v4.20.0 (`GET /api` returned `"version":"4.20.0"`), shallow clone of `github.com/chatwoot/chatwoot` at commit `560483b` (2026-11-19) in `/Users/zero-suminc./projects/tools/third-party/chatwoot`. Official file `docker-compose.production.yaml`, run in OrbStack as compose project `cwtest`. Plan: `community` (`ChatwootHub.pricing_plan`).
+- Software: `chatwoot/chatwoot:latest` = v4.20.0 (`GET /api` returned `"version":"4.20.0"`), shallow clone of `github.com/chatwoot/chatwoot` at commit `560483b` (2026-11-19) in `/Users/zerosum1/projects/tools/third-party/chatwoot`. Official file `docker-compose.production.yaml`, run in OrbStack as compose project `cwtest`. Plan: `community` (`ChatwootHub.pricing_plan`).
 - Business: Zero Sum Solutions. The FAQ (`faq.md`) is demo content built from BRIEF.md facts (Launch Kit $1,500 / $750, Care $99, Solo $49 / Pro $99, 14-day refund, Jan 14 / Jan 27 launch). Four answers (Q9, Q11, Q14, Q15) are invented for the test and marked "demo" in the file. It is not published policy.
 - Inbox: web widget "Zero Sum Web Chat (test)" on a local page (`page/index.html`, served on 127.0.0.1:8099).
 - Bot: `bot.py` (about 90 lines of Python, standard library only). Chatwoot sends each new visitor message to it as a webhook (Agent Bot, `outgoing_url`). The bot calls `claude -p --model claude-haiku-5-5` (Max subscription lane, no tools, FAQ in the system prompt). The model returns JSON: `answer` or `handoff`. On `answer` the bot posts the reply through the Chatwoot API. On `handoff` it posts a fixed text, adds a private note with the reason, and sets the conversation to `open` (a person's queue). Handoff text is fixed code, so the bot cannot invent an answer when it hands off. A regex ("person", "human", "representative"...) hands off without calling the model.

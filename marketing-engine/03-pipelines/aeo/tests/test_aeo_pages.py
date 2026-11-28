@@ -194,5 +194,38 @@ class Claims(unittest.TestCase):
                 self.assertIn(claimcheck.fingerprint(c), jev, f"{p['slug']} {c['id']} has no Jev answer for its current wording")
 
 
+
+class OrgArgument(unittest.TestCase):
+    """`--org <path>` swaps the Organization file; with no path the org.json beside pagebuild.py stays the default."""
+    def setUp(self):
+        self._t = tempfile.TemporaryDirectory()
+        self.addCleanup(self._t.cleanup)
+        self.dir = Path(self._t.name)
+        self._orig = pagebuild.ORG_FILE
+        self.addCleanup(setattr, pagebuild, "ORG_FILE", self._orig)
+
+    def test_default_is_the_shipped_file(self):
+        self.assertEqual(pagebuild.load_org(), pagebuild.load_org(pagebuild.ORG_FILE))
+
+    def test_custom_file_is_used(self):
+        org = copy.deepcopy(ORG)
+        org["site"] = "https://custom.example"
+        f = self.dir / "o.json"
+        f.write_text(__import__("json").dumps(org), encoding="utf-8")
+        pagebuild.use_org(f)
+        self.assertEqual(pagebuild.load_org()["site"], "https://custom.example")
+
+    def test_none_keeps_default(self):
+        pagebuild.use_org(None)
+        self.assertEqual(pagebuild.ORG_FILE, self._orig)
+
+    def test_unsafe_paths_are_refused(self):
+        bad = self.dir / "bad.json"
+        bad.write_text("[1]", encoding="utf-8")
+        for p in (self.dir, self.dir / "missing.json", bad):
+            with self.assertRaises(pagebuild.PageError):
+                pagebuild.use_org(p)
+        self.assertEqual(pagebuild.ORG_FILE, self._orig)
+
 if __name__ == "__main__":
     unittest.main()

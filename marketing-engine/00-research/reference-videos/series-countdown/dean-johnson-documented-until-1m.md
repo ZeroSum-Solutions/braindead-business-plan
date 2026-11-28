@@ -10,8 +10,8 @@ Study only. Local and private. Media is git-ignored and never republished. Techn
 - Views 899,805 | Likes 32,478 (3.61%) | Comments about 1,200
 - Creator median views 96,000 (7 uploads) so outlier_x = 9.4
 - Bucket: series-countdown
-- Local media: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/zuabKT1sPEc.mp4
-- Cut data: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/zuabKT1sPEc.cuts.json
+- Local media: marketing-engine/00-research/reference-videos/media/zuabKT1sPEc.mp4
+- Cut data: marketing-engine/00-research/reference-videos/measure/zuabKT1sPEc.cuts.json
 - Transcript: not available. YouTube returned HTTP 429 on the caption download three times (watch script with --no-whisper, then yt-dlp). Everything below comes from frames, the chapter list in the info.json and the burned-in captions. Spoken words are not quoted.
 
 ## Why it works (one line)
@@ -91,5 +91,5 @@ Reflection talk with a quiet 2-3 line caption, a 20 s and an 11 s hold, a black 
 7. **Black frame, then a joke tag.** End on 1 s of black, then a throwaway archive clip with a tiny "Like and / Subscribe"-style lower-third (ours: "day N tomorrow"). Sets up the countdown without a hard CTA.
 
 ## Files
-- Poster: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/zuabKT1sPEc.jpg (hook frame at 1.2 s, 960 px, 33 KB)
-- Preview: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/zuabKT1sPEc.preview.mp4 (first 60 s, the hook and the densest cut stretch, 540p h264+aac, 4.8 MB)
+- Poster: marketing-engine/00-research/reference-videos/gallery/zuabKT1sPEc.jpg (hook frame at 1.2 s, 960 px, 33 KB)
+- Preview: marketing-engine/00-research/reference-videos/gallery/zuabKT1sPEc.preview.mp4 (first 60 s, the hook and the densest cut stretch, 540p h264+aac, 4.8 MB)

@@ -1,6 +1,6 @@
 # Codex history: business ideas and options already explored
 
-Mined 2026-11-19 from `/Users/zero-suminc./.codex/session_index.jsonl` (918 index rows, 560 unique threads in my name list), `~/.codex/sessions` and `~/.codex/archived_sessions`. Plus the Codex output files under `/Users/zero-suminc./Documents/Codex/` and `/Users/zero-suminc./Inbox/`.
+Mined 2026-11-19 from `/Users/zerosum1/.codex/session_index.jsonl` (918 index rows, 560 unique threads in my name list), `~/.codex/sessions` and `~/.codex/archived_sessions`. Plus the Codex output files under `/Users/zerosum1/Documents/Codex/` and `/Users/zerosum1/Inbox/`.
 
 ## Coverage limits
 
@@ -27,7 +27,7 @@ Mined 2026-11-19 from `/Users/zero-suminc./.codex/session_index.jsonl` (918 inde
 | 2026-09-03 | 01a0659a, 01a067fc | Proposal template review and 90-day fix roadmap | Name only: adversarial review of a proposal template and a roadmap. | name only | Unknown. |
 | 2026-07-15 | 019f645d | Business website engine | Name only: "Define business website engine". | name only | Unknown. |
 
-## B. The 30 saved-video ideas (catalogued 2026-11-11, thread 01a1b438, source file `/Users/zero-suminc./Documents/Codex/2026-11-06/hey-can-you-go-ahead-and/outputs/2026-11-11-youtube-repositories-and-business-ideas.md`)
+## B. The 30 saved-video ideas (catalogued 2026-11-11, thread 01a1b438, source file `/Users/zerosum1/Documents/Codex/2026-11-06/hey-can-you-go-ahead-and/outputs/2026-11-11-youtube-repositories-and-business-ideas.md`)
 
 All 30 are status idea. Each has a named repo or tool and a first test, and none has been run. Reason none ran: unknown; the doc is a catalogue.
 

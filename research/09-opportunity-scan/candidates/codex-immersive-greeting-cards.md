@@ -10,8 +10,8 @@ Origin: Codex threads 01a1e700 (2026-11-16/17), 01a1e73a, 01a1edf3 (2026-11-18).
 
 ## Links
 
-- Prototype README: /Users/zero-suminc./Documents/Codex/2026-11-16/okay-i-have-idea-basically-for/outputs/immersive-card-prototype/README.md
-- Phase one brief: /Users/zero-suminc./Documents/Codex/2026-11-16/okay-i-have-idea-basically-for/outputs/immersive-card-prototype/immersive-cards-phase-one-brief.md
+- Prototype README: /Users/zerosum1/Documents/Codex/2026-11-16/okay-i-have-idea-basically-for/outputs/immersive-card-prototype/README.md
+- Phase one brief: /Users/zerosum1/Documents/Codex/2026-11-16/okay-i-have-idea-basically-for/outputs/immersive-card-prototype/immersive-cards-phase-one-brief.md
 - MindAR: https://github.com/hiukim/mind-ar-js
 
 ## Licence and repo health (gh read-only, 2026-11-19)

@@ -8,8 +8,8 @@ Study only. Local, private. Media is git-ignored and never republished.
 - Views 1,900,000 / likes 294,800 (15.5%) / comments 821 / reposts 49,700
 - Upload date 2026-05-12. Creator median views 461,250, so **outlier_x = 4.1**
 - Track: "original sound" by "On Boys" (the channel's own voices; no licensed song in metadata)
-- Local file: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/7639116474732317965.mp4`
-- Cut data: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/7639116474732317965.cuts.json`
+- Local file: `marketing-engine/00-research/reference-videos/media/7639116474732317965.mp4`
+- Cut data: `marketing-engine/00-research/reference-videos/measure/7639116474732317965.cuts.json`
 - Transcript: yt-dlp lists no subtitles, Whisper skipped (--no-whisper), and there are NO burned-in captions in this video. The dialogue words are therefore unknown to this breakdown. Everything below is read from frames and audio levels only. Do not quote jokes from this file.
 
 Correction to the pick note: this is **not live-action**. It is a flat 2D cartoon (limited animation: a few mouth shapes, hand and eyebrow poses, pen and glasses props) of two fixed characters in two fixed set pictures. Multi-actor here means two voices, not two bodies on a set. The study value is the cut grammar and the pacing, not the performance.

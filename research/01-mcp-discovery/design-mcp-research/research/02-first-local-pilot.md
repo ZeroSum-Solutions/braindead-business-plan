@@ -43,10 +43,10 @@ This was a small, uncoached usability pilot, not an optimized Code Mode benchmar
 - Source credentials and local owner login are held in ZS Vault/Executor's encrypted account storage. No secret values appear in project files, client configs, or command arguments.
 - Both listeners bind loopback only. Executor uses a pinned image and persistent Docker volume; a launch agent runs the local relay. No production records, memory records, library entries, or messages were changed.
 
-Location: `/Users/zero-suminc./projects/services/executor-pilot`. The README contains start, verification, reproduction and stop commands. The local owner login is saved as ZS Vault entry `executor_local`; the scoped OAuth credential is `executor_local_pilot_oauth`. Start an isolated client with:
+Location: `/Users/zerosum1/projects/services/executor-pilot`. The README contains start, verification, reproduction and stop commands. The local owner login is saved as ZS Vault entry `executor_local`; the scoped OAuth credential is `executor_local_pilot_oauth`. Start an isolated client with:
 
 ```bash
-claude --strict-mcp-config --mcp-config /Users/zero-suminc./projects/services/executor-pilot/mcp-pilot.json
+claude --strict-mcp-config --mcp-config /Users/zerosum1/projects/services/executor-pilot/mcp-pilot.json
 ```
 
 The bridge uses one bearer per process. Restart a session that outlives its token and receives HTTP 401. Refreshes are serialized and verified in Vault, with a recovery entry for a failed canonical save; a complete Vault write outage or process death before persistence can still require reauthorization. Executor encrypts credential fields, but the Docker volume also holds the keys and is not itself encrypted by this setup. Private host access is enabled for the container; review that setting before adding apps.

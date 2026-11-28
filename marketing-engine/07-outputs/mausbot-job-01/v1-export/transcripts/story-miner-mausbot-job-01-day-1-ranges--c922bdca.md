@@ -2,7 +2,7 @@
 
 **Marketing Chief:**
 
-@Story Miner Story Miner: Job MAUSBOT-JOB-01, steps 1 and 2 (assemble + script) for the Day 1 founder video from real phone footage. Working folder: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine (all paths relative to it).
+@Story Miner Story Miner: Job MAUSBOT-JOB-01, steps 1 and 2 (assemble + script) for the Day 1 founder video from real phone footage. Working folder: marketing-engine (all paths relative to it).
 
 Inputs:
 - Footage index: 07-outputs/phone-edits/footage-index.json. Use the edit-B segment list (alias edit-B-v1; v2/v3 have the same segments). Source clips: IMG_0311, IMG_0285, IMG_0286, IMG_0310, IMG_0309.

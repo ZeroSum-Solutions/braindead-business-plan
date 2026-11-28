@@ -9,8 +9,8 @@ Study only. Local, private. Media is git-ignored and never republished.
 - Upload date 2026-07-18. Creator median views 50,700, so **outlier_x = 49.3**
 - Title/caption: "Abby's on-boarding is off to a great start.. #pov #firstday #millennialmanager #genz #officehumor"
 - Track: "original sound" by Simply Jamie (her own voice; no licensed song in metadata)
-- Local file: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/7663955148397481236.mp4`
-- Cut data: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/7663955148397481236.cuts.json`
+- Local file: `marketing-engine/00-research/reference-videos/media/7663955148397481236.mp4`
+- Cut data: `marketing-engine/00-research/reference-videos/measure/7663955148397481236.cuts.json`
 - Transcript: yt-dlp lists no subtitles and Whisper is off (--no-whisper). The video has burned-in captions, so the words below are read from frames (approximate, sampled every ~0.3 to 3 s). Speaker labels are my reading of the content; the captions do not mark who is talking. Do not quote jokes from this file.
 
 Corrections to the pick note:

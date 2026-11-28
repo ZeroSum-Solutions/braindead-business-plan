@@ -10,8 +10,8 @@ The current Executor experiment exposes only `search_library` from `zs-design`, 
 
 | Inspected item | Evidence |
 |---|---|
-| `zs-design` source | `/Users/zero-suminc./projects/tools/zs-design`, HEAD `f0b14f6ad2446dd44ae1747737b71b1978fa449d`; working tree was clean before and after the selected tests. |
-| Local gateway source | `/Users/zero-suminc./projects/tools/zs-mcp-gateway`, HEAD `1b17a49b5bbba2ca66e16e36759b2f1817d96312`; working tree was clean when inspected. |
+| `zs-design` source | `/Users/zerosum1/projects/tools/zs-design`, HEAD `f0b14f6ad2446dd44ae1747737b71b1978fa449d`; working tree was clean before and after the selected tests. |
+| Local gateway source | `/Users/zerosum1/projects/tools/zs-mcp-gateway`, HEAD `1b17a49b5bbba2ca66e16e36759b2f1817d96312`; working tree was clean when inspected. |
 | Applicable local rules | No repo `AGENTS.md`/`CLAUDE.md` and no `.codegraph/` directory were present in either repository. The shared machine instructions apply. |
 | Live operations | None. No credentials read, no source search invoked, no captions or paid judgments requested, and no existing repository edited. |
 | Tests observed | `mise exec -- node --test test/mcp.test.ts test/surfaces.test.ts test/adapters.test.ts test/ranking.test.ts`: 91 tests passed, 0 failed, 0 skipped, exit 0, approximately 1.36 seconds. Fakes and recorded responses only. |
@@ -44,11 +44,11 @@ The source registers fifteen tools, including two marked app-only. The README's 
 
 ## Gateway and rights boundaries
 
-The existing gateway is the credential and provider-process layer. Its launch wrapper reads only declared Vault entries and places credentials in the child environment (`/Users/zero-suminc./projects/tools/zs-mcp-gateway/bin/zs-mcp-launch:2`, `:66`). The design core calls it as `zs-design`; that identity is assigned Refero, Mobbin, 60fps and Awwwards in `gateway/policy.json:88`.
+The existing gateway is the credential and provider-process layer. Its launch wrapper reads only declared Vault entries and places credentials in the child environment (`/Users/zerosum1/projects/tools/zs-mcp-gateway/bin/zs-mcp-launch:2`, `:66`). The design core calls it as `zs-design`; that identity is assigned Refero, Mobbin, 60fps and Awwwards in `gateway/policy.json:88`.
 
 The client label is self-asserted, not strong authentication (`gateway/gateway.mjs:22`). Loopback Host/Origin and per-client source gates are enforced at `gateway/gateway.mjs:359` and `:389`. These are appropriate pieces of a local single-owner system; they do not establish tenant isolation for a hosted product.
 
-Only Awwwards has a gateway-level tool allowlist in the inspected `gateway/policy.json:95`. `gateway/tool-filter.mjs:8` says unlisted servers expose all their upstream tools. `zs-design` itself dispatches its known recipes, but a future Code Mode surface must still filter every inner call explicitly. The Executor pilot does that separately: `/Users/zero-suminc./projects/services/executor-pilot/apps/design/index.ts:11` allows only library search; its Refero and motion apps allow two named reads each (`apps/refero/index.ts:5`, `apps/motion/index.ts:5`). Do not broaden these by treating a read-only annotation as an enforcement mechanism.
+Only Awwwards has a gateway-level tool allowlist in the inspected `gateway/policy.json:95`. `gateway/tool-filter.mjs:8` says unlisted servers expose all their upstream tools. `zs-design` itself dispatches its known recipes, but a future Code Mode surface must still filter every inner call explicitly. The Executor pilot does that separately: `/Users/zerosum1/projects/services/executor-pilot/apps/design/index.ts:11` allows only library search; its Refero and motion apps allow two named reads each (`apps/refero/index.ts:5`, `apps/motion/index.ts:5`). Do not broaden these by treating a read-only annotation as an enforcement mechanism.
 
 These source files encode useful rights handling, not fresh legal verification:
 
@@ -62,7 +62,7 @@ The local `zs-design` package is marked private in `package.json:4`; no top-leve
 
 ## MotionSites gap
 
-A MotionSites service is registered as native HTTP in the gateway catalog (`/Users/zero-suminc./projects/tools/zs-mcp-gateway/mcp-catalog.yaml:220`), with Codex OAuth noted. That registration is not a live-access check.
+A MotionSites service is registered as native HTTP in the gateway catalog (`/Users/zerosum1/projects/tools/zs-mcp-gateway/mcp-catalog.yaml:220`), with Codex OAuth noted. That registration is not a live-access check.
 
 It is absent from `zs-design`'s `SOURCE_IDS`, adapter map and `GatewayServer` union (`src/types.ts:4`, `src/core/index.ts:109`, `src/sources/gateway.ts:6`). In the inspected implementation, MotionSites content is reached through the local prompt catalog, not a live visual adapter. The minimum integration is therefore a tested adapter plus a rights-preserving normalized evidence shape, not a new search engine. Actual MCP capabilities, authentication and allowed asset use must be checked before committing to the adapter.
 
@@ -94,7 +94,7 @@ This is a proposed architecture. It avoids duplicating existing provider integra
 
 ## What the current pilot proves—and does not
 
-The expanded pilot's `/Users/zero-suminc./projects/services/executor-pilot/execution/expanded/workflow.js:9` searches local library, saved preferences, Refero, 60fps and docs. It deduplicates and selects IDs (`:35`), then fetches details and checks three string flags (`:41`). That is a useful orchestration/output-reduction test. It neither opens screenshots nor judges hierarchy, brand fit, interaction quality or fidelity of a generated design. It also bypasses the existing `find_references` domain pipeline.
+The expanded pilot's `/Users/zerosum1/projects/services/executor-pilot/execution/expanded/workflow.js:9` searches local library, saved preferences, Refero, 60fps and docs. It deduplicates and selects IDs (`:35`), then fetches details and checks three string flags (`:41`). That is a useful orchestration/output-reduction test. It neither opens screenshots nor judges hierarchy, brand fit, interaction quality or fidelity of a generated design. It also bypasses the existing `find_references` domain pipeline.
 
 The next experiment should compare three routes under the same brief and rights:
 

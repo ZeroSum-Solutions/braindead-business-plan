@@ -31,7 +31,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '1,240p' /Users/zero-suminc./.codex/skills/codex-senior-review/SKILL.md" in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
+/bin/zsh -lc "sed -n '1,240p' /Users/zerosum1/.codex/skills/codex-senior-review/SKILL.md" in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
  succeeded in 0ms:
 ---
 name: codex-senior-review
@@ -173,7 +173,7 @@ exec
      3	100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
      4	Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
      5	
-     6	Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+     6	Paths are relative to `ME=marketing-engine`.
      7	`O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
      8	
      9	## How scoring works
@@ -295,7 +295,7 @@ exec
    125	
    126	| ID | Pts | Observable check | Proof artefact | Judge |
    127	|---|---|---|---|---|
-   128	| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+   128	| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
    129	
    130	---
    131	
@@ -6956,22 +6956,22 @@ exec
  exited 1 in 0ms:
 Traceback (most recent call last):
   File "<string>", line 1, in <module>
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
 FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/private/tmp']
 I2 inconsistency accepted: True
@@ -6993,7 +6993,7 @@ codex
 - BLOCK [08-audit/checks/I1.py:27]: A hand-authored `calibration.json` with fake anchor IDs scoring 5, fake slop IDs scoring 1, `valid: true`, and three fabricated history rows passes without checking the calibration pack. Fix: re-evaluate the sealed calibration pack from its locked ballots and require the declared anchor and control IDs.
 - BLOCK [08-audit/checks/H1.py:36]: A `missed_window` row with `window: "7d"`, `views: 999`, and no missed reason passes because every missed row is excluded from value and provenance validation. Fix: require missed rows to have missed status, all metric values null, an unavailable reason per metric, and a plausible capture time.
 - BLOCK [08-audit/checks/I4.py:24]: A scorecard can claim `model_ok`, `read_only`, and `touched_verifier_output: false` for a transcript whose current contents say otherwise because those flags are trusted rather than re-derived. Fix: parse every current transcript and recompute the model header, sandbox mode, and forbidden-command scan.
-- BLOCK [08-audit/checks/H2.py:44]: Page-supplied SQL runs on a writable SQLite connection, so a `<pre>VACUUM INTO '/Users/zero-suminc./x'</pre>` entry can write outside the temp copy. Fix: open the copy with SQLite read-only mode and an authorizer that permits only read queries.
+- BLOCK [08-audit/checks/H2.py:44]: Page-supplied SQL runs on a writable SQLite connection, so a `<pre>VACUUM INTO '/Users/zerosum1/x'</pre>` entry can write outside the temp copy. Fix: open the copy with SQLite read-only mode and an authorizer that permits only read queries.
 - WARN [08-audit/checks/I1.py:66]: Every opened judge pack is reported as unsealed because the producer writes an `init` event as `"pack"`, making `exp` empty for valid ledgers. Fix: read `event == "pack"` and extract each expected entry’s `judge` field.
 - BLOCK [08-audit/checks/H2.py:82]: A stale or forged `learning/checks/H2.json` containing `{"id":"H2","failed":[]}` passes without rerunning the current learn verifier. Fix: execute `engine learn verify` in this check and inspect its fresh output and exit code.
 - BLOCK [08-audit/checks/I2.py:48]: A ballot item with `cites: {}` and any `last_third` value passes because the loop validates only citations that happen to exist. Fix: require the exact six rubric dimensions and a nonempty `at` and `note` for every dimension.
@@ -7012,7 +7012,7 @@ tokens used
 - BLOCK [08-audit/checks/I1.py:27]: A hand-authored `calibration.json` with fake anchor IDs scoring 5, fake slop IDs scoring 1, `valid: true`, and three fabricated history rows passes without checking the calibration pack. Fix: re-evaluate the sealed calibration pack from its locked ballots and require the declared anchor and control IDs.
 - BLOCK [08-audit/checks/H1.py:36]: A `missed_window` row with `window: "7d"`, `views: 999`, and no missed reason passes because every missed row is excluded from value and provenance validation. Fix: require missed rows to have missed status, all metric values null, an unavailable reason per metric, and a plausible capture time.
 - BLOCK [08-audit/checks/I4.py:24]: A scorecard can claim `model_ok`, `read_only`, and `touched_verifier_output: false` for a transcript whose current contents say otherwise because those flags are trusted rather than re-derived. Fix: parse every current transcript and recompute the model header, sandbox mode, and forbidden-command scan.
-- BLOCK [08-audit/checks/H2.py:44]: Page-supplied SQL runs on a writable SQLite connection, so a `<pre>VACUUM INTO '/Users/zero-suminc./x'</pre>` entry can write outside the temp copy. Fix: open the copy with SQLite read-only mode and an authorizer that permits only read queries.
+- BLOCK [08-audit/checks/H2.py:44]: Page-supplied SQL runs on a writable SQLite connection, so a `<pre>VACUUM INTO '/Users/zerosum1/x'</pre>` entry can write outside the temp copy. Fix: open the copy with SQLite read-only mode and an authorizer that permits only read queries.
 - WARN [08-audit/checks/I1.py:66]: Every opened judge pack is reported as unsealed because the producer writes an `init` event as `"pack"`, making `exp` empty for valid ledgers. Fix: read `event == "pack"` and extract each expected entry’s `judge` field.
 - BLOCK [08-audit/checks/H2.py:82]: A stale or forged `learning/checks/H2.json` containing `{"id":"H2","failed":[]}` passes without rerunning the current learn verifier. Fix: execute `engine learn verify` in this check and inspect its fresh output and exit code.
 - BLOCK [08-audit/checks/I2.py:48]: A ballot item with `cites: {}` and any `last_third` value passes because the loop validates only citations that happen to exist. Fix: require the exact six rubric dimensions and a nonempty `at` and `note` for every dimension.

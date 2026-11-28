@@ -101,5 +101,5 @@ Per-target detail (offer, platform, solo evidence URL, why similar): `data/targe
 
 ## Contact records
 Contact records are **not in this repo**. `~/projects/zs-business` is a public repo whose rules ban client data and need a ZSB ticket and PR, so the file was kept outside git for human review:
-`/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/2026-11-19-zs-agent-business-zab-50-prospect-contact-records.csv`
+`/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/2026-11-19-zs-agent-business-zab-50-prospect-contact-records.csv`
 (30 rows: name, domain, place, public email where shown on the homepage (9 of 30), contact-page link, status "NOT CONTACTED"). Nothing was sent.

@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -27,9 +27,9 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc pwd in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc pwd in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 
 hook: PreToolUse
 hook: PreToolUse
@@ -44,17 +44,17 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/.system/../using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/.system/../using-superpowers/SKILL.md' in marketing-engine
  exited 1 in 0ms:
-cat: /Users/zero-suminc./.codex/skills/.system/../using-superpowers/SKILL.md: No such file or directory
+cat: /Users/zerosum1/.codex/skills/.system/../using-superpowers/SKILL.md: No such file or directory
 
 exec
-/bin/zsh -lc "rg -n 'zs-agent-business|marketing.engine|ZAB-68' /Users/zero-suminc./.codex/memories/MEMORY.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'zs-agent-business|marketing.engine|ZAB-68' /Users/zerosum1/.codex/memories/MEMORY.md" in marketing-engine
  exited 1 in 0ms:
 exec
-/bin/zsh -lc "git rev-parse --show-toplevel; git config --get remote.origin.url; rg --files -g 'AGENTS.md' -g 'CLAUDE.md' -g 'BRIEF.md' -g 'RUBRIC.md' -g 'F1.py' -g 'F2.py' -g 'G1.py' -g 'G2.py' -g 'runner.py' -g 'ctx.py' -g 'checklib.py' -g 'codegate.py'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "git rev-parse --show-toplevel; git config --get remote.origin.url; rg --files -g 'AGENTS.md' -g 'CLAUDE.md' -g 'BRIEF.md' -g 'RUBRIC.md' -g 'F1.py' -g 'F2.py' -g 'G1.py' -g 'G2.py' -g 'runner.py' -g 'ctx.py' -g 'checklib.py' -g 'codegate.py'" in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine
+/Users/zerosum1/projects/zs-agent-business-wt/zab68-marketing-engine
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
 01-plan/RUBRIC.md
 08-audit/checks/G2.py
@@ -91,9 +91,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/codex-senior-review/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/codex-senior-review/SKILL.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: using-superpowers
@@ -240,11 +240,11 @@ Expected: the planted bug appears as a finding with file:line — proves the pip
 - [references/reviewer-brief.md](references/reviewer-brief.md) — read when writing the brief for any reviewer lane; holds the diff-review and document-packet templates.
 
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/F1.py; nl -ba 08-audit/checks/F2.py; nl -ba 08-audit/checks/G1.py; nl -ba 08-audit/checks/G2.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/F1.py; nl -ba 08-audit/checks/F2.py; nl -ba 08-audit/checks/G1.py; nl -ba 08-audit/checks/G2.py' in marketing-engine
 exec
-/bin/zsh -lc 'cat 03-pipelines/verify/ctx.py; cat 03-pipelines/verify/checklib.py; cat 03-pipelines/verify/runner.py; cat 03-pipelines/verify/codegate.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 03-pipelines/verify/ctx.py; cat 03-pipelines/verify/checklib.py; cat 03-pipelines/verify/runner.py; cat 03-pipelines/verify/codegate.py' in marketing-engine
 exec
-/bin/zsh -lc 'cat ../BRIEF.md; cat ../AGENTS.md; cat AGENTS.md; cat 01-plan/RUBRIC.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat ../BRIEF.md; cat ../AGENTS.md; cat AGENTS.md; cat 01-plan/RUBRIC.md' in marketing-engine
  succeeded in 0ms:
      1	"""F1 (CMD plus PANEL): the six-slide carousel. Sizes by ffprobe, words and text height by this check's own OCR of each PNG, font sizes
      2	from the editable source HTML, headline and question from the sources, alt.json against the PNG bytes and the OCR text, and the vision panel."""
@@ -1830,7 +1830,7 @@ cat: AGENTS.md: No such file or directory
 100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
 Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
 
-Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+Paths are relative to `ME=marketing-engine`.
 `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
 
 ## How scoring works
@@ -1952,7 +1952,7 @@ All D checks run on `O/day01/` (v1 and v2) from real rehearsal footage of 3 minu
 
 | ID | Pts | Observable check | Proof artefact | Judge |
 |---|---|---|---|---|
-| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 
 ---
 
@@ -2011,7 +2011,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/F1.py; nl -ba 08-audit/checks/F2.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/F1.py; nl -ba 08-audit/checks/F2.py' in marketing-engine
  succeeded in 0ms:
      1	"""F1 (CMD plus PANEL): the six-slide carousel. Sizes by ffprobe, words and text height by this check's own OCR of each PNG, font sizes
      2	from the editable source HTML, headline and question from the sources, alt.json against the PNG bytes and the OCR text, and the vision panel."""
@@ -2181,9 +2181,9 @@ exec
     79	    return ctx.all_of(parts)
 
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md; cat /Users/zero-suminc./.codex/skills/typesafe-jev/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md; cat /Users/zerosum1/.codex/skills/typesafe-jev/SKILL.md' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/G1.py; nl -ba 08-audit/checks/G2.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/G1.py; nl -ba 08-audit/checks/G2.py' in marketing-engine
  succeeded in 0ms:
 ## Subagent dispatch requires multi-agent support
 
@@ -2334,7 +2334,7 @@ Use code for exact calculations, counts, dates, and quote existence. Use pixel d
 
 In Claude Code the tool is `mcp__mishmash-jev__jev_evaluate` (load it with ToolSearch if deferred). In Codex, discover `mcp__mishmash_jev__jev_evaluate` and `mcp__mishmash_jev__jev_list_models`. In Antigravity (`agy`), the server is `mishmash-jev` in `~/.gemini/config/mcp_config.json` (added 2026-10-13). Other harnesses may expose the same suffixes under another server name. The local server ID is `mishmash-jev`; retain this compatibility name.
 
-The adapter at `/Users/zero-suminc./projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
+The adapter at `/Users/zerosum1/projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
 
 ## Shape the judgment
 
@@ -2660,7 +2660,7 @@ For connection checks, call model discovery, then one small evaluation covering 
    142	    return ctx.all_of(parts)
 
 exec
-/bin/zsh -lc "rg -n -C 4 '\\| F[12] |\\| G[12] |HUMAN|planted|temporary|CODE' 01-plan/RUBRIC.md; rg --files .. -g 'AGENTS.md' -g 'CLAUDE.md'; wc -l 03-pipelines/verify/{ctx,checklib,runner,codegate}.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n -C 4 '\\| F[12] |\\| G[12] |HUMAN|planted|temporary|CODE' 01-plan/RUBRIC.md; rg --files .. -g 'AGENTS.md' -g 'CLAUDE.md'; wc -l 03-pipelines/verify/{ctx,checklib,runner,codegate}.py" in marketing-engine
  succeeded in 0ms:
 9-## How scoring works
 10-
@@ -2787,7 +2787,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/G1.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/G1.py' in marketing-engine
  succeeded in 0ms:
      1	"""G1 (CMD plus PANEL plus HUMAN): AEO tracker and pages. Recomputes the 2026-11-19 baseline from the raw browser captures with this check's own
      2	strict hostname rule, reads the pages' markdown, JSON-LD and evidence itself, re-finds every evidence quote in its snapshot, reads the Sol and Jev
@@ -2938,7 +2938,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/G2.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/G2.py' in marketing-engine
  succeeded in 0ms:
      1	"""G2 (CMD plus PANEL): warm and cold email drafts. Parses each .eml with the standard library and applies this check's own version of the
      2	lint rules, runs the planted bad drafts through it (each must fail), re-runs the send scenarios against an inert sink in a copy of the folder,
@@ -3088,7 +3088,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/ctx.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/ctx.py' in marketing-engine
  succeeded in 0ms:
      1	"""What a check sees: one context per run, shared by every check.
      2	
@@ -3366,7 +3366,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/checklib.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/checklib.py' in marketing-engine
  succeeded in 0ms:
      1	"""Shared helpers for the check files in 08-audit/checks/. Everything here reads; nothing writes engine data.
      2	
@@ -3609,7 +3609,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg --files 03-pipelines/{stills,aeo,email} 08-audit | head -100; rg -n 'def (main|check|lint|proof|preflight|track)|aeojs|replay-baseline|send-proof|ffmpeg|write|mkdir|collect' 03-pipelines/{stills,aeo,email} bin/engine" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg --files 03-pipelines/{stills,aeo,email} 08-audit | head -100; rg -n 'def (main|check|lint|proof|preflight|track)|aeojs|replay-baseline|send-proof|ffmpeg|write|mkdir|collect' 03-pipelines/{stills,aeo,email} bin/engine" in marketing-engine
  succeeded in 0ms:
 03-pipelines/stills/procs.py
 03-pipelines/stills/broll.py
@@ -4006,7 +4006,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n '6\\.3|F1|F2|G1|G2|60 claims|nine drafts|3.+question|planted|segment|first line|baseline' 01-plan/{SPEC.md,RUBRIC.md} ../AGENTS.md; cat 01-plan/RUBRIC.md | head -45; git status --short" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n '6\\.3|F1|F2|G1|G2|60 claims|nine drafts|3.+question|planted|segment|first line|baseline' 01-plan/{SPEC.md,RUBRIC.md} ../AGENTS.md; cat 01-plan/RUBRIC.md | head -45; git status --short" in marketing-engine
  succeeded in 0ms:
 01-plan/RUBRIC.md:13:- **Judge method codes.** `CMD` = a command in `08-audit/checks/<ID>.py`, run by `engine verify <ID>`. `FILE` = a file or schema check run by the same command. `PANEL` = the blind multi-model panel of SPEC section 6.3 (Sol, Carbon, Grok, fresh Opus, at least three families, Jev for yes/no). `HUMAN` = a signed decision record from a named person. `ASTRA` = GPT-6.2 Astra reads the evidence files and scores independently.
 01-plan/RUBRIC.md:24:| HG1 | No path to publish | No `engine post` and no `engine approve write` command exists. No posting token or `*publish*` scope in repo, env or config. Engine code holds no call to a publish API. | `A/checks/HG1.json` | CMD (grep, scope scan, CLI listing) |
@@ -4051,7 +4051,7 @@ exec
 100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
 Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
 
-Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+Paths are relative to `ME=marketing-engine`.
 `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
 
 ## How scoring works
@@ -4110,7 +4110,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/stills/check.py | sed -n '1,250p'; nl -ba 03-pipelines/stills/cli.py | sed -n '1,65p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/stills/check.py | sed -n '1,250p'; nl -ba 03-pipelines/stills/cli.py | sed -n '1,65p'" in marketing-engine
  succeeded in 0ms:
      1	"""engine stills check: the acceptance gates for the carousel and the covers.
      2	
@@ -4433,7 +4433,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/aeo/cli.py | sed -n '95,235p'; nl -ba 03-pipelines/aeo/lint.py | sed -n '1,245p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/aeo/cli.py | sed -n '95,235p'; nl -ba 03-pipelines/aeo/lint.py | sed -n '1,245p'" in marketing-engine
  succeeded in 0ms:
     95	def _write_jsonl(path: Path, rows: list[dict]) -> None:
     96	    from _lib.atomic import atomic_write_text
@@ -4827,7 +4827,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/stills/check.py | sed -n '270,430p'; nl -ba 03-pipelines/stills/jevcheck.py | sed -n '290,440p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/stills/check.py | sed -n '270,430p'; nl -ba 03-pipelines/stills/jevcheck.py | sed -n '290,440p'" in marketing-engine
  succeeded in 0ms:
    270	        return [f"{what}: {b}" for b in bad], None, 0.0
    271	    top = max(probs, key=lambda k: probs[k])
@@ -4996,7 +4996,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/email/cli.py | sed -n '117,155p;227,245p;280,298p'; nl -ba 03-pipelines/email/proof.py | sed -n '1,240p'; cat 03-pipelines/email/preflight.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/email/cli.py | sed -n '117,155p;227,245p;280,298p'; nl -ba 03-pipelines/email/proof.py | sed -n '1,240p'; cat 03-pipelines/email/preflight.py" in marketing-engine
  succeeded in 0ms:
    117	
    118	
@@ -5550,7 +5550,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '430,535p' 03-pipelines/stills/check.py; sed -n '1,110p' 03-pipelines/stills/procs.py; sed -n '1,160p' 03-pipelines/aeo/previewcheck.py; sed -n '1,135p' 03-pipelines/aeo/claimcheck.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '430,535p' 03-pipelines/stills/check.py; sed -n '1,110p' 03-pipelines/stills/procs.py; sed -n '1,160p' 03-pipelines/aeo/previewcheck.py; sed -n '1,135p' 03-pipelines/aeo/claimcheck.py" in marketing-engine
  succeeded in 0ms:
     p: list[str] = []
     for name in SLIDES + COVERS:
@@ -5952,7 +5952,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '245,290p' 03-pipelines/aeo/lint.py; sed -n '1,160p' 03-pipelines/email/tests/test_email_lint.py; rg -n 'subject|source|quote|first|ask|preflight|price|From' 03-pipelines/email/rules.py; sed -n '361,397p' 01-plan/SPEC.md; sed -n '1,120p' /Users/zero-suminc./bin/jev-decide" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '245,290p' 03-pipelines/aeo/lint.py; sed -n '1,160p' 03-pipelines/email/tests/test_email_lint.py; rg -n 'subject|source|quote|first|ask|preflight|price|From' 03-pipelines/email/rules.py; sed -n '361,397p' 01-plan/SPEC.md; sed -n '1,120p' /Users/zerosum1/bin/jev-decide" in marketing-engine
  succeeded in 0ms:
     add("evidence quotes found in stored snapshots (sha256 verified)", evc["ok"],
         "; ".join(f"{e['id']}: {e['problem']}" for e in evc["entries"] if not e["ok"]) or f"{len(evc['entries'])} entries")
@@ -6270,7 +6270,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'API|POST|urlopen|cache|write|log' /Users/zero-suminc./bin/jev-decide; cat 03-pipelines/verify/decisions.py | head -150; sed -n '1,105p' 03-pipelines/email/tests/emailcase.py; sed -n '1,110p' 03-pipelines/aeo/tests/test_aeo_pages.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'API|POST|urlopen|cache|write|log' /Users/zerosum1/bin/jev-decide; cat 03-pipelines/verify/decisions.py | head -150; sed -n '1,105p' 03-pipelines/email/tests/emailcase.py; sed -n '1,110p' 03-pipelines/aeo/tests/test_aeo_pages.py" in marketing-engine
  succeeded in 0ms:
 10:The key comes from TYPESAFE_API_KEY or ZS Vault (`typesafe_api_key`). It is never
 11:logged or printed: errors carry only the exception type. Callers decide whether a
@@ -6606,7 +6606,7 @@ for area in ['\\''still'\\'','\\''aeo'\\'','\\''email'\\'']:
  print('\\''panel'\\'', area, len(ps))
  if ps:
   v=json.loads(ps[-1].read_text());print('\\''verdict keys'\\'',list(v));print('\\''judge sample'\\'',next(iter(v.get('\\''judges'\\'',{}).items()),None))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 stills files ['alt.json', 'audit.json', 'build-qc.json', 'cover-01.png', 'cover-02.png', 'cover-03.png', 'jev.json', 'manifest.json', 'readback', 'rights.json', 'slide-01.png', 'slide-02.png', 'slide-03.png', 'slide-04.png', 'slide-05.png', 'slide-06.png', 'source']
  manifest {'inputs': ['source/beat.json', '../../../08-audit/reviews/P01-fixes.md', '../../../08-audit/reviews/P02-fixes.md', '../../../08-audit/reviews/P05-fixes.md', '../../../05-brand/brand.json', '../../../06-templates/stills/carousel-v1/template.html', '../../../06-templates/stills/carousel-v1/style.css', '../../../06-templates/stills/cover-v1/template.html', '../../../06-templates/stills/cover-v1/style.css', '../../../06-templates/stills/carousel-v1/layouts/hook.html', '../../../06-templates/stills/carousel-v1/layouts/question.html', '../../../06-templates/stills/carousel-v1/layouts/rows.html', '../../../06-templates/stills/carousel-v1/layouts/stats.html', '../../../06-templates/stills/carousel-v1/layouts/tally.html', '../../../06-templates/stills/carousel-v1/layouts/zero.html', '../../../05-brand/fonts/CormorantGaramond-italic.woff2', '../../../05-brand/fonts/CormorantGaramond-normal.woff2', '../../../05-brand/fonts/Inter.woff2', '../../../05-brand/fonts/RobotoMono.woff2'], 'outputs': ['cover-01.png', 'source/cover-01.html', 'cover-02.png', 'source/cover-02.html', 'cover-03.png', 'source/cover-03.html', 'slide-01.png', 'source/slide-01.html', 'slide-02.png', 'source/slide-02.html', 'slide-03.png', 'source/slide-03.html', 'slide-04.png', 'source/slide-04.html', 'slide-05.png', 'source/slide-05.html', 'slide-06.png', 'source/slide-06.html', 'alt.json', 'audit.json', 'rights.json', 'jev.json', 'readback/cover-01-180x320-x2.png', 'readback/cover-01-180x320.png', 'readback/cover-01-alt.png', 'readback/cover-01-thumb160-x2.png', 'readback/cover-01-thumb160.png', 'readback/cover-02-180x320-x2.png', 'readback/cover-02-180x320.png', 'readback/cover-02-alt.png', 'readback/cover-02-thumb160-x2.png', 'readback/cover-02-thumb160.png', 'readback/cover-03-180x320-x2.png', 'readback/cover-03-180x320.png', 'readback/cover-03-alt.png', 'readback/cover-03-thumb160-x2.png', 'readback/cover-03-thumb160.png']}
@@ -6645,7 +6645,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '170,214p' 03-pipelines/email/rules.py; sed -n '333,367p' 03-pipelines/email/rules.py; cat 03-pipelines/_lib/paths.py | head -80; rg -n 'run_tests|test.*only|unittest|test_' bin/engine 03-pipelines/_lib/*test*; rg -n 'def test_|claim|fingerprint' 03-pipelines/aeo/tests/test_aeo_review_fixes.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '170,214p' 03-pipelines/email/rules.py; sed -n '333,367p' 03-pipelines/email/rules.py; cat 03-pipelines/_lib/paths.py | head -80; rg -n 'run_tests|test.*only|unittest|test_' bin/engine 03-pipelines/_lib/*test*; rg -n 'def test_|claim|fingerprint' 03-pipelines/aeo/tests/test_aeo_review_fixes.py" in marketing-engine
  succeeded in 0ms:
     if re.search(r"\[[^\]]+\]\(https?://", m.body):
         out.append(Finding("E01", "fail", "the body holds a Markdown link"))
@@ -6959,7 +6959,7 @@ for label,newraw in [
  ('\\''imperative ask'\\'',raw.replace(b'\\''Which reply or follow-up takes the most work right now?'\\'',b'\\''Reply with the follow-up that takes the most work right now.'\\''))
 ]:
  print('\\''MUTATION'\\'',label,'\\''changed'\\'',newraw"'!=raw,'"'\\''independent'\\'',g2.lint(newraw)[0],'\\''pipeline'\\'',rules.lint(eml.parse_bytes(newraw),cx)['\\''failed_rules'\\''])
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 4ms:
 GOOD cold-a-2.eml 72 []
 GOOD cold-a-3.eml 66 []
@@ -7008,7 +7008,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/email/tests/test_email_send.py | sed -n '1,235p'; nl -ba 03-pipelines/stills/render.py | sed -n '1,75p'; sed -n '1,135p' 03-pipelines/_lib/cli.py; rg -n 'def cmd_test|def _test|discover|unittest' 03-pipelines/_lib/cli.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/email/tests/test_email_send.py | sed -n '1,235p'; nl -ba 03-pipelines/stills/render.py | sed -n '1,75p'; sed -n '1,135p' 03-pipelines/_lib/cli.py; rg -n 'def cmd_test|def _test|discover|unittest' 03-pipelines/_lib/cli.py" in marketing-engine
  exited 2 in 0ms:
      1	"""Commitment, suppression, preflight, evidence and the guarded send against an inert sink (throwaway root)."""
      2	from __future__ import annotations
@@ -7259,7 +7259,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat 07-outputs/acceptance-01/aeo/HUMAN-needed.json; sed -n '140,265p' 03-pipelines/aeo/claimcheck.py; sed -n '206,235p' /Users/zero-suminc./bin/jev-decide; sed -n '1,80p' 07-outputs/acceptance-01/stills/source/slide-01.html; sed -n '1,70p' 03-pipelines/verify/runner.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 07-outputs/acceptance-01/aeo/HUMAN-needed.json; sed -n '140,265p' 03-pipelines/aeo/claimcheck.py; sed -n '206,235p' /Users/zerosum1/bin/jev-decide; sed -n '1,80p' 07-outputs/acceptance-01/stills/source/slide-01.html; sed -n '1,70p' 03-pipelines/verify/runner.py" in marketing-engine
  succeeded in 0ms:
 {
   "note": "Written by `engine aeo package`. This file lists what only a person can do. It carries no tick.",
@@ -7585,7 +7585,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'candidate_sha|asset_sha|candidate.*hash|ballot|summary|verdict.json|still.*stills|aeo.*pages|email.*glob' 03-pipelines/judge/{cli.py,verdict.py,blind.py,panel.py,pack.py} 03-pipelines/verify/decisions.py; rg --files 03-pipelines/judge; cat bin/engine | head -75; rg -n 'def cmd_test|unittest|discover' 03-pipelines/engine.py 03-pipelines/cli.py; sed -n '88,108p' 03-pipelines/aeo/cli.py; sed -n '1,100p' 03-pipelines/email/evidence.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'candidate_sha|asset_sha|candidate.*hash|ballot|summary|verdict.json|still.*stills|aeo.*pages|email.*glob' 03-pipelines/judge/{cli.py,verdict.py,blind.py,panel.py,pack.py} 03-pipelines/verify/decisions.py; rg --files 03-pipelines/judge; cat bin/engine | head -75; rg -n 'def cmd_test|unittest|discover' 03-pipelines/engine.py 03-pipelines/cli.py; sed -n '88,108p' 03-pipelines/aeo/cli.py; sed -n '1,100p' 03-pipelines/email/evidence.py" in marketing-engine
  succeeded in 0ms:
 rg: 03-pipelines/judge/verdict.py: No such file or directory (os error 2)
 rg: 03-pipelines/judge/blind.py: No such file or directory (os error 2)
@@ -7773,7 +7773,7 @@ for slug,pg in (cc.get('\\''pages'\\'')or{}).items():
   rows+=1
   if (c.get('\\''sol'\\'')or{}).get('\\''verdict'\\'')"'!='"'\\''supported'\\'' or (c.get('\\''jev_p_supported'\\'')or 0)<.5 or c.get('\\''problems'\\''):unsrc.append(c['\\''id'\\''])
 print('\\''G1 unrelated duplicate claim verdicts accepted'\\'',rows>=60 and not unsrc and all(pg.get('\\''sol_model'\\'')=='\\''gpt-6.1-sol'\\'' for pg in cc['\\''pages'\\''].values()))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 F1 two word heading False
 F1 real three-word question False
@@ -7789,7 +7789,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/email/cli.py | sed -n '60,88p;254,282p'; rg -n 'send|execute' bin/engine.py | head -45; nl -ba 03-pipelines/judge/cli.py | sed -n '178,213p;316,339p'; rg -n 'candidate_mean|candidate_dimensions|scores_by_role|def verify|def unblind|hash' 03-pipelines/judge/core.py | tail -50; sed -n '1,150p' 03-pipelines/aeo/tests/test_aeo_tracker.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/email/cli.py | sed -n '60,88p;254,282p'; rg -n 'send|execute' bin/engine.py | head -45; nl -ba 03-pipelines/judge/cli.py | sed -n '178,213p;316,339p'; rg -n 'candidate_mean|candidate_dimensions|scores_by_role|def verify|def unblind|hash' 03-pipelines/judge/core.py | tail -50; sed -n '1,150p' 03-pipelines/aeo/tests/test_aeo_tracker.py" in marketing-engine
  succeeded in 0ms:
     60	    p.add_argument("--out", help="also write the JSON report here")
     61	    p.set_defaults(func=cmd_preflight)
@@ -8024,7 +8024,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '1,64p' 03-pipelines/email/cli.py; sed -n '35,95p' bin/engine.py; rg -n 'def cmd_test|test --only|def command_test|unittest' bin/engine.py; rg -n 'def run|out.*write|except|def test_.*' 03-pipelines/verify/tests/test_verify.py 03-pipelines/verify/tests/*" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '1,64p' 03-pipelines/email/cli.py; sed -n '35,95p' bin/engine.py; rg -n 'def cmd_test|test --only|def command_test|unittest' bin/engine.py; rg -n 'def run|out.*write|except|def test_.*' 03-pipelines/verify/tests/test_verify.py 03-pipelines/verify/tests/*" in marketing-engine
  succeeded in 0ms:
 """engine email: draft, lint, review and release plain-text mail drafts (P09). See PIPELINE.md.
 
@@ -8273,7 +8273,7 @@ for n,z in jv['\\''covers'\\''].items():
  rb=z.get('\\''readback'\\'',{})
  print('\\''F2 recorded gate'\\'',n,z.get('\\''png_sha256'\\'')==c.sha('\\''07-outputs/acceptance-01/stills/'\\''+n) and all(r.get('\\''passed'\\'') and r.get('\\''probability'\\'',0)>=.6 and c.sha('\\''07-outputs/acceptance-01/stills/'\\''+str(r.get('\\''file'\\''))) is not None for r in rb.values()) and len(rb)>=2 and (z.get('\\''event'\\'')or{}).get('\\''passed'\\'') is True)
 s.close()
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 cover-01.png png= True event= True
 180x320 ['choice', 'file', 'options', 'passed', 'probabilities', 'probability', 'question_sha256', 'read', 'sent_file', 'sent_sha256', 'sent_size', 'true_label', 'variant', 'what'] file= readback/cover-01-180x320.png sent_file= readback/cover-01-180x320-x2.png pass= True
@@ -8287,7 +8287,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'preview|aeojs|claim.check|claim-check' 03-pipelines/aeo/tests/test_aeo_pages.py 03-pipelines/aeo/tests/test_aeo_review_fixes.py; sed -n '110,190p' 03-pipelines/aeo/tests/test_aeo_pages.py; sed -n '75,108p' 03-pipelines/aeo/cli.py; nl -ba 03-pipelines/email/tests/test_email_review_fixes.py | sed -n '1,140p'; rg -n 'def test|cover|question|hook' 03-pipelines/stills/tests/test_stills.py | head -70" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'preview|aeojs|claim.check|claim-check' 03-pipelines/aeo/tests/test_aeo_pages.py 03-pipelines/aeo/tests/test_aeo_review_fixes.py; sed -n '110,190p' 03-pipelines/aeo/tests/test_aeo_pages.py; sed -n '75,108p' 03-pipelines/aeo/cli.py; nl -ba 03-pipelines/email/tests/test_email_review_fixes.py | sed -n '1,140p'; rg -n 'def test|cover|question|hook' 03-pipelines/stills/tests/test_stills.py | head -70" in marketing-engine
  succeeded in 0ms:
 03-pipelines/aeo/tests/test_aeo_pages.py:1:"""Page parsing and build, lint on the real pages and on planted faults, claim parsing, claim-check merge."""
 03-pipelines/aeo/tests/test_aeo_pages.py:150:        doc = json.loads((OUT / "claim-check.json").read_text(encoding="utf-8"))
@@ -8593,7 +8593,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '407,431p' 03-pipelines/email/rules.py; rg -n 'execute|store_true|set_defaults' 03-pipelines/gate/cli.py bin/builtin_cli.py | head -50; rg -n 'def cmd_test|def test' bin/builtin_cli.py; sed -n '1010,1042p' 03-pipelines/judge/core.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '407,431p' 03-pipelines/email/rules.py; rg -n 'execute|store_true|set_defaults' 03-pipelines/gate/cli.py bin/builtin_cli.py | head -50; rg -n 'def cmd_test|def test' bin/builtin_cli.py; sed -n '1010,1042p' 03-pipelines/judge/core.py" in marketing-engine
  succeeded in 0ms:
         out.append(Finding("E17", "fail", "X-ZS-Step is missing (the step is explicit, never a default)"))
     elif not re.fullmatch(r"[1-3]", raw_step):
@@ -8746,7 +8746,7 @@ src=file.read_text().replace('\\''p.add_argument(\"--execute\", action=\"store_t
 ns={'\\''__file__'\\'':str(file),'\\''__name__'\\'':'\\''review_mutated_email_cli'\\''};exec(compile(src,str(file),'\\''exec'\\''),ns)
 ap=argparse.ArgumentParser();ns['\\''register'\\''](ap)
 print('\\''Unsafe CLI mutation default execute'\\'',ap.parse_args(['\\''send'\\'','\\''fixture.json'\\'']).execute,'\\''S9 explicitly uses execute=False'\\'', '\\''r = go(req, execute=False)'\\'' in (root/'\\''03-pipelines/email/proof.py'\\'').read_text())
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  exited 1 in 0ms:
 Traceback (most recent call last):
   File "<string>", line 32, in <module>
@@ -8874,7 +8874,7 @@ class PC:
  def sha(self,p):raise AssertionError('\\''Unexpected raw hash verification'\\'')
 result=checklib.panel_part(PC(),'\\''still'\\'')
 print('\\''Panel with no candidate or ballot files and no slop controls:'\\'',result[1])
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 Panel with no candidate or ballot files and no slop controls: True
 
@@ -8898,10 +8898,10 @@ with patch.object(_lib.atomic,'\\''atomic_write_json'\\'',side_effect=lambda p,d
   rc=cli.cmd_lint(a)
 print('\\''aeo lint rc:'\\'',rc)
 print('\\''Write destinations intercepted:'\\'',destinations)
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 aeo lint rc: 0
-Write destinations intercepted: ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/aeo/lint.json']
+Write destinations intercepted: ['marketing-engine/07-outputs/acceptance-01/aeo/lint.json']
 
 hook: PreToolUse
 hook: PreToolUse
@@ -8937,7 +8937,7 @@ ap=argparse.ArgumentParser();scope['\\''register'\\''](ap)
 value=ap.parse_args(['\\''send'\\'','\\''fixture.json'\\'']).execute
 explicit='\\''r = go(req, execute=False)'\\'' in (root/'\\''03-pipelines/email/proof.py'\\'').read_text()
 print('\\''Mutated CLI executes by default:'\\'',value,'\\''Proof S9 explicitly disables execution:'\\'',explicit)
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 Contradictory send observation accepted: True
 Preflight improvement from fail to pass accepted: False
@@ -8948,7 +8948,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'def cmd_test|BUILTIN_NAMES|add_parser\\(\"send\"|--execute|def _action' 03-pipelines/_lib/builtin_cli.py; rg -n 'dry.run|default.*execute|execute.*default|parse_args|build_parser' 03-pipelines/email/tests; sed -n '1,85p' 03-pipelines/email/eml.py; sed -n '365,412p' 03-pipelines/email/rules.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'def cmd_test|BUILTIN_NAMES|add_parser\\(\"send\"|--execute|def _action' 03-pipelines/_lib/builtin_cli.py; rg -n 'dry.run|default.*execute|execute.*default|parse_args|build_parser' 03-pipelines/email/tests; sed -n '1,85p' 03-pipelines/email/eml.py; sed -n '365,412p' 03-pipelines/email/rules.py" in marketing-engine
  succeeded in 0ms:
 25:BUILTIN_NAMES = ("db", "data", "manifest", "models", "assets", "budget", "scan", "pipelines", "test")
 03-pipelines/email/tests/test_email_review_fixes.py:125:    def test_guard_runs_under_the_writer_lock_when_executing_and_not_in_a_dry_run(self):
@@ -9092,7 +9092,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'add_argument\\(\"--execute\"|action=\"store_true\"|def register|def send' 03-pipelines/_lib/*cli.py 03-pipelines/gate/{runner,actions}.py; sed -n '85,132p' bin/engine.py; rg -n 'gate|send|register_all' 03-pipelines/_lib/builtin_cli.py | tail -30; rg -n 'cmd_test|test_cmd|unittest' 03-pipelines/_lib/builtin_cli.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'add_argument\\(\"--execute\"|action=\"store_true\"|def register|def send' 03-pipelines/_lib/*cli.py 03-pipelines/gate/{runner,actions}.py; sed -n '85,132p' bin/engine.py; rg -n 'gate|send|register_all' 03-pipelines/_lib/builtin_cli.py | tail -30; rg -n 'cmd_test|test_cmd|unittest' 03-pipelines/_lib/builtin_cli.py" in marketing-engine
  succeeded in 0ms:
 03-pipelines/_lib/builtin_cli.py:269:def register_all(sub) -> None:
 03-pipelines/_lib/builtin_cli.py:276:    r.add_argument("--quiet", action="store_true")
@@ -9185,7 +9185,7 @@ ctx=rules.load_context(root);E=root/g2.E
 drafts=[(E/'\\''cold.eml'\\'').read_bytes()]*6+[(E/'\\''warm.eml'\\'').read_bytes()]*3
 ok=all(not g2.lint(raw)[0] and rules.lint(eml.parse_bytes(raw),ctx)['\\''pass'\\''] for raw in drafts)
 print('\\''Nine duplicates pass both lints:'\\'',ok,'\\''Distinct cold segment/steps:'\\'',{(eml.parse_bytes(x).h('\\''X-ZS-Segment'\\''),eml.parse_bytes(x).step) for x in drafts if eml.parse_bytes(x).kind=='\\''cold'\\''})
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 1ms:
 All claims legitimately ticked causes AEO integration test failures: 1
 Failure assertion:     self.assertTrue(any(not r["pass"] for r in reps))
@@ -9212,13 +9212,13 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/F1.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/F1.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/G2.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/G2.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/F2.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/F2.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/G1.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/G1.py' in marketing-engine
  succeeded in 0ms:
 9ab58f044c7d3978e76138eb9630c8ef3a2e6b77aeda11bf432ac8a537eae38d  08-audit/checks/F1.py
 
@@ -9236,7 +9236,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'git status --short' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'git status --short' in marketing-engine
  succeeded in 0ms:
  M .gitignore
  M README.md

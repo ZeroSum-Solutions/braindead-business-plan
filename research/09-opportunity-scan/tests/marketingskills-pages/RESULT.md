@@ -1,8 +1,8 @@
 # Test 2: marketingskills comparison pages (local trial)
 
 Date: 2026-11-19. Tester: subagent in the opportunity-scan workflow. Nothing was published, nobody was contacted, no money was spent.
-Base folder: `/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/marketingskills-pages/` (called `$B` below).
-Candidate doc: the task named `candidates/marketingskills-pages.md`. That file does not exist. The doc is `/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/candidates/marketingskills.md`. I updated that one.
+Base folder: `/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/marketingskills-pages/` (called `$B` below).
+Candidate doc: the task named `candidates/marketingskills-pages.md`. That file does not exist. The doc is `/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/candidates/marketingskills.md`. I updated that one.
 
 ## Review update (2026-11-19)
 
@@ -119,7 +119,7 @@ Important limit on the invention result: the drafting prompt gave the agent a fi
 ## Exact commands
 
 ```bash
-B=/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/marketingskills-pages
+B=/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/marketingskills-pages
 git clone https://github.com/coreyhaines31/marketingskills $B/repo          # commit 73573e94a06a, 2026-11-17, MIT, 53 skills
 # evidence: crawl4ai copies of 8 zerosumsolutions.com pages; EfficientScale home, /faqs, /about; Evenbuilt and Elevate fetch attempts (failed)
 # context file ($B/logs/prompt-context.txt)

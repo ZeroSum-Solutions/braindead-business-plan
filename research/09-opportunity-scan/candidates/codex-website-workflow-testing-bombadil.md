@@ -12,7 +12,7 @@ Origin: Codex thread 01a1b438 (I27), 01a1dc0d (2026-11-14), 01a1e82e (2026-11-16
 
 - Bombadil: https://github.com/antithesishq/bombadil
 - browser-use: https://github.com/browser-use/browser-use
-- Codex 30-idea doc (I27): /Users/zero-suminc./Documents/Codex/2026-11-06/hey-can-you-go-ahead-and/outputs/2026-11-11-youtube-repositories-and-business-ideas.md
+- Codex 30-idea doc (I27): /Users/zerosum1/Documents/Codex/2026-11-06/hey-can-you-go-ahead-and/outputs/2026-11-11-youtube-repositories-and-business-ideas.md
 
 ## Licence and repo health (gh read-only, 2026-11-19)
 

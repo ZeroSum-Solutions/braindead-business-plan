@@ -35,8 +35,30 @@ class PageError(ValueError):
     pass
 
 
-def load_org() -> dict:
-    return json.loads(ORG_FILE.read_text(encoding="utf-8"))
+def load_org(path: str | Path | None = None) -> dict:
+    """The shared Organization entity. No argument: the org.json beside this file (the default). A path
+    (the CLI's --org) must be a regular file holding a JSON object with the keys the builders read."""
+    if path is None:
+        return json.loads(ORG_FILE.read_text(encoding="utf-8"))
+    p = Path(path).expanduser()
+    if not p.is_file():
+        raise PageError(f"--org {path}: not a file")
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise PageError(f"--org {path}: unreadable or not JSON ({exc})") from exc
+    missing = [k for k in ("organization", "site") if not isinstance(data, dict) or k not in data]
+    if missing:
+        raise PageError(f"--org {path}: missing key(s) {', '.join(missing)}")
+    return data
+
+
+def use_org(path: str | Path | None) -> None:
+    """Point every later load_org() in this process at --org PATH; None keeps the default org.json."""
+    global ORG_FILE
+    if path is not None:
+        load_org(path)  # validate now, fail before any page is built
+        ORG_FILE = Path(path).expanduser()
 
 
 def parse(md: str) -> dict:

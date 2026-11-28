@@ -10,10 +10,10 @@ Origin: Codex thread 01a14a25 (2026-10-17) and 01a14983; ZAB-6 audit tool run in
 
 ## Links
 
-- Codex offers note (offer 1): /Users/zero-suminc./Inbox/notes/_unassigned/2026-10/2026-10-17-cloudflare-local-business-offers.md
-- ZAB AEO tool test: /Users/zero-suminc./projects/zs-agent-business/research/06-aeo-tools/README.md
-- ZAB AEO baseline: /Users/zero-suminc./projects/zs-agent-business/research/07-aeo-baseline/README.md
-- ZAB AI-recommendation dataset: /Users/zero-suminc./projects/zs-agent-business/research/08-ai-recommendations/README.md
+- Codex offers note (offer 1): /Users/zerosum1/Inbox/notes/_unassigned/2026-10/2026-10-17-cloudflare-local-business-offers.md
+- ZAB AEO tool test: research/06-aeo-tools/README.md
+- ZAB AEO baseline: research/07-aeo-baseline/README.md
+- ZAB AI-recommendation dataset: research/08-ai-recommendations/README.md
 - aeo.js: https://github.com/rubenmarcus/aeo.js
 - gtm-engineer-skills: https://github.com/onvoyage-ai/gtm-engineer-skills
 - Google AI search guidance (cited in the offers note): https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
@@ -73,7 +73,7 @@ AEO: this is the AEO offer. Agents: an SEO/AEO writer agent is the first role in
 
 ## Test result (2026-11-19)
 
-Full log: /Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/aeo-audit/RESULT.md
+Full log: /Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/aeo-audit/RESULT.md
 
 - The task named `candidates/aeo-audit.md`; that file does not exist, so this doc was updated.
 - Patched the ZAB-6 mention metric: 7 false positives in 12 branded rows became 0.

@@ -1,6 +1,6 @@
 # Review brief: marketing-engine package P08 (Product sales film)
 
-Root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+Root: marketing-engine
 Spec: 01-plan/SPEC.md. Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLIST.json (id P08). Nothing is committed; use `git status` and read the files directly. You are read-only: do not run renders, `bin/engine product build/capture`, browsers or anything that spends credits; read code and outputs.
 
 ## Files owned by P08 (WORKLIST paths point at the main checkout; the same files live under the root above)

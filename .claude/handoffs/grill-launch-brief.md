@@ -5,7 +5,7 @@ branch: main   last-commit: see `git log -1`
 
 ## Active Task
 Run a grill session (skill `grilling`) with Devin and the team (Alex Roth, Meagan Fulps) that settles
-every ⚠ item in `/Users/zero-suminc./projects/zs-agent-business/BRIEF.md`, then logs each answer to
+every ⚠ item in `BRIEF.md`, then logs each answer to
 ZS LazyGurl and updates the brief.
 
 ## Goal
@@ -57,11 +57,11 @@ Round 3 — after round 2:
 - Commit after each round: `docs(brief): settle <topic>` with the Claude-Session trailer if given.
 
 ## Files
-- /Users/zero-suminc./projects/zs-agent-business/BRIEF.md — the anchor; the ⚠ items are the agenda.
-- /Users/zero-suminc./projects/zs-agent-business/plans/v3-launch-plan-jan14.md — weekly plan.
-- /Users/zero-suminc./projects/zs-agent-business/meeting/2026-11-17-meeting-brief.md — the 7 questions.
-- /Users/zero-suminc./projects/zs-agent-business/research/02-meeting-questions/answers.md — sourced answers.
-- /Users/zero-suminc./projects/zs-agent-business/plane/ — decide.sh, open-q.sh, tickets.json, setup_zab.py.
+- BRIEF.md — the anchor; the ⚠ items are the agenda.
+- plans/v3-launch-plan-jan14.md — weekly plan.
+- meeting/2026-11-17-meeting-brief.md — the 7 questions.
+- research/02-meeting-questions/answers.md — sourced answers.
+- plane/ — decide.sh, open-q.sh, tickets.json, setup_zab.py.
 
 ## Evidence
 - ZAB project id 0de778e4-b5fb-4ec6-9cff-93f9d923fda2; 43 tickets; cycles W1–W8.

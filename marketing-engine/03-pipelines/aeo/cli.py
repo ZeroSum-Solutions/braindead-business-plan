@@ -39,6 +39,7 @@ def register(parser) -> None:
     p.add_argument("--out", help="aeo output folder")
     p.add_argument("--preview-origin", default="http://aeo-preview.example:8099",
                    help="origin written into the local preview files (aeo.js refuses loopback names, so preview-check maps this name to 127.0.0.1)")
+    p.add_argument("--org", help="Organization JSON to use instead of the org.json beside pagebuild.py")
     p.set_defaults(func=cmd_build)
 
     p = sub.add_parser("lint", help="check pages: question headings, 40-60 word answers, JSON-LD, claims, banned words")
@@ -46,6 +47,7 @@ def register(parser) -> None:
     p.add_argument("--out", help="aeo output folder")
     p.add_argument("--require-tick", action="store_true", help="also fail while a person's tick is missing")
     p.add_argument("--json", action="store_true")
+    p.add_argument("--org", help="Organization JSON to use instead of the org.json beside pagebuild.py")
     p.set_defaults(func=cmd_lint)
 
     p = sub.add_parser("evidence-check", help="re-find every evidence quote in its stored snapshot and check the SHA-256")
@@ -69,6 +71,7 @@ def register(parser) -> None:
 
     p = sub.add_parser("site-fixes", help="write the site-wide fixes (llms.txt, RSS, sitemap lastmod, entity text) with real URLs")
     p.add_argument("--out", help="aeo output folder")
+    p.add_argument("--org", help="Organization JSON to use instead of the org.json beside pagebuild.py")
     p.set_defaults(func=cmd_site_fixes)
 
     p = sub.add_parser("package", help="write review.json, rights.json, HUMAN-needed.json and manifest.json for the aeo output folder")
@@ -185,7 +188,13 @@ def cmd_gaps(args) -> int:
 
 
 # ---- build / lint / evidence / claims / preview / fixes ----------------------------------------
+def _use_org(args) -> None:
+    from aeo import pagebuild
+    pagebuild.use_org(getattr(args, "org", None))
+
+
 def cmd_build(args) -> int:
+    _use_org(args)
     from aeo import build
     res = build.build_all(_out(args), preview_origin=args.preview_origin)
     for p in res["pages"]:
@@ -195,6 +204,7 @@ def cmd_build(args) -> int:
 
 
 def cmd_lint(args) -> int:
+    _use_org(args)
     from aeo import lint
     out = _out(args)
     dirs = [Path(p) for p in args.pages] or lint.page_dirs(out)
@@ -248,6 +258,7 @@ def cmd_preview(args) -> int:
 
 
 def cmd_site_fixes(args) -> int:
+    _use_org(args)
     from aeo import build
     res = build.site_fixes(_out(args))
     for f in res:

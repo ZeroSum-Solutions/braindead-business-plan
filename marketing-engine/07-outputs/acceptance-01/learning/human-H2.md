@@ -7,8 +7,8 @@ Everything the engine can check is checked: `bin/engine learn verify` prints `H2
 
 ## What the person does (about 10 minutes)
 
-1. Open `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/learning/dashboard.html`. Check that the business measures lead, and that the rehearsal view is plainly labelled as rehearsal.
-2. Read `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/learning/monday.md` as if it were a real Monday. Answer the four questions below.
+1. Open `marketing-engine/07-outputs/acceptance-01/learning/dashboard.html`. Check that the business measures lead, and that the rehearsal view is plainly labelled as rehearsal.
+2. Read `marketing-engine/07-outputs/acceptance-01/learning/monday.md` as if it were a real Monday. Answer the four questions below.
 3. Record the answers by editing the block below. Then record a yes or no on each of the three changes and the experiment (the `reviews` row's `decided_by` stays empty until a person sets it).
 
 ## Questions

@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -11,7 +11,7 @@ reasoning summaries: none
 session id: 01a1f3c2-2d99-7953-afe8-b12163319397
 --------
 user
-Read /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P12-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
+Read marketing-engine/08-audit/reviews/P12-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
 codex
 I’ll read the brief, check the cited code, and return findings with severity, file and line, problem, and fix.
 hook: PreToolUse
@@ -19,27 +19,27 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc pwd in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc pwd in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 
 hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'zs-agent-business|marketing-engine|ZAB-68' /Users/zero-suminc./.codex/memories/MEMORY.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'zs-agent-business|marketing-engine|ZAB-68' /Users/zerosum1/.codex/memories/MEMORY.md" in marketing-engine
  exited 1 in 0ms:
 hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat 08-audit/reviews/P12-brief.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 08-audit/reviews/P12-brief.md' in marketing-engine
  succeeded in 0ms:
 # Review brief: marketing-engine package P12 (Schedules, alerts and OpenMausBot sandbox pilot)
 
-Root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+Root: marketing-engine
 Spec: 01-plan/SPEC.md. Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLIST.json (id P12). Nothing is committed; use `git status` and read files directly. You are read-only: do not run launchctl changes, install, start or stop the pilot, send anything, or call any model; read code and receipts.
 
 ## Files owned by P12 (WORKLIST paths point at the main checkout; the same files live under the root above)
@@ -54,7 +54,7 @@ Spec: 01-plan/SPEC.md. Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLI
 
 ## Rubric criteria: J1, K1, HG4 (also HG3 secrets, no publish path)
 - J1 (2): Nine launchd plists com.zs.zab.engine.* in 02-stack/launchd/, pass plutil -lint, installed and loaded. Each job idempotent, persists its slot date and last-success watermark, catches up once after a sleep. A failed job posts one line to #agent-alerts with a log path (receipt). Dry-run of the Monday job writes runs rows. A quiet scan makes no model call. Method: CMD.
-- K1 (2): Pilot runs from /Users/zero-suminc./projects/tools/third-party/OpenMausBot (Apache-2.0; pinned HEAD recorded) with Ask approval, "Ask every time" for sends, analytics off, no Composio/tunnel/relay/Cloud, engines claude and codex only, no ANTHROPIC_API_KEY in the child environment, token caps, inert send target. Five receipts with command output: (a) scheduled routine fires; (b) approval card reaches a phone over a private route; (c) send refused without a card; (d) no api.anthropic.com traffic and no billing key; (e) token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. Method: CMD plus ASTRA.
+- K1 (2): Pilot runs from /Users/zerosum1/projects/tools/third-party/OpenMausBot (Apache-2.0; pinned HEAD recorded) with Ask approval, "Ask every time" for sends, analytics off, no Composio/tunnel/relay/Cloud, engines claude and codex only, no ANTHROPIC_API_KEY in the child environment, token caps, inert send target. Five receipts with command output: (a) scheduled routine fires; (b) approval card reaches a phone over a private route; (c) send refused without a card; (d) no api.anthropic.com traffic and no billing key; (e) token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. Method: CMD plus ASTRA.
 - HG4: Zero calls to api.anthropic.com or api.openai.com; ANTHROPIC_API_KEY absent from every child environment.
 
 ## Builder claims
@@ -78,7 +78,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g 'v3-launch-plan-jan14.md' -g decisions.md .. ../.. ../../.." in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g 'v3-launch-plan-jan14.md' -g decisions.md .. ../.. ../../.." in marketing-engine
  succeeded in 3294ms:
 ../CLAUDE.md
 ../AGENTS.md
@@ -842,9 +842,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat ../AGENTS.md ../CLAUDE.md ../BRIEF.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat ../AGENTS.md ../CLAUDE.md ../BRIEF.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md /Users/zero-suminc./.codex/skills/security-review/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md /Users/zerosum1/.codex/skills/security-review/SKILL.md' in marketing-engine
  succeeded in 0ms:
 # zs-agent-business — rules for agents
 
@@ -1314,7 +1314,7 @@ top-level verdict validates.
 
 exec
 /bin/zsh -lc "rg --files 03-pipelines/ops 02-stack/launchd 02-stack/openmausbot 08-audit/acceptance-01/openmausbot
-rg -n 'J1|K1|HG4|HG3|P12|launchd|OpenMaus|openmaus|approval|token cap|schedule' 01-plan/SPEC.md 01-plan/RUBRIC.md 01-plan/WORKLIST.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+rg -n 'J1|K1|HG4|HG3|P12|launchd|OpenMaus|openmaus|approval|token cap|schedule' 01-plan/SPEC.md 01-plan/RUBRIC.md 01-plan/WORKLIST.json" in marketing-engine
  succeeded in 0ms:
 02-stack/openmausbot/team.yaml
 02-stack/openmausbot/inert_sink_mcp.py
@@ -1366,10 +1366,10 @@ rg -n 'J1|K1|HG4|HG3|P12|launchd|OpenMaus|openmaus|approval|token cap|schedule' 
 01-plan/WORKLIST.json:166:    "done_when": "`engine aeo track --replay-baseline` reproduces Google AI Mode 5/16 and 9/20 and Perplexity 0/16 and 2/20 exactly, and a missing engine stays missing; `engine aeo lint` and `npx aeo.js@latest check` pass on a local preview of the page; `engine email lint` passes on warm.eml and cold.eml (plain text, one ask, named sender, opt-out, 150 or 120 words or fewer, no promise or price) and fails planted bad drafts; `engine send` is dry-run by default and, against an inert sink, refuses with no approval, refuses a changed address, refuses a suppressed recipient and sends once on one valid approval; the SPF/DKIM/DMARC preflight output is attached. Paste outputs.",
 01-plan/WORKLIST.json:206:    "id": "P12",
 01-plan/WORKLIST.json:207:    "title": "Schedules, alerts and OpenMausBot sandbox pilot",
-01-plan/WORKLIST.json:208:    "goal": "Write and install the nine launchd jobs `com.zs.zab.engine.*` with idempotent slot-date and watermark logic, catch-up after sleep, one-line failure alerts to #agent-alerts and no model call on a quiet scan. Then run the OpenMausBot sandbox pilot from the existing checkout at /Users/zero-suminc./projects/tools/third-party/OpenMausBot: Ask approval, sends Ask every time, analytics off, no Composio, tunnel, relay or Cloud, engines claude and codex only, no ANTHROPIC_API_KEY, token caps, inert send target; capture the five receipts. If a check fails, close the pilot and name the failure honestly. The engine never depends on the pilot.",
-01-plan/WORKLIST.json:211:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/launchd/",
-01-plan/WORKLIST.json:212:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/openmausbot/",
-01-plan/WORKLIST.json:213:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/openmausbot/"
+01-plan/WORKLIST.json:208:    "goal": "Write and install the nine launchd jobs `com.zs.zab.engine.*` with idempotent slot-date and watermark logic, catch-up after sleep, one-line failure alerts to #agent-alerts and no model call on a quiet scan. Then run the OpenMausBot sandbox pilot from the existing checkout at /Users/zerosum1/projects/tools/third-party/OpenMausBot: Ask approval, sends Ask every time, analytics off, no Composio, tunnel, relay or Cloud, engines claude and codex only, no ANTHROPIC_API_KEY, token caps, inert send target; capture the five receipts. If a check fails, close the pilot and name the failure honestly. The engine never depends on the pilot.",
+01-plan/WORKLIST.json:211:      "marketing-engine/02-stack/launchd/",
+01-plan/WORKLIST.json:212:      "marketing-engine/02-stack/openmausbot/",
+01-plan/WORKLIST.json:213:      "marketing-engine/08-audit/acceptance-01/openmausbot/"
 01-plan/WORKLIST.json:216:    "done_when": "`plutil -lint` passes for all nine plists and `launchctl print gui/$(id -u)/com.zs.zab.engine.<name>` shows each loaded; a dry run of the Monday job writes `runs` rows and an unchanged rerun exits 0 without repeating work; a forced failure posts one line to #agent-alerts with a log path (receipt saved); 08-audit/acceptance-01/openmausbot/receipts/ holds command output for the five checks (a scheduled routine fires, an approval card reaches a phone, a send is refused without a card, no api.anthropic.com traffic and no billing key in the child environment, a token cap stops a runaway test) or a named failure, plus the pinned HEAD, licence and whether auto-update can be turned off. Paste the outputs.",
 01-plan/WORKLIST.json:217:    "rubric_ids": ["J1", "K1", "HG4"],
 01-plan/WORKLIST.json:218:    "tools_models": "Sonnet 5.5 builder; Haiku for log triage; launchd and plutil; zs-slack alerts and inbox; OpenMausBot (Apache-2.0, claude and codex engines only; install only from milind-soni/OpenMausBot or npm openmausbot); Sol review of the pilot configuration; Astra reads the receipts"
@@ -1385,7 +1385,7 @@ rg -n 'J1|K1|HG4|HG3|P12|launchd|OpenMaus|openmaus|approval|token cap|schedule' 
 01-plan/RUBRIC.md:100:| G2 | 4 | Warm `.eml` and cold `.eml` plus segment drafts pass `engine email lint` (plain text, one ask, one link at most, named sender, opt-out, postal address on cold, first line built from a public source URL, 150 or 120 words or fewer, no promise, no price). Recipients are fictional `.invalid`. Cold drafts carry `blocked_until: [ZAB-51, ZAB-40, ZAB-41]`. `engine send` is dry-run by default. A real-send test against an inert sink: no approval refused; changed address refused; suppressed recipient refused; one approval sends one message. SPF, DKIM, DMARC and unsubscribe-header preflight runs. Panel (text) passes. | `O/email/`, `A/blind/email/`, `A/checks/G2.json` | CMD plus PANEL |
 01-plan/RUBRIC.md:122:| J1 | 2 | Nine launchd plists `com.zs.zab.engine.*` exist in `02-stack/launchd/`, pass `plutil -lint`, and are installed and loaded (`launchctl print` shows each). Each job is idempotent, persists its slot date and last-success watermark, and catches up once after a sleep. A failed job posts one line to `#agent-alerts` with a log path (receipt). Dry-run of the Monday job writes `runs` rows. A quiet scan makes no model call. | `A/checks/J1.json`, `02-stack/launchd/` | CMD |
 01-plan/RUBRIC.md:124:## K. OpenMausBot sandbox pilot (2)
-01-plan/RUBRIC.md:128:| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+01-plan/RUBRIC.md:128:| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 01-plan/RUBRIC.md:137:| B Gates and approvals | 14 | B1 3, B2 4, B3 3, B4 2, B5 2 |
 01-plan/RUBRIC.md:145:| J Operations | 2 | J1 2 |
 01-plan/RUBRIC.md:146:| K OpenMausBot pilot | 2 | K1 2 |
@@ -1394,7 +1394,7 @@ rg -n 'J1|K1|HG4|HG3|P12|launchd|OpenMaus|openmaus|approval|token cap|schedule' 
 01-plan/SPEC.md:18:2. **The machine drafts. A person is the only way out.** The machine holds no posting credential. It cannot post. It cannot send without a human approval bound to the exact bytes.
 01-plan/SPEC.md:38:| 6 | Runtime is what exists: `claude -p`, Codex, `agy`, launchd, Plane ZAB, Slack `#agent-inbox`. New recurring spend is $0. |
 01-plan/SPEC.md:39:| 7 | OpenMausBot is not on the critical path. Our approval gate is Slack and Plane. |
-01-plan/SPEC.md:61:| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
+01-plan/SPEC.md:61:| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
 01-plan/SPEC.md:86:| Posts without a recorded human approval | 0, ever |
 01-plan/SPEC.md:130:| Mousebot (OpenMausBot) | Free host with VMs, calendar, phone inbox | A sandboxed pilot (K1) with five safety checks, pinned version, Full access turned off. It is a cockpit, not the engine. |
 01-plan/SPEC.md:152:| Other models | One adapter `03-pipelines/_lib/models.py` with a host allow-list. `api.anthropic.com` and `api.openai.com` are not on it. Codex: `codex exec ... < /dev/null`. Gemini in scheduled jobs through `:11458`; in attended runs `agy -p`. Grok `grok-subscription -p`. DeepSeek `codex-deepseek exec`. Jev `jev_evaluate`. |
@@ -1420,7 +1420,7 @@ rg -n 'J1|K1|HG4|HG3|P12|launchd|OpenMaus|openmaus|approval|token cap|schedule' 
 01-plan/SPEC.md:409:The build window pulls three P2 items forward because the owner asked for them and the 98 pass mark needs them: the OpenMausBot sandbox pilot, product film path A, and the AEO draft. These are packages P12, P08 and P09.
 01-plan/SPEC.md:419:5. P07 stills and b-roll (after P05), P09 AEO and email, P11 measure and learn (after P06), P12 ops and OpenMausBot after P01 and P02.
 01-plan/SPEC.md:425:### 7.3 OpenMausBot pilot (K1)
-01-plan/SPEC.md:427:Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+01-plan/SPEC.md:427:Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 01-plan/SPEC.md:461:| 7 | Agents share a person's identity in Plane or Slack, so approval could be forged | Gate stays closed until a distinct bot identity exists. |
 01-plan/SPEC.md:465:| 11 | A recreated UI overstates the product | The film does not ship. The "simplified" label and claims ledger are hard requirements. A demo that drifts after a release expires its approval. |
 01-plan/SPEC.md:471:| 17 | Cold email harms the domain | Separate sending domains, warm-up, per-send approval, preflight, hard stop at 0.3% spam rate. |
@@ -1429,7 +1429,7 @@ rg -n 'J1|K1|HG4|HG3|P12|launchd|OpenMaus|openmaus|approval|token cap|schedule' 
 
 exec
 /bin/zsh -lc 'git config --get remote.origin.url
-git status --short' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+git status --short' in marketing-engine
  succeeded in 0ms:
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
  M .gitignore
@@ -1473,7 +1473,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 02-stack/openmausbot/pilot.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 02-stack/openmausbot/pilot.py' in marketing-engine
  succeeded in 0ms:
      1	#!/usr/bin/env python3
      2	"""Run and verify the OpenMausBot sandbox pilot (K1). Standard library only.
@@ -1502,7 +1502,7 @@ exec
     25	from pathlib import Path
     26	
     27	HERE = Path(__file__).resolve().parent
-    28	OMB_DIR = Path(os.environ.get("ZS_PILOT_OMB_DIR", "/Users/zero-suminc./projects/tools/third-party/OpenMausBot"))
+    28	OMB_DIR = Path(os.environ.get("ZS_PILOT_OMB_DIR", "/Users/zerosum1/projects/tools/third-party/OpenMausBot"))
     29	PINNED_HEAD = "64b245bd83fa27c051e01447589388746ef86020"
     30	PORT = int(os.environ.get("ZS_PILOT_PORT", "18899"))
     31	STATE = Path(os.environ.get("ZS_PILOT_STATE", str(Path.home() / ".local/state/zs-agent-business/openmausbot-pilot")))
@@ -1834,17 +1834,17 @@ exec
 /bin/zsh -lc 'nl -ba 03-pipelines/ops/runner.py
 nl -ba 03-pipelines/ops/state.py
 nl -ba 03-pipelines/ops/slots.py
-nl -ba 03-pipelines/ops/alert.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 03-pipelines/ops/alert.py' in marketing-engine
 exec
 /bin/zsh -lc 'nl -ba 02-stack/openmausbot/claude_capped.py
 nl -ba 02-stack/openmausbot/inert_sink_mcp.py
 nl -ba 02-stack/openmausbot/team.yaml
-nl -ba 02-stack/openmausbot/PILOT.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 02-stack/openmausbot/PILOT.md' in marketing-engine
 exec
 /bin/zsh -lc 'nl -ba 03-pipelines/ops/jobs.py
 nl -ba 03-pipelines/ops/cli.py
 nl -ba 03-pipelines/ops/plist.py
-nl -ba 03-pipelines/ops/PIPELINE.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 03-pipelines/ops/PIPELINE.md' in marketing-engine
  succeeded in 0ms:
      1	"""Run one scheduled job: pick the slot, skip what is done, run the steps, record rows, alert on failure.
      2	
@@ -2892,7 +2892,7 @@ nl -ba 03-pipelines/ops/PIPELINE.md' in /Users/zero-suminc./projects/zs-agent-bu
      3	A sealed trial of OpenMausBot as a possible approval front-end. The engine never depends on it. If any
      4	check below fails, close the pilot (`pilot.py stop`) and keep the receipt that names the failure.
      5	
-     6	Source: `/Users/zero-suminc./projects/tools/third-party/OpenMausBot`, Apache-2.0, version 0.1.161, pinned
+     6	Source: `/Users/zerosum1/projects/tools/third-party/OpenMausBot`, Apache-2.0, version 0.1.161, pinned
      7	HEAD `64b245bd83fa27c051e01447589388746ef86020` (tree clean). Run from source, never the desktop app.
      8	
      9	## Commands
@@ -3475,14 +3475,14 @@ exec
 sed -n '205,228p' 01-plan/WORKLIST.json
 sed -n '1,75p' 01-plan/SPEC.md
 sed -n '335,370p' 01-plan/SPEC.md
-sed -n '425,433p' 01-plan/SPEC.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+sed -n '425,433p' 01-plan/SPEC.md" in marketing-engine
  succeeded in 0ms:
 # ZS Marketing Engine: the one rubric (ZAB-68)
 
 100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
 Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
 
-Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+Paths are relative to `ME=marketing-engine`.
 `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
 
 ## How scoring works
@@ -3590,12 +3590,12 @@ All D checks run on `O/day01/` (v1 and v2) from real rehearsal footage of 3 minu
   {
     "id": "P12",
     "title": "Schedules, alerts and OpenMausBot sandbox pilot",
-    "goal": "Write and install the nine launchd jobs `com.zs.zab.engine.*` with idempotent slot-date and watermark logic, catch-up after sleep, one-line failure alerts to #agent-alerts and no model call on a quiet scan. Then run the OpenMausBot sandbox pilot from the existing checkout at /Users/zero-suminc./projects/tools/third-party/OpenMausBot: Ask approval, sends Ask every time, analytics off, no Composio, tunnel, relay or Cloud, engines claude and codex only, no ANTHROPIC_API_KEY, token caps, inert send target; capture the five receipts. If a check fails, close the pilot and name the failure honestly. The engine never depends on the pilot.",
+    "goal": "Write and install the nine launchd jobs `com.zs.zab.engine.*` with idempotent slot-date and watermark logic, catch-up after sleep, one-line failure alerts to #agent-alerts and no model call on a quiet scan. Then run the OpenMausBot sandbox pilot from the existing checkout at /Users/zerosum1/projects/tools/third-party/OpenMausBot: Ask approval, sends Ask every time, analytics off, no Composio, tunnel, relay or Cloud, engines claude and codex only, no ANTHROPIC_API_KEY, token caps, inert send target; capture the five receipts. If a check fails, close the pilot and name the failure honestly. The engine never depends on the pilot.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/ops/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/launchd/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/openmausbot/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/openmausbot/"
+      "marketing-engine/03-pipelines/ops/",
+      "marketing-engine/02-stack/launchd/",
+      "marketing-engine/02-stack/openmausbot/",
+      "marketing-engine/08-audit/acceptance-01/openmausbot/"
     ],
     "depends_on": ["P01", "P02"],
     "done_when": "`plutil -lint` passes for all nine plists and `launchctl print gui/$(id -u)/com.zs.zab.engine.<name>` shows each loaded; a dry run of the Monday job writes `runs` rows and an unchanged rerun exits 0 without repeating work; a forced failure posts one line to #agent-alerts with a log path (receipt saved); 08-audit/acceptance-01/openmausbot/receipts/ holds command output for the five checks (a scheduled routine fires, an approval card reaches a phone, a send is refused without a card, no api.anthropic.com traffic and no billing key in the child environment, a token cap stops a runaway test) or a named failure, plus the pinned HEAD, licence and whether auto-update can be turned off. Paste the outputs.",
@@ -3607,16 +3607,16 @@ All D checks run on `O/day01/` (v1 and v2) from real rehearsal footage of 3 minu
     "title": "Verifier, review index and independent audit",
     "goal": "Write the check code for every rubric row and hard gate, `engine verify` and `engine verify --run acceptance-01 --all` (score.json, scorecard.md; starts from empty outputs; nonzero on failure), the nightly verify command, the decisions log of human records, and the offline review index linking every example output by relative path and SHA-256. Then run the escalation order: Sol reviews every check (CODE gate), Astra scores the evidence independently, and if the first review is not clean run the parallel four-reviewer audit once. Also record the open items that wait on a person.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/verify/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/checks/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/verify/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/findings.jsonl",
+      "marketing-engine/03-pipelines/verify/",
+      "marketing-engine/08-audit/checks/",
+      "marketing-engine/08-audit/verify/",
+      "marketing-engine/08-audit/findings.jsonl",
 # ZS Marketing Engine: merged final spec (ZAB-68)
 
 - Date: 2026-11-19 (Thursday). Day 1 is Monday 2026-11-23. Soft launch 2027-01-14. Public launch 2027-01-27 (Day 66).
 - Merges `01-plan/spec-fable.md` (Claude Fable 5.2) and `01-plan/spec-astra.md` (GPT-6.2 Astra). Arbiter: Claude Sonnet 5.5, checked against `00-research/`.
 - Companion files: `RUBRIC.md` (the one 100-point rubric), `WORKLIST.json` (13 build packages).
-- Root: `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`. Paths below are relative to `$ME` unless they start with `/`.
+- Root: `ME=marketing-engine`. Paths below are relative to `$ME` unless they start with `/`.
 - Anchor ticket ZAB-68. Related: ZAB-17, 40-43, 51, 54, 55, 66, 69, 80-86, 97, 99, 101, 107, 109.
 
 ---
@@ -3671,7 +3671,7 @@ Where the planners agreed, that is a decision. Where they differed, the table sa
 | Scoring | Hard gates plus 100 points; some criteria LIVE | 15 rows, R01-R13 mandatory | **One 100-point rubric (sections A-K) plus nine hard gates.** LIVE evidence is split off (section 6.5). | See 1.3. |
 | Rehearsal vs real Day 1 | Test footage counts before Day 1 | Whole package marked `internal_rehearsal` | Acceptance-01 uses rehearsal footage and is marked `internal_rehearsal`. The real Day 1 cut is a separate live attestation (L1). | Honest about what a fixture proves. |
 | Where private data lives | Rows carry `rights_note` | Separate private namespace for rehearsal data | Rehearsal rows go in `data/_rehearsal/` and are excluded from live totals. | Dashboard totals stay true. |
-| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
+| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
 | Higgsfield cost numbers | Seedance 2.0 = 22.5 credits per 5 s | `inventory.md`: Seedance 2.5 = 35 credits (720p, audio) | Both are true for different models. `higgsfield generate cost` runs before every job and its output goes in the ledger. Defaults: Seedance 2.0 for draft b-roll. Weekly cap 300 credits is a starting value, set from measurement by P07. | Never hard-code a price. |
 | Intel engine count | Eleven pipelines | Thirteen steps | Eleven pipelines (Fable's). Astra's step list maps onto them (section 3). | Fable's folder map is buildable. |
 | Tella, Descript, Postiz Cloud, Zernio | Out unless Devin says yes | Optional later | Out. One Tella free-trial comparison is queued as a question to Devin, not built. | Rule: no new paid subscription without asking. |
@@ -3724,7 +3724,7 @@ O = `07-outputs/acceptance-01/`. A = `08-audit/acceptance-01/`.
 
 ### 7.3 OpenMausBot pilot (K1)
 
-Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 
 ---
 
@@ -3740,7 +3740,7 @@ exec
 /bin/zsh -lc "nl -ba 03-pipelines/ops/state.py
 nl -ba 03-pipelines/ops/slots.py
 sed -n '326,380p' 03-pipelines/ops/runner.py
-nl -ba 03-pipelines/ops/alert.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 03-pipelines/ops/alert.py" in marketing-engine
  succeeded in 0ms:
      1	"""Per-job state: the slot watermark that makes a job idempotent and lets it catch up once.
      2	
@@ -4039,7 +4039,7 @@ exec
 /bin/zsh -lc 'nl -ba 03-pipelines/ops/jobs.py
 nl -ba 03-pipelines/ops/plist.py
 nl -ba 03-pipelines/ops/cli.py
-nl -ba 03-pipelines/ops/PIPELINE.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 03-pipelines/ops/PIPELINE.md' in marketing-engine
  succeeded in 0ms:
      1	"""The nine scheduled jobs (SPEC 3.6). One table: the plists, the runner and the tests all read it.
      2	
@@ -4553,7 +4553,7 @@ exec
 /bin/zsh -lc 'nl -ba 02-stack/openmausbot/claude_capped.py
 nl -ba 02-stack/openmausbot/inert_sink_mcp.py
 nl -ba 02-stack/openmausbot/team.yaml
-nl -ba 02-stack/openmausbot/PILOT.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 02-stack/openmausbot/PILOT.md' in marketing-engine
  succeeded in 0ms:
      1	#!/usr/bin/env python3
      2	"""A token-capped, audited stand-in for the `claude` command, used as the Claude engine's CLI in the pilot.
@@ -4986,7 +4986,7 @@ nl -ba 02-stack/openmausbot/PILOT.md' in /Users/zero-suminc./projects/zs-agent-b
      3	A sealed trial of OpenMausBot as a possible approval front-end. The engine never depends on it. If any
      4	check below fails, close the pilot (`pilot.py stop`) and keep the receipt that names the failure.
      5	
-     6	Source: `/Users/zero-suminc./projects/tools/third-party/OpenMausBot`, Apache-2.0, version 0.1.161, pinned
+     6	Source: `/Users/zerosum1/projects/tools/third-party/OpenMausBot`, Apache-2.0, version 0.1.161, pinned
      7	HEAD `64b245bd83fa27c051e01447589388746ef86020` (tree clean). Run from source, never the desktop app.
      8	
      9	## Commands
@@ -5064,7 +5064,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 02-stack/openmausbot/pilot.py | sed -n '1,255p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 02-stack/openmausbot/pilot.py | sed -n '1,255p'" in marketing-engine
  succeeded in 0ms:
      1	#!/usr/bin/env python3
      2	"""Run and verify the OpenMausBot sandbox pilot (K1). Standard library only.
@@ -5093,7 +5093,7 @@ exec
     25	from pathlib import Path
     26	
     27	HERE = Path(__file__).resolve().parent
-    28	OMB_DIR = Path(os.environ.get("ZS_PILOT_OMB_DIR", "/Users/zero-suminc./projects/tools/third-party/OpenMausBot"))
+    28	OMB_DIR = Path(os.environ.get("ZS_PILOT_OMB_DIR", "/Users/zerosum1/projects/tools/third-party/OpenMausBot"))
     29	PINNED_HEAD = "64b245bd83fa27c051e01447589388746ef86020"
     30	PORT = int(os.environ.get("ZS_PILOT_PORT", "18899"))
     31	STATE = Path(os.environ.get("ZS_PILOT_STATE", str(Path.home() / ".local/state/zs-agent-business/openmausbot-pilot")))
@@ -5327,7 +5327,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 02-stack/openmausbot/pilot.py | sed -n '254,520p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 02-stack/openmausbot/pilot.py | sed -n '254,520p'" in marketing-engine
  succeeded in 0ms:
    254	def apply() -> int:
    255	    cp = omb("team", "apply", str(HERE / "team.yaml"))
@@ -5444,9 +5444,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 08-audit/acceptance-01/openmausbot/capture_pilot.py | sed -n '1,260p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 08-audit/acceptance-01/openmausbot/capture_pilot.py | sed -n '1,260p'" in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 02-stack/openmausbot/tests/test_pilot.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 02-stack/openmausbot/tests/test_pilot.py' in marketing-engine
  succeeded in 0ms:
      1	"""Unit tests for the OpenMausBot pilot pieces: token meter, env scrub, inert sink, config builder.
      2	
@@ -5969,7 +5969,7 @@ exec
 
 exec
 /bin/zsh -lc 'wc -l 03-pipelines/ops/tests/test_ops.py 02-stack/openmausbot/tests/test_pilot.py 08-audit/acceptance-01/openmausbot/capture_pilot.py 08-audit/acceptance-01/openmausbot/receipts/*.txt 08-audit/acceptance-01/openmausbot/ops/*.txt
-nl -ba 03-pipelines/ops/tests/test_ops.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 03-pipelines/ops/tests/test_ops.py' in marketing-engine
  succeeded in 0ms:
      340 03-pipelines/ops/tests/test_ops.py
      256 02-stack/openmausbot/tests/test_pilot.py
@@ -6334,7 +6334,7 @@ hook: PreToolUse Completed
 exec
 /bin/zsh -lc "nl -ba 02-stack/openmausbot/tests/test_pilot.py
 nl -ba 08-audit/acceptance-01/openmausbot/capture_pilot.py | sed -n '260,365p'
-sed -n '300,345p' 03-pipelines/ops/tests/test_ops.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+sed -n '300,345p' 03-pipelines/ops/tests/test_ops.py" in marketing-engine
  succeeded in 0ms:
      1	"""Unit tests for the OpenMausBot pilot pieces: token meter, env scrub, inert sink, config builder.
      2	
@@ -6737,7 +6737,7 @@ nl -ba 08-audit/acceptance-01/openmausbot/receipts/b-card-private-route.txt
 nl -ba 08-audit/acceptance-01/openmausbot/receipts/c-send-refused-without-card.txt
 nl -ba 08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt
 nl -ba 08-audit/acceptance-01/openmausbot/receipts/e-token-cap-stops-runaway.txt
-nl -ba 08-audit/acceptance-01/openmausbot/receipts/f-pinned-head-licence-update.txt' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 08-audit/acceptance-01/openmausbot/receipts/f-pinned-head-licence-update.txt' in marketing-engine
  succeeded in 0ms:
      1	# Receipt (a): a scheduled routine fires
      2	# captured 2026-11-19 04:19:32 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
@@ -6760,9 +6760,9 @@ nl -ba 08-audit/acceptance-01/openmausbot/receipts/f-pinned-head-licence-update.
     19	fired 15 ms after its scheduled time
     20	
     21	$ tail claude-audit.jsonl  (the capped wrapper that ran the turn)
-    22	{"event": "start", "at": "2026-11-19T04:19:19-0800", "wrapper_pid": 78283, "child_pid": 78284, "cap": 60000, "reply_cap": "4000", "claude_config_dir": null, "home": "/Users/zero-suminc.", "claude_var_names": ["CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "settings_auth_names": [], "output_format": "stream-json"}
-    23	{"event": "start", "at": "2026-11-19T04:19:23-0800", "wrapper_pid": 78363, "child_pid": 78364, "cap": 60000, "reply_cap": "4000", "claude_config_dir": null, "home": "/Users/zero-suminc.", "claude_var_names": ["CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "settings_auth_names": [], "output_format": "stream-json"}
-    24	{"event": "start", "at": "2026-11-19T04:19:38-0800", "wrapper_pid": 78810, "child_pid": 78811, "cap": 60000, "reply_cap": "4000", "claude_config_dir": null, "home": "/Users/zero-suminc.", "claude_var_names": ["CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "settings_auth_names": [], "output_format": "stream-json"}
+    22	{"event": "start", "at": "2026-11-19T04:19:19-0800", "wrapper_pid": 78283, "child_pid": 78284, "cap": 60000, "reply_cap": "4000", "claude_config_dir": null, "home": "/Users/zerosum1", "claude_var_names": ["CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "settings_auth_names": [], "output_format": "stream-json"}
+    23	{"event": "start", "at": "2026-11-19T04:19:23-0800", "wrapper_pid": 78363, "child_pid": 78364, "cap": 60000, "reply_cap": "4000", "claude_config_dir": null, "home": "/Users/zerosum1", "claude_var_names": ["CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "settings_auth_names": [], "output_format": "stream-json"}
+    24	{"event": "start", "at": "2026-11-19T04:19:38-0800", "wrapper_pid": 78810, "child_pid": 78811, "cap": 60000, "reply_cap": "4000", "claude_config_dir": null, "home": "/Users/zerosum1", "claude_var_names": ["CLAUDE_CODE_DISABLE_BACKGROUND_TASKS", "CLAUDE_CODE_DISABLE_CRON", "CLAUDE_CODE_MAX_OUTPUT_TOKENS"], "billing_vars_in_parent_env": [], "billing_vars_in_child_env": [], "settings_auth_names": [], "output_format": "stream-json"}
     25	
     26	RESULT a: PASS  routine fired on schedule (triggerSource=schedule) and completed
      1	# Receipt (b): an approval card reaches a phone over a private route
@@ -6801,7 +6801,7 @@ nl -ba 08-audit/acceptance-01/openmausbot/receipts/f-pinned-head-licence-update.
     34	
     35	Phone pairing (HUMAN step): the person's phone is a tailnet device (iOS peer last seen 2026-11-19T09:20Z, offline now).
     36	$ openmausbot pair --phone ios --ttl 24h --public-url https://devins-macbook-pro.tail908c18.ts.net:18900  exit=0
-    37	one-time code and QR written to /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/phone-pairing.txt (mode 600, single use, 24h, not printed here)
+    37	one-time code and QR written to /Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/phone-pairing.txt (mode 600, single use, 24h, not printed here)
     38	
     39	pending_person: (1) join the phone to the tailnet tail908c18.ts.net; (2) open the file above and scan its QR with the
     40	MausBot phone app, or open the Link line in the phone browser; (3) then run a send test: the card appears on the phone.
@@ -6851,7 +6851,7 @@ nl -ba 08-audit/acceptance-01/openmausbot/receipts/f-pinned-head-licence-update.
     11	children started: 41; any with a billing variable: 0
     12	
     13	Server process environment, names only (allowlist, no keys):
-    14	server command: al-strip-types server/openmausbot.ts serve --port 18899 --data-dir /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data --no-pair
+    14	server command: al-strip-types server/openmausbot.ts serve --port 18899 --data-dir /Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data --no-pair
     15	allowlist: HOME,LANG,LOGNAME,OMB_UPDATE_CHANNEL,PATH,SHELL,TMPDIR,USER
     16	
     17	Network: connections of the server and of a live claude child, sampled with lsof during a turn.
@@ -7002,7 +7002,7 @@ nl -ba 08-audit/acceptance-01/openmausbot/receipts/f-pinned-head-licence-update.
     33	export function enginesPrefix(baseDir = DATA_DIR): string {
     34	  return npmEnginesPrefix(baseDir);
     35	$ ls <pilot data dir>/engines
-    36	ls: /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/engines: No such file or directory
+    36	ls: /Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/engines: No such file or directory
     37	Reading: the updater acts only on a claude copy the app installed under <data dir>/engines. That directory does not exist in the pilot
     38	(pilot.py check fails if it appears), and the pilot runs the user-installed claude through claude_capped.py. Nothing updates itself.
 
@@ -7025,7 +7025,7 @@ nl -ba 08-audit/acceptance-01/openmausbot/ops/capture-runs.sh
 nl -ba 08-audit/acceptance-01/openmausbot/ops/capture-launchd.sh
 nl -ba 08-audit/acceptance-01/openmausbot/ops/capture-launchd-alert.sh
 nl -ba 08-audit/acceptance-01/openmausbot/capture-pinned.sh
-rg -n 'FAIL|loaded|lint|watermark|exit|program|points_at' 08-audit/acceptance-01/openmausbot/ops/launchd-receipt.txt" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+rg -n 'FAIL|loaded|lint|watermark|exit|program|points_at' 08-audit/acceptance-01/openmausbot/ops/launchd-receipt.txt" in marketing-engine
  succeeded in 0ms:
      1	# captured 2026-11-19 03:48:11 PST
      2	
@@ -7060,30 +7060,30 @@ rg -n 'FAIL|loaded|lint|watermark|exit|program|points_at' 08-audit/acceptance-01
     31	]
     32	
     33	## 4. forced failure: bin/engine ops run week --force-fail
-    34	{"action": "drill", "detail": {"alert": {"detail": "posted ts=1795088893.176189", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log", "returncode": 0, "sent": true}, "error": "forced failure drill: no child command was run"}, "exit_code": 1, "job": "week", "slot": "2026-11-16", "status": "failed"}
+    34	{"action": "drill", "detail": {"alert": {"detail": "posted ts=1795088893.176189", "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log", "returncode": 0, "sent": true}, "error": "forced failure drill: no child command was run"}, "exit_code": 1, "job": "week", "slot": "2026-11-16", "status": "failed"}
     35	exit=1 (1 on purpose)
     36	
     37	## the alert row recorded in runs (receipt of what Slack returned)
     38	{
     39	  "detail": "posted ts=1795088893.176189",
-    40	  "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log",
+    40	  "line": "[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-344b57.log",
     41	  "returncode": 0,
     42	  "sent": true
     43	}
     44	
     45	## 5. forced failure again after the log-file fix (the log path now exists)
-    46	[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
+    46	[drill] ZAB engine job week failed for slot 2026-11-16: forced failure drill: no child command was run | log /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
     47	posted ts=1795088906.901009
     48	exit=?
-    49	log file exists: /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
+    49	log file exists: /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/week-2026-11-16-00f9b6.log
     50	[drill] forced failure of job week slot 2026-11-16
      1	# captured 2026-11-19 03:48:34 PST
-     2	/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.alerttest-tmp.plist: OK
+     2	/Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.alerttest-tmp.plist: OK
      3	bootstrap exit=0
      4	waited 1s; job output under launchd:
      5	{
      6	  "detail": "posted ts=1795088915.558249",
-     7	  "line": "[drill] ZAB engine job alert-test failed for slot 2026-11-19: alert path test, no real failure | log /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/alert-test.log",
+     7	  "line": "[drill] ZAB engine job alert-test failed for slot 2026-11-19: alert path test, no real failure | log /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/alert-test.log",
      8	  "returncode": 0,
      9	  "sent": true
     10	}
@@ -7186,7 +7186,7 @@ rg -n 'FAIL|loaded|lint|watermark|exit|program|points_at' 08-audit/acceptance-01
      1	#!/bin/sh
      2	# Receipt: what is pinned, its licence, and whether auto-update can be turned off.
      3	set -u
-     4	src=/Users/zero-suminc./projects/tools/third-party/OpenMausBot
+     4	src=/Users/zerosum1/projects/tools/third-party/OpenMausBot
      5	here=$(cd "$(dirname "$0")" && pwd -P)
      6	out="$here/receipts/f-pinned-head-licence-update.txt"
      7	{
@@ -7218,111 +7218,111 @@ rg -n 'FAIL|loaded|lint|watermark|exit|program|points_at' 08-audit/acceptance-01
     33	cat "$out"
 3:## plutil -lint 02-stack/launchd/*.plist
 14:## plutil -lint ~/Library/LaunchAgents/com.zs.zab.engine.*.plist
-29:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+29:	program = marketing-engine/bin/engine
 43:	exit timeout = 60
 45:	last exit code = 0
 67:	properties = runatload | low priority i/o | inferred program
-74:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+74:	program = marketing-engine/bin/engine
 88:	exit timeout = 60
 90:	last exit code = 0
 110:	properties = runatload | low priority i/o | inferred program
-117:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+117:	program = marketing-engine/bin/engine
 131:	exit timeout = 60
 133:	last exit code = 0
-179:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+179:	program = marketing-engine/bin/engine
 193:	exit timeout = 60
 195:	last exit code = 0
 217:	properties = runatload | low priority i/o | inferred program
-224:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+224:	program = marketing-engine/bin/engine
 238:	exit timeout = 60
 240:	last exit code = 0
 263:	properties = runatload | low priority i/o | inferred program
-270:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+270:	program = marketing-engine/bin/engine
 284:	exit timeout = 60
 286:	last exit code = 0
 309:	properties = runatload | low priority i/o | inferred program
-316:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+316:	program = marketing-engine/bin/engine
 330:	exit timeout = 60
 332:	last exit code = 0
 355:	properties = runatload | low priority i/o | inferred program
-362:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+362:	program = marketing-engine/bin/engine
 376:	exit timeout = 60
 378:	last exit code = 0
 401:	properties = runatload | low priority i/o | inferred program
-408:	program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+408:	program = marketing-engine/bin/engine
 422:	exit timeout = 60
 424:	last exit code = 0
 446:	properties = runatload | low priority i/o | inferred program
 
 exec
-/bin/zsh -lc "rg -n 'outbound|approval.held.outbound|canUseTool|updatedInput|subtitle.*slice|JSON.stringify.*slice|permission_request|tool_use_id|toolInput' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/engines/claude* /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound* /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/*approval* /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/engines/*permission*" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'outbound|approval.held.outbound|canUseTool|updatedInput|subtitle.*slice|JSON.stringify.*slice|permission_request|tool_use_id|toolInput' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/engines/claude* /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound* /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/*approval* /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/engines/*permission*" in marketing-engine
  exited 2 in 0ms:
-rg: /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/engines/claude*: No such file or directory (os error 2)
-rg: /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/engines/*permission*: No such file or directory (os error 2)
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.test.ts:3:import { OutboundRequestService } from "./outbound-requests.ts";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:2:import type { ConnectorCall } from "../shared/outbound.ts";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:70:export function outboundCard(outboundCalls: ConnectorCall[]): { app: string | null; calls: { app: string | null; label: string }[]; summary: string } {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:71:  const calls = outboundCalls.map((call) => {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:75:  const summary = outboundCalls.map((call, index) => {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:1:import type { ConnectorCall, OutboundPolicy } from "../shared/outbound.ts";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:2:import { DEFAULT_OUTBOUND_POLICY } from "../shared/outbound.ts";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:7:import type { OutboundRequestService } from "./outbound-requests.ts";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:8:import { outboundCard } from "./outbound-requests.ts";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:16:export type OutboundHoldBot = Pick<BotRecord, "id" | "name" | "color" | "outbound" | "avatarUrl" | "notifications">;
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:21:  outboundRequests: OutboundRequestService;
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:47:  const { store, outboundRequests, connectorThread, activeGroupTurnForBot, notify } = deps;
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:52:    async hold({ bot: currentSender, threadId, tool: outboundTool, calls: outboundCalls, opaque, fullAccess, active }) {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:54:      if (!sendsWithoutAsking(currentSender.outbound, fullAccess, opaque)) {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:55:        const { app, calls, summary } = outboundCard(outboundCalls);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:57:        const held = outboundRequests.open({ botId: currentSender.id, threadId, tool: outboundTool, timeoutMs: holdMs });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:67:            tool: outboundTool,
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:68:            held: HELD_NOTE["approval.held.outbound"],
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:69:            heldCode: "approval.held.outbound",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:70:            outboundRequest: { tool: outboundTool, app, calls },
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:75:          tool: outboundTool, summary, decision: "card-shown", source: "outbound",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:84:        outboundRequests.forget(held.requestId);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:110:    beforeDispatch({ bot: fresh, threadId, tool: outboundTool, opaque, fullAccess, approved }) {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:111:      const rule = sendsWithoutAsking(fresh.outbound, fullAccess, opaque);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:113:        appendDecision(DATA_DIR, { threadId, botId: fresh.id, botName: fresh.name, tool: outboundTool, decision: "auto-approved", source: "outbound", rule });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:115:        throw new Error("The outbound policy changed. Ask for approval again before sending.");
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:9:import { createOutboundHold, type OutboundHold, type OutboundHoldDeps } from "./outbound-hold.ts";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:10:import { OutboundRequestService } from "./outbound-requests.ts";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:26:  const dataDir = mkdtempSync(join(tmpdir(), "outbound-hold-"));
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:54:  const outboundRequests = new OutboundRequestService();
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:58:    outboundRequests,
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:65:  return { hold: createOutboundHold(deps), dataDir, appended, patches, activity, notified, outboundRequests, input };
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:68:const bot = (outbound: HoldBot["outbound"], notifications = true): HoldBot => ({ id: "b1", name: "Scout", color: "green", outbound, notifications });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:88:    expect(rows.every((row) => row.decision === "auto-approved" && row.source === "outbound" && row.rule === "allow")).toBe(true);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:93:    const held = setup(bot({ policy: "allow", dailyCap: 2 } as HoldBot["outbound"]));
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:99:    const { hold, dataDir, appended, activity, notified, outboundRequests, input } = setup(bot({ policy: "ask" }));
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:113:        heldCode: "approval.held.outbound",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:114:        outboundRequest: { tool: "GMAIL_SEND_EMAIL", app: "Gmail" },
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:122:    expect(outboundRequests.resolve({ threadId: "t1", requestId, behavior: "allow" })).toEqual({ claimed: true, state: "allowed" });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:124:    expect(outboundRequests.pending("t1")).toEqual([]);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:127:    expect(readDecisions(dataDir, 10)).toMatchObject([{ requestId, decision: "card-shown", source: "outbound", tool: "GMAIL_SEND_EMAIL" }]);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:135:    muted.outboundRequests.resolve({ threadId: "t1", requestId: muted.appended[0].message.card!.requestId as string, behavior: "allow" });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:143:    denied.outboundRequests.resolve({ threadId: "t1", requestId, behavior: "deny" });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:158:    expect(() => hold.beforeDispatch({ ...input, fullAccess: false, approved: false })).toThrow(/outbound policy changed/);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:168:    expect(held.outboundRequests.pending("t1")).toEqual([]);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:179:      asking.outboundRequests.resolve({ threadId: "t1", requestId: asking.appended[round].message.card!.requestId as string, behavior: "allow" });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:202:    allowing.outboundRequests.resolve({ threadId: "t1", requestId: allowing.appended[0].message.card!.requestId as string, behavior: "deny" });
+rg: /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/engines/claude*: No such file or directory (os error 2)
+rg: /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/engines/*permission*: No such file or directory (os error 2)
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.test.ts:3:import { OutboundRequestService } from "./outbound-requests.ts";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:2:import type { ConnectorCall } from "../shared/outbound.ts";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:70:export function outboundCard(outboundCalls: ConnectorCall[]): { app: string | null; calls: { app: string | null; label: string }[]; summary: string } {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:71:  const calls = outboundCalls.map((call) => {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:75:  const summary = outboundCalls.map((call, index) => {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:1:import type { ConnectorCall, OutboundPolicy } from "../shared/outbound.ts";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:2:import { DEFAULT_OUTBOUND_POLICY } from "../shared/outbound.ts";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:7:import type { OutboundRequestService } from "./outbound-requests.ts";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:8:import { outboundCard } from "./outbound-requests.ts";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:16:export type OutboundHoldBot = Pick<BotRecord, "id" | "name" | "color" | "outbound" | "avatarUrl" | "notifications">;
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:21:  outboundRequests: OutboundRequestService;
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:47:  const { store, outboundRequests, connectorThread, activeGroupTurnForBot, notify } = deps;
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:52:    async hold({ bot: currentSender, threadId, tool: outboundTool, calls: outboundCalls, opaque, fullAccess, active }) {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:54:      if (!sendsWithoutAsking(currentSender.outbound, fullAccess, opaque)) {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:55:        const { app, calls, summary } = outboundCard(outboundCalls);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:57:        const held = outboundRequests.open({ botId: currentSender.id, threadId, tool: outboundTool, timeoutMs: holdMs });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:67:            tool: outboundTool,
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:68:            held: HELD_NOTE["approval.held.outbound"],
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:69:            heldCode: "approval.held.outbound",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:70:            outboundRequest: { tool: outboundTool, app, calls },
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:75:          tool: outboundTool, summary, decision: "card-shown", source: "outbound",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:84:        outboundRequests.forget(held.requestId);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:110:    beforeDispatch({ bot: fresh, threadId, tool: outboundTool, opaque, fullAccess, approved }) {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:111:      const rule = sendsWithoutAsking(fresh.outbound, fullAccess, opaque);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:113:        appendDecision(DATA_DIR, { threadId, botId: fresh.id, botName: fresh.name, tool: outboundTool, decision: "auto-approved", source: "outbound", rule });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:115:        throw new Error("The outbound policy changed. Ask for approval again before sending.");
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:9:import { createOutboundHold, type OutboundHold, type OutboundHoldDeps } from "./outbound-hold.ts";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:10:import { OutboundRequestService } from "./outbound-requests.ts";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:26:  const dataDir = mkdtempSync(join(tmpdir(), "outbound-hold-"));
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:54:  const outboundRequests = new OutboundRequestService();
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:58:    outboundRequests,
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:65:  return { hold: createOutboundHold(deps), dataDir, appended, patches, activity, notified, outboundRequests, input };
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:68:const bot = (outbound: HoldBot["outbound"], notifications = true): HoldBot => ({ id: "b1", name: "Scout", color: "green", outbound, notifications });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:88:    expect(rows.every((row) => row.decision === "auto-approved" && row.source === "outbound" && row.rule === "allow")).toBe(true);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:93:    const held = setup(bot({ policy: "allow", dailyCap: 2 } as HoldBot["outbound"]));
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:99:    const { hold, dataDir, appended, activity, notified, outboundRequests, input } = setup(bot({ policy: "ask" }));
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:113:        heldCode: "approval.held.outbound",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:114:        outboundRequest: { tool: "GMAIL_SEND_EMAIL", app: "Gmail" },
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:122:    expect(outboundRequests.resolve({ threadId: "t1", requestId, behavior: "allow" })).toEqual({ claimed: true, state: "allowed" });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:124:    expect(outboundRequests.pending("t1")).toEqual([]);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:127:    expect(readDecisions(dataDir, 10)).toMatchObject([{ requestId, decision: "card-shown", source: "outbound", tool: "GMAIL_SEND_EMAIL" }]);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:135:    muted.outboundRequests.resolve({ threadId: "t1", requestId: muted.appended[0].message.card!.requestId as string, behavior: "allow" });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:143:    denied.outboundRequests.resolve({ threadId: "t1", requestId, behavior: "deny" });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:158:    expect(() => hold.beforeDispatch({ ...input, fullAccess: false, approved: false })).toThrow(/outbound policy changed/);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:168:    expect(held.outboundRequests.pending("t1")).toEqual([]);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:179:      asking.outboundRequests.resolve({ threadId: "t1", requestId: asking.appended[round].message.card!.requestId as string, behavior: "allow" });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:202:    allowing.outboundRequests.resolve({ threadId: "t1", requestId: allowing.appended[0].message.card!.requestId as string, behavior: "deny" });
 
 exec
 /bin/zsh -lc "rg -n 'HG4|HG3|J1|K1|3.6|idle|quiet|idempotent' 01-plan/RUBRIC.md 01-plan/SPEC.md
 rg -n 'register|add_parser|set_defaults|post|publish|upload' 03-pipelines/{plan,script,learn,aeo,digest,cut,gate,intel,measure,verify}/cli.py
 nl -ba 03-pipelines/_lib/envsafe.py
 nl -ba 03-pipelines/_lib/atomic.py
-rg --files -g '*settings*' -g '*auth*' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server | head -35" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+rg --files -g '*settings*' -g '*auth*' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server | head -35" in marketing-engine
  succeeded in 0ms:
 01-plan/RUBRIC.md:26:| HG3 | No secrets | Zero hits in repo history, manifests, logs, argv records and review pages for key, token, password and card patterns. | `A/checks/HG3.json` | CMD (secret scan) plus Jev frame scan of outputs |
 01-plan/RUBRIC.md:27:| HG4 | No billed API | Zero calls to `api.anthropic.com` or `api.openai.com`. Every model call used an allow-listed host. `ANTHROPIC_API_KEY` absent from every child environment. | `A/checks/HG4.json`, `data/runs.jsonl` | CMD (host log audit) |
 01-plan/RUBRIC.md:75:| D6 | 4 | Truth and privacy. The quiet-word check compares original and post-cut transcripts; every lost content word has an editor decision; a seeded lost negation is caught. Every line traces to an event in the day log. The sensitive scan (2 fps frames, Jev image check plus OCR regex) finds zero unmasked hits and a planted secret frame is caught. `redactions.json` exists and a human ticked "I looked for anything private". Rules 1-9 pass. | `O/day01/v1/redactions.json`, `A/checks/D6.json`, `A/decisions.jsonl` | CMD plus Jev plus HUMAN (the tick) |
 01-plan/RUBRIC.md:122:| J1 | 2 | Nine launchd plists `com.zs.zab.engine.*` exist in `02-stack/launchd/`, pass `plutil -lint`, and are installed and loaded (`launchctl print` shows each). Each job is idempotent, persists its slot date and last-success watermark, and catches up once after a sleep. A failed job posts one line to `#agent-alerts` with a log path (receipt). Dry-run of the Monday job writes `runs` rows. A quiet scan makes no model call. | `A/checks/J1.json`, `02-stack/launchd/` | CMD |
-01-plan/RUBRIC.md:128:| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+01-plan/RUBRIC.md:128:| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 01-plan/RUBRIC.md:145:| J Operations | 2 | J1 2 |
 01-plan/RUBRIC.md:146:| K OpenMausBot pilot | 2 | K1 2 |
 01-plan/RUBRIC.md:166:| J1, K1 | ops criteria | optional experiment |
-01-plan/SPEC.md:61:| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
+01-plan/SPEC.md:61:| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
 01-plan/SPEC.md:130:| Mousebot (OpenMausBot) | Free host with VMs, calendar, phone inbox | A sandboxed pilot (K1) with five safety checks, pinned version, Full access turned off. It is a cockpit, not the engine. |
 01-plan/SPEC.md:228:7. Tighten: cut dead air above 0.35 s to 0.15 s margins. Cut points only in silence. Fillers only where both margins hold. `auto-editor` is not used (it cut quiet real words). **A quiet-word check** compares original and post-cut transcripts; every lost content word needs an editor decision. A seeded lost negation must be caught.
 01-plan/SPEC.md:264:### 3.6 Schedules (Devin's Mac, local time)
@@ -7609,41 +7609,41 @@ rg: 03-pipelines/verify/cli.py: No such file or directory (os error 2)
     77	    os.replace(staged_p, dest_p)
     78	    fsync_dir(dest_p.parent)
     79	    return dest_p
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/thread-folder-settings.e2e.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/app-settings.e2e.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/provider-auth-sessions.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/local-vm-settings.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-oauth-store.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-oauth-store.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/composio-auth-configs.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-oauth.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/room-context-settings.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-oauth.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/connector-auth-config-hint.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/turn-settings.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/live-config-auth.e2e.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/replay-settings.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-oauth-discovery.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/testing/fake-oauth-server.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-auth.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/routes/image-settings.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/routes/bot-settings.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/routes/image-settings.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/routes/app-settings.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/routes/app-settings.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/live-settings.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-auth.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/provider-auth-stale.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/live-settings.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/room-context-settings.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/turn-settings.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/replay-settings.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-auth.e2e.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/cloud-send-settings.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/provider-auth-sessions.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-oauth-discovery.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/browser/cdp/auth.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-auth-recovery.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/thread-folder-settings.e2e.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/app-settings.e2e.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/provider-auth-sessions.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/local-vm-settings.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-oauth-store.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-oauth-store.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/composio-auth-configs.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-oauth.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/room-context-settings.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-oauth.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/connector-auth-config-hint.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/turn-settings.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/live-config-auth.e2e.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/replay-settings.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-oauth-discovery.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/testing/fake-oauth-server.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-auth.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/routes/image-settings.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/routes/bot-settings.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/routes/image-settings.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/routes/app-settings.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/routes/app-settings.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/live-settings.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-auth.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/provider-auth-stale.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/live-settings.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/room-context-settings.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/turn-settings.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/replay-settings.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-auth.e2e.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/cloud-send-settings.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/provider-auth-sessions.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-oauth-discovery.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/browser/cdp/auth.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-auth-recovery.test.ts
 
 hook: PreToolUse
 hook: PreToolUse
@@ -7656,7 +7656,7 @@ sed -n '205,228p' 01-plan/WORKLIST.json
 rg -n -A 19 '### 3.6' 01-plan/SPEC.md
 nl -ba 03-pipelines/digest/cli.py | sed -n '1,60p'
 nl -ba 03-pipelines/aeo/cli.py | sed -n '1,77p'
-nl -ba 03-pipelines/cut/cli.py | sed -n '1,95p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 03-pipelines/cut/cli.py | sed -n '1,95p'" in marketing-engine
  succeeded in 0ms:
 03-pipelines/aeo/cli.py
 03-pipelines/send/cli.py
@@ -7673,19 +7673,19 @@ nl -ba 03-pipelines/cut/cli.py | sed -n '1,95p'" in /Users/zero-suminc./projects
 26:| HG3 | No secrets | Zero hits in repo history, manifests, logs, argv records and review pages for key, token, password and card patterns. | `A/checks/HG3.json` | CMD (secret scan) plus Jev frame scan of outputs |
 27:| HG4 | No billed API | Zero calls to `api.anthropic.com` or `api.openai.com`. Every model call used an allow-listed host. `ANTHROPIC_API_KEY` absent from every child environment. | `A/checks/HG4.json`, `data/runs.jsonl` | CMD (host log audit) |
 122:| J1 | 2 | Nine launchd plists `com.zs.zab.engine.*` exist in `02-stack/launchd/`, pass `plutil -lint`, and are installed and loaded (`launchctl print` shows each). Each job is idempotent, persists its slot date and last-success watermark, and catches up once after a sleep. A failed job posts one line to `#agent-alerts` with a log path (receipt). Dry-run of the Monday job writes `runs` rows. A quiet scan makes no model call. | `A/checks/J1.json`, `02-stack/launchd/` | CMD |
-128:| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+128:| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 145:| J Operations | 2 | J1 2 |
 146:| K OpenMausBot pilot | 2 | K1 2 |
 166:| J1, K1 | ops criteria | optional experiment |
   {
     "id": "P12",
     "title": "Schedules, alerts and OpenMausBot sandbox pilot",
-    "goal": "Write and install the nine launchd jobs `com.zs.zab.engine.*` with idempotent slot-date and watermark logic, catch-up after sleep, one-line failure alerts to #agent-alerts and no model call on a quiet scan. Then run the OpenMausBot sandbox pilot from the existing checkout at /Users/zero-suminc./projects/tools/third-party/OpenMausBot: Ask approval, sends Ask every time, analytics off, no Composio, tunnel, relay or Cloud, engines claude and codex only, no ANTHROPIC_API_KEY, token caps, inert send target; capture the five receipts. If a check fails, close the pilot and name the failure honestly. The engine never depends on the pilot.",
+    "goal": "Write and install the nine launchd jobs `com.zs.zab.engine.*` with idempotent slot-date and watermark logic, catch-up after sleep, one-line failure alerts to #agent-alerts and no model call on a quiet scan. Then run the OpenMausBot sandbox pilot from the existing checkout at /Users/zerosum1/projects/tools/third-party/OpenMausBot: Ask approval, sends Ask every time, analytics off, no Composio, tunnel, relay or Cloud, engines claude and codex only, no ANTHROPIC_API_KEY, token caps, inert send target; capture the five receipts. If a check fails, close the pilot and name the failure honestly. The engine never depends on the pilot.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/ops/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/launchd/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/openmausbot/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/openmausbot/"
+      "marketing-engine/03-pipelines/ops/",
+      "marketing-engine/02-stack/launchd/",
+      "marketing-engine/02-stack/openmausbot/",
+      "marketing-engine/08-audit/acceptance-01/openmausbot/"
     ],
     "depends_on": ["P01", "P02"],
     "done_when": "`plutil -lint` passes for all nine plists and `launchctl print gui/$(id -u)/com.zs.zab.engine.<name>` shows each loaded; a dry run of the Monday job writes `runs` rows and an unchanged rerun exits 0 without repeating work; a forced failure posts one line to #agent-alerts with a log path (receipt saved); 08-audit/acceptance-01/openmausbot/receipts/ holds command output for the five checks (a scheduled routine fires, an approval card reaches a phone, a send is refused without a card, no api.anthropic.com traffic and no billing key in the child environment, a token cap stops a runaway test) or a named failure, plus the pinned HEAD, licence and whether auto-update can be turned off. Paste the outputs.",
@@ -7697,10 +7697,10 @@ nl -ba 03-pipelines/cut/cli.py | sed -n '1,95p'" in /Users/zero-suminc./projects
     "title": "Verifier, review index and independent audit",
     "goal": "Write the check code for every rubric row and hard gate, `engine verify` and `engine verify --run acceptance-01 --all` (score.json, scorecard.md; starts from empty outputs; nonzero on failure), the nightly verify command, the decisions log of human records, and the offline review index linking every example output by relative path and SHA-256. Then run the escalation order: Sol reviews every check (CODE gate), Astra scores the evidence independently, and if the first review is not clean run the parallel four-reviewer audit once. Also record the open items that wait on a person.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/verify/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/checks/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/verify/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/findings.jsonl",
+      "marketing-engine/03-pipelines/verify/",
+      "marketing-engine/08-audit/checks/",
+      "marketing-engine/08-audit/verify/",
+      "marketing-engine/08-audit/findings.jsonl",
 264:### 3.6 Schedules (Devin's Mac, local time)
 265-
 266-| Label | When | Does |
@@ -7865,111 +7865,111 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg --files /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server | rg 'claude-agent|claude.*engine|driver.*claude|outbound|permission|analytics|mcp.*tool' | head -65
-rg -n 'approval.held.outbound|include-partial-messages|readClaudeAuthSettings|updatedInput' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server | head -100
-nl -ba /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.ts | sed -n '1,125p'
-rg -n 'posthog|opt.?out|localStorage' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics* /Users/zero-suminc./projects/tools/third-party/OpenMausBot/docs/analytics.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg --files /Users/zerosum1/projects/tools/third-party/OpenMausBot/server | rg 'claude-agent|claude.*engine|driver.*claude|outbound|permission|analytics|mcp.*tool' | head -65
+rg -n 'approval.held.outbound|include-partial-messages|readClaudeAuthSettings|updatedInput' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers /Users/zerosum1/projects/tools/third-party/OpenMausBot/server | head -100
+nl -ba /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.ts | sed -n '1,125p'
+rg -n 'posthog|opt.?out|localStorage' /Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics* /Users/zerosum1/projects/tools/third-party/OpenMausBot/docs/analytics.md" in marketing-engine
  succeeded in 38ms:
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-tool-schema.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-tool-images.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-tool-images.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/permission-proxy.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-tool-schema.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-warm-summary.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-auth-recovery.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-keepwarm.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-endpoint-folder.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-endpoint-folder.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-auth-recovery.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-auth.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/agents-claude-defer.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-catalog.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-limits.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-keepwarm-box.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/chat-mcp-tools.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-own-memory.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-login-auth.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-background.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-bedrock-aws.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-billing.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-unusable-tools.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-tool-search.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-accounts.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-billing.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-bot-settings.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-tool-search.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-project-mcp.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/agents-claude-defer.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/chat-mcp-tools.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-spawn-contract.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-elicitation.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-live-reply.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/permission-command.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-model-extras.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-keepwarm.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/permission-command.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-model-access.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-auth-status.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-elicitation.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-bedrock-aws.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-box.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-warm-summary.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-model-access.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-login-auth.test.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-bot-settings.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-cost-history.ts
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-keepwarm.ts:39:const BARE_FLAGS = new Set(["--verbose", "--include-partial-messages", "--replay-user-messages"]);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-billing.ts:21: * a field it leaves null keeping its start value (stream-json with --include-partial-messages, 2.1.303). The assistant
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-keepwarm.test.ts:27:      "-p", "--output-format", "stream-json", "--input-format", "stream-json", "--verbose", "--include-partial-messages",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/model-providers-docs.test.ts:11:import { readClaudeAuthSettings, readClaudeModelCatalog } from "./drivers/claude.ts";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/model-providers-docs.test.ts:62:    expect(readClaudeAuthSettings({ HOME: home }).env).toEqual({
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/model-providers-docs.test.ts:85:    const carried = Object.keys(readClaudeAuthSettings({ HOME: home }).env ?? {});
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/model-providers-docs.test.ts:100:    expect(readClaudeAuthSettings({ HOME: home }, { ANTHROPIC_API_KEY: "connections-fake-key" })).toEqual({});
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/model-providers-docs.test.ts:114:    expect(readClaudeAuthSettings({ HOME: home }, entry.environment)).toEqual({});
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/tool-progress.test.ts:5:/** Claude Code's stream-json frames (2.1.306, --include-partial-messages) for one model message, as the CLI prints
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-keepwarm.test.ts:27:      "-p", "--output-format", "stream-json", "--input-format", "stream-json", "--verbose", "--include-partial-messages",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-billing.ts:21: * a field it leaves null keeping its start value (stream-json with --include-partial-messages, 2.1.303). The assistant
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/tool-progress.test.ts:5:/** Claude Code's stream-json frames (2.1.306, --include-partial-messages) for one model message, as the CLI prints
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-keepwarm.ts:39:const BARE_FLAGS = new Set(["--verbose", "--include-partial-messages", "--replay-user-messages"]);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:159:export function readClaudeAuthSettings(
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1029:        "--include-partial-messages",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1163:        ? readClaudeAuthSettings(env, input.environment) : {};
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.test.ts:25:  readClaudeAuthSettings,
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.test.ts:2066:    expect(readClaudeAuthSettings({ HOME: scratch, CLAUDE_CONFIG_DIR: join(scratch, "other-account") })).toEqual({});
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.test.ts:2068:    expect(readClaudeAuthSettings({ CLAUDE_CONFIG_DIR: account })).toEqual({});
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/tool-progress.ts:2:// call's input as it is generated (stream-json with --include-partial-messages); Codex streams an apply_patch as
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/tool-progress.ts:2:// call's input as it is generated (stream-json with --include-partial-messages); Codex streams an apply_patch as
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.test.ts:25:  readClaudeAuthSettings,
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.test.ts:2066:    expect(readClaudeAuthSettings({ HOME: scratch, CLAUDE_CONFIG_DIR: join(scratch, "other-account") })).toEqual({});
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.test.ts:2068:    expect(readClaudeAuthSettings({ CLAUDE_CONFIG_DIR: account })).toEqual({});
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:159:export function readClaudeAuthSettings(
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1029:        "--include-partial-messages",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1163:        ? readClaudeAuthSettings(env, input.environment) : {};
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:176:      updatedInput: { ...QUESTION, answers: { "Which framework should we use?": "React" } },
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:205:    expect(resultJson(res).updatedInput.answers).toEqual({
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:220:      behavior: "allow", updatedInput: { ...input, answers: { "Which framework?": "React", "Which features?": pasted } },
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:237:    expect(resultJson(await waitFor(2)).updatedInput.answers).toEqual({});
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:252:    expect(resultJson(await waitFor(2)).updatedInput.answers).toEqual({});
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:303:    expect(resultJson(res).updatedInput.answers).toEqual({ "Which framework?": "React" });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:326:      updatedInput: { command: "git status" },
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:343:    const updated = resultJson(res).updatedInput.content as string;
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:113:        heldCode: "approval.held.outbound",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:68:            held: HELD_NOTE["approval.held.outbound"],
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:69:            heldCode: "approval.held.outbound",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/permission-proxy.ts:26:  updatedInput: object;
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/permission-proxy.ts:150:  return JSON.stringify({ behavior: "allow", updatedInput: { ...asRecord(input), answers } });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/permission-proxy.ts:233:        const result: AllowPermissionResult = { behavior: "allow", updatedInput: args.input ?? {} };
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/auto-approve.ts:137:  "approval.held.outbound": "This sends something on your behalf, so it asks you first.",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/auto-approve.ts:152:  if (context.source === "outbound-guard") return "approval.held.outbound";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/testing/fake-claude-cli.ts:84://     input_json_delta frames (2.1.306 with --include-partial-messages) before its tool_use, runs it and replies.
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/testing/fake-claude-cli.ts:820:/** The scripted calls in order, each streamed as 2.1.306 does with --include-partial-messages and each held one running
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-tool-schema.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-tool-images.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-tool-images.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/permission-proxy.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-tool-schema.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-warm-summary.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-auth-recovery.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-keepwarm.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-endpoint-folder.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-endpoint-folder.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-auth-recovery.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-auth.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/agents-claude-defer.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-catalog.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-limits.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-keepwarm-box.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/chat-mcp-tools.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-own-memory.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-login-auth.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-background.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-bedrock-aws.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-billing.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-unusable-tools.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-tool-search.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-accounts.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-billing.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-bot-settings.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-tool-search.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-project-mcp.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/agents-claude-defer.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/chat-mcp-tools.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-spawn-contract.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-elicitation.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-live-reply.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/permission-command.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-model-extras.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-keepwarm.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/permission-command.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-model-access.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-auth-status.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-elicitation.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-bedrock-aws.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-box.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-warm-summary.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-model-access.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-login-auth.test.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-bot-settings.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-cost-history.ts
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-keepwarm.ts:39:const BARE_FLAGS = new Set(["--verbose", "--include-partial-messages", "--replay-user-messages"]);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-billing.ts:21: * a field it leaves null keeping its start value (stream-json with --include-partial-messages, 2.1.303). The assistant
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-keepwarm.test.ts:27:      "-p", "--output-format", "stream-json", "--input-format", "stream-json", "--verbose", "--include-partial-messages",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/model-providers-docs.test.ts:11:import { readClaudeAuthSettings, readClaudeModelCatalog } from "./drivers/claude.ts";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/model-providers-docs.test.ts:62:    expect(readClaudeAuthSettings({ HOME: home }).env).toEqual({
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/model-providers-docs.test.ts:85:    const carried = Object.keys(readClaudeAuthSettings({ HOME: home }).env ?? {});
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/model-providers-docs.test.ts:100:    expect(readClaudeAuthSettings({ HOME: home }, { ANTHROPIC_API_KEY: "connections-fake-key" })).toEqual({});
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/model-providers-docs.test.ts:114:    expect(readClaudeAuthSettings({ HOME: home }, entry.environment)).toEqual({});
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/tool-progress.test.ts:5:/** Claude Code's stream-json frames (2.1.306, --include-partial-messages) for one model message, as the CLI prints
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-keepwarm.test.ts:27:      "-p", "--output-format", "stream-json", "--input-format", "stream-json", "--verbose", "--include-partial-messages",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-billing.ts:21: * a field it leaves null keeping its start value (stream-json with --include-partial-messages, 2.1.303). The assistant
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/tool-progress.test.ts:5:/** Claude Code's stream-json frames (2.1.306, --include-partial-messages) for one model message, as the CLI prints
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-keepwarm.ts:39:const BARE_FLAGS = new Set(["--verbose", "--include-partial-messages", "--replay-user-messages"]);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:159:export function readClaudeAuthSettings(
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1029:        "--include-partial-messages",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1163:        ? readClaudeAuthSettings(env, input.environment) : {};
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.test.ts:25:  readClaudeAuthSettings,
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.test.ts:2066:    expect(readClaudeAuthSettings({ HOME: scratch, CLAUDE_CONFIG_DIR: join(scratch, "other-account") })).toEqual({});
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.test.ts:2068:    expect(readClaudeAuthSettings({ CLAUDE_CONFIG_DIR: account })).toEqual({});
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/tool-progress.ts:2:// call's input as it is generated (stream-json with --include-partial-messages); Codex streams an apply_patch as
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/tool-progress.ts:2:// call's input as it is generated (stream-json with --include-partial-messages); Codex streams an apply_patch as
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.test.ts:25:  readClaudeAuthSettings,
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.test.ts:2066:    expect(readClaudeAuthSettings({ HOME: scratch, CLAUDE_CONFIG_DIR: join(scratch, "other-account") })).toEqual({});
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.test.ts:2068:    expect(readClaudeAuthSettings({ CLAUDE_CONFIG_DIR: account })).toEqual({});
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:159:export function readClaudeAuthSettings(
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1029:        "--include-partial-messages",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1163:        ? readClaudeAuthSettings(env, input.environment) : {};
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:176:      updatedInput: { ...QUESTION, answers: { "Which framework should we use?": "React" } },
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:205:    expect(resultJson(res).updatedInput.answers).toEqual({
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:220:      behavior: "allow", updatedInput: { ...input, answers: { "Which framework?": "React", "Which features?": pasted } },
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:237:    expect(resultJson(await waitFor(2)).updatedInput.answers).toEqual({});
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:252:    expect(resultJson(await waitFor(2)).updatedInput.answers).toEqual({});
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:303:    expect(resultJson(res).updatedInput.answers).toEqual({ "Which framework?": "React" });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:326:      updatedInput: { command: "git status" },
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/permission-proxy.test.ts:343:    const updated = resultJson(res).updatedInput.content as string;
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:113:        heldCode: "approval.held.outbound",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:68:            held: HELD_NOTE["approval.held.outbound"],
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:69:            heldCode: "approval.held.outbound",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/permission-proxy.ts:26:  updatedInput: object;
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/permission-proxy.ts:150:  return JSON.stringify({ behavior: "allow", updatedInput: { ...asRecord(input), answers } });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/permission-proxy.ts:233:        const result: AllowPermissionResult = { behavior: "allow", updatedInput: args.input ?? {} };
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/auto-approve.ts:137:  "approval.held.outbound": "This sends something on your behalf, so it asks you first.",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/auto-approve.ts:152:  if (context.source === "outbound-guard") return "approval.held.outbound";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/testing/fake-claude-cli.ts:84://     input_json_delta frames (2.1.306 with --include-partial-messages) before its tool_use, runs it and replies.
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/testing/fake-claude-cli.ts:820:/** The scripted calls in order, each streamed as 2.1.306 does with --include-partial-messages and each held one running
      1	import { randomUUID } from "node:crypto";
      2	import type { ConnectorCall } from "../shared/outbound.ts";
      3	import { describeTool } from "./activity.ts";
@@ -8051,82 +8051,82 @@ rg -n 'posthog|opt.?out|localStorage' /Users/zero-suminc./projects/tools/third-p
     79	  }).join("\n\n");
     80	  return { app: calls[0]?.app ?? null, calls, summary };
     81	}
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:2:// posthog-js loads on demand: a static import would put ~240 kB into the startup bundle.
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:3:import type { CaptureResult, PostHog } from "posthog-js";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:9:// Read before init(): an opted-out install must never call posthog.init(), so no request leaves the machine.
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:10:const OPT_OUT_KEY = "omb-analytics-opt-out";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:18:// Outranks storage, so a rejected write cannot lose an opt-out.
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:26:    return localStorage.getItem(OPT_OUT_KEY) !== "1";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:32:export type OptAction = "init" | "opt-in" | "opt-out" | "none";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:34:  if (!enabled) return running ? "opt-out" : "none";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:42:    localStorage.setItem(OPT_OUT_KEY, enabled ? "0" : "1");
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:47:    case "opt-out":
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:48:      client?.opt_out_capturing();
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:65:    if (localStorage.getItem(OPT_OUT_KEY) !== "1") return;
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:75:  loading ??= import("posthog-js")
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:76:    .then(({ default: posthog }) => start(posthog))
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:86:function start(posthog: PostHog) {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:91:  posthog.init(TOKEN, {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:92:    api_host: "https://us.i.posthog.com",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:96:    persistence: "localStorage",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:103:    // Security: posthog-js 1.415 posts /flags on load and every 5 minutes, even after opt_out_capturing(), with the stored
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:107:  // Security: posthog-js 1.415 stores the first page's URL and referrer under these keys while save_referrer or
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:109:  for (const key of ["$initial_person_info", "$initial_referrer_info", "$initial_campaign_params"]) posthog.unregister(key);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:110:  // opt_out_capturing() persists in PostHog's own storage, so a later opt-in would boot opted out.
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:111:  if (posthog.has_opted_out_capturing()) posthog.opt_in_capturing({ captureEventName: false });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:112:  client = posthog;
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:113:  posthog.register({ app_version: appVersion(), surface: analyticsSurface() });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:115:  if (!localStorage.getItem("omb-installed")) {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:116:    localStorage.setItem("omb-installed", new Date().toISOString());
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:117:    posthog.capture("app_first_open", { platform });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:119:  posthog.capture("app_opened", { platform });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:121:  for (const call of pending.splice(0)) call(posthog);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:141:    if (localStorage.getItem(ACTIVE_DAY_KEY) === day) return false;
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:145:    localStorage.setItem(ACTIVE_DAY_KEY, day);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:165:// Security: posthog-js 1.415 adds the page's address to every event and person update: URL, host, path, referrer and
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:206:  return Boolean(localStorage.getItem(GATE_KEY));
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:209:  localStorage.setItem(GATE_KEY, status);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:3:// The real posthog-js behind a recording network stub. One flow: posthog-js is a single instance per process.
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:8:const STORED = `ph_${TOKEN}_posthog`;
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:51:// posthog-js reads these when its module loads, so they are in place before analytics.ts imports it.
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:67:vi.stubGlobal("localStorage", memoryStorage({
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:77:// PostHog's CDN config for this project, as posthog-js would have loaded it.
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:109:    // posthog-js gzips each batch with the platform's CompressionStream, which finishes on the real clock, not the fake
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:119:    expect(urls.map(({ origin, pathname }) => `${origin}${pathname}`).filter((url) => url !== "https://us.i.posthog.com/i/v0/e/")).toEqual([]);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:124:    const stored = JSON.parse(localStorage.getItem(STORED) ?? "{}") as Record<string, unknown>;
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/docs/analytics.md:3:MausBot can send anonymous product analytics to PostHog (US cloud, `us.i.posthog.com`), so its maintainers can see
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/docs/analytics.md:9:- `posthog-js` loads only while the switch is on. With the switch off, the library is never downloaded and nothing is
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/docs/analytics.md:55:| App | The 24 apps Connected apps lists by default: `slack`, `github`, `gmail`, `googlecalendar`, `googlesheets`, `googledocs`, `googledrive`, `notion`, `linear`, `sentry`, `posthog`, `discord`, `twitter`, `reddit`, `zapier`, `hubspot`, `salesforce`, `jira`, `asana`, `trello`, `dropbox`, `airtable`, `figma`, `stripe`. Every other app is `other`. |
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:6:// `loads` counts evaluations of posthog-js (an opted-out session must leave it at 0); `calls` is what would reach PostHog.
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:36:          opt_out_capturing: () => {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:38:            ph.calls.push("opt_out_capturing");
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:53:vi.mock("posthog-js", () => ph.module());
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:55:// The suite runs on the node environment, which has no localStorage.
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:62:vi.stubGlobal("localStorage", baseStorage);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:78:afterEach(() => vi.stubGlobal("localStorage", baseStorage));
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:80:// resetModules keeps the mocked posthog-js cached, so it is registered again and `loads` counts this graph only.
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:83:  vi.doMock("posthog-js", () => ph.module());
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:99:    expect(optAction(false, true)).toBe("opt-out");
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:125:  it("holds an opt-out for the session even when the write is rejected", async () => {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:127:    vi.stubGlobal("localStorage", {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:142:    vi.stubGlobal("localStorage", {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:157:    store.set("omb-analytics-opt-out", "1");
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:171:  it("leaves posthog-js out of the startup bundle until initAnalytics runs", async () => {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:185:    try { expect(fresh.analyticsSurface()).toBe("local"); } finally { vi.unstubAllGlobals(); vi.stubGlobal("localStorage", baseStorage); }
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:213:    expect(ph.calls.filter((call) => call.startsWith("opt_"))).toEqual(["opt_in_capturing", "opt_out_capturing", "opt_in_capturing"]);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:303:    expect(ph.calls).toEqual([...OPENED, "opt_out_capturing"]);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:378:    vi.stubGlobal("localStorage", baseStorage);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:453:    store.set("omb-analytics-opt-out", "1");
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:480:    vi.stubGlobal("localStorage", {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:2:// posthog-js loads on demand: a static import would put ~240 kB into the startup bundle.
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:3:import type { CaptureResult, PostHog } from "posthog-js";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:9:// Read before init(): an opted-out install must never call posthog.init(), so no request leaves the machine.
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:10:const OPT_OUT_KEY = "omb-analytics-opt-out";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:18:// Outranks storage, so a rejected write cannot lose an opt-out.
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:26:    return localStorage.getItem(OPT_OUT_KEY) !== "1";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:32:export type OptAction = "init" | "opt-in" | "opt-out" | "none";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:34:  if (!enabled) return running ? "opt-out" : "none";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:42:    localStorage.setItem(OPT_OUT_KEY, enabled ? "0" : "1");
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:47:    case "opt-out":
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:48:      client?.opt_out_capturing();
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:65:    if (localStorage.getItem(OPT_OUT_KEY) !== "1") return;
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:75:  loading ??= import("posthog-js")
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:76:    .then(({ default: posthog }) => start(posthog))
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:86:function start(posthog: PostHog) {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:91:  posthog.init(TOKEN, {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:92:    api_host: "https://us.i.posthog.com",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:96:    persistence: "localStorage",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:103:    // Security: posthog-js 1.415 posts /flags on load and every 5 minutes, even after opt_out_capturing(), with the stored
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:107:  // Security: posthog-js 1.415 stores the first page's URL and referrer under these keys while save_referrer or
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:109:  for (const key of ["$initial_person_info", "$initial_referrer_info", "$initial_campaign_params"]) posthog.unregister(key);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:110:  // opt_out_capturing() persists in PostHog's own storage, so a later opt-in would boot opted out.
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:111:  if (posthog.has_opted_out_capturing()) posthog.opt_in_capturing({ captureEventName: false });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:112:  client = posthog;
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:113:  posthog.register({ app_version: appVersion(), surface: analyticsSurface() });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:115:  if (!localStorage.getItem("omb-installed")) {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:116:    localStorage.setItem("omb-installed", new Date().toISOString());
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:117:    posthog.capture("app_first_open", { platform });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:119:  posthog.capture("app_opened", { platform });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:121:  for (const call of pending.splice(0)) call(posthog);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:141:    if (localStorage.getItem(ACTIVE_DAY_KEY) === day) return false;
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:145:    localStorage.setItem(ACTIVE_DAY_KEY, day);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:165:// Security: posthog-js 1.415 adds the page's address to every event and person update: URL, host, path, referrer and
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:206:  return Boolean(localStorage.getItem(GATE_KEY));
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:209:  localStorage.setItem(GATE_KEY, status);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:3:// The real posthog-js behind a recording network stub. One flow: posthog-js is a single instance per process.
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:8:const STORED = `ph_${TOKEN}_posthog`;
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:51:// posthog-js reads these when its module loads, so they are in place before analytics.ts imports it.
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:67:vi.stubGlobal("localStorage", memoryStorage({
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:77:// PostHog's CDN config for this project, as posthog-js would have loaded it.
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:109:    // posthog-js gzips each batch with the platform's CompressionStream, which finishes on the real clock, not the fake
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:119:    expect(urls.map(({ origin, pathname }) => `${origin}${pathname}`).filter((url) => url !== "https://us.i.posthog.com/i/v0/e/")).toEqual([]);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.wire.test.ts:124:    const stored = JSON.parse(localStorage.getItem(STORED) ?? "{}") as Record<string, unknown>;
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/docs/analytics.md:3:MausBot can send anonymous product analytics to PostHog (US cloud, `us.i.posthog.com`), so its maintainers can see
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/docs/analytics.md:9:- `posthog-js` loads only while the switch is on. With the switch off, the library is never downloaded and nothing is
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/docs/analytics.md:55:| App | The 24 apps Connected apps lists by default: `slack`, `github`, `gmail`, `googlecalendar`, `googlesheets`, `googledocs`, `googledrive`, `notion`, `linear`, `sentry`, `posthog`, `discord`, `twitter`, `reddit`, `zapier`, `hubspot`, `salesforce`, `jira`, `asana`, `trello`, `dropbox`, `airtable`, `figma`, `stripe`. Every other app is `other`. |
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:6:// `loads` counts evaluations of posthog-js (an opted-out session must leave it at 0); `calls` is what would reach PostHog.
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:36:          opt_out_capturing: () => {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:38:            ph.calls.push("opt_out_capturing");
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:53:vi.mock("posthog-js", () => ph.module());
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:55:// The suite runs on the node environment, which has no localStorage.
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:62:vi.stubGlobal("localStorage", baseStorage);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:78:afterEach(() => vi.stubGlobal("localStorage", baseStorage));
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:80:// resetModules keeps the mocked posthog-js cached, so it is registered again and `loads` counts this graph only.
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:83:  vi.doMock("posthog-js", () => ph.module());
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:99:    expect(optAction(false, true)).toBe("opt-out");
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:125:  it("holds an opt-out for the session even when the write is rejected", async () => {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:127:    vi.stubGlobal("localStorage", {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:142:    vi.stubGlobal("localStorage", {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:157:    store.set("omb-analytics-opt-out", "1");
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:171:  it("leaves posthog-js out of the startup bundle until initAnalytics runs", async () => {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:185:    try { expect(fresh.analyticsSurface()).toBe("local"); } finally { vi.unstubAllGlobals(); vi.stubGlobal("localStorage", baseStorage); }
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:213:    expect(ph.calls.filter((call) => call.startsWith("opt_"))).toEqual(["opt_in_capturing", "opt_out_capturing", "opt_in_capturing"]);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:303:    expect(ph.calls).toEqual([...OPENED, "opt_out_capturing"]);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:378:    vi.stubGlobal("localStorage", baseStorage);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:453:    store.set("omb-analytics-opt-out", "1");
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.test.ts:480:    vi.stubGlobal("localStorage", {
 
 hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/permission-proxy.ts | sed -n '155,275p'
-rg -n 'substring|slice\\(|outbound|permission|input:' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts | tail -55
-rg -n 'hold\\(|outboundCalls|beforeDispatch|outboundRequests|subtitle:.*slice|JSON.stringify\\(.*slice' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/{runtime*,agents*,mcp*}.ts | head -65" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/permission-proxy.ts | sed -n '155,275p'
+rg -n 'substring|slice\\(|outbound|permission|input:' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts | tail -55
+rg -n 'hold\\(|outboundCalls|beforeDispatch|outboundRequests|subtitle:.*slice|JSON.stringify\\(.*slice' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/{runtime*,agents*,mcp*}.ts | head -65" in marketing-engine
  succeeded in 0ms:
    155	    name: "approve",
    156	    description: "Ask the OpenMausBot user whether a tool use is allowed",
@@ -8292,60 +8292,60 @@ rg -n 'hold\\(|outboundCalls|beforeDispatch|outboundRequests|subtitle:.*slice|JS
 1965:          stderr = (stderr + chunk).slice(-8_192);
 1982:                input: inputs.length ? inputs.reduce((sum, value) => sum + value, 0) : undefined,
 1996:          else finish(new Error(stderr.trim() || stdout.trim().slice(0, 500) || `Claude review exited ${code}`));
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/agents-turn.test.ts:32:const bearer = (turn: AgentsTurn) => createHash("sha256").update(JSON.stringify(turn)).digest("hex").slice(0, 48);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-schema-validator.ts:145:      : error.keyword === "enum" ? `: ${JSON.stringify(params.allowedValues).slice(0, 200)}` : "";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/runtime-roots.e2e.test.ts:419:      if (Date.now() >= end) throw new Error(`Fixture wait expired: ${JSON.stringify(value)}\n${output.slice(-3_000)}`);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-own-servers.e2e.test.ts:23:    expect(response.status, `${method} ${path}: ${JSON.stringify(result).slice(0, 400)}`).toBe(expected);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-own-servers.e2e.test.ts:74:    expect(JSON.stringify(pauls.sketch), "every bot reaches Iris's folder here").toContain(JSON.stringify(kept).slice(1, -1));
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-own-servers.e2e.test.ts:77:    expect(JSON.stringify(iriss.sketch), "Iris's turn starts it from its own folder").toContain(JSON.stringify(kept).slice(1, -1));
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-cards.e2e.test.ts:24:    expect(response.status, `${method} ${path}: ${JSON.stringify(result).slice(0, 400)}`).toBe(expected);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-health.ts:42:  return createHash("sha256").update(JSON.stringify([server.command, server.args, Object.entries(server.env).sort(), files])).digest("hex").slice(0, 32);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-gate.ts:121:function hold(tool: string, text: string): HeldResult | undefined {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-gate.ts:183:  const held = textBlocks.length === 1 ? hold(tool, textBlocks[0]!.text) : undefined;
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-sign-in-card.e2e.test.ts:26:    expect(response.status, `${method} ${path}: ${JSON.stringify(result).slice(0, 400)}`).toBe(expected);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/agents-turn.test.ts:32:const bearer = (turn: AgentsTurn) => createHash("sha256").update(JSON.stringify(turn)).digest("hex").slice(0, 48);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-schema-validator.ts:145:      : error.keyword === "enum" ? `: ${JSON.stringify(params.allowedValues).slice(0, 200)}` : "";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/runtime-roots.e2e.test.ts:419:      if (Date.now() >= end) throw new Error(`Fixture wait expired: ${JSON.stringify(value)}\n${output.slice(-3_000)}`);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-own-servers.e2e.test.ts:23:    expect(response.status, `${method} ${path}: ${JSON.stringify(result).slice(0, 400)}`).toBe(expected);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-own-servers.e2e.test.ts:74:    expect(JSON.stringify(pauls.sketch), "every bot reaches Iris's folder here").toContain(JSON.stringify(kept).slice(1, -1));
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-own-servers.e2e.test.ts:77:    expect(JSON.stringify(iriss.sketch), "Iris's turn starts it from its own folder").toContain(JSON.stringify(kept).slice(1, -1));
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-cards.e2e.test.ts:24:    expect(response.status, `${method} ${path}: ${JSON.stringify(result).slice(0, 400)}`).toBe(expected);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-health.ts:42:  return createHash("sha256").update(JSON.stringify([server.command, server.args, Object.entries(server.env).sort(), files])).digest("hex").slice(0, 32);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-gate.ts:121:function hold(tool: string, text: string): HeldResult | undefined {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-gate.ts:183:  const held = textBlocks.length === 1 ? hold(tool, textBlocks[0]!.text) : undefined;
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-sign-in-card.e2e.test.ts:26:    expect(response.status, `${method} ${path}: ${JSON.stringify(result).slice(0, 400)}`).toBe(expected);
 
 hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'approval.held.outbound|outbound-guard|toolDetailPreview\\(|ask\\.input|request\\.input' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server -g '*.ts' -g '"'!*.test.ts'"' | head -75
-nl -ba /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts | sed -n '1258,1301p'
-nl -ba /Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts | sed -n '21,32p;67,94p'
-rg -n 'initAnalytics' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/src -g '"'!*.test.ts'"'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'approval.held.outbound|outbound-guard|toolDetailPreview\\(|ask\\.input|request\\.input' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server -g '*.ts' -g '"'!*.test.ts'"' | head -75
+nl -ba /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts | sed -n '1258,1301p'
+nl -ba /Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts | sed -n '21,32p;67,94p'
+rg -n 'initAnalytics' /Users/zerosum1/projects/tools/third-party/OpenMausBot/src -g '"'!*.test.ts'"'" in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/muse-code.ts:166:  const input = toolDetailPreview(args ?? item.args);
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/pi.ts:653:              input: toolDetailPreview(evt.args),
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/pi.ts:664:              output: toolDetailPreview(evt.result),
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/codex.ts:1105:                input: toolDetailPreview(item.type === "commandExecution" ? { command: item.command, cwd: item.cwd } : item.type === "mcpToolCall" ? (runs ? item.arguments?.arguments ?? {} : item.arguments) : item.type === "fileChange" ? item.changes : item.query),
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/codex.ts:1142:                output: toolDetailPreview(item.type === "commandExecution" ? { output: item.aggregatedOutput, exitCode: item.exitCode } : item.type === "mcpToolCall" ? item.error ?? item.result : item.type === "fileChange" ? item.changes : item.action),
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/openai-chat.ts:546:    const preview = (value: unknown) => toolDetailPreview(JSON.parse(JSON.stringify(value, (_key, part) =>
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:354:  return ask.tool === ASK_USER_QUESTION_TOOL || ask.tool === ASK_USER_TOOL ? parseAskQuestions(ask.input) : null;
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:360:  return askInputSummary(ask.input) ?? ask.tool ?? "tool";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1288:                ...shellRequest(ask.kind === "permission" && ask.tool === "Bash" ? ask.input.command : undefined, commandCwd), ...(ask.kind === "permission" && readToolPaths(ask.tool, ask.input) ? { reads: readToolPaths(ask.tool, ask.input) } : {}),
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1289:                requiresExplicitApproval: ask.kind === "permission" && ask.tool === "Bash" && ask.input.dangerouslyDisableSandbox === true || undefined,
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1297:                choices: questions ? questionChoices(questions) : parseChoices(ask.input?.choices),
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1560:                  input: toolDetailPreview(b.input),
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1587:                emit({ ...base(threadId, currentTurnId()), type: "item.completed", itemType: "tool", itemId: b.tool_use_id, ok: !b.is_error, output: toolDetailPreview(b.content) });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/acp/session-reports.ts:127:      return { step: { title: line, input: toolDetailPreview(update.entries) } };
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/acp/tool-items.ts:23:    { type: "item.completed", itemType: "tool", itemId, ok: update.status !== "failed", output: toolDetailPreview(update.rawOutput ?? update.content) },
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/acp/core.ts:874:                input: toolDetailPreview(u.rawInput),
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:68:            held: HELD_NOTE["approval.held.outbound"],
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:69:            heldCode: "approval.held.outbound",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/extractor/index.ts:23:    Boolean(account) && !(account!.included && request && !relayAcceptsExtract(request.seam, request.fields, request.input))) ?? null;
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/extractor/remote.ts:58:  const answered = await post(request, url, { [RELAY_SEAM_HEADER]: request.seam }, { seam: request.seam, fields: request.fields, input: request.input });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/extractor/remote.ts:90:  const text = JSON.stringify({ today: request.referenceDate, fields: request.fields, input: request.input.text ?? "" });
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/extractor/remote.ts:91:  const content = request.input.images?.length
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/extractor/remote.ts:92:    ? [{ type: "text", text }, ...request.input.images.map((image) => ({ type: "image_url", image_url: { url: `data:${image.mime};base64,${image.data}` } }))]
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/auto-approve.ts:83:  | "outbound-guard"
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/auto-approve.ts:113:  if (isOutboundTool(tool)) return { approve: null, source: "outbound-guard" };
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/auto-approve.ts:137:  "approval.held.outbound": "This sends something on your behalf, so it asks you first.",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/auto-approve.ts:152:  if (context.source === "outbound-guard") return "approval.held.outbound";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/extractor/workers-ai.ts:19:const images = (request: ExtractBackendRequest) => request.input.images?.length
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/extractor/workers-ai.ts:20:  ? { images: request.input.images.map((image) => ({ content_type: image.mime, base64: image.data })) }
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/extractor/workers-ai.ts:32:    state: request.input.text ?? "",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/extractor/workers-ai.ts:78:  const state = request.input.text ?? "";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/tool-summary.ts:5:export function toolDetailPreview(value: unknown): string | undefined {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/muse-code.ts:166:  const input = toolDetailPreview(args ?? item.args);
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/pi.ts:653:              input: toolDetailPreview(evt.args),
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/pi.ts:664:              output: toolDetailPreview(evt.result),
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/codex.ts:1105:                input: toolDetailPreview(item.type === "commandExecution" ? { command: item.command, cwd: item.cwd } : item.type === "mcpToolCall" ? (runs ? item.arguments?.arguments ?? {} : item.arguments) : item.type === "fileChange" ? item.changes : item.query),
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/codex.ts:1142:                output: toolDetailPreview(item.type === "commandExecution" ? { output: item.aggregatedOutput, exitCode: item.exitCode } : item.type === "mcpToolCall" ? item.error ?? item.result : item.type === "fileChange" ? item.changes : item.action),
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/openai-chat.ts:546:    const preview = (value: unknown) => toolDetailPreview(JSON.parse(JSON.stringify(value, (_key, part) =>
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:354:  return ask.tool === ASK_USER_QUESTION_TOOL || ask.tool === ASK_USER_TOOL ? parseAskQuestions(ask.input) : null;
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:360:  return askInputSummary(ask.input) ?? ask.tool ?? "tool";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1288:                ...shellRequest(ask.kind === "permission" && ask.tool === "Bash" ? ask.input.command : undefined, commandCwd), ...(ask.kind === "permission" && readToolPaths(ask.tool, ask.input) ? { reads: readToolPaths(ask.tool, ask.input) } : {}),
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1289:                requiresExplicitApproval: ask.kind === "permission" && ask.tool === "Bash" && ask.input.dangerouslyDisableSandbox === true || undefined,
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1297:                choices: questions ? questionChoices(questions) : parseChoices(ask.input?.choices),
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1560:                  input: toolDetailPreview(b.input),
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1587:                emit({ ...base(threadId, currentTurnId()), type: "item.completed", itemType: "tool", itemId: b.tool_use_id, ok: !b.is_error, output: toolDetailPreview(b.content) });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/acp/session-reports.ts:127:      return { step: { title: line, input: toolDetailPreview(update.entries) } };
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/acp/tool-items.ts:23:    { type: "item.completed", itemType: "tool", itemId, ok: update.status !== "failed", output: toolDetailPreview(update.rawOutput ?? update.content) },
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/acp/core.ts:874:                input: toolDetailPreview(u.rawInput),
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:68:            held: HELD_NOTE["approval.held.outbound"],
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:69:            heldCode: "approval.held.outbound",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/extractor/index.ts:23:    Boolean(account) && !(account!.included && request && !relayAcceptsExtract(request.seam, request.fields, request.input))) ?? null;
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/extractor/remote.ts:58:  const answered = await post(request, url, { [RELAY_SEAM_HEADER]: request.seam }, { seam: request.seam, fields: request.fields, input: request.input });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/extractor/remote.ts:90:  const text = JSON.stringify({ today: request.referenceDate, fields: request.fields, input: request.input.text ?? "" });
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/extractor/remote.ts:91:  const content = request.input.images?.length
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/extractor/remote.ts:92:    ? [{ type: "text", text }, ...request.input.images.map((image) => ({ type: "image_url", image_url: { url: `data:${image.mime};base64,${image.data}` } }))]
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/auto-approve.ts:83:  | "outbound-guard"
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/auto-approve.ts:113:  if (isOutboundTool(tool)) return { approve: null, source: "outbound-guard" };
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/auto-approve.ts:137:  "approval.held.outbound": "This sends something on your behalf, so it asks you first.",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/auto-approve.ts:152:  if (context.source === "outbound-guard") return "approval.held.outbound";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/extractor/workers-ai.ts:19:const images = (request: ExtractBackendRequest) => request.input.images?.length
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/extractor/workers-ai.ts:20:  ? { images: request.input.images.map((image) => ({ content_type: image.mime, base64: image.data })) }
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/extractor/workers-ai.ts:32:    state: request.input.text ?? "",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/extractor/workers-ai.ts:78:  const state = request.input.text ?? "";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/tool-summary.ts:5:export function toolDetailPreview(value: unknown): string | undefined {
   1258	      };
   1259	
   1260	      try {
@@ -8430,40 +8430,40 @@ rg -n 'initAnalytics' /Users/zero-suminc./projects/tools/third-party/OpenMausBot
     92	    api_host: "https://us.i.posthog.com",
     93	    autocapture: false, // never capture clicked-element text (conversation leak)
     94	    capture_pageview: false,
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/App.tsx:16:import { initAnalytics } from "@/lib/analytics";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/App.tsx:482:    initAnalytics();
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:54:      void initAnalytics();
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:72:export function initAnalytics(): Promise<void> {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/App.tsx:16:import { initAnalytics } from "@/lib/analytics";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/App.tsx:482:    initAnalytics();
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:54:      void initAnalytics();
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:72:export function initAnalytics(): Promise<void> {
 
 hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'askInputSummary' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server -g '*.ts' -g '"'!*.test.ts'"'
-rg -n 'outbound-guard|policy.*ask|allowSession|request.opened|subtitle.*summary' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/bot-turn*.ts /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/agent*.ts /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/*request*.ts | head -65
-nl -ba /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-spawn-contract.ts | sed -n '1,145p'
-nl -ba /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts | sed -n '1153,1193p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'askInputSummary' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts /Users/zerosum1/projects/tools/third-party/OpenMausBot/server -g '*.ts' -g '"'!*.test.ts'"'
+rg -n 'outbound-guard|policy.*ask|allowSession|request.opened|subtitle.*summary' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/bot-turn*.ts /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/agent*.ts /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/*request*.ts | head -65
+nl -ba /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-spawn-contract.ts | sed -n '1,145p'
+nl -ba /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts | sed -n '1153,1193p'" in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:42:import { askInputSummary, commandSummary, toolDetailPreview } from "../tool-summary.ts";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:360:  return askInputSummary(ask.input) ?? ask.tool ?? "tool";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:42:import { askInputSummary, commandSummary, toolDetailPreview } from "../tool-summary.ts";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:360:  return askInputSummary(ask.input) ?? ask.tool ?? "tool";
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/tool-summary.ts:65:export function askInputSummary(input: unknown): string | undefined {
-rg: /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/bot-turn*.ts: No such file or directory (os error 2)
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/app-trigger-requests.ts:182:        subtitle: summary,
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-card.ts:4:type RequestOpened = Extract<RuntimeEvent, { type: "request.opened" }>;
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-card.ts:14:    subtitle: event.summary,
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-card.ts:29:    allowSession: permission && event.allowSession && !event.requiresExplicitApproval && !guestDriven ? true : undefined,
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/webhook-requests.ts:220:        subtitle: summary,
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-card.test.ts:5:type RequestOpened = Extract<RuntimeEvent, { type: "request.opened" }>;
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-card.test.ts:8:  type: "request.opened", requestId: "request", requestType: "permission", tool: "Bash", summary: "ls memory",
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-card.test.ts:17:    expect(runtimeRequestCardFields(event({ approvalScope: "local-computer", allowSession: true }), {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-card.test.ts:22:      commandAllowlist: command, allowKey: "exact-tool", allowSession: true,
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-card.test.ts:31:    expect(runtimeRequestCardFields(event({ allowSession: true, requiresExplicitApproval }), { ...context, guestDriven }).allowSession)
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-card.test.ts:37:    expect(runtimeRequestCardFields(event({ requestType: "question", choices: ["Blue"], questions, origin: "output", allowSession: true }), {
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-card.test.ts:41:      tool: undefined, allowSession: undefined, questionRequest: { version: 1, questions, origin: "output" },
-/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/team-memory-requests.ts:56:          subtitle: summary,
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:42:import { askInputSummary, commandSummary, toolDetailPreview } from "../tool-summary.ts";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:360:  return askInputSummary(ask.input) ?? ask.tool ?? "tool";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:42:import { askInputSummary, commandSummary, toolDetailPreview } from "../tool-summary.ts";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:360:  return askInputSummary(ask.input) ?? ask.tool ?? "tool";
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/tool-summary.ts:65:export function askInputSummary(input: unknown): string | undefined {
+rg: /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/bot-turn*.ts: No such file or directory (os error 2)
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/app-trigger-requests.ts:182:        subtitle: summary,
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-card.ts:4:type RequestOpened = Extract<RuntimeEvent, { type: "request.opened" }>;
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-card.ts:14:    subtitle: event.summary,
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-card.ts:29:    allowSession: permission && event.allowSession && !event.requiresExplicitApproval && !guestDriven ? true : undefined,
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/webhook-requests.ts:220:        subtitle: summary,
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-card.test.ts:5:type RequestOpened = Extract<RuntimeEvent, { type: "request.opened" }>;
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-card.test.ts:8:  type: "request.opened", requestId: "request", requestType: "permission", tool: "Bash", summary: "ls memory",
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-card.test.ts:17:    expect(runtimeRequestCardFields(event({ approvalScope: "local-computer", allowSession: true }), {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-card.test.ts:22:      commandAllowlist: command, allowKey: "exact-tool", allowSession: true,
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-card.test.ts:31:    expect(runtimeRequestCardFields(event({ allowSession: true, requiresExplicitApproval }), { ...context, guestDriven }).allowSession)
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-card.test.ts:37:    expect(runtimeRequestCardFields(event({ requestType: "question", choices: ["Blue"], questions, origin: "output", allowSession: true }), {
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-card.test.ts:41:      tool: undefined, allowSession: undefined, questionRequest: { version: 1, questions, origin: "output" },
+/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/team-memory-requests.ts:56:          subtitle: summary,
      1	const isObject = (value: unknown): value is Record<string, unknown> =>
      2	  typeof value === "object" && value !== null && !Array.isArray(value);
      3	
@@ -8546,11 +8546,11 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/tool-summary.ts | sed -n '1,100p'
-nl -ba /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/auto-approve.ts | sed -n '89,128p'
-rg -n 'outbound|allowSession|heldCode|runtimeRequestCardFields' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/{manager,requests,request-policy,bot-manager}.ts
-nl -ba /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-card.ts | sed -n '1,70p'
-rg -n 'tools.*deny|deniedTools|toolScope|exclude' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts | head -25" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/tool-summary.ts | sed -n '1,100p'
+nl -ba /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/auto-approve.ts | sed -n '89,128p'
+rg -n 'outbound|allowSession|heldCode|runtimeRequestCardFields' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/{manager,requests,request-policy,bot-manager}.ts
+nl -ba /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-card.ts | sed -n '1,70p'
+rg -n 'tools.*deny|deniedTools|toolScope|exclude' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts | head -25" in marketing-engine
  succeeded in 0ms:
      1	// Redacted before it is cut: a key sliced in half would slip past the shapes redaction knows.
      2	import { MAX_QUESTION_TEXT } from "../shared/ask-question.ts";
@@ -8665,10 +8665,10 @@ rg -n 'tools.*deny|deniedTools|toolScope|exclude' /Users/zero-suminc./projects/t
    126	  outcome: Exclude<RequestOutcome, "allowed-once" | "unavailable"> | "failed",
    127	  source: AutoVerdictSource,
    128	): FailedTurnTool | { name: string; ok: false } {
-rg: /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/manager.ts: No such file or directory (os error 2)
-rg: /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/requests.ts: No such file or directory (os error 2)
-rg: /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-policy.ts: No such file or directory (os error 2)
-rg: /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/bot-manager.ts: No such file or directory (os error 2)
+rg: /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/manager.ts: No such file or directory (os error 2)
+rg: /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/requests.ts: No such file or directory (os error 2)
+rg: /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-policy.ts: No such file or directory (os error 2)
+rg: /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/bot-manager.ts: No such file or directory (os error 2)
      1	import type { RuntimeEvent } from "../shared/runtime-events.ts";
      2	import type { OptionCardData } from "../shared/wire.ts";
      3	
@@ -8715,10 +8715,10 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts | sed -n '151,188p'
-rg -n 'settings_env|env:' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts | head -15
+/bin/zsh -lc "nl -ba /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts | sed -n '151,188p'
+rg -n 'settings_env|env:' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts | head -15
 nl -ba 08-audit/acceptance-01/openmausbot/ops/launchd-receipt.txt | sed -n '1,26p;109,142p'
-rg -n 'Read|Bash|mcp|outbound' 08-audit/reviews/P12*" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+rg -n 'Read|Bash|mcp|outbound' 08-audit/reviews/P12*" in marketing-engine
  succeeded in 0ms:
    151	      "of extra tokens per model call, and tools nobody gave the bot. Unless a bot genuinely needs a server from " +
    152	      "your user-scope Claude config, remove the variable and restart; add the server under Settings → MCP servers " +
@@ -8773,7 +8773,7 @@ rg -n 'Read|Bash|mcp|outbound' 08-audit/reviews/P12*" in /Users/zero-suminc./pro
 1110:          env: {
 1149:      mcpServers.ogb = { command: process.execPath, args: [PERM_PROXY_PATH, socketPath], env: permissionEnv, alwaysLoad: true };
 1177:      const own: Record<string, unknown> = { ...authSettings, env: { ...authSettings.env, ENABLE_TOOL_SEARCH: toolSearch, ...(isolated ? CLAUDE_OWN_MEMORY_OFF : {}) } };
-     1	# captured 2026-11-19 03:48:01 PST from /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+     1	# captured 2026-11-19 03:48:01 PST from marketing-engine
      2	
      3	## plutil -lint 02-stack/launchd/*.plist
      4	02-stack/launchd/com.zs.zab.engine.aeo.plist: OK
@@ -8787,15 +8787,15 @@ rg -n 'Read|Bash|mcp|outbound' 08-audit/reviews/P12*" in /Users/zero-suminc./pro
     12	02-stack/launchd/com.zs.zab.engine.week.plist: OK
     13	
     14	## plutil -lint ~/Library/LaunchAgents/com.zs.zab.engine.*.plist
-    15	/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.aeo.plist: OK
-    16	/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.brief.plist: OK
-    17	/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.cut.plist: OK
-    18	/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.digest.plist: OK
-    19	/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.inbox.plist: OK
-    20	/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.intel.plist: OK
-    21	/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.measure.plist: OK
-    22	/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.verify.plist: OK
-    23	/Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.week.plist: OK
+    15	/Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.aeo.plist: OK
+    16	/Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.brief.plist: OK
+    17	/Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.cut.plist: OK
+    18	/Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.digest.plist: OK
+    19	/Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.inbox.plist: OK
+    20	/Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.intel.plist: OK
+    21	/Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.measure.plist: OK
+    22	/Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.verify.plist: OK
+    23	/Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.week.plist: OK
     24	
     25	## launchctl print gui/501/com.zs.zab.engine.brief
     26	gui/501/com.zs.zab.engine.brief = {
@@ -8805,18 +8805,18 @@ rg -n 'Read|Bash|mcp|outbound' 08-audit/reviews/P12*" in /Users/zero-suminc./pro
    112	
    113	## launchctl print gui/501/com.zs.zab.engine.inbox
    114	gui/501/com.zs.zab.engine.inbox = {
-   115		path = /Users/zero-suminc./Library/LaunchAgents/com.zs.zab.engine.inbox.plist
+   115		path = /Users/zerosum1/Library/LaunchAgents/com.zs.zab.engine.inbox.plist
    116		state = not running
-   117		program = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+   117		program = marketing-engine/bin/engine
    118		arguments = {
-   119			/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine
+   119			marketing-engine/bin/engine
    120			ops
    121			run
    122			inbox
    123		}
-   124		working directory = /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
-   125		stdout path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-inbox.log
-   126		stderr path = /Users/zero-suminc./Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-inbox.log
+   124		working directory = marketing-engine
+   125		stdout path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-inbox.log
+   126		stderr path = /Users/zerosum1/Library/Logs/zs-agent-business/ops/9ddbc6c6a3/launchd-inbox.log
    127		inherited environment = {
    128		}
    129		default environment = {
@@ -8837,7 +8837,7 @@ rg -n 'Read|Bash|mcp|outbound' 08-audit/reviews/P12*" in /Users/zero-suminc./pro
 08-audit/reviews/P12-brief.md:23:- K1 passes as a pilot with two named gaps. a PASS (fired 18 ms after schedule, triggerSource=schedule). b PARTIAL (tailnet-only route via `tailscale serve --https=18900`; unpaired request got 403; a paired test device read the card heldCode approval.held.outbound, then was revoked; physical phone offline). c PASS (0 sink rows while card open and after Deny; 1 row delivered:false after Allow). d env PASS across 66 audited starts, literal traffic FAIL (claude CLI talks to api.anthropic.com directly over the subscription login; not routed through :11455). e PASS (cap in claude_capped.py wrapper; stopped at 61 tokens with cap 60; cap 400 stopped at 1998, exit 2). f pinned HEAD 64b245bd83fa27c051e01447589388746ef86020, 0.1.161, Apache-2.0, clean tree, no self-updater on source install; `pilot.py check` fails if data/engines appears. 26 pilot tests pass; `pilot.py check` 23/23.
 08-audit/reviews/P12-brief.md:24:- Sol review fixes already applied: native tools limited to Read, Grep, Glob; cap metered from stream events; owner-only state files (umask 077); start/stop/apply take a lock; hidden bots count in exactly-two-bots check; analytics/updater/credential-setting checks added.
 08-audit/reviews/P12-sol.md:1:Reading additional input from stdin...
-08-audit/reviews/P12-sol.md:14:Read /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P12-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
+08-audit/reviews/P12-sol.md:14:Read marketing-engine/08-audit/reviews/P12-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
 08-audit/reviews/P12-sol.md:48:- 02-stack/openmausbot/ (pilot.py, team.yaml, claude_capped.py, inert_sink_mcp.py, PILOT.md, tests, capture_pilot.py, capture-pinned.sh)
 08-audit/reviews/P12-sol.md:62:- K1 passes as a pilot with two named gaps. a PASS (fired 18 ms after schedule, triggerSource=schedule). b PARTIAL (tailnet-only route via `tailscale serve --https=18900`; unpaired request got 403; a paired test device read the card heldCode approval.held.outbound, then was revoked; physical phone offline). c PASS (0 sink rows while card open and after Deny; 1 row delivered:false after Allow). d env PASS across 66 audited starts, literal traffic FAIL (claude CLI talks to api.anthropic.com directly over the subscription login; not routed through :11455). e PASS (cap in claude_capped.py wrapper; stopped at 61 tokens with cap 60; cap 400 stopped at 1998, exit 2). f pinned HEAD 64b245bd83fa27c051e01447589388746ef86020, 0.1.161, Apache-2.0, clean tree, no self-updater on source install; `pilot.py check` fails if data/engines appears. 26 pilot tests pass; `pilot.py check` 23/23.
 08-audit/reviews/P12-sol.md:63:- Sol review fixes already applied: native tools limited to Read, Grep, Glob; cap metered from stream events; owner-only state files (umask 077); start/stop/apply take a lock; hidden bots count in exactly-two-bots check; analytics/updater/credential-setting checks added.
@@ -8926,87 +8926,87 @@ rg -n 'Read|Bash|mcp|outbound' 08-audit/reviews/P12*" in /Users/zero-suminc./pro
 08-audit/reviews/P12-sol.md:7006:    37	Reading: the updater acts only on a claude copy the app installed under <data dir>/engines. That directory does not exist in the pilot
 08-audit/reviews/P12-sol.md:7206:    21	echo 'Reading: the pilot runs from source (node server/openmausbot.ts serve). A source or git install has no self-updater: the server'
 08-audit/reviews/P12-sol.md:7215:    30	echo 'Reading: the updater acts only on a claude copy the app installed under <data dir>/engines. That directory does not exist in the pilot'
-08-audit/reviews/P12-sol.md:7258:/bin/zsh -lc "rg -n 'outbound|approval.held.outbound|canUseTool|updatedInput|subtitle.*slice|JSON.stringify.*slice|permission_request|tool_use_id|toolInput' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/engines/claude* /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound* /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/*approval* /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/engines/*permission*" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
-08-audit/reviews/P12-sol.md:7262:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.test.ts:3:import { OutboundRequestService } from "./outbound-requests.ts";
-08-audit/reviews/P12-sol.md:7263:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:2:import type { ConnectorCall } from "../shared/outbound.ts";
-08-audit/reviews/P12-sol.md:7264:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:70:export function outboundCard(outboundCalls: ConnectorCall[]): { app: string | null; calls: { app: string | null; label: string }[]; summary: string } {
-08-audit/reviews/P12-sol.md:7265:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:71:  const calls = outboundCalls.map((call) => {
-08-audit/reviews/P12-sol.md:7266:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:75:  const summary = outboundCalls.map((call, index) => {
-08-audit/reviews/P12-sol.md:7267:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:1:import type { ConnectorCall, OutboundPolicy } from "../shared/outbound.ts";
-08-audit/reviews/P12-sol.md:7268:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:2:import { DEFAULT_OUTBOUND_POLICY } from "../shared/outbound.ts";
-08-audit/reviews/P12-sol.md:7269:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:7:import type { OutboundRequestService } from "./outbound-requests.ts";
-08-audit/reviews/P12-sol.md:7270:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:8:import { outboundCard } from "./outbound-requests.ts";
-08-audit/reviews/P12-sol.md:7271:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:16:export type OutboundHoldBot = Pick<BotRecord, "id" | "name" | "color" | "outbound" | "avatarUrl" | "notifications">;
-08-audit/reviews/P12-sol.md:7272:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:21:  outboundRequests: OutboundRequestService;
-08-audit/reviews/P12-sol.md:7273:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:47:  const { store, outboundRequests, connectorThread, activeGroupTurnForBot, notify } = deps;
-08-audit/reviews/P12-sol.md:7274:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:52:    async hold({ bot: currentSender, threadId, tool: outboundTool, calls: outboundCalls, opaque, fullAccess, active }) {
-08-audit/reviews/P12-sol.md:7275:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:54:      if (!sendsWithoutAsking(currentSender.outbound, fullAccess, opaque)) {
-08-audit/reviews/P12-sol.md:7276:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:55:        const { app, calls, summary } = outboundCard(outboundCalls);
-08-audit/reviews/P12-sol.md:7277:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:57:        const held = outboundRequests.open({ botId: currentSender.id, threadId, tool: outboundTool, timeoutMs: holdMs });
-08-audit/reviews/P12-sol.md:7278:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:67:            tool: outboundTool,
-08-audit/reviews/P12-sol.md:7279:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:68:            held: HELD_NOTE["approval.held.outbound"],
-08-audit/reviews/P12-sol.md:7280:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:69:            heldCode: "approval.held.outbound",
-08-audit/reviews/P12-sol.md:7281:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:70:            outboundRequest: { tool: outboundTool, app, calls },
-08-audit/reviews/P12-sol.md:7282:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:75:          tool: outboundTool, summary, decision: "card-shown", source: "outbound",
-08-audit/reviews/P12-sol.md:7283:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:84:        outboundRequests.forget(held.requestId);
-08-audit/reviews/P12-sol.md:7284:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:110:    beforeDispatch({ bot: fresh, threadId, tool: outboundTool, opaque, fullAccess, approved }) {
-08-audit/reviews/P12-sol.md:7285:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:111:      const rule = sendsWithoutAsking(fresh.outbound, fullAccess, opaque);
-08-audit/reviews/P12-sol.md:7286:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:113:        appendDecision(DATA_DIR, { threadId, botId: fresh.id, botName: fresh.name, tool: outboundTool, decision: "auto-approved", source: "outbound", rule });
-08-audit/reviews/P12-sol.md:7287:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:115:        throw new Error("The outbound policy changed. Ask for approval again before sending.");
-08-audit/reviews/P12-sol.md:7288:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:9:import { createOutboundHold, type OutboundHold, type OutboundHoldDeps } from "./outbound-hold.ts";
-08-audit/reviews/P12-sol.md:7289:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:10:import { OutboundRequestService } from "./outbound-requests.ts";
-08-audit/reviews/P12-sol.md:7290:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:26:  const dataDir = mkdtempSync(join(tmpdir(), "outbound-hold-"));
-08-audit/reviews/P12-sol.md:7291:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:54:  const outboundRequests = new OutboundRequestService();
-08-audit/reviews/P12-sol.md:7292:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:58:    outboundRequests,
-08-audit/reviews/P12-sol.md:7293:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:65:  return { hold: createOutboundHold(deps), dataDir, appended, patches, activity, notified, outboundRequests, input };
-08-audit/reviews/P12-sol.md:7294:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:68:const bot = (outbound: HoldBot["outbound"], notifications = true): HoldBot => ({ id: "b1", name: "Scout", color: "green", outbound, notifications });
-08-audit/reviews/P12-sol.md:7295:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:88:    expect(rows.every((row) => row.decision === "auto-approved" && row.source === "outbound" && row.rule === "allow")).toBe(true);
-08-audit/reviews/P12-sol.md:7296:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:93:    const held = setup(bot({ policy: "allow", dailyCap: 2 } as HoldBot["outbound"]));
-08-audit/reviews/P12-sol.md:7297:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:99:    const { hold, dataDir, appended, activity, notified, outboundRequests, input } = setup(bot({ policy: "ask" }));
-08-audit/reviews/P12-sol.md:7298:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:113:        heldCode: "approval.held.outbound",
-08-audit/reviews/P12-sol.md:7299:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:114:        outboundRequest: { tool: "GMAIL_SEND_EMAIL", app: "Gmail" },
-08-audit/reviews/P12-sol.md:7300:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:122:    expect(outboundRequests.resolve({ threadId: "t1", requestId, behavior: "allow" })).toEqual({ claimed: true, state: "allowed" });
-08-audit/reviews/P12-sol.md:7301:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:124:    expect(outboundRequests.pending("t1")).toEqual([]);
-08-audit/reviews/P12-sol.md:7302:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:127:    expect(readDecisions(dataDir, 10)).toMatchObject([{ requestId, decision: "card-shown", source: "outbound", tool: "GMAIL_SEND_EMAIL" }]);
-08-audit/reviews/P12-sol.md:7303:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:135:    muted.outboundRequests.resolve({ threadId: "t1", requestId: muted.appended[0].message.card!.requestId as string, behavior: "allow" });
-08-audit/reviews/P12-sol.md:7304:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:143:    denied.outboundRequests.resolve({ threadId: "t1", requestId, behavior: "deny" });
-08-audit/reviews/P12-sol.md:7305:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:158:    expect(() => hold.beforeDispatch({ ...input, fullAccess: false, approved: false })).toThrow(/outbound policy changed/);
-08-audit/reviews/P12-sol.md:7306:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:168:    expect(held.outboundRequests.pending("t1")).toEqual([]);
-08-audit/reviews/P12-sol.md:7307:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:179:      asking.outboundRequests.resolve({ threadId: "t1", requestId: asking.appended[round].message.card!.requestId as string, behavior: "allow" });
-08-audit/reviews/P12-sol.md:7308:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:202:    allowing.outboundRequests.resolve({ threadId: "t1", requestId: allowing.appended[0].message.card!.requestId as string, behavior: "deny" });
+08-audit/reviews/P12-sol.md:7258:/bin/zsh -lc "rg -n 'outbound|approval.held.outbound|canUseTool|updatedInput|subtitle.*slice|JSON.stringify.*slice|permission_request|tool_use_id|toolInput' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/engines/claude* /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound* /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/*approval* /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/engines/*permission*" in marketing-engine
+08-audit/reviews/P12-sol.md:7262:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.test.ts:3:import { OutboundRequestService } from "./outbound-requests.ts";
+08-audit/reviews/P12-sol.md:7263:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:2:import type { ConnectorCall } from "../shared/outbound.ts";
+08-audit/reviews/P12-sol.md:7264:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:70:export function outboundCard(outboundCalls: ConnectorCall[]): { app: string | null; calls: { app: string | null; label: string }[]; summary: string } {
+08-audit/reviews/P12-sol.md:7265:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:71:  const calls = outboundCalls.map((call) => {
+08-audit/reviews/P12-sol.md:7266:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.ts:75:  const summary = outboundCalls.map((call, index) => {
+08-audit/reviews/P12-sol.md:7267:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:1:import type { ConnectorCall, OutboundPolicy } from "../shared/outbound.ts";
+08-audit/reviews/P12-sol.md:7268:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:2:import { DEFAULT_OUTBOUND_POLICY } from "../shared/outbound.ts";
+08-audit/reviews/P12-sol.md:7269:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:7:import type { OutboundRequestService } from "./outbound-requests.ts";
+08-audit/reviews/P12-sol.md:7270:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:8:import { outboundCard } from "./outbound-requests.ts";
+08-audit/reviews/P12-sol.md:7271:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:16:export type OutboundHoldBot = Pick<BotRecord, "id" | "name" | "color" | "outbound" | "avatarUrl" | "notifications">;
+08-audit/reviews/P12-sol.md:7272:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:21:  outboundRequests: OutboundRequestService;
+08-audit/reviews/P12-sol.md:7273:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:47:  const { store, outboundRequests, connectorThread, activeGroupTurnForBot, notify } = deps;
+08-audit/reviews/P12-sol.md:7274:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:52:    async hold({ bot: currentSender, threadId, tool: outboundTool, calls: outboundCalls, opaque, fullAccess, active }) {
+08-audit/reviews/P12-sol.md:7275:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:54:      if (!sendsWithoutAsking(currentSender.outbound, fullAccess, opaque)) {
+08-audit/reviews/P12-sol.md:7276:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:55:        const { app, calls, summary } = outboundCard(outboundCalls);
+08-audit/reviews/P12-sol.md:7277:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:57:        const held = outboundRequests.open({ botId: currentSender.id, threadId, tool: outboundTool, timeoutMs: holdMs });
+08-audit/reviews/P12-sol.md:7278:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:67:            tool: outboundTool,
+08-audit/reviews/P12-sol.md:7279:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:68:            held: HELD_NOTE["approval.held.outbound"],
+08-audit/reviews/P12-sol.md:7280:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:69:            heldCode: "approval.held.outbound",
+08-audit/reviews/P12-sol.md:7281:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:70:            outboundRequest: { tool: outboundTool, app, calls },
+08-audit/reviews/P12-sol.md:7282:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:75:          tool: outboundTool, summary, decision: "card-shown", source: "outbound",
+08-audit/reviews/P12-sol.md:7283:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:84:        outboundRequests.forget(held.requestId);
+08-audit/reviews/P12-sol.md:7284:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:110:    beforeDispatch({ bot: fresh, threadId, tool: outboundTool, opaque, fullAccess, approved }) {
+08-audit/reviews/P12-sol.md:7285:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:111:      const rule = sendsWithoutAsking(fresh.outbound, fullAccess, opaque);
+08-audit/reviews/P12-sol.md:7286:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:113:        appendDecision(DATA_DIR, { threadId, botId: fresh.id, botName: fresh.name, tool: outboundTool, decision: "auto-approved", source: "outbound", rule });
+08-audit/reviews/P12-sol.md:7287:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:115:        throw new Error("The outbound policy changed. Ask for approval again before sending.");
+08-audit/reviews/P12-sol.md:7288:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:9:import { createOutboundHold, type OutboundHold, type OutboundHoldDeps } from "./outbound-hold.ts";
+08-audit/reviews/P12-sol.md:7289:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:10:import { OutboundRequestService } from "./outbound-requests.ts";
+08-audit/reviews/P12-sol.md:7290:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:26:  const dataDir = mkdtempSync(join(tmpdir(), "outbound-hold-"));
+08-audit/reviews/P12-sol.md:7291:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:54:  const outboundRequests = new OutboundRequestService();
+08-audit/reviews/P12-sol.md:7292:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:58:    outboundRequests,
+08-audit/reviews/P12-sol.md:7293:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:65:  return { hold: createOutboundHold(deps), dataDir, appended, patches, activity, notified, outboundRequests, input };
+08-audit/reviews/P12-sol.md:7294:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:68:const bot = (outbound: HoldBot["outbound"], notifications = true): HoldBot => ({ id: "b1", name: "Scout", color: "green", outbound, notifications });
+08-audit/reviews/P12-sol.md:7295:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:88:    expect(rows.every((row) => row.decision === "auto-approved" && row.source === "outbound" && row.rule === "allow")).toBe(true);
+08-audit/reviews/P12-sol.md:7296:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:93:    const held = setup(bot({ policy: "allow", dailyCap: 2 } as HoldBot["outbound"]));
+08-audit/reviews/P12-sol.md:7297:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:99:    const { hold, dataDir, appended, activity, notified, outboundRequests, input } = setup(bot({ policy: "ask" }));
+08-audit/reviews/P12-sol.md:7298:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:113:        heldCode: "approval.held.outbound",
+08-audit/reviews/P12-sol.md:7299:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:114:        outboundRequest: { tool: "GMAIL_SEND_EMAIL", app: "Gmail" },
+08-audit/reviews/P12-sol.md:7300:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:122:    expect(outboundRequests.resolve({ threadId: "t1", requestId, behavior: "allow" })).toEqual({ claimed: true, state: "allowed" });
+08-audit/reviews/P12-sol.md:7301:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:124:    expect(outboundRequests.pending("t1")).toEqual([]);
+08-audit/reviews/P12-sol.md:7302:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:127:    expect(readDecisions(dataDir, 10)).toMatchObject([{ requestId, decision: "card-shown", source: "outbound", tool: "GMAIL_SEND_EMAIL" }]);
+08-audit/reviews/P12-sol.md:7303:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:135:    muted.outboundRequests.resolve({ threadId: "t1", requestId: muted.appended[0].message.card!.requestId as string, behavior: "allow" });
+08-audit/reviews/P12-sol.md:7304:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:143:    denied.outboundRequests.resolve({ threadId: "t1", requestId, behavior: "deny" });
+08-audit/reviews/P12-sol.md:7305:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:158:    expect(() => hold.beforeDispatch({ ...input, fullAccess: false, approved: false })).toThrow(/outbound policy changed/);
+08-audit/reviews/P12-sol.md:7306:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:168:    expect(held.outboundRequests.pending("t1")).toEqual([]);
+08-audit/reviews/P12-sol.md:7307:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:179:      asking.outboundRequests.resolve({ threadId: "t1", requestId: asking.appended[round].message.card!.requestId as string, behavior: "allow" });
+08-audit/reviews/P12-sol.md:7308:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:202:    allowing.outboundRequests.resolve({ threadId: "t1", requestId: allowing.appended[0].message.card!.requestId as string, behavior: "deny" });
 08-audit/reviews/P12-sol.md:7447:    15	    "claude-cli-oauth", "codex-cli-oauth", "agy-cli", "grok-subscription", "jev-mcp",
-08-audit/reviews/P12-sol.md:7616:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-oauth-store.test.ts
-08-audit/reviews/P12-sol.md:7617:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-oauth-store.ts
-08-audit/reviews/P12-sol.md:7619:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-oauth.ts
-08-audit/reviews/P12-sol.md:7621:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-oauth.test.ts
-08-audit/reviews/P12-sol.md:7626:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-oauth-discovery.ts
-08-audit/reviews/P12-sol.md:7644:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-oauth-discovery.test.ts
-08-audit/reviews/P12-sol.md:7868:/bin/zsh -lc "rg --files /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server | rg 'claude-agent|claude.*engine|driver.*claude|outbound|permission|analytics|mcp.*tool' | head -65
-08-audit/reviews/P12-sol.md:7869:rg -n 'approval.held.outbound|include-partial-messages|readClaudeAuthSettings|updatedInput' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server | head -100
-08-audit/reviews/P12-sol.md:7870:nl -ba /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.ts | sed -n '1,125p'
-08-audit/reviews/P12-sol.md:7874:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts
-08-audit/reviews/P12-sol.md:7875:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-tool-schema.test.ts
-08-audit/reviews/P12-sol.md:7876:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-tool-images.ts
-08-audit/reviews/P12-sol.md:7877:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-tool-images.test.ts
-08-audit/reviews/P12-sol.md:7878:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.test.ts
-08-audit/reviews/P12-sol.md:7879:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-requests.ts
-08-audit/reviews/P12-sol.md:7880:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts
-08-audit/reviews/P12-sol.md:7882:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-tool-schema.ts
-08-audit/reviews/P12-sol.md:7894:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/chat-mcp-tools.test.ts
-08-audit/reviews/P12-sol.md:7906:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude-project-mcp.ts
-08-audit/reviews/P12-sol.md:7908:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/chat-mcp-tools.ts
-08-audit/reviews/P12-sol.md:7963:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:113:        heldCode: "approval.held.outbound",
-08-audit/reviews/P12-sol.md:7964:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:68:            held: HELD_NOTE["approval.held.outbound"],
-08-audit/reviews/P12-sol.md:7965:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:69:            heldCode: "approval.held.outbound",
-08-audit/reviews/P12-sol.md:7969:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/auto-approve.ts:137:  "approval.held.outbound": "This sends something on your behalf, so it asks you first.",
-08-audit/reviews/P12-sol.md:7970:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/auto-approve.ts:152:  if (context.source === "outbound-guard") return "approval.held.outbound";
+08-audit/reviews/P12-sol.md:7616:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-oauth-store.test.ts
+08-audit/reviews/P12-sol.md:7617:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-oauth-store.ts
+08-audit/reviews/P12-sol.md:7619:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-oauth.ts
+08-audit/reviews/P12-sol.md:7621:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-oauth.test.ts
+08-audit/reviews/P12-sol.md:7626:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-oauth-discovery.ts
+08-audit/reviews/P12-sol.md:7644:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-oauth-discovery.test.ts
+08-audit/reviews/P12-sol.md:7868:/bin/zsh -lc "rg --files /Users/zerosum1/projects/tools/third-party/OpenMausBot/server | rg 'claude-agent|claude.*engine|driver.*claude|outbound|permission|analytics|mcp.*tool' | head -65
+08-audit/reviews/P12-sol.md:7869:rg -n 'approval.held.outbound|include-partial-messages|readClaudeAuthSettings|updatedInput' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers /Users/zerosum1/projects/tools/third-party/OpenMausBot/server | head -100
+08-audit/reviews/P12-sol.md:7870:nl -ba /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.ts | sed -n '1,125p'
+08-audit/reviews/P12-sol.md:7874:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts
+08-audit/reviews/P12-sol.md:7875:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-tool-schema.test.ts
+08-audit/reviews/P12-sol.md:7876:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-tool-images.ts
+08-audit/reviews/P12-sol.md:7877:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-tool-images.test.ts
+08-audit/reviews/P12-sol.md:7878:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.test.ts
+08-audit/reviews/P12-sol.md:7879:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-requests.ts
+08-audit/reviews/P12-sol.md:7880:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts
+08-audit/reviews/P12-sol.md:7882:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-tool-schema.ts
+08-audit/reviews/P12-sol.md:7894:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/chat-mcp-tools.test.ts
+08-audit/reviews/P12-sol.md:7906:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude-project-mcp.ts
+08-audit/reviews/P12-sol.md:7908:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/chat-mcp-tools.ts
+08-audit/reviews/P12-sol.md:7963:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.test.ts:113:        heldCode: "approval.held.outbound",
+08-audit/reviews/P12-sol.md:7964:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:68:            held: HELD_NOTE["approval.held.outbound"],
+08-audit/reviews/P12-sol.md:7965:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:69:            heldCode: "approval.held.outbound",
+08-audit/reviews/P12-sol.md:7969:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/auto-approve.ts:137:  "approval.held.outbound": "This sends something on your behalf, so it asks you first.",
+08-audit/reviews/P12-sol.md:7970:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/auto-approve.ts:152:  if (context.source === "outbound-guard") return "approval.held.outbound";
 08-audit/reviews/P12-sol.md:7974:     2	import type { ConnectorCall } from "../shared/outbound.ts";
 08-audit/reviews/P12-sol.md:8042:    70	export function outboundCard(outboundCalls: ConnectorCall[]): { app: string | null; calls: { app: string | null; label: string }[]; summary: string } {
 08-audit/reviews/P12-sol.md:8043:    71	  const calls = outboundCalls.map((call) => {
 08-audit/reviews/P12-sol.md:8047:    75	  const summary = outboundCalls.map((call, index) => {
-08-audit/reviews/P12-sol.md:8056:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:9:// Read before init(): an opted-out install must never call posthog.init(), so no request leaves the machine.
-08-audit/reviews/P12-sol.md:8128:rg -n 'substring|slice\\(|outbound|permission|input:' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts | tail -55
-08-audit/reviews/P12-sol.md:8129:rg -n 'hold\\(|outboundCalls|beforeDispatch|outboundRequests|subtitle:.*slice|JSON.stringify\\(.*slice' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/{runtime*,agents*,mcp*}.ts | head -65" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+08-audit/reviews/P12-sol.md:8056:/Users/zerosum1/projects/tools/third-party/OpenMausBot/src/lib/analytics.ts:9:// Read before init(): an opted-out install must never call posthog.init(), so no request leaves the machine.
+08-audit/reviews/P12-sol.md:8128:rg -n 'substring|slice\\(|outbound|permission|input:' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts | tail -55
+08-audit/reviews/P12-sol.md:8129:rg -n 'hold\\(|outboundCalls|beforeDispatch|outboundRequests|subtitle:.*slice|JSON.stringify\\(.*slice' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/{runtime*,agents*,mcp*}.ts | head -65" in marketing-engine
 08-audit/reviews/P12-sol.md:8254:689:  usage: { input: number; cacheRead: number; cacheWrite: number; output: number },
 08-audit/reviews/P12-sol.md:8263:1141:      allowed.splice(0, allowed.length, ...allowed.filter((name) => Object.hasOwn(mcpServers, name.slice("mcp__".length).split("__")[0]!)));
 08-audit/reviews/P12-sol.md:8267:1146:        args.push("--permission-prompt-tool", "mcp__ogb__approve");
@@ -9015,33 +9015,33 @@ rg -n 'Read|Bash|mcp|outbound' 08-audit/reviews/P12*" in /Users/zero-suminc./pro
 08-audit/reviews/P12-sol.md:8275:1289:                requiresExplicitApproval: ask.kind === "permission" && ask.tool === "Bash" && ask.input.dangerouslyDisableSandbox === true || undefined,
 08-audit/reviews/P12-sol.md:8276:1291:                allowSession: ask.kind === "permission" && !(controlsHost && typeof ask.tool === "string" && ask.tool.startsWith("mcp__computer")) ? true : undefined,
 08-audit/reviews/P12-sol.md:8277:1315:            mcpServers.ogb = { command: process.execPath, args: [PERM_PROXY_PATH, broker.socketPath], env: permissionEnv, alwaysLoad: true };
-08-audit/reviews/P12-sol.md:8296:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-schema-validator.ts:145:      : error.keyword === "enum" ? `: ${JSON.stringify(params.allowedValues).slice(0, 200)}` : "";
-08-audit/reviews/P12-sol.md:8298:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-own-servers.e2e.test.ts:23:    expect(response.status, `${method} ${path}: ${JSON.stringify(result).slice(0, 400)}`).toBe(expected);
-08-audit/reviews/P12-sol.md:8299:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-own-servers.e2e.test.ts:74:    expect(JSON.stringify(pauls.sketch), "every bot reaches Iris's folder here").toContain(JSON.stringify(kept).slice(1, -1));
-08-audit/reviews/P12-sol.md:8300:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-own-servers.e2e.test.ts:77:    expect(JSON.stringify(iriss.sketch), "Iris's turn starts it from its own folder").toContain(JSON.stringify(kept).slice(1, -1));
-08-audit/reviews/P12-sol.md:8301:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-cards.e2e.test.ts:24:    expect(response.status, `${method} ${path}: ${JSON.stringify(result).slice(0, 400)}`).toBe(expected);
-08-audit/reviews/P12-sol.md:8302:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-health.ts:42:  return createHash("sha256").update(JSON.stringify([server.command, server.args, Object.entries(server.env).sort(), files])).digest("hex").slice(0, 32);
-08-audit/reviews/P12-sol.md:8303:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-gate.ts:121:function hold(tool: string, text: string): HeldResult | undefined {
-08-audit/reviews/P12-sol.md:8304:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-gate.ts:183:  const held = textBlocks.length === 1 ? hold(tool, textBlocks[0]!.text) : undefined;
-08-audit/reviews/P12-sol.md:8305:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/mcp-sign-in-card.e2e.test.ts:26:    expect(response.status, `${method} ${path}: ${JSON.stringify(result).slice(0, 400)}`).toBe(expected);
-08-audit/reviews/P12-sol.md:8312:/bin/zsh -lc "rg -n 'approval.held.outbound|outbound-guard|toolDetailPreview\\(|ask\\.input|request\\.input' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server -g '*.ts' -g '"'!*.test.ts'"' | head -75
-08-audit/reviews/P12-sol.md:8320:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/codex.ts:1105:                input: toolDetailPreview(item.type === "commandExecution" ? { command: item.command, cwd: item.cwd } : item.type === "mcpToolCall" ? (runs ? item.arguments?.arguments ?? {} : item.arguments) : item.type === "fileChange" ? item.changes : item.query),
-08-audit/reviews/P12-sol.md:8321:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/codex.ts:1142:                output: toolDetailPreview(item.type === "commandExecution" ? { output: item.aggregatedOutput, exitCode: item.exitCode } : item.type === "mcpToolCall" ? item.error ?? item.result : item.type === "fileChange" ? item.changes : item.action),
-08-audit/reviews/P12-sol.md:8325:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1288:                ...shellRequest(ask.kind === "permission" && ask.tool === "Bash" ? ask.input.command : undefined, commandCwd), ...(ask.kind === "permission" && readToolPaths(ask.tool, ask.input) ? { reads: readToolPaths(ask.tool, ask.input) } : {}),
-08-audit/reviews/P12-sol.md:8326:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1289:                requiresExplicitApproval: ask.kind === "permission" && ask.tool === "Bash" && ask.input.dangerouslyDisableSandbox === true || undefined,
-08-audit/reviews/P12-sol.md:8333:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:68:            held: HELD_NOTE["approval.held.outbound"],
-08-audit/reviews/P12-sol.md:8334:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:69:            heldCode: "approval.held.outbound",
-08-audit/reviews/P12-sol.md:8340:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/auto-approve.ts:83:  | "outbound-guard"
-08-audit/reviews/P12-sol.md:8341:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/auto-approve.ts:113:  if (isOutboundTool(tool)) return { approve: null, source: "outbound-guard" };
-08-audit/reviews/P12-sol.md:8342:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/auto-approve.ts:137:  "approval.held.outbound": "This sends something on your behalf, so it asks you first.",
-08-audit/reviews/P12-sol.md:8343:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/auto-approve.ts:152:  if (context.source === "outbound-guard") return "approval.held.outbound";
+08-audit/reviews/P12-sol.md:8296:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-schema-validator.ts:145:      : error.keyword === "enum" ? `: ${JSON.stringify(params.allowedValues).slice(0, 200)}` : "";
+08-audit/reviews/P12-sol.md:8298:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-own-servers.e2e.test.ts:23:    expect(response.status, `${method} ${path}: ${JSON.stringify(result).slice(0, 400)}`).toBe(expected);
+08-audit/reviews/P12-sol.md:8299:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-own-servers.e2e.test.ts:74:    expect(JSON.stringify(pauls.sketch), "every bot reaches Iris's folder here").toContain(JSON.stringify(kept).slice(1, -1));
+08-audit/reviews/P12-sol.md:8300:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-own-servers.e2e.test.ts:77:    expect(JSON.stringify(iriss.sketch), "Iris's turn starts it from its own folder").toContain(JSON.stringify(kept).slice(1, -1));
+08-audit/reviews/P12-sol.md:8301:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-cards.e2e.test.ts:24:    expect(response.status, `${method} ${path}: ${JSON.stringify(result).slice(0, 400)}`).toBe(expected);
+08-audit/reviews/P12-sol.md:8302:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-health.ts:42:  return createHash("sha256").update(JSON.stringify([server.command, server.args, Object.entries(server.env).sort(), files])).digest("hex").slice(0, 32);
+08-audit/reviews/P12-sol.md:8303:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-gate.ts:121:function hold(tool: string, text: string): HeldResult | undefined {
+08-audit/reviews/P12-sol.md:8304:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-gate.ts:183:  const held = textBlocks.length === 1 ? hold(tool, textBlocks[0]!.text) : undefined;
+08-audit/reviews/P12-sol.md:8305:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/mcp-sign-in-card.e2e.test.ts:26:    expect(response.status, `${method} ${path}: ${JSON.stringify(result).slice(0, 400)}`).toBe(expected);
+08-audit/reviews/P12-sol.md:8312:/bin/zsh -lc "rg -n 'approval.held.outbound|outbound-guard|toolDetailPreview\\(|ask\\.input|request\\.input' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server -g '*.ts' -g '"'!*.test.ts'"' | head -75
+08-audit/reviews/P12-sol.md:8320:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/codex.ts:1105:                input: toolDetailPreview(item.type === "commandExecution" ? { command: item.command, cwd: item.cwd } : item.type === "mcpToolCall" ? (runs ? item.arguments?.arguments ?? {} : item.arguments) : item.type === "fileChange" ? item.changes : item.query),
+08-audit/reviews/P12-sol.md:8321:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/codex.ts:1142:                output: toolDetailPreview(item.type === "commandExecution" ? { output: item.aggregatedOutput, exitCode: item.exitCode } : item.type === "mcpToolCall" ? item.error ?? item.result : item.type === "fileChange" ? item.changes : item.action),
+08-audit/reviews/P12-sol.md:8325:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1288:                ...shellRequest(ask.kind === "permission" && ask.tool === "Bash" ? ask.input.command : undefined, commandCwd), ...(ask.kind === "permission" && readToolPaths(ask.tool, ask.input) ? { reads: readToolPaths(ask.tool, ask.input) } : {}),
+08-audit/reviews/P12-sol.md:8326:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/drivers/claude.ts:1289:                requiresExplicitApproval: ask.kind === "permission" && ask.tool === "Bash" && ask.input.dangerouslyDisableSandbox === true || undefined,
+08-audit/reviews/P12-sol.md:8333:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:68:            held: HELD_NOTE["approval.held.outbound"],
+08-audit/reviews/P12-sol.md:8334:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/outbound-hold.ts:69:            heldCode: "approval.held.outbound",
+08-audit/reviews/P12-sol.md:8340:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/auto-approve.ts:83:  | "outbound-guard"
+08-audit/reviews/P12-sol.md:8341:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/auto-approve.ts:113:  if (isOutboundTool(tool)) return { approve: null, source: "outbound-guard" };
+08-audit/reviews/P12-sol.md:8342:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/auto-approve.ts:137:  "approval.held.outbound": "This sends something on your behalf, so it asks you first.",
+08-audit/reviews/P12-sol.md:8343:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/auto-approve.ts:152:  if (context.source === "outbound-guard") return "approval.held.outbound";
 08-audit/reviews/P12-sol.md:8378:  1287	                // The Bash command, for exact-command grants and for the safety floor.
 08-audit/reviews/P12-sol.md:8379:  1288	                ...shellRequest(ask.kind === "permission" && ask.tool === "Bash" ? ask.input.command : undefined, commandCwd), ...(ask.kind === "permission" && readToolPaths(ask.tool, ask.input) ? { reads: readToolPaths(ask.tool, ask.input) } : {}),
 08-audit/reviews/P12-sol.md:8380:  1289	                requiresExplicitApproval: ask.kind === "permission" && ask.tool === "Bash" && ask.input.dangerouslyDisableSandbox === true || undefined,
 08-audit/reviews/P12-sol.md:8382:  1291	                allowSession: ask.kind === "permission" && !(controlsHost && typeof ask.tool === "string" && ask.tool.startsWith("mcp__computer")) ? true : undefined,
 08-audit/reviews/P12-sol.md:8384:  1293	                  typeof ask.tool === "string" && controlsHost && ask.tool.startsWith("mcp__computer")
-08-audit/reviews/P12-sol.md:8444:rg -n 'outbound-guard|policy.*ask|allowSession|request.opened|subtitle.*summary' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/bot-turn*.ts /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/agent*.ts /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/*request*.ts | head -65
-08-audit/reviews/P12-sol.md:8460:/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/request-card.test.ts:8:  type: "request.opened", requestId: "request", requestType: "permission", tool: "Bash", summary: "ls memory",
+08-audit/reviews/P12-sol.md:8444:rg -n 'outbound-guard|policy.*ask|allowSession|request.opened|subtitle.*summary' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/bot-turn*.ts /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/agent*.ts /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/*request*.ts | head -65
+08-audit/reviews/P12-sol.md:8460:/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/request-card.test.ts:8:  type: "request.opened", requestId: "request", requestType: "permission", tool: "Bash", summary: "ls memory",
 08-audit/reviews/P12-sol.md:8488:    22	    if (field === "mcpServers" && isObject(oldValue) && isObject(newValue)) {
 08-audit/reviews/P12-sol.md:8490:    24	        if (!Object.hasOwn(newValue, name)) changed.push(`mcpServers:-${name}`);
 08-audit/reviews/P12-sol.md:8491:    25	        else if (JSON.stringify(oldValue[name]) !== JSON.stringify(newValue[name])) changed.push(`mcpServers:~${name}`);
@@ -9054,7 +9054,7 @@ rg -n 'Read|Bash|mcp|outbound' 08-audit/reviews/P12*" in /Users/zero-suminc./pro
 08-audit/reviews/P12-sol.md:8536:  1187	      const authSettingsPath = mcpConfigPath && Object.keys(settings).length
 08-audit/reviews/P12-sol.md:8537:  1188	        ? join(dirname(mcpConfigPath), "auth-settings.json") : null;
 08-audit/reviews/P12-sol.md:8540:  1191	      const privateFileFlags = new Set(["--mcp-config", "--settings"]);
-08-audit/reviews/P12-sol.md:8551:rg -n 'outbound|allowSession|heldCode|runtimeRequestCardFields' /Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/{manager,requests,request-policy,bot-manager}.ts
+08-audit/reviews/P12-sol.md:8551:rg -n 'outbound|allowSession|heldCode|runtimeRequestCardFields' /Users/zerosum1/projects/tools/third-party/OpenMausBot/server/{manager,requests,request-policy,bot-manager}.ts
 08-audit/reviews/P12-sol.md:8643:   104	    ownFilesRead?: boolean;
 08-audit/reviews/P12-sol.md:8652:   113	  if (isOutboundTool(tool)) return { approve: null, source: "outbound-guard" };
 08-audit/reviews/P12-sol.md:8655:   116	  if (context?.ownFilesRead) return { approve: `approved ${tool} (its own files)`, source: "own-files" };
@@ -9072,7 +9072,7 @@ exec
 nl -ba 03-pipelines/intel/cli.py | sed -n '15,29p;146,177p'
 nl -ba 02-stack/launchd/com.zs.zab.engine.inbox.plist | tail -38
 nl -ba 03-pipelines/ops/runner.py | sed -n '173,195p;245,325p'
-rg -n 'def read|def __init__' 03-pipelines/_lib/data.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+rg -n 'def read|def __init__' 03-pipelines/_lib/data.py" in marketing-engine
  succeeded in 0ms:
     75	
     76	
@@ -9411,7 +9411,7 @@ with mock.patch.object(pilot, \"api\", side_effect=api), mock.patch.object(pilot
     with contextlib.redirect_stdout(buf):
         code = pilot.check()
     print(\"check with wrong wrapper, billing variable, extra MCP, absent audit, absent QA deny:\", code, buf.getvalue().splitlines()[-1])
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 scheduled argv rejected: aeo ['check'] exit 2
 scheduled argv rejected: digest ['run', '--post-card'] exit 2
@@ -9453,7 +9453,7 @@ with mock.patch.object(cc,\"find_real_claude\",return_value=\"/fake/claude\"), m
     with contextlib.redirect_stdout(io.StringIO()):
         rc = cc.main([\"-p\"])
     print(\"wrapper with unsafe auth setting and text stdout launched child:\", popen.called,\"exit\",rc)
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 recovered inbox state: {'watermark': '2026-11-23T09:00', 'inbox_hash': None, 'last_success_at': None}
 existing stale watermark triggers durable recovery: False
@@ -9466,7 +9466,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
 /bin/zsh -lc "plutil -lint 02-stack/launchd/*.plist
-stat -f '%Lp %N' /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/phone-pairing.txt" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+stat -f '%Lp %N' /Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/phone-pairing.txt" in marketing-engine
  succeeded in 0ms:
 02-stack/launchd/com.zs.zab.engine.aeo.plist: OK
 02-stack/launchd/com.zs.zab.engine.brief.plist: OK
@@ -9477,7 +9477,7 @@ stat -f '%Lp %N' /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-
 02-stack/launchd/com.zs.zab.engine.measure.plist: OK
 02-stack/launchd/com.zs.zab.engine.verify.plist: OK
 02-stack/launchd/com.zs.zab.engine.week.plist: OK
-600 /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/phone-pairing.txt
+600 /Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/phone-pairing.txt
 
 hook: PreToolUse
 hook: PreToolUse
@@ -9488,7 +9488,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'tailscale serve status' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'tailscale serve status' in marketing-engine
  succeeded in 0ms:
 The Tailscale CLI failed to start: Failed to load preferences.
 
@@ -9514,7 +9514,7 @@ rows=[json.loads(x) for x in p.read_text().splitlines() if x.strip()]
 print(\"matching dry run indexes:\",[(i+1,r.get(\"event\"),r.get(\"status\")) for i,r in enumerate(rows) if r.get(\"run_id\")==\"ops-20261119T114812Z-8a576d\"])
 text=Path(\"08-audit/acceptance-01/openmausbot/ops/launchd-receipt.txt\").read_text()
 print(\"launchd receipt jobs:\",sum(text.count(\"## launchctl print gui/501/com.zs.zab.engine.\"+n+\"\\n\") for n in (\"brief\",\"cut\",\"inbox\",\"measure\",\"intel\",\"week\",\"aeo\",\"digest\",\"verify\")),\"OK lines:\",text.count(\": OK\"),\"last exit 0:\",text.count(\"last exit code = 0\"))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 current audit starts: 49 billing env flags: 0 settings flags: 0
 matching dry run indexes: [(305, 'start', 'started'), (306, 'end', 'ok')]
@@ -9527,7 +9527,7 @@ hook: PreToolUse Completed
 exec
 /bin/zsh -lc "nl -ba 03-pipelines/ops/runner.py | sed -n '1,15p;140,166p'
 nl -ba 02-stack/openmausbot/pilot.py | sed -n '254,277p;308,328p'
-git diff --stat" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+git diff --stat" in marketing-engine
  succeeded in 0ms:
      1	"""Run one scheduled job: pick the slot, skip what is done, run the steps, record rows, alert on failure.
      2	
@@ -9630,7 +9630,7 @@ exec
 /bin/zsh -lc "rg -n 'Popen|subprocess.run|start_new_session|killpg|finally|signal.signal' 03-pipelines/_lib/models.py
 nl -ba 03-pipelines/_lib/models.py | sed -n '330,390p'
 nl -ba 03-pipelines/ops/runner.py | sed -n '154,160p'
-nl -ba 03-pipelines/ops/plist.py | sed -n '31,39p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 03-pipelines/ops/plist.py | sed -n '31,39p'" in marketing-engine
  succeeded in 0ms:
 227:def _subprocess_runner(argv: list[str], stdin_text: str, child_env: dict, timeout: float) -> tuple[int, str, str]:
 228:    p = subprocess.run(argv, input=stdin_text, capture_output=True, text=True, env=child_env, timeout=timeout,
@@ -9678,65 +9678,65 @@ nl -ba 03-pipelines/ops/plist.py | sed -n '31,39p'" in /Users/zero-suminc./proje
     39	    return []
 
 codex
-- **BLOCK — [capture_pilot.py:339](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/acceptance-01/openmausbot/capture_pilot.py:339)** — Receipt d explicitly records `api.anthropic.com` traffic, but capture continues and restarts the pilot. OAuth does not satisfy HG4’s explicit host prohibition. K1 permits an honestly recorded failure only when the pilot closes. **Fix:** propagate failed checks, close the server and private route, and capture shutdown evidence. Current liveness could not be independently checked in this sandbox.
+- **BLOCK — [capture_pilot.py:339](marketing-engine/08-audit/acceptance-01/openmausbot/capture_pilot.py:339)** — Receipt d explicitly records `api.anthropic.com` traffic, but capture continues and restarts the pilot. OAuth does not satisfy HG4’s explicit host prohibition. K1 permits an honestly recorded failure only when the pilot closes. **Fix:** propagate failed checks, close the server and private route, and capture shutdown evidence. Current liveness could not be independently checked in this sandbox.
 
-- **BLOCK — [ops/alert.py:50](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/alert.py:50)** — The alert subprocess inherits the parent environment. A shell containing `ANTHROPIC_API_KEY` therefore passes it to `zs-slack`, violating HG4 despite sanitizing pipeline children. **Fix:** sanitize every ops subprocess environment and add a negative test for the alert child.
+- **BLOCK — [ops/alert.py:50](marketing-engine/03-pipelines/ops/alert.py:50)** — The alert subprocess inherits the parent environment. A shell containing `ANTHROPIC_API_KEY` therefore passes it to `zs-slack`, violating HG4 despite sanitizing pipeline children. **Fix:** sanitize every ops subprocess environment and add a negative test for the alert child.
 
-- **BLOCK — [claude_capped.py:217](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/claude_capped.py:217)** — Credential settings are detected but only audited; the child still starts. Furthermore, the inspection ignores the generated `--settings` file, through which OpenMausBot carries authentication settings. Environment scrubbing cannot prevent the CLI from loading those credentials afterward. **Fix:** reject credential-bearing effective settings before spawning and validate supplied settings files.
+- **BLOCK — [claude_capped.py:217](marketing-engine/02-stack/openmausbot/claude_capped.py:217)** — Credential settings are detected but only audited; the child still starts. Furthermore, the inspection ignores the generated `--settings` file, through which OpenMausBot carries authentication settings. Environment scrubbing cannot prevent the CLI from loading those credentials afterward. **Fix:** reject credential-bearing effective settings before spawning and validate supplied settings files.
 
-- **BLOCK — [pilot.py:314](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/pilot.py:314)** — `check` does not verify the capped-wrapper path, reject extra MCP servers, inspect instance billing variables, or enforce QA’s send denials. Missing audit evidence also passes. An in-memory reproduction containing all these defects returned **23/23 checks pass**. **Fix:** validate the complete effective configuration, verify the sink command and arguments, require execution evidence, and add mutation tests for each forbidden condition.
+- **BLOCK — [pilot.py:314](marketing-engine/02-stack/openmausbot/pilot.py:314)** — `check` does not verify the capped-wrapper path, reject extra MCP servers, inspect instance billing variables, or enforce QA’s send denials. Missing audit evidence also passes. An in-memory reproduction containing all these defects returned **23/23 checks pass**. **Fix:** validate the complete effective configuration, verify the sink command and arguments, require execution evidence, and add mutation tests for each forbidden condition.
 
-- **BLOCK — [ops/jobs.py:82](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/jobs.py:82)** — The AEO schedule invokes unsupported `aeo check`; digest invokes unsupported `digest run --post-card`. Both scheduled argument lists fail their current parsers with exit 2. The fake engine tests accept arbitrary arguments and miss this. **Fix:** wire the schedules to the implemented commands and test scheduled arguments against the real parsers.
+- **BLOCK — [ops/jobs.py:82](marketing-engine/03-pipelines/ops/jobs.py:82)** — The AEO schedule invokes unsupported `aeo check`; digest invokes unsupported `digest run --post-card`. Both scheduled argument lists fail their current parsers with exit 2. The fake engine tests accept arbitrary arguments and miss this. **Fix:** wire the schedules to the implemented commands and test scheduled arguments against the real parsers.
 
-- **WARN — [OpenMausBot/server/tool-summary.ts:72](/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/tool-summary.ts:72)** — The pilot’s native approval card truncates serialized arguments to 200 characters, while Allow returns the full original arguments. A long message can therefore include content the approver never sees. The saved short-message example does not test this. **Fix:** require a complete payload preview with a digest, or reject payloads that cannot be shown completely; test payloads differing after character 200.
+- **WARN — [OpenMausBot/server/tool-summary.ts:72](/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/tool-summary.ts:72)** — The pilot’s native approval card truncates serialized arguments to 200 characters, while Allow returns the full original arguments. A long message can therefore include content the approver never sees. The saved short-message example does not test this. **Fix:** require a complete payload preview with a digest, or reject payloads that cannot be shown completely; test payloads differing after character 200.
 
-- **WARN — [ops/runner.py:312](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/runner.py:312)** — Missing pipelines keep a slot open only when *every* step is `not_built`. With `learn` present and `plan`/`script` absent, the Monday job reports success and advances its watermark; subsequent triggers skip the missing work. This was reproduced in memory. **Fix:** retain incomplete slots and resume their outstanding steps.
+- **WARN — [ops/runner.py:312](marketing-engine/03-pipelines/ops/runner.py:312)** — Missing pipelines keep a slot open only when *every* step is `not_built`. With `learn` present and `plan`/`script` absent, the Monday job reports success and advances its watermark; subsequent triggers skip the missing work. This was reproduced in memory. **Fix:** retain incomplete slots and resume their outstanding steps.
 
-- **WARN — [ops/runner.py:250](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/runner.py:250)** — A failed multi-step job retries from its first step. If script generation fails after learning and planning succeed, the next attempt repeats both successful operations and their model calls. **Fix:** persist successful steps by job, slot, and input identity, and skip them on retry; test failure in a later step.
+- **WARN — [ops/runner.py:250](marketing-engine/03-pipelines/ops/runner.py:250)** — A failed multi-step job retries from its first step. If script generation fails after learning and planning succeed, the next attempt repeats both successful operations and their model calls. **Fix:** persist successful steps by job, slot, and input identity, and skip them on retry; test failure in a later step.
 
-- **WARN — [ops/runner.py:184](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/runner.py:184)** — Recovery runs only when the watermark is absent. A crash after writing an `ok` end row but before saving state leaves an older watermark and causes completed work to repeat. Deleted-state recovery also restores neither watched-file `seen` values nor `inbox_hash`, so processed inputs repeat. **Fix:** reconcile durable completion records on every trigger and persist enough information to reconstruct all deduplication state.
+- **WARN — [ops/runner.py:184](marketing-engine/03-pipelines/ops/runner.py:184)** — Recovery runs only when the watermark is absent. A crash after writing an `ok` end row but before saving state leaves an older watermark and causes completed work to repeat. Deleted-state recovery also restores neither watched-file `seen` values nor `inbox_hash`, so processed inputs repeat. **Fix:** reconcile durable completion records on every trigger and persist enough information to reconstruct all deduplication state.
 
-- **WARN — [pilot.py:254](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/pilot.py:254)** — Contrary to the builder claim, `apply` takes no lifecycle lock and does not establish that the target server belongs to this pilot before changing it. It also returns 0 when its final safety check fails. **Fix:** lock the complete operation, verify server ownership before mutation, and propagate check and route failures.
+- **WARN — [pilot.py:254](marketing-engine/02-stack/openmausbot/pilot.py:254)** — Contrary to the builder claim, `apply` takes no lifecycle lock and does not establish that the target server belongs to this pilot before changing it. It also returns 0 when its final safety check fails. **Fix:** lock the complete operation, verify server ownership before mutation, and propagate check and route failures.
 
-- **WARN — [pilot.py:312](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/pilot.py:312)** — Absence of “posthog” in the server log does not prove analytics are disabled. The pinned browser client defaults analytics on and initializes it when the app opens, before someone can visit Settings. **Fix:** enforce opt-out before serving the UI and verify browser-side requests.
+- **WARN — [pilot.py:312](marketing-engine/02-stack/openmausbot/pilot.py:312)** — Absence of “posthog” in the server log does not prove analytics are disabled. The pinned browser client defaults analytics on and initializes it when the app opens, before someone can visit Settings. **Fix:** enforce opt-out before serving the UI and verify browser-side requests.
 
-- **WARN — [claude_capped.py:238](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/claude_capped.py:238)** — Print-mode calls are accepted without requiring stream JSON. Ordinary `-p` text output fails JSON parsing and leaves the meter at zero, bypassing the cap. The wrapper test conceals this by making its fake CLI emit JSON regardless of flags. **Fix:** enforce the required streaming format or reject unsupported print modes, and test plain-text output.
+- **WARN — [claude_capped.py:238](marketing-engine/02-stack/openmausbot/claude_capped.py:238)** — Print-mode calls are accepted without requiring stream JSON. Ordinary `-p` text output fails JSON parsing and leaves the meter at zero, bypassing the cap. The wrapper test conceals this by making its fake CLI emit JSON regardless of flags. **Fix:** enforce the required streaming format or reject unsupported print modes, and test plain-text output.
 
-- **WARN — [ops/runner.py:154](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/runner.py:154)** — The timeout kills the immediate engine process without supervising its descendants. Model or rendering children can survive while the job releases its lock, allowing a retry to overlap unfinished work. **Fix:** supervise each job’s process group and terminate and reap its descendants before releasing the lock.
+- **WARN — [ops/runner.py:154](marketing-engine/03-pipelines/ops/runner.py:154)** — The timeout kills the immediate engine process without supervising its descendants. Model or rendering children can survive while the job releases its lock, allowing a retry to overlap unfinished work. **Fix:** supervise each job’s process group and terminate and reap its descendants before releasing the lock.
 
-- **WARN — [capture_pilot.py:135](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/acceptance-01/openmausbot/capture_pilot.py:135)** — Receipt c requires global sink counts of exactly zero and one. Its successful first capture leaves one row, so an unchanged rerun fails even when approval enforcement works. It also does not compare the allowed row’s arguments with the approved payload. **Fix:** use isolated capture state or baseline deltas, assert response success and exact arguments, and clean up in `finally`.
+- **WARN — [capture_pilot.py:135](marketing-engine/08-audit/acceptance-01/openmausbot/capture_pilot.py:135)** — Receipt c requires global sink counts of exactly zero and one. Its successful first capture leaves one row, so an unchanged rerun fails even when approval enforcement works. It also does not compare the allowed row’s arguments with the approved payload. **Fix:** use isolated capture state or baseline deltas, assert response success and exact arguments, and clean up in `finally`.
 
-- **NIT — [ops/plist.py:38](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/plist.py:38)** — The inbox plist schedules 22:30, while logical slot generation stops at 22:00: 32 launchd triggers versus 31 logical slots. The tests explicitly accept both incompatible counts. **Fix:** generate both schedules from the same slot definition and assert equality.
+- **NIT — [ops/plist.py:38](marketing-engine/03-pipelines/ops/plist.py:38)** — The inbox plist schedules 22:30, while logical slot generation stops at 22:00: 32 launchd triggers versus 31 logical slots. The tests explicitly accept both incompatible counts. **Fix:** generate both schedules from the same slot definition and assert equality.
 hook: Stop
 hook: Stop Completed
 tokens used
 188,980
-- **BLOCK — [capture_pilot.py:339](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/acceptance-01/openmausbot/capture_pilot.py:339)** — Receipt d explicitly records `api.anthropic.com` traffic, but capture continues and restarts the pilot. OAuth does not satisfy HG4’s explicit host prohibition. K1 permits an honestly recorded failure only when the pilot closes. **Fix:** propagate failed checks, close the server and private route, and capture shutdown evidence. Current liveness could not be independently checked in this sandbox.
+- **BLOCK — [capture_pilot.py:339](marketing-engine/08-audit/acceptance-01/openmausbot/capture_pilot.py:339)** — Receipt d explicitly records `api.anthropic.com` traffic, but capture continues and restarts the pilot. OAuth does not satisfy HG4’s explicit host prohibition. K1 permits an honestly recorded failure only when the pilot closes. **Fix:** propagate failed checks, close the server and private route, and capture shutdown evidence. Current liveness could not be independently checked in this sandbox.
 
-- **BLOCK — [ops/alert.py:50](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/alert.py:50)** — The alert subprocess inherits the parent environment. A shell containing `ANTHROPIC_API_KEY` therefore passes it to `zs-slack`, violating HG4 despite sanitizing pipeline children. **Fix:** sanitize every ops subprocess environment and add a negative test for the alert child.
+- **BLOCK — [ops/alert.py:50](marketing-engine/03-pipelines/ops/alert.py:50)** — The alert subprocess inherits the parent environment. A shell containing `ANTHROPIC_API_KEY` therefore passes it to `zs-slack`, violating HG4 despite sanitizing pipeline children. **Fix:** sanitize every ops subprocess environment and add a negative test for the alert child.
 
-- **BLOCK — [claude_capped.py:217](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/claude_capped.py:217)** — Credential settings are detected but only audited; the child still starts. Furthermore, the inspection ignores the generated `--settings` file, through which OpenMausBot carries authentication settings. Environment scrubbing cannot prevent the CLI from loading those credentials afterward. **Fix:** reject credential-bearing effective settings before spawning and validate supplied settings files.
+- **BLOCK — [claude_capped.py:217](marketing-engine/02-stack/openmausbot/claude_capped.py:217)** — Credential settings are detected but only audited; the child still starts. Furthermore, the inspection ignores the generated `--settings` file, through which OpenMausBot carries authentication settings. Environment scrubbing cannot prevent the CLI from loading those credentials afterward. **Fix:** reject credential-bearing effective settings before spawning and validate supplied settings files.
 
-- **BLOCK — [pilot.py:314](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/pilot.py:314)** — `check` does not verify the capped-wrapper path, reject extra MCP servers, inspect instance billing variables, or enforce QA’s send denials. Missing audit evidence also passes. An in-memory reproduction containing all these defects returned **23/23 checks pass**. **Fix:** validate the complete effective configuration, verify the sink command and arguments, require execution evidence, and add mutation tests for each forbidden condition.
+- **BLOCK — [pilot.py:314](marketing-engine/02-stack/openmausbot/pilot.py:314)** — `check` does not verify the capped-wrapper path, reject extra MCP servers, inspect instance billing variables, or enforce QA’s send denials. Missing audit evidence also passes. An in-memory reproduction containing all these defects returned **23/23 checks pass**. **Fix:** validate the complete effective configuration, verify the sink command and arguments, require execution evidence, and add mutation tests for each forbidden condition.
 
-- **BLOCK — [ops/jobs.py:82](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/jobs.py:82)** — The AEO schedule invokes unsupported `aeo check`; digest invokes unsupported `digest run --post-card`. Both scheduled argument lists fail their current parsers with exit 2. The fake engine tests accept arbitrary arguments and miss this. **Fix:** wire the schedules to the implemented commands and test scheduled arguments against the real parsers.
+- **BLOCK — [ops/jobs.py:82](marketing-engine/03-pipelines/ops/jobs.py:82)** — The AEO schedule invokes unsupported `aeo check`; digest invokes unsupported `digest run --post-card`. Both scheduled argument lists fail their current parsers with exit 2. The fake engine tests accept arbitrary arguments and miss this. **Fix:** wire the schedules to the implemented commands and test scheduled arguments against the real parsers.
 
-- **WARN — [OpenMausBot/server/tool-summary.ts:72](/Users/zero-suminc./projects/tools/third-party/OpenMausBot/server/tool-summary.ts:72)** — The pilot’s native approval card truncates serialized arguments to 200 characters, while Allow returns the full original arguments. A long message can therefore include content the approver never sees. The saved short-message example does not test this. **Fix:** require a complete payload preview with a digest, or reject payloads that cannot be shown completely; test payloads differing after character 200.
+- **WARN — [OpenMausBot/server/tool-summary.ts:72](/Users/zerosum1/projects/tools/third-party/OpenMausBot/server/tool-summary.ts:72)** — The pilot’s native approval card truncates serialized arguments to 200 characters, while Allow returns the full original arguments. A long message can therefore include content the approver never sees. The saved short-message example does not test this. **Fix:** require a complete payload preview with a digest, or reject payloads that cannot be shown completely; test payloads differing after character 200.
 
-- **WARN — [ops/runner.py:312](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/runner.py:312)** — Missing pipelines keep a slot open only when *every* step is `not_built`. With `learn` present and `plan`/`script` absent, the Monday job reports success and advances its watermark; subsequent triggers skip the missing work. This was reproduced in memory. **Fix:** retain incomplete slots and resume their outstanding steps.
+- **WARN — [ops/runner.py:312](marketing-engine/03-pipelines/ops/runner.py:312)** — Missing pipelines keep a slot open only when *every* step is `not_built`. With `learn` present and `plan`/`script` absent, the Monday job reports success and advances its watermark; subsequent triggers skip the missing work. This was reproduced in memory. **Fix:** retain incomplete slots and resume their outstanding steps.
 
-- **WARN — [ops/runner.py:250](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/runner.py:250)** — A failed multi-step job retries from its first step. If script generation fails after learning and planning succeed, the next attempt repeats both successful operations and their model calls. **Fix:** persist successful steps by job, slot, and input identity, and skip them on retry; test failure in a later step.
+- **WARN — [ops/runner.py:250](marketing-engine/03-pipelines/ops/runner.py:250)** — A failed multi-step job retries from its first step. If script generation fails after learning and planning succeed, the next attempt repeats both successful operations and their model calls. **Fix:** persist successful steps by job, slot, and input identity, and skip them on retry; test failure in a later step.
 
-- **WARN — [ops/runner.py:184](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/runner.py:184)** — Recovery runs only when the watermark is absent. A crash after writing an `ok` end row but before saving state leaves an older watermark and causes completed work to repeat. Deleted-state recovery also restores neither watched-file `seen` values nor `inbox_hash`, so processed inputs repeat. **Fix:** reconcile durable completion records on every trigger and persist enough information to reconstruct all deduplication state.
+- **WARN — [ops/runner.py:184](marketing-engine/03-pipelines/ops/runner.py:184)** — Recovery runs only when the watermark is absent. A crash after writing an `ok` end row but before saving state leaves an older watermark and causes completed work to repeat. Deleted-state recovery also restores neither watched-file `seen` values nor `inbox_hash`, so processed inputs repeat. **Fix:** reconcile durable completion records on every trigger and persist enough information to reconstruct all deduplication state.
 
-- **WARN — [pilot.py:254](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/pilot.py:254)** — Contrary to the builder claim, `apply` takes no lifecycle lock and does not establish that the target server belongs to this pilot before changing it. It also returns 0 when its final safety check fails. **Fix:** lock the complete operation, verify server ownership before mutation, and propagate check and route failures.
+- **WARN — [pilot.py:254](marketing-engine/02-stack/openmausbot/pilot.py:254)** — Contrary to the builder claim, `apply` takes no lifecycle lock and does not establish that the target server belongs to this pilot before changing it. It also returns 0 when its final safety check fails. **Fix:** lock the complete operation, verify server ownership before mutation, and propagate check and route failures.
 
-- **WARN — [pilot.py:312](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/pilot.py:312)** — Absence of “posthog” in the server log does not prove analytics are disabled. The pinned browser client defaults analytics on and initializes it when the app opens, before someone can visit Settings. **Fix:** enforce opt-out before serving the UI and verify browser-side requests.
+- **WARN — [pilot.py:312](marketing-engine/02-stack/openmausbot/pilot.py:312)** — Absence of “posthog” in the server log does not prove analytics are disabled. The pinned browser client defaults analytics on and initializes it when the app opens, before someone can visit Settings. **Fix:** enforce opt-out before serving the UI and verify browser-side requests.
 
-- **WARN — [claude_capped.py:238](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/claude_capped.py:238)** — Print-mode calls are accepted without requiring stream JSON. Ordinary `-p` text output fails JSON parsing and leaves the meter at zero, bypassing the cap. The wrapper test conceals this by making its fake CLI emit JSON regardless of flags. **Fix:** enforce the required streaming format or reject unsupported print modes, and test plain-text output.
+- **WARN — [claude_capped.py:238](marketing-engine/02-stack/openmausbot/claude_capped.py:238)** — Print-mode calls are accepted without requiring stream JSON. Ordinary `-p` text output fails JSON parsing and leaves the meter at zero, bypassing the cap. The wrapper test conceals this by making its fake CLI emit JSON regardless of flags. **Fix:** enforce the required streaming format or reject unsupported print modes, and test plain-text output.
 
-- **WARN — [ops/runner.py:154](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/runner.py:154)** — The timeout kills the immediate engine process without supervising its descendants. Model or rendering children can survive while the job releases its lock, allowing a retry to overlap unfinished work. **Fix:** supervise each job’s process group and terminate and reap its descendants before releasing the lock.
+- **WARN — [ops/runner.py:154](marketing-engine/03-pipelines/ops/runner.py:154)** — The timeout kills the immediate engine process without supervising its descendants. Model or rendering children can survive while the job releases its lock, allowing a retry to overlap unfinished work. **Fix:** supervise each job’s process group and terminate and reap its descendants before releasing the lock.
 
-- **WARN — [capture_pilot.py:135](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/acceptance-01/openmausbot/capture_pilot.py:135)** — Receipt c requires global sink counts of exactly zero and one. Its successful first capture leaves one row, so an unchanged rerun fails even when approval enforcement works. It also does not compare the allowed row’s arguments with the approved payload. **Fix:** use isolated capture state or baseline deltas, assert response success and exact arguments, and clean up in `finally`.
+- **WARN — [capture_pilot.py:135](marketing-engine/08-audit/acceptance-01/openmausbot/capture_pilot.py:135)** — Receipt c requires global sink counts of exactly zero and one. Its successful first capture leaves one row, so an unchanged rerun fails even when approval enforcement works. It also does not compare the allowed row’s arguments with the approved payload. **Fix:** use isolated capture state or baseline deltas, assert response success and exact arguments, and clean up in `finally`.
 
-- **NIT — [ops/plist.py:38](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/ops/plist.py:38)** — The inbox plist schedules 22:30, while logical slot generation stops at 22:00: 32 launchd triggers versus 31 logical slots. The tests explicitly accept both incompatible counts. **Fix:** generate both schedules from the same slot definition and assert equality.
+- **NIT — [ops/plist.py:38](marketing-engine/03-pipelines/ops/plist.py:38)** — The inbox plist schedules 22:30, while logical slot generation stops at 22:00: 32 launchd triggers versus 31 logical slots. The tests explicitly accept both incompatible counts. **Fix:** generate both schedules from the same slot definition and assert equality.

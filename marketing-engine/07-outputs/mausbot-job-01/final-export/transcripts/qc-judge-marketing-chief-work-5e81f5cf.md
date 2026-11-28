@@ -485,13 +485,13 @@ After-run status command exited **1**:
     "rules.staged",
     "sensitive.human_tick"
   ],
-  "pack": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v1",
+  "pack": "marketing-engine/07-outputs/real-footage/day01/v1",
   "qc_passed": false,
   "required": "44/54"
 }
 ```
 
-[Attempt report](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/renders/qc/day01-v1/qc-attempt-20261120T092545Z.txt)
+[Attempt report](marketing-engine/assets/renders/qc/day01-v1/qc-attempt-20261120T092545Z.txt)
 
 **NEEDS INPUT:** The brief allowed one run. Allow one replacement attempt with a longer limit? **Default:** retry once with a two-hour limit, preserving v1.
 
@@ -730,7 +730,7 @@ PY"
 
 **Replacement QC completed: FAIL, 43/52 required.** Exit code **1**; elapsed **13 minutes 20 seconds**. One replacement attempt ran, with no timeout.
 
-The [fresh QC report](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/renders/qc/day01-v1/qc-rerun-20261120T101511Z.json) has `checked_at: 2026-11-20T10:15:11Z`. The finished pack’s original `qc.json` remains unchanged at `09:08:24Z`, recording **44/54**. The new denominator is **52** because first-frame and AI-person judgments are now human checks.
+The [fresh QC report](marketing-engine/assets/renders/qc/day01-v1/qc-rerun-20261120T101511Z.json) has `checked_at: 2026-11-20T10:15:11Z`. The finished pack’s original `qc.json` remains unchanged at `09:08:24Z`, recording **44/54**. The new denominator is **52** because first-frame and AI-person judgments are now human checks.
 
 | Failed required check | Measured reason |
 |---|---|
@@ -757,7 +757,7 @@ All six person-needed checks remain open:
 
 **No image left the Mac during this attempt.** Both visual judgments explicitly report “not asked: local-only pack”; Jev checked **0 frames**, and **no new `model_call` rows** were recorded. No footage image was opened or attached.
 
-All pack hashes match their pre-run values. No engine, template or script files were edited. Progress logging used an in-memory hook on the same CLI entry point. [Live log](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/renders/qc/day01-v1/qc-attempt2.log) · [Execution audit](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/renders/qc/day01-v1/qc-attempt2-execution.json)
+All pack hashes match their pre-run values. No engine, template or script files were edited. Progress logging used an in-memory hook on the same CLI entry point. [Live log](marketing-engine/assets/renders/qc/day01-v1/qc-attempt2.log) · [Execution audit](marketing-engine/assets/renders/qc/day01-v1/qc-attempt2-execution.json)
 
 After-run `bin/engine cut status --day 1 --lane real-footage` exited **1** and returned the preserved pack result:
 
@@ -779,7 +779,7 @@ After-run `bin/engine cut status --day 1 --lane real-footage` exited **1** and r
     "rules.staged",
     "sensitive.human_tick"
   ],
-  "pack": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v1",
+  "pack": "marketing-engine/07-outputs/real-footage/day01/v1",
   "qc_passed": false,
   "required": "44/54"
 }
@@ -968,7 +968,7 @@ PY"
 
 **V2 FAIL: 42/52 required.** Exit code **1**; completed in **151 seconds**, without timing out.
 
-[Fresh QC result](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/renders/qc/day01-v2/qc-rerun-20261120T105240Z.json), checked at `2026-11-20T10:52:40Z`.
+[Fresh QC result](marketing-engine/assets/renders/qc/day01-v2/qc-rerun-20261120T105240Z.json), checked at `2026-11-20T10:52:40Z`.
 
 | Failed check | Engine measurement and reason |
 |---|---|
@@ -1004,4 +1004,4 @@ Each human check remains open:
 
 **Privacy verified for this run: 0 Jev calls, 0 sent frames, 0 new `model_call` rows.** No footage image was opened or attached. Both v1 and v2 retain their original file hashes; no fixes were applied.
 
-[Execution audit](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/renders/qc/day01-v2/qc-attempt1-execution.json) · [Live log](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/renders/qc/day01-v2/qc-attempt1.log)
+[Execution audit](marketing-engine/assets/renders/qc/day01-v2/qc-attempt1-execution.json) · [Live log](marketing-engine/assets/renders/qc/day01-v2/qc-attempt1.log)

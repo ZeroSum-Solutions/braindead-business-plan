@@ -1,6 +1,6 @@
 # Opportunity scan: method
 
-Date: 2026-11-19. Plan: `/Users/zero-suminc./Inbox/plans/zs-agent-business/2026-11/2026-11-19-zs-agent-business-opportunity-scan.md`.
+Date: 2026-11-19. Plan: `/Users/zerosum1/Inbox/plans/zs-agent-business/2026-11/2026-11-19-zs-agent-business-opportunity-scan.md`.
 
 ## Question
 
@@ -31,7 +31,7 @@ Phase 4, cross-family review (2026-11-19): GPT-6.2 Sol and Gemini 4 Carbon each 
 - Web pages: crawl4ai first, then WebFetch and WebSearch. Copies of key pages for video 2 are in `sources/video2-evidence/`.
 - Search demand: `pytrends` (unofficial Google Trends client), US, weekly, 2021-11-14 to 2026-11-15, with "AI SEO" as the anchor in every group so all terms share one index. Script: `market/data/trends.py`.
 - Prices: vendor pricing pages read on 2026-11-19; agency prices from agency and vendor blogs.
-- Our own work: `BRIEF.md`, `research/06-aeo-tools`, `research/07-aeo-baseline` (ZAB-6), `research/08-ai-recommendations` (ZAB-50), all in `/Users/zero-suminc./projects/zs-agent-business`.
+- Our own work: `BRIEF.md`, `research/06-aeo-tools`, `research/07-aeo-baseline` (ZAB-6), `research/08-ai-recommendations` (ZAB-50), all in `/Users/zerosum1/projects/zs-agent-business`.
 
 ## Rubric
 

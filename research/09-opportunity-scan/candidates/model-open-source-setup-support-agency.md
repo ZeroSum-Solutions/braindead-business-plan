@@ -79,10 +79,10 @@ Desk plus local, no spend, no contact: (1) pick 2 tools for solo operators; inst
 ## Sources
 
 - Video 1 (The Next New Thing, 44:14): https://www.youtube.com/watch?v=-rcNy4nN2lM
-- Transcript with 30-second time marks: `/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/sources/video1-transcript.txt`
+- Transcript with 30-second time marks: `/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/sources/video1-transcript.txt`
 - GitHub stats: `gh api repos/<owner>/<repo>` and `.../releases`, run 2026-11-19.
 - Google Trends via `pytrends` (US, last 12 months, 2026-11-19). Each number is a relative index inside one group of five terms, not search volume. Compare only inside a group. Trends is a weak signal here: every term is small.
-- Care-plan and price ladder: `/Users/zero-suminc./projects/zs-agent-business/BRIEF.md` section 3.
+- Care-plan and price ladder: `BRIEF.md` section 3.
 - Managed-hosting comparison (blog, unverified): https://dev.to/vikasprogrammer/i-compared-6-platforms-for-deploying-self-hosted-apps-in-2026-3j8
 - Managed IT pricing (vendor blogs): https://www.mydatapath.com/blog/managed-it-services-cost-pricing-guide-2026/
 - WordPress care plan pricing: https://seahawkmedia.com/wordpress/wordpress-website-care-plans-guide/

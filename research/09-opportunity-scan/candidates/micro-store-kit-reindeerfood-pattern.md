@@ -11,7 +11,7 @@ I could not confirm sales volume. The video says "they made their first sale". T
 No repo found or claimed. It is a live commerce site, so nothing to licence. The pattern is not protected, and the product is a Christmas craft kit with no brand moat.
 
 ## What it does for an SMB
-Shows that a one-page site with Stripe Payment Links is enough to start selling a simple physical product. That is the exact shape of the "solo operator who sells online" the BRIEF targets (`/Users/zero-suminc./projects/zs-agent-business/BRIEF.md`, line 58).
+Shows that a one-page site with Stripe Payment Links is enough to start selling a simple physical product. That is the exact shape of the "solo operator who sells online" the BRIEF targets (`BRIEF.md`, line 58).
 
 ## How Zero Sum could sell it
 - Productise as a "Micro-store" tier inside the Launch Kit: one page, Stripe Payment Links, a shipping and returns block, product schema, and a Business Hub feed (ties to the ChatGPT listing candidate). Target: a seller going live in one day.

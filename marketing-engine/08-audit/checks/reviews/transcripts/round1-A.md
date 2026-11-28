@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -35,10 +35,10 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'zs-agent-business|marketing.engine|ZAB-68|acceptance verifier' /Users/zero-suminc./.codex/memories/MEMORY.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'zs-agent-business|marketing.engine|ZAB-68|acceptance verifier' /Users/zerosum1/.codex/memories/MEMORY.md" in marketing-engine
  exited 1 in 0ms:
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md; cat /Users/zero-suminc./.codex/skills/fable-mode/SKILL.md; cat /Users/zero-suminc./.codex/skills/typesafe-jev/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md; cat /Users/zerosum1/.codex/skills/fable-mode/SKILL.md; cat /Users/zerosum1/.codex/skills/typesafe-jev/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: karpathy-guidelines
@@ -288,7 +288,7 @@ Use code for exact calculations, counts, dates, and quote existence. Use pixel d
 
 In Claude Code the tool is `mcp__mishmash-jev__jev_evaluate` (load it with ToolSearch if deferred). In Codex, discover `mcp__mishmash_jev__jev_evaluate` and `mcp__mishmash_jev__jev_list_models`. In Antigravity (`agy`), the server is `mishmash-jev` in `~/.gemini/config/mcp_config.json` (added 2026-10-13). Other harnesses may expose the same suffixes under another server name. The local server ID is `mishmash-jev`; retain this compatibility name.
 
-The adapter at `/Users/zero-suminc./projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
+The adapter at `/Users/zerosum1/projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
 
 ## Shape the judgment
 
@@ -327,9 +327,9 @@ Report the bounded verdict, uncertainty, source IDs, returned model, and unresol
 For connection checks, call model discovery, then one small evaluation covering the needed primitives. For a new rubric, test supported, contradicted, and missing-evidence cases. Preserve exact requests, answers, and usage when the task needs an audit receipt. These checks establish connectivity and fixture behavior, not domain accuracy.
 
 exec
-/bin/zsh -lc 'pwd; git config --get remote.origin.url; git status --short; rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g RUBRIC.md -g A1.py -g A2.py -g A3.py -g A4.py -g runner.py -g ctx.py -g checklib.py -g codegate.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'pwd; git config --get remote.origin.url; git status --short; rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g RUBRIC.md -g A1.py -g A2.py -g A3.py -g A4.py -g runner.py -g ctx.py -g checklib.py -g codegate.py' in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
  M .gitignore
  M README.md
@@ -375,7 +375,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat ../BRIEF.md; cat ../plans/v3-launch-plan-jan14.md; cat ../meeting/decisions.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat ../BRIEF.md; cat ../plans/v3-launch-plan-jan14.md; cat ../meeting/decisions.md' in marketing-engine
  succeeded in 0ms:
 # ZS Agent Business — brief
 
@@ -584,7 +584,7 @@ Weeks 2 and 6–7 hold Thanksgiving and the holidays, so the canvas build is fro
 "Add customer 3D creation" and "Support long videos" stay in Backlog until ZAB-22 settles the scope.
 
 **Sell head start:** the 2026-11-10 GTM kit at
-`/Users/zero-suminc./Inbox/misc/zs-business/2026-11/gtm-week/` (182 prospects, sequences, 49 audit PDFs,
+`/Users/zerosum1/Inbox/misc/zs-business/2026-11/gtm-week/` (182 prospects, sequences, 49 audit PDFs,
 sales kit, demo script), the live booking page in zs-business and the `/for/*` pages. Old niches are
 context only; targets come from ZAB-50.
 
@@ -710,12 +710,12 @@ Appended by plane/decide.sh.
 - 2026-11-17 20:29 ZAB-44: SUPERSEDED in part by ZAB-45: Jan 14 is build complete plus the friends-and-family soft launch; Jan 27 is the public go-live. The Jan 13 go/no-go checks soft-launch readiness. Agency booking goes live earlier. The public campaign date and pilot numbers are open (ZAB-53). (Audit of the recordings by GPT-6.2 Sol, checked by Claude, 2026-11-17.)
 
 exec
-/bin/zsh -lc 'for d in /Users/zero-suminc./projects /Users/zero-suminc./projects/zs-agent-business-wt /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine; do for f in AGENTS.md CLAUDE.md; do if [ -f "$d/$f" ]; then printf '"'\\n%s\\n' \""'$d/$f"; cat "$d/$f"; fi; done; done' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'for d in /Users/zerosum1/projects /Users/zerosum1/projects/zs-agent-business-wt /Users/zerosum1/projects/zs-agent-business-wt/zab68-marketing-engine marketing-engine; do for f in AGENTS.md CLAUDE.md; do if [ -f "$d/$f" ]; then printf '"'\\n%s\\n' \""'$d/$f"; cat "$d/$f"; fi; done; done' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/runner.py; nl -ba 03-pipelines/verify/ctx.py; nl -ba 03-pipelines/verify/checklib.py; nl -ba 03-pipelines/verify/codegate.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/runner.py; nl -ba 03-pipelines/verify/ctx.py; nl -ba 03-pipelines/verify/checklib.py; nl -ba 03-pipelines/verify/codegate.py' in marketing-engine
  succeeded in 0ms:
 
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/AGENTS.md
+AGENTS.md
 # zs-agent-business — rules for agents
 
 This repo is ZS Agent Business: the launch of the agent-run business (soft launch 2027-01-14,
@@ -771,7 +771,7 @@ acceptance; claim it with `zs-plane claim ZAB-21 --as <name> --anywhere` from `~
 zs-memory project namespace: `zero-fleet__zs-agent-business`. Do not write this project's facts
 into another project's namespace.
 
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/CLAUDE.md
+CLAUDE.md
 @AGENTS.md
 
  succeeded in 0ms:
@@ -1706,14 +1706,14 @@ into another project's namespace.
    179	    return atomic_write_json(root / REVIEWS / "_core.json", rec)
 
 exec
-/bin/zsh -lc 'nl -ba 01-plan/RUBRIC.md; nl -ba 08-audit/checks/A1.py; nl -ba 08-audit/checks/A2.py; nl -ba 08-audit/checks/A3.py; nl -ba 08-audit/checks/A4.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 01-plan/RUBRIC.md; nl -ba 08-audit/checks/A1.py; nl -ba 08-audit/checks/A2.py; nl -ba 08-audit/checks/A3.py; nl -ba 08-audit/checks/A4.py' in marketing-engine
  succeeded in 0ms:
      1	# ZS Marketing Engine: the one rubric (ZAB-68)
      2	
      3	100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
      4	Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
      5	
-     6	Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+     6	Paths are relative to `ME=marketing-engine`.
      7	`O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
      8	
      9	## How scoring works
@@ -1835,7 +1835,7 @@ exec
    125	
    126	| ID | Pts | Observable check | Proof artefact | Judge |
    127	|---|---|---|---|---|
-   128	| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+   128	| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
    129	
    130	---
    131	
@@ -2131,9 +2131,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/ctx.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/ctx.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/runner.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/runner.py' in marketing-engine
  succeeded in 0ms:
      1	"""The verify runner: rubric rows in, a score out. Nothing here is a judgement; it runs checks and adds up what they say.
      2	
@@ -2654,14 +2654,14 @@ exec
    270	    return bool(os.environ.get(name))
 
 exec
-/bin/zsh -lc "rg -n -C 5 '"'^'"\\| A[1-4]|A1|A2|A3|A4|planted|HUMAN' 01-plan/RUBRIC.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n -C 5 '"'^'"\\| A[1-4]|A1|A2|A3|A4|planted|HUMAN' 01-plan/RUBRIC.md" in marketing-engine
  succeeded in 0ms:
 1-# ZS Marketing Engine: the one rubric (ZAB-68)
 2-
 3-100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
 4:Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
 5-
-6-Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+6-Paths are relative to `ME=marketing-engine`.
 7-`O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
 8-
 9-## How scoring works
@@ -2791,7 +2791,7 @@ exec
 162-| F1-F2 | stills criteria | R10 |
 
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/A1.py; nl -ba 08-audit/checks/A2.py; nl -ba 08-audit/checks/A3.py; nl -ba 08-audit/checks/A4.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/A1.py; nl -ba 08-audit/checks/A2.py; nl -ba 08-audit/checks/A3.py; nl -ba 08-audit/checks/A4.py' in marketing-engine
  succeeded in 0ms:
      1	"""A1: engine doctor exits 0, versions match the pin file, tone-map answered, golden render diff run."""
      2	import re
@@ -3038,7 +3038,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/A1.py; nl -ba 08-audit/checks/A2.py; nl -ba 08-audit/checks/A3.py; nl -ba 08-audit/checks/A4.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/A1.py; nl -ba 08-audit/checks/A2.py; nl -ba 08-audit/checks/A3.py; nl -ba 08-audit/checks/A4.py' in marketing-engine
  succeeded in 0ms:
      1	"""A1: engine doctor exits 0, versions match the pin file, tone-map answered, golden render diff run."""
      2	import re
@@ -3289,7 +3289,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/ctx.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/ctx.py' in marketing-engine
  succeeded in 0ms:
      1	"""What a check sees: one context per run, shared by every check.
      2	
@@ -3563,7 +3563,7 @@ exec
    270	    return bool(os.environ.get(name))
 
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/verify/checklib.py | sed -n '1,70p'; rg -n '3.5|Folder map|"'^## 9|Tables:|manifest|doctor'"' 01-plan/SPEC.md; rg --files 03-pipelines | rg '(doctor|manifest|assets|schema|data|db|_worker|index|cli|foundation)'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/verify/checklib.py | sed -n '1,70p'; rg -n '3.5|Folder map|"'^## 9|Tables:|manifest|doctor'"' 01-plan/SPEC.md; rg --files 03-pipelines | rg '(doctor|manifest|assets|schema|data|db|_worker|index|cli|foundation)'" in marketing-engine
  succeeded in 0ms:
      1	"""Shared helpers for the check files in 08-audit/checks/. Everything here reads; nothing writes engine data.
      2	
@@ -3706,7 +3706,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/manifest.py; nl -ba 03-pipelines/_lib/assets.py; sed -n '480,560p' 01-plan/SPEC.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/manifest.py; nl -ba 03-pipelines/_lib/assets.py; sed -n '480,560p' 01-plan/SPEC.md" in marketing-engine
  succeeded in 0ms:
      1	"""manifest.json per run (SPEC 3.5) and the rights line (SPEC 2.3).
      2	
@@ -4106,7 +4106,7 @@ $ME/assets/        raw/, generated/, renders/, stills/, audio/, INDEX.json
 Twelve motion blocks live in `06-templates/motion/`, each with `block.html`, `params.schema.json`, `reference.json` and five-frame PNGs.
 
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/doctor/checks.py; nl -ba 03-pipelines/doctor/cli.py; cat 02-stack/versions.lock.json' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/doctor/checks.py; nl -ba 03-pipelines/doctor/cli.py; cat 02-stack/versions.lock.json' in marketing-engine
  succeeded in 0ms:
      1	"""Doctor checks. Each returns a dict: {name, status ok|warn|fail, required, detail, ...}.
      2	
@@ -4442,7 +4442,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py; nl -ba 03-pipelines/_lib/schema.py | sed -n '1,190p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py; nl -ba 03-pipelines/_lib/schema.py | sed -n '1,190p'" in marketing-engine
  succeeded in 0ms:
      1	"""JSONL store: the durable record (SPEC 3.5). SQLite is a disposable index built from these files.
      2	
@@ -5127,9 +5127,9 @@ exec
    190	    )),
 
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/_lib/db.py; nl -ba 03-pipelines/_lib/builtin_cli.py; nl -ba 03-pipelines/_lib/tests/_worker.py; cat bin/engine' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/_lib/db.py; nl -ba 03-pipelines/_lib/builtin_cli.py; nl -ba 03-pipelines/_lib/tests/_worker.py; cat bin/engine' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/index.py; cat 04-agents/routing.json; cat 04-agents/ROUTING.md; cat .gitignore' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/index.py; cat 04-agents/routing.json; cat 04-agents/ROUTING.md; cat .gitignore' in marketing-engine
  succeeded in 0ms:
      1	"""Disposable SQLite index (data/engine.sqlite), rebuilt from the JSONL files.
      2	
@@ -6319,7 +6319,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py | sed -n '1,260p'; nl -ba 03-pipelines/_lib/data.py | sed -n '260,420p'; nl -ba 03-pipelines/_lib/tests/_worker.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py | sed -n '1,260p'; nl -ba 03-pipelines/_lib/data.py | sed -n '260,420p'; nl -ba 03-pipelines/_lib/tests/_worker.py" in marketing-engine
  succeeded in 0ms:
      1	"""JSONL store: the durable record (SPEC 3.5). SQLite is a disposable index built from these files.
      2	
@@ -6774,7 +6774,7 @@ exec
     30	    sys.exit(main())
 
 exec
-/bin/zsh -lc "cat bin/engine; nl -ba 03-pipelines/verify/index.py | sed -n '220,295p'; rg -n '"'^def |''^class |TABLES|COMMON'"' 03-pipelines/_lib/schema.py; cat 03-pipelines/_lib/paths.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat bin/engine; nl -ba 03-pipelines/verify/index.py | sed -n '220,295p'; rg -n '"'^def |''^class |TABLES|COMMON'"' 03-pipelines/_lib/schema.py; cat 03-pipelines/_lib/paths.py" in marketing-engine
  succeeded in 0ms:
 #!/bin/sh
 # ZS marketing engine: the one CLI (SPEC 3.1). Python 3.12 through uv, standard library only.
@@ -6907,7 +6907,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py | sed -n '418,490p'; nl -ba 03-pipelines/_lib/schema.py | sed -n '30,45p;90,110p;245,278p'; nl -ba 03-pipelines/_lib/versions.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py | sed -n '418,490p'; nl -ba 03-pipelines/_lib/schema.py | sed -n '30,45p;90,110p;245,278p'; nl -ba 03-pipelines/_lib/versions.py" in marketing-engine
  succeeded in 0ms:
    418	        return None
    419	
@@ -7187,9 +7187,9 @@ exec
    132	    return out
 
 exec
-/bin/zsh -lc "ls -ld assets; rg --files 07-outputs/acceptance-01 -g manifest.json | head -35; cat 07-outputs/acceptance-01/day01/v1/manifest.json | head -60; sed -n '1,70p' README.md; sed -n '1,70p' 02-stack/STACK.md; sed -n '1,70p' bin/engine.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "ls -ld assets; rg --files 07-outputs/acceptance-01 -g manifest.json | head -35; cat 07-outputs/acceptance-01/day01/v1/manifest.json | head -60; sed -n '1,70p' README.md; sed -n '1,70p' 02-stack/STACK.md; sed -n '1,70p' bin/engine.py" in marketing-engine
  succeeded in 0ms:
-lrwxr-xr-x@ 1 zero-suminc.  staff  70 Nov 19 02:25 assets -> /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets
+lrwxr-xr-x@ 1 zero-suminc.  staff  70 Nov 19 02:25 assets -> marketing-engine/assets
 07-outputs/acceptance-01/aeo/manifest.json
 07-outputs/acceptance-01/email/manifest.json
 07-outputs/acceptance-01/product/manifest.json
@@ -7477,7 +7477,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/envsafe.py | sed -n '1,195p'; sed -n '1,80p' 03-pipelines/verify/index.py; command -v python3" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/envsafe.py | sed -n '1,195p'; sed -n '1,80p' 03-pipelines/verify/index.py; command -v python3" in marketing-engine
  succeeded in 0ms:
      1	"""Host policy and the cleaned child environment (HG4). Shared by the model adapter, the version
      2	probes and doctor, so every subprocess the engine starts gets the same sanitised environment.
@@ -7659,7 +7659,7 @@ def group(path: str) -> str:
     head = path.split("/", 1)[0]
     if head.startswith(".."):
         return "evidence"
-/Users/zero-suminc./.local/share/mise/shims/python3
+/Users/zerosum1/.local/share/mise/shims/python3
 
 hook: PreToolUse
 hook: PreToolUse
@@ -7676,18 +7676,18 @@ exec
 print(sys.version)
 print(\"pyfakefs:\", importlib.util.find_spec(\"pyfakefs\"))
 print(\"pytest:\", importlib.util.find_spec(\"pytest\"))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 3.12.13 (main, Jun  2 2026, 22:42:28) [Clang 22.1.3 ]
 pyfakefs: None
-pytest: ModuleSpec(name='pytest', loader=<_frozen_importlib_external.SourceFileLoader object at 0x1015e2a50>, origin='/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pytest/__init__.py', submodule_search_locations=['/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pytest'])
+pytest: ModuleSpec(name='pytest', loader=<_frozen_importlib_external.SourceFileLoader object at 0x1015e2a50>, origin='/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pytest/__init__.py', submodule_search_locations=['/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pytest'])
 
 hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat 03-pipelines/_lib/hashing.py; cat 03-pipelines/_lib/atomic.py; sed -n '70,145p' bin/engine.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 03-pipelines/_lib/hashing.py; cat 03-pipelines/_lib/atomic.py; sed -n '70,145p' bin/engine.py" in marketing-engine
  succeeded in 0ms:
 """SHA-256 helpers and canonical JSON (sorted keys, no spaces, UTF-8)."""
 from __future__ import annotations
@@ -7993,7 +7993,7 @@ run3(\"A3 copied pack without mp4 baseline\",fs)
 with fs.patches():
     p=fs.root/\"clone/pack/manifest.json\"
     print(\"A3 copy verify problems (includes omitted movie)\",manifest.verify(p).problems)
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 151ms:
 A3 valid baseline {"passed": false, "failed_parts": ["engine manifest verify 07-outputs/acceptance-01/pack00/manifest.json", "a file edited after the run fails the manifest and is named", "O/manifest.json and review.html: every link resolves by relative path and SHA-256"]}
 A3 unmanifested extra run {"passed": false, "failed_parts": ["engine manifest verify 07-outputs/acceptance-01/pack00/manifest.json", "a file edited after the run fails the manifest and is named", "O/manifest.json and review.html: every link resolves by relative path and SHA-256"]}
@@ -8151,19 +8151,19 @@ run3(\"A3 copied pack without mp4 baseline\",fs)
 with fs.patches():
     p=fs.root/\"clone/pack/manifest.json\"
     print(\"A3 copy verify problems (includes omitted movie)\",manifest.verify(p).problems)
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  exited 1 in 0ms:
 Traceback (most recent call last):
   File "<string>", line 118, in <module>
   File "<string>", line 115, in run3
   File "<string>", line 46, in index
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/index.py", line 63, in entry
+  File "marketing-engine/03-pipelines/verify/index.py", line 63, in entry
     return {"path": rel_to(O, p), "sha256": sha256_file(p), "bytes": p.stat().st_size,
                     ^^^^^^^^^^^^
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/index.py", line 59, in rel_to
+  File "marketing-engine/03-pipelines/verify/index.py", line 59, in rel_to
     return posixpath.relpath(p.resolve().as_posix(), O.resolve().as_posix())
                                                      ^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/pathlib.py", line 1250, in resolve
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/pathlib.py", line 1250, in resolve
     p.stat()
   File "<string>", line 67, in wrapper
   File "<string>", line 62, in <lambda>
@@ -8315,7 +8315,7 @@ run3(\"A3 copied pack without mp4 baseline\",fs)
 with fs.patches():
     p=fs.root/\"clone/pack/manifest.json\"
     print(\"A3 copy verify problems (includes omitted movie)\",manifest.verify(p).problems)
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 133ms:
 A3 valid baseline {"passed": true, "failed_parts": []}
 A3 unmanifested extra run {"passed": true, "failed_parts": []}
@@ -8503,7 +8503,7 @@ class A1Ctx:
     _result=Ctx._result
 cx=A1Ctx(); r=A1.run(cx)
 print(\"A1 claimed doctor report without independent HF/whisper/model/CLI probes\",json.dumps({\"passed\":r[\"passed\"],\"commands\":cx.calls}))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 A4 valid baseline {"passed": true, "failed_parts": []}
 A4 missing SPEC template folder {"passed": true, "failed_parts": []}
@@ -8717,7 +8717,7 @@ def a2probe(mode=\"good\", db_present=True):
 for mode in (\"good\",\"bad-idempotency\",\"bad-concurrent\",\"bad-rehearsal\"):
     a2probe(mode)
 a2probe(\"good\",False)
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 226ms:
 A2 good {"passed": true, "failed_parts": [], "writer_rows": 100, "unique_writer_ids": 100, "same_key_disk_rows": 1, "rehearsal_leaks": 0, "worker_exits": [["creators", 0], ["creators", 0], ["creators", 0], ["creators", 0], ["outliers", 1], ["outliers", 1], ["outliers", 1]], "engine_calls": [["db", "verify"], ["db", "scan"]]}
 A2 bad-idempotency {"passed": true, "failed_parts": [], "writer_rows": 100, "unique_writer_ids": 100, "same_key_disk_rows": 2, "rehearsal_leaks": 0, "worker_exits": [["creators", 0], ["creators", 0], ["creators", 0], ["creators", 0], ["outliers", 1], ["outliers", 1], ["outliers", 1]], "engine_calls": [["db", "verify"], ["db", "scan"]]}
@@ -8866,7 +8866,7 @@ with fs.patches():
 class OSErrorStore:
     def append(self,*a,**kw): raise OSError(\"disk full\")
 print(\"A2 schema-refusal probe accepts OSError:\", A2._refused(OSErrorStore()))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 A3 broken verifier that never checks SHA-256 {"passed": true, "planted_part": [{"name": "a file edited after the run fails the manifest and is named", "ok": true, "detail": "original exit0=True; edited exit 1, names file True"}]}
 A2 schema-refusal probe accepts OSError: True
@@ -8892,13 +8892,13 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/A3.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/A3.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/A4.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/A4.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/A1.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/A1.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/A2.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/A2.py' in marketing-engine
  succeeded in 0ms:
 b0d2209f41f29686a1e2557d61b3359317da3350e181c52ac34b03a40df286c8  08-audit/checks/A4.py
 
@@ -8912,7 +8912,7 @@ b0d2209f41f29686a1e2557d61b3359317da3350e181c52ac34b03a40df286c8  08-audit/check
 255d60a5bf8d93102a78e899bfbf6664bbf7ac3ae5c2f46877586a5d44427bef  08-audit/checks/A2.py
 
 exec
-/bin/zsh -lc "git status --short; nl -ba 08-audit/checks/A2.py | sed -n '24,83p'; nl -ba 08-audit/checks/A3.py | sed -n '8,61p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "git status --short; nl -ba 08-audit/checks/A2.py | sed -n '24,83p'; nl -ba 08-audit/checks/A3.py | sed -n '8,61p'" in marketing-engine
  succeeded in 0ms:
  M .gitignore
  M README.md

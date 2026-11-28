@@ -9,7 +9,7 @@ Refero and 60fps were tried in an initial expansion before their terms were chec
 Current reproduction:
 
 ```bash
-cd /Users/zero-suminc./projects/services/executor-pilot
+cd /Users/zerosum1/projects/services/executor-pilot
 python3 -m unittest discover -s execution -p 'test_*.py'
 python3 execution/publicdocs_benchmark.py --levels small medium --repeats 2
 python3 execution/publicdocs_models.py --levels medium --repeats 2
@@ -17,20 +17,20 @@ python3 execution/publicdocs_models.py --levels medium --repeats 2
 
 The program control shares its workflow with Executor. It records source initialization separately from workflow/process time, and labels unequal connection lifecycles. The model comparison uses fresh Sonnet 5.5 subscription sessions, a recipe provided equally to both modes, and a Read grant restricted to that run's own persisted tool-result files. Acceptance checks strict output shape/equality, actual source-call argument hashes and outcomes, and a successful matching execute for the gateway. Source failures, mismatches and setup-limited outputs are failures; old logs are never relabeled as passing after a fix. A raised MCP output-token variable did not prevent persisted result files in the installed CLI.
 
-Private receipts are under `.tmp/publicdocs-runs/` and `.tmp/publicdocs-models/`. The original scripts below are historical two-source reproductions; the initial five-source Refero/60fps scripts are disabled. The current research dossier is `/Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/outputs/design-mcp-research/`.
+Private receipts are under `.tmp/publicdocs-runs/` and `.tmp/publicdocs-models/`. The original scripts below are historical two-source reproductions; the initial five-source Refero/60fps scripts are disabled. The current research dossier is `/Users/zerosum1/Documents/Codex/2026-11-16/can-x20-2/outputs/design-mcp-research/`.
 
 The initial pinned Docker self-host and loopback relay connected the existing ZS Design and ZS Memory MCP servers. That initial scope exposed only `search_library` and `search_memory`. The expanded scope above now applies. All other operations and events remain excluded. Existing global MCP configurations are unchanged.
 
 ## Start and verify
 
 ```bash
-docker compose -f /Users/zero-suminc./projects/services/executor-pilot/compose.yaml up -d
+docker compose -f /Users/zerosum1/projects/services/executor-pilot/compose.yaml up -d
 curl --fail http://localhost:4400/health
 curl --fail http://127.0.0.1:14465/health
 launchctl print gui/$(id -u)/com.zs.executor-pilot-relay
 ```
 
-The relay launch agent is installed at `/Users/zero-suminc./Library/LaunchAgents/com.zs.executor-pilot-relay.plist`; the tracked template is under `launchd/`. The relay starts at user login. Docker restarts Executor when Docker is running. This setup does not add a new Docker login item or modify another service. Host-side source services must already be running.
+The relay launch agent is installed at `/Users/zerosum1/Library/LaunchAgents/com.zs.executor-pilot-relay.plist`; the tracked template is under `launchd/`. The relay starts at user login. Docker restarts Executor when Docker is running. This setup does not add a new Docker login item or modify another service. Host-side source services must already be running.
 
 The dashboard owner login is `devszerosum@gmail.com`; ZS Vault entry `executor_local` holds its generated password. The scoped connection's OAuth tokens are in `executor_local_pilot_oauth`. `execution/serve_mcp.py` reads that entry and refreshes it before launch whenever the access token would not outlive one model run (210 s) plus a 60 s startup margin; it refuses a refresh that still yields a shorter lifetime. It supplies the bearer through an environment variable to the installed MCP bridge and connects only to the fixed resource URL below. Tokens never appear in process arguments, logs or tracked files.
 
@@ -42,10 +42,10 @@ The source memory account uses the existing Codex token, kept in Executor's encr
 
 ## Use the scoped connection
 
-The ready client config is `/Users/zero-suminc./projects/services/executor-pilot/mcp-pilot.json`. It starts a scoped MCP bridge, not an unrestricted management connection. For example:
+The ready client config is `/Users/zerosum1/projects/services/executor-pilot/mcp-pilot.json`. It starts a scoped MCP bridge, not an unrestricted management connection. For example:
 
 ```bash
-claude --strict-mcp-config --mcp-config /Users/zero-suminc./projects/services/executor-pilot/mcp-pilot.json
+claude --strict-mcp-config --mcp-config /Users/zerosum1/projects/services/executor-pilot/mcp-pilot.json
 ```
 
 Read-only resource URL: `http://localhost:4400/mcp?connection=executor-readonly-pilot`.
@@ -55,7 +55,7 @@ Read-only resource URL: `http://localhost:4400/mcp?connection=executor-readonly-
 ## Reproduce the checks
 
 ```bash
-cd /Users/zero-suminc./projects/services/executor-pilot/execution
+cd /Users/zerosum1/projects/services/executor-pilot/execution
 python3 -m unittest -q test_readonly_relay test_oauth_refresh test_benchmarks
 python3 benchmark.py
 python3 model_benchmark.py
@@ -81,7 +81,7 @@ Permitted exports for this user-authorized pilot: local source data to the local
 ## Stop or remove later
 
 ```bash
-docker compose -f /Users/zero-suminc./projects/services/executor-pilot/compose.yaml stop
+docker compose -f /Users/zerosum1/projects/services/executor-pilot/compose.yaml stop
 launchctl bootout gui/$(id -u)/com.zs.executor-pilot-relay
 ```
 
