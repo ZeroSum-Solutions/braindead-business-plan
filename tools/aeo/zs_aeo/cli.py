@@ -7,6 +7,7 @@ import sys
 
 from . import compare as cmp
 from . import engines, evidence, indexcheck, outreach, retention, track
+from . import queue as jobqueue
 from .audit import audit_site, homefacts
 from .http import Fetcher
 from .brand import load_brand
@@ -91,7 +92,11 @@ def main(argv=None):
     retention.add_arguments(rt)
     ic = sub.add_parser("indexcheck", allow_abbrev=False, help="is the domain indexed on Google and Bing (one site: query each)")
     indexcheck.add_arguments(ic)
+    qu = sub.add_parser("queue", help="capture queue: add | list | drain")
+    jobqueue.add_arguments(qu)
     args = ap.parse_args(argv)
+    if args.cmd == "queue":
+        return jobqueue.main(args)
     if args.cmd == "retention":
         return retention.main(args)
     if args.cmd == "evidence":

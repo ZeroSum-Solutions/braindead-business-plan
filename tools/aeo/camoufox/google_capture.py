@@ -40,7 +40,7 @@ PROXY_VARS = ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY")
 TEST_ONLY_ENV = ("ZS_GOOGLE_BUDGET_BIN", "ZS_GOOGLE_BUDGET_DIR", "ZS_GOOGLE_BUDGET_CONFIG", "ZS_GOOGLE_BUDGET_NOW",
                  "ZS_GOOGLE_BUDGET_SLACK_CMD", "ZS_CAPTURE_SETTLE_MS", "ZS_CAPTURE_MAX_WAIT_S")
 PINNED_BUDGET = "/Users/zerosum1/bin/zs-google-budget"   # Google runs never resolve the binary from PATH
-SCORED_STATES = ("answer", "no_ai_overview", "location_mismatch")   # only these rows are skipped on resume
+SCORED_STATES = ("answer", "no_ai_overview", "location_mismatch")   # only these rows can be skipped on resume
 JOB_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 MAX_OTHER_ERRORS = 2   # two unscored rows in a row stop the job
 PROMPT_ID = re.compile(r"[a-z0-9-]+")
@@ -808,13 +808,31 @@ class ResumeError(Exception):
     pass
 
 
-def done_keys(run):
-    """(engine, run, prompt id) of rows already SCORED in this run. An unreadable observations file is an error."""
+def _artifact_ok(run, rel):
+    """True when `rel` (a path the observation recorded) names a regular file inside the run folder."""
+    if not isinstance(rel, str) or rel.startswith("/") or any(p in ("", ".", "..") for p in rel.split("/")):
+        return False
+    f = run.path / rel
+    return f.is_file() and not f.is_symlink()
+
+
+def done_keys(run, by_surface):
+    """(engine, run, prompt id) of queries already DONE in this run: a scored observation AND its raw-summary row (same
+    state) AND its saved screenshot and html. Anything less is captured again. An unreadable observations file is an error."""
     try:
         rows = evidence.read_lines(run.path / evidence.OBS)
     except (OSError, evidence.EvidenceError) as e:
         raise ResumeError(f"observations unreadable: {e}")
-    return {(r.get("engine"), r.get("run"), str(r.get("id"))) for r in rows if r.get("state") in SCORED_STATES}
+    out = set()
+    for r in rows:
+        if r.get("state") not in SCORED_STATES:
+            continue
+        engine, pid = r.get("engine"), str(r.get("id"))
+        raw = [x for x in by_surface.get(engine, []) if isinstance(x, dict) and str(x.get("id")) == pid]
+        if (raw and raw[-1].get("state") == r["state"] and _artifact_ok(run, r.get("shot"))
+                and _artifact_ok(run, r.get("html"))):
+            out.add((engine, r.get("run"), pid))
+    return out
 
 
 def load_raw(run, surface, run_no):
@@ -836,8 +854,8 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
     hl, gl = job.get("hl") or studio.get("hl") or "en", job.get("gl") or studio.get("gl") or "us"
     cell, run_no = job.get("cell") or {}, job["run"]
     try:   # before any grant: an unreadable record is never treated as empty
-        done = done_keys(run)
         by_surface = {s: load_raw(run, s, run_no) for s in job["surfaces"]}
+        done = done_keys(run, by_surface)
     except ResumeError as e:
         loud(f"resume state unreadable, nothing taken: {e}")
         return EX_FAIL
