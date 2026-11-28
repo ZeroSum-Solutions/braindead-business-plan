@@ -28,7 +28,7 @@ PORT_RETIRED: dict[int, str] = {11458: "2026-11-27"}
 def retired_since(h: str) -> str | None:
     """The retirement date when `h` is a loopback host on a retired port, else None."""
     name, _, port = h.rpartition(":")
-    if name in ("127.0.0.1", "localhost") and port.isdigit():
+    if name in ("127.0.0.1", "localhost") and re.fullmatch(r"[1-9][0-9]{0,4}", port):  # canonical ASCII port
         return PORT_RETIRED.get(int(port))
     return None
 

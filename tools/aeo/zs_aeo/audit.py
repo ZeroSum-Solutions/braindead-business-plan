@@ -171,12 +171,14 @@ def parse_robots(text: str):
     """RFC 9309 groups: {agent (lowercase): [(allow, pattern)]}. Consecutive user-agent lines share a
     group; groups that name the same agent are merged."""
     groups, agents, rules, last_ua = {}, [], None, False
-    for raw in text.splitlines():
+    for raw in text.lstrip("\ufeff").splitlines():
         line = raw.split("#", 1)[0].strip()
         if ":" not in line:
             continue
         k, v = (x.strip() for x in line.split(":", 1))
         k = k.lower()
+        if k == "sitemap":  # RFC 9309: a sitemap record belongs to no group and does not end one
+            continue
         if k == "user-agent":
             if not last_ua:
                 agents, rules = [], []
@@ -194,12 +196,14 @@ def parse_robots(text: str):
 def parse_crawl_delay(text: str):
     """Crawl-delay in seconds for the `zs-aeo` group, else the `*` group; None when neither sets a valid one."""
     found, agents, last_ua = {}, [], False
-    for raw in text.splitlines():
+    for raw in text.lstrip("\ufeff").splitlines():
         line = raw.split("#", 1)[0].strip()
         if ":" not in line:
             continue
         k, v = (x.strip() for x in line.split(":", 1))
         k = k.lower()
+        if k == "sitemap":
+            continue
         if k == "user-agent":
             if not last_ua:
                 agents = []
@@ -221,15 +225,26 @@ def parse_crawl_delay(text: str):
     return None
 
 
-def apply_crawl_delay(fetch, robots, crawl_delay_max: float = 30.0) -> dict:
-    """Raise the fetcher's per-host interval to the site's Crawl-delay, capped at crawl_delay_max."""
+def check_cap(crawl_delay_max) -> float:
+    """A Crawl-delay cap must be a finite number of seconds, 0 or more."""
+    v = float(crawl_delay_max)
+    if not (v >= 0 and v != float("inf")):  # also false for NaN
+        raise ValueError("crawl_delay_max must be a finite number of seconds, 0 or more")
+    return v
+
+
+def apply_crawl_delay(fetch, base: str, robots, crawl_delay_max: float = 30.0) -> dict:
+    """Set the interval for the audited host only: the site's Crawl-delay capped at crawl_delay_max, never below
+    the fetcher's default. Other hosts (redirect targets) keep the default; set again on every audit."""
+    cap = check_cap(crawl_delay_max)
     asked = parse_crawl_delay(robots.body) if robots.status == 200 else None
     default = getattr(fetch, "min_interval", 0.0)
-    used = default if asked is None else max(default, min(asked, crawl_delay_max))
-    if hasattr(fetch, "min_interval"):
-        fetch.min_interval = used
-    capped = asked is not None and asked > crawl_delay_max
-    return {"robots_crawl_delay": asked, "interval_used": used, "capped": capped}
+    used = default if asked is None else max(default, min(asked, cap))
+    host = (urlsplit(base).hostname or "").lower().rstrip(".")
+    if isinstance(getattr(fetch, "host_interval", None), dict) and host:
+        fetch.host_interval[host] = used
+    return {"robots_crawl_delay": asked, "cap": cap, "default_interval": default, "interval_used": used,
+            "capped": asked is not None and asked > cap}
 
 
 def _rule_match(pattern: str, path: str) -> bool:
@@ -266,7 +281,7 @@ def bot_matrix(fetch: Fetcher, base: str, probe: bool = False, crawl_delay_max: 
     robots.txt only and http_status is None: a site owner who did not agree to it must not see fake bot traffic."""
     robots = fetch.get(urljoin(base, "/robots.txt"))
     groups = parse_robots(robots.body) if robots.status == 200 else {}
-    paced = apply_crawl_delay(fetch, robots, crawl_delay_max)  # before any other request, the probe included
+    paced = apply_crawl_delay(fetch, base, robots, crawl_delay_max)  # before any other request, the probe included
     if pacing is not None:
         pacing.update(paced)
     matrix = {}
@@ -433,6 +448,7 @@ def coverage(fetch: Fetcher, base: str, home_html: str, sitemap: list, sitemap_s
 
 def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe: bool = False,
                crawl_delay_max: float = 30.0) -> dict:
+    check_cap(crawl_delay_max)  # refuse a bad cap before any request
     fetch = fetch or Fetcher()
     base = base.rstrip("/")
     pacing = {}

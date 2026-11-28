@@ -117,20 +117,27 @@ class Fetcher:
         self.timeout = timeout
         self.allow_private_origin = allow_private_origin
         self.deadline = deadline  # seconds for one request (each redirect hop gets its own)
-        self.min_interval = min_interval  # seconds between two requests to the same host (Crawl-delay raises it)
+        self.min_interval = min_interval  # default seconds between two requests to the same host
+        self.host_interval = {}  # {host: seconds}: a site's own Crawl-delay, set by the audit for that host only
         self._clock, self._sleep = clock, sleep
         self._last = {}
-        self._pace_lock = threading.Lock()
+        self._locks = {}
+        self._locks_guard = threading.Lock()
+
+    def _host_lock(self, host):
+        with self._locks_guard:
+            return self._locks.setdefault(host, threading.Lock())
 
     def _pace(self, host):
-        """Wait until min_interval has passed since the last request to this host, then claim the slot."""
-        with self._pace_lock:
-            now = self._clock()
-            wait = self._last.get(host, float("-inf")) + self.min_interval - now
-            if wait > 0:
-                self._sleep(wait)
-                now += wait
-            self._last[host] = now
+        """Wait until this host's interval has passed since its last request started (the clock is read again
+        after each sleep, so an oversleep never shortens the next gap). Call with the host's lock held."""
+        interval = self.host_interval.get(host, self.min_interval)
+        while True:
+            wait = self._last.get(host, float("-inf")) + interval - self._clock()
+            if wait <= 0:
+                break
+            self._sleep(wait)
+        self._last[host] = self._clock()
 
     def _once(self, url, origin, ip, headers):
         scheme, host, port = origin
@@ -186,9 +193,11 @@ class Fetcher:
             ok = resolve(url, self.allow_private_origin)
             if not ok:
                 return Resp(0, "", {"error": "blocked address, scheme or port"})
-            self._pace(ok[0][1])
+            host = ok[0][1]
             try:
-                status, raw, hdrs = self._once(url, ok[0], ok[1], headers)
+                with self._host_lock(host):  # one request at a time per host; other hosts are not held up
+                    self._pace(host)
+                    status, raw, hdrs = self._once(url, ok[0], ok[1], headers)
             except Exception as e:  # network error: status 0 keeps the audit going
                 return Resp(0, "", {"error": type(e).__name__})
             if status in (301, 302, 303, 307, 308) and hdrs.get("location"):

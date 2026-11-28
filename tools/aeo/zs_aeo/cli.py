@@ -22,6 +22,14 @@ def _load(path):
         return json.load(f)
 
 
+def _cap(text):
+    from .audit import check_cap
+    try:
+        return check_cap(text)
+    except ValueError as e:
+        raise argparse.ArgumentTypeError(str(e))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="zs_aeo")
     ap.add_argument("--brand", default=DEFAULT_BRAND, help="brand config JSON")
@@ -32,7 +40,7 @@ def main(argv=None):
     a.add_argument("--allow-private", action="store_true", help="allow the --url origin (scheme, host, port) even when it is private, e.g. a local dev server; every other private target stays blocked")
     a.add_argument("--bot-probe-with-written-consent", action="store_true", dest="bot_probe",
                    help="also fetch the home page once per AI bot user agent (14 requests that claim to be GPTBot, Googlebot and others); only with the site owner's written consent")
-    a.add_argument("--crawl-delay-max", type=float, default=30.0,
+    a.add_argument("--crawl-delay-max", type=_cap, default=30.0,
                    help="cap on the robots.txt Crawl-delay this audit honours, in seconds (default 30); a capped delay is a warning")
     a.add_argument("--out", required=True)
     t = sub.add_parser("track", help="run prompts on engine lanes and score the answers")
