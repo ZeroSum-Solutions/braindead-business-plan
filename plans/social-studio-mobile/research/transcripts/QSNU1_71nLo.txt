@@ -1,0 +1,332 @@
+# whisper base.en local transcription of original English audio (YouTube captions returned 429); expect mishearings
+[0:00] Gorgeous analyzed 900 carousels and only 2% of them blew up and they all got the same five things right now
+[0:06] I've looked at tens of thousands of carousels over the last 10 years mine have done over
+[0:11] 300,000 saves but not all of them this one flop so in this video
+[0:15] I'm gonna go through those five things one by one to cover the swipe the visuals the system and the reach for each one
+[0:21] You'll get the checks I use real examples from my own posts and the AI tools
+[0:25] I use to test the carousel before it goes out then I'll use it all on my
+[0:29] flop by the end I'll have fixed in three different ways and you're going to tell
+[0:33] me which one you'd post. One thing first, likes, likes. A like takes half a second
+[0:38] and means almost nothing. Big accounts get likes on anything. So if you're
+[0:42] judging your carousels by likes you're judging them by the wrong thing. Here's
+[0:45] what actually matters. Cheers or sense. People sending your post to someone else.
+[0:51] Instagram's head says that this is one of the biggest ways for reaching people
+[0:54] Who don't follow you yet next is saves people keep coming back to it because it was super useful next is swipes
+[1:01] So how far someone gets through your slides and if someone scrolls past
+[1:06] Instagram can show it again to them from slide two now. Here's my carousel maxing post
+[1:10] It's currently on over 1400 likes, but now look at the rest
+[1:14] 2,700 saves double the amount of likes over 1300 shares over 800 comments and
+[1:20] 72% of the people who saw it didn't follow me.
+[1:22] Now that's what a carousel looks like when it's working.
+[1:25] So everything today is built around three things,
+[1:27] the save, the send, and the swipe.
+[1:29] First thing that 2% get right is the cover.
+[1:31] You get about one second in someone's feed.
+[1:34] Yes, one second.
+[1:35] The cover's job is to make them stop, not explain, stop.
+[1:38] So the first thing is it needs to be big, short, readable.
+[1:41] People don't read covers, they gloss.
+[1:42] If it takes reading, it's already lost.
+[1:44] Number two is say what they get.
+[1:46] People tap for themselves, not for your topic.
+[1:48] Carousels is a topic.
+[1:50] Still, my carousel system is something
+[1:52] they walk away with.
+[1:53] Number three is be specific.
+[1:55] A number tells them there is an end,
+[1:57] so it feels worth finishing.
+[1:58] Vague sounds like an opinion.
+[2:00] Four is one thing to look at,
+[2:01] that I need somewhere to land first.
+[2:03] When everything is loud, nothing is.
+[2:05] Number five is look different from the feed.
+[2:07] Your cover is never judged alone.
+[2:08] It's judged next to everything around it.
+[2:10] And people scroll past what looks familiar.
+[2:13] Number six is readable on a phone.
+[2:14] You design it on a big screen.
+[2:15] They see it as a size of a stamp.
+[2:17] Number seven is give them a reason to swipe a cover
+[2:19] that feels complete, gets a like and a scroll.
+[2:21] One that feels unfinished gets the swipe.
+[2:23] So how did my float post do?
+[2:24] This is the five stories carousel.
+[2:26] I gave it to Claude and asked Claude to judge it
+[2:28] the way a scrolling brain does.
+[2:29] Does anything break the pattern?
+[2:30] Where does the eye land first?
+[2:32] Can you tell what it's about in six words?
+[2:34] Is there a reason to swipe?
+[2:35] It gave me a three out of 10.
+[2:37] No face, gray on gray, so it blends into the feet.
+[2:40] I put all five answers on the cover,
+[2:42] so there's no reason to swipe.
+[2:44] It's fixed, one big headline that says
+[2:46] what you get and I hold the list back.
+[2:48] Now this video is sponsored by Hicksfield
+[2:49] and I use it right here inside Claude.
+[2:51] This allows me to do one more test
+[2:53] before I post anything, the background.
+[2:54] I give Hicksfield inside Claude one of my covers
+[2:57] and ask for six different backgrounds.
+[2:58] Same face, same text, same crop.
+[3:00] Only the scene behind me changes.
+[3:02] Then Claude tells me which one stops the scroll
+[3:05] on the phone, one simple chain.
+[3:06] Look how different the same covers feel.
+[3:08] And I've seen this on my own post.
+[3:10] This one was purple, this one was white,
+[3:12] and the white one did better.
+[3:13] Old cover, I coulda tell you what it's about.
+[3:16] New one, you know way quicker in a second.
+[3:18] Now if there's anything I want you to pick from this part,
+[3:21] it's this, number two, make the cover say what they get.
+[3:23] But getting the tab is the easy part.
+[3:25] Most carousels die on slide two.
+[3:27] Now a quick one before we get there,
+[3:28] which part of the five do you struggle with the most?
+[3:31] Cover, swipe, visual system or reach?
+[3:33] Let me know in the comments
+[3:34] and I'll make a full video and the one against the most.
+[3:36] Second, they earn every swipe.
+[3:38] Now you got the tab, now every slide has one job.
+[3:41] Get to the next swipe.
+[3:42] So number eight is pay off the cover fast.
+[3:44] The cover made a promise.
+[3:45] Any slide that doesn't deliver on it
+[3:47] feels like bait and switch.
+[3:49] Instagram can show your carousel again
+[3:50] starting from slide two to slide two
+[3:52] is basically a second cover.
+[3:54] Number nine is one idea per slide.
+[3:56] People swipe in under two seconds.
+[3:57] Two ideas on one slide and they leave with neither.
+[4:00] Ten is short lines, big text.
+[4:01] On a phone, a paragraph looks like a lot at work.
+[4:04] Short lines look like they'll take a second.
+[4:07] Eleven is every slide earns the next.
+[4:09] Nobody decides to read the whole carousel.
+[4:11] they decide one swipe at a time.
+[4:13] 12 is show them where they are.
+[4:15] People finish what they can see the end of.
+[4:17] That's what the counter in the corner of this video is doing.
+[4:19] 13 is cut the filler.
+[4:20] Every slide that doesn't add something is a place to leave.
+[4:23] 14 is end strong.
+[4:25] The last slide is where they decide what to do the next.
+[4:27] If you don't tell them, they do nothing.
+[4:29] Back to my flop.
+[4:31] I had Claude swipe through every slide of five stories
+[4:33] and told me slide by slide,
+[4:34] whether it gives you a reason to swipe or reason to leave.
+[4:37] The answer, slide three,
+[4:38] it just repeats the list from the cover
+[4:40] so your brain feels done.
+[4:42] The five slides in a row use the exact same template,
+[4:44] so there's nothing new to swipe for.
+[4:46] It's verdict 10 slides down to seven, same payoff,
+[4:49] three slides wasted.
+[4:51] Now here's a way to make the swipe the whole point.
+[4:53] This is my story card.
+[4:54] Higgsfield kept the picture going to the right
+[4:56] across five slides.
+[4:58] The booth keeps going.
+[4:59] Then the window, the road outside at night,
+[5:01] and a neon sign right then.
+[5:02] You never see the whole diner unless you swipe.
+[5:05] This is a psychological background technique.
+[5:07] And Claude is then able to cut it
+[5:08] at every edge so each one lines up.
+[5:10] If you're picking from this part, start with number eight.
+[5:13] Pay off the cover on slide two.
+[5:15] Now everything so far has been about the words,
+[5:17] but part three is what people actually see.
+[5:20] Third, the 2% make slides that look like content,
+[5:22] not slides.
+[5:23] Visuals aren't decoration.
+[5:25] Every picture on a slide should prove the line next.
+[5:27] How do you make the images?
+[5:28] That's the most liked comment on my Carousel video
+[5:30] and at least six more ask the same thing.
+[5:32] This part is the answer.
+[5:33] Number 15 is show real examples,
+[5:34] showing the actual thing beats talking about it.
+[5:36] 16 is screenshots, real screenshots over stock, yes.
+[5:40] A real screenshot is proof.
+[5:41] Stock photos are filler, and people can tell.
+[5:43] 17 is make the point the biggest thing.
+[5:45] The most important line or picture
+[5:46] should be the largest thing on the slide.
+[5:48] 18 is keep one look.
+[5:49] It's easier to keep the same colors and fill on every slide
+[5:51] so it reads as one post from one account.
+[5:53] 19 is leave space.
+[5:54] Empty space makes things easier to read, not lazy on.
+[5:57] 20 is zoom in before you post.
+[5:59] Check every slide close for blurry images,
+[6:01] typos and AI mistakes,
+[6:03] like the odd hands or broken text.
+[6:05] 21 is recognizable at a glance.
+[6:07] People should know it's yours before they read your name.
+[6:09] Now look at my Carousel Maxing Carousel.
+[6:11] Some slides use real screenshots.
+[6:13] Some use real world photos.
+[6:15] Some use clean objects.
+[6:17] The mix is why it doesn't look like every other carousel
+[6:20] and it's all intentional.
+[6:21] Say I need a vintage alarm clock and a red megaphone.
+[6:23] Claude is able to go on to Pinterest in Chrome
+[6:26] and finds real premium reference photos.
+[6:28] Then Higgsville is able to make clean studio versions
+[6:31] of each for options and removes the background.
+[6:33] Now I've got cutouts that drop straight into my slides
+[6:36] and it looks real because it started from something real.
+[6:39] Now Instagram compresses everything
+[6:41] and SoftText looks cheap.
+[6:43] Topaz on Hicksville has a built mode just for text.
+[6:45] Every caption came back short,
+[6:46] but look, it gets my name wrong in the head-on.
+[6:49] So it's great for fixing a slide,
+[6:50] but you still always need to check your text
+[6:52] before using AI or anything.
+[6:54] Same words, three completely different looks.
+[6:56] This is real branding, not just a logo.
+[6:58] It's where the people know it's you
+[7:00] before they read your name.
+[7:01] Branding for social media is a whole video on its own.
+[7:03] if you want to comment brand and I'll make it next.
+[7:06] Now if you're picking from this part,
+[7:07] I recommend starting with 17.
+[7:09] Make the point the biggest thing on the slide.
+[7:11] That's how it looks.
+[7:12] Part four is how you keep doing this every week.
+[7:14] Fourth, the 2% don't start from scratch every time.
+[7:17] One great carousel is just luck.
+[7:18] Great carousels every week is a system
+[7:21] and it's what stops you burning out.
+[7:22] 22 is write it before you design it.
+[7:24] Words first, the hook, the payoff, the proof, the ask.
+[7:27] Design comes lost.
+[7:28] 23 is keep an ideas list.
+[7:30] You never start from a blank page.
+[7:32] 24 is make a few at once.
+[7:33] Three or four in one sitting is faster than one at a time,
+[7:35] every time.
+[7:36] 25 is make a template once.
+[7:38] Fix the layout once and then only swap the words and pictures.
+[7:40] 26, keep a swipe file.
+[7:42] Save every post that stops you.
+[7:43] Your ideas come from somewhere.
+[7:45] Number 27 is super important.
+[7:46] Learn from your best post.
+[7:47] Your best post tells you what your audience wants more of.
+[7:49] Repeat it before they get bored of you.
+[7:51] 28 is post on a schedule you can keep.
+[7:53] Three a week you keep.
+[7:55] Beat seven you drop after a month.
+[7:56] Same carousel, three looks one sitting.
+[7:59] That's what a system gets you.
+[8:00] Everything in this part that ideas list,
+[8:02] building a few at once, a template you make once,
+[8:05] that's why I turned into a system,
+[8:06] and it's called the carousel engine.
+[8:08] For years, carousel were a thing I couldn't get right.
+[8:11] I was in Canva and AI just kept giving me
+[8:12] the same generic slides.
+[8:14] Thousands spent paying designers,
+[8:16] so I built a system that works the way I think.
+[8:18] You put in an idea, and it gives you the hook,
+[8:20] the slides, and the visual.
+[8:21] In your brand, not some random AI style.
+[8:23] It's what's behind the carousel maxing post,
+[8:25] we're just currently getting these numbers.
+[8:27] 70% of the people who saw it don't even follow me.
+[8:29] Of course, everything I've made with it, that's 300,000 plus saves.
+[8:32] You set it up once, your brand, your face, your ideas.
+[8:34] Then there are three levels, depending on what you need,
+[8:36] speed, design, or sale.
+[8:37] A four-week of carousels can take less than an hour.
+[8:40] So one-time investment, and my system keeps evolving.
+[8:43] So every month I add what's changed.
+[8:45] You get every update.
+[8:46] Link is in the description.
+[8:47] Now the last part, reach.
+[8:49] Fifth, the 2% make it easy for Instagram to push it further.
+[8:52] A good carousel that nobody sees is a diary entry.
+[8:54] This part is what pushes it out to your followers.
+[8:57] So number 29 is make it worth saving.
+[8:59] People save things they'll use later.
+[9:01] Lists, checklists, and templates.
+[9:03] 30s make it worth sending.
+[9:05] People share what makes them look smart
+[9:07] or helps a friend.
+[9:08] 31, ask for one thing.
+[9:10] Like, comment, share, and follow.
+[9:12] That's nothing.
+[9:13] One ask gets done.
+[9:14] 32, make the first caption line count.
+[9:16] The first line shows under the post.
+[9:18] Treat it like a second hook.
+[9:20] 33 is reply to comments early.
+[9:22] Replying in the first hour keeps the conversation going
+[9:24] while the post is being shown.
+[9:26] 30 voice posts when your people are online.
+[9:28] Instagram already tells you when,
+[9:29] insights your followers most active times,
+[9:31] post just before your business hour.
+[9:33] 35 is bring back your winners.
+[9:34] Your best posts can work again
+[9:36] with a new cover or a new angle.
+[9:37] Last one, and this one needs no AI.
+[9:39] The first line of the caption on the same carousel,
+[9:41] this is what it said.
+[9:42] Most people think they need a better story,
+[9:44] but this is what I'm changing it to.
+[9:45] Your boring week has five posts hiding in it.
+[9:47] Most creators walk right past them.
+[9:49] The line shows right under the posts,
+[9:51] so treat it like a second hook,
+[9:52] and it ends on one action, comment one word.
+[9:55] All 35 are in a free checklist.
+[9:57] In my vault, link is in the description.
+[9:59] So remember this one, the five stories one.
+[10:01] Three out of 10 on the one second read.
+[10:03] And 10 slides where seven could have done it.
+[10:06] My first remake looked like stock photos.
+[10:08] Generic, so I threw out every image.
+[10:10] Here's the same idea.
+[10:10] Remake two more ways with everything from today.
+[10:13] Same account, same topic.
+[10:15] The only thing that changes the five parts.
+[10:17] The fix wasn't better pictures.
+[10:19] It was saying the thing more clearly.
+[10:20] Which one would you post out of these three?
+[10:22] One, two, or three?
+[10:24] Now inside these five parts, there are 35 checks.
+[10:26] The 2% don't nail all 35 on every post.
+[10:29] Nobody does.
+[10:29] So here's actually how to use this.
+[10:31] Don't try to do everything.
+[10:33] Look at your last few carousels
+[10:34] and pick the two or three checks you skip most.
+[10:37] That's your week, every post that week.
+[10:39] Check those and only those.
+[10:40] Next week, pick the next two or three.
+[10:42] Do that and you've worked through all of this
+[10:44] in about three months without ever feeling overwhelmed.
+[10:46] That's how I learned to do it.
+[10:47] Once small fix at a time over a long period of time.
+[10:50] Now thanks to Higgs Fields for sponsoring this video.
+[10:53] Everything I made with it today, the background,
+[10:54] the swipe images, the objects and the upscale,
+[10:57] I did it right inside of CoolChat using the MCP.
+[11:00] The link is in the description.
+[11:01] Now, if you want this build around you instead,
+[11:03] not a course your own system made for your brand,
+[11:06] I work with a small number of people each month,
+[11:08] one-on-one or in my cohort.
+[11:09] Apply through the link in my description.
+[11:11] I recommend watching one of these two videos.
+[11:13] My name's Alex, Create Smarter.
+[11:15] (upbeat music)
+[11:23] (dramatic music)

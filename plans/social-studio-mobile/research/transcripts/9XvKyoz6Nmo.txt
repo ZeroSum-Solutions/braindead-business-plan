@@ -1,0 +1,370 @@
+[0:00] What if I told you that motion graphics
+[0:02] like this took less than 10 minutes to
+[0:04] make? No After Effects, no key frames,
+[0:06] and no editor. With only one tool called
+[0:09] Cloud Design. And that's not even the
+[0:11] crazy part. It can take real footage
+[0:14] like this clip right here and layer
+[0:16] motion design directly on top of it,
+[0:18] synced to every single word. Now, you've
+[0:20] probably heard people say Cloud Design
+[0:22] is amazing. And they're right, it is.
+[0:24] But nobody shows you this side of it.
+[0:27] Every single video out there is the
+[0:28] same. Here's a website, here's a
+[0:30] presentation deck. Now, that's great,
+[0:33] but every single time you're left with
+[0:35] one question that nobody can ever seem
+[0:37] to answer. How does this make me money?
+[0:40] And how does it actually help me? So, in
+[0:42] this video, I'm going to show [music]
+[0:43] you step-by-step how to create stunning,
+[0:46] professional-looking motion design
+[0:48] videos in literally minutes, all inside
+[0:50] of Cloud. And then, I'm going to show
+[0:52] you three different ways to turn those
+[0:54] videos into actual money with the exact
+[0:56] steps for every single one. And if
+[0:59] you're not a designer, an editor, or an
+[1:01] artist, that's good because you don't
+[1:04] need to be. That's the entire point. So,
+[1:06] why Cloud for motion design? Well, if
+[1:08] you're already in the space, then you
+[1:10] just saw the answer in the intro.
+[1:12] [music] It's your normal work, but at
+[1:13] four times the speed. And if you're
+[1:15] somebody who's never touched motion
+[1:16] design in your life, then this video is
+[1:19] something you should care about. Because
+[1:21] today, 91% of businesses use video as a
+[1:24] marketing tool. And a professionally
+[1:26] made animated explainer costs three to
+[1:29] $15,000
+[1:31] for one single finished minute. Now, why
+[1:34] so expensive? I mean, just take a look
+[1:36] at this animation.
+[1:44] Making something like this the
+[1:46] traditional way takes a professional
+[1:48] around 10 hours in After Effects. And
+[1:50] honestly, that's the easy part because
+[1:52] first, you'd have to actually learn
+[1:54] After Effects. To recreate this one
+[1:57] animation, you would need to learn eight
+[1:59] separate topics. That's about 40 hours
+[2:01] in tutorials alone. A full work week of
+[2:04] just watching videos. [music]
+[2:06] And then you need over 100 hours of
+[2:08] practice before your work looks even
+[2:10] remotely clean. Realistically, it's
+[2:13] months before anybody pays you even a
+[2:15] cent. That's what those $3,000 price
+[2:17] tags are about. [music]
+[2:19] And that's exactly what has just
+[2:21] changed, and the market has yet to
+[2:23] realize it. Freelancers are still
+[2:25] quoting two weeks of delivery for a
+[2:28] single animation that Cloud Design does
+[2:30] in minutes. So, demand is high, prices
+[2:33] are high, and the competition doesn't
+[2:35] know that the industry has just changed.
+[2:38] Windows like this don't stay open for a
+[2:40] long. So, here's exactly how the
+[2:42] animation feature works. First, the
+[2:45] setup. Just go to CloudAI/design,
+[2:48] or click design in the left sidebar of
+[2:51] the Cloud app. Now, here's the thing
+[2:53] that everybody gets wrong. They land on
+[2:55] this page, click the animation template,
+[2:57] and type, "Make me a cool animation." Do
+[3:00] not do that. [music] That's how you get
+[3:02] the generic output that looks cheap.
+[3:04] Instead, you're going to need to spend 5
+[3:06] minutes on one step that changes
+[3:08] everything. You need a design system.
+[3:12] So, go to the design systems tab, and
+[3:14] click create design system. Give it a
+[3:17] brand name, and add a sentence about
+[3:19] what the brand is. If you've got a logo
+[3:21] or fonts, make sure to drag them in.
+[3:24] And here's a tip that almost nobody
+[3:25] knows. If you or your client only has a
+[3:28] flat logo, a JPEG, a screenshot, or even
+[3:31] no logo at all, go to Hexagon AI, and
+[3:34] then click image, and choose Recraft 4.1
+[3:37] in vector mode. Now, you can turn a
+[3:40] ready-made logo into SVG, or create one.
+[3:44] So, why is it so important? SVG is a
+[3:47] vector format, which [music] means Cloud
+[3:48] Design can animate the logo itself,
+[3:51] piece by piece, instead of just sliding
+[3:53] a flat image around on the screen. Now,
+[3:55] that one tip alone puts your animations
+[3:58] a level above everyone else's. And if
+[4:00] you don't have any brand at all in your
+[4:02] design system, just describe the style
+[4:04] you want in the notes. Something like
+[4:07] bold, dark, premium, high contrast. Hit
+[4:10] generate and let it run for about 5
+[4:13] minutes. What you get back is a full
+[4:15] rulebook of colors, fonts, spacing, and
+[4:18] motion ideas.
+[4:20] And from now on, every animation you
+[4:22] create with this design system attached
+[4:24] looks consistent and [music]
+[4:26] intentional. So, now, let's make our
+[4:29] first animation.
+[4:30] Go back to the home screen, select your
+[4:32] design system, and choose the animation
+[4:35] template. And let's start simple. Type,
+[4:38] for example, create a logo reveal
+[4:40] animation that fits my brand. That's it.
+[4:43] Send it off. Now, just this logo reveal
+[4:46] would have cost a few hundred dollars on
+[4:48] a freelance platform. But, logo reveals
+[4:50] are just the warm-up. Now, there's
+[4:52] actually two workflows that you need to
+[4:54] use to get yourself paid. So, pay close
+[4:57] attention because this is the exact
+[4:59] stuff clients pay thousands of dollars
+[5:01] for. Now, workflow number one is pure
+[5:04] motion design. It's 100% animation with
+[5:07] no footage at all. That's what
+[5:09] commercials are made of, explainer
+[5:11] videos, and those huge faceless YouTube
+[5:13] channels where every frame is animated.
+[5:15] Now, you want to take any script, record
+[5:18] it, or generate an AI voiceover, and
+[5:20] [music] then get a transcript with
+[5:22] timestamps. The easiest way is to drop
+[5:24] your audio into any transcription tool
+[5:26] and ask for a timestamp transcript. Copy
+[5:29] that, paste it into Cloud Design, and
+[5:31] type create full-screen motion graphics
+[5:34] sync to this transcript. [music]
+[5:36] Now, it's going to ask you a few
+[5:37] clarifying questions, things like layout
+[5:39] and where to leave empty space.
+[5:41] And look at this. It comes back with
+[5:43] animated scenes that are perfectly timed
+[5:46] to the words. Icons popping in whenever
+[5:48] you mention them, charts drawing
+[5:50] themselves, text landing exactly on
+[5:52] beat. This is the kind of stuff that
+[5:54] takes hours or even days when you do it
+[5:57] manually. Now, workflow number two.
+[5:59] [music]
+[6:00] And this is the part that genuinely
+[6:01] shocked me when I tested it. And
+[6:03] honestly, guys, I think it's the most
+[6:05] impressive thing that this tool does
+[6:06] today. Cloud design can put motion
+[6:09] design on top of real footage, the
+[6:11] actual original video. Now, watch this.
+[6:14] I take a 20-second clip of myself
+[6:16] talking on camera, upload it, give it
+[6:19] the transcript, attach the same design
+[6:21] system, and ask for motion design on top
+[6:24] of the footage. And just look at what
+[6:26] comes back. Animated titles, labels,
+[6:29] graphic elements, and they're all
+[6:30] layered directly onto the video, synced
+[6:33] to every single word that I'm saying.
+[6:36] And notice, nothing ever covers the
+[6:38] speaker's face, nothing breaks the
+[6:40] footage. It looks like a motion designer
+[6:42] sat there and did this frame by frame.
+[6:45] And here's the little detail that
+[6:47] matters most. What you get back is the
+[6:49] actual finished MP4, not a folder of
+[6:52] assets, not keyframes, and not some
+[6:55] project that you still have to assemble
+[6:57] in an editor. The final video is 100%
+[7:00] ready to post from one prompt and one
+[7:03] transcript. Now, if you want to tweak
+[7:05] something, there are three editing tools
+[7:07] to do that. Number one, just tell it
+[7:09] what to change in plain English with a
+[7:11] timestamp. [music]
+[7:12] Number two, the annotate button. Click
+[7:14] it and simply draw a circle around the
+[7:16] thing you don't like and type what you
+[7:18] want instead. Number three, tweaks. For
+[7:22] example, you can ask it to add a toggle
+[7:24] for accent color and animation speed.
+[7:27] And it will then build you the switches
+[7:29] so that you can flip between variations
+[7:30] instantly without re-prompting. And when
+[7:33] you're happy, click share, export it as
+[7:36] an MP4, and then [music] you've got a
+[7:38] finished motion design video file. Now,
+[7:41] all in all, that process took maybe 10
+[7:44] to 20 minutes from start to finish. Now,
+[7:47] I want you to remember that number
+[7:48] because we're about to start talking
+[7:50] about money. The first way to monetize
+[7:52] this is the most obvious and honestly
+[7:55] the fastest to start. You use freelance
+[7:57] platforms like Fiverr and [music]
+[7:59] Upwork. Now, go search logo animation or
+[8:03] motion graphics on Fiverr right now and
+[8:06] you'll see what sellers are actually
+[8:07] charging and how many orders that they
+[8:09] have in the queue. Then, remember the
+[8:12] market rates that I showed you earlier.
+[8:14] Experienced motion designers charge $75
+[8:17] to $150 an hour and mid-level project
+[8:20] rates run from $1,500 to $5,000.
+[8:23] Those prices exist because buyers assume
+[8:26] days of manual work. You can now deliver
+[8:29] the same outcome in under [music] an
+[8:31] hour. Here's exactly how you start.
+[8:33] First, build your portfolio in one
+[8:35] afternoon. Now, maybe make up five
+[8:37] fictional brands, create a design system
+[8:40] for each and produce five demo
+[8:42] animations. A logo reveal, an animated
+[8:45] product promo, an explainer, a stats
+[8:47] animation, and a social media ad. And
+[8:50] that's going to be your gig gallery done
+[8:52] in one single day. Now, second, list
+[8:55] your gigs slightly below market to get
+[8:57] your first orders, but compete on speed,
+[9:00] not just price. When everyone else out
+[9:03] there says that they're going to deliver
+[9:04] in 7 days, you can say that you'll do it
+[9:06] in 24 hours. Buyers will pay extra for
+[9:09] that speed. Third, stack reviews for a
+[9:12] few weeks, then raise your prices
+[9:14] towards the market rate. A logo
+[9:16] animation takes you 20 minutes inside
+[9:18] Cloud Design and it's something that
+[9:20] this market has been paying hundreds of
+[9:22] dollars for. The second method is a
+[9:24] faceless YouTube channel where the
+[9:25] entire video is motion graphics. No
+[9:28] camera, no face, no film. So, here's the
+[9:31] system. You first want to pick an
+[9:33] education niche, things like finance,
+[9:35] psychology, health, or AI. And you might
+[9:38] be wondering why educational content?
+[9:40] Well, the answer is that this stuff
+[9:42] holds some of the highest RPM on
+[9:44] YouTube. So, write your script with
+[9:46] Claude, then generate your AI voiceover.
+[9:49] And as before, get the timestamped
+[9:51] transcript just like I showed you. Then
+[9:53] feed it into Claude design with your
+[9:55] channel's design system and generate
+[9:57] full-screen motion graphics for the
+[9:59] entire video. Take that MP4, export it,
+[10:02] lay it under your voiceover, and that's
+[10:04] it. Your channel now has a consistent,
+[10:07] branded, animated style that normally
+[10:09] requires an editor charging hundreds per
+[10:11] video. And that kind of consistency and
+[10:14] availability is exactly what makes
+[10:16] channels look professional enough to
+[10:18] blow up. And here's the part that nobody
+[10:20] mentions. This channel's going to pay
+[10:21] you three times. First, through ad
+[10:24] revenue once it grows. Second, through
+[10:26] sponsorships because the moment that you
+[10:28] have an audience, brands are going to
+[10:29] start reaching out and paying for
+[10:31] collaboration. And third, the channel
+[10:33] will become a living portfolio. Now,
+[10:36] when a business owner is going to see
+[10:37] your videos, you're no longer a random
+[10:39] freelancer to them, you're the person
+[10:42] whose work they already watched. And
+[10:44] that audience you built is going to
+[10:46] become your credibility, which brings me
+[10:49] to the biggest method of all. Method
+[10:51] three is where the real money is. If
+[10:53] you'd rather have five clients paying
+[10:55] you every month than chasing one-off
+[10:57] gigs, then this is for you. Now, let's
+[10:59] remember the data I mentioned at the
+[11:01] beginning of this video. 91% of
+[11:03] businesses use video marketing, and the
+[11:05] median production cost is around $2,500
+[11:08] per finished minute. Now, your local
+[11:11] roofer, dentist, gym, or restaurant know
+[11:14] that they need video ads for Instagram
+[11:16] and for Facebook, but they also cannot
+[11:19] justify agency prices. And that gap is
+[11:22] exactly where you lie. So, here's the
+[11:24] playbook. Pick 10 local businesses that
+[11:27] are already running ads. I mean, you can
+[11:29] literally check any company's active ads
+[11:31] in the Meta ad library or just open maps
+[11:34] and find their socials from there.
+[11:35] &gt;&gt; [music]
+[11:35] &gt;&gt; You'll see that most of them are running
+[11:37] static images or raw phone footage.
+[11:40] Then, and this is the key move, you want
+[11:43] to make the ad before you ever contact
+[11:46] them. Take their logo and their colors
+[11:48] from their website or from social media,
+[11:50] build a quick design system, and create
+[11:52] a 15-second animated ad in their
+[11:54] branding with hook text, their offer,
+[11:57] animated elements, and logo outro. All
+[12:00] of them sized for reels and for stories.
+[12:03] [music]
+[12:03] Then send it to the owner with just one
+[12:05] line. I made this for you, if you want
+[12:08] it, it's $300, and I can make you four
+[12:10] of these every single month. Nobody has
+[12:13] ever said no to a finished product that
+[12:15] already looks better than what they're
+[12:17] running. You're not selling a promise,
+[12:19] you're selling something tangible,
+[12:21] something they can see. And keep in mind
+[12:24] what I taught you during workflow number
+[12:25] two, because this is where it really
+[12:27] starts to print money. Most of these
+[12:29] businesses already have raw phone
+[12:32] footage of the owner talking, of the
+[12:34] crew working, and of their work process.
+[12:36] You can take that exact footage, layer
+[12:38] motion design on top of it with Claude
+[12:40] Design, and hand back to them an
+[12:42] agency-level ad made from their own
+[12:45] video. One client at four ads a month is
+[12:48] $1,200.
+[12:49] Five clients is $6,000 a month from
+[12:52] something that takes you a couple of
+[12:54] hours per client. [music]
+[12:56] And if you want to level this up even
+[12:57] further, pair Claude Design with an AI
+[13:00] video generator like HeyGen, and then
+[13:03] you can generate realistic footage of
+[13:05] say a filthy, scratched-up car
+[13:07] transforming into a showroom shine for a
+[13:09] local detailing studio. You can then
+[13:11] have Claude Design wrap it all with
+[13:13] animated text, transitions, and a call
+[13:16] to action. So that's the answer that
+[13:18] nobody gives you. Claude Design's
+[13:20] animation feature turns motion design,
+[13:22] one of [music] the most expensive and
+[13:24] highest-demand skills in the entire
+[13:26] creative market, into something that you
+[13:28] can deliver in minutes. Freelance
+[13:31] platforms will get you paid this week. A
+[13:33] faceless channel will build you an
+[13:36] audience and a portfolio. And local
+[13:38] business ads will build you recurring
+[13:41] monthly income. But, understand this.
+[13:43] The only reason this works so well right
+[13:46] now is that most people out there
+[13:48] haven't realized motion design can be
+[13:50] automated. Every month that you wait,
+[13:52] more and more people are going to figure
+[13:54] it out. So, pick one of the three models
+[13:57] or all three
+[13:58] and make your first five animations this
+[14:01] week and start putting them in front of
+[14:03] people. Go lock in and I'll see you in
+[14:05] the next one.

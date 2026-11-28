@@ -1,0 +1,411 @@
+[0:01] This is wild. You've probably already
+[0:04] seen this repo as nearly 480,000 people
+[0:06] have starred it in the last few weeks
+[0:07] because it basically lets Claude code
+[0:09] copy any app. But as anyone who's ever
+[0:11] sold anything will tell you, they are
+[0:12] copying the wrong thing. The code
+[0:14] itself, for example, isn't why this
+[0:17] small team reached $188,000 a month in
+[0:19] revenue in under a year. This is their
+[0:21] ads, the creators talking about them,
+[0:23] and the pages that they rank for. This
+[0:24] is the stuff that you really have to
+[0:26] reverse engineer, and now, as of today,
+[0:28] you can. So by the end, you'll have a
+[0:30] company's distribution strategy turned
+[0:32] into a 14-day plan for your own use plus
+[0:34] the content formats to run with it. But
+[0:36] before that, let's explore level one,
+[0:38] which is copying the build. So this is
+[0:40] REA, which stands for reverse engineer
+[0:41] anything, and it's completely open
+[0:43] source. So you point Claude code at an
+[0:45] app you already use, and it works out
+[0:47] how that app is put together so that it
+[0:48] can rebuild the parts that you want. And
+[0:50] underneath, it's basically three things.
+[0:52] There's a set of analysis tools so
+[0:54] Claude can open compiled code and watch
+[0:56] what app sends and receives.
+[0:58] There's an MCP server which connects
+[1:00] those tools to Claude code, and there's
+[1:02] a skill that tells Claude how to work.
+[1:03] So it's going to say collect evidence
+[1:06] first, keep what it saw, i.e. the facts
+[1:08] separate from what its assumptions are,
+[1:10] and then only then go and build it. So
+[1:11] in plain English, Claude uses the app
+[1:13] the way you would, records what's going
+[1:15] on underneath, and writes up how it
+[1:17] works before it writes any code. So it
+[1:19] produces that plan. And this guy Ganesh
+[1:21] used it to tear down two AI apps that
+[1:23] turns kids' stories into animations
+[1:24] because the ones on the market were
+[1:26] super expensive and didn't quite fit
+[1:28] what he wanted. And by the way, I think
+[1:30] that's a super critical point. Don't
+[1:31] just rebuild if something off the shelf
+[1:34] fits your purpose and use cases already
+[1:35] well enough today. Rebuild a tool you're
+[1:36] using if it's going to be part of your
+[1:38] core business or product and doesn't fit
+[1:40] the way you work today because you will
+[1:42] have to maintain it still. Anyway, his
+[1:44] tear down sorted every finding into two
+[1:46] different groups. First was seen,
+[1:48] meaning it was 100% true as he saw the
+[1:49] evidence for it, and the second were
+[1:51] best guesses, meaning it was inferred
+[1:53] from clues. Now that split between what
+[1:54] was seen and what was guessed is the
+[1:56] thing to look for in any reverse
+[1:57] engineering skill, and both the skills
+[1:59] coming up next in this video do exactly
+[2:01] that. There's also a legal side here
+[2:02] that's easy to skip, which is that you
+[2:04] should stick to software whose license
+[2:06] actually lets you do this. So basically,
+[2:08] you can copy a build now, but a product
+[2:10] copy with no viewers and no customers is
+[2:12] basically worth nothing. So the next
+[2:13] thing to take apart is how a company
+[2:15] actually got its customers, because
+[2:16] let's be honest, that is the real reason
+[2:18] you're copying it in the first place.
+[2:19] Now if you've ever tried to work out how
+[2:21] a competitor grew, you've probably
+[2:23] scrolled their ad library or their X
+[2:24] account and then guessed, or maybe they
+[2:26] have an Instagram account with a lot of
+[2:28] followers and views, so you just assume
+[2:29] that's how they're getting customers.
+[2:30] But it turns out they're actually
+[2:31] running really successful paid ads or
+[2:33] have great article coverage at SEO and
+[2:34] you didn't even know about it. So you
+[2:36] end up copying the wrong strategy for
+[2:38] three months and wondering why it's not
+[2:40] working for you. But now instead, you
+[2:42] can pull all of it in one go and see
+[2:44] which moves they made actually lined up
+[2:45] with their growth. So this one is a
+[2:47] skill called REA Growth from a company
+[2:49] called Trog, and the instructions are
+[2:50] public on GitHub, so you can read
+[2:51] exactly what it does underneath, and
+[2:54] it's 13 steps, and every step is a data
+[2:56] call, and you can do the whole run
+[2:57] usually for under a dollar, and that's
+[2:58] within their free credits limit too. So
+[3:00] the first thing it works out is when the
+[3:02] company actually grew. So it pulls two
+[3:03] years of monthly traffic, finds the
+[3:05] month where growth stepped up and stayed
+[3:07] up, and then lines that up against their
+[3:09] launches, their funding rounds, and the
+[3:10] date their ad pixels first appeared on
+[3:12] the site. Then it goes channel by
+[3:13] channel, it pulls the top 1,000 keywords
+[3:15] they rank for and asks ChatGPT three
+[3:17] questions a buyer would ask to see
+[3:18] whether they actually get named. It goes
+[3:20] along then and pulls their live ads on
+[3:22] the four big ad platforms and treats
+[3:24] anything running for 60 days or more as
+[3:26] a winner. And that's simply because
+[3:27] nobody's going to keep paying for an ad
+[3:28] that isn't working for more than 60
+[3:30] days. And then it goes and pulls their
+[3:32] own posts on every channel, ranks the
+[3:34] top quarter against the bottom half of
+[3:35] posts and actually downloads the
+[3:37] thumbnails and reads those too. If that
+[3:38] wasn't enough, it lines every move up
+[3:40] against the growth curve, so it compares
+[3:42] growth in the two months before each
+[3:44] move with the month of it and the two
+[3:46] months after. So in plain English, it
+[3:47] builds a timeline of everything the
+[3:48] company did and shows you which things
+[3:50] happened right before their growth sped
+[3:51] up. So enough of the theory, let's bring
+[3:53] it to life with a fast-growing company
+[3:54] called Zernio. And if you haven't come
+[3:57] across it, Zernio is an API that lets
+[3:59] your app or your agent post, reply to
+[4:02] DMs, and run ads across 16 social
+[4:04] platforms. I'm in no way affiliated with
+[4:06] Zenia. I just love the product, and I
+[4:07] actually use it to schedule my own
+[4:08] content. It's a small team based in
+[4:10] Spain. They've never raised money, and
+[4:12] they posted back in June that they were
+[4:12] 188,700
+[4:15] in monthly recurring revenue. And that
+[4:16] was about 10 months after their first
+[4:19] paying customers. So arguably a really
+[4:21] successful run over the last 10 months
+[4:22] that's recent enough that we might want
+[4:24] to emulate their strategy for our own
+[4:25] business or for our clients' businesses.
+[4:28] So I decided to run REA growth on them,
+[4:29] and these are the things that it found
+[4:30] that I wouldn't have found on my own, or
+[4:32] at least it would have taken days of
+[4:33] research. So firstly, I found out when
+[4:35] they actually grew. So their Google
+[4:36] traffic went from about four visits a
+[4:39] month to about 1,200 between October and
+[4:41] December last year. And the keywords
+[4:42] they ranked in the top 10 Google
+[4:45] searches for went from zero to 256
+[4:47] different terms by December. And that
+[4:48] lines up with the founder going after
+[4:50] small, high-intent searches like
+[4:52] scheduling API for Twitter with 300 to
+[4:54] 800 searches a month for those specific
+[4:56] terms. Now secondly, on the paid side,
+[4:58] traffic tools show almost no paid
+[5:00] traffic for them, but the skill found
+[5:02] 200 Google ads, and the longest has been
+[5:04] running for 206 days. Now nobody keeps
+[5:06] paying for an ad for nearly seven months
+[5:07] if it's not working. And then the third
+[5:09] distribution strategy they used was the
+[5:12] creators. So on 5th of October, six AI
+[5:14] creators, the biggest with about 170,000
+[5:16] followers, posted about Zenia on the
+[5:17] same day. Now most of them with the same
+[5:19] angle, build an AI voice agent in six
+[5:22] minutes. And this coincided to be four
+[5:24] days before their product hunt relaunch.
+[5:25] So the skill marks it as most likely
+[5:27] paid or seeded post, and none of the
+[5:29] posts it found had a visible ad label
+[5:31] on. Then the fourth bit it also showed,
+[5:32] the bit that you won't find in their
+[5:33] case studies, is that their Google
+[5:35] traffic crashed in February. It was from
+[5:38] about 1,700 visits a month to about 300.
+[5:39] And that was a month before they
+[5:41] rebranded from their old name and brand
+[5:44] Late to Zenia. And it took about five
+[5:45] months to come back and bring that
+[5:47] traffic back. Now the skill says it
+[5:48] can't tell whether that was a Google
+[5:50] update, spam links, or the domain move,
+[5:52] but the founder actually attributed this
+[5:54] in a blog post that I found to a removal
+[5:55] of irrelevant free tools from their
+[5:57] website. So it was good for traffic, or
+[5:59] those free tools were good for traffic,
+[6:00] but terrible for conversion. Now what
+[6:02] you end up with at the end is a
+[6:04] playbook. There are 10 plays ranked by
+[6:05] the evidence behind them and how well
+[6:07] they fit your stage of business and each
+[6:08] one comes with a prompt that you can
+[6:10] paste into cold code to start these
+[6:11] methods of distribution for your own
+[6:13] company. Now, there's also a list of
+[6:14] plays that look good, but that the
+[6:16] evidence doesn't actually support. And
+[6:17] then it gives you a 14-day plan for each
+[6:19] channel and with one metric or number to
+[6:21] check on day 14 for each of those. And
+[6:22] on this Zernio run, the top
+[6:24] recommendation was those 300 to 800
+[6:26] different search pages with a small
+[6:28] Google Ads test on the same pages to get
+[6:30] traffic quickly, see those conversions
+[6:31] because that's what they did right
+[6:32] before their traffic actually took off.
+[6:34] So this is an evidence-based
+[6:35] distribution strategy that's worked for
+[6:37] them and might work for you too. And all
+[6:38] you need to get this up and running is
+[6:39] give it three things, which is the
+[6:41] competitor's domain, your own company
+[6:43] name, and what stage you're at. And by
+[6:44] the way, if you want to turn what you
+[6:45] find here into skills that run for you
+[6:47] every single week, that's exactly what
+[6:48] we cover in the new course inside the
+[6:50] Gentic Academy. It's called Scale Your
+[6:51] Output with AI. Check it out in the link
+[6:52] in the description below if you're
+[6:53] interested in that. Right, so we
+[6:55] basically know how to reverse engineer
+[6:57] the product. We know how to reverse
+[6:58] engineer what worked in the distribution
+[7:00] strategy, so we know what channels to go
+[7:01] after, but it doesn't actually tell you
+[7:03] what to post there. So that's the next
+[7:05] thing we can actually reverse engineer
+[7:06] by going one level deeper. Now, once you
+[7:08] know the channel to distribute on, you
+[7:09] probably start looking at the biggest
+[7:11] videos in your niche and try to work out
+[7:13] what they did or what they did right.
+[7:15] Now, the problem is a big channel's
+[7:17] bigger videos tell you very little
+[7:19] because that channel gets views on
+[7:20] almost everything it posts. So I found
+[7:23] this skill that went round X last week
+[7:25] with about 1,600 likes. Now, it's from
+[7:26] Tube Lab and there are two you'd
+[7:28] actually use. One that reverse engineers
+[7:30] a single channel and one that reverse
+[7:32] engineers a whole niche. So what makes
+[7:34] it useful is that it compares each video
+[7:36] to the channel's own normal, not to
+[7:37] everyone else's. So it takes the median
+[7:39] views of the channel's last three months
+[7:41] of long videos, calls anything at twice
+[7:43] that or more a winner, and then anything
+[7:45] under half a poor performer. Then it
+[7:46] goes and does three things with those
+[7:48] winners. It groups them into formats and
+[7:49] counts how many other channels win with
+[7:51] the same format. And if it's two or
+[7:53] more, then that format might work for
+[7:55] you also. So it's not just one channel's
+[7:56] audience that it's going to resonate
+[7:57] with. It then reads the first 30 seconds
+[7:59] of the best videos and finds the hooks
+[8:01] they share, so you get a hook formula
+[8:03] for it and then it tags every format as
+[8:05] either anyone can copy it or needs their
+[8:06] asset, where the asset is something like
+[8:09] their experience, their following, their
+[8:10] audience, or for their specific budget.
+[8:11] So let's bring it to life with an
+[8:13] example. Let's say we wanted to come up
+[8:15] with the content in the AI search and
+[8:17] visibility niche. Now I ran the skill
+[8:18] set across eight different channels,
+[8:21] including Neil Patel, Ahrefs, and Caleb
+[8:23] Alku. All popular channels in this
+[8:25] niche. The format that traveled was the
+[8:28] threat news video style, like Google or
+[8:30] AI just broke this. So that actually won
+[8:32] on three different channels as a popular
+[8:34] format that seems to be an outlier or
+[8:35] outperformer. And then we saw Caleb's
+[8:37] Claude's Watermarks just broke SEO. It
+[8:40] did 22 times his normal views. And then
+[8:42] Neil Patel's Google is killing the
+[8:44] internet entrepreneurs dream did five
+[8:45] times his. And then even more
+[8:47] impressive, the Daily Carnage's Reddit
+[8:49] is changing SEO and AI search did about
+[8:52] 35 times theirs. And anyone can copy
+[8:53] that one. And then when it went into the
+[8:54] hooks, it found that the hook formula
+[8:57] was the same beat order on Neil Patel as
+[8:58] well as Caleb. So they shared a specific
+[9:00] number or a news fact, then what it
+[9:02] means for you if you've been doing that
+[9:03] actual thing,
+[9:04] then what you'll know by the end of the
+[9:05] video. And then the one that surprised
+[9:08] me was the learn 80% of SEO in 14
+[9:11] minutes. So Ahrefs version did six and
+[9:13] 13 times their normal views. But when
+[9:15] Neil Patel and Caleb made their own,
+[9:17] both got their usual views. So that
+[9:19] format won on one channel and didn't
+[9:21] travel well to other channels. Then
+[9:23] we've got Neil Patel's we tested 744 AI
+[9:25] articles, which did about four times as
+[9:27] normal, but that one is tagged as needs
+[9:29] his asset because you need a test that
+[9:32] size on your own content. So we couldn't
+[9:33] actually replicate that. So arguably
+[9:35] more importantly, it also shows you the
+[9:36] topics that are trending right now in
+[9:38] that space. So in this niche, that's
+[9:40] ChatGPT's new business profiles, AI
+[9:42] watermarks on content, Reddit showing up
+[9:45] in AI answers, and Claude doing SEO work
+[9:47] for you. Like Tim the SEO gurus, I let
+[9:49] Claude AI build my backlinks free, which
+[9:51] is 17 times his normal views. Now all
+[9:52] you're going to do is install the skills
+[9:54] and ask it to reverse engineer the niche
+[9:56] or the channel you most like to be. Now
+[9:57] it's important to know at this point
+[9:59] that these are built for the Tube Lab
+[10:01] MCP, which is a paid plan from $29 a
+[10:03] month. I was able to a couple of runs
+[10:04] like this for free, but the skills
+[10:06] themselves are public on GitHub. So the
+[10:07] only parts that really need Tube Lab are
+[10:09] searching its whole index for outliers
+[10:11] and finding similar channels. Everything
+[10:13] else is just channel lists, view counts,
+[10:15] transcripts, and you can get those all
+[10:16] for free. So I was able to use
+[10:17] Firecrawl, which gives you 1,000 free
+[10:20] credits a month, and this whole run used
+[10:21] about 120 of those credits. But the
+[10:23] catch is that you only can test channels
+[10:24] that you already know about. So start
+[10:26] with a list of 5 to 10 or do some deep
+[10:28] research on Claude to work out who you
+[10:29] should be following in the first place.
+[10:31] So the focus then is the formats that
+[10:32] win on more than one channel and that
+[10:34] anyone can copy because those are the
+[10:35] ones that could also work for you too.
+[10:37] But treat these as a starting point, not
+[10:39] a template. If you only copy what's
+[10:40] already working, you end up making the
+[10:42] same video as everyone else. So keep at
+[10:43] least one new idea in the mix that
+[10:45] nobody in your niche has made yet or
+[10:46] spin out a new angle based on the
+[10:48] existing packaging of ideas. Now I want
+[10:50] to just caveat this whole thing.
+[10:52] Everything these skills pull is historic
+[10:54] data. It tells you what a company or a
+[10:56] channel did and what moved around the
+[10:57] same time in terms of their growth and
+[10:58] it doesn't tell you what will work next
+[11:00] or what will actually work for you and
+[11:01] your audience. Now you can see that in
+[11:03] my Zenia run. The revenue numbers are
+[11:05] their own claims and the skill labels
+[11:07] them exactly that way too. So it
+[11:08] couldn't measure what their Google Ads
+[11:09] actually did because the date they
+[11:11] started and that data isn't public. And
+[11:13] the creator wave in October lined up
+[11:15] with their Google traffic going slightly
+[11:16] down and not up, which most likely means
+[11:18] the traffic data only sees Google, not
+[11:20] that the creators didn't work. So
+[11:22] basically a play can look strong or weak
+[11:23] partly because of what the data can't
+[11:25] see. But also timing matters too. A play
+[11:27] that worked well last January was on the
+[11:29] platform last January, had the audience
+[11:31] of last January, and the competition
+[11:33] that existed last January. And all three
+[11:35] of those things have changed since
+[11:36] January. So copy the format and the
+[11:38] method, not the exact moves. Pick two or
+[11:40] three plays from the playbook that fit
+[11:42] your stage, run them for the 14 days
+[11:43] with the formats you found, and check
+[11:45] the one number it gives you for each of
+[11:46] those and whether that improved or not.
+[11:48] So to wrap this all up, the build is the
+[11:49] easy parts to copy and the distribution
+[11:51] and the content are where the useful
+[11:52] plays actually are and now you can
+[11:54] reverse engineer any of those. Check out
+[11:55] the links in the description for all the
+[11:57] resources. Thanks for watching and see

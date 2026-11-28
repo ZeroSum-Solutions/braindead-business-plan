@@ -1,0 +1,530 @@
+# whisper base.en local transcription of original English audio (YouTube captions returned 429); expect mishearings
+[0:00] - You're about to see how to vibe code of business
+[0:02] that's doing over $10,000 a month.
+[0:04] And the mind-blowing way that agents
+[0:06] can manage the business for you.
+[0:08] This guy did it and he's gonna screen-share
+[0:10] and show you exactly how it's done.
+[0:12] If you wanna build with AI,
+[0:13] this is the channel you need to subscribe to.
+[0:15] Let's get into it.
+[0:16] - Presented by Zapier, the AI automation company.
+[0:20] - This is Trust MRR, definitely tracking
+[0:24] some of my revenue over time,
+[0:26] and building the last, I think, over nine months now
+[0:30] and just cracked 10K MRR.
+[0:32] - Yeah, and this is, we know it's accurate
+[0:34] because TrustMRR connects into your Stripe account
+[0:36] to ensure that this data is accurate
+[0:38] and they're third party that vouches for it.
+[0:40] I've gotta tell you, the exciting part about your story
+[0:43] is that you essentially, I don't know
+[0:44] that we're using the phrase vibe-coded it,
+[0:46] but you vibe-coded it and you built an ongoing
+[0:49] subscription business in a time
+[0:50] when everyone's like hair on fire, it's never gonna work.
+[0:53] And so I wanna know how you did it.
+[0:54] Why don't we, before we get into how you did it,
+[0:56] show the actual product?
+[0:59] - Cool. - What is it?
+[1:00] How would you explain what front run is?
+[1:02] - Yeah, so I would explain a front run
+[1:05] as a startup database.
+[1:09] We're a discovery platform for new early-stage startups.
+[1:13] - Investors and people like me who want to report
+[1:16] on the next new startup
+[1:18] or people who want to partner or sell to them,
+[1:20] they're coming here to see what is hot
+[1:23] before everyone else knows it's hot.
+[1:25] And what you're doing is you have your way
+[1:27] of figuring out what is the next new thing.
+[1:30] And part of it is, if a bunch of investors
+[1:33] are all following a random new product,
+[1:35] there's a good chance that they're investing in it.
+[1:38] That's oversimplifying.
+[1:39] But that's the type of analysis that you do.
+[1:41] And they are willing to pay to get that analysis
+[1:44] because they all wanna know what should I invest in next?
+[1:46] What product should I use next?
+[1:47] Who should I sell to next?
+[1:48] What should I, if I'm a reporter, cover next?
+[1:51] So this is the social feed.
+[1:53] And when I was building front run,
+[1:56] I come from a VC background.
+[1:58] And one of my kind of main goals was to go from discovery
+[2:03] to enrichment and finding who was building it
+[2:05] and to be able to outreach.
+[2:07] So within the social feed, it's similar to X,
+[2:10] but you can click a company
+[2:11] and automatically get some basic due diligence of,
+[2:15] here's the website, here's the X account,
+[2:17] as well as an overview of what they're building,
+[2:19] as well as enrich with the founder and their Twitter.
+[2:22] So you can DM them directly within your social feed
+[2:26] and kind of move them from, yeah,
+[2:29] basically a new discovered startup
+[2:32] to enriching, finding the person building it
+[2:35] and reaching out.
+[2:35] I would say, yeah, a lot of our users
+[2:38] are more like VC oriented.
+[2:40] So they're trying to invest.
+[2:41] So they wanna talk book a call.
+[2:43] That was my entire goal when I was,
+[2:46] come from a previous VC background was to kind of
+[2:48] good on calls throughout the week
+[2:50] and be able to pitch something on our investor meetings.
+[2:52] So you can go in here and either save this
+[2:56] to your folders, which you can save your startups,
+[2:59] as well as you can reach out within the social feed.
+[3:03] - I gotta ask the question that I think is on people's minds.
+[3:06] These are investors, they're super smart.
+[3:08] Can't they just get their agent to go and build something
+[3:11] like this and say connect into X
+[3:12] and find the things that I'm looking for?
+[3:15] - Yeah, definitely.
+[3:17] - I think that was a lot of the sentiment
+[3:19] when I was first started building back in like March,
+[3:23] February, was that like people would come to me
+[3:26] and be like, yeah, we're building something similar internally.
+[3:29] And then three to six months later,
+[3:31] they would come to me and say,
+[3:32] well, we're just gonna plug you in.
+[3:34] Yeah, I think a lot of it comes down to,
+[3:36] you can definitely build some of this yourself,
+[3:40] but also I think it comes down to the accounts
+[3:43] that we've curated, which I can go through right here.
+[3:46] if you go to this explore page,
+[3:48] we have a network of over 5,000 accounts,
+[3:51] which basically I've hand curated.
+[3:53] So across the entire traditional VC network,
+[3:57] across different areas,
+[3:58] as well as startup teams across the tech space
+[4:02] that are in tech and AI
+[4:05] that are following interesting things.
+[4:06] So I think a lot of the R advantage has been one,
+[4:12] having these kind of curated lists ready to roll already,
+[4:16] as well as I think the historical kind of analysis
+[4:20] of what we've been able to flag over time
+[4:23] in terms of the lead time before like something
+[4:26] it's discovered versus raises funds.
+[4:29] We average like 114 days before a round.
+[4:32] So that's another kind of stamp of approval
+[4:35] in terms of validation of the product.
+[4:38] So I think.
+[4:39] - Wait, what does that mean
+[4:39] that you average 114 days before a round?
+[4:42] - So in terms of startups that raise a round.
+[4:45] So like let's say like pre-series A, series A and C round.
+[4:51] So flagging means that it was discovered right from run.
+[4:53] - Oh, I see, you'll discover them over 100 days
+[4:56] before they get funded, got it.
+[4:58] So now anyone who's on your platform
+[5:00] has really early access, got it.
+[5:01] Okay, all right, and really you're charging $100
+[5:04] for this cheap plan, there's a free plan for zero,
+[5:08] $100 for the pro as you call it, and then $200.
+[5:11] It's not that much money.
+[5:12] If it's just saving them tokens in time to build it,
+[5:15] it's worth throwing it at you instead of throwing it
+[5:17] at their own internal team.
+[5:20] I get it now, let's talk about how you build it.
+[5:22] The shocking thing for me was you said,
+[5:23] you're using Grockbot to build it.
+[5:25] Why don't we just switch over to that?
+[5:27] - Yeah, so yeah, I would say Grockbot has been super useful
+[5:32] in terms of like building it.
+[5:33] I would say in terms of the code and the back end
+[5:37] of like actually building it has been mostly through
+[5:40] Cloud Code, and I use GrokBot as more like coordination of agents throughout different tasks.
+[5:46] Wait, let me understand.
+[5:48] Where is Cloud Code here?
+[5:50] Have you given it to your agents, and then they're using it on the GrokBot agents who
+[5:54] are using Cloud Code?
+[5:55] No, so I have Cloud subscription, and I usually am manually prompting Cloud Code.
+[6:03] And using the Cloud Code desktop app.
+[6:06] Yes.
+[6:07] Oh, got it.
+[6:08] the reason I was asking is lately I've been just giving my agents cloud code or my anthropic
+[6:14] subscription and I ask them for what I want and it's much easier for me to do it that way.
+[6:20] But I and that's why I thought you were doing it with grockbot but you're not you're actually
+[6:24] using the the the grock the cloud code desktop app to build this out interesting okay yeah I would
+[6:32] say I would say over time I'm definitely leaning that direction but in terms of like the actual
+[6:38] building, yeah, I would have done most of it on cloud code via the terminal or the desktop
+[6:44] app. That's where I like push code to production versus I would say the Grogbot has been, I mean,
+[6:49] it's been game changing in terms of running the day-to-day business. So I have different agents
+[6:54] doing different things constantly throughout the day. Yeah, so I have one, for example,
+[7:01] we're very heavily tweeting every day on X, like that's our main acquisition channel. So I'm always
+[7:07] tweeting content and producing things. So I have like a content agent. So this is an example of
+[7:13] this touchmark company that just raised around. So throughout the day, it kind of feeds in different
+[7:19] fundraising rounds that we might have flagged early. So I kind of see this that we flagged
+[7:24] touchmark 134 days before it ran. So now it automatically, I've already like had some like
+[7:31] skills already implemented in here. So kind of has the format of our tweets, as well as kind of
+[7:38] picks up on these things automatically. So now we can... We were here first type of tweet is one
+[7:43] format. The harder format, though, is something new and original. What are the ways that you're
+[7:49] getting the agent to do that? Yeah, so I think some of these content pieces are some... I mean,
+[7:59] I get inspiration from all over the internet but yeah we've been able to kind of like build these
+[8:05] things out internally first and then create a scale around them so there's like more repeatable
+[8:12] and scalable. One example is like we do we also highlight stealth founders like people that are
+[8:17] building in stealth so I've like created this card that highlights these five people and
+[8:24] and I've created a skill around it, so now every time I come back to it, I can say,
+[8:28] let's see what I did this morning. So the agent will go into your own software,
+[8:33] find five people who are building in stealth and highlight them in a card like this and tweet it out.
+[8:39] Yeah, yeah, and it's all connected to my X account as well as the ability to cross post is another
+[8:48] feature of like, I'll post something on X and then I can cross post on LinkedIn,
+[8:53] or other platforms as well.
+[8:55] - Are you having Rockbot post on LinkedIn?
+[8:57] I know that they have all kinds of issues with agents.
+[9:00] - Yeah, at least it's working so far.
+[9:02] - I think so too.
+[9:03] - I haven't had any issues.
+[9:05] - Okay, wow, but I've been afraid actually,
+[9:08] to be honest with you, to have my agent post on LinkedIn.
+[9:10] I go and I manually do it.
+[9:11] I'm glad to hear that you're doing it identically
+[9:13] and it hasn't been an issue for posting on LinkedIn.
+[9:15] Okay, fair.
+[9:17] What else, what about more like,
+[9:19] what's these types of tweets don't get tons of views
+[9:23] and don't get tons of reshares, right?
+[9:24] It's something a little bit more provocative that does.
+[9:27] How do you get those types of tweets written?
+[9:30] - Yeah, so one is being able,
+[9:34] I mean, I'm a power user as well as I'm always on X,
+[9:37] so I'm seeing things that are interesting,
+[9:41] and also like being able to flag things via my agent
+[9:45] in terms of knowing what might be interesting.
+[9:48] But yeah, I would say we have like some content formats
+[9:51] that are repeatable over time as well as like visuals,
+[9:55] I can try to give some examples here.
+[9:58] - And you know what, let me tell you what's worked for me,
+[9:59] maybe this will jog something for you.
+[10:01] I connect into my agents, my granola, my grain,
+[10:05] my slack, my email.
+[10:07] That's where I tend to get really excited.
+[10:10] I have one agent that if I get excited,
+[10:12] especially if I curse, it means I'm really fired up
+[10:15] about something, it will then, it will catch that
+[10:18] and it will come back to me the next day
+[10:20] and say this is a topic that you are fired up about.
+[10:23] Here's what you said about it.
+[10:24] I think you might want to take this angle and write it.
+[10:27] And because I was so fired up
+[10:28] that I couldn't control myself in the conversation,
+[10:30] I don't even need the agent to write the first draft.
+[10:32] I will just go and write about it.
+[10:34] I will talk about it endlessly.
+[10:35] That's a pattern that's worked for me.
+[10:37] I've got a couple of others that I can share with you.
+[10:40] What are some of those types of things that have worked for you?
+[10:43] - Yeah, I would say some of our most like viral content,
+[10:46] this is an example of like,
+[10:47] is like doing a lot of like quote tweeting,
+[10:49] which is more, I guess, like part of the,
+[10:52] part of the agent is like monitoring the timeline.
+[10:54] So this is an example of this guy that works at speedrun
+[10:58] and accelerator core who tweeted this kind of like
+[11:01] mysterious company that went from zero to 60 million
+[11:04] in a couple months.
+[11:05] And I asleep and flagged that.
+[11:07] I went backwards and kind of went, okay,
+[11:10] who could it be talking about?
+[11:11] And based on the front run data of like who he was following,
+[11:14] I figured out that it was this company SF data.
+[11:17] So I also created like this content card that basically shows the kind of flow of people
+[11:23] follow.
+[11:24] But did that for you?
+[11:25] Yeah.
+[11:26] Rock bot.
+[11:27] And kind of.
+[11:28] Oh, dude.
+[11:29] So how many views did this get?
+[11:31] This one got.
+[11:32] Yeah, there's 20,000 views.
+[11:34] Yes.
+[11:35] There's so much more than that.
+[11:36] And Andrew Gazdecki responded, let's see what his comment is on that post.
+[11:41] Oh, got it.
+[11:42] Got it.
+[11:43] Got it.
+[11:44] Got it.
+[11:45] I like that he cares about revenue versus valuation.
+[11:46] So John, actually, that is a really big one.
+[11:47] me too, because Grockbot, this is the one thing that you can't get from other agents. Grockbot has
+[11:52] access to the X feed in a way that no other agent has. You can say something like here's my topic,
+[11:57] find me people whose tweets are likely to go viral before they go viral and it'll do it. So it might
+[12:03] give me like Sundar Pachai just posted. Here's his message. It only has 5,000 views so far and
+[12:10] based on the things that I've seen you say in granola and other meetings, here's what I think
+[12:13] you're going to want to add to that and then I could just quote and okay all right let's look
+[12:17] at some of the other agents. Yeah so that's like one agent that is constantly yeah both monitoring
+[12:23] the timeline as well as monitoring fundraisers of like what might be relevant content for front
+[12:28] run as well as yeah the different agents are all kind of had their different roles so I have like
+[12:34] UX which is basically user experience of like basically tracking who's coming into the app
+[12:40] who are they and like enriching already if they they sign up like I want to know is it a someone
+[12:45] that fits my ICP as well as and these kind of agents mostly work together is the UX of like
+[12:53] tracking user activity and who signs up as well as GTM which go to market is more okay so this runs
+[12:59] my outbound strategy of like okay it scrapes every single day a daily crown of who recently
+[13:05] followed for a run who recently followed my personal account. Are they within my ICP of like
+[13:10] are they a VC investor? Are they an angel investor? Are they?
+[13:15] And if they are, let's suppose that they're an angel investor. That might be a really good
+[13:19] fit or a venture capital or someone who works at a VC firm. What's your process then and is it
+[13:23] this agent that follows that next step? Yeah, it's this go-to-market agent and it's usually
+[13:29] It depends on where the inbound or outbound is coming from.
+[13:33] So if they follow me on X, I'll usually utilize Brockbot and the GTM to basically draft a message
+[13:39] of like, hey, thanks for following, and offer something in terms of sometimes it's like a free
+[13:45] trial or free access or free credits to get started on the front run.
+[13:49] So it's a great way to, as like a DM, yeah.
+[13:52] And it's Brockbot that's doing that.
+[13:54] Yeah, all through the Brockbot and the XDS.
+[13:57] I see, I got to say, this is freaking fantastic.
+[13:59] And this is another use case that you get with X
+[14:02] that you get with X that you can't get with others.
+[14:03] I used to have other software that did this stuff
+[14:05] and then it just kept getting banned.
+[14:07] Oh, that's fantastic.
+[14:08] Beyond XDM's, what else are you doing?
+[14:10] How else are you reaching them?
+[14:12] - Yeah, so another one is like emails,
+[14:15] which is also through the go-to-market.
+[14:17] So like, I would say we have like subsets of like warm,
+[14:21] lukewarm leads, which is people that like actually
+[14:24] sign up for a front run, and they do a free trial.
+[14:27] And like if they're within like a high value customer,
+[14:30] like I'll offer, I'll email them, follow up via email,
+[14:33] which we collect the emails.
+[14:35] And I'll send that via a Grogbot via GTM of like,
+[14:38] sending out emails.
+[14:39] - Automated, you're not checking the messages
+[14:42] before they go out, right?
+[14:45] - I mean, it didn't start that way,
+[14:46] but yeah, it's gotten to the point where,
+[14:49] yeah, I've been able to kind of execute and approve.
+[14:51] - That's kind of a shocking thing.
+[14:52] So one of the places where Grockbot kind of sucks is,
+[14:55] it freaking keeps checking in with me.
+[14:57] I have a Grockbot that just manages my WhatsApp.
+[15:00] I can't freaking stand WhatsApp.
+[15:03] But I will say, listen, if it's anything to go to my wife,
+[15:05] stop checking.
+[15:06] My wife will know if I say something stupid or if an agent,
+[15:08] just never check with me if it goes to my wife.
+[15:11] And so I might even have a thing that she's
+[15:13] looking for from one of the other agents.
+[15:14] I'd say, you know what, just send it to her by WhatsApp.
+[15:17] They go, OK, done.
+[15:18] I come back an hour later, or a day later,
+[15:21] and it turns out it didn't send it
+[15:22] 'cause it's still waiting on my frickin' permission.
+[15:24] And it does that with email.
+[15:25] It did it earlier today with email.
+[15:27] So how can you even count on it?
+[15:29] - Yeah, I mean, I actually, I misunderstood it.
+[15:31] Yeah, I still do have to manually approve a lot of bugs.
+[15:34] - You do, that sucks.
+[15:35] - But in terms of like,
+[15:36] I thought you meant like the email message,
+[15:38] so I have like different scripts of like, I don't know.
+[15:42] - Got it, so they're drafting it,
+[15:43] but you still have to hit the send button.
+[15:45] - Yeah, yeah, I wish there was a auto mode,
+[15:48] like there is in like, called code for Grock of like,
+[15:51] - Just, I'm giving you permission for these messages.
+[15:54] I think the answer for that honestly is,
+[15:56] I hate to plug my sponsor this way,
+[15:58] but I will, this is where Zapier Zap will work
+[16:01] because then what you do say is,
+[16:03] you just queue this up for Zapier.
+[16:04] Zapier then knows it's allowed to do these steps
+[16:06] as like a code, and it'll do it.
+[16:09] Zapier, MCP, I'll have a link below,
+[16:11] you're gonna frickin' thank me for it,
+[16:12] and you can find other workarounds for it truthfully.
+[16:14] They're workarounds for this,
+[16:16] but I will say that this is one of the maddening things
+[16:18] about Rockbot and it will do it for you.
+[16:21] It'll follow your instructions and then two days later
+[16:23] it'll come back and go,
+[16:24] "Well, actually I'm waiting on you to be okay with this."
+[16:27] Right, and nevermind, let's go on with the next one.
+[16:29] - For sure.
+[16:30] - You have SEO, what does SEO do?
+[16:32] Can you click into SEO?
+[16:33] I know you and I agreed that there's certain ones
+[16:35] that you can't go into and we specifically have messages
+[16:38] in there that will even hide the preview text
+[16:42] that this one we can't show.
+[16:44] - Yeah, I think this is good to show.
+[16:46] what are you doing?
+[16:46] - Yeah, so one of the, I mean,
+[16:48] one of the things I had to learn about
+[16:50] building a business on the internet was how important
+[16:52] like SEO is in terms of like getting both like page views
+[16:57] and it's also very like tedious.
+[17:00] So like one thing is we have like these fundraise announcements
+[17:03] or things that we tweet out or content that we produce
+[17:06] or articles that we write.
+[17:08] The one thing annoying is like adding these
+[17:10] to my blog every day.
+[17:12] So what I've done is within like content
+[17:15] at the end of the day or it will kind of see
+[17:19] what I've tweeted throughout the day
+[17:20] and basically automatically post that for a blog post.
+[17:23] So like I see I've done and this has been super helpful
+[17:27] of like, I mean, it's kind of tedious
+[17:29] and also it led to a lot of inbound in terms of a lot
+[17:33] of people, like I asked them how they found us
+[17:35] or it might be like an article that we wrote
+[17:37] that is getting cited by Claude or chat GPT
+[17:40] of like it's another, I don't know, tedious task
+[17:43] that an agent kind of like takes off my plate
+[17:45] of like, I'm already producing the content kind of on autopilot.
+[17:49] And then this is more like automatically pushing to my website.
+[17:55] So I can get discovered, are you doing anything else with SEO beyond that?
+[17:59] Are you like having a tool, find keywords for you, looking at competitors,
+[18:03] and then figuring out if you can create better pages?
+[18:05] But yeah, I have my own like internal HQ, which is more SEO driven.
+[18:11] And this is like more detail oriented of like basically tracking
+[18:15] my backlinks, over time, Google keywords, and ranking,
+[18:20] over time, as well as first different competitors.
+[18:22] This is more still in the early endings
+[18:26] of automating this stuff, but in terms of tracking,
+[18:29] this is what I use to track things.
+[18:32] - What are you using to get all this data in here?
+[18:36] - Data for SEO.
+[18:37] - Oh, you're just going directly to Data for SEO,
+[18:39] and now that you've got all this data coming in
+[18:41] for pennies a month, you're just telling Claude,
+[18:44] create a dashboard that makes it easy for me to see this.
+[18:47] - Exactly.
+[18:48] - Yeah.
+[18:49] - Okay.
+[18:50] - Yeah, this is something that I've utilized.
+[18:53] And yeah, it's been useful just to track the progress.
+[18:57] Like, one thing I've been working on
+[18:58] is like increasing the backlinks of my page.
+[19:01] And it's been useful, that kind of track.
+[19:03] - It's nice to see that.
+[19:04] It's really cool to see that.
+[19:05] That's a really nice graph, right?
+[19:07] - Up until the right, what can be better?
+[19:10] - What have you done in the last, what is it?
+[19:12] in the last month or two that suddenly shouted up?
+[19:15] - Yeah, I mean, part of it is the SEO agent
+[19:20] on autopilot that's been super helpful.
+[19:22] I would say majority of our pieces of like articles
+[19:27] have been super useful in terms of like,
+[19:30] we have this accelerator cohort discovery lane
+[19:34] which is discovering like YC startups
+[19:37] or speed run startups that basically are not
+[19:40] in their directory.
+[19:41] So they're kind of surfaced by social signals and that's been super helpful of like if someone
+[19:46] searches up, why see startups within the winter batch that aren't like already in the directory,
+[19:53] they've been able to surface that.
+[19:54] So I'd say that's where a lot of our traffic has been coming from.
+[19:58] Okay.
+[19:59] Why don't we just close it out by just chatting here for a little bit or here?
+[20:04] Do you want to show one other one what the clip or scout does?
+[20:08] Yeah, I mean, yeah, and say Scout is more like it kind of goes through
+[20:18] rabbit holes on X of like I'm trying to find constantly more people to track and like who is a
+[20:24] Like if a startup raises capital and we didn't flag it. I'm looking through
+[20:30] How we could have and like basically reverse engineering and scout is doing that scout just goes back got it. Okay. Yeah
+[20:38] So it's scouting constantly for me and like recommending people that I should add.
+[20:43] And then clip is more like producing, I don't do it that often, but we also have like video
+[20:47] content. So that does like more video graphics. And then CFO is more kind of like it sounds more
+[20:55] it's got an eye on it. My expenses of like my cloud bill or how much I'm spending as well as
+[21:01] as like NetNew, if someone's subscribed,
+[21:04] it's alerting, updating, and like keeping
+[21:07] also does all my financing accounting.
+[21:10] Like how are you getting that into it?
+[21:13] Yeah, so data into it, I'm using my current banking partner
+[21:17] or not a partner, but utilizing Mercury
+[21:19] that has API and MCP.
+[21:20] So I just hooked that up to the CFO.
+[21:23] So it has full context as well as my backend.
+[21:27] So it has context of like who's subscribing,
+[21:29] who's paid as well as my stripe is also hooked up to it.
+[21:33] - Mercury is fantastic.
+[21:34] I'm gonna do more with them next year,
+[21:35] just like I think on the channel.
+[21:37] I've known him out for years.
+[21:39] I invested in Mercury because I just
+[21:42] freaking loved it as software.
+[21:43] When I interviewed the founder,
+[21:44] people started showing me what they were doing with it.
+[21:46] I said, "This is amazing."
+[21:47] And they, I was just talking to the team.
+[21:49] They now have an incredible opportunity
+[21:51] because so many banks are closing out agents
+[21:54] to closing blocking agents so they don't have access.
+[21:59] And Murker is going the other way that it's going,
+[22:00] you know what, if John needs to know better
+[22:02] how much money he has, or if he wants to understand
+[22:05] where the money's going, whatever it is,
+[22:07] let's give him access to it, and it's gonna be a pain
+[22:09] because we're regulated, but let's figure out
+[22:11] how to get it done, and they're amazing that way.
+[22:14] - Yeah, I agree, I mean, it's been super simple
+[22:17] in terms of the ability to kind of
+[22:21] get the financial data that I need.
+[22:23] - Amazing, all right, let's close it out with this.
+[22:25] You now have built a business in an environment
+[22:27] where everyone's saying you cannot build a business
+[22:28] that subscription based, everyone can vibe code everything.
+[22:31] Glyph closes out with some of your advice.
+[22:33] For someone who's saying,
+[22:34] "I want to build a company right now,"
+[22:36] how could they find an idea?
+[22:37] How do they live with the fact that
+[22:40] or build in a world where anyone can build anything?
+[22:44] - Yeah, I mean, I would say, yeah, part of my story
+[22:48] is that I wasn't like setting out to build a business.
+[22:52] It was more, my recommendation to people
+[22:55] would be to solve your own problems.
+[22:57] That was kind of what I was doing is I had this problem
+[23:00] of I was going down rabbit holes on X spending time,
+[23:04] trying to find new companies and new founders
+[23:07] and wanting to build a tool that basically automated
+[23:09] some of the pain points within my own like user experience.
+[23:13] So that's what I would say of like,
+[23:15] I built this out of my own kind of like pain.
+[23:19] So whatever industry that you're in, it could be VC,
+[23:22] it could be a specific niche that you're in.
+[23:25] I would say start with something that you know very well
+[23:28] and you know the user experience very well
+[23:30] and like what is the most annoying part of your day
+[23:33] within that and kind of set out to build a tool
+[23:36] for yourself to make your life easier.
+[23:39] 'Cause I mean, that's what I did in terms of
+[23:42] building a front run and kind of shared internally
+[23:44] with my network and like other people saw it valuable
+[23:47] and then kind of expanded from there.
+[23:49] But I would say overall just always trying to build
+[23:53] for myself and my own user experience
+[23:55] and pain points of like things that I want
+[23:58] that I think other users would as well.
+[24:00] - Which frankly just goes back to the thing that I've done.
+[24:02] I've done interviews now for over a decade.
+[24:04] You mentioned Y Combinator.
+[24:06] So many of the Y Combinator founders
+[24:07] have come on here to do interviews
+[24:09] or have been in the audience.
+[24:10] And this is the same thing they've been saying for years.
+[24:13] Look for pain, the more you can find a pain
+[24:15] that you personally relate to, the better,
+[24:16] but if you find other people's pain,
+[24:18] understand it as well as possible
+[24:19] and create a solution, that's what you've done.
+[24:21] All right, if you like this,
+[24:22] And frankly, if you like Grockbot,
+[24:24] I've got another video here with use cases
+[24:26] of how other people are using it.
+[24:27] John, thanks so much for being,
+[24:28] oh, and I should say this,
+[24:30] John has specifically said he's not looking for any,
+[24:32] like he's not looking for me to sell.
+[24:34] He's not looking for me to help him get more customers.
+[24:36] He just wants to help entrepreneurs.
+[24:37] And if you want to connect with him,
+[24:38] I'll have links to him below.
+[24:39] And again, as I was saying, if you liked this video,
+[24:41] I've got another one right here that I think you're gonna love.
+[24:43] And we'll see you in that one.
