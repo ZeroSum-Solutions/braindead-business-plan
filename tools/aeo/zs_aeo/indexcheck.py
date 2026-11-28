@@ -12,7 +12,8 @@ Both verdicts fail closed. A result says `not_indexed` or `indexed` only when th
 everything else is `unclear` (or `incomplete`, `blocked`, `captcha`, `budget_refused`, `error`). A person can replace
 either result in the output file by hand.
 
-Exit: 0 both verdicts definitive; 75 a CAPTCHA, budget or block stop; 2 bad arguments (before any query); 1 otherwise.
+Exit: 0 both verdicts definitive; 75 a clean controlled stop (CAPTCHA, budget or block) with no component, seal or
+grant-close failure; 2 bad arguments (before any query); 1 otherwise.
 """
 import base64
 import contextlib
@@ -53,10 +54,15 @@ DOMAIN = re.compile(r"(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a
 NAME = re.compile(r"[a-z0-9][a-z0-9._-]{0,80}")
 EX_OK, EX_FAIL, EX_USAGE, EX_STOP = 0, 1, 2, 75
 DEFINITIVE = ("indexed", "not_indexed")
-STOPS = ("captcha", "blocked", "budget_refused")
+STOPS = ("captcha", "blocked", "budget_refused", "cooldown_stop")
 NO_RESULTS_G = re.compile(r"did not match any documents|No results found for", re.I)
 NO_RESULTS_B = re.compile(r"There are no results for|No results found for", re.I)
 BING_BLOCK = re.compile(r"verify you are human|unusual traffic|captcha|solve the challenge|one last step", re.I)
+BING_TITLE = re.compile(r"one last step|verify you are human|are you a human|just a moment", re.I)
+CHALLENGE_ATTR = re.compile(r"captcha|challenge|turnstile", re.I)
+BLOCK_TAGS = {"div", "p", "li", "ul", "ol", "h1", "h2", "h3", "h4", "h5", "h6", "section", "article", "table", "tr", "td",
+              "th", "body", "header", "footer", "main", "form", "nav", "aside", "br", "hr", "title"}
+HIDDEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 SKIP = {"script", "style", "template", "noscript"}
 
@@ -86,8 +92,12 @@ def clean_domain(value):
 
 def on_domain(url, domain):
     try:
-        host = (urlsplit(url or "").hostname or "").lower().rstrip(".")
+        u = urlsplit(url or "")
+        host = (u.hostname or "").lower().rstrip(".")
+        u.port   # raises ValueError on a malformed or out-of-range port
     except ValueError:
+        return False
+    if not re.fullmatch(r"[a-z0-9.-]+", host) or ".." in host:
         return False
     return host == domain or host.endswith("." + domain)
 
@@ -106,15 +116,19 @@ def result(engine, query, state, indexed=None, count=None, sample=(), **extra):
                  "sample": list(sample), "checked_at": now_iso()}, **extra)
 
 
+COUNT = re.compile(r"(?<![\d.,])(\d{1,3}(?:[, ]\d{3})+|\d+)(?![.,]\d)\s*results?\b", re.I)
+
+
 def to_int(s):
-    try:
-        return int(re.sub(r"[,.\s]", "", s))
-    except ValueError:
+    """An integer with no separator or with comma/space thousands groups; anything else is None."""
+    s = (s or "").strip()
+    if not re.fullmatch(r"\d{1,3}(?:[, ]\d{3})+|\d+", s):
         return None
+    return int(re.sub(r"[, ]", "", s))
 
 
 def count_from(text):
-    m = re.search(r"([\d][\d,.\s]*)\s*results?\b", text or "", re.I)
+    m = COUNT.search(re.sub(r"\s+", " ", text or ""))
     return to_int(m.group(1)) if m else None
 
 
@@ -125,8 +139,16 @@ class Page(HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.stack = []   # [tag, id, classes]
+        self.stack = []   # [tag, id, classes, attrs, skipped]
         self.skip = 0
+        self.blocks = []   # (text, ids, classes) of each visible block, inline tags joined
+        self._buf, self._ctx = [], None
+
+    def flush(self):
+        t = clean_text("".join(self._buf))
+        if t and self._ctx:
+            self.blocks.append((t,) + self._ctx)
+        self._buf, self._ctx = [], None
 
     def _ids(self):
         return {e[1] for e in self.stack if e[1]}
@@ -136,14 +158,21 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
+        hidden = ("hidden" in a or a.get("aria-hidden", "").lower() == "true"
+                  or bool(HIDDEN_STYLE.search(a.get("style", ""))))
         if tag in VOID:
-            if not self.skip:
+            if not self.skip and not hidden:
+                if tag in BLOCK_TAGS:
+                    self.flush()
                 self.void(tag, a)
             return
-        self.stack.append([tag, a.get("id", ""), set(a.get("class", "").split()), a])
-        if tag in SKIP:
+        skipped = tag in SKIP or hidden
+        self.stack.append([tag, a.get("id", ""), set(a.get("class", "").split()), a, skipped])
+        if skipped:
             self.skip += 1
         elif not self.skip:
+            if tag in BLOCK_TAGS:
+                self.flush()
             self.start(tag, a)
 
     def handle_startendtag(self, tag, attrs):
@@ -156,15 +185,20 @@ class Page(HTMLParser):
             if self.stack[i][0] == tag:
                 while len(self.stack) > i:   # each entry is still on top while end() runs, so len(stack) is its depth
                     e = self.stack[-1]
-                    if e[0] in SKIP:
+                    if e[4]:
                         self.skip = max(0, self.skip - 1)
                     elif not self.skip:
                         self.end(e)
+                        if e[0] in BLOCK_TAGS:
+                            self.flush()
                     self.stack.pop()
                 return
 
     def handle_data(self, data):
         if not self.skip:
+            if self._ctx is None and data.strip():
+                self._ctx = (self._ids(), set().union(*[e[2] for e in self.stack]) if self.stack else set())
+            self._buf.append(data)
             self.text(data)
 
     def void(self, tag, a):
@@ -184,6 +218,7 @@ def parse(parser, body):
     try:
         parser.feed(body or "")
         parser.close()
+        parser.flush()
     except Exception as e:   # malformed markup never crashes a check
         raise IndexcheckError(f"page unreadable: {e}")
     return parser
@@ -216,7 +251,7 @@ def google_link(href):
 class GoogleReader(Page):
     def __init__(self):
         super().__init__()
-        self.cards, self.messages, self.stats, self.has_serp = [], [], [], False
+        self.cards, self.stats, self.has_serp = [], [], False
         self._card_stack = []   # anchors that hold an h3, inside #rso
 
     def start(self, tag, a):
@@ -241,8 +276,17 @@ class GoogleReader(Page):
         ids = self._ids()
         if "result-stats" in ids:
             self.stats.append(t)
-        if "rso" not in ids and ids & {"botstuff", "topstuff", "search", "rcnt", "center_col"} and NO_RESULTS_G.search(t):
-            self.messages.append(t)
+
+    @property
+    def messages(self):
+        """Visible no-results blocks (inline tags joined) outside the result list."""
+        return [t for t, ids, _ in self.blocks if "rso" not in ids
+                and ids & {"botstuff", "topstuff", "search", "rcnt", "center_col"} and NO_RESULTS_G.search(t)]
+
+
+def names_site(text, domain):
+    """True when the banner text names exactly `site:<domain>` (not a longer or different domain)."""
+    return bool(re.search(r"site:\s?" + re.escape(domain) + r"(?![a-z0-9-]|\.[a-z0-9])", (text or "").lower()))
 
 
 def google_result(row, domain, page_html=None):
@@ -250,13 +294,15 @@ def google_result(row, domain, page_html=None):
     q = f"site:{domain}"
     if not row:
         return result("google", q, "error", error="no capture row")
-    st = row.get("state")
+    st = row.get("state") if isinstance(row, dict) else None
     if st in ("captcha", "blocked"):
         return result("google", q, st)
     if st == "signin_redirect":
         return result("google", q, "blocked", note="redirected to sign-in; not followed")
     if st in ("incomplete", "consent_wall"):
         return result("google", q, "incomplete", note=f"capture state {st}")
+    if not isinstance(row, dict):
+        return result("google", q, "error", error="capture row is not an object")
     if row.get("q") != q or st not in ("no_ai_overview", "answer"):
         return result("google", q, "unclear", note=f"row query {row.get('q')!r} state {st}")
     if not page_html:
@@ -269,8 +315,9 @@ def google_result(row, domain, page_html=None):
     sample = sample_of(p.cards, domain)
     if sample:
         return result("google", q, "indexed", True, count, sample)
-    if not p.cards and p.has_serp and p.messages:
-        return result("google", q, "not_indexed", False, 0, evidence={"matched": p.messages[0][:300]})
+    banner = next((m for m in p.messages if names_site(m, domain)), None)
+    if not p.cards and p.has_serp and banner and st == "no_ai_overview":
+        return result("google", q, "not_indexed", False, 0, evidence={"matched": banner[:300]})
     return result("google", q, "unclear", None, count, note="no on-domain result card and no proven no-results message")
 
 
@@ -292,18 +339,29 @@ def run_capture(job, run_dir, search_url, env=None, timeout=CAPTURE_TIMEOUT_S, g
         cmd = [str(CAMOUFOX_PY), str(CAPTURE), "--job", str(jp), "--run-dir", str(run_dir)]
         if search_url != GOOGLE_SEARCH:
             cmd += ["--search-url", search_url]
-        proc = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        proc = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                start_new_session=True)   # its own process group, so the browser children go with it
+
+        def group(sig):
+            try:
+                os.killpg(proc.pid, sig)
+            except (ProcessLookupError, PermissionError):
+                pass
         try:
-            _, err = proc.communicate(timeout=timeout)
+            out, err = proc.communicate(timeout=timeout)
         except subprocess.TimeoutExpired:
-            proc.send_signal(signal.SIGTERM)
+            group(signal.SIGTERM)
             try:
                 proc.communicate(timeout=grace)
             except subprocess.TimeoutExpired:
-                proc.kill()
-                proc.communicate()
-            raise TimeoutError(f"capture exceeded {timeout}s; SIGTERM sent")
-    return proc.returncode, (err or "").strip()[-400:]
+                pass
+            group(signal.SIGKILL)   # whatever is left of the group
+            try:
+                proc.communicate(timeout=10)
+            except subprocess.TimeoutExpired:
+                pass
+            raise TimeoutError(f"capture exceeded {timeout}s; the process group was stopped")
+    return proc.returncode, ((out or "") + "\n" + (err or "")).strip()[-600:]
 
 
 def check_google(domain, run, priority="own_site", search_url=GOOGLE_SEARCH, runner=None):
@@ -315,24 +373,44 @@ def check_google(domain, run, priority="own_site", search_url=GOOGLE_SEARCH, run
         rc, err = runner(google_job(domain, priority), run.path, search_url, os.environ.copy())
     except Exception as e:   # OSError, TimeoutError, a missing script: an error row, never a crash
         err = f"{type(e).__name__}: {e}"[:300]
-    row = None
+    row, bad = None, None
     try:
-        rows = json.loads((run.path / "raw" / f"{SURFACE}-run1.json").read_text()).get("results", [])
-        row = rows[0] if rows else None
-    except (OSError, ValueError, AttributeError):
+        doc = json.loads((run.path / "raw" / f"{SURFACE}-run1.json").read_text())
+        rows = doc.get("results") if isinstance(doc, dict) else None
+        if rows is not None and not isinstance(rows, list):
+            bad = "capture results are not a list"
+        elif rows:
+            row = rows[0]
+            if not isinstance(row, dict):
+                bad, row = "capture row is not an object", None
+    except (OSError, ValueError):
         pass
+    if bad:
+        return result("google", q, "error", error=bad), rc
     if rc is None:
         return result("google", q, "error", error=err or "capture did not run"), None
     if row is None:
+        if rc == EX_STOP and "cool-down is active after the grant" in err:
+            return result("google", q, "cooldown_stop",
+                          note="cool-down was active after the grant; no query sent; a grant was used (closed as error)"), rc
         state = "budget_refused" if rc == EX_STOP else "error"
         return result("google", q, state, error=err or f"capture exit {rc}"), rc
     page_html = None
-    if isinstance(row.get("html"), str):
+    rel = row.get("html")
+    if isinstance(rel, str) and rel:
+        raw = (run.path / "raw").resolve()
         try:
-            page_html = (run.path / row["html"]).read_text(errors="replace")
-        except OSError:
+            f = (run.path / rel).resolve()
+            if not rel.startswith("/") and f.is_relative_to(raw) and f.is_file():
+                page_html = f.read_text(errors="replace")
+            else:
+                return result("google", q, "error", error="saved page path is outside raw/"), rc
+        except (OSError, ValueError):
             pass
-    res = google_result(row, domain, page_html)
+    try:
+        res = google_result(row, domain, page_html)
+    except Exception as e:   # a malformed row is an error row, never a crash
+        res = result("google", q, "error", error=f"capture row unreadable: {e}"[:300])
     if rc not in (EX_OK, EX_STOP):
         res = result("google", q, "error", error=err or f"capture exit {rc}")   # a failed child is never a verdict
     return res, rc
@@ -372,7 +450,8 @@ def bing_link(href, page_url):
 class BingReader(Page):
     def __init__(self, page_url):
         super().__init__()
-        self.page_url, self.links, self.algos, self.none, self.counts, self.outside = page_url, [], 0, [], [], []
+        self.page_url, self.links, self.algos, self.counts = page_url, [], 0, []
+        self.title, self.outside, self.challenge = [], [], False
         self._algo = []   # open b_algo entries: [depth, link_found]
 
     def start(self, tag, a):
@@ -382,6 +461,13 @@ class BingReader(Page):
         if tag == "a" and self._algo and not self._algo[-1][1] and any(e[0] == "h2" for e in self.stack) and a.get("href"):
             self._algo[-1][1] = True
             self.links.append(bing_link(a["href"], self.page_url))
+        if tag == "iframe" and CHALLENGE_ATTR.search(a.get("src", "") + " " + a.get("id", "") + " " + a.get("class", "")):
+            self.challenge = True
+        if tag == "form" and CHALLENGE_ATTR.search(" ".join((a.get("id", ""), a.get("class", ""), a.get("action", "")))):
+            self.challenge = True
+        if tag in ("div", "section") and CHALLENGE_ATTR.search(a.get("id", "") + " " + a.get("class", "")) \
+                and not self._algo and not self._inside(id_="b_results"):
+            self.challenge = True
 
     def end(self, entry):
         if entry[0] == "li" and self._algo and self._algo[-1][0] == len(self.stack):
@@ -391,12 +477,21 @@ class BingReader(Page):
         t = clean_text(data)
         if not t:
             return
-        if not self._algo:
+        if self.stack and any(e[0] == "title" for e in self.stack):
+            self.title.append(t)
+        elif not self._algo and not self._inside(cls="b_no"):
             self.outside.append(t)
         if self._inside(cls="sb_count"):
             self.counts.append(t)
-        if self._inside(id_="b_results") and self._inside(cls="b_no") and NO_RESULTS_B.search(t):
-            self.none.append(t)
+
+    @property
+    def none(self):
+        """Visible no-results blocks inside #b_results (inline tags joined)."""
+        return [t for t, ids, cls in self.blocks if "b_results" in ids and "b_no" in cls and NO_RESULTS_B.search(t)]
+
+
+def html_media(content_type):
+    return (content_type or "").split(";")[0].strip().lower() == "text/html"
 
 
 def bing_result(status, body, domain, page_url=BING_SEARCH, content_type="text/html", location=""):
@@ -406,36 +501,40 @@ def bing_result(status, body, domain, page_url=BING_SEARCH, content_type="text/h
         return result("bing", q, "unclear", note=f"redirect (HTTP {status}) not followed")
     if status != 200:
         return result("bing", q, "blocked", note=f"HTTP {status}")
-    if not (content_type or "").lower().startswith("text/html"):
+    if not html_media(content_type):
         return result("bing", q, "unclear", note=f"content type {content_type!r}")
     try:
         p = parse(BingReader(page_url), body)
     except IndexcheckError as e:
         return result("bing", q, "error", error=str(e)[:300])
-    if BING_BLOCK.search(" ".join(p.outside)) and not p.algos:
+    # a challenge is checked first, from structure, whether or not result cards are present
+    if p.challenge or BING_TITLE.search(" ".join(p.title)) or BING_BLOCK.search(" ".join(p.outside)):
         return result("bing", q, "blocked", note="challenge page")
     count = count_from(" ".join(p.counts[:1]))
     sample = sample_of(p.links, domain)
     if sample:
-        return result("bing", q, "indexed", True, count, sample)
-    if p.none and p.algos == 0:
-        return result("bing", q, "not_indexed", False, 0, evidence={"matched": p.none[0][:300]})
-    return result("bing", q, "unclear", None, count, note="no on-domain result and no proven no-results element")
+        return result("bing", q, "indexed", True, count, sample, evidence={"urls": sample, "count": count})
+    banner = next((m for m in p.none if names_site(m, domain)), None)
+    if banner and p.algos == 0:
+        return result("bing", q, "not_indexed", False, 0, evidence={"matched": banner[:300]})
+    return result("bing", q, "unclear", None, count, note="no on-domain result and no proven no-results banner for this query")
 
 
 @contextlib.contextmanager
 def bing_slot(state_file, gap, clock=time.time, sleep=time.sleep):
-    """One lock across the pacing sleep, the ledger note and the request. The time is stamped by the caller after the
-    request. Raises IndexcheckError on any state problem (fail closed)."""
+    """One lock (a stable lock file) across the pacing sleep, the ledger note and the request. The time is stamped by
+    the caller before and after the request, atomically (temp file and replace). Raises IndexcheckError on any state
+    problem (fail closed)."""
     state_file = Path(state_file)
+    fd = None
     try:
         state_file.parent.mkdir(parents=True, exist_ok=True)
-        fd = os.open(state_file, os.O_RDWR | os.O_CREAT, 0o600)
-    except OSError as e:
-        raise IndexcheckError(f"pacing state unavailable: {e}")
-    try:
+        fd = os.open(state_file.with_name(state_file.name + ".lock"), os.O_RDWR | os.O_CREAT, 0o600)
         fcntl.flock(fd, fcntl.LOCK_EX)
-        raw = os.read(fd, 100).decode("ascii", "replace").strip()
+        try:
+            raw = state_file.read_text().strip() if state_file.exists() else ""
+        except (OSError, UnicodeError) as e:
+            raise IndexcheckError(f"pacing state unreadable: {e}")
         try:
             last = float(raw) if raw else 0.0
         except ValueError:
@@ -448,15 +547,23 @@ def bing_slot(state_file, gap, clock=time.time, sleep=time.sleep):
             sleep(wait)
 
         def stamp():
-            os.lseek(fd, 0, os.SEEK_SET)
-            os.ftruncate(fd, 0)
-            os.write(fd, f"{clock()!r}".encode())
-            os.fsync(fd)
+            tmp = state_file.with_name(state_file.name + f".tmp{os.getpid()}")
+            try:
+                with open(tmp, "w") as f:
+                    f.write(f"{clock()!r}")
+                    f.flush()
+                    os.fsync(f.fileno())
+                os.replace(tmp, state_file)
+            except OSError as e:
+                with contextlib.suppress(OSError):
+                    tmp.unlink()
+                raise IndexcheckError(f"pacing state write failed: {e}")
         yield stamp
     except OSError as e:
         raise IndexcheckError(f"pacing state error: {e}")
     finally:
-        os.close(fd)   # also drops the lock
+        if fd is not None:
+            os.close(fd)   # also drops the lock
 
 
 def budget_bin(test):
@@ -482,13 +589,14 @@ def check_bing(domain, run=None, base=BING_SEARCH, gap=BING_GAP_S, state_file=No
     url = f"{base}?q={quote('site:' + domain)}&setlang=en-US&cc=US"
     try:
         with bing_slot(state_file or BING_STATE, gap, clock, sleep) as stamp:
+            stamp()   # in-flight marker: a failed run still spaces the next one
             log_bing(domain, test)
             try:
                 r = Fetcher(timeout=30, allow_private_origin=base if test else None, min_interval=0).get(
                     url, ua=BING_UA, accept="text/html,application/xhtml+xml", follow=False)
             finally:
                 stamp()
-    except IndexcheckError as e:
+    except (IndexcheckError, OSError) as e:
         return result("bing", q, "error", error=str(e)[:300])
     meta = {"url": url, "status": r.status, "content_type": (r.headers or {}).get("content-type", ""),
             "location": (r.headers or {}).get("location", ""), "fetched_at": now_iso(), "bytes": r.nbytes}
@@ -500,7 +608,7 @@ def check_bing(domain, run=None, base=BING_SEARCH, gap=BING_GAP_S, state_file=No
         try:
             run.write("raw/bing-indexcheck.json", (json.dumps(
                 {"request": meta, "state": res["state"], "evidence": res.get("evidence")}, indent=1) + "\n").encode())
-        except evidence.EvidenceError as e:
+        except (evidence.EvidenceError, OSError) as e:
             res = result("bing", q, "error", error=f"evidence write failed: {e}"[:300])
     return res
 
@@ -547,8 +655,15 @@ def plan(args):
             problems.append("--bing-state is a test-only option")
         if not os.access(gc.PINNED_BUDGET, os.X_OK):
             problems.append(f"{gc.PINNED_BUDGET} is missing or not executable")
+    if not prod_g:
+        if not args.bing_state:
+            problems.append("a loopback run needs an explicit --bing-state (an isolated pacing file)")
+        elif Path(args.bing_state).expanduser().resolve() == BING_STATE.resolve():
+            problems.append("--bing-state must not be the production pacing file")
     if problems:
         raise ValueError("refusing to start: " + "; ".join(problems))
+    if args.priority in ("paid_audit", "care") and not (args.scope == "clients" and args.client):
+        raise ValueError(f"--priority {args.priority} needs --scope clients --client <existing slug>")
     if args.scope == "clients":
         if not args.client or not NAME.fullmatch(args.client):
             raise ValueError("--scope clients needs --client <slug>")
@@ -569,6 +684,10 @@ def plan(args):
         raise ValueError(f"--out {out} is inside a git work tree; refused (R7)")
     if out.is_dir():
         raise ValueError(f"--out {out} is a directory")
+    if not out.parent.is_dir() or not os.access(out.parent, os.W_OK | os.X_OK):
+        raise ValueError(f"--out parent {out.parent} is not a writable directory")
+    if out.exists() and not out.is_file():
+        raise ValueError(f"--out {out} is not a regular file")
     if out.exists() and not args.force:
         raise ValueError(f"--out {out} exists; pass --force to replace it")
     try:
@@ -582,28 +701,62 @@ def plan(args):
 
 
 def exit_code(g, b, rc, seal_error):
+    """75 only for a clean controlled stop. Any component error, failed capture child (this includes a failed grant
+    close), or seal failure is 1."""
+    if seal_error or g["state"] == "error" or b["state"] == "error" or rc not in (None, EX_OK, EX_STOP):
+        return EX_FAIL
     if g["state"] in STOPS or b["state"] == "blocked" or rc == EX_STOP:
         return EX_STOP
-    if g["state"] in DEFINITIVE and b["state"] in DEFINITIVE and not seal_error:
+    if g["state"] in DEFINITIVE and b["state"] in DEFINITIVE:
         return EX_OK
     return EX_FAIL
+
+
+def reserve(out, force):
+    """Create the destination with O_EXCL (no clobber) unless --force. True when this run created it."""
+    if force:
+        return False
+    try:
+        os.close(os.open(out, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
+    except FileExistsError:
+        raise ValueError(f"--out {out} exists; pass --force to replace it")
+    except OSError as e:
+        raise ValueError(f"--out {out} cannot be created: {e}")
+    return True
+
+
+def release(out, reserved):
+    """Remove an unused (still empty) reservation."""
+    if reserved:
+        with contextlib.suppress(OSError):
+            if out.stat().st_size == 0:
+                out.unlink()
 
 
 def run(args):
     try:
         p = plan(args)
+        reserved = reserve(p["out"], args.force)
     except ValueError as e:
         return usage(e)
     domain = p["domain"]
     try:
         run_ = evidence.open_run(p["scope"], p["name"], datetime.date.today().isoformat())
-    except (evidence.EvidenceError, ValueError) as e:
+    except (evidence.EvidenceError, ValueError, OSError) as e:
+        release(p["out"], reserved)
         print(f"cannot open the evidence run (nothing queried): {e}", file=sys.stderr)
         return EX_FAIL
-    seal_error, rc, g, b = None, None, None, None
+    seal_error, rc = None, None
+    g = b = None
     try:
-        g, rc = check_google(domain, run_, p["priority"], p["google_url"])
-        b = check_bing(domain, run_, p["bing_url"], args.bing_gap, args.bing_state)
+        try:
+            g, rc = check_google(domain, run_, p["priority"], p["google_url"])
+        except Exception as e:
+            g = result("google", f"site:{domain}", "error", error=f"{type(e).__name__}: {e}"[:300])
+        try:
+            b = check_bing(domain, run_, p["bing_url"], args.bing_gap, args.bing_state)
+        except Exception as e:
+            b = result("bing", f"site:{domain}", "error", error=f"{type(e).__name__}: {e}"[:300])
     finally:
         try:
             run_.seal()
@@ -615,6 +768,7 @@ def run(args):
     try:
         evidence.atomic_write(p["out"], text.encode(), 0o600)
     except (OSError, evidence.EvidenceError) as e:
+        release(p["out"], reserved)
         print(f"!!! cannot write {p['out']}: {e}\nresults follow:\n{text}", file=sys.stderr)
         return EX_FAIL
     for r in (g, b):

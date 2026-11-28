@@ -173,7 +173,95 @@ class GoogleVerdictTests(unittest.TestCase):
         self.assertEqual(self.g(msg, state="signin_redirect")["state"], "blocked")
         self.assertEqual(self.g(None)["state"], "unclear")   # saved page missing
         self.assertEqual(indexcheck.google_result(None, self.D, msg)["state"], "error")
-        self.assertEqual(self.g(msg, state="answer")["state"], "not_indexed")
+        self.assertEqual(self.g(msg, state="answer")["state"], "unclear")   # not_indexed needs no_ai_overview
+
+
+class Round3Tests(unittest.TestCase):
+    """Final-round regressions (verify round on 1292e9c)."""
+    D = "a.example"
+
+    def g(self, html, **row):
+        return indexcheck.google_result(dict(grow(self.D), **row), self.D, html)
+
+    def b(self, body, ct="text/html", status=200):
+        return indexcheck.bing_result(status, page(body) if "<html" not in body else body, self.D, content_type=ct)
+
+    def test_google_banner_joins_inline_tags_and_must_name_the_exact_site(self):
+        ok = page('<div id="topstuff"><p>Your search - <em>site:a.example</em> - did not match any documents.</p></div>'
+                  '<div id="rso"></div>')
+        r = self.g(ok)
+        self.assertEqual(r["state"], "not_indexed")
+        self.assertIn("site:a.example", r["evidence"]["matched"])
+        other = ok.replace("site:a.example", "site:other.example")
+        self.assertEqual(self.g(other)["state"], "unclear")
+        longer = ok.replace("site:a.example", "site:a.example.org")
+        self.assertEqual(self.g(longer)["state"], "unclear")
+
+    def test_google_hidden_banners_do_not_count(self):
+        for attr in ('hidden', 'aria-hidden="true"', 'style="display:none"', 'style="visibility: hidden"'):
+            h = page(f'<div id="topstuff"><p {attr}>Your search - site:a.example - did not match any documents.</p></div>'
+                     '<div id="rso"></div>')
+            self.assertEqual(self.g(h)["state"], "unclear", attr)
+        h = page('<div id="topstuff"><template><p>site:a.example did not match any documents</p></template>'
+                 '<noscript>site:a.example did not match any documents</noscript></div><div id="rso"></div>')
+        self.assertEqual(self.g(h)["state"], "unclear")
+
+    def test_answer_state_is_never_not_indexed(self):
+        ok = page('<div id="topstuff">Your search - site:a.example - did not match any documents.</div><div id="rso"></div>')
+        self.assertEqual(self.g(ok, state="answer")["state"], "unclear")
+
+    def test_bing_banner_joins_tags_names_site_and_is_visible(self):
+        ban = '<div id="b_results"><li class="b_no"><h1>There are no results for <strong>site:a.example</strong></h1></li></div>'
+        r = self.b(ban)
+        self.assertEqual(r["state"], "not_indexed")
+        self.assertIn("site:a.example", r["evidence"]["matched"])
+        self.assertEqual(self.b(ban.replace("site:a.example", "site:x.example"))["state"], "unclear")
+        self.assertEqual(self.b(ban.replace('<li class="b_no">', '<li class="b_no" hidden>'))["state"], "unclear")
+        self.assertEqual(self.b(ban.replace('<li class="b_no">', '<li class="b_no" style="display:none">'))["state"], "unclear")
+
+    def test_bing_challenge_beats_stale_cards_and_title_or_banner_text_is_not_a_challenge(self):
+        card = '<div id="b_results"><ol><li class="b_algo"><h2><a href="https://a.example/x">t</a></h2></li></ol></div>'
+        self.assertEqual(self.b(card)["state"], "indexed")
+        self.assertEqual(self.b('<form id="captcha-form" action="/turing/captcha/challenge"></form>' + card)["state"], "blocked")
+        self.assertEqual(self.b('<iframe src="https://x.example/captcha/frame"></iframe>' + card)["state"], "blocked")
+        self.assertEqual(self.b('<p>Please verify you are human</p>' + card)["state"], "blocked")
+        t = '<html><head><title>One last step</title></head><body>' + card + '</body></html>'
+        self.assertEqual(self.b(t)["state"], "blocked")
+        # the word captcha in a title or in a no-results banner alone is not a challenge
+        ban = ('<html><head><title>site:a.example captcha - Bing</title></head><body><div id="b_results"><li class="b_no">'
+               '<h1>There are no results for site:a.example</h1><p>captcha</p></li></div></body></html>')
+        self.assertEqual(self.b(ban)["state"], "not_indexed")
+
+    def test_bing_content_type_is_exact(self):
+        card = '<div id="b_results"><ol><li class="b_algo"><h2><a href="https://a.example/x">t</a></h2></li></ol></div>'
+        for ct in ("text/html", "text/html; charset=utf-8", "TEXT/HTML;charset=x"):
+            self.assertEqual(self.b(card, ct)["state"], "indexed", ct)
+        for ct in ("text/htmlx", "application/xhtml+xml", "", "text/plain"):
+            self.assertEqual(self.b(card, ct)["state"], "unclear", ct)
+
+    def test_bing_indexed_saves_urls_and_count_in_evidence(self):
+        card = ('<div class="sb_count">1,200 results</div><div id="b_results"><ol><li class="b_algo"><h2>'
+                '<a href="https://a.example/x">t</a></h2></li></ol></div>')
+        r = self.b(card)
+        self.assertEqual(r["evidence"], {"urls": ["https://a.example/x"], "count": 1200})
+
+    def test_on_domain_validates_port_and_host(self):
+        for bad in ("https://a.example:bogus/", "https://a.example:99999/", "https://a..example/"):
+            self.assertFalse(indexcheck.on_domain(bad, "a.example"), bad)
+        self.assertTrue(indexcheck.on_domain("https://a.example:8443/x", "a.example"))
+
+    def test_counts_take_only_plain_integers_with_thousands_separators(self):
+        c = indexcheck.count_from
+        self.assertEqual(c("About 1,240 results"), 1240)
+        self.assertEqual(c("1 240 results"), 1240)
+        self.assertEqual(c("37 results"), 37)
+        for bad in ("2.5 results", "1.240 results", "1,24 results", "about results", "1,2345 results"):
+            self.assertIsNone(c(bad), bad)
+
+    def test_google_row_shapes_become_error_rows(self):
+        for row in ([], "x", 5, ["a"]):
+            self.assertIn(indexcheck.google_result(row, self.D, "x")["state"], ("error",)) if row else None
+        self.assertEqual(indexcheck.google_result("x", self.D, "<html></html>")["state"], "error")
 
 
 class BingVerdictTests(unittest.TestCase):
@@ -281,7 +369,11 @@ class PureTests(unittest.TestCase):
         for stop in ("captcha", "blocked", "budget_refused"):
             self.assertEqual(t(r(stop), r("indexed"), 75, None), 75, stop)
         self.assertEqual(t(r("indexed"), r("blocked"), 0, None), 75)
-        self.assertEqual(t(r("error"), r("indexed"), 75, None), 75)
+        self.assertEqual(t(r("error"), r("indexed"), 75, None), 1)   # a failed component is never a clean stop
+        self.assertEqual(t(r("captcha"), r("indexed"), 75, "seal"), 1)
+        self.assertEqual(t(r("captcha"), r("indexed"), 1, None), 1)   # child failed (e.g. grant close)
+        self.assertEqual(t(r("indexed"), r("error"), 0, None), 1)
+        self.assertEqual(t(r("cooldown_stop"), r("indexed"), 75, None), 75)
 
     def test_cli_requires_domain_and_out(self):
         with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
@@ -392,7 +484,7 @@ class OrchestrationTests(Server):
             return rc, ""
         return run
 
-    NONE_PAGE = page('<div id="center_col"><div id="topstuff">did not match any documents</div><div id="rso"></div></div>')
+    NONE_PAGE = page('<div id="center_col"><div id="topstuff">Your search - site:none.example - did not match any documents.</div><div id="rso"></div></div>')
 
     def go(self, runner, *a, **k):
         with mock.patch.object(indexcheck, "run_capture", runner):
@@ -537,6 +629,128 @@ class OrchestrationTests(Server):
         self.assertEqual((rc, self.report()["bing"]["state"]), (1, "error"))
         self.assertEqual(Handler.log, [])
 
+    def test_out_parent_must_be_a_writable_directory_and_destination_is_reserved(self):
+        for bad in (self.t / "nodir" / "x.json", Path("/dev/null/x.json")):
+            self.jobs.clear()
+            rc, err = self.go(self.runner(), "none.example", bad)
+            self.assertEqual((rc, self.jobs, Handler.log), (2, [], []), str(bad))
+        (self.t / "ro").mkdir()
+        (self.t / "ro").chmod(0o500)
+        self.addCleanup((self.t / "ro").chmod, 0o700)
+        if os.access(self.t / "ro", os.W_OK):   # running as root: the check cannot apply
+            self.skipTest("directory permissions are not enforced")
+        rc, _ = self.go(self.runner(), "none.example", self.t / "ro" / "x.json")
+        self.assertEqual((rc, self.jobs), (2, []))
+
+    def test_destination_is_reserved_with_o_excl_before_any_query(self):
+        out = self.t / "i.json"
+        seen = []
+
+        def runner(job, run_dir, url, env):
+            seen.append(out.exists())   # reserved while the query runs
+            return self.runner(grow("none.example"), 0, self.NONE_PAGE)(job, run_dir, url, env)
+        rc, _ = self.go(runner, "none.example")
+        self.assertEqual((rc, seen), (0, [True]))
+        # a second unforced run cannot pass: the file exists and no query is made
+        self.jobs.clear()
+        rc, _ = self.go(self.runner(), "none.example")
+        self.assertEqual((rc, self.jobs), (2, []))
+        with self.assertRaises(ValueError):
+            indexcheck.reserve(out, False)
+        self.assertFalse(indexcheck.reserve(out, True))
+
+    def test_loopback_run_needs_an_explicit_isolated_bing_state(self):
+        args = self.argv("none.example")
+        i = args.index("--bing-state")
+        no_state = args[:i] + args[i + 2:]
+        with mock.patch.object(indexcheck, "run_capture", self.runner()):
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as err:
+                self.assertEqual(cli.main(no_state), 2)
+                self.assertIn("--bing-state", err.getvalue())
+                prod = args[:i + 1] + [str(indexcheck.BING_STATE)] + args[i + 2:]
+                self.assertEqual(cli.main(prod), 2)
+                link = self.t / "lnk"
+                link.symlink_to(indexcheck.BING_STATE)
+                self.assertEqual(cli.main(args[:i + 1] + [str(link)] + args[i + 2:]), 2)
+        self.assertEqual((self.jobs, Handler.log), ([], []))
+
+    def test_client_priorities_need_a_client_scope_and_slug(self):
+        for pr in ("paid_audit", "care"):
+            rc, err = self.go(self.runner(), "none.example", None, "--priority", pr)
+            self.assertEqual((rc, self.jobs), (2, []), pr)
+            self.assertIn("--scope clients --client", err)
+            rc, _ = self.go(self.runner(), "none.example", None, "--priority", pr, "--scope", "clients", "--client", "ghost")
+            self.assertEqual((rc, self.jobs), (2, []), pr)
+
+    def test_malformed_capture_documents_become_error_rows_and_the_report_is_written(self):
+        def raw(run_dir, doc):
+            (Path(run_dir) / "raw" / f"{indexcheck.SURFACE}-run1.json").write_text(json.dumps(doc))
+        for doc in ({"results": "x"}, {"results": ["x"]}, {"results": [5]}, ["a"], {"results": {"a": 1}}):
+            def runner(job, run_dir, url, env, doc=doc):
+                raw(run_dir, doc)
+                return 0, ""
+            rc, _ = self.go(runner, "none.example", None, "--force")
+            self.assertEqual(self.report()["google"]["state"], "error", doc)
+            self.assertEqual(rc, 1)
+            self.assertIn(self.report()["bing"]["state"], ("not_indexed",))
+
+    def test_html_path_outside_raw_is_an_error_row(self):
+        (self.t / "secret.html").write_text(self.NONE_PAGE)
+        for rel in ("../secret.html", "/etc/hosts", "raw/../../x.html"):
+            def runner(job, run_dir, url, env, rel=rel):
+                r = dict(grow("none.example"), html=rel)
+                (Path(run_dir) / "raw" / f"{indexcheck.SURFACE}-run1.json").write_text(json.dumps({"results": [r]}))
+                return 0, ""
+            rc, _ = self.go(runner, "none.example", None, "--force")
+            self.assertEqual((rc, self.report()["google"]["state"]), (1, "error"), rel)
+
+    def test_oserror_from_the_evidence_write_is_an_error_row_and_report_still_written(self):
+        with mock.patch.object(evidence.Run, "write", side_effect=OSError("disk full")):
+            rc, _ = self.go(self.runner(grow("none.example"), 0, self.NONE_PAGE), "none.example")
+        self.assertEqual((rc, self.report()["bing"]["state"]), (1, "error"))
+        self.assertIn("disk full", self.report()["bing"]["error"])
+
+    def test_cooldown_stop_after_take_has_its_own_state_and_exits_75(self):
+        def runner(job, run_dir, url, env):
+            return 75, "cool-down is active after the grant; no query sent; job stopped"
+        rc, _ = self.go(runner, "none.example")
+        g = self.report()["google"]
+        self.assertEqual((rc, g["state"]), (75, "cooldown_stop"))
+        self.assertIn("grant was used", g["note"])
+
+    def test_failed_google_stop_does_not_hide_behind_a_bing_block(self):
+        rc, _ = self.go(self.runner(None, 1), "blocked.example")   # Google child failed, Bing blocked
+        self.assertEqual((rc, self.report()["google"]["state"], self.report()["bing"]["state"]), (1, "error", "blocked"))
+
+    def test_pacing_stamp_is_atomic_and_a_stamp_failure_never_leaves_an_empty_file(self):
+        st = self.t / "pace"
+        with indexcheck.bing_slot(st, 0) as stamp:
+            stamp()
+        first = st.read_text()
+        self.assertTrue(float(first) > 0)
+        self.assertTrue((self.t / "pace.lock").exists())
+        with mock.patch("os.replace", side_effect=OSError("nope")):
+            with self.assertRaises(indexcheck.IndexcheckError):
+                with indexcheck.bing_slot(st, 0) as stamp:
+                    stamp()
+        self.assertEqual(st.read_text(), first)
+        self.assertEqual([x.name for x in self.t.glob("pace.tmp*")], [])
+
+    def test_bing_stamps_before_the_request_too(self):
+        st = self.t / "last"
+        script, log = self.fake_budget()
+        self.patch_env({"ZS_GOOGLE_BUDGET_BIN": str(script)})
+        seen = []
+        orig = indexcheck.log_bing
+
+        def spy(domain, test=False):
+            seen.append(st.exists() and float(st.read_text()) > 0)
+            return orig(domain, test)
+        with mock.patch.object(indexcheck, "log_bing", spy):
+            indexcheck.check_bing("none.example", None, self.bing_url, 0, st)
+        self.assertEqual(seen, [True])
+
+
 
 class RunCaptureTests(unittest.TestCase):
     def test_timeout_sends_sigterm_first_so_the_grant_can_close(self):
@@ -557,6 +771,28 @@ class RunCaptureTests(unittest.TestCase):
                 with self.assertRaises(TimeoutError):
                     indexcheck.run_capture({"job_id": "x"}, d / "run", GSEARCH, dict(os.environ), timeout=3, grace=10)
             self.assertEqual((d / "run" / "term.marker").read_text(), "closed grant")
+
+    def test_timeout_kills_the_whole_group_and_returns_within_the_bound(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            script = d / "fake_capture.py"
+            script.write_text(
+                "import os, signal, subprocess, sys, time, pathlib\n"
+                "run = pathlib.Path(sys.argv[sys.argv.index('--run-dir') + 1])\n"
+                "signal.signal(signal.SIGTERM, signal.SIG_IGN)\n"
+                "c = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])\n"
+                "(run / 'child.pid').write_text(str(c.pid))\n"
+                "time.sleep(60)\n")
+            (d / "run").mkdir()
+            t0 = time.monotonic()
+            with mock.patch.object(indexcheck, "CAPTURE", script), mock.patch.object(indexcheck, "CAMOUFOX_PY", Path(sys.executable)):
+                with self.assertRaises(TimeoutError):
+                    indexcheck.run_capture({"job_id": "x"}, d / "run", GSEARCH, dict(os.environ), timeout=2, grace=1)
+            self.assertLess(time.monotonic() - t0, 30)
+            pid = int((d / "run" / "child.pid").read_text())
+            time.sleep(0.5)
+            with self.assertRaises(ProcessLookupError):
+                os.kill(pid, 0)
 
     def test_missing_script_raises(self):
         with mock.patch.object(indexcheck, "CAPTURE", Path("/nonexistent/x.py")), mock.patch.object(indexcheck, "CAMOUFOX_PY", Path(sys.executable)):
