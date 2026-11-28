@@ -122,3 +122,17 @@ as a nutrition-planning company. Its web tool returns "Internal Error … not ac
 zerosumsolutions.com URL, while example.com and nextjs.org load. Bing returns no zerosumsolutions.com pages for
 `site:zerosumsolutions.com`. Likely cause: the site is not in Bing's index, which ChatGPT search uses. Fix: Bing Webmaster
 Tools plus IndexNow.
+
+## Evidence store and outreach log (ZAB-139, ZAB-145)
+
+`python3 -m zs_aeo evidence init | verify <run dir> | path` and `python3 -m zs_aeo outreach log | suppress | check | report`.
+The store lives in `~/zs-evidence/aeo` (or `ZS_AEO_EVIDENCE`), outside any git repo. Nothing about prospects or clients goes into this repo.
+
+- The outreach log records; it never sends mail. An `approved` event records that a person on the `approvers` list in
+  `config/studio.json` approved one exact send (contact, message bytes, sender, channel). It does not prove the person did so.
+  Each approval is used up by one `sent` event.
+- Draft lint copies the warm rules of `marketing-engine/03-pipelines/email/rules.py` that need no engine code (plain text,
+  one link, opt-out, 150 words, no promise, no price, no attachment). Not copied: E02 signature match, E03 one ask,
+  E12 fake familiarity, E13 brand and voice files, E15 subject rules, E16 relationship reference, E17 headers.
+- Suppression is by `contact_ref` plus an optional 64-hex `mailbox_tag`. It does not read `ZS_EMAIL_DIRECTORY` or the engine's
+  suppression store (follow-up).

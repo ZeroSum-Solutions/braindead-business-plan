@@ -2,8 +2,12 @@ import json
 import os
 import subprocess
 import sys
+import stat
 import tempfile
+import threading
+import time
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from tests import helpers  # noqa: F401
@@ -52,7 +56,7 @@ class EvidenceTests(unittest.TestCase):
         r.write("shots/s.png", b"\x89PNG")
         m = r.seal()
         self.assertEqual(m["files"]["raw/a.txt"]["bytes"], 5)
-        self.assertEqual(evidence.verify(r.path), [])
+        self.assertEqual(evidence.verify(r.path, self.root), [])
         self.assertTrue(r.sealed)
 
     def test_sealed_run_refuses_writes(self):
@@ -70,9 +74,9 @@ class EvidenceTests(unittest.TestCase):
         p = r.path / "raw/a.txt"
         os.chmod(p, 0o600)
         p.write_bytes(b"HELLO")
-        self.assertEqual(evidence.verify(r.path), ["raw/a.txt: hash or size mismatch"])
+        self.assertEqual(evidence.verify(r.path, self.root), ["raw/a.txt: hash or size mismatch"])
         (r.path / "raw/extra.txt").write_bytes(b"z")
-        self.assertIn("raw/extra.txt: not in manifest", evidence.verify(r.path))
+        self.assertIn("raw/extra.txt: not in manifest", evidence.verify(r.path, self.root))
 
     def test_bad_paths_and_names_refused(self):
         r = self.run_()
@@ -107,6 +111,191 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(len(rows), 2 * n)
         for tag in ("A", "B"):
             self.assertEqual([r["i"] for r in rows if r["who"] == tag], list(range(n)))
+
+    def test_bad_names_dates_and_reserved_writes(self):
+        for bad in ("a\n", "A", "a b"):
+            with self.assertRaises(evidence.EvidenceError):
+                evidence.open_run("prospects", bad, "2026-12-01", self.env)
+        for bad in ("2026-13-45", "2026-12-01\n", "2026-2-1"):
+            with self.assertRaises(evidence.EvidenceError):
+                evidence.open_run("prospects", "ok", bad, self.env)
+        r = self.run_()
+        before = (r.path / "manifest.json").read_bytes()
+        for bad in ("observations.jsonl", "OBSERVATIONS.JSONL", "RAW/a.txt", "raw/x.tmp", "raw/.hidden", "raw/.lock",
+                    "raw", "other/a.txt", "raw/../observations.jsonl", ".lock", "manifest.json"):
+            with self.assertRaises(evidence.EvidenceError, msg=bad):
+                r.write(bad, b"x")
+        self.assertEqual((r.path / "manifest.json").read_bytes(), before)
+        self.assertEqual((r.path / "observations.jsonl").read_bytes(), b"")
+
+    def test_seal_races_append_under_one_lock(self):
+        r = self.run_()
+        fd = os.open(r.path / ".lock", os.O_RDWR | os.O_CREAT, 0o600)
+        import fcntl
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        results = {}
+
+        def do(name, fn):
+            try:
+                fn()
+                results[name] = "ok"
+            except evidence.EvidenceError as e:
+                results[name] = str(e)
+
+        ts = [threading.Thread(target=do, args=("seal", r.seal)),
+              threading.Thread(target=do, args=("append", lambda: r.append({"q": 1})))]
+        for t in ts:
+            t.start()
+        time.sleep(0.3)
+        self.assertEqual(results, {})   # both wait on the run lock
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        os.close(fd)
+        for t in ts:
+            t.join(10)
+        self.assertEqual(evidence.verify(r.path, self.root), [])   # whichever won, the seal matches the log
+        if results["append"] == "ok":
+            self.assertIn(b'"q"', (r.path / "observations.jsonl").read_bytes())
+        else:
+            self.assertEqual((r.path / "observations.jsonl").read_bytes(), b"")
+
+    def test_symlinked_directory_is_refused(self):
+        r = self.run_()
+        outside = Path(self.tmp.name).resolve() / "outside"
+        outside.mkdir()
+        os.rmdir(r.path / "raw")
+        os.symlink(outside, r.path / "raw")
+        with self.assertRaises(evidence.EvidenceError):
+            r.write("raw/a.txt", b"x")
+        self.assertEqual(list(outside.iterdir()), [])
+        with self.assertRaises(evidence.EvidenceError):
+            evidence.Run(r.path / "raw", self.root)
+        with self.assertRaises(evidence.EvidenceError):
+            r.seal()
+
+    def test_redirected_run_path_is_refused(self):
+        outside = Path(self.tmp.name).resolve() / "elsewhere"
+        outside.mkdir()
+        with self.assertRaises(evidence.EvidenceError):
+            evidence.Run(outside, self.root)
+        link = self.root / "prospects" / "link"
+        os.symlink(outside, link)
+        with self.assertRaises(evidence.EvidenceError):
+            evidence.Run(link, self.root)
+        self.assertTrue(evidence.verify(outside, self.root))
+
+    def test_seal_refuses_symlink_and_hardlink_and_leaves_target_alone(self):
+        r = self.run_()
+        victim = Path(self.tmp.name).resolve() / "victim.txt"
+        victim.write_text("keep")
+        os.chmod(victim, 0o644)
+        os.symlink(victim, r.path / "raw" / "link.txt")
+        with self.assertRaises(evidence.EvidenceError):
+            r.seal()
+        os.unlink(r.path / "raw" / "link.txt")
+        os.link(victim, r.path / "raw" / "hard.txt")
+        with self.assertRaises(evidence.EvidenceError):
+            r.seal()
+        self.assertEqual(stat.S_IMODE(victim.stat().st_mode), 0o644)
+        self.assertFalse(r.sealed)
+
+    def test_git_guard_destination_bare_repo_and_env(self):
+        r = self.run_()
+        (r.path / "raw" / ".git").write_text("gitdir: /x")
+        with self.assertRaises(evidence.EvidenceError):
+            r.write("raw/a.txt", b"x")
+        os.unlink(r.path / "raw" / ".git")
+        bare = Path(self.tmp.name).resolve() / "bare"
+        for d in ("objects", "refs"):
+            (bare / d).mkdir(parents=True)
+        (bare / "HEAD").write_text("ref: refs/heads/main\n")
+        with self.assertRaises(evidence.EvidenceError):
+            evidence.root({evidence.ENV_ROOT: str(bare / "ev")})
+        for var in ("GIT_DIR", "GIT_WORK_TREE"):
+            with self.assertRaises(evidence.EvidenceError):
+                evidence.root({evidence.ENV_ROOT: str(self.root), var: "/somewhere"})
+        with self.assertRaises(evidence.EvidenceError):
+            evidence.Run(r.path, Path(self.tmp.name).resolve() / "repo2" / ".git")
+
+    def test_explicit_paths_get_the_git_check(self):
+        repo = Path(self.tmp.name).resolve() / "repo"
+        (repo / ".git").mkdir(parents=True)
+        with self.assertRaises(evidence.EvidenceError):
+            evidence.check_root(repo / "ev")
+
+    def test_malformed_manifests_fail_verify(self):
+        r = self.run_()
+        r.write("raw/a.txt", b"hi")
+        r.seal()
+        mp = r.path / "manifest.json"
+        good = json.loads(mp.read_text())
+        os.chmod(mp, 0o600)
+
+        def put(m):
+            mp.write_text(json.dumps(m))
+            return evidence.verify(r.path, self.root)
+
+        self.assertTrue(put({}))
+        self.assertTrue(put({**good, "sealed": False}))   # a stripped seal is not a clean verify
+        self.assertTrue(put({**good, "files": {"/etc/passwd": good["files"]["raw/a.txt"]}}))
+        self.assertTrue(put({**good, "files": {"raw/../../x": good["files"]["raw/a.txt"]}}))
+        self.assertTrue(put({**good, "files": {k: v for k, v in good["files"].items() if k != "raw/a.txt"}}))
+        self.assertTrue(put({**good, "files": {**good["files"], "raw/a.txt": {"sha256": "zz", "bytes": 2}}}))
+        mp.write_text("not json")
+        self.assertTrue(evidence.verify(r.path, self.root))
+        mp.write_text(json.dumps(good))
+        self.assertEqual(evidence.verify(r.path, self.root), [])
+
+    def test_unsealed_run_is_not_a_final_verify(self):
+        r = self.run_()
+        self.assertEqual(evidence.verify(r.path, self.root), ["run is not sealed"])
+        self.assertEqual(evidence.verify(r.path, self.root, require_sealed=False), [])
+
+    def test_seal_refuses_artifact_changed_after_write(self):
+        r = self.run_()
+        r.write("raw/a.txt", b"hello")
+        (r.path / "raw" / "a.txt").write_bytes(b"HELLO")
+        with self.assertRaises(evidence.EvidenceError):
+            r.seal()
+        self.assertFalse(r.sealed)
+
+    def test_half_finished_seal_is_repaired_by_retry(self):
+        r = self.run_()
+        r.write("raw/a.txt", b"hello")
+        with mock.patch("zs_aeo.evidence.atomic_write", side_effect=OSError("disk")):
+            with self.assertRaises(OSError):
+                r.seal()
+        self.assertFalse(r.sealed)   # the flag is last
+        r.seal()
+        self.assertEqual(evidence.verify(r.path, self.root), [])
+
+    def test_short_write_is_rolled_back(self):
+        p = self.root / "queue" / "jobs.jsonl"
+        evidence.append_line(p, {"a": 1})
+        before = p.read_bytes()
+        real = os.write
+
+        def short(fd, data):
+            return real(fd, data[: len(data) // 2])
+
+        with mock.patch("zs_aeo.evidence.os.write", side_effect=short):
+            with self.assertRaises(evidence.EvidenceError):
+                evidence.append_line(p, {"b": 2})
+        self.assertEqual(p.read_bytes(), before)
+
+    def test_corrupt_ledger_line_is_reported(self):
+        p = self.root / "queue" / "jobs.jsonl"
+        p.write_text('{"a":1}\n{"b":\n')
+        with self.assertRaises(evidence.EvidenceError):
+            evidence.read_lines(p)
+
+    def test_modes_are_forced(self):
+        p = self.root / "queue" / "jobs.jsonl"
+        p.write_text("")
+        os.chmod(p, 0o666)
+        evidence.append_line(p, {"a": 1})
+        self.assertEqual(stat.S_IMODE(p.stat().st_mode), 0o600)
+        r = self.run_()
+        self.assertEqual(stat.S_IMODE(r.path.stat().st_mode), 0o700)
 
     def test_cli_verify_exit_codes(self):
         r = self.run_()

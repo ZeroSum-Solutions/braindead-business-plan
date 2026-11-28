@@ -3,6 +3,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -10,126 +11,265 @@ from tests import helpers  # noqa: F401
 from zs_aeo import evidence, outreach
 
 PKG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GOOD = ("Hi Sam, Can I send you a one-page check of how AI assistants describe your studio? "
-        "If you would rather not hear from me, say so and I will stop.\nRiley Example")
-SHA = "a" * 64
+GOOD = (b"Hi Sam, Can I send you a one-page check of how AI assistants describe your studio? "
+        b"If you would rather not hear from me, say so and I will stop.\nRiley Example")
+SHA = outreach.sha256_bytes(GOOD)
+OTHER = b"Hi Sam, May I send you the check? Tell me if you would rather not hear from me.\nRiley Example"
+SENDER = "Riley Example"
 
 
-class OutreachTests(unittest.TestCase):
+class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name).resolve() / "ev"
         self.env = {evidence.ENV_ROOT: str(self.root)}
         evidence.init(self.env)
+        self.set_policy(approvers=["Pat Example"])
         self.log = outreach.Log(self.root)
 
-    def sent(self, **kw):
-        base = dict(event="sent", contact_ref="c-001", warm=True, channel="email", sender="Riley Example",
-                    sender_domain="zerosumsolutions.com", message_sha256=SHA)
+    def set_policy(self, **kw):
+        p = self.root / "config" / "studio.json"
+        cfg = json.loads(p.read_text())
+        cfg.update(kw)
+        p.write_text(json.dumps(cfg))
+
+    def snapshot(self):
+        out = []
+        for n in ("log.jsonl", "suppression.jsonl"):
+            p = self.root / "outreach" / n
+            out.append(p.read_bytes() if p.exists() else None)
+        return out
+
+    def refused(self, fn, *a, **kw):
+        before = self.snapshot()
+        with self.assertRaises(outreach.OutreachError):
+            fn(*a, **kw)
+        self.assertEqual(self.snapshot(), before, "ledger changed on a refusal")
+
+    def draft(self, ref="c-001", data=GOOD):
+        return self.log.add(event="drafted", contact_ref=ref, message_bytes=data, channel="email", sender=SENDER)
+
+    def approve(self, ref="c-001", sha=SHA, **kw):
+        base = dict(event="approved", contact_ref=ref, message_sha256=sha, approver="Pat Example", sender=SENDER, channel="email")
         base.update(kw)
         return self.log.add(**base)
 
-    def approve(self, **kw):
-        base = dict(event="approved", contact_ref="c-001", message_sha256=SHA, approver="Pat Example", warm=True)
+    def send(self, ref="c-001", sha=SHA, **kw):
+        base = dict(event="sent", contact_ref=ref, warm=True, channel="email", sender=SENDER,
+                    sender_domain="zerosumsolutions.com", message_sha256=sha)
         base.update(kw)
         return self.log.add(**base)
 
+
+class OutreachTests(Base):
     def test_sent_without_approval_is_refused(self):
-        with self.assertRaises(outreach.OutreachError):
-            self.sent()
-        self.assertEqual(self.log.rows(), [])
-        with self.assertRaises(outreach.OutreachError):
-            self.approve(approver="")
+        self.draft()
+        self.refused(self.send)
+        self.refused(self.approve, approver="")
         self.approve()
-        with self.assertRaises(outreach.OutreachError):   # approval is for one message only
-            self.sent(message_sha256="b" * 64)
-        with self.assertRaises(outreach.OutreachError):   # and for one contact
-            self.sent(contact_ref="c-002")
-        self.assertEqual(self.sent()["event"], "sent")
+        self.draft(data=OTHER)
+        self.refused(self.send, sha=outreach.sha256_bytes(OTHER))   # approval is for one message
+        self.refused(self.send, ref="c-002")                          # one contact
+        self.refused(self.send, sender="Someone Else")                # one sender
+        self.assertEqual(self.send()["event"], "sent")
+
+    def test_approval_replay_is_refused(self):
+        self.draft()
+        self.approve()
+        self.send()
+        self.refused(self.send)
+        self.approve()
+        self.assertEqual(self.send()["event"], "sent")   # a second approval buys a second send
+
+    def test_concurrent_sends_use_one_approval_once(self):
+        self.draft()
+        self.approve()
+        results = []
+
+        def go():
+            try:
+                self.send()
+                results.append("ok")
+            except outreach.OutreachError:
+                results.append("refused")
+
+        ts = [threading.Thread(target=go) for _ in range(4)]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join(30)
+        self.assertEqual(sorted(results), ["ok", "refused", "refused", "refused"])
+        self.assertEqual(len([r for r in self.log.rows() if r["event"] == "sent"]), 1)
+
+    def test_approver_not_on_list_or_no_list_is_refused(self):
+        self.draft()
+        self.refused(self.approve, approver="Mallory Example")
+        self.set_policy(approvers=[])
+        self.refused(self.approve)
+        self.set_policy(approvers="Pat Example")
+        self.refused(self.approve)
+        self.assertEqual(self.log.rows()[-1]["event"], "drafted")
+
+    def test_approve_and_send_need_a_linted_draft(self):
+        self.refused(self.approve)                       # nothing drafted
+        self.refused(self.log.add, event="drafted", contact_ref="c-001", message_sha256=SHA, channel="email")  # hash only
+        self.refused(self.log.add, event="drafted", contact_ref="c-001", channel="email",
+                     message_bytes=b"We guarantee results for $500.")
+        self.assertEqual(self.log.rows(), [])
 
     def test_cold_contact_on_primary_domain_is_refused(self):
+        self.draft()
         self.approve(warm=False)
-        with self.assertRaises(outreach.OutreachError):
-            self.sent(warm=False)
-        self.assertEqual(self.sent(warm=False, sender_domain="outreach.example")["event"], "sent")
+        self.refused(self.send, warm=False)
+        self.refused(self.send, warm=False, sender_domain="ZEROSUMSOLUTIONS.COM.")   # canonicalised
+        self.refused(self.send, warm="yes")                                          # literal bool only
+        self.assertEqual(self.send(warm=False, sender_domain="outreach.example")["event"], "sent")
+
+    def test_invalid_domains_and_policy_are_refused(self):
+        self.draft()
+        self.approve()
+        self.refused(self.send, sender_domain="not a domain")
+        self.refused(self.send, sender_domain=None)
+        self.set_policy(primary_domain="bad domain")
+        self.refused(self.send)
 
     def test_suppressed_contact_is_refused(self):
+        self.draft()
         self.approve()
         self.log.suppress("c-001", "asked to stop")
-        with self.assertRaises(outreach.OutreachError):
-            self.sent()
-        self.assertEqual([r["event"] for r in self.log.rows()], ["approved"])
+        self.refused(self.send)
 
-    def test_suppression_by_mailbox_tag(self):
+    def test_suppression_by_mailbox_tag_and_tag_format(self):
+        self.draft()
         self.approve()
-        self.log.suppress("c-009", "bounce", mailbox_tag="tag123")
-        with self.assertRaises(outreach.OutreachError):
-            self.log.add(event="sent", contact_ref="c-001", warm=True, channel="email", sender_domain="x.example",
-                         message_sha256=SHA, mailbox_tag="tag123")
+        tag = "ab" * 32
+        self.log.suppress("c-009", "bounce", mailbox_tag=tag)
+        self.refused(self.send, mailbox_tag=tag)
+        self.refused(self.log.suppress, "c-010", "x", mailbox_tag="not-hex")
+        self.refused(self.log.suppress, "c-010", "x", mailbox_tag="AB" * 32)
 
     def test_non_email_channel_is_refused(self):
+        self.draft()
         self.approve()
         for ch in ("instagram", "contact_form", None):
-            with self.assertRaises(outreach.OutreachError):
-                self.sent(channel=ch)
+            self.refused(self.send, channel=ch)
+        self.refused(self.approve, channel="instagram")
 
-    def test_opt_out_and_bounce_suppress_in_same_call(self):
+    def test_opt_out_is_one_line_that_suppresses(self):
         self.log.add(event="opt_out", contact_ref="c-001")
         self.log.add(event="bounce", contact_ref="c-002")
+        self.assertEqual(len(self.log.rows()), 2)
+        self.assertFalse((self.root / "outreach" / "suppression.jsonl").exists())
         self.assertTrue(self.log.suppressed("c-001"))
         self.assertTrue(self.log.suppressed("c-002"))
         self.assertIsNone(self.log.suppressed("c-003"))
 
-    def test_address_as_contact_ref_is_refused(self):
+    def test_send_racing_a_suppression_never_sends_after_it(self):
+        self.draft()
+        self.approve()
+        out = {}
+
+        def sup():
+            self.log.suppress("c-001", "stop")
+            out["sup"] = True
+
+        def snd():
+            try:
+                self.send()
+                out["send"] = "ok"
+            except outreach.OutreachError:
+                out["send"] = "refused"
+
+        ts = [threading.Thread(target=sup), threading.Thread(target=snd)]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join(30)
+        sup_rows = [json.loads(x) for x in (self.root / "outreach" / "suppression.jsonl").read_text().splitlines()]
+        self.assertEqual(len(sup_rows), 1)
+        sent = [r for r in self.log.rows() if r["event"] == "sent"]
+        if out["send"] == "ok":
+            self.assertTrue(sent[0]["ts"] <= sup_rows[0]["ts"])   # the send won the lock; nothing sent after
+        else:
+            self.assertEqual(sent, [])
+        self.refused(self.send)
+
+    def test_bad_input_is_refused(self):
+        self.refused(self.log.add, event="reply", contact_ref="someone@mail.example")
+        self.refused(self.log.add, event="reply", contact_ref="c-001\n")
+        self.refused(self.log.add, event="reply", contact_ref="c-001", note="write to me at x@mail.example")
+        self.refused(self.log.add, event="reply", contact_ref="c-001", ts="2026-02-31T10:00:00Z")
+        self.refused(self.log.add, event="reply", contact_ref="c-001", ts="yesterday")
+        self.refused(self.log.add, event="reply", contact_ref="c-001", warm=1)
+        self.refused(self.log.add, event="reply", contact_ref="c-001", bogus="x")
+        self.refused(self.log.add, event="drafted", contact_ref="c-001", message_sha256=SHA + "\n", channel="email")
+        self.refused(self.log.add, event="nonsense", contact_ref="c-001")
+
+    def test_log_base_gets_the_git_check(self):
+        repo = Path(self.tmp.name).resolve() / "repo"
+        (repo / ".git").mkdir(parents=True)
+        with self.assertRaises(evidence.EvidenceError):
+            outreach.Log(repo / "ev")
         with self.assertRaises(outreach.OutreachError):
-            self.log.add(event="reply", contact_ref="someone@mail.example")
+            outreach.Log(Path(self.tmp.name).resolve() / "nowhere")
 
     def test_lint(self):
-        self.assertEqual(outreach.lint_draft(GOOD), [])
-        bad = "Hi, we guarantee results for $500 a month. See https://a.example and https://b.example <b>now</b> attached."
+        self.assertEqual(outreach.lint_draft(GOOD.decode()), [])
+        bad = "Hi, we guarantee results for $500 a month. See https://a.example and b.example <b>now</b> attached."
         found = " ".join(outreach.lint_draft(bad))
         for code in ("E01", "E04", "E05", "E08", "E09", "permission"):
             self.assertIn(code, found)
         self.assertIn("E07", " ".join(outreach.lint_draft("word " * 200)))
+        self.assertIn("MIME", " ".join(outreach.lint_draft("Content-Type: multipart/mixed\nhi")))
+        follow = "Following up. If you would rather not hear from me, say so."
+        self.assertEqual(outreach.lint_draft(follow, first_contact=False), [])
+        self.assertTrue(outreach.lint_draft(follow, first_contact=True))
+
+    def test_message_hash_uses_exact_bytes(self):
+        crlf = GOOD.replace(b"\n", b"\r\n")
+        self.assertNotEqual(outreach.sha256_bytes(crlf), SHA)
+        self.assertEqual(self.draft(data=crlf)["message_sha256"], outreach.sha256_bytes(crlf))
 
     def test_report_empty_and_counts(self):
         self.assertEqual(outreach.table(self.log.report()).count("\n"), 0)
-        self.log.add(event="drafted", contact_ref="c-001", message_sha256=SHA, ts="2026-12-01T10:00:00Z")
         self.log.add(event="reply", contact_ref="c-001", ts="2026-12-02T10:00:00Z")
-        rep = self.log.report()
-        self.assertEqual(rep, [("2026-W49", {"drafted": 1, "reply": 1})])
+        self.log.add(event="call", contact_ref="c-001", ts="2026-12-02T11:00:00Z")
+        self.assertEqual(self.log.report(), [("2026-W49", {"reply": 1, "call": 1})])
 
+
+class CliTests(Base):
     def cli(self, *a):
         env = dict(os.environ, PYTHONPATH=PKG, **self.env)
         return subprocess.run([sys.executable, "-m", "zs_aeo", "outreach", *a], env=env, capture_output=True, text=True)
 
-    def test_cli_report_empty_log_prints_header_only(self):
+    def test_report_empty_log_prints_header_only(self):
         r = self.cli("report")
         self.assertEqual(r.returncode, 0, r.stderr)
         lines = r.stdout.strip().splitlines()
         self.assertEqual(len(lines), 1)
         self.assertIn("drafted", lines[0])
-        self.assertIn("payments", lines[0])
 
-    def test_cli_refusal_exits_1_and_writes_nothing(self):
-        r = self.cli("log", "--event", "sent", "--contact-ref", "c-001", "--warm", "--channel", "email",
+    def test_refusal_exits_1_and_writes_nothing(self):
+        r = self.cli("log", "--event", "sent", "--contact-ref", "c-001", "--warm", "--channel", "email", "--sender", SENDER,
                      "--sender-domain", "zerosumsolutions.com", "--message-sha256", SHA)
         self.assertEqual(r.returncode, 1)
         self.assertIn("refused", r.stderr)
-        self.assertFalse(self.log.path.exists())
+        self.assertFalse((self.root / "outreach" / "log.jsonl").exists())
 
-    def test_cli_draft_file_lint_and_flow(self):
+    def test_full_flow_through_the_cli(self):
         f = Path(self.tmp.name) / "draft.txt"
-        f.write_text(GOOD)
-        self.assertEqual(self.cli("log", "--event", "drafted", "--contact-ref", "c-001", "--message-file", str(f)).returncode, 0)
-        self.assertEqual(self.cli("log", "--event", "approved", "--contact-ref", "c-001", "--message-file", str(f),
-                                  "--approver", "Pat Example").returncode, 0)
-        r = self.cli("log", "--event", "sent", "--contact-ref", "c-001", "--warm", "--channel", "email",
-                     "--sender-domain", "zerosumsolutions.com", "--message-file", str(f))
+        f.write_bytes(GOOD)
+        common = ["--contact-ref", "c-001", "--channel", "email", "--sender", SENDER, "--message-file", str(f)]
+        self.assertEqual(self.cli("log", "--event", "drafted", *common).returncode, 0)
+        r = self.cli("log", "--event", "approved", "--approver", "Pat Example", *common)
         self.assertEqual(r.returncode, 0, r.stderr)
-        f.write_text("We guarantee it. $5.")
-        self.assertEqual(self.cli("log", "--event", "drafted", "--contact-ref", "c-001", "--message-file", str(f)).returncode, 1)
+        self.assertIn("approval_id=", r.stdout)
+        r = self.cli("log", "--event", "sent", "--warm", "--sender-domain", "zerosumsolutions.com", *common)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.cli("log", "--event", "sent", "--warm", "--sender-domain", "zerosumsolutions.com", *common).returncode, 1)
+        f.write_bytes(b"We guarantee it. $5.")
+        self.assertEqual(self.cli("log", "--event", "drafted", *common).returncode, 1)
         self.assertEqual(len(self.log.rows()), 3)
         self.assertEqual(self.cli("suppress", "--contact-ref", "c-001", "--reason", "asked").returncode, 0)
         self.assertEqual(self.cli("check", "--contact-ref", "c-001").returncode, 1)

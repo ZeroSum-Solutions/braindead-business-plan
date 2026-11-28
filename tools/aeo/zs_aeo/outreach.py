@@ -3,9 +3,15 @@
 It RECORDS. It never sends mail and holds no address (R5, R7): contacts are opaque refs; the address lives only in
 the private ZS_EMAIL_DIRECTORY file. The log is append-only JSONL in the evidence store, outside git.
 
+An `approved` event records that a named person from the allowlist (`approvers` in config/studio.json) approved one
+exact send. It does not prove that the person did so: anyone who can run this tool can write that name. The proof is
+the person's own step before the call. Each approval has an id, is bound to contact, message hash, sender and
+channel, and one `sent` event uses it up.
+
 Suppression: marketing-engine/03-pipelines/email/suppress.py writes through `_lib.data.Store`, whose data dir is
-inside the ZAB tree, so prospect suppression rows are kept here instead, in <evidence>/outreach/suppression.jsonl
-(contact_ref, plus an optional keyed hash `mailbox_tag` the caller computes with the engine's commit module).
+inside the ZAB tree, so prospect suppression is kept here. An opt_out or bounce event IS the suppression (one
+line, one write). `suppress` adds a manual row. Identity is the contact_ref plus an optional hex `mailbox_tag` the
+caller computes with the engine; resolving mailboxes through the engine is a follow-up.
 """
 import hashlib
 import json
@@ -13,6 +19,7 @@ import os
 import re
 import sys
 import time
+import uuid
 from pathlib import Path
 
 from . import evidence
@@ -20,22 +27,31 @@ from . import evidence
 EVENTS = ("drafted", "approved", "sent", "reply", "call", "payment", "opt_out", "bounce")
 SUPPRESSING = ("opt_out", "bounce")
 FIELDS = ("ts", "event", "contact_ref", "warm", "relationship", "cell", "check_sha256", "message_sha256",
-          "channel", "approver", "sender", "sender_domain", "note")
+          "channel", "approver", "sender", "sender_domain", "note", "mailbox_tag", "approval_id", "lint")
 WARM_LIMIT = 150
-_REF = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$")
-_SHA = re.compile(r"^[0-9a-f]{64}$")
+_REF = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,63}")
+_SHA = re.compile(r"[0-9a-f]{64}")
+_TS = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
+_LABEL = re.compile(r"[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?")
+_EMAILISH = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+")
+_FREE = ("relationship", "cell", "note", "sender", "approver")
 
-# Draft lint: the warm rules of email/rules.py (E01 plain text, E04 one link, E05 opt-out, E07 150 words,
-# E08 no promise, E09 no price), plus the Stage A first-note rules (asks permission, no attachment, no payment link).
+# Draft lint: the warm rules of email/rules.py that can be copied without the engine. Not copied: E02 signature
+# match, E03 one-ask count, E12 fake familiarity, E13 brand and voice files, E15 subject rules, E16 relationship
+# reference, E17 headers, MIME parsing beyond the header check below.
 _PROMISE = re.compile(
     r"\bguarantee[sd]?\b|\bpromis(?:e|es|ed|ing)\b|\bensure[sd]?\b|\b100\s?%|\brisk[- ]free\b|\bno risk\b|\bdefinitely\b"
-    r"|\bwithout fail\b|\byou(?:'ll| will) (?:get|see|rank|earn|find|receive|win|grow|gain)\b", re.I)
-_PRICE = re.compile(r"\b(?:prices?|pricing|priced|discounts?|costs?|fees?|rates?|quotes?|cheap|monthly)\b|[$€£]\s?\d", re.I)
+    r"|\bcertain(?:ly)?\b|\bwithout fail\b"
+    r"|\b(?:we|i)(?:'ll| will) (?:get|make|bring|boost|grow|rank|double|increase|deliver|fix|help you (?:get|win|rank|grow))\b"
+    r"|\byou(?:'ll| will) (?:get|see|rank|earn|find|receive|win|grow|gain)\b"
+    r"|\bwill (?:rank|appear|show up|be (?:named|recommended|cited|found|listed))\b"
+    r"|\b(?:in|within)\s+(?:just\s+)?\d+\s*(?:minutes?|hours?|days?|weeks?|months?)\b", re.I)
+_PRICE = re.compile(r"\b(?:prices?|pricing|priced|discounts?|costs?|costing|fees?|rates?|quotes?|afford(?:able)?|cheap|monthly)\b|[$€£]\s?\d", re.I)
 _OPT_OUT = re.compile(r"\b(?:rather not|not interested|stop (?:writing|emailing|sending)|unsubscribe|opt[- ]out|"
                       r"no more (?:notes|emails|mail)|don't want|do not want|i(?:'ll| will) stop)\b", re.I)
 _TAGS = re.compile(r"</?\s*(?:html|body|div|span|p|br|a|img|table|b|i|strong|em|style|script|h[1-6])\b[^>]*>", re.I)
-_LINK = re.compile(r"https?://|www\.", re.I)
-_ATTACH = re.compile(r"\b(?:attached|attachment|attaching|enclosed)\b", re.I)
+_LINK = re.compile(r"https?://\S+|\bwww\.\S+|(?<![@\w.-])(?:[a-z0-9-]+\.)+(?:com|net|org|io|co|ai|app|dev|biz|info|us|me|shop|studio|design|example)\b(?:/\S*)?", re.I)
+_ATTACH = re.compile(r"\b(?:attached|attachment|attaching|enclosed)\b|^content-(?:disposition|type):|^mime-version:", re.I | re.M)
 _PERMISSION = re.compile(r"\b(?:can|may|could|would it be (?:ok|okay|alright) if) i\b[^?\n]{0,80}\?", re.I)
 _PAY = re.compile(r"\b(?:pay(?:ment)?|invoice|checkout|stripe|buy)\b", re.I)
 
@@ -44,13 +60,13 @@ class OutreachError(Exception):
     pass
 
 
-def lint_draft(text):
+def lint_draft(text, first_contact=True):
     """Return a list of findings (empty means the draft passes)."""
     out = []
     if _TAGS.search(text):
         out.append("E01 plain text only (HTML found)")
     if _ATTACH.search(text):
-        out.append("E01 no attachment")
+        out.append("E01 no attachment or MIME headers")
     if len(_LINK.findall(text)) > 1:
         out.append("E04 one link at most")
     if not _OPT_OUT.search(text):
@@ -62,103 +78,215 @@ def lint_draft(text):
     if _PRICE.search(text):
         out.append("E09 no price")
     if _PAY.search(text):
-        out.append("no payment link or payment ask in a first note")
-    if not _PERMISSION.search(text):
+        out.append("no payment link or payment ask in a note")
+    if first_contact and not _PERMISSION.search(text):
         out.append("first note must ask permission (for example: Can I send you a one-page check?)")
     return out
 
 
-def sha256_text(text):
-    return hashlib.sha256(text.encode()).hexdigest()
+def sha256_bytes(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def canon_domain(value):
+    """Lowercase, IDNA, no trailing dot; raises on anything that is not a plain host name."""
+    if not isinstance(value, str) or not value.strip():
+        raise OutreachError("domain missing")
+    v = value.strip().lower().rstrip(".")
+    try:
+        v = v.encode("idna").decode("ascii")
+    except UnicodeError:
+        raise OutreachError(f"invalid domain {value!r}")
+    labels = v.split(".")
+    if len(v) > 253 or len(labels) < 2 or not all(_LABEL.fullmatch(x) for x in labels):
+        raise OutreachError(f"invalid domain {value!r}")
+    return v
 
 
 class Log:
     def __init__(self, base=None):
-        self.base = Path(base) if base else evidence.root()
-        self.path = self.base / "outreach" / "log.jsonl"
-        self.suppression_path = self.base / "outreach" / "suppression.jsonl"
+        self.base = evidence.check_root(base) if base is not None else evidence.root()
+        if not self.base.is_dir():
+            raise OutreachError(f"evidence root {self.base} does not exist; run `python3 -m zs_aeo evidence init`")
+        self.dir = evidence.safe_join(self.base, "outreach", create=True)
+        self.path = evidence.safe_join(self.base, "outreach", "log.jsonl")
+        self.suppression_path = evidence.safe_join(self.base, "outreach", "suppression.jsonl")
+        self.lock_path = evidence.safe_join(self.base, "outreach", ".log.lock")
 
-    def primary_domain(self):
-        p = self.base / "config" / "studio.json"
+    # ---- policy ----
+    def policy(self):
+        p = evidence.safe_join(self.base, "config", "studio.json")
         try:
-            return (json.loads(p.read_text()).get("primary_domain") or "").lower() or "zerosumsolutions.com"
+            cfg = json.loads(p.read_bytes())
         except (OSError, ValueError):
-            return "zerosumsolutions.com"
+            raise OutreachError("config/studio.json is missing or unreadable; run `python3 -m zs_aeo evidence init`")
+        if not isinstance(cfg, dict):
+            raise OutreachError("invalid studio policy")
+        primary = canon_domain(cfg.get("primary_domain"))
+        ap = cfg.get("approvers")
+        if not isinstance(ap, list) or not all(isinstance(a, str) and a.strip() for a in ap):
+            raise OutreachError("invalid studio policy: approvers must be a list of names")
+        return primary, {a.strip().casefold() for a in ap}
 
+    # ---- reading ----
     def rows(self):
         return evidence.read_lines(self.path)
 
-    def suppressed(self, contact_ref, mailbox_tag=None):
-        for r in evidence.read_lines(self.suppression_path):
+    def _suppression_rows(self, rows):
+        return evidence.read_lines(self.suppression_path) + [r for r in rows if r.get("event") in SUPPRESSING]
+
+    def suppressed(self, contact_ref, mailbox_tag=None, rows=None):
+        rows = self.rows() if rows is None else rows
+        for r in self._suppression_rows(rows):
             if r.get("contact_ref") == contact_ref or (mailbox_tag and r.get("mailbox_tag") == mailbox_tag):
                 return r
         return None
 
+    # ---- writing: everything runs under one log lock ----
+    def _lock(self):
+        fd = evidence.open_private(self.lock_path)
+        return fd
+
     def suppress(self, contact_ref, reason, mailbox_tag=None):
-        if not _REF.match(contact_ref or ""):
-            raise OutreachError(f"contact_ref must be an opaque reference, not an address: {contact_ref!r}")
-        if self.suppressed(contact_ref, mailbox_tag):
-            return False
-        evidence.append_line(self.suppression_path, {
-            "ts": _now(), "contact_ref": contact_ref, "reason": reason, "mailbox_tag": mailbox_tag})
-        return True
-
-    def _validate(self, row):
-        ev = row.get("event")
-        if ev not in EVENTS:
-            raise OutreachError(f"event must be one of {', '.join(EVENTS)}")
-        ref = row.get("contact_ref") or ""
-        if not _REF.match(ref):
-            raise OutreachError("contact_ref must be an opaque reference (letters, digits, . _ : -), never an address")
-        for k in ("message_sha256", "check_sha256"):
-            if row.get(k) and not _SHA.match(row[k]):
-                raise OutreachError(f"{k} must be 64 hex characters")
-        if ev in ("drafted", "approved", "sent") and not row.get("message_sha256"):
-            raise OutreachError(f"a {ev} event needs message_sha256")
-        if ev == "approved" and not (row.get("approver") or "").strip():
-            raise OutreachError("an approved event needs a named approver")
-        if ev == "sent":
-            self._validate_sent(row)
-
-    def _validate_sent(self, row):
-        # Stage A rules, spec 2.10.
-        ref = row["contact_ref"]
-        if self.suppressed(ref, row.get("mailbox_tag")):
-            raise OutreachError(f"contact {ref} is suppressed; send refused")
-        if row.get("channel") != "email":
-            raise OutreachError("channel must be email (no contact forms, no Instagram); send refused")
-        domain = (row.get("sender_domain") or "").lower()
-        if not domain:
-            raise OutreachError("sender_domain is required on a sent event")
-        if row.get("warm") is not True and domain == self.primary_domain():
-            raise OutreachError(f"cold contact on the primary domain {domain}; send refused")
-        ok = [r for r in self.rows() if r["event"] == "approved" and r.get("message_sha256") == row["message_sha256"]
-              and r.get("contact_ref") == ref and (r.get("approver") or "").strip()]
-        if not ok:
-            raise OutreachError("no approved event with a named approver for this contact and message_sha256 (R5); send refused")
-
-    def add(self, **fields):
-        row = {k: fields.get(k) for k in FIELDS}
-        row["ts"] = fields.get("ts") or _now()
-        row["warm"] = bool(fields.get("warm"))
-        row["note"] = fields.get("note") or ""
-        extra = {"mailbox_tag": fields["mailbox_tag"]} if fields.get("mailbox_tag") else {}
-        self._validate({**row, **extra})
-        # One lock covers validate-then-append, so two writers cannot race an approval check.
-        fd = os.open(self._lock_target(), os.O_RDWR | os.O_CREAT, 0o600)
+        contact_ref = self._ref(contact_ref)
+        tag = self._tag(mailbox_tag)
+        self._free("reason", reason)
+        fd = self._lock()
         try:
             with evidence.locked(fd):
-                self._validate({**row, **extra})
+                rows = self.rows()
+                if self.suppressed(contact_ref, tag, rows):
+                    return False
+                evidence.append_line(self.suppression_path, {
+                    "ts": _now(), "contact_ref": contact_ref, "reason": reason, "mailbox_tag": tag})
+                return True
+        finally:
+            os.close(fd)
+
+    @staticmethod
+    def _ref(v):
+        if not isinstance(v, str) or not _REF.fullmatch(v):
+            raise OutreachError("contact_ref must be an opaque reference (letters, digits, . _ : -), never an address")
+        return v
+
+    @staticmethod
+    def _tag(v):
+        if v is None or v == "":
+            return None
+        if not isinstance(v, str) or not _SHA.fullmatch(v):
+            raise OutreachError("mailbox_tag must be a 64-character lowercase hex digest")
+        return v
+
+    @staticmethod
+    def _free(name, v):
+        if v is not None and (not isinstance(v, str) or _EMAILISH.search(v)):
+            raise OutreachError(f"{name} must be text without an email address")
+
+    def add(self, **fields):
+        unknown = set(fields) - set(FIELDS) - {"message_bytes"}
+        if unknown:
+            raise OutreachError(f"unknown field(s): {', '.join(sorted(unknown))}")
+        event = fields.get("event")
+        if event not in EVENTS:
+            raise OutreachError(f"event must be one of {', '.join(EVENTS)}")
+        warm = fields.get("warm", False)
+        if not isinstance(warm, bool):
+            raise OutreachError("warm must be true or false")
+        row = {k: fields.get(k) for k in FIELDS}
+        row["warm"] = warm
+        row["note"] = fields.get("note") or ""
+        ts = fields.get("ts") or _now()
+        if not isinstance(ts, str) or not _TS.fullmatch(ts):
+            raise OutreachError("ts must look like 2026-12-01T10:00:00Z")
+        try:
+            time.strptime(ts, "%Y-%m-%dT%H:%M:%SZ")
+        except ValueError:
+            raise OutreachError(f"ts is not a real date: {ts}")
+        row["ts"] = ts
+        row["contact_ref"] = self._ref(fields.get("contact_ref"))
+        row["mailbox_tag"] = self._tag(fields.get("mailbox_tag"))
+        for k in ("message_sha256", "check_sha256"):
+            if row[k] is not None and (not isinstance(row[k], str) or not _SHA.fullmatch(row[k])):
+                raise OutreachError(f"{k} must be 64 lowercase hex characters")
+        for k in _FREE:
+            self._free(k, row[k])
+        mb = fields.get("message_bytes")
+        if mb is not None:
+            if not isinstance(mb, (bytes, bytearray)):
+                raise OutreachError("message_bytes must be bytes")
+            digest = sha256_bytes(bytes(mb))
+            if row["message_sha256"] and row["message_sha256"] != digest:
+                raise OutreachError("message_sha256 does not match the message bytes")
+            row["message_sha256"] = digest
+        fd = self._lock()
+        try:
+            with evidence.locked(fd):
+                rows = self.rows()
+                self._check(row, mb, rows)
                 evidence.append_line(self.path, row)
-                if row["event"] in SUPPRESSING:
-                    self.suppress(row["contact_ref"], row["event"], fields.get("mailbox_tag"))
         finally:
             os.close(fd)
         return row
 
-    def _lock_target(self):
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        return self.path.parent / ".log.lock"
+    def _check(self, row, message_bytes, rows):
+        ev, ref = row["event"], row["contact_ref"]
+        if ev in ("drafted", "approved", "sent"):
+            if not row["message_sha256"]:
+                raise OutreachError(f"a {ev} event needs the message")
+            if not isinstance(row["channel"], str):
+                raise OutreachError(f"a {ev} event needs a channel")
+        if ev == "drafted":
+            if message_bytes is None:
+                raise OutreachError("a drafted event needs the message text so it can be linted")
+            try:
+                text = bytes(message_bytes).decode("utf-8")
+            except UnicodeDecodeError:
+                raise OutreachError("message is not UTF-8 text")
+            first = not any(r["event"] == "sent" and r["contact_ref"] == ref for r in rows)
+            findings = lint_draft(text, first_contact=first)
+            if findings:
+                raise OutreachError("draft fails lint: " + "; ".join(findings))
+            row["lint"] = "passed"
+            return
+        if ev in ("approved", "sent"):
+            if row["channel"] != "email":
+                raise OutreachError("channel must be email (no contact forms, no Instagram)")
+            if not (row["sender"] or "").strip():
+                raise OutreachError(f"a {ev} event needs a sender")
+            if not any(r["event"] == "drafted" and r.get("lint") == "passed" and r["contact_ref"] == ref
+                       and r["message_sha256"] == row["message_sha256"] for r in rows):
+                raise OutreachError("no linted draft for this contact and message_sha256; draft it first")
+        if ev == "approved":
+            _, approvers = self.policy()
+            if not approvers:
+                raise OutreachError("no approvers configured in config/studio.json; approval refused")
+            if (row["approver"] or "").strip().casefold() not in approvers:
+                raise OutreachError("approver is not on the configured approver list")
+            row["approval_id"] = uuid.uuid4().hex
+        elif ev == "sent":
+            self._check_sent(row, rows)
+
+    def _check_sent(self, row, rows):
+        ref = row["contact_ref"]
+        primary, _ = self.policy()
+        if self.suppressed(ref, row["mailbox_tag"], rows):
+            raise OutreachError(f"contact {ref} is suppressed; send refused")
+        domain = canon_domain(row["sender_domain"])
+        row["sender_domain"] = domain
+        if row["warm"] is not True and domain == primary:
+            raise OutreachError(f"cold contact on the primary domain {domain}; send refused")
+        used = {r.get("approval_id") for r in rows if r["event"] == "sent"}
+        want = row.get("approval_id")
+        cands = [r for r in rows if r["event"] == "approved" and r.get("approval_id") and r["contact_ref"] == ref
+                 and r["message_sha256"] == row["message_sha256"] and r["channel"] == row["channel"]
+                 and (r["sender"] or "").strip() == (row["sender"] or "").strip()
+                 and (not want or r["approval_id"] == want)]
+        if not cands:
+            raise OutreachError("no approval for this contact, message, sender and channel (R5); send refused")
+        free = [r for r in cands if r["approval_id"] not in used]
+        if not free:
+            raise OutreachError("the approval was already used; each send needs its own approval")
+        row["approval_id"] = free[0]["approval_id"]
 
     def report(self):
         """Counts by ISO week: list of (week, {event: n})."""
@@ -195,12 +323,13 @@ def add_arguments(ap):
     lg.add_argument("--cell", default=None)
     lg.add_argument("--check-sha256", default=None)
     lg.add_argument("--message-sha256", default=None)
-    lg.add_argument("--message-file", default=None, help="draft text: hashed for message_sha256; linted on a drafted event")
+    lg.add_argument("--message-file", default=None, help="the exact message bytes: hashed; linted on a drafted event")
     lg.add_argument("--channel", default=None)
     lg.add_argument("--approver", default=None)
+    lg.add_argument("--approval-id", default=None)
     lg.add_argument("--sender", default=None)
     lg.add_argument("--sender-domain", default=None)
-    lg.add_argument("--mailbox-tag", default=None, help="optional keyed hash of the canonical mailbox, for suppression")
+    lg.add_argument("--mailbox-tag", default=None, help="optional 64-hex keyed digest of the canonical mailbox")
     lg.add_argument("--note", default="")
     sp = sub.add_parser("suppress", help="add a contact to the suppression list")
     sp.add_argument("--contact-ref", required=True)
@@ -217,29 +346,28 @@ def run(args):
         log = Log()
         if args.ocmd == "log":
             fields = {k: getattr(args, k) for k in ("event", "contact_ref", "warm", "relationship", "cell", "check_sha256",
-                      "message_sha256", "channel", "approver", "sender", "sender_domain", "mailbox_tag", "note")}
+                      "message_sha256", "channel", "approver", "approval_id", "sender", "sender_domain", "mailbox_tag", "note")}
             if args.message_file:
-                text = Path(args.message_file).read_text()
-                digest = sha256_text(text)
-                if fields["message_sha256"] and fields["message_sha256"] != digest:
-                    raise OutreachError("--message-sha256 does not match --message-file")
-                fields["message_sha256"] = digest
+                data = Path(args.message_file).read_bytes()
                 if args.event == "drafted":
-                    findings = lint_draft(text)
-                    if findings:
-                        raise OutreachError("draft fails lint: " + "; ".join(findings))
-            log.add(**fields)
-            print(f"logged {args.event} for {args.contact_ref}")
+                    fields["message_bytes"] = data
+                else:
+                    digest = sha256_bytes(data)
+                    if fields["message_sha256"] and fields["message_sha256"] != digest:
+                        raise OutreachError("--message-sha256 does not match --message-file")
+                    fields["message_sha256"] = digest
+            row = log.add(**fields)
+            extra = f" approval_id={row['approval_id']}" if args.event == "approved" else ""
+            print(f"logged {args.event} for {args.contact_ref}{extra}")
         elif args.ocmd == "suppress":
-            added = log.suppress(args.contact_ref, args.reason, args.mailbox_tag)
-            print("suppressed" if added else "already suppressed")
+            print("suppressed" if log.suppress(args.contact_ref, args.reason, args.mailbox_tag) else "already suppressed")
         elif args.ocmd == "check":
-            hit = log.suppressed(args.contact_ref, args.mailbox_tag)
-            print(f"suppressed: {hit['reason']}" if hit else "not suppressed")
+            hit = log.suppressed(args.contact_ref, Log._tag(args.mailbox_tag))
+            print(f"suppressed: {hit.get('reason') or hit['event']}" if hit else "not suppressed")
             return 1 if hit else 0
         else:
             print(table(log.report()))
-    except (OutreachError, evidence.EvidenceError) as e:
+    except (OutreachError, evidence.EvidenceError, OSError) as e:
         print(f"refused: {e}", file=sys.stderr)
         return 1
     return 0
