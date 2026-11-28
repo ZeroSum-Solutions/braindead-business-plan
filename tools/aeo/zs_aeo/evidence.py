@@ -152,9 +152,9 @@ def dir_lock(directory, shared=False, optional=False, timeout=LOCK_TIMEOUT_S, na
                 if e.errno not in (errno.EWOULDBLOCK, errno.EAGAIN) or time.monotonic() >= deadline:
                     raise EvidenceError(f"lock on {directory} not taken within {timeout:g}s; nothing written")
                 time.sleep(0.02)
-        yield
+        yield fd
     finally:
-        os.close(fd)   # closing drops the flock
+        os.close(fd)   # closing drops the flock (a copy of the fd in a child keeps the lock held)
 
 
 def _append_unlocked(path, obj):
