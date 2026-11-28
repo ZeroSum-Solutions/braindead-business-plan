@@ -207,13 +207,27 @@ class PureTests(unittest.TestCase):
             ev = {evidence.ENV_ROOT: str(Path(d).resolve() / "ev")}
             evidence.init(ev)
             run = evidence.open_run("prospects", "cell-r", "2026-12-01", ev)
+            eng, raw = "google_ai_overview", []
             for pid, st in (("a", "answer"), ("b", "captcha"), ("c", "blocked"), ("d", "no_ai_overview"),
                             ("e", "incomplete"), ("f", "consent_wall"), ("g", "location_mismatch")):
-                run.append({"engine": "google_ai_overview", "run": 1, "id": pid, "state": st})
-            self.assertEqual(sorted(k[2] for k in gc.done_keys(run)), ["a", "d", "g"])
+                shot, html = f"shots/{eng}-run1/{pid}.full.png", f"raw/{eng}-run1/{pid}.html"
+                run.write(shot, b"png")
+                run.write(html, b"<html>")
+                run.append({"engine": eng, "run": 1, "id": pid, "state": st, "shot": shot, "html": html})
+                raw.append({"id": pid, "state": st})
+            by = {eng: raw}
+            self.assertEqual(sorted(k[2] for k in gc.done_keys(run, by)), ["a", "d", "g"])
+            # a scored observation alone is not enough: no raw row, a different raw state, or a missing artifact
+            self.assertEqual(sorted(k[2] for k in gc.done_keys(run, {eng: [r for r in raw if r["id"] != "a"]})), ["d", "g"])
+            self.assertEqual(sorted(k[2] for k in gc.done_keys(run, {eng: [dict(r, state="incomplete") if r["id"] == "d"
+                                                                           else r for r in raw]})), ["a", "g"])
+            self.assertEqual(sorted(k[2] for k in gc.done_keys(run, {})), [])
+            run.append({"engine": eng, "run": 1, "id": "h", "state": "answer", "shot": "shots/gone.png", "html": None})
+            self.assertEqual(sorted(k[2] for k in gc.done_keys(run, {eng: raw + [{"id": "h", "state": "answer"}]})),
+                             ["a", "d", "g"])
             (run.path / "observations.jsonl").write_bytes(b"not json\n")
             with self.assertRaises(gc.ResumeError):
-                gc.done_keys(run)
+                gc.done_keys(run, by)
             job = gc.validate_job({"job_id": "j", "priority": "own_site", "prompts": [{"id": 1, "q": "x"}]})
             with mock.patch.object(gc, "take") as take, mock.patch.object(gc.sys, "stderr", mock.MagicMock()):
                 code = gc.run_job(job, run, None, "http://127.0.0.1:1/search")

@@ -7,6 +7,7 @@ import sys
 
 from . import compare as cmp
 from . import engines, evidence, outreach, retention, track
+from . import queue as jobqueue
 from .audit import audit_site, homefacts
 from .http import Fetcher
 from .brand import load_brand
@@ -89,7 +90,11 @@ def main(argv=None):
     outreach.add_arguments(ol)
     rt = sub.add_parser("retention", allow_abbrev=False, help="move prospect runs sealed over 90 days ago to trash (not cells with a reply or a client)")
     retention.add_arguments(rt)
+    qu = sub.add_parser("queue", help="capture queue: add | list | drain")
+    jobqueue.add_arguments(qu)
     args = ap.parse_args(argv)
+    if args.cmd == "queue":
+        return jobqueue.main(args)
     if args.cmd == "retention":
         return retention.main(args)
     if args.cmd == "evidence":

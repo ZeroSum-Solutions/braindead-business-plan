@@ -17,8 +17,8 @@ The script starts its own headless Camoufox and closes it when it ends. It does 
 `job.json` shape: spec 2.1 (`job_id`, `priority`, `cell`, `run`, `surfaces`, `prompts`). Prompt ids are unique and
 match `[a-z0-9-]+` (or are integers). `job_id` matches `[A-Za-z0-9][A-Za-z0-9._-]*`; `surfaces` may be omitted (both surfaces) but not empty; a local cell needs a non-empty `city` and `region`. The run dir comes from `zs_aeo.evidence.open_run`. Output:
 `raw/<surface>-run<n>.json` (rewritten after every query), `shots/<surface>-run<n>/<id>.full.png` and `.crop.png`, `raw/<surface>-run<n>/<id>.html` and `observations.jsonl` in the evidence
-store, never in git. Run the same command again on the same run dir to resume: only SCORED rows (`answer`, `no_ai_overview`,
-`location_mismatch`) are skipped; blocked, incomplete, consent and CAPTCHA rows are retried. An unreadable
+store, never in git. Run the same command again on the same run dir to resume: only a query whose SCORED observation (`answer`, `no_ai_overview`,
+`location_mismatch`), raw-summary row, saved screenshot and saved html all exist is skipped; anything less is captured again; blocked, incomplete, consent and CAPTCHA rows are retried. An unreadable
 `observations.jsonl` or raw file stops the job before any grant. SIGTERM closes the open grant and stops.
 
 Rules:
