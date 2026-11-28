@@ -14,8 +14,10 @@ SSRF guard (an audited site controls sitemap and redirect targets):
 `allow_private_origin` ("http://localhost:3000") lets exactly that scheme, host and port through, for
 auditing a local dev server. Every other private target stays blocked.
 """
+import codecs
 import http.client
 import ipaddress
+import re
 import socket
 import ssl
 import threading
@@ -134,6 +136,26 @@ def check_interval(v, name="interval") -> float:
     return v + 0.0  # -0.0 -> 0.0
 
 
+_CHARSET = re.compile(rb"charset\s*=\s*[\"']?([A-Za-z0-9_.:-]{1,40})", re.I)
+
+
+def decode_body(raw: bytes, headers: dict) -> str:
+    """Decode with the charset the Content-Type header declares, else the HTML meta charset, else UTF-8.
+    An unknown name or an ASCII-incompatible one (UTF-16/32) falls back to UTF-8."""
+    m = re.search(r"charset\s*=\s*[\"']?([A-Za-z0-9_.:-]{1,40})", headers.get("content-type", ""), re.I)
+    name = m.group(1) if m else None
+    if name is None:
+        m2 = _CHARSET.search(raw[:2048])
+        name = m2.group(1).decode("ascii", "ignore") if m2 else None
+    if name and not name.lower().replace("_", "-").startswith(("utf-16", "utf-32", "utf16", "utf32")):
+        try:
+            codecs.lookup(name)
+            return raw.decode(name, "replace")
+        except (LookupError, ValueError):
+            pass
+    return raw.decode("utf-8", "replace")
+
+
 class Fetcher:
     def __init__(self, timeout: int = 30, allow_private_origin: str = None, deadline: float = 60.0,
                  min_interval: float = 0.5, clock=time.monotonic, sleep=time.sleep):
@@ -241,6 +263,6 @@ class Fetcher:
                 if stay_on_site and not same_site(start, url):
                     return Resp(0, "", {"error": "redirect to another site not followed"}, 0, url, hops)
                 continue
-            body = raw.decode("utf-8", "replace") if status < 400 else ""
+            body = decode_body(raw, hdrs) if status < 400 else ""
             return Resp(status, body, hdrs, len(raw) if status < 400 else 0, url, hops)
         return Resp(0, "", {"error": "too many redirects"}, 0, url, hops)

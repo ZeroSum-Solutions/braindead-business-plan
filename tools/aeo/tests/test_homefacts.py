@@ -6,7 +6,7 @@ import time
 import unittest
 from unittest import mock
 
-from zs_aeo import audit
+from zs_aeo import audit, htmlparse
 from zs_aeo.cli import main
 from zs_aeo.htmlparse import extract_facts
 from zs_aeo.http import Fetcher, _origin
@@ -17,7 +17,23 @@ HOME = """<html><head><title>Example Pottery Studio Home</title>
 <body><nav><a href="/shop">Shop</a></nav><main><h1>Pots</h1><p>We make cups and bowls by hand in a small studio.</p>
 <p>Mugs from $24.00 each.</p><a href="/about">About</a><a href="/faq">FAQ</a></main>
 <footer><p>Call us: (555) 010-0142</p><address>12 Example Street, Testville, ZZ 00000</address>
-<a href="https://www.instagram.com/example-pottery">IG</a><a href="https://shop.example/x">not social</a></footer></body></html>"""
+<a href="https://www.social.example/example-pottery">IG</a><a href="https://shop.example/x">not social</a></footer></body></html>"""
+
+
+_patch = mock.patch.object(htmlparse, "SOCIAL_HOSTS", ("social.example",))  # no real platform handles in fixtures
+
+
+def setUpModule():
+    _patch.start()
+
+
+def tearDownModule():
+    _patch.stop()
+
+
+def fake_time():
+    t = [0.0]  # a fetcher clock that sleeping moves, so Crawl-delay costs no real time
+    return {"clock": lambda: t[0], "sleep": lambda s: t.__setitem__(0, t[0] + s)}
 
 
 HTML = {"content-type": "text/html; charset=utf-8"}
@@ -33,7 +49,7 @@ def fake(robots_status=200, robots="User-agent: *\nAllow: /\n", home_status=200,
             if url.endswith("/robots.txt"):
                 return robots_status, robots.encode(), robots_headers or {}
             return home_status, home.encode(), home_headers
-    return F(min_interval=0, sleep=lambda s: None), calls, mock.patch(
+    return F(min_interval=0, **fake_time()), calls, mock.patch(
         "zs_aeo.http.resolve", lambda url, allow=None: (_origin(url), "1.2.3.4"))
 
 
@@ -61,7 +77,7 @@ class HomeFacts(unittest.TestCase):
         f = run()[0]["facts"]
         self.assertTrue(any("12 Example Street" in a for a in f["address"]))
         self.assertTrue(f["prices_found"])
-        self.assertEqual(f["social_links"], ["https://www.instagram.com/example-pottery"])
+        self.assertEqual(f["social_links"], ["https://www.social.example/example-pottery"])
 
     def test_facts_from_tel_link_and_jsonld(self):
         f = extract_facts('<a href="tel:+1-555-010-0199">x</a><script type="application/ld+json">'
@@ -164,11 +180,13 @@ class Extraction(unittest.TestCase):
         self.assertNotIn("None", json.dumps(f))
 
     def test_social_rules(self):
-        f = facts_of('<template><a href="https://instagram.com/tpl">t</a></template>'
-                     '<a href="ftp://instagram.com/x">f</a><a href="//instagram.com/p">r</a>'
-                     '<a href="https://instagram.com/Alpha">a</a><a href="https://instagram.com/alpha">b</a>'
-                     '<a href="https://www.instagram.com/Alpha/">c</a>')
-        self.assertEqual(f["social_links"], ["https://instagram.com/Alpha", "https://instagram.com/alpha"])
+        f = facts_of('<template><a href="https://social.example/tpl">t</a></template>'
+                     '<a href="ftp://social.example/x">f</a><a href="//social.example/p">r</a>'
+                     '<a href="https://social.example/Alpha">a</a><a href="https://social.example/alpha">b</a>'
+                     '<a href="https://www.social.example/Alpha/">c</a>')
+        self.assertEqual(f["social_links"], ["https://social.example/p", "https://social.example/Alpha", "https://social.example/alpha"])
+        self.assertEqual(facts_of('<a href="https://social.example/sharer/sharer.php?u=x">s</a><a hidden href="https://social.example/h">h</a>'
+                                  '<div hidden><a href="tel:+12025550142">t</a></div>')["social_links"], [])
 
     def test_faq_needs_evidence(self):
         accordion = "<h2>Our process</h2><details><summary>Shipping</summary><p>We ship.</p></details>"
@@ -198,7 +216,7 @@ class Hops(unittest.TestCase):
                 if url.endswith("/robots.txt") and url not in routes:
                     return 200, robots.encode(), {}
                 return routes.get(url, (404, b"", {}))
-        return F(min_interval=0, sleep=lambda s: None), calls
+        return F(min_interval=0, **fake_time()), calls
 
     def go(self, routes, url="https://shop.example", **kw):
         f, calls = self.scripted(routes, **kw)
@@ -261,7 +279,7 @@ class RealGuard(unittest.TestCase):
     """The real SSRF guard and pacing, with only DNS and the socket call stubbed."""
 
     def test_ua_private_redirect_and_crawl_delay(self):
-        dns = {"shop.example": "1.1.1.1", "internal.example": "10.0.0.5"}
+        dns = {"shop.example": "1.1.1.1", "www.shop.example": "10.0.0.5"}
         seen = []
         t = [0.0]
         sleeps = []
@@ -288,16 +306,155 @@ class RealGuard(unittest.TestCase):
             self.assertTrue(all("zs-aeo" in ua for *_, ua in seen))
             gaps = [b[0] - a[0] for a, b in zip(seen, seen[1:])]
             self.assertTrue(all(g >= 3 - 1e-9 for g in gaps), gaps)
-            # robots.txt redirected to a private host: the guard blocks the hop, nothing is fetched there.
+            # robots.txt redirected to the www name, which now resolves to a private address: the guard blocks the hop.
             seen.clear()
 
             class G(F):
                 def _once(self, url, origin, ip, headers):
                     seen.append((t[0], url, ip, headers["User-Agent"]))
-                    return 302, b"", {"location": "https://internal.example/robots.txt"}
+                    return 302, b"", {"location": "https://www.shop.example/robots.txt"}
             res = audit.homefacts("https://shop.example", fetch=G(clock=lambda: t[0], sleep=lambda s: t.__setitem__(0, t[0] + s)))
             self.assertEqual(res["state"], "disallowed")
+            self.assertIn("unavailable", res["reason"])
             self.assertEqual([u for _, u, _, _ in seen], ["https://shop.example/robots.txt"])
+
+
+def deep(n, open_, close):
+    return open_ * n + close * n
+
+
+class Robots(unittest.TestCase):
+    def test_apex_robots_redirected_to_www_is_followed_and_parsed(self):
+        res, calls = Hops().go({"https://shop.example/robots.txt": (301, b"", {"location": "https://www.shop.example/robots.txt"}),
+                                "https://www.shop.example/robots.txt": (200, b"User-agent: *\nDisallow: /\n", {"content-type": "text/plain"})})
+        self.assertEqual(res["state"], "disallowed")
+        self.assertEqual(calls, ["https://shop.example/robots.txt", "https://www.shop.example/robots.txt"])
+        res, calls = Hops().go({"https://shop.example/robots.txt": (301, b"", {"location": "/static/robots.txt"}),
+                                "https://shop.example/static/robots.txt": (200, b"User-agent: *\nCrawl-delay: 2\nDisallow: /private\n", {}),
+                                "https://shop.example/": (200, HOME.encode(), HTML)},
+                               )
+        self.assertEqual(res["state"], "ok")
+        self.assertEqual(res["crawl_delay"]["robots_crawl_delay"], 2.0)
+
+    def test_robots_to_another_site_or_html_means_no_rules(self):
+        res, calls = Hops().go({"https://shop.example/robots.txt": (302, b"", {"location": "https://other.example/robots.txt"}),
+                                "https://shop.example/": (200, HOME.encode(), HTML)})
+        self.assertEqual((res["state"], res["robots_note"]), ("ok", "robots.txt redirects to another site"))
+        self.assertNotIn("https://other.example/robots.txt", calls)
+        res, calls = Hops().go({"https://shop.example/robots.txt": (200, HOME.encode(), {"content-type": "text/html"}),
+                                "https://shop.example/": (200, HOME.encode(), HTML)})
+        self.assertEqual((res["state"], res["robots_note"]), ("ok", "robots.txt is not text"))
+        res, _ = Hops().go({"https://shop.example/robots.txt": (200, b"<!doctype html><title>Disallow: /</title>", {}),
+                                "https://shop.example/": (200, HOME.encode(), HTML)})
+        self.assertEqual(res["state"], "ok")
+
+    def test_robots_redirect_loop_fails_closed(self):
+        res, _ = Hops().go({"https://shop.example/robots.txt": (301, b"", {"location": "/robots.txt#x"})})
+        self.assertEqual(res["state"], "disallowed")
+
+    def test_203_robots_keeps_its_crawl_delay(self):
+        res, _ = run(robots_status=203, robots="User-agent: *\nCrawl-delay: 4\n")
+        self.assertEqual(res["crawl_delay"]["robots_crawl_delay"], 4.0)
+
+    def test_wildcard_matching_is_bounded(self):
+        t = time.monotonic()
+        self.assertFalse(audit._rule_match("/" + "*a" * 30 + "*b", "/" + "a" * 5000))
+        self.assertTrue(audit._rule_match("/a*b*c$", "/aXbYc"))
+        self.assertFalse(audit._rule_match("/a*b*c$", "/aXbYcZ"))
+        self.assertTrue(audit._rule_match("/p*", "/private"))
+        self.assertFalse(audit._rule_match("/*" * 40, "/x"))  # too many wildcards: the rule is ignored
+        self.assertLess(time.monotonic() - t, 1.0)
+
+    def test_paths_are_canonicalised_before_matching(self):
+        g = audit.parse_robots("User-agent: *\nDisallow: /private\nDisallow: /%7Euser/\nDisallow: /a%2fb\n")
+        for path in ("/%70rivate", "/x/../private", "/%2e/private", "/a/%2E%2e/private/x", "/~user/", "/%7euser/", "/a%2Fb"):
+            self.assertFalse(audit.robots_allows(g, "zs-aeo", path), path)
+        self.assertTrue(audit.robots_allows(g, "zs-aeo", "/public"))
+        self.assertEqual(audit.canon_path("/a/./b/../c?q=%7e%2f"), "/a/c?q=~%2F")
+
+    def test_redirect_to_an_encoded_disallowed_path_is_stopped(self):
+        res, _ = Hops().go({"https://shop.example/": (301, b"", {"location": "/x/../%70rivate/home"})},
+                           robots="User-agent: *\nDisallow: /private\n")
+        self.assertEqual(res["state"], "disallowed")
+
+
+class Hostile(unittest.TestCase):
+    def timed(self, fn):
+        t = time.monotonic()
+        out = fn()
+        self.assertLess(time.monotonic() - t, 2.0)
+        return out
+
+    def test_200k_unmatched_closers_and_deep_nesting(self):
+        self.timed(lambda: extract_facts("<div>" * 100_000 + "</p>" * 100_000 + "<p>(202) 555-0142</p>"))
+        f = self.timed(lambda: extract_facts("<span>" * 100_000 + "</div></b></i>" * 33_000 + "<p>$5.00</p>"))
+        self.assertTrue(f["prices_found"])
+
+    def test_hidden_p_and_unclosed_head_do_not_hide_the_page(self):
+        f = extract_facts("<p hidden>secret<p>Call (202) 555-0142<li hidden>x<li>$24.00")
+        self.assertEqual(f["phone"], ["(202) 555-0142"])
+        self.assertTrue(f["prices_found"])
+        f = extract_facts("<html><head><title>T</title><meta charset=x><body><p>$24.00</p>")
+        self.assertTrue(f["prices_found"])
+        f = extract_facts("<html><head><title>T</title><p>$24.00</p>")  # no </head>, no <body>: content ends the head
+        self.assertTrue(f["prices_found"])
+        self.assertFalse(extract_facts("<html><head><title>Sale $24</title></head><body><p>x</p>")["prices_found"])
+
+    def test_5k_deep_jsonld_does_not_raise(self):
+        ld = '<script type="application/ld+json">{"@type":"Organization","address":' + "[" * 5000 + "]" * 5000 + "}</script>"
+        f = self.timed(lambda: extract_facts(ld + "<p>x</p>"))
+        self.assertEqual(f["address"], [])
+        nested = '{"@type":"Organization","address":' + "[" * 800 + '"1 A Rd, Testville, ZZ 00000"' + "]" * 800 + "}"
+        self.timed(lambda: extract_facts(f'<script type="application/ld+json">{nested}</script>'))
+
+    def test_long_phone_values_are_linear(self):
+        v = "tel:" + " " * 200_000 + "x" + " " * 200_000
+        self.timed(lambda: extract_facts(f'<a href="{v}">c</a>'))
+        self.timed(lambda: extract_facts('<a href="tel:' + "5" * 100_000 + '">c</a>'))
+        f = extract_facts('<a href="tel:%2B1%20202%20555%200142;ext=9">a</a><a href="tel:+1-202-555-0142 x12">b</a><a href="tel:order-id-1234567">c</a>')
+        self.assertEqual(f["phone"], ["+1 202 555 0142"])
+
+    def test_prices_never_cross_blocks(self):
+        for html in ("<p>© 2026</p><button>USD</button>", "<p>Prices in USD</p><p>100% handmade</p>", "<span>$</span><div>5</div>",
+                     "<select><option>USD</option><option>100</option></select>", "<p>Call 24</p><p>EUR</p>"):
+            self.assertFalse(extract_facts(html)["prices_found"], html)
+        self.assertTrue(extract_facts("<p>1.200,50 \u20ac</p>")["prices_found"])
+
+    def test_legacy_charset_prices(self):
+        from zs_aeo.http import decode_body
+        self.assertEqual(decode_body("<p>24 \u20ac</p>".encode("cp1252"), {"content-type": "text/html; charset=windows-1252"}), "<p>24 \u20ac</p>")
+        self.assertEqual(decode_body(b'<meta charset="iso-8859-1"><p>caf\xe9</p>', {}), '<meta charset="iso-8859-1"><p>caf\u00e9</p>')
+        self.assertEqual(decode_body(b"abc\xc3\xa9", {"content-type": "text/html; charset=nope"}), "abc\u00e9")
+
+    def test_address_and_phone_shapes(self):
+        self.assertEqual(facts_of("<p>Call +49 (0) 30 123456 or +44 1234 567890</p>")["phone"], ["+49 (0) 30 123456", "+44 1234 567890"])
+        self.assertEqual(facts_of("<p>Call (555)\n   010-0142</p>")["phone"], ["(555) 010-0142"])
+        self.assertEqual(facts_of("<address>Call 55501 now</address>")["address"], [])
+        self.assertEqual(facts_of("<p>Visit our friend at 99 Other Street, Elsewhere.</p>")["address"], [])
+        self.assertEqual(len(facts_of("<p>12\u00a0EXAMPLE STREET, Testville, ZZ 00000</p>")["address"]), 1)
+        self.assertEqual(len(facts_of("<address>123 5th Ave</address>")["address"]), 1)
+        self.assertEqual(len(facts_of('<script type="application/ld+json">{"@type":"PostalAddress","streetAddress":"1 A Rd","postalCode":"00000"}</script>')["address"]), 1)
+        self.assertEqual(facts_of('<template><script type="application/ld+json">{"@type":"FAQPage"}</script></template>')["prices_found"], False)
+        self.assertFalse(faq_from(parse_facts('<template><script type="application/ld+json">{"@type":"FAQPage"}</script></template>')))
+
+    def test_faq_needs_real_questions(self):
+        self.assertFalse(faq_from(parse_facts("<h2>FAQ</h2><p>Have a question?</p>")))
+        self.assertTrue(faq_from(parse_facts("<h2>FAQ</h2><ul><li><h3>Do you ship?</h3><p>Yes.</p></li></ul>")))
+        self.assertTrue(faq_from(parse_facts("<h2>FAQ</h2><p>Do you ship?<p>Can I return?<p>Yes.")))
+
+
+class Cli(unittest.TestCase):
+    def run_cli(self, **kw):
+        f, calls, patcher = fake(**kw)
+        with tempfile.TemporaryDirectory() as d, patcher, mock.patch("zs_aeo.cli.Fetcher", lambda **k: f):
+            return main(["homefacts", "--url", "https://shop.example", "--out", os.path.join(d, "o.json")])
+
+    def test_exit_codes(self):
+        self.assertEqual(self.run_cli(), 0)
+        self.assertEqual(self.run_cli(robots="User-agent: *\nDisallow: /\n"), 0)
+        self.assertEqual(self.run_cli(home_headers={"content-type": "application/pdf"}), 2)
+        self.assertEqual(self.run_cli(home_status=404, home=""), 2)
+        self.assertEqual(main(["homefacts", "--url", "ftp://x.example", "--out", "/dev/null"]), 2)
 
 
 if __name__ == "__main__":

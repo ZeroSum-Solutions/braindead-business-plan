@@ -84,11 +84,11 @@ def main(argv=None):
             return 2
         with open(args.out, "w") as f:
             json.dump(res, f, indent=1)
-        print(f"{res['url']}: {res['state']}")
+        print(f"{res['url']}: {res['state']}" + (f" ({res['reason']})" if res.get("reason") else ""))
         for w in res.get("warnings", []):
             print(f"  WARNING: {w}")
-        if res["state"] == "fetch_failed":
-            print("error: the home page did not return 200", file=sys.stderr)
+        if res["state"] not in ("ok", "disallowed"):
+            print(f"error: no home page facts: {res.get('facts_skipped')}", file=sys.stderr)
             return 2
     elif args.cmd == "track":
         prompts = _load(args.prompts)
