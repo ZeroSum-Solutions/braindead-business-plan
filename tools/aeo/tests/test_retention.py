@@ -20,7 +20,6 @@ class Base(unittest.TestCase):
         self.root = Path(self.tmp.name).resolve() / "ev"
         self.env = {evidence.ENV_ROOT: str(self.root)}
         evidence.init(self.env)
-        (self.root / "outreach" / "log.jsonl").touch()
         self.t0 = datetime.datetime.now(UTC)           # runs are sealed "now"; tests move the clock forward
         self.late = self.t0 + 100 * DAY
 
@@ -38,8 +37,8 @@ class Base(unittest.TestCase):
 
     def go(self, now=None, **kw):
         out = io.StringIO()
-        res = retention.run(environ=self.env, now=now or self.late, out=out, **kw)
-        return res, out.getvalue()
+        moved, kept, self.failed = retention._run(environ=self.env, _now=now or self.late, out=out, **kw)
+        return (moved, kept), out.getvalue()
 
     def tree(self):
         return sorted(str(p.relative_to(self.root)) for p in self.root.rglob("*"))
@@ -213,6 +212,156 @@ class RetentionTests(Base):
         self.addCleanup(os.environ.pop, evidence.ENV_ROOT, None)
         self.assertEqual(cli.main(["retention", "--days", "5"]), 1)
         self.assertEqual(cli.main(["retention", "--dry-run", "--days", "5"]), 0)
+
+
+class VerifyRoundTests(Base):
+    def trash_run(self, cell="cell-a"):
+        d = self.make_run(cell)
+        self.go()
+        t = list((self.root / "retention" / "trash").glob(f"*/{cell}/2026-08-01/*"))[0]
+        return d, t
+
+    def test_init_creates_empty_log_and_missing_log_still_refuses(self):
+        log = self.root / "outreach" / "log.jsonl"
+        self.assertTrue(log.is_file() and log.stat().st_size == 0)
+        log.unlink()
+        with self.assertRaises(retention.RetentionError) as cm:
+            self.go()
+        self.assertIn("restore it from the backup", str(cm.exception))
+
+    # item 1
+    def test_purge_restores_a_run_that_gained_a_reply(self):
+        d, t = self.trash_run()
+        self.log(row("reply", "c1", "cell-a"))
+        _, out = self.go(now=self.late + 15 * DAY)
+        self.assertTrue(d.exists() and not t.exists())
+        self.assertIn("RESTORED", out)
+        phases = [json.loads(x)["phase"] for x in (self.root / "retention" / "log.jsonl").read_text().splitlines()]
+        self.assertIn("restore-intent", phases)
+
+    def test_purge_keeps_in_trash_when_original_path_is_taken(self):
+        d, t = self.trash_run()
+        self.log(row("reply", "c1", "cell-a"))
+        d.mkdir()
+        _, out = self.go(now=self.late + 15 * DAY)
+        self.assertTrue(t.exists())
+        self.assertIn("KEPT in trash", out)
+
+    def test_purge_writes_intent_before_rmtree(self):
+        d, t = self.trash_run()
+        self.go(now=self.late + 15 * DAY)
+        self.assertFalse(t.exists())
+        phases = [json.loads(x)["phase"] for x in (self.root / "retention" / "log.jsonl").read_text().splitlines()]
+        self.assertEqual(phases, ["intent", "done", "purge-intent", "purged"])
+
+    def test_purge_skips_a_bad_stamp_and_tolerates_vanished_bucket(self):
+        self.make_run("cell-a")
+        trash = self.root / "retention" / "trash"
+        (trash / "20269999T000000Z").mkdir(parents=True)
+        _, out = self.go()
+        self.assertIn("SKIPPED", out)
+        self.assertTrue((trash / "20269999T000000Z").exists())
+        import shutil
+        real = retention.shutil.rmtree
+        def vanish(path, *a, **k):
+            real(path, *a, **k)
+            raise FileNotFoundError(path)
+        self.addCleanup(setattr, retention.shutil, "rmtree", real)
+        retention.shutil.rmtree = vanish
+        self.go(now=self.late + 15 * DAY)   # no crash
+
+    # item 2
+    def test_live_entry_takes_no_clock_and_cli_guard(self):
+        import inspect
+        self.assertNotIn("now", inspect.signature(retention.run).parameters)
+        os.environ[evidence.ENV_ROOT] = str(self.root)
+        self.addCleanup(os.environ.pop, evidence.ENV_ROOT, None)
+        self.assertEqual(cli.main(["retention", "--today", "2027-01-01"]), 1)
+        self.assertEqual(cli.main(["retention", "--dry-run", "--today", "2027-1-1"]), 1)
+        self.assertEqual(cli.main(["retention", "--dry-run", "--today", "2027-01-01"]), 0)
+        for d in ("0", "3651", "-1"):
+            self.assertEqual(cli.main(["retention", "--dry-run", "--days", d]), 1)
+        self.assertEqual(cli.main(["retention", "--dry-run", "--days", "3650", "--today", "0001-01-01"]), 1)
+
+    # item 3
+    def test_malformed_sealed_at_keeps_run_and_no_date_fallback(self):
+        d = self.make_run("cell-a")
+        m = json.loads((d / "manifest.json").read_text())
+        m["sealed_at"] = "yesterday"
+        m["date"] = "2000-01-01"
+        os.chmod(d / "manifest.json", 0o600)
+        (d / "manifest.json").write_text(json.dumps(m))
+        (_, kept), _ = self.go()
+        self.assertTrue(d.exists())
+        self.assertIn("sealed_at is malformed", kept[0][3])
+
+    # item 4
+    def test_unknown_event_refuses_with_line_number(self):
+        d = self.make_run("cell-a")
+        self.log(row("sent", "c1", "cell-a"), row("replied", "c1", "cell-a"))
+        with self.assertRaises(retention.RetentionError) as cm:
+            self.go()
+        self.assertIn("line 2", str(cm.exception))
+        self.assertTrue(d.exists())
+
+    def test_uppercase_json_client_marker_keeps_cell(self):
+        d = self.make_run("cell-a")
+        (self.root / "clients" / "CELL-A.JSON").write_text("{}")
+        self.go()
+        self.assertTrue(d.exists())
+
+    # item 5
+    def test_missing_prospects_refuses(self):
+        import shutil
+        shutil.rmtree(self.root / "prospects")
+        with self.assertRaises(retention.RetentionError):
+            self.go()
+        (self.root / "prospects").write_text("x")
+        with self.assertRaises(retention.RetentionError):
+            self.go()
+
+    def test_nested_git_in_candidate_refuses_and_nothing_moves(self):
+        d = self.make_run("cell-a")
+        (d / "raw" / ".git").mkdir()
+        with self.assertRaises((retention.RetentionError, evidence.EvidenceError)):
+            self.go()
+        self.assertTrue(d.exists())
+        self.assertFalse((self.root / "retention").exists())
+
+    def test_live_run_uses_existing_lock_without_creating_it_twice(self):
+        d = self.make_run("cell-a")
+        seen = {}
+        real = evidence.dir_lock
+        def spy(*a, **k):
+            seen.update(k)
+            return real(*a, **k)
+        evidence.dir_lock = spy
+        self.addCleanup(setattr, evidence, "dir_lock", real)
+        self.go()
+        self.assertIs(seen.get("create"), False)
+        self.assertFalse(d.exists())
+
+    # item 6
+    def test_partial_failure_reports_and_exits_3(self):
+        a, b = self.make_run("cell-a"), self.make_run("cell-b")
+        real = retention._move
+        def flaky(base, c, *rest):
+            if c["cell"] == "cell-a":
+                raise OSError("disk says no")
+            return real(base, c, *rest)
+        retention._move = flaky
+        self.addCleanup(setattr, retention, "_move", real)
+        _, out = self.go()
+        self.assertIn("FAILED cell-a/", out)
+        self.assertIn("MOVED cell-b/", out)
+        self.assertTrue(a.exists() and not b.exists())
+        self.assertEqual(len(self.failed), 1)
+        os.environ[evidence.ENV_ROOT] = str(self.root)
+        self.addCleanup(os.environ.pop, evidence.ENV_ROOT, None)
+        real_run = retention._run
+        retention._run = lambda *a, **k: ([], [], ["cell-a/2026-08-01/x"])
+        self.addCleanup(setattr, retention, "_run", real_run)
+        self.assertEqual(cli.main(["retention"]), 3)
 
 
 if __name__ == "__main__":
