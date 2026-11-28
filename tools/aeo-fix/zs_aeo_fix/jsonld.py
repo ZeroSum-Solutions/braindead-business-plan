@@ -2,7 +2,8 @@
 
 A field is written only when it has a verified fact: a value, the URL it was read from, and the name of the
 person who confirmed it. Nothing is guessed, defaulted or filled from another field. Values the site audit
-(`zs_aeo homefacts`) read off a page are candidates only; a person's confirmation turns one into a fact.
+(`zs_aeo homefacts`) read off a page are candidates only; a person's confirmation, with the exact value stated, turns one into a fact; a candidate is only suggested
+on stderr, never written.
 """
 import re
 from urllib.parse import urlsplit
@@ -17,15 +18,20 @@ FIELDS = (
     ("telephone", "telephone", "phone"),
     ("email", "email", "email"),
     ("address", "address", "address"),
-    ("openingHours", "openingHours", "lines"),
+    ("openingHours", "openingHours", "hours"),
     ("priceRange", "priceRange", "text"),
     ("sameAs", "sameAs", "urls"),
 )
 KINDS = {k: kind for k, _, kind in FIELDS}
-# facts key -> homefacts `facts` key, used when a confirmed fact carries no value of its own
+# facts key -> homefacts `facts` key, used only to suggest a value a person can then confirm
 HOME_KEY = {"telephone": "phone", "address": "address", "sameAs": "social_links"}
 ADDRESS_KEYS = ("streetAddress", "addressLocality", "addressRegion", "postalCode", "addressCountry")
 PLACEHOLDERS = {"", "tbd", "todo", "unknown", "n/a", "na", "none", "null", "?", "lorem ipsum", "example", "your business"}
+LOCAL_ONLY = ("openingHours", "priceRange")  # LocalBusiness properties; not written for an Organization
+CONFIRMER_PLACEHOLDERS = PLACEHOLDERS | {"-", "--", "x", "xx", "tba", "pending", "nobody", "anonymous"}
+_DAY = "(?:Mo|Tu|We|Th|Fr|Sa|Su)"
+HOURS_RE = re.compile(rf"{_DAY}(?:-{_DAY})?(?:,{_DAY}(?:-{_DAY})?)* (?:[01]\d|2[0-3]):[0-5]\d-(?:[01]\d|2[0-4]):[0-5]\d")
+HOST_RE = re.compile(r"(?:[^\W_](?:[\w-]*[^\W_])?\.)+[^\W_][\w-]*[^\W_]")
 EMAIL_RE = re.compile(r"^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$")
 
 
@@ -33,24 +39,26 @@ class FactsError(ValueError):
     pass
 
 
-def _text(v):
+def _text(v, placeholders=PLACEHOLDERS):
     if not isinstance(v, str):
         raise ValueError("not text")
     v = " ".join(v.split())
-    if v.lower() in PLACEHOLDERS:
+    if v.lower() in placeholders:
         raise ValueError("placeholder value")
     return v
 
 
 def _url(v):
     v = _text(v)
+    if re.search(r"\s", v):
+        raise ValueError("URL has whitespace")
     try:
         u = urlsplit(v)
         u.port  # a bad port raises ValueError
     except ValueError:
         raise ValueError("not a valid URL")
-    if u.scheme not in ("http", "https") or not u.hostname or "." not in u.hostname:
-        raise ValueError("not an absolute http(s) URL")
+    if u.scheme not in ("http", "https") or not u.hostname or not HOST_RE.fullmatch(u.hostname):
+        raise ValueError("not an absolute http(s) URL with a valid host")
     return v
 
 
@@ -79,10 +87,16 @@ def _address(v):
     out = {"@type": "PostalAddress"}
     for k in ADDRESS_KEYS:
         if k in v:
-            out[k] = _text(v[k])
+            out[k] = _text(v[k], set() if k == "addressCountry" else PLACEHOLDERS)  # "NA" is Namibia
     if len(out) == 1:
         raise ValueError("empty address")
     return out
+
+
+def _hours(v):
+    if not HOURS_RE.fullmatch(v):
+        raise ValueError("not schema.org opening hours like Mo-Fr 09:00-17:00")
+    return v
 
 
 def _many(item):
@@ -101,7 +115,7 @@ def _many(item):
 
 
 CHECK = {"text": _text, "url": _url, "phone": _phone, "email": _email, "address": _address,
-         "lines": _many(_text), "urls": _many(_url)}
+         "lines": _many(_text), "hours": _many(lambda x: _hours(_text(x))), "urls": _many(_url)}
 
 
 def _candidates(home, key):
@@ -110,27 +124,20 @@ def _candidates(home, key):
     return [x for x in c if isinstance(x, str) and x.strip()] if isinstance(c, list) else []
 
 
-def _home_url(home):
-    return (home.get("final_url") or home.get("url")) if isinstance(home, dict) else None
-
-
 def _resolve(key, fact, home):
     """Return (value, why_not). `fact` is the person's entry for one field."""
     if not isinstance(fact, dict):
         return None, "entry is not an object with value, source_url and confirmed_by"
     who = fact.get("confirmed_by")
-    if not isinstance(who, str) or not who.strip():
+    if not isinstance(who, str) or " ".join(who.split()).lower() in CONFIRMER_PLACEHOLDERS:
         return None, "no confirmed_by"
     value = fact.get("value")
     source = fact.get("source_url")
-    if value is None:  # confirmed, value read by homefacts
+    if value is None:  # never adopt a scraped candidate: it may belong to another business
         cands = _candidates(home, key)
-        if key not in HOME_KEY or not cands:
-            return None, "no value and no homefacts candidate"
-        if KINDS[key] != "urls" and len(cands) != 1:
-            return None, f"no value and {len(cands)} homefacts candidates; name the right one in value"
-        value = cands if KINDS[key] == "urls" else cands[0]
-        source = source or _home_url(home)
+        if cands:
+            return None, f"no value; candidate for {key}: {'; '.join(cands)}, confirm by adding value"
+        return None, "no value"
     if not isinstance(source, str) or not source.strip():
         return None, "no source_url"
     try:
@@ -156,6 +163,9 @@ def build(data):
     home = data.get("homefacts") or {}
     out, left = {"@context": "https://schema.org", "@type": kind}, []
     for key, prop, _ in FIELDS:
+        if key in LOCAL_ONLY and kind != "LocalBusiness" and key in facts:
+            left.append((key, "only written for LocalBusiness"))
+            continue
         if key not in facts:
             left.append((key, "no verified fact"))
             continue

@@ -50,7 +50,7 @@ class Build(unittest.TestCase):
         doc, _ = build(d)
         self.assertEqual(set(doc), {"@context", "@type", "name"})
 
-    def test_confirmed_homefacts_are_used_with_their_source(self):
+    def test_confirmed_facts_are_written_with_their_value(self):
         doc, left = build(load())
         self.assertEqual(doc["telephone"], "(555) 010-0199")
         self.assertEqual(doc["address"], "100 Example Street, Sampletown, EX 00000")
@@ -59,17 +59,52 @@ class Build(unittest.TestCase):
         self.assertNotIn("priceRange", doc)  # no confirmed_by
         self.assertIn("priceRange", dict(left))
 
-    def test_ambiguous_homefacts_candidates_are_not_guessed(self):
-        d = load()
-        d["homefacts"]["facts"]["phone"].append("(555) 010-0100")
+    def test_homefacts_candidate_is_suggested_never_emitted(self):
+        d = load()  # a confirmer with no value, and a scrape that may belong to another shop
+        for k in ("telephone", "address", "sameAs"):
+            d["facts"][k] = {"confirmed_by": "Sample Owner"}
         doc, left = build(d)
-        self.assertNotIn("telephone", doc)
-        self.assertIn("telephone", dict(left))
+        for k in ("telephone", "address", "sameAs"):
+            self.assertNotIn(k, doc)
+            self.assertIn("confirm by adding value", dict(left)[k])
+        self.assertIn("(555) 010-0199", dict(left)["telephone"])
 
-    def test_confirmation_without_candidate_is_left_out(self):
-        d = {"facts": {"name": fact("Example Shop"), "telephone": {"confirmed_by": "Sample Owner"}}}
+    def test_placeholder_confirmers_are_refused(self):
+        for who in ("TBD", "unknown", "N/A", "?", "-", " Unknown "):
+            doc, left = build({"facts": {"name": fact("Example Shop"), "email": fact("hi@example.com", who=who)}})
+            self.assertNotIn("email", doc, who)
+            self.assertIn("email", dict(left))
+
+    def test_hours_and_price_only_for_local_business(self):
+        d = {"facts": {"name": fact("Example Shop"), "openingHours": fact(["Mo-Fr 09:00-17:00"]), "priceRange": fact("$$")}}
         doc, left = build(d)
-        self.assertNotIn("telephone", doc)
+        self.assertEqual(doc["@type"], "Organization")
+        self.assertNotIn("openingHours", doc)
+        self.assertNotIn("priceRange", doc)
+        self.assertEqual(dict(left)["priceRange"], "only written for LocalBusiness")
+        doc, _ = build({**d, "schema_type": "LocalBusiness"})
+        self.assertEqual(doc["openingHours"], ["Mo-Fr 09:00-17:00"])
+        self.assertEqual(doc["priceRange"], "$$")
+
+    def test_opening_hours_must_be_schema_org_format(self):
+        for ok in ("Mo-Fr 09:00-17:00", "Sa,Su 10:00-14:00", "Mo 08:00-24:00"):
+            doc, _ = build({"schema_type": "LocalBusiness", "facts": {"name": fact("S"), "openingHours": fact([ok])}})
+            self.assertEqual(doc["openingHours"], [ok])
+        for bad in ("Every weekday from 9 to 5", "Mon-Fri 9-5", "Mo-Fr 25:00-17:00"):
+            doc, left = build({"schema_type": "LocalBusiness", "facts": {"name": fact("S"), "openingHours": fact([bad])}})
+            self.assertNotIn("openingHours", doc, bad)
+
+    def test_malformed_url_or_source_is_refused(self):
+        for bad in ("https://bad host.example.com/", "https://exa mple.com", "https://-.com", "https://example..com/", "https://localhost/"):
+            doc, _ = build({"facts": {"name": fact("S"), "url": fact(bad)}})
+            self.assertNotIn("url", doc, bad)
+            doc, _ = build({"facts": {"name": fact("S"), "email": fact("a@example.com", src=bad)}})
+            self.assertNotIn("email", doc, bad)
+
+    def test_address_country_na_survives(self):
+        a = {"streetAddress": "1 Example Street", "addressCountry": "NA"}
+        doc, _ = build({"facts": {"name": fact("S"), "address": fact(a)}})
+        self.assertEqual(doc["address"]["addressCountry"], "NA")
 
     def test_bad_values_are_left_out(self):
         d = {"facts": {"name": fact("Example Shop"), "url": fact("javascript:alert(1)"),
@@ -143,13 +178,28 @@ class Cli(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             facts, home = os.path.join(t, "f.json"), os.path.join(t, "h.json")
             d = load()
+            d["facts"]["telephone"] = {"confirmed_by": "Sample Owner"}
             with open(home, "w") as f:
                 json.dump(d.pop("homefacts"), f)
             with open(facts, "w") as f:
                 json.dump(d, f)
-            code, out, _ = self.run_cli("jsonld", "--facts", facts, "--homefacts", home)
+            code, out, err = self.run_cli("jsonld", "--facts", facts, "--homefacts", home)
         self.assertEqual(code, 0)
-        self.assertEqual(json.loads(out)["telephone"], "(555) 010-0199")
+        self.assertNotIn("telephone", json.loads(out))
+        self.assertIn("candidate for telephone: (555) 010-0199, confirm by adding value", err)
+
+    def test_out_inside_a_git_checkout_is_refused(self):
+        with tempfile.TemporaryDirectory() as t:
+            os.mkdir(os.path.join(t, ".git"))
+            dest = os.path.join(t, "ld.json")
+            code, _, err = self.run_cli("jsonld", "--facts", FIXTURE, "--out", dest)
+            self.assertEqual(code, 2)
+            self.assertIn("git repository", err)
+            self.assertFalse(os.path.exists(dest))
+        with tempfile.TemporaryDirectory() as t:
+            dest = os.path.join(t, "ld.json")
+            self.assertEqual(self.run_cli("jsonld", "--facts", FIXTURE, "--out", dest)[0], 0)
+            self.assertTrue(os.path.exists(dest))
 
     def test_no_name_exits_2(self):
         with tempfile.TemporaryDirectory() as t:

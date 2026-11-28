@@ -12,12 +12,14 @@ python3 -m unittest discover -s tests -t .
 ```
 
 ```bash
-python3 -m zs_aeo_fix jsonld --facts facts.json [--homefacts home.json] [--script] > ld.json
+# client facts and output live in the evidence store, never in a git checkout (R7)
+python3 -m zs_aeo_fix jsonld --facts ~/zs-evidence/aeo/clients/<slug>/config/facts.json \
+  [--homefacts <home.json>] [--script] --out ~/zs-evidence/aeo/clients/<slug>/jsonld.json
 ```
 
 ## What it does
 
-- **jsonld** (ZAB-153) prints a schema.org `Organization` or `LocalBusiness` block from verified facts. A field is written only when it has a fact with a value, a `source_url` and a `confirmed_by`; anything else is left out and named on stderr. Values from `zs_aeo homefacts` are candidates only: a person's `{"confirmed_by": "..."}` entry, with no `value`, takes the single candidate (all of them for `sameAs`); several candidates for a one-value field are not guessed. Input shape: `tests/fixtures/facts.example.json`. Fields: name (required), url, description, logo, telephone, email, address (text or PostalAddress object), openingHours, priceRange, sameAs. `--script` wraps the block in a `<script>` tag.
+- **jsonld** (ZAB-153) prints a schema.org `Organization` or `LocalBusiness` block from verified facts. A field is written only when its entry in `facts.json` states the exact `value`, a `source_url` and a named `confirmed_by` (placeholders such as TBD, unknown, n/a, `?`, `-` do not count); anything else is left out and named on stderr. Values from `zs_aeo homefacts` are never written: when a confirmed entry has no `value`, the candidate is shown on stderr as a suggestion ("confirm by adding value"). `openingHours` (schema.org form, `Mo-Fr 09:00-17:00`) and `priceRange` are written only for `LocalBusiness`. `--out` is refused inside a git checkout. Input shape: `tests/fixtures/facts.example.json` (invented data). Fields: name (required), url, description, logo, telephone, email, address (text or PostalAddress object), openingHours, priceRange, sameAs. `--script` wraps the block in a `<script>` tag.
 
 - **plan** writes a work order in markdown:
   - First, any pages the audit found not live (needs the not-live check in tools/aeo, PR #12). The owner decides on those before anything else.

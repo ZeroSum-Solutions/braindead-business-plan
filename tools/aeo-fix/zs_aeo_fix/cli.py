@@ -22,6 +22,13 @@ def run_jsonld(ap, a):
     for src in (a.facts, a.homefacts):
         if src and a.out and same_file(a.out, src):
             ap.error(f"--out {a.out} is the same file as the input {src}; choose another output path")
+    if a.out:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "aeo"))
+        from zs_aeo.evidence import EvidenceError, _no_git
+        try:  # R7: client facts and the block built from them never go into a git checkout
+            _no_git(os.path.dirname(os.path.realpath(a.out)))
+        except EvidenceError as e:
+            ap.error(f"--out refused: {e}")
     try:
         with open(a.facts) as f:
             data = json.load(f)
