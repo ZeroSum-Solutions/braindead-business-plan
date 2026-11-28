@@ -1,7 +1,7 @@
 # zs-agent-business — rules for agents
 
 This repo is ZS Agent Business: the launch of the agent-run business (soft launch 2027-01-14,
-public 2027-01-27). Private repo `ZeroSum-Solutions/zs-agent-business`, owner Devin. These rules
+public 2027-01-27). Public repo `ZeroSum-Solutions/zs-agent-business` (public since 2026-11-27; never commit client or prospect data), owner Devin. These rules
 add to `~/AGENTS.md` and win where they differ.
 
 ## Start here
