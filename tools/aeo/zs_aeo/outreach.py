@@ -1,17 +1,20 @@
 """Outreach log (spec 2.10, ZAB-145): one record of every draft, approval, send, reply, call and payment.
 
+Threat model: one trusted user (Devin) on his own Mac. The risks are agent mistakes: a skipped approval step, a
+suppressed contact, two of our processes racing. A hostile local process is out of scope.
+
 It RECORDS. It never sends mail and holds no address (R5, R7): contacts are opaque refs; the address lives only in
 the private ZS_EMAIL_DIRECTORY file. The log is append-only JSONL in the evidence store, outside git.
 
-An `approved` event records that a named person from the allowlist (`approvers` in config/studio.json) approved one
-exact send. It does not prove that the person did so: anyone who can run this tool can write that name. The proof is
-the person's own step before the call. Each approval has an id, is bound to contact, message hash, sender and
-channel, and one `sent` event uses it up.
+An `approved` event RECORDS that a person on the `approvers` allowlist (config/studio.json) approved one exact send.
+It does not PROVE it: anyone who can run this tool can type that name. The real check is that a person runs the
+approve command. An approval is bound to contact, message hash, channel, sender, sender domain, warm and approver,
+and one `sent` event uses it up.
 
 Suppression: marketing-engine/03-pipelines/email/suppress.py writes through `_lib.data.Store`, whose data dir is
 inside the ZAB tree, so prospect suppression is kept here. An opt_out or bounce event IS the suppression (one
-line, one write). `suppress` adds a manual row. Identity is the contact_ref plus an optional hex `mailbox_tag` the
-caller computes with the engine; resolving mailboxes through the engine is a follow-up.
+line). `suppress` adds a manual row. Identity is contact_ref plus every 64-hex `mailbox_tag` ever logged for it;
+resolving mailboxes through the engine is a follow-up.
 """
 import hashlib
 import json
@@ -108,14 +111,13 @@ class Log:
         self.base = evidence.check_root(base) if base is not None else evidence.root()
         if not self.base.is_dir():
             raise OutreachError(f"evidence root {self.base} does not exist; run `python3 -m zs_aeo evidence init`")
-        self.dir = evidence.safe_join(self.base, "outreach", create=True)
-        self.path = evidence.safe_join(self.base, "outreach", "log.jsonl")
-        self.suppression_path = evidence.safe_join(self.base, "outreach", "suppression.jsonl")
-        self.lock_path = evidence.safe_join(self.base, "outreach", ".log.lock")
+        self.dir = evidence.ensure_dir(self.base / "outreach")
+        self.path = self.dir / "log.jsonl"
+        self.suppression_path = self.dir / "suppression.jsonl"
 
     # ---- policy ----
     def policy(self):
-        p = evidence.safe_join(self.base, "config", "studio.json")
+        p = self.base / "config" / "studio.json"
         try:
             cfg = json.loads(p.read_bytes())
         except (OSError, ValueError):
@@ -132,36 +134,38 @@ class Log:
     def rows(self):
         return evidence.read_lines(self.path)
 
-    def _suppression_rows(self, rows):
-        return evidence.read_lines(self.suppression_path) + [r for r in rows if r.get("event") in SUPPRESSING]
+    def _known(self, rows):
+        return rows + evidence.read_lines(self.suppression_path)
 
     def suppressed(self, contact_ref, mailbox_tag=None, rows=None):
-        rows = self.rows() if rows is None else rows
-        for r in self._suppression_rows(rows):
-            if r.get("contact_ref") == contact_ref or (mailbox_tag and r.get("mailbox_tag") == mailbox_tag):
+        """The suppressing row for this contact, or None. Every tag ever logged for the contact counts."""
+        allrows = self._known(self.rows() if rows is None else rows)
+        tags = {r["mailbox_tag"] for r in allrows if r.get("contact_ref") == contact_ref and r.get("mailbox_tag")}
+        if mailbox_tag:
+            tags.add(mailbox_tag)
+        for r in allrows:
+            if r.get("event", "suppress") in SUPPRESSING + ("suppress",) and (
+                    r.get("contact_ref") == contact_ref or (r.get("mailbox_tag") and r["mailbox_tag"] in tags)):
                 return r
         return None
 
     # ---- writing: everything runs under one log lock ----
-    def _lock(self):
-        fd = evidence.open_private(self.lock_path)
-        return fd
+    def _locked(self):
+        return evidence.dir_lock(self.dir, name=".log.lock")
 
     def suppress(self, contact_ref, reason, mailbox_tag=None):
-        contact_ref = self._ref(contact_ref)
-        tag = self._tag(mailbox_tag)
+        contact_ref, tag = self._ref(contact_ref), self._tag(mailbox_tag)
+        if not isinstance(reason, str) or not reason.strip():
+            raise OutreachError("a suppression needs a reason")
         self._free("reason", reason)
-        fd = self._lock()
-        try:
-            with evidence.locked(fd):
-                rows = self.rows()
-                if self.suppressed(contact_ref, tag, rows):
-                    return False
-                evidence.append_line(self.suppression_path, {
-                    "ts": _now(), "contact_ref": contact_ref, "reason": reason, "mailbox_tag": tag})
-                return True
-        finally:
-            os.close(fd)
+        with self._locked():
+            for r in self._known(self.rows()):
+                if r.get("event", "suppress") in SUPPRESSING + ("suppress",) and r.get("contact_ref") == contact_ref \
+                        and r.get("mailbox_tag") == tag:
+                    return False   # this exact (contact, tag) pair is already recorded; a new tag is recorded
+            evidence.append_line(self.suppression_path, {
+                "ts": _now(), "event": "suppress", "contact_ref": contact_ref, "reason": reason, "mailbox_tag": tag})
+            return True
 
     @staticmethod
     def _ref(v):
@@ -218,14 +222,10 @@ class Log:
             if row["message_sha256"] and row["message_sha256"] != digest:
                 raise OutreachError("message_sha256 does not match the message bytes")
             row["message_sha256"] = digest
-        fd = self._lock()
-        try:
-            with evidence.locked(fd):
-                rows = self.rows()
-                self._check(row, mb, rows)
-                evidence.append_line(self.path, row)
-        finally:
-            os.close(fd)
+        with self._locked():
+            rows = self.rows()
+            self._check(row, mb, rows)
+            evidence.append_line(self.path, row)
         return row
 
     def _check(self, row, message_bytes, rows):
@@ -249,6 +249,7 @@ class Log:
             row["lint"] = "passed"
             return
         if ev in ("approved", "sent"):
+            row["sender_domain"] = canon_domain(row["sender_domain"])
             if row["channel"] != "email":
                 raise OutreachError("channel must be email (no contact forms, no Instagram)")
             if not (row["sender"] or "").strip():
@@ -271,18 +272,19 @@ class Log:
         primary, _ = self.policy()
         if self.suppressed(ref, row["mailbox_tag"], rows):
             raise OutreachError(f"contact {ref} is suppressed; send refused")
-        domain = canon_domain(row["sender_domain"])
-        row["sender_domain"] = domain
-        if row["warm"] is not True and domain == primary:
+        domain = row["sender_domain"]
+        if row["warm"] is not True and (domain == primary or domain.endswith("." + primary)):
             raise OutreachError(f"cold contact on the primary domain {domain}; send refused")
         used = {r.get("approval_id") for r in rows if r["event"] == "sent"}
         want = row.get("approval_id")
-        cands = [r for r in rows if r["event"] == "approved" and r.get("approval_id") and r["contact_ref"] == ref
-                 and r["message_sha256"] == row["message_sha256"] and r["channel"] == row["channel"]
-                 and (r["sender"] or "").strip() == (row["sender"] or "").strip()
+        _, approvers = self.policy()
+        keys = ("contact_ref", "message_sha256", "channel", "sender", "sender_domain", "warm")
+        cands = [r for r in rows if r["event"] == "approved" and r.get("approval_id")
+                 and all(r.get(k) == row[k] for k in keys)
+                 and (r.get("approver") or "").strip().casefold() in approvers
                  and (not want or r["approval_id"] == want)]
         if not cands:
-            raise OutreachError("no approval for this contact, message, sender and channel (R5); send refused")
+            raise OutreachError("no approval that matches contact, message, channel, sender, sender domain, warm and approver (R5); send refused")
         free = [r for r in cands if r["approval_id"] not in used]
         if not free:
             raise OutreachError("the approval was already used; each send needs its own approval")
@@ -362,8 +364,8 @@ def run(args):
         elif args.ocmd == "suppress":
             print("suppressed" if log.suppress(args.contact_ref, args.reason, args.mailbox_tag) else "already suppressed")
         elif args.ocmd == "check":
-            hit = log.suppressed(args.contact_ref, Log._tag(args.mailbox_tag))
-            print(f"suppressed: {hit.get('reason') or hit['event']}" if hit else "not suppressed")
+            hit = log.suppressed(Log._ref(args.contact_ref), Log._tag(args.mailbox_tag))
+            print(f"suppressed: {hit.get('reason') or hit.get('event')}" if hit else "not suppressed")
             return 1 if hit else 0
         else:
             print(table(log.report()))

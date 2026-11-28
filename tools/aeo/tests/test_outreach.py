@@ -51,7 +51,8 @@ class Base(unittest.TestCase):
         return self.log.add(event="drafted", contact_ref=ref, message_bytes=data, channel="email", sender=SENDER)
 
     def approve(self, ref="c-001", sha=SHA, **kw):
-        base = dict(event="approved", contact_ref=ref, message_sha256=sha, approver="Pat Example", sender=SENDER, channel="email")
+        base = dict(event="approved", contact_ref=ref, message_sha256=sha, approver="Pat Example", sender=SENDER, channel="email",
+                    sender_domain="zerosumsolutions.com", warm=True)
         base.update(kw)
         return self.log.add(**base)
 
@@ -124,7 +125,48 @@ class OutreachTests(Base):
         self.refused(self.send, warm=False)
         self.refused(self.send, warm=False, sender_domain="ZEROSUMSOLUTIONS.COM.")   # canonicalised
         self.refused(self.send, warm="yes")                                          # literal bool only
+        self.approve(warm=False, sender_domain="mail.zerosumsolutions.com")
+        self.refused(self.send, warm=False, sender_domain="mail.zerosumsolutions.com")   # subdomain counts as primary
+        self.approve(warm=False, sender_domain="outreach.example")
         self.assertEqual(self.send(warm=False, sender_domain="outreach.example")["event"], "sent")
+
+    def test_send_must_match_every_approved_field(self):
+        self.draft()
+        self.approve(warm=False, sender_domain="outreach.example")
+        self.refused(self.send, warm=True, sender_domain="outreach.example")     # cold approval, warm send
+        self.refused(self.send, warm=False, sender_domain="other.example")
+        self.refused(self.send, warm=False, sender_domain="outreach.example", sender="Someone Else")
+        self.refused(self.send, warm=False, sender_domain="outreach.example", sha="c" * 64)
+        self.assertEqual(self.send(warm=False, sender_domain="outreach.example")["event"], "sent")
+
+    def test_stored_approval_with_blank_or_revoked_approver_is_refused(self):
+        self.draft()
+        row = self.approve()
+        rows = self.log.rows()
+        for approver in ("", None, "  ", "Mallory Example"):
+            (self.root / "outreach" / "log.jsonl").write_text(
+                "".join(json.dumps({**r, "approver": approver} if r["event"] == "approved" else r) + "\n" for r in rows))
+            self.refused(self.send)
+        self.set_policy(approvers=["Someone Else"])
+        (self.root / "outreach" / "log.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        self.refused(self.send)   # approver was removed from the list
+        self.assertTrue(row["approval_id"])
+
+    def test_suppression_sees_every_tag_logged_for_the_contact(self):
+        tag = "ab" * 32
+        self.draft()
+        self.log.add(event="reply", contact_ref="c-001", mailbox_tag=tag)
+        self.approve()
+        self.log.suppress("c-009", "bounce", mailbox_tag=tag)       # another ref, same mailbox
+        self.refused(self.send)                                     # c-001 earlier carried the tag; this send omits it
+
+    def test_suppress_records_a_new_tag_for_an_already_suppressed_contact(self):
+        tag = "cd" * 32
+        self.assertTrue(self.log.suppress("c-001", "stop"))
+        self.assertFalse(self.log.suppress("c-001", "again"))
+        self.assertTrue(self.log.suppress("c-001", "stop", mailbox_tag=tag))
+        self.assertFalse(self.log.suppress("c-001", "stop", mailbox_tag=tag))
+        self.assertTrue(self.log.suppressed("c-002", tag))           # the tag now blocks another ref
 
     def test_invalid_domains_and_policy_are_refused(self):
         self.draft()
@@ -262,7 +304,7 @@ class CliTests(Base):
         f.write_bytes(GOOD)
         common = ["--contact-ref", "c-001", "--channel", "email", "--sender", SENDER, "--message-file", str(f)]
         self.assertEqual(self.cli("log", "--event", "drafted", *common).returncode, 0)
-        r = self.cli("log", "--event", "approved", "--approver", "Pat Example", *common)
+        r = self.cli("log", "--event", "approved", "--approver", "Pat Example", "--warm", "--sender-domain", "zerosumsolutions.com", *common)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("approval_id=", r.stdout)
         r = self.cli("log", "--event", "sent", "--warm", "--sender-domain", "zerosumsolutions.com", *common)

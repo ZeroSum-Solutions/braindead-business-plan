@@ -88,18 +88,6 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaises(evidence.EvidenceError):
             evidence.open_run("other", "a", "2026-12-01", self.env)
 
-    def test_lock_timeout_raises_and_writes_nothing(self):
-        import fcntl
-        p = self.root / "queue" / "jobs.jsonl"
-        fd = os.open(p, os.O_RDWR | os.O_CREAT)
-        fcntl.flock(fd, fcntl.LOCK_EX)
-        try:
-            with self.assertRaises(evidence.EvidenceError):
-                evidence.append_line(p, {"a": 1}, timeout=0.2)
-        finally:
-            os.close(fd)
-        self.assertEqual(p.read_text(), "")
-
     def test_two_process_append(self):
         p = self.root / "outreach" / "race.jsonl"
         n = 150
@@ -158,20 +146,6 @@ class EvidenceTests(unittest.TestCase):
         else:
             self.assertEqual((r.path / "observations.jsonl").read_bytes(), b"")
 
-    def test_symlinked_directory_is_refused(self):
-        r = self.run_()
-        outside = Path(self.tmp.name).resolve() / "outside"
-        outside.mkdir()
-        os.rmdir(r.path / "raw")
-        os.symlink(outside, r.path / "raw")
-        with self.assertRaises(evidence.EvidenceError):
-            r.write("raw/a.txt", b"x")
-        self.assertEqual(list(outside.iterdir()), [])
-        with self.assertRaises(evidence.EvidenceError):
-            evidence.Run(r.path / "raw", self.root)
-        with self.assertRaises(evidence.EvidenceError):
-            r.seal()
-
     def test_redirected_run_path_is_refused(self):
         outside = Path(self.tmp.name).resolve() / "elsewhere"
         outside.mkdir()
@@ -182,21 +156,6 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaises(evidence.EvidenceError):
             evidence.Run(link, self.root)
         self.assertTrue(evidence.verify(outside, self.root))
-
-    def test_seal_refuses_symlink_and_hardlink_and_leaves_target_alone(self):
-        r = self.run_()
-        victim = Path(self.tmp.name).resolve() / "victim.txt"
-        victim.write_text("keep")
-        os.chmod(victim, 0o644)
-        os.symlink(victim, r.path / "raw" / "link.txt")
-        with self.assertRaises(evidence.EvidenceError):
-            r.seal()
-        os.unlink(r.path / "raw" / "link.txt")
-        os.link(victim, r.path / "raw" / "hard.txt")
-        with self.assertRaises(evidence.EvidenceError):
-            r.seal()
-        self.assertEqual(stat.S_IMODE(victim.stat().st_mode), 0o644)
-        self.assertFalse(r.sealed)
 
     def test_git_guard_destination_bare_repo_and_env(self):
         r = self.run_()
@@ -288,14 +247,96 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaises(evidence.EvidenceError):
             evidence.read_lines(p)
 
-    def test_modes_are_forced(self):
+    def test_lock_timeout_raises_and_writes_nothing(self):
+        import fcntl
         p = self.root / "queue" / "jobs.jsonl"
-        p.write_text("")
-        os.chmod(p, 0o666)
-        evidence.append_line(p, {"a": 1})
-        self.assertEqual(stat.S_IMODE(p.stat().st_mode), 0o600)
+        fd = os.open(self.root / "queue" / ".lock", os.O_RDWR | os.O_CREAT, 0o600)
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        try:
+            with self.assertRaises(evidence.EvidenceError):
+                evidence.append_line(p, {"a": 1}, timeout=0.2)
+        finally:
+            os.close(fd)
+        self.assertFalse(p.exists())
+
+    def test_one_lock_protocol_for_append_and_readers(self):
+        r = self.run_()
+        import fcntl
+        fd = os.open(r.path / ".lock", os.O_RDWR | os.O_CREAT, 0o600)
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        try:
+            with self.assertRaises(evidence.EvidenceError):
+                evidence.read_lines(r.path / "observations.jsonl", timeout=0.2)
+            with self.assertRaises(evidence.EvidenceError):
+                evidence.append_line(r.path / "observations.jsonl", {"q": 1}, timeout=0.2)
+        finally:
+            os.close(fd)
+
+    def test_read_never_changes_modes(self):
+        r = self.run_()
+        r.append({"q": 1})
+        r.seal()
+        obs = r.path / "observations.jsonl"
+        evidence.read_lines(obs)
+        evidence.verify(r.path, self.root)
+        self.assertEqual(stat.S_IMODE(obs.stat().st_mode), 0o400)
+        self.assertEqual(stat.S_IMODE(r.path.stat().st_mode), 0o700)
+
+    def test_modes_at_creation(self):
         r = self.run_()
         self.assertEqual(stat.S_IMODE(r.path.stat().st_mode), 0o700)
+        self.assertEqual(stat.S_IMODE((r.path / "observations.jsonl").stat().st_mode), 0o600)
+        self.assertEqual(stat.S_IMODE((r.path / "manifest.json").stat().st_mode), 0o600)
+
+    def test_stray_tmp_is_reported_and_blocks_seal(self):
+        r = self.run_()
+        r.write("raw/a.txt", b"x")
+        (r.path / "raw" / ".extra.tmp").write_bytes(b"junk")
+        with self.assertRaises(evidence.EvidenceError):
+            r.seal()
+        os.unlink(r.path / "raw" / ".extra.tmp")
+        r.seal()
+        os.chmod(r.path / "raw", 0o700)
+        (r.path / "raw" / ".payload.tmp").write_bytes(b"junk")
+        self.assertTrue(evidence.verify(r.path, self.root))
+
+    def test_git_metadata_inside_a_run_blocks_seal(self):
+        r = self.run_()
+        (r.path / "raw" / "sub" / ".git").mkdir(parents=True)
+        with self.assertRaises(evidence.EvidenceError):
+            r.seal()
+        self.assertFalse(r.sealed)
+
+    def test_symlink_in_run_blocks_seal_and_symlinked_run_is_refused(self):
+        r = self.run_()
+        victim = Path(self.tmp.name).resolve() / "victim.txt"
+        victim.write_text("keep")
+        os.chmod(victim, 0o644)
+        os.symlink(victim, r.path / "raw" / "link.txt")
+        with self.assertRaises(evidence.EvidenceError):
+            r.seal()
+        self.assertEqual(stat.S_IMODE(victim.stat().st_mode), 0o644)
+        link = self.root / "prospects" / "runlink"
+        os.symlink(r.path, link)
+        with self.assertRaises(evidence.EvidenceError):
+            evidence.Run(link, self.root)
+
+    def test_root_symlink_is_refused(self):
+        link = Path(self.tmp.name).resolve() / "rootlink"
+        os.symlink(self.root, link)
+        with self.assertRaises(evidence.EvidenceError):
+            evidence.root({evidence.ENV_ROOT: str(link)})
+
+    def test_verify_does_not_litter_a_non_run_folder(self):
+        folder = self.root / "prospects"
+        self.assertTrue(evidence.verify(folder, self.root))
+        self.assertFalse((folder / ".lock").exists())
+
+    def test_case_variant_collision_is_refused(self):
+        r = self.run_()
+        r.write("raw/A.txt", b"1")
+        with self.assertRaises(evidence.EvidenceError):
+            r.write("raw/a.txt", b"2")
 
     def test_cli_verify_exit_codes(self):
         r = self.run_()
