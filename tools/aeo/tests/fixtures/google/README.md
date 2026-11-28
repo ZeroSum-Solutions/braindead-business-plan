@@ -13,8 +13,8 @@ These queries are generic. No prospect or client cell was captured (R7).
 | `overview-heading.html` | The "AI Overview" heading with no answer body (capture state `incomplete`, tag `unbounded`) |
 | `no-overview.html` | A results page with no AI Overview (`no_ai_overview`) |
 | `ai-mode-citations.html` | AI Mode answer with 7 source chips (more than 3 citations) |
-| `captcha.html` | **Hand-written** from the structure of Google's `/sorry/` page (form `#captcha-form`, `g-recaptcha`, the "unusual traffic" text). It is not a capture: no live CAPTCHA was triggered and none must be provoked to make one. |
-| `raw-overview.json`, `raw-mode.json` | Capture rows in the shape `import-ui` reads; `html` is relative to this folder |
+| `captcha.html` | **Hand-written** from the structure of Google's `/sorry/` page (form `#captcha-form`, `g-recaptcha`, the "unusual traffic" text). It is not a capture: no live CAPTCHA was triggered and none must be provoked to make one. It holds no remote script or image. |
+| `raw-overview.json`, `raw-mode.json` | Capture rows in the shape `import-ui` reads, rebuilt from an allowlist of keys (fixture-owned `id`, `q` and `html`; no shot paths, errors or unknown keys). `html` is relative to this folder; `text` is the visible text of the scrubbed page |
 | `prompts.json` | The prompts for those rows |
 
 ## How they were made
@@ -24,7 +24,7 @@ block) and rebuilds the DOM from an allowlist. It replaces business names, peopl
 non-google.com URL host with invented `.example` values. Platform names (YouTube, Reddit, Instagram and so on) stay as
 plain words, but their hosts become `.example`. Source titles became "Example source title N".
 
-Citation links from `/goto?url=` are opaque in saved pages, so the scrubber keeps the token shape and no real URL.
+One URL policy covers text and attributes: Google pages keep only `/search` (with the fixture query) or the site root; `/goto` and `/url` links become invented `.example` addresses; `/aclk`, `/maps/place`, `data:` and protocol-relative links are dropped or mapped to `.example`. Free-form attributes (`title`, `alt`, `data-*`) are dropped, video labels lose their title and channel, and `id` / `aria-controls` values are remapped together. Nothing is written unless every leak check passes.
 
 The unscrubbed originals and the private real-to-invented name map stay in the evidence store, outside git
 (`~/zs-evidence/aeo/`). `tests/test_fixture_scrub.py` checks that every host is google.com (or a subdomain, or
