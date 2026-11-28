@@ -87,7 +87,7 @@ def main(argv=None):
     ev.add_argument("run_dir", nargs="?")
     ol = sub.add_parser("outreach", help="outreach log (records only; never sends mail)")
     outreach.add_arguments(ol)
-    rt = sub.add_parser("retention", help="delete prospect runs older than 90 days (not cells with a reply or a client)")
+    rt = sub.add_parser("retention", allow_abbrev=False, help="move prospect runs sealed over 90 days ago to trash (not cells with a reply or a client)")
     retention.add_arguments(rt)
     args = ap.parse_args(argv)
     if args.cmd == "retention":

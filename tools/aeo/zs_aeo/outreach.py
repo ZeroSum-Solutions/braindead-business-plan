@@ -106,6 +106,26 @@ def canon_domain(value):
     return v
 
 
+def contact_groups(rows, extra=None):
+    """Union-find over contact refs and mailbox tags: contacts linked by any logged event form one group.
+    Returns find(("r", contact_ref)) -> group root. `extra` is one more (contact_ref, mailbox_tag) pair."""
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for ref, tag in [(r.get("contact_ref"), r.get("mailbox_tag")) for r in rows] + ([extra] if extra else []):
+        if ref:
+            find(("r", ref))
+        if ref and tag:
+            parent[find(("r", ref))] = find(("t", tag))
+    return find
+
+
 class Log:
     def __init__(self, base=None):
         self.base = evidence.check_root(base) if base is not None else evidence.root()
@@ -141,20 +161,7 @@ class Log:
         """The suppressing row for this contact, or None. Suppression is transitive: contact refs and mailbox tags
         linked by any logged event form a group, and a group is suppressed when any member is."""
         allrows = self._known(self.rows() if rows is None else rows)
-        parent = {}
-
-        def find(x):
-            parent.setdefault(x, x)
-            while parent[x] != x:
-                parent[x] = parent[parent[x]]
-                x = parent[x]
-            return x
-
-        for ref, tag in [(r.get("contact_ref"), r.get("mailbox_tag")) for r in allrows] + [(contact_ref, mailbox_tag)]:
-            if ref:
-                find(("r", ref))
-            if ref and tag:
-                parent[find(("r", ref))] = find(("t", tag))
+        find = contact_groups(allrows, (contact_ref, mailbox_tag))
         hits = {}
         for r in allrows:
             if r.get("event", "suppress") in SUPPRESSING + ("suppress",) and r.get("contact_ref"):
