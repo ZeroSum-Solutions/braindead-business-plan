@@ -1,6 +1,6 @@
 """SS-031 / ZAB-152: indexcheck. Pages come from loopback fixtures and a fake or isolated budget; no test touches Google or Bing.
 
-The Google browser tests run the capture script under the Camoufox tool's Python and skip when it is not installed."""
+The Google browser tests run the capture script under the Camoufox tool's Python. They are off by default and run only with ZS_AEO_BROWSER_TESTS=1; they also skip when it is not installed."""
 import http.server
 import io
 import json
@@ -800,6 +800,7 @@ class RunCaptureTests(unittest.TestCase):
                 indexcheck.run_capture({}, "x", GSEARCH)
 
 
+@unittest.skipUnless(os.environ.get("ZS_AEO_BROWSER_TESTS") == "1", "slow Camoufox tests: set ZS_AEO_BROWSER_TESTS=1 to run")
 @unittest.skipUnless(CF_PY.exists() and Path(BUDGET).exists(), "Camoufox python or zs-google-budget not installed")
 class BrowserTests(Server):
     """The real capture script against the loopback fixture, with an isolated budget and evidence root."""
@@ -837,7 +838,8 @@ class BrowserTests(Server):
         rc, doc = self.command("snippet.example")
         self.assertEqual((rc, doc["google"]["state"]), (1, "unclear"))
         rc, doc = self.command("plain.example")
-        self.assertEqual((rc, doc["google"]["state"]), (1, "unclear"))
+        # a page with no SERP container is not a results page: the capture row is `incomplete` (ZAB-167), never a verdict
+        self.assertEqual((rc, doc["google"]["state"]), (1, "incomplete"))
 
     def test_captcha_stops_with_75_and_still_writes_both(self):
         rc, doc = self.command("captcha.example")
