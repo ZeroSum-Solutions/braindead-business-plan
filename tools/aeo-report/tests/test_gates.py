@@ -113,6 +113,12 @@ class GateTests(support.Case):
         def broken(html_path, pdf_path):
             raise RuntimeError("agent-browser not found on PATH")
         self.assertRejected("one_page", pdf=True, render=broken, reason="could not render")
+        # A page wider than its sheet would print shrunk to fit, hiding an overflow: refused before printing.
+        self.reset("one-page-wide")
+
+        def wide(html_path, pdf_path):
+            raise gates.PageTooWide("the page is 876px wide, wider than its 816px sheet; the printer would shrink it")
+        self.assertRejected("one_page", pdf=True, render=wide, where="check.html", reason="876px wide")
         # Without --pdf the gate is recorded as not run.
         self.reset("one-page-4")
         self.assertEqual(self.ok()["payload"]["gates"]["one_page"], "not_run")

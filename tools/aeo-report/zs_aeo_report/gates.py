@@ -210,8 +210,20 @@ def _tool(name):
     raise RuntimeError(f"{name} not found on PATH")
 
 
+class PageTooWide(RuntimeError):
+    """The page is wider than its sheet, so Chrome would shrink the print to fit and hide an overflow."""
+
+
+# The sheet's scrollable overflow, read with overflow:auto set for a moment: "<scrollWidth> <clientWidth>".
+_SHEET_WIDTH_JS = ("(() => { const s = document.querySelector('.sheet'); if (!s) return 'none'; const o = s.style.overflow; "
+                   "s.style.overflow = 'auto'; const r = s.scrollWidth + ' ' + s.clientWidth; s.style.overflow = o; "
+                   "return r; })()")
+
+
 def render_pdf(html_path, pdf_path, timeout=90):
-    """Print a local page to PDF with agent-browser in its own session; the session is always closed."""
+    """Print a local page to PDF with agent-browser in its own session; the session is always closed. Before printing,
+    the sheet must hold all its content (no horizontal overflow at a viewport wider than the 840px screen rule), so the
+    PDF is printed at 100% and the page count means what it says. Raises PageTooWide otherwise."""
     ab = _tool("agent-browser")
     session = f"zs-aeo-report-{os.getpid()}-{uuid.uuid4().hex[:8]}"
     url = "file://" + os.path.abspath(html_path)
@@ -224,7 +236,14 @@ def render_pdf(html_path, pdf_path, timeout=90):
 
     try:
         run("open", url)
+        run("set", "viewport", "1000", "1056")
         run("eval", "document.fonts.ready.then(() => document.fonts.status)")
+        m = re.search(r"(\d+) (\d+)", run("eval", _SHEET_WIDTH_JS))
+        if not m:
+            raise RuntimeError("could not measure the sheet")
+        scroll, client = int(m.group(1)), int(m.group(2))
+        if scroll > client + 1:
+            raise PageTooWide(f"the page is {scroll}px wide, wider than its {client}px sheet; the printer would shrink it")
         run("pdf", os.path.abspath(pdf_path))
     finally:
         subprocess.run([ab, "--session", session, "close"], capture_output=True, text=True, timeout=timeout)
@@ -246,6 +265,8 @@ def one_page(html_path, pdf_path, render=None, count=None):
     try:
         (render or render_pdf)(html_path, pdf_path)
         pages = (count or pdf_pages)(pdf_path)
+    except PageTooWide as e:
+        return [Failure("one_page", "check.html", str(e))], None
     except (OSError, RuntimeError, subprocess.SubprocessError, ValueError) as e:
         return [Failure("one_page", "check.pdf", f"could not render or count the PDF: {e}")], None
     if pages != 1:

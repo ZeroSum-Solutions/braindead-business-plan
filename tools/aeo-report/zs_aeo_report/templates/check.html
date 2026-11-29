@@ -8,9 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 $tokens
-/* New for the check (C10). .glow clips only the Test 1 seam to the sheet width (Test 1 clipped it with overflow on the
-   sheet, which C10 removes); the grid with one screenshot slot; the search rows in the idiom of .fix. */
-.glow{position:absolute;left:0;right:0;top:0;height:220px;clip-path:inset(0);pointer-events:none;z-index:0}
+/* New for the check (C10). .glow holds the Test 1 seam inside the sheet width (Test 1 clipped it with overflow on the
+   sheet, which C10 removes). It must clip layout too, not only paint: a seam wider than the sheet makes Chrome shrink
+   the whole print to fit. Then the grid with one screenshot slot and the search rows in the idiom of .fix. */
+.glow{position:absolute;left:0;right:0;top:0;height:220px;overflow:hidden;pointer-events:none;z-index:0}
 .block{margin-bottom:9px}
 .quotes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .say{font-size:12px;line-height:1.35;color:#d8d8d8}
