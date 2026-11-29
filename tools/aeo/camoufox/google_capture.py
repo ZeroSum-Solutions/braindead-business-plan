@@ -42,7 +42,7 @@ TEST_ONLY_ENV = ("ZS_GOOGLE_BUDGET_BIN", "ZS_GOOGLE_BUDGET_DIR", "ZS_GOOGLE_BUDG
 PINNED_BUDGET = "/Users/zerosum1/bin/zs-google-budget"   # Google runs never resolve the binary from PATH
 SCORED_STATES = ("answer", "no_ai_overview", "location_mismatch")   # only these rows can be skipped on resume
 JOB_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
-MAX_OTHER_ERRORS = 2   # two unscored rows in a row stop the job
+MAX_OTHER_ERRORS = 2   # two unscored rows in a row on one surface stop the job
 PROMPT_ID = re.compile(r"[a-z0-9-]+")
 
 # Selectors are heuristics: Google's markup moves. SS-014 owns the parser; this lane saves the evidence.
@@ -103,7 +103,30 @@ TAG_JS = """(mode) => {
   return true;
 }"""
 BLOCK_LEN_JS = """(s) => { const b = document.querySelector(s); return b ? (b.innerText || '').trim().length : -1; }"""
-EXPANDER_JS = """() => { const e = document.querySelector('[data-capture-expander]'); return e ? e.getAttribute('aria-expanded') : null; }"""
+# Google collapses the Overview with CSS only: the text length is the same collapsed and expanded. The rendered height of the
+# answer block, plus the element the bound expander controls when that element holds the block or sits inside it, shows the
+# difference. Each element is counted once and no ancestor is measured: growth anywhere else on the page (a banner, late
+# results) is not the answer expanding. `arg.id` is the aria-controls id of the BOUND control, or "" for any other control.
+BLOCK_HEIGHT_JS = """(arg) => { const b = document.querySelector(arg.s); if (!b) return -1;
+  const els = new Set([b]); const t = arg.id ? document.getElementById(arg.id) : null;
+  if (t && (t.contains(b) || b.contains(t))) els.add(t);
+  return Math.round([...els].reduce((n, e) => n + e.getBoundingClientRect().height, 0)); }"""
+# Read the control's own aria-expanded, hidden or not: Google hides the control once it is expanded, so a re-tag (visible
+# controls only) can no longer find it. `null` when the control is gone or never had the attribute.
+EXPANDED_OF_JS = """(e) => e.isConnected ? e.getAttribute('aria-expanded') : null"""
+# Fallback when the control was re-rendered: every control that points at the same target, visible or not. One that still
+# says "false" means the answer is still collapsed, so "false" wins over "true"; no flag at all is null.
+EXPANDED_BY_ID_JS = """(id) => { const v = [...document.querySelectorAll('[aria-controls]')]
+  .filter(c => c.getAttribute('aria-controls') === id).map(c => c.getAttribute('aria-expanded')).filter(x => x !== null);
+  return v.includes('false') ? 'false' : (v.includes('true') ? 'true' : null); }"""
+# The parser's "collapsed" check (zs_aeo/google.py overview_expander), run on the page before the row is saved: any control
+# bound to the tagged block that still says aria-expanded="false". Visibility is ignored, as the parser ignores it.
+COLLAPSED_JS = """() => { const el = document.querySelector('[data-capture="ai-answer"]'); if (!el) return false;
+  return [...document.querySelectorAll('[role="button"], button')]
+    .filter(c => (c.getAttribute('aria-label') || '').startsWith('Show more AI Overview') && !c.closest('a[href]'))
+    .filter(c => { const id = c.getAttribute('aria-controls'); const t = id ? document.getElementById(id) : null;
+      return el.contains(c) || (!!t && (t.contains(el) || el.contains(t))); })
+    .some(c => c.getAttribute('aria-expanded') === 'false'); }"""
 # Result cards: the innermost div.MjjYud inside the first #rso, at most 10, each with a title link (div.yuRUbf a h3). The
 # parser (zs_aeo/google.py result_cards) uses the same scope. There is no document-wide fallback.
 ORGANIC_JS = """() => { const rso = document.querySelector('#rso'); if (!rso) return [];
@@ -120,6 +143,9 @@ PROBE_JS = """() => ({
   form: !!document.querySelector('#captcha-form'),
   results: !!document.querySelector('#search, #rso'),
   jscheck: [...document.querySelectorAll('a[href*="/httpservice/retry/enablejs"]')].some(a => a.offsetParent !== null),
+  serp: !!document.querySelector('#search, #rso, #rcnt, #center_col'),
+  shell: [...document.querySelectorAll('noscript')].some(n => (n.textContent || '').indexOf('/httpservice/retry/enablejs') >= 0)
+    && !document.querySelector('#search, #rso') && ((document.body && document.body.innerText) || '').trim().length < 100,
   text: ((document.body && document.body.innerText) || '').slice(0, 3000)})"""
 UNUSUAL = re.compile(r"unusual traffic|our systems have detected", re.I)
 CONSENT_TEXT = re.compile(r"before you continue to google|before you continue", re.I)
@@ -163,18 +189,20 @@ def is_google_host(host):
     return host == "google.com" or host.endswith(".google.com")
 
 
-def classify_page(url, text, status=200, recaptcha=False, form=False, results=False, jscheck=False):
+def classify_page(url, text, status=200, recaptcha=False, form=False, results=False, jscheck=False, shell=False):
     """A stop state ('captcha', 'blocked', 'signin_redirect'), 'consent_wall', or None. Structure decides:
     the /sorry/ or /httpservice/retry path, 429, a reCAPTCHA iframe or sitekey (`recaptcha`), #captcha-form (`form`).
     The "unusual traffic" and consent phrases count only when the page has no results container (`results`).
-    Only a CAPTCHA trips the cooldown; any other 4xx, a 5xx or no response is `blocked`."""
+    Only a CAPTCHA trips the cooldown; any other 4xx, a 5xx or no response is `blocked`.
+    `jscheck` is a visible enablejs link; `shell` is Google's JS-check shell as it looks with JavaScript on (a <noscript>
+    refresh to enablejs, no results container, an empty body). Either one without results is the JS-check page: `blocked`."""
     u = urlsplit(url or "")
     host, path = (u.hostname or "").lower().rstrip("."), u.path or ""
     head = (text or "")[:3000]
     if (path.startswith("/sorry") or (path.startswith("/httpservice/retry") and not path.startswith("/httpservice/retry/enablejs"))
             or status == 429 or recaptcha or form or (not results and UNUSUAL.search(head))):
         return "captcha"   # every CAPTCHA signal wins over the JS-check "blocked" below
-    if path.startswith("/httpservice/retry/enablejs") or (jscheck and not results):
+    if path.startswith("/httpservice/retry/enablejs") or ((jscheck or shell) and not results):
         return "blocked"   # the JS-check page: not a CAPTCHA, never trips the budget
     if host == "accounts.google.com":
         return "signin_redirect"
@@ -245,14 +273,62 @@ def location_ok(cell, label):
     return not region or (bool(lregion) and region == lregion)
 
 
-def decide_state(page_state, has_answer, expand, loc_ok, stream_ok=True, nav_blocked=False):
+def decide_state(page_state, has_answer, expand, loc_ok, stream_ok=True, nav_blocked=False, surface="google_ai_overview",
+                 serp=False, collapsed=False, surface_ok=True):
+    """The row state. `no_ai_overview` needs the Overview surface, a SERP container on the page (`serp`) and no answer
+    block: a blank page, an error page or an AI Mode page without a block is `incomplete`, not "Google showed no Overview".
+    `collapsed`: a control bound to the block still says aria-expanded="false" at the last read. `surface_ok`: an AI Mode
+    page whose URL still says udm=50."""
     if page_state:
         return page_state
+    if not has_answer and not (surface == "google_ai_overview" and serp):
+        return "incomplete"
     if loc_ok is False:
         return "location_mismatch"
-    if "failed" in (expand.get("show_more"), expand.get("show_all")) or nav_blocked or not stream_ok:
+    if ("failed" in (expand.get("show_more"), expand.get("show_all")) or nav_blocked or not stream_ok or collapsed
+            or not surface_ok):
         return "incomplete"
     return "answer" if has_answer else "no_ai_overview"
+
+
+HEIGHT_EPS = 8   # px: a collapsed block that grew by less than this did not expand
+UNSCORED_STOP_STATES = ("incomplete", "consent_wall", "location_mismatch")
+
+
+def surface_ok(url, surface):
+    """False for an AI Mode page whose URL no longer carries udm=50 (the reload or a redirect dropped the surface)."""
+    if surface != "google_ai_mode":
+        return True
+    try:
+        return "50" in parse_qs(urlsplit(url or "").query).get("udm", [])
+    except ValueError:
+        return False
+
+
+def expand_outcome(bound, flag_before, flag_after, len_before, len_after, h_before=0, h_after=0):
+    """'clicked' or 'failed' for one click on an expand control. `flag_*` is the control's own aria-expanded (None when it
+    has none or is gone); `bound` is true for the control TAG_JS marked as bound to the answer block. The block's text
+    length cannot decide alone: Google collapses the Overview with CSS, so the text is the same collapsed and expanded.
+    - the block is gone or never settled (`len_after` < 0): failed.
+    - a BOUND control that said aria-expanded="false" and is readable after the click: the flip to "true" is success, no
+      flip is failed even if the text grew (a stuck control).
+    - any other control proves nothing by its flag, in either direction. Success needs growth of the answer: the text
+      length grew, or the measured height grew by more than HEIGHT_EPS."""
+    if len_after < 0:
+        return "failed"
+    if bound and flag_before == "false" and flag_after is not None:
+        return "clicked" if flag_after == "true" else "failed"
+    grew = (len_before >= 0 and len_after > len_before) or (h_before >= 0 and h_after > h_before + HEIGHT_EPS)
+    return "clicked" if grew else "failed"
+
+
+def count_unscored(counts, surface, state):
+    """Unscored rows in a row, per surface: Overview and AI Mode rows alternate in a two-surface job, so one counter would
+    be reset by the other surface's answer and never reach the stop. A `location_mismatch` row is unscored here (it
+    carries no answer) though it stays in SCORED_STATES for resume."""
+    out = dict(counts)
+    out[surface] = out.get(surface, 0) + 1 if state in UNSCORED_STOP_STATES else 0
+    return out
 
 
 def budget_outcome(state):
@@ -510,15 +586,22 @@ MAX_CHALLENGE_NAVS = 1   # each hop is a second request to Google and takes its 
 
 
 class NavGuard:
-    """One grant, one navigation. After the granted goto every top-level navigation is aborted and counted, except at
-    most MAX_CHALLENGE_NAVS Google JS-check hops: the same host's /search with the granted `q` (other params may
-    differ) or its /httpservice/retry/enablejs path."""
+    """One grant, one navigation. The first main-frame navigation request is the granted `goto`; from then on every
+    main-frame navigation is aborted and counted, except at most MAX_CHALLENGE_NAVS Google JS-check hops: the same host's
+    /search with the granted `q` and the same `udm` (other params may differ; a hop that drops or changes the surface is
+    not followed) or its /httpservice/retry/enablejs path. An allowed hop takes its own grant (`regrant`) first.
+
+    The guard closes on the first main-frame request, not when `goto` returns: a JS-check reload that arrives while `goto`
+    is still waiting needs a grant too. When `regrant()` runs inside `goto`, the wait for the grant can be 24 to 39 s
+    against the 30 s navigation timeout, so the row may end `incomplete`; it never ends with a request that has no grant.
+    HTTP 30x hops inside one request are not visible to routing and are not handled here."""
 
     def __init__(self, ctx, page, url="", regrant=lambda: True):
         self.open, self.blocked, self.extra = True, 0, 0
         self.regrant = regrant
         g = urlsplit(url)
         self.netloc, self.q = g.netloc.lower(), (parse_qs(g.query).get("q") or [""])[0]
+        self.udm = (parse_qs(g.query).get("udm") or [""])[0]
         page.route("**/*", self._route)
         ctx.on("page", self._new_page)
         self.page = page
@@ -529,11 +612,17 @@ class NavGuard:
             return False
         if u.path == "/httpservice/retry/enablejs":
             return True
-        return u.path == "/search" and (parse_qs(u.query).get("q") or [""])[0] == self.q
+        query = parse_qs(u.query)
+        return (u.path == "/search" and (query.get("q") or [""])[0] == self.q
+                and (query.get("udm") or [""])[0] == self.udm)
 
     def _route(self, route):
         req = route.request
-        if not self.open and req.is_navigation_request() and req.frame == self.page.main_frame:
+        if req.is_navigation_request() and req.frame == self.page.main_frame:
+            if self.open:
+                self.open = False   # the first main-frame navigation is the granted goto
+                route.continue_()
+                return
             if self.extra < MAX_CHALLENGE_NAVS and self.allowed(req.url) and self.regrant():
                 self.extra += 1
                 route.continue_()
@@ -559,6 +648,8 @@ class Guard:
     """Re-checks the page for a stop state; once tripped it stays tripped."""
 
     def __init__(self, page, status):
+        """`status`: the HTTP status of the page, or a callable that returns the status of the latest main-frame
+        navigation (the JS-check reload is judged by its own response, not the first one)."""
         self.page, self.status, self.latched = page, status, None
 
     def check(self):
@@ -567,9 +658,10 @@ class Guard:
         try:
             p = self.page.evaluate(PROBE_JS)
         except Exception:
-            p = {"recaptcha": False, "form": False, "results": False, "jscheck": False, "text": ""}
-        state = classify_page(self.page.url, p["text"], self.status, p["recaptcha"], p["form"], p["results"],
-                              p.get("jscheck", False))
+            p = {"recaptcha": False, "form": False, "results": False, "jscheck": False, "shell": False, "text": ""}
+        status = self.status() if callable(self.status) else self.status
+        state = classify_page(self.page.url, p["text"], status, p["recaptcha"], p["form"], p["results"],
+                              p.get("jscheck", False), p.get("shell", False))
         if state in STOP_STATES:
             self.latched = state
         return state
@@ -581,7 +673,7 @@ def wait_past_jscheck(page, settle_ms):
     while time.monotonic() < deadline:
         try:
             p = page.evaluate(PROBE_JS)
-            if p["results"] or not p["jscheck"]:
+            if p["results"] or not (p["jscheck"] or p.get("shell")):
                 return
         except Exception:
             pass   # mid-navigation
@@ -618,45 +710,80 @@ def tag_answer_block(page, surface):
     return last, ("unstable" if seen else "none")
 
 
-def settled_len(page):
-    """Length of the tagged block's text once it stops changing; -1 for no block, -2 when it never settles."""
+def block_metrics(page, ctl=""):
+    """(text length, rendered height) of the tagged block; (-1, -1) when there is no block. `ctl` is the aria-controls id of
+    the bound expander, or "" for any other control (see BLOCK_HEIGHT_JS)."""
+    return (page.evaluate(BLOCK_LEN_JS, AI_BLOCK), page.evaluate(BLOCK_HEIGHT_JS, {"s": AI_BLOCK, "id": ctl}))
+
+
+def settled_metrics(page, ctl=""):
+    """(text length, height) once the TEXT stops changing; (-1, -1) for no block, (-2, -2) when the text never settles.
+    The height is sampled after that and never vetoes a click: a height that is still moving is read as it is, and
+    expand_outcome decides from the flag first."""
     try:
         last = page.evaluate(BLOCK_LEN_JS, AI_BLOCK)
         for _ in range(8):
             page.wait_for_timeout(500)
             cur = page.evaluate(BLOCK_LEN_JS, AI_BLOCK)
             if cur == last:
-                return cur
+                return cur, page.evaluate(BLOCK_HEIGHT_JS, {"s": AI_BLOCK, "id": ctl})
             last = cur
     except Exception:
-        return -1
-    return -2
+        return (-1, -1)
+    return (-2, -2)
+
+
+def read_expanded(page, handle, ctl):
+    """The control's aria-expanded after the click: read from the element itself (Google hides it once expanded, so the
+    visible-only re-tag cannot find it), or by its aria-controls target when it was re-rendered. None when unreadable."""
+    value = None
+    try:
+        value = handle.evaluate(EXPANDED_OF_JS)
+    except Exception:
+        pass
+    if value is None and ctl:
+        try:
+            value = page.evaluate(EXPANDED_BY_ID_JS, ctl)
+        except Exception:
+            pass
+    return value
 
 
 def click_expand(page, selector, mode="overview"):
-    """'clicked' | 'absent' | 'failed' for the first VISIBLE control that matches and is not inside a link.
+    """'clicked' | 'absent' | 'failed' for ONE visible control that matches and is not inside a link.
 
-    'clicked' means it worked: the block's text grew and settled, and the Overview's own expander (the one bound to the
-    block) now says aria-expanded="true" when it still exists. A click that changes nothing is 'failed'."""
+    When the Overview's own expander (the control TAG_JS bound to the block) is visible, only that one is clicked; an
+    in-block "Show more" is clicked only when there is no visible bound expander. 'clicked' means it worked (expand_outcome):
+    the bound control's aria-expanded flipped to "true", or, for any other control, the answer's text or height grew. Google
+    expands the Overview with CSS only, so the text length alone proves nothing. A click that changes nothing is 'failed'."""
     try:
+        cands = []
         for loc in page.locator(selector).all():
             if not loc.is_visible() or loc.evaluate("e => !!e.closest('a[href]')"):
                 continue
-            try:
-                bound = loc.get_attribute("data-capture-expander") is not None
-                before = page.evaluate(BLOCK_LEN_JS, AI_BLOCK)
-                loc.click(timeout=4000)
-                page.wait_for_timeout(800)
-                after = settled_len(page)
-                page.evaluate(TAG_JS, mode)   # the click can re-render the block and its expander
-                if after < 0 or after <= before:
-                    return "failed"
-                if bound and page.evaluate(EXPANDER_JS) not in (None, "true"):
-                    return "failed"
-                return "clicked"
-            except Exception:
-                return "failed"
-        return "absent"
+            cands.append((loc, loc.get_attribute("data-capture-expander") is not None))
+        pick = next((c for c in cands if c[1]), cands[0] if cands else None)
+        if pick is None:
+            return "absent"
+        loc, bound = pick
+        try:
+            handle = loc.element_handle(timeout=2000)
+            flag_before, target = handle.get_attribute("aria-expanded"), handle.get_attribute("aria-controls") or ""
+            ctl = target if bound else ""   # only the bound control's target is measured
+            len_before, h_before = block_metrics(page, ctl)
+            loc.click(timeout=4000)
+            page.wait_for_timeout(800)
+            len_after, h_after = settled_metrics(page, ctl)
+            flag_after = read_expanded(page, handle, target)   # before the re-tag: that keeps visible controls only
+            for _ in range(6):   # the flip can land a moment after the layout settles
+                if not bound or flag_before != "false" or flag_after in (None, "true"):
+                    break
+                page.wait_for_timeout(250)
+                flag_after = read_expanded(page, handle, target)
+            page.evaluate(TAG_JS, mode)   # the click can re-render the block and its expander
+            return expand_outcome(bound, flag_before, flag_after, len_before, len_after, h_before, h_after)
+        except Exception:
+            return "failed"
     except Exception:
         return "failed"
 
@@ -737,7 +864,7 @@ def empty_row(state="incomplete"):
     return {"state": state, "answer": "", "complete": False, "text": "", "links": [], "places": [],
             "organic": [], "location_label": "", "location_ok": True,
             "expanded": {"show_more": "absent", "show_all": "absent", "places_scrolled": False},
-            "shot": None, "crop": None, "html": None, "signed_in": False}
+            "shot": None, "crop": None, "html": None, "url": "", "signed_in": False}
 
 
 def loud(msg):
@@ -762,22 +889,35 @@ def capture_one(browser, url, cell, run, names, surface, close=lambda state: Non
     ctx = new_context(browser)
     try:
         page = ctx.new_page()
+        latest = {"status": 0}   # HTTP status of the latest main-frame document response
+
+        def on_response(r):
+            try:
+                if r.request.is_navigation_request() and r.frame == page.main_frame:
+                    latest["status"] = r.status
+            except Exception:
+                pass
+
+        page.on("response", on_response)
         nav = NavGuard(ctx, page, url, regrant)
         resp = page.goto(url, wait_until="domcontentloaded", timeout=30000)
         nav.lock()
+        if resp and not latest["status"]:
+            latest["status"] = resp.status
         settle = int(os.environ.get("ZS_CAPTURE_SETTLE_MS", "2500"))
         page.wait_for_timeout(settle)
         try:
-            maybe_js = bool(page.evaluate(PROBE_JS)["jscheck"])   # the visible JS-check state, not a <noscript> link
+            probe = page.evaluate(PROBE_JS)   # a visible JS-check link, or the shell: noscript refresh, no results, empty body
+            maybe_js = bool(probe["jscheck"] or probe.get("shell"))
         except Exception:
             maybe_js = True   # the page was mid-navigation
         if nav.extra or maybe_js:
             wait_past_jscheck(page, settle)
             page.wait_for_timeout(settle)   # then settle as for a normal load
         row = empty_row()
-        guard = Guard(page, resp.status if resp else 0)
+        guard = Guard(page, lambda: latest["status"])
         expand, tag_status, answer, loc_ok = row["expanded"], "ok", "", None
-        stop = None
+        stop, collapsed, serp = None, False, False
 
         def look():
             nonlocal stop
@@ -805,6 +945,17 @@ def capture_one(browser, url, cell, run, names, surface, close=lambda state: Non
                 answer = (page.locator(AI_BLOCK).first.inner_text(timeout=4000) or "").strip() or answer
                 row["links"] = [h for h in page.locator(AI_BLOCK).first.locator("a").evaluate_all(
                     "els => els.map(e => e.href)") if h.startswith("http") and not is_google_host(urlsplit(h).hostname)]
+            if surface == "google_ai_overview" and page.locator(AI_BLOCK).count() > 0:
+                if expand["show_more"] == "clicked":
+                    page.wait_for_timeout(700)   # a control can flip and then collapse again
+                try:   # the parser's check: a control bound to the block that still says aria-expanded="false"
+                    collapsed = bool(page.evaluate(COLLAPSED_JS))
+                except Exception:
+                    collapsed = True
+            try:
+                serp = bool(page.evaluate(PROBE_JS).get("serp"))   # a SERP container: #search, #rso, #rcnt or #center_col
+            except Exception:
+                serp = False
             row["places"], row["organic"] = read_places(page), read_organic(page)
             row["location_label"] = read_location_label(page, text)
             row["text"], row["answer"] = text, answer
@@ -815,11 +966,23 @@ def capture_one(browser, url, cell, run, names, surface, close=lambda state: Non
                 row["text"] = page.inner_text("body", timeout=3000)[:20000]
             except Exception:
                 pass
+        try:
+            row["url"] = page.url   # where the page ended up: a JS-check shell or a redirect shows here
+        except Exception:
+            row["url"] = ""
+        on_surface = surface_ok(row["url"], surface)
+        row["state"] = decide_state(stop, bool(row["answer"]), expand, loc_ok, tag_status not in ("unstable", "unbounded"),
+                                    nav.blocked > 0, surface, serp, collapsed, on_surface)
+        row["complete"] = row["state"] == "answer"
         if tag_status == "unbounded":
             row["tag"] = "unbounded"
-        row["state"] = decide_state(stop, bool(row["answer"]), expand, loc_ok, tag_status not in ("unstable", "unbounded"),
-                                    nav.blocked > 0)
-        row["complete"] = row["state"] == "answer"
+        elif row["state"] == "incomplete":   # why, when it is one of these
+            if not row["answer"] and not stop and not (surface == "google_ai_overview" and serp):
+                row["tag"] = "no_results"
+            elif not on_surface:
+                row["tag"] = "surface_mismatch"
+            elif collapsed:
+                row["tag"] = "collapsed"
         row["location_ok"] = True if loc_ok is None else loc_ok
         close(row["state"])   # finalize the grant first
         errs = []
@@ -911,7 +1074,7 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
     except ResumeError as e:
         loud(f"resume state unreadable, nothing taken: {e}")
         return EX_FAIL
-    other_errors, token, closed, close_ok, write_failed = 0, None, [True], [True], [False]
+    unscored, token, closed, close_ok, write_failed = {}, None, [True], [True], [False]   # unscored: per surface
 
     def flush(s):
         doc = {"date": date, "engine": s,
@@ -1017,7 +1180,7 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                 attempt("observation", lambda: run.append(
                     {"engine": s, "run": run_no, "captured_at": row["captured_at"], "id": p["id"], "q": p["q"],
                      "state": row["state"], "signed_in": False, "expanded": row["expanded"], "shot": row["shot"],
-                     "html": row["html"]}), errs)
+                     "html": row["html"], "url": row.get("url", "")}), errs)
                 write_failed[0] = write_failed[0] or bool(errs) or bool(row.get("write_errors"))
                 token = None
                 if not close_ok[0]:
@@ -1032,9 +1195,9 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                 if row["state"] in STOP_STATES:
                     print(f"{row['state']}: stopping (budget not tripped)", file=out)
                     return EX_STOP
-                other_errors = other_errors + 1 if row["state"] in ("incomplete", "consent_wall") else 0
-                if other_errors >= MAX_OTHER_ERRORS:
-                    print("two unscored rows in a row; stopping", file=out)
+                unscored = count_unscored(unscored, s, row["state"])
+                if unscored[s] >= MAX_OTHER_ERRORS:
+                    print(f"two unscored {s} rows in a row; stopping", file=out)
                     return EX_FAIL
     except Terminated:
         print("SIGTERM: closing the open grant and stopping", file=out)
