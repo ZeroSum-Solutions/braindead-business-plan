@@ -7,7 +7,10 @@ import type { IsoTimestamp, Project } from "./types";
  * Methods return Promises so an IndexedDB or server adapter can replace the C1 ones unchanged.
  */
 export interface ProjectStore {
-  /** Validates and writes the project. Rejects with a StoreError and writes nothing on failure. */
+  /**
+   * Validates and writes the project. Rejects with a StoreError and writes nothing on failure,
+   * including when the entry it would replace is unreadable or holds another project.
+   */
   save(project: Project): Promise<void>;
   /** The stored project, or null when no project has this id. Rejects when the entry is unreadable. */
   load(id: string): Promise<Project | null>;
@@ -72,8 +75,16 @@ export class KeyValueProjectStore implements ProjectStore {
     } catch (error) {
       throw new StoreError(`Project not saved, it is invalid: ${errorMessage(error)}`, { cause: error });
     }
+    // Overwrite only a readable entry of this same project: a corrupt entry, another schema or
+    // another project's data under this key keeps its bytes, so nothing is lost silently.
+    const key = projectKey(id);
+    const existing = this.#storage.getItem(key);
+    if (existing !== null) {
+      const stored = this.#decode(key, existing);
+      if (stored.id !== id) throw new StoreError(`Project ${id} not saved: entry ${key} holds project ${stored.id}`);
+    }
     try {
-      this.#storage.setItem(projectKey(id), text);
+      this.#storage.setItem(key, text);
     } catch (error) {
       const reason = isQuotaError(error) ? "browser storage is full" : errorMessage(error);
       throw new StoreError(`Project ${id} not saved: ${reason}`, { cause: error });
