@@ -7,10 +7,15 @@
  * - event-handler attributes (on*) are removed;
  * - URL attributes keep only "#fragment", data: URLs of image, video, audio or font types,
  *   and blob: URLs; srcset and ping are removed;
+ * - links (`<a>` and `<area>`, HTML or SVG) lose `href` and `xlink:href` entirely: a srcdoc
+ *   document resolves even "#fragment" against the app URL, so a click would load the app in
+ *   the frame. `<use href="#id">` keeps its fragment;
  * - CSS in <style> and style attributes loses @import and non-data url() values (best effort:
  *   the preview CSP and the SVG image mode block remote loads in any case);
- * - comments, invalid XML names and characters XML cannot hold are removed, so the snapshot
- *   serialises to well-formed XHTML.
+ * - comments and invalid XML names are removed, and characters XML cannot hold become U+FFFD,
+ *   so the snapshot serialises to well-formed XHTML. Replacing (not deleting) a character keeps
+ *   raw text such as `</sty\u000ble>` from turning into a real end tag when the srcdoc is
+ *   parsed again.
  *
  * Both consumers add their own hard boundary on top: the preview iframe is sandboxed with no
  * permissions and a `default-src 'none'` CSP; the snapshot is an SVG image, which browsers render
@@ -99,8 +104,11 @@ export function sanitizeCss(css: string): string {
 }
 
 function stripInvalidXmlChars(value: string): string {
-  return value.replace(XML_INVALID_CHARS, "");
+  return value.replace(XML_INVALID_CHARS, "\uFFFD");
 }
+
+/** Elements that navigate when clicked: they keep no href at all. */
+const LINK_ELEMENTS = new Set(["a", "area"]);
 
 function sanitizeAttributes(element: Element): void {
   for (const attribute of [...element.attributes]) {
@@ -112,7 +120,8 @@ function sanitizeAttributes(element: Element): void {
       name === "xmlns" ||
       name.startsWith("xmlns:") ||
       !XML_NAME.test(attribute.name) ||
-      (URL_ATTRIBUTES.has(name) && !isAllowedUrl(value))
+      (URL_ATTRIBUTES.has(name) && !isAllowedUrl(value)) ||
+      (LINK_ELEMENTS.has(element.localName) && (name === "href" || name === "xlink:href"))
     ) {
       element.removeAttributeNode(attribute);
       continue;
