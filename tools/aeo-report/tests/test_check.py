@@ -358,3 +358,13 @@ class CheckTests(support.Case):
         self.reset("hostile-2")
         with mock.patch.object(check, "SAMPLE_NOTE", "Dated sample, answers always change."):
             self.assertRejected("claim_lint", reason="'always'")
+
+    def test_check_json_must_be_json_safe(self):
+        # The contract's validate will refuse values JSON changes; the builder refuses them first, as `contract`.
+        for bad in ({"x": float("nan")}, {"x": float("inf")}, {"x": (1, 2)}, {1: "x"}, {"x": "\ud800"}, {"x": b"1"}):
+            with self.assertRaises(inputs.Refused) as cm:
+                check.json_text(bad)
+            self.assertEqual(cm.exception.failures[0].gate, "contract")
+        self.assertEqual(json.loads(check.json_text({"x": [1, "é"]})), {"x": [1, "é"]})
+        doc = self.ok()
+        self.assertEqual(json.loads(json.dumps(doc, allow_nan=False)), doc)

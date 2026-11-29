@@ -375,6 +375,19 @@ def wrap_envelope(job_id, payload, *, digest, subject, run, evidence_items):
                              limits=list(LIMITS), evidence=evidence_items, draft_release_files=[])
 
 
+def json_text(doc):
+    """check.json as text. Refuses (gate `contract`) a document that JSON would change or cannot hold: NaN or Infinity,
+    a tuple, a non-string key, a lone surrogate."""
+    try:
+        text = json.dumps(doc, indent=1, ensure_ascii=False, allow_nan=False) + "\n"
+        text.encode("utf-8")
+    except (ValueError, TypeError, UnicodeEncodeError) as e:
+        refuse("contract", "check.json", f"not JSON-safe: {type(e).__name__}")
+    if json.loads(text) != doc:
+        refuse("contract", "check.json", "not JSON-safe: a tuple, a non-string key or another value JSON changes")
+    return text
+
+
 def _evidence_items(runs, shot):
     items = []
     for n in (1, 2):
@@ -498,13 +511,14 @@ def build(subject_path, run_dirs, tmp, root, pdf=False, named_homefacts=(), rend
                             evidence_items=_evidence_items(runs, shot))
     except contract.ContractError as e:
         refuse("contract", "check.json", str(e)[:200])
+    text = json_text(doc)
     lint = gates.lint_json(doc, EXEMPT_KEYS)
     if lint:
         raise Refused(lint)
     for n in (1, 2):
         if not runs[n]["sealed"].unchanged():
             refuse("sealed_run", f"run{n}", "the sealed run changed during the build")
-    (tmp / "check.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (tmp / "check.json").write_text(text, encoding="utf-8")
     return doc, [n for n in OUT_NAMES if (tmp / n).exists()]
 
 
