@@ -63,11 +63,14 @@ zs-business.
 
 **Prices for solo operators (ZAB-7):** agency Launch Kit **$1,500** one-off (site, portfolio, booking,
 AEO setup, social profiles); founding price **$750** for the first 3 clients in exchange for case-study
-rights (⚠ whether free build clients use these slots is open, ZAB-53); Care plan **$99/month**. Self-serve in three tiers: **Solo $49, Pro $99, Enterprise $499 a
-month** (the Enterprise figure is confirmed before it is published; the room said "500"), set by business size, features, seats and departments, with usage limits on image generation
-and agents. Meagan dissents: self-serve at $37 or less. No free trial: a 14-day money-back promise, no questions
-asked, and the account data is deleted on refund. The first month is the tier price. Devin drafts the
-tier limits (usage, seats, departments) by Dec 1.
+rights (⚠ whether free build clients use these slots is open, ZAB-53); Care plan **$99/month**. Self-serve prices follow zs-business `plans.ts`, the one price source (ZSB-81 D-2,
+zs-business PR #145; Devin chose this set on 2026-11-28, ZAB-122): **Solo $49, Studio $99, Pro $199 a
+month**, annual and founding prices as in `plans.ts`; Enterprise is an agency quote. Tiers are set by business
+size, features, seats and departments, with usage limits on image generation and agents. Meagan dissents:
+self-serve at $37 or less. Sign-up needs a verified email and no card; paid features start with a 14-day
+trial that needs a card, once per tenant. No money-back at launch; a person runs each refund, and a refund
+never deletes data. The first month is the tier price. Devin drafts the tier limits (usage, seats,
+departments) by Dec 1.
 
 Price ladder for established businesses (sales kit of 2026-11-10, kept):
 $1,000 read-only check → website audit from $1,500 → assessment from $2,500 → first workflow from
