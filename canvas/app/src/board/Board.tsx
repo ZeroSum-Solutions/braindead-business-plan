@@ -229,7 +229,14 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
     }, 0);
   }, [reconcile]);
 
-  useEffect(() => () => clearTimeout(reconcileTimer.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(reconcileTimer.current);
+      // StrictMode runs this cleanup and mounts again; a stale id would block every later reconcile.
+      reconcileTimer.current = undefined;
+    },
+    [],
+  );
 
   // Artboards added, removed or renamed outside the board reach the scene here.
   useEffect(() => {
