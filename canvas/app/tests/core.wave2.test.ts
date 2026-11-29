@@ -2,13 +2,22 @@ import { describe, expect, it } from "vitest";
 import { assetRef, assetRefsInHtml, parseAssetRef } from "../src/core/assetRef";
 import { ASSET_URI_SCHEMES, META_KEY_PATTERN, parseProject, ProjectParseError } from "../src/core/parse";
 import { createLocalProjectStore } from "../src/core/store.local";
+import { createMemoryProjectStore, MemoryStorage } from "../src/core/store.memory";
 import type { Asset, Job, Project, Version } from "../src/core/types";
 import { fixtureProject } from "./helpers";
 
-/** Saves through the localStorage adapter and loads in a fresh store, as a reload does. */
+/**
+ * Saves through both store adapters (memory and localStorage), each time loading in a fresh store
+ * as a reload does, and returns the localStorage copy after checking both copies match.
+ */
 async function reload(project: Project): Promise<Project | null> {
+  const storage = new MemoryStorage();
+  await createMemoryProjectStore(storage).save(project);
+  const fromMemory = await createMemoryProjectStore(storage).load(project.id);
   await createLocalProjectStore().save(project);
-  return createLocalProjectStore().load(project.id);
+  const fromLocal = await createLocalProjectStore().load(project.id);
+  expect(fromMemory).toStrictEqual(fromLocal);
+  return fromLocal;
 }
 
 function expectRejected(input: unknown, path: RegExp) {
