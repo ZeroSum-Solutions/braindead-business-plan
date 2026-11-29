@@ -823,7 +823,7 @@ class BrowserTests(Server):
         self.assertEqual((doc["google"]["state"], doc["google"]["indexed"], doc["google"]["count"]), ("indexed", True, 1240))
         self.assertEqual(doc["google"]["sample"], ["https://indexed.example/", "https://www.indexed.example/about"])
         self.assertEqual((doc["bing"]["state"], doc["bing"]["indexed"]), ("indexed", True))
-        self.assertEqual(self.used(), 1)
+        self.assertEqual(self.used(), 2)   # a row holds two grants: the page and a spare for a JS-check reload
         self.assertEqual([p for p, *_ in Handler.log if p == "/search"], ["/search"])
         self.assertTrue(all(c is None for _, _, c, _ in Handler.log))   # no cookies sent, ever
 
@@ -832,7 +832,7 @@ class BrowserTests(Server):
         self.assertEqual(rc, 0)
         self.assertEqual((doc["google"]["state"], doc["google"]["indexed"]), ("not_indexed", False))
         self.assertEqual((doc["bing"]["state"], doc["bing"]["indexed"]), ("not_indexed", False))
-        self.assertEqual(self.used(), 1)
+        self.assertEqual(self.used(), 2)   # a row holds two grants: the page and a spare for a JS-check reload
 
     def test_snippet_and_non_serp_pages_are_unclear(self):
         rc, doc = self.command("snippet.example")
@@ -846,7 +846,7 @@ class BrowserTests(Server):
         self.assertEqual(rc, 75)
         self.assertEqual(doc["google"]["state"], "captcha")
         self.assertIn("bing", doc)
-        self.assertEqual(self.used(), 1)
+        self.assertEqual(self.used(), 2)   # a row holds two grants: the page and a spare for a JS-check reload
 
 
 if __name__ == "__main__":
