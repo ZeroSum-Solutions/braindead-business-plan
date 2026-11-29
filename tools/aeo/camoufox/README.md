@@ -35,14 +35,22 @@ Rules:
   the page has no `#search` or `#rso` results container. Any other 4xx, a 5xx, no response or a redirect to `accounts.google.com`
   writes the row and exits 75 without tripping. The page is re-checked after every expand click.
 - A consent wall is not clicked through. A failed expand click, a blocked navigation or an answer that never stops
-  streaming is `incomplete`; no Overview is `no_ai_overview`.
+  streaming is `incomplete`. `no_ai_overview` needs all three: the Overview surface, a SERP container on the page
+  (`#search`, `#rso`, `#rcnt` or `#center_col`) and no answer block. A blank page, an error page or an AI Mode page without
+  an answer block is `incomplete` with `tag: "no_results"`. Known gap: a shell that pre-renders an empty `#search` still
+  passes the SERP check; the parser rejects it. The real zero-result page shape has not been observed.
 - An expand click is `clicked` only when it worked. Google collapses the Overview with CSS, so the answer text is the same
-  collapsed and expanded and its length proves nothing. The control's own `aria-expanded` is read straight after the click
-  (Google hides the control once it is expanded): a flip from `"false"` to `"true"` is success; a bound control that stays
-  `"false"` is `failed` even if the text grew. A control without that attribute counts when the block's text or rendered
-  height grew. A click that changes nothing is `failed`.
-- Two unscored rows (`incomplete` or `consent_wall`) in a row on the same surface stop the job (exit 1). The count is per
-  surface, so an AI Mode answer does not reset the Overview count.
+  collapsed and expanded and its length proves nothing. Only the control bound to the answer block (`aria-controls` points at
+  it) proves a click by its `aria-expanded`: a flip from `"false"` to `"true"` is success, and one that stays `"false"` is `failed`
+  even if the text grew. Any other control proves nothing by its flag, in either direction: it counts only when the
+  answer's text or rendered height grew. Height is measured on the answer block and on the bound control's target, each
+  element once and no ancestor. The bound expander is clicked first; an in-block "Show more" only when no bound expander is
+  visible. A click that changes nothing is `failed`. At the last read, a bound expander that still says
+  `aria-expanded="false"` makes the row `incomplete` with `tag: "collapsed"` (the parser's `overview_expander` rule).
+- Two unscored rows (`incomplete`, `consent_wall` or `location_mismatch`) in a row on the same surface stop the job (exit
+  1). The count is per surface, so an AI Mode answer does not reset the Overview count. `location_mismatch` stays a scored
+  state for resume. `raw-mode.json` has an empty AI Mode location label, so a local-cell job that includes AI Mode may now
+  exit 1 after two prompts. That is the correct fail-closed result.
 - Every row carries `url`, the page the browser ended on, and so does its observation line: a JS-check shell or a redirect
   shows there.
 - Google runs use `/Users/zerosum1/bin/zs-google-budget` (never PATH) and refuse the test-only variables, even when empty (`ZS_GOOGLE_BUDGET_*`, `ZS_CAPTURE_*`). `--search-url` accepts only
@@ -54,7 +62,13 @@ Exit codes: 0 done, 75 budget, CAPTCHA, block or sign-in stop, 2 bad arguments, 
 Google's JS-check page (a noscript refresh to `/httpservice/retry/enablejs`, then a script reload of `/search`) is
 followed: the guard lets at most 1 extra top-level navigation through, only to the same host's `/search` with the
 granted `q` or to the enablejs path, and everything else is aborted. The extra navigation is a second request, so it takes
-its own grant: a JS-check that reloads costs 2 grants, one that never reloads costs 1. If the page is still the JS-check page
+its own grant: a JS-check that reloads costs 2 grants, one that never reloads costs 1 (on 2026-11-28 evening every real
+capture drew 2: the JS-check shell, then the reload). The reload must keep the surface: a `/search` hop whose `udm` differs
+from the granted URL is aborted with no grant, and an AI Mode page that ends without `udm=50` is `incomplete` with
+`tag: "surface_mismatch"`. The guard closes on the first top-level navigation, so a second one needs its own grant even
+while `goto` is still waiting; that wait can take 24 to 39 s against the 30 s navigation timeout, so the row may end
+`incomplete`, never with a request that has no grant. The page is judged by the HTTP status of the latest top-level
+document response (the reload's own), not the first. If the page is still the JS-check page
 afterwards, the row is `blocked`: exit 75, no budget trip. The page counts as the JS-check page when it shows a visible
 enablejs link, or when it is the shell as it looks with JavaScript on: a `<noscript>` refresh to enablejs, no `#search` or
 `#rso`, and an empty body (a real results page carries the same noscript, so the noscript alone is no signal).
