@@ -1,4 +1,3 @@
-import { parseAssetRef } from "./assetRef";
 import {
   PROJECT_SCHEMA,
   type Artboard,
@@ -49,10 +48,14 @@ const ASSET_KINDS: readonly AssetKind[] = ["image", "video", "audio", "html", "f
 const JOB_STATUSES: readonly JobStatus[] = ["queued", "running", "done", "failed", "cancelled"];
 
 /**
- * URI schemes an Asset.uri may use. Anything else (http:, javascript:, file:, a bare path) is
- * rejected, so a consumer never has to guess what a stored uri can be.
+ * URI schemes an Asset.uri may use. Anything else (http:, blob:, javascript:, file:, a bare path)
+ * is rejected, so a consumer never has to guess what a stored uri can be.
+ * - `https:` a link, for example a reference page;
+ * - `data:` bytes inline (keep them small: the browser store holds a few MB);
+ * - `mish:<projectId>/<relPath>` a Mish media output, with no host; the server resolves it to bytes.
+ * `asset:` is for artboard HTML only, and a stored `blob:` URL is dead after a reload.
  */
-export const ASSET_URI_SCHEMES = ["https:", "data:", "blob:", "asset:"] as const;
+export const ASSET_URI_SCHEMES = ["https:", "data:", "mish:"] as const;
 export type AssetUriScheme = (typeof ASSET_URI_SCHEMES)[number];
 
 /** Meta keys: `<namespace>:<name>`, one lower-case namespace per slice, for example `refs:pinnedAt`. */
@@ -192,6 +195,21 @@ function httpsUrl(value: unknown, path: string): string {
   return s;
 }
 
+/** A Mish output reference: `mish:<projectId>/<relPath>`, relPath made of plain path segments. */
+const MISH_PROJECT_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
+const MISH_SEGMENT = /^[^\u0000-\u0020\u007f/\\?#%]+$/;
+
+export function isMishUri(value: string): boolean {
+  if (!value.startsWith("mish:")) return false;
+  const [projectId, ...segments] = value.slice("mish:".length).split("/");
+  return (
+    projectId !== undefined &&
+    MISH_PROJECT_ID.test(projectId) &&
+    segments.length > 0 &&
+    segments.every((segment) => segment !== "." && segment !== ".." && MISH_SEGMENT.test(segment))
+  );
+}
+
 /** An Asset.uri: non-empty, with a scheme from ASSET_URI_SCHEMES and a well-formed body. */
 function assetUri(value: unknown, path: string): string {
   const s = nonEmpty(value, path);
@@ -201,9 +219,7 @@ function assetUri(value: unknown, path: string): string {
     fail(path, `must use one of ${ASSET_URI_SCHEMES.join(", ")} (got ${describe(s)})`);
   }
   if (scheme === "https:") return httpsUrl(s, path);
-  const wellFormed =
-    s === s.trim() &&
-    (scheme === "data:" ? /^data:[^,]*,/i.test(s) : scheme === "blob:" ? s.length > scheme.length : parseAssetRef(s) !== null);
+  const wellFormed = scheme === "data:" ? s === s.trim() && /^data:[^,]*,/i.test(s) : isMishUri(s);
   if (!wellFormed) fail(path, `is not a well-formed ${scheme} URI (got ${describe(s)})`);
   return s;
 }

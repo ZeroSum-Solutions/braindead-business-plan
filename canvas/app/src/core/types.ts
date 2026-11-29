@@ -4,6 +4,8 @@
  * This file is the contract between C1 and the wave 2 slices (ZAB-23, ZAB-24, ZAB-26a).
  * Changes are append-only: add optional fields or new union members; never rename, remove or
  * narrow an existing field. A breaking change needs a new schema string and a migration.
+ * One accepted exception (ZAB-177, before any stored project had assets): Asset.uri was narrowed
+ * to the schemes in ASSET_URI_SCHEMES (parse.ts).
  */
 
 export const PROJECT_SCHEMA = "zs.canvas.project/1";
