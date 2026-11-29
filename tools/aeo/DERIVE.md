@@ -95,18 +95,42 @@ by `id`:
 
 Folders are 0700, files 0600.
 
-## Pins, word for word
+## Pins and rulings, word for word
 
-From brief 6.4 ([pin] items) and the master rulings. The master confirmed them; they are part of `zs.aeo.derive/1`.
+Copied from the ZAB-169 brief (section 6.4, which holds the synthesis 2B text and the [pin] items) and from the
+master's rulings of 2026-11-28. The master confirmed the pins; they are part of `zs.aeo.derive/1`. Where a ruling and
+6.4 differ, the ruling wins: ruling (c) adds `state` and `tag` in spite of 6.4 "add no other field". Section and line
+references (queue.py:57 and the like) point at the code as the brief read it.
 
+### Brief 6.4
+
+- CLI: `python3 -m zs_aeo.derive (--run <sealed run dir> | --job <job_id>) --cell-dir <cell dir> [--out <derived root>]
+  [--force] [--dry-run]`. Provide `add_arguments(ap)` and `main(args)` like queue.py:1163-1179, plus a `__main__`
+  block, so ZAB-161b registers `derive` in cli.py without a rewrite. Exit 0 ok or skipped; 1 refusal or error; 2 usage.
 - [pin] `--out` is the derived root; the tool appends `<run_id>/`. Default `<cell dir>/derived`. `--dry-run` prints the
   plan (target dir, subjects, rows per surface, capture_dates) and writes nothing.
+- Order: resolve the root (`evidence.root()`); `evidence.verify(run_dir)` must return [] (unsealed or mismatch: exit 1,
+  nothing written); check `--out`; read and validate every input; build everything in a staging dir beside the target;
+  write `derive.json` last; rename the staging dir into place. Any failure removes the staging dir and exits 1.
+- Refuse `--out` when it, or any parent, is a run folder (holds `manifest.json`) or sits under a `runs/` folder of the
+  store, or is inside a git work tree or a symlink (`evidence.check_root`, evidence.py:76-87). Create a missing `--out`
+  with mode 0700 (`evidence.ensure_dir`).
+- Idempotent: when `<out>/<run_id>/derive.json` exists and no `--force`, print "exists, skipped" and exit 0 with no
+  byte or mtime changed. `--force` rebuilds through staging. No wall-clock value in the output, so a rebuild is byte-identical.
 - Prompts [pin]: from `cell.json` of `--cell-dir`. `track.ui_rows` already turns a raw `q` that differs into a
   "prompt mismatch" error row. Per subject: category prompts plus the subject's `branded_prompts`.
+- Scoring: per surface, `uiimport.load_ui_rows(surface, raw["results"], base=<run dir>, cell=raw["capture"].get("cell"))`,
+  filter to the subject, then `track.ui_rows(surface, rows, prompts_by_id, brand)`. Keep every row: error, captcha,
+  incomplete and no_ai_overview rows are written, not dropped (ZAB-144's gates need them). A cell.json surface with no
+  raw file in the run is a refusal.
+- Row additions, joined to the raw row by `id`: `captured_at, shot, crop, html, location_label` copied as is;
+  `places` = `google.places(raw_row)`; `named` as below. Copy `url` when present (tolerate unknown keys); add no other field.
 - Capture date: convert each row's `captured_at` (UTC, `...Z`) to a Studio date with `queue.STUDIO_TZ` (queue.py:57).
   Never slice the string: QA run 005010-af5476 sits in folder 2026-11-28 and its rows say 2026-11-29T00:50Z.
   `capture_dates` = the sorted distinct Studio dates of all rows in the run. [pin] A surface file's `date` = the latest
   Studio date of its rows. A row with no valid `captured_at` is a refusal.
+- `cell` = `raw["capture"]["cell"]`; it must agree on id, kind, city, region with cell.json (else refuse). Do not check
+  `kind` against a fixed list: ZAB-168 adds `local_named`.
 - [pin] `job_id`, `run_no`: `run_no` from the raw file name (`-run<n>`, one n per run, else refuse); `job_id` from
   `out/job-run<n>.json` with the `-r<n>` suffix removed, or null when that file is absent (print a warning).
 - `source_run` = `evidence://aeo/` + the run path relative to the root. [pin] `source_manifest_sha256` = SHA-256 of the
@@ -122,18 +146,37 @@ From brief 6.4 ([pin] items) and the master rulings. The master confirmed them; 
   Deduplicate on (name, source).
 - `--job <job_id>` [pin]: scan `<cell dir>/runs/*/*/out/job-run*.json` for `job_id == "<job_id>-r<n>"`. Every match must
   be sealed and verify clean, else exit 1 and write nothing for any run. Zero matches: exit 1. Import in run order.
-- Master ruling (a): `named[].quote` stays the exact raw substring, markers included. Derive strips nothing.
-- Master ruling (b): exit 1 and write nothing when a cell.json prompt has no row on a surface, a row id is duplicated or
-  unknown, or the raw `engine` differs from the file's surface. Name the first failing row id and the reason in the
-  error line. A row with state `incomplete` is still a row and does not trigger this.
-- Master ruling (c): every derived row carries `state` (the raw capture state, copied unchanged) and `tag` only when the
-  raw row has one, like `url`. Keep `surface_state` and `error` as they are.
-- Master ruling, studio_region: the fallback to config/studio.json is allowed. Add `studio_region_source` to
+- Out of scope: cli.py registration, envelopes (`zs_aeo.contract`), the check gates, sealing any run, live queries.
+
+### Master rulings in the brief (zab-master, 2026-11-28)
+
+- New fact (2026-11-28): every live query drew 2 grants, so a day holds 15 queries and a 16-query cell
+  run normally spans two Studio days. A run then has two capture dates. Each row keeps its own
+  `captured_at` (UTC). The Studio date of a row is its `captured_at` in `America/Los_Angeles`.
+- So a resumed run is the normal case, not an edge case. `capture_dates` lists every Studio date in the
+  run, in order. Keep `test_resumed_run_lists_both_capture_dates`.
+- Your pins (a) to (d), the `named` rule (source `places` or `answer`; the quote is an exact substring of
+  the raw answer; tags from two constant lists) and carrying `url` when present: confirmed. They are now
+  part of `zs.aeo.derive/1`. w-ZAB-144 reads this brief and codes to them, so put them in DERIVE.md word
+  for word. If you must change one, tell zab-master first.
+- studio_region: the fallback to config/studio.json is allowed. Add `studio_region_source` to
   derive.json with the value `run`, `config` or `none`. With `none`, write the files and print a warning.
+- Row states after the ZAB-167 fix batch: a row can be `incomplete` (tags `collapsed`, `no_results`,
+  `surface_mismatch`), `location_mismatch` stops a surface without a score, and `empty_row()` carries
+  `"url": ""`. Carry the state and tags through unchanged. PR #34 lands on 2026-11-29 at the earliest:
+  merge main before READY and run your suite again.
+
+### Master rulings by message (zab-master to w-ZAB-169, 2026-11-28)
+
+- (a) Accepted. `named[].quote` stays the exact raw substring, markers included. Derive strips nothing. I tell w-ZAB-144 to verify the raw quote against the sealed answer first and strip only the two exact marker strings for display.
+- (b) Accepted as written: exit 1 and write nothing when a cell.json prompt has no row on a surface, a row id is duplicated or unknown, or the raw `engine` differs from the file's surface. Name the first failing row id and the reason in the error line. A row with state `incomplete` is still a row and does not trigger this.
+- (c) Changed: add state+tag. Every derived row carries `state` (the raw capture state, copied unchanged) and `tag` only when the raw row has one, like `url`. Reason: the ZAB-144 gate must key on a field, not on the text of `error`. Keep `surface_state` and `error` as they are. List both keys in DERIVE.md as part of zs.aeo.derive/1 and add one test (state copied on an answer row, an incomplete row and a location_mismatch row; tag present only when raw has it). This ruling wins over 6.4 "add no other field".
+- New fact for your capture_dates test: a run can span three calendar days with a gap (run B1 is captured on drain day 2 and day 4; another cell's run sits between). `capture_dates` is the sorted set of Studio dates of the rows, with no assumption that the dates are adjacent.
 
 ## Rules this slice adds (not in the brief text)
 
-Each one tightens a pin above; none changes a value that a pinned rule sets.
+Each one tightens a pin above. Rule 5 reads the pin "word-boundary, case-insensitive" as the rule for `tag`
+(`tag_of` matches any case); it finds list names in an answer case-sensitively. That reading waits for a master ruling.
 
 1. **Containment.** `--cell-dir` must resolve to exactly `<evidence root>/prospects/<cell>` and must not be a
    symlink. A `--run` folder must be `<cell dir>/runs/<date>/<run_id>` of that cell, and its manifest must name scope
