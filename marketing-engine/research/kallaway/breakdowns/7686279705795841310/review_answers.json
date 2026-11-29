@@ -1,0 +1,3452 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-1.63",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: screen recording of a ChatGPT/Codex prompt box typing \"take the sequence C1082-001, on pro project file, and trim\" over a blue-red gradient; red headline bar. Bottom half: Kane on camera, hands moving, small white word caption \"ChatGPT\".",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: states the news and who it is for (\"if you make video content\"), stakes = a massive advantage."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "CHATGPT CAN NOW EDIT VIDEOS (red/orange headline bar)",
+    "@The_Alex (credit tag, OCR)"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_002",
+   "time": "1.63-2.50",
+   "label_probs": {
+    "live_action": 0.7,
+    "film_footage": 0.15,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Natural lighting, real objects, camera-like blur; stock-style footage."
+   ],
+   "description": "Top half: stock-style photo/video of a laptop running video-editing software on a desk with a large monitor behind; credit tag @higgsfield_ai; headline bar. Bottom: Kane.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: states the news and who it is for (\"if you make video content\"), stakes = a massive advantage."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "CHATGPT CAN NOW EDIT VIDEOS (red/orange headline bar)",
+    "@higgsfield_ai"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_003",
+   "time": "2.50-3.21",
+   "label_probs": {
+    "ai_video": 0.5,
+    "cg_3d": 0.25,
+    "live_action": 0.15,
+    "code_render": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "Looks like generated or heavily stylised cinematic imagery (credit tags point to AI creators); uncertain."
+   ],
+   "description": "Top half: dark shot of a silhouetted head with a yellow ball hanging on a drawn line, slow drift (looks like an AI or CG clip); headline bar fading out. Bottom: Kane.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: states the news and who it is for (\"if you make video content\"), stakes = a massive advantage."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "CHATGPT CAN NOW EDIT VIDEOS (red/orange headline bar)"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_004",
+   "time": "3.21-4.17",
+   "label_probs": {
+    "film_footage": 0.4,
+    "code_render": 0.3,
+    "live_action": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Branded launch-video title animation composited on stock set footage."
+   ],
+   "description": "Top half: OpenAI \"INTRODUCING GPT-6 ASTRA\" launch-video title animation over a film-set background (the letters wipe in). Bottom: Kane. This is the first on-screen product name.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: states the news and who it is for (\"if you make video content\"), stakes = a massive advantage."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_005",
+   "time": "4.17-6.34",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie, big word-by-word caption in the middle of the frame (white sans, italic serif for \"massive\").",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: states the news and who it is for (\"if you make video content\"), stakes = a massive advantage."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_006",
+   "time": "6.34-8.30",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Full-frame screen recording of a Codex chat panel (blue message bubble reads \"What you're watching is GPT-6 Astra in Codex ... controlling DaVinci Resolve using an MCP\") on an orange-pink wallpaper, small round Kane face overlay top-left.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: states the news and who it is for (\"if you make video content\"), stakes = a massive advantage."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_007",
+   "time": "8.30-9.68",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie, big word-by-word caption in the middle of the frame (white sans, italic serif for \"massive\").",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: states the news and who it is for (\"if you make video content\"), stakes = a massive advantage."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_008",
+   "time": "9.68-10.22",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: screen recording of DaVinci Resolve / Premiere timeline with the agent cutting; viewer flickers between clip and black. Bottom: Kane.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: states the news and who it is for (\"if you make video content\"), stakes = a massive advantage."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_009",
+   "time": "10.22-10.84",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: screen recording of DaVinci Resolve / Premiere timeline with the agent cutting; viewer flickers between clip and black. Bottom: Kane.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: states the news and who it is for (\"if you make video content\"), stakes = a massive advantage."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_010",
+   "time": "10.84-11.80",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: screen recording of DaVinci Resolve / Premiere timeline with the agent cutting; viewer flickers between clip and black. Bottom: Kane.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: states the news and who it is for (\"if you make video content\"), stakes = a massive advantage."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_011",
+   "time": "11.80-13.10",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: screen recording of DaVinci Resolve / Premiere timeline with the agent cutting; viewer flickers between clip and black. Bottom: Kane.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: states the news and who it is for (\"if you make video content\"), stakes = a massive advantage."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_012",
+   "time": "13.10-13.55",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: DaVinci Resolve viewer showing a real clip (couple and child, ruins) with the edit page below; credit tag @rewind02. Bottom: Kane.",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@rewind02"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_013",
+   "time": "13.55-13.85",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: screen recording of DaVinci Resolve / Premiere timeline with the agent cutting; viewer flickers between clip and black. Bottom: Kane.",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_014",
+   "time": "13.85-14.10",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: DaVinci Resolve viewer showing a real clip (couple and child, ruins) with the edit page below; credit tag @rewind02. Bottom: Kane.",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@rewind02"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_015",
+   "time": "14.10-14.56",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: screen recording of DaVinci Resolve / Premiere timeline with the agent cutting; viewer flickers between clip and black. Bottom: Kane.",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_016",
+   "time": "14.56-14.85",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: DaVinci Resolve viewer showing a real clip (couple and child, ruins) with the edit page below; credit tag @rewind02. Bottom: Kane.",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@rewind02"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_017",
+   "time": "14.85-15.27",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: screen recording of DaVinci Resolve / Premiere timeline with the agent cutting; viewer flickers between clip and black. Bottom: Kane.",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_018",
+   "time": "15.27-16.02",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie, big word-by-word caption in the middle of the frame (white sans, italic serif for \"massive\").",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_019",
+   "time": "16.02-18.85",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: dark screenshot of a Codex/ChatGPT text output or the \"What should we build?\" start screen; credit tag @ForwardEditor. Bottom: Kane.",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@ForwardEditor"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_020",
+   "time": "18.85-19.39",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie, big word-by-word caption in the middle of the frame (white sans, italic serif for \"massive\").",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_021",
+   "time": "19.39-21.23",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: DaVinci Resolve with an AI-generated monster-in-city clip in the viewer. Bottom: Kane.",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_022",
+   "time": "21.23-21.56",
+   "label_probs": {
+    "ai_video": 0.5,
+    "cg_3d": 0.25,
+    "live_action": 0.15,
+    "code_render": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "Looks like generated or heavily stylised cinematic imagery (credit tags point to AI creators); uncertain."
+   ],
+   "description": "Top half: AI-generated cinematic clips (purple lightning storm; man in suit sitting before ruins) shown as the agent's B-roll. Bottom: Kane.",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_023",
+   "time": "21.56-21.69",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: DaVinci Resolve with an AI-generated monster-in-city clip in the viewer. Bottom: Kane.",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_024",
+   "time": "21.69-22.52",
+   "label_probs": {
+    "ai_video": 0.5,
+    "cg_3d": 0.25,
+    "live_action": 0.15,
+    "code_render": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "Looks like generated or heavily stylised cinematic imagery (credit tags point to AI creators); uncertain."
+   ],
+   "description": "Top half: AI-generated cinematic clips (purple lightning storm; man in suit sitting before ruins) shown as the agent's B-roll. Bottom: Kane.",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_025",
+   "time": "22.52-24.19",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: dark screenshot of a Codex/ChatGPT text output or the \"What should we build?\" start screen; credit tag @ForwardEditor. Bottom: Kane.",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@ForwardEditor"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_026",
+   "time": "24.19-26.28",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: custom animation test, a red-and-black kanji tile morphing on a white rounded card inside an After Effects/Fusion window. Bottom: Kane.",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@rewind02"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_027",
+   "time": "26.28-27.69",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: Resolve Fairlight audio tracks with green clips being moved (the \"mix the sound\" beat). Bottom: Kane.",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_028",
+   "time": "27.69-28.65",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie, big word-by-word caption in the middle of the frame (white sans, italic serif for \"massive\").",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_029",
+   "time": "28.65-32.07",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: dark screenshot of a Codex/ChatGPT text output or the \"What should we build?\" start screen; credit tag @ForwardEditor. Bottom: Kane.",
+   "narrative": {
+    "role": "补信息",
+    "point": "Explains what the tool does: Codex + GPT-6 Astra controls DaVinci Resolve over an MCP."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@ForwardEditor"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_030",
+   "time": "32.07-35.91",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: screenshot of Kane's own Instagram-style profile card (handle, posts, followers) over a gradient, used as the \"creator\" illustration. Bottom: Kane.",
+   "narrative": {
+    "role": "渲染情绪",
+    "point": "Emotional claim: wildest thing he has seen, like alien technology."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_031",
+   "time": "35.91-37.79",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie, big word-by-word caption in the middle of the frame (white sans, italic serif for \"massive\").",
+   "narrative": {
+    "role": "渲染情绪",
+    "point": "Emotional claim: wildest thing he has seen, like alien technology."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_032",
+   "time": "37.79-38.45",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: third-party motion-graphics clip (white card with typing cursor \"I\", dial reading \"202\", glitch ASCII pixel field, halftone, \"In 2025\" type card); credit tag @habibepta. Bottom: Kane.",
+   "narrative": {
+    "role": "渲染情绪",
+    "point": "Emotional claim: wildest thing he has seen, like alien technology."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@habibepta"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_033",
+   "time": "38.45-39.16",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: third-party motion-graphics clip (white card with typing cursor \"I\", dial reading \"202\", glitch ASCII pixel field, halftone, \"In 2025\" type card); credit tag @habibepta. Bottom: Kane.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Shows it works across short and long form, 3D, motion graphics, After Effects."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@habibepta"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_034",
+   "time": "39.16-39.33",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: third-party motion-graphics clip (white card with typing cursor \"I\", dial reading \"202\", glitch ASCII pixel field, halftone, \"In 2025\" type card); credit tag @habibepta. Bottom: Kane.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Shows it works across short and long form, 3D, motion graphics, After Effects."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@habibepta"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_035",
+   "time": "39.33-40.04",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: third-party motion-graphics clip (white card with typing cursor \"I\", dial reading \"202\", glitch ASCII pixel field, halftone, \"In 2025\" type card); credit tag @habibepta. Bottom: Kane.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Shows it works across short and long form, 3D, motion graphics, After Effects."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@habibepta"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_036",
+   "time": "40.04-40.79",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: third-party motion-graphics clip (white card with typing cursor \"I\", dial reading \"202\", glitch ASCII pixel field, halftone, \"In 2025\" type card); credit tag @habibepta. Bottom: Kane.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Shows it works across short and long form, 3D, motion graphics, After Effects."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@habibepta"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_037",
+   "time": "40.79-42.92",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie, big word-by-word caption in the middle of the frame (white sans, italic serif for \"massive\").",
+   "narrative": {
+    "role": "给证据",
+    "point": "Shows it works across short and long form, 3D, motion graphics, After Effects."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_038",
+   "time": "42.92-44.42",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: DaVinci Resolve with colour scopes / a purple creature render in the viewer (\"long form video\"). Bottom: Kane.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Shows it works across short and long form, 3D, motion graphics, After Effects."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_039",
+   "time": "44.42-45.42",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: DaVinci Resolve with colour scopes / a purple creature render in the viewer (\"long form video\"). Bottom: Kane.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Shows it works across short and long form, 3D, motion graphics, After Effects."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_040",
+   "time": "45.42-47.13",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Top half: top-down 3D city animation with a cursor (\"3D animations\"). Bottom: Kane.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Shows it works across short and long form, 3D, motion graphics, After Effects."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_041",
+   "time": "47.13-48.92",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Top half: pink sports car with neon green outline in a rounded card (\"motion graphics\"). Bottom: Kane.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Shows it works across short and long form, 3D, motion graphics, After Effects."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_042",
+   "time": "48.92-49.55",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie, big word-by-word caption in the middle of the frame (white sans, italic serif for \"massive\").",
+   "narrative": {
+    "role": "给证据",
+    "point": "Shows it works across short and long form, 3D, motion graphics, After Effects."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_043",
+   "time": "49.55-50.38",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie, big word-by-word caption in the middle of the frame (white sans, italic serif for \"massive\").",
+   "narrative": {
+    "role": "转折",
+    "point": "Concession: edits are not perfect, hard to do with no mistakes. Then the \"But\"."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_044",
+   "time": "50.38-51.88",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Top half: 3D scene of a rocket (small in a dark room with a man watching; spiral-staircase building with tiny figures; rocket on a launch pad; BridgeMind \"07\" capsule close-up) shown as proof of automatic 3D/Blender work; credit tags @pallavmac, @bridgemindai. Bottom: Kane. The BridgeMind logo is incidental, not a sponsor read.",
+   "narrative": {
+    "role": "转折",
+    "point": "Concession: edits are not perfect, hard to do with no mistakes. Then the \"But\"."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@pallavmac / @bridgemindai (credit tags)"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_045",
+   "time": "51.88-52.89",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Top half: 3D scene of a rocket (small in a dark room with a man watching; spiral-staircase building with tiny figures; rocket on a launch pad; BridgeMind \"07\" capsule close-up) shown as proof of automatic 3D/Blender work; credit tags @pallavmac, @bridgemindai. Bottom: Kane. The BridgeMind logo is incidental, not a sponsor read.",
+   "narrative": {
+    "role": "转折",
+    "point": "Concession: edits are not perfect, hard to do with no mistakes. Then the \"But\"."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@pallavmac / @bridgemindai (credit tags)"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_046",
+   "time": "52.89-54.89",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Top half: 3D scene of a rocket (small in a dark room with a man watching; spiral-staircase building with tiny figures; rocket on a launch pad; BridgeMind \"07\" capsule close-up) shown as proof of automatic 3D/Blender work; credit tags @pallavmac, @bridgemindai. Bottom: Kane. The BridgeMind logo is incidental, not a sponsor read.",
+   "narrative": {
+    "role": "转折",
+    "point": "Concession: edits are not perfect, hard to do with no mistakes. Then the \"But\"."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@pallavmac / @bridgemindai (credit tags)"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_047",
+   "time": "54.89-56.01",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Top half: 3D scene of a rocket (small in a dark room with a man watching; spiral-staircase building with tiny figures; rocket on a launch pad; BridgeMind \"07\" capsule close-up) shown as proof of automatic 3D/Blender work; credit tags @pallavmac, @bridgemindai. Bottom: Kane. The BridgeMind logo is incidental, not a sponsor read.",
+   "narrative": {
+    "role": "转折",
+    "point": "Concession: edits are not perfect, hard to do with no mistakes. Then the \"But\"."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@pallavmac / @bridgemindai (credit tags)"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_048",
+   "time": "56.01-56.77",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Top half: 3D scene of a rocket (small in a dark room with a man watching; spiral-staircase building with tiny figures; rocket on a launch pad; BridgeMind \"07\" capsule close-up) shown as proof of automatic 3D/Blender work; credit tags @pallavmac, @bridgemindai. Bottom: Kane. The BridgeMind logo is incidental, not a sponsor read.",
+   "narrative": {
+    "role": "转折",
+    "point": "Concession: edits are not perfect, hard to do with no mistakes. Then the \"But\"."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@pallavmac / @bridgemindai (credit tags)"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_049",
+   "time": "56.77-58.14",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie, big word-by-word caption in the middle of the frame (white sans, italic serif for \"massive\").",
+   "narrative": {
+    "role": "转折",
+    "point": "Concession: edits are not perfect, hard to do with no mistakes. Then the \"But\"."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_050",
+   "time": "58.14-60.60",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Top half: photoreal house exterior and interior renders in a collage (automated video of architecture), credit tag. Bottom: Kane.",
+   "narrative": {
+    "role": "给结论",
+    "point": "Framing: seminal moment, four-minute mile of automated editing, early AGI feel."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_051",
+   "time": "60.60-62.19",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Top half: photoreal house exterior and interior renders in a collage (automated video of architecture), credit tag. Bottom: Kane.",
+   "narrative": {
+    "role": "给结论",
+    "point": "Framing: seminal moment, four-minute mile of automated editing, early AGI feel."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_052",
+   "time": "62.19-63.31",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie, big word-by-word caption in the middle of the frame (white sans, italic serif for \"massive\").",
+   "narrative": {
+    "role": "给结论",
+    "point": "Framing: seminal moment, four-minute mile of automated editing, early AGI feel."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_053",
+   "time": "63.31-64.98",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: Blender window with a locomotive 3D model. Bottom: Kane.",
+   "narrative": {
+    "role": "给结论",
+    "point": "Framing: seminal moment, four-minute mile of automated editing, early AGI feel."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_054",
+   "time": "64.98-66.32",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Top half: game-engine character scenes (gold mage with staff; purple robot) with credit tag @jumperz. Bottom: Kane.",
+   "narrative": {
+    "role": "给结论",
+    "point": "Framing: seminal moment, four-minute mile of automated editing, early AGI feel."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@jumperz"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_055",
+   "time": "66.32-67.11",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Top half: game-engine character scenes (gold mage with staff; purple robot) with credit tag @jumperz. Bottom: Kane.",
+   "narrative": {
+    "role": "给结论",
+    "point": "Framing: seminal moment, four-minute mile of automated editing, early AGI feel."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@jumperz"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_056",
+   "time": "67.11-68.65",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie, big word-by-word caption in the middle of the frame (white sans, italic serif for \"massive\").",
+   "narrative": {
+    "role": "给结论",
+    "point": "Framing: seminal moment, four-minute mile of automated editing, early AGI feel."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_057",
+   "time": "68.65-70.53",
+   "label_probs": {
+    "film_footage": 0.4,
+    "code_render": 0.3,
+    "live_action": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Branded launch-video title animation composited on stock set footage."
+   ],
+   "description": "Top half: the same OpenAI \"INTRODUCING GPT-6 ASTRA\" title animation used at 3.2 s, replayed on the words \"because of GPT-6 Astra\". Bottom: Kane.",
+   "narrative": {
+    "role": "给结论",
+    "point": "Framing: seminal moment, four-minute mile of automated editing, early AGI feel."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": 4,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_058",
+   "time": "70.53-72.78",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie, big word-by-word caption in the middle of the frame (white sans, italic serif for \"massive\").",
+   "narrative": {
+    "role": "给结论",
+    "point": "Framing: seminal moment, four-minute mile of automated editing, early AGI feel."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_059",
+   "time": "72.78-75.83",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Top half: 3D claw-machine animation with coloured balls. Bottom: Kane. Caption \"into the\".",
+   "narrative": {
+    "role": "给结论",
+    "point": "Framing: seminal moment, four-minute mile of automated editing, early AGI feel."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_060",
+   "time": "75.83-78.16",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: black frame with white wireframe rocket line art and the word STARSHIP (credit @flaceju). Bottom: Kane.",
+   "narrative": {
+    "role": "给结论",
+    "point": "Framing: seminal moment, four-minute mile of automated editing, early AGI feel."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@flaceju"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_061",
+   "time": "78.16-79.08",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: web-page screenshot with text \"products are b...\" on white. Bottom: Kane.",
+   "narrative": {
+    "role": "引导行动",
+    "point": "Soft CTA: if you make content, try this out, it only gets better."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_062",
+   "time": "79.08-79.50",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: white ASCII/pixel chain pattern on black (credit @habibepta). Bottom: Kane.",
+   "narrative": {
+    "role": "引导行动",
+    "point": "Soft CTA: if you make content, try this out, it only gets better."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@habibepta"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_063",
+   "time": "79.50-80.45",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: pixel-type \"BUT\" that dissolves into an eye close-up with the clip text \"Most of them will fail.\" (text belongs to the third-party clip). Bottom: Kane.",
+   "narrative": {
+    "role": "引导行动",
+    "point": "Soft CTA: if you make content, try this out, it only gets better."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "@habibepta"
+   ],
+   "aspects": {}
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "One locked-off front-facing medium close-up at eye level, vertical 9:16, shallow depth of field. Punch-in crops (digital zoom) used to vary framing between full-frame and split-screen bottom half.",
+   "gear_guess": "Mirrorless camera on a stand, fast prime lens, 4K cropped to 9:16."
+  },
+  "lighting": {
+   "lighting_overall": "Soft key from the front, warm practical bulb and cool teal LED strip in the background shelf, dark home-studio room."
+  },
+  "grade": {
+   "grade_overall": "Dark, low-key, warm highlights against teal-blue accents; contrast lifted slightly."
+  },
+  "editing": {
+   "editing": "Split screen (top b-roll, bottom Kane) cut every 1 to 2 s with jump cuts, push-ins and full-frame talking-head punch-ins on emphasis words; one-word-at-a-time captions; pop/whoosh sfx on text."
+  },
+  "format": {
+   "format": "Talking-head news explainer with b-roll (split screen), not AI-generated video."
+  }
+ },
+ "story": {
+  "summary": "Kane announces that ChatGPT (GPT-6 Astra in Codex) can now edit video by controlling DaVinci Resolve over an MCP, calls it a seminal moment, admits the edits are imperfect, and tells video creators to try it.",
+  "hook": "0 to 3 s: spoken \"ChatGPT can now automatically edit your videos with GPT-6 Astra\" over a red \"CHATGPT CAN NOW EDIT VIDEOS\" headline bar, a screen recording of the actual prompt, a laptop with editing software, then the OpenAI \"ASTRA\" title card; Kane on camera in the bottom half.",
+  "highlights": [
+   "0-4 s: headline bar repeats the spoken claim while three different top-half visuals cut every 1 s, then the OpenAI Astra title card lands at 3.2 s.",
+   "4-6 s: first punch-in to full-frame talking head with audience call-out \"if you make video content of any kind\" gives the viewer a reason to stay.",
+   "12-28 s: real screen recordings of Codex driving DaVinci Resolve (cuts, B-roll, text, animation, audio mix) keep each listed capability on screen.",
+   "49-57 s: honest concession (\"not perfect\") then \"But ... seminal moment ... four-minute mile\" re-hooks before the close.",
+   "76-80 s: soft call to action to try it out, text-free, hard cut at the end."
+  ]
+ },
+ "cast": {
+  "style": "Dark home-studio talking head, split-screen b-roll with credit tags to X creators.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Kane Kallaway",
+    "kind": "real person",
+    "look": "Short dark hair, black baseball cap, black oversized hoodie, speaks directly to camera with open hand gestures.",
+    "role": "host",
+    "voice": "His own voice (human recording), fast, energetic; the tool's \"TTS, female-leaning\" guess is wrong.",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "Home studio",
+    "when": "night",
+    "look": "Window blinds with a lit lamp, shelving with bottles, cool teal LED strip, dark room",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "Codex / DaVinci Resolve screens",
+    "note": "Real application UI recorded from the agent run",
+    "shots": [
+     1,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14,
+     16,
+     19,
+     21,
+     23,
+     25,
+     27,
+     29,
+     38,
+     39,
+     53,
+     61
+    ]
+   },
+   {
+    "name": "Third-party clips with @handle credit tags",
+    "note": "Clips from other creators (rewind02, habibepta, ForwardEditor, bridgemindai, jumperz, pallavmac, higgsfield_ai)",
+    "shots": [
+     2,
+     12,
+     14,
+     16,
+     19,
+     26,
+     29,
+     33,
+     34,
+     35,
+     36,
+     46,
+     47,
+     54,
+     55,
+     60,
+     62,
+     63
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

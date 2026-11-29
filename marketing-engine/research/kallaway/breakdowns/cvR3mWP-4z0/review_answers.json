@@ -1,0 +1,2859 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-1.50",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame, speaking to camera",
+   "narrative": {
+    "role": "hook",
+    "point": "Name the celebrity and country up front"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Brazilian"
+  },
+  {
+   "id": "shot_002",
+   "time": "1.50-3.46",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar covering his face in PSG kit (news photo) above host",
+   "narrative": {
+    "role": "hook",
+    "point": "Bold claim: wildest contract"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "just signed"
+  },
+  {
+   "id": "shot_003",
+   "time": "3.46-4.46",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "hook",
+    "point": "Superlative claim"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "you'll ever see."
+  },
+  {
+   "id": "shot_004",
+   "time": "4.46-5.46",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar in PSG kit, stadium, above host",
+   "narrative": {
+    "role": "hook",
+    "point": "Headline number"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "$300M"
+  },
+  {
+   "id": "shot_005",
+   "time": "5.46-6.38",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar holding Al Hilal jersey beside Saudi official above host",
+   "narrative": {
+    "role": "context",
+    "point": "Where: Saudi Arabia"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Saudi Arabia."
+  },
+  {
+   "id": "shot_006",
+   "time": "6.38-7.13",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "turn",
+    "point": "Twist: salary is the small part"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "But the salary"
+  },
+  {
+   "id": "shot_007",
+   "time": "7.13-7.67",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Mansion with pool and Neymar badge above host",
+   "narrative": {
+    "role": "info",
+    "point": "Salary framed as a joke"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "is a joke"
+  },
+  {
+   "id": "shot_008",
+   "time": "7.67-8.22",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar PSG number-10 shirt and gold coins above host",
+   "narrative": {
+    "role": "info",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "is a joke"
+  },
+  {
+   "id": "shot_009",
+   "time": "8.22-8.84",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar with sports cars above host",
+   "narrative": {
+    "role": "info",
+    "point": "Perks bigger"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "compared to"
+  },
+  {
+   "id": "shot_010",
+   "time": "8.84-9.76",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar PSG stadium shot above host",
+   "narrative": {
+    "role": "info",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "all the perks"
+  },
+  {
+   "id": "shot_011",
+   "time": "9.76-10.89",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame, leaning in",
+   "narrative": {
+    "role": "hook",
+    "point": "Rehook: listen to how"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Listen to how"
+  },
+  {
+   "id": "shot_012",
+   "time": "10.89-12.55",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar PSG goal celebration above host",
+   "narrative": {
+    "role": "info",
+    "point": "Perk 1 begins"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "First off,"
+  },
+  {
+   "id": "shot_013",
+   "time": "12.55-14.51",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "info",
+    "point": "Perk number $540,000"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "$540,000"
+  },
+  {
+   "id": "shot_014",
+   "time": "14.51-16.48",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar on phone above host, counter list starts bottom ($300M salary, $540K per post)",
+   "narrative": {
+    "role": "proof",
+    "point": "Money per post"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "every time"
+  },
+  {
+   "id": "shot_015",
+   "time": "16.48-17.52",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame, counter list bottom",
+   "narrative": {
+    "role": "info",
+    "point": "Posts about the Saudis"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "about the Saudis"
+  },
+  {
+   "id": "shot_016",
+   "time": "17.52-18.43",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar shaking hands with Saudi prince above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "on his socials"
+  },
+  {
+   "id": "shot_017",
+   "time": "18.43-19.23",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "info",
+    "point": "No cap"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "And there's"
+  },
+  {
+   "id": "shot_018",
+   "time": "19.23-20.39",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Young Neymar selfie holding cash above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "how many times"
+  },
+  {
+   "id": "shot_019",
+   "time": "20.39-21.61",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "info",
+    "point": "Follower count context"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Now Neymar's"
+  },
+  {
+   "id": "shot_020",
+   "time": "21.61-24.19",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.1,
+    "film_footage": 0.1
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Screenshot or web page (ranking table, profile page, infographic) over the host bottom half"
+   ],
+   "description": "Instagram most-followed ranking table above host",
+   "narrative": {
+    "role": "proof",
+    "point": "Evidence: follower rank"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "most followed"
+  },
+  {
+   "id": "shot_021",
+   "time": "24.19-24.82",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.1,
+    "film_footage": 0.1
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Screenshot or web page (ranking table, profile page, infographic) over the host bottom half"
+   ],
+   "description": "Collage of Neymar photos above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "He has 212*"
+  },
+  {
+   "id": "shot_022",
+   "time": "24.82-25.44",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.1,
+    "film_footage": 0.1
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Screenshot or web page (ranking table, profile page, infographic) over the host bottom half"
+   ],
+   "description": "Collage above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "He has 212*"
+  },
+  {
+   "id": "shot_023",
+   "time": "25.44-26.32",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.1,
+    "film_footage": 0.1
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Screenshot or web page (ranking table, profile page, infographic) over the host bottom half"
+   ],
+   "description": "Neymar Instagram profile screenshot above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "million"
+  },
+  {
+   "id": "shot_024",
+   "time": "26.32-27.36",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame, big gesture",
+   "narrative": {
+    "role": "turn",
+    "point": "Twist: here is what's crazy"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "But here's what's crazy..."
+  },
+  {
+   "id": "shot_025",
+   "time": "27.36-29.36",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar in yellow Brazil kit, match footage above host",
+   "narrative": {
+    "role": "info",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "In a way,"
+  },
+  {
+   "id": "shot_026",
+   "time": "29.36-30.78",
+   "label_probs": {
+    "film_footage": 0.5,
+    "screen_capture": 0.3,
+    "cg_3d": 0.2
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Graphic or still card over the host bottom half"
+   ],
+   "description": "Infographic of Neymar transfer analysis above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "more for his"
+  },
+  {
+   "id": "shot_027",
+   "time": "30.78-31.57",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "payoff",
+    "point": "Thesis: influence over play"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "than his play"
+  },
+  {
+   "id": "shot_028",
+   "time": "31.57-32.57",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Chess film scene (hands, pieces) above host",
+   "narrative": {
+    "role": "info",
+    "point": "4D chess metaphor"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "That's the"
+  },
+  {
+   "id": "shot_029",
+   "time": "32.57-33.16",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Chess board above host",
+   "narrative": {
+    "role": "info",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "4D chess move"
+  },
+  {
+   "id": "shot_030",
+   "time": "33.16-33.78",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Chess hands above host",
+   "narrative": {
+    "role": "info",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "they're playing at here."
+  },
+  {
+   "id": "shot_031",
+   "time": "33.78-35.24",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "turn",
+    "point": "Viewer-as-Neymar frame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "But if you're Neymar"
+  },
+  {
+   "id": "shot_032",
+   "time": "35.24-36.08",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar Al Hilal banner above host",
+   "narrative": {
+    "role": "info",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "2 pro-Saudi"
+  },
+  {
+   "id": "shot_033",
+   "time": "36.08-36.91",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Bem Vindo welcome graphic with Neymar and plane above host",
+   "narrative": {
+    "role": "info",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "post per day"
+  },
+  {
+   "id": "shot_034",
+   "time": "36.91-39.04",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "info",
+    "point": "Calculation"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "and you can"
+  },
+  {
+   "id": "shot_035",
+   "time": "39.04-39.54",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar PSG gesture above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "during the length"
+  },
+  {
+   "id": "shot_036",
+   "time": "39.54-39.96",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar faded graphic above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "of your contract."
+  },
+  {
+   "id": "shot_037",
+   "time": "39.96-40.37",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar celebrating above host",
+   "narrative": {
+    "role": "proof",
+    "point": "Number $700M"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "of your contract."
+  },
+  {
+   "id": "shot_038",
+   "time": "40.37-42.17",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "turn",
+    "point": "Not all: more perks"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "And that's"
+  },
+  {
+   "id": "shot_039",
+   "time": "42.17-44.13",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Private jet interior above host",
+   "narrative": {
+    "role": "proof",
+    "point": "Perk: jet"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Neymar was given"
+  },
+  {
+   "id": "shot_040",
+   "time": "44.13-45.55",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "info",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "with 24/7 access."
+  },
+  {
+   "id": "shot_041",
+   "time": "45.55-46.17",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "info",
+    "point": "Perk: mansion"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "He was also given"
+  },
+  {
+   "id": "shot_042",
+   "time": "46.17-47.05",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Mansion exterior with pool above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "a 25 bedroom"
+  },
+  {
+   "id": "shot_043",
+   "time": "47.05-47.88",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Ornate gold interior above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "a 25 bedroom"
+  },
+  {
+   "id": "shot_044",
+   "time": "47.88-48.72",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Pool and sea view above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "with a full staff"
+  },
+  {
+   "id": "shot_045",
+   "time": "48.72-50.42",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "info",
+    "point": "Perk: cars"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "and seven"
+  },
+  {
+   "id": "shot_046",
+   "time": "50.42-51.26",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Bentley above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "including"
+  },
+  {
+   "id": "shot_047",
+   "time": "51.26-51.93",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Aston Martin above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Aston Martin,"
+  },
+  {
+   "id": "shot_048",
+   "time": "51.93-52.63",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Lamborghini above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Lambo,"
+  },
+  {
+   "id": "shot_049",
+   "time": "52.63-53.80",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Mercedes G-wagon above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "and four G-wagons."
+  },
+  {
+   "id": "shot_050",
+   "time": "53.80-54.97",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame, wide eyes",
+   "narrative": {
+    "role": "payoff",
+    "point": "Summary of the haul"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "All that"
+  },
+  {
+   "id": "shot_051",
+   "time": "54.97-55.72",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar hands in prayer above host",
+   "narrative": {
+    "role": "payoff",
+    "point": "The exchange"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "playing in the"
+  },
+  {
+   "id": "shot_052",
+   "time": "55.72-57.10",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Neymar PSG match above host",
+   "narrative": {
+    "role": "payoff",
+    "point": "Closing line, hard stop"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Saudi League"
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "single locked front-on selfie-height setup, host centered; split-screen composite (b-roll top half, host bottom half) for most of the runtime",
+   "gear_guess": "phone or mirrorless on a stand"
+  },
+  "lighting": {
+   "lighting_overall": "soft warm front light with coloured practicals in the background"
+  },
+  "grade": {
+   "grade_overall": "warm, slightly contrasty, saturated yellow captions"
+  },
+  "editing": {
+   "editing": "fast cuts between full host and split b-roll roughly every sentence; yellow captions with orange outline and highlighted keywords"
+  },
+  "format": {
+   "format": "b-roll news-story explainer with on-camera host (not AI video, not avatar)"
+  }
+ },
+ "story": {
+  "summary": "Business-of-celebrity explainer: Neymar's Saudi deal is $300M but the perks (paid posts, jet, mansion, cars) are bigger; a thesis that the Saudis buy influence, then a running list of perks. Same template as the Messi hit but with a list of perks and no single mechanism.",
+  "hook": "0.0-6.6s: \"Brazilian soccer star Neymar just signed the wildest sports contract you'll ever see, 300 million to play in Saudi Arabia\"; Neymar photo appears at 1.5s and the $300M figure at 4.5s.",
+  "highlights": [
+   "6.4s: \"But the salary is a joke compared to all the perks\" turns the hook's number into a setup",
+   "14.5s on: a running perk tally stays at the bottom of the frame and grows until 49s, so a late viewer sees the full list",
+   "26-33s: \"here's what's crazy... 4D chess\" gives a thesis (influence over play)",
+   "No payoff reversal: ends on a hard stop line at 57 s with no CTA"
+  ]
+ },
+ "cast": {
+  "style": "real-footage split-screen explainer: press photos, stock cars and mansions on top, host on bottom, warm studio light, yellow outlined captions plus a growing perk tally",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Kane Kallaway",
+    "kind": "person",
+    "look": "man in black baseball cap and black hoodie with small chest logo, home-studio background with shelves and warm LED light",
+    "role": "host / narrator on camera",
+    "voice": "fast, upbeat, conversational male voice",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "home studio",
+    "when": "n/a",
+    "look": "dark shelves, warm key light, shallow depth",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52
+    ]
+   }
+  ],
+  "props": []
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_081",
+    "kind": ""
+   },
+   {
+    "id": "text_082",
+    "kind": ""
+   },
+   {
+    "id": "text_083",
+    "kind": ""
+   },
+   {
+    "id": "text_084",
+    "kind": ""
+   },
+   {
+    "id": "text_085",
+    "kind": ""
+   },
+   {
+    "id": "text_086",
+    "kind": ""
+   },
+   {
+    "id": "text_087",
+    "kind": ""
+   },
+   {
+    "id": "text_088",
+    "kind": ""
+   },
+   {
+    "id": "text_089",
+    "kind": ""
+   },
+   {
+    "id": "text_090",
+    "kind": ""
+   },
+   {
+    "id": "text_091",
+    "kind": ""
+   },
+   {
+    "id": "text_092",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

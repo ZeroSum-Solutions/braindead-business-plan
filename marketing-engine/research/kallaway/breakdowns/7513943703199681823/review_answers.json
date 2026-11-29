@@ -1,0 +1,3726 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-1.13",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock macro of a small petri dish of pink liquid on a lab plate; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on a strange physical object (pink liquid) and a bold claim that human brain cells power a computer"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "This"
+   ]
+  },
+  {
+   "id": "shot_002",
+   "time": "1.13-1.92",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on a strange physical object (pink liquid) and a bold claim that human brain cells power a computer"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "1.92-2.75",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on a strange physical object (pink liquid) and a bold claim that human brain cells power a computer"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "2.75-3.21",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Full-screen b-roll: Full-screen macro of pink liquid in a dish with a red arrow callout",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on a strange physical object (pink liquid) and a bold claim that human brain cells power a computer"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "That pink liquid."
+   ]
+  },
+  {
+   "id": "shot_005",
+   "time": "3.21-3.63",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Full-screen b-roll: Same pink-liquid dish, red arrow callout, label \"That pink liquid\"",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on a strange physical object (pink liquid) and a bold claim that human brain cells power a computer"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "That pink liquid."
+   ]
+  },
+  {
+   "id": "shot_006",
+   "time": "3.63-4.25",
+   "label_probs": {
+    "cg_3d": 0.8,
+    "code_render": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stable clean geometry and consistent lighting: render or stock animation"
+   ],
+   "description": "Full-screen b-roll: Full-screen glowing blue-orange brain scan render, face in a small circle at top-left",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on a strange physical object (pink liquid) and a bold claim that human brain cells power a computer"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "4.25-4.88",
+   "label_probs": {
+    "cg_3d": 0.8,
+    "code_render": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stable clean geometry and consistent lighting: render or stock animation"
+   ],
+   "description": "Full-screen b-roll: Full-screen colourful brain scan render with a face circle at top-left",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on a strange physical object (pink liquid) and a bold claim that human brain cells power a computer"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "4.88-5.88",
+   "label_probs": {
+    "code_render": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)"
+   ],
+   "description": "Full-screen b-roll: Black card with the single word \"human\" and a face circle; motion text graphic",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on a strange physical object (pink liquid) and a bold claim that human brain cells power a computer"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "5.88-6.71",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on a strange physical object (pink liquid) and a bold claim that human brain cells power a computer"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Scientists"
+   ]
+  },
+  {
+   "id": "shot_010",
+   "time": "6.71-8.59",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "context",
+    "point": "Name the idea: brain cells combined with silicon, a new biocomputing industry"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "RTICALLABS"
+   ]
+  },
+  {
+   "id": "shot_011",
+   "time": "8.59-9.72",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "context",
+    "point": "Name the idea: brain cells combined with silicon, a new biocomputing industry"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "RTICALLABS",
+    "Oxygen%"
+   ]
+  },
+  {
+   "id": "shot_012",
+   "time": "9.72-10.80",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)"
+   ],
+   "description": "Split screen, b-roll top half: Lab device readout UI (4.91 / 20.76 oxygen) in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "context",
+    "point": "Name the idea: brain cells combined with silicon, a new biocomputing industry"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screen_recording",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Reservoir L/min"
+   ]
+  },
+  {
+   "id": "shot_013",
+   "time": "10.80-12.05",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "context",
+    "point": "Name the idea: brain cells combined with silicon, a new biocomputing industry"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "It's pretty"
+   ]
+  },
+  {
+   "id": "shot_014",
+   "time": "12.05-12.64",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "context",
+    "point": "Name the idea: brain cells combined with silicon, a new biocomputing industry"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "It's pretty",
+    "Now this is a"
+   ]
+  },
+  {
+   "id": "shot_015",
+   "time": "12.64-13.18",
+   "label_probs": {
+    "code_render": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)"
+   ],
+   "description": "Split screen, b-roll top half: Black field of binary digits / particles in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "context",
+    "point": "Name the idea: brain cells combined with silicon, a new biocomputing industry"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_016",
+   "time": "13.18-13.55",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "context",
+    "point": "Name the idea: brain cells combined with silicon, a new biocomputing industry"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "ARCHIVE IMAGE VDEO AUDIO",
+    "ARCHIVE IMAGE VIDEO AUDIO",
+    "ARCHIV"
+   ]
+  },
+  {
+   "id": "shot_017",
+   "time": "13.55-14.60",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "context",
+    "point": "Name the idea: brain cells combined with silicon, a new biocomputing industry"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "ARCHIVE IMAGE VDEO AUDIO",
+    "ARCHIVE IMAGE VIDEO AUDIO",
+    "ARCHIV",
+    "Tra>Cor(-12.6",
+    "Biocomputing."
+   ]
+  },
+  {
+   "id": "shot_018",
+   "time": "14.60-15.81",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "context",
+    "point": "Name the idea: brain cells combined with silicon, a new biocomputing industry"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Biocomputing.",
+    "Biocomputing",
+    "These are real"
+   ]
+  },
+  {
+   "id": "shot_019",
+   "time": "15.81-16.60",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Explain what the neurons do, then voice the viewer's objection (why grow brains for chips?)"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "These are real"
+   ]
+  },
+  {
+   "id": "shot_020",
+   "time": "16.60-17.27",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Explain what the neurons do, then voice the viewer's objection (why grow brains for chips?)"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_021",
+   "time": "17.27-18.68",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Explain what the neurons do, then voice the viewer's objection (why grow brains for chips?)"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_022",
+   "time": "18.68-19.56",
+   "label_probs": {
+    "cg_3d": 0.8,
+    "code_render": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stable clean geometry and consistent lighting: render or stock animation"
+   ],
+   "description": "Split screen, b-roll top half: Retro Pong TV render on an orange set, score 2-0; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Explain what the neurons do, then voice the viewer's objection (why grow brains for chips?)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Now if you're"
+   ]
+  },
+  {
+   "id": "shot_023",
+   "time": "19.56-21.90",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "info",
+    "point": "Explain what the neurons do, then voice the viewer's objection (why grow brains for chips?)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Now if you're"
+   ]
+  },
+  {
+   "id": "shot_024",
+   "time": "21.90-23.11",
+   "label_probs": {
+    "code_render": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)"
+   ],
+   "description": "Full-screen b-roll: Full-screen \"Why\" text over a circuit-board brain graphic with face circle",
+   "narrative": {
+    "role": "info",
+    "point": "Explain what the neurons do, then voice the viewer's objection (why grow brains for chips?)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "It feels a bit"
+   ]
+  },
+  {
+   "id": "shot_025",
+   "time": "23.11-24.27",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Explain what the neurons do, then voice the viewer's objection (why grow brains for chips?)"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "It feels a bit"
+   ]
+  },
+  {
+   "id": "shot_026",
+   "time": "24.27-25.69",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Explain what the neurons do, then voice the viewer's objection (why grow brains for chips?)"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_027",
+   "time": "25.69-27.40",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Explain what the neurons do, then voice the viewer's objection (why grow brains for chips?)"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_028",
+   "time": "27.40-28.65",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "info",
+    "point": "Explain what the neurons do, then voice the viewer's objection (why grow brains for chips?)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_029",
+   "time": "28.65-31.16",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Explain what the neurons do, then voice the viewer's objection (why grow brains for chips?)"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_030",
+   "time": "31.16-33.62",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: brain cells learn without training data, unlike energy-hungry AI"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Normal computers"
+   ]
+  },
+  {
+   "id": "shot_031",
+   "time": "33.62-36.49",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: brain cells learn without training data, unlike energy-hungry AI"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Normal computers"
+   ]
+  },
+  {
+   "id": "shot_032",
+   "time": "36.49-36.99",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)"
+   ],
+   "description": "Split screen, b-roll top half: Gemini chat window, \"Hi I'm Gemini\" greeting, top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: brain cells learn without training data, unlike energy-hungry AI"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screen_recording",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Hi I'm Gemini,",
+    "how can I help/you today?",
+    "Generate a futuristic",
+    "Help me write HTML,/CSS, and JS/1DOCTYPE htn1 >",
+    "Create a CSS color",
+    "<htm1>/<head>/<title>Inoge Slider</title>"
+   ]
+  },
+  {
+   "id": "shot_033",
+   "time": "36.99-38.37",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)"
+   ],
+   "description": "Split screen, b-roll top half: Gemini \"Generating\" screen recording, top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: brain cells learn without training data, unlike energy-hungry AI"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screen_recording",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "It's why"
+   ]
+  },
+  {
+   "id": "shot_034",
+   "time": "38.37-39.04",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: brain cells learn without training data, unlike energy-hungry AI"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_035",
+   "time": "39.04-40.00",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: brain cells learn without training data, unlike energy-hungry AI"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_036",
+   "time": "40.00-42.25",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: brain cells learn without training data, unlike energy-hungry AI"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_037",
+   "time": "42.25-44.13",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: brain cells learn without training data, unlike energy-hungry AI"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "They kind of"
+   ]
+  },
+  {
+   "id": "shot_038",
+   "time": "44.13-45.13",
+   "label_probs": {
+    "code_render": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)"
+   ],
+   "description": "Split screen, b-roll top half: Green LED-grid / matrix graphic; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: brain cells learn without training data, unlike energy-hungry AI"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_039",
+   "time": "45.13-46.30",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)"
+   ],
+   "description": "Split screen, b-roll top half: Handwritten digit \"4\" recognition demo; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: brain cells learn without training data, unlike energy-hungry AI"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screen_recording",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_040",
+   "time": "46.30-47.51",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: brain cells learn without training data, unlike energy-hungry AI"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Now because of this,"
+   ]
+  },
+  {
+   "id": "shot_041",
+   "time": "47.51-49.51",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "proof",
+    "point": "Efficiency proof with numbers: 40 million watts vs 20 watts, 2,000,000x"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Now because of this,",
+    "SUPER"
+   ]
+  },
+  {
+   "id": "shot_042",
+   "time": "49.51-50.47",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "proof",
+    "point": "Efficiency proof with numbers: 40 million watts vs 20 watts, 2,000,000x"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "SUPER",
+    "EFPICIENT"
+   ]
+  },
+  {
+   "id": "shot_043",
+   "time": "50.47-52.05",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "proof",
+    "point": "Efficiency proof with numbers: 40 million watts vs 20 watts, 2,000,000x"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "EFPICIENT",
+    "A regular"
+   ]
+  },
+  {
+   "id": "shot_044",
+   "time": "52.05-53.59",
+   "label_probs": {
+    "code_render": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)"
+   ],
+   "description": "Split screen, b-roll top half: Red vs blue power-comparison graphic with big numbers (supercomputer vs brain); Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "proof",
+    "point": "Efficiency proof with numbers: 40 million watts vs 20 watts, 2,000,000x"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "SYSTEMERROR"
+   ]
+  },
+  {
+   "id": "shot_045",
+   "time": "53.59-54.93",
+   "label_probs": {
+    "code_render": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)"
+   ],
+   "description": "Split screen, b-roll top half: \"SYSTEM ERROR\" glitch card; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "proof",
+    "point": "Efficiency proof with numbers: 40 million watts vs 20 watts, 2,000,000x"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "SYSTEMERROR",
+    "The human brain"
+   ]
+  },
+  {
+   "id": "shot_046",
+   "time": "54.93-57.10",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "proof",
+    "point": "Efficiency proof with numbers: 40 million watts vs 20 watts, 2,000,000x"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "The human brain",
+    "VATTS",
+    "2,000,000X",
+    "That's"
+   ]
+  },
+  {
+   "id": "shot_047",
+   "time": "57.10-59.18",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "proof",
+    "point": "Efficiency proof with numbers: 40 million watts vs 20 watts, 2,000,000x"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "2,000,000X",
+    "That's",
+    "EFFICIENT",
+    "And this means"
+   ]
+  },
+  {
+   "id": "shot_048",
+   "time": "59.18-60.73",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "proof",
+    "point": "Efficiency proof with numbers: 40 million watts vs 20 watts, 2,000,000x"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "2,000,000X",
+    "EFFICIENT",
+    "And this means"
+   ]
+  },
+  {
+   "id": "shot_049",
+   "time": "60.73-62.06",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "proof",
+    "point": "Efficiency proof with numbers: 40 million watts vs 20 watts, 2,000,000x"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_050",
+   "time": "62.06-63.15",
+   "label_probs": {
+    "code_render": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)"
+   ],
+   "description": "Split screen, b-roll top half: Green data / waveform visualization; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "proof",
+    "point": "Efficiency proof with numbers: 40 million watts vs 20 watts, 2,000,000x"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "ENCODIN"
+   ]
+  },
+  {
+   "id": "shot_051",
+   "time": "63.15-64.81",
+   "label_probs": {
+    "code_render": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)"
+   ],
+   "description": "Split screen, b-roll top half: Green waveform visualization; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "proof",
+    "point": "Efficiency proof with numbers: 40 million watts vs 20 watts, 2,000,000x"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "ENCODIN"
+   ]
+  },
+  {
+   "id": "shot_052",
+   "time": "64.81-67.32",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "turn",
+    "point": "Twist: cells die outside 98.6 F and computers run hot"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Brain cells"
+   ]
+  },
+  {
+   "id": "shot_053",
+   "time": "67.32-67.94",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "turn",
+    "point": "Twist: cells die outside 98.6 F and computers run hot"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Brain cells"
+   ]
+  },
+  {
+   "id": "shot_054",
+   "time": "67.94-68.65",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "turn",
+    "point": "Twist: cells die outside 98.6 F and computers run hot"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_055",
+   "time": "68.65-69.49",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "turn",
+    "point": "Twist: cells die outside 98.6 F and computers run hot"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_056",
+   "time": "69.49-71.41",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "turn",
+    "point": "Twist: cells die outside 98.6 F and computers run hot"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "DEGREES",
+    "And computers"
+   ]
+  },
+  {
+   "id": "shot_057",
+   "time": "71.41-73.66",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "turn",
+    "point": "Twist: cells die outside 98.6 F and computers run hot"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "And computers",
+    "So we have"
+   ]
+  },
+  {
+   "id": "shot_058",
+   "time": "73.66-75.99",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "turn",
+    "point": "Twist: cells die outside 98.6 F and computers run hot"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_059",
+   "time": "75.99-77.45",
+   "label_probs": {
+    "code_render": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)"
+   ],
+   "description": "Split screen, b-roll top half: Green LED-grid graphic; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "turn",
+    "point": "Twist: cells die outside 98.6 F and computers run hot"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_060",
+   "time": "77.45-78.66",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "turn",
+    "point": "Twist: cells die outside 98.6 F and computers run hot"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_061",
+   "time": "78.66-79.45",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "turn",
+    "point": "Twist: cells die outside 98.6 F and computers run hot"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_062",
+   "time": "79.45-80.29",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "proof",
+    "point": "Real product exists: Cortical Labs sells them for $35,000"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_063",
+   "time": "80.29-81.87",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "proof",
+    "point": "Real product exists: Cortical Labs sells them for $35,000"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Cortical Labs"
+   ]
+  },
+  {
+   "id": "shot_064",
+   "time": "81.87-82.50",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)"
+   ],
+   "description": "Split screen, b-roll top half: Device readout UI 4.91 / 20.76; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "proof",
+    "point": "Real product exists: Cortical Labs sells them for $35,000"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screen_recording",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Cortical Labs",
+    "Oxygen %"
+   ]
+  },
+  {
+   "id": "shot_065",
+   "time": "82.50-83.42",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Product shot of a green bio-computer unit; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "proof",
+    "point": "Real product exists: Cortical Labs sells them for $35,000"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Oxygen %"
+   ]
+  },
+  {
+   "id": "shot_066",
+   "time": "83.42-84.83",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Product shot of a pink-lit bio-computer unit; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "proof",
+    "point": "Real product exists: Cortical Labs sells them for $35,000"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "But over time"
+   ]
+  },
+  {
+   "id": "shot_067",
+   "time": "84.83-88.55",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "payoff",
+    "point": "Opinion close: living computers that think like humans"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "But over time",
+    "It's wild"
+   ]
+  },
+  {
+   "id": "shot_068",
+   "time": "88.55-90.01",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Stock/news/satellite imagery look: clean documentary framing, no morphing or texture boil across frames"
+   ],
+   "description": "Split screen, b-roll top half: Stock, news or satellite footage in the top half; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "payoff",
+    "point": "Opinion close: living computers that think like humans"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "It's wild",
+    "but I think soon",
+    "Carbon Diaxide",
+    "Oxygen"
+   ]
+  },
+  {
+   "id": "shot_069",
+   "time": "90.01-91.51",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)"
+   ],
+   "description": "Split screen, b-roll top half: Green lab-device display with live readouts; Kallaway talking to camera in the bottom half",
+   "narrative": {
+    "role": "payoff",
+    "point": "Opinion close: living computers that think like humans"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screen_recording",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway (bottom half)",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Carbon Diaxide",
+    "Oxygen",
+    "Reservoir L/min",
+    "CORTICAL LABS"
+   ]
+  },
+  {
+   "id": "shot_070",
+   "time": "91.51-93.59",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.1,
+    "ai_video": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Frames show real or rendered content, not an AI-video giveaway; the tool label ai_video comes from transcode statistics (24fps source, no noise)",
+    "Identical studio set, lamp and window blind as every other talking-head frame; natural gestures and lip movement"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black sweater in a dark studio with a window blind and lights behind, gesturing, one word caption in the middle",
+   "narrative": {
+    "role": "payoff",
+    "point": "Opinion close: living computers that think like humans"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide at times, eyebrows raised, smiling while speaking, looks into lens",
+    "body": "hand gestures with both hands, small head nods, leans slightly",
+    "arc": [],
+    "voice": "fast, energetic, near-constant pace, no pauses",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "Front-facing camera at eye level, locked off, he fills the lower half of a 9:16 split; full-frame variant for emphasis shots",
+   "gear_guess": "Mirrorless camera or phone on a tripod"
+  },
+  "lighting": {
+   "lighting_overall": "Low-key studio: soft key from the front, warm practical lamp in the background, dark surround"
+  },
+  "grade": {
+   "grade_overall": "Warm skin, cool teal-black shadows; b-roll graded saturated"
+  },
+  "editing": {
+   "editing": "About 7.4 cuts per 10 s, median shot 1.2 s, nearly every cut changes the top-half b-roll while the bottom half stays him; word-by-word yellow captions; red label boxes in the first 3 s"
+  },
+  "format": {
+   "format": "Split-screen explainer: b-roll over presenter (63% of the time), full-frame presenter (32%), full-frame b-roll (5%)"
+  }
+ },
+ "story": {
+  "summary": "Kallaway narrates a living-brain-cell computer story over a split screen: concrete lab b-roll on top, him on camera below, hard-hitting word captions, five numbers, a twist and a $35,000 product reveal.",
+  "hook": "0-3.5 s: frame 1 is a pink liquid in a petri dish; he says \"This is a breakthrough in the future of computing, that pink liquid\" over a red \"MAJOR COMPUTING BREAKTHROUGH\" label, then a red arrow and \"That pink liquid\" callout at 2.8 s; 3.5-6.8 s: \"it's full of living human brain cells and here's the crazy part\" with a glowing brain at 3.6 s.",
+  "highlights": [
+   "0-3 s: a strange physical object on screen from frame 1, named in plain words (\"that pink liquid\"), pointed at with a red arrow",
+   "3.5-6.8 s: explicit rehook \"here's the crazy part\" plus the payload (living human brain cells in a computer) before 7 s",
+   "19.6-25.5 s: voices the viewer's objection (\"why are they doing this?\") then \"listen to this\": two cheap open loops",
+   "50.7-57 s: 40 million watts vs 20 watts with a big on-screen 2,000,000X counter, the one number reveal",
+   "65 s: \"just one massive problem\" with a \"But...\" full-frame beat, then $35,000 product at 80 s so the story ends on something you can buy"
+  ]
+ },
+ "cast": {
+  "style": "Live-action studio presenter in the lower half (dark room, window blind, warm practical lamp), documentary and stock lab footage on top, a few clean renders; yellow bold word captions with brown outline, red label boxes, high contrast.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Kane Kallaway",
+    "kind": "person",
+    "look": "man in a black cap and black crew-neck sweater, short dark stubble, dark studio with blinds and a lamp behind him",
+    "role": "presenter",
+    "voice": "fast, energetic male voice; the tool's TTS guess is wrong, he speaks on camera",
+    "shots": [
+     1,
+     2,
+     3,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "home studio, lower half of the split screen",
+    "when": "night",
+    "look": "dark, window blind and practical lamp left",
+    "shots": [
+     1,
+     2,
+     3,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "lab / medical stock footage and renders in the upper half",
+    "when": "n/a",
+    "look": "blue, pink and green lit lab scenes",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     24,
+     25,
+     26,
+     27,
+     29,
+     30,
+     32,
+     33,
+     34,
+     35,
+     37,
+     38,
+     39,
+     40,
+     43,
+     44,
+     45,
+     47,
+     49,
+     50,
+     51,
+     53,
+     54,
+     55,
+     56,
+     58,
+     59,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     68,
+     69
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "pink petri dish",
+    "note": "hero object of the hook",
+    "shots": [
+     1,
+     4,
+     5
+    ]
+   },
+   {
+    "name": "Cortical Labs bio-computer",
+    "note": "product shown at 80-92 s",
+    "shots": [
+     62,
+     63,
+     64,
+     65,
+     66,
+     69
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [
+   {
+    "id": "sticker_01",
+    "is_overlay": true,
+    "what": "red arrow callout pointing at the pink liquid"
+   }
+  ],
+  "text": []
+ }
+}

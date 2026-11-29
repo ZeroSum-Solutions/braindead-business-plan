@@ -1,0 +1,3977 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-2.42",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "0-0.65 s full-frame talking head with gold caption 'Leo Messi'; a hidden cut at about 0.65 s drops Messi Barca footage (hand-to-eye gesture, LaLiga bug) into the BOTTOM half with Kallaway moved to the top; captions 'just changed / the sports world forever.'",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on a named star and a big claim."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "Leo Messi",
+    "just changed",
+    "the sports world forever."
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "2.42-3.54",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "Messi in a suit at a press event, slow push; top half. Caption 'He said \"no\"'.",
+   "narrative": {
+    "role": "hook",
+    "point": "Stake: he refused."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "He said \"no\""
+   ]
+  },
+  {
+   "id": "shot_003",
+   "time": "3.54-4.80",
+   "label_probs": {
+    "anim_2d": 0.8,
+    "film_footage": 0.15,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: flat 2D cartoon animation, stock or licensed."
+   ],
+   "description": "Cartoon of a character swimming in a pile of cash on a yellow car, big green '$1.7B' title.",
+   "narrative": {
+    "role": "hook",
+    "point": "Number to size the stakes: $1.7 billion."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "$1.7B"
+   ]
+  },
+  {
+   "id": "shot_004",
+   "time": "4.80-5.76",
+   "label_probs": {
+    "anim_2d": 0.8,
+    "film_footage": 0.15,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: flat 2D cartoon animation, stock or licensed."
+   ],
+   "description": "Same cartoon with a 'no' hand-cross emoji over the 'B'.",
+   "narrative": {
+    "role": "hook",
+    "point": "He turned it down."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "no emoji"
+   ]
+  },
+  {
+   "id": "shot_005",
+   "time": "5.76-7.17",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, gold caption 'instead' / 'greatest sports deals'.",
+   "narrative": {
+    "role": "hook",
+    "point": "Reframe: he signed an even better deal."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "7.17-9.01",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "Messi at a PSG press conference, laughing (bottom half; Kallaway top).",
+   "narrative": {
+    "role": "context",
+    "point": "Background: Messi's recent club."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "9.01-11.05",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "Cut-out of Messi in pink Inter Miami kit over the club badge.",
+   "narrative": {
+    "role": "context",
+    "point": "The destination: Inter Miami."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "11.05-12.01",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "Inter Miami badge over a pitch, slow push.",
+   "narrative": {
+    "role": "context",
+    "point": "Inter Miami."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "12.01-13.01",
+   "label_probs": {
+    "code_render": 0.75,
+    "static_hold": 0.15,
+    "still_motion": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: motion-graphic card composited in an editor."
+   ],
+   "description": "US map of MLS territories, white ground, slow zoom.",
+   "narrative": {
+    "role": "context",
+    "point": "American soccer league (MLS)."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "MLS map"
+   ]
+  },
+  {
+   "id": "shot_010",
+   "time": "13.01-13.80",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, caption 'Now the rumors are'.",
+   "narrative": {
+    "role": "turn",
+    "point": "Turn: the rumour of a bigger offer."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "13.80-14.43",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, caption 'he turned down'.",
+   "narrative": {
+    "role": "turn",
+    "point": "Turn."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_012",
+   "time": "14.43-15.35",
+   "label_probs": {
+    "screen_capture": 0.88,
+    "still_motion": 0.07,
+    "code_render": 0.05
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: flat UI / tweet / ticket page with real interface elements."
+   ],
+   "description": "Tweet card by a transfer reporter, dark background: Al Hilal bid for Messi.",
+   "narrative": {
+    "role": "proof",
+    "point": "Proof: a reporter source."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "$450M per year"
+   ]
+  },
+  {
+   "id": "shot_013",
+   "time": "15.35-16.60",
+   "label_probs": {
+    "screen_capture": 0.88,
+    "still_motion": 0.07,
+    "code_render": 0.05
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: flat UI / tweet / ticket page with real interface elements."
+   ],
+   "description": "Same tweet with yellow highlight on 'more than 400m/year'.",
+   "narrative": {
+    "role": "proof",
+    "point": "Proof: the amount."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "$450M per year"
+   ]
+  },
+  {
+   "id": "shot_014",
+   "time": "16.60-17.89",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "Messi in a Saudi robe holding the World Cup trophy.",
+   "narrative": {
+    "role": "context",
+    "point": "Saudi Arabia context."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_015",
+   "time": "17.89-18.68",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, caption 'And the crazy thing is,'.",
+   "narrative": {
+    "role": "turn",
+    "point": "Rehook."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "And the crazy thing is,"
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_016",
+   "time": "18.68-20.19",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "Inter Miami executives and Beckham in suits, slow push.",
+   "narrative": {
+    "role": "context",
+    "point": "Who Miami is."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_017",
+   "time": "20.19-22.27",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "Messi in Barca kit looking dejected.",
+   "narrative": {
+    "role": "context",
+    "point": "Miami could not match the Saudi offer."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_018",
+   "time": "22.27-23.61",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, caption 'So they got creative...'.",
+   "narrative": {
+    "role": "turn",
+    "point": "Rehook: creative deal."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "So they got creative..."
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_019",
+   "time": "23.61-24.65",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "Man counting cash (stock clip).",
+   "narrative": {
+    "role": "info",
+    "point": "Player money."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_020",
+   "time": "24.65-25.36",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "Bradley Cooper, Hangover-style movie clip.",
+   "narrative": {
+    "role": "info",
+    "point": "Meme: 'three friends'."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "three friends"
+   ]
+  },
+  {
+   "id": "shot_021",
+   "time": "25.36-25.86",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "Movie clip: man raising a shot glass in red light.",
+   "narrative": {
+    "role": "info",
+    "point": "Meme: 'three friends'."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_022",
+   "time": "25.86-26.19",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "Movie clip: bearded man in glasses with a shot.",
+   "narrative": {
+    "role": "info",
+    "point": "Meme."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_023",
+   "time": "26.19-26.69",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "Movie clip: Zach Galifianakis character, red edge light.",
+   "narrative": {
+    "role": "info",
+    "point": "Meme: 'to the table'."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_024",
+   "time": "26.69-28.57",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head; Apple, adidas and MLS logos pop in at the bottom one by one with pop sounds.",
+   "narrative": {
+    "role": "info",
+    "point": "List the three friends."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "Apple",
+    "adidas",
+    "MLS"
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_025",
+   "time": "28.57-29.86",
+   "label_probs": {
+    "code_render": 0.75,
+    "static_hold": 0.15,
+    "still_motion": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: motion-graphic card composited in an editor."
+   ],
+   "description": "Apple and MLS badges centred on a pitch graphic.",
+   "narrative": {
+    "role": "info",
+    "point": "Apple + MLS."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Apple",
+    "MLS"
+   ]
+  },
+  {
+   "id": "shot_026",
+   "time": "29.86-30.49",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "Austin FC goalkeeper huddle; Apple logo kept bottom-left.",
+   "narrative": {
+    "role": "proof",
+    "point": "Apple paid $2.5B."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Apple paid $2.5B"
+   ]
+  },
+  {
+   "id": "shot_027",
+   "time": "30.49-31.57",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "MLS players in a huddle, orange vs yellow kits.",
+   "narrative": {
+    "role": "proof",
+    "point": "Streaming rights."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_028",
+   "time": "31.57-32.82",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "Philadelphia Union lineup at the stadium.",
+   "narrative": {
+    "role": "proof",
+    "point": "Streaming rights."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_029",
+   "time": "32.82-33.49",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "Player jumping in front of a Subaru Park board.",
+   "narrative": {
+    "role": "proof",
+    "point": "For American soccer."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_030",
+   "time": "33.49-34.87",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, caption 'They decided to offer Messi', surprised face.",
+   "narrative": {
+    "role": "info",
+    "point": "The first perk: a share of streaming revenue."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_031",
+   "time": "34.87-36.62",
+   "label_probs": {
+    "anim_2d": 0.8,
+    "film_footage": 0.15,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full talking head with a Tom and Jerry cartoon inset (Jerry carving ham).",
+   "narrative": {
+    "role": "info",
+    "point": "Visual joke for 'a share of the'."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_032",
+   "time": "36.62-38.83",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "Messi covering mouth at a PSG match.",
+   "narrative": {
+    "role": "info",
+    "point": "'Never been done in any sport'."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_033",
+   "time": "38.83-39.75",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, caption 'To sweeten the deal,'.",
+   "narrative": {
+    "role": "turn",
+    "point": "Rehook: second perk."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "To sweeten the deal,"
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_034",
+   "time": "39.75-40.87",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "adidas store with a photo of Messi drinking from a bottle in Barca kit.",
+   "narrative": {
+    "role": "info",
+    "point": "adidas offered Messi..."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "adidas offered Messi"
+   ]
+  },
+  {
+   "id": "shot_035",
+   "time": "40.87-41.96",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "Messi in a bright green jacket; small adidas logo kept bottom-left.",
+   "narrative": {
+    "role": "info",
+    "point": "a profit share."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "a profit share"
+   ]
+  },
+  {
+   "id": "shot_036",
+   "time": "41.96-44.04",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, caption 'In all MLS apparel they sell'.",
+   "narrative": {
+    "role": "info",
+    "point": "Profit share in all MLS apparel."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_037",
+   "time": "44.04-45.92",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "Michael Jordan in Bulls jersey holding Jordans.",
+   "narrative": {
+    "role": "proof",
+    "point": "Analogy: Jordan and Nike."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Michael Jordan"
+   ]
+  },
+  {
+   "id": "shot_038",
+   "time": "45.92-48.26",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "Black-and-white photo of the Jordan/Nike signing, slow push.",
+   "narrative": {
+    "role": "proof",
+    "point": "Jordan became a billionaire."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "signed with Nike"
+   ]
+  },
+  {
+   "id": "shot_039",
+   "time": "48.26-49.38",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, caption 'Messi also gets the option to'.",
+   "narrative": {
+    "role": "info",
+    "point": "Third perk: ownership."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_040",
+   "time": "49.38-52.26",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "Messi with Beckham and others in a group photo.",
+   "narrative": {
+    "role": "info",
+    "point": "Buy a percentage of an MLS team."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "buy a percentage"
+   ]
+  },
+  {
+   "id": "shot_041",
+   "time": "52.26-56.68",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head; a row of MLS, Apple, adidas logos builds at the bottom with the summed list.",
+   "narrative": {
+    "role": "proof",
+    "point": "Recap: salary + streaming + apparel + ownership."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "MLS + Apple + adidas"
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_042",
+   "time": "56.68-57.98",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "Black-and-white Succession cast poster.",
+   "narrative": {
+    "role": "turn",
+    "point": "Open loop: who wins most?"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Now who wins most on the deal?"
+   ]
+  },
+  {
+   "id": "shot_043",
+   "time": "57.98-58.93",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, caption 'Everyone.', head tilt.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Answer: everyone."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "Everyone."
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_044",
+   "time": "58.93-63.40",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "Messi Barca goal and celebration montage.",
+   "narrative": {
+    "role": "proof",
+    "point": "Messi gets uncapped upside."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_045",
+   "time": "63.40-65.69",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head; Apple and adidas logos pop in at the bottom.",
+   "narrative": {
+    "role": "proof",
+    "point": "Apple and adidas revenue will grow."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "Apple",
+    "adidas"
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_046",
+   "time": "65.69-66.69",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head; large Apple and adidas logos at the bottom with a rocket emoji; caption 'are gonna skyrocket.'",
+   "narrative": {
+    "role": "proof",
+    "point": "Skyrocket."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "are gonna skyrocket."
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_047",
+   "time": "66.69-68.07",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "MLS match, keeper diving.",
+   "narrative": {
+    "role": "proof",
+    "point": "The league now has the greatest player."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_048",
+   "time": "68.07-69.15",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.12,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: existing broadcast / film footage cut in, recognisable people and production."
+   ],
+   "description": "Goalkeeper save and ball in net.",
+   "narrative": {
+    "role": "proof",
+    "point": "The league now has the greatest player."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_049",
+   "time": "69.15-70.57",
+   "label_probs": {
+    "code_render": 0.75,
+    "static_hold": 0.15,
+    "still_motion": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: motion-graphic card composited in an editor."
+   ],
+   "description": "Purple flag graphic cutting to an MLS crowd.",
+   "narrative": {
+    "role": "proof",
+    "point": "In the world as its face."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_050",
+   "time": "70.57-71.45",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, caption 'And for Inter Miami,'.",
+   "narrative": {
+    "role": "info",
+    "point": "Local effect: Inter Miami."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "And for Inter Miami,"
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_051",
+   "time": "71.45-72.99",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "Messi next to a heap of cash and Inter Miami tickets.",
+   "narrative": {
+    "role": "proof",
+    "point": "Ticket price jumped."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_052",
+   "time": "72.99-74.70",
+   "label_probs": {
+    "code_render": 0.75,
+    "static_hold": 0.15,
+    "still_motion": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: motion-graphic card composited in an editor."
+   ],
+   "description": "Inter Miami badge with Messi and ticket prices '$29' and '$467'.",
+   "narrative": {
+    "role": "proof",
+    "point": "Number: from $80 to $420 (graphic shows $29 to $467)."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "$29",
+    "$467"
+   ]
+  },
+  {
+   "id": "shot_053",
+   "time": "74.70-76.41",
+   "label_probs": {
+    "screen_capture": 0.88,
+    "still_motion": 0.07,
+    "code_render": 0.05
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: flat UI / tweet / ticket page with real interface elements."
+   ],
+   "description": "Stadium seating-map ticket page.",
+   "narrative": {
+    "role": "proof",
+    "point": "Ticket price screenshot."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_054",
+   "time": "76.41-77.62",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, caption 'But after all that...'.",
+   "narrative": {
+    "role": "turn",
+    "point": "Rehook."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "But after all that..."
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_055",
+   "time": "77.62-79.12",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, caption 'here's the most interesting part to me', movie-meme inset bottom-left.",
+   "narrative": {
+    "role": "turn",
+    "point": "Rehook: the real point."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "here's the most interesting part to me."
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_056",
+   "time": "79.12-79.91",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "LeBron James in Lakers 6.",
+   "narrative": {
+    "role": "info",
+    "point": "If you're LeBron..."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "LeBron,"
+   ]
+  },
+  {
+   "id": "shot_057",
+   "time": "79.91-80.62",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "Steph Curry wiping his face.",
+   "narrative": {
+    "role": "info",
+    "point": "Steph Curry,"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Steph Curry,"
+   ]
+  },
+  {
+   "id": "shot_058",
+   "time": "80.62-81.33",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "Patrick Mahomes yelling.",
+   "narrative": {
+    "role": "info",
+    "point": "Pat Mahomes,"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Pat Mahomes,"
+   ]
+  },
+  {
+   "id": "shot_059",
+   "time": "81.33-81.96",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "Mike Trout pointing.",
+   "narrative": {
+    "role": "info",
+    "point": "Mike Trout,"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Mike Trout,"
+   ]
+  },
+  {
+   "id": "shot_060",
+   "time": "81.96-82.88",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "Sidney Crosby in Penguins gear.",
+   "narrative": {
+    "role": "info",
+    "point": "Sidney Crosby."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Sidney Crosby,"
+   ]
+  },
+  {
+   "id": "shot_061",
+   "time": "82.88-84.21",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, caption 'or any star player'.",
+   "narrative": {
+    "role": "info",
+    "point": "or any other league."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "or any star player",
+    "in any other league,"
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_062",
+   "time": "84.21-85.00",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head; NFL, MLB, NBA, NHL logos pop in at the bottom.",
+   "narrative": {
+    "role": "info",
+    "point": "Other leagues."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "NFL",
+    "MLB",
+    "NBA",
+    "NHL"
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_063",
+   "time": "85.00-86.96",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, caption 'a case to demand something similar?', last words, hard stop.",
+   "narrative": {
+    "role": "cta",
+    "point": "Closing question to the viewer."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "a case to demand something similar?"
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, evening home studio set (wall of cubbies with records and art, magenta LED on left, warm lamp on right)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "moderate; face evenly lit",
+     "rim_light": "magenta and amber background lights give a coloured edge",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "magenta LED strip (left), warm lamp (right)",
+     "color_temp": "mixed: warm skin, magenta background",
+     "lighting_setup": "soft key from front, coloured practicals behind"
+    },
+    "grade": {
+     "color_grade": "natural-warm with magenta accent, medium contrast"
+    }
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "One locked-off vertical set, Kallaway centred against a wall of cubbies with records and art; in the split layout his shot is cropped to the lower half (or upper for the 0.65-2.4 s opening) and the full-frame shots are a punch-in.",
+   "gear_guess": "Mirrorless camera with portrait lens on a tripod; lav mic."
+  },
+  "lighting": {
+   "lighting_overall": "Soft front key, magenta LED on the left of the set, warm lamp on the right."
+  },
+  "grade": {
+   "grade_overall": "Natural warm skin with magenta accent in the background."
+  },
+  "editing": {
+   "editing": "Split screen with b-roll top for 67% of the time; 21 full-frame shots (about a third of the duration) at rehook lines, some with Apple, adidas, MLS and league logo pops; gold serif captions at the split/lower third; cut every 1.25 s median; photo and movie-meme inserts with slow pushes; Tom and Jerry and movie memes for jokes."
+  },
+  "format": {
+   "format": "Talking-head business story with b-roll and memes; on-camera voice."
+  }
+ },
+ "story": {
+  "summary": "Messi's Inter Miami deal as a business puzzle: he refused $1.7B (Saudi), and Miami's counter-offer stacked streaming, apparel and ownership shares, then ends by asking whether every other star could demand the same.",
+  "hook": "0.0-3.5 s: 'Leo Messi just changed the sports world forever', then 'He said no to $1.7 billion' with a $1.7B cartoon card at 3.5 s; Messi footage appears from 0.65 s.",
+  "highlights": [
+   "0.0 s: a famous name plus 'changed the sports world forever' makes the stake instant.",
+   "2.4-5.8 s: refusing $1.7B gives the number and the surprise before a second sentence.",
+   "22-28 s: 'three friends' (Apple, adidas, MLS) turns the deal into a list that can be counted and re-told.",
+   "44-48 s: Jordan/Nike analogy and 56.7 s 'who wins most?' open loop answered 'Everyone' at 58 s.",
+   "77-87 s: ends on a question to every other star, which invites comments and debate."
+  ]
+ },
+ "cast": {
+  "style": "Split-screen news explainer: photo and broadcast b-roll over an optically shot talking head; gold serif captions.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Kane Kallaway",
+    "kind": "person",
+    "look": "Black cap, black hoodie with small logo, stubble, centred in a cubbies-and-records set with magenta and warm lights.",
+    "role": "Presenter",
+    "voice": "Own voice on camera, fast upbeat male explainer.",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Lionel Messi",
+    "kind": "person",
+    "look": "Footballer in Barca, PSG, Inter Miami and national kits",
+    "role": "Subject (b-roll)",
+    "voice": "none",
+    "shots": [
+     1,
+     2,
+     6,
+     7,
+     14,
+     17,
+     32,
+     34,
+     35,
+     40,
+     44,
+     51
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "Home studio",
+    "when": "evening",
+    "look": "Wall of cubbies, records and art, magenta LED left, warm lamp right",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "Apple, adidas, MLS, NFL, MLB, NBA, NHL logos",
+    "note": "pop-in graphics",
+    "shots": [
+     24,
+     25,
+     41,
+     45,
+     46,
+     62
+    ]
+   },
+   {
+    "name": "Reporter tweet",
+    "note": "screenshot",
+    "shots": [
+     12,
+     13
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [
+   {
+    "id": "sticker_01",
+    "is_overlay": null,
+    "what": ""
+   }
+  ],
+  "text": [
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_083",
+    "kind": ""
+   },
+   {
+    "id": "text_084",
+    "kind": ""
+   },
+   {
+    "id": "text_085",
+    "kind": ""
+   },
+   {
+    "id": "text_086",
+    "kind": ""
+   },
+   {
+    "id": "text_087",
+    "kind": ""
+   },
+   {
+    "id": "text_088",
+    "kind": ""
+   },
+   {
+    "id": "text_091",
+    "kind": ""
+   },
+   {
+    "id": "text_093",
+    "kind": ""
+   },
+   {
+    "id": "text_095",
+    "kind": ""
+   },
+   {
+    "id": "text_096",
+    "kind": ""
+   },
+   {
+    "id": "text_097",
+    "kind": ""
+   },
+   {
+    "id": "text_098",
+    "kind": ""
+   },
+   {
+    "id": "text_099",
+    "kind": ""
+   },
+   {
+    "id": "text_100",
+    "kind": ""
+   },
+   {
+    "id": "text_101",
+    "kind": ""
+   },
+   {
+    "id": "text_102",
+    "kind": ""
+   },
+   {
+    "id": "text_103",
+    "kind": ""
+   },
+   {
+    "id": "text_104",
+    "kind": ""
+   },
+   {
+    "id": "text_107",
+    "kind": ""
+   },
+   {
+    "id": "text_108",
+    "kind": ""
+   },
+   {
+    "id": "text_110",
+    "kind": ""
+   },
+   {
+    "id": "text_111",
+    "kind": ""
+   },
+   {
+    "id": "text_112",
+    "kind": ""
+   },
+   {
+    "id": "text_113",
+    "kind": ""
+   },
+   {
+    "id": "text_115",
+    "kind": ""
+   },
+   {
+    "id": "text_116",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}
