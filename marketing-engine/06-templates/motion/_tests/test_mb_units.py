@@ -259,14 +259,69 @@ def test_snapshot_json_is_read_after_progress_lines(mb):
     assert mb.snapshot_json("no json here") is None and mb.snapshot_json('{"ok": true}') is None
 
 
+def test_snapshot_json_takes_the_final_top_level_envelope_only(mb):
+    """A progress object with a nested `frames` list, or a failed envelope, is not the answer."""
+    good = '{"ok": true, "frames": [{"path": "/o/a.png", "time": 1}]}'
+    assert mb.snapshot_json('{"meta": {"frames": []}}\n' + good) == [{"path": "/o/a.png", "time": 1}]
+    assert mb.snapshot_json('{"ok": false, "frames": [{"path": "/o/x.png", "time": 1}]}') is None
+    assert mb.snapshot_json(good + '\n{"meta": {"frames": []}}') == [{"path": "/o/a.png", "time": 1}]
+
+
+@pytest.mark.parametrize("ts,frames", [
+    ([1.0, 1.0004], [{"path": "/o/f.png", "time": 1}, {"path": "/o/f.png", "time": 1}]),   # one image for two requests
+    ([1.0], [{"path": "", "time": 1}]),                                                   # an empty path
+    ([10 ** 400], [{"path": "/o/f.png", "time": 1}]),                                      # a huge request: an error, not a crash
+    ([1.0], [{"path": "/o/f.png", "time": 10 ** 400}]),
+    ([float("nan")], [{"path": "/o/f.png", "time": 1}]),
+])
+def test_frame_pairing_refuses_duplicate_empty_and_extreme_values(mb, ts, frames):
+    assert isinstance(mb.pair_frames(ts, frames), str)
+
+
+def fake_snapshot_run(mb, monkeypatch, tmp, names, paths=None):
+    """Stand in for `hyperframes snapshot`: write PNGs named `names` into the -o folder and print the CLI's JSON for them."""
+    import subprocess
+
+    def run(cmd, **k):
+        out = Path(cmd[cmd.index("-o") + 1])
+        out.mkdir(parents=True, exist_ok=True)
+        ps = paths if paths is not None else [str(out / n) for n in names]
+        for p in ps:
+            if p and Path(p).parent.is_dir():
+                Path(p).write_bytes(b"png")
+        doc = json.dumps({"ok": True, "frames": [{"path": p, "time": 1} for p in ps]})
+        return subprocess.CompletedProcess(cmd, 0, "log line\n" + doc, "")
+    monkeypatch.setattr(mb, "run", run)
+
+
 def test_snapshot_pairs_requests_with_the_cli_frames(mb, tmp_path, monkeypatch):
     import subprocess
-    out = json.dumps({"ok": True, "frames": [{"path": str(tmp_path / "x0.png"), "time": 1}, {"path": str(tmp_path / "x1.png"), "time": 1}]})
-    monkeypatch.setattr(mb, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, "log line\n" + out, ""))
-    assert mb.snapshot(tmp_path, [1.0, 1.0004], tmp_path / "t", "x") == [tmp_path / "x0.png", tmp_path / "x1.png"]
+    fake_snapshot_run(mb, monkeypatch, tmp_path, ["x0.png", "x1.png"])
+    t = tmp_path / "t"
+    assert mb.snapshot(tmp_path, [1.0, 1.0004], t, "x") == [t / "x0.png", t / "x1.png"]
     monkeypatch.setattr(mb, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, "no frames printed", ""))
     with pytest.raises(SystemExit, match="no frame list"):
-        mb.snapshot(tmp_path, [1.0], tmp_path / "t", "x")
+        mb.snapshot(tmp_path, [1.0], t, "x")
+
+
+def test_snapshot_refuses_a_duplicate_a_missing_and_an_outside_image(mb, tmp_path, monkeypatch):
+    t = tmp_path / "t"
+    fake_snapshot_run(mb, monkeypatch, tmp_path, ["x.png", "x.png"])
+    with pytest.raises(SystemExit, match="same image path"):
+        mb.snapshot(tmp_path, [1.0, 1.0004], t, "x")
+    fake_snapshot_run(mb, monkeypatch, tmp_path, [], paths=[str(t / "never-written.png")])
+    monkeypatch.setattr(Path, "write_bytes", lambda self, b: 0)       # the image is reported but not on disk
+    with pytest.raises(SystemExit, match="not an image file inside"):
+        mb.snapshot(tmp_path, [1.0], t, "x")
+    monkeypatch.undo()
+    outside = tmp_path / "elsewhere"
+    outside.mkdir()
+    fake_snapshot_run(mb, monkeypatch, tmp_path, [], paths=[str(outside / "o.png")])
+    with pytest.raises(SystemExit, match="not an image file inside"):
+        mb.snapshot(tmp_path, [1.0], t, "x")
+    fake_snapshot_run(mb, monkeypatch, tmp_path, [], paths=[""])
+    with pytest.raises(SystemExit, match="no time or path"):
+        mb.snapshot(tmp_path, [1.0], t, "x")
 
 
 def test_a_commented_out_root_is_not_the_root(mb, tmp_path):
@@ -436,7 +491,7 @@ def test_a_positive_multiple_of_still_judges_the_value(mb):
 # ---------------- text is cut by code point ----------------
 NODE_TXT = r"""
 const e = "\u{1F600}", max = 24;
-const full = e.repeat(max), over = e.repeat(max + 5) + "tail";
+const full = e.repeat(max), over = "a" + e.repeat(max + 5) + "tail";   // odd UTF-16 offset: a UTF-16 slice would split a pair
 console.log(JSON.stringify({ n_full: Array.from(txt(full, max)).length, n_over: Array.from(txt(over, max)).length,
   same: txt(full, max) === full, lone: /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/.test(txt(over, max)),
   none: txt(undefined, 5), num: txt(7, 5), plain: txt("abcdef", 3) }));
@@ -457,3 +512,168 @@ def test_text_is_cut_by_code_point_like_the_schema_counts(mb, name, field):
     limit = json.loads((MOTION / name / "params.schema.json").read_text())["properties"][field]["maxLength"]
     assert mb.check_vars(mb.ROOT_DEFAULT, name, {field: "\U0001F600" * limit}) == []          # the schema allows `limit` code points
     assert mb.check_vars(mb.ROOT_DEFAULT, name, {field: "\U0001F600" * (limit + 1)})
+
+
+# ---------------- ZAB-179 round 2: every media source, plan-before-delete, exact attributes ----------------
+def keep_marker(mb, a, block="match-push"):
+    old = mb.stage_one(a, block)
+    (old / "marker.txt").write_text("the previous stage")
+    return old / "marker.txt"
+
+
+@pytest.mark.parametrize("bad", ["assets/media/missing.png", "http://127.0.0.1:9/x.png", "assets/media/../../etc/passwd", "../outside.png", "", None, 7])
+def test_screen_frame_zoom_src_is_judged_like_every_media_source(mb, sandbox, bad):
+    """screen-frame-zoom names its media key `src`, not `src_*`: it used to bypass the check and replace the old stage."""
+    a = sandbox()
+    keep = keep_marker(mb, a, "screen-frame-zoom")
+    with pytest.raises(SystemExit, match=r"media: screen-frame-zoom\.src"):
+        mb.stage_one(a, "screen-frame-zoom", {"src": bad}, validate=False)
+    assert keep.read_text() == "the previous stage"
+    assert mb.media_errors(a.root, "screen-frame-zoom") == []
+    (Path(a.root) / "_shared" / "media" / "rehearsal-terminal.png").unlink()
+    with pytest.raises(SystemExit, match=r"media: screen-frame-zoom\.src"):
+        mb.stage_one(a, "screen-frame-zoom")
+    assert keep.read_text() == "the previous stage"
+
+
+def test_screen_frame_zoom_schema_carries_the_local_path_pattern(mb):
+    errs = mb.check_vars(mb.ROOT_DEFAULT, "screen-frame-zoom", {"src": "https://example.com/a.png"})
+    assert errs and "screen-frame-zoom.src" in errs[0]
+    assert mb.check_vars(mb.ROOT_DEFAULT, "screen-frame-zoom", {"src": "assets/media/rehearsal-terminal.png"}) == []
+
+
+@pytest.mark.parametrize("bad", ["../outside.mp4", "/etc/passwd", "http://127.0.0.1/b.mp4", "", None, 3, "assets/media/", "assets/media//x.mp4",
+                                 "assets/media/synth-screen-b.mp4/", "assets/media/\\x.mp4"])
+def test_a_source_outside_the_media_namespace_is_an_error_not_skipped(mb, sandbox, bad):
+    a = sandbox()
+    keep = keep_marker(mb, a)
+    errs = mb.media_errors(a.root, "match-push", {"src_b": bad})
+    assert errs and "src_b" in errs[0], errs
+    with pytest.raises(SystemExit, match="src_b"):
+        mb.stage_one(a, "match-push", {"src_b": bad}, validate=False)   # validate=False: the media check itself must refuse
+    assert keep.read_text() == "the previous stage"
+
+
+def test_a_schema_default_outside_the_media_folder_fails_a_plain_stage(mb, sandbox):
+    """Plain `mb stage` has no override: the schema's own default must be judged, not skipped."""
+    a = sandbox()
+    keep = keep_marker(mb, a)
+    sp = Path(a.root) / "match-push" / "params.schema.json"
+    sp.write_text(sp.read_text().replace('"assets/media/synth-screen-b.mp4"', '"../outside.mp4"', 1))
+    with pytest.raises(SystemExit, match=r"media: match-push\.src_b"):
+        mb.stage_one(a, "match-push")
+    assert keep.read_text() == "the previous stage"
+
+
+def test_the_markup_src_a_render_loads_is_judged_not_only_the_schema_default(mb, sandbox):
+    """Change only block.html's video src (schema and variable defaults intact): the render would load the missing file."""
+    a = sandbox()
+    keep = keep_marker(mb, a)
+    bp = Path(a.root) / "match-push" / "block.html"
+    t = bp.read_text()
+    assert t.count('src="assets/media/synth-screen-b.mp4" data-var-src="src_b"') == 1
+    bp.write_text(t.replace('src="assets/media/synth-screen-b.mp4" data-var-src="src_b"', 'src="assets/media/gone.mp4" data-var-src="src_b"'))
+    with pytest.raises(SystemExit, match=r"media: match-push\.src_b \(markup src\)"):
+        mb.stage_one(a, "match-push")
+    assert keep.read_text() == "the previous stage"
+    assert mb.media_errors(a.root, "match-push", {"src_b": "assets/media/synth-screen-b.mp4"}) == []   # an override replaces the markup src
+
+
+def test_a_media_symlink_loop_is_an_error_not_a_crash(mb, sandbox):
+    a = sandbox()
+    loop = Path(a.root) / "_shared" / "media" / "loop.mp4"
+    loop.symlink_to(loop.name)
+    errs = mb.media_errors(a.root, "match-push", {"src_a": "assets/media/loop.mp4"})
+    assert errs and "src_a" in errs[0]
+
+
+def test_a_media_folder_that_leaves_the_tree_is_refused(mb, sandbox, tmp_path):
+    a = sandbox()
+    media = Path(a.root) / "_shared" / "media"
+    outside = tmp_path / "elsewhere"
+    media.rename(outside)
+    media.symlink_to(outside)
+    errs = mb.media_errors(a.root, "match-push")
+    assert errs and "not a folder inside" in errs[0]
+
+
+def test_stage_plans_every_selected_block_before_replacing_any_stage(mb, sandbox):
+    """A bad later block must not cost an earlier block its stage."""
+    a = sandbox(only="match-push,presenter-split")
+    mb.stage_one(a, "match-push")
+    keep = Path(a.stage) / "match-push" / "marker.txt"
+    keep.write_text("the previous stage")
+    (Path(a.root) / "_shared" / "media" / "synth-presenter.mp4").unlink()   # presenter-split (sorted after match-push) now fails
+    with pytest.raises(SystemExit, match="src_presenter"):
+        mb.cmd_stage(a)
+    assert keep.read_text() == "the previous stage"
+
+
+def test_stage_builds_the_host_before_deleting_the_old_stage(mb, sandbox):
+    a = sandbox()
+    keep = keep_marker(mb, a)
+    with pytest.raises(SystemExit, match="not valid JSON"):
+        mb.stage_one(a, "match-push", {"amount": float("nan")}, validate=False)
+    assert keep.read_text() == "the previous stage"
+
+
+def test_rebrand_test_judges_media_on_the_real_tree_before_copying(mb, sandbox, tmp_path):
+    """copytree dereferences symlinks, so a default linked to a file outside _shared/media would pass in the copy."""
+    a = sandbox(only="match-push")
+    outside = tmp_path / "outside.mp4"
+    outside.write_bytes(b"x")
+    f = Path(a.root) / "_shared" / "media" / "synth-screen-b.mp4"
+    f.unlink()
+    f.symlink_to(outside)
+    with pytest.raises(SystemExit, match=r"media: match-push\.src_b"):
+        mb.cmd_rebrand(a)
+
+
+@pytest.mark.parametrize("tag", [
+    '<div id="root" x-data-width="1080" x-data-height="1920">',                           # prefixed look-alikes are not the attributes
+    '<div id="root" data-width="1920" data-width="1080" data-height="1080">',              # a repeated attribute
+    '<div id="root" data-width="1920">',
+])
+def test_canvas_attributes_match_by_exact_name(mb, tmp_path, tag):
+    (tmp_path / "b").mkdir()
+    (tmp_path / "b" / "block.html").write_text(f"<template>{tag}</div></template>")
+    if "x-data-width" in tag:
+        assert mb.block_canvas(tmp_path, "b") == (1080, 1920)      # neither real attribute is declared: the portrait default
+        assert "data-width" not in mb.first_attrs(mb.root_attrs(tmp_path, "b"))
+    else:
+        with pytest.raises(SystemExit):
+            mb.block_canvas(tmp_path, "b")
+
+
+@pytest.mark.parametrize("tag,fps", [
+    ('<div id="root" x-data-fps="30">', None), ("<div id=\"root\" data-fps='30'>", 30), ('<div data-fps = "30" id="root">', 30),
+    ('<div id="root" data-fps="24" data-fps="30">', 24),
+])
+def test_fps_attribute_is_read_by_exact_name_and_any_quoting(mb, tmp_path, tag, fps):
+    (tmp_path / "b").mkdir()
+    (tmp_path / "b" / "block.html").write_text(f"<template>{tag}</div></template>")
+    assert mb.block_fps(tmp_path, "b") == fps
+
+
+def test_a_look_alike_fps_does_not_satisfy_a_footage_block(mb, tmp_path):
+    (tmp_path / "match-push").mkdir()
+    (tmp_path / "match-push" / "block.html").write_text('<template><div id="root" x-data-fps="30"></div></template>')
+    assert any("must declare data-fps=30" in e for e in mb.mount_contract(tmp_path, "match-push"))
+
+
+@pytest.mark.parametrize("bad", [0, 0.0, -1, "0.5", None])
+def test_a_bad_multiple_of_is_an_error_on_a_property_with_a_non_numeric_value_or_no_default(mb, sandbox, bad):
+    assert any("multipleOf" in e for e in mb.check_value("b.s", {"type": "string", "multipleOf": bad}, "text"))
+    a = sandbox()
+    sp = Path(a.root) / "match-push" / "params.schema.json"
+    s = json.loads(sp.read_text())
+    s["properties"]["wipe"]["multipleOf"] = bad          # a string property with a valid default
+    s["properties"]["extra"] = {"type": "string", "multipleOf": bad}   # and one with no default at all
+    sp.write_text(json.dumps(s))
+    errs = mb.check_defaults(a.root, "match-push")
+    assert any("match-push.wipe" in e and "multipleOf" in e for e in errs) and any("match-push.extra" in e and "multipleOf" in e for e in errs), errs
+
+
+def test_an_oversized_multiple_of_formats_without_crashing(mb):
+    errs = mb.check_value("b.x", {"type": "number", "multipleOf": 10 ** 5000}, 1)
+    assert errs and all(isinstance(e, str) for e in errs)

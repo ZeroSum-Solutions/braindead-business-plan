@@ -30,7 +30,10 @@ def settled_sizes(block, prefix="frame"):
     for pct in SETTLED:
         png = MOTION / block / f"{prefix}-{pct}.png"
         assert png.exists(), f"{png} missing"
-        sizes[pct] = Image.open(png).size
+        im = Image.open(png)
+        assert im.format == "PNG", f"{png} is a {im.format} file with a .png name"
+        im.load()   # a truncated PNG with a readable header fails here
+        sizes[pct] = im.size
     return sizes
 
 
@@ -40,8 +43,9 @@ def test_every_block_is_a_portrait_block_or_a_declared_16_9_footage_block(mb):
     for block in BLOCKS:
         want = WIDE if block in mb.FOOTAGE else TALL
         assert mb.block_canvas(MOTION, block) == want, f"{block}: #root declares {mb.block_canvas(MOTION, block)}, want {want}"
-        tag = mb.root_tag(MOTION, block)   # declared, not defaulted: mb reads a root with no size as 1080x1920
-        assert f'data-width="{want[0]}"' in tag and f'data-height="{want[1]}"' in tag, f"{block}: #root does not declare {want[0]}x{want[1]}: {tag}"
+        pairs = mb.root_attrs(MOTION, block)   # declared, not defaulted (mb reads a root with no size as 1080x1920), once each, by exact name
+        sized = [(k, v) for k, v in pairs if k in ("data-width", "data-height")]
+        assert sorted(sized) == [("data-height", str(want[1])), ("data-width", str(want[0]))], f"{block}: #root does not declare {want[0]}x{want[1]} exactly once: {sized}"
 
 
 @pytest.mark.parametrize("block", BLOCKS)

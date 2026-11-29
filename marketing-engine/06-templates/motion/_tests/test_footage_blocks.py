@@ -370,35 +370,98 @@ def test_exported_mp4_wipe_covers_frames_60_and_61(mb, footage):
 
 # ---------------- wipe over a clip with an alpha channel ----------------
 ALPHA = {"src_a": "assets/media/fixture-edge-a.mp4", "src_b": "assets/media/fixture-alpha-b.webm", "label_a": "", "label_b": ""}
-# per direction: (where B has taken over on the cut frame, where A must still show) as (y0, y1, x0, x1) sample boxes, clear of the centre square
-WIPE_BOXES = {
-    "right": ((40, 200, 40, 400), (40, 200, 1520, 1880)),     # B covers the left half
-    "left": ((40, 200, 1520, 1880), (40, 200, 40, 400)),      # B covers the right half
-    "down": ((40, 200, 40, 400), (880, 1040, 40, 400)),       # B covers the top half
-    "up": ((880, 1040, 40, 400), (40, 200, 40, 400)),         # B covers the bottom half
-}
+WIPES = ("down", "left", "right", "up")
+B_SQUARE = (340, 740, 760, 1160)       # y0, y1, x0, x1 of fixture-alpha-b's opaque white square (400 px, frame centre)
+A_CODE = (470, 610, 470, 1450)         # y0, y1, x0, x1 of fixture-edge-a's white frame-number cells
+SEAM_PAD = 8                           # pixels either side of the wipe seam that are left unjudged (the clip-path edge is anti-aliased)
+CANVAS_RGB = 5                         # #050505, the host body
+FRAC = 0.999                           # a stray anti-aliased pixel is tolerated; a strip is not
 
 
-def box(img, b):
-    return img[b[0]:b[1], b[2]:b[3]]
+def wipe_masks(wipe, h=1080, w=1920):
+    """(B's half, A's half, B's opaque square, A's code cells) as boolean masks; the halves stop SEAM_PAD short of the seam.
+    wipe=None: after the cut B owns the whole frame and A owns nothing."""
+    ys, xs = np.mgrid[:h, :w]
+    seam = {"right": (xs < 960 - SEAM_PAD, xs >= 960 + SEAM_PAD), "left": (xs >= 960 + SEAM_PAD, xs < 960 - SEAM_PAD),
+            "down": (ys < 540 - SEAM_PAD, ys >= 540 + SEAM_PAD), "up": (ys >= 540 + SEAM_PAD, ys < 540 - SEAM_PAD),
+            None: (np.ones((h, w), bool), np.zeros((h, w), bool))}[wipe]
+    box = lambda b, pad=0: (ys >= b[0] + pad) & (ys < b[1] - pad) & (xs >= b[2] + pad) & (xs < b[3] - pad)
+    return seam[0], seam[1], box(B_SQUARE), box(A_CODE)
 
 
-@pytest.mark.parametrize("wipe", sorted(WIPE_BOXES))
+def alpha_wipe_errors(img, wipe):
+    """Everything wrong with one frame of match-push over an alpha clip B, as strings (empty = right). Pixel by pixel:
+    * B's half, outside B's square, is exactly the canvas colour (#050505, tight tolerance) all the way to the seam: A is gone
+      and B kept its transparency (opaque black is not the canvas, so a B that lost its alpha fails);
+    * A's half still shows A's ground (outside B's square and A's code cells);
+    * B's opaque square is white inside B's half."""
+    b_half, a_half, _square, code = wipe_masks(wipe, *img.shape[:2])
+    ys, xs = np.mgrid[:img.shape[0], :img.shape[1]]
+    errs = []
+    on_canvas = np.abs(img - CANVAS_RGB).max(axis=2) <= 3
+    pad = (ys >= B_SQUARE[0] - 6) & (ys < B_SQUARE[1] + 6) & (xs >= B_SQUARE[2] - 6) & (xs < B_SQUARE[3] + 6)
+    region = b_half & ~pad
+    if not region.any() or on_canvas[region].mean() < FRAC:
+        bad = region & ~on_canvas
+        errs.append(f"B's half is not clean canvas: {int(bad.sum())} of {int(region.sum())} pixels differ (first at {tuple(np.argwhere(bad)[0]) if bad.any() else None})")
+    if wipe is not None:
+        a_ground = (img[..., 2] > 170) & (img[..., 0] < 90)
+        a_region = a_half & ~pad & ~code
+        if not a_region.any() or a_ground[a_region].mean() < 0.99:
+            errs.append(f"A no longer fills its half: {a_ground[a_region].mean() if a_region.any() else 0:.3f} of it is A's ground")
+    inner = b_half & (ys >= B_SQUARE[0] + 6) & (ys < B_SQUARE[1] - 6) & (xs >= B_SQUARE[2] + 6) & (xs < B_SQUARE[3] - 6)
+    white = (img.min(axis=2) > 240)
+    if int(inner.sum()) < 5000 or white[inner].mean() < 0.99:
+        errs.append(f"B's opaque square is not visible in B's half ({white[inner].mean() if inner.any() else 0:.3f} white)")
+    return errs
+
+
+def synthetic_alpha_frame(wipe, h=1080, w=1920, b_empty=(5, 5, 5), leak_cols=None):
+    """A frame as it should look (canvas, A's ground in A's half, B's white square in B's half), with two ways to break it."""
+    img = np.empty((h, w, 3), float)
+    img[:] = b_empty                                     # what B's transparent pixels show
+    ys, xs = np.mgrid[:h, :w]
+    seam = {"right": xs >= 960, "left": xs < 960, "down": ys >= 540, "up": ys < 540, None: np.zeros((h, w), bool)}[wipe]
+    img[seam] = (34, 93, 223)                            # A's half
+    sq = (ys >= B_SQUARE[0]) & (ys < B_SQUARE[1]) & (xs >= B_SQUARE[2]) & (xs < B_SQUARE[3])
+    img[sq & ~seam] = 255
+    if leak_cols:
+        img[:, leak_cols[0]:leak_cols[1]] = (34, 93, 223)
+    return img
+
+
+@pytest.mark.parametrize("wipe", WIPES + (None,))
+def test_the_alpha_judge_accepts_a_right_frame_and_catches_each_failure(wipe):
+    """Unit test of the judge itself on synthetic frames: lost transparency (opaque black), a 96 px strip of A beside the seam,
+    and B missing all fail; the right frame passes."""
+    assert alpha_wipe_errors(synthetic_alpha_frame(wipe), wipe) == []
+    assert alpha_wipe_errors(synthetic_alpha_frame(wipe, b_empty=(0, 0, 0)), wipe), "B lost its alpha (opaque black) and was accepted"
+    assert alpha_wipe_errors(synthetic_alpha_frame(wipe, b_empty=(5, 5, 9)), wipe), "a tinted canvas was accepted"
+    if wipe in ("right", "left"):   # A's 45 percent clip: a 96 px strip of A left in B's half, beside the seam
+        cols = (864, 960) if wipe == "right" else (960, 1056)
+        leaky = synthetic_alpha_frame(wipe)
+        leaky[:, cols[0]:cols[1]] = (34, 93, 223)
+        assert alpha_wipe_errors(leaky, wipe), "a 96 px strip of A in B's half was accepted"
+    gone = synthetic_alpha_frame(wipe)
+    b_half, _a, square, _c = wipe_masks(wipe)
+    gone[square & b_half] = 5
+    assert alpha_wipe_errors(gone, wipe), "a B that did not render was accepted"
+
+
+@pytest.mark.parametrize("wipe", WIPES)
 def test_wipe_over_an_alpha_clip_does_not_show_a_through_bs_half(mb, footage, wipe):
     """B is a VP9 clip that is transparent except for a centre square. On the cut frame B has taken over half the frame: there,
-    A must be gone (the canvas shows through B's transparent pixels), while A still fills the other half. On the next frame
-    A is gone everywhere. Before A got the complementary clip-path, A showed through B's transparent half on the cut frame."""
+    A must be gone (the canvas shows through B's transparent pixels, all the way to the seam), while A still fills the other half.
+    On the next frame A is gone everywhere and B's square is still on screen. Before A got the complementary clip-path, A showed
+    through B's transparent half on the cut frame."""
     a, tmp = footage
     cut, nxt = frames(mb, a, "match-push", [CUT + EPS, CUT + FR + EPS], dict(ALPHA, wipe=wipe), tmp)
-    b_half, a_half = WIPE_BOXES[wipe]
-    assert colour(box(cut, a_half)) == "A", f"{wipe}: A must still fill its half on the cut frame"
-    assert colour(box(cut, b_half)) == "canvas", f"{wipe}: A shows through B's transparent half: {colour(box(cut, b_half))}"
-    assert cut[500:580, 900:1020].mean() > 200, "B's opaque square should be on screen on the cut frame"
-    for name, b in (("first", b_half), ("second", a_half)):
-        assert colour(box(nxt, b)) == "canvas", f"{wipe}: A is still visible on the frame after the cut ({name} half)"
+    assert cut.shape[:2] == (1080, 1920)
+    assert alpha_wipe_errors(cut, wipe) == [], f"{wipe}: cut frame"
+    assert alpha_wipe_errors(nxt, None) == [], f"{wipe}: frame after the cut"
 
 
 def test_wipe_over_an_alpha_clip_hides_a_after_the_cut_without_a_wipe(mb, footage):
     a, tmp = footage
     (cut,) = frames(mb, a, "match-push", [CUT + EPS], ALPHA, tmp)
-    assert colour(box(cut, (40, 200, 40, 400))) == "canvas" and colour(box(cut, (40, 200, 1520, 1880))) == "canvas"
+    assert alpha_wipe_errors(cut, None) == []
