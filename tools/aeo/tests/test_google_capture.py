@@ -51,7 +51,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                               ("jsotherhost", "jscheck_otherhost.html", 200), ("jschain", "jscheck_chain.html", 200),
                               ("jsnever", "jscheck_never.html", 200),
                               ("cssexp", "css_expander.html", 200), ("cssbtn", "css_button.html", 200),
-                              ("noopbtn", "noop_button.html", 200), ("noexp", "no_expander.html", 200),
+                              ("noopbtn", "noop_button.html", 200), ("cssgrow", "css_expander_growing.html", 200), ("noexp", "no_expander.html", 200),
                               ("jsshell", "jscheck_shell.html", 200), ("jsshellnever", "jscheck_shell_never.html", 200)):
             if key in q:
                 name, status = page, st
@@ -481,6 +481,13 @@ class BrowserTests(unittest.TestCase):
         self.assertTrue(row["complete"])
         self.assertTrue(row["url"].startswith("http://127.0.0.1:") and "cssexp" in row["url"], row["url"])
         self.assertTrue((run.path / row["crop"]).is_file())
+
+    def test_zab167_late_content_outside_the_overview_does_not_veto_a_working_click(self):
+        # The control flips; the results below keep loading for seconds. The height of anything that holds the results
+        # must not decide, and a moving height must not fail the click.
+        r, run = self.capture(["cssgrow here"])
+        row = self.raw(run)["results"][0]
+        self.assertEqual((row["state"], row["expanded"]["show_more"]), ("answer", "clicked"))
 
     def test_zab167_css_only_expansion_of_a_control_without_aria_expanded_uses_the_height(self):
         r, run = self.capture(["cssbtn here"])

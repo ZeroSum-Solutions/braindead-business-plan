@@ -104,12 +104,14 @@ TAG_JS = """(mode) => {
 }"""
 BLOCK_LEN_JS = """(s) => { const b = document.querySelector(s); return b ? (b.innerText || '').trim().length : -1; }"""
 # Google collapses the Overview with CSS only: the text length is the same collapsed and expanded. The rendered height of the
-# block, of the element its expander controls and of three ancestors (the clipping wrapper) shows the difference. Sum, not max:
-# a large constant ancestor must not hide the growth of a small one.
+# block, of the element its expander controls and of up to three ancestors (the clipping wrapper) shows the difference. Sum, not
+# max: a large constant ancestor must not hide the growth of a small one. An element that holds the results, the search form or
+# the navigation is never measured: content that loads late elsewhere on the page is not the answer expanding.
 BLOCK_HEIGHT_JS = """(arg) => { const b = document.querySelector(arg.s); if (!b) return -1;
-  const els = [b]; const t = arg.id ? document.getElementById(arg.id) : null; if (t) els.push(t);
+  const wide = e => !!e.querySelector('#rso, #searchform, [role="navigation"]') || e.matches('[role="navigation"]');
+  const els = [b]; const t = arg.id ? document.getElementById(arg.id) : null; if (t && !wide(t)) els.push(t);
   let p = b.parentElement;
-  for (let i = 0; i < 3 && p && !['BODY', 'HTML'].includes(p.tagName); i++) { els.push(p); p = p.parentElement; }
+  for (let i = 0; i < 3 && p && !['BODY', 'HTML'].includes(p.tagName) && !wide(p); i++) { els.push(p); p = p.parentElement; }
   return Math.round(els.reduce((n, e) => n + e.getBoundingClientRect().height, 0)); }"""
 # Read the control's own aria-expanded, hidden or not: Google hides the control once it is expanded, so a re-tag (visible
 # controls only) can no longer find it. `null` when the control is gone or never had the attribute.
@@ -673,15 +675,16 @@ def block_metrics(page, ctl=""):
 
 
 def settled_metrics(page, ctl=""):
-    """Metrics of the tagged block once text length and height stop changing; (-1, -1) for no block, (-2, -2) when they
-    never settle."""
+    """(text length, height) once the TEXT stops changing; (-1, -1) for no block, (-2, -2) when the text never settles.
+    The height is sampled after that and never vetoes a click: a height that is still moving is read as it is, and
+    expand_outcome decides from the flag first."""
     try:
-        last = block_metrics(page, ctl)
+        last = page.evaluate(BLOCK_LEN_JS, AI_BLOCK)
         for _ in range(8):
             page.wait_for_timeout(500)
-            cur = block_metrics(page, ctl)
+            cur = page.evaluate(BLOCK_LEN_JS, AI_BLOCK)
             if cur == last:
-                return cur
+                return cur, page.evaluate(BLOCK_HEIGHT_JS, {"s": AI_BLOCK, "id": ctl})
             last = cur
     except Exception:
         return (-1, -1)
