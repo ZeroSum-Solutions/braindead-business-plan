@@ -21,6 +21,7 @@ Options: --root DIR (motion dir)  --brand FILE  --stage DIR  --only a,b
          --fps N --start S  the host mount to check (stage, check, snap): the blocks need 30 fps and a start on a 1/30 s frame
 """
 import argparse, html, json, math, os, re, shutil, subprocess, sys, textwrap, hashlib
+from html.parser import HTMLParser
 from pathlib import Path
 
 HF = "hyperframes@0.9.70"
@@ -128,50 +129,85 @@ def block_meta(root, name):
     dur = float(re.search(r'data-mb-duration="([\d.]+)"', t).group(1))
     return cid, dur
 
-def root_tag(root, name):
-    """The block's live <div id="root" ...> start tag, HTML comments removed first (a commented-out root is not the root)."""
-    t = re.sub(r"<!--.*?-->", "", (Path(root) / name / "block.html").read_text(), flags=re.S)
-    m = re.search(r'<div\s[^>]*\bid="root"[^>]*>', t)
-    return m.group(0) if m else None
+class _Tags(HTMLParser):
+    """Every live start tag (comments and script text are not tags) as (tag, [(attribute, value), ...]) in document order."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.tags = []
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, attrs))
+    handle_startendtag = handle_starttag
+
+def live_attrs(text, tag_id):
+    """The attribute pairs of the first live start tag whose id is exactly `tag_id`, or None. Attribute names match exactly
+    (`x-data-fps` is not `data-fps`), in any order and quoting; a commented-out tag is not live."""
+    p = _Tags()
+    p.feed(text)
+    p.close()
+    for _tag, attrs in p.tags:
+        if dict(reversed(attrs)).get("id") == tag_id:   # the browser keeps the first of a repeated attribute
+            return attrs
+    return None
+
+def first_attrs(pairs):
+    """name -> value, the first of a repeated attribute winning (as in a browser)."""
+    return dict(reversed(pairs or []))
+
+def root_attrs(root, name):
+    """The attribute pairs of the block's live <... id="root"> tag, or None."""
+    return live_attrs((Path(root) / name / "block.html").read_text(), "root")
 
 def block_fps(root, name):
     """The frame rate the block's #root declares (data-fps), or None. Footage blocks declare 30: their cut sits on a frame."""
-    tag = root_tag(root, name) or ""
-    m = re.search(r'\bdata-fps\s*=\s*"([^"]*)"', tag)
-    if not m:
+    v = first_attrs(root_attrs(root, name)).get("data-fps")
+    if v is None:
         return None
-    if not re.fullmatch(r"[1-9]\d{0,2}", m.group(1)):
-        raise SystemExit(f"{name}: #root data-fps must be a whole number, got {m.group(1)!r}")
-    return int(m.group(1))
+    if not re.fullmatch(r"[1-9]\d{0,2}", v):
+        raise SystemExit(f"{name}: #root data-fps must be a whole number, got {v!r}")
+    return int(v)
 
 HOST_FPS = 30   # the only host frame rate: mb's stage host and the daily builder both render at 30 fps
 
 def mount_contract(root, name, fps=HOST_FPS, start=0):
     """Refuse a mount the block's frame grid cannot survive: the host must run at the block's declared fps (30) and the
-    slot must start on a whole frame, or a hard cut lands between frames. Returns error strings (empty = OK)."""
+    slot must start on a whole frame, or a hard cut lands between frames. A footage block must declare data-fps (30).
+    Never raises on an extreme number: a start or fps too large for a float is an error string. Returns errors (empty = OK)."""
     errs = []
     want = block_fps(root, name)
-    if not isinstance(fps, (int, float)) or isinstance(fps, bool) or not math.isfinite(fps) or fps != HOST_FPS:
-        errs.append(f"{name}: host fps {fps!r} is not {HOST_FPS}; the blocks are cut on a {HOST_FPS} fps grid")
-    if want is not None and want != HOST_FPS:
+    try:
+        fps_ok = isinstance(fps, (int, float)) and not isinstance(fps, bool) and math.isfinite(fps) and fps == HOST_FPS
+    except OverflowError:       # an int too large for a float
+        fps_ok = False
+    if not fps_ok:
+        errs.append(f"{name}: host fps {show(fps)} is not {HOST_FPS}; the blocks are cut on a {HOST_FPS} fps grid")
+    if want is None and name in FOOTAGE:
+        errs.append(f"{name}: a footage block must declare data-fps={HOST_FPS} on #root")
+    elif want is not None and want != HOST_FPS:
         errs.append(f"{name}: #root declares data-fps={want}, the host renders at {HOST_FPS}")
-    if not isinstance(start, (int, float)) or isinstance(start, bool) or not math.isfinite(start) or start < 0:
-        errs.append(f"{name}: slot start {start!r} must be a finite time >= 0")
+    try:
+        start_ok = isinstance(start, (int, float)) and not isinstance(start, bool) and math.isfinite(start) and start >= 0
+    except OverflowError:
+        start_ok = False
+    if not start_ok:
+        errs.append(f"{name}: slot start {show(start)} must be a finite time >= 0")
+    elif start * HOST_FPS >= 2 ** 40:   # beyond this a float cannot tell one frame from the next, so the grid check would mean nothing
+        errs.append(f"{name}: slot start {show(start)}s is too large to place on a {HOST_FPS} fps frame")
     elif abs(start * HOST_FPS - round(start * HOST_FPS)) > 1e-6:
         errs.append(f"{name}: slot start {start}s is not on a {HOST_FPS} fps frame (k/{HOST_FPS} s)")
     return errs
 
 def block_canvas(root, name):
     """(width, height) the block's #root declares. Most blocks are 1080x1920; footage blocks may be 1920x1080.
-    The attributes are read by name, in any order; a root that declares neither is 1080x1920, a malformed one is an error."""
-    tag = root_tag(root, name)
-    if not tag:
+    The attributes are read by exact name, in any order; a root that declares neither is 1080x1920, a malformed or repeated one is an error."""
+    pairs = root_attrs(root, name)
+    if pairs is None:
         raise SystemExit(f"{name}: block.html has no <div id=\"root\">")
-    attrs = dict(re.findall(r'\b(data-width|data-height)\s*=\s*"([^"]*)"', tag))
-    if not attrs:
+    got = [(k, v) for k, v in pairs if k in ("data-width", "data-height")]
+    if not got:
         return (1080, 1920)
-    if set(attrs) != {"data-width", "data-height"} or not all(re.fullmatch(r"[1-9]\d{1,4}", v) for v in attrs.values()):
-        raise SystemExit(f"{name}: #root needs both data-width and data-height as whole pixels, got {attrs}")
+    attrs = dict(got)
+    if len(got) != 2 or set(attrs) != {"data-width", "data-height"} or not all(re.fullmatch(r"[1-9]\d{1,4}", v or "") for v in attrs.values()):
+        raise SystemExit(f"{name}: #root needs data-width and data-height once each, as whole pixels, got {got}")
     return (int(attrs["data-width"]), int(attrs["data-height"]))
 
 def variant_canvas(root, name, vars_json=None, canvas=None):
@@ -206,6 +242,12 @@ def show(v):
         return f"<{'-' if v < 0 else ''}integer of {v.bit_length()} bits>"
     return repr(v)[:80]
 
+def step_errors(where, p):
+    """The schema's own multipleOf, judged whatever the property's type or value: a number strictly above 0 (JSON Schema; 0 would divide by zero)."""
+    if "multipleOf" in p and (not num_ok(p["multipleOf"]) or exact(p["multipleOf"]) <= 0):
+        return [f"{where}: the schema's multipleOf {show(p['multipleOf'])} must be a number above 0"]
+    return []
+
 def check_value(where, p, v):
     """Errors for one value against one schema property (type, enum, range, step, length, full-string pattern)."""
     t = p.get("type")
@@ -213,7 +255,7 @@ def check_value(where, p, v):
           "boolean": isinstance(v, bool), "array": isinstance(v, list), "object": isinstance(v, dict)}.get(t, True)
     if not ok:
         return [f"{where}: must be a {'finite ' if t in ('number', 'integer') else ''}{t}, got {show(v)}"]
-    errs = []
+    errs = step_errors(where, p)
     if "enum" in p and v not in p["enum"]:
         errs.append(f"{where}: {show(v)} is not one of {p['enum']}")
     if num_ok(v):
@@ -221,8 +263,9 @@ def check_value(where, p, v):
             errs.append(f"{where}: {show(v)} is below the minimum {p['minimum']}")
         if "maximum" in p and exact(v) > exact(p["maximum"]):
             errs.append(f"{where}: {show(v)} is above the maximum {p['maximum']}")
-        if "multipleOf" in p and (exact(v) / exact(p["multipleOf"])).denominator != 1:
-            errs.append(f"{where}: {show(v)} is not a multiple of {p['multipleOf']}")
+        if "multipleOf" in p and not step_errors(where, p):
+            if (exact(v) / exact(p["multipleOf"])).denominator != 1:
+                errs.append(f"{where}: {show(v)} is not a multiple of {show(p['multipleOf'])}")
     if isinstance(v, str):
         if len(v) < p.get("minLength", 0):
             errs.append(f"{where}: shorter than minLength {p['minLength']}")
@@ -253,11 +296,81 @@ def check_defaults(root, name):
     sch = json.loads((Path(root) / name / "params.schema.json").read_text())
     props = sch.get("properties", {})
     errs = [e + " (schema default)" for k, p in props.items() if "default" in p for e in check_value(f"{name}.{k}", p, p["default"])]
+    errs += [e for k, p in props.items() if "default" not in p for e in step_errors(f"{name}.{k}", p)]   # a property with no default is still judged
     t = (Path(root) / name / "block.html").read_text()
     m = re.search(r"data-composition-variables='(.*?)'", t, re.S)
     for var in (json.loads(m.group(1)) if m else []):
         if var.get("id") in props and "default" in var:
             errs += [e + " (block.html default)" for e in check_value(f"{name}.{var['id']}", props[var["id"]], var["default"])]
+    return errs
+
+MEDIA_PREFIX = "assets/media/"
+
+def media_keys(props):
+    """The properties that hold a media file: `src` and every `src_*`, matched by exact name."""
+    return [k for k in props if k == "src" or k.startswith("src_")]
+
+def media_ref_error(media, v):
+    """Why `v` is not a file under the media folder `media` (a resolved Path), or None. A render loads the value as a URL under
+    assets/media/, so it must be a plain relative path inside that folder: no other prefix, no empty, leading- or trailing-slash
+    or backslash name, no symlink out of the folder, and a real file."""
+    if not isinstance(v, str) or not v.startswith(MEDIA_PREFIX):
+        return f"{show(v)} is not a path under {MEDIA_PREFIX}"
+    rel = v[len(MEDIA_PREFIX):]
+    if not rel or rel.startswith("/") or rel.endswith("/") or "\\" in rel:
+        return f"{show(v)} is not a plain file path under {MEDIA_PREFIX}"
+    try:
+        f = (media / rel).resolve()
+        ok = f.is_relative_to(media) and f.is_file()
+    except (OSError, ValueError, RuntimeError):   # a NUL byte, an over-long name, or a symlink loop (RuntimeError on Python 3.12)
+        ok = False
+    return None if ok else f"{show(v)} is not a file under _shared/media"
+
+def media_errors(root, name, vars_json=None):
+    """Every media source a render of this block will load must be a file under <root>/_shared/media, the folder staging links
+    in as assets/media/. Media sources are the properties `src` and `src_*`. The sources are the override (when given), else the
+    schema default, the block.html variable default and the `src` of every markup tag bound to the property (data-var-src), because
+    render fetches the markup src before any script runs. A value outside that folder is an error, never skipped. A missing file or
+    a symlink out of the folder would fail late, inside the render, after the old stage was already deleted. Returns errors."""
+    bp = Path(root) / name / "block.html"
+    props = json.loads((Path(root) / name / "params.schema.json").read_text()).get("properties", {})
+    vs = vars_json if isinstance(vars_json, dict) else {}
+    keys = media_keys(props)
+    if not keys:
+        return []
+    text = bp.read_text()
+    m = re.search(r"data-composition-variables='(.*?)'", text, re.S)
+    try:
+        cvars = {v.get("id"): v for v in (json.loads(m.group(1)) if m else []) if isinstance(v, dict)}
+    except ValueError:
+        cvars = {}
+    parser = _Tags()
+    parser.feed(text)
+    parser.close()
+    markup = {}
+    for _tag, attrs in parser.tags:
+        d = first_attrs(attrs)
+        if d.get("data-var-src") in keys and "src" in d:   # no static src: the binding supplies it, and its defaults are checked below
+            markup.setdefault(d["data-var-src"], []).append(d.get("src"))
+    media = (Path(root) / "_shared" / "media")
+    try:
+        media = media.resolve()
+        folder_ok = media.is_dir() and media.is_relative_to(Path(root).resolve())
+    except (OSError, ValueError, RuntimeError):
+        folder_ok = False
+    errs = []
+    for k in keys:
+        if k in vs:
+            sources = [("override", vs[k])]
+        else:
+            sources = [("schema default", props[k].get("default"))]
+            if k in cvars:
+                sources.append(("block.html default", cvars[k].get("default")))
+            sources += [("markup src", v) for v in markup.get(k, [])]
+        for label, v in sources:
+            why = media_ref_error(media, v) if folder_ok else f"_shared/media is not a folder inside {Path(root).name}"
+            if why:
+                errs.append(f"{name}.{k} ({label}): {why}")
     return errs
 
 def host_html(cid, dur, src, vars_json=None, w=1080, h=1920, slot_clip=False):
@@ -288,9 +401,10 @@ def host_html(cid, dur, src, vars_json=None, w=1080, h=1920, slot_clip=False):
 def fonts_dir(a):
     return Path(a.brand).resolve().parent / "fonts"
 
-def stage_one(a, name, vars_json=None, canvas=None, validate=True, slot_clip=False):
-    """Stage one block. vars_json is checked against params.schema.json first (validate=False only for tests of the block's own
-    guards). canvas=(w, h) must match the variant the vars select (e.g. presenter-split layout=tall at 1080x1920)."""
+def stage_plan(a, name, vars_json=None, canvas=None, validate=True, slot_clip=False):
+    """Everything staging checks and builds, with nothing written: vars, mount contract, canvas, media and the host page. Raises
+    SystemExit on the first problem. Returns (host html, composition id, duration, w, h). Callers plan every block they will stage
+    before they replace any stage."""
     if vars_json is not None and validate:
         errs = check_vars(a.root, name, vars_json)
         if errs:
@@ -300,6 +414,16 @@ def stage_one(a, name, vars_json=None, canvas=None, validate=True, slot_clip=Fal
         raise SystemExit("mount contract: " + "; ".join(errs))
     cid, dur = block_meta(a.root, name)
     w, h = variant_canvas(a.root, name, vars_json, canvas)
+    errs = media_errors(a.root, name, vars_json)
+    if errs:
+        raise SystemExit("media: " + "; ".join(errs))
+    return host_html(cid, dur, "compositions/block.html", vars_json, w, h, slot_clip), cid, dur, w, h
+
+def stage_one(a, name, vars_json=None, canvas=None, validate=True, slot_clip=False):
+    """Stage one block. vars_json is checked against params.schema.json first (validate=False only for tests of the block's own
+    guards). canvas=(w, h) must match the variant the vars select (e.g. presenter-split layout=tall at 1080x1920). Every check and
+    the host page are done (stage_plan) before the old stage is deleted, so a refusal leaves the previous stage as it was."""
+    index_html = stage_plan(a, name, vars_json, canvas, validate, slot_clip)[0]
     sd = Path(a.stage) / name
     if sd.exists():
         shutil.rmtree(sd)
@@ -310,7 +434,7 @@ def stage_one(a, name, vars_json=None, canvas=None, validate=True, slot_clip=Fal
     media = Path(a.root) / "_shared" / "media"
     if media.exists():
         os.symlink(media, sd / "assets" / "media")   # real capture stills a block references as assets/media/...
-    (sd / "index.html").write_text(host_html(cid, dur, "compositions/block.html", vars_json, w, h, slot_clip))
+    (sd / "index.html").write_text(index_html)
     (sd / "hyperframes.json").write_text(json.dumps({"paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"}, "media": {"autoProxy": True}}))
     (sd / "meta.json").write_text(json.dumps({"id": f"mb-{name}", "name": f"mb-{name}"}))
     return sd
@@ -328,8 +452,10 @@ def variant_args(a):
 
 def cmd_stage(a):
     vj, cv, _ = variant_args(a)
+    for n in blocks(a.root, a.only):   # every selected block is planned first: a bad later block must not cost an earlier block its stage
+        stage_plan(a, n, vj, cv)
     for n in blocks(a.root, a.only):
-        sd = stage_one(a, n, vj, cv)
+        stage_one(a, n, vj, cv)
     print(f"stage: {len(blocks(a.root, a.only))} projects under {a.stage}")
 
 def run(cmd, cwd=None, timeout=600):
@@ -367,41 +493,75 @@ def frame_times(dur):
     ts[-1] = round(dur - 1 / 30, 3)   # last drawn frame
     return ts
 
-def match_frames(ts, files, fps=HOST_FPS):
-    """Pair each requested time with the snapshot file whose time (in its name, e.g. frame-1.767s.png) is nearest, within
-    half a frame. Every request needs its own file and every file one request; anything else is an error (string)."""
-    found = []
-    for p in files:
-        m = re.search(r"(\d+(?:\.\d+)?)s\.png$", Path(p).name)
-        if m and not Path(p).name.startswith("contact"):
-            found.append((float(m.group(1)), p))
-    half = 0.5 / fps
-    picked, used = [], set()
-    for t in ts:
-        near = sorted((abs(ft - float(t)), k) for k, (ft, _) in enumerate(found) if abs(ft - float(t)) <= half + 1e-9)
-        if not near:
-            return f"no frame within half a frame of {t}s (have {sorted(f for f, _ in found)})"
-        k = near[0][1]
-        if k in used:
-            return f"requested time {t}s shares its nearest frame {found[k][0]}s with another request"
-        used.add(k)
-        picked.append(found[k][1])
-    if len(found) != len(ts):
-        return f"expected {len(ts)} frames, got {len(found)}"
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
+def pair_frames(ts, frames, fps=HOST_FPS):
+    """Pair each requested time with the CLI's own frame at the same index. `frames` is the `frames` list of
+    `hyperframes snapshot --json` ({"path", "time"} each, in the order of the --at list). The reported time is rounded to a
+    millisecond, so two requests may report the same time: it is used only to check the frame is within half a frame of the
+    request, never to choose the file. Every frame needs its own non-empty path (two requests never share an image).
+    Returns the paths in request order, or an error (string)."""
+    from fractions import Fraction
+    if not isinstance(frames, list) or len(frames) != len(ts):
+        return f"expected {len(ts)} frames from the snapshot, got {len(frames) if isinstance(frames, list) else frames!r}"
+    half = Fraction(1, 2 * fps) + Fraction(1, 10 ** 9)
+    picked = []
+    for i, (t, fr) in enumerate(zip(ts, frames)):
+        ft = fr.get("time") if isinstance(fr, dict) else None
+        path = fr.get("path") if isinstance(fr, dict) else None
+        if not num_ok(t):
+            return f"frame {i}: the requested time {show(t)} is not a finite number"
+        if not num_ok(ft) or not isinstance(path, str) or not path:
+            return f"frame {i} (requested {show(t)}s) has no time or path in the snapshot output: {fr!r}"
+        if path in picked:
+            return f"frame {i} (requested {show(t)}s) has the same image path as an earlier frame: {path}"
+        if abs(exact(ft) - exact(t)) > half:
+            return f"frame {i} was requested at {show(t)}s but the snapshot made {show(ft)}s (more than half a frame away)"
+        picked.append(path)
     return picked
 
+def snapshot_json(text):
+    """The `frames` list of the final `hyperframes snapshot --json` envelope ({"ok": true, "frames": [...]}), or None. The JSON
+    may follow progress lines; top-level objects are read in order and a nested {"frames": ...} inside another object is not one."""
+    found, i, dec = None, text.find("{"), json.JSONDecoder()
+    while i != -1:
+        try:
+            doc, end = dec.raw_decode(text[i:])
+        except ValueError:
+            i = text.find("{", i + 1)
+            continue
+        if isinstance(doc, dict) and doc.get("ok") is True and isinstance(doc.get("frames"), list):
+            found = doc["frames"]
+        i = text.find("{", i + end)
+    return found
+
 def snapshot(sd, ts, tmp, label):
-    """`hyperframes snapshot` at times ts; returns the PNGs in the order of ts, each matched to the file whose time is
-    nearest the request within half a frame (match_frames)."""
+    """`hyperframes snapshot` at times ts; returns the PNGs in the order of ts: frame i of the CLI's output is request i
+    (pair_frames), checked to lie within half a frame of its request, to be a distinct file, and to sit in the output folder."""
     if tmp.exists():
         shutil.rmtree(tmp)
     r = run(["npx", "--yes", HF, "snapshot", str(sd), "--at", ",".join(map(str, ts)), "--no-end", "-o", str(tmp), "--json"], timeout=300)
     if r.returncode != 0:
         raise SystemExit(f"snapshot failed for {label}:\n{r.stdout}\n{r.stderr}")
-    got = match_frames(ts, sorted(tmp.glob("*.png")))
+    frames = snapshot_json(r.stdout)
+    if frames is None:
+        raise SystemExit(f"{label}: the snapshot printed no frame list:\n{r.stdout[-500:]}")
+    got = pair_frames(ts, frames)
     if isinstance(got, str):
         raise SystemExit(f"{label}: {got}")
-    return got
+    out, seen = Path(tmp).resolve(), {}
+    for p in got:
+        try:
+            f = (out / p).resolve()
+            ok = f.is_relative_to(out) and f.is_file() and f.read_bytes()[:8] == PNG_SIGNATURE
+        except (OSError, ValueError, RuntimeError):
+            ok = False
+        if not ok:
+            raise SystemExit(f"{label}: the snapshot reported {p!r}, which is not a PNG file inside {tmp}")
+        if f in seen:   # two different path strings (an alias, a ./ or a symlink) that are one file
+            raise SystemExit(f"{label}: the snapshot reported {p!r} and {seen[f]!r}, which are the same file")
+        seen[f] = p
+    return [Path(p) for p in got]
 
 def snap_block(a, name, outdir=None, vars_json=None, canvas=None, times=None, prefix="frame", validate=True, slot_clip=False):
     """Write five frames (0/25/50/75/100%) as <prefix>-NNN.png, or with times=[...] one frame per time as <prefix>-<i>.png
@@ -421,6 +581,8 @@ def snap_block(a, name, outdir=None, vars_json=None, canvas=None, times=None, pr
 
 def cmd_snap(a):
     vj, cv, prefix = variant_args(a)
+    for n in blocks(a.root, a.only):
+        stage_plan(a, n, vj, cv)
     for n in blocks(a.root, a.only):
         d = snap_block(a, n, vars_json=vj, canvas=cv, prefix=prefix)
         print(f"snap {n}: 5 frames ({prefix}-*.png) -> {d}")
@@ -774,6 +936,9 @@ def cmd_rebrand(a):
     """Render a fresh baseline and a changed copy side by side, plus a control (the baseline rendered twice).
     A block passes only when the changed render differs from the fresh baseline and the control does not."""
     import tempfile
+    bad = [e for n in blocks(a.root, a.only) for e in media_errors(a.root, n)]
+    if bad:   # judged on the real tree: the copies below dereference symlinks, which would hide a media link that leaves _shared/media
+        raise SystemExit("media: " + "; ".join(bad))
     work = Path(tempfile.mkdtemp(prefix="mb-rebrand-"))
     base_b = load_brand(a.brand)
     key = a.token                      # e.g. color.accent
