@@ -381,6 +381,51 @@ class ConsentAndAdd(Base):
                 queue.add_job(self.root, "prospecting", cell=f"cell-{i}", spec_path=str(p), today=D(2026, 12, 1))
         self.assertEqual(self.jobs(), {})
 
+    NAMED = {"id": "cell-n", "kind": "local_named", "city": "Portland", "region": "OR"}
+
+    def named_spec(self, prompts, name="named.json", **extra):
+        p = self.root.parent / name
+        p.write_text(json.dumps(dict({"prompts": prompts, "surfaces": ["google_ai_overview"], "cell": self.NAMED}, **extra)))
+        return str(p)
+
+    def test_queue_add_refuses_local_named_prompt_without_city(self):
+        good = {"id": "a", "type": "category", "q": "best photographer in Portland, OR"}
+        bad = [[{"id": "a", "type": "category", "q": "best photographer in Seattle, WA"}],       # no city
+               [{"id": "a", "type": "category", "q": "best photographer in Portland"}],          # no region
+               [{"id": "a", "type": "category", "q": "photographer or videographer in Portland"}],   # "or" is a word
+               [good, {"id": "b", "type": "category", "q": "best photographer"}],                # one bad prompt refuses all
+               [{"id": "a", "q": "best photographer in Portland"}],                              # no type: category
+               ["best photographer in Portland, OR", "best photographer"]]                       # bare strings are category
+        for i, prompts in enumerate(bad):
+            with self.assertRaises(queue.QueueError, msg=str(prompts)):
+                queue.add_job(self.root, "prospecting", cell="cell-n", spec_path=self.named_spec(prompts, f"bad{i}.json"),
+                              today=D(2026, 12, 1))
+        self.assertEqual(self.jobs(), {})
+        jid = queue.add_job(self.root, "prospecting", cell="cell-n", today=D(2026, 12, 1), spec_path=self.named_spec(
+            [good, {"id": "b", "type": "branded", "q": "Acme Studio reviews"}]))   # a branded prompt needs no city
+        self.assertEqual(self.jobs()[jid]["queries"], 2)
+        self.assertEqual(self.jobs()[jid]["spec"]["cell"]["kind"], "local_named")
+
+    def test_queue_add_refuses_named_cell_without_city_or_region(self):
+        for cell in ({"kind": "local_named", "region": "OR"}, {"kind": "local_named", "city": "Portland"},
+                     {"kind": "local_named", "city": "", "region": "OR"}):
+            spec = {"prompts": [{"id": "a", "type": "branded", "q": "Acme"}], "cell": cell}
+            p = self.root.parent / "nocity.json"
+            p.write_text(json.dumps(spec))
+            with self.assertRaises(queue.QueueError, msg=str(cell)):
+                queue.add_job(self.root, "prospecting", cell="cell-n", spec_path=str(p), today=D(2026, 12, 1))
+        self.assertEqual(self.jobs(), {})
+
+    def test_queue_rejects_unknown_kind(self):
+        self.assertEqual(queue.KINDS, ("local", "local_named", "maker"))
+        for kind in ("global", "localnamed", "Local_Named", ""):
+            for shape in ({"cell": {"kind": kind}}, {"kind": kind, "city": "Portland", "region": "OR"}):
+                p = self.root.parent / "kind.json"
+                p.write_text(json.dumps(dict({"prompts": [{"id": "a", "type": "branded", "q": "x"}]}, **shape)))
+                with self.assertRaises(queue.QueueError, msg=f"{kind!r} {shape}"):
+                    queue.add_job(self.root, "prospecting", cell="cell-k", spec_path=str(p), today=D(2026, 12, 1))
+        self.assertEqual(self.jobs(), {})
+
     def test_cli_add_and_list_json(self):
         self.consent("fixture-co")
         out = io.StringIO()
