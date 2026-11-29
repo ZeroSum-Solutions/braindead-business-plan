@@ -18,3 +18,4 @@ rourke-heath-shorts/thumbs/
 *.m4a
 *.wav
 motion-catalog/media/
+**/motion-catalog/qa/
