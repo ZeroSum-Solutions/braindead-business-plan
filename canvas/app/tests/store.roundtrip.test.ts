@@ -95,6 +95,33 @@ describe.each(adapters)("ProjectStore ($name adapter)", ({ open }) => {
   });
 });
 
+describe.each([
+  { name: "memory", make: () => new MemoryStorage(), store: (storage: MemoryStorage | Storage) => createMemoryProjectStore(storage as MemoryStorage) },
+  { name: "localStorage", make: () => window.localStorage, store: (storage: MemoryStorage | Storage) => createLocalProjectStore(storage) },
+])("saving over an existing entry ($name adapter)", ({ make, store }) => {
+  const project = fixtureProject();
+  const key = projectKey(project.id);
+  it.each([
+    ["corrupt JSON", "{"],
+    ["another schema", JSON.stringify({ ...project, schema: "zs.canvas.project/2" })],
+    ["another project's id", JSON.stringify({ ...project, id: "someone-else" })],
+  ])("refuses to save over a corrupt or foreign entry and keeps its bytes (%s)", async (_case, bytes) => {
+    const storage = make();
+    storage.setItem(key, bytes);
+    await expect(store(storage).save(project)).rejects.toBeInstanceOf(StoreError);
+    expect(storage.getItem(key)).toBe(bytes);
+  });
+
+  it("still overwrites a valid entry of the same project", async () => {
+    const storage = make();
+    const target = store(storage);
+    await target.save(project);
+    const renamed = { ...project, name: "Renamed" };
+    await target.save(renamed);
+    expect(await target.load(project.id)).toEqual(renamed);
+  });
+});
+
 describe("stored data with the wrong schema", () => {
   it("is rejected on load and on list", async () => {
     const storage = new MemoryStorage();
