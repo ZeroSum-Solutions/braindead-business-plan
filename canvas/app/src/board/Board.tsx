@@ -320,6 +320,28 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
     return () => window.removeEventListener("keydown", onKeyDown, true);
   }, []);
 
+  /**
+   * Key events inside the preview iframe never reach this window, so Escape would stop working
+   * after a click in the preview. When focus enters the iframe, take it back to the board. The
+   * preview's form fields then take no typing, which is fine for C1 (no scripts run there).
+   */
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const reclaim = () => {
+      const active = document.activeElement;
+      if (active instanceof HTMLIFrameElement && rootRef.current?.contains(active)) rootRef.current.focus({ preventScroll: true });
+    };
+    // focusin covers browsers that fire it on the iframe element; window blur covers the rest.
+    const root = rootRef.current;
+    const onBlur = () => setTimeout(reclaim, 0);
+    root?.addEventListener("focusin", reclaim);
+    window.addEventListener("blur", onBlur);
+    return () => {
+      root?.removeEventListener("focusin", reclaim);
+      window.removeEventListener("blur", onBlur);
+    };
+  }, []);
+
   const focused = artboards.find((artboard) => artboard.id === focusedArtboardId) ?? null;
   const focusedPosition = focused ? positionOf(positions, focused.id) : undefined;
   const layerStyle = {
@@ -328,7 +350,7 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
   } as CSSProperties;
 
   return (
-    <div className="zs-board" data-testid="board">
+    <div className="zs-board" data-testid="board" ref={rootRef} tabIndex={-1}>
       <div className="zs-board__layer zs-board__layer--snapshots" style={layerStyle}>
         {byStackingOrder(artboards, positions).map((artboard) => {
           const position = positionOf(positions, artboard.id);
