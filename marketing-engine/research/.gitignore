@@ -19,3 +19,12 @@ rourke-heath-shorts/thumbs/
 *.wav
 motion-catalog/media/
 **/motion-catalog/qa/
+# Frames and stills taken from third-party videos: local only (public repo)
+**/guide-assets/
+rourke-heath-shorts/_shots/
+rourke-heath-shorts/*/frames/
+rourke-heath-shorts/*/full/
+rourke-heath-shorts/*/*.png
+rourke-heath-shorts/*/*.jpg
+rourke-heath-shorts/*.png
+rourke-heath-shorts/*.jpg
