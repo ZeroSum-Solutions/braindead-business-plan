@@ -1,0 +1,18 @@
+# Source media and generated bulk stay local (private study, not redistributable)
+*/src/
+*/grids/
+*/sheet/
+*/out/*/frames/
+*/out/*/shots/
+*/out/*/stems/
+*/out/*/sfx/
+*/out/*/packaging/
+*/out/*/video/
+*/out/*/*.jpg
+*/out/*/*.png
+*.mp4
+*.webm
+*.mov
+*.m4a
+*.wav
+motion-catalog/media/
