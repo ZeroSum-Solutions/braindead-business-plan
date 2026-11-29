@@ -12,6 +12,11 @@
   background: var(--zs-color-canvas);
 }
 
+/* The board takes focus back from the preview iframe (Board.tsx); it needs no focus ring. */
+.zs-board:focus {
+  outline: none;
+}
+
 .zs-board__layer {
   position: absolute;
   top: 0;

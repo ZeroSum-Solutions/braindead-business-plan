@@ -89,4 +89,23 @@ describe("focus and the live preview", () => {
     const layer = screen.getAllByTestId("artboard-slot")[0]?.parentElement as HTMLElement;
     expect(layer.style.transform).toBe("scale(0.5) translate(-100px, 40px)");
   });
+
+  it("returns keyboard focus to the board when the preview takes it", async () => {
+    await openSeededApp();
+    mockExcalidraw.click(INSIDE.web, frameIdFor("ab-web"));
+    const iframe = document.querySelector("iframe") as HTMLIFrameElement;
+    // jsdom fires no focus events for an iframe; a browser blurs the parent window when focus
+    // moves into a child frame, so the test sends that event itself.
+    act(() => {
+      iframe.focus();
+      window.dispatchEvent(new FocusEvent("blur"));
+    });
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    expect(document.activeElement).not.toBe(iframe);
+    expect(document.activeElement).toBe(screen.getByTestId("board"));
+    act(() => {
+      fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
+    });
+    expect(iframeIds()).toEqual([]);
+  });
 });
