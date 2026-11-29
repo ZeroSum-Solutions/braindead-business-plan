@@ -366,3 +366,39 @@ def test_exported_mp4_wipe_covers_frames_60_and_61(mb, footage):
     assert colour(w1[40:200, 40:400]) == "B" and colour(w1[40:200, 1520:1880]) == "A", "frame 60: B left, A right"
     assert colour(w1[880:1040, 40:400]) == "B" and colour(w1[880:1040, 1520:1880]) == "A"
     assert decode(f(61)) == 1 and only(f(61), "B"), border(f(61))
+
+
+# ---------------- wipe over a clip with an alpha channel ----------------
+ALPHA = {"src_a": "assets/media/fixture-edge-a.mp4", "src_b": "assets/media/fixture-alpha-b.webm", "label_a": "", "label_b": ""}
+# per direction: (where B has taken over on the cut frame, where A must still show) as (y0, y1, x0, x1) sample boxes, clear of the centre square
+WIPE_BOXES = {
+    "right": ((40, 200, 40, 400), (40, 200, 1520, 1880)),     # B covers the left half
+    "left": ((40, 200, 1520, 1880), (40, 200, 40, 400)),      # B covers the right half
+    "down": ((40, 200, 40, 400), (880, 1040, 40, 400)),       # B covers the top half
+    "up": ((880, 1040, 40, 400), (40, 200, 40, 400)),         # B covers the bottom half
+}
+
+
+def box(img, b):
+    return img[b[0]:b[1], b[2]:b[3]]
+
+
+@pytest.mark.parametrize("wipe", sorted(WIPE_BOXES))
+def test_wipe_over_an_alpha_clip_does_not_show_a_through_bs_half(mb, footage, wipe):
+    """B is a VP9 clip that is transparent except for a centre square. On the cut frame B has taken over half the frame: there,
+    A must be gone (the canvas shows through B's transparent pixels), while A still fills the other half. On the next frame
+    A is gone everywhere. Before A got the complementary clip-path, A showed through B's transparent half on the cut frame."""
+    a, tmp = footage
+    cut, nxt = frames(mb, a, "match-push", [CUT + EPS, CUT + FR + EPS], dict(ALPHA, wipe=wipe), tmp)
+    b_half, a_half = WIPE_BOXES[wipe]
+    assert colour(box(cut, a_half)) == "A", f"{wipe}: A must still fill its half on the cut frame"
+    assert colour(box(cut, b_half)) == "canvas", f"{wipe}: A shows through B's transparent half: {colour(box(cut, b_half))}"
+    assert cut[500:580, 900:1020].mean() > 200, "B's opaque square should be on screen on the cut frame"
+    for name, b in (("first", b_half), ("second", a_half)):
+        assert colour(box(nxt, b)) == "canvas", f"{wipe}: A is still visible on the frame after the cut ({name} half)"
+
+
+def test_wipe_over_an_alpha_clip_hides_a_after_the_cut_without_a_wipe(mb, footage):
+    a, tmp = footage
+    (cut,) = frames(mb, a, "match-push", [CUT + EPS], ALPHA, tmp)
+    assert colour(box(cut, (40, 200, 40, 400))) == "canvas" and colour(box(cut, (40, 200, 1520, 1880))) == "canvas"

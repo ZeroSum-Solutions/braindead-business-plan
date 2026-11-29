@@ -12,6 +12,8 @@ links into every staged project as assets/media/.
                        centred on a 1920x1080 frame (b: a 400 px square too, on a different ground). Tests measure the
                        square's rendered width to read the match-push scale.
   fixture-solid-a.mp4 / fixture-solid-b.mp4     static solid fills (red / green) for the column test.
+  fixture-alpha-b.webm  a VP9 clip with an alpha channel: fully transparent except one opaque 400 px white square, centred
+                       (the wipe test lays it over clip A to prove A does not show through a transparent B).
   fixture-edge-a.mp4 / fixture-edge-b.mp4       saturated grounds (a blue, b orange: both far from the canvas colour and
                        from each other) with the source frame number in an 8-bit code of white cells across the centre
                        (cell i at x = 480 + 120 i, y 480-600; bit i of the frame index). Tests read which source frame
@@ -85,7 +87,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="synth-") as t:
         make(Path(t))
-    for p in sorted(OUT.glob("*.mp4")):
+    for p in sorted([*OUT.glob("*.mp4"), *OUT.glob("*.webm")]):
         print(f"{p}  {p.stat().st_size // 1024} KB")
 
 
@@ -108,6 +110,18 @@ def make(tmp):
              str(OUT / f"fixture-solid-{name}.mp4")])
     for name in ("a", "b"):
         edge_clip(tmp, name, OUT / f"fixture-edge-{name}.mp4")
+    alpha_clip(tmp, OUT / "fixture-alpha-b.webm")
+
+
+def alpha_clip(tmp, out):
+    """Transparent 1920x1080 with one opaque white 400 px square (VP9 yuva420p; libvpx-vp9 writes the alpha_mode tag). The
+    frame comes from an RGBA PNG: ffmpeg's lavfi color source drops the alpha."""
+    im = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rectangle([760, 340, 1159, 739], fill=(255, 255, 255, 255))
+    png = tmp / "alpha-square.png"
+    im.save(png)
+    run(["-loop", "1", "-framerate", "30", "-i", str(png), "-t", "6",
+         "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-auto-alt-ref", "0", "-b:v", "0", "-crf", "30", "-an", str(out)])
 
 
 if __name__ == "__main__":
