@@ -63,7 +63,8 @@ describe("sanitizeArtboardHtml", () => {
     expect(out).toContain('alt="Demo"');
     expect(out).toContain('width="10"');
     expect(out).toContain('class="link"');
-    expect(out).toContain('href="#scents"');
+    expect(out).not.toContain("href");
+    expect(out).toContain(">b</a>");
   });
 
   it("sanitises CSS in style elements and style attributes", () => {

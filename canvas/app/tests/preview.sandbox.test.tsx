@@ -67,4 +67,31 @@ describe("live preview iframe", () => {
     expect(srcdoc).not.toContain("onerror");
     expect(srcdoc).not.toContain('src="x"');
   });
+
+  it.each([
+    ["style", "<style></sty\u000ble><a href=\"https://example.invalid/\">x</a></style>"],
+    ["xmp", "<xmp></xm\u000bp><a href=\"https://example.invalid/\">x</a></xmp>"],
+    ["noembed", "<noembed></noemb\u000bed><a href=\"https://example.invalid/\">x</a></noembed>"],
+    ["noframes", "<noframes></nofram\u000bes><a href=\"https://example.invalid/\">x</a><meta http-equiv=\"refresh\" content=\"0;url=https://example.invalid/\"></noframes>"],
+  ])("srcdoc reparse adds no element the sanitiser removed (%s)", (_name, html) => {
+    const doc = new DOMParser().parseFromString(buildSrcdoc(html), "text/html");
+    expect(doc.querySelectorAll("a[href]")).toHaveLength(0);
+    expect(doc.querySelectorAll('meta[http-equiv="refresh"]')).toHaveLength(0);
+  });
+
+  it("leaves no link that can navigate the frame", () => {
+    const srcdoc = buildSrcdoc(
+      '<a href="#scents">a</a><map name="m"><area href="#x"></map><svg><a href="#s"><text>t</text></a><a xlink:href="#s"><text>u</text></a><defs><g id="dot"></g></defs><use href="#dot"></use></svg>',
+    );
+    const doc = new DOMParser().parseFromString(srcdoc, "text/html");
+    const XLINK = "http://www.w3.org/1999/xlink";
+    const links = [...doc.querySelectorAll("a, area")];
+    expect(links.length).toBeGreaterThanOrEqual(4);
+    for (const link of links) {
+      expect(link.hasAttribute("href")).toBe(false);
+      expect(link.hasAttributeNS(XLINK, "href")).toBe(false);
+      expect(link.hasAttribute("xlink:href")).toBe(false);
+    }
+    expect(doc.querySelector("use")?.getAttribute("href")).toBe("#dot");
+  });
 });
