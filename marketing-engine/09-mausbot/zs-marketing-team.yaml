@@ -7,7 +7,7 @@ version: 1
 defaults:
   approval: full
   computer: off   # computer control off for every bot (SPEC 7.3); the editors work through bin/engine
-  cwd: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+  cwd: /Users/zerosum1/projects/zs-agent-business/marketing-engine
   browser: false
 
 teams:

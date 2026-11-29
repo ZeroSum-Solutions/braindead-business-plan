@@ -1,5 +1,6 @@
 import json, subprocess, sys, urllib.request, concurrent.futures as cf
-REF = "/Users/zero-suminc./projects/zs-agent-business/plans/ape-ship-mobile/apes/v3/ref-ham-chimp.png"
+from pathlib import Path
+REF = str(Path(__file__).resolve().parent / "ref-ham-chimp.png")
 STYLE = ("soft 3D animated companion character, premium plush vinyl toy look, matte clay-like fur, soft studio key light. "
  "Head and shoulders centred, three-quarter view, white space suit collar. Pure solid black background, no gradient, no stars, "
  "no text, no logo. Bold simple silhouette that reads at 24px avatar size. Strong readable facial expression. ")
