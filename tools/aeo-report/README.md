@@ -90,8 +90,10 @@ for the one-page gate to refuse, and the footer sits in the flow.
   (`{no_location, headers: [{surface, location_label, every_line_same, lines_with_own_label}]}`) and on each line as
   `label_on_line`. Measured at print size (sheet height against the 1,056px page): `local` 989px; `local_named` with a
   21-character label 1,001px; with the longest realistic label (46 characters) on every line 1,013px, with one line
-  under a second long label 1,025px, and with two such lines and one empty label in one column 1,044px. When a whole
-  run carries another label (4 of 8 lines in each column), the sheet is 1,069px and the one-page gate refuses it.
+  under a second long label 1,025px, and with two such lines and one empty label in one column 1,044px. When all of
+  run 2 carries another label (4 of 8 lines in each column print it): 1,045px with a 24-character second label, and
+  1,069px with two 46-character labels, which the one-page gate refuses. These lines name at most 3 businesses; a
+  line with more names wraps and uses the margin.
 
 ## check.json
 
