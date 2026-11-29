@@ -278,6 +278,9 @@ def test_frame_pairing_refuses_duplicate_empty_and_extreme_values(mb, ts, frames
     assert isinstance(mb.pair_frames(ts, frames), str)
 
 
+PNG = b"\x89PNG\r\n\x1a\n"
+
+
 def fake_snapshot_run(mb, monkeypatch, tmp, names, paths=None):
     """Stand in for `hyperframes snapshot`: write PNGs named `names` into the -o folder and print the CLI's JSON for them."""
     import subprocess
@@ -288,7 +291,7 @@ def fake_snapshot_run(mb, monkeypatch, tmp, names, paths=None):
         ps = paths if paths is not None else [str(out / n) for n in names]
         for p in ps:
             if p and Path(p).parent.is_dir():
-                Path(p).write_bytes(b"png")
+                Path(p).write_bytes(PNG + b"x")
         doc = json.dumps({"ok": True, "frames": [{"path": p, "time": 1} for p in ps]})
         return subprocess.CompletedProcess(cmd, 0, "log line\n" + doc, "")
     monkeypatch.setattr(mb, "run", run)
@@ -311,16 +314,54 @@ def test_snapshot_refuses_a_duplicate_a_missing_and_an_outside_image(mb, tmp_pat
         mb.snapshot(tmp_path, [1.0, 1.0004], t, "x")
     fake_snapshot_run(mb, monkeypatch, tmp_path, [], paths=[str(t / "never-written.png")])
     monkeypatch.setattr(Path, "write_bytes", lambda self, b: 0)       # the image is reported but not on disk
-    with pytest.raises(SystemExit, match="not an image file inside"):
+    with pytest.raises(SystemExit, match="not a PNG file inside"):
         mb.snapshot(tmp_path, [1.0], t, "x")
     monkeypatch.undo()
     outside = tmp_path / "elsewhere"
     outside.mkdir()
     fake_snapshot_run(mb, monkeypatch, tmp_path, [], paths=[str(outside / "o.png")])
-    with pytest.raises(SystemExit, match="not an image file inside"):
+    with pytest.raises(SystemExit, match="not a PNG file inside"):
         mb.snapshot(tmp_path, [1.0], t, "x")
     fake_snapshot_run(mb, monkeypatch, tmp_path, [], paths=[""])
     with pytest.raises(SystemExit, match="no time or path"):
+        mb.snapshot(tmp_path, [1.0], t, "x")
+
+
+def test_snapshot_refuses_two_paths_for_one_file_and_a_non_png(mb, tmp_path, monkeypatch):
+    t = tmp_path / "t"
+    alias = [str(t / "x.png"), str(t) + "/./x.png"]          # two path strings, one file
+    import subprocess
+
+    def run(cmd, **k):
+        out = Path(cmd[cmd.index("-o") + 1])
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "x.png").write_bytes(PNG + b"x")
+        doc = json.dumps({"ok": True, "frames": [{"path": p, "time": 1} for p in alias]})
+        return subprocess.CompletedProcess(cmd, 0, doc, "")
+    monkeypatch.setattr(mb, "run", run)
+    with pytest.raises(SystemExit, match="same file"):
+        mb.snapshot(tmp_path, [1.0, 1.0004], t, "x")
+    link = ["x.png", "link.png"]
+
+    def run_link(cmd, **k):
+        out = Path(cmd[cmd.index("-o") + 1])
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "x.png").write_bytes(PNG + b"x")
+        (out / "link.png").symlink_to("x.png")
+        doc = json.dumps({"ok": True, "frames": [{"path": str(out / p), "time": 1} for p in link]})
+        return subprocess.CompletedProcess(cmd, 0, doc, "")
+    monkeypatch.setattr(mb, "run", run_link)
+    with pytest.raises(SystemExit, match="same file"):
+        mb.snapshot(tmp_path, [1.0, 1.0004], t, "x")
+
+    def run_text(cmd, **k):
+        out = Path(cmd[cmd.index("-o") + 1])
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "x.png").write_text("not an image")
+        doc = json.dumps({"ok": True, "frames": [{"path": str(out / "x.png"), "time": 1}]})
+        return subprocess.CompletedProcess(cmd, 0, doc, "")
+    monkeypatch.setattr(mb, "run", run_text)
+    with pytest.raises(SystemExit, match="not a PNG file"):
         mb.snapshot(tmp_path, [1.0], t, "x")
 
 
@@ -577,6 +618,23 @@ def test_the_markup_src_a_render_loads_is_judged_not_only_the_schema_default(mb,
         mb.stage_one(a, "match-push")
     assert keep.read_text() == "the previous stage"
     assert mb.media_errors(a.root, "match-push", {"src_b": "assets/media/synth-screen-b.mp4"}) == []   # an override replaces the markup src
+
+
+def test_a_video_with_no_static_src_is_judged_through_its_binding(mb, sandbox):
+    """HyperFrames resolves data-var-src for a video that has no src attribute: staging must accept it when the default is a valid file."""
+    a = sandbox()
+    bp = Path(a.root) / "match-push" / "block.html"
+    t = bp.read_text()
+    old = 'src="assets/media/synth-screen-b.mp4" data-var-src="src_b"'
+    assert t.count(old) == 1
+    bp.write_text(t.replace(old, 'data-var-src="src_b"'))
+    assert mb.media_errors(a.root, "match-push") == []
+    mb.stage_one(a, "match-push")
+    sch = Path(a.root) / "match-push" / "params.schema.json"
+    doc = json.loads(sch.read_text())
+    doc["properties"]["src_b"]["default"] = "assets/media/gone.mp4"          # the binding's default is still judged
+    sch.write_text(json.dumps(doc))
+    assert any("src_b" in e and "schema default" in e for e in mb.media_errors(a.root, "match-push"))
 
 
 def test_a_media_symlink_loop_is_an_error_not_a_crash(mb, sandbox):

@@ -350,7 +350,7 @@ def media_errors(root, name, vars_json=None):
     markup = {}
     for _tag, attrs in parser.tags:
         d = first_attrs(attrs)
-        if d.get("data-var-src") in keys:
+        if d.get("data-var-src") in keys and "src" in d:   # no static src: the binding supplies it, and its defaults are checked below
             markup.setdefault(d["data-var-src"], []).append(d.get("src"))
     media = (Path(root) / "_shared" / "media")
     try:
@@ -493,6 +493,8 @@ def frame_times(dur):
     ts[-1] = round(dur - 1 / 30, 3)   # last drawn frame
     return ts
 
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
 def pair_frames(ts, frames, fps=HOST_FPS):
     """Pair each requested time with the CLI's own frame at the same index. `frames` is the `frames` list of
     `hyperframes snapshot --json` ({"path", "time"} each, in the order of the --at list). The reported time is rounded to a
@@ -547,14 +549,18 @@ def snapshot(sd, ts, tmp, label):
     got = pair_frames(ts, frames)
     if isinstance(got, str):
         raise SystemExit(f"{label}: {got}")
-    out = Path(tmp).resolve()
+    out, seen = Path(tmp).resolve(), {}
     for p in got:
         try:
-            ok = (out / p).resolve().is_relative_to(out) and (out / p).is_file()
+            f = (out / p).resolve()
+            ok = f.is_relative_to(out) and f.is_file() and f.read_bytes()[:8] == PNG_SIGNATURE
         except (OSError, ValueError, RuntimeError):
             ok = False
         if not ok:
-            raise SystemExit(f"{label}: the snapshot reported {p!r}, which is not an image file inside {tmp}")
+            raise SystemExit(f"{label}: the snapshot reported {p!r}, which is not a PNG file inside {tmp}")
+        if f in seen:   # two different path strings (an alias, a ./ or a symlink) that are one file
+            raise SystemExit(f"{label}: the snapshot reported {p!r} and {seen[f]!r}, which are the same file")
+        seen[f] = p
     return [Path(p) for p in got]
 
 def snap_block(a, name, outdir=None, vars_json=None, canvas=None, times=None, prefix="frame", validate=True, slot_clip=False):

@@ -146,7 +146,7 @@ class SnapshotFrames(unittest.TestCase):
         if make:
             for p in paths:
                 if p and Path(p).parent.is_dir():
-                    Path(p).write_bytes(b"png")
+                    Path(p).write_bytes(d7.PNG_SIGNATURE + b"x")
         doc = doc if doc is not None else {"ok": ok, "frames": [{"path": p, "time": t} for p, t in zip(paths, times)]}
         text = "progress line\n" + json.dumps(doc)
         return SimpleNamespace(ok=rc == 0, rc=rc, out=text, stdout=text, json=lambda: json.loads(text[text.index("{"):]))
@@ -177,6 +177,19 @@ class SnapshotFrames(unittest.TestCase):
                 (self.out / "a.png").unlink(missing_ok=True)
                 self.assertIsNone(d7.snapshot_frames(c, t, self.out), name)
         self.assertEqual(len(d7.snapshot_frames(self.cmd(t, paths=good), t, self.out)), 2)
+
+    def test_path_aliases_and_a_non_png_are_refused(self):
+        t = [1.0, 2.0]
+        a = self.out / "a.png"
+        a.write_bytes(d7.PNG_SIGNATURE + b"x")
+        alias = str(self.out / "." / "a.png")
+        self.assertIsNone(d7.snapshot_frames(self.cmd(t, paths=[str(a), alias], make=False), t, self.out))
+        link = self.out / "l.png"
+        link.symlink_to(a)
+        self.assertIsNone(d7.snapshot_frames(self.cmd(t, paths=[str(a), str(link)], make=False), t, self.out))
+        text = self.out / "t.png"
+        text.write_text("not an image")
+        self.assertIsNone(d7.snapshot_frames(self.cmd(t, paths=[str(a), str(text)], make=False), t, self.out))
 
     def test_two_requests_in_one_millisecond_each_get_their_own_frame(self):
         got = d7.snapshot_frames(self.cmd([1.0, 1.0]), [1.0, 1.0004], self.out)

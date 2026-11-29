@@ -247,6 +247,9 @@ def psnr(ctx, a, b):
     return float("inf") if m.group(1) == "inf" else float(m.group(1))
 
 
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
+
 def snapshot_frames(cmd, times, out, fps=FPS):
     """The PNGs of one `hyperframes snapshot --json` run, in the order requested, or None. The CLI's own `frames` list is read by
     index (frame i is request i, whatever the file names say): the run must have succeeded and printed {"ok": true, "frames": [...]},
@@ -258,7 +261,7 @@ def snapshot_frames(cmd, times, out, fps=FPS):
         frames = doc.get("frames") if isinstance(doc, dict) and doc.get("ok") is True else None
         if not isinstance(frames, list) or len(frames) != len(times):
             return None
-        root, picked = out.resolve(), []
+        root, picked, seen = out.resolve(), [], set()
         for t, fr in zip(times, frames):
             ft = fr.get("time") if isinstance(fr, dict) else None
             path = fr.get("path") if isinstance(fr, dict) else None
@@ -267,8 +270,9 @@ def snapshot_frames(cmd, times, out, fps=FPS):
             if not isinstance(path, str) or not path or path in picked:
                 return None
             f = Path(path).resolve()
-            if not f.is_file() or not f.is_relative_to(root):
-                return None
+            if f in seen or not f.is_file() or not f.is_relative_to(root) or f.read_bytes()[:8] != PNG_SIGNATURE:
+                return None   # a path alias of a frame already taken, or not a PNG
+            seen.add(f)
             picked.append(path)
         return [Path(p) for p in picked]
     except (ValueError, OSError, RuntimeError, OverflowError):
