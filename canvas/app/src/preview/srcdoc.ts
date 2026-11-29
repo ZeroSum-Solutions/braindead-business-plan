@@ -1,9 +1,10 @@
-import { sanitizeArtboardHtml } from "./sanitize";
+import { sanitizeArtboardHtml, type AssetUrls } from "./sanitize";
 
 /**
  * Content Security Policy for the live preview, written as the first element of the srcdoc head.
  * Nothing loads from the network: no connect-src, no remote images, styles, fonts or frames.
- * Images, media and fonts may come only from data: or blob: URLs inside the artboard HTML.
+ * Images, media and fonts may come only from data: or blob: URLs inside the artboard HTML,
+ * including the data: URLs resolved for `asset:` references (assets.ts).
  */
 export const PREVIEW_CSP = [
   "default-src 'none'",
@@ -26,8 +27,8 @@ export const PREVIEW_CSP = [
 export const PREVIEW_SANDBOX = "";
 
 /** Builds the srcdoc for one artboard: sanitised HTML with the preview CSP first in <head>. */
-export function buildSrcdoc(html: string): string {
-  const doc = sanitizeArtboardHtml(html);
+export function buildSrcdoc(html: string, assetUrls?: AssetUrls): string {
+  const doc = sanitizeArtboardHtml(html, assetUrls);
   const csp = doc.createElement("meta");
   csp.setAttribute("http-equiv", "Content-Security-Policy");
   csp.setAttribute("content", PREVIEW_CSP);

@@ -1,3 +1,10 @@
+import { parseAssetRef } from "../core/assetRef";
+
+/** Resolved asset URLs by asset id (see assets.ts). Each value is an allowed data: URL. */
+export type AssetUrls = ReadonlyMap<string, string>;
+
+const NO_URLS: AssetUrls = new Map();
+
 /**
  * Artboard HTML is untrusted. Before it reaches a preview iframe or a snapshot image it passes
  * through this DOM sanitiser (DOMParser plus node removal, never regular expressions over HTML):
@@ -9,6 +16,9 @@
  *   and blob: URLs; srcset and ping are removed;
  * - CSS in <style> and style attributes loses @import and non-data url() values (best effort:
  *   the preview CSP and the SVG image mode block remote loads in any case);
+ * - an `asset:<assetId>` reference in a URL attribute or CSS url() becomes the asset's resolved
+ *   data: URL from `assetUrls`, then goes through the same allowlist; an unresolved reference is
+ *   removed like any other disallowed URL, so it renders blank;
  * - comments, invalid XML names and characters XML cannot hold are removed, so the snapshot
  *   serialises to well-formed XHTML.
  *
@@ -86,26 +96,36 @@ export function isAllowedUrl(value: string): boolean {
   return url.startsWith("#") || SAFE_DATA_URL.test(url) || /^blob:/i.test(url);
 }
 
+/** The value with an `asset:` reference swapped for its resolved URL ("" when unresolved). */
+function resolveAssetRef(value: string, assetUrls: AssetUrls): string {
+  const assetId = parseAssetRef(value);
+  return assetId === null ? value : (assetUrls.get(assetId) ?? "");
+}
+
 /**
- * Removes @import rules and url() values that are not allowed URLs. Replacements are non-empty
- * so that removing one match cannot join its neighbours into a new match.
+ * Removes @import rules and url() values that are not allowed URLs, after swapping `asset:`
+ * references for their resolved URLs. Replacements are non-empty so that removing one match
+ * cannot join its neighbours into a new match.
  */
-export function sanitizeCss(css: string): string {
+export function sanitizeCss(css: string, assetUrls: AssetUrls = NO_URLS): string {
   return css
     .replace(/@import\b[^;]*;?/gi, "/* removed */")
-    .replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi, (match, dq?: string, sq?: string, bare?: string) =>
-      isAllowedUrl(dq ?? sq ?? bare ?? "") ? match : "none",
-    );
+    .replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi, (match, dq?: string, sq?: string, bare?: string) => {
+      const value = dq ?? sq ?? bare ?? "";
+      const resolved = resolveAssetRef(value, assetUrls);
+      if (!isAllowedUrl(resolved)) return "none";
+      return resolved === value ? match : `url("${resolved}")`;
+    });
 }
 
 function stripInvalidXmlChars(value: string): string {
   return value.replace(XML_INVALID_CHARS, "");
 }
 
-function sanitizeAttributes(element: Element): void {
+function sanitizeAttributes(element: Element, assetUrls: AssetUrls): void {
   for (const attribute of [...element.attributes]) {
     const name = attribute.name.toLowerCase();
-    const value = attribute.value;
+    const value = URL_ATTRIBUTES.has(name) ? resolveAssetRef(attribute.value, assetUrls) : attribute.value;
     if (
       name.startsWith("on") ||
       REMOVED_ATTRIBUTES.has(name) ||
@@ -118,8 +138,8 @@ function sanitizeAttributes(element: Element): void {
       continue;
     }
     let next = stripInvalidXmlChars(value);
-    if (name === "style" || /url\s*\(|@import/i.test(next)) next = sanitizeCss(next);
-    if (next !== value) attribute.value = next;
+    if (name === "style" || /url\s*\(|@import/i.test(next)) next = sanitizeCss(next, assetUrls);
+    if (next !== attribute.value) attribute.value = next;
   }
 }
 
@@ -129,10 +149,11 @@ function unwrap(element: Element): void {
 }
 
 /**
- * Parses untrusted HTML and returns a sanitised Document. Callers serialise it: as HTML for the
- * preview `srcdoc`, as XHTML for the snapshot.
+ * Parses untrusted HTML and returns a sanitised Document, with `asset:` references swapped for
+ * the URLs in `assetUrls`. Callers serialise it: as HTML for the preview `srcdoc`, as XHTML for
+ * the snapshot. The stored HTML is never changed.
  */
-export function sanitizeArtboardHtml(html: string): Document {
+export function sanitizeArtboardHtml(html: string, assetUrls: AssetUrls = NO_URLS): Document {
   const doc = new DOMParser().parseFromString(html, "text/html");
   for (const element of doc.querySelectorAll(REMOVED_ELEMENTS)) element.remove();
 
@@ -146,8 +167,10 @@ export function sanitizeArtboardHtml(html: string): Document {
       unwrap(element);
       continue;
     }
-    sanitizeAttributes(element);
-    if (element.localName === "style") element.textContent = sanitizeCss(stripInvalidXmlChars(element.textContent ?? ""));
+    sanitizeAttributes(element, assetUrls);
+    if (element.localName === "style") {
+      element.textContent = sanitizeCss(stripInvalidXmlChars(element.textContent ?? ""), assetUrls);
+    }
   }
 
   const texts: Text[] = [];

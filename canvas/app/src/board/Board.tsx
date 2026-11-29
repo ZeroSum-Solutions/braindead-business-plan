@@ -334,7 +334,7 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
           if (position === undefined || artboard.id === focused?.id) return null;
           return (
             <ArtboardSlot key={artboard.id} artboard={artboard} position={position} live={false}>
-              <ArtboardSnapshot artboard={artboard} />
+              <ArtboardSnapshot artboard={artboard} assets={project.assets} />
             </ArtboardSlot>
           );
         })}
@@ -359,7 +359,7 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
       <div className="zs-board__layer zs-board__layer--live" style={layerStyle}>
         {focused && focusedPosition && (
           <ArtboardSlot key={focused.id} artboard={focused} position={focusedPosition} live>
-            <ArtboardPreview artboard={focused} />
+            <ArtboardPreview artboard={focused} assets={project.assets} />
           </ArtboardSlot>
         )}
       </div>
