@@ -50,7 +50,7 @@ acceptance; claim it with `zs-plane claim ZAB-21 --as <name> --anywhere` from `~
 - Conventional commits, no AI attribution lines.
 
 ## Tests
-- AEO tests: `cd tools/aeo && python3 -m unittest discover -s tests -t .`. The slow Camoufox `BrowserTests` in `tests/test_google_capture.py` are off by default; run them with `ZS_AEO_BROWSER_TESTS=1`.
+- AEO tests: `cd tools/aeo && python3 -m unittest discover -s tests -t .`. The slow Camoufox `BrowserTests` in `tests/test_google_capture.py` and `tests/test_indexcheck.py` are off by default; run them with `ZS_AEO_BROWSER_TESTS=1`. CI runners have no Camoufox, so those tests skip there either way.
 
 ## Memory
 zs-memory project namespace: `zero-fleet__zs-agent-business`. Do not write this project's facts

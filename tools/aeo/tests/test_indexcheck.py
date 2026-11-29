@@ -800,6 +800,7 @@ class RunCaptureTests(unittest.TestCase):
                 indexcheck.run_capture({}, "x", GSEARCH)
 
 
+@unittest.skipUnless(os.environ.get("ZS_AEO_BROWSER_TESTS") == "1", "slow Camoufox tests: set ZS_AEO_BROWSER_TESTS=1 to run")
 @unittest.skipUnless(CF_PY.exists() and Path(BUDGET).exists(), "Camoufox python or zs-google-budget not installed")
 class BrowserTests(Server):
     """The real capture script against the loopback fixture, with an isolated budget and evidence root."""
