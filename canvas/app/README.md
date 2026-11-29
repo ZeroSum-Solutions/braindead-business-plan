@@ -10,7 +10,8 @@ the flow view and the runtime through the mount points below, without editing th
 cd canvas/app
 npm ci
 npm run dev        # http://localhost:5173, seeds the demo project into an empty browser store
-npm run typecheck  # tsc --noEmit over src, tests, build and vite.config.ts
+npm run typecheck  # tsc over src and tests (browser), then tsconfig.node.json (vite.config.ts, build, server, src/core)
+npm run server     # node --watch server/index.ts; the file arrives with ZAB-23
 npm test           # vitest, runs once
 npm run build      # dist/
 ```
@@ -22,8 +23,14 @@ cache and `npm ci` against the committed `package-lock.json` (no extra setup act
 ## Stack
 
 Vite 8, React 19, TypeScript 7 (strict, `noUncheckedIndexedAccess`), Vitest 5 with jsdom and
-Testing Library, `@excalidraw/excalidraw` 0.18 for the board. No server: there is no
-`canvas/app/server/`, and the app makes no network calls.
+Testing Library, `@excalidraw/excalidraw` 0.18 for the board. No server yet: `canvas/app/server/`
+arrives with ZAB-23, and the app makes no network calls.
+
+Two TypeScript configs: `tsconfig.json` is the browser (DOM, bundler resolution) for `src` and
+`tests`; `tsconfig.node.json` is Node 24 (no DOM, `nodenext`) for `vite.config.ts`, `build/`,
+`server/` and `src/core/`, so server code can import core. Node runs `.ts` files directly
+(type stripping), so code Node loads uses erasable syntax only and imports with explicit `.ts`
+extensions (`src/core/` does). No MCP SDK.
 
 ## Layout
 
@@ -43,6 +50,24 @@ Change it append-only: add optional fields or new types; never rename, retype or
 A breaking change needs a new schema string and a migration. `parseProject(unknown)` validates
 any outside data (storage, files, connectors) and returns a clean copy or throws
 `ProjectParseError` with the path of the first problem.
+
+Records are keyed by id: look one up with `Object.hasOwn(record, id)`, never `record[id]` on
+its own, so an id such as `constructor` cannot hit `Object.prototype`.
+
+**Wave 2 fields (ZAB-177).** All optional; a project saved without them loads unchanged.
+
+| Group | Fields |
+|---|---|
+| Slice data | `meta` on Project, Artboard, Asset, Job and Version: a JSON object whose keys are `<namespace>:<name>` (`META_KEY_PATTERN`). Namespaces: `refs:` (ZAB-23), `flow:` (ZAB-24), `presets:` and `export:` (ZAB-26a). |
+| References | Asset `provider`, `externalId`, `previewUrl` (https only, a hot-link, never bytes). `rights.inputs` may be `[]`; `source` and `licence` stay non-empty. |
+| Runs | Job status `"cancelled"`, `runtimeId`, `model`. FlowNode `inputRevisions` (keys name nodes of the same flow), FlowState `viewport` (`zoom` > 0). |
+| Presets and exports | Artboard `presetId`; Project `brandKitRef { source, id, version? }` (a reference only: brand tokens are never stored); Asset `targetId`, `revision`; Version `content { html, width, height }`, and `approvedAt` with `approvedBy` (always both). |
+
+**Asset.uri** uses one of `ASSET_URI_SCHEMES` (`parse.ts`): `https:`, `data:` or
+`mish:<projectId>/<relPath>`. A `mish:` uri names a Mish media output with no host; the server
+(ZAB-24) resolves it to bytes. Its path refuses `..`, `.`, empty parts, a leading slash, a
+backslash, `%`, `?`, `#` and whitespace. `blob:` (dead after a reload) and `asset:` (artboard HTML
+only) are refused. Media bytes stay in Mish: there is no IndexedDB adapter.
 
 ## Store
 
@@ -78,7 +103,20 @@ is not `#fragment`, an image/media/font `data:` URL or `blob:`.
 `data:image/svg+xml` URL: the sanitised document is serialised as XHTML inside an SVG
 `<foreignObject>` at the artboard's native size. Browsers render SVG used as an image with
 scripts off and no external loads, so a snapshot runs no script and fetches nothing. Snapshots
-are cached in memory by artboard id and revision (`SnapshotCache`) and are never saved.
+are cached in memory by artboard id, revision and asset resolution state (`SnapshotCache`) and
+are never saved.
+
+**Asset references.** Artboard HTML names an asset as `asset:<assetId>` in any URL attribute or
+CSS `url()` (`src/core/assetRef.ts`: `assetRef`, `parseAssetRef`, `assetRefsInHtml`). The stored
+HTML keeps the reference; nothing inlines bytes into it. At render time
+`src/preview/assets.ts` resolves each referenced asset to a `data:` URL: an asset whose uri is
+already `data:` resolves to itself, anything else asks the resolvers a slice registers with
+`registerAssetResolver({ id, resolve(asset, signal) })` (exported from `src/app`). The sanitiser
+swaps the URL in on the parsed DOM and then applies its allowlist; an answer that is not an
+image, video, audio or font `data:` URL with a plain base64 or percent-encoded body, or longer
+than 16 MB, is refused. An unknown or unresolved reference renders blank, and the snapshot
+redraws when the answer arrives. ZAB-24 does the fetching. A `data:` URL is fine for images;
+video preview is a later slice and may need another form.
 
 **Live preview.** Only the focused artboard mounts an `<iframe>`:
 
@@ -148,7 +186,8 @@ are copied into the build unchanged.
   change made through `updateProject` is not applied to the scene, and the next drag overwrites
   it. New, renamed and removed artboards are applied. A slice that moves artboards needs a scene
   update path in `Board.tsx` first.
-- ZAB-23 needs its own tsconfig if it adds server code; this one targets the browser.
+- Hot-linked reference previews (`previewUrl`) show nothing yet: the app CSP allows no remote
+  image or media host. ZAB-23 records one response per connector and adds the exact hosts then.
 - `@xyflow/react` is not installed; ZAB-24 adds it with the flow view.
 - `canvas-tests` runs only when `canvas/**` or its workflow changes. If it becomes a required
   check, a PR that touches neither never reports it and stays blocked.
