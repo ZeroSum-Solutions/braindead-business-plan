@@ -40,7 +40,16 @@ export ZS_AEO_EVIDENCE=/Users/zerosum1/zs-evidence/aeo
 ```
 
 If you leave `ZS_AEO_EVIDENCE` unset, the default is also the real store. Set it anyway, so the command shows which store it uses.
-A dry run or a training run uses a scratch folder (`S=$(mktemp -d)`, then `ZS_AEO_EVIDENCE="$S/ev"`) and never the real store.
+A dry run or a training run uses a scratch folder and never the real store. Export the path (a bare assignment is not exported, so the CLI would fall back to the real store), then check it:
+
+```
+S=$(mktemp -d)
+export ZS_AEO_EVIDENCE="$S/ev"
+python3 -m zs_aeo evidence init
+python3 -m zs_aeo evidence path
+```
+
+`evidence path` must print the scratch folder (macOS may show it as `/private/var/...`). Stop if it prints `/Users/zerosum1/zs-evidence/aeo`.
 
 Only zab-master runs `queue add` and `queue drain` against the real store.
 Never run `queue drain` or `indexcheck` in a dry run. Both reach Google.
@@ -99,9 +108,11 @@ Twelve prompts on two surfaces make 24 queries per run.
 
 ## 5. Queue add
 
+Use this command with the real store set (section 2). A dry run never runs it: `queue add` writes to whichever store `ZS_AEO_EVIDENCE` names, and a real job there is drained.
+
 ```
 cd /Users/zerosum1/projects/zs-agent-business/tools/aeo
-export ZS_AEO_EVIDENCE=/Users/zerosum1/zs-evidence/aeo
+python3 -m zs_aeo evidence path   # must print the store you mean
 python3 -m zs_aeo queue add --priority paid_audit --client <slug> --consent-ref <ref>
 ```
 
@@ -114,7 +125,7 @@ It prints one job id (`aeo-<12 hex>`) and exits 0. One job covers both runs. It 
 - `site_url` is missing or is not `https`.
 - `prompts.json` is unreadable or fails the capture checks (duplicate prompt id, bad surface, empty prompts).
 - A job for the same client and priority is already `queued` or `started`.
-- A finished job for the same client already has the same due date. Use another `--due`, or wait a day.
+- Any job for the same client and priority that is no longer open (complete, failed or blocked) has the same due date. Use another `--due`, or wait a day.
 
 Check the job:
 
@@ -171,6 +182,11 @@ python3 -m zs_aeo evidence verify <run dir>
 
 It must print `OK` and exit 0 for each run. A `MISMATCH` line means the run is not good evidence. Stop and tell zab-master.
 
+`OK` only proves the folder is intact. The queue also seals a run of a terminally failed job, and `indexcheck` seals its run even after an error or a controlled stop. So also check the outcome:
+
+- For a queue run: `queue list --json` shows the job's `runs_done` one higher than before (1 after run 1, 2 after run 2) and a `status` that is not `failed` or `blocked`. Use the job id that `queue add` printed, not another job's row.
+- For `indexcheck`: the command exited 0, and the output file has a definitive `google` and `bing` verdict (neither is `error`).
+
 **Manual index check (the queue does not run it yet).** `queue.py` has a TODO: `index_queries` is not admitted (`run_queries`, SS-031).
 After run 1 is done, a person with zab-master does this:
 
@@ -199,7 +215,7 @@ Total per audit: 48 queued queries (24 per run) plus 1 manual index query on Goo
 The Codex agent with web search and Claude with web search come from `track`. They need no sign-in by a person at run time.
 
 ```
-python3 -m zs_aeo --brand <ev>/clients/<slug>/config/brand.json track --prompts <list file> --lanes chatgpt claude_web --out <file>
+python3 -m zs_aeo --brand <ev>/clients/<slug>/config/brand.json track --prompts <list file> --lanes chatgpt claude_web --out <file outside git>
 ```
 
 Traps, from the code:
@@ -212,6 +228,7 @@ Traps, from the code:
 - `chatgpt` exits 3 before any lane runs, so `--lanes chatgpt claude_web` gives nothing until the login exists. Until then run `--lanes claude_web` alone. The login lives in the dedicated Codex home (`~/.config/zs-aeo/codex-home`). That login is SS-005 (ZAB-137), done through EGO Lite by a person.
   If Codex needs a paid plan, stop and ask Devin (spend).
 - `track --out` has no git guard. Choose a path outside git yourself.
+- `track` writes `--out` before it checks the lanes. If every prompt fails on a lane, it prints `error: every prompt failed on <lane>` and exits 4, and the file still exists. Use the file only after exit 0. Read the `errors` count that `track` prints for each lane: a lane with a high error count is not a measurement.
 - The lane `openrouter` is metered. Using it in an audit is a spend call: not decided (Devin).
 - Where lane output is filed: not decided. The spec names no place, and the report builder (ZAB-151) is not built. Until it is decided, write to a path outside git and note the path on the ticket.
 
@@ -222,8 +239,8 @@ Free tiers only. Credentials stay in ZS Vault.
 - The EGO Lite scripts in `tools/aeo/ego/` are `perplexity.mjs` (free web UI) and `google_ai_mode.mjs` (signed in).
   The Google surfaces of a paid audit come from the queue, not from `google_ai_mode.mjs`.
 - Not built yet: a ChatGPT app capture. The folder has no script for it and `import-ui` has no ChatGPT engine.
-- Scoring an EGO Lite capture uses `python3 -m zs_aeo --brand <ev>/clients/<slug>/config/brand.json import-ui --engine perplexity --raw <raw file> --prompts <list file> --out <file>`.
-  Without `--brand` it scores against the agency's own brand.
+- Scoring an EGO Lite capture uses `python3 -m zs_aeo --brand <ev>/clients/<slug>/config/brand.json import-ui --engine perplexity --raw <raw file> --prompts <list file> --out <file outside git>`.
+  Without `--brand` it scores against the agency's own brand. `import-ui --out` has no git guard (like `track --out`): choose a path outside git yourself (R7).
 
 ## 8. Person steps
 
@@ -280,9 +297,10 @@ Worked example, invented dates. Consent date Monday 2026-12-07 is day 0. Day 5 i
 |---|---|---|---|
 | Day 0, Mon 2026-12-07 | 12-07, 12-08, 12-09, 12-10 | Thu 12-10 (day 3) | Fri 12-11 and Mon 12-14 |
 | Day 1, Tue 2026-12-08 | 12-08, 12-09, 12-10, 12-11 | Fri 12-11 (day 4) | Mon 12-14 only |
-| Day 2, Wed 2026-12-09 | 12-09, 12-10, 12-11, then 12-12 | Sat 12-12 if the drain runs on weekends, else Mon 12-14 | None, or the report is late |
+| Day 2, Wed 2026-12-09, drain runs on weekends | 12-09, 12-10, 12-11, 12-12 | Sat 12-12 | Mon 12-14 only (day 5) |
+| Day 2, Wed 2026-12-09, no weekend drain | 12-09, 12-10, 12-11, then Mon 12-14 | Mon 12-14 (day 5) | None: the report is late unless it builds the same day |
 
-So the drain owner must start run 1 on business day 0 or 1. This holds only when the budget has at least 24 grants left on the start day and no other paid audit is queued ahead.
+So the drain owner must start run 1 on business day 0 or 1. This holds only when no other paid audit is queued ahead and the ledger has at least 24 grants left on every admission day: the start day, each resume day (a resume counts all 24 again) and the day run 2 starts.
 The report build and the person steps (section 8) also need time inside the 5 days. How long they take is not known: the builder is not built.
 
 ## 11. Refund triggers
@@ -318,13 +336,13 @@ Tick each line, in order.
 1. The signed agreement exists. (person)
 2. Consent PDF and sidecar are in `<ev>/clients/<slug>/consent/` (section 3). (person)
 3. `prompts.json` (12 prompts, `site_url`, kind `maker`), `brand.json` and `facts.json` are in `config/` (section 4). (person)
-4. `ZS_AEO_EVIDENCE` is set to the real store. (zab-master)
+4. `ZS_AEO_EVIDENCE` is exported and `evidence path` prints the real store. (zab-master)
 5. `queue add --priority paid_audit --client <slug> --consent-ref <ref>` printed a job id; `queue list --json` shows the ref, 24 queries, `queued` (section 5). (zab-master)
 6. Consent date is day 0. Run 1 starts on day 0 or day 1. The ledger has at least 24 grants left that day (section 6, section 10). (zab-master)
-7. `queue drain` runs until run 1 is done. `evidence verify <run dir>` prints `OK`. (zab-master)
-8. Manual `indexcheck` ran once after run 1; its run folder verifies (section 6). (person with zab-master)
-9. `queue drain` runs until run 2 is done. `evidence verify <run dir>` prints `OK` for run 2. (zab-master)
-10. `track` ran with the client's brand and prompt list: `--lanes chatgpt claude_web` when the Codex login exists, else `--lanes claude_web` alone (section 7). (zab-master)
+7. `queue drain` runs until run 1 is done: the job's `runs_done` is 1 in `queue list --json` and `evidence verify <run dir>` prints `OK` (section 6). (zab-master)
+8. Manual `indexcheck` ran once after run 1, exited 0 with no `error` verdict; its run folder verifies (section 6). (person with zab-master)
+9. `queue drain` runs until run 2 is done: `runs_done` is 2, the status is not `failed` or `blocked`, and `evidence verify <run dir>` prints `OK` for run 2. (zab-master)
+10. `track` exited 0 (not 4), the per-lane error counts were read, and it ran with the client's brand and prompt list: `--lanes chatgpt claude_web` when the Codex login exists, else `--lanes claude_web` alone (section 7). (zab-master)
 11. EGO Lite captures: only on the agency accounts, only if they exist, started by a person (section 7). (person)
 12. `gbp.json` is filled (section 8a). (person)
 13. One test inquiry sent after the signed consent, with a person's yes; `inquiry.json` is filled (section 8b). (person)
