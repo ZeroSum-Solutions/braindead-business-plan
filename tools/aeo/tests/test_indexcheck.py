@@ -1,6 +1,6 @@
 """SS-031 / ZAB-152: indexcheck. Pages come from loopback fixtures and a fake or isolated budget; no test touches Google or Bing.
 
-The Google browser tests run the capture script under the Camoufox tool's Python and skip when it is not installed."""
+The Google browser tests run the capture script under the Camoufox tool's Python. They are off by default and run only with ZS_AEO_BROWSER_TESTS=1; they also skip when it is not installed."""
 import http.server
 import io
 import json
