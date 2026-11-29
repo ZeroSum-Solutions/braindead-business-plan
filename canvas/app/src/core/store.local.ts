@@ -1,4 +1,4 @@
-import { KeyValueProjectStore, type KeyValueStorage, type ProjectStore } from "./store";
+import { KeyValueProjectStore, type KeyValueStorage, type ProjectStore } from "./store.ts";
 
 /**
  * Browser adapter: projects survive a reload in `window.localStorage` on this origin.

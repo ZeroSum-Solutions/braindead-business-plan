@@ -1,5 +1,5 @@
-import { ID_PATTERN, parseProject } from "./parse";
-import type { IsoTimestamp, Project } from "./types";
+import { ID_PATTERN, parseProject } from "./parse.ts";
+import type { IsoTimestamp, Project } from "./types.ts";
 
 /**
  * Where projects live. Every adapter validates with `parseProject` on save and on load, so

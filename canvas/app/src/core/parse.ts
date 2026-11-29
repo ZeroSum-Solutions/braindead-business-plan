@@ -18,7 +18,7 @@ import {
   type Project,
   type Version,
   type VersionContent,
-} from "./types";
+} from "./types.ts";
 
 /**
  * Validation at the boundary. `parseProject` accepts anything (JSON from storage, a file, another

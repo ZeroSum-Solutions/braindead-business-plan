@@ -1,4 +1,4 @@
-import { KeyValueProjectStore, type KeyValueStorage, type ProjectStore } from "./store";
+import { KeyValueProjectStore, type KeyValueStorage, type ProjectStore } from "./store.ts";
 
 /** A Map-backed KeyValueStorage. Entries are JSON strings, so stored projects never alias live objects. */
 export class MemoryStorage implements KeyValueStorage {
