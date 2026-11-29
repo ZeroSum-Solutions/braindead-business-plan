@@ -4,7 +4,9 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import time
+import unittest
 from pathlib import Path
 from unittest import mock
 
@@ -149,13 +151,88 @@ class CheckTests(support.Case):
         doc = self.ok()
         shot = doc["payload"]["sections"][3]
         raw = self.raw_row("run2", shot["surface"], shot["prompt_id"])
-        self.assertEqual(shot["location_label"], raw["location_label"])
-        self.assertIn(f"Studio date {shot['date']} · Google showed: {raw['location_label']}", self.text())
+        label = raw["location_label"]
+        self.assertEqual(shot["location_label"], label)
+        text = self.text()
+        # The screenshot caption keeps the date and the label.
+        self.assertIn(f"Studio date {shot['date']} · Google showed: {label}", text)
+        # Every line of a column has the same label, so it prints once, in each surface column header, and on no line.
+        self.assertIn(f"SearchGoogle AI Overview · Google showed: {label}Google AI Mode · Google showed: {label}", text)
+        self.assertEqual(text.count("Google showed:"), 3)
+        labels = doc["payload"]["sections"][1]["location_labels"]
+        self.assertEqual([(h["surface"], h["location_label"], h["every_line_same"], h["lines_with_own_label"])
+                          for h in labels["headers"]],
+                         [("google_ai_overview", label, True, 0), ("google_ai_mode", label, True, 0)])
         self.assertEqual(doc["payload"]["cell"]["kind"], "local_named")
         # A local cell prints no label.
         self.reset("local")
         self.ok()
         self.assertNotIn("Google showed:", self.text())
+
+    def test_local_named_label_that_differs_or_is_empty_prints_on_its_line(self):
+        other = make_fixtures.OTHER_LABEL
+
+        def change(name, surface, row):
+            if surface == "google_ai_mode" and (name, row["id"]) == ("run2", "c4"):
+                row["location_label"] = other
+            if surface == "google_ai_mode" and (name, row["id"]) == ("run1", "c1"):
+                row["location_label"] = "  "
+        self.variant("two-labels", kind="local_named", change=change)
+        doc = self.ok()
+        text = self.text()
+        label = make_fixtures.LABEL
+        # The AI Mode column has two labels and one empty one: the header holds the label most lines share, and only
+        # the two lines that differ print theirs. The empty one is stated, never left out.
+        self.assertIn(f"Google AI Mode · Google showed: {label}", text)
+        self.assertIn("Studio date 2026-12-03 · Google showed: " + other, text)
+        self.assertIn("Studio date 2026-11-30 · Google showed: no location", text)
+        self.assertEqual(text.count("Google showed:"), 5)   # 2 headers, 2 lines, 1 caption
+        heads = {h["surface"]: h for h in doc["payload"]["sections"][1]["location_labels"]["headers"]}
+        self.assertEqual((heads["google_ai_mode"]["every_line_same"], heads["google_ai_mode"]["lines_with_own_label"]),
+                         (False, 2))
+        self.assertEqual((heads["google_ai_overview"]["every_line_same"],
+                          heads["google_ai_overview"]["lines_with_own_label"]), (True, 0))
+        lines = {(x["run"], s, row["prompt_id"]): x["label_on_line"]
+                 for row in doc["payload"]["sections"][1]["prompts"] for s, xs in row["surfaces"].items() for x in xs}
+        self.assertEqual(sorted(k for k, on in lines.items() if on),
+                         [(1, "google_ai_mode", "c1"), (2, "google_ai_mode", "c4")])
+
+        # Every label empty: both headers and the caption state it.
+        self.reset("base")
+
+        def blank(name, surface, row):
+            row["location_label"] = ""
+        self.variant("no-labels", kind="local_named", change=blank)
+        self.ok()
+        text = self.text()
+        self.assertEqual(text.count("Google showed: no location"), 3)
+        self.assertEqual(text.count("Google showed:"), 3)
+
+    def test_check_json_is_validated_as_a_check_before_it_is_stored(self):
+        real_validate, real_wrap = contract.validate, check.wrap_envelope
+        kinds = []
+
+        def spy(doc, kind=None):
+            kinds.append(kind)
+            return real_validate(doc, kind)
+        with mock.patch.object(check.contract, "validate", spy):
+            self.ok()
+        self.assertIn("check", kinds)
+
+        def refuses(doc, kind=None):
+            if kind == "check":
+                raise contract.ContractError("payload: refused for the test")
+            return real_validate(doc, kind)
+        with mock.patch.object(check.contract, "validate", refuses):
+            self.assertRejected("contract", where="check.json", reason="refused for the test", force=True)
+
+        # A valid envelope that is not ok is not stored either.
+        def partial(*a, **kw):
+            doc = real_wrap(*a, **kw)
+            doc.update(status="partial", errors=[{"code": "test", "where": "check", "message": "partial for the test"}])
+            return doc
+        with mock.patch.object(check, "wrap_envelope", partial):
+            self.assertRejected("contract", where="check.json", reason="only an ok check is stored", force=True)
 
     def test_marketplace_is_not_listed_as_a_competitor(self):
         doc = self.ok()
@@ -368,3 +445,29 @@ class CheckTests(support.Case):
         self.assertEqual(json.loads(check.json_text({"x": [1, "é"]})), {"x": [1, "é"]})
         doc = self.ok()
         self.assertEqual(json.loads(json.dumps(doc, allow_nan=False)), doc)
+
+
+BROWSER = os.environ.get("ZS_AEO_BROWSER_TESTS") == "1" and shutil.which("agent-browser") and shutil.which("pdfinfo")
+
+
+@unittest.skipUnless(BROWSER, "real PDF tests need ZS_AEO_BROWSER_TESTS=1, agent-browser and pdfinfo")
+class RealPdfTests(support.Case):
+    """The one-page gate with the real printer: a local_named check with 16 dated lines, the longest realistic label on
+    every line and a second long label on some AI Mode lines, prints on one page."""
+
+    def test_local_named_with_long_labels_prints_on_one_page(self):
+        long_label, other = make_fixtures.LONG_LABEL, make_fixtures.OTHER_LABEL
+
+        def change(name, surface, row):
+            row["location_label"] = long_label
+            if surface == "google_ai_mode" and row["id"] in ("c2", "c4") and name == "run2":
+                row["location_label"] = other
+            if surface == "google_ai_mode" and (name, row["id"]) == ("run1", "c3"):
+                row["location_label"] = ""
+        self.variant("long-labels", kind="local_named", change=change)
+        doc = self.ok(pdf=True, render=gates.render_pdf, count=gates.pdf_pages)
+        self.assertEqual(doc["payload"]["gates"]["pages"], 1)
+        text = self.text()
+        self.assertIn(f"Google AI Overview · Google showed: {long_label}", text)
+        self.assertEqual(text.count("Google showed: " + other), 2)
+        self.assertIn("Google showed: no location", text)

@@ -5,6 +5,7 @@ five gates (gates.py). A build that fails any gate writes only `rejected.json` a
 temporary folder inside --out and moved into place only after every gate has passed.
 """
 import base64
+import collections
 import datetime
 import json
 import os
@@ -43,7 +44,8 @@ RIGHTS = ("Rights. Inputs: Google result pages for these searches, captured sign
 RIGHTS_SITE_INPUT = ", and public pages of {sites}"
 RIGHTS_SITE_SOURCE = ", and {sites}"
 NO_REGION = "the Studio"
-FIXED_TEXT = (ABSENCE, NO_OVERVIEW, NEXT_STEP, NEXT_STEP_REVIEW, SAMPLE_NOTE, METHOD, RIGHTS, RIGHTS_SITE_INPUT,
+NO_LOCATION = "no location"   # an empty recorded location label, stated (ruling of 2026-11-28)
+FIXED_TEXT = (ABSENCE, NO_OVERVIEW, NEXT_STEP, NEXT_STEP_REVIEW, SAMPLE_NOTE, METHOD, RIGHTS, NO_LOCATION, RIGHTS_SITE_INPUT,
               RIGHTS_SITE_SOURCE, NO_REGION)
 NAMED_KEYS = ("name", "source", "tag", "quote")
 LIMITS = ["dated sample; answers change",
@@ -209,12 +211,33 @@ def named_section(rows, cats, cell, brand):
                               "names": _business(r["named"]),
                               "brand_appeared": bool(r["scored"].get("visible"))
                               or any(isinstance(x, str) and brand.strong.search(x) for x in places),
-                              "location_label": r["raw"].get("location_label") if cell["kind"] == "local_named" else None})
+                              "location_label": r["raw"].get("location_label") if cell["kind"] == "local_named" else None,
+                              "label_on_line": False})
                 not_comp += [{"name": e["name"], "tag": e["tag"], "surface": s, "run": n, "prompt_id": pid}
                              for e in r["named"] if e["tag"] != "business"]
             cells[s] = lines
         out.append({"prompt_id": pid, "q": rows[(1, SURFACES[0], pid)]["q"], "surfaces": cells})
     return out, not_comp
+
+
+def location_labels(named, cell):
+    """Where a local_named check prints the recorded location label (zab-master ruling, 2026-11-28; it replaces the C5
+    words "in the dated row caption" for the table lines). Each surface column header prints the label most of its
+    lines share, so a column whose lines all share one label prints it once; a line prints its own label only when it
+    differs from its header. An empty label is stated as NO_LOCATION. Sets each line's `label_on_line`; returns None
+    for other cell kinds."""
+    if cell["kind"] != "local_named":
+        return None
+    headers = []
+    for s in SURFACES:
+        lines = [x for row in named for x in row["surfaces"][s]]
+        shown = [render.shown_label(x["location_label"]) for x in lines]
+        head = collections.Counter(shown).most_common(1)[0][0]   # ties: the label met first
+        for x, v in zip(lines, shown):
+            x["label_on_line"] = v != head
+        headers.append({"surface": s, "location_label": head, "every_line_same": len(set(shown)) == 1,
+                        "lines_with_own_label": sum(v != head for v in shown)})
+    return {"no_location": NO_LOCATION, "headers": headers}
 
 
 def _http(url):
@@ -432,6 +455,7 @@ def build(subject_path, run_dirs, tmp, root, pdf=False, named_homefacts=(), rend
 
     absent = absence(rows, cats, subject, cell, region)
     named, not_comp = named_section(rows, cats, cell, subject["brand"])
+    labels = location_labels(named, cell)
     the_lead, lead_skip, considered = lead(subject, rows)
     shot = screenshot(absent, the_lead, rows, runs, cats, cell)
     facts = site_facts(subject, rows, cats, named_hf)
@@ -442,7 +466,7 @@ def build(subject_path, run_dirs, tmp, root, pdf=False, named_homefacts=(), rend
             "dates": dates}
     nxt = {"text": NEXT_STEP, "review": {"required": True, "by": ["Devin", "Meagan"], "note": NEXT_STEP_REVIEW}}
     model = {"brand": subject["brand"].name, "domain": subject["brand"].domain, "region": region, "cell_kind": cell["kind"],
-             "dates": dates, "n_searches": len(used), "lead": the_lead, "absence": absent, "named": named,
+             "dates": dates, "n_searches": len(used), "lead": the_lead, "absence": absent, "named": named, "labels": labels,
              "facts": facts, "shot": shot, "next_step": nxt, "foot": foot}
     page = render.page(model)
     failures += gates.lint_html(page)
@@ -465,7 +489,7 @@ def build(subject_path, run_dirs, tmp, root, pdf=False, named_homefacts=(), rend
         "sections": [
             {"id": "lead", "shown": the_lead is not None},
             {"id": "named", "absence": [{k: p[k] for k in ("surface", "prompt_id", "sentence")} for p in absent["printed"]],
-             "no_ai_overview": absent["no_ai_overview"], "prompts": named},
+             "no_ai_overview": absent["no_ai_overview"], "location_labels": labels, "prompts": named},
             {"id": "site_facts", "columns": facts},
             {"id": "screenshot", **shot_meta},
             {"id": "next_step", **nxt},
@@ -512,6 +536,13 @@ def build(subject_path, run_dirs, tmp, root, pdf=False, named_homefacts=(), rend
     except contract.ContractError as e:
         refuse("contract", "check.json", str(e)[:200])
     text = json_text(doc)
+    stored = json.loads(text)   # what check.json will hold, checked as the contract asks a consumer to before storing
+    try:
+        contract.validate(stored, kind="check")
+    except contract.ContractError as e:
+        refuse("contract", "check.json", str(e)[:200])
+    if stored.get("status") != "ok":
+        refuse("contract", "check.json", f"status {stored.get('status')!r}: only an ok check is stored")
     lint = gates.lint_json(doc, EXEMPT_KEYS)
     if lint:
         raise Refused(lint)

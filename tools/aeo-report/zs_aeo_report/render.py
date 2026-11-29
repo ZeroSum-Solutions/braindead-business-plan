@@ -18,6 +18,15 @@ def data(kind, value):
     return f'<span data-src="{esc(kind)}">{esc(value)}</span>'
 
 
+def shown_label(value):
+    """A recorded location label as printed: trimmed, or None when it is empty (printed as the stated `no location`)."""
+    return value.strip() if isinstance(value, str) and value.strip() else None
+
+
+def _label(value, labels):
+    return data("location_label", value) if value else esc(labels["no_location"])
+
+
 def _plain_url(url):
     return url.split("://", 1)[-1].rstrip("/")
 
@@ -42,13 +51,20 @@ def _sentence(template, p, region, brand):
                                 brand=data("brand", brand))
 
 
-def _date_tag(line):
-    label = line.get("location_label")
-    extra = f" · Google showed: {data('location_label', label)}" if label else ""
+def _date_tag(line, labels):
+    extra = f" · Google showed: {_label(shown_label(line['location_label']), labels)}" \
+        if labels and line.get("label_on_line") else ""
     return f'<span class="tag">Studio date {esc(line["date"])}{extra}</span>'
 
 
-def _line(line, brand):
+def _col_head(surface, labels):
+    if not labels:
+        return esc(SURFACE_NAMES[surface])
+    h = next(x for x in labels["headers"] if x["surface"] == surface)
+    return f'{esc(SURFACE_NAMES[surface])} · Google showed: {_label(h["location_label"], labels)}'
+
+
+def _line(line, brand, labels):
     if line["state"] == "no_ai_overview":
         body = "no AI Overview was shown"
     elif line["names"]:
@@ -56,7 +72,7 @@ def _line(line, brand):
     else:
         body = "no business named"
     seen = f' · <b>{data("brand", brand)} appeared</b>' if line["brand_appeared"] else ""
-    return f'<div class="line">{_date_tag(line)} {body}{seen}</div>'
+    return f'<div class="line">{_date_tag(line, labels)} {body}{seen}</div>'
 
 
 def named(m):
@@ -67,9 +83,11 @@ def named(m):
                    f'{_sentence(a["template"], p, m["region"], m["brand"])}</p>')
     if a["no_ai_overview"]:
         out.append(f'<p class="absent"><span class="tag">Google AI Overview</span>{esc(a["no_ai_overview"])}.</p>')
-    out.append('<div class="srow h"><div>Search</div><div>Google AI Overview</div><div>Google AI Mode</div></div>')
+    lb = m.get("labels")
+    out.append(f'<div class="srow h"><div>Search</div><div>{_col_head("google_ai_overview", lb)}</div>'
+               f'<div>{_col_head("google_ai_mode", lb)}</div></div>')
     for row in m["named"]:
-        cells = "".join("<div>" + "".join(_line(x, m["brand"]) for x in row["surfaces"][s]) + "</div>"
+        cells = "".join("<div>" + "".join(_line(x, m["brand"], lb) for x in row["surfaces"][s]) + "</div>"
                         for s in ("google_ai_overview", "google_ai_mode"))
         out.append(f'<div class="srow"><div class="sq">“{data("q", row["q"])}”</div>{cells}</div>')
     out.append("</section>")
@@ -100,8 +118,8 @@ def facts(m):
 
 def shot(m):
     s = m["shot"]
-    label = s.get("location_label")
-    where = f"Google showed: {data('location_label', label)}" if label else esc(SURFACE_NAMES[s["surface"]])
+    lb = m.get("labels")
+    where = f"Google showed: {_label(shown_label(s['location_label']), lb)}" if lb else esc(SURFACE_NAMES[s["surface"]])
     quote = f'<p class="line" style="margin-top:5px"><q>{data("quote", s["quote"]["display_quote"])}</q></p>' \
         if s.get("quote") else ""
     return (f'<section class="panel shot"><h3>One dated screenshot</h3>'

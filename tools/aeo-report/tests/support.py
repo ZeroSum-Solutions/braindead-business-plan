@@ -97,13 +97,13 @@ class Case(unittest.TestCase):
         make_fixtures.build_all(base, **kw)
         self._use(base)
 
-    def build(self, runs=("run1", "run2"), subject=None, out=None, pdf=False, pages=1, render=None, **kw):
+    def build(self, runs=("run1", "run2"), subject=None, out=None, pdf=False, pages=1, render=None, count=None, **kw):
         def fake_render(html_path, pdf_path):
             Path(pdf_path).write_bytes(b"%PDF-1.4\n% one page fake for tests\n")
 
         err, std = io.StringIO(), io.StringIO()
         rc = check.run(str(subject or self.subject), [str(self.base / r) for r in runs], str(out or self.out), pdf=pdf,
-                       render_pdf=render or fake_render, count_pages=lambda p: pages, environ=self.env, stdout=std,
+                       render_pdf=render or fake_render, count_pages=count or (lambda p: pages), environ=self.env, stdout=std,
                        stderr=err, **kw)
         self.stdout, self.stderr = std.getvalue(), err.getvalue()
         return rc

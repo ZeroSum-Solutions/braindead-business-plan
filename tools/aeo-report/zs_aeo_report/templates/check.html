@@ -10,7 +10,8 @@
 $tokens
 /* New for the check (C10). .glow holds the Test 1 seam inside the sheet width (Test 1 clipped it with overflow on the
    sheet, which C10 removes). It must clip layout too, not only paint: a seam wider than the sheet makes Chrome shrink
-   the whole print to fit. Then the grid with one screenshot slot and the search rows in the idiom of .fix. */
+   the whole print to fit. Then the grid with one screenshot slot and the search rows in the idiom of .fix. A recorded
+   value in a mono label keeps its own case, as in .src, and normal spacing, so a long location label costs one line. */
 .glow{position:absolute;left:0;right:0;top:0;height:220px;overflow:hidden;pointer-events:none;z-index:0}
 .block{margin-bottom:9px}
 .quotes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -19,11 +20,12 @@ $tokens
 .src span{text-transform:none}
 .absent{font-size:12px;line-height:1.35;color:#d8d8d8;margin:0 0 6px}
 .absent .tag{margin-right:4px}
-.srow{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:12px;padding:5px 0;border-top:1px solid var(--rule)}
+.srow{display:grid;grid-template-columns:.85fr 1.3fr 1.3fr;gap:12px;padding:4px 0;border-top:1px solid var(--rule)}
 .srow.h{border-top:0;padding:0 0 2px;font-family:"Roboto Mono",monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .sq{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:15px;line-height:1.1;color:var(--heading)}
 .line{font-size:9.5px;line-height:1.32;color:var(--muted)}
-.line+.line{margin-top:3px}
+.line+.line{margin-top:2px}
+.srow.h [data-src],.tag [data-src]{text-transform:none;letter-spacing:0}
 .line b{font-weight:500;color:#e6e6e6}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:9px}
 .shot img{display:block;width:100%;max-height:150px;object-fit:contain;object-position:left top;border-radius:8px;border:1px solid var(--edge)}

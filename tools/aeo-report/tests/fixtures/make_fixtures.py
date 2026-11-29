@@ -36,6 +36,10 @@ SURFACES = ("google_ai_overview", "google_ai_mode")
 CELL_ID = "fixture-cell"
 REGION = "Fixtureville, OR"
 LABEL = "Fixtureville, OR, USA"
+# Tests only: a second recorded label, and the longest label the Google footer shows in practice (ZIP, a long place
+# name, the state spelled out, the country), both invented.
+OTHER_LABEL = "97001, South Fixtureville Crossing, Oregon, USA"
+LONG_LABEL = "97000, North Fixtureville Heights, Oregon, USA"
 JOB = "fixture-job-0001"
 MARKETPLACES = ("Mockmart",)
 DIRECTORIES = ("Fixture Pages",)

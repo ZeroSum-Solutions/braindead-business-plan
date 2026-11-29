@@ -47,11 +47,11 @@ subject's 2 branded searches, on 2 surfaces, in 2 runs) it:
 | `verbatim` | a quote that is not an exact substring of the sealed answer (highlight markers included), a Places name not in the sealed Places block, a lead `ai_quote` that no sealed branded answer holds, any file whose hash differs from the manifest, a screenshot that is not the sealed PNG |
 | `two_run` | run 2 starting on a Studio date that is not later than the last date of run 1 (both dates named), and a prompt and surface captured on the same date in both runs |
 | `claim_lint` | the words rank, revenue, guarantee, never, always and wrong (and their forms) in builder text of the page and of `check.json`; "wrong" passes only beside a confirmed flag, which this builder never writes |
-| `one_page` | a PDF of more or fewer than 1 page, or a PDF that could not be printed or counted |
+| `one_page` | a page wider than its sheet (the printer would shrink it to fit), a PDF of more or fewer than 1 page, or a PDF that could not be printed or counted |
 | `no_error_rows` | a used row whose capture or parsed state is not `answer` or `no_ai_overview`, or that has a captcha or an error. A bad row in an unused search does not count |
 
 Other refusals use the gate names `input` (a malformed or inconsistent input), `sealed_run` (a run changed during the
-build), `contract` (the envelope did not validate) and `builder` (an unexpected error).
+build), `contract` (the envelope did not validate, or its status is not `ok`) and `builder` (an unexpected error).
 
 ## The page
 
@@ -73,6 +73,25 @@ for the one-page gate to refuse, and the footer sits in the flow.
 - **Highlight markers** (`[Highlight start]`, `[Highlight end]`): a quote is verified raw, then the markers are removed
   for display. `payload.display.highlight_markers_stripped` records it.
 - The subject slug is never printed.
+- **Location label** (`local_named` cells only). The zab-master ruling of 2026-11-28, word for word; it replaces the
+  C5 words "in the dated row caption" for the table lines:
+
+  > - Print "Google showed: <label>" once in the surface column header when every line in that column has the same
+  >   label. Print it on a line only when that line's label differs from the header. An empty label prints as a
+  >   stated value (for example "Google showed: no location"), never as nothing.
+  > - The screenshot caption keeps "Studio date <date> · Google showed: <label>" as now.
+  > - Keep the one-page gate. A local_named check must fit on one page with real 16-line data; add a test with the
+  >   longest realistic label and with two different labels in one column.
+
+  When a column's lines do not all share one label, its header prints the label most of them share (on a tie, the
+  one met first: run 1, the first search), so only the lines that differ print theirs. An empty label prints as
+  "no location". A recorded label keeps its own case and normal letter spacing inside the mono header and date tag,
+  as in the screenshot caption. `check.json` records it in the named section as `location_labels`
+  (`{no_location, headers: [{surface, location_label, every_line_same, lines_with_own_label}]}`) and on each line as
+  `label_on_line`. Measured at print size (sheet height against the 1,056px page): `local` 989px; `local_named` with a
+  21-character label 1,001px; with the longest realistic label (46 characters) on every line 1,013px, with one line
+  under a second long label 1,025px, and with two such lines and one empty label in one column 1,044px. When a whole
+  run carries another label (4 of 8 lines in each column), the sheet is 1,069px and the one-page gate refuses it.
 
 ## check.json
 
@@ -82,7 +101,9 @@ The envelope comes from `zs_aeo.contract.envelope` through one function, `check.
 `studio_region` and `provenance` (per run: folder, run id, manifest SHA-256, cell, capture dates, derived folder and its
 hash; the subject file and its hash; `input_digest`). The footer section keeps the method and rights lines as
 `{template, values or sites, sentence}`, and the named section keeps each printed absence sentence as
-`{surface, prompt_id, sentence}`, so recorded data never sits inside builder text.
+`{surface, prompt_id, sentence}`, so recorded data never sits inside builder text. Before anything is stored, the
+text of `check.json` is read back and checked with `zs_aeo.contract.validate(doc, kind="check")`; only an `ok`
+envelope is stored.
 
 `input_digest` is the SHA-256 of the compact JSON array `[derive 1, derive 2, manifest 1, manifest 2, subject,
 sorted named homefacts]` of SHA-256 hex values; the contract turns it into `idempotency_key`.
@@ -101,7 +122,8 @@ and is skipped the same way, including the region, domains and dates in the foot
   `runs/` and `derived/` folders, and hold nothing but check outputs; an existing check needs `--force`. The build
   runs in a temporary folder inside `--out`; files move in only after every gate passed.
 - The sealed runs stay as they were: same files, bytes, modes and mtimes, and no new `.lock`.
-- `--pdf` prints a local `file://` page with agent-browser in its own session and closes it. Nothing goes to the
+- `--pdf` prints a local `file://` page with agent-browser in its own session and closes it. Before printing it
+  checks, at a 1,000px viewport, that nothing reaches past the sheet, so the PDF prints at 100%. Nothing goes to the
   network but the page's font request.
 - The next-step sentence is a draft for Devin and Meagan to review before any send; `check.json` records that and
   the page marks the section `data-review="next-step"`.
@@ -113,5 +135,12 @@ cd tools/aeo-report && TZ=UTC python3 -m unittest discover -s tests -t .
 ```
 
 The fixtures (`tests/fixtures`) are invented: the `fixture-cell` cell, `.test` domains, no real business. Rebuild them
-with `python3 tests/fixtures/make_fixtures.py`; tests build other variants (cell kind, Studio region, renamed texts) in
-a temp folder.
+with `python3 tests/fixtures/make_fixtures.py`; tests build other variants (cell kind, Studio region, renamed texts,
+location labels) in a temp folder.
+
+The real-printer test (`RealPdfTests`: a `local_named` check with the longest realistic label, two labels in one
+column and an empty one, printed on one page) needs agent-browser and pdfinfo, so it runs only on request; CI skips it:
+
+```bash
+cd tools/aeo-report && ZS_AEO_BROWSER_TESTS=1 TZ=UTC python3 -m unittest tests.test_check.RealPdfTests
+```
