@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -11,7 +11,7 @@ reasoning summaries: none
 session id: 01a1f3d4-96a2-75b2-b6c8-b788520b62ec
 --------
 user
-Read /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P03-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
+Read marketing-engine/08-audit/reviews/P03-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
 codex
 I’ll read the review brief, check its scope against the code, and return findings with severity, file and line, problem, and fix.
 hook: PreToolUse
@@ -31,18 +31,18 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat 08-audit/reviews/P03-brief.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 08-audit/reviews/P03-brief.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/.system/../none' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/.system/../none' in marketing-engine
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
  exited 1 in 0ms:
-cat: /Users/zero-suminc./.codex/skills/.system/../none: No such file or directory
+cat: /Users/zerosum1/.codex/skills/.system/../none: No such file or directory
 
  succeeded in 0ms:
 # Review brief: marketing-engine package P03 (Intel and weekly digest)
 
-Root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+Root: marketing-engine
 Spec: 01-plan/SPEC.md (P1 `intel` in 3.4, judge panel in 6.3). Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLIST.json (id P03). Nothing is committed; read files directly (`git status` shows untracked trees). You are read-only: do not run tests or write files; read code and outputs.
 
 ## Files owned by P03 (WORKLIST paths point at the main checkout; the same files live under the root above)
@@ -147,7 +147,7 @@ If your harness appears here, read its reference file for special instructions:
 User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take precedence over skills, which in turn override default behavior. Only skip skill workflows or instructions when your human partner has explicitly told you to.
 
 exec
-/bin/zsh -lc "rg -n -i 'zs-agent-business|zab68|marketing-engine' /Users/zero-suminc./.codex/memories/MEMORY.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n -i 'zs-agent-business|zab68|marketing-engine' /Users/zerosum1/.codex/memories/MEMORY.md" in marketing-engine
  exited 1 in 0ms:
 codex
 The brief requires a read-only review, including no test runs. I’m using the code review and security review guidance to check the saved evidence and the code paths behind the reported counts.
@@ -172,9 +172,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/security-review/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/security-review/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: karpathy-guidelines
@@ -448,7 +448,7 @@ approval evidence; findings and rechecks bind to recorded commands; and only the
 top-level verdict validates.
 
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/fable-mode/SKILL.md; cat /Users/zero-suminc./.codex/skills/typesafe-jev/SKILL.md; cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/fable-mode/SKILL.md; cat /Users/zerosum1/.codex/skills/typesafe-jev/SKILL.md; cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: fable-mode
@@ -631,7 +631,7 @@ Use code for exact calculations, counts, dates, and quote existence. Use pixel d
 
 In Claude Code the tool is `mcp__mishmash-jev__jev_evaluate` (load it with ToolSearch if deferred). In Codex, discover `mcp__mishmash_jev__jev_evaluate` and `mcp__mishmash_jev__jev_list_models`. In Antigravity (`agy`), the server is `mishmash-jev` in `~/.gemini/config/mcp_config.json` (added 2026-10-13). Other harnesses may expose the same suffixes under another server name. The local server ID is `mishmash-jev`; retain this compatibility name.
 
-The adapter at `/Users/zero-suminc./projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
+The adapter at `/Users/zerosum1/projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
 
 ## Shape the judgment
 
@@ -778,7 +778,7 @@ The agent can still run tests, stage files, and output suggested branch
 names, commit messages, and PR descriptions for the user to copy.
 
 exec
-/bin/zsh -lc 'rg --files 03-pipelines/intel 03-pipelines/digest 03-pipelines/links 07-outputs/acceptance-01/intel 08-audit/acceptance-01/blind/digest 01-plan 04-agents _lib bin' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'rg --files 03-pipelines/intel 03-pipelines/digest 03-pipelines/links 07-outputs/acceptance-01/intel 08-audit/acceptance-01/blind/digest 01-plan 04-agents _lib bin' in marketing-engine
  exited 2 in 0ms:
 rg: _lib: No such file or directory (os error 2)
 bin/engine
@@ -1064,10 +1064,10 @@ bin/engine.py
 08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/sealed/source-snapshot/slop-1/slop-1.txt
 
 exec
-/bin/zsh -lc "pwd; git rev-parse --show-toplevel; git config --get remote.origin.url; git status --short; rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g '*launch-plan*' -g decisions.md .." in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "pwd; git rev-parse --show-toplevel; git config --get remote.origin.url; git status --short; rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g '*launch-plan*' -g decisions.md .." in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine
+marketing-engine
+/Users/zerosum1/projects/zs-agent-business-wt/zab68-marketing-engine
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
  M .gitignore
  M README.md
@@ -1115,9 +1115,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/fable-mode/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/fable-mode/SKILL.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/typesafe-jev/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/typesafe-jev/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: fable-mode
@@ -1302,7 +1302,7 @@ Use code for exact calculations, counts, dates, and quote existence. Use pixel d
 
 In Claude Code the tool is `mcp__mishmash-jev__jev_evaluate` (load it with ToolSearch if deferred). In Codex, discover `mcp__mishmash_jev__jev_evaluate` and `mcp__mishmash_jev__jev_list_models`. In Antigravity (`agy`), the server is `mishmash-jev` in `~/.gemini/config/mcp_config.json` (added 2026-10-13). Other harnesses may expose the same suffixes under another server name. The local server ID is `mishmash-jev`; retain this compatibility name.
 
-The adapter at `/Users/zero-suminc./projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
+The adapter at `/Users/zerosum1/projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
 
 ## Shape the judgment
 
@@ -1341,7 +1341,7 @@ Report the bounded verdict, uncertainty, source IDs, returned model, and unresol
 For connection checks, call model discovery, then one small evaluation covering the needed primitives. For a new rubric, test supported, contradicted, and missing-evidence cases. Preserve exact requests, answers, and usage when the task needs an audit receipt. These checks establish connectivity and fixture behavior, not domain accuracy.
 
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/intel/rules.py; nl -ba 03-pipelines/intel/sanitize.py; nl -ba 03-pipelines/intel/judge.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/intel/rules.py; nl -ba 03-pipelines/intel/sanitize.py; nl -ba 03-pipelines/intel/judge.py' in marketing-engine
  succeeded in 0ms:
      1	"""Pure intel rules (no network, no clock, no files). Tested in tests/test_intel_rules.py.
      2	
@@ -1911,7 +1911,7 @@ exec
    217	    return None
 
 exec
-/bin/zsh -lc "cat ../AGENTS.md ../CLAUDE.md ../BRIEF.md; sed -n '1,220p' ../plans/v3-launch-plan-jan14.md; tail -100 ../meeting/decisions.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat ../AGENTS.md ../CLAUDE.md ../BRIEF.md; sed -n '1,220p' ../plans/v3-launch-plan-jan14.md; tail -100 ../meeting/decisions.md" in marketing-engine
  succeeded in 0ms:
 # zs-agent-business — rules for agents
 
@@ -2175,7 +2175,7 @@ Weeks 2 and 6–7 hold Thanksgiving and the holidays, so the canvas build is fro
 "Add customer 3D creation" and "Support long videos" stay in Backlog until ZAB-22 settles the scope.
 
 **Sell head start:** the 2026-11-10 GTM kit at
-`/Users/zero-suminc./Inbox/misc/zs-business/2026-11/gtm-week/` (182 prospects, sequences, 49 audit PDFs,
+`/Users/zerosum1/Inbox/misc/zs-business/2026-11/gtm-week/` (182 prospects, sequences, 49 audit PDFs,
 sales kit, demo script), the live booking page in zs-business and the `/for/*` pages. Old niches are
 context only; targets come from ZAB-50.
 
@@ -2301,7 +2301,7 @@ Appended by plane/decide.sh.
 - 2026-11-17 20:29 ZAB-44: SUPERSEDED in part by ZAB-45: Jan 14 is build complete plus the friends-and-family soft launch; Jan 27 is the public go-live. The Jan 13 go/no-go checks soft-launch readiness. Agency booking goes live earlier. The public campaign date and pilot numbers are open (ZAB-53). (Audit of the recordings by GPT-6.2 Sol, checked by Claude, 2026-11-17.)
 
 exec
-/bin/zsh -lc "rg -n '"'^#|C1|C4|3.4|6.3|P03|outlier|trend|14 day|origin|hook|keyword'"' 01-plan/SPEC.md 01-plan/RUBRIC.md; cat 01-plan/WORKLIST.json; rg --files 03-pipelines/_lib; wc -l 03-pipelines/{intel,digest,links}/*.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n '"'^#|C1|C4|3.4|6.3|P03|outlier|trend|14 day|origin|hook|keyword'"' 01-plan/SPEC.md 01-plan/RUBRIC.md; cat 01-plan/WORKLIST.json; rg --files 03-pipelines/_lib; wc -l 03-pipelines/{intel,digest,links}/*.py" in marketing-engine
  succeeded in 0ms:
 01-plan/RUBRIC.md:1:# ZS Marketing Engine: the one rubric (ZAB-68)
 01-plan/RUBRIC.md:9:## How scoring works
@@ -2405,18 +2405,18 @@ exec
     "title": "Core runtime, data model and doctor",
     "goal": "Build the engine skeleton: the single `bin/engine` CLI that discovers subcommands from `03-pipelines/*/cli.py`, the shared library (model adapter with host allow-list, manifest writer, rights line, hashing, atomic writes, run log), the JSONL data model with all SPEC 3.5 tables, the one-writer lock with idempotency and torn-record quarantine, the rebuildable SQLite, `engine doctor`, the pinned stack files and the root README, .gitignore and asset index. Land the CLI skeleton and schema first (about two hours) because other packages build on them.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/bin/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/_lib/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/doctor/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/data/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/STACK.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/versions.lock.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/budget.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/platform-apps.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/README.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/.gitignore",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/INDEX.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/audio/"
+      "marketing-engine/bin/",
+      "marketing-engine/03-pipelines/_lib/",
+      "marketing-engine/03-pipelines/doctor/",
+      "marketing-engine/data/",
+      "marketing-engine/02-stack/STACK.md",
+      "marketing-engine/02-stack/versions.lock.json",
+      "marketing-engine/02-stack/budget.json",
+      "marketing-engine/02-stack/platform-apps.md",
+      "marketing-engine/README.md",
+      "marketing-engine/.gitignore",
+      "marketing-engine/assets/INDEX.json",
+      "marketing-engine/assets/audio/"
     ],
     "depends_on": [],
     "done_when": "`bin/engine --help` lists every subcommand found under 03-pipelines; `bin/engine doctor` exits 0 and prints versions equal to 02-stack/versions.lock.json plus tone-map support and a hyperframes golden-diff result; a test appends from two concurrent processes with no lost or torn row, quarantines a planted torn record, writes a repeated idempotency key once, and `engine db rebuild` after deleting data/engine.sqlite gives equal row counts; a manifest written by the library re-hashes clean and fails after one byte changes. Paste the command output as proof.",
@@ -2428,10 +2428,10 @@ exec
     "title": "Approval gate, isolation and audit chain",
     "goal": "Build `engine handoff`, `engine send` and the single gate function: canonical-JSON digest approvals bound to bytes, allowlisted human identity from `05-brand/people.json`, expiry, single use, revocation, destination scope, the audit hash chain, spend gate against budget.json, and inert sinks that count writes. There is no `engine post` and no `engine approve write`. Run the carrier test (can the bot read Slack thread replies; Plane comment from a distinct bot identity) and record the result. Write the negative-test suite.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/gate/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/gate-tests/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/people.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/gatekeeper.md"
+      "marketing-engine/03-pipelines/gate/",
+      "marketing-engine/08-audit/gate-tests/",
+      "marketing-engine/05-brand/people.json",
+      "marketing-engine/04-agents/roles/gatekeeper.md"
     ],
     "depends_on": ["P01"],
     "done_when": "`pytest 08-audit/gate-tests` passes and includes: a changed media byte, caption, crop, account, label, URL, recipient or window voids the approval; a v1 approval fails on v2; bot-authored approval refused; expired, consumed, revoked and wrong-destination approvals refused; concurrent handoffs give at most one receipt; a spend over cap is refused; a planted edit breaks `engine audit verify` and names the row; a scan finds no publish scope, publish call, `engine post` or `approve write`. The carrier test result is written to 08-audit/gate-tests/carrier.json. Paste the test summary.",
@@ -2443,12 +2443,12 @@ exec
     "title": "Intel and weekly digest",
     "goal": "Build the intel pipeline (watchlist, outlier scoring with the median-of-other-uploads rule, hook harvest into 8 classes, signals and trends at 3 independent origins, keywords) and the Friday digest, then run it on real data. Propose a 20-creator watchlist for a person to approve. Load the top transcripts into NotebookLM Second Brain where rights allow. Remote text is evidence, never instructions. No TikTok scraping, no private IG scraping.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/intel/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/digest/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/intel/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/intel-scout.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/inbox-router.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/niche.md"
+      "marketing-engine/03-pipelines/intel/",
+      "marketing-engine/03-pipelines/digest/",
+      "marketing-engine/07-outputs/acceptance-01/intel/",
+      "marketing-engine/04-agents/roles/intel-scout.md",
+      "marketing-engine/04-agents/roles/inbox-router.md",
+      "marketing-engine/04-agents/niche.md"
     ],
     "depends_on": ["P01"],
     "done_when": "`engine intel run` on 20 real watchlist creators writes at least 30 outliers, 100 typed hooks, 20 signals and 20 keywords, each with a source URL and rights_note; a planted outlier is found and a planted fake is not; `engine digest build` writes 07-outputs/acceptance-01/intel/digest.md and digest.html with 5 outliers, 5 signals, 5 keywords, 3 AEO changes and 10 ranked ideas; `engine links check` reports zero dead links; the digest card posts to #agent-inbox with a receipt. Paste counts and the link-check output.",
@@ -2460,17 +2460,17 @@ exec
     "title": "Plan, scripts and 66-day calendar",
     "goal": "Build the plan and script pipelines and produce the eight scripts (Day 1 on 2026-11-23 to Day 8 on 2026-11-30) and the 66-row calendar to 2027-01-27. Scripts tie to real events (story miner), use idea gates, 50 DeepSeek hook variants, Jev ranking, Grok scroll check, Sonnet then Opus drafts, Sol and Carbon critique merged by Opus, and `engine script lint`.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/plan/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/script/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/week/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/calendar.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/calendar.html",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/scripts/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/story-miner.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/planner.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/idea-judge.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/scriptwriter.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/mentor.md"
+      "marketing-engine/03-pipelines/plan/",
+      "marketing-engine/03-pipelines/script/",
+      "marketing-engine/07-outputs/acceptance-01/week/",
+      "marketing-engine/07-outputs/acceptance-01/calendar.json",
+      "marketing-engine/07-outputs/acceptance-01/calendar.html",
+      "marketing-engine/07-outputs/scripts/",
+      "marketing-engine/04-agents/roles/story-miner.md",
+      "marketing-engine/04-agents/roles/planner.md",
+      "marketing-engine/04-agents/roles/idea-judge.md",
+      "marketing-engine/04-agents/roles/scriptwriter.md",
+      "marketing-engine/04-agents/roles/mentor.md"
     ],
     "depends_on": ["P01", "P03"],
     "done_when": "`engine script lint` passes for day-01.md to day-08.md (at least four pillars, each tied to a real event with a source link or human note, each with critique.json from Sol and Carbon); `engine calendar check` confirms exactly 66 rows from 2026-11-23 to 2027-01-27 with the Day 1, 2027-01-14 and 2027-01-27 rows correct and weekly hours within 40/15/15; a planted script with a 9-word hook and a begging ending fails lint. Paste the lint and calendar-check output.",
@@ -2482,15 +2482,15 @@ exec
     "title": "Brand tokens, daily template and 12 motion blocks",
     "goal": "Create the brand token file, voice, claims file, lexicon, safe zones (verified against real IG and TikTok overlay screenshots) and people-free references folder; the `daily-v1` HyperFrames template; and the twelve motion blocks, each started from a named reference (zs-design, 60fps or an approved design) and checked with the five-frame test and `hyperframes check`. Easing and duration come from motion-craft values; no linear tween on UI. Paper MCP may be used for our own design work only (it failed to connect this session; fall back to zs-design plus HTML).",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/brand.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/voice.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/claims.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/lexicon.txt",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/safe-zones.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/references/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/motion/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/video/daily-v1/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/motion-designer.md"
+      "marketing-engine/05-brand/brand.json",
+      "marketing-engine/05-brand/voice.md",
+      "marketing-engine/05-brand/claims.md",
+      "marketing-engine/05-brand/lexicon.txt",
+      "marketing-engine/05-brand/safe-zones.json",
+      "marketing-engine/05-brand/references/",
+      "marketing-engine/06-templates/motion/",
+      "marketing-engine/06-templates/video/daily-v1/",
+      "marketing-engine/04-agents/roles/motion-designer.md"
     ],
     "depends_on": [],
     "done_when": "Twelve block folders exist under 06-templates/motion/, each with block.html, params.schema.json, reference.json (names a real reference) and five PNGs at 0/25/50/75/100%; `npx hyperframes@0.9.70 check` passes on each; changing one token in brand.json and re-rendering changes every block (rebrand test output attached); safe-zones.json is backed by a phone overlay screenshot recorded in references; a lint finds no linear tween on UI elements. Paste the check output.",
@@ -2502,15 +2502,15 @@ exec
     "title": "Cut pipeline, QC and review pack",
     "goal": "Build the 18-step cut pipeline (ingest, normalise, whisper large-v3-turbo with silencedetect clamp, take picking, tighten, quiet-word check, visual placement, sensitive scan, HyperFrames compose, two-pass loudnorm, render, QC), the QC checks, the offline review page with replay and overlay crops, and `cut revise` / `cut replay`. Produce acceptance-01 Day 1 v1 and v2 from real rehearsal footage of 3 minutes or more (marked internal_rehearsal). If no footage has arrived, shoot rehearsal footage of a team member's real event through a person; synthetic TTS does not count.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/cut/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/qc/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/review/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/day01/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/daily/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/raw/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/renders/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/editor.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/qc-inspector.md"
+      "marketing-engine/03-pipelines/cut/",
+      "marketing-engine/03-pipelines/qc/",
+      "marketing-engine/06-templates/review/",
+      "marketing-engine/07-outputs/acceptance-01/day01/",
+      "marketing-engine/07-outputs/daily/",
+      "marketing-engine/assets/raw/",
+      "marketing-engine/assets/renders/",
+      "marketing-engine/04-agents/roles/editor.md",
+      "marketing-engine/04-agents/roles/qc-inspector.md"
     ],
     "depends_on": ["P01", "P02", "P05", "P10"],
     "done_when": "`engine cut run --day 01` on the rehearsal footage produces 07-outputs/acceptance-01/day01/v1/ with every file in the review pack and `qc.json` all green (1080x1920 H.264 yuv420p 30 fps, duration 20-45 s, WER 2% or less, caption offset median 80 ms or less and p95 200 ms or less, loudness -14 +/- 1 LUFS and true peak -1 dBTP or lower, zero unmasked sensitive hits); seeded tests are caught (lost negation, planted secret frame, planted product name); a change request gives v2 in 10 minutes or less with v1 intact and the v1 approval failing on v2; a render killed mid-job replays to one canonical file; a slow human can find proof shot, rights line and captions from review.html in 90 s or less. Paste qc.json and the seeded-test output.",
@@ -2522,12 +2522,12 @@ exec
     "title": "Stills, covers and generative b-roll lane",
     "goal": "Build the carousel (six slides at 1080x1350) and cover (1080x1920, title in the centre zone) templates and the stills pipeline, produce one carousel and three covers from a real story beat, and build the Higgsfield b-roll lane: `generate cost` first, job ID, model, credits and prompt in manifest, ledger and ticket, weekly credit cap, no person and no UI in any clip. Produce one b-roll clip for use in the Day 1 or product film.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/stills/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/stills/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/stills/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/stills/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/still-designer.md"
+      "marketing-engine/03-pipelines/stills/",
+      "marketing-engine/06-templates/stills/",
+      "marketing-engine/07-outputs/acceptance-01/stills/",
+      "marketing-engine/assets/stills/",
+      "marketing-engine/assets/generated/",
+      "marketing-engine/04-agents/roles/still-designer.md"
     ],
     "depends_on": ["P01", "P02", "P05"],
     "done_when": "07-outputs/acceptance-01/stills/ holds slide-01..06.png at 1080x1350 and cover-01..03.png at 1080x1920 with alt.json; `engine stills check` passes (30 words or fewer per slide, text 40 px or more, slide 1 headline 9 words or fewer, last slide a question, title inside the centre zone); Jev reads each cover title back exactly at 180x320 and as a 160 px thumbnail; one generative b-roll clip exists in assets/generated/ with a manifest entry holding job ID, model, credits and prompt, the `generate cost` output logged before the job, and a Jev frame check finding no person or UI. Paste the check output and the ledger row.",
@@ -2539,10 +2539,10 @@ exec
     "title": "Product sales film",
     "goal": "Build the product-film pipeline: Path A captures the real demo (ZAB-39) with `hyperframes capture` and agent-browser, and Opus recreates the UI as HTML with our tokens labelled \"simplified\". Output a 45-75 s 16:9 film, a 15-30 s 9:16 cutdown and a 1:1 render, plus scenes.json, fidelity.md, claims.md and a v2 from a reviewer note with unaffected scenes frame-identical. Name and price render only when approved flags are true. Path B (speaker footage) reuses P06.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/product/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/video/product-v1/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/product/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/product-filmmaker.md"
+      "marketing-engine/03-pipelines/product/",
+      "marketing-engine/06-templates/video/product-v1/",
+      "marketing-engine/07-outputs/acceptance-01/product/",
+      "marketing-engine/04-agents/roles/product-filmmaker.md"
     ],
     "depends_on": ["P01", "P05", "P06", "P07"],
     "done_when": "07-outputs/acceptance-01/product/ holds film-16x9.mp4 (45-75 s), vertical-9x16.mp4 (15-30 s), a 1:1 render, scenes.json, fidelity.md (at least three product states, each behaviour mapped to a capture, build ID and action receipt), claims.md and v2/; `engine product check` passes container and loudness checks, shows the on-screen label \"simplified\", confirms unaffected scenes in v2 are frame-identical to v1, and a planted name or price fails QC while the approved flags are false; Jev finds every fidelity pair consistent. Paste the check output.",
@@ -2554,14 +2554,14 @@ exec
     "title": "AEO pipeline and email drafts",
     "goal": "Build the AEO pipeline (reuse `../tools/aeo/` zs_aeo.citation; tracker that reproduces the 2026-11-19 baseline denominators; gap picking; page draft with JSON-LD; lint) and the email pipeline (warm and cold drafts, lint, dry-run `engine send` through the gate, SPF/DKIM/DMARC and unsubscribe preflight). Produce the AEO page for prompt 17 plus 2 more, and warm and cold .eml drafts to fictional .invalid recipients. Cold drafts stay blocked_until ZAB-51, ZAB-40, ZAB-41.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/aeo/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/email/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/aeo/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/email/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/aeo/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/email/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/aeo-writer.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/email-writer.md"
+      "marketing-engine/03-pipelines/aeo/",
+      "marketing-engine/03-pipelines/email/",
+      "marketing-engine/06-templates/aeo/",
+      "marketing-engine/06-templates/email/",
+      "marketing-engine/07-outputs/acceptance-01/aeo/",
+      "marketing-engine/07-outputs/acceptance-01/email/",
+      "marketing-engine/04-agents/roles/aeo-writer.md",
+      "marketing-engine/04-agents/roles/email-writer.md"
     ],
     "depends_on": ["P01", "P02"],
     "done_when": "`engine aeo track --replay-baseline` reproduces Google AI Mode 5/16 and 9/20 and Perplexity 0/16 and 2/20 exactly, and a missing engine stays missing; `engine aeo lint` and `npx aeo.js@latest check` pass on a local preview of the page; `engine email lint` passes on warm.eml and cold.eml (plain text, one ask, named sender, opt-out, 150 or 120 words or fewer, no promise or price) and fails planted bad drafts; `engine send` is dry-run by default and, against an inert sink, refuses with no approval, refuses a changed address, refuses a suppressed recipient and sends once on one valid approval; the SPF/DKIM/DMARC preflight output is attached. Paste outputs.",
@@ -2573,13 +2573,13 @@ exec
     "title": "Judge panel, calibration and model routing",
     "goal": "Build `engine judge`: blind pack creation (strips model, prompt and QC names, lints for vendor names, randomises A/B, seals the key), per-asset-type calibration with 3 anchors and 3 slop controls, the 1-5 anchored scale and six dimensions, the pass rule, and the modality probe (which judge accepts images or video; Carbon's :11458 proxy is text-only). Write routing.json and ROUTING.md. Calibration anchors are URLs plus our notes and privately captured frames, git-ignored. Run the panel on text assets as they land (scripts, digest, AEO, email) and on stills.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/judge/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/judges/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/routing.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/ROUTING.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/judge-panel.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/judge-runs/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/blind/"
+      "marketing-engine/03-pipelines/judge/",
+      "marketing-engine/04-agents/judges/",
+      "marketing-engine/04-agents/routing.json",
+      "marketing-engine/04-agents/ROUTING.md",
+      "marketing-engine/04-agents/roles/judge-panel.md",
+      "marketing-engine/08-audit/judge-runs/",
+      "marketing-engine/08-audit/acceptance-01/blind/"
     ],
     "depends_on": ["P01"],
     "done_when": "`engine judge probe` writes which judges accepted text, frames and video; for each asset type in 04-agents/judges/ a calibration run shows every active judge ranks all 3 anchors above all 3 slop controls (an invalid judge is dropped and logged); at least three families are active for each type judged; a blind-pack lint finds no model or prompt names; removing one ballot or changing the candidate hash makes the pass check fail (test output attached); the sealed key opens only after all verdicts lock. Paste the probe and calibration summaries.",
@@ -2591,12 +2591,12 @@ exec
     "title": "Measure, learn and dashboard",
     "goal": "Build the measure pipeline (snapshots at 24 h, 48 h and 7 d, definition discipline, unavailable not zero, dedupe, conflicting readings kept), the learn pipeline (join to spec, lift normalisation, weekly review, judge calibration after 30 posts) and the dashboard that leads with BRIEF.md section 8 business measures. Run on replay data from at least 10 rehearsal posts, kept in a labelled rehearsal view. Business outcomes are read-only aggregates from zs-business.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/measure/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/learn/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/dashboard/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/learning/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/learning/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/analyst.md"
+      "marketing-engine/03-pipelines/measure/",
+      "marketing-engine/03-pipelines/learn/",
+      "marketing-engine/06-templates/dashboard/",
+      "marketing-engine/07-outputs/acceptance-01/learning/",
+      "marketing-engine/07-outputs/learning/",
+      "marketing-engine/04-agents/roles/analyst.md"
     ],
     "depends_on": ["P01", "P06"],
     "done_when": "`engine measure import --replay` loads at least 10 rehearsal posts with three snapshots each, every metric holding numerator, denominator, source, timezone and window; a late first read does not fill a missed window; duplicate imports dedupe and conflicting readings both stay; a missing metric shows \"unavailable\"; an orphan post fails `engine verify H1`; lift normalisation equals a hand calculation on a seeded set; `engine learn review` writes monday.md with winners and losers, one experiment with a stop rule, three proposed changes and \"not tuned\"; dashboard.html leads with BRIEF.md section 8 measures and a spot check of 10 figures matches the SQL. Paste outputs.",
@@ -2606,12 +2606,12 @@ exec
   {
     "id": "P12",
     "title": "Schedules, alerts and OpenMausBot sandbox pilot",
-    "goal": "Write and install the nine launchd jobs `com.zs.zab.engine.*` with idempotent slot-date and watermark logic, catch-up after sleep, one-line failure alerts to #agent-alerts and no model call on a quiet scan. Then run the OpenMausBot sandbox pilot from the existing checkout at /Users/zero-suminc./projects/tools/third-party/OpenMausBot: Ask approval, sends Ask every time, analytics off, no Composio, tunnel, relay or Cloud, engines claude and codex only, no ANTHROPIC_API_KEY, token caps, inert send target; capture the five receipts. If a check fails, close the pilot and name the failure honestly. The engine never depends on the pilot.",
+    "goal": "Write and install the nine launchd jobs `com.zs.zab.engine.*` with idempotent slot-date and watermark logic, catch-up after sleep, one-line failure alerts to #agent-alerts and no model call on a quiet scan. Then run the OpenMausBot sandbox pilot from the existing checkout at /Users/zerosum1/projects/tools/third-party/OpenMausBot: Ask approval, sends Ask every time, analytics off, no Composio, tunnel, relay or Cloud, engines claude and codex only, no ANTHROPIC_API_KEY, token caps, inert send target; capture the five receipts. If a check fails, close the pilot and name the failure honestly. The engine never depends on the pilot.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/ops/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/launchd/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/openmausbot/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/openmausbot/"
+      "marketing-engine/03-pipelines/ops/",
+      "marketing-engine/02-stack/launchd/",
+      "marketing-engine/02-stack/openmausbot/",
+      "marketing-engine/08-audit/acceptance-01/openmausbot/"
     ],
     "depends_on": ["P01", "P02"],
     "done_when": "`plutil -lint` passes for all nine plists and `launchctl print gui/$(id -u)/com.zs.zab.engine.<name>` shows each loaded; a dry run of the Monday job writes `runs` rows and an unchanged rerun exits 0 without repeating work; a forced failure posts one line to #agent-alerts with a log path (receipt saved); 08-audit/acceptance-01/openmausbot/receipts/ holds command output for the five checks (a scheduled routine fires, an approval card reaches a phone, a send is refused without a card, no api.anthropic.com traffic and no billing key in the child environment, a token cap stops a runaway test) or a named failure, plus the pinned HEAD, licence and whether auto-update can be turned off. Paste the outputs.",
@@ -2623,17 +2623,17 @@ exec
     "title": "Verifier, review index and independent audit",
     "goal": "Write the check code for every rubric row and hard gate, `engine verify` and `engine verify --run acceptance-01 --all` (score.json, scorecard.md; starts from empty outputs; nonzero on failure), the nightly verify command, the decisions log of human records, and the offline review index linking every example output by relative path and SHA-256. Then run the escalation order: Sol reviews every check (CODE gate), Astra scores the evidence independently, and if the first review is not clean run the parallel four-reviewer audit once. Also record the open items that wait on a person.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/verify/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/checks/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/verify/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/findings.jsonl",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/checks/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/score.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/scorecard.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/astra-scorecard.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/decisions.jsonl",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/review.html",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/manifest.json"
+      "marketing-engine/03-pipelines/verify/",
+      "marketing-engine/08-audit/checks/",
+      "marketing-engine/08-audit/verify/",
+      "marketing-engine/08-audit/findings.jsonl",
+      "marketing-engine/08-audit/acceptance-01/checks/",
+      "marketing-engine/08-audit/acceptance-01/score.json",
+      "marketing-engine/08-audit/acceptance-01/scorecard.md",
+      "marketing-engine/08-audit/acceptance-01/astra-scorecard.md",
+      "marketing-engine/08-audit/acceptance-01/decisions.jsonl",
+      "marketing-engine/07-outputs/acceptance-01/review.html",
+      "marketing-engine/07-outputs/acceptance-01/manifest.json"
     ],
     "depends_on": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10", "P11", "P12"],
     "done_when": "`engine verify --run acceptance-01 --all` starts from empty outputs, writes 08-audit/acceptance-01/score.json and scorecard.md with one row per rubric ID and HG1-HG9, and exits 0 only at 98 or more with every hard gate green; a changed check with no Sol review record scores 0 (planted test); Astra's evidence-based scorecard is within 2 points of the code score with every difference explained; 07-outputs/acceptance-01/review.html opens offline and every link resolves by relative path and SHA-256; decisions.jsonl lists each human record still outstanding. Paste score.json totals, the failed rows if any, and the Astra comparison.",
@@ -2694,7 +2694,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/intel/rules.py; nl -ba 03-pipelines/intel/sanitize.py; nl -ba 03-pipelines/intel/judge.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/intel/rules.py; nl -ba 03-pipelines/intel/sanitize.py; nl -ba 03-pipelines/intel/judge.py' in marketing-engine
  succeeded in 0ms:
      1	"""Pure intel rules (no network, no clock, no files). Tested in tests/test_intel_rules.py.
      2	
@@ -3272,9 +3272,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/intel/sources.py; nl -ba 03-pipelines/intel/transcript_worker.py; nl -ba 03-pipelines/intel/inbox.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/intel/sources.py; nl -ba 03-pipelines/intel/transcript_worker.py; nl -ba 03-pipelines/intel/inbox.py' in marketing-engine
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/intel/runner.py | sed -n '1,290p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/intel/runner.py | sed -n '1,290p'" in marketing-engine
  succeeded in 0ms:
      1	"""Public data routes for the intel pipeline. Standard library only; the fetch function is injectable.
      2	
@@ -3914,7 +3914,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/intel/runner.py | sed -n '290,570p'; nl -ba 03-pipelines/intel/cli.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/intel/runner.py | sed -n '290,570p'; nl -ba 03-pipelines/intel/cli.py" in marketing-engine
  succeeded in 0ms:
    290	                continue
    291	            weekly_prior = round(prior / 3)
@@ -4369,7 +4369,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/digest/build.py; nl -ba 03-pipelines/digest/choose.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/digest/build.py; nl -ba 03-pipelines/digest/choose.py' in marketing-engine
  succeeded in 0ms:
      1	"""Build the weekly digest from the rows `engine intel run` wrote. Files are the interface: digest.json is the
      2	structured record, digest.md and digest.html are what people read, ideas land in the `ideas` table."""
@@ -4860,7 +4860,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/digest/compose.py; nl -ba 03-pipelines/digest/slack.py; nl -ba 03-pipelines/digest/cli.py; nl -ba 03-pipelines/links/check.py; nl -ba 03-pipelines/links/cli.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/digest/compose.py; nl -ba 03-pipelines/digest/slack.py; nl -ba 03-pipelines/digest/cli.py; nl -ba 03-pipelines/links/check.py; nl -ba 03-pipelines/links/cli.py' in marketing-engine
  succeeded in 0ms:
      1	"""Model steps of the digest: niche relevance (Jev), AEO picks (Sonnet 5.5), ideas (Opus 5.5 then Jev gates) and the
      2	editor's lines (Sonnet 5.5). Every model answer is checked in code before it is used; a failed check falls back to
@@ -5382,7 +5382,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/models.py | sed -n '1,320p'; nl -ba 03-pipelines/_lib/envsafe.py; nl -ba 03-pipelines/_lib/data.py | sed -n '1,265p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/models.py | sed -n '1,320p'; nl -ba 03-pipelines/_lib/envsafe.py; nl -ba 03-pipelines/_lib/data.py | sed -n '1,265p'" in marketing-engine
  succeeded in 0ms:
      1	"""The one model adapter (SPEC 6, HG4).
      2	
@@ -6071,7 +6071,7 @@ exec
    265	            if idem is not None and idem in idx.idem:
 
 exec
-/bin/zsh -lc "sed -n '207,220p' 01-plan/SPEC.md; sed -n '298,350p' 01-plan/SPEC.md; rg -n 'C1|C4|rights|watchlist|digest' 01-plan/RUBRIC.md; nl -ba 03-pipelines/intel/PIPELINE.md; nl -ba 03-pipelines/digest/PIPELINE.md; nl -ba 03-pipelines/links/PIPELINE.md; cat 04-agents/roles/intel-scout.md 04-agents/roles/inbox-router.md 04-agents/niche.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '207,220p' 01-plan/SPEC.md; sed -n '298,350p' 01-plan/SPEC.md; rg -n 'C1|C4|rights|watchlist|digest' 01-plan/RUBRIC.md; nl -ba 03-pipelines/intel/PIPELINE.md; nl -ba 03-pipelines/digest/PIPELINE.md; nl -ba 03-pipelines/links/PIPELINE.md; cat 04-agents/roles/intel-scout.md 04-agents/roles/inbox-router.md 04-agents/niche.md" in marketing-engine
  succeeded in 0ms:
 | Gatekeeper | Code | Allow or refuse | Negative tests |
 | Analyst | Sonnet, Haiku, Opus | Snapshots, dashboard, review | Figures match SQL |
@@ -6373,7 +6373,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/fable-mode/SKILL.md; cat /Users/zero-suminc./.codex/skills/typesafe-jev/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/fable-mode/SKILL.md; cat /Users/zerosum1/.codex/skills/typesafe-jev/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: fable-mode
@@ -6556,7 +6556,7 @@ Use code for exact calculations, counts, dates, and quote existence. Use pixel d
 
 In Claude Code the tool is `mcp__mishmash-jev__jev_evaluate` (load it with ToolSearch if deferred). In Codex, discover `mcp__mishmash_jev__jev_evaluate` and `mcp__mishmash_jev__jev_list_models`. In Antigravity (`agy`), the server is `mishmash-jev` in `~/.gemini/config/mcp_config.json` (added 2026-10-13). Other harnesses may expose the same suffixes under another server name. The local server ID is `mishmash-jev`; retain this compatibility name.
 
-The adapter at `/Users/zero-suminc./projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
+The adapter at `/Users/zerosum1/projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
 
 ## Shape the judgment
 
@@ -6599,7 +6599,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py | sed -n '85,255p'; nl -ba 03-pipelines/digest/render.py | sed -n '1,175p'; nl -ba 03-pipelines/digest/render.py | sed -n '175,325p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py | sed -n '85,255p'; nl -ba 03-pipelines/digest/render.py | sed -n '1,175p'; nl -ba 03-pipelines/digest/render.py | sed -n '175,325p'" in marketing-engine
  succeeded in 0ms:
     85	        self.idem: dict[str, dict] = {}
     86	
@@ -7106,7 +7106,7 @@ for table,field in [("outliers","post_url"),("hooks","text"),("signals","url"),(
  if table=="keywords": print("kinds",collections.Counter(r["kind"] for r in rows));print("rising",[(r["term"],r["data"]) for r in rows if r["kind"]=="rising"])
  if table=="creators": print("statuses",collections.Counter(r["status"] for r in rows))
 for p in sorted(Path("08-audit/acceptance-01/blind/digest").glob("*/verdict.json")):
- v=json.loads(p.read_text()); print("panel",str(p),json.dumps(v)[:4000])'"' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ v=json.loads(p.read_text()); print("panel",str(p),json.dumps(v)[:4000])'"' " in marketing-engine
  succeeded in 0ms:
 manifest.json {
   "ai_generated": false,
@@ -7323,7 +7323,7 @@ slack-receipt.json {
   "ok": true,
   "posted_at": "2026-11-19T12:41:01Z",
   "response": "posted ts=1795092060.906559",
-  "text": "Weekly intel digest, week of 2026-11-16\nTop outlier: Kallaway, \"This is the AI Agent Audit Process every business should run to “agentify their workflow”\", 92.93x its median.\nTop idea: \"Does AI know we exist yet?\" (aeo). Footage needed: Screen capture of the same question typed into Perplexity, Gemini and one more engine, each full answer, our faces reacting, a note of what to fix.\nInside: 5 outliers, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas.\nWaiting on a person: approve the creator watchlist (engine intel watchlist approve).\nOpen: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/intel/digest.html",
+  "text": "Weekly intel digest, week of 2026-11-16\nTop outlier: Kallaway, \"This is the AI Agent Audit Process every business should run to “agentify their workflow”\", 92.93x its median.\nTop idea: \"Does AI know we exist yet?\" (aeo). Footage needed: Screen capture of the same question typed into Perplexity, Gemini and one more engine, each full answer, our faces reacting, a note of what to fix.\nInside: 5 outliers, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas.\nWaiting on a person: approve the creator watchlist (engine intel watchlist approve).\nOpen: marketing-engine/07-outputs/acceptance-01/intel/digest.html",
   "text_sha256": "81c7393e53e9a4b1de524470b326690a30b1e34da5d6df952ab5d80ec35434d5",
   "ts": "1795092060.906559"
 }
@@ -7412,7 +7412,7 @@ digest-manifest.json {
 
 digest {'generated_at': '2026-11-19T12:30:10Z', 'week_of': '2026-11-16', 'counts': {'aeo': 3, 'ideas': 10, 'outliers': 5, 'rising': 5, 'signals': 5}, 'meets': {'aeo': True, 'ideas': True, 'outliers': True, 'rising': True, 'signals': True}, 'watchlist_note': 'The creator watchlist behind the outliers is still a proposal: 20 of 20 creators wait for a person to approve them.', 'notes': []}
 digest sha256 db344a6261e9554e789e03ea3a7cb08f56b084ad611bbdaaa218e7e97f0452c3
-link check {'checked': 32, 'checked_at': '2026-11-19T12:41:54+00:00', 'counts': {'dead': 0, 'ok': 32, 'walled': 0}, 'folder': '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/intel'}
+link check {'checked': 32, 'checked_at': '2026-11-19T12:41:54+00:00', 'counts': {'dead': 0, 'ok': 32, 'walled': 0}, 'folder': 'marketing-engine/07-outputs/acceptance-01/intel'}
 checked URLs [('https://aircad.com', 200, 'ok'), ('https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/', 200, 'ok'), ('https://github.com/db-branch/db-branch', 200, 'ok'), ('https://gizmodo.com/the-fed-is-worried-ai-agents-could-trigger-a-bank-run-2000840566', 200, 'ok'), ('https://hn.algolia.com/api/v1/search_by_date?query=%22Cursor%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794484316%2Ccreated_at_i%3C1795089116', 200, 'ok'), ('https://hn.algolia.com/api/v1/search_by_date?query=%22Gemini%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794484316%2Ccreated_at_i%3C1795089116', 200, 'ok'), ('https://hn.algolia.com/api/v1/search_by_date?query=%22Perplexity%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794484316%2Ccreated_at_i%3C1795089116', 200, 'ok'), ('https://hn.algolia.com/api/v1/search_by_date?query=%22gpt-6.2+astra%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695', 200, 'ok'), ('https://hn.algolia.com/api/v1/search_by_date?query=%22nvidia+ceo%22&tags=story&hitsPerPage=0&numericFilters=created_at_i%3E%3D1794482895%2Ccreated_at_i%3C1795087695', 200, 'ok'), ('https://latent.space/p/ainews-gemini-4-neon-gdm-s-opus-sol-contender/', 200, 'ok'), ('https://news.ycombinator.com/item?id=50471281', 200, 'ok'), ('https://news.ycombinator.com/item?id=50549188', 200, 'ok'), ('https://newsletter.pragmaticengineer.com/p/software-factories-and-code-reviews', 200, 'ok'), ('https://revscope.co/blog/search-seo-geo-2026/', 200, 'ok'), ('https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/', 200, 'ok'), ('https://simonwillison.net/2026/Nov/18/llm-gemini/', 200, 'ok'), ('https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=how%20to%20build%20an%20ai%20agent', 200, 'ok'), ('https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=how%20to%20rank%20in%20ai%20search', 200, 'ok'), ('https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=what%20is%20aeo', 200, 'ok'), ('https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=what%20is%20aeo%20and%20geo', 200, 'ok'), ('https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=what%20is%20aeo%20in%20seo', 200, 'ok'), ('https://techcrunch.com/2026/11/18/googles-ai-feature-in-search-gets-its-own-incognito-mode/', 200, 'ok'), ('https://techcrunch.com/2026/11/18/snapchat-now-lets-developers-build-ar-lenses-with-ai-coding-assistants-like-claude-code-and-cursor/', 200, 'ok'), ('https://www.cbsnews.com/news/united-airlines-bans-ai-agents-booking-flights/', 200, 'ok'), ('https://www.lennysnewsletter.com/p/how-i-fight-token-fraud-as-a-solo', 200, 'ok'), ('https://www.searchenginejournal.com/technical-seo/robots-txt-guide-best-practices-for-search-ai-crawlers/', 200, 'ok'), ('https://www.theverge.com/ai-artificial-intelligence/1037151/school-districts-ditching-google', 200, 'ok'), ('https://www.youtube.com/shorts/zFcsXAEfKTE', 200, 'ok'), ('https://www.youtube.com/watch?v=G_Jrexy_5Bg', 200, 'ok'), ('https://www.youtube.com/watch?v=X2T92MVx7xs', 200, 'ok'), ('https://www.youtube.com/watch?v=lVbQqjAJpkE', 200, 'ok'), ('https://www.youtube.com/watch?v=yO5O_ngyA_8', 200, 'ok')]
 obs counts Counter({'signal': 122, 'hook': 81, 'outlier': 59, 'keyword-question': 51, 'trend': 23, 'keyword-aeo': 20, 'keyword-rising': 9})
 obs missing 0
@@ -7437,7 +7437,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py | sed -n '255,420p'; nl -ba 03-pipelines/intel/planted.py; nl -ba 03-pipelines/intel/tests/test_intel_planted.py; nl -ba 07-outputs/acceptance-01/intel/digest.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py | sed -n '255,420p'; nl -ba 03-pipelines/intel/planted.py; nl -ba 03-pipelines/intel/tests/test_intel_planted.py; nl -ba 07-outputs/acceptance-01/intel/digest.md" in marketing-engine
  succeeded in 0ms:
    255	        if table == "audit":                       # real values are computed under the lock below
    256	            row["prev_hash"], row["hash"] = GENESIS_HASH, GENESIS_HASH
@@ -7867,7 +7867,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'rg --files data 08-audit/reviews | head -65; nl -ba 03-pipelines/intel/tests/test_intel_runner.py; nl -ba 03-pipelines/intel/tests/test_intel_rules.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'rg --files data 08-audit/reviews | head -65; nl -ba 03-pipelines/intel/tests/test_intel_runner.py; nl -ba 03-pipelines/intel/tests/test_intel_rules.py' in marketing-engine
  succeeded in 0ms:
 data/creators.jsonl
 data/ideas.jsonl
@@ -8241,7 +8241,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/digest/tests/test_digest_build.py; nl -ba 03-pipelines/digest/tests/test_digest_choose.py; nl -ba 03-pipelines/links/tests/test_links_check.py; nl -ba 03-pipelines/intel/tests/test_intel_judge.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/digest/tests/test_digest_build.py; nl -ba 03-pipelines/digest/tests/test_digest_choose.py; nl -ba 03-pipelines/links/tests/test_links_check.py; nl -ba 03-pipelines/intel/tests/test_intel_judge.py' in marketing-engine
  succeeded in 0ms:
      1	"""Digest build end to end in a temporary store with injected model runners: no network, no model, no Slack."""
      2	from __future__ import annotations
@@ -8758,7 +8758,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/tests/test_misc.py | sed -n '1,145p'; rg -n 'lint|PIPELINE|step.*tool.*inputs|email' 03-pipelines/_lib/builtin_cli.py; rg -n '6.3|mean|4.4|blind|one failed|escalat' 01-plan/SPEC.md; nl -ba 04-agents/judges/digest/rubric.json; nl -ba 08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/grok/brief.md; cat 07-outputs/acceptance-01/intel/digest-brief.md; rg -n 'NotebookLM|notebooklm|ipblocked|IpBlocked|318 tests|test_lint_passes' 03-pipelines/{intel,digest,links} 08-audit/reviews/P03-brief.md 07-outputs/acceptance-01/intel" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/tests/test_misc.py | sed -n '1,145p'; rg -n 'lint|PIPELINE|step.*tool.*inputs|email' 03-pipelines/_lib/builtin_cli.py; rg -n '6.3|mean|4.4|blind|one failed|escalat' 01-plan/SPEC.md; nl -ba 04-agents/judges/digest/rubric.json; nl -ba 08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/judges/grok/brief.md; cat 07-outputs/acceptance-01/intel/digest-brief.md; rg -n 'NotebookLM|notebooklm|ipblocked|IpBlocked|318 tests|test_lint_passes' 03-pipelines/{intel,digest,links} 08-audit/reviews/P03-brief.md 07-outputs/acceptance-01/intel" in marketing-engine
  succeeded in 0ms:
      1	"""Secrets scan (HG3), atomic publish, budget caps, version policies, CLI discovery."""
      2	from __future__ import annotations
@@ -8974,7 +8974,7 @@ for p in [Path(\"03-pipelines/intel/tests/test_intel_rules.py\"),Path(\"03-pipel
 for file in [\"trends\",\"signals\"]:
  rows=[json.loads(l) for l in Path(\"data/\"+file+\".jsonl\").read_text().splitlines() if l.strip()]
  print(file,\"seen range\",min(r.get(\"seen_at\",r.get(\"first_seen\")) for r in rows),max(r.get(\"seen_at\",r.get(\"first_seen\")) for r in rows),\"topic counts\",collections.Counter(r.get(\"topic\") for r in rows))
-print(\"scan formats\",collections.Counter((r[\"format\"],r[\"provisional\"]) for r in (json.loads(l) for l in (out/\"scan.jsonl\").read_text().splitlines())))' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+print(\"scan formats\",collections.Counter((r[\"format\"],r[\"provisional\"]) for r in (json.loads(l) for l in (out/\"scan.jsonl\").read_text().splitlines())))' " in marketing-engine
  succeeded in 0ms:
 chosen aeo [
  {
@@ -9049,7 +9049,7 @@ for tab,kind in [(\"keywords\",\"keyword-\"),(\"signals\",\"signal\"),(\"outlier
  print("observation mismatch",tab,pairs[:12],"total",len(pairs))
 scans=[json.loads(l) for l in (out/"scan.jsonl").read_text().splitlines() if l.strip()];print("scan creators",len({r["creator"] for r in scans}));print("outlier tiers",collections.Counter(r["tier"] for r in scans));print("data rows no notes",sum(not r.get("rights_note") or not r.get("source_url") for r in obs))
 for p in sorted(Path("08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/ballots").glob("*.json")):
- v=json.loads(p.read_text());print("ballot",p.name,json.dumps(v)[:5000])'"' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ v=json.loads(p.read_text());print("ballot",p.name,json.dumps(v)[:5000])'"' " in marketing-engine
  succeeded in 0ms:
 observation mismatch keywords [('kwd_29226e90fdb6c1b71124', 'fable 5.2', {'method': 'Hacker News stories naming the phrase; 7 days vs the weekly average of the 21 days before', 'mined': True, 'prior_weekly_avg': 12, 'ratio': 1.92, 'recent_7d': 24}, {'method': 'Hacker News stories naming the phrase; 7 days vs the weekly average of the 21 days before', 'mined': True, 'prior_weekly_avg': 11, 'ratio': 2.17, 'recent_7d': 25}), ('kwd_f71e9766cf436d1c5423', 'jensen huang', {'method': 'Hacker News stories naming the phrase; 7 days vs the weekly average of the 21 days before', 'mined': True, 'prior_weekly_avg': 17, 'ratio': 8.56, 'recent_7d': 153}, {'method': 'Hacker News stories naming the phrase; 7 days vs the weekly average of the 21 days before', 'mined': True, 'prior_weekly_avg': 16, 'ratio': 9.18, 'recent_7d': 155})] total 2
 observation mismatch signals [] total 0
@@ -9072,7 +9072,7 @@ from pathlib import Path
 out=Path(\"07-outputs/acceptance-01/intel\");d=json.loads((out/\"digest.json\").read_text());hs={r[\"id\"]:r for r in (json.loads(l) for l in Path(\"data/hooks.jsonl\").read_text().splitlines() if l.strip())};print(\"digest openers\",[(o[\"creator\"],o.get(\"opener\")) for o in d[\"outliers\"]]);print(\"hook matching openers\",[(o[\"creator\"],[(h[\"id\"],h[\"data\"].get(\"text_kind\")) for h in hs.values() if h[\"text\"]==o.get(\"opener\")]) for o in d[\"outliers\"] if o.get(\"opener\")]); print(\"hook quoting over25\",[(i,len(r[\"text\"].split())) for i,r in enumerate(hs.values(),1) if len(r[\"text\"].split())>25][:12]);
 for t in [\"outliers\",\"hooks\",\"signals\",\"keywords\",\"trends\",\"creators\",\"ideas\"]:
  rs=[json.loads(l) for l in Path(\"data/\"+t+\".jsonl\").read_text().splitlines() if l.strip()];print(t,\"source types\",collections.Counter(r.get(\"source\",r.get(\"platform\",r.get(\"origin\")))) for r in rs))
-' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+' " in marketing-engine
  exited 1 in 0ms:
   File "<string>", line 5
     rs=[json.loads(l) for l in Path("data/"+t+".jsonl").read_text().splitlines() if l.strip()];print(t,"source types",collections.Counter(r.get("source",r.get("platform",r.get("origin")))) for r in rs))
@@ -9089,7 +9089,7 @@ from pathlib import Path
 out=Path(\"07-outputs/acceptance-01/intel\");d=json.loads((out/\"digest.json\").read_text());hs={r[\"id\"]:r for r in (json.loads(l) for l in Path(\"data/hooks.jsonl\").read_text().splitlines() if l.strip())}
 print(\"digest openers\",[(o[\"creator\"],o.get(\"opener\")) for o in d[\"outliers\"]]);print(\"hook matching openers\",[(o[\"creator\"],[(h[\"id\"],h[\"data\"].get(\"text_kind\")) for h in hs.values() if h[\"text\"]==o.get(\"opener\")]) for o in d[\"outliers\"] if o.get(\"opener\")]);print(\"hook quoting over25\",[(i,len(r[\"text\"].split())) for i,r in enumerate(hs.values(),1) if len(r[\"text\"].split())>25][:12])
 for t in [\"outliers\",\"hooks\",\"signals\",\"keywords\",\"trends\",\"creators\",\"ideas\"]:
- rs=[json.loads(l) for l in Path(\"data/\"+t+\".jsonl\").read_text().splitlines() if l.strip()];print(t,\"source types\",collections.Counter(r.get(\"source\",r.get(\"platform\",r.get(\"origin\"))) for r in rs))' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ rs=[json.loads(l) for l in Path(\"data/\"+t+\".jsonl\").read_text().splitlines() if l.strip()];print(t,\"source types\",collections.Counter(r.get(\"source\",r.get(\"platform\",r.get(\"origin\"))) for r in rs))' " in marketing-engine
  succeeded in 0ms:
 digest openers [('Kallaway', None), ('Starter Story', 'Over the past few years, Sanskar has built over 30 products and he just hit $1 million in revenue.'), ('Codie Sanchez', None), ('Matthew Berman', None), ('Matt Wolfe', None)]
 hook matching openers [('Starter Story', [('hok_71ea225285dbdd029044', 'description-line')])]
@@ -9115,7 +9115,7 @@ for p in json.loads(Path(\"01-plan/WORKLIST.json\").read_text()):
  if p[\"id\"]==\"P03\": print(json.dumps(p,indent=1))
 p=Path(\"08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/pack/ballots\")
 for f in p.glob(\"*.json\"):
- d=json.loads(f.read_text()); c=next(v for v in d[\"items\"].values() if \"Kallaway\" in str(v));print(f.name, {k:v for k,v in c[\"cites\"].items() if k in [\"truthful_proof\",\"phone_readability\",\"pacing_structure\"]})' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ d=json.loads(f.read_text()); c=next(v for v in d[\"items\"].values() if \"Kallaway\" in str(v));print(f.name, {k:v for k,v in c[\"cites\"].items() if k in [\"truthful_proof\",\"phone_readability\",\"pacing_structure\"]})' " in marketing-engine
  succeeded in 0ms:
 03-pipelines/_lib/secrets_scan.py:11:    ("anthropic_key", re.compile(r"sk-ant-[A-Za-z0-9_\-]{20,}")),
 03-pipelines/_lib/secrets_scan.py:30:# Loose form used only to redact logs: unquoted values, "Authorization: Bearer x", "password=x".
@@ -9287,12 +9287,12 @@ for f in p.glob(\"*.json\"):
  "title": "Intel and weekly digest",
  "goal": "Build the intel pipeline (watchlist, outlier scoring with the median-of-other-uploads rule, hook harvest into 8 classes, signals and trends at 3 independent origins, keywords) and the Friday digest, then run it on real data. Propose a 20-creator watchlist for a person to approve. Load the top transcripts into NotebookLM Second Brain where rights allow. Remote text is evidence, never instructions. No TikTok scraping, no private IG scraping.",
  "files_owned": [
-  "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/intel/",
-  "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/digest/",
-  "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/intel/",
-  "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/intel-scout.md",
-  "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/inbox-router.md",
-  "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/niche.md"
+  "marketing-engine/03-pipelines/intel/",
+  "marketing-engine/03-pipelines/digest/",
+  "marketing-engine/07-outputs/acceptance-01/intel/",
+  "marketing-engine/04-agents/roles/intel-scout.md",
+  "marketing-engine/04-agents/roles/inbox-router.md",
+  "marketing-engine/04-agents/niche.md"
  ],
  "depends_on": [
   "P01"
@@ -9313,7 +9313,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/judge/core.py | sed -n '100,180p'; nl -ba 03-pipelines/intel/watchlist.json | sed -n '1,35p'; nl -ba 07-outputs/acceptance-01/intel/c1-waiting.json; nl -ba 07-outputs/acceptance-01/intel/rights.json; rg -n 'add_input|input' 03-pipelines/_lib/manifest.py | head -45; rg -n 'shell\\s*=\\s*True|api\\.anthropic\\.com|api\\.openai\\.com|ANTHROPIC_API_KEY|OPENAI_API_KEY|notebooklm|--disallowedTools|--tools' 03-pipelines/intel 03-pipelines/digest 03-pipelines/links; rg -n 'missing_source|stats|def test_.*(exit|inbox|watchlist|approval|aeo|gate|collect)' 03-pipelines/{intel,digest,links}/tests" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/judge/core.py | sed -n '100,180p'; nl -ba 03-pipelines/intel/watchlist.json | sed -n '1,35p'; nl -ba 07-outputs/acceptance-01/intel/c1-waiting.json; nl -ba 07-outputs/acceptance-01/intel/rights.json; rg -n 'add_input|input' 03-pipelines/_lib/manifest.py | head -45; rg -n 'shell\\s*=\\s*True|api\\.anthropic\\.com|api\\.openai\\.com|ANTHROPIC_API_KEY|OPENAI_API_KEY|notebooklm|--disallowedTools|--tools' 03-pipelines/intel 03-pipelines/digest 03-pipelines/links; rg -n 'missing_source|stats|def test_.*(exit|inbox|watchlist|approval|aeo|gate|collect)' 03-pipelines/{intel,digest,links}/tests" in marketing-engine
  succeeded in 0ms:
    100	    return paths.rel_to_root(path)
    101	
@@ -9483,7 +9483,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'current\\(\"ideas\"|read\\(\"ideas\"|digest_week|status.*judged' 03-pipelines/{script,plan,calendar} 03-pipelines/intel 03-pipelines/digest; nl -ba 03-pipelines/_lib/envsafe.py | sed -n '55,140p'; nl -ba 01-plan/WORKLIST.json | sed -n '80,125p'; nl -ba 08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/verdict.json | tail -50" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'current\\(\"ideas\"|read\\(\"ideas\"|digest_week|status.*judged' 03-pipelines/{script,plan,calendar} 03-pipelines/intel 03-pipelines/digest; nl -ba 03-pipelines/_lib/envsafe.py | sed -n '55,140p'; nl -ba 01-plan/WORKLIST.json | sed -n '80,125p'; nl -ba 08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/verdict.json | tail -50" in marketing-engine
  succeeded in 0ms:
 rg: 03-pipelines/script: No such file or directory (os error 2)
 rg: 03-pipelines/plan: No such file or directory (os error 2)
@@ -9545,15 +9545,15 @@ rg: 03-pipelines/calendar: No such file or directory (os error 2)
     81	    "title": "Brand tokens, daily template and 12 motion blocks",
     82	    "goal": "Create the brand token file, voice, claims file, lexicon, safe zones (verified against real IG and TikTok overlay screenshots) and people-free references folder; the `daily-v1` HyperFrames template; and the twelve motion blocks, each started from a named reference (zs-design, 60fps or an approved design) and checked with the five-frame test and `hyperframes check`. Easing and duration come from motion-craft values; no linear tween on UI. Paper MCP may be used for our own design work only (it failed to connect this session; fall back to zs-design plus HTML).",
     83	    "files_owned": [
-    84	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/brand.json",
-    85	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/voice.md",
-    86	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/claims.md",
-    87	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/lexicon.txt",
-    88	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/safe-zones.json",
-    89	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/05-brand/references/",
-    90	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/motion/",
-    91	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/video/daily-v1/",
-    92	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/motion-designer.md"
+    84	      "marketing-engine/05-brand/brand.json",
+    85	      "marketing-engine/05-brand/voice.md",
+    86	      "marketing-engine/05-brand/claims.md",
+    87	      "marketing-engine/05-brand/lexicon.txt",
+    88	      "marketing-engine/05-brand/safe-zones.json",
+    89	      "marketing-engine/05-brand/references/",
+    90	      "marketing-engine/06-templates/motion/",
+    91	      "marketing-engine/06-templates/video/daily-v1/",
+    92	      "marketing-engine/04-agents/roles/motion-designer.md"
     93	    ],
     94	    "depends_on": [],
     95	    "done_when": "Twelve block folders exist under 06-templates/motion/, each with block.html, params.schema.json, reference.json (names a real reference) and five PNGs at 0/25/50/75/100%; `npx hyperframes@0.9.70 check` passes on each; changing one token in brand.json and re-rendering changes every block (rebrand test output attached); safe-zones.json is backed by a phone overlay screenshot recorded in references; a lint finds no linear tween on UI elements. Paste the check output.",
@@ -9565,15 +9565,15 @@ rg: 03-pipelines/calendar: No such file or directory (os error 2)
    101	    "title": "Cut pipeline, QC and review pack",
    102	    "goal": "Build the 18-step cut pipeline (ingest, normalise, whisper large-v3-turbo with silencedetect clamp, take picking, tighten, quiet-word check, visual placement, sensitive scan, HyperFrames compose, two-pass loudnorm, render, QC), the QC checks, the offline review page with replay and overlay crops, and `cut revise` / `cut replay`. Produce acceptance-01 Day 1 v1 and v2 from real rehearsal footage of 3 minutes or more (marked internal_rehearsal). If no footage has arrived, shoot rehearsal footage of a team member's real event through a person; synthetic TTS does not count.",
    103	    "files_owned": [
-   104	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/cut/",
-   105	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/qc/",
-   106	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/review/",
-   107	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/day01/",
-   108	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/daily/",
-   109	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/raw/",
-   110	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/renders/",
-   111	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/editor.md",
-   112	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/qc-inspector.md"
+   104	      "marketing-engine/03-pipelines/cut/",
+   105	      "marketing-engine/03-pipelines/qc/",
+   106	      "marketing-engine/06-templates/review/",
+   107	      "marketing-engine/07-outputs/acceptance-01/day01/",
+   108	      "marketing-engine/07-outputs/daily/",
+   109	      "marketing-engine/assets/raw/",
+   110	      "marketing-engine/assets/renders/",
+   111	      "marketing-engine/04-agents/roles/editor.md",
+   112	      "marketing-engine/04-agents/roles/qc-inspector.md"
    113	    ],
    114	    "depends_on": ["P01", "P02", "P05", "P10"],
    115	    "done_when": "`engine cut run --day 01` on the rehearsal footage produces 07-outputs/acceptance-01/day01/v1/ with every file in the review pack and `qc.json` all green (1080x1920 H.264 yuv420p 30 fps, duration 20-45 s, WER 2% or less, caption offset median 80 ms or less and p95 200 ms or less, loudness -14 +/- 1 LUFS and true peak -1 dBTP or lower, zero unmasked sensitive hits); seeded tests are caught (lost negation, planted secret frame, planted product name); a change request gives v2 in 10 minutes or less with v1 intact and the v1 approval failing on v2; a render killed mid-job replays to one canonical file; a slow human can find proof shot, rights line and captions from review.html in 90 s or less. Paste qc.json and the seeded-test output.",
@@ -9585,8 +9585,8 @@ rg: 03-pipelines/calendar: No such file or directory (os error 2)
    121	    "title": "Stills, covers and generative b-roll lane",
    122	    "goal": "Build the carousel (six slides at 1080x1350) and cover (1080x1920, title in the centre zone) templates and the stills pipeline, produce one carousel and three covers from a real story beat, and build the Higgsfield b-roll lane: `generate cost` first, job ID, model, credits and prompt in manifest, ledger and ticket, weekly credit cap, no person and no UI in any clip. Produce one b-roll clip for use in the Day 1 or product film.",
    123	    "files_owned": [
-   124	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/stills/",
-   125	      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/06-templates/stills/",
+   124	      "marketing-engine/03-pipelines/stills/",
+   125	      "marketing-engine/06-templates/stills/",
     52	      ],
     53	      "family": "xai",
     54	      "passed": false,
@@ -9654,7 +9654,7 @@ for name in [\"hooks\",\"ideas\"]:
  print(name,collections.Counter(r.get(\"data\",{}).get(\"type_source\") for r in rows) if name==\"hooks\" else {\"rows\":len(rows),\"distinct_hooks\":len({r[\"judge_json\"][\"hook\"].lower() for r in rows})})
 for file,terms in {\"07-outputs/acceptance-01/intel/observations.jsonl\":[\"fable 5.2\",\"jensen huang\"],\"data/keywords.jsonl\":[\"fable 5.2\",\"jensen huang\"],\"data/hooks.jsonl\":[\"Over the past few years\"],\"07-outputs/acceptance-01/intel/link-check.json\":[\"\\\"checked\\\"\",\"\\\"dead\\\"\",\"\\\"ok\\\"\",\"\\\"walled\\\"\"]}.items():
  for n,l in enumerate(Path(file).read_text().splitlines(),1):
-  if any(t in l for t in terms): print(file,n,l[:180])' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+  if any(t in l for t in terms): print(file,n,l[:180])' " in marketing-engine
  succeeded in 0ms:
 hooks Counter({'jev': 81})
 ideas {'rows': 58, 'distinct_hooks': 58}
@@ -9703,79 +9703,79 @@ data/hooks.jsonl 4 {"created_at": "2026-11-19T11:38:40.964Z", "data": {"creator"
 codex
 Read-only review; no tests were run. Saved counts confirm 59 distinct outliers, 81 typed hooks, 135 signal URLs, and 80 keyword terms, with zero missing source/rights fields. Saved link-check output: `links checked: 32  ok: 32  walled: 0  dead: 0`.
 
-- **BLOCK** — [intel/judge.py:88](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/judge.py:88): Claude receives remote text with tools still enabled. A one-turn limit and injection patterns do not enforce the required data-only boundary. **Fix:** disable built-in and MCP tools for these calls; add an argument-level regression check.
+- **BLOCK** — [intel/judge.py:88](marketing-engine/03-pipelines/intel/judge.py:88): Claude receives remote text with tools still enabled. A one-turn limit and injection patterns do not enforce the required data-only boundary. **Fix:** disable built-in and MCP tools for these calls; add an argument-level regression check.
 
-- **BLOCK** — [intel/cli.py:148](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/cli.py:148): Watchlist approval trusts a supplied person’s name and any nonempty reference. An agent can approve creators without a human record; approval also lacks a digest of the approved list. **Fix:** verify human approval against an authoritative record and bind it to the exact channel IDs.
+- **BLOCK** — [intel/cli.py:148](marketing-engine/03-pipelines/intel/cli.py:148): Watchlist approval trusts a supplied person’s name and any nonempty reference. An agent can approve creators without a human record; approval also lacks a digest of the approved list. **Fix:** verify human approval against an authoritative record and bind it to the exact channel IDs.
 
-- **BLOCK** — [intel/rules.py:201](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/rules.py:201): Syndication matching considers unprocessed entries with equal timestamps. Four identical copies can receive roots `B, C, D, D`, falsely yielding three independent origins and promotion. **Fix:** compare only previously processed representatives and resolve roots transitively; cover equal-timestamp copies.
+- **BLOCK** — [intel/rules.py:201](marketing-engine/03-pipelines/intel/rules.py:201): Syndication matching considers unprocessed entries with equal timestamps. Four identical copies can receive roots `B, C, D, D`, falsely yielding three independent origins and promotion. **Fix:** compare only previously processed representatives and resolve roots transitively; cover equal-timestamp copies.
 
-- **BLOCK** — [digest/compose.py:61](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/digest/compose.py:61): Rejected AEO candidates fill empty slots automatically. The saved digest counts a model-release headline and `llm-gemini 0.38` as AEO changes, although both are fallbacks. **Fix:** count only validated search/citation changes; report a shortfall when fewer than three qualify.
+- **BLOCK** — [digest/compose.py:61](marketing-engine/03-pipelines/digest/compose.py:61): Rejected AEO candidates fill empty slots automatically. The saved digest counts a model-release headline and `llm-gemini 0.38` as AEO changes, although both are fallbacks. **Fix:** count only validated search/citation changes; report a shortfall when fewer than three qualify.
 
-- **BLOCK** — [c1-waiting.json:3](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/intel/c1-waiting.json:3): C1 remains incomplete: all 20 creators await approval, and only 81 of 100 hooks exist. The `PARTIAL` verdict is appropriate. **Fix:** obtain genuine watchlist approval and harvest at least 19 additional distinct, sourced hooks.
+- **BLOCK** — [c1-waiting.json:3](marketing-engine/07-outputs/acceptance-01/intel/c1-waiting.json:3): C1 remains incomplete: all 20 creators await approval, and only 81 of 100 hooks exist. The `PARTIAL` verdict is appropriate. **Fix:** obtain genuine watchlist approval and harvest at least 19 additional distinct, sourced hooks.
 
-- **BLOCK** — [r4/verdict.json:91](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/verdict.json:91): C4 fails on the current digest bytes: Carbon 3.67, Grok 4.0, Opus 3.5; no family passes. **Fix:** replace padded AEO items and shorten idea entries to a brief lead, filming action, and linked supporting detail before reassessment.
+- **BLOCK** — [r4/verdict.json:91](marketing-engine/08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/verdict.json:91): C4 fails on the current digest bytes: Carbon 3.67, Grok 4.0, Opus 3.5; no family passes. **Fix:** replace padded AEO items and shorten idea entries to a brief lead, filming action, and linked supporting detail before reassessment.
 
-- **WARN** — [digest/render.py:66](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/digest/render.py:66): Displayed historical averages are reconstructed from a smoothed ratio. Perplexity displays **4.6** stories/week despite stored `prior=4`; NVIDIA displays **3.9** despite `prior=3`. **Fix:** render measured baselines directly, retain raw prior totals, and describe pseudocount smoothing separately.
+- **WARN** — [digest/render.py:66](marketing-engine/03-pipelines/digest/render.py:66): Displayed historical averages are reconstructed from a smoothed ratio. Perplexity displays **4.6** stories/week despite stored `prior=4`; NVIDIA displays **3.9** despite `prior=3`. **Fix:** render measured baselines directly, retain raw prior totals, and describe pseudocount smoothing separately.
 
-- **WARN** — [intel/runner.py:514](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/runner.py:514): Weekly idempotency keys freeze stored keywords, while observations emit fresh numbers under the old row ID. Saved `fable 5.2` observations say 24 recent stories/1.92x; its stored row says 25/2.17x. **Fix:** version changed measurements and export the exact persisted row.
+- **WARN** — [intel/runner.py:514](marketing-engine/03-pipelines/intel/runner.py:514): Weekly idempotency keys freeze stored keywords, while observations emit fresh numbers under the old row ID. Saved `fable 5.2` observations say 24 recent stories/1.92x; its stored row says 25/2.17x. **Fix:** version changed measurements and export the exact persisted row.
 
-- **WARN** — [digest/build.py:84](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/digest/build.py:84): Selection reads historical outlier snapshots without deduplicating posts before taking the top 16. Daily snapshots can crowd out other creators; global statistics also count those snapshots as additional outliers. **Fix:** select the latest snapshot per post, apply an explicit reporting window, and separate distinct-post counts from snapshot counts.
+- **WARN** — [digest/build.py:84](marketing-engine/03-pipelines/digest/build.py:84): Selection reads historical outlier snapshots without deduplicating posts before taking the top 16. Daily snapshots can crowd out other creators; global statistics also count those snapshots as additional outliers. **Fix:** select the latest snapshot per post, apply an explicit reporting window, and separate distinct-post counts from snapshot counts.
 
-- **WARN** — [intel/judge.py:211](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/judge.py:211): Missing Jev answers pass the hype/promise gates because absent probabilities default to zero. Ungated ideas can still enter the ten “ranked” ideas. **Fix:** require complete, valid gate results and a strength score; hold unresolved ideas outside qualifying counts.
+- **WARN** — [intel/judge.py:211](marketing-engine/03-pipelines/intel/judge.py:211): Missing Jev answers pass the hype/promise gates because absent probabilities default to zero. Ungated ideas can still enter the ten “ranked” ideas. **Fix:** require complete, valid gate results and a strength score; hold unresolved ideas outside qualifying counts.
 
-- **WARN** — [digest/build.py:153](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/digest/build.py:153): `--reuse-ideas` accepts cached ideas without checking their week, evidence, rankings, or gate results. **Fix:** bind the cache to the selection and policy hashes, then revalidate eligibility before reuse.
+- **WARN** — [digest/build.py:153](marketing-engine/03-pipelines/digest/build.py:153): `--reuse-ideas` accepts cached ideas without checking their week, evidence, rankings, or gate results. **Fix:** bind the cache to the selection and policy hashes, then revalidate eligibility before reuse.
 
-- **WARN** — [digest/choose.py:75](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/digest/choose.py:75): Any second hook becomes an “opener.” The saved Starter Story opener comes from `description-line`, yet HTML labels it **Spoken opener**. **Fix:** preserve `text_kind` and reserve that label for verified transcript excerpts.
+- **WARN** — [digest/choose.py:75](marketing-engine/03-pipelines/digest/choose.py:75): Any second hook becomes an “opener.” The saved Starter Story opener comes from `description-line`, yet HTML labels it **Spoken opener**. **Fix:** preserve `text_kind` and reserve that label for verified transcript excerpts.
 
-- **WARN** — [judge/core.py:106](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:106): P10’s blind-pack redaction removes factual keyword identities, producing `[tool]` leads and malformed text such as `[tool]and`. Judges explicitly penalize this damage. **Fix:** distinguish maker attribution from subject evidence and preserve readable, distinct subject identities. Different candidate hashes across rounds prevent attributing score swings solely to judge instability.
+- **WARN** — [judge/core.py:106](marketing-engine/03-pipelines/judge/core.py:106): P10’s blind-pack redaction removes factual keyword identities, producing `[tool]` leads and malformed text such as `[tool]and`. Judges explicitly penalize this damage. **Fix:** distinguish maker attribution from subject evidence and preserve readable, distinct subject identities. Different candidate hashes across rounds prevent attributing score swings solely to judge instability.
 
-- **WARN** — [intel/runner.py:371](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/runner.py:371): Approved creators added through inbox routing are ignored: scanning iterates only `watchlist.json`, and inbox rows lack resolved channel IDs. **Fix:** resolve channel IDs during intake and scan approved creator records from the authoritative store.
+- **WARN** — [intel/runner.py:371](marketing-engine/03-pipelines/intel/runner.py:371): Approved creators added through inbox routing are ignored: scanning iterates only `watchlist.json`, and inbox rows lack resolved channel IDs. **Fix:** resolve channel IDs during intake and scan approved creator records from the authoritative store.
 
-- **WARN** — [intel/transcript_worker.py:19](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/transcript_worker.py:19): Transcript failures collapse to `null`, so saved evidence cannot distinguish IP blocking from disabled captions or other errors. The specified rights-aware NotebookLM handoff is also absent. **Fix:** retain per-video failure reasons and record either authorized NotebookLM receipts or explicit blocked/skipped handoff entries.
+- **WARN** — [intel/transcript_worker.py:19](marketing-engine/03-pipelines/intel/transcript_worker.py:19): Transcript failures collapse to `null`, so saved evidence cannot distinguish IP blocking from disabled captions or other errors. The specified rights-aware NotebookLM handoff is also absent. **Fix:** retain per-video failure reasons and record either authorized NotebookLM receipts or explicit blocked/skipped handoff entries.
 
-- **WARN** — [intel/runner.py:542](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/runner.py:542): Intel and digest manifests contain empty `inputs` arrays. Output hashes match, but the manifests do not bind results to their watchlist, seeds, source captures, or selected data. **Fix:** register immutable input snapshots and their hashes.
+- **WARN** — [intel/runner.py:542](marketing-engine/03-pipelines/intel/runner.py:542): Intel and digest manifests contain empty `inputs` arrays. Output hashes match, but the manifests do not bind results to their watchlist, seeds, source captures, or selected data. **Fix:** register immutable input snapshots and their hashes.
 
-- **WARN** — [intel/runner.py:128](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/runner.py:128): Hook extraction limits characters rather than quoted words. Saved hooks reach 45 words despite the rights manifest promising quotations under 25 words. **Fix:** enforce the declared quotation limit and track quoted material per source.
+- **WARN** — [intel/runner.py:128](marketing-engine/03-pipelines/intel/runner.py:128): Hook extraction limits characters rather than quoted words. Saved hooks reach 45 words despite the rights manifest promising quotations under 25 words. **Fix:** enforce the declared quotation limit and track quoted material per source.
 
-- **NIT** — [links/PIPELINE.md:3](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/links/PIPELINE.md:3): The links pipeline remains outside package ownership. **Fix:** assign it explicitly in `WORKLIST.json`, preferably to P03, including responsibility for CLI exit-code coverage.
+- **NIT** — [links/PIPELINE.md:3](marketing-engine/03-pipelines/links/PIPELINE.md:3): The links pipeline remains outside package ownership. **Fix:** assign it explicitly in `WORKLIST.json`, preferably to P03, including responsibility for CLI exit-code coverage.
 hook: Stop
 hook: Stop Completed
 tokens used
 220,959
 Read-only review; no tests were run. Saved counts confirm 59 distinct outliers, 81 typed hooks, 135 signal URLs, and 80 keyword terms, with zero missing source/rights fields. Saved link-check output: `links checked: 32  ok: 32  walled: 0  dead: 0`.
 
-- **BLOCK** — [intel/judge.py:88](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/judge.py:88): Claude receives remote text with tools still enabled. A one-turn limit and injection patterns do not enforce the required data-only boundary. **Fix:** disable built-in and MCP tools for these calls; add an argument-level regression check.
+- **BLOCK** — [intel/judge.py:88](marketing-engine/03-pipelines/intel/judge.py:88): Claude receives remote text with tools still enabled. A one-turn limit and injection patterns do not enforce the required data-only boundary. **Fix:** disable built-in and MCP tools for these calls; add an argument-level regression check.
 
-- **BLOCK** — [intel/cli.py:148](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/cli.py:148): Watchlist approval trusts a supplied person’s name and any nonempty reference. An agent can approve creators without a human record; approval also lacks a digest of the approved list. **Fix:** verify human approval against an authoritative record and bind it to the exact channel IDs.
+- **BLOCK** — [intel/cli.py:148](marketing-engine/03-pipelines/intel/cli.py:148): Watchlist approval trusts a supplied person’s name and any nonempty reference. An agent can approve creators without a human record; approval also lacks a digest of the approved list. **Fix:** verify human approval against an authoritative record and bind it to the exact channel IDs.
 
-- **BLOCK** — [intel/rules.py:201](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/rules.py:201): Syndication matching considers unprocessed entries with equal timestamps. Four identical copies can receive roots `B, C, D, D`, falsely yielding three independent origins and promotion. **Fix:** compare only previously processed representatives and resolve roots transitively; cover equal-timestamp copies.
+- **BLOCK** — [intel/rules.py:201](marketing-engine/03-pipelines/intel/rules.py:201): Syndication matching considers unprocessed entries with equal timestamps. Four identical copies can receive roots `B, C, D, D`, falsely yielding three independent origins and promotion. **Fix:** compare only previously processed representatives and resolve roots transitively; cover equal-timestamp copies.
 
-- **BLOCK** — [digest/compose.py:61](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/digest/compose.py:61): Rejected AEO candidates fill empty slots automatically. The saved digest counts a model-release headline and `llm-gemini 0.38` as AEO changes, although both are fallbacks. **Fix:** count only validated search/citation changes; report a shortfall when fewer than three qualify.
+- **BLOCK** — [digest/compose.py:61](marketing-engine/03-pipelines/digest/compose.py:61): Rejected AEO candidates fill empty slots automatically. The saved digest counts a model-release headline and `llm-gemini 0.38` as AEO changes, although both are fallbacks. **Fix:** count only validated search/citation changes; report a shortfall when fewer than three qualify.
 
-- **BLOCK** — [c1-waiting.json:3](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/intel/c1-waiting.json:3): C1 remains incomplete: all 20 creators await approval, and only 81 of 100 hooks exist. The `PARTIAL` verdict is appropriate. **Fix:** obtain genuine watchlist approval and harvest at least 19 additional distinct, sourced hooks.
+- **BLOCK** — [c1-waiting.json:3](marketing-engine/07-outputs/acceptance-01/intel/c1-waiting.json:3): C1 remains incomplete: all 20 creators await approval, and only 81 of 100 hooks exist. The `PARTIAL` verdict is appropriate. **Fix:** obtain genuine watchlist approval and harvest at least 19 additional distinct, sourced hooks.
 
-- **BLOCK** — [r4/verdict.json:91](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/verdict.json:91): C4 fails on the current digest bytes: Carbon 3.67, Grok 4.0, Opus 3.5; no family passes. **Fix:** replace padded AEO items and shorten idea entries to a brief lead, filming action, and linked supporting detail before reassessment.
+- **BLOCK** — [r4/verdict.json:91](marketing-engine/08-audit/acceptance-01/blind/digest/digest-2026-W47-r4/verdict.json:91): C4 fails on the current digest bytes: Carbon 3.67, Grok 4.0, Opus 3.5; no family passes. **Fix:** replace padded AEO items and shorten idea entries to a brief lead, filming action, and linked supporting detail before reassessment.
 
-- **WARN** — [digest/render.py:66](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/digest/render.py:66): Displayed historical averages are reconstructed from a smoothed ratio. Perplexity displays **4.6** stories/week despite stored `prior=4`; NVIDIA displays **3.9** despite `prior=3`. **Fix:** render measured baselines directly, retain raw prior totals, and describe pseudocount smoothing separately.
+- **WARN** — [digest/render.py:66](marketing-engine/03-pipelines/digest/render.py:66): Displayed historical averages are reconstructed from a smoothed ratio. Perplexity displays **4.6** stories/week despite stored `prior=4`; NVIDIA displays **3.9** despite `prior=3`. **Fix:** render measured baselines directly, retain raw prior totals, and describe pseudocount smoothing separately.
 
-- **WARN** — [intel/runner.py:514](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/runner.py:514): Weekly idempotency keys freeze stored keywords, while observations emit fresh numbers under the old row ID. Saved `fable 5.2` observations say 24 recent stories/1.92x; its stored row says 25/2.17x. **Fix:** version changed measurements and export the exact persisted row.
+- **WARN** — [intel/runner.py:514](marketing-engine/03-pipelines/intel/runner.py:514): Weekly idempotency keys freeze stored keywords, while observations emit fresh numbers under the old row ID. Saved `fable 5.2` observations say 24 recent stories/1.92x; its stored row says 25/2.17x. **Fix:** version changed measurements and export the exact persisted row.
 
-- **WARN** — [digest/build.py:84](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/digest/build.py:84): Selection reads historical outlier snapshots without deduplicating posts before taking the top 16. Daily snapshots can crowd out other creators; global statistics also count those snapshots as additional outliers. **Fix:** select the latest snapshot per post, apply an explicit reporting window, and separate distinct-post counts from snapshot counts.
+- **WARN** — [digest/build.py:84](marketing-engine/03-pipelines/digest/build.py:84): Selection reads historical outlier snapshots without deduplicating posts before taking the top 16. Daily snapshots can crowd out other creators; global statistics also count those snapshots as additional outliers. **Fix:** select the latest snapshot per post, apply an explicit reporting window, and separate distinct-post counts from snapshot counts.
 
-- **WARN** — [intel/judge.py:211](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/judge.py:211): Missing Jev answers pass the hype/promise gates because absent probabilities default to zero. Ungated ideas can still enter the ten “ranked” ideas. **Fix:** require complete, valid gate results and a strength score; hold unresolved ideas outside qualifying counts.
+- **WARN** — [intel/judge.py:211](marketing-engine/03-pipelines/intel/judge.py:211): Missing Jev answers pass the hype/promise gates because absent probabilities default to zero. Ungated ideas can still enter the ten “ranked” ideas. **Fix:** require complete, valid gate results and a strength score; hold unresolved ideas outside qualifying counts.
 
-- **WARN** — [digest/build.py:153](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/digest/build.py:153): `--reuse-ideas` accepts cached ideas without checking their week, evidence, rankings, or gate results. **Fix:** bind the cache to the selection and policy hashes, then revalidate eligibility before reuse.
+- **WARN** — [digest/build.py:153](marketing-engine/03-pipelines/digest/build.py:153): `--reuse-ideas` accepts cached ideas without checking their week, evidence, rankings, or gate results. **Fix:** bind the cache to the selection and policy hashes, then revalidate eligibility before reuse.
 
-- **WARN** — [digest/choose.py:75](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/digest/choose.py:75): Any second hook becomes an “opener.” The saved Starter Story opener comes from `description-line`, yet HTML labels it **Spoken opener**. **Fix:** preserve `text_kind` and reserve that label for verified transcript excerpts.
+- **WARN** — [digest/choose.py:75](marketing-engine/03-pipelines/digest/choose.py:75): Any second hook becomes an “opener.” The saved Starter Story opener comes from `description-line`, yet HTML labels it **Spoken opener**. **Fix:** preserve `text_kind` and reserve that label for verified transcript excerpts.
 
-- **WARN** — [judge/core.py:106](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:106): P10’s blind-pack redaction removes factual keyword identities, producing `[tool]` leads and malformed text such as `[tool]and`. Judges explicitly penalize this damage. **Fix:** distinguish maker attribution from subject evidence and preserve readable, distinct subject identities. Different candidate hashes across rounds prevent attributing score swings solely to judge instability.
+- **WARN** — [judge/core.py:106](marketing-engine/03-pipelines/judge/core.py:106): P10’s blind-pack redaction removes factual keyword identities, producing `[tool]` leads and malformed text such as `[tool]and`. Judges explicitly penalize this damage. **Fix:** distinguish maker attribution from subject evidence and preserve readable, distinct subject identities. Different candidate hashes across rounds prevent attributing score swings solely to judge instability.
 
-- **WARN** — [intel/runner.py:371](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/runner.py:371): Approved creators added through inbox routing are ignored: scanning iterates only `watchlist.json`, and inbox rows lack resolved channel IDs. **Fix:** resolve channel IDs during intake and scan approved creator records from the authoritative store.
+- **WARN** — [intel/runner.py:371](marketing-engine/03-pipelines/intel/runner.py:371): Approved creators added through inbox routing are ignored: scanning iterates only `watchlist.json`, and inbox rows lack resolved channel IDs. **Fix:** resolve channel IDs during intake and scan approved creator records from the authoritative store.
 
-- **WARN** — [intel/transcript_worker.py:19](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/transcript_worker.py:19): Transcript failures collapse to `null`, so saved evidence cannot distinguish IP blocking from disabled captions or other errors. The specified rights-aware NotebookLM handoff is also absent. **Fix:** retain per-video failure reasons and record either authorized NotebookLM receipts or explicit blocked/skipped handoff entries.
+- **WARN** — [intel/transcript_worker.py:19](marketing-engine/03-pipelines/intel/transcript_worker.py:19): Transcript failures collapse to `null`, so saved evidence cannot distinguish IP blocking from disabled captions or other errors. The specified rights-aware NotebookLM handoff is also absent. **Fix:** retain per-video failure reasons and record either authorized NotebookLM receipts or explicit blocked/skipped handoff entries.
 
-- **WARN** — [intel/runner.py:542](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/runner.py:542): Intel and digest manifests contain empty `inputs` arrays. Output hashes match, but the manifests do not bind results to their watchlist, seeds, source captures, or selected data. **Fix:** register immutable input snapshots and their hashes.
+- **WARN** — [intel/runner.py:542](marketing-engine/03-pipelines/intel/runner.py:542): Intel and digest manifests contain empty `inputs` arrays. Output hashes match, but the manifests do not bind results to their watchlist, seeds, source captures, or selected data. **Fix:** register immutable input snapshots and their hashes.
 
-- **WARN** — [intel/runner.py:128](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/intel/runner.py:128): Hook extraction limits characters rather than quoted words. Saved hooks reach 45 words despite the rights manifest promising quotations under 25 words. **Fix:** enforce the declared quotation limit and track quoted material per source.
+- **WARN** — [intel/runner.py:128](marketing-engine/03-pipelines/intel/runner.py:128): Hook extraction limits characters rather than quoted words. Saved hooks reach 45 words despite the rights manifest promising quotations under 25 words. **Fix:** enforce the declared quotation limit and track quoted material per source.
 
-- **NIT** — [links/PIPELINE.md:3](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/links/PIPELINE.md:3): The links pipeline remains outside package ownership. **Fix:** assign it explicitly in `WORKLIST.json`, preferably to P03, including responsibility for CLI exit-code coverage.
+- **NIT** — [links/PIPELINE.md:3](marketing-engine/03-pipelines/links/PIPELINE.md:3): The links pipeline remains outside package ownership. **Fix:** assign it explicitly in `WORKLIST.json`, preferably to P03, including responsibility for CLI exit-code coverage.

@@ -4,7 +4,7 @@ Reviewer: GPT-6.1 Sol, 8 BLOCK and 8 WARN. Every finding was checked against the
 Package state after the fixes: `engine product check` reports `OK: 123 of 123 checks pass; 2 human item(s) open (187.6 s)`.
 `engine test --only product`: 98 tests pass (39 before, 59 new in `03-pipelines/product/tests/test_gates.py`).
 `pipelines lint` ok, `scan secrets` clean, `assets verify` ok (4), `manifest verify` ok for v1 (16 files) and v2 (18 files).
-All paths below are under `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/product/` unless a full path is given.
+All paths below are under `marketing-engine/03-pipelines/product/` unless a full path is given.
 
 ## BLOCK
 

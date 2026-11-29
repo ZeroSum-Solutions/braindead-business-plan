@@ -4,7 +4,7 @@ Reviewer note: the GPT-6.1 Sol run (`P11-sol.md`) ended with a transcript only: 
 below come from an independent audit of the code against the review checklist in `P11-brief.md`. Each defect was first
 reproduced with a probe (a crash or a wrong result), then fixed, then covered by a test. Evidence is in the test names.
 
-Root: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine`
+Root: `marketing-engine`
 
 | # | Finding | Verdict | Fix | Evidence |
 |---|---|---|---|---|

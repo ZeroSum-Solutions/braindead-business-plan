@@ -1,0 +1,29 @@
+[
+  {
+    "created_at": "2026-11-26T08:41:50.438895Z",
+    "display_name": "Nano Banana Pro",
+    "id": "21cb00bd-493a-4a42-991b-3351e8e72c4e",
+    "job_type": "nano_banana_pro",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261126_084150_21cb00bd-493a-4a42-991b-3351e8e72c4e_min.webp",
+    "params": {
+      "application": null,
+      "aspect_ratio": "1:1",
+      "batch_size": 1,
+      "height": 2048,
+      "input_image": null,
+      "input_images": [
+        {
+          "id": "732a3391-91de-4df5-9228-a56ce9f993fb",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/732a3391-91de-4df5-9228-a56ce9f993fb.png"
+        }
+      ],
+      "prompt": "Same exact character style, render, materials, lighting, framing and helmet design as the reference image: soft 3D animated companion character, premium plush vinyl toy look, matte clay-like fur, clear round glass space helmet with soft white rim, white suit collar, head and shoulders centred, three-quarter view, lovable and friendly. Pure solid black background, no gradient, no stars, no text, no logo, NO orange light on the helmet. Simple silhouette that reads as a 24px avatar. Character: INK, the brand designer, a young orangutan with shaggy auburn hair poking up inside the helmet, dreamy creative half-smile, a tiny white pencil tucked in the suit collar.",
+      "resolution": "2k",
+      "surface": null,
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261126_084150_21cb00bd-493a-4a42-991b-3351e8e72c4e.png",
+    "status": "completed"
+  }
+]

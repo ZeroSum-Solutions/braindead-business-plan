@@ -1,7 +1,7 @@
 # P04 fixes after the Sol review
 
-Review: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P04-sol.md` (7 BLOCK, 7 WARN).
-Fixed on 2026-11-19. Nothing committed. Root: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine`.
+Review: `marketing-engine/08-audit/reviews/P04-sol.md` (7 BLOCK, 7 WARN).
+Fixed on 2026-11-19. Nothing committed. Root: `marketing-engine`.
 Tests after the fixes: `bin/engine test --only script` 80 OK, `--only plan` 34 OK. The week was regenerated live (`bin/engine script week --fresh`, Sonnet 5.5, Opus 5.5, Sol, Carbon, Grok, Jev; no DeepSeek spend), then `calendar build`.
 
 Verdict key: REAL = confirmed in code and fixed. PARTIAL = the code part is fixed, a person or another package holds the rest. All 14 were checked against the code; none was false.

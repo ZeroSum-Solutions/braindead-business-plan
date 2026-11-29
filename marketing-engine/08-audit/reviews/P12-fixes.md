@@ -1,6 +1,6 @@
 # P12 fixes (ZAB-68): verdicts on the Sol review
 
-Reviewer log: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P12-sol.md`
+Reviewer log: `marketing-engine/08-audit/reviews/P12-sol.md`
 (5 BLOCK, 9 WARN, 1 NIT). Every finding was checked against the code. All 15 are real; one (analytics) is real but cannot be
 enforced at the pinned OpenMausBot, so it is a named GAP. None was false.
 

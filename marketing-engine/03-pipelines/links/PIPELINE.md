@@ -4,7 +4,7 @@ Checks that every outside link in a built digest is live.
 
 **Owner: P03 (intel and digest).** P03 built it because its done check needs it. `01-plan/WORKLIST.json` does not list
 `03-pipelines/links/` under any package yet; the orchestrator should add this line to P03 `files_owned`:
-`/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/links/`. The owner keeps the CLI exit-code
+`marketing-engine/03-pipelines/links/`. The owner keeps the CLI exit-code
 test (`tests/test_links_check.py`, class `CliExitCodes`): exit 0 only when dead is 0, exit 1 on any dead link, exit 2 with no links.
 
 ## Commands

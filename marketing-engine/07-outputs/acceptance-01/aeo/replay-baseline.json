@@ -25,9 +25,9 @@
     },
     {
       "engine": "perplexity",
-      "expected": "2/20",
+      "expected": "1/20",
       "metric": "all_citation",
-      "observed": "2/20",
+      "observed": "1/20",
       "pass": true
     }
   ],
@@ -65,8 +65,8 @@
     },
     "perplexity": {
       "category_visible": "0/16",
-      "citation": 2,
-      "denial": 2,
+      "citation": 1,
+      "denial": 1,
       "linked": 2,
       "mentioned": 4,
       "not_observed": 0,
@@ -77,7 +77,7 @@
         "missing": 0,
         "ok": 20
       },
-      "visible": 4
+      "visible": 3
     }
   }
 }

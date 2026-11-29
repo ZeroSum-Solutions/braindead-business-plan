@@ -8,8 +8,8 @@ Study only. Local, private. Media is git-ignored and never republished.
 - Views 20,300; likes 570 (2.8%); comments 4; reposts 3
 - Uploaded 2026-08-04
 - Creator median views 4,827.5, so outlier 4.2x (from the harness, not re-measured)
-- Local file: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/7670155017696873750.mp4 (TikTok served 576x1024 HEVC, 24 fps, the only format offered)
-- Cuts JSON: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/7670155017696873750.cuts.json
+- Local file: marketing-engine/00-research/reference-videos/media/7670155017696873750.mp4 (TikTok served 576x1024 HEVC, 24 fps, the only format offered)
+- Cuts JSON: marketing-engine/00-research/reference-videos/measure/7670155017696873750.cuts.json
 - Poster: .../gallery/7670155017696873750.jpg  Preview (full video, 540x960): .../gallery/7670155017696873750.preview.mp4
 
 Honest framing: this is a conference-stage talk (low-angle, mic'd, LED wall behind) re-cut to 9:16 with b-roll, not iPhone selfie footage. Reach is modest. Use it for the hook, the rhythm and the caption system, not the look.

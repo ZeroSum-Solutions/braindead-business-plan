@@ -1,0 +1,23 @@
+[
+  {
+    "created_at": "2026-11-26T08:39:47.792778Z",
+    "display_name": "Nano Banana Pro",
+    "id": "7697cc3f-908a-464c-9459-a091a5f166e6",
+    "job_type": "nano_banana_pro",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261126_083947_7697cc3f-908a-464c-9459-a091a5f166e6_min.webp",
+    "params": {
+      "application": null,
+      "aspect_ratio": "1:1",
+      "batch_size": 1,
+      "height": 2048,
+      "input_image": null,
+      "input_images": [],
+      "prompt": "Character portrait of HAM, a friendly young chimpanzee astronaut, the mascot of a startup called APE SHIP. Head and shoulders, centred, facing three-quarter toward camera, warm curious smile, big expressive eyes. He wears a round clear glass space helmet with a soft white rim and a small white suit collar. One tiny glowing orange light (#FD5C0E) on the helmet rim. Pure solid black background (#000000), no gradient, no stars, no text, no logo. Must read clearly as a tiny 24px avatar: simple silhouette, high contrast face. Style: stylised 3D toy figure with glossy glass and matte fur, cinematic low-key lighting from one side, slight film grain, cool and confident like a tech-brand hero character.",
+      "resolution": "2k",
+      "surface": null,
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261126_083947_7697cc3f-908a-464c-9459-a091a5f166e6.png",
+    "status": "completed"
+  }
+]

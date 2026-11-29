@@ -12,7 +12,11 @@
 - claude_web: same, with only WebSearch and WebFetch, permission mode dontAsk (never bypassPermissions),
               WebFetch to loopback and metadata hosts denied, and on macOS a sandbox-exec profile that
               blocks outbound connections to loopback addresses.
-- gemini:     Gemini proxy :11458 (agy from a stripped HOME), no retrieval. Needs ZS_GEMINI_PROXY_KEY.
+- gemini:     `agy -p --sandbox` (Ultra subscription, gemini-3.8-flash-high). Every call gets a fresh private
+              HOME in the temp dir (outside the user's HOME), written by make_agy_home: no MCP, plugins, user
+              settings, skills or rules, no state from earlier calls, and a PreToolUse hook that denies every
+              tool, search_web included (no retrieval). Only the login keychain is linked. The :11458 proxy
+              was retired 2026-11-27.
 - openrouter: OpenRouter chat completions with the `:online` suffix (metered, on the OK list). Needs OPENROUTER_API_KEY.
 No lane calls api.openai.com or api.anthropic.com. Credential-bearing HTTP requests never follow
 redirects and ignore proxy variables. Errors are stored as short codes, never as raw output.
@@ -20,6 +24,8 @@ Idea source: elmo (MIT) multi-engine `model:provider:online` targets; aperture (
 """
 import json
 import os
+import shlex
+import shutil
 import subprocess
 import tempfile
 import threading
@@ -33,7 +39,8 @@ LANES = {
     "chatgpt": {"model": "gpt-6.1-sol", "via": "codex exec (dedicated CODEX_HOME, ChatGPT login only)", "retrieval": "web_search live"},
     "claude": {"model": "claude-sonnet-5-5", "via": "claude -p --safe-mode --restricted", "retrieval": "none"},
     "claude_web": {"model": "claude-sonnet-5-5", "via": "claude -p --safe-mode --restricted, dontAsk, loopback denied", "retrieval": "WebSearch, WebFetch"},
-    "gemini": {"model": "gemini-3.8-flash", "via": "proxy :11458 (agy, stripped HOME)", "retrieval": "none"},
+    "gemini": {"model": "gemini-3.8-flash-high", "via": "agy -p --sandbox, fresh temp HOME per call, every tool denied",
+               "retrieval": "none"},
     "openrouter": {"model": "openai/gpt-5-mini:online", "via": "OpenRouter chat completions", "retrieval": "web plugin"},
 }
 BASE_ENV_KEYS = ["PATH", "HOME", "USER", "LOGNAME", "SHELL", "TMPDIR", "TERM", "LANG", "TZ"]
@@ -211,10 +218,84 @@ def _post_chat(url, key, body, timeout=300):
         raise LaneError("http_%d" % e.code) from None
 
 
-def run_gemini(q):
-    r = _post_chat("http://127.0.0.1:11458/v1/chat/completions", os.environ["ZS_GEMINI_PROXY_KEY"], {
-        "model": "gemini-3.8-flash", "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": q}]})
-    return r["choices"][0]["message"]["content"], {}
+# --- gemini (agy) ------------------------------------------------------------------------------
+HOOK_SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "agy", "agy-deny-local-tools.sh")
+KEYCHAINS = os.path.expanduser("~/Library/Keychains")  # agy keeps its Google login in the login keychain
+
+
+def agy_args(q, model=None):
+    # agy -p takes the prompt only as an argument (no stdin mode for text output). The prompts are public
+    # search questions, so their presence in a local process listing is accepted.
+    return ["agy", "--model", model or LANES["gemini"]["model"], "--sandbox", "--disable-slash-commands",
+            "--print-timeout", "300s", "--output-format", "json", "-p", SYSTEM + "\n\n" + q]
+
+
+def parse_agy(stdout: str) -> str:
+    """agy --output-format json prints one JSON object as the last thing on stdout (warning lines may come first).
+    Only a top-level object that ends the output, with status SUCCESS and a non-empty string response, counts."""
+    dec = json.JSONDecoder()
+    body = stdout.rstrip()
+    d = None
+    for i in [m for m, c in enumerate(body) if c == "{"]:
+        if i and body[i - 1] not in "\n\r":
+            continue  # the envelope starts a line
+        try:
+            obj, end = dec.raw_decode(body, i)
+        except ValueError:
+            continue
+        if end == len(body) and isinstance(obj, dict) and "status" in obj:
+            d = obj
+            break
+    if d is None:
+        raise LaneError("agy_no_json")
+    if d.get("status") != "SUCCESS":
+        raise LaneError("agy_status")
+    text = d.get("response")
+    if not isinstance(text, str) or not text.strip():
+        raise LaneError("agy_empty")
+    return text.strip()
+
+
+def make_agy_home(root: str) -> str:
+    """Write a minimal agy profile into `root` (a fresh private directory outside the user's HOME): our deny-all
+    hook, no MCP servers, the default plugin off, no user settings, skills or rules, and an empty workspace.
+    Nothing is read from or linked to the user's agy profile; only the login keychain is linked."""
+    cfg = os.path.join(root, ".gemini", "config")
+    cli = os.path.join(root, ".gemini", "antigravity-cli")
+    work = os.path.join(root, "work")
+    for d in (cfg, cli, work, os.path.join(root, "Library")):
+        os.makedirs(d, mode=0o700)
+    hook = os.path.join(root, "deny-tools.sh")
+    shutil.copyfile(HOOK_SRC, hook)
+    os.chmod(hook, 0o700)
+    files = {
+        os.path.join(cfg, "config.json"): {"plugins": {"swarm": {"enabled": False}}, "userSettings": None},
+        os.path.join(cfg, "hooks.json"): {"zs-aeo-deny-local-tools": {"PreToolUse": [{"matcher": ".*", "hooks": [
+            {"type": "command", "command": shlex.quote(hook), "timeout": 10}]}]}},
+        os.path.join(cfg, "mcp_config.json"): {"mcpServers": {}},
+        os.path.join(cli, "settings.json"): {"trustedWorkspaces": [work]},
+    }
+    for path, data in files.items():
+        with open(path, "x") as f:
+            json.dump(data, f)
+    os.symlink(KEYCHAINS, os.path.join(root, "Library", "Keychains"))
+    return work
+
+
+def run_gemini(q, timeout=360):
+    agy = shutil.which("agy")
+    if not agy:
+        raise LaneError("agy_missing")
+    # A new profile per call: no state (conversations, memories) carries from one prompt to the next, parallel
+    # calls share nothing, and the temp dir sits outside HOME so no AGENTS.md or skills are found walking up.
+    with tempfile.TemporaryDirectory(prefix="zs-aeo-agy-") as tmp:
+        root = os.path.realpath(tmp)
+        work = make_agy_home(root)
+        p = subprocess.run([os.path.realpath(agy)] + agy_args(q)[1:], text=True, capture_output=True, cwd=work, env=clean_env({"HOME": root}),
+                           stdin=subprocess.DEVNULL, timeout=timeout)
+    if p.returncode != 0:
+        raise LaneError("agy_exit_%d" % p.returncode)
+    return parse_agy(p.stdout), {}
 
 
 def run_openrouter(q, model=None):
@@ -254,7 +335,7 @@ def ask(lane: str, q: str, runner=None, retries: int = 2, pause: float = 2.0):
             err = "empty_answer"
         except Exception as e:
             err = error_code(e)
-            if err == "codex_not_chatgpt_login":
+            if err in ("codex_not_chatgpt_login", "agy_missing"):
                 break  # retrying cannot fix the login
         time.sleep(pause)
     return {"text": "", "meta": {}, "secs": 0, "error": err}

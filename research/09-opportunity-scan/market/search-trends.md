@@ -5,7 +5,7 @@ Date: 2026-11-19. Part of the ZS opportunity scan, market study.
 ## Method
 
 - Tool: `pytrends` (unofficial Google Trends client), installed in a throwaway venv. Free, no account.
-- Window: weekly data, 2021-11-14 to 2026-11-15, US, all categories. Script and raw data: `/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/market/data/` (`trends.py`, `trends_raw.json`, `trends_rel.json`).
+- Window: weekly data, 2021-11-14 to 2026-11-15, US, all categories. Script and raw data: `/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/market/data/` (`trends.py`, `trends_raw.json`, `trends_rel.json`).
 - Google Trends scales each query group to its own peak, and it compares at most five terms at once. I put "AI SEO" in every group as a common anchor. The "Volume index" column is each term's 52-week average divided by the anchor's 52-week average in the same group, times 100. So "AI SEO = 100".
 - Trends gives integers. Terms under 1 round to 0. A 0 means "too small to measure", not "nobody searches".
 - Trends shows no absolute volume. For real counts I found only third-party figures, listed below, and none names its tool. I could not run Keyword Planner, Semrush or Ahrefs.

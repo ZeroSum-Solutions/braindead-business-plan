@@ -10,11 +10,11 @@ Origin: Codex threads 01a0bdb4 and 01a0bdce (2026-09-20), 01a109ea (2026-10-04),
 
 ## Links
 
-- Hold README: /Users/zero-suminc./projects/hold/README.md
-- Hold handoff: /Users/zero-suminc./projects/hold/docs/HANDOFF.md
-- Pilot unit economics: /Users/zero-suminc./projects/hold/docs/economics/pilot-unit-economics.md
-- Private AI box research: /Users/zero-suminc./projects/hold/docs/research/private-ai-box-research.html
-- Prospects (25 firms): /Users/zero-suminc./projects/hold/docs/discovery/prospects-2026-11.md
+- Hold README: /Users/zerosum1/projects/hold/README.md
+- Hold handoff: /Users/zerosum1/projects/hold/docs/HANDOFF.md
+- Pilot unit economics: /Users/zerosum1/projects/hold/docs/economics/pilot-unit-economics.md
+- Private AI box research: /Users/zerosum1/projects/hold/docs/research/private-ai-box-research.html
+- Prospects (25 firms): /Users/zerosum1/projects/hold/docs/discovery/prospects-2026-11.md
 
 ## Licence and repo health (gh read-only, 2026-11-19)
 

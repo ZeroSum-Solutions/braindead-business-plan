@@ -1,6 +1,6 @@
 # P09 review brief: AEO pipeline and email drafts
 
-Reviewer: independent cross-family review (code and output). Repo root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine (git worktree; nothing is committed yet, so read files directly, and use `git status` / `git diff` to see the change).
+Reviewer: independent cross-family review (code and output). Repo root: marketing-engine (git worktree; nothing is committed yet, so read files directly, and use `git status` / `git diff` to see the change).
 
 ## Package goal
 Build the AEO pipeline (reuse tools/aeo zs_aeo.citation; tracker that reproduces the 2026-11-19 baseline denominators; gap picking; page draft with JSON-LD; lint) and the email pipeline (warm and cold drafts, lint rules E01-E17, dry-run send through the gate, SPF/DKIM/DMARC and unsubscribe preflight). Produce the AEO page for prompt 17 plus 2 more, and warm and cold .eml drafts to fictional .invalid recipients. Cold drafts stay blocked_until ZAB-51, ZAB-40, ZAB-41. The email folder is loaded as package `zsemail` (to avoid shadowing stdlib `email`).

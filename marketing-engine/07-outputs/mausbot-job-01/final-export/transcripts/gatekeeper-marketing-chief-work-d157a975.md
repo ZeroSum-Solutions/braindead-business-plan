@@ -37,7 +37,7 @@ I need caption text, account, destination from the pack, without opening images.
 
 The Day 1 v1 request is registered and `gate register` exited 0. I ran it without `--post-card`, so nothing went to Slack or MausBot. `gate status` shows the request with its digest and no approvals.
 
-- **Request file:** `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v1/gate-request.json`
+- **Request file:** `marketing-engine/07-outputs/real-footage/day01/v1/gate-request.json`
 - **Register command:** `bin/engine gate register 07-outputs/real-footage/day01/v1/gate-request.json --action handoff --base 07-outputs/real-footage/day01/v1`
 - **Request id:** target_ref `day01-real-footage-v1`. The output has no separate id.
 - **Digest (12 hex):** `fdf7e057a96e`
@@ -86,7 +86,7 @@ Pack: 07-outputs/real-footage/day01/v2. final-9x16.mp4 sha256 a3cc85fb0a03100d66
 
 The v2 request is registered and **NOT READY**. `gate register` exited 0 without `--post-card`. v2 supersedes v1: the gate did it on its own during registration.
 
-- **Request file:** `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/real-footage/day01/v2/gate-request.json`
+- **Request file:** `marketing-engine/07-outputs/real-footage/day01/v2/gate-request.json`
 - **Command:** `bin/engine gate register 07-outputs/real-footage/day01/v2/gate-request.json --action handoff --base 07-outputs/real-footage/day01/v2`
 - **Full digest:** `9e672a6a83ac3805671c326fb018d297e135125d3d026546db683cf6062537f0` (short `9e672a6a83ac`)
 - **Same target and settings:** v2 uses the same `target_ref` (`day01-real-footage-v1`), account and window as v1. The gate has no separate parent field. It supersedes by matching `target_ref`, so I kept the v1 name on purpose.

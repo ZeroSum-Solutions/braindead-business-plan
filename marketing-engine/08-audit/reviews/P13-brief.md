@@ -1,6 +1,6 @@
 # Review brief: marketing-engine package P13 (Verifier, review index and independent audit)
 
-Root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+Root: marketing-engine
 Spec: 01-plan/SPEC.md. Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLIST.json (id P13). Nothing is committed; read files directly. You are read-only: do not send anything, call any model, or modify files. Do not run `engine verify --all` or anything that writes to 07-outputs or 08-audit (it can make the Astra scorecard stale); read code and records only. Running `bin/engine test --only verify` is allowed only if it writes nothing outside a temp dir; prefer reading.
 
 ## Files owned by P13 (WORKLIST paths point at the main checkout; the same files live under the root above)

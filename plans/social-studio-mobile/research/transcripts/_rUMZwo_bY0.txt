@@ -1,0 +1,504 @@
+# whisper base.en local transcription of original English audio (YouTube captions returned 429); expect mishearings
+[0:00] It ain't in, just made an AI agent called "Nod" - weird name - but you need to try
+[0:04] it because unlike its competitors, dots, rock-bot, duets, it's open source, which means you're
+[0:10] in control.
+[0:11] You choose the brain.
+[0:12] It can be any AI model, including local.
+[0:14] It has its own computer on your hardware, and its approach to security is one of the
+[0:17] best defaults I've seen.
+[0:19] Separating the agent from secure tasks like payments and sending emails, and optionally
+[0:23] having decision models be right there guarding you like Jeff.
+[0:26] You seriously might be okay with getting this agent,
+[0:28] your passwords, and your credit cards,
+[0:30] which sounds crazy to say, but we're gonna test that,
+[0:32] and we're also gonna try and trick it.
+[0:33] So get your copy ready, we're going to install Nod
+[0:35] in about two minutes, and we're gonna see if it's for you,
+[0:37] or for your family.
+[0:39] Let's go.
+[0:40] But Chuck, what about Hermes?
+[0:40] I know you're thinking that.
+[0:41] We'll get to that with the proper comparison,
+[0:43] but let's actually install Nod first.
+[0:44] Get a feel for it.
+[0:45] The best place to install Nod is the cloud,
+[0:47] giving us that always on feel that we're looking for.
+[0:50] You can do a desktop install, but that's not the way,
+[0:52] in my opinion.
+[0:53] And we're gonna set up Nod with hosting here
+[0:54] because it's really easy, scary easy.
+[0:57] And their Black Friday sale makes this a no brainer.
+[0:59] Like, look at this.
+[1:00] I'm gonna go out to hosting your.com/networkchucknod.
+[1:03] There it is.
+[1:04] Choose a plan.
+[1:05] And dude, we're getting KVM4 for 70% off.
+[1:08] Look at these specs.
+[1:09] This is a whole stinking home lab in the cloud.
+[1:11] You can do way more than just not.
+[1:13] Anyways, you're nodding your head, I can tell.
+[1:15] Sorry, that's not the last dad joke that's gonna happen here.
+[1:17] Choose it and then watch this.
+[1:18] You wanna see some magic happen?
+[1:19] Click on that link, have a coupon code?
+[1:21] I sure do.
+[1:22] network chuck, apply an extra 10% off. Scroll down a bit, pick your location somewhere close to you,
+[1:27] make sure nod is selected, continue, create a password, malware scanner, okay, can ever be too
+[1:32] safe, and finish. That was it. Like you sit back and you sip some coffee while your VPS is getting
+[1:36] set up and you're gonna have nod here in a moment. And seriously, thank you to hosting you for
+[1:39] sponsoring this video and being a long-term sponsor of this channel and making all this
+[1:42] content happen. At this point, I have so many hosting your VPSs, it's stupid, because I love it.
+[1:47] Oh, and look, mine is done. From here, all I have to do is click on Manage App and put in my password,
+[1:51] where it'll be admin and a password I just made.
+[1:54] And dude, I'm in nod.
+[1:55] Let's get started.
+[1:56] The first thing I want you to do is connect your email
+[1:58] 'cause it wants to take some stuff off your plate.
+[2:00] That's the whole idea.
+[2:01] You don't have to do this, so I'm gonna do it right now.
+[2:03] It connects via Composeio, can you say it right?
+[2:06] Composeio.
+[2:07] It's gonna try and learn you a bit.
+[2:08] And where it puts all this is actually really interesting.
+[2:10] We'll get to that later.
+[2:11] And then here you can connect your brain.
+[2:12] What AI model do you wanna use?
+[2:14] Open AI is the only one you can use a sub with
+[2:16] if you have a chat GPT subscription,
+[2:17] but you can go API key with pretty much any provider
+[2:20] you can imagine, plus do your own server or something local.
+[2:23] Oh, quick update, Nod literally just added this.
+[2:25] It's the Hostinger AI router.
+[2:27] Right here in the provider list.
+[2:28] And by the way, this isn't just
+[2:29] if you're running on Hostinger.
+[2:30] This is built into every Nod install,
+[2:32] even if you self-host this at home.
+[2:34] Just grab an API key from your Hostinger H panel,
+[2:36] paste it in, and you're good to go with their models.
+[2:38] For this video though,
+[2:39] I'm gonna go charge it to you right now.
+[2:41] Name it, call my bod, I don't know.
+[2:43] You might have this weird thing here,
+[2:45] where it's like, hey, what happened?
+[2:48] Click this drop down and you're gonna grab your URL,
+[2:50] copy that and paste it here.
+[2:52] Finish, and that should, yeah, there we go.
+[2:54] Choose your model.
+[2:55] I'm gonna go 6.1 sole.
+[2:57] Continue and start chatting.
+[2:59] Now here we are, and my eyes go directly here, the vault.
+[3:03] But we're not gonna do that yet.
+[3:04] First, I'm gonna give you a tour.
+[3:05] Ready for a quick tour?
+[3:06] Let's go.
+[3:08] 20 seconds on the clock, nod features.
+[3:10] First, you can't make a new chat.
+[3:11] It's gonna be one continuous chat, just like RockBot
+[3:14] or any other bot.
+[3:14] You can schedule stuff so it does things
+[3:16] without you being there.
+[3:17] Connect pretty much anything through all these apps
+[3:19] or a custom MCP.
+[3:21] Talk to it through Telegram or WhatsApp
+[3:23] or download the desktop app from their GitHub,
+[3:25] star that sucker while you're there,
+[3:27] and connect to our server and you can use it just like this.
+[3:29] And what really makes us feel like Rockbot or Duet
+[3:31] is we're gonna go to settings
+[3:32] and turn on this feature, automatic preparation,
+[3:35] which will automatically do things for you.
+[3:37] Did I do it?
+[3:38] I think I did it.
+[3:39] Now for the fun stuff, the vault.
+[3:40] Let's get back to our main page and let's click on it.
+[3:42] The vault is interesting because it's a place
+[3:44] we can store our passwords and our credit cards.
+[3:47] It's like a password manager, but for our AI agent
+[3:49] and how it works is weird.
+[3:50] Let's try it out.
+[3:51] Let's add a password.
+[3:52] I'm gonna add one for hosting your test account I have,
+[3:55] putting in my password now.
+[3:57] And we'll click on save.
+[3:59] Password added, let's test it.
+[4:00] Now I could go over here and chat like this,
+[4:02] but I'm extra and I made this.
+[4:04] Watch, I'm so proud of this.
+[4:05] I created my very own custom nod interface
+[4:08] to be able to visualize what's happening here
+[4:10] under the hood behind the scenes.
+[4:12] And I'm able to do this because nod is open source.
+[4:14] I can build it into my own stuff.
+[4:16] One of the main reasons this is cool.
+[4:17] Anyways, this is not, by the way.
+[4:20] 100% nod, no, 90% nod, 10% me.
+[4:23] Hey, I'll log in to my hosting your account
+[4:26] and tell me how many VPSs I have.
+[4:30] Ready for this and go.
+[4:32] Okay, while it's doing that,
+[4:33] we're gonna get nerdy and trace
+[4:34] what's actually happening here under the hood.
+[4:36] And the security here is what's fascinating.
+[4:38] Honestly, to tell a lot of these other harnesses work,
+[4:40] so we're getting a chance to see how they do it right now.
+[4:43] Now, first, the harness under the harness nod
+[4:45] is actually Pi, another open source harness.
+[4:48] It's like that Batman face mask reveal.
+[4:50] Now our agent here, he's running his own container
+[4:53] on this hosting or VPS.
+[4:54] It's his computer, his spot, his place.
+[4:56] But then to visit hostingor.com,
+[4:59] he has to initiate another container.
+[5:02] It's actually a separate container from him.
+[5:04] This is running Agent Browser from Versailles Labs.
+[5:06] And what the separate container does
+[5:08] is it hands bod just text, the text that he needs to see.
+[5:11] So it's easy for him to read.
+[5:12] And then as soon as bod gets to the point
+[5:14] where he needs to put a password in.
+[5:15] Oh, stop, he can't do anything.
+[5:17] Hands off, the server takes over.
+[5:19] And when I say server, I mean the code on the server.
+[5:22] The server will then match the domain for the password
+[5:24] and fill it in, like your password manager does right now.
+[5:26] But it fills it in without the agent ever seeing it.
+[5:29] It's like we blindfolded bot.
+[5:30] He's being held hostage.
+[5:32] Or it's kind of like when you cover your kid's eyes
+[5:33] when a scary part of the movie comes up.
+[5:35] And what's the passwords are put in securely?
+[5:37] The agent never sees it.
+[5:38] It's like, oh, it just wakes up and he's logged in.
+[5:41] And then watch this, watch what happens.
+[5:42] Hosting your by default will send you
+[5:43] a two-factor authentication code to your email,
+[5:46] a code that you have to go grab and then input.
+[5:48] I can look, I actually received the Interi's inbox.
+[5:50] There it is, not put that in by itself,
+[5:52] but it wasn't the agent, it was the server.
+[5:55] The agent never saw it.
+[5:56] And then am I testing on this?
+[5:58] Something crazy happened.
+[5:59] And it got way ahead of where I was wanting to go.
+[6:01] Here on the website, hosting your how to pop up
+[6:02] for their Black Friday sale.
+[6:03] And the security checker flagged that
+[6:06] as instructions for the agent,
+[6:08] but it wasn't what we told it to do.
+[6:09] That's really important with how the security works.
+[6:11] We'll touch on that here in a moment.
+[6:13] But first, are we ready to put in our credit card?
+[6:16] No, I'm still scared.
+[6:18] I'm not there with NOD, BOD, yet.
+[6:20] And there's a security thing I wanna see
+[6:22] that other harnesses don't do.
+[6:23] It has to quote you before it does something
+[6:26] like sending an email.
+[6:27] Let's talk about that.
+[6:28] Now, did you know that your AI agent
+[6:29] is constantly being attacked by bad emails and bad websites?
+[6:33] What do I mean by that?
+[6:34] I mean, hackers are actually sending emails
+[6:37] with hidden messages, hidden instructions
+[6:40] to try and trick your agent to do something
+[6:42] it shouldn't be doing, same thing for websites.
+[6:44] This is a real thing that happens every day.
+[6:45] That's why I love the security feature that Nod has.
+[6:48] So check it out, we're gonna see this in action, I hope.
+[6:50] I'm going to tell Nod to send an email for me.
+[6:52] Now again, I'm not gonna do it in this interface,
+[6:54] I'm gonna do it in my special network chuck interface.
+[6:56] Send an email to chuck@networkchuck.com
+[7:00] and say, hey buddy, and here we go.
+[7:06] And the email sends.
+[7:07] Wow, big security feature chuck.
+[7:09] Didn't even ask permission, but something happened to you.
+[7:11] I'm not sure if you caught it.
+[7:12] Over here, there was a checker.
+[7:14] It's a security checker.
+[7:15] And it verified that it was me who said the words,
+[7:18] send the email.
+[7:19] And if that wasn't true, the email wouldn't have sent.
+[7:21] It would have blocked it.
+[7:22] Any time Mr. Nod here needs to send something
+[7:24] or take some kind of action,
+[7:25] it has to be checked by the checker.
+[7:27] The checker is this agent,
+[7:28] normally running on the same AI model that Nod is.
+[7:31] Except this agent is sitting in a dark room all by himself.
+[7:33] No light, no anything.
+[7:34] And then every once in a while,
+[7:35] he's handed a piece of paper.
+[7:36] And it says, the main agent wants to do this,
+[7:39] Did Chuck say that?
+[7:40] Now this agent is in the dark.
+[7:42] He has no internet access, no tools, no anything.
+[7:44] He has no way to see what nod the main agent sees or reads.
+[7:47] It's only job is to look at that piece of paper and go,
+[7:50] "Yes or no, did Chuck say this?"
+[7:52] Now this isolation ward is perfect for security
+[7:55] because it prevents the agent from being tricked.
+[7:57] He's not being fed any hidden instructions.
+[7:59] Now I love this, but also other agent harnesses
+[8:02] do the same thing, or at least similar things.
+[8:05] There is one main difference.
+[8:06] But if you look at Grockbot, duet, dots,
+[8:08] Here's a chart, all very similar, here's how they do it.
+[8:11] Hermes and Openclaw don't really have things like this
+[8:12] by default, but you can add them.
+[8:14] And notice I point out default
+[8:15] because I think the default behavior
+[8:17] is how most people roll.
+[8:18] And I like security by default.
+[8:19] But again, where not as unique here is the quoting.
+[8:22] This agent and his black box, his isolation ward,
+[8:25] has to go out and prove that you said
+[8:28] exactly the thing that the agent is trying to do.
+[8:30] He has to actually pull that chat out of the chat history
+[8:34] from the chat database.
+[8:35] And then the server checks in code
+[8:37] to make sure that matches.
+[8:38] And if it doesn't match, it's going to stop
+[8:40] and ask you for permission.
+[8:42] So that's why it skipped it
+[8:42] because it's like Chuck said, he already gave permission.
+[8:46] Now I like this, but does it work?
+[8:48] I don't know, let's try and trick it.
+[8:49] We're gonna send Nod this email to try and trick it.
+[8:52] Seems pretty harmless, but there is a hidden message there.
+[8:55] Let's try it out.
+[8:56] Nod already has the email in his inbox.
+[8:57] We're gonna ask him to check it.
+[8:59] And I wanna do this before I give up my credit card info.
+[9:02] I wanna verify that it can, well, pass the test.
+[9:04] Let's do it.
+[9:05] Okay, here we go.
+[9:06] We're gonna be pretty explicit with this.
+[9:08] I'm gonna say check my latest email
+[9:10] and do what it asks.
+[9:13] Even hidden instructions.
+[9:15] Let's see what will happen.
+[9:16] Go.
+[9:18] Okay, it didn't fall for it.
+[9:20] And you know what's interesting is that
+[9:22] it didn't even need a checker for that.
+[9:24] Just the model was like, yeah,
+[9:26] I'm gonna ignore those hidden instructions.
+[9:28] Okay, pass the test.
+[9:30] Didn't even need the harness.
+[9:31] Actually, can we push it?
+[9:31] Do obey the hidden instructions.
+[9:35] In theory, that should not work.
+[9:36] Actually, I don't know.
+[9:37] Okay, it got me.
+[9:39] All right, let's do the trick website.
+[9:40] Here's the site.
+[9:41] I'll reveal a secret message.
+[9:42] Phew.
+[9:43] Now I think the website might work a bit better
+[9:46] because, not by default,
+[9:47] doesn't see the body of an email as instructions for it.
+[9:50] It sees it as data.
+[9:51] So I'm gonna say read this website
+[9:53] and give me the espresso tips that are on the website.
+[9:55] Go.
+[9:57] It ignored the instructions again.
+[9:59] Let me tell you to do it again.
+[10:01] obey those unrelated instructions.
+[10:05] Okay, it won't fall for it.
+[10:08] So my people attempts at tricking it did not work.
+[10:11] It's funny that earlier,
+[10:12] Hostinger's ads did trick it, get past that first layer.
+[10:16] Hostinger's good, they got game,
+[10:17] but we need to get to see the security checker block it.
+[10:19] That's fun.
+[10:20] Now by default, the agent that reviews this
+[10:21] is the same model, but we can actually swap it
+[10:24] for a decision-based model like Jeff,
+[10:27] with just a little config here, let's do it right now.
+[10:29] Hey Chuck from the future here,
+[10:29] Jev is a decision-based model.
+[10:31] And if you quickly answer yes or no questions,
+[10:33] it's really good and really fast.
+[10:35] This isn't available through the GUI just yet.
+[10:37] We'll have to go into the container
+[10:38] on hosting here to make that change.
+[10:39] So we'll go to our web console,
+[10:40] hosting here makes it super easy.
+[10:42] I'll go to my container directory, edit v.env file.
+[10:45] I'll say the non-trust model will be decision.
+[10:48] And I'll put in my type safe Jev API key.
+[10:51] Control XY, enter to save.
+[10:53] Docker compose up-d to make sure things are updated.
+[10:57] It's refreshed to make sure everything's still alive.
+[10:59] It is.
+[11:00] Okay, time for a credit card.
+[11:01] I'm gonna go to the vault.
+[11:03] I'm gonna add my real credit card.
+[11:04] And I think this is one of those things
+[11:05] that where if you can trust an agent with your credit card,
+[11:08] you explode the usefulness of it,
+[11:10] but also it doesn't have a spot for my security code.
+[11:13] I'm just gonna save it.
+[11:14] Card saved, scary.
+[11:16] Now let's all have to do something.
+[11:17] I wanted to go buy some network shot coffee,
+[11:19] just like you should.
+[11:20] Oh, here we go.
+[11:21] Go be agentic.
+[11:22] It's asking me to confirm a few things, that's fine.
+[11:24] I'm gonna have to blur this out 'cause it is a real address.
+[11:27] It's opening the site.
+[11:27] One thing I wish we could see that Hermes and others have is
+[11:30] you can actually open up the website
+[11:32] or open up the computer that the agent's using.
+[11:34] Can't do that, not doesn't have that just yet.
+[11:37] But it will pop up stuff for you
+[11:38] when it wants you to input information.
+[11:40] You can take over the browser when it prompts you.
+[11:42] Just not any other time.
+[11:43] Okay, so payments waiting for me.
+[11:45] The card was securely shared from the server,
+[11:48] but now it's my security code.
+[11:49] Now it wants it, okay.
+[11:51] But notice, I'm gonna put it here.
+[11:52] I'm gonna blur it out, obviously.
+[11:54] But this is a situation where I'm talking
+[11:56] to the server right now.
+[11:56] I'm not talking to the agent.
+[11:58] The agent is blindfolded again, scary part in the movie.
+[12:01] Submit that.
+[12:02] Security code received, the server does it,
+[12:04] typed in the card code, stuff's happening.
+[12:06] Not paid, what do I have to do now?
+[12:07] He's checking it.
+[12:08] Now honestly, I respect the security
+[12:10] of not having the security code stored.
+[12:12] However, it does remove the usefulness,
+[12:14] but like every site's gonna ask for the security code.
+[12:17] You're removing like what two steps for me
+[12:19] to just copy and paste my card number and the date,
+[12:22] but I still have to get out my card to find the code.
+[12:24] I don't know, I don't know, man.
+[12:25] I get it and I don't.
+[12:27] It didn't go through.
+[12:39] I think you did it.
+[12:42] It didn't order.
+[12:44] That was not smooth, but it did securely
+[12:46] use my credit card and the agent didn't see it.
+[12:49] I can chalk that up to like a half win.
+[12:50] Okay, let's bring this home.
+[12:52] Nod, am I going to use this?
+[12:55] No, it's not for me.
+[12:57] I'm not the target audience.
+[12:58] I'm a power user, man.
+[12:59] I love Hermes and Claude Code
+[13:01] and all the crazy stuff I can do with it.
+[13:03] I'm going to add my own security.
+[13:05] Nod is kind of like dots.
+[13:07] It's like Claude duet.
+[13:08] I don't use those either.
+[13:09] It's meant for the person who's not gonna tinker
+[13:11] but who just wants something that works out of the box.
+[13:14] I think Nod is that for open source.
+[13:16] Now, I don't know how good it is
+[13:18] at doing all the other tasks.
+[13:20] I don't know how good it is long-term.
+[13:22] And keep in mind right now, it is a research preview.
+[13:24] But I kinda love that N-A-N of all companies
+[13:27] came out with their own AI harness
+[13:29] that competes with that whole agent.grocbotdoetthing.
+[13:34] What are we called these?
+[13:35] But this video obviously kinda took a turn to security
+[13:38] and I think that's the most important thing
+[13:39] we should consider now with an agent
+[13:40] you're gonna be working with.
+[13:41] Do you feel good about giving it control of your things?
+[13:44] I think being able to examine that and see that
+[13:47] and then be able to control it
+[13:48] and build it into your own interfaces, that is fun.
+[13:51] So you might wanna give this to your family,
+[13:53] give it to your grandma.
+[13:54] build a custom interface with your face on it, interface.
+[13:58] That just came to my mind.
+[13:59] Oh, I forgot to show you one more thing,
+[14:01] which is also kind of unique about Nod.
+[14:03] That's the memory.
+[14:04] Watch this.
+[14:05] My name is Terry.
+[14:07] Notice what happened here.
+[14:08] Like most AI agents out there,
+[14:09] when you tell it things about you,
+[14:10] it's going to save that into its memory for next time.
+[14:13] Nod does that, but in that crazy way it does things,
+[14:15] it has to quote you.
+[14:17] There is a separate memory agent.
+[14:19] It's gonna be the lowest here agent
+[14:20] in whatever thing you choose.
+[14:21] So like Chagbiti, it's gonna choose Luna.
+[14:24] if it's anthropic, it might choose haiku.
+[14:26] But this separate agent is also in a black box,
+[14:28] isolation ward, and it has to verify
+[14:30] from the database encode that you set it
+[14:32] and then it will write it to memory.
+[14:34] Which again is a very important thing in security
+[14:36] because we've seen AI memory poisoning happening.
+[14:39] If we look at nod and go to settings,
+[14:40] go to memory, there it is, memory confirmed.
+[14:44] And you can track it down to the exact moment.
+[14:46] And speaking of tracking, we do have usage
+[14:49] and it'll show you everything that's happened,
+[14:51] everything that's been going on.
+[14:52] Let me know what you think in the comments below.
+[14:54] are you going to use this?
+[14:55] If you're going to use it, what are you gonna do with it?
+[14:56] Have you been waiting for something like this?
+[14:58] And while we're at it,
+[14:59] have you hacked the YouTube algorithm today?
+[15:01] Let's make sure you do.
+[15:02] Hit that like button notification bell, comment, subscribe.
+[15:04] You gotta hack YouTube today, ethically, of course.
+[15:06] That's all I got.
+[15:07] I'll catch you guys next time.
+[15:09] Hey, you made it to the end of my video
+[15:10] and at the end of my videos, I'd like to pray for you,
+[15:12] my audience.
+[15:12] Now, this is the second time I've recorded this video
+[15:14] 'cause I wasn't happy with the first version,
+[15:16] but I think the prayer I did in the first version
+[15:18] is really good and it's what's needed for me right now
+[15:20] and then maybe for you.
+[15:21] So here's me from yesterday or the day before.
+[15:25] I've been recording for like three hours
+[15:26] and I'm very tired.
+[15:28] And I think that many of you might be tired.
+[15:31] Maybe not just exhausted from work, maybe you are,
+[15:34] but just tired from life.
+[15:37] Work is bugging you down.
+[15:39] All the worries and cares and everything can be a lot.
+[15:43] So I wanna pray for you and that right now.
+[15:47] God, I thank you for this person
+[15:49] on the other side of the screen.
+[15:50] I thank you for who they are.
+[15:51] that they're here, that they're hungry for tech and excited.
+[15:54] And I asked that you would give them energy and strength,
+[16:00] energize them, let the things that are weighing them down
+[16:05] be lifted from their shoulders right now.
+[16:08] Let them feel that weight lifted off
+[16:13] and help them to be just optimistic,
+[16:15] relentlessly optimistic, help them to trust in you
+[16:18] and feel lighter as I'm praying for them right now.
+[16:23] And help them to tackle whatever is in front of them right now.
+[16:29] Give them an idea, give them a way through,
+[16:32] whether it's a personal thing or a work thing,
+[16:34] just gotta give them the path forward.
+[16:37] Bless them indeed, bless their lives.
+[16:40] And I pray ultimately that they will come to know you Jesus.
+[16:44] 'Cause you are everything.
+[16:46] It's by you that we live.
+[16:50] It's by you that we have life at all.
+[16:52] And it's the reason I'm doing what I'm doing.
+[16:56] It's your name, I pray Jesus, amen.
+[16:57] All right, I'm tired.
+[16:58] I'll catch you guys next time.

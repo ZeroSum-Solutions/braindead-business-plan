@@ -8,8 +8,8 @@ Study only. Local and private. Media is git-ignored and never republished. Techn
 - Uploaded: 2026-11-15 | Duration: 74.8 s | 608x1080 (AV1 source), 30 fps
 - Views: 110,176 | Likes: 2,862 | Comments: 34 | Like rate: 2.6 percent
 - Creator median views (from the pick list): 34,000 -> outlier_x = 110,176 / 34,000 = 3.2
-- Local file: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/geBKHwL7NS0.mp4
-- Cuts JSON: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/geBKHwL7NS0.cuts.json
+- Local file: marketing-engine/00-research/reference-videos/media/geBKHwL7NS0.mp4
+- Cuts JSON: marketing-engine/00-research/reference-videos/measure/geBKHwL7NS0.cuts.json
 - Transcript: none. YouTube caption download returned HTTP 429 and Whisper was off (--no-whisper). The words below are read from the burned-in captions in frames, so a few small words may be off.
 
 ## Correction to the pick brief

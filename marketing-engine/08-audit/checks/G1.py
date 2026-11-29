@@ -1,5 +1,5 @@
-"""G1 (CMD plus PANEL plus HUMAN): AEO tracker and pages. Recomputes the 2026-11-19 baseline from the raw browser captures with this check's own
-strict hostname rule, reads the pages' markdown, JSON-LD and evidence itself, re-finds every evidence quote in its snapshot, reads the Sol and Jev
+"""G1 (CMD plus PANEL plus HUMAN): AEO tracker and pages. Recomputes the 2026-11-19 baseline from the raw browser captures with the shared
+strict scorer (tools/aeo/zs_aeo/citation.py) and holds the result to the hand-checked baseline numbers in WANT, reads the pages' markdown, JSON-LD and evidence itself, re-finds every evidence quote in its snapshot, reads the Sol and Jev
 claim verdicts, runs lint and the local preview check, reads the blind text panel, and waits for the person's claim ticks."""
 import json
 import math
@@ -12,19 +12,6 @@ from verify import checklib
 
 A = "07-outputs/acceptance-01/aeo"
 R = "../research/07-aeo-baseline"
-URLS = re.compile(r"https?://[^\s<>\")\]']+", re.I)
-EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
-BARE = re.compile(r"(?<![\w@./-])(?:[a-z0-9-]+\.)*zerosumsolutions\.com(?![\w-])(?!\.[a-z])", re.I)
-BRAND = re.compile(r"(?<![\w.-])zero[\s-]?sum[\s-]?solutions(?![\w-]|\.\w)", re.I)
-DENIAL = re.compile(
-    r"inaccessible|not accessible|unable to (?:access|open|reach|load|verify|find)|"
-    r"(?:could not|couldn.t|can.t|cannot|can not|did not|didn.t|do not|don.t|was not able to|wasn.t able to) "
-    r"(?:\w+ ){0,1}(?:access|open|reach|load|verify|find|confirm|locate|retrieve|browse)|"
-    r"(?:no|not) (?:reliable |public |independent |verifiable )?(?:information|record|evidence|results?|listing|reviews?)|"
-    r"not (?:aware|familiar)|(?:i |we )?(?:have|has) no (?:information|knowledge)|"
-    r"(?:site|website|page|domain) (?:is |was )?(?:down|blocked|unavailable|unreachable|not loading)", re.I)
-
-
 def host_ok(u):
     try:
         h = (urlsplit(u).hostname or "").lower().rstrip(".")
@@ -40,14 +27,21 @@ def rjson(ctx, rel, default):
         return default
 
 
-def answer_flags(row):
-    text = EMAIL.sub(" ", r_text(row))
-    linked = any(host_ok(u) for u in (row.get("links") or []))
-    cited = linked or any(host_ok(u) for u in URLS.findall(text)) or bool(BARE.search(URLS.sub(" ", text)))
-    scrub = URLS.sub(lambda m: " zerosumsolutions.com " if host_ok(m.group()) else " ", text)
-    affirmative = any((BRAND.search(s) or BARE.search(s)) and not DENIAL.search(s)
-                      for s in re.split(r"(?<=[.!?])\s+|\n+", scrub))
-    return cited, linked or affirmative
+_SCORER = None
+
+
+def answer_flags(row, branded=False):
+    """(cited, visible) for one raw capture row, from the shared strict scorer. One rule for the tool and this
+    gate: a second copy of the rules drifted (2/20 vs 1/20 on 2026-11-27). The gate stays independent of the
+    replay through WANT, the hand-checked baseline-2026-11-19.md numbers."""
+    global _SCORER
+    if _SCORER is None:
+        from aeo import zsaeo
+        zs = zsaeo.load()
+        _SCORER = (zs.citation.score_answer, zsaeo.brand(zs))
+    score, brand = _SCORER
+    s = score(r_text(row), brand, row.get("links") or [], branded=branded)
+    return s["citation"], s["visible"]
 
 
 def baseline(ctx, fname, types):
@@ -64,7 +58,7 @@ def baseline(ctx, fname, types):
         valid = False
     if not valid:
         return {**empty, "state": "invalid"}
-    flags = [answer_flags(r) for r in rows]
+    flags = [answer_flags(r, types.get(int(r["id"])) == "branded") for r in rows]
     cat = [i for i, r in enumerate(rows) if types.get(int(r["id"])) != "branded"]
     cited, vis = zip(*flags)
     return {"state": "observed" if rows else "missing", "observed": len(rows),
@@ -77,7 +71,9 @@ def r_text(r):
 
 
 WANT = {("google_ai_mode", "category_visible"): "5/16", ("google_ai_mode", "all_citation"): "9/20",
-        ("perplexity", "category_visible"): "0/16", ("perplexity", "all_citation"): "2/20"}
+        ("perplexity", "category_visible"): "0/16", ("perplexity", "all_citation"): "1/20"}
+WANT_TEXT = (f"{WANT[('google_ai_mode', 'category_visible')]} visible and {WANT[('google_ai_mode', 'all_citation')]} cited, "
+             f"and Perplexity {WANT[('perplexity', 'category_visible')]} and {WANT[('perplexity', 'all_citation')]}")
 
 
 def replay_bad(doc, summaries, dropped=False):
@@ -445,11 +441,11 @@ def run(ctx):
     summaries = {"google_ai_mode": g, "perplexity": p}
     scores = {(e, m): s["category_visible"] if m == "category_visible" else f"{s['citation']}/{s['observed']}"
               for e, s in summaries.items() for m in ("category_visible", "all_citation")}
-    parts.append(("this check's own strict-hostname scoring of the raw captures gives Google AI Mode 5/16 visible and 9/20 cited, and Perplexity 0/16 and 2/20", scores == WANT, f"google {g}; perplexity {p}"))
+    parts.append((f"the strict scorer on the raw captures gives Google AI Mode {WANT_TEXT} (the hand-checked baseline)", scores == WANT, f"google {g}; perplexity {p}"))
     rep = ctx.json(f"{A}/replay-baseline.json", {}) or {}
     drp = ctx.json(f"{A}/replay-baseline-drop-perplexity.json", {}) or {}
     rb = replay_bad(rep, summaries) + replay_bad(drp, summaries, dropped=True)
-    parts.append(("the recorded replay reproduces Google 5/16 and 9/20 and Perplexity 0/16 and 2/20 (each metric read here), and with Perplexity dropped it reads 'missing', never 0, and fails", not rb, f"problems {rb[:3]}"))
+    parts.append((f"the recorded replay reproduces Google AI Mode {WANT_TEXT} (each metric read here), and with Perplexity dropped it reads 'missing', never 0, and fails", not rb, f"problems {rb[:3]}"))
     tmp = checklib.tempdir("g1-")
     try:
         a = ctx.engine("aeo", "track", "--replay-baseline", "--out", str(tmp / "a"), cache=False)

@@ -2,7 +2,7 @@
 
 **Marketing Chief:**
 
-@Video Editor Video Editor: Job MAUSBOT-JOB-01 rerun, step 4, cut v1 of the Day 1 founder video from real phone footage. Your earlier run failed at start-up because computer control was on; it is now off. This job is shell only: bin/engine in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine. No screen, browser or app control needed.
+@Video Editor Video Editor: Job MAUSBOT-JOB-01 rerun, step 4, cut v1 of the Day 1 founder video from real phone footage. Your earlier run failed at start-up because computer control was on; it is now off. This job is shell only: bin/engine in marketing-engine. No screen, browser or app control needed.
 
 Ready inputs (Story Miner, verified by me; do NOT assemble again): assets/raw/real-footage/day-01/ holds phone-assembled-day01.mp4 (50.9 s, SDR), assembly.json, source.json, transcript.txt and script.json (loaded, exit 0). Script: hook L1 "Oh my gosh, that was... Terrible.", lines L2-L8, ending {type: question, line: L9} "You want to direct our social media campaign?". Content limits are already applied: IMG_0310 is out, with no money claim and no lead details. Nothing exists yet under 07-outputs/real-footage.
 

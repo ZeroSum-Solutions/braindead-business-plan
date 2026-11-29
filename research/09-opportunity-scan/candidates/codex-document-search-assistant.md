@@ -10,8 +10,8 @@ Origin: Codex threads 01a1b438 (I23) and 01a14a25 (offer 5, 2026-10-17). Related
 
 ## Links
 
-- Codex offers note (offer 5): /Users/zero-suminc./Inbox/notes/_unassigned/2026-10/2026-10-17-cloudflare-local-business-offers.md
-- Codex 30-idea doc (I23): /Users/zero-suminc./Documents/Codex/2026-11-06/hey-can-you-go-ahead-and/outputs/2026-11-11-youtube-repositories-and-business-ideas.md
+- Codex offers note (offer 5): /Users/zerosum1/Inbox/notes/_unassigned/2026-10/2026-10-17-cloudflare-local-business-offers.md
+- Codex 30-idea doc (I23): /Users/zerosum1/Documents/Codex/2026-11-06/hey-can-you-go-ahead-and/outputs/2026-11-11-youtube-repositories-and-business-ideas.md
 - Docling: https://github.com/docling-project/docling
 - LightRAG: https://github.com/HKUDS/LightRAG
 

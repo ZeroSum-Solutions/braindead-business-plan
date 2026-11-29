@@ -1,7 +1,7 @@
 # zs-agent-business — rules for agents
 
 This repo is ZS Agent Business: the launch of the agent-run business (soft launch 2027-01-14,
-public 2027-01-27). Private repo `ZeroSum-Solutions/zs-agent-business`, owner Devin. These rules
+public 2027-01-27). Public repo `ZeroSum-Solutions/zs-agent-business` (public since 2026-11-27; never commit client or prospect data), owner Devin. These rules
 add to `~/AGENTS.md` and win where they differ.
 
 ## Start here
@@ -48,6 +48,9 @@ acceptance; claim it with `zs-plane claim ZAB-21 --as <name> --anywhere` from `~
   working log). Code under `canvas/` goes on a feature branch with the `ZAB-n` key in the branch
   name and lands through `~/bin/zs-land`.
 - Conventional commits, no AI attribution lines.
+
+## Tests
+- AEO tests: `cd tools/aeo && python3 -m unittest discover -s tests -t .`. The slow Camoufox `BrowserTests` in `tests/test_google_capture.py` and `tests/test_indexcheck.py` are off by default; run them with `ZS_AEO_BROWSER_TESTS=1`. CI runners have no Camoufox, so those tests skip there either way.
 
 ## Memory
 zs-memory project namespace: `zero-fleet__zs-agent-business`. Do not write this project's facts

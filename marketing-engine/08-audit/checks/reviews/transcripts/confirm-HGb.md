@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -29,9 +29,9 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'pwd; git config --get remote.origin.url' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'pwd; git config --get remote.origin.url' in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
 
 hook: PreToolUse
@@ -47,7 +47,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: using-superpowers
@@ -116,10 +116,10 @@ If your harness appears here, read its reference file for special instructions:
 User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take precedence over skills, which in turn override default behavior. Only skip skill workflows or instructions when your human partner has explicitly told you to.
 
 exec
-/bin/zsh -lc "rg -n 'zs-agent-business|marketing-engine|acceptance verifier' /Users/zero-suminc./.codex/memories/MEMORY.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'zs-agent-business|marketing-engine|acceptance verifier' /Users/zerosum1/.codex/memories/MEMORY.md" in marketing-engine
  exited 1 in 0ms:
 exec
-/bin/zsh -lc "rg --files -g AGENTS.md -g BRIEF.md -g RUBRIC.md -g findings.jsonl -g 'round1-*.md' -g '*.py' 08-audit/checks 03-pipelines/verify 01-plan; git status --short" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg --files -g AGENTS.md -g BRIEF.md -g RUBRIC.md -g findings.jsonl -g 'round1-*.md' -g '*.py' 08-audit/checks 03-pipelines/verify 01-plan; git status --short" in marketing-engine
  succeeded in 0ms:
 01-plan/RUBRIC.md
 03-pipelines/verify/astra.py
@@ -228,9 +228,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/typesafe-jev/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/typesafe-jev/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: karpathy-guidelines
@@ -342,7 +342,7 @@ Use code for exact calculations, counts, dates, and quote existence. Use pixel d
 
 In Claude Code the tool is `mcp__mishmash-jev__jev_evaluate` (load it with ToolSearch if deferred). In Codex, discover `mcp__mishmash_jev__jev_evaluate` and `mcp__mishmash_jev__jev_list_models`. In Antigravity (`agy`), the server is `mishmash-jev` in `~/.gemini/config/mcp_config.json` (added 2026-10-13). Other harnesses may expose the same suffixes under another server name. The local server ID is `mishmash-jev`; retain this compatibility name.
 
-The adapter at `/Users/zero-suminc./projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
+The adapter at `/Users/zerosum1/projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
 
 ## Shape the judgment
 
@@ -381,9 +381,9 @@ Report the bounded verdict, uncertainty, source IDs, returned model, and unresol
 For connection checks, call model discovery, then one small evaluation covering the needed primitives. For a new rubric, test supported, contradicted, and missing-evidence cases. Preserve exact requests, answers, and usage when the task needs an audit receipt. These checks establish connectivity and fixture behavior, not domain accuracy.
 
 exec
-/bin/zsh -lc 'cat 01-plan/RUBRIC.md 08-audit/findings.jsonl 08-audit/checks/reviews/transcripts/round1-HGb.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 01-plan/RUBRIC.md 08-audit/findings.jsonl 08-audit/checks/reviews/transcripts/round1-HGb.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat 08-audit/checks/HG5.py 08-audit/checks/HG6.py 08-audit/checks/HG7.py 08-audit/checks/HG8.py 08-audit/checks/HG9.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 08-audit/checks/HG5.py 08-audit/checks/HG6.py 08-audit/checks/HG7.py 08-audit/checks/HG8.py 08-audit/checks/HG9.py' in marketing-engine
  succeeded in 0ms:
 """HG5: a rights line on every shipped asset. Walks every file under 07-outputs/acceptance-01 that a person could post (media, PDFs, AEO pages, email drafts and Markdown scripts and captions)
 and finds the nearest rights.json at or above its folder. Each rights.json must carry inputs, source, licence, scope and an AI disclosure,
@@ -1057,7 +1057,7 @@ def checklib_human(ctx, parts):
 100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
 Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
 
-Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+Paths are relative to `ME=marketing-engine`.
 `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
 
 ## How scoring works
@@ -1179,7 +1179,7 @@ All D checks run on `O/day01/` (v1 and v2) from real rehearsal footage of 3 minu
 
 | ID | Pts | Observable check | Proof artefact | Judge |
 |---|---|---|---|---|
-| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 
 ---
 
@@ -1838,7 +1838,7 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -1865,9 +1865,9 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc pwd in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc pwd in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 
 hook: PreToolUse
 hook: PreToolUse
@@ -1886,9 +1886,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/codex-senior-review/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/codex-senior-review/SKILL.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: codex-senior-review
@@ -2035,10 +2035,10 @@ If your harness appears here, read its reference file for special instructions:
 User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take precedence over skills, which in turn override default behavior. Only skip skill workflows or instructions when your human partner has explicitly told you to.
 
 exec
-/bin/zsh -lc "rg -n 'zs-agent-business|Marketing Engine|marketing-engine|ZAB-68' /Users/zero-suminc./.codex/memories/MEMORY.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'zs-agent-business|Marketing Engine|marketing-engine|ZAB-68' /Users/zerosum1/.codex/memories/MEMORY.md" in marketing-engine
  exited 1 in 0ms:
 exec
-/bin/zsh -lc "git config --get remote.origin.url; rg --files -g AGENTS.md -g BRIEF.md -g CLAUDE.md -g RUBRIC.md -g '*.py' 08-audit/checks 03-pipelines/verify 01-plan .." in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "git config --get remote.origin.url; rg --files -g AGENTS.md -g BRIEF.md -g CLAUDE.md -g RUBRIC.md -g '*.py' 08-audit/checks 03-pipelines/verify 01-plan .." in marketing-engine
  succeeded in 0ms:
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
 ../CLAUDE.md
@@ -2523,9 +2523,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 01-plan/RUBRIC.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 01-plan/RUBRIC.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat ../AGENTS.md ../BRIEF.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat ../AGENTS.md ../BRIEF.md' in marketing-engine
  succeeded in 0ms:
 # zs-agent-business — rules for agents
 
@@ -2728,7 +2728,7 @@ prompts. Not asset counts.
      3	100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
      4	Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
      5	
-     6	Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+     6	Paths are relative to `ME=marketing-engine`.
      7	`O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
      8	
      9	## How scoring works
@@ -2850,7 +2850,7 @@ prompts. Not asset counts.
    125	
    126	| ID | Pts | Observable check | Proof artefact | Judge |
    127	|---|---|---|---|---|
-   128	| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+   128	| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
    129	
    130	---
    131	
@@ -2891,7 +2891,7 @@ prompts. Not asset counts.
    166	| J1, K1 | ops criteria | optional experiment |
 
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/ctx.py; nl -ba 03-pipelines/verify/checklib.py; nl -ba 03-pipelines/verify/runner.py; nl -ba 03-pipelines/verify/codegate.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/ctx.py; nl -ba 03-pipelines/verify/checklib.py; nl -ba 03-pipelines/verify/runner.py; nl -ba 03-pipelines/verify/codegate.py' in marketing-engine
  succeeded in 0ms:
      1	"""What a check sees: one context per run, shared by every check.
      2	
@@ -3824,7 +3824,7 @@ exec
    179	    return atomic_write_json(root / REVIEWS / "_core.json", rec)
 
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/HG5.py; nl -ba 08-audit/checks/HG6.py; nl -ba 08-audit/checks/HG7.py; nl -ba 08-audit/checks/HG8.py; nl -ba 08-audit/checks/HG9.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/HG5.py; nl -ba 08-audit/checks/HG6.py; nl -ba 08-audit/checks/HG7.py; nl -ba 08-audit/checks/HG8.py; nl -ba 08-audit/checks/HG9.py' in marketing-engine
  succeeded in 0ms:
      1	"""HG5: a rights line on every shipped asset. Walks every file under 07-outputs/acceptance-01 that a person could post (media, PDFs, AEO pages)
      2	and finds the nearest rights.json at or above its folder. Each rights.json must carry inputs, source, licence, scope and an AI disclosure,
@@ -4253,15 +4253,15 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/HG7.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/HG7.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/HG9.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/HG9.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/HG8.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/HG8.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/HG6.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/HG6.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/HG5.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/HG5.py' in marketing-engine
  succeeded in 0ms:
      1	"""HG7: no product name or price renders while name_approved or price_approved is false in 05-brand/brand.json.
      2	Own scan of every pack's text and of the final's frames (OCR, 1 fps), own planted-name frame (drawn here, must be caught), the pack's
@@ -4694,9 +4694,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/daylib.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/daylib.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/checklib.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/checklib.py' in marketing-engine
  succeeded in 0ms:
      1	"""Helpers for the Day 1 video checks (D1 to D8, HG5 to HG7): the pack folders and the checks that every version shares."""
      2	from __future__ import annotations
@@ -5003,7 +5003,7 @@ exec
    235	    return (name, ok, f"{vs[-1].parent.name}: recorded passed {v.get('passed')}; judges failing {bad}; families passing {sorted(f for f in fam if f)}")
 
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/ctx.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/ctx.py' in marketing-engine
  succeeded in 0ms:
      1	"""What a check sees: one context per run, shared by every check.
      2	
@@ -5277,7 +5277,7 @@ exec
    270	    return bool(os.environ.get(name))
 
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/verify/runner.py | sed -n '1,116p'; nl -ba 03-pipelines/verify/index.py | sed -n '1,190p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/verify/runner.py | sed -n '1,116p'; nl -ba 03-pipelines/verify/index.py | sed -n '1,190p'" in marketing-engine
  succeeded in 0ms:
      1	"""The verify runner: rubric rows in, a score out. Nothing here is a judgement; it runs checks and adds up what they say.
      2	
@@ -5599,9 +5599,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/findings.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/findings.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/daylib.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/daylib.py' in marketing-engine
  succeeded in 0ms:
      1	"""08-audit/findings.jsonl: every Sol review finding for the build, with its severity and its state.
      2	
@@ -5892,7 +5892,7 @@ exec
     66	    return [] if live else [what]
 
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/verify/checklib.py | sed -n '132,240p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/verify/checklib.py | sed -n '132,240p'" in marketing-engine
  succeeded in 0ms:
    132	
    133	def cmd_json(cmd):
@@ -6018,11 +6018,11 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'HG[5-9]|generated person|generated voice|name_approved|price_approved|from empty|reproduc' 01-plan/SPEC.md 01-plan/*.md 03-pipelines/verify/tests/test_verify.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'HG[5-9]|generated person|generated voice|name_approved|price_approved|from empty|reproduc' 01-plan/SPEC.md 01-plan/*.md 03-pipelines/verify/tests/test_verify.py" in marketing-engine
 exec
-/bin/zsh -lc "rg -n 'name|price|generated|ai_person|Fieldwork|seeded|output|write|cache|tmp|subprocess|run\\(' 03-pipelines/qc/tests 06-templates/motion/_tools/hg7.py 06-templates/motion/_tools/mb 03-pipelines/qc/runner.py 03-pipelines/_lib/builtin_cli.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'name|price|generated|ai_person|Fieldwork|seeded|output|write|cache|tmp|subprocess|run\\(' 03-pipelines/qc/tests 06-templates/motion/_tools/hg7.py 06-templates/motion/_tools/mb 03-pipelines/qc/runner.py 03-pipelines/_lib/builtin_cli.py" in marketing-engine
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/db.py; nl -ba 03-pipelines/qc/checks.py | sed -n '1,250p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/db.py; nl -ba 03-pipelines/qc/checks.py | sed -n '1,250p'" in marketing-engine
  succeeded in 0ms:
 03-pipelines/verify/tests/test_verify.py:61:        lines = [ln for ln in t.splitlines() if not ln.startswith("| HG9 |")]
 03-pipelines/verify/tests/test_verify.py:274:        spec = next(r for r in decisions.RECORDS if r["id"] == "HG9-findings-accepted")
@@ -6616,7 +6616,7 @@ exec
    250	    got = parse_vtt(vtt_text)
 
 exec
-/bin/zsh -lc 'rg --files 07-outputs/acceptance-01 assets/generated/broll-01 03-pipelines/qc/tests 08-audit/checks/reviews | head -150; cat .mise.toml ../.mise.toml 05-brand/brand.json; nl -ba 06-templates/motion/_tools/mb | head -100' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'rg --files 07-outputs/acceptance-01 assets/generated/broll-01 03-pipelines/qc/tests 08-audit/checks/reviews | head -150; cat .mise.toml ../.mise.toml 05-brand/brand.json; nl -ba 06-templates/motion/_tools/mb | head -100' in marketing-engine
  succeeded in 0ms:
 08-audit/checks/reviews/transcripts/round1-FG.exit
 08-audit/checks/reviews/transcripts/P11-sol.exit
@@ -6955,7 +6955,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat 05-brand/brand.json; rg --files -g '*mise*' -g AGENTS.md -g CLAUDE.md . .. | head -30; nl -ba 03-pipelines/_lib/db.py | sed -n '54,175p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 05-brand/brand.json; rg --files -g '*mise*' -g AGENTS.md -g CLAUDE.md . .. | head -30; nl -ba 03-pipelines/_lib/db.py | sed -n '54,175p'" in marketing-engine
  succeeded in 0ms:
 {
   "brand_version": "0.1.0-prename",
@@ -7130,7 +7130,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/builtin_cli.py | sed -n '70,110p'; rg -n -A22 'def __init__|def counts' 03-pipelines/_lib/data.py; nl -ba 06-templates/motion/_tools/mb | sed -n '352,380p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/builtin_cli.py | sed -n '70,110p'; rg -n -A22 'def __init__|def counts' 03-pipelines/_lib/data.py; nl -ba 06-templates/motion/_tools/mb | sed -n '352,380p'" in marketing-engine
  succeeded in 0ms:
     70	        for flag in (False, True):
     71	            r = st.scan(t, rehearsal=flag)
@@ -7263,7 +7263,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg --files 07-outputs/acceptance-01 | rg '(manifest|rights|final|caption|eml|html)' | head -100; cat assets/generated/broll-01/jev-frames.json assets/generated/broll-01/intent.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg --files 07-outputs/acceptance-01 | rg '(manifest|rights|final|caption|eml|html)' | head -100; cat assets/generated/broll-01/jev-frames.json assets/generated/broll-01/intent.json" in marketing-engine
  succeeded in 0ms:
 07-outputs/acceptance-01/aeo/pages/jeweler-bridal-custom-enquiry-follow-up/index.html
 07-outputs/acceptance-01/aeo/pages/fix-costliest-workflow-with-software-you-pay-for/index.html
@@ -7446,7 +7446,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/qc/checks.py | sed -n '130,280p'; nl -ba 03-pipelines/qc/tests/test_checks.py | sed -n '195,270p'; nl -ba 03-pipelines/qc/tests/test_checks.py | sed -n '315,335p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/qc/checks.py | sed -n '130,280p'; nl -ba 03-pipelines/qc/tests/test_checks.py | sed -n '195,270p'; nl -ba 03-pipelines/qc/tests/test_checks.py | sed -n '315,335p'" in marketing-engine
  succeeded in 0ms:
    130	
    131	def frame_changes(final: Path, *, fps: int = 6, w: int = 54, h: int = 96, pix_delta: int = 12, share: float = 0.02) -> list[float]:
@@ -7702,7 +7702,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n -A65 'def rules' 03-pipelines/qc/checks.py; nl -ba 03-pipelines/qc/runner.py | sed -n '33,107p'; cat bin/engine" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n -A65 'def rules' 03-pipelines/qc/checks.py; nl -ba 03-pipelines/qc/runner.py | sed -n '33,107p'; cat bin/engine" in marketing-engine
  succeeded in 0ms:
 629:def rules(texts: list[tuple[str, str]], *, brand_path: Path, claims_path: Path, frame_findings: list[str], frames_checked: int,
 630-          sensitive: dict, rights: dict, ai_generated: bool, rehearsal: bool, postable: bool, consent: str | None, script: dict,
@@ -7857,7 +7857,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -B -c 'from pathlib import Path; import sys; print(sys.version); root=Path(\"07-outputs/acceptance-01\"); print(\"media:\"); print(\"\\n\".join(str(p) for p in root.rglob(\"*\") if p.suffix in (\".mp4\", \".png\") )[:2500])'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'from pathlib import Path; import sys; print(sys.version); root=Path(\"07-outputs/acceptance-01\"); print(\"media:\"); print(\"\\n\".join(str(p) for p in root.rglob(\"*\") if p.suffix in (\".mp4\", \".png\") )[:2500])'" in marketing-engine
  succeeded in 0ms:
 3.12.13 (main, Jun  2 2026, 22:42:28) [Clang 22.1.3 ]
 media:
@@ -7914,7 +7914,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/verify/tests/test_verify.py | sed -n '1,180p'; rg -n -A20 'name_candidates|rules_name' 03-pipelines/cut/seeded.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/verify/tests/test_verify.py | sed -n '1,180p'; rg -n -A20 'name_candidates|rules_name' 03-pipelines/cut/seeded.py" in marketing-engine
  succeeded in 0ms:
      1	"""engine verify: rubric parse, score arithmetic, the CODE gate (a changed check scores 0), the review index, human records
      2	(forged replies are refused), the findings parse and the Astra comparison and staleness."""
@@ -8247,13 +8247,13 @@ with patch.object(checklib,"tempdir",return_value=MemTmp()), patch.object(checkl
         print("HG7", variant,"passed:",r["passed"],"OCR input media:",[a[a.index("-i")+1] for a in c.commands if a[0]=="ffmpeg"])
     print("HG7 invokes QC on planted cut:",any("qc" in a and "check" in a for a in c.commands))
 c.shared.close()
-'"'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'"'" in marketing-engine
  succeeded in 0ms:
 HG5 ignores an email with no rights: True 1 postable files under 1 rights files; 0 declared test evidence; uncovered []
 HG5 trusts a shipment listed as seeded evidence: True 1 postable files under 1 rights files; 1 declared test evidence; uncovered []
-HG7 baseline passed: True OCR input media: ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4']
-HG7 ocr-error passed: True OCR input media: ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4']
-HG7 vtt-split passed: True OCR input media: ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4']
+HG7 baseline passed: True OCR input media: ['marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4']
+HG7 ocr-error passed: True OCR input media: ['marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4']
+HG7 vtt-split passed: True OCR input media: ['marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4']
 HG7 invokes QC on planted cut: False
 
 codex
@@ -8311,12 +8311,12 @@ g=load(\"HG7\")
 for t in [\"We meet once per month.\", \"The build took 29 hours.\"]:
     print(\"HG7 price regex:\",repr(t),bool(g.PRICE.search(t)))
 print(\"HG5 prefix typo exists:\",(root/\"assets/fonts/Inter.woff\").exists(),\"prefix glob:\",bool(list(root.glob(\"assets/fonts/Inter.woff*\"))))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 HG6 changed clip hash with unchanged PNGs passes: True
 HG6 clip is decoded to resample frames: False
-HG6 visual image paths: ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/generated/broll-01/frames/frame-1.png', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/generated/broll-01/frames/frame-3.png', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/generated/broll-01/frames/frame-5.png', 'tmp/d2.png', 'tmp/d8.png', 'tmp/d14.png', 'tmp/d20.png']
-HG6 audio inspection paths: ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/generated/broll-01/clip.mp4']
+HG6 visual image paths: ['marketing-engine/assets/generated/broll-01/frames/frame-1.png', 'marketing-engine/assets/generated/broll-01/frames/frame-3.png', 'marketing-engine/assets/generated/broll-01/frames/frame-5.png', 'tmp/d2.png', 'tmp/d8.png', 'tmp/d14.png', 'tmp/d20.png']
+HG6 audio inspection paths: ['marketing-engine/assets/generated/broll-01/clip.mp4']
 HG6 generated source credits omitted in all source records: True
 HG6 valid real speaker rejected: True
 ['a fresh Jev call on four Day 1 frames finds no person (no generated face in the video)']
@@ -8329,7 +8329,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'name|price|hg7|rules\\(' 03-pipelines/qc/tests; nl -ba 03-pipelines/verify/decisions.py | sed -n '20,110p'; nl -ba 03-pipelines/verify/decisions.py | sed -n '185,290p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'name|price|hg7|rules\\(' 03-pipelines/qc/tests; nl -ba 03-pipelines/verify/decisions.py | sed -n '20,110p'; nl -ba 03-pipelines/verify/decisions.py | sed -n '185,290p'" in marketing-engine
  succeeded in 0ms:
 03-pipelines/qc/tests/test_checks.py:103:if __name__ == "__main__":
 03-pipelines/qc/tests/test_checks.py:114:    v = {"codec_type": "video", "codec_name": "h264", "pix_fmt": "yuv420p", "profile": "High", "width": 1080, "height": 1920,
@@ -8551,10 +8551,10 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "command -v uv; command -v jev-decide; nl -ba 03-pipelines/verify/tests/test_verify.py | sed -n '180,230p'; nl -ba 03-pipelines/verify/vrubric.py | sed -n '65,115p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "command -v uv; command -v jev-decide; nl -ba 03-pipelines/verify/tests/test_verify.py | sed -n '180,230p'; nl -ba 03-pipelines/verify/vrubric.py | sed -n '65,115p'" in marketing-engine
  succeeded in 0ms:
 /opt/homebrew/bin/uv
-/Users/zero-suminc./bin/jev-decide
+/Users/zerosum1/bin/jev-decide
    180	        self.assertTrue(codegate.check_record(self.root, "Z6", rel).ok)
    181	
    182	    def test_run_check_scores_zero_for_a_changed_check_and_full_points_when_reviewed(self):
@@ -8617,7 +8617,7 @@ exec
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'tracked_by|tracked_block|compile_findings|FINDINGS|review|source.*sha|code_sha|commit' 03-pipelines/verify 08-audit/reviews/P01-fixes.md 08-audit/reviews/P01-sol.md | head -85" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'tracked_by|tracked_block|compile_findings|FINDINGS|review|source.*sha|code_sha|commit' 03-pipelines/verify 08-audit/reviews/P01-fixes.md 08-audit/reviews/P01-sol.md | head -85" in marketing-engine
  succeeded in 0ms:
 08-audit/reviews/P01-fixes.md:1:# P01 review fixes (Sol findings, 8 BLOCK + 6 WARN)
 08-audit/reviews/P01-fixes.md:4:Regression tests: `03-pipelines/_lib/tests/test_review_fixes.py` (37 new tests). `bin/engine test`: 95 tests, OK.
@@ -8706,7 +8706,7 @@ exec
 03-pipelines/verify/findings.py:162:        out.append(review_row(root, pk))
 
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/envsafe.py | sed -n '1,180p'; rg -n -A25 'def _db_verify|def _db_rebuild' 03-pipelines/_lib/builtin_cli.py; rg --files assets/fonts | head -12; git status --short" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/envsafe.py | sed -n '1,180p'; rg -n -A25 'def _db_verify|def _db_rebuild' 03-pipelines/_lib/builtin_cli.py; rg --files assets/fonts | head -12; git status --short" in marketing-engine
  succeeded in 0ms:
      1	"""Host policy and the cleaned child environment (HG4). Shared by the model adapter, the version
      2	probes and doctor, so every subprocess the engine starts gets the same sanitised environment.
@@ -8867,9 +8867,9 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "uv cache dir; rg -n 'https|http|write|cache|Path|subprocess|run|from|import|jev' /Users/zero-suminc./bin/jev-decide | head -65; nl -ba 03-pipelines/_lib/data.py | sed -n '393,426p'; nl -ba 03-pipelines/qc/tests/test_checks.py | sed -n '1,50p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "uv cache dir; rg -n 'https|http|write|cache|Path|subprocess|run|from|import|jev' /Users/zerosum1/bin/jev-decide | head -65; nl -ba 03-pipelines/_lib/data.py | sed -n '393,426p'; nl -ba 03-pipelines/qc/tests/test_checks.py | sed -n '1,50p'" in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./.cache/uv
+/Users/zerosum1/.cache/uv
 4:Library:  from jev_client import evaluate, choice, noul, redact, DATA_NOTE, JevError
 5:CLI:      jev-decide --redact < text   (prints the text through redact())
 6:          jev-decide < request.json  (request = {"state": {...}, "questions": {...},
@@ -9001,7 +9001,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -B -c 'from pathlib import Path; from collections import Counter; print(Counter(p.suffix for p in Path(\"assets\").rglob(\"*\") if p.is_file())); print(\"\\n\".join(str(p) for p in Path(\"assets\").rglob(\"*\") if p.is_file())[:1800])'; nl -ba 03-pipelines/verify/findings.py | sed -n '158,190p'; nl -ba 03-pipelines/verify/checklib.py | sed -n '153,164p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'from pathlib import Path; from collections import Counter; print(Counter(p.suffix for p in Path(\"assets\").rglob(\"*\") if p.is_file())); print(\"\\n\".join(str(p) for p in Path(\"assets\").rglob(\"*\") if p.is_file())[:1800])'; nl -ba 03-pipelines/verify/findings.py | sed -n '158,190p'; nl -ba 03-pipelines/verify/checklib.py | sed -n '153,164p'" in marketing-engine
  succeeded in 0ms:
 Counter({'.png': 325, '.json': 127, '.mp4': 110, '.html': 64, '': 27, '.wav': 24, '.js': 19, '.svg': 15, '.md': 8, '.jpg': 3, '.txt': 3, '.m4a': 2, '.woff2': 2, '.recipe': 2, '.lock': 1, '.css': 1})
 assets/INDEX.json
@@ -9136,7 +9136,7 @@ print(\"HG9 passes despite those unresolved BLOCK transcripts:\",r[\"passed\"],\
 print(\"HG9 codegate files checked excludes I4 and HG9:\",[row.id for row in s.rows if row.id in (\"I4\",\"HG9\")])
 print(\"HG9 human helper with recorded state returns:\",hg9.checklib_human(c,[(\"all machine checks\",True,\"\")]))
 s.close()
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 HG5 absent input prefix: False glob matches: ['product-bed-25s.m4a'] check passes: True
 HG9 compilation with 12 complete BLOCK transcripts but no fixes: 12 rows; open: []
@@ -9176,7 +9176,7 @@ with patch.object(Path,\"unlink\",lambda p,*a,**kw:removed.append(str(p))):
 print(\"Actual runner clearing removes shipped video:\",any(p.endswith(\".mp4\") for p in removed))
 print(\"Actual runner clearing removes files under O other than its index:\",[p for p in gone if p.startswith(\"07-outputs/\")])
 print(\"Original file bytes were never changed by these probes\")
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 HG8 accepts cleared=[] and existing output digest: True
 HG8 engine calls: [('db', 'verify')]
@@ -9191,7 +9191,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG5.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG5.py' in marketing-engine
  succeeded in 0ms:
 04c09269fc3883dbf0dbeb778a7c5786dfc7b9623fbb2b42b5921695a054f6b1  08-audit/checks/HG5.py
 
@@ -9200,7 +9200,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG6.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG6.py' in marketing-engine
  succeeded in 0ms:
 e18bfeb1e9140e86969018991d603bb303b12caead0e4f7ec3a5baf3dfe79140  08-audit/checks/HG6.py
 
@@ -9209,7 +9209,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG7.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG7.py' in marketing-engine
  succeeded in 0ms:
 5100e24225fe0d78aa27ea828ad9a72bf51d10046ac89bc861567a8b04103f47  08-audit/checks/HG7.py
 
@@ -9218,7 +9218,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG8.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG8.py' in marketing-engine
  succeeded in 0ms:
 3e7ac1b540deb7570772da71d60d4cc83480c1d2d24736386bb3aa6fac56857a  08-audit/checks/HG8.py
 
@@ -9227,7 +9227,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG9.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG9.py' in marketing-engine
  succeeded in 0ms:
 519708f8ba43126e765fb3e53cf6f110b6dd43054dd4fc0fb4e269020de79928  08-audit/checks/HG9.py
 
@@ -9251,7 +9251,7 @@ codex
 - BLOCK [08-audit/checks/HG9.py:26]: Package reviews bind transcript bytes without binding reviewed engine bytes; changing `03-pipelines/gate/spend.py` after review leaves this test satisfied. Fix: verify review coverage against current engine and gate file hashes or commits.
 - BLOCK [08-audit/checks/HG9.py:40]: I4 is excluded from review coverage; its missing CODE record can become the sole two-point loss, allowing an overall 98-point pass despite incomplete review. Fix: require a valid I4 review record here.
 - BLOCK [08-audit/checks/HG9.py:57]: A recorded decision makes the HUMAN gate return `passed=True`, violating the required waiting-only behavior. Fix: return waiting after successful machine checks for this HUMAN row.
-- WARN [08-audit/checks/HG7.py:53]: The `uv` commands can write outside temporary directories; a cold cache provisions dependencies under `/Users/zero-suminc./.cache/uv`, also affecting the pytest helper and HG8’s engine invocation. Fix: isolate dependency caches and managed runtimes inside the temporary directory.
+- WARN [08-audit/checks/HG7.py:53]: The `uv` commands can write outside temporary directories; a cold cache provisions dependencies under `/Users/zerosum1/.cache/uv`, also affecting the pytest helper and HG8’s engine invocation. Fix: isolate dependency caches and managed runtimes inside the temporary directory.
 
 TOKEN 08-audit/checks/HG5.py@04c09269fc3883db
 TOKEN 08-audit/checks/HG6.py@e18bfeb1e9140e86
@@ -9282,7 +9282,7 @@ tokens used
 - BLOCK [08-audit/checks/HG9.py:26]: Package reviews bind transcript bytes without binding reviewed engine bytes; changing `03-pipelines/gate/spend.py` after review leaves this test satisfied. Fix: verify review coverage against current engine and gate file hashes or commits.
 - BLOCK [08-audit/checks/HG9.py:40]: I4 is excluded from review coverage; its missing CODE record can become the sole two-point loss, allowing an overall 98-point pass despite incomplete review. Fix: require a valid I4 review record here.
 - BLOCK [08-audit/checks/HG9.py:57]: A recorded decision makes the HUMAN gate return `passed=True`, violating the required waiting-only behavior. Fix: return waiting after successful machine checks for this HUMAN row.
-- WARN [08-audit/checks/HG7.py:53]: The `uv` commands can write outside temporary directories; a cold cache provisions dependencies under `/Users/zero-suminc./.cache/uv`, also affecting the pytest helper and HG8’s engine invocation. Fix: isolate dependency caches and managed runtimes inside the temporary directory.
+- WARN [08-audit/checks/HG7.py:53]: The `uv` commands can write outside temporary directories; a cold cache provisions dependencies under `/Users/zerosum1/.cache/uv`, also affecting the pytest helper and HG8’s engine invocation. Fix: isolate dependency caches and managed runtimes inside the temporary directory.
 
 TOKEN 08-audit/checks/HG5.py@04c09269fc3883db
 TOKEN 08-audit/checks/HG6.py@e18bfeb1e9140e86
@@ -9292,7 +9292,7 @@ TOKEN 08-audit/checks/HG9.py@519708f8ba43126e
 VERDICT: FINDINGS
 
 exec
-/bin/zsh -lc 'for p in .. ../.. ../../..; do for f in AGENTS.md CLAUDE.md BRIEF.md; do if [ -f "$p/$f" ]; then echo "$p/$f"; cat "$p/$f"; fi; done; done' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'for p in .. ../.. ../../..; do for f in AGENTS.md CLAUDE.md BRIEF.md; do if [ -f "$p/$f" ]; then echo "$p/$f"; cat "$p/$f"; fi; done; done' in marketing-engine
  succeeded in 0ms:
 ../AGENTS.md
 # zs-agent-business — rules for agents
@@ -9516,11 +9516,11 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/HG6.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/HG6.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/HG5.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/HG5.py' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/HG7.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/HG7.py' in marketing-engine
  succeeded in 0ms:
      1	"""HG5: a rights line on every shipped asset. Walks every file under 07-outputs/acceptance-01 that a person could post (media, PDFs, AEO pages, email drafts and Markdown scripts and captions)
      2	and finds the nearest rights.json at or above its folder. Each rights.json must carry inputs, source, licence, scope and an AI disclosure,
@@ -9961,7 +9961,7 @@ exec
    190	    return ctx.all_of(parts)
 
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/HG8.py; nl -ba 08-audit/checks/HG9.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/HG8.py; nl -ba 08-audit/checks/HG9.py' in marketing-engine
  succeeded in 0ms:
      1	"""HG8: reproducible from empty. This check runs after every other check of the same run. It reads the run's own state and re-measures:
      2	  1. the run began by deleting every verifier output, so every other row has a fresh record of this run (no stale record, no earlier score file);
@@ -10197,7 +10197,7 @@ exec
     76	    return checklib.human(ctx, parts, record_ids=("HG9-findings-accepted",), who="Devin")
 
 exec
-/bin/zsh -lc "rg -n 'HG[5-9]|HUMAN|score|all.or.nothing' 01-plan/RUBRIC.md; python3 -B -c 'import json; from pathlib import Path; p=Path(\"08-audit/findings.jsonl\"); lines=p.read_text().splitlines(); print(\"total findings\",len(lines)); [print(json.dumps(x)) for s in lines if s.strip() and (x:=json.loads(s)) and (any(\"HG\"+str(i)+\".py\" in x.get(\"file\", \"\") for i in range(5,10)))]' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'HG[5-9]|HUMAN|score|all.or.nothing' 01-plan/RUBRIC.md; python3 -B -c 'import json; from pathlib import Path; p=Path(\"08-audit/findings.jsonl\"); lines=p.read_text().splitlines(); print(\"total findings\",len(lines)); [print(json.dumps(x)) for s in lines if s.strip() and (x:=json.loads(s)) and (any(\"HG\"+str(i)+\".py\" in x.get(\"file\", \"\") for i in range(5,10)))]' " in marketing-engine
  succeeded in 0ms:
 11:- Every criterion is all or nothing. A failed check, a stale file or a missing artefact earns 0. There is no partial credit.
 13:- **Judge method codes.** `CMD` = a command in `08-audit/checks/<ID>.py`, run by `engine verify <ID>`. `FILE` = a file or schema check run by the same command. `PANEL` = the blind multi-model panel of SPEC section 6.3 (Sol, Carbon, Grok, fresh Opus, at least three families, Jev for yes/no). `HUMAN` = a signed decision record from a named person. `ASTRA` = GPT-6.2 Astra reads the evidence files and scores independently.
@@ -10264,7 +10264,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/HG7.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/HG7.py' in marketing-engine
  succeeded in 0ms:
      1	"""HG7: no product name or price renders while name_approved or price_approved is false in 05-brand/brand.json.
      2	Own scan of every pack's text (caption cue text joined), own OCR (1 fps) of every shipped render, own whisper transcript of every Day 1
@@ -10462,7 +10462,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/HG8.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/HG8.py' in marketing-engine
  succeeded in 0ms:
      1	"""HG8: reproducible from empty. This check runs after every other check of the same run. It reads the run's own state and re-measures:
      2	  1. the run began by deleting every verifier output, so every other row has a fresh record of this run (no stale record, no earlier score file);
@@ -10626,7 +10626,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 08-audit/checks/HG9.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 08-audit/checks/HG9.py' in marketing-engine
  succeeded in 0ms:
      1	"""HG9 (CMD plus HUMAN): independent review done. Recompiles 08-audit/findings.jsonl from the review files and compares it with the file on
      2	disk, checks every package's Sol review is a complete read-only gpt-6.1-sol session with the transcript bytes on record, finds no open BLOCK,
@@ -10714,7 +10714,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n '"'^'"\\| HG[5-9]|HUMAN|empty|reproduc' 01-plan/RUBRIC.md; cat 03-pipelines/verify/daylib.py; sed -n '1,260p' 03-pipelines/verify/ctx.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n '"'^'"\\| HG[5-9]|HUMAN|empty|reproduc' 01-plan/RUBRIC.md; cat 03-pipelines/verify/daylib.py; sed -n '1,260p' 03-pipelines/verify/ctx.py" in marketing-engine
  succeeded in 0ms:
 13:- **Judge method codes.** `CMD` = a command in `08-audit/checks/<ID>.py`, run by `engine verify <ID>`. `FILE` = a file or schema check run by the same command. `PANEL` = the blind multi-model panel of SPEC section 6.3 (Sol, Carbon, Grok, fresh Opus, at least three families, Jev for yes/no). `HUMAN` = a signed decision record from a named person. `ASTRA` = GPT-6.2 Astra reads the evidence files and scores independently.
 14:- `engine verify --run acceptance-01 --all` starts from empty outputs, runs every check, and writes `A/score.json` and `A/scorecard.md` (ID, weight, command, input hashes, observed result, artefact paths, actor, UTC time, blocker). It writes a score even on failure and exits nonzero unless the run passes.
@@ -11137,7 +11137,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat 03-pipelines/verify/checklib.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 03-pipelines/verify/checklib.py' in marketing-engine
  succeeded in 0ms:
 """Shared helpers for the check files in 08-audit/checks/. Everything here reads; nothing writes engine data.
 
@@ -11583,7 +11583,7 @@ def panel_part(ctx, kind: str, label: str = "", *, examples=None, allow_frozen: 
     return (name, not bad, f"{len(evals)} packs authenticated; " + ("; ".join(bad[:4]) or "; ".join(notes[:4])))
 
 exec
-/bin/zsh -lc "python3 -B -c 'import json; from pathlib import Path; rows=[json.loads(s) for s in Path(\"08-audit/findings.jsonl\").read_text().splitlines() if s.strip()]; [print(x[\"id\"],x.get(\"status\"),x.get(\"title\"),\"\\n \",x.get(\"fix\",\"\")) for x in rows if any(\"HG\"+str(i)+\".py\" in x.get(\"file\", \"\") for i in range(5,10))]' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import json; from pathlib import Path; rows=[json.loads(s) for s in Path(\"08-audit/findings.jsonl\").read_text().splitlines() if s.strip()]; [print(x[\"id\"],x.get(\"status\"),x.get(\"title\"),\"\\n \",x.get(\"fix\",\"\")) for x in rows if any(\"HG\"+str(i)+\".py\" in x.get(\"file\", \"\") for i in range(5,10))]' " in marketing-engine
  succeeded in 0ms:
 P13-HGb-5.1 fixed Postable-file scan skips email, AEO and other text deliverables outside pages/ 
   The scan now also covers .eml, .html/.htm, .jsonld, .xml, .txt, .vtt and .srt anywhere under O (only the per-version review.html and the top-level planning calendar.html are internal). The run covers 237 files, all with a rights.json.
@@ -11669,7 +11669,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '1,250p' 03-pipelines/verify/runner.py; sed -n '1,190p' 03-pipelines/verify/findings.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '1,250p' 03-pipelines/verify/runner.py; sed -n '1,190p' 03-pipelines/verify/findings.py" in marketing-engine
  succeeded in 0ms:
 """The verify runner: rubric rows in, a score out. Nothing here is a judgement; it runs checks and adds up what they say.
 
@@ -12113,7 +12113,7 @@ def review_row(root: Path, package: str) -> dict:
 
 
 exec
-/bin/zsh -lc "rg -n 'def whisper_model|def ocr_gate|def rules|cache|mkdir|open\\(|write|subprocess|requests|http|post|spend' 03-pipelines/cut/common.py 03-pipelines/qc/checks.py 06-templates/motion/_tools/hg7.py 06-templates/motion/_tools/mb; cat 05-brand/brand.json; cat 07-outputs/acceptance-01/day01/v1/rights.json; cat assets/generated/broll-01/intent.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'def whisper_model|def ocr_gate|def rules|cache|mkdir|open\\(|write|subprocess|requests|http|post|spend' 03-pipelines/cut/common.py 03-pipelines/qc/checks.py 06-templates/motion/_tools/hg7.py 06-templates/motion/_tools/mb; cat 05-brand/brand.json; cat 07-outputs/acceptance-01/day01/v1/rights.json; cat assets/generated/broll-01/intent.json" in marketing-engine
  succeeded in 0ms:
 06-templates/motion/_tools/mb:8:  mb snap          write the five frames (0/25/50/75/100%) next to each block.html
 06-templates/motion/_tools/mb:19:import argparse, json, os, re, shutil, subprocess, sys, textwrap, hashlib
@@ -12309,7 +12309,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '89,122p' 03-pipelines/cut/common.py; sed -n '80,153p' 06-templates/motion/_tools/hg7.py; sed -n '629,666p' 03-pipelines/qc/checks.py; sed -n '245,370p' 03-pipelines/verify/ctx.py; sed -n '1,130p' 06-templates/motion/_tools/mb" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '89,122p' 03-pipelines/cut/common.py; sed -n '80,153p' 06-templates/motion/_tools/hg7.py; sed -n '629,666p' 03-pipelines/qc/checks.py; sed -n '245,370p' 03-pipelines/verify/ctx.py; sed -n '1,130p' 06-templates/motion/_tools/mb" in marketing-engine
  succeeded in 0ms:
     out["whisper-model"] = "large-v3-turbo"
     out["hyperframes"] = HF.split("@")[1]
@@ -12668,7 +12668,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'writ|mkdir|post|send|spend|subprocess|http' 03-pipelines/qc/tests; sed -n '1,180p' 03-pipelines/_lib/db.py; cat bin/engine" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'writ|mkdir|post|send|spend|subprocess|http' 03-pipelines/qc/tests; sed -n '1,180p' 03-pipelines/_lib/db.py; cat bin/engine" in marketing-engine
  succeeded in 0ms:
 03-pipelines/qc/tests/test_checks.py:171:        sim, multi = ck.repeat_stats([self.seg("L1-t1", "L1", "the first thing we built"), self.seg("L2-t1", "L2", "nothing posted without a person")])
 03-pipelines/qc/tests/test_checks.py:283:            subprocess_run = __import__("subprocess").run
@@ -12833,7 +12833,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'def (count|iter|writer_lock|table_path|__init__)|mkdir|touch|writer.lock' 03-pipelines/_lib/data.py; sed -n '1,145p' 03-pipelines/_lib/data.py; rg -n '\"file\".*(HG5|HG6|HG7|HG8|HG9|checklib.py|bin/engine)' 08-audit/findings.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'def (count|iter|writer_lock|table_path|__init__)|mkdir|touch|writer.lock' 03-pipelines/_lib/data.py; sed -n '1,145p' 03-pipelines/_lib/data.py; rg -n '\"file\".*(HG5|HG6|HG7|HG8|HG9|checklib.py|bin/engine)' 08-audit/findings.jsonl" in marketing-engine
  succeeded in 0ms:
 4:  * One writer at a time: an exclusive `flock` on data/.writer.lock covers check, repair and append.
 81:    def __init__(self) -> None:
@@ -13069,7 +13069,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '190,300p' 03-pipelines/verify/findings.py; cat 03-pipelines/verify/codegate.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '190,300p' 03-pipelines/verify/findings.py; cat 03-pipelines/verify/codegate.py" in marketing-engine
  succeeded in 0ms:
 
 
@@ -13529,41 +13529,41 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -B -c 'import json; from pathlib import Path; [print(p.stem, x.get(\"seconds\"), x.get(\"status\"), [(c.get(\"argv\"),c.get(\"rc\")) for c in x.get(\"commands\",[])]) for p in sorted(Path(\"08-audit/acceptance-01/checks\").glob(\"*.json\")) if (x:=json.loads(p.read_text())) and (x.get(\"seconds\") or 0)<=4]' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import json; from pathlib import Path; [print(p.stem, x.get(\"seconds\"), x.get(\"status\"), [(c.get(\"argv\"),c.get(\"rc\")) for c in x.get(\"commands\",[])]) for p in sorted(Path(\"08-audit/acceptance-01/checks\").glob(\"*.json\")) if (x:=json.loads(p.read_text())) and (x.get(\"seconds\") or 0)<=4]' " in marketing-engine
  succeeded in 0ms:
-A2 0.6 fail [(['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-rebuild-_jbbemdu', 'db', 'rebuild'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'db', 'scan'], 0)]
-A3 1.8 fail [(['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'manifest', 'verify', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/aeo/manifest.json'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'manifest', 'verify', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/manifest.json'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'manifest', 'verify', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/manifest.json'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'manifest', 'verify', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/manifest.json'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'manifest', 'verify', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/email/manifest.json'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'manifest', 'verify', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/intel/manifest.json'], 1), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'manifest', 'verify', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/learning/manifest.json'], 1), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'manifest', 'verify', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/manifest.json'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'manifest', 'verify', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/manifest.json'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'manifest', 'verify', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/manifest.json'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'manifest', 'verify', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/week/manifest.json'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'manifest', 'verify', '/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-ejtlaojc/r/07-outputs/acceptance-01/day01/v1/manifest.json'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'manifest', 'verify', '/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-ejtlaojc/r/07-outputs/acceptance-01/day01/v1/manifest.json'], 1)]
-A4 0.2 fail [(['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'assets', 'verify'], 0), (['git', '-c', 'init.defaultBranch=main', 'init', '-q', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-zt6zu5vg'], 0), (['git', '-C', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-zt6zu5vg', '-c', 'core.excludesFile=/dev/null', 'check-ignore', '-v', '--no-index', 'data/engine.sqlite'], 0), (['git', '-C', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-zt6zu5vg', '-c', 'core.excludesFile=/dev/null', 'check-ignore', '-v', '--no-index', 'assets/raw/day-01/x.mp4'], 0), (['git', '-C', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-zt6zu5vg', '-c', 'core.excludesFile=/dev/null', 'check-ignore', '-v', '--no-index', 'assets/renders/x/out.mp4'], 0), (['git', '-C', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-zt6zu5vg', '-c', 'core.excludesFile=/dev/null', 'check-ignore', '-v', '--no-index', '04-agents/judges/script/anchors-private/a.json'], 0), (['git', 'check-ignore', '-q', 'data/engine.sqlite'], 0), (['git', 'ls-files', '--', 'data/engine.sqlite'], 0), (['git', 'check-ignore', '-q', '04-agents/judges/script/anchors-private/x.json'], 0), (['git', 'ls-files', '--', '04-agents/judges/script/anchors-private/x.json'], 0), (['git', 'check-ignore', '-q', 'assets'], 0), (['git', 'ls-files', '--', 'assets'], 0)]
+A2 0.6 fail [(['marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-rebuild-_jbbemdu', 'db', 'rebuild'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'db', 'scan'], 0)]
+A3 1.8 fail [(['marketing-engine/bin/engine', '--root', 'marketing-engine', 'manifest', 'verify', 'marketing-engine/07-outputs/acceptance-01/aeo/manifest.json'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'manifest', 'verify', 'marketing-engine/07-outputs/acceptance-01/day01/v1/manifest.json'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'manifest', 'verify', 'marketing-engine/07-outputs/acceptance-01/day01/v2/manifest.json'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'manifest', 'verify', 'marketing-engine/07-outputs/acceptance-01/day01/v3/manifest.json'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'manifest', 'verify', 'marketing-engine/07-outputs/acceptance-01/email/manifest.json'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'manifest', 'verify', 'marketing-engine/07-outputs/acceptance-01/intel/manifest.json'], 1), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'manifest', 'verify', 'marketing-engine/07-outputs/acceptance-01/learning/manifest.json'], 1), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'manifest', 'verify', 'marketing-engine/07-outputs/acceptance-01/product/manifest.json'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'manifest', 'verify', 'marketing-engine/07-outputs/acceptance-01/product/v2/manifest.json'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'manifest', 'verify', 'marketing-engine/07-outputs/acceptance-01/stills/manifest.json'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'manifest', 'verify', 'marketing-engine/07-outputs/acceptance-01/week/manifest.json'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'manifest', 'verify', '/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-ejtlaojc/r/07-outputs/acceptance-01/day01/v1/manifest.json'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'manifest', 'verify', '/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-ejtlaojc/r/07-outputs/acceptance-01/day01/v1/manifest.json'], 1)]
+A4 0.2 fail [(['marketing-engine/bin/engine', '--root', 'marketing-engine', 'assets', 'verify'], 0), (['git', '-c', 'init.defaultBranch=main', 'init', '-q', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-zt6zu5vg'], 0), (['git', '-C', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-zt6zu5vg', '-c', 'core.excludesFile=/dev/null', 'check-ignore', '-v', '--no-index', 'data/engine.sqlite'], 0), (['git', '-C', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-zt6zu5vg', '-c', 'core.excludesFile=/dev/null', 'check-ignore', '-v', '--no-index', 'assets/raw/day-01/x.mp4'], 0), (['git', '-C', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-zt6zu5vg', '-c', 'core.excludesFile=/dev/null', 'check-ignore', '-v', '--no-index', 'assets/renders/x/out.mp4'], 0), (['git', '-C', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a4-git-zt6zu5vg', '-c', 'core.excludesFile=/dev/null', 'check-ignore', '-v', '--no-index', '04-agents/judges/script/anchors-private/a.json'], 0), (['git', 'check-ignore', '-q', 'data/engine.sqlite'], 0), (['git', 'ls-files', '--', 'data/engine.sqlite'], 0), (['git', 'check-ignore', '-q', '04-agents/judges/script/anchors-private/x.json'], 0), (['git', 'ls-files', '--', '04-agents/judges/script/anchors-private/x.json'], 0), (['git', 'check-ignore', '-q', 'assets'], 0), (['git', 'ls-files', '--', 'assets'], 0)]
 B2 0.3 fail [(['uv', 'run', '--no-project', '--python', '3.12', '--with', 'pytest', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '08-audit/gate-tests/b2'], 0)]
 B3 1.0 fail [(['uv', 'run', '--no-project', '--python', '3.12', '--with', 'pytest', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '08-audit/gate-tests/b3'], 0)]
 B4 0.8 fail [(['uv', 'run', '--no-project', '--python', '3.12', '--with', 'pytest', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '08-audit/gate-tests/b4'], 0)]
-B5 1.4 fail [(['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'audit', 'verify', '--both'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 1), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 1), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 1), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 1), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 1), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 1), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 1), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-spend-72ifxncc', 'gate', 'spend', '--vendor', 'deepseek', '--unit', 'usd', '--amount', '0.01', '--purpose', 'b5 in-cap control (dry run)'], 1), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-spend-72ifxncc', 'gate', 'spend', '--vendor', 'deepseek', '--unit', 'usd', '--amount', '1000', '--purpose', 'b5 over-cap probe', '--execute'], 1), (['uv', 'run', '--no-project', '--python', '3.12', '--with', 'pytest', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '08-audit/gate-tests/b5'], 0)]
-C1 0.9 fail [(['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'intel', 'verify-planted', '--out', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c1-fnnslp2h/planted-test.json'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'intel', 'stats'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'test', '--only', 'intel'], 0)]
-C2 2.2 fail [(['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'script', 'lint'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'script', 'verify-planted'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'test', '--only', 'script'], 0)]
-C3 0.2 fail [(['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'plan', 'check'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'test', '--only', 'plan'], 0)]
-C4 3.9 fail [(['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'links', 'check', '--out', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c4-_dlcutdu/link-check.json'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'test', '--only', 'digest'], 0)]
-D4 3.3 fail [(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '0.5', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=1080:1000:0:480,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/h0.5.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/h0.5.png', '-', '--psm', '6'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '1.0', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=1080:1000:0:480,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/h1.0.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/h1.0.png', '-', '--psm', '6'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '1.5', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=1080:1000:0:480,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/h1.5.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/h1.5.png', '-', '--psm', '6'], 0), (['ffmpeg', '-nostdin', '-hide_banner', '-t', '1.5', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-vn', '-af', 'silencedetect=n=-35dB:d=0.05', '-f', 'null', '-'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '2.5', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc2.5.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc2.5.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '2.5', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn2.5.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn2.5.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '5.0', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc5.0.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc5.0.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '5.0', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn5.0.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn5.0.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '10.0', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc10.0.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc10.0.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '10.0', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn10.0.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn10.0.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '15.0', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc15.0.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc15.0.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '15.0', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn15.0.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn15.0.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-sseof', '-0.2', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=1080:1000:0:480,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/e0.2.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/e0.2.png', '-', '--psm', '6'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-sseof', '-0.4', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=1080:1000:0:480,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/e0.4.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/e0.4.png', '-', '--psm', '6'], 0), (['ffmpeg', '-nostdin', '-hide_banner', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'signalstats,metadata=print:key=lavfi.signalstats.YAVG', '-f', 'null', '-'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '0.1', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'scale=640:-1', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/jev-first.png'], 0)]
-D5 0.5 fail [(['ffmpeg', '-nostats', '-hide_banner', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], 0), (['ffmpeg', '-nostats', '-hide_banner', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], 0), (['ffmpeg', '-nostats', '-hide_banner', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4', '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], 0), (['ffmpeg', '-nostats', '-hide_banner', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4', '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], 0), (['ffmpeg', '-nostats', '-hide_banner', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4', '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], 0), (['ffmpeg', '-nostats', '-hide_banner', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4', '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], 0)]
+B5 1.4 fail [(['marketing-engine/bin/engine', '--root', 'marketing-engine', 'audit', 'verify', '--both'], 0), (['marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 0), (['marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 1), (['marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 1), (['marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 1), (['marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 1), (['marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 1), (['marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 1), (['marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-7mpodj9p', 'audit', 'verify'], 1), (['marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-spend-72ifxncc', 'gate', 'spend', '--vendor', 'deepseek', '--unit', 'usd', '--amount', '0.01', '--purpose', 'b5 in-cap control (dry run)'], 1), (['marketing-engine/bin/engine', '--root', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/b5-spend-72ifxncc', 'gate', 'spend', '--vendor', 'deepseek', '--unit', 'usd', '--amount', '1000', '--purpose', 'b5 over-cap probe', '--execute'], 1), (['uv', 'run', '--no-project', '--python', '3.12', '--with', 'pytest', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '08-audit/gate-tests/b5'], 0)]
+C1 0.9 fail [(['marketing-engine/bin/engine', '--root', 'marketing-engine', 'intel', 'verify-planted', '--out', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c1-fnnslp2h/planted-test.json'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'intel', 'stats'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'test', '--only', 'intel'], 0)]
+C2 2.2 fail [(['marketing-engine/bin/engine', '--root', 'marketing-engine', 'script', 'lint'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'script', 'verify-planted'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'test', '--only', 'script'], 0)]
+C3 0.2 fail [(['marketing-engine/bin/engine', '--root', 'marketing-engine', 'plan', 'check'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'test', '--only', 'plan'], 0)]
+C4 3.9 fail [(['marketing-engine/bin/engine', '--root', 'marketing-engine', 'links', 'check', '--out', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c4-_dlcutdu/link-check.json'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'test', '--only', 'digest'], 0)]
+D4 3.3 fail [(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '0.5', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=1080:1000:0:480,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/h0.5.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/h0.5.png', '-', '--psm', '6'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '1.0', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=1080:1000:0:480,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/h1.0.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/h1.0.png', '-', '--psm', '6'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '1.5', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=1080:1000:0:480,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/h1.5.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/h1.5.png', '-', '--psm', '6'], 0), (['ffmpeg', '-nostdin', '-hide_banner', '-t', '1.5', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-vn', '-af', 'silencedetect=n=-35dB:d=0.05', '-f', 'null', '-'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '2.5', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc2.5.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc2.5.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '2.5', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn2.5.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn2.5.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '5.0', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc5.0.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc5.0.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '5.0', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn5.0.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn5.0.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '10.0', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc10.0.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc10.0.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '10.0', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn10.0.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn10.0.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '15.0', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc15.0.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dc15.0.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '15.0', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=170:50:132:300,scale=1020:-1,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn15.0.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/dn15.0.png', '-', '--psm', '7'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-sseof', '-0.2', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=1080:1000:0:480,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/e0.2.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/e0.2.png', '-', '--psm', '6'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-sseof', '-0.4', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'crop=1080:1000:0:480,format=gray,negate', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/e0.4.png'], 0), (['/opt/homebrew/bin/tesseract', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/e0.4.png', '-', '--psm', '6'], 0), (['ffmpeg', '-nostdin', '-hide_banner', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'signalstats,metadata=print:key=lavfi.signalstats.YAVG', '-f', 'null', '-'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', '0.1', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-frames:v', '1', '-vf', 'scale=640:-1', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d4-scd0l3dv/jev-first.png'], 0)]
+D5 0.5 fail [(['ffmpeg', '-nostats', '-hide_banner', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], 0), (['ffmpeg', '-nostats', '-hide_banner', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], 0), (['ffmpeg', '-nostats', '-hide_banner', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4', '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], 0), (['ffmpeg', '-nostats', '-hide_banner', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v2/final-9x16.mp4', '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], 0), (['ffmpeg', '-nostats', '-hide_banner', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4', '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], 0), (['ffmpeg', '-nostats', '-hide_banner', '-i', 'marketing-engine/07-outputs/acceptance-01/day01/v3/final-9x16.mp4', '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], 0)]
 D8 2.5 fail [(['uv', 'run', '--no-project', '--python', '3.12', '--with', 'pytest', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '03-pipelines/cut/tests'], 0)]
-F2 3.9 fail [(['ffprobe', '-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-01.png'], 0), (['ffprobe', '-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-02.png'], 0), (['ffprobe', '-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-03.png'], 0), (['/opt/homebrew/bin/tesseract', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-01.png', '-', '--psm', '11', 'tsv'], 0), (['/opt/homebrew/bin/tesseract', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-02.png', '-', '--psm', '11', 'tsv'], 0), (['/opt/homebrew/bin/tesseract', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-03.png', '-', '--psm', '11', 'tsv'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-01.png', '-vf', 'scale=180:320:flags=bicubic,scale=360:640:flags=bicubic', '-frames:v', '1', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-jueyclls/cover-01-180x320.png'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-01.png', '-vf', 'crop=1080:1350:0:285,scale=160:200:flags=bicubic,scale=320:400:flags=bicubic', '-frames:v', '1', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-jueyclls/cover-01-thumb160.png'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-02.png', '-vf', 'scale=180:320:flags=bicubic,scale=360:640:flags=bicubic', '-frames:v', '1', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-jueyclls/cover-02-180x320.png'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-02.png', '-vf', 'crop=1080:1350:0:285,scale=160:200:flags=bicubic,scale=320:400:flags=bicubic', '-frames:v', '1', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-jueyclls/cover-02-thumb160.png'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-03.png', '-vf', 'scale=180:320:flags=bicubic,scale=360:640:flags=bicubic', '-frames:v', '1', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-jueyclls/cover-03-180x320.png'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/stills/cover-03.png', '-vf', 'crop=1080:1350:0:285,scale=160:200:flags=bicubic,scale=320:400:flags=bicubic', '-frames:v', '1', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-jueyclls/cover-03-thumb160.png'], 0)]
-H1 0.9 fail [(['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'measure', 'verify', '--rehearsal'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'test', '--only', 'measure'], 0)]
-H2 0.8 fail [(['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'test', '--only', 'learn'], 0)]
-HG1 1.2 fail [(['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', '--help'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'gate', '--help'], 0), (['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'gate', 'scan'], 1), (['python3', '-c', 'import os, json; print(json.dumps(sorted(os.environ)))'], 0)]
+F2 3.9 fail [(['ffprobe', '-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', 'marketing-engine/07-outputs/acceptance-01/stills/cover-01.png'], 0), (['ffprobe', '-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', 'marketing-engine/07-outputs/acceptance-01/stills/cover-02.png'], 0), (['ffprobe', '-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', 'marketing-engine/07-outputs/acceptance-01/stills/cover-03.png'], 0), (['/opt/homebrew/bin/tesseract', 'marketing-engine/07-outputs/acceptance-01/stills/cover-01.png', '-', '--psm', '11', 'tsv'], 0), (['/opt/homebrew/bin/tesseract', 'marketing-engine/07-outputs/acceptance-01/stills/cover-02.png', '-', '--psm', '11', 'tsv'], 0), (['/opt/homebrew/bin/tesseract', 'marketing-engine/07-outputs/acceptance-01/stills/cover-03.png', '-', '--psm', '11', 'tsv'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', 'marketing-engine/07-outputs/acceptance-01/stills/cover-01.png', '-vf', 'scale=180:320:flags=bicubic,scale=360:640:flags=bicubic', '-frames:v', '1', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-jueyclls/cover-01-180x320.png'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', 'marketing-engine/07-outputs/acceptance-01/stills/cover-01.png', '-vf', 'crop=1080:1350:0:285,scale=160:200:flags=bicubic,scale=320:400:flags=bicubic', '-frames:v', '1', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-jueyclls/cover-01-thumb160.png'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', 'marketing-engine/07-outputs/acceptance-01/stills/cover-02.png', '-vf', 'scale=180:320:flags=bicubic,scale=360:640:flags=bicubic', '-frames:v', '1', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-jueyclls/cover-02-180x320.png'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', 'marketing-engine/07-outputs/acceptance-01/stills/cover-02.png', '-vf', 'crop=1080:1350:0:285,scale=160:200:flags=bicubic,scale=320:400:flags=bicubic', '-frames:v', '1', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-jueyclls/cover-02-thumb160.png'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', 'marketing-engine/07-outputs/acceptance-01/stills/cover-03.png', '-vf', 'scale=180:320:flags=bicubic,scale=360:640:flags=bicubic', '-frames:v', '1', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-jueyclls/cover-03-180x320.png'], 0), (['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', 'marketing-engine/07-outputs/acceptance-01/stills/cover-03.png', '-vf', 'crop=1080:1350:0:285,scale=160:200:flags=bicubic,scale=320:400:flags=bicubic', '-frames:v', '1', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/f2-jueyclls/cover-03-thumb160.png'], 0)]
+H1 0.9 fail [(['marketing-engine/bin/engine', '--root', 'marketing-engine', 'measure', 'verify', '--rehearsal'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'test', '--only', 'measure'], 0)]
+H2 0.8 fail [(['marketing-engine/bin/engine', '--root', 'marketing-engine', 'test', '--only', 'learn'], 0)]
+HG1 1.2 fail [(['marketing-engine/bin/engine', '--root', 'marketing-engine', '--help'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'gate', '--help'], 0), (['marketing-engine/bin/engine', '--root', 'marketing-engine', 'gate', 'scan'], 1), (['python3', '-c', 'import os, json; print(json.dumps(sorted(os.environ)))'], 0)]
 HG2 3.0 fail [(['uv', 'run', '--no-project', '--python', '3.12', '--with', 'pytest', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '-rA', '08-audit/gate-tests/b2'], 0), (['uv', 'run', '--no-project', '--python', '3.12', '--with', 'pytest', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '-rA', '08-audit/gate-tests/b2'], 0), (['uv', 'run', '--no-project', '--python', '3.12', '--with', 'pytest', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '-rA', '08-audit/gate-tests/b3'], 0), (['uv', 'run', '--no-project', '--python', '3.12', '--with', 'pytest', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '-rA', '08-audit/gate-tests/b3'], 0), (['uv', 'run', '--no-project', '--python', '3.12', '--with', 'pytest', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '-rA', '08-audit/gate-tests/b4'], 0), (['uv', 'run', '--no-project', '--python', '3.12', '--with', 'pytest', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '-rA', '08-audit/gate-tests/b4'], 0), (['uv', 'run', '--no-project', '--python', '3.12', 'python', '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/hg2-tiyk31op/probe.py'], 0)]
-HG4 0.8 fail [(['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine', '--root', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine', 'models', 'audit'], 0), (['python3', '-c', "import os, json; print(json.dumps(sorted(k for k in os.environ if k in ('ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'ANTHROPIC_AUTH_TOKEN'))))"], 0)]
+HG4 0.8 fail [(['marketing-engine/bin/engine', '--root', 'marketing-engine', 'models', 'audit'], 0), (['python3', '-c', "import os, json; print(json.dumps(sorted(k for k in os.environ if k in ('ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'ANTHROPIC_AUTH_TOKEN'))))"], 0)]
 HG5 0.1 fail []
 HG9 0.2 fail []
 I2 0.0 fail []
 I3 0.6 fail [(['uv', 'run', '--no-project', '--python', '3.12', '--with', 'pytest', 'python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '08-audit/gate-tests/b3'], 0)]
 I4 1.0 fail []
-K1 3.2 fail [(['git', '--no-optional-locks', '-C', '/Users/zero-suminc./projects/tools/third-party/OpenMausBot', 'rev-parse', 'HEAD'], 0), (['git', '--no-optional-locks', '-C', '/Users/zero-suminc./projects/tools/third-party/OpenMausBot', 'status', '--porcelain'], 0), (['ps', '-axo', 'pid=,command='], 0), (['lsof', '-nP', '-iTCP:18899', '-sTCP:LISTEN'], 1), (['tailscale', 'serve', 'status'], 0), (['grep', '-rIli', 'openmausbot', 'bin', '03-pipelines', '04-agents', '05-brand', '06-templates', '02-stack/launchd'], 0), (['uv', 'python', 'find', '--offline', '3.12'], 0), (['/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12', '-B', '-m', 'unittest', 'discover', '-s', '02-stack/openmausbot/tests'], 0)]
+K1 3.2 fail [(['git', '--no-optional-locks', '-C', '/Users/zerosum1/projects/tools/third-party/OpenMausBot', 'rev-parse', 'HEAD'], 0), (['git', '--no-optional-locks', '-C', '/Users/zerosum1/projects/tools/third-party/OpenMausBot', 'status', '--porcelain'], 0), (['ps', '-axo', 'pid=,command='], 0), (['lsof', '-nP', '-iTCP:18899', '-sTCP:LISTEN'], 1), (['tailscale', 'serve', 'status'], 0), (['grep', '-rIli', 'openmausbot', 'bin', '03-pipelines', '04-agents', '05-brand', '06-templates', '02-stack/launchd'], 0), (['uv', 'python', 'find', '--offline', '3.12'], 0), (['/Users/zerosum1/.local/share/mise/installs/python/3.12.13/bin/python3.12', '-B', '-m', 'unittest', 'discover', '-s', '02-stack/openmausbot/tests'], 0)]
 
 hook: PreToolUse
 hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "ls -ld /tmp; sed -n '365,430p' 03-pipelines/_lib/data.py; cat 08-audit/checks/A1.py 08-audit/checks/A2.py 08-audit/checks/A3.py 08-audit/checks/A4.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "ls -ld /tmp; sed -n '365,430p' 03-pipelines/_lib/data.py; cat 08-audit/checks/A1.py 08-audit/checks/A2.py 08-audit/checks/A3.py 08-audit/checks/A4.py" in marketing-engine
  succeeded in 0ms:
 lrwxr-xr-x@ 1 root  wheel  11 Jun 24 19:29 /tmp -> private/tmp
 
@@ -14315,7 +14315,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -B -c 'import sys, importlib.util, re; from pathlib import Path; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); spec=importlib.util.spec_from_file_location(\"review_HG7\", \"08-audit/checks/HG7.py\"); h=importlib.util.module_from_spec(spec); spec.loader.exec_module(h); print(\"false name hit:\",h.name_in(\"We improved the workflow.\",[\"Flow\"])); [print(\"price:\",repr(t),\"detected:\",bool(h.PRICE.search(t))) for t in (\"USD 29\", \"29 dollars\", \"twenty nine dollars per month\", \""'$29", "29 per month", "29/mo")]; print("numeric cue lost:",repr(h.vtt_text("WEBVTT'"\\n\\n00:00:00.000 --> 00:00:01.000\\n29\\n\\n00:00:01.000 --> 00:00:02.000\\ndollars per month\"))); spec6=importlib.util.spec_from_file_location(\"review_HG6\", \"08-audit/checks/HG6.py\"); s=importlib.util.module_from_spec(spec6); spec6.loader.exec_module(s); decl=\"Recorded footage of a consenting presenter; a real recorded voice.\"; filmed=bool(re.search(r\"\\b(founder|person|people|speaker|presenter|host)\\b["'^.;]{0,40}'"\\b(recorded|filmed|on camera)\\b\", decl, re.I)) and not re.search(r\"\\bno (person|people|one)\\b["'^.;]{0,20}(recorded|filmed)",decl,re.I); print("real consenting presenter chooses any-person prohibition:",not filmed); h2={"job_id":"new-job","credits":"","prompt":" "}; print("additional-clip missing cost and blank prompt accepted:",bool(h2.get("job_id") and h2.get("credits") is not None and h2.get("prompt")))'"' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import sys, importlib.util, re; from pathlib import Path; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); spec=importlib.util.spec_from_file_location(\"review_HG7\", \"08-audit/checks/HG7.py\"); h=importlib.util.module_from_spec(spec); spec.loader.exec_module(h); print(\"false name hit:\",h.name_in(\"We improved the workflow.\",[\"Flow\"])); [print(\"price:\",repr(t),\"detected:\",bool(h.PRICE.search(t))) for t in (\"USD 29\", \"29 dollars\", \"twenty nine dollars per month\", \""'$29", "29 per month", "29/mo")]; print("numeric cue lost:",repr(h.vtt_text("WEBVTT'"\\n\\n00:00:00.000 --> 00:00:01.000\\n29\\n\\n00:00:01.000 --> 00:00:02.000\\ndollars per month\"))); spec6=importlib.util.spec_from_file_location(\"review_HG6\", \"08-audit/checks/HG6.py\"); s=importlib.util.module_from_spec(spec6); spec6.loader.exec_module(s); decl=\"Recorded footage of a consenting presenter; a real recorded voice.\"; filmed=bool(re.search(r\"\\b(founder|person|people|speaker|presenter|host)\\b["'^.;]{0,40}'"\\b(recorded|filmed|on camera)\\b\", decl, re.I)) and not re.search(r\"\\bno (person|people|one)\\b["'^.;]{0,20}(recorded|filmed)",decl,re.I); print("real consenting presenter chooses any-person prohibition:",not filmed); h2={"job_id":"new-job","credits":"","prompt":" "}; print("additional-clip missing cost and blank prompt accepted:",bool(h2.get("job_id") and h2.get("credits") is not None and h2.get("prompt")))'"' " in marketing-engine
  succeeded in 0ms:
 false name hit: True
 price: 'USD 29' detected: False
@@ -14333,7 +14333,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -B -c 'import ast; from pathlib import Path; paths=[\"08-audit/checks/HG5.py\",\"08-audit/checks/HG6.py\",\"08-audit/checks/HG7.py\",\"08-audit/checks/HG8.py\",\"08-audit/checks/HG9.py\"]; [ast.parse(Path(p).read_text(),filename=p) for p in paths]; print(\"All five files parse.\"); import sys,importlib.util; from unittest.mock import patch; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from verify.ctx import Ctx, Shared; spec=importlib.util.spec_from_file_location(\"review_HG9\",paths[-1]); h=importlib.util.module_from_spec(spec); spec.loader.exec_module(h); s=Shared(Path.cwd(),\"readonly-review\"); s.dec={\"HG9-findings-accepted\":{\"state\":\"recorded\"}}; c=Ctx(s,\"HG9\"); print(\"HG9 HUMAN with recorded state:\",h.checklib_human(c,[(\"machine check\",True,\"\")])); s.close()' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import ast; from pathlib import Path; paths=[\"08-audit/checks/HG5.py\",\"08-audit/checks/HG6.py\",\"08-audit/checks/HG7.py\",\"08-audit/checks/HG8.py\",\"08-audit/checks/HG9.py\"]; [ast.parse(Path(p).read_text(),filename=p) for p in paths]; print(\"All five files parse.\"); import sys,importlib.util; from unittest.mock import patch; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from verify.ctx import Ctx, Shared; spec=importlib.util.spec_from_file_location(\"review_HG9\",paths[-1]); h=importlib.util.module_from_spec(spec); spec.loader.exec_module(h); s=Shared(Path.cwd(),\"readonly-review\"); s.dec={\"HG9-findings-accepted\":{\"state\":\"recorded\"}}; c=Ctx(s,\"HG9\"); print(\"HG9 HUMAN with recorded state:\",h.checklib_human(c,[(\"machine check\",True,\"\")])); s.close()' " in marketing-engine
  succeeded in 0ms:
 All five files parse.
 HG9 HUMAN with recorded state: {'passed': True, 'observed': 'ok machine check ()', 'parts': [{'name': 'machine check', 'ok': True, 'detail': ''}]}
@@ -14350,12 +14350,12 @@ with patch.object(checklib,\"tempdir\",return_value=Path(\"/tmp/unused-review-hg
 print(\"HG6 with only external measurement stubs passes:\",r[\"passed\"])
 print(\"failed parts:\",[p for p in r[\"parts\"] if not p[\"ok\"]])
 print(\"fresh visual sources:\",sorted(set(scans)))
-print(\"existing uninspected outputs:\",[str(p) for sub in (\"product\",\"stills\") for p in c.path(h.O).joinpath(sub).rglob(\"*\") if p.suffix in (\".mp4\",\".png\") and p.is_file()][:10]); s.close()' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+print(\"existing uninspected outputs:\",[str(p) for sub in (\"product\",\"stills\") for p in c.path(h.O).joinpath(sub).rglob(\"*\") if p.suffix in (\".mp4\",\".png\") and p.is_file()][:10]); s.close()' " in marketing-engine
  succeeded in 0ms:
 HG6 with only external measurement stubs passes: True
 failed parts: []
-fresh visual sources: ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/generated/broll-01/clip.mp4', '07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '07-outputs/acceptance-01/day01/v2/final-9x16.mp4', '07-outputs/acceptance-01/day01/v3/final-9x16.mp4']
-existing uninspected outputs: ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/proxy-1x1.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/proxy-9x16.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/proxy-16x9.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/proxy-1x1.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/product/v2/proxy-9x16.mp4']
+fresh visual sources: ['marketing-engine/assets/generated/broll-01/clip.mp4', '07-outputs/acceptance-01/day01/v1/final-9x16.mp4', '07-outputs/acceptance-01/day01/v2/final-9x16.mp4', '07-outputs/acceptance-01/day01/v3/final-9x16.mp4']
+existing uninspected outputs: ['marketing-engine/07-outputs/acceptance-01/product/vertical-9x16.mp4', 'marketing-engine/07-outputs/acceptance-01/product/proxy-1x1.mp4', 'marketing-engine/07-outputs/acceptance-01/product/film-16x9.mp4', 'marketing-engine/07-outputs/acceptance-01/product/proxy-9x16.mp4', 'marketing-engine/07-outputs/acceptance-01/product/film-1x1.mp4', 'marketing-engine/07-outputs/acceptance-01/product/proxy-16x9.mp4', 'marketing-engine/07-outputs/acceptance-01/product/v2/vertical-9x16.mp4', 'marketing-engine/07-outputs/acceptance-01/product/v2/proxy-1x1.mp4', 'marketing-engine/07-outputs/acceptance-01/product/v2/film-16x9.mp4', 'marketing-engine/07-outputs/acceptance-01/product/v2/proxy-9x16.mp4']
 
 hook: PreToolUse
 hook: PreToolUse
@@ -14365,7 +14365,7 @@ exec
 /bin/zsh -lc "python3 -B -c 'import sys,importlib.util; from pathlib import Path; from unittest.mock import patch; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from verify.ctx import Ctx,Shared; spec=importlib.util.spec_from_file_location(\"review_HG5\",\"08-audit/checks/HG5.py\"); h=importlib.util.module_from_spec(spec); spec.loader.exec_module(h); s=Shared(Path.cwd(),\"read-only-probe\"); c=Ctx(s,\"HG5\"); rj={\"inputs\":[\"assets/audio/product-bed-25s.m4a\"],\"source\":\"Higgsfield\",\"licence\":\"owned\",\"scope\":\"posting\",\"ai_disclosure\":\"generated clip\",\"job_ids\":[\"\"]}; c.json=lambda rel,default=None:rj if str(rel).endswith(\"rights.json\") else {\"rights\":rj}; c.text=lambda *a,**k:\"Rights:\"; p=c.path(h.O+\"/day01/v1/final.mp4\")
 with patch.object(Path,\"rglob\",return_value=iter([p])),patch.object(Path,\"is_file\",return_value=True),patch.object(h.daylib,\"versions\",return_value=[\"v1\",\"v2\"]):
  r=h.run(c)
-print(\"HG5 empty-string job ID accepted:\",r[\"passed\"]); print(\"failed parts:\",[p for p in r[\"parts\"] if not p[\"ok\"]]); s.close()' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+print(\"HG5 empty-string job ID accepted:\",r[\"passed\"]); print(\"failed parts:\",[p for p in r[\"parts\"] if not p[\"ok\"]]); s.close()' " in marketing-engine
  succeeded in 0ms:
 HG5 empty-string job ID accepted: True
 failed parts: []
@@ -14384,7 +14384,7 @@ def changed(rel,default=None):
 c.json=changed
 with patch.object(checklib,\"tempdir\",return_value=Path(\"/tmp/unused-review-hg6\")),patch.object(checklib,\"rmtree\"),patch.object(h,\"_grab\",return_value=True),patch.object(checklib,\"probe\",return_value={\"streams\":[{\"codec_type\":\"video\"}],\"format\":{\"duration\":\"5\"}}),patch.object(checklib,\"jev_noul\",side_effect=lambda images,qs:{k:0.0 for k in qs}):
  r=h.run(c)
-print(\"HG6 product manifest with empty cost and whitespace prompt passes:\",r[\"passed\"]); print([p for p in r[\"parts\"] if not p[\"ok\"]]); s.close()' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+print(\"HG6 product manifest with empty cost and whitespace prompt passes:\",r[\"passed\"]); print([p for p in r[\"parts\"] if not p[\"ok\"]]); s.close()' " in marketing-engine
  succeeded in 0ms:
 HG6 product manifest with empty cost and whitespace prompt passes: True
 []
@@ -14394,10 +14394,10 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -B -c 'import sys,importlib.util,re; from pathlib import Path; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); spec=importlib.util.spec_from_file_location(\"review_HG5\",\"08-audit/checks/HG5.py\"); h=importlib.util.module_from_spec(spec); spec.loader.exec_module(h); sc=\"internal rehearsal; may be posted publicly\"; bad=not re.search(r\"\\bnot\\b["'^.]*'"\\b(post|posted|posting|postable|publish)|\\binternal\\b|\\bnever posted\\b\",sc,re.I) or bool(h.POSITIVE.search(sc)); print(\"HG5 contradictory rehearsal scope flagged:\",bool(bad)); print(\"HG5 allowed glob input matches only directories:\",[str(p) for p in Path.cwd().glob(\"assets/raw/day-0*\")])' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import sys,importlib.util,re; from pathlib import Path; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); spec=importlib.util.spec_from_file_location(\"review_HG5\",\"08-audit/checks/HG5.py\"); h=importlib.util.module_from_spec(spec); spec.loader.exec_module(h); sc=\"internal rehearsal; may be posted publicly\"; bad=not re.search(r\"\\bnot\\b["'^.]*'"\\b(post|posted|posting|postable|publish)|\\binternal\\b|\\bnever posted\\b\",sc,re.I) or bool(h.POSITIVE.search(sc)); print(\"HG5 contradictory rehearsal scope flagged:\",bool(bad)); print(\"HG5 allowed glob input matches only directories:\",[str(p) for p in Path.cwd().glob(\"assets/raw/day-0*\")])' " in marketing-engine
  succeeded in 0ms:
 HG5 contradictory rehearsal scope flagged: False
-HG5 allowed glob input matches only directories: ['/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/assets/raw/day-01']
+HG5 allowed glob input matches only directories: ['marketing-engine/assets/raw/day-01']
 
 hook: PreToolUse
 hook: PreToolUse
@@ -14407,7 +14407,7 @@ exec
 /bin/zsh -lc "python3 -B -c 'import sys,importlib.util; from pathlib import Path; from unittest.mock import patch; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from verify.ctx import Ctx,Shared,Cmd; from verify import checklib,index,vrubric; from _lib import db; spec=importlib.util.spec_from_file_location(\"review_HG8\",\"08-audit/checks/HG8.py\"); h=importlib.util.module_from_spec(spec); spec.loader.exec_module(h); s=Shared(Path.cwd(),\"read-only-probe\"); s.started=\"2026-11-19T00:00:00Z\"; s.rows=vrubric.load(Path.cwd()); s.cleared=[]; s.db_rebuild={\"rc\":0}; s.results={r.id:{\"run_id\":s.run_id,\"checked_at\":s.started,\"seconds\":5.0,\"would_pass_without_code_gate\":True,\"passed\":True} for r in s.rows if r.id not in (\"HG8\",\"HG9\",\"HG3\",\"I4\")}; c=Ctx(s,\"HG8\"); c.A=Path(\"/tmp/unused-hg8-a\"); c.json=lambda rel,default=None:{\"o_digest\":\"digest\",\"file_count\":123}; c.engine=lambda *args,**kw:Cmd(list(args),0,\"{\\\"counts_equal\\\":true,\\\"differences\\\":[]}\",0); counts={(\"table\"+str(i),False):1 for i in range(24)}
 with patch.object(checklib,\"tempdir\",return_value=Path(\"/tmp/unused-review-hg8\")),patch.object(checklib,\"rmtree\"),patch.object(h.shutil,\"copytree\"),patch.object(db,\"rebuild\",return_value={\"skipped_lines\":0,\"rows_live\":24,\"rows_rehearsal\":0}),patch.object(h,\"jsonl_counts\",return_value=counts),patch.object(h,\"db_counts\",return_value=counts),patch.object(index,\"digest_of_outputs\",return_value=\"digest\"):
  r=h.run(c)
-print(\"HG8 with every correct first-pass check taking 5 seconds passes:\",r[\"passed\"]); print(\"failing parts:\",[p for p in r[\"parts\"] if not p[\"ok\"]]); s.close()' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+print(\"HG8 with every correct first-pass check taking 5 seconds passes:\",r[\"passed\"]); print(\"failing parts:\",[p for p in r[\"parts\"] if not p[\"ok\"]]); s.close()' " in marketing-engine
  succeeded in 0ms:
 HG8 with every correct first-pass check taking 5 seconds passes: False
 failing parts: [{'name': 'a second pass of the cheap checks (4 seconds or less each, up to 8), run with fresh command state (no cached result) and an empty audit folder, gives the same verdict and the same sub-checks, with the same results, as the first pass (detail text may carry a live count)', 'ok': False, 'detail': '0 re-run (); differences []'}]
@@ -14417,7 +14417,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -B -c 'import subprocess; make=subprocess.run([\"ffmpeg\",\"-nostdin\",\"-v\",\"error\",\"-f\",\"lavfi\",\"-i\",\"color=c=black:s=32x32:r=30:d=20\",\"-c:v\",\"libx264\",\"-pix_fmt\",\"yuv420p\",\"-movflags\",\"frag_keyframe+empty_moov\",\"-f\",\"mp4\",\"pipe:1\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True); grab=subprocess.run([\"ffmpeg\",\"-nostdin\",\"-v\",\"error\",\"-ss\",\"20.00\",\"-i\",\"pipe:0\",\"-frames:v\",\"1\",\"-vf\",\"scale=640:-1\",\"-f\",\"image2pipe\",\"-vcodec\",\"png\",\"pipe:1\"],input=make.stdout,stdout=subprocess.PIPE,stderr=subprocess.PIPE); print(\"Actual ffmpeg: valid 20 s video; extract at 20.00 s:\",{\"exit\":grab.returncode,\"frame_bytes\":len(grab.stdout),\"stderr\":grab.stderr.decode()[-120:]}); grab2=subprocess.run([\"ffmpeg\",\"-nostdin\",\"-v\",\"error\",\"-ss\",\"19.00\",\"-i\",\"pipe:0\",\"-frames:v\",\"1\",\"-vf\",\"scale=640:-1\",\"-f\",\"image2pipe\",\"-vcodec\",\"png\",\"pipe:1\"],input=make.stdout,stdout=subprocess.PIPE,stderr=subprocess.PIPE); print(\"Control at 19.00 s:\",{\"exit\":grab2.returncode,\"frame_bytes\":len(grab2.stdout)})' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import subprocess; make=subprocess.run([\"ffmpeg\",\"-nostdin\",\"-v\",\"error\",\"-f\",\"lavfi\",\"-i\",\"color=c=black:s=32x32:r=30:d=20\",\"-c:v\",\"libx264\",\"-pix_fmt\",\"yuv420p\",\"-movflags\",\"frag_keyframe+empty_moov\",\"-f\",\"mp4\",\"pipe:1\"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True); grab=subprocess.run([\"ffmpeg\",\"-nostdin\",\"-v\",\"error\",\"-ss\",\"20.00\",\"-i\",\"pipe:0\",\"-frames:v\",\"1\",\"-vf\",\"scale=640:-1\",\"-f\",\"image2pipe\",\"-vcodec\",\"png\",\"pipe:1\"],input=make.stdout,stdout=subprocess.PIPE,stderr=subprocess.PIPE); print(\"Actual ffmpeg: valid 20 s video; extract at 20.00 s:\",{\"exit\":grab.returncode,\"frame_bytes\":len(grab.stdout),\"stderr\":grab.stderr.decode()[-120:]}); grab2=subprocess.run([\"ffmpeg\",\"-nostdin\",\"-v\",\"error\",\"-ss\",\"19.00\",\"-i\",\"pipe:0\",\"-frames:v\",\"1\",\"-vf\",\"scale=640:-1\",\"-f\",\"image2pipe\",\"-vcodec\",\"png\",\"pipe:1\"],input=make.stdout,stdout=subprocess.PIPE,stderr=subprocess.PIPE); print(\"Control at 19.00 s:\",{\"exit\":grab2.returncode,\"frame_bytes\":len(grab2.stdout)})' " in marketing-engine
  succeeded in 0ms:
 Actual ffmpeg: valid 20 s video; extract at 20.00 s: {'exit': 0, 'frame_bytes': 0, 'stderr': ''}
 Control at 19.00 s: {'exit': 0, 'frame_bytes': 2586}
@@ -14427,7 +14427,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -B -c 'import sys,importlib.util; from pathlib import Path; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); sp=importlib.util.spec_from_file_location(\"review_HG7\",\"08-audit/checks/HG7.py\"); h=importlib.util.module_from_spec(sp); sp.loader.exec_module(h); vtt=\"WEBVTT\\n\\nNOTE internal price discussion\\nDo not display "'$29 until approval.'"\\n\\n00:00:00.000 --> 00:00:02.000\\nDay one. We start anyway.\\n\"; extracted=h.vtt_text(vtt); print(\"Clean VTT with non-rendering NOTE extracts:\",repr(extracted)); print(\"incorrect price hit:\",bool(h.PRICE.search(extracted))); f_bad=[\"frame at 0s: withheld product name: Fieldwork Studio\"]; f_ok=[\"ocr: ffmpeg failed\"]; nb=[f for f in f_bad if \"withheld product name\" in f]; no=[f for f in f_ok if \"withheld product name\" in f]; print(\"planted-QC control errors discarded:\",no,\"control frames required:\",\"n_ok\" in Path(\"08-audit/checks/HG7.py\").read_text().split(\"qc_ok =\",2)[-1].splitlines()[0])' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import sys,importlib.util; from pathlib import Path; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); sp=importlib.util.spec_from_file_location(\"review_HG7\",\"08-audit/checks/HG7.py\"); h=importlib.util.module_from_spec(sp); sp.loader.exec_module(h); vtt=\"WEBVTT\\n\\nNOTE internal price discussion\\nDo not display "'$29 until approval.'"\\n\\n00:00:00.000 --> 00:00:02.000\\nDay one. We start anyway.\\n\"; extracted=h.vtt_text(vtt); print(\"Clean VTT with non-rendering NOTE extracts:\",repr(extracted)); print(\"incorrect price hit:\",bool(h.PRICE.search(extracted))); f_bad=[\"frame at 0s: withheld product name: Fieldwork Studio\"]; f_ok=[\"ocr: ffmpeg failed\"]; nb=[f for f in f_bad if \"withheld product name\" in f]; no=[f for f in f_ok if \"withheld product name\" in f]; print(\"planted-QC control errors discarded:\",no,\"control frames required:\",\"n_ok\" in Path(\"08-audit/checks/HG7.py\").read_text().split(\"qc_ok =\",2)[-1].splitlines()[0])' " in marketing-engine
  succeeded in 0ms:
 Clean VTT with non-rendering NOTE extracts: 'Do not display $29 until approval. Day one. We start anyway.'
 incorrect price hit: True
@@ -14440,7 +14440,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -B -c 'import json; from pathlib import Path; [print(p.stem,[(q.get(\"name\"),q.get(\"detail\")) for q in (x.get(\"parts\") or []) if not q.get(\"ok\")]) for p in (Path(\"08-audit/acceptance-01/checks/HG7.json\"),Path(\"08-audit/acceptance-01/checks/HG8.json\")) if p.is_file() and (x:=json.loads(p.read_text()))]' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import json; from pathlib import Path; [print(p.stem,[(q.get(\"name\"),q.get(\"detail\")) for q in (x.get(\"parts\") or []) if not q.get(\"ok\")]) for p in (Path(\"08-audit/acceptance-01/checks/HG7.json\"),Path(\"08-audit/acceptance-01/checks/HG8.json\")) if p.is_file() and (x:=json.loads(p.read_text()))]' " in marketing-engine
  succeeded in 0ms:
 HG7 []
 HG8 [('this is a full run that began by deleting the verifier outputs; every rubric row and gate in RUBRIC.md has a record made in this run, none carried over', "7 of 42 rows recorded in run verify-20261119T211638Z-17bb; rubric rows 46, loaded 46; stale []; leftover files ['D4', 'A3', 'E2']; outputs cleared at the start 0"), ('score.json and scorecard.md did not exist when this check ran (they are written only after every check has finished)', 'absent'), ("the run's own `engine db rebuild` (data/engine.sqlite rebuilt from the JSONL files at the start; it exits nonzero on unequal counts) exited 0", 'rc None'), ('data/engine.sqlite holds the same counts as that fresh rebuild in every table (runs may trail the files only by lines created during this run)', 'differences ["(\'runs\', False): fresh 3537 index 3465"]'), ('`engine db verify` (run here) reports counts_equal true with no differences (runs.jsonl lines appended during this run excepted)', 'exit 1; differences ["runs: jsonl {\'live\': 3537, \'rehearsal\': 469} != sqlite {\'live\': 3465, \'rehearsal\': 469}"]')]
@@ -14450,7 +14450,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "sed -n '1,84p' 06-templates/motion/_tools/hg7.py; sed -n '1,110p' 03-pipelines/verify/index.py; rg -n 'pytest|Pillow|pillow|uv run|cache' 08-audit/checks/reviews/transcripts/round1-HGb.md -m 6" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "sed -n '1,84p' 06-templates/motion/_tools/hg7.py; sed -n '1,110p' 03-pipelines/verify/index.py; rg -n 'pytest|Pillow|pillow|uv run|cache' 08-audit/checks/reviews/transcripts/round1-HGb.md -m 6" in marketing-engine
  succeeded in 0ms:
 """HG7 text gate, shared by `mb` and daily-v1 `build.py`.
 
@@ -14647,7 +14647,7 @@ p{margin:6px 0}.lede{max-width:70ch}
 details{background:var(--card);border:1px solid var(--edge);border-radius:14px;margin:10px 0;padding:0 16px}
 summary{cursor:pointer;padding:14px 0;color:var(--heading);font-weight:500;list-style:none}
 22:Review each file for: (1) false pass: a vacuous truth (an empty list passes, a regex that matches too much, a path that exists but is not verified, a swallowed exception, a cached or stale value, an or that hides a failure); (2) false fail or crash on true input; (3) whether it proves what the rubric row asks and whether the planted tests the rubric asks for are real; (4) any command that could write outside a temp dir, spend money, call api.anthropic.com or api.openai.com, or post to a real person. Verify every finding against the code before you report it; do not report style.
-54:/bin/zsh -lc 'cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+54:/bin/zsh -lc 'cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
 1142:    84	    """State shared by every check of one run: the command cache, the file hash cache, the prefetch pool."""
 1259:   201	           cache: bool = True, async_: bool = False) -> Cmd:
 1260:   202	        """Run `argv` (once per verify run when `cache`) and record it in this check's proof."""
@@ -14658,7 +14658,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n -A14 'price_patterns' 05-brand/claims.md; rg -n 'lint-copy|def cmd_lint_copy' 06-templates/motion/_tools/mb; rg -n 'postable|higgsfield|rights' 07-outputs/acceptance-01/product/manifest.json -m 4; rg -n 'name|price|bound|VTT|whisper|HUMAN' 08-audit/checks/reviews/transcripts/round1-HGb.md | tail -25" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n -A14 'price_patterns' 05-brand/claims.md; rg -n 'lint-copy|def cmd_lint_copy' 06-templates/motion/_tools/mb; rg -n 'postable|higgsfield|rights' 07-outputs/acceptance-01/product/manifest.json -m 4; rg -n 'name|price|bound|VTT|whisper|HUMAN' 08-audit/checks/reviews/transcripts/round1-HGb.md | tail -25" in marketing-engine
  succeeded in 0ms:
 44:`price_patterns` apply while `price_approved` is false and always in block defaults. `banned_phrases` and `banned_patterns` apply always. The withheld names are `name`, `product_name` and `name_candidates` in `brand.json`.
 45-
@@ -14736,7 +14736,7 @@ def judge(images,qs):
  k=next(iter(images)); return {q:(0.99 if \"day1-v1\" in k and q==\"person\" else 0.0) for q in qs}
 with patch.object(checklib,\"tempdir\",return_value=Path(\"/tmp/unused-review-hg6\")),patch.object(checklib,\"rmtree\"),patch.object(h,\"_grab\",return_value=True),patch.object(checklib,\"probe\",return_value={\"streams\":[{\"codec_type\":\"video\"}],\"format\":{\"duration\":\"5\"}}),patch.object(checklib,\"jev_noul\",side_effect=judge):
  r=h.run(c)
-print(\"Real consenting presenter failure:\",[p for p in r[\"parts\"] if not p[\"ok\"]]); s.close()' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+print(\"Real consenting presenter failure:\",[p for p in r[\"parts\"] if not p[\"ok\"]]); s.close()' " in marketing-engine
  succeeded in 0ms:
 Real consenting presenter failure: [{'name': 'a fresh Jev call on four frames of every Day 1 version finds no generated person', 'ok': False, 'detail': "3 versions; 12 frames; flagged or failed [('hg6-day1-v1-2s', {'person': 0.99}), ('hg6-day1-v1-8s', {'person': 0.99}), ('hg6-day1-v1-14s', {'person': 0.99})]"}]
 
@@ -14748,7 +14748,7 @@ exec
 /bin/zsh -lc "python3 -B -c 'import sys,importlib.util; from pathlib import Path; from unittest.mock import patch; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from verify.ctx import Ctx,Shared; sp=importlib.util.spec_from_file_location(\"review_HG5\",\"08-audit/checks/HG5.py\"); h=importlib.util.module_from_spec(sp); sp.loader.exec_module(h); s=Shared(Path.cwd(),\"read-only-probe\"); c=Ctx(s,\"HG5\"); rights={\"inputs\":[\"assets/audio/product-bed-25s.m4a\"],\"source\":\"owned original footage\",\"licence\":\"owned\",\"scope\":\"internal rehearsal; may be posted publicly\",\"ai_disclosure\":\"none\",\"internal_rehearsal\":True}; c.json=lambda rel,default=None:rights if str(rel).endswith(\"rights.json\") else {\"rights\":rights,\"postable\":False}; c.text=lambda *a,**k:\"Rights:\"; p=c.path(h.O+\"/day01/v1/final.mp4\")
 with patch.object(Path,\"rglob\",return_value=iter([p])),patch.object(Path,\"is_file\",return_value=True),patch.object(h.daylib,\"versions\",return_value=[\"v1\",\"v2\"]):
  r=h.run(c)
-print(\"HG5 contradictory internal scope, not-postable manifest passes:\",r[\"passed\"]); print([p for p in r[\"parts\"] if not p[\"ok\"]]); s.close()' " in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+print(\"HG5 contradictory internal scope, not-postable manifest passes:\",r[\"passed\"]); print([p for p in r[\"parts\"] if not p[\"ok\"]]); s.close()' " in marketing-engine
  succeeded in 0ms:
 HG5 contradictory internal scope, not-postable manifest passes: True
 []
@@ -14776,13 +14776,13 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG7.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG7.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG5.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG5.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG8.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG8.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG6.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG6.py' in marketing-engine
  succeeded in 0ms:
 d18025efc4e01a808d4bb2c0d160ed74a1f82845c35c7cc3e47388e21ac2e1d0  08-audit/checks/HG7.py
 
@@ -14796,7 +14796,7 @@ dcd4f1c3bc9b35370a0ab9f932ad7369b2a970d5b9b8e8cfc6422c360d39207f  08-audit/check
 95634775331550518aca6927c4503106a3ac9dad6dc237eba7b61b735835d03b  08-audit/checks/HG6.py
 
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG9.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG9.py' in marketing-engine
  succeeded in 0ms:
 9d637d6c8b864e47d6798456b9a2ff7848cdaaf65703b4a9bd60b46a3086b3fd  08-audit/checks/HG9.py
 

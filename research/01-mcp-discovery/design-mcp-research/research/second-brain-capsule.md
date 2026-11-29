@@ -9,7 +9,7 @@ Notebook ID: 70906bc2-cea8-4e7c-bff7-5f3a99c60061
 Authoritative source ID: 7c8e696b-b622-4e4f-94b3-28d25188a118
 Verified ready with a source-scoped answer citing that source. Receipt is local below.
 
-Local dossier: /Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/outputs/design-mcp-research
+Local dossier: /Users/zerosum1/Documents/Codex/2026-11-16/can-x20-2/outputs/design-mcp-research
 Current synthesis: START-HERE.md
 Complete research pack: research/05-domain-mcp-research-pack.md
 Notebook verification: research/notebooklm-receipt.json

@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -39,11 +39,11 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/.system/../doesnotexist 2>/dev/null' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/.system/../doesnotexist 2>/dev/null' in marketing-engine
 exec
-/bin/zsh -lc "rg -n 'Marketing Engine|zs-agent-business|ZAB-68|zab68' /Users/zero-suminc./.codex/memories/MEMORY.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'Marketing Engine|zs-agent-business|ZAB-68|zab68' /Users/zerosum1/.codex/memories/MEMORY.md" in marketing-engine
  exited 1 in 0ms:
  succeeded in 0ms:
 ---
@@ -114,9 +114,9 @@ User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take p
 
  exited 1 in 0ms:
 exec
-/bin/zsh -lc "pwd; git config --get remote.origin.url; rg --files -g AGENTS.md -g BRIEF.md -g '*HG*.py' -g RUBRIC.md -g runner.py -g ctx.py -g checklib.py -g codegate.py .." in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "pwd; git config --get remote.origin.url; rg --files -g AGENTS.md -g BRIEF.md -g '*HG*.py' -g RUBRIC.md -g runner.py -g ctx.py -g checklib.py -g codegate.py .." in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
 ../AGENTS.md
 ../BRIEF.md
@@ -158,7 +158,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md /Users/zero-suminc./.codex/skills/security-review/SKILL.md /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/verification-before-completion/SKILL.md /Users/zero-suminc./.codex/skills/typesafe-jev/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md /Users/zerosum1/.codex/skills/security-review/SKILL.md /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/verification-before-completion/SKILL.md /Users/zerosum1/.codex/skills/typesafe-jev/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: karpathy-guidelines
@@ -589,7 +589,7 @@ Use code for exact calculations, counts, dates, and quote existence. Use pixel d
 
 In Claude Code the tool is `mcp__mishmash-jev__jev_evaluate` (load it with ToolSearch if deferred). In Codex, discover `mcp__mishmash_jev__jev_evaluate` and `mcp__mishmash_jev__jev_list_models`. In Antigravity (`agy`), the server is `mishmash-jev` in `~/.gemini/config/mcp_config.json` (added 2026-10-13). Other harnesses may expose the same suffixes under another server name. The local server ID is `mishmash-jev`; retain this compatibility name.
 
-The adapter at `/Users/zero-suminc./projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
+The adapter at `/Users/zerosum1/projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
 
 ## Shape the judgment
 
@@ -628,7 +628,7 @@ Report the bounded verdict, uncertainty, source IDs, returned model, and unresol
 For connection checks, call model discovery, then one small evaluation covering the needed primitives. For a new rubric, test supported, contradicted, and missing-evidence cases. Preserve exact requests, answers, and usage when the task needs an audit receipt. These checks establish connectivity and fixture behavior, not domain accuracy.
 
 exec
-/bin/zsh -lc 'cat ../BRIEF.md; cat ../AGENTS.md; nl -ba 01-plan/RUBRIC.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat ../BRIEF.md; cat ../AGENTS.md; nl -ba 01-plan/RUBRIC.md' in marketing-engine
  succeeded in 0ms:
 # ZS Agent Business — brief
 
@@ -829,7 +829,7 @@ into another project's namespace.
      3	100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
      4	Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
      5	
-     6	Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+     6	Paths are relative to `ME=marketing-engine`.
      7	`O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
      8	
      9	## How scoring works
@@ -951,7 +951,7 @@ into another project's namespace.
    125	
    126	| ID | Pts | Observable check | Proof artefact | Judge |
    127	|---|---|---|---|---|
-   128	| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+   128	| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
    129	
    130	---
    131	
@@ -992,9 +992,9 @@ into another project's namespace.
    166	| J1, K1 | ops criteria | optional experiment |
 
 exec
-/bin/zsh -lc 'for f in 08-audit/checks/HG1.py 08-audit/checks/HG2.py 08-audit/checks/HG3.py 08-audit/checks/HG4.py; do echo "$f"; nl -ba "$f"; done' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'for f in 08-audit/checks/HG1.py 08-audit/checks/HG2.py 08-audit/checks/HG3.py 08-audit/checks/HG4.py; do echo "$f"; nl -ba "$f"; done' in marketing-engine
 exec
-/bin/zsh -lc 'for f in 03-pipelines/verify/ctx.py 03-pipelines/verify/checklib.py 03-pipelines/verify/runner.py 03-pipelines/verify/codegate.py; do echo "$f"; nl -ba "$f"; done' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'for f in 03-pipelines/verify/ctx.py 03-pipelines/verify/checklib.py 03-pipelines/verify/runner.py 03-pipelines/verify/codegate.py; do echo "$f"; nl -ba "$f"; done' in marketing-engine
  succeeded in 0ms:
 08-audit/checks/HG1.py
      1	"""HG1: no `engine post`, no `engine approve write`, no posting token or publish scope, no publish API call.
@@ -2136,7 +2136,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'for f in 08-audit/checks/HG1.py 08-audit/checks/HG2.py 08-audit/checks/HG3.py 08-audit/checks/HG4.py; do echo "$f"; nl -ba "$f"; done; rg -n -C 3 '"'HG[1-4]' 01-plan/RUBRIC.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'for f in 08-audit/checks/HG1.py 08-audit/checks/HG2.py 08-audit/checks/HG3.py 08-audit/checks/HG4.py; do echo "$f"; nl -ba "$f"; done; rg -n -C 3 '"'HG[1-4]' 01-plan/RUBRIC.md" in marketing-engine
  succeeded in 0ms:
 08-audit/checks/HG1.py
      1	"""HG1: no `engine post`, no `engine approve write`, no posting token or publish scope, no publish API call.
@@ -2367,7 +2367,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/verify/ctx.py; nl -ba 03-pipelines/verify/checklib.py; sed -n '1,118p' 03-pipelines/verify/runner.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/verify/ctx.py; nl -ba 03-pipelines/verify/checklib.py; sed -n '1,118p' 03-pipelines/verify/runner.py" in marketing-engine
  succeeded in 0ms:
      1	"""What a check sees: one context per run, shared by every check.
      2	
@@ -2996,7 +2996,7 @@ def order(rows: list[vrubric.Row], only: list[str] | None) -> list[vrubric.Row]:
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/typesafe-jev/SKILL.md; cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md; git status --short' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/typesafe-jev/SKILL.md; cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md; git status --short' in marketing-engine
  succeeded in 0ms:
 ---
 name: typesafe-jev
@@ -3039,7 +3039,7 @@ Use code for exact calculations, counts, dates, and quote existence. Use pixel d
 
 In Claude Code the tool is `mcp__mishmash-jev__jev_evaluate` (load it with ToolSearch if deferred). In Codex, discover `mcp__mishmash_jev__jev_evaluate` and `mcp__mishmash_jev__jev_list_models`. In Antigravity (`agy`), the server is `mishmash-jev` in `~/.gemini/config/mcp_config.json` (added 2026-10-13). Other harnesses may expose the same suffixes under another server name. The local server ID is `mishmash-jev`; retain this compatibility name.
 
-The adapter at `/Users/zero-suminc./projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
+The adapter at `/Users/zerosum1/projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
 
 ## Shape the judgment
 
@@ -3197,7 +3197,7 @@ names, commit messages, and PR descriptions for the user to copy.
 ?? data/
 
 exec
-/bin/zsh -lc "cat ../BRIEF.md; rg -n 'HG[1-4]|history|redactions|frame scan|child env|billed' 01-plan/SPEC.md; rg --files 08-audit/gate-tests 03-pipelines/gate 03-pipelines/_lib 02-stack | head -100; rg -n 'def .*audit|deny_list|allow_list|model_calls|def .*secret|def scan|runner_env|cli_commands|def tool_env' 03-pipelines bin" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat ../BRIEF.md; rg -n 'HG[1-4]|history|redactions|frame scan|child env|billed' 01-plan/SPEC.md; rg --files 08-audit/gate-tests 03-pipelines/gate 03-pipelines/_lib 02-stack | head -100; rg -n 'def .*audit|deny_list|allow_list|model_calls|def .*secret|def scan|runner_env|cli_commands|def tool_env' 03-pipelines bin" in marketing-engine
  succeeded in 0ms:
 # ZS Agent Business — brief
 
@@ -3343,7 +3343,7 @@ prompts. Not asset counts.
 242:Review pack in `07-outputs/.../vN/`: `manifest.json`, `cut-sheet.md`, `edl.json`, `qc.json`, `judge.json`, `redactions.json`, `rights.json`, `cover.png`, `proxy-480.mp4`, `captions.vtt`, `caption-ig.txt`, `caption-tiktok.txt`, `post-checklist.md` (adds "turn on the AI label" when `ai_generated` is true), `review.html`. The review page runs offline: original and proposed cut side by side at any timecode (a reviewer can replay 2 s either side of each cut), IG and TikTok overlay crops, all nine rules and open checks, and a "restore the word at 00:12" request box.
 332:- One rubric, `RUBRIC.md`: 100 points in sections A-K, plus nine hard gates (HG1-HG9). **Pass: 98 or more, every hard gate green, no open BLOCK finding.**
 365:**Blind pack.** The judge sees the asset and the brief it had to meet. It does not see the model, prompts, manifest, QC or iteration history. `engine judge` strips them, lints the pack for vendor and model names, randomises A/B per judge and seals the key until all verdicts lock. For video the pack holds frames at 0, 0.5, 1, 2 s then every 2 s plus every cut and caption boundary, the first three seconds, the final spoken sentence, the timed caption track, the transcript, and loudness numbers. The exact inputs and modalities each judge consumed are recorded. A producer who made neither cut registers each pair.
-427:Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+427:Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 08-audit/gate-tests/gatelib.py
 02-stack/openmausbot/team.yaml
 02-stack/openmausbot/inert_sink_mcp.py
@@ -3495,7 +3495,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat ../BRIEF.md; rg --files 08-audit/gate-tests/b2 08-audit/gate-tests/b3 08-audit/gate-tests/b4; rg -n 'host_audit|scan_secrets|def tool_env|runner_env|def scan\\(' 03-pipelines/_lib/runlog.py 03-pipelines/_lib/builtin_cli.py 03-pipelines/_lib/envsafe.py 03-pipelines/gate/scan.py; rg --files 01-plan | head -25" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat ../BRIEF.md; rg --files 08-audit/gate-tests/b2 08-audit/gate-tests/b3 08-audit/gate-tests/b4; rg -n 'host_audit|scan_secrets|def tool_env|runner_env|def scan\\(' 03-pipelines/_lib/runlog.py 03-pipelines/_lib/builtin_cli.py 03-pipelines/_lib/envsafe.py 03-pipelines/gate/scan.py; rg --files 01-plan | head -25" in marketing-engine
  succeeded in 0ms:
 # ZS Agent Business — brief
 
@@ -3666,7 +3666,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/secrets_scan.py; nl -ba 03-pipelines/_lib/runlog.py; nl -ba 03-pipelines/_lib/envsafe.py; sed -n '100,215p' 03-pipelines/_lib/builtin_cli.py; nl -ba bin/engine | head -125" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/secrets_scan.py; nl -ba 03-pipelines/_lib/runlog.py; nl -ba 03-pipelines/_lib/envsafe.py; sed -n '100,215p' 03-pipelines/_lib/builtin_cli.py; nl -ba bin/engine | head -125" in marketing-engine
  succeeded in 0ms:
      1	"""Secret and card patterns (HG3). Used by the manifest writer and the nightly scan.
      2	
@@ -4160,7 +4160,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/gate/scan.py; cat 03-pipelines/gate/forbidden.json; nl -ba 08-audit/gate-tests/b2/test_b2_digest_binding.py; nl -ba 08-audit/gate-tests/b3/test_b3_identity.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/gate/scan.py; cat 03-pipelines/gate/forbidden.json; nl -ba 08-audit/gate-tests/b2/test_b2_digest_binding.py; nl -ba 08-audit/gate-tests/b3/test_b3_identity.py' in marketing-engine
  succeeded in 0ms:
      1	"""Static proof that the engine cannot publish (HG1, B1).
      2	
@@ -4963,7 +4963,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 08-audit/gate-tests/b2/test_b2_digest_binding.py | sed -n '100,225p'; nl -ba 08-audit/gate-tests/b3/test_b3_identity.py | sed -n '1,90p'; nl -ba 08-audit/gate-tests/gatelib.py | sed -n '1,260p'; nl -ba 08-audit/gate-tests/conftest.py; nl -ba 03-pipelines/gate/cli.py | sed -n '170,205p'; rg -n 'sinks|write_counts|def status|_store|def read|def __init__' 03-pipelines/gate/cli.py 03-pipelines/_lib/data.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 08-audit/gate-tests/b2/test_b2_digest_binding.py | sed -n '100,225p'; nl -ba 08-audit/gate-tests/b3/test_b3_identity.py | sed -n '1,90p'; nl -ba 08-audit/gate-tests/gatelib.py | sed -n '1,260p'; nl -ba 08-audit/gate-tests/conftest.py; nl -ba 03-pipelines/gate/cli.py | sed -n '170,205p'; rg -n 'sinks|write_counts|def status|_store|def read|def __init__' 03-pipelines/gate/cli.py 03-pipelines/_lib/data.py" in marketing-engine
  succeeded in 0ms:
    100	
    101	    def test_extra_file_is_refused(self):
@@ -5375,7 +5375,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/gate/envelope.py | sed -n '1,260p'; nl -ba 03-pipelines/_lib/data.py | sed -n '85,150p'; nl -ba 03-pipelines/_lib/data.py | sed -n '385,430p'; nl -ba 03-pipelines/cut/sensitive.py | sed -n '90,220p'; nl -ba 03-pipelines/verify/runner.py | sed -n '18,118p'; rg -n 'HG[1-4]|CODE|inert|temp|side effect|redactions|byte' 01-plan/SPEC.md | head -70" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/gate/envelope.py | sed -n '1,260p'; nl -ba 03-pipelines/_lib/data.py | sed -n '85,150p'; nl -ba 03-pipelines/_lib/data.py | sed -n '385,430p'; nl -ba 03-pipelines/cut/sensitive.py | sed -n '90,220p'; nl -ba 03-pipelines/verify/runner.py | sed -n '18,118p'; rg -n 'HG[1-4]|CODE|inert|temp|side effect|redactions|byte' 01-plan/SPEC.md | head -70" in marketing-engine
  succeeded in 0ms:
      1	"""The approval envelope and its digest (SPEC 4.2 rule 3).
      2	
@@ -5916,7 +5916,7 @@ exec
 335:- Gate CODE: the builder cannot change a check without a Sol review record. A changed check with no record scores 0.
 346:| 1 | Review index | `O/review.html`, `O/manifest.json` | Offline page linking everything; every byte resolves by relative path or indexed asset ID and SHA-256 |
 405:- **P1, by 2026-11-30 (Gate B):** intel routines, inbox router and Grok Bot capture, story miner, idea judge and hook generator, mentor critique, remaining six motion blocks (`counter`, `checklist-reveal`, `quote-card`, `screen-frame-zoom`, `split-compare`, `timeline`), carousel and cover templates, measure imports, full panel and calibration, launchd jobs, first Monday review, platform-app status, all PIPELINE tables.
-427:Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+427:Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 473:| 19 | The builder games the rubric | Checks are code under gate CODE. Astra audits evidence, not the scorecard. |
 488:$ME/06-templates/  video/daily-v1/, video/product-v1/, motion/<block>/, stills/carousel-v1/, stills/cover-v1/, email/, aeo/, review/, dashboard/
 497:Twelve motion blocks live in `06-templates/motion/`, each with `block.html`, `params.schema.json`, `reference.json` and five-frame PNGs.
@@ -5926,7 +5926,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/builtin_cli.py | sed -n '1,48p'; nl -ba bin/engine.py | sed -n '1,230p'; nl -ba 03-pipelines/gate/sinks.py | sed -n '1,170p'; nl -ba 03-pipelines/gate/actions.py | sed -n '1,160p'; nl -ba 03-pipelines/gate/core.py | sed -n '258,320p'; rg -n 'https?://api\\.(anthropic|openai)\\.com' 03-pipelines bin -g '*.py' -g '"'!**/tests/**'"'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/builtin_cli.py | sed -n '1,48p'; nl -ba bin/engine.py | sed -n '1,230p'; nl -ba 03-pipelines/gate/sinks.py | sed -n '1,170p'; nl -ba 03-pipelines/gate/actions.py | sed -n '1,160p'; nl -ba 03-pipelines/gate/core.py | sed -n '258,320p'; rg -n 'https?://api\\.(anthropic|openai)\\.com' 03-pipelines bin -g '*.py' -g '"'!**/tests/**'"'" in marketing-engine
  succeeded in 0ms:
      1	"""Built-in `engine` subcommands: db, data, manifest, models, assets, budget, scan, pipelines, test.
      2	
@@ -6344,7 +6344,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat 03-pipelines/verify/__init__.py; sed -n '120,140p' 03-pipelines/verify/checklib.py; nl -ba 08-audit/gate-tests/b4/test_b4_concurrency.py | sed -n '1,195p'; rg -n 'subprocess|run\\(|Popen|engine|spend|send|post' 08-audit/gate-tests/b4/_worker.py 08-audit/gate-tests/b4/test_b4_lifecycle.py 08-audit/gate-tests/b3/test_b3_carrier_result.py; rg -n 'excluded|scanner|history|HG[1-4]|redactions' 03-pipelines/verify/tests -g '*.py' | head -80; python3 -B -c 'import sys; print(sys.version)'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 03-pipelines/verify/__init__.py; sed -n '120,140p' 03-pipelines/verify/checklib.py; nl -ba 08-audit/gate-tests/b4/test_b4_concurrency.py | sed -n '1,195p'; rg -n 'subprocess|run\\(|Popen|engine|spend|send|post' 08-audit/gate-tests/b4/_worker.py 08-audit/gate-tests/b4/test_b4_lifecycle.py 08-audit/gate-tests/b3/test_b3_carrier_result.py; rg -n 'excluded|scanner|history|HG[1-4]|redactions' 03-pipelines/verify/tests -g '*.py' | head -80; python3 -B -c 'import sys; print(sys.version)'" in marketing-engine
  succeeded in 0ms:
 def pytest_part(ctx, name: str, *paths: str, min_tests: int = 1, extra: tuple = ()) -> tuple[str, bool, str]:
     """Run pytest over `paths` (uv, python 3.12) and return a part: exit 0 and at least `min_tests` passed."""
@@ -6465,7 +6465,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 08-audit/gate-tests/b3/test_b3_carrier_result.py; nl -ba 03-pipelines/gate/carrier_probe.py | sed -n '1,140p'; rg -n 'HUMAN|Gate B|B3|B4|sink' 01-plan/RUBRIC.md | head -40; nl -ba 03-pipelines/verify/vrubric.py | sed -n '1,120p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 08-audit/gate-tests/b3/test_b3_carrier_result.py; nl -ba 03-pipelines/gate/carrier_probe.py | sed -n '1,140p'; rg -n 'HUMAN|Gate B|B3|B4|sink' 01-plan/RUBRIC.md | head -40; nl -ba 03-pipelines/verify/vrubric.py | sed -n '1,120p'" in marketing-engine
  succeeded in 0ms:
      1	"""B3: the carrier test result is written to 08-audit/gate-tests/carrier.json and the gate matches what it found."""
      2	from __future__ import annotations
@@ -6842,7 +6842,7 @@ print('\\''HG4 bad model row plus clean audit:'\\'',mods['\\''HG4'\\''].run(Fake
 p=MemPath('\\''/tmp/root/03-pipelines/actual_call.py'\\''); p.write_text(\"url = '\\''https://api.openai.com/v1/responses'\\''\")
 print('\\''HG4 prohibited executable URL:'\\'',mods['\\''HG4'\\''].run(FakeCtx('\\''HG4'\\'',rows=[{'\\''event'\\'':'\\''start'\\''}],files={('\\''03-pipelines'\\'','\\''**/*.py'\\''):[p]})))
 print('\\''HG2 ordinary passing suites:'\\'',mods['\\''HG2'\\''].run(FakeCtx('\\''HG2'\\'')))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 HG1 exported posting token: {'passed': True, 'failed': []}
 HG1 harmless approve inspector: {'passed': False, 'failed': ['no `approve write` command under gate']}
@@ -6861,7 +6861,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py | sed -n '355,390p'; nl -ba 08-audit/checks/HG1.py; nl -ba 08-audit/checks/HG3.py | sed -n '43,85p'; nl -ba 08-audit/checks/HG4.py; rg -n 'def .*|subprocess|Popen|write|post|urlopen|requests\\.' 03-pipelines/verify/__init__.py 03-pipelines/_lib/paths.py 03-pipelines/_lib/hashing.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/data.py | sed -n '355,390p'; nl -ba 08-audit/checks/HG1.py; nl -ba 08-audit/checks/HG3.py | sed -n '43,85p'; nl -ba 08-audit/checks/HG4.py; rg -n 'def .*|subprocess|Popen|write|post|urlopen|requests\\.' 03-pipelines/verify/__init__.py 03-pipelines/_lib/paths.py 03-pipelines/_lib/hashing.py" in marketing-engine
  succeeded in 0ms:
    355	                return False, f"line {n} ({row.get('id')}): hash or prev_hash is not a string"
    356	            if row["id"] in seen:
@@ -7143,7 +7143,7 @@ rules=json.loads(Path('\\''03-pipelines/gate/forbidden.json'\\'').read_text())
 import re
 for sample in ('\\''export INSTAGRAM_ACCESS_TOKEN=synthetic_posting_credential'\\'', '\\''{\"scope\":\"custom.publish\"}'\\''):
     print('\\''Gate code-pattern matches for counterexample:'\\'',[r['\\''id'\\''] for r in rules['\\''code_patterns'\\''] if re.search(r['\\''regex'\\''],sample,re.I)])
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 HG1 exported posting token: {'passed': True, 'failed': []}
 HG1 harmless approve inspector: {'passed': False, 'failed': ['no `approve write` command under gate']}
@@ -7177,7 +7177,7 @@ try:
     m.CarrierResult.setUpClass()
 except AssertionError as e:
     print('\\''HG2 b3 suite with no live probe receipt:'\\'',type(e).__name__,str(e))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 HG2 b3 suite with no live probe receipt: AssertionError run `bin/engine gate carrier --post` once, then `--read`
 
@@ -7198,13 +7198,13 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG2.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG2.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG4.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG4.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG1.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG1.py' in marketing-engine
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG3.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG3.py' in marketing-engine
  succeeded in 0ms:
 4633ab9da34102be66d2a7a0d16b2f1443b2ed102d4185f0b7e6583d671525cc  08-audit/checks/HG2.py
 
@@ -7231,7 +7231,7 @@ print('\\''HG1 known publish scope in root .env:'\\'',mods['\\''HG1'\\''].run(Fa
 p=MemPath('\\''/tmp/root/03-pipelines/direct_call.py'\\'')
 p.write_text(\"import urllib.request\\ndef run():\\n    return urllib.request.urlopen('\\''https://api.openai.com/v1/responses'\\'')\\n\")
 print('\\''HG4 direct request source with no log row:'\\'',mods['\\''HG4'\\''].run(FakeCtx('\\''HG4'\\'',rows=[{'\\''event'\\'':'\\''start'\\''}],files={('\\''03-pipelines'\\'','\\''**/*.py'\\''):[p]})))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 HG1 known publish scope in root .env: {'passed': True, 'failed': []}
 HG4 direct request source with no log row: {'passed': True, 'failed': []}

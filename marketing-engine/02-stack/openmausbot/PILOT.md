@@ -3,7 +3,7 @@
 A sealed trial of OpenMausBot as a possible approval front-end. The engine never depends on it. If any
 check below fails, close the pilot (`pilot.py stop`) and keep the receipt that names the failure.
 
-Source: `/Users/zero-suminc./projects/tools/third-party/OpenMausBot`, Apache-2.0, version 0.1.161, pinned
+Source: `/Users/zerosum1/projects/tools/third-party/OpenMausBot`, Apache-2.0, version 0.1.161, pinned
 HEAD `64b245bd83fa27c051e01447589388746ef86020` (tree clean). Run from source, never the desktop app.
 
 ## Commands

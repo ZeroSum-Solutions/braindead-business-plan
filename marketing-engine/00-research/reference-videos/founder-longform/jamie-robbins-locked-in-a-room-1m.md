@@ -13,8 +13,8 @@ Study only. Local and private. Do not republish, re-upload or send the media.
 | Likes | 193,896 (7.1% like rate) |
 | Creator median views | 68,500 (10 long-form uploads only) |
 | Outlier | 39.8x |
-| Media | /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/dElkxu0tWHg.mp4 |
-| Cuts JSON | /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/dElkxu0tWHg.cuts.json |
+| Media | marketing-engine/00-research/reference-videos/media/dElkxu0tWHg.mp4 |
+| Cuts JSON | marketing-engine/00-research/reference-videos/measure/dElkxu0tWHg.cuts.json |
 
 Read this first: this is NOT the iPhone-footage, nerves-on-camera look. It is a scripted, graded, 2.39:1 letterboxed "short film" with a voice-over. It works on narrative structure and visual polish. Steal the structure, captions and overlays. Do not copy the look.
 
@@ -87,5 +87,5 @@ Method limits: YouTube has no captions and Whisper is off (free tools only), so 
 Do not copy: the 2.39:1 letterbox, teal/amber grade, scripted staging, or this creator's story and numbers.
 
 ## Files
-- Poster: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/dElkxu0tWHg.jpg (the "-1000 aura" phone close-up at 9.4 s)
-- Preview: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/dElkxu0tWHg.preview.mp4 (60 s highlight, 240 to 300 s: launch day, New Order notifications, first £10K month)
+- Poster: marketing-engine/00-research/reference-videos/gallery/dElkxu0tWHg.jpg (the "-1000 aura" phone close-up at 9.4 s)
+- Preview: marketing-engine/00-research/reference-videos/gallery/dElkxu0tWHg.preview.mp4 (60 s highlight, 240 to 300 s: launch day, New Order notifications, first £10K month)

@@ -1,0 +1,29 @@
+[
+ {
+  "created_at": "2026-11-27T05:37:07.130852Z",
+  "display_name": "Nano Banana Pro",
+  "id": "a6f19e19-5b01-4cb4-80ea-9056a70e216d",
+  "job_type": "nano_banana_pro",
+  "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_053707_a6f19e19-5b01-4cb4-80ea-9056a70e216d_min.webp",
+  "params": {
+   "application": null,
+   "aspect_ratio": "1:1",
+   "batch_size": 1,
+   "height": 2048,
+   "input_image": null,
+   "input_images": [
+    {
+     "id": "0f3007f3-6b99-48bd-baa9-d126c0889d84",
+     "type": "media_input",
+     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/0f3007f3-6b99-48bd-baa9-d126c0889d84.png"
+    }
+   ],
+   "prompt": "Match ONLY the render style, materials and lighting of the reference image: soft 3D animated companion character, premium plush vinyl toy look, matte clay-like fur, soft studio key light. Do NOT copy the reference helmet, species or face: this is a different character with a clearly different helmet. Head and shoulders centred, three-quarter view, lovable and friendly, white space suit collar. Pure solid black background, no gradient, no stars, no text, no logo, no orange light. Bold simple silhouette that reads at 24px avatar size. Character: TICK, the scheduler: a CAPUCHIN monkey with a cream-white face and a dark brown cap of fur on top of the head. Helmet: a compact matte black helmet with a flat wraparound clear visor and a tiny round dial on the side. Small round wire glasses inside the helmet. Alert, precise, friendly look.",
+   "resolution": "2k",
+   "surface": null,
+   "width": 2048
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_053707_a6f19e19-5b01-4cb4-80ea-9056a70e216d.png",
+  "status": "completed"
+ }
+]

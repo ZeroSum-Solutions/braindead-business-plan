@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -11,7 +11,7 @@ reasoning summaries: none
 session id: 01a1f3c4-4403-77b3-b436-37345d7ac2f9
 --------
 user
-Read /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P10-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
+Read marketing-engine/08-audit/reviews/P10-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
 codex
 I’ll read the brief, check the code and tests it names, and return findings in the requested format.
 hook: PreToolUse
@@ -29,16 +29,16 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/.system/../using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/.system/../using-superpowers/SKILL.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat 08-audit/reviews/P10-brief.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 08-audit/reviews/P10-brief.md' in marketing-engine
  exited 1 in 0ms:
-cat: /Users/zero-suminc./.codex/skills/.system/../using-superpowers/SKILL.md: No such file or directory
+cat: /Users/zerosum1/.codex/skills/.system/../using-superpowers/SKILL.md: No such file or directory
 
  succeeded in 0ms:
 # P10 review brief: judge panel, calibration and model routing
 
-Reviewer: independent cross-family review (code and output). Repo root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine (git worktree; nothing is committed yet, so read files directly, and use `git status` / `git diff` to see the change).
+Reviewer: independent cross-family review (code and output). Repo root: marketing-engine (git worktree; nothing is committed yet, so read files directly, and use `git status` / `git diff` to see the change).
 
 ## Package goal
 Build `engine judge`: blind pack creation (strips model, prompt and QC names, lints for vendor names, randomises A/B, seals the key), per-asset-type calibration with 3 anchors and 3 slop controls, the 1-5 anchored scale and six dimensions, the pass rule, and the modality probe (Carbon's :11458 proxy is text-only). Writes routing.json and ROUTING.md. Runs the panel on text assets (scripts, digest, AEO, email) and stills.
@@ -81,10 +81,10 @@ Be concrete: cite file and line, run read-only commands where useful (tests may 
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n -i 'zs-agent-business|marketing-engine|zab68' /Users/zero-suminc./.codex/memories/MEMORY.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n -i 'zs-agent-business|marketing-engine|zab68' /Users/zerosum1/.codex/memories/MEMORY.md" in marketing-engine
  exited 1 in 0ms:
 exec
-/bin/zsh -lc 'git config --get remote.origin.url' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'git config --get remote.origin.url' in marketing-engine
  succeeded in 0ms:
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
 
@@ -103,9 +103,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md /Users/zero-suminc./.codex/skills/typesafe-jev/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md /Users/zerosum1/.codex/skills/typesafe-jev/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: using-superpowers
@@ -282,7 +282,7 @@ Use code for exact calculations, counts, dates, and quote existence. Use pixel d
 
 In Claude Code the tool is `mcp__mishmash-jev__jev_evaluate` (load it with ToolSearch if deferred). In Codex, discover `mcp__mishmash_jev__jev_evaluate` and `mcp__mishmash_jev__jev_list_models`. In Antigravity (`agy`), the server is `mishmash-jev` in `~/.gemini/config/mcp_config.json` (added 2026-10-13). Other harnesses may expose the same suffixes under another server name. The local server ID is `mishmash-jev`; retain this compatibility name.
 
-The adapter at `/Users/zero-suminc./projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
+The adapter at `/Users/zerosum1/projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
 
 ## Shape the judgment
 
@@ -323,7 +323,7 @@ For connection checks, call model discovery, then one small evaluation covering 
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'rg --files 03-pipelines/judge 04-agents/judges 08-audit/judge-runs 08-audit/acceptance-01/blind' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'rg --files 03-pipelines/judge 04-agents/judges 08-audit/judge-runs 08-audit/acceptance-01/blind' in marketing-engine
  succeeded in 0ms:
 03-pipelines/judge/runs.py
 03-pipelines/judge/panel.py
@@ -1763,9 +1763,9 @@ exec
 /bin/zsh -lc "pwd
 rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g RUBRIC.md -g .mise.toml -g pyproject.toml -g mise.toml -g '*P10*' -g '*security*'
 git status --short
-ls -la .." in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ls -la .." in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 01-plan/RUBRIC.md
 08-audit/reviews/P10-brief.md
 08-audit/reviews/P10-sol.md
@@ -1827,11 +1827,11 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
 /bin/zsh -lc 'nl -ba 03-pipelines/judge/panel.py
-nl -ba 03-pipelines/judge/probe.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 03-pipelines/judge/probe.py' in marketing-engine
 exec
 /bin/zsh -lc 'cat ../BRIEF.md
 cat ../AGENTS.md
-cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md' in marketing-engine
  succeeded in 0ms:
      1	"""Calling the judges: registry, per-judge runners, the scoring prompt and a tolerant JSON parser.
      2	
@@ -2639,7 +2639,7 @@ exec
 cat 03-pipelines/judge/PIPELINE.md
 cat 04-agents/roles/judge-panel.md
 cat 04-agents/routing.json
-cat 04-agents/ROUTING.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+cat 04-agents/ROUTING.md' in marketing-engine
  succeeded in 0ms:
        1 03-pipelines/judge/__init__.py
      347 03-pipelines/judge/cli.py
@@ -3104,7 +3104,7 @@ exec
 /bin/zsh -lc "nl -ba 03-pipelines/judge/core.py | sed -n '1,260p'
 rg -n '"'^## I|I1|I2|I3|judge|calibrat'"' 01-plan/RUBRIC.md
 cat 08-audit/acceptance-01/checks/I1.json
-cat .mise.toml ../.mise.toml" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+cat .mise.toml ../.mise.toml" in marketing-engine
  exited 1 in 0ms:
      1	"""Judge panel core (SPEC 6.3, rubric I1 and I2): scale, blind packs, sealed key, locked ballots, pass rule.
      2	
@@ -3490,7 +3490,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/judge/core.py | sed -n '1,300p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/judge/core.py | sed -n '1,300p'" in marketing-engine
  succeeded in 0ms:
      1	"""Judge panel core (SPEC 6.3, rubric I1 and I2): scale, blind packs, sealed key, locked ballots, pass rule.
      2	
@@ -3798,7 +3798,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/judge/core.py | sed -n '291,565p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/judge/core.py | sed -n '291,565p'" in marketing-engine
  succeeded in 0ms:
    291	def lint_folder(folder: Path) -> list[dict]:
    292	    """Lint every file a judge can see: names, text, PNG metadata, video tags. Returns findings."""
@@ -4081,7 +4081,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/judge/core.py | sed -n '551,852p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/judge/core.py | sed -n '551,852p'" in marketing-engine
  succeeded in 0ms:
    551	# ---- ballots --------------------------------------------------------------------------------------
    552	def validate_ballot(ballot: dict, *, labels: list[str]) -> list[str]:
@@ -4392,7 +4392,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
 /bin/zsh -lc "nl -ba 03-pipelines/judge/panel.py | sed -n '1,186p'
-nl -ba 03-pipelines/judge/runs.py | sed -n '1,180p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 03-pipelines/judge/runs.py | sed -n '1,180p'" in marketing-engine
  succeeded in 0ms:
      1	"""Calling the judges: registry, per-judge runners, the scoring prompt and a tolerant JSON parser.
      2	
@@ -4767,7 +4767,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
 /bin/zsh -lc "nl -ba 03-pipelines/judge/runs.py | sed -n '178,310p'
-nl -ba 03-pipelines/judge/cli.py | sed -n '1,215p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 03-pipelines/judge/cli.py | sed -n '1,215p'" in marketing-engine
  succeeded in 0ms:
    178	    active = sorted(j for j, v in result_judges.items() if v["valid"])
    179	    fams = sorted({result_judges[j]["family"] for j in active})
@@ -5106,7 +5106,7 @@ hook: PreToolUse Completed
 exec
 /bin/zsh -lc "nl -ba 03-pipelines/judge/cli.py | sed -n '215,360p'
 nl -ba 03-pipelines/judge/tests/test_review_fixes.py
-nl -ba 03-pipelines/judge/tests/judge_helpers.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 03-pipelines/judge/tests/judge_helpers.py" in marketing-engine
  succeeded in 0ms:
    215	        for j, v in res.get("judges", {}).items():
    216	            print(f"  {j:<8}{v['family']:<10}{'pass' if v.get('passed') else 'fail'}  mean {v.get('candidate_mean')}"
@@ -5478,7 +5478,7 @@ hook: PreToolUse Completed
 exec
 /bin/zsh -lc 'nl -ba 03-pipelines/judge/routing.py
 nl -ba 03-pipelines/judge/matched.py
-cat 08-audit/acceptance-01/checks/I1.json' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+cat 08-audit/acceptance-01/checks/I1.json' in marketing-engine
  succeeded in 0ms:
      1	"""Model routing check (SPEC 3.2 and 3.3, STACK.md).
      2	
@@ -5917,7 +5917,7 @@ hook: PreToolUse Completed
 exec
 /bin/zsh -lc 'nl -ba 03-pipelines/judge/tests/test_pack_gates.py
 cat 03-pipelines/judge/PIPELINE.md
-cat 04-agents/roles/judge-panel.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+cat 04-agents/roles/judge-panel.md' in marketing-engine
  succeeded in 0ms:
      1	"""I1 gates: blind lint, per-judge randomisation, sealed key, removed ballot, changed hash."""
      2	from __future__ import annotations
@@ -6276,7 +6276,7 @@ exec
 /bin/zsh -lc "cat 04-agents/judges/modality.json
 cat 08-audit/acceptance-01/blind/summary.json
 rg -n 'section|I1|I2|I3|6.3|blind|timestamp|comparison' 01-plan/RUBRIC.md 01-plan/SPEC.md
-rg --files bin 03-pipelines/_lib | head -60" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+rg --files bin 03-pipelines/_lib | head -60" in marketing-engine
  succeeded in 0ms:
 {
   "accepted": {
@@ -6616,7 +6616,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
 /bin/zsh -lc "nl -ba 03-pipelines/_lib/models.py | sed -n '1,260p'
-nl -ba 03-pipelines/_lib/envsafe.py | sed -n '1,170p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 03-pipelines/_lib/envsafe.py | sed -n '1,170p'" in marketing-engine
  succeeded in 0ms:
      1	"""The one model adapter (SPEC 6, HG4).
      2	
@@ -6980,10 +6980,10 @@ nl -ba 03-pipelines/_lib/envsafe.py | sed -n '1,170p'" in /Users/zero-suminc./pr
    100	    return env
 
 exec
-/bin/zsh -lc "cat /Users/zero-suminc./.codex/skills/security-review/SKILL.md
+/bin/zsh -lc "cat /Users/zerosum1/.codex/skills/security-review/SKILL.md
 sed -n '361,373p' 01-plan/SPEC.md
 cat bin/engine
-sed -n '1,180p' bin/engine.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+sed -n '1,180p' bin/engine.py" in marketing-engine
  succeeded in 0ms:
 ---
 name: security-review
@@ -7331,10 +7331,10 @@ exec
 /bin/zsh -lc "command -v python3 python3.12 mise uv gitleaks
 python3 --version
 rg --files --hidden .. -g '*mise*' -g 'pyproject.toml' -g '*P10*' -g '"'!**/.git/**'"'
-rg -n 'run_id|step|probe:carbon|probe:sol|calibrat' 08-audit/judge-runs/probe-20261119T111535/probe.json data/runs.jsonl | head -8" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+rg -n 'run_id|step|probe:carbon|probe:sol|calibrat' 08-audit/judge-runs/probe-20261119T111535/probe.json data/runs.jsonl | head -8" in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./.local/share/mise/shims/python3
-/Users/zero-suminc./.local/share/mise/shims/python3.12
+/Users/zerosum1/.local/share/mise/shims/python3
+/Users/zerosum1/.local/share/mise/shims/python3.12
 /opt/homebrew/bin/mise
 /opt/homebrew/bin/uv
 /opt/homebrew/bin/gitleaks
@@ -7363,7 +7363,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'gitleaks dir --help' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'gitleaks dir --help' in marketing-engine
  succeeded in 0ms:
 scan directories or files for secrets
 
@@ -7406,7 +7406,7 @@ Global Flags:
   -v, --verbose                       show verbose output from scan
 
 exec
-/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=03-pipelines:03-pipelines/judge/tests mise exec -- python3 -B -m unittest discover -s 03-pipelines/judge/tests -p 'test_*.py' -v" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=03-pipelines:03-pipelines/judge/tests mise exec -- python3 -B -m unittest discover -s 03-pipelines/judge/tests -p 'test_*.py' -v" in marketing-engine
  exited 1 in 0ms:
 test_lint_clean_text_passes (test_pack_gates.TestLint.test_lint_clean_text_passes) ... ok
 test_lint_finds_vendor_model_and_meta_names (test_pack_gates.TestLint.test_lint_finds_vendor_model_and_meta_names) ... ok
@@ -7464,1119 +7464,1119 @@ test_judges_see_the_snapshot_that_was_hashed (test_review_fixes.TestSourceSnapsh
 ERROR: test_labels_differ_per_judge (test_pack_gates.TestPackBuild.test_labels_differ_per_judge)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_labels_hide_the_role (test_pack_gates.TestPackBuild.test_labels_hide_the_role)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_pack_folder_has_no_model_or_prompt_names (test_pack_gates.TestPackBuild.test_pack_folder_has_no_model_or_prompt_names)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_pack_is_never_overwritten (test_pack_gates.TestPackBuild.test_pack_is_never_overwritten)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_vendor_name_in_an_item_is_redacted_not_shown (test_pack_gates.TestPackBuild.test_vendor_name_in_an_item_is_redacted_not_shown)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_vendor_name_in_the_brief_fails_or_is_redacted (test_pack_gates.TestPackBuild.test_vendor_name_in_the_brief_fails_or_is_redacted)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_ballot_edit_after_lock_fails (test_pack_gates.TestPassCheck.test_ballot_edit_after_lock_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_changing_the_candidate_file_changes_the_hash_and_fails (test_pack_gates.TestPassCheck.test_changing_the_candidate_file_changes_the_hash_and_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_cite_missing_is_refused (test_pack_gates.TestPassCheck.test_cite_missing_is_refused)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_editing_the_source_after_judging_fails (test_pack_gates.TestPassCheck.test_editing_the_source_after_judging_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_fractional_and_out_of_range_scores_are_refused (test_pack_gates.TestPassCheck.test_fractional_and_out_of_range_scores_are_refused)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_full_panel_passes (test_pack_gates.TestPassCheck.test_full_panel_passes)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_inactive_judge_fails (test_pack_gates.TestPassCheck.test_inactive_judge_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_ledger_tamper_fails (test_pack_gates.TestPassCheck.test_ledger_tamper_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_low_mean_fails (test_pack_gates.TestPassCheck.test_low_mean_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_missing_score_is_not_lockable (test_pack_gates.TestPassCheck.test_missing_score_is_not_lockable)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_modality_never_proven_fails (test_pack_gates.TestPassCheck.test_modality_never_proven_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_not_ranked_first_fails (test_pack_gates.TestPassCheck.test_not_ranked_first_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_one_judge_never_scoring_keeps_the_key_sealed_and_fails (test_pack_gates.TestPassCheck.test_one_judge_never_scoring_keeps_the_key_sealed_and_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_one_weak_dimension_fails_even_with_high_mean (test_pack_gates.TestPassCheck.test_one_weak_dimension_fails_even_with_high_mean)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_removing_one_ballot_fails (test_pack_gates.TestPassCheck.test_removing_one_ballot_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_staged_candidate_copy_tampering_fails (test_pack_gates.TestPassCheck.test_staged_candidate_copy_tampering_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_the_real_candidate_file_passes_the_hash_check (test_pack_gates.TestPassCheck.test_the_real_candidate_file_passes_the_hash_check)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_tie_with_comparison_fails (test_pack_gates.TestPassCheck.test_tie_with_comparison_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_two_families_fail_the_family_rule (test_pack_gates.TestPassCheck.test_two_families_fail_the_family_rule)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_a_ballot_never_changes_once_locked (test_pack_gates.TestSealedKey.test_a_ballot_never_changes_once_locked)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_a_tampered_key_file_fails_its_mac (test_pack_gates.TestSealedKey.test_a_tampered_key_file_fails_its_mac)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_key_file_alone_is_unreadable (test_pack_gates.TestSealedKey.test_key_file_alone_is_unreadable)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_key_opens_after_all_lock_and_is_logged (test_pack_gates.TestSealedKey.test_key_opens_after_all_lock_and_is_logged)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_key_refused_before_any_ballot (test_pack_gates.TestSealedKey.test_key_refused_before_any_ballot)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_key_refused_until_every_verdict_is_locked (test_pack_gates.TestSealedKey.test_key_refused_until_every_verdict_is_locked)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_no_lock_after_open (test_pack_gates.TestSealedKey.test_no_lock_after_open)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_ranking_with_null_is_rejected_not_a_crash (test_review_fixes.TestBallotShape.test_ranking_with_null_is_rejected_not_a_crash)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_parallel_locks_keep_a_valid_chain (test_review_fixes.TestConcurrentLocks.test_parallel_locks_keep_a_valid_chain)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_deleted_candidate_source_fails_without_candidate_path (test_review_fixes.TestForgery.test_deleted_candidate_source_fails_without_candidate_path)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_dropping_a_judge_from_pack_json_fails (test_review_fixes.TestForgery.test_dropping_a_judge_from_pack_json_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_edited_opened_key_fails (test_review_fixes.TestForgery.test_edited_opened_key_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_forged_ballot_with_recomputed_chain_fails (test_review_fixes.TestForgery.test_forged_ballot_with_recomputed_chain_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_missing_escrow_secret_fails_closed (test_review_fixes.TestForgery.test_missing_escrow_secret_fails_closed)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_relabelling_families_in_pack_json_fails (test_review_fixes.TestForgery.test_relabelling_families_in_pack_json_fails)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_pack_lint_looks_at_each_judge_folder_not_the_judge_names (test_review_fixes.TestPackLintPerJudge.test_pack_lint_looks_at_each_judge_folder_not_the_judge_names)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_a_pack_with_fewer_than_five_items_is_refused (test_review_fixes.TestRoles.test_a_pack_with_fewer_than_five_items_is_refused)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ======================================================================
 ERROR: test_judges_see_the_snapshot_that_was_hashed (test_review_fixes.TestSourceSnapshot.test_judges_see_the_snapshot_that_was_hashed)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
+  File "marketing-engine/03-pipelines/judge/tests/judge_helpers.py", line 22, in setUp
     self._tmp = tempfile.TemporaryDirectory(prefix="judge-test-")
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 886, in __init__
     self.name = mkdtemp(suffix, prefix, dir)
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 373, in mkdtemp
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     dir = gettempdir()
           ^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     return _os.fsdecode(_gettempdir())
                         ^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     tempdir = _get_default_tempdir()
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+  File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 ----------------------------------------------------------------------
 Ran 51 tests in 0.019s
@@ -8601,7 +8601,7 @@ exec
 /bin/zsh -lc "rg -n 'human|decisions.jsonl|publish|send|approve' 03-pipelines/judge
 rg -n 'accepted|text.only|video_route|reply_excerpt' 04-agents/judges/modality.json
 nl -ba 04-agents/judges/video/rubric.json
-cat 04-agents/judges/video/anchors.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+cat 04-agents/judges/video/anchors.json" in marketing-engine
  succeeded in 0ms:
 03-pipelines/judge/routing.py:5:every role names known models. `render_md()` writes `04-agents/ROUTING.md` from the same file so the human
 03-pipelines/judge/routing.py:170:        a(f"- Metered, approved: `{h}`: {why}.")
@@ -8704,7 +8704,7 @@ for t in runs.TYPES:
  for f in sorted((core.blind_dir()/t).glob(\"*/verdict.json\")):
   v=json.loads(f.read_text())
   print(\"output\",t,f.parent.name,\"passed\",v[\"passed\"],\"judges\",[(j,x.get(\"candidate_mean\")) for j,x in v[\"judges\"].items()])
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 modality probe probe-20261119T111535  (2026-11-19T11:17:34.181Z)
 judge   family     text     frames   video    route
@@ -8750,7 +8750,7 @@ output digest digest-2026-W47-r2 passed False judges [('carbon', 3.6667), ('grok
 
 exec
 /bin/zsh -lc 'gitleaks dir --no-banner --redact --no-color 03-pipelines/judge
-gitleaks dir --no-banner --redact --no-color 04-agents/judges' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+gitleaks dir --no-banner --redact --no-color 04-agents/judges' in marketing-engine
  exited 1 in 0ms:
 4:26AM INF scanned ~370521 bytes (370.52 KB) in 30.4ms
 4:26AM INF no leaks found
@@ -8767,7 +8767,7 @@ rg --files 08-audit -g '*probe*' -g '*scan*' -g '*test*' -g '*I1*' -g '"'!**/ite
 nl -ba 04-agents/judges/script/anchors.json
 nl -ba 04-agents/judges/aeo/anchors.json
 nl -ba 04-agents/judges/email/anchors.json
-nl -ba 04-agents/judges/digest/anchors.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+nl -ba 04-agents/judges/digest/anchors.json" in marketing-engine
  succeeded in 0ms:
      1	# Large media lives on shared storage (ZAB-97). assets/ is a symlink to it.
      2	/assets
@@ -8932,7 +8932,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
 /bin/zsh -lc "nl -ba 03-pipelines/_lib/models.py | sed -n '257,360p'
-cat 04-agents/judges/scale.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+cat 04-agents/judges/scale.json" in marketing-engine
  succeeded in 0ms:
    257	def call_model(backend: str, prompt: str, *, model: str | None = None, pipeline: str = "adapter",
    258	               step: str = "call", timeout: float = 300.0, rehearsal: bool = False,
@@ -9070,7 +9070,7 @@ exec
 /bin/zsh -lc "git check-ignore 04-agents/judges/script/anchors-private/jobs-calligraphy.txt 08-audit/judge-runs/calibration-script-20261119T114445/sealed/source-snapshot/anchor-1/jobs-calligraphy.txt 08-audit/judge-runs/calibration-script-20261119T114445/judges/sol/items/A/content.txt
 rg -n 'I1|I2|blind/summary|verdicts.json|passed_machine_checks' 08-audit/checks 03-pipelines/audit 03-pipelines/verify
 nl -ba 04-agents/judges/still/rubric.json
-cat 04-agents/judges/still/anchors.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+cat 04-agents/judges/still/anchors.json" in marketing-engine
  succeeded in 0ms:
 04-agents/judges/script/anchors-private/jobs-calligraphy.txt
 rg: 08-audit/checks: No such file or directory (os error 2)
@@ -9131,7 +9131,7 @@ for target in [\"04-agents/judges\",\"08-audit/judge-runs\",\"08-audit/acceptanc
  try: data=json.loads(r.stdout or \"[]\")
  except ValueError: print(target,\"scanner non-JSON\",r.returncode); continue
  print(target,\"exit\",r.returncode,\"findings\",[{\"rule\":x[\"RuleID\"],\"file\":x[\"File\"],\"line\":x[\"StartLine\"],\"description\":x[\"Description\"]} for x in data])
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 172ms:
 04-agents/judges exit 1 findings [{'rule': 'generic-api-key', 'file': '04-agents/judges/digest/calibration.json', 'line': 136, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '04-agents/judges/aeo/calibration.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '04-agents/judges/email/calibration.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '04-agents/judges/script/calibration.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '04-agents/judges/still/calibration.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '04-agents/judges/video/calibration.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}]
 08-audit/judge-runs exit 1 findings [{'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-aeo-20261119T112641/calibration-result.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-aeo-20261119T112641/pack.json', 'line': 29, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-aeo-20261119T112641/ledger.jsonl', 'line': 1, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-aeo-20261119T112641/ledger.jsonl', 'line': 6, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-aeo-20261119T114445/calibration-result.json', 'line': 136, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-aeo-20261119T114445/pack.json', 'line': 29, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-aeo-20261119T114445/ledger.jsonl', 'line': 1, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-aeo-20261119T114445/ledger.jsonl', 'line': 6, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-aeo-20261119T121604/calibration-result.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-aeo-20261119T121604/pack.json', 'line': 29, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-aeo-20261119T121604/ledger.jsonl', 'line': 1, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-aeo-20261119T121604/ledger.jsonl', 'line': 6, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-digest-20261119T112641/calibration-result.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-digest-20261119T112641/pack.json', 'line': 29, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-digest-20261119T112641/ledger.jsonl', 'line': 1, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-digest-20261119T112641/ledger.jsonl', 'line': 6, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-digest-20261119T114445/calibration-result.json', 'line': 136, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-digest-20261119T114445/pack.json', 'line': 29, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-digest-20261119T114445/ledger.jsonl', 'line': 1, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-digest-20261119T114445/ledger.jsonl', 'line': 6, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-email-20261119T112434/calibration-result.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-email-20261119T112434/pack.json', 'line': 29, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-email-20261119T112434/ledger.jsonl', 'line': 1, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-email-20261119T112434/ledger.jsonl', 'line': 6, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-email-20261119T114445/calibration-result.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-email-20261119T114445/pack.json', 'line': 29, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-email-20261119T114445/ledger.jsonl', 'line': 1, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-email-20261119T114445/ledger.jsonl', 'line': 6, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-script-20261119T112434/calibration-result.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-script-20261119T112434/pack.json', 'line': 29, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-script-20261119T112434/ledger.jsonl', 'line': 1, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-script-20261119T112434/ledger.jsonl', 'line': 6, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-script-20261119T114445/calibration-result.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-script-20261119T114445/pack.json', 'line': 29, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-script-20261119T114445/ledger.jsonl', 'line': 1, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-script-20261119T114445/ledger.jsonl', 'line': 6, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-still-20261119T113312/calibration-result.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-still-20261119T113312/pack.json', 'line': 29, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-still-20261119T113312/ledger.jsonl', 'line': 1, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-still-20261119T113312/ledger.jsonl', 'line': 6, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-still-20261119T114445/calibration-result.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-still-20261119T114445/pack.json', 'line': 29, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-still-20261119T114445/ledger.jsonl', 'line': 1, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-still-20261119T114445/ledger.jsonl', 'line': 6, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-video-20261119T113312/calibration-result.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-video-20261119T113312/pack.json', 'line': 29, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-video-20261119T113312/ledger.jsonl', 'line': 1, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-video-20261119T113312/ledger.jsonl', 'line': 6, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-video-20261119T114445/calibration-result.json', 'line': 135, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-video-20261119T114445/pack.json', 'line': 29, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-video-20261119T114445/ledger.jsonl', 'line': 1, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}, {'rule': 'generic-api-key', 'file': '08-audit/judge-runs/calibration-video-20261119T114445/ledger.jsonl', 'line': 6, 'description': 'Detected a Generic API Key, potentially exposing access to various services and sensitive operations.'}]
@@ -9172,7 +9172,7 @@ for text in [\"made with Carbon\", \"model: Sol\", \"prompt: scriptwriter\", \"Q
 print(\"FRAME_SOURCE_MP4_REFUSED:\")
 try: core.materialise_item(core.ItemSpec(\"candidate\",Path(\"film.mp4\")),Path(\"/not-written\"),\"frames\")
 except Exception as e: print(type(e).__name__,str(e))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 KEY_GUARD: returned real decrypted key with zero lock rows and expected_judges=[]; writes intercepted: 1
 PLAINTEXT_ROLE_RECOVERY, no key used: sol {'A': 'slop-1', 'C': 'candidate', 'D': 'slop-3', 'E': 'comparison', 'B': 'slop-2'}
@@ -9194,14 +9194,14 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "ls -l /Users/zero-suminc./bin/agy /Users/zero-suminc./bin/grok-subscription
-rg -n '11458|image|video|allow|tools|config|claude|proxy|api' /Users/zero-suminc./bin/agy /Users/zero-suminc./bin/grok-subscription | head -65
+/bin/zsh -lc "ls -l /Users/zerosum1/bin/agy /Users/zerosum1/bin/grok-subscription
+rg -n '11458|image|video|allow|tools|config|claude|proxy|api' /Users/zerosum1/bin/agy /Users/zerosum1/bin/grok-subscription | head -65
 nl -ba 03-pipelines/judge/pngmake.py | sed -n '1,100p'
-rg -n 'probe:carbon|probe:sol' data/runs.jsonl | head -3" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+rg -n 'probe:carbon|probe:sol' data/runs.jsonl | head -3" in marketing-engine
  succeeded in 0ms:
-ls: /Users/zero-suminc./bin/agy: No such file or directory
--rwxr-xr-x@ 1 zero-suminc.  staff  261 Sep  7 18:46 /Users/zero-suminc./bin/grok-subscription
-rg: /Users/zero-suminc./bin/agy: No such file or directory (os error 2)
+ls: /Users/zerosum1/bin/agy: No such file or directory
+-rwxr-xr-x@ 1 zero-suminc.  staff  261 Sep  7 18:46 /Users/zerosum1/bin/grok-subscription
+rg: /Users/zerosum1/bin/agy: No such file or directory (os error 2)
      1	"""Tiny pure-standard-library PNG writer with a 5x7 bitmap font.
      2	
      3	Used for the modality probe: an image that shows a random code word is the only way to prove a judge
@@ -9332,7 +9332,7 @@ for t in runs.TYPES:
  c=json.loads((core.judges_dir()/t/\"calibration.json\").read_text())
  p=core.root()/c[\"pack\"]
  print(t,{j:len(core.lint_folder(p/\"judges\"/j)) for j in c[\"judges\"] if (p/\"judges\"/j).exists()})
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 377ms:
 SCAN 04-agents/judges {'public commitment hash': 6} unknown []
 SCAN 08-audit/judge-runs {'public commitment hash': 52} unknown []
@@ -9360,9 +9360,9 @@ hook: PreToolUse Completed
 exec
 /bin/zsh -lc "cat 03-pipelines/_lib/hashing.py
 command -v agy
-cat /Users/zero-suminc./bin/grok-subscription
+cat /Users/zerosum1/bin/grok-subscription
 nl -ba 04-agents/routing.json | sed -n '1,130p'
-rg -n 'high|xhigh|priority|effort|astra|luna|jev|scoring_judges' 04-agents/routing.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+rg -n 'high|xhigh|priority|effort|astra|luna|jev|scoring_judges' 04-agents/routing.json" in marketing-engine
  succeeded in 0ms:
 """SHA-256 helpers and canonical JSON (sorted keys, no spaces, UTF-8)."""
 from __future__ import annotations
@@ -9395,7 +9395,7 @@ def canonical_json(obj: Any) -> bytes:
 
 def sha256_json(obj: Any) -> str:
     return sha256_bytes(canonical_json(obj))
-/Users/zero-suminc./.local/bin/agy
+/Users/zerosum1/.local/bin/agy
 #!/bin/sh
 # Grok via the user's SuperGrok OAuth session. No API-key fallback.
 set -eu
@@ -9566,13 +9566,13 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "ls -l /Users/zero-suminc./.local/bin/agy
-head -65 /Users/zero-suminc./.local/bin/agy
+/bin/zsh -lc "ls -l /Users/zerosum1/.local/bin/agy
+head -65 /Users/zerosum1/.local/bin/agy
 nl -ba 03-pipelines/judge/core.py | sed -n '102,126p'
 rg -n 'last_third|\"at\"|line' 08-audit/judge-runs/calibration-video-20261119T114445/ballots/carbon.json | head -25
-rg --files 04-agents/judges/video/anchors-private | head -12" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+rg --files 04-agents/judges/video/anchors-private | head -12" in marketing-engine
  succeeded in 0ms:
--rwxr-xr-x@ 1 zero-suminc.  staff  226575952 Nov 18 19:34 /Users/zero-suminc./.local/bin/agy
+-rwxr-xr-x@ 1 zero-suminc.  staff  226575952 Nov 18 19:34 /Users/zerosum1/.local/bin/agy
 ����            �  � �        H   __PAGEZERO                                                        X  __TEXT                   7	              7	                 __text          __TEXT          �     �Y�    �               �            __stubs         __TEXT          �k�         �k�            �@          __stub_helper   __TEXT          ���   |      ���             �            __rodata        __TEXT           ��   ���      ��                           __lrodata_gopcln__TEXT           R�   �X�     R�                           __cstring       __TEXT          Ъ$	   ��     Ъ$	                          __const         __TEXT          �Q'	   @     �Q'	                           __objc_methname __TEXT           l2	   N        l2	                           __literals      __TEXT          Pl2	   �      Pl2	                           __gcc_except_tab__TEXT          ܁2	   L�     ܁2	                           __ustring       __TEXT          (:5	   D      (:5	                           __unwind_info   __TEXT          lF5	    {     lF5	                           __eh_frame      __TEXT          p�6	   @      p�6	             `               �  __DATA_CONST      7	    ��      7	     ��                __got           __DATA_CONST      7	            7	                          __const         __DATA_CONST     7	   !      7	                           __rodata        __DATA_CONST     #9	   ��O      #9	                           __go_type       __DATA_CONST     
 �	   �uA     
 �	                           __go_func       __DATA_CONST    ��
@@ -9749,7 +9749,7 @@ with patch(\"builtins.open\",side_effect=file_open), patch.object(Path,\"read_te
  result=core.check_pack(p,active={\"script\":list(key[\"roster\"])},modality_ok={j:{\"text\"} for j in key[\"roster\"]})
  print(\"IN_MEMORY_PRELOCK_INPUT_SWAP_WITH_REAL_LOCK_FUNCTION:\",{\"passed\":result[\"passed\"],\"failures\":result[\"failures\"],\"families\":result.get(\"families_passed\")})
  print(\"No filesystem writes; source candidate and authenticated sealed key unchanged. Each judge candidate replaced only in memory; public hashes updated before lock; null citations used.\")
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 IN_MEMORY_PRELOCK_INPUT_SWAP_WITH_REAL_LOCK_FUNCTION: {'passed': True, 'failures': [], 'families': ['anthropic', 'google', 'openai', 'xai']}
 No filesystem writes; source candidate and authenticated sealed key unchanged. Each judge candidate replaced only in memory; public hashes updated before lock; null citations used.
@@ -9775,7 +9775,7 @@ for role,it in k[\"items\"].items():
 for t in [\"script\",\"digest\"]:
  p=Path(\"04-agents/judges\")/t/\"rubric.json\"
  d=json.loads(p.read_text()); print(t,\"calibration brief\",d[\"calibration_brief\"])
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 aeo [('calibration-aeo-20261119T112641', ['carbon', 'grok', 'opus', 'sol'], {'anchor-1': '067429e1e5', 'anchor-2': 'c2b2a8bca6', 'anchor-3': 'cc77812102', 'slop-1': '9671320126', 'slop-2': 'e6b2b107b6', 'slop-3': 'a38f53b0ce'}), ('calibration-aeo-20261119T114445', ['opus'], {'anchor-1': '067429e1e5', 'anchor-2': 'c2b2a8bca6', 'anchor-3': 'cc77812102', 'slop-1': '9671320126', 'slop-2': 'e6b2b107b6', 'slop-3': 'a38f53b0ce'}), ('calibration-aeo-20261119T121604', ['carbon', 'grok', 'opus', 'sol'], {'anchor-1': '067429e1e5', 'anchor-2': 'c2b2a8bca6', 'anchor-3': 'cc77812102', 'slop-1': '9671320126', 'slop-2': 'e6b2b107b6', 'slop-3': 'a38f53b0ce'})]
 digest [('calibration-digest-20261119T112641', ['carbon', 'grok', 'opus', 'sol'], {'anchor-1': '58cf462b1e', 'anchor-2': 'af43401253', 'anchor-3': '60a8580b72', 'slop-1': 'd07981a28d', 'slop-2': '8095fb0905', 'slop-3': '4ef109fd1f'}), ('calibration-digest-20261119T114445', ['carbon', 'grok', 'opus'], {'anchor-1': '58cf462b1e', 'anchor-2': 'af43401253', 'anchor-3': '60a8580b72', 'slop-1': 'd07981a28d', 'slop-2': '8095fb0905', 'slop-3': '4ef109fd1f'})]
@@ -9815,7 +9815,7 @@ def glob(path,pattern):
 with patch.object(Path,\"glob\",glob), patch.object(Path,\"is_dir\",return_value=True), patch(\"_lib.atomic.atomic_write_json\",side_effect=lambda p,d:written.update({p.name:d})), patch.object(core,\"check_pack\",side_effect=AssertionError(\"fresh check should run\")),patch(\"sys.stdout\",new_callable=io.StringIO):
  cli.cmd_summary(argparse.Namespace(json=False))
 print(\"SUMMARY_WITH_REQUIRED_SCRIPT_FAILURE:\",{\"i2_all_types_pass\":written[\"summary.json\"][\"i2_all_types_pass\"],\"script\":written[\"summary.json\"][\"types\"][\"script\"]})
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 SUMMARY_WITH_REQUIRED_SCRIPT_FAILURE: {'i2_all_types_pass': True, 'script': {'status': 'judged', 'runs': [{'subject': 'required-day-1', 'passed': False, 'checked_at': '2026-11-19T11:00:00Z', 'families_passed': [], 'verdict': 'script/0/verdict.json', 'failures': 1}, {'subject': 'script-good', 'passed': True, 'checked_at': '2026-11-19T12:00:00Z', 'families_passed': ['a', 'b', 'c'], 'verdict': 'script/1/verdict.json', 'failures': 0}], 'latest_passed': True, 'any_passed': True}}
 
@@ -9828,7 +9828,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'agy --help' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'agy --help' in marketing-engine
  succeeded in 0ms:
 Usage of agy:
   --add-dir                       Add a directory to the workspace (repeatable) (default [])
@@ -9878,8 +9878,8 @@ exec
 git diff -- .gitignore
 nl -ba 08-audit/acceptance-01/checks/I1.json | sed -n '1,35p'
 nl -ba 04-agents/judges/aeo/calibration.json | tail -15
-ls -ld /Users/zero-suminc./.grok/bin/grok
-rg -n 'judge|P10' 01-plan/WORKLIST.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ls -ld /Users/zerosum1/.grok/bin/grok
+rg -n 'judge|P10' 01-plan/WORKLIST.json" in marketing-engine
  succeeded in 0ms:
  marketing-engine/.gitignore                        |  16 +++++++
  marketing-engine/README.md                         |  53 +++++++++++++++++++++
@@ -9964,15 +9964,15 @@ index c5f1deb..aef1265 100644
    157	  ],
    158	  "type": "aeo"
    159	}
-lrwxr-xr-x@ 1 zero-suminc.  staff  38 Nov 17 20:42 /Users/zero-suminc./.grok/bin/grok -> ../downloads/grok-1.0.89-macos-aarch64
-70:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/idea-judge.md",
+lrwxr-xr-x@ 1 zero-suminc.  staff  38 Nov 17 20:42 /Users/zerosum1/.grok/bin/grok -> ../downloads/grok-1.0.89-macos-aarch64
+70:      "marketing-engine/04-agents/roles/idea-judge.md",
 114:    "depends_on": ["P01", "P02", "P05", "P10"],
 171:    "id": "P10",
 173:    "goal": "Build `engine judge`: blind pack creation (strips model, prompt and QC names, lints for vendor names, randomises A/B, seals the key), per-asset-type calibration with 3 anchors and 3 slop controls, the 1-5 anchored scale and six dimensions, the pass rule, and the modality probe (which judge accepts images or video; Carbon's :11458 proxy is text-only). Write routing.json and ROUTING.md. Calibration anchors are URLs plus our notes and privately captured frames, git-ignored. Run the panel on text assets as they land (scripts, digest, AEO, email) and on stills.",
-175:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/judge/",
-176:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/judges/",
-179:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/judge-panel.md",
-180:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/judge-runs/",
+175:      "marketing-engine/03-pipelines/judge/",
+176:      "marketing-engine/04-agents/judges/",
+179:      "marketing-engine/04-agents/roles/judge-panel.md",
+180:      "marketing-engine/08-audit/judge-runs/",
 184:    "done_when": "`engine judge probe` writes which judges accepted text, frames and video; for each asset type in 04-agents/judges/ a calibration run shows every active judge ranks all 3 anchors above all 3 slop controls (an invalid judge is dropped and logged); at least three families are active for each type judged; a blind-pack lint finds no model or prompt names; removing one ballot or changing the candidate hash makes the pass check fail (test output attached); the sealed key opens only after all verdicts lock. Paste the probe and calibration summaries.",
 186:    "tools_models": "Sonnet 5.5 builder; GPT-6.1 Sol xhigh (codex exec, with -i for images, < /dev/null), Gemini 4 Carbon (text via :11458, frames via agy attended), Grok subscription, fresh Opus 5.5, Jev for yes/no; Fable 5.2 only to write the calibration anchors list if Sonnet fails twice; Sol review of judge code (CODE gate)"
 191:    "goal": "Build the measure pipeline (snapshots at 24 h, 48 h and 7 d, definition discipline, unavailable not zero, dedupe, conflicting readings kept), the learn pipeline (join to spec, lift normalisation, weekly review, judge calibration after 30 posts) and the dashboard that leads with BRIEF.md section 8 business measures. Run on replay data from at least 10 rehearsal posts, kept in a labelled rehearsal view. Business outcomes are read-only aggregates from zs-business.",
@@ -9992,7 +9992,7 @@ with patch.object(Path,\"mkdir\"),patch.object(core,\"_strip_image\"),patch.obje
  print(\"SINGLE_STILL_ACCEPTED_FOR_VIDEO_MODALITY:\",d)
  try: core.materialise_item(core.ItemSpec(\"candidate\",Path(\"finished.mp4\")),Path(\"memory-output\"),\"frames\")
  except core.JudgeError as e: print(\"MP4_WITH_VIDEO_RUBRIC:\",str(e))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 SINGLE_STILL_ACCEPTED_FOR_VIDEO_MODALITY: {'kind': 'frames', 'files': [{'name': 'frames/001.png', 'sha256': 'x'}, {'name': 'timeline.json', 'sha256': 'x'}], 'redactions': 0, 'source_sha256': 'x'}
 MP4_WITH_VIDEO_RUBRIC: candidate: finished.mp4 is not a frames folder, an image or a video for modality frames
@@ -10026,7 +10026,7 @@ for line in Path(\"data/runs.jsonl\").read_text().splitlines():
  if d.get(\"pipeline\")==\"judge\" and d.get(\"event\")==\"model_call\":
   for h in d.get(\"hosts\",[]):hosts[h]+=1
 print(\"RECORDED_JUDGE_HOSTS\",dict(hosts))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 LIVE_READ_ONLY_PACK_CHECK day1-who-we-are passed False failure_count 17 last_failures ['sol: candidate is not ranked first in the forced choice', 'only 0 family(ies) passed; at least 3 are needed']
 LIVE_READ_ONLY_PACK_CHECK digest-2026-W47 passed False failure_count 9 last_failures ['opus: dimension below 4: phone_readability, pacing_structure', 'only 0 family(ies) passed; at least 3 are needed']
@@ -10047,7 +10047,7 @@ exec
 nl -ba 03-pipelines/judge/core.py | sed -n '796,809p'
 nl -ba 03-pipelines/judge/runs.py | sed -n '219,255p'
 nl -ba 03-pipelines/judge/cli.py | sed -n '329,341p'
-git status --short" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+git status --short" in marketing-engine
  succeeded in 0ms:
    679	def open_key(pack: Path, *, allow_narrowed: bool = False) -> dict:
    680	    """Return the key. Refused (KeySealed) until every expected judge has a locked ballot whose bytes
@@ -10173,32 +10173,32 @@ registry={j:{\"family\":\"anthropic\",\"backend\":\"claude\",\"model\":\"claude-
 with patch.object(panel,\"load_registry\",return_value=registry):
  still_active,_=runs.active_judges(\"email\")
  print(\"REGISTRY_FAMILY_DRIFT:\",{\"families_used_for_pack\":sorted(set(still_active.values())),\"actual_registry_families\":sorted({registry[j][\"family\"] for j in still_active}),\"actual_models\":sorted({registry[j][\"model\"] for j in still_active})})
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 REGISTRY_FAMILY_DRIFT: {'families_used_for_pack': ['anthropic', 'google', 'openai', 'xai'], 'actual_registry_families': ['anthropic'], 'actual_models': ['claude-opus-5-5']}
 
 codex
-- **BLOCK — [core.py:804](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:804): Judge inputs are not bound to the authenticated candidate.** Replacing candidate text in every judge folder and updating public hashes before locking produced a four-family pass in an in-memory reproduction. The original candidate and sealed key remained unchanged. **Fix:** authenticate judge-folder hashes at pack creation and verify each labelled item against the sealed item hashes.
+- **BLOCK — [core.py:804](marketing-engine/03-pipelines/judge/core.py:804): Judge inputs are not bound to the authenticated candidate.** Replacing candidate text in every judge folder and updating public hashes before locking produced a four-family pass in an in-memory reproduction. The original candidate and sealed key remained unchanged. **Fix:** authenticate judge-folder hashes at pack creation and verify each labelled item against the sealed item hashes.
 
-- **BLOCK — [core.py:697](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:697): The key can open without locked verdicts.** Setting public `expected_judges` to `[]` let `open_key()` return the real decrypted key with zero lock rows. Lock MACs are also checked only afterward by `check_pack()`. **Fix:** verify the authenticated roster, ballot validity and lock MACs before returning or writing the key.
+- **BLOCK — [core.py:697](marketing-engine/03-pipelines/judge/core.py:697): The key can open without locked verdicts.** Setting public `expected_judges` to `[]` let `open_key()` return the real decrypted key with zero lock rows. Lock MACs are also checked only afterward by `check_pack()`. **Fix:** verify the authenticated roster, ballot validity and lock MACs before returning or writing the key.
 
-- **BLOCK — [core.py:475](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:475): Plaintext copies defeat the sealed mapping.** Role-named directories under `sealed/items/` contain the same bytes as labelled judge items. Comparing hashes recovered all five roles without opening the key. **Fix:** encrypt or move these copies into inaccessible escrow until verdicts lock; test mapping recovery from the complete unopened pack.
+- **BLOCK — [core.py:475](marketing-engine/03-pipelines/judge/core.py:475): Plaintext copies defeat the sealed mapping.** Role-named directories under `sealed/items/` contain the same bytes as labelled judge items. Comparing hashes recovered all five roles without opening the key. **Fix:** encrypt or move these copies into inaccessible escrow until verdicts lock; test mapping recovery from the complete unopened pack.
 
-- **BLOCK — [core.py:582](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:582): Missing citations can pass I2.** String coercion accepts `at: null` and numeric notes. Ballots with these values and generic last-third text passed the real checker in memory. **Fix:** require typed positions, validate them against the supplied lines, frames or duration, and require a verifiable last-third position.
+- **BLOCK — [core.py:582](marketing-engine/03-pipelines/judge/core.py:582): Missing citations can pass I2.** String coercion accepts `at: null` and numeric notes. Ballots with these values and generic last-third text passed the real checker in memory. **Fix:** require typed positions, validate them against the supplied lines, frames or duration, and require a verifiable last-third position.
 
-- **BLOCK — [cli.py:337](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/cli.py:337): The summary can conceal failed required examples.** It considers only the newest verdict per asset type. A failed required Day 1 script plus a newer passing different script produced `i2_all_types_pass: true` when other types passed. Cached verdicts are also trusted without checking their packs. **Fix:** track every required example, select revisions within each example, and revalidate their bytes before aggregation.
+- **BLOCK — [cli.py:337](marketing-engine/03-pipelines/judge/cli.py:337): The summary can conceal failed required examples.** It considers only the newest verdict per asset type. A failed required Day 1 script plus a newer passing different script produced `i2_all_types_pass: true` when other types passed. Cached verdicts are also trusted without checking their packs. **Fix:** track every required example, select revisions within each example, and revalidate their bytes before aggregation.
 
-- **WARN — [runs.py:229](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/runs.py:229): Calibration can miscount model families after registry changes.** Eligibility uses saved judge IDs and families while scoring uses the current registry. An in-memory registry containing only Opus still yielded four declared families. **Fix:** bind calibration and probe eligibility to the exact backend, model and family; invalidate them when those change.
+- **WARN — [runs.py:229](marketing-engine/03-pipelines/judge/runs.py:229): Calibration can miscount model families after registry changes.** Eligibility uses saved judge IDs and families while scoring uses the current registry. An in-memory registry containing only Opus still yielded four declared families. **Fix:** bind calibration and probe eligibility to the exact backend, model and family; invalidate them when those change.
 
-- **WARN — [panel.py:79](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/panel.py:79): Judge capabilities exceed reading staged inputs.** The agy runner applies no sandbox or tool restrictions. Changing the working directory does not prevent access to other files or normal agent tools. This leaves blindness and no-publish requirements unenforced; no live injection exploit was attempted. **Fix:** restrict filesystem access and disable mutating tools and MCP capabilities for judge processes.
+- **WARN — [panel.py:79](marketing-engine/03-pipelines/judge/panel.py:79): Judge capabilities exceed reading staged inputs.** The agy runner applies no sandbox or tool restrictions. Changing the working directory does not prevent access to other files or normal agent tools. This leaves blindness and no-publish requirements unenforced; no live injection exploit was attempted. **Fix:** restrict filesystem access and disable mutating tools and MCP capabilities for judge processes.
 
-- **WARN — [core.py:255](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:255): Video evidence completeness is unchecked.** The video rubric uses `frames`, which accepts a single PNG without timestamps or transcript. Required sampling, caption boundaries and final-sentence coverage are not validated. **Fix:** add video-specific evidence validation and reject incomplete packs before scoring.
+- **WARN — [core.py:255](marketing-engine/03-pipelines/judge/core.py:255): Video evidence completeness is unchecked.** The video rubric uses `frames`, which accepts a single PNG without timestamps or transcript. Required sampling, caption boundaries and final-sentence coverage are not validated. **Fix:** add video-specific evidence validation and reject incomplete packs before scoring.
 
-- **WARN — [runs.py:190](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/runs.py:190): Single-shot calibration permits eligibility by reroll.** Identical AEO fixture hashes produced four active judges, then one, then four; each run replaces eligibility. **Fix:** define a repeatability requirement in advance and retain failures when calculating eligibility across repeated runs.
+- **WARN — [runs.py:190](marketing-engine/03-pipelines/judge/runs.py:190): Single-shot calibration permits eligibility by reroll.** Identical AEO fixture hashes produced four active judges, then one, then four; each run replaces eligibility. **Fix:** define a repeatability requirement in advance and retain failures when calculating eligibility across repeated runs.
 
-- **WARN — [core.py:125](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:125): Blind lint misses explicit attribution metadata.** `model: Sol`, `made with Carbon` and `prompt: scriptwriter` all return clean. **Fix:** remove attribution fields structurally and detect contextual model and prompt names, with independent expected-output tests.
+- **WARN — [core.py:125](marketing-engine/03-pipelines/judge/core.py:125): Blind lint misses explicit attribution metadata.** `model: Sol`, `made with Carbon` and `prompt: scriptwriter` all return clean. **Fix:** remove attribution fields structurally and detect contextual model and prompt names, with independent expected-output tests.
 
-- **WARN — [core.py:483](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:483): Private anchors become commit-eligible copies.** Captures are copied into calibration snapshots and judge folders outside the `anchors-private/` ignore rule. `git check-ignore` confirmed those copies are unignored. **Fix:** keep captured media in ignored private storage and commit only references, hashes and results.
+- **WARN — [core.py:483](marketing-engine/03-pipelines/judge/core.py:483): Private anchors become commit-eligible copies.** Captures are copied into calibration snapshots and judge folders outside the `anchors-private/` ignore rule. `git check-ignore` confirmed those copies are unignored. **Fix:** keep captured media in ignored private storage and commit only references, hashes and results.
 
 I1’s passing claim is unsupported until the gate bypasses are fixed. I2 is correctly reported as failing.
 
@@ -10207,27 +10207,27 @@ hook: Stop
 hook: Stop Completed
 tokens used
 197,025
-- **BLOCK — [core.py:804](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:804): Judge inputs are not bound to the authenticated candidate.** Replacing candidate text in every judge folder and updating public hashes before locking produced a four-family pass in an in-memory reproduction. The original candidate and sealed key remained unchanged. **Fix:** authenticate judge-folder hashes at pack creation and verify each labelled item against the sealed item hashes.
+- **BLOCK — [core.py:804](marketing-engine/03-pipelines/judge/core.py:804): Judge inputs are not bound to the authenticated candidate.** Replacing candidate text in every judge folder and updating public hashes before locking produced a four-family pass in an in-memory reproduction. The original candidate and sealed key remained unchanged. **Fix:** authenticate judge-folder hashes at pack creation and verify each labelled item against the sealed item hashes.
 
-- **BLOCK — [core.py:697](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:697): The key can open without locked verdicts.** Setting public `expected_judges` to `[]` let `open_key()` return the real decrypted key with zero lock rows. Lock MACs are also checked only afterward by `check_pack()`. **Fix:** verify the authenticated roster, ballot validity and lock MACs before returning or writing the key.
+- **BLOCK — [core.py:697](marketing-engine/03-pipelines/judge/core.py:697): The key can open without locked verdicts.** Setting public `expected_judges` to `[]` let `open_key()` return the real decrypted key with zero lock rows. Lock MACs are also checked only afterward by `check_pack()`. **Fix:** verify the authenticated roster, ballot validity and lock MACs before returning or writing the key.
 
-- **BLOCK — [core.py:475](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:475): Plaintext copies defeat the sealed mapping.** Role-named directories under `sealed/items/` contain the same bytes as labelled judge items. Comparing hashes recovered all five roles without opening the key. **Fix:** encrypt or move these copies into inaccessible escrow until verdicts lock; test mapping recovery from the complete unopened pack.
+- **BLOCK — [core.py:475](marketing-engine/03-pipelines/judge/core.py:475): Plaintext copies defeat the sealed mapping.** Role-named directories under `sealed/items/` contain the same bytes as labelled judge items. Comparing hashes recovered all five roles without opening the key. **Fix:** encrypt or move these copies into inaccessible escrow until verdicts lock; test mapping recovery from the complete unopened pack.
 
-- **BLOCK — [core.py:582](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:582): Missing citations can pass I2.** String coercion accepts `at: null` and numeric notes. Ballots with these values and generic last-third text passed the real checker in memory. **Fix:** require typed positions, validate them against the supplied lines, frames or duration, and require a verifiable last-third position.
+- **BLOCK — [core.py:582](marketing-engine/03-pipelines/judge/core.py:582): Missing citations can pass I2.** String coercion accepts `at: null` and numeric notes. Ballots with these values and generic last-third text passed the real checker in memory. **Fix:** require typed positions, validate them against the supplied lines, frames or duration, and require a verifiable last-third position.
 
-- **BLOCK — [cli.py:337](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/cli.py:337): The summary can conceal failed required examples.** It considers only the newest verdict per asset type. A failed required Day 1 script plus a newer passing different script produced `i2_all_types_pass: true` when other types passed. Cached verdicts are also trusted without checking their packs. **Fix:** track every required example, select revisions within each example, and revalidate their bytes before aggregation.
+- **BLOCK — [cli.py:337](marketing-engine/03-pipelines/judge/cli.py:337): The summary can conceal failed required examples.** It considers only the newest verdict per asset type. A failed required Day 1 script plus a newer passing different script produced `i2_all_types_pass: true` when other types passed. Cached verdicts are also trusted without checking their packs. **Fix:** track every required example, select revisions within each example, and revalidate their bytes before aggregation.
 
-- **WARN — [runs.py:229](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/runs.py:229): Calibration can miscount model families after registry changes.** Eligibility uses saved judge IDs and families while scoring uses the current registry. An in-memory registry containing only Opus still yielded four declared families. **Fix:** bind calibration and probe eligibility to the exact backend, model and family; invalidate them when those change.
+- **WARN — [runs.py:229](marketing-engine/03-pipelines/judge/runs.py:229): Calibration can miscount model families after registry changes.** Eligibility uses saved judge IDs and families while scoring uses the current registry. An in-memory registry containing only Opus still yielded four declared families. **Fix:** bind calibration and probe eligibility to the exact backend, model and family; invalidate them when those change.
 
-- **WARN — [panel.py:79](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/panel.py:79): Judge capabilities exceed reading staged inputs.** The agy runner applies no sandbox or tool restrictions. Changing the working directory does not prevent access to other files or normal agent tools. This leaves blindness and no-publish requirements unenforced; no live injection exploit was attempted. **Fix:** restrict filesystem access and disable mutating tools and MCP capabilities for judge processes.
+- **WARN — [panel.py:79](marketing-engine/03-pipelines/judge/panel.py:79): Judge capabilities exceed reading staged inputs.** The agy runner applies no sandbox or tool restrictions. Changing the working directory does not prevent access to other files or normal agent tools. This leaves blindness and no-publish requirements unenforced; no live injection exploit was attempted. **Fix:** restrict filesystem access and disable mutating tools and MCP capabilities for judge processes.
 
-- **WARN — [core.py:255](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:255): Video evidence completeness is unchecked.** The video rubric uses `frames`, which accepts a single PNG without timestamps or transcript. Required sampling, caption boundaries and final-sentence coverage are not validated. **Fix:** add video-specific evidence validation and reject incomplete packs before scoring.
+- **WARN — [core.py:255](marketing-engine/03-pipelines/judge/core.py:255): Video evidence completeness is unchecked.** The video rubric uses `frames`, which accepts a single PNG without timestamps or transcript. Required sampling, caption boundaries and final-sentence coverage are not validated. **Fix:** add video-specific evidence validation and reject incomplete packs before scoring.
 
-- **WARN — [runs.py:190](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/runs.py:190): Single-shot calibration permits eligibility by reroll.** Identical AEO fixture hashes produced four active judges, then one, then four; each run replaces eligibility. **Fix:** define a repeatability requirement in advance and retain failures when calculating eligibility across repeated runs.
+- **WARN — [runs.py:190](marketing-engine/03-pipelines/judge/runs.py:190): Single-shot calibration permits eligibility by reroll.** Identical AEO fixture hashes produced four active judges, then one, then four; each run replaces eligibility. **Fix:** define a repeatability requirement in advance and retain failures when calculating eligibility across repeated runs.
 
-- **WARN — [core.py:125](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:125): Blind lint misses explicit attribution metadata.** `model: Sol`, `made with Carbon` and `prompt: scriptwriter` all return clean. **Fix:** remove attribution fields structurally and detect contextual model and prompt names, with independent expected-output tests.
+- **WARN — [core.py:125](marketing-engine/03-pipelines/judge/core.py:125): Blind lint misses explicit attribution metadata.** `model: Sol`, `made with Carbon` and `prompt: scriptwriter` all return clean. **Fix:** remove attribution fields structurally and detect contextual model and prompt names, with independent expected-output tests.
 
-- **WARN — [core.py:483](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/judge/core.py:483): Private anchors become commit-eligible copies.** Captures are copied into calibration snapshots and judge folders outside the `anchors-private/` ignore rule. `git check-ignore` confirmed those copies are unignored. **Fix:** keep captured media in ignored private storage and commit only references, hashes and results.
+- **WARN — [core.py:483](marketing-engine/03-pipelines/judge/core.py:483): Private anchors become commit-eligible copies.** Captures are copied into calibration snapshots and judge folders outside the `anchors-private/` ignore rule. `git check-ignore` confirmed those copies are unignored. **Fix:** keep captured media in ignored private storage and commit only references, hashes and results.
 
 I1’s passing claim is unsupported until the gate bypasses are fixed. I2 is correctly reported as failing.
 

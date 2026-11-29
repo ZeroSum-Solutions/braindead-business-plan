@@ -18,7 +18,7 @@ MCP server repo: MIT, 1 star, created 2026-03-13, last push 2026-08-04, 0 open i
 Nothing. Its customers are investors and founders. The lesson is the model: collect a hard-to-gather signal, sell it cheaply, and ship it as a UI, an API and an MCP server so agents can buy it too.
 
 ## How Zero Sum could apply the pattern
-We already hold a unique data set: ZAB-50 has 108 raw engine answers, 820 mentions, 678 businesses and 80 featured solo businesses (`/Users/zero-suminc./projects/zs-agent-business/research/08-ai-recommendations/`). Productize it as an "AI visibility benchmark" for solo-operator categories (interior design, ceramics, fitness, photography, bakery, consulting):
+We already hold a unique data set: ZAB-50 has 108 raw engine answers, 820 mentions, 678 businesses and 80 featured solo businesses (`research/08-ai-recommendations/`). Productize it as an "AI visibility benchmark" for solo-operator categories (interior design, ceramics, fitness, photography, bakery, consulting):
 - A monthly report per category, with who the engines name and why (sources).
 - An MCP or CSV for agencies.
 - A free "check your business" page that is also a lead magnet for the ChatGPT listing service.

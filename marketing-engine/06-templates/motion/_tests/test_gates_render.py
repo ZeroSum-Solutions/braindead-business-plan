@@ -66,4 +66,5 @@ def test_rebrand_changes_every_block(mb, sandbox, capsys):
     a.root = str(a.root)
     mb.cmd_rebrand(a)
     out = capsys.readouterr().out
-    assert "rebrand-test: PASS: 12/12" in out
+    n = len(mb.blocks(real))
+    assert f"rebrand-test: PASS: {n}/{n}" in out

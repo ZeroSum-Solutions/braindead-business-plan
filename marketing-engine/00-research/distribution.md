@@ -137,4 +137,4 @@ Live tests, all human-approved, none run yet:
 - https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits
 - https://docs.x.com (pay-per-use pricing)
 - https://support.google.com/a/answer/81126 (Gmail bulk sender guidelines)
-- Local: `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/video-briefs/`, `research/06-aeo-tools/README.md`, `research/07-aeo-baseline/README.md`, `plans/v3-launch-plan-jan14.md`
+- Local: `marketing-engine/00-research/video-briefs/`, `research/06-aeo-tools/README.md`, `research/07-aeo-baseline/README.md`, `plans/v3-launch-plan-jan14.md`

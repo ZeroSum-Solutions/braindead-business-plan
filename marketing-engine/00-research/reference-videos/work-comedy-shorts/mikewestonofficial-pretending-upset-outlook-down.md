@@ -10,7 +10,7 @@ Study only. Local and private. Techniques, not content.
 - Like rate 10.5%. Creator median views 158,550 (from the pick brief, not re-checked) so outlier_x = 35.3.
 - File: 576x1024 HEVC (TikTok served only a 540p rendition), 30 fps, AAC audio.
 - Track: "sonido original" (artist field: alexis Go). Caption/description: "It's awful #work #workhumor #worklife".
-- Media: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/7707423481985502478.mp4`
+- Media: `marketing-engine/00-research/reference-videos/media/7707423481985502478.mp4`
 
 ## Correction to the pick brief
 The brief says "a single hard cut plus on-screen caption carries the joke". Measured, that is wrong.
@@ -39,7 +39,7 @@ caption (setup) and the performer (the act, then dropping it). Reuse the techniq
 | 6.8 to 8.3 | Camera at close medium, he faces lens with a flat, blank, mildly pleased stare. Hold to the end. |
 
 ## Cut data (HyperFrames `measure cuts`)
-- JSON: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/7707423481985502478.cuts.json`
+- JSON: `marketing-engine/00-research/reference-videos/measure/7707423481985502478.cuts.json`
 - Cuts: 0. Shots: 1. Average shot 8.3 s. Median 8.3 s. Longest hold 8.3 s (the whole video).
 - Motion comes from the camera and the performer, not the edit. Subject scale grows roughly 2x from
   first to last frame (head height about 10% of frame at 0 s to about 17% at the end) with a slow

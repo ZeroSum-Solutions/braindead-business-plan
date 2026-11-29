@@ -163,14 +163,14 @@
       "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/email-writer.md"
     ],
     "depends_on": ["P01", "P02"],
-    "done_when": "`engine aeo track --replay-baseline` reproduces Google AI Mode 5/16 and 9/20 and Perplexity 0/16 and 2/20 exactly, and a missing engine stays missing; `engine aeo lint` and `npx aeo.js@latest check` pass on a local preview of the page; `engine email lint` passes on warm.eml and cold.eml (plain text, one ask, named sender, opt-out, 150 or 120 words or fewer, no promise or price) and fails planted bad drafts; `engine send` is dry-run by default and, against an inert sink, refuses with no approval, refuses a changed address, refuses a suppressed recipient and sends once on one valid approval; the SPF/DKIM/DMARC preflight output is attached. Paste outputs.",
+    "done_when": "`engine aeo track --replay-baseline` reproduces Google AI Mode 5/16 and 9/20 and Perplexity 0/16 and 1/20 exactly, and a missing engine stays missing; `engine aeo lint` and `npx aeo.js@latest check` pass on a local preview of the page; `engine email lint` passes on warm.eml and cold.eml (plain text, one ask, named sender, opt-out, 150 or 120 words or fewer, no promise or price) and fails planted bad drafts; `engine send` is dry-run by default and, against an inert sink, refuses with no approval, refuses a changed address, refuses a suppressed recipient and sends once on one valid approval; the SPF/DKIM/DMARC preflight output is attached. Paste outputs.",
     "rubric_ids": ["G1", "G2"],
-    "tools_models": "Sonnet 5.5 drafts and builder; DeepSeek V4.1 Flash for segment variants; Gemini 3.8 Flash for reading AEO results; Sol and Jev for claim checks; local proxies :11455, :11456, :11458 for engine prompts, agent-browser for Google AI Mode; Opus 5.5 for the final pass; dig for DNS checks"
+    "tools_models": "Sonnet 5.5 drafts and builder; DeepSeek V4.1 Flash for segment variants; Gemini 3.8 Flash for reading AEO results; Sol and Jev for claim checks; local proxies :11455, :11456 and agy -p for engine prompts (the :11458 proxy was retired 2026-11-27), agent-browser for Google AI Mode; Opus 5.5 for the final pass; dig for DNS checks"
   },
   {
     "id": "P10",
     "title": "Judge panel, calibration and model routing",
-    "goal": "Build `engine judge`: blind pack creation (strips model, prompt and QC names, lints for vendor names, randomises A/B, seals the key), per-asset-type calibration with 3 anchors and 3 slop controls, the 1-5 anchored scale and six dimensions, the pass rule, and the modality probe (which judge accepts images or video; Carbon's :11458 proxy is text-only). Write routing.json and ROUTING.md. Calibration anchors are URLs plus our notes and privately captured frames, git-ignored. Run the panel on text assets as they land (scripts, digest, AEO, email) and on stills.",
+    "goal": "Build `engine judge`: blind pack creation (strips model, prompt and QC names, lints for vendor names, randomises A/B, seals the key), per-asset-type calibration with 3 anchors and 3 slop controls, the 1-5 anchored scale and six dimensions, the pass rule, and the modality probe (which judge accepts images or video; Carbon through the :11458 proxy, retired 2026-11-27, was text-only). Write routing.json and ROUTING.md. Calibration anchors are URLs plus our notes and privately captured frames, git-ignored. Run the panel on text assets as they land (scripts, digest, AEO, email) and on stills.",
     "files_owned": [
       "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/judge/",
       "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/judges/",
@@ -183,7 +183,7 @@
     "depends_on": ["P01"],
     "done_when": "`engine judge probe` writes which judges accepted text, frames and video; for each asset type in 04-agents/judges/ a calibration run shows every active judge ranks all 3 anchors above all 3 slop controls (an invalid judge is dropped and logged); at least three families are active for each type judged; a blind-pack lint finds no model or prompt names; removing one ballot or changing the candidate hash makes the pass check fail (test output attached); the sealed key opens only after all verdicts lock. Paste the probe and calibration summaries.",
     "rubric_ids": ["I1", "I2"],
-    "tools_models": "Sonnet 5.5 builder; GPT-6.1 Sol xhigh (codex exec, with -i for images, < /dev/null), Gemini 4 Carbon (text via :11458, frames via agy attended), Grok subscription, fresh Opus 5.5, Jev for yes/no; Fable 5.2 only to write the calibration anchors list if Sonnet fails twice; Sol review of judge code (CODE gate)"
+    "tools_models": "Sonnet 5.5 builder; GPT-6.1 Sol xhigh (codex exec, with -i for images, < /dev/null), Gemini 4 Carbon (text and frames via agy -p; the :11458 proxy was retired 2026-11-27), Grok subscription, fresh Opus 5.5, Jev for yes/no; Fable 5.2 only to write the calibration anchors list if Sonnet fails twice; Sol review of judge code (CODE gate)"
   },
   {
     "id": "P11",

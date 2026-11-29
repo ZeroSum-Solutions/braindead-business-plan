@@ -5,11 +5,10 @@ One tool we own. Stdlib Python 3.9+, no installs. Built after a real run of ever
 gtm-engineer-skills ideas. Attribution: `NOTICE.md`.
 
 ```bash
-cd /Users/zero-suminc./projects/zs-agent-business/tools/aeo
+cd ~/projects/zs-agent-business/tools/aeo
 python3 -m zs_aeo audit --out runs/audit.json                       # 0-100 site audit, 5 categories (exit 2 if no page returns 200)
 CODEX_HOME=~/.config/zs-aeo/codex-home codex login                  # once, ChatGPT login for the chatgpt lane
-zsvault run --env ZS_GEMINI_PROXY_KEY=zs_gemini_proxy_key -- \
-  python3 -m zs_aeo track --lanes chatgpt claude gemini --out runs/track.json
+python3 -m zs_aeo track --lanes chatgpt claude gemini --out runs/track.json
 python3 -m zs_aeo import-ui --engine perplexity --raw raw-perplexity.json --out runs/perplexity.json
 python3 -m zs_aeo compare --baseline old.json --new new.json        # both rescored with the same logic
 python3 -m unittest discover -s tests -t .                          # tests
@@ -17,12 +16,22 @@ python3 -m unittest discover -s tests -t .                          # tests
 
 ## What it does
 
-- **audit** (`zs_aeo/audit.py`, `http.py`): AI crawler matrix (robots.txt per RFC 9309 plus a real fetch per bot user agent),
+- **audit** (`zs_aeo/audit.py`, `http.py`): AI crawler matrix (robots.txt per RFC 9309; the real fetch per bot user agent runs only with
+  `--bot-probe-with-written-consent`, because it sends 14 requests that claim to be GPTBot, Googlebot and others),
   structured data (real HTML parser: any attribute order, JSON-LD arrays, `@graph`), answer readiness on content pages (privacy,
-  terms, accessibility and other legal pages are excluded), llms.txt validity, sitemap `lastmod`, RSS/Atom, date signals, markdown
-  negotiation, titles, descriptions, alt text. Every check lists its points and a fix. Pages that do not return 200 earn nothing.
+  terms, accessibility and other legal pages are excluded), sitemap `lastmod`, RSS/Atom, date signals, titles, descriptions, alt text. Every check lists its points and a fix. llms.txt validity and markdown negotiation are reported at 0 points
+  (information only, since 2026-11-27: ZAB-50 found Shopify writes llms.txt on every store, so it is no signal). Pages that do not return 200 earn nothing.
+  **Not-live pages** (`coverage` in the output, printed as WARNING lines, not scored): sitemap entries, home-page links and
+  common paths (/about, /faq, /shop and similar) that redirect to the home page, are noindex or fail. This catches a site in a
+  launch, drop or maintenance mode, whose score covers only its live part. A made-up address is probed first; when it also
+  redirects home (a catch-all), common paths are skipped. Live home-page links missing from sitemap.xml are listed too.
+  A sitemap entry that lands on another page or is noindex no longer counts as a page of its own.
+  Pages are compared with the home page's final address (an http to https upgrade, www or a locale path is not a move), a
+  home-page link that redirects elsewhere is reported as a redirect (from -> to), an invalid URL in an anchor or canonical is
+  skipped, and at most 30 pages are fetched for this check.
   The fetcher only reaches public addresses: every DNS answer must be global, the connection is pinned to the checked address,
-  redirects are followed by hand and checked at each hop, and proxy variables are ignored. `--allow-private` lets exactly the
+  redirects are followed by hand and checked at each hop, and proxy variables are ignored. Each request also has an overall
+  60 s deadline (a slow header or body trickle cannot stall the audit) and a 3 MB body cap. `--allow-private` lets exactly the
   `--url` origin through (a local dev server); every other private target stays blocked.
 - **track** (`zs_aeo/track.py`, `engines.py`): runs the prompt set on isolated lanes from an empty temp dir.
   - `chatgpt`: `codex exec` with a dedicated `CODEX_HOME` (`~/.config/zs-aeo/codex-home`, mode 0700) that holds its own login and a
@@ -32,7 +41,7 @@ python3 -m unittest discover -s tests -t .                          # tests
   - `claude` (no tools) and `claude_web` (WebSearch and WebFetch only): `claude -p --safe-mode --restricted`, no CLAUDE.md,
     settings or MCP. `claude_web` uses permission mode `dontAsk` (never `bypassPermissions`), denies WebFetch to loopback and
     metadata hosts, and on macOS runs under a `sandbox-exec` profile that blocks connections to loopback.
-  - `gemini` (proxy :11458, no retrieval) and `openrouter` (`:online`, metered, opt-in). Credential requests never follow
+  - `gemini` (`agy -p --sandbox` with a fresh temp HOME per call: no MCP, plugins, user settings or skills, no state between calls, a hook denies every tool including web search; no retrieval; needs `agy` logged in once) and `openrouter` (`:online`, metered, opt-in). Credential requests never follow
     redirects and ignore proxy variables.
   Never calls api.openai.com or api.anthropic.com. Errors are stored as short codes (`codex_exit_1`, `http_502`, `timeout`),
   never raw output. The lane table is stored in every output file.
@@ -41,6 +50,10 @@ python3 -m unittest discover -s tests -t .                          # tests
   shows a different question than the configured prompt. Source links are saved in `source_links` and matched by exact hostname.
 - **compare**: rescores both files with the current scorer, using saved `source_links`. UI rows without saved links are flagged
   and the table prints a warning, because their citations cannot be rebuilt from the text.
+- **EGO Lite capture scripts** (`ego/google_ai_mode.mjs`, `ego/perplexity.mjs`): started by a person, paid audits only. They need the
+  dedicated agency accounts from decision D11; until those exist, paid audits use the CLI lanes and Camoufox only. Both paths are
+  required and there are no defaults: `ZS_AEO_PROMPTS=<prompts.json> ZS_AEO_OUT=<raw.json> ego-browser nodejs < tools/aeo/ego/google_ai_mode.mjs`
+  (or pass the two paths as arguments). A run with either path missing exits 2 with a usage line.
 
 ## Citation logic (`zs_aeo/citation.py`)
 
@@ -78,7 +91,7 @@ Files: `runs/audit-2026-11-19.json`, `runs/track-2026-11-19.json`, `runs/track-p
 Against the first, non-isolated run (`research/07-aeo-baseline/raw-llm-2026-11-19.json`, rescored with the same logic): ChatGPT
 unchanged (citations 1/20, branded visible 1/4), Claude unchanged (0/20, 0/4), Gemini category visibility 1/16 to 0/16, citations
 3/20 to 2/20, branded visible 3/4 to 2/4. The first run's workspace leak was in the ChatGPT (Codex) lane, prompt 1, not Claude.
-Top fixes: 40-60 word direct answers, question-style headings, /llms.txt, FAQPage markup, page dates, alt text, sitemap lastmod, an RSS feed.
+Top fixes (2026-11-19 scoring; /llms.txt was on this list and no longer scores): 40-60 word direct answers, question-style headings, FAQPage markup, page dates, alt text, sitemap lastmod, an RSS feed.
 
 ## Corrections (audit 2), 2026-11-19
 
@@ -113,3 +126,57 @@ as a nutrition-planning company. Its web tool returns "Internal Error … not ac
 zerosumsolutions.com URL, while example.com and nextjs.org load. Bing returns no zerosumsolutions.com pages for
 `site:zerosumsolutions.com`. Likely cause: the site is not in Bing's index, which ChatGPT search uses. Fix: Bing Webmaster
 Tools plus IndexNow.
+
+## Evidence store and outreach log (ZAB-139, ZAB-145)
+
+`python3 -m zs_aeo evidence init | verify <run dir> | path` and `python3 -m zs_aeo outreach log | suppress | check | report`.
+The store lives in `~/zs-evidence/aeo` (or `ZS_AEO_EVIDENCE`), outside any git repo. Nothing about prospects or clients goes into this repo.
+
+Retention (SS-044): `python3 -m zs_aeo retention [--dry-run]` moves prospect runs sealed more than 90 days ago to `<root>/retention/trash/` and purges trash after 14 days. A cell is kept when the outreach logs show a reply, call, payment, opt-out or bounce for it or for any contact linked to it, or when it or a subject became a client. Runs that are unsealed, lack a manifest or have no valid `sealed_at` are kept and reported. Any symlink, missing `prospects/`, nested `.git`, bad log row, unknown event or unresolved reply stops the run with nothing moved. Purge runs inside the outreach lock and restores any trashed run whose cell gained a keep reason. A failed run is reported and the others continue (exit 3). `evidence init` creates the empty `outreach/log.jsonl`. `--days` (1..3650) and `--today` (YYYY-MM-DD) work only with `--dry-run`. Audit records go to `<root>/retention/log.jsonl`.
+
+**Threat model.** One trusted user (Devin) on his own Mac. The risks are agent mistakes: a wrong path, a git repo, two of our
+own processes racing, a skipped approval step, a suppressed contact. A hostile local process is out of scope, so there are no
+hard-link, FIFO or path-swap defences. What is checked: the root and every run sit inside the store and outside any git repo
+(including `GIT_DIR`, `GIT_WORK_TREE`, bare repos), symlinks at the root and run level are refused, modes are 0700/0600 at
+creation, and one `.lock` file per directory serves every writer, reader, seal and verify.
+
+- The outreach log records; it never sends mail. An `approved` event **records** that a person on the `approvers` list in
+  `config/studio.json` approved one exact send. It does **not prove** it: anyone who can run the tool can type that name. The
+  real check is that a person runs the approve command. Each approval is bound to contact, message bytes, channel, sender,
+  sender domain, warm and approver, and one `sent` event uses it up.
+- Cold contacts may not use the primary domain or any subdomain of it.
+- Draft lint copies the warm rules of `marketing-engine/03-pipelines/email/rules.py` that need no engine code (plain text,
+  one link, opt-out, 150 words, no promise, no price, no attachment). Not copied: E02 signature match, E03 one ask,
+  E12 fake familiarity, E13 brand and voice files, E15 subject rules, E16 relationship reference, E17 headers, Markdown
+  links and images, `Content-Transfer-Encoding`.
+- Suppression is by `contact_ref` plus every 64-hex `mailbox_tag` ever logged for it. It does not read `ZS_EMAIL_DIRECTORY` or
+  the engine's suppression store (follow-up).
+
+## Capture queue (SS-033, ZAB-154)
+
+`python3 -m zs_aeo queue add | list | drain`. The queue is `<evidence>/queue/jobs.jsonl`: append-only events, state
+derived on every read, every event validated on replay (a bad line stops the drain and alerts). Spec 2.9 has the rules.
+
+- `add --priority paid_audit|care|own_site|prospecting --client <slug> | --cell <cell> [--spec FILE] [--consent-ref REF]`.
+  A paid audit needs `clients/<slug>/consent/<YYYY-MM-DD>-<REF>.pdf`. Paid audits and care jobs always have 2 runs; a
+  care job is due on `1 + sha256(slug) mod 28`. The spec is checked by `google_capture.validate_job`.
+- `drain` takes `queue/.drain.lock`, repairs leftovers (dead mid-job, unsealed runs, missing care recurrence), then runs
+  jobs through `camoufox/google_capture.py` in its own process group (45 minute limit; SIGTERM, SIGINT, a timeout or an
+  exception terminate the group before the lock drops; the capture also inherits the lock's fd, so a SIGKILLed drain
+  keeps the lock until the capture group is gone). A paid audit's run 1 first runs `zs_aeo audit` (time limit from the
+  page cap and the Crawl-delay cap, at least 15 minutes), with `--bot-probe-with-written-consent` only when
+  `clients/<slug>/consent/<date>-<REF>.json` is valid JSON with a `date` and an `origin` equal to the audited site's origin.
+- Day = America/Los_Angeles, the day `zs-google-budget` uses. Exit codes: 0 done or cap, 1 error, 3 another drain
+  running, 75 cool-down, CAPTCHA or capture stop.
+- Admission counts a run's queries against `remaining` (and `remaining - reserve_paid` for jobs other than paid audits).
+  **Another budget user can still take slots after admission.** The capture then stops at a `take` refusal (exit 75), the
+  job moves to the next Studio day (same run number and folder), and that drain resumes the folder. Resume skips only a
+  query whose scored observation, raw-summary row, screenshot and html all exist.
+- A job over `hard_ceiling` is blocked; one over today's cap but under the ceiling is deferred. `reserve_paid` and
+  `hard_ceiling` come from `~/.config/zs-google-budget/config.json` (the status JSON does not carry them).
+- The ledger must be a regular file (no symlink) whose last byte is a newline; otherwise the drain stops, alerts, and
+  starts nothing. A run folder is reused or sealed only when it is the job's own (scope, subject, job file).
+- An alert is recorded as pending before it is posted and marked sent after; unsent ones are resent at the next
+  drain start. A paid audit's `index_queries` are not admitted until the index check runs (TODO SS-031).
+- Follow-ups, not in this change: Care's monthly draft build trigger; runs archived by retention; Studio-day
+  attribution for each row on a next-day retry.

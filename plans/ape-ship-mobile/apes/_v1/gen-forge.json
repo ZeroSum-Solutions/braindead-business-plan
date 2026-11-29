@@ -1,0 +1,29 @@
+[
+  {
+    "created_at": "2026-11-26T08:41:52.784587Z",
+    "display_name": "Nano Banana Pro",
+    "id": "f3dff4f1-44b3-4557-a17e-e59947758a68",
+    "job_type": "nano_banana_pro",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261126_084152_f3dff4f1-44b3-4557-a17e-e59947758a68_min.webp",
+    "params": {
+      "application": null,
+      "aspect_ratio": "1:1",
+      "batch_size": 1,
+      "height": 2048,
+      "input_image": null,
+      "input_images": [
+        {
+          "id": "23063662-cfb8-4eaa-b8f0-b98b9aae3384",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/23063662-cfb8-4eaa-b8f0-b98b9aae3384.png"
+        }
+      ],
+      "prompt": "Same exact character style, render, materials, lighting, framing and helmet design as the reference image: soft 3D animated companion character, premium plush vinyl toy look, matte clay-like fur, clear round glass space helmet with soft white rim, white suit collar, head and shoulders centred, three-quarter view, lovable and friendly. Pure solid black background, no gradient, no stars, no text, no logo, NO orange light on the helmet. Simple silhouette that reads as a 24px avatar. Character: FORGE, the builder, a broad young gorilla with dark grey fur, confident grin, a small flip-up welding visor folded on top of the helmet rim.",
+      "resolution": "2k",
+      "surface": null,
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261126_084152_f3dff4f1-44b3-4557-a17e-e59947758a68.png",
+    "status": "completed"
+  }
+]

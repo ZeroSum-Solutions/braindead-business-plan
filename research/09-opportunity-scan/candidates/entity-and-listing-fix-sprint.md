@@ -8,7 +8,7 @@
 A fixed-scope job: correct the facts AI engines repeat about a business (prices, policies, hours, service area), on the business's own site and on the third-party sites the engines cite. Then make the inquiry path work, and re-run the audit prompts to show the corrected answers.
 
 ## Why it exists
-- ZAB-50: 869 of 1,002 links in AI answers point to the business's own site (`/Users/zero-suminc./projects/zs-agent-business/research/08-ai-recommendations/README.md`, line 46), and featured sites had deeper own-site content (line 47). The engines' searches retrieved Reddit (353), YouTube, Houzz, Zola, WeddingWire and press most often (line 51). So the sprint fixes facts in both places.
+- ZAB-50: 869 of 1,002 links in AI answers point to the business's own site (`research/08-ai-recommendations/README.md`, line 46), and featured sites had deeper own-site content (line 47). The engines' searches retrieved Reddit (353), YouTube, Houzz, Zola, WeddingWire and press most often (line 51). So the sprint fixes facts in both places.
 - On-site markup did not separate featured from unfeatured sites: FAQ markup on 4% vs 8% (same README, lines 38 to 39). So we sell corrected facts, not markup.
 - Test 1 saw ChatGPT quote Zola and The Knot prices for Whiskey Crumbs, not the site's own prices (`../tests/aeo-audit/RESULT.md`).
 

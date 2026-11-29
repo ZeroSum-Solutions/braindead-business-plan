@@ -2,7 +2,7 @@
 
 Written 2026-11-19 by a research subagent for ZAB-68 (marketing machine). Nothing was installed. Only
 read-only commands ran (`gh api`, `npm view`, crawl4ai, WebFetch, `ls`, `plutil`).
-Source brief: `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/video-briefs/2026-11-19-zs-agent-business-yt-vpqgxzmckju.md`.
+Source brief: `marketing-engine/00-research/video-briefs/2026-11-19-zs-agent-business-yt-vpqgxzmckju.md`.
 
 ## 1. Verdict in five lines
 

@@ -1,7 +1,7 @@
 # Acceptance 02 — result against ACCEPTANCE-v2
 
 Measured 2026-11-20 at about 11:10 UTC against
-`/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/01-plan/ACCEPTANCE-v2.md`.
+`marketing-engine/01-plan/ACCEPTANCE-v2.md`.
 Job measured: MausBot job 01, thread `acfaac9d-e905-40ed-8e56-d6db4c4a0854`.
 
 **Verdict: FAIL.** 2 of 9 criteria pass (A2, A9). The 98/100 rubric score does not change this.
@@ -41,12 +41,12 @@ Approval state: v2 digest `9e672a6a83ac…`, no approval and no card posted; v1 
 ## Reproduce
 
 ```sh
-cd /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+cd marketing-engine
 git rev-parse HEAD; git status --porcelain | wc -l                         # A1
 bin/engine learn snapshot-check --rehearsal                                 # A2
 python3 -c "import json,collections as c;L={};[L.__setitem__(r.get('id'),r) for r in map(json.loads,filter(str.strip,open('08-audit/findings.jsonl')))];print(sorted((k,r['status']) for k,r in L.items() if r.get('severity')=='BLOCK' and r.get('status') in('open','tracked')))"   # A3
 python3 -c "import json;print(json.load(open('07-outputs/mausbot-job-01/final-export/job.json'))['reason'])"   # A4
-python3 -c "import json;[print(x['name'],x.get('lastRunAt'),x.get('nextRunAt')) for x in json.load(open('/Users/zero-suminc./.openmausbot/routines.json'))['routines']]"   # A5
+python3 -c "import json;[print(x['name'],x.get('lastRunAt'),x.get('nextRunAt')) for x in json.load(open('/Users/zerosum1/.openmausbot/routines.json'))['routines']]"   # A5
 grep -o '"created_at": *"[^"]*"' 07-outputs/mausbot-job-01/final-export/revisions/v1-manifest.json   # A6, minus job.json since
 bin/engine test --only learn
 ```

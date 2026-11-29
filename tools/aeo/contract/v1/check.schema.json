@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zs.aeo/contract/v1/check.schema.json",
+  "title": "zs.aeo v1 check payload",
+  "description": "Payload of an envelope with kind check. Core fields only; extra keys are allowed (ZAB-144 owns the check payload, ZAB-161b tightens it). Rules JSON Schema cannot hold: the envelope idempotency_key is SHA-256 of [job_id, kind, producer version, input digest], and validation of the envelope itself lives in envelope.schema.json and zs_aeo.contract.validate.",
+  "type": "object",
+  "required": ["check_version", "sections"],
+  "properties": {
+    "check_version": { "type": "string", "minLength": 1 },
+    "sections": { "type": ["array", "object"] }
+  },
+  "additionalProperties": true
+}

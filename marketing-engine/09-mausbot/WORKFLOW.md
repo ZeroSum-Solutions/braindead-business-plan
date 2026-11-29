@@ -118,7 +118,7 @@ catch-up were shown, and one alert was read back; then check `bin/engine ops sta
   pages need Meagan. Alex's and Meagan's Slack IDs are null in `people.json`, so only Devin can approve a
   video post today, and AEO publication stays held until Meagan's ID is added.
 - **Billing**: no BILLED use of `api.anthropic.com` or `api.openai.com` (no API key, no metered call).
-  The subscription CLI routes (`claude`, `codex`, the :11455/:11456/:11458 proxies) are fine; the bots run
+  The subscription CLI routes (`claude`, `codex`, the :11455/:11456 proxies, `agy -p`) are fine; the bots run
   on them. A metered vendor only from `~/.claude/billing-lanes.md` and only with Devin's exact SPEND
   approval through the gate.
 - **Higgsfield**: no credit cap (removed in the grill, ZAB-20, 2026-11-17). It runs only when Devin asks

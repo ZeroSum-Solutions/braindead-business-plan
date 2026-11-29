@@ -10,8 +10,8 @@ Origin: Codex thread 01a1e806 (2026-11-16/17), 01a1e874, 01a1e87c; earlier MCP a
 
 ## Links
 
-- MCP research START-HERE: /Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/outputs/design-mcp-research/START-HERE.md
-- MCP research index: /Users/zero-suminc./Documents/Codex/2026-11-16/can-x20-2/outputs/design-mcp-research/index.html
+- MCP research START-HERE: /Users/zerosum1/Documents/Codex/2026-11-16/can-x20-2/outputs/design-mcp-research/START-HERE.md
+- MCP research index: /Users/zerosum1/Documents/Codex/2026-11-16/can-x20-2/outputs/design-mcp-research/index.html
 
 ## Licence and repo health (gh read-only, 2026-11-19)
 

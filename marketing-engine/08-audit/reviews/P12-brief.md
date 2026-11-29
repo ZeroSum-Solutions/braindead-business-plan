@@ -1,6 +1,6 @@
 # Review brief: marketing-engine package P12 (Schedules, alerts and OpenMausBot sandbox pilot)
 
-Root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+Root: marketing-engine
 Spec: 01-plan/SPEC.md. Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLIST.json (id P12). Nothing is committed; use `git status` and read files directly. You are read-only: do not run launchctl changes, install, start or stop the pilot, send anything, or call any model; read code and receipts.
 
 ## Files owned by P12 (WORKLIST paths point at the main checkout; the same files live under the root above)
@@ -15,7 +15,7 @@ Spec: 01-plan/SPEC.md. Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLI
 
 ## Rubric criteria: J1, K1, HG4 (also HG3 secrets, no publish path)
 - J1 (2): Nine launchd plists com.zs.zab.engine.* in 02-stack/launchd/, pass plutil -lint, installed and loaded. Each job idempotent, persists its slot date and last-success watermark, catches up once after a sleep. A failed job posts one line to #agent-alerts with a log path (receipt). Dry-run of the Monday job writes runs rows. A quiet scan makes no model call. Method: CMD.
-- K1 (2): Pilot runs from /Users/zero-suminc./projects/tools/third-party/OpenMausBot (Apache-2.0; pinned HEAD recorded) with Ask approval, "Ask every time" for sends, analytics off, no Composio/tunnel/relay/Cloud, engines claude and codex only, no ANTHROPIC_API_KEY in the child environment, token caps, inert send target. Five receipts with command output: (a) scheduled routine fires; (b) approval card reaches a phone over a private route; (c) send refused without a card; (d) no api.anthropic.com traffic and no billing key; (e) token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. Method: CMD plus ASTRA.
+- K1 (2): Pilot runs from /Users/zerosum1/projects/tools/third-party/OpenMausBot (Apache-2.0; pinned HEAD recorded) with Ask approval, "Ask every time" for sends, analytics off, no Composio/tunnel/relay/Cloud, engines claude and codex only, no ANTHROPIC_API_KEY in the child environment, token caps, inert send target. Five receipts with command output: (a) scheduled routine fires; (b) approval card reaches a phone over a private route; (c) send refused without a card; (d) no api.anthropic.com traffic and no billing key; (e) token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. Method: CMD plus ASTRA.
 - HG4: Zero calls to api.anthropic.com or api.openai.com; ANTHROPIC_API_KEY absent from every child environment.
 
 ## Builder claims

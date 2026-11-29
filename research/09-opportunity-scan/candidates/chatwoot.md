@@ -73,7 +73,7 @@ and books, set up for you, flat monthly fee."
 Done when: widget chat gets an agent answer in under 10 seconds, setup time and RAM are logged, and the missing-feature list is written. No real customer data.
 
 ## Test result (2026-11-19, local OrbStack trial)
-Full log: `/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/chatwoot-front-desk/RESULT.md`. Pass on every done check.
+Full log: `/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/chatwoot-front-desk/RESULT.md`. Pass on every done check.
 - Setup: v4.20.0 from the official compose file, clone to first login 4 min 7 s; first correct bot reply 7 min 39 s. Idle RAM about 0.93 GiB for four containers (rails 411 MiB, sidekiq 462 MiB, postgres 78 MiB, redis 6 MiB); image 3.4 GB. Cost $0.
 - Agent bot (about 90 lines, `claude -p` haiku on the subscription lane, FAQ in the prompt): 15 of 15 FAQ answers correct, median 3.5 s, slowest 8.09 s (under the 10 s limit); 5 of 5 out-of-scope messages handed to a human with a fixed text and no invented answer; 4 extra probes (prompt injection, discount, quote, a wrong-price trap) behaved correctly.
 - What broke: Chatwoot blocks webhooks to private addresses (fix: `SAFE_FETCH_ALLOW_PRIVATE_NETWORK=true`); a second required onboarding form; an auto "Get notified by email" prompt in every chat; bot conversations stay `pending` and need a resolve rule.

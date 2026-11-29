@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -11,7 +11,7 @@ reasoning summaries: none
 session id: 01a1f3d9-3d85-7d01-afd3-eab377dd12d8
 --------
 user
-Read /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P09-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
+Read marketing-engine/08-audit/reviews/P09-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
 codex
 I’ll read the review brief and repo guidance, then check the code against the brief’s scope.
 hook: PreToolUse
@@ -27,7 +27,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: using-superpowers
@@ -96,12 +96,12 @@ If your harness appears here, read its reference file for special instructions:
 User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take precedence over skills, which in turn override default behavior. Only skip skill workflows or instructions when your human partner has explicitly told you to.
 
 exec
-/bin/zsh -lc "rg -n 'zs-agent-business|marketing-engine|ZAB-68' /Users/zero-suminc./.codex/memories/MEMORY.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'zs-agent-business|marketing-engine|ZAB-68' /Users/zerosum1/.codex/memories/MEMORY.md" in marketing-engine
  exited 1 in 0ms:
 exec
-/bin/zsh -lc "pwd; git config --get remote.origin.url; git status --short; rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g 'P09-brief.md' -g '*P09*' /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "pwd; git config --get remote.origin.url; git status --short; rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g 'P09-brief.md' -g '*P09*' /Users/zerosum1/projects/zs-agent-business-wt/zab68-marketing-engine" in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
  M .gitignore
  M README.md
@@ -114,12 +114,12 @@ git@github.com:ZeroSum-Solutions/zs-agent-business.git
 ?? 08-audit/
 ?? bin/
 ?? data/
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/CLAUDE.md
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/AGENTS.md
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/BRIEF.md
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P09-sol.md
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P09-brief.md
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/research/01-mcp-discovery/design-mcp-research/tests/implementation/CLAUDE.md
+CLAUDE.md
+AGENTS.md
+BRIEF.md
+marketing-engine/08-audit/reviews/P09-sol.md
+marketing-engine/08-audit/reviews/P09-brief.md
+research/01-mcp-discovery/design-mcp-research/tests/implementation/CLAUDE.md
 
 hook: PreToolUse
 hook: PreToolUse
@@ -134,7 +134,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md; cat /Users/zero-suminc./.codex/skills/codex-senior-review/SKILL.md; cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md; cat /Users/zerosum1/.codex/skills/codex-senior-review/SKILL.md; cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: karpathy-guidelines
@@ -389,11 +389,11 @@ The agent can still run tests, stage files, and output suggested branch
 names, commit messages, and PR descriptions for the user to copy.
 
 exec
-/bin/zsh -lc 'cat 08-audit/reviews/P09-brief.md; cat ../AGENTS.md; cat ../CLAUDE.md; cat ../BRIEF.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 08-audit/reviews/P09-brief.md; cat ../AGENTS.md; cat ../CLAUDE.md; cat ../BRIEF.md' in marketing-engine
  succeeded in 0ms:
 # P09 review brief: AEO pipeline and email drafts
 
-Reviewer: independent cross-family review (code and output). Repo root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine (git worktree; nothing is committed yet, so read files directly, and use `git status` / `git diff` to see the change).
+Reviewer: independent cross-family review (code and output). Repo root: marketing-engine (git worktree; nothing is committed yet, so read files directly, and use `git status` / `git diff` to see the change).
 
 ## Package goal
 Build the AEO pipeline (reuse tools/aeo zs_aeo.citation; tracker that reproduces the 2026-11-19 baseline denominators; gap picking; page draft with JSON-LD; lint) and the email pipeline (warm and cold drafts, lint rules E01-E17, dry-run send through the gate, SPF/DKIM/DMARC and unsubscribe preflight). Produce the AEO page for prompt 17 plus 2 more, and warm and cold .eml drafts to fictional .invalid recipients. Cold drafts stay blocked_until ZAB-51, ZAB-40, ZAB-41. The email folder is loaded as package `zsemail` (to avoid shadowing stdlib `email`).
@@ -631,7 +631,7 @@ prompts. Not asset counts.
 - Research: `research/02-meeting-questions/answers.md`, `research/01-mcp-discovery/`.
 
 exec
-/bin/zsh -lc 'rg --files 08-audit bin 02-stack 03-pipelines 04-agents 05-brand 06-templates data; cat package.json' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'rg --files 08-audit bin 02-stack 03-pipelines 04-agents 05-brand 06-templates data; cat package.json' in marketing-engine
  exited 1 in 0ms:
 data/creators.jsonl
 data/ideas.jsonl
@@ -1409,7 +1409,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md; sed -n '1,230p' /Users/zero-suminc./.codex/skills/codex-senior-review/SKILL.md; cat /Users/zero-suminc./.codex/skills/security-review/SKILL.md; cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md; sed -n '1,230p' /Users/zerosum1/.codex/skills/codex-senior-review/SKILL.md; cat /Users/zerosum1/.codex/skills/security-review/SKILL.md; cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/references/codex-tools.md" in marketing-engine
  succeeded in 0ms:
 ---
 name: karpathy-guidelines
@@ -1869,7 +1869,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'rg --files 03-pipelines/aeo 03-pipelines/email 02-stack/gate 06-templates/aeo 06-templates/email 07-outputs/acceptance-01/aeo 07-outputs/acceptance-01/email; ls -la bin; cat .mise.toml ../.mise.toml 2>/dev/null; git diff --stat' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'rg --files 03-pipelines/aeo 03-pipelines/email 02-stack/gate 06-templates/aeo 06-templates/email 07-outputs/acceptance-01/aeo 07-outputs/acceptance-01/email; ls -la bin; cat .mise.toml ../.mise.toml 2>/dev/null; git diff --stat' in marketing-engine
  succeeded in 0ms:
 rg: 02-stack/gate: No such file or directory (os error 2)
 03-pipelines/aeo/lint.py
@@ -2053,7 +2053,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/email/rules.py; nl -ba 03-pipelines/email/eml.py; nl -ba 03-pipelines/email/preflight.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/email/rules.py; nl -ba 03-pipelines/email/eml.py; nl -ba 03-pipelines/email/preflight.py' in marketing-engine
  succeeded in 0ms:
      1	"""engine email lint: the rules. One function per rule, each returns a list of findings.
      2	
@@ -2746,7 +2746,7 @@ exec
    136	    return "\n".join(lines)
 
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/aeo/tracker.py; nl -ba 03-pipelines/aeo/gaps.py; nl -ba 03-pipelines/aeo/cli.py; nl -ba 03-pipelines/email/cli.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/aeo/tracker.py; nl -ba 03-pipelines/aeo/gaps.py; nl -ba 03-pipelines/aeo/cli.py; nl -ba 03-pipelines/email/cli.py' in marketing-engine
  succeeded in 0ms:
      1	"""AEO tracker: observation rows, baseline replay and the live run (SPEC 3.4 P7).
      2	
@@ -3663,7 +3663,7 @@ exec
    355	    return 0
 
 exec
-/bin/zsh -lc 'wc -l 03-pipelines/email/*.py 03-pipelines/aeo/*.py; cat bin/engine; nl -ba bin/engine.py; nl -ba 03-pipelines/email/sendflow.py; nl -ba 03-pipelines/email/commit.py; nl -ba 03-pipelines/email/suppress.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'wc -l 03-pipelines/email/*.py 03-pipelines/aeo/*.py; cat bin/engine; nl -ba bin/engine.py; nl -ba 03-pipelines/email/sendflow.py; nl -ba 03-pipelines/email/commit.py; nl -ba 03-pipelines/email/suppress.py' in marketing-engine
  succeeded in 0ms:
      105 03-pipelines/email/badcases.py
      355 03-pipelines/email/cli.py
@@ -4127,7 +4127,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/email/commit.py; nl -ba 03-pipelines/email/suppress.py; nl -ba 03-pipelines/email/eml.py; nl -ba 03-pipelines/email/preflight.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/email/commit.py; nl -ba 03-pipelines/email/suppress.py; nl -ba 03-pipelines/email/eml.py; nl -ba 03-pipelines/email/preflight.py' in marketing-engine
  succeeded in 0ms:
      1	"""Recipient directory and the keyed commitment that detects a changed address.
      2	
@@ -4557,7 +4557,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/email/rules.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/email/rules.py' in marketing-engine
  succeeded in 0ms:
      1	"""engine email lint: the rules. One function per rule, each returns a list of findings.
      2	
@@ -4965,7 +4965,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/aeo/tracker.py; nl -ba 03-pipelines/aeo/gaps.py; nl -ba 03-pipelines/aeo/zsaeo.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/aeo/tracker.py; nl -ba 03-pipelines/aeo/gaps.py; nl -ba 03-pipelines/aeo/zsaeo.py' in marketing-engine
  succeeded in 0ms:
      1	"""AEO tracker: observation rows, baseline replay and the live run (SPEC 3.4 P7).
      2	
@@ -5341,7 +5341,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/aeo/pagebuild.py; nl -ba 03-pipelines/aeo/lint.py; nl -ba 03-pipelines/aeo/previewcheck.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/aeo/pagebuild.py; nl -ba 03-pipelines/aeo/lint.py; nl -ba 03-pipelines/aeo/previewcheck.py' in marketing-engine
  succeeded in 0ms:
      1	"""Page source (page.md) to the three artefacts an answer engine reads: index.html, schema.jsonld, and
      2	the preview site files (robots.txt, llms.txt, sitemap.xml, rss.xml).
@@ -5906,7 +5906,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/aeo/claimcheck.py; nl -ba 03-pipelines/email/review.py; nl -ba 03-pipelines/email/evidence.py; nl -ba 03-pipelines/aeo/package.py; nl -ba 03-pipelines/email/package.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/aeo/claimcheck.py; nl -ba 03-pipelines/email/review.py; nl -ba 03-pipelines/email/evidence.py; nl -ba 03-pipelines/aeo/package.py; nl -ba 03-pipelines/email/package.py' in marketing-engine
  succeeded in 0ms:
      1	"""engine aeo claim-check: two independent checks that every claim is supported by its evidence quotes.
      2	
@@ -6451,7 +6451,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/email/tests/test_email_send.py; nl -ba 03-pipelines/email/proof.py; nl -ba 03-pipelines/gate/actions.py; nl -ba 03-pipelines/gate/cli.py | sed -n '1,220p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/email/tests/test_email_send.py; nl -ba 03-pipelines/email/proof.py; nl -ba 03-pipelines/gate/actions.py; nl -ba 03-pipelines/gate/cli.py | sed -n '1,220p'" in marketing-engine
  succeeded in 0ms:
      1	"""Commitment, suppression, preflight, evidence and the guarded send against an inert sink (throwaway root)."""
      2	from __future__ import annotations
@@ -7117,7 +7117,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba ../tools/aeo/zs_aeo/uiimport.py | sed -n '1,230p'; nl -ba ../tools/aeo/zs_aeo/track.py | sed -n '1,270p'; nl -ba 03-pipelines/aeo/tests/test_aeo_tracker.py; cat 03-pipelines/email/tests/emailcase.py; command -v python3.12; python3 --version" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba ../tools/aeo/zs_aeo/uiimport.py | sed -n '1,230p'; nl -ba ../tools/aeo/zs_aeo/track.py | sed -n '1,270p'; nl -ba 03-pipelines/aeo/tests/test_aeo_tracker.py; cat 03-pipelines/email/tests/emailcase.py; command -v python3.12; python3 --version" in marketing-engine
  succeeded in 0ms:
      1	"""Parse answers copied from web UIs in EGO Lite (Perplexity free, Google AI Mode).
      2	
@@ -7335,7 +7335,7 @@ def mod(name: str):
 
 def sources() -> dict:
     return {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((OUT / "src").glob("*.json"))}
-/Users/zero-suminc./.local/share/mise/shims/python3.12
+/Users/zerosum1/.local/share/mise/shims/python3.12
 Python 3.12.13
 
 hook: PreToolUse
@@ -7343,7 +7343,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/aeo/tests/test_aeo_pages.py; nl -ba 03-pipelines/email/tests/test_email_lint.py; nl -ba 03-pipelines/aeo/cli.py | sed -n '80,230p'; nl -ba 03-pipelines/send/cli.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/aeo/tests/test_aeo_pages.py; nl -ba 03-pipelines/email/tests/test_email_lint.py; nl -ba 03-pipelines/aeo/cli.py | sed -n '80,230p'; nl -ba 03-pipelines/send/cli.py" in marketing-engine
  succeeded in 0ms:
      1	"""Page parsing and build, lint on the real pages and on planted faults, claim parsing, claim-check merge."""
      2	from __future__ import annotations
@@ -7775,7 +7775,7 @@ suite=unittest.TestSuite()
 for cls in (test_aeo_tracker.Replay,test_aeo_tracker.Gaps,test_email_lint.GoodDrafts,test_email_lint.PlantedBad,test_email_lint.Specific,test_aeo_pages.RealPages,test_aeo_pages.BannedWords,test_aeo_pages.Claims,test_email_send.Commitment,test_email_send.Preflight):
  suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(cls))
 r=unittest.TextTestRunner(verbosity=1).run(suite)
-sys.exit(not r.wasSuccessful())'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+sys.exit(not r.wasSuccessful())'" in marketing-engine
  succeeded in 447ms:
 ..................................
 ----------------------------------------------------------------------
@@ -7792,7 +7792,7 @@ exec
 x=json.loads(pathlib.Path(\"07-outputs/acceptance-01/aeo/aeojs-check.json\").read_text())
 print(\"AEO JS:\",json.dumps(x,indent=2)[:14500])
 for p in (\"07-outputs/acceptance-01/aeo/review.json\",\"07-outputs/acceptance-01/email/review.json\"):
- x=json.loads(pathlib.Path(p).read_text()); print(p,json.dumps(x,indent=1)[:3500])'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+ x=json.loads(pathlib.Path(p).read_text()); print(p,json.dumps(x,indent=1)[:3500])'" in marketing-engine
  succeeded in 0ms:
 AEO JS: {
   "aeo_js_version": "0.0.14",
@@ -8596,7 +8596,7 @@ for topic in (\"aeo\",\"email\"):
   for cid,v in s[\"verdicts\"].items():
    if v[\"verdict\"]"'!="supported": print(topic,slug,cid,v)
  if topic=="aeo": print("AEO totals",json.loads((o/"claim-check.json").read_text())["totals"])
-print("EMAIL CLAIMS",(pathlib.Path("07-outputs/acceptance-01/email/claims.json")).read_text()[:12000])'"'; nl -ba 07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md; nl -ba 07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/evidence.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+print("EMAIL CLAIMS",(pathlib.Path("07-outputs/acceptance-01/email/claims.json")).read_text()[:12000])'"'; nl -ba 07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md; nl -ba 07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/evidence.md" in marketing-engine
  succeeded in 0ms:
 AEO totals {'claims': 85, 'pass': True, 'unsourced': 0}
 email cold-b-2 C1 {'id': 'C1', 'reason': 'Email and design details are supported, but photos are described as helpful rather than required with an order.', 'verdict': 'partial'}
@@ -9104,7 +9104,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'P7|P8|E01|E17|suppress|reply|sequence|SPF|DKIM|DMARC|source|send' 01-plan/SPEC.md 01-plan/RUBRIC.md 03-pipelines/email/PIPELINE.md 03-pipelines/aeo/PIPELINE.md; nl -ba 03-pipelines/gate/runner.py; nl -ba 03-pipelines/gate/envelope.py | sed -n '1,240p'; rg -n 'api\\.anthropic\\.com|api\\.openai\\.com|api_key|sk-[A-Za-z]|smtp|https?://|requests\\.|urlopen|subprocess' 03-pipelines/aeo 03-pipelines/email --glob '*.py'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'P7|P8|E01|E17|suppress|reply|sequence|SPF|DKIM|DMARC|source|send' 01-plan/SPEC.md 01-plan/RUBRIC.md 03-pipelines/email/PIPELINE.md 03-pipelines/aeo/PIPELINE.md; nl -ba 03-pipelines/gate/runner.py; nl -ba 03-pipelines/gate/envelope.py | sed -n '1,240p'; rg -n 'api\\.anthropic\\.com|api\\.openai\\.com|api_key|sk-[A-Za-z]|smtp|https?://|requests\\.|urlopen|subprocess' 03-pipelines/aeo 03-pipelines/email --glob '*.py'" in marketing-engine
  succeeded in 0ms:
 03-pipelines/aeo/PIPELINE.md:15:    bin/engine aeo claim-check [--sol] [--jev-file F]               # Sol verdicts plus Jev p(supported); unsourced if Sol no or Jev < 0.5
 03-pipelines/aeo/PIPELINE.md:31:| 8 claim check | `aeo/claimcheck.py`: Sol (`codex exec`) and Jev (`jev_evaluate`) | `claims.md` | `claim-check.json`; an unsourced claim blocks | judge | none |
@@ -9118,7 +9118,7 @@ exec
 01-plan/RUBRIC.md:99:| G1 | 4 | The tracker reproduces the 2026-11-19 baseline denominators (Google AI Mode 5/16 visibility and 9/20 citations; Perplexity free UI 0/16 and 2/20). A missing engine stays missing, never zero. The AEO page for prompt 17 plus 2 more has question headings, a 40-60 word direct answer under each, FAQPage and Organization JSON-LD (`@id`, `logo`, `sameAs`), an evidence file, and a claims file with a person's tick. `engine aeo lint` and `npx aeo.js@latest check` pass on a local preview. Sol and Jev claim check finds no unsourced fact. Panel (text) passes. | `O/aeo/`, `A/blind/aeo/`, `A/checks/G1.json` | CMD plus PANEL plus HUMAN (claims tick) |
 01-plan/RUBRIC.md:100:| G2 | 4 | Warm `.eml` and cold `.eml` plus segment drafts pass `engine email lint` (plain text, one ask, one link at most, named sender, opt-out, postal address on cold, first line built from a public source URL, 150 or 120 words or fewer, no promise, no price). Recipients are fictional `.invalid`. Cold drafts carry `blocked_until: [ZAB-51, ZAB-40, ZAB-41]`. `engine send` is dry-run by default. A real-send test against an inert sink: no approval refused; changed address refused; suppressed recipient refused; one approval sends one message. SPF, DKIM, DMARC and unsubscribe-header preflight runs. Panel (text) passes. | `O/email/`, `A/blind/email/`, `A/checks/G2.json` | CMD plus PANEL |
 01-plan/RUBRIC.md:106:| H1 | 3 | Replay metrics for at least 10 rehearsal posts at 24 h, 48 h and 7 d. Each metric keeps numerator, denominator, source, timezone and window. Missing shows "unavailable", never zero. A late first read cannot fill a missed window. Duplicate imports dedupe; conflicting readings both stay. Every post joins to its spec; an orphan post fails verify. Hold is never inferred from average watch. Lift normalisation matches a hand calculation on a seeded set. | `data/_rehearsal/metrics.jsonl`, `A/checks/H1.json` | CMD |
-01-plan/RUBRIC.md:128:| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+01-plan/RUBRIC.md:128:| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 01-plan/RUBRIC.md:153:## Mapping to the source specs
 03-pipelines/email/PIPELINE.md:3:`engine email` drafts, lints, reviews and releases plain-text mail. It sends nothing to a real person. The send path
 03-pipelines/email/PIPELINE.md:9:    bin/engine email lint FILE... [--json] [--out F]      # rules E01 to E17; exit 1 on a fail
@@ -9162,7 +9162,7 @@ exec
 01-plan/SPEC.md:393:| L2 | Ten posts have two metric snapshots each, with a source on each | By 2026-12-13 |
 01-plan/SPEC.md:406:- **P2, by 2026-12-13 (Gate C):** product film (both paths), AEO pipeline and tracker, email drafts and gated send, digest, dashboard, learning review and calibration report, Higgsfield b-roll lane, `engine verify --all`, Astra audit, port of the MIT playbooks `100x-marketing` and `seo-growth` from `milind-soni/openmausbot-teams` into role prompts with licence notes, 16:9 and 1:1 re-renders.
 01-plan/SPEC.md:407:- **P3, by 2027-01-14:** cold sends live after ZAB-51, 40, 41 and warm-up; reference "edit like this" profiles with `reverse-any-video` (study only, private); launch pack for 2027-01-27 (ZAB-43); Edits MCP on Alex's Mac as a second finishing path (ZAB-99, ZAB-107) if Alex wants it.
-01-plan/SPEC.md:427:Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+01-plan/SPEC.md:427:Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 01-plan/SPEC.md:470:| 16 | Review piles up on 15-hour people | Review is one reply on a phone. Any one of three can approve a daily video. |
 01-plan/SPEC.md:471:| 17 | Cold email harms the domain | Separate sending domains, warm-up, per-send approval, preflight, hard stop at 0.3% spam rate. |
      1	"""Shared body of `engine handoff` and `engine send` (the thin pipeline folders call it)."""
@@ -9443,7 +9443,7 @@ class FakeStore:
 for alias in (\"SAM.RIVERA@RECIPIENT.INVALID\",\"sam.rivera+new@recipient.invalid\"):
  with patch.object(commit,\"load_directory\",return_value=({\"ref:new\":alias},\"fixture-directory\")):
   print(\"suppression\",alias,bool(suppress.check(FakeStore(),REAL_ROOT,\"ref:new\",env={})))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 7ms:
 price-and-promise-in-subject {"pass": true, "failed": [], "words": 90}
 second-ask-after-signoff {"pass": true, "failed": [], "words": 97}
@@ -9458,7 +9458,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/gate/runner.py; sed -n '246,258p' 01-plan/SPEC.md; nl -ba 03-pipelines/email/PIPELINE.md | sed -n '1,200p'; nl -ba 03-pipelines/aeo/build.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/gate/runner.py; sed -n '246,258p' 01-plan/SPEC.md; nl -ba 03-pipelines/email/PIPELINE.md | sed -n '1,200p'; nl -ba 03-pipelines/aeo/build.py" in marketing-engine
  succeeded in 0ms:
      1	"""Shared body of `engine handoff` and `engine send` (the thin pipeline folders call it)."""
      2	from __future__ import annotations
@@ -9671,7 +9671,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba ../tools/aeo/zs_aeo/engines.py | sed -n '1,260p'; rg -n 'def call_model|def record_external_call|codex|anthropic|openai|subscription' 03-pipelines/_lib/models.py; nl -ba 03-pipelines/gate/core.py | sed -n '1,260p'; nl -ba 03-pipelines/gate/identity.py | sed -n '1,210p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba ../tools/aeo/zs_aeo/engines.py | sed -n '1,260p'; rg -n 'def call_model|def record_external_call|codex|anthropic|openai|subscription' 03-pipelines/_lib/models.py; nl -ba 03-pipelines/gate/core.py | sed -n '1,260p'; nl -ba 03-pipelines/gate/identity.py | sed -n '1,210p'" in marketing-engine
  succeeded in 0ms:
      1	"""Answer engines. Every lane is isolated from the operator's workspace context.
      2	
@@ -10276,7 +10276,7 @@ for verdict in (\"partial\",\"nonsense\"):
  s={\"p\":{\"ok\":True,\"verdicts\":{\"C1\":{\"verdict\":verdict,\"reason\":\"Fact not supported fully\"}}}}
  j={claimcheck.fingerprint(page[\"claims\"][0]):0.9}
  print(\"claim merge\",verdict,claimcheck.merge([page],s,j)[\"totals\"])
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 DMARC duplicate records: {'check': 'DMARC', 'status': 'pass', 'detail': 'policy reject', 'record': 'v=DMARC1; p=reject', 'at': '_dmarc.sender.test'}
 SPF redirect-only: {'check': 'SPF', 'status': 'fail', 'detail': "no restrictive 'all' (neutral or missing)", 'record': 'v=spf1 redirect=_spf.provider.test', 'direct_lookups': 1}
@@ -10291,7 +10291,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 07-outputs/acceptance-01/email/cold-b-2.eml; rg -n 'five hours|free|Feasibility|read.only|\\"'$1,000|1000|30.minute'"' 07-outputs/acceptance-01/aeo/evidence/snapshots/agencies.txt 07-outputs/acceptance-01/aeo/evidence/snapshots/process.txt 07-outputs/acceptance-01/aeo/evidence/snapshots/home.txt; nl -ba 04-agents/roles/aeo-writer.md; nl -ba 04-agents/roles/email-writer.md; nl -ba 06-templates/aeo/answer-page.html | sed -n '1,105p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 07-outputs/acceptance-01/email/cold-b-2.eml; rg -n 'five hours|free|Feasibility|read.only|\\"'$1,000|1000|30.minute'"' 07-outputs/acceptance-01/aeo/evidence/snapshots/agencies.txt 07-outputs/acceptance-01/aeo/evidence/snapshots/process.txt 07-outputs/acceptance-01/aeo/evidence/snapshots/home.txt; nl -ba 04-agents/roles/aeo-writer.md; nl -ba 04-agents/roles/email-writer.md; nl -ba 06-templates/aeo/answer-page.html | sed -n '1,105p'" in marketing-engine
  succeeded in 0ms:
      1	From: Devin Wiggins <devin@cold-sender.invalid>
      2	To: bakery-b@recipient.invalid
@@ -10491,7 +10491,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/page.md; nl -ba 07-outputs/acceptance-01/aeo/evidence/snapshots/agencies.txt | sed -n '68,84p'; nl -ba 07-outputs/acceptance-01/email/preflight-zerosumsolutions.com.json; nl -ba 07-outputs/acceptance-01/email/preflight-cold-sender.invalid.json; nl -ba 06-templates/aeo/README.md; rg -n 'suppress|reply|bounce' 03-pipelines/_lib/schemas* 03-pipelines/_lib/data.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/page.md; nl -ba 07-outputs/acceptance-01/aeo/evidence/snapshots/agencies.txt | sed -n '68,84p'; nl -ba 07-outputs/acceptance-01/email/preflight-zerosumsolutions.com.json; nl -ba 07-outputs/acceptance-01/email/preflight-cold-sender.invalid.json; nl -ba 06-templates/aeo/README.md; rg -n 'suppress|reply|bounce' 03-pipelines/_lib/schemas* 03-pipelines/_lib/data.py" in marketing-engine
  exited 2 in 0ms:
      1	---
      2	slug: crm-booking-inside-tools-you-already-use
@@ -10624,7 +10624,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat 03-pipelines/aeo/PIPELINE.md; ls -la 08-audit/reviews/P09*; git rev-parse HEAD; nl -ba 03-pipelines/_lib/models.py | sed -n '135,207p'; nl -ba 03-pipelines/_lib/manifest.py | sed -n '1,230p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 03-pipelines/aeo/PIPELINE.md; ls -la 08-audit/reviews/P09*; git rev-parse HEAD; nl -ba 03-pipelines/_lib/models.py | sed -n '135,207p'; nl -ba 03-pipelines/_lib/manifest.py | sed -n '1,230p'" in marketing-engine
  succeeded in 0ms:
 # aeo
 
@@ -10984,7 +10984,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n '"'^def |HARD|TOKEN|secret'"' 03-pipelines/_lib/secrets_scan.py; nl -ba 03-pipelines/_lib/paths.py | sed -n '1,95p'; nl -ba 03-pipelines/gate/sinks.py | sed -n '1,215p'; nl -ba 03-pipelines/_lib/data.py | sed -n '1,210p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n '"'^def |HARD|TOKEN|secret'"' 03-pipelines/_lib/secrets_scan.py; nl -ba 03-pipelines/_lib/paths.py | sed -n '1,95p'; nl -ba 03-pipelines/gate/sinks.py | sed -n '1,215p'; nl -ba 03-pipelines/_lib/data.py | sed -n '1,210p'" in marketing-engine
  succeeded in 0ms:
 24:# A dotted lowercase identifier ("color.accent", "spacing.4") is a design token name, not a secret.
 28:_TOKEN_NAME = re.compile(r"^[a-z][a-z0-9_-]*(?:\.[a-z0-9_-]+)+$")
@@ -11438,7 +11438,7 @@ for topic in (\"aeo\",\"email\"):
 for target in (\"03-pipelines/aeo\",\"03-pipelines/email\",\"06-templates/aeo\",\"06-templates/email\",\"07-outputs/acceptance-01/aeo\",\"07-outputs/acceptance-01/email\"):
  hits=secrets_scan.scan_tree(Path(target))
  print(\"secret-pattern scan\",target,\"hits\",[(p,h.kind,h.line) for p,h in hits])
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 29ms:
 manifest aeo {"ok": true, "checked": 62, "problems": []}
 manifest email {"ok": true, "checked": 67, "problems": []}
@@ -11482,7 +11482,7 @@ sol=json.loads((REAL_ROOT/\"07-outputs/acceptance-01/aeo/claim-check-sol.json\")
 c=copy.deepcopy(page[\"claims\"][0]); c[\"claim\"]=\"We have served 900 businesses.\"
 report=claimcheck.merge([{**page,\"claims\":[c]}],sol,{claimcheck.fingerprint(c):0.9})
 print(\"changed-claim reused Sol:\",report[\"pages\"][page[\"slug\"]][\"claims\"][0]); print(\"totals\",report[\"totals\"])
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 warm-kind/cold-segment guard refusals: []
 changed-claim reused Sol: {'id': 'C1', 'claim': 'We have served 900 businesses.', 'sol': {'id': 'C1', 'reason': 'E1 supports the location and workflow service; E2 establishes that Zero Sum Solutions and Zero Sum name the same studio.', 'verdict': 'supported'}, 'jev_p_supported': 0.9, 'unsourced': False, 'problems': []}
@@ -11493,7 +11493,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/gate/ledger.py | sed -n '145,285p'; nl -ba 03-pipelines/_lib/schema.py | sed -n '290,355p'; rg -n 'emails' 03-pipelines/_lib/schema.py; nl -ba 03-pipelines/_lib/models.py | sed -n '257,332p'; nl -ba 03-pipelines/aeo/evidence-map.json | sed -n '1,100p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/gate/ledger.py | sed -n '145,285p'; nl -ba 03-pipelines/_lib/schema.py | sed -n '290,355p'; rg -n 'emails' 03-pipelines/_lib/schema.py; nl -ba 03-pipelines/_lib/models.py | sed -n '257,332p'; nl -ba 03-pipelines/aeo/evidence-map.json | sed -n '1,100p'" in marketing-engine
  succeeded in 0ms:
    145	
    146	def has_audit_record(store: Store, apr_root: str, rehearsal: bool) -> bool:
@@ -11741,7 +11741,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/models.py | sed -n '92,135p'; nl -ba 03-pipelines/_lib/models.py | sed -n '219,256p'; nl -ba 03-pipelines/_lib/schema.py | sed -n '172,197p'; nl -ba 07-outputs/acceptance-01/email/src/warm-tester.json; nl -ba 07-outputs/acceptance-01/email/warm-tester.eml | sed -n '20,60p'; rg -n 'pass|HUMAN|85|19 OK|P09' 01-plan/WORKLIST.json | head -35" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/models.py | sed -n '92,135p'; nl -ba 03-pipelines/_lib/models.py | sed -n '219,256p'; nl -ba 03-pipelines/_lib/schema.py | sed -n '172,197p'; nl -ba 07-outputs/acceptance-01/email/src/warm-tester.json; nl -ba 07-outputs/acceptance-01/email/warm-tester.eml | sed -n '20,60p'; rg -n 'pass|HUMAN|85|19 OK|P09' 01-plan/WORKLIST.json | head -35" in marketing-engine
  succeeded in 0ms:
     92	    host: str
     93	    default_model: str
@@ -11918,7 +11918,7 @@ class Store:
  def current(self,table,rehearsal=False): return [] if rehearsal else [row]
 with patch.object(commit,\"load_directory\",return_value=({\"ref:new\":alias},\"private-directory\")):
  print(\"plus-address-suppression-hit\",bool(suppress.check(Store(),REAL_ROOT,\"ref:new\",env=env)))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 0ms:
 missing-step-header True []
 fabricated-source-lint True []
@@ -11938,7 +11938,7 @@ def dns(name,kind):
  queries.append(name)
  return [\"v=spf1 include:_spf.missing.test -all\"] if name==\"sender.test\" else []
 print(\"SPF missing include:\",pf.spf(\"sender.test\",dns),\"queries:\",queries)
-' ; git status --short" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+' ; git status --short" in marketing-engine
  succeeded in 0ms:
 SPF missing include: {'check': 'SPF', 'status': 'pass', 'detail': 'hard fail (-all)', 'record': 'v=spf1 include:_spf.missing.test -all', 'direct_lookups': 1} queries: ['sender.test']
  M .gitignore
@@ -11956,65 +11956,65 @@ SPF missing include: {'check': 'SPF', 'status': 'pass', 'detail': 'hard fail (-a
 codex
 I’m finishing the findings list. The remaining issues involve send-state races, incomplete tracker imports and DNS preflight false passes. I’m excluding findings that do not have a specific failure case.
 codex
-- **BLOCK — [gate/runner.py:23](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/runner.py:23):** Plain `engine send` bypasses the email guard. An approved pack can reach the inert outbox despite suppression, a changed directory address or uncleared cold blockers. **Fix:** Enforce email guards at the shared send boundary and test both CLI entry points.
+- **BLOCK — [gate/runner.py:23](marketing-engine/03-pipelines/gate/runner.py:23):** Plain `engine send` bypasses the email guard. An approved pack can reach the inert outbox despite suppression, a changed directory address or uncleared cold blockers. **Fix:** Enforce email guards at the shared send boundary and test both CLI entry points.
 
-- **BLOCK — [email/sendflow.py:157](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/sendflow.py:157):** Suppression and duplicate checks occur before the gate’s writer lock; the sent record is written afterward. A concurrent suppression can be ignored, and two approvals for the same commitment can produce two outbox items. **Fix:** Keep guard checks, execution and sent-state recording under one lock; consult durable receipts when recovering interrupted sends.
+- **BLOCK — [email/sendflow.py:157](marketing-engine/03-pipelines/email/sendflow.py:157):** Suppression and duplicate checks occur before the gate’s writer lock; the sent record is written afterward. A concurrent suppression can be ignored, and two approvals for the same commitment can produce two outbox items. **Fix:** Keep guard checks, execution and sent-state recording under one lock; consult durable receipts when recovering interrupted sends.
 
-- **WARN — [email/cli.py:305](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/cli.py:305):** Claim review checks `claims.json` without verifying coverage of the current `.eml`. Adding “We manage 900 successful businesses.” still produced `review: PASS` in an in-memory reproduction. **Fix:** Check every factual sentence against the claim inventory and bind review results to the message hash.
+- **WARN — [email/cli.py:305](marketing-engine/03-pipelines/email/cli.py:305):** Claim review checks `claims.json` without verifying coverage of the current `.eml`. Adding “We manage 900 successful businesses.” still produced `review: PASS` in an in-memory reproduction. **Fix:** Check every factual sentence against the claim inventory and bind review results to the message hash.
 
-- **WARN — [aeo/claimcheck.py:165](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/aeo/claimcheck.py:165):** Cached Sol verdicts are matched by page and claim ID, without checking the reviewed text or evidence. Changing `C1` and supplying a new Jev answer reuses Sol’s old supported verdict. Email review shares this problem. **Fix:** Cache and validate verdicts against fingerprints covering claim text, evidence and prompt version.
+- **WARN — [aeo/claimcheck.py:165](marketing-engine/03-pipelines/aeo/claimcheck.py:165):** Cached Sol verdicts are matched by page and claim ID, without checking the reviewed text or evidence. Changing `C1` and supplying a new Jev answer reuses Sol’s old supported verdict. Email review shares this problem. **Fix:** Cache and validate verdicts against fingerprints covering claim text, evidence and prompt version.
 
-- **WARN — [aeo/claimcheck.py:120](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/aeo/claimcheck.py:120):** Only literal `unsupported` fails; `partial` and unrecognized verdicts pass. The saved email review already contains a partial verdict for `cold-b-2`’s photos claim while reporting zero unsourced claims. **Fix:** Validate verdict values and require `supported`; keep partial claims unresolved.
+- **WARN — [aeo/claimcheck.py:120](marketing-engine/03-pipelines/aeo/claimcheck.py:120):** Only literal `unsupported` fails; `partial` and unrecognized verdicts pass. The saved email review already contains a partial verdict for `cold-b-2`’s photos claim while reporting zero unsourced claims. **Fix:** Validate verdict values and require `supported`; keep partial claims unresolved.
 
-- **WARN — [prompt 17/page.md:31](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/page.md:31):** “It includes five hours…” makes the free introductory call appear to include the feasibility assessment. The [source snapshot:79](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/aeo/evidence/snapshots/agencies.txt:79) identifies that assessment as a separate paid service. **Fix:** Explicitly separate the introductory call from the later assessment, then regenerate the page, schema and reviews.
+- **WARN — [prompt 17/page.md:31](marketing-engine/07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/page.md:31):** “It includes five hours…” makes the free introductory call appear to include the feasibility assessment. The [source snapshot:79](marketing-engine/07-outputs/acceptance-01/aeo/evidence/snapshots/agencies.txt:79) identifies that assessment as a separate paid service. **Fix:** Explicitly separate the introductory call from the later assessment, then regenerate the page, schema and reviews.
 
-- **WARN — [email/rules.py:221](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/rules.py:221):** Promise and price checks inspect only the body. `Subject: Guaranteed results for $99` passes every lint rule. **Fix:** Apply promise, price and prohibited-claim checks to the subject and body.
+- **WARN — [email/rules.py:221](marketing-engine/03-pipelines/email/rules.py:221):** Promise and price checks inspect only the body. `Subject: Guaranteed results for $99` passes every lint rule. **Fix:** Apply promise, price and prohibited-claim checks to the subject and body.
 
-- **WARN — [email/rules.py:167](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/rules.py:167):** Ask counting ignores everything after the signature. Appending “Can you also send me your calendar?” to the existing warm message still passes. **Fix:** Inspect the complete body, excluding only recognized signature and opt-out text.
+- **WARN — [email/rules.py:167](marketing-engine/03-pipelines/email/rules.py:167):** Ask counting ignores everything after the signature. Appending “Can you also send me your calendar?” to the existing warm message still passes. **Fix:** Inspect the complete body, excluding only recognized signature and opt-out text.
 
-- **WARN — [email/rules.py:371](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/rules.py:371):** E17 accepts missing step headers and inconsistent segments. A warm message tagged `cold-interior-design` passes lint and the guard, skipping cold checks. **Fix:** Require explicit headers and validate kind and step against `segments.json`.
+- **WARN — [email/rules.py:371](marketing-engine/03-pipelines/email/rules.py:371):** E17 accepts missing step headers and inconsistent segments. A warm message tagged `cold-interior-design` passes lint and the guard, skipping cold checks. **Fix:** Require explicit headers and validate kind and step against `segments.json`.
 
-- **WARN — [aeo/tracker.py:183](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/aeo/tracker.py:183):** UI imports neither reconcile requested prompt IDs nor reject duplicate or blank answers. One blank answer becomes an observed `0/1`; duplicate captures inflate denominators, while absent prompts disappear from missing counts. **Fix:** Require one nonblank answer per requested ID, reject duplicates and emit missing rows for omitted prompts.
+- **WARN — [aeo/tracker.py:183](marketing-engine/03-pipelines/aeo/tracker.py:183):** UI imports neither reconcile requested prompt IDs nor reject duplicate or blank answers. One blank answer becomes an observed `0/1`; duplicate captures inflate denominators, while absent prompts disappear from missing counts. **Fix:** Require one nonblank answer per requested ID, reject duplicates and emit missing rows for omitted prompts.
 
-- **WARN — [email/commit.py:74](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/commit.py:74):** Suppression hashes only the exact lowercase address. A supported plus-address alias under another reference escapes an existing suppression. **Fix:** Maintain provider-aware canonical mailbox identities or explicit alias groups for suppression matching.
+- **WARN — [email/commit.py:74](marketing-engine/03-pipelines/email/commit.py:74):** Suppression hashes only the exact lowercase address. A supported plus-address alias under another reference escapes an existing suppression. **Fix:** Maintain provider-aware canonical mailbox identities or explicit alias groups for suppression matching.
 
-- **WARN — [email/preflight.py:48](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/preflight.py:48):** SPF checks only the root record. A nonexistent `include:` target followed by `-all` passes, while valid redirect-only policies fail. **Fix:** Resolve includes and redirects with bounded recursion and lookup accounting. [SPF specification](https://www.rfc-editor.org/rfc/rfc7208.html#section-6.1).
+- **WARN — [email/preflight.py:48](marketing-engine/03-pipelines/email/preflight.py:48):** SPF checks only the root record. A nonexistent `include:` target followed by `-all` passes, while valid redirect-only policies fail. **Fix:** Resolve includes and redirects with bounded recursion and lookup accounting. [SPF specification](https://www.rfc-editor.org/rfc/rfc7208.html#section-6.1).
 
-- **WARN — [email/preflight.py:88](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/preflight.py:88):** Multiple DMARC records are silently reduced to the first; conflicting records returned `pass` in reproduction. **Fix:** Reject multiple applicable records instead of selecting one. [DMARC policy discovery](https://www.rfc-editor.org/rfc/rfc7489.html#section-6.6.3).
+- **WARN — [email/preflight.py:88](marketing-engine/03-pipelines/email/preflight.py:88):** Multiple DMARC records are silently reduced to the first; conflicting records returned `pass` in reproduction. **Fix:** Reject multiple applicable records instead of selecting one. [DMARC policy discovery](https://www.rfc-editor.org/rfc/rfc7489.html#section-6.6.3).
 
-- **WARN — [email/preflight.py:68](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/preflight.py:68):** DKIM validation accepts any sufficiently long base64-looking substring. Even a record containing both an empty `p=` and a second `p=` passes. **Fix:** Parse tags, reject duplicates and revoked keys, and validate decoded public-key material. [DKIM tag rules](https://www.rfc-editor.org/rfc/rfc6376.html#section-3.2).
+- **WARN — [email/preflight.py:68](marketing-engine/03-pipelines/email/preflight.py:68):** DKIM validation accepts any sufficiently long base64-looking substring. Even a record containing both an empty `p=` and a second `p=` passes. **Fix:** Parse tags, reject duplicates and revoked keys, and validate decoded public-key material. [DKIM tag rules](https://www.rfc-editor.org/rfc/rfc6376.html#section-3.2).
 
 Validation: 34 focused tests passed; both manifests verified. Files were unchanged. Inert-sink proofs and `aeo.js` were inspected, not rerun under the read-only sandbox.
 hook: Stop
 hook: Stop Completed
 tokens used
 230,941
-- **BLOCK — [gate/runner.py:23](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/runner.py:23):** Plain `engine send` bypasses the email guard. An approved pack can reach the inert outbox despite suppression, a changed directory address or uncleared cold blockers. **Fix:** Enforce email guards at the shared send boundary and test both CLI entry points.
+- **BLOCK — [gate/runner.py:23](marketing-engine/03-pipelines/gate/runner.py:23):** Plain `engine send` bypasses the email guard. An approved pack can reach the inert outbox despite suppression, a changed directory address or uncleared cold blockers. **Fix:** Enforce email guards at the shared send boundary and test both CLI entry points.
 
-- **BLOCK — [email/sendflow.py:157](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/sendflow.py:157):** Suppression and duplicate checks occur before the gate’s writer lock; the sent record is written afterward. A concurrent suppression can be ignored, and two approvals for the same commitment can produce two outbox items. **Fix:** Keep guard checks, execution and sent-state recording under one lock; consult durable receipts when recovering interrupted sends.
+- **BLOCK — [email/sendflow.py:157](marketing-engine/03-pipelines/email/sendflow.py:157):** Suppression and duplicate checks occur before the gate’s writer lock; the sent record is written afterward. A concurrent suppression can be ignored, and two approvals for the same commitment can produce two outbox items. **Fix:** Keep guard checks, execution and sent-state recording under one lock; consult durable receipts when recovering interrupted sends.
 
-- **WARN — [email/cli.py:305](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/cli.py:305):** Claim review checks `claims.json` without verifying coverage of the current `.eml`. Adding “We manage 900 successful businesses.” still produced `review: PASS` in an in-memory reproduction. **Fix:** Check every factual sentence against the claim inventory and bind review results to the message hash.
+- **WARN — [email/cli.py:305](marketing-engine/03-pipelines/email/cli.py:305):** Claim review checks `claims.json` without verifying coverage of the current `.eml`. Adding “We manage 900 successful businesses.” still produced `review: PASS` in an in-memory reproduction. **Fix:** Check every factual sentence against the claim inventory and bind review results to the message hash.
 
-- **WARN — [aeo/claimcheck.py:165](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/aeo/claimcheck.py:165):** Cached Sol verdicts are matched by page and claim ID, without checking the reviewed text or evidence. Changing `C1` and supplying a new Jev answer reuses Sol’s old supported verdict. Email review shares this problem. **Fix:** Cache and validate verdicts against fingerprints covering claim text, evidence and prompt version.
+- **WARN — [aeo/claimcheck.py:165](marketing-engine/03-pipelines/aeo/claimcheck.py:165):** Cached Sol verdicts are matched by page and claim ID, without checking the reviewed text or evidence. Changing `C1` and supplying a new Jev answer reuses Sol’s old supported verdict. Email review shares this problem. **Fix:** Cache and validate verdicts against fingerprints covering claim text, evidence and prompt version.
 
-- **WARN — [aeo/claimcheck.py:120](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/aeo/claimcheck.py:120):** Only literal `unsupported` fails; `partial` and unrecognized verdicts pass. The saved email review already contains a partial verdict for `cold-b-2`’s photos claim while reporting zero unsourced claims. **Fix:** Validate verdict values and require `supported`; keep partial claims unresolved.
+- **WARN — [aeo/claimcheck.py:120](marketing-engine/03-pipelines/aeo/claimcheck.py:120):** Only literal `unsupported` fails; `partial` and unrecognized verdicts pass. The saved email review already contains a partial verdict for `cold-b-2`’s photos claim while reporting zero unsourced claims. **Fix:** Validate verdict values and require `supported`; keep partial claims unresolved.
 
-- **WARN — [prompt 17/page.md:31](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/page.md:31):** “It includes five hours…” makes the free introductory call appear to include the feasibility assessment. The [source snapshot:79](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/aeo/evidence/snapshots/agencies.txt:79) identifies that assessment as a separate paid service. **Fix:** Explicitly separate the introductory call from the later assessment, then regenerate the page, schema and reviews.
+- **WARN — [prompt 17/page.md:31](marketing-engine/07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/page.md:31):** “It includes five hours…” makes the free introductory call appear to include the feasibility assessment. The [source snapshot:79](marketing-engine/07-outputs/acceptance-01/aeo/evidence/snapshots/agencies.txt:79) identifies that assessment as a separate paid service. **Fix:** Explicitly separate the introductory call from the later assessment, then regenerate the page, schema and reviews.
 
-- **WARN — [email/rules.py:221](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/rules.py:221):** Promise and price checks inspect only the body. `Subject: Guaranteed results for $99` passes every lint rule. **Fix:** Apply promise, price and prohibited-claim checks to the subject and body.
+- **WARN — [email/rules.py:221](marketing-engine/03-pipelines/email/rules.py:221):** Promise and price checks inspect only the body. `Subject: Guaranteed results for $99` passes every lint rule. **Fix:** Apply promise, price and prohibited-claim checks to the subject and body.
 
-- **WARN — [email/rules.py:167](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/rules.py:167):** Ask counting ignores everything after the signature. Appending “Can you also send me your calendar?” to the existing warm message still passes. **Fix:** Inspect the complete body, excluding only recognized signature and opt-out text.
+- **WARN — [email/rules.py:167](marketing-engine/03-pipelines/email/rules.py:167):** Ask counting ignores everything after the signature. Appending “Can you also send me your calendar?” to the existing warm message still passes. **Fix:** Inspect the complete body, excluding only recognized signature and opt-out text.
 
-- **WARN — [email/rules.py:371](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/rules.py:371):** E17 accepts missing step headers and inconsistent segments. A warm message tagged `cold-interior-design` passes lint and the guard, skipping cold checks. **Fix:** Require explicit headers and validate kind and step against `segments.json`.
+- **WARN — [email/rules.py:371](marketing-engine/03-pipelines/email/rules.py:371):** E17 accepts missing step headers and inconsistent segments. A warm message tagged `cold-interior-design` passes lint and the guard, skipping cold checks. **Fix:** Require explicit headers and validate kind and step against `segments.json`.
 
-- **WARN — [aeo/tracker.py:183](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/aeo/tracker.py:183):** UI imports neither reconcile requested prompt IDs nor reject duplicate or blank answers. One blank answer becomes an observed `0/1`; duplicate captures inflate denominators, while absent prompts disappear from missing counts. **Fix:** Require one nonblank answer per requested ID, reject duplicates and emit missing rows for omitted prompts.
+- **WARN — [aeo/tracker.py:183](marketing-engine/03-pipelines/aeo/tracker.py:183):** UI imports neither reconcile requested prompt IDs nor reject duplicate or blank answers. One blank answer becomes an observed `0/1`; duplicate captures inflate denominators, while absent prompts disappear from missing counts. **Fix:** Require one nonblank answer per requested ID, reject duplicates and emit missing rows for omitted prompts.
 
-- **WARN — [email/commit.py:74](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/commit.py:74):** Suppression hashes only the exact lowercase address. A supported plus-address alias under another reference escapes an existing suppression. **Fix:** Maintain provider-aware canonical mailbox identities or explicit alias groups for suppression matching.
+- **WARN — [email/commit.py:74](marketing-engine/03-pipelines/email/commit.py:74):** Suppression hashes only the exact lowercase address. A supported plus-address alias under another reference escapes an existing suppression. **Fix:** Maintain provider-aware canonical mailbox identities or explicit alias groups for suppression matching.
 
-- **WARN — [email/preflight.py:48](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/preflight.py:48):** SPF checks only the root record. A nonexistent `include:` target followed by `-all` passes, while valid redirect-only policies fail. **Fix:** Resolve includes and redirects with bounded recursion and lookup accounting. [SPF specification](https://www.rfc-editor.org/rfc/rfc7208.html#section-6.1).
+- **WARN — [email/preflight.py:48](marketing-engine/03-pipelines/email/preflight.py:48):** SPF checks only the root record. A nonexistent `include:` target followed by `-all` passes, while valid redirect-only policies fail. **Fix:** Resolve includes and redirects with bounded recursion and lookup accounting. [SPF specification](https://www.rfc-editor.org/rfc/rfc7208.html#section-6.1).
 
-- **WARN — [email/preflight.py:88](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/preflight.py:88):** Multiple DMARC records are silently reduced to the first; conflicting records returned `pass` in reproduction. **Fix:** Reject multiple applicable records instead of selecting one. [DMARC policy discovery](https://www.rfc-editor.org/rfc/rfc7489.html#section-6.6.3).
+- **WARN — [email/preflight.py:88](marketing-engine/03-pipelines/email/preflight.py:88):** Multiple DMARC records are silently reduced to the first; conflicting records returned `pass` in reproduction. **Fix:** Reject multiple applicable records instead of selecting one. [DMARC policy discovery](https://www.rfc-editor.org/rfc/rfc7489.html#section-6.6.3).
 
-- **WARN — [email/preflight.py:68](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/email/preflight.py:68):** DKIM validation accepts any sufficiently long base64-looking substring. Even a record containing both an empty `p=` and a second `p=` passes. **Fix:** Parse tags, reject duplicates and revoked keys, and validate decoded public-key material. [DKIM tag rules](https://www.rfc-editor.org/rfc/rfc6376.html#section-3.2).
+- **WARN — [email/preflight.py:68](marketing-engine/03-pipelines/email/preflight.py:68):** DKIM validation accepts any sufficiently long base64-looking substring. Even a record containing both an empty `p=` and a second `p=` passes. **Fix:** Parse tags, reject duplicates and revoked keys, and validate decoded public-key material. [DKIM tag rules](https://www.rfc-editor.org/rfc/rfc6376.html#section-3.2).
 
 Validation: 34 focused tests passed; both manifests verified. Files were unchanged. Inert-sink proofs and `aeo.js` were inspected, not rerun under the read-only sandbox.

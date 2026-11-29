@@ -1,7 +1,7 @@
 # Candidate: ChatGPT Business Hub listing and agent setup service
 
 Source: Video 2 (The Next New Thing, 18 min), at 00:00-01:30. The host says it is "something you could sell as a service" and "every business owner is going to need to claim here sooner than later".
-Date checked: 2026-11-19. Evidence copies: `/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/sources/video2-evidence/`
+Date checked: 2026-11-19. Evidence copies: `/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/sources/video2-evidence/`
 Category: done-for-you service, sold as an add-on to the Launch Kit and the Care plan.
 
 ## What it is
@@ -46,7 +46,7 @@ Yes, but not as the owner. The help center FAQ says the admin who claimed the bu
 - Beta. Rules, eligibility and price can change.
 
 ## How it ties to our AEO work
-Our ZAB-6 baseline (`/Users/zero-suminc./projects/zs-agent-business/research/07-aeo-baseline/README.md`) found zerosumsolutions.com named in 0 of 16 category prompts on ChatGPT, and engines confuse Devin with a Los Angeles fitness trainer. Entity evidence was weak (no `sameAs`, no third-party mentions). A claimed, verified Business Hub profile is a first-party entity record that OpenAI itself reads. It fixes what ChatGPT says about the business. It is not a ranking lever. The ZAB-50 data (`research/08-ai-recommendations/`, 80 featured businesses and 30 targets) gives us a ready list of solo businesses that engines already name or miss, so we can show a prospect their gap before we sell.
+Our ZAB-6 baseline (`research/07-aeo-baseline/README.md`) found zerosumsolutions.com named in 0 of 16 category prompts on ChatGPT, and engines confuse Devin with a Los Angeles fitness trainer. Entity evidence was weak (no `sameAs`, no third-party mentions). A claimed, verified Business Hub profile is a first-party entity record that OpenAI itself reads. It fixes what ChatGPT says about the business. It is not a ranking lever. The ZAB-50 data (`research/08-ai-recommendations/`, 80 featured businesses and 30 targets) gives us a ready list of solo businesses that engines already name or miss, so we can show a prospect their gap before we sell.
 The service should therefore sell the wrapper, not the claim:
 1. Claim and verify (client does Persona on a call with us).
 2. Fix the entity: site schema (`sameAs`, `Organization`, FAQ), consistent name, address and prices, using `aeo.js` and `searchstack-aeo` from ZAB-6.

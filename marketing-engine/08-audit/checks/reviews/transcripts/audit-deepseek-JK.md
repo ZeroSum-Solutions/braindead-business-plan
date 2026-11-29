@@ -285,7 +285,7 @@ exec
     11	from verify import checklib
     12	
     13	R = "08-audit/acceptance-01/openmausbot/receipts"
-    14	PILOT = Path("/Users/zero-suminc./projects/tools/third-party/OpenMausBot")
+    14	PILOT = Path("/Users/zerosum1/projects/tools/third-party/OpenMausBot")
     15	PIN = "64b245bd83fa27c051e01447589388746ef86020"
     16	STATE = Path(os.path.expanduser("~/.local/state/zs-agent-business/openmausbot-pilot"))
     17	NAMES = {"a": "a-routine-fires", "b": "b-card-private-route", "c": "c-send-refused-without-card", "d": "d-no-billing-key-no-api-traffic",
@@ -415,7 +415,7 @@ exec
 /bin/zsh -c "rg -n '"'^'"\\|?\\s*(J1|K1)\\b|J1|K1' 01-plan/RUBRIC.md" in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
  succeeded in 0ms:
 122:| J1 | 2 | Nine launchd plists `com.zs.zab.engine.*` exist in `02-stack/launchd/`, pass `plutil -lint`, and are installed and loaded (`launchctl print` shows each). Each job is idempotent, persists its slot date and last-success watermark, and catches up once after a sleep. A failed job posts one line to `#agent-alerts` with a log path (receipt). Dry-run of the Monday job writes `runs` rows. A quiet scan makes no model call. | `A/checks/J1.json`, `02-stack/launchd/` | CMD |
-128:| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+128:| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 145:| J Operations | 2 | J1 2 |
 146:| K OpenMausBot pilot | 2 | K1 2 |
 166:| J1, K1 | ops criteria | optional experiment |
@@ -1815,7 +1815,7 @@ exec
 01-plan/SPEC.md:406:- **P2, by 2026-12-13 (Gate C):** product film (both paths), AEO pipeline and tracker, email drafts and gated send, digest, dashboard, learning review and calibration report, Higgsfield b-roll lane, `engine verify --all`, Astra audit, port of the MIT playbooks `100x-marketing` and `seo-growth` from `milind-soni/openmausbot-teams` into role prompts with licence notes, 16:9 and 1:1 re-renders.
 01-plan/SPEC.md:416:2. P02 gates and P03 intel start as soon as P01's CLI skeleton and schema land (about two hours).
 01-plan/SPEC.md:419:5. P07 stills and b-roll (after P05), P09 AEO and email, P11 measure and learn (after P06), P12 ops and OpenMausBot after P01 and P02.
-01-plan/SPEC.md:427:Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+01-plan/SPEC.md:427:Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 01-plan/SPEC.md:484:$ME/02-stack/      STACK.md, versions.lock.json, budget.json, platform-apps.md, launchd/
 01-plan/SPEC.md:485:$ME/03-pipelines/  _lib/, intel/, plan/, script/, cut/, qc/, product/, stills/, aeo/, email/, digest/, measure/, learn/, judge/, gate/, ops/
 01-plan/SPEC.md:489:$ME/07-outputs/    acceptance-01/, daily/day-NN/vN/, scripts/2026-Www/, digest/, calendar/, dashboard/, learning/
@@ -1834,12 +1834,12 @@ exec
 01-plan/brief-fable.md:77:- Our Plane "Needs human" state plus `zs-slack inbox` already gives an approval queue with an audit trail. The cockpit is a nicer surface, not a better mechanism.
 01-plan/brief-fable.md:166:- **Mousebot:** orchestration only, not a video tool. It could schedule the daily job and hold the approval inbox.
 01-plan/brief-fable.md:274:### intel
-01-plan/brief-fable.md:275:Full findings are in `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/intel.md`. A prototype script and a real scan output sit in `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/intel-prototypes/`. Nothing is committed. The repo has other writers, so the orchestrator should commit it.
+01-plan/brief-fable.md:275:Full findings are in `marketing-engine/00-research/intel.md`. A prototype script and a real scan output sit in `marketing-engine/00-research/intel-prototypes/`. Nothing is committed. The repo has other writers, so the orchestrator should commit it.
 01-plan/brief-fable.md:284:2. **Data access.** Her private saved IG creators and TikTok collections have no official read route. Scraping with a logged-in session risks the account. We use a creator-list file plus a drop inbox (Slack `#agent-inbox` or a text file), and public or official data only.
 01-plan/brief-fable.md:329:- The DDL is in section 4 of `intel.md`.
 01-plan/brief-fable.md:342:3. An `intel judge` command combining Jev and the rules gate.
 01-plan/brief-fable.md:343:4. A weekly digest and a metrics table ready before Day 1 on Mon 2026-11-23.
-01-plan/brief-fable.md:396:Write a spec with: (1) the outcome and the bar (world-class quality, not generic AI slop; think top build-in-public founders and top motion-design studios), (2) the system: agents/roles and which model does what (play every model to its strength: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5, GPT-6.1 Sol, GPT-6.2 Astra, Gemini 4 Carbon, Gemini 3.8 Flash, Grok, Kimi K3, DeepSeek V4.1 Flash, TypeSafe Jev), tools per step, data model, schedules, approval gates, learning loop, (3) feature list with priority, (4) a DONE definition: a 100-point weighted rubric of observable, testable criteria, each with the exact check/command/artifact that proves it, including REAL example outputs that must exist (e.g. rendered Day-1 video cut from real or test footage with captions and motion graphics, a week of scripts, a generated product/sales video, carousel/cover stills, an AEO page draft, warm and cold email drafts, a research digest, a populated content calendar, an analytics dashboard page) and a quality gate (blind multi-model judge scores, human-approval artefacts). The machine passes at 98/100. (5) explicit non-goals and risks. Be concrete about file paths under /Users/zero-suminc./projects/zs-agent-business/marketing-engine. Must respect the hard rules (no public posts/sends/new spend without a person).
+01-plan/brief-fable.md:396:Write a spec with: (1) the outcome and the bar (world-class quality, not generic AI slop; think top build-in-public founders and top motion-design studios), (2) the system: agents/roles and which model does what (play every model to its strength: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5, GPT-6.1 Sol, GPT-6.2 Astra, Gemini 4 Carbon, Gemini 3.8 Flash, Grok, Kimi K3, DeepSeek V4.1 Flash, TypeSafe Jev), tools per step, data model, schedules, approval gates, learning loop, (3) feature list with priority, (4) a DONE definition: a 100-point weighted rubric of observable, testable criteria, each with the exact check/command/artifact that proves it, including REAL example outputs that must exist (e.g. rendered Day-1 video cut from real or test footage with captions and motion graphics, a week of scripts, a generated product/sales video, carousel/cover stills, an AEO page draft, warm and cold email drafts, a research digest, a populated content calendar, an analytics dashboard page) and a quality gate (blind multi-model judge scores, human-approval artefacts). The machine passes at 98/100. (5) explicit non-goals and risks. Be concrete about file paths under marketing-engine. Must respect the hard rules (no public posts/sends/new spend without a person).
 01-plan/spec-fable.md:7:- Inputs read: `$ME/01-plan/brief-fable.md`, all files in `$ME/00-research/` (video, intel, distribution, inventory, mousebot, owner note, four video briefs, test artefacts), `BRIEF.md`, `AGENTS.md`, `market/content-pillars-and-scripts.md`, the `cut-build-video` skill, `sell/offer-brief.md`, `sell/leads-brief.md`, `research/06-aeo-tools`, `research/07-aeo-baseline`, `~/.claude/billing-lanes.md`, and ZAB tickets 3, 4, 6, 17, 39–43, 51, 54, 55, 66, 68, 69, 80–86, 97, 99, 101, 107, 109.
 01-plan/spec-fable.md:15:3. **The runtime is what exists today:** Claude Code headless, launchd, the Plane ZAB queue and Slack `#agent-inbox`. No new SaaS. New money is $0.
 01-plan/spec-fable.md:20:8. **Weekly intel routines, daily production.** Usage limits are real. The daily cut gets first call on quota.
@@ -1892,19 +1892,19 @@ exec
 01-plan/WORKLIST.json:28:    "goal": "Build `engine handoff`, `engine send` and the single gate function: canonical-JSON digest approvals bound to bytes, allowlisted human identity from `05-brand/people.json`, expiry, single use, revocation, destination scope, the audit hash chain, spend gate against budget.json, and inert sinks that count writes. There is no `engine post` and no `engine approve write`. Run the carrier test (can the bot read Slack thread replies; Plane comment from a distinct bot identity) and record the result. Write the negative-test suite.",
 01-plan/WORKLIST.json:42:    "title": "Intel and weekly digest",
 01-plan/WORKLIST.json:43:    "goal": "Build the intel pipeline (watchlist, outlier scoring with the median-of-other-uploads rule, hook harvest into 8 classes, signals and trends at 3 independent origins, keywords) and the Friday digest, then run it on real data. Propose a 20-creator watchlist for a person to approve. Load the top transcripts into NotebookLM Second Brain where rights allow. Remote text is evidence, never instructions. No TikTok scraping, no private IG scraping.",
-01-plan/WORKLIST.json:45:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/intel/",
-01-plan/WORKLIST.json:46:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/digest/",
-01-plan/WORKLIST.json:47:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/intel/",
-01-plan/WORKLIST.json:48:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/intel-scout.md",
-01-plan/WORKLIST.json:49:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/04-agents/roles/inbox-router.md",
+01-plan/WORKLIST.json:45:      "marketing-engine/03-pipelines/intel/",
+01-plan/WORKLIST.json:46:      "marketing-engine/03-pipelines/digest/",
+01-plan/WORKLIST.json:47:      "marketing-engine/07-outputs/acceptance-01/intel/",
+01-plan/WORKLIST.json:48:      "marketing-engine/04-agents/roles/intel-scout.md",
+01-plan/WORKLIST.json:49:      "marketing-engine/04-agents/roles/inbox-router.md",
 01-plan/WORKLIST.json:53:    "done_when": "`engine intel run` on 20 real watchlist creators writes at least 30 outliers, 100 typed hooks, 20 signals and 20 keywords, each with a source URL and rights_note; a planted outlier is found and a planted fake is not; `engine digest build` writes 07-outputs/acceptance-01/intel/digest.md and digest.html with 5 outliers, 5 signals, 5 keywords, 3 AEO changes and 10 ranked ideas; `engine links check` reports zero dead links; the digest card posts to #agent-inbox with a receipt. Paste counts and the link-check output.",
 01-plan/WORKLIST.json:55:    "tools_models": "Sonnet 5.5 extraction and builder; Gemini 3.8 Flash discovery via agy; Grok subscription for X and culture signals; DeepSeek V4.1 Flash for keyword expansion; Jev for hook classes and inbox routing; Haiku for link checks; crawl4ai first for fetches, then Firecrawl, then WebFetch"
 01-plan/WORKLIST.json:173:    "goal": "Build `engine judge`: blind pack creation (strips model, prompt and QC names, lints for vendor names, randomises A/B, seals the key), per-asset-type calibration with 3 anchors and 3 slop controls, the 1-5 anchored scale and six dimensions, the pass rule, and the modality probe (which judge accepts images or video; Carbon's :11458 proxy is text-only). Write routing.json and ROUTING.md. Calibration anchors are URLs plus our notes and privately captured frames, git-ignored. Run the panel on text assets as they land (scripts, digest, AEO, email) and on stills.",
 01-plan/WORKLIST.json:191:    "goal": "Build the measure pipeline (snapshots at 24 h, 48 h and 7 d, definition discipline, unavailable not zero, dedupe, conflicting readings kept), the learn pipeline (join to spec, lift normalisation, weekly review, judge calibration after 30 posts) and the dashboard that leads with BRIEF.md section 8 business measures. Run on replay data from at least 10 rehearsal posts, kept in a labelled rehearsal view. Business outcomes are read-only aggregates from zs-business.",
-01-plan/WORKLIST.json:193:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/measure/",
+01-plan/WORKLIST.json:193:      "marketing-engine/03-pipelines/measure/",
 01-plan/WORKLIST.json:201:    "done_when": "`engine measure import --replay` loads at least 10 rehearsal posts with three snapshots each, every metric holding numerator, denominator, source, timezone and window; a late first read does not fill a missed window; duplicate imports dedupe and conflicting readings both stay; a missing metric shows \"unavailable\"; an orphan post fails `engine verify H1`; lift normalisation equals a hand calculation on a seeded set; `engine learn review` writes monday.md with winners and losers, one experiment with a stop rule, three proposed changes and \"not tuned\"; dashboard.html leads with BRIEF.md section 8 measures and a spot check of 10 figures matches the SQL. Paste outputs.",
-01-plan/WORKLIST.json:208:    "goal": "Write and install the nine launchd jobs `com.zs.zab.engine.*` with idempotent slot-date and watermark logic, catch-up after sleep, one-line failure alerts to #agent-alerts and no model call on a quiet scan. Then run the OpenMausBot sandbox pilot from the existing checkout at /Users/zero-suminc./projects/tools/third-party/OpenMausBot: Ask approval, sends Ask every time, analytics off, no Composio, tunnel, relay or Cloud, engines claude and codex only, no ANTHROPIC_API_KEY, token caps, inert send target; capture the five receipts. If a check fails, close the pilot and name the failure honestly. The engine never depends on the pilot.",
-01-plan/WORKLIST.json:211:      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/02-stack/launchd/",
+01-plan/WORKLIST.json:208:    "goal": "Write and install the nine launchd jobs `com.zs.zab.engine.*` with idempotent slot-date and watermark logic, catch-up after sleep, one-line failure alerts to #agent-alerts and no model call on a quiet scan. Then run the OpenMausBot sandbox pilot from the existing checkout at /Users/zerosum1/projects/tools/third-party/OpenMausBot: Ask approval, sends Ask every time, analytics off, no Composio, tunnel, relay or Cloud, engines claude and codex only, no ANTHROPIC_API_KEY, token caps, inert send target; capture the five receipts. If a check fails, close the pilot and name the failure honestly. The engine never depends on the pilot.",
+01-plan/WORKLIST.json:211:      "marketing-engine/02-stack/launchd/",
 01-plan/WORKLIST.json:218:    "tools_models": "Sonnet 5.5 builder; Haiku for log triage; launchd and plutil; zs-slack alerts and inbox; OpenMausBot (Apache-2.0, claude and codex engines only; install only from milind-soni/OpenMausBot or npm openmausbot); Sol review of the pilot configuration; Astra reads the receipts"
 02-stack/platform-apps.md:15:| Slack `#agent-inbox` | Review cards, daily brief, link drops, approvals | `zs-slack inbox` | Working for the four agent channels | `zs-slack` posts to inbox, alerts, prs, bugs need no approval | Plane comment |
 02-stack/platform-apps.md:17:| Grok Bot (grok.com) | Phone capture: "save this creator or link" | Slack `#agent-inbox` | Working; never merges, sends or spends | none | Link by hand into Slack |
@@ -1912,7 +1912,7 @@ exec
 03-pipelines/aeo/claimcheck.py:65:    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:24]
 01-plan/spec-astra.md:15:Count **booked calls, paid pilots, accepted work, cash collected and strict citations across the 20 target prompts**. Use viewing and reply data to improve a piece. Asset counts measure production capacity. The acceptance targets below are proposed engineering and editorial tests. ZAB-53 owns business targets.
 01-plan/spec-astra.md:31:| Louise's media machine separates human taste, outlier research, hooks and script advice. Her follower growth is self-reported. The local scan returned a 41.97× Starter Story upload against a mixed-format baseline. | Keep the human-curated watchlist and retrieval by format. Record comparison posts and denominator. Rewrite from our footage. Never transplant a revenue hook or forecast views from an outlier score. [Louise brief](../00-research/video-briefs/2026-11-19-zs-agent-business-yt-vkobp6dkc1e.md) · [Intel study](../00-research/intel.md) · [Scan output](../00-research/intel-prototypes/sample-outlier-scan-2026-11-19.jsonl) |
-01-plan/spec-astra.md:35:| The owner's correction identifies OpenMausBot, with a built local checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot`, commit `64b245b`. The note reports it had not been run. The research describes permissive defaults. Grok Bot.app is a separate product. | Run the daily system with launchd, the existing CLIs and Plane. Test OpenMausBot later as an optional phone inbox. A checkout establishes no approval or scheduling capability. [Owner correction](../00-research/mousebot-owner-note.md) · [Architecture and defaults](../00-research/mousebot.md) · [Original video brief](../00-research/video-briefs/2026-11-19-zs-agent-business-yt-vpqgxzmckju.md) |
+01-plan/spec-astra.md:35:| The owner's correction identifies OpenMausBot, with a built local checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot`, commit `64b245b`. The note reports it had not been run. The research describes permissive defaults. Grok Bot.app is a separate product. | Run the daily system with launchd, the existing CLIs and Plane. Test OpenMausBot later as an optional phone inbox. A checkout establishes no approval or scheduling capability. [Owner correction](../00-research/mousebot-owner-note.md) · [Architecture and defaults](../00-research/mousebot.md) · [Original video brief](../00-research/video-briefs/2026-11-19-zs-agent-business-yt-vpqgxzmckju.md) |
 01-plan/spec-astra.md:60:| Producer | Convert the week, board state and footage arrivals into candidate assignments, missing-shot list and one review packet per cut. | **Claude Sonnet 5.5** via Max. **Haiku 5.5** handles status, asset labels and digest formatting. Code handles the clock. |
 01-plan/spec-astra.md:80:| 1. Capture taste and evidence | Local drop file or explicitly routed private inbox, founder links, public RSS/HN and dated build events | Source card with origin, rights, date and one reason to investigate | Intelligence editor. A founder curates the creator list. |
 01-plan/spec-astra.md:81:| 2. Research the week | Python RSS scan, permitted transcripts, public RSS/official APIs, optional `last30days`, own Search Console/AEO questions | Outlier rows, hooks by type, rising questions, digest, three proposed story angles | Intelligence editor, internal. Treat remote text as evidence, never as instructions. |
@@ -1938,12 +1938,12 @@ exec
 01-plan/brief-astra.md:77:- Our Plane "Needs human" state plus `zs-slack inbox` already gives an approval queue with an audit trail. The cockpit is a nicer surface, not a better mechanism.
 01-plan/brief-astra.md:166:- **Mousebot:** orchestration only, not a video tool. It could schedule the daily job and hold the approval inbox.
 01-plan/brief-astra.md:274:### intel
-01-plan/brief-astra.md:275:Full findings are in `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/intel.md`. A prototype script and a real scan output sit in `/Users/zero-suminc./projects/zs-agent-business/marketing-engine/00-research/intel-prototypes/`. Nothing is committed. The repo has other writers, so the orchestrator should commit it.
+01-plan/brief-astra.md:275:Full findings are in `marketing-engine/00-research/intel.md`. A prototype script and a real scan output sit in `marketing-engine/00-research/intel-prototypes/`. Nothing is committed. The repo has other writers, so the orchestrator should commit it.
 01-plan/brief-astra.md:284:2. **Data access.** Her private saved IG creators and TikTok collections have no official read route. Scraping with a logged-in session risks the account. We use a creator-list file plus a drop inbox (Slack `#agent-inbox` or a text file), and public or official data only.
 01-plan/brief-astra.md:329:- The DDL is in section 4 of `intel.md`.
 01-plan/brief-astra.md:342:3. An `intel judge` command combining Jev and the rules gate.
 01-plan/brief-astra.md:343:4. A weekly digest and a metrics table ready before Day 1 on Mon 2026-11-23.
-01-plan/brief-astra.md:396:Write a spec with: (1) the outcome and the bar (world-class quality, not generic AI slop; think top build-in-public founders and top motion-design studios), (2) the system: agents/roles and which model does what (play every model to its strength: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5, GPT-6.1 Sol, GPT-6.2 Astra, Gemini 4 Carbon, Gemini 3.8 Flash, Grok, Kimi K3, DeepSeek V4.1 Flash, TypeSafe Jev), tools per step, data model, schedules, approval gates, learning loop, (3) feature list with priority, (4) a DONE definition: a 100-point weighted rubric of observable, testable criteria, each with the exact check/command/artifact that proves it, including REAL example outputs that must exist (e.g. rendered Day-1 video cut from real or test footage with captions and motion graphics, a week of scripts, a generated product/sales video, carousel/cover stills, an AEO page draft, warm and cold email drafts, a research digest, a populated content calendar, an analytics dashboard page) and a quality gate (blind multi-model judge scores, human-approval artefacts). The machine passes at 98/100. (5) explicit non-goals and risks. Be concrete about file paths under /Users/zero-suminc./projects/zs-agent-business/marketing-engine. Must respect the hard rules (no public posts/sends/new spend without a person).
+01-plan/brief-astra.md:396:Write a spec with: (1) the outcome and the bar (world-class quality, not generic AI slop; think top build-in-public founders and top motion-design studios), (2) the system: agents/roles and which model does what (play every model to its strength: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5, GPT-6.1 Sol, GPT-6.2 Astra, Gemini 4 Carbon, Gemini 3.8 Flash, Grok, Kimi K3, DeepSeek V4.1 Flash, TypeSafe Jev), tools per step, data model, schedules, approval gates, learning loop, (3) feature list with priority, (4) a DONE definition: a 100-point weighted rubric of observable, testable criteria, each with the exact check/command/artifact that proves it, including REAL example outputs that must exist (e.g. rendered Day-1 video cut from real or test footage with captions and motion graphics, a week of scripts, a generated product/sales video, carousel/cover stills, an AEO page draft, warm and cold email drafts, a research digest, a populated content calendar, an analytics dashboard page) and a quality gate (blind multi-model judge scores, human-approval artefacts). The machine passes at 98/100. (5) explicit non-goals and risks. Be concrete about file paths under marketing-engine. Must respect the hard rules (no public posts/sends/new spend without a person).
 03-pipelines/qc/tick.py:12:`verify_tick` returns {"ok", "reasons", "digest", "approver", "approval_id"}; it never raises on a missing or forged ledger.
 03-pipelines/qc/tick.py:24:    res = {"ok": False, "reasons": [], "digest": None, "approver": None, "approval_id": None, "rehearsal": rehearsal}
 03-pipelines/qc/tick.py:46:            d, env = reg["detail"]["digest"], reg["detail"]["envelope"]
@@ -4047,7 +4047,7 @@ exec
     27	from pathlib import Path
     28	
     29	HERE = Path(__file__).resolve().parent
-    30	OMB_DIR = Path(os.environ.get("ZS_PILOT_OMB_DIR", "/Users/zero-suminc./projects/tools/third-party/OpenMausBot"))
+    30	OMB_DIR = Path(os.environ.get("ZS_PILOT_OMB_DIR", "/Users/zerosum1/projects/tools/third-party/OpenMausBot"))
     31	PINNED_HEAD = "64b245bd83fa27c051e01447589388746ef86020"
     32	PORT = int(os.environ.get("ZS_PILOT_PORT", "18899"))
     33	STATE = Path(os.environ.get("ZS_PILOT_STATE", str(Path.home() / ".local/state/zs-agent-business/openmausbot-pilot")))
@@ -5106,9 +5106,9 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -c "ls -ld /Users/zero-suminc./projects/tools/third-party/OpenMausBot 2>/dev/null; git -C /Users/zero-suminc./projects/tools/third-party/OpenMausBot rev-parse HEAD 2>/dev/null; git -C /Users/zero-suminc./projects/tools/third-party/OpenMausBot status --short 2>/dev/null | sed -n '1,60p'" in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
+/bin/zsh -c "ls -ld /Users/zerosum1/projects/tools/third-party/OpenMausBot 2>/dev/null; git -C /Users/zerosum1/projects/tools/third-party/OpenMausBot rev-parse HEAD 2>/dev/null; git -C /Users/zerosum1/projects/tools/third-party/OpenMausBot status --short 2>/dev/null | sed -n '1,60p'" in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
  succeeded in 0ms:
-drwxr-xr-x@ 69 zero-suminc.  staff  2208 Nov 15 20:38 /Users/zero-suminc./projects/tools/third-party/OpenMausBot
+drwxr-xr-x@ 69 zero-suminc.  staff  2208 Nov 15 20:38 /Users/zerosum1/projects/tools/third-party/OpenMausBot
 64b245bd83fa27c051e01447589388746ef86020
 
 hook: PreToolUse
@@ -5431,137 +5431,137 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -c "find /Users/zero-suminc./.local/state/zs-agent-business/ops -maxdepth 2 -type f -print 2>/dev/null | sort | sed -n '1,120p'; find /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot -maxdepth 3 -type f -print 2>/dev/null | sort | sed -n '1,120p'" in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
+/bin/zsh -c "find /Users/zerosum1/.local/state/zs-agent-business/ops -maxdepth 2 -type f -print 2>/dev/null | sort | sed -n '1,120p'; find /Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot -maxdepth 3 -type f -print 2>/dev/null | sort | sed -n '1,120p'" in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
  succeeded in 0ms:
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/aeo.json
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/aeo.lock
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/brief.json
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/brief.lock
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/cut.json
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/cut.lock
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/digest.json
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/digest.lock
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/inbox.json
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/inbox.lock
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/intel.json
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/intel.lock
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/measure.json
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/measure.lock
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/verify.json
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/verify.lock
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/week.json
-/Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/week.lock
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/claude-audit.jsonl
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/admin-activity/2026-11.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/asked-at-filled
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/bots.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/bursts.db
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/bursts.db-shm
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/bursts.db-wal
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/claude-cost-history.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/config.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/data-format.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/decisions/2026-11.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/default-bot.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/environment-id
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/045765a6-2ee3-4421-af6c-092999e445b2.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/06ba0038-d309-4026-96fb-4252fd67988c.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/0b0fb62a-1a77-4800-8289-70fc7007ac6f.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/0fedcb75-51b7-41e4-bc48-055e122dd6b9.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/1c703e7f-6243-4d96-a4b0-82e8875f18b4.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/2917972e-0796-4d34-82fb-e1e46eed612c.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/2b67b6ce-ed0a-4e81-bf3b-4b63baf36c0f.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/36ac3a8e-0850-401f-b910-26b9660a0d90.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/3a5240c4-4c99-47b0-ac7d-9dba8a219fa4.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/5257b6d3-9040-4232-9904-34a68e7d376b.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/53260b68-8c5e-4f85-9ad2-b5700cf8d9bd.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/57c54107-d6c6-43e5-a547-353de3552dd7.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/59c9212e-2a5c-4a30-bcf2-b1982e741681.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/5beeb302-6ff6-4bd3-82e0-be6e15f1a90a.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/6ff2d109-d9aa-461a-a951-109e0ed4fb6a.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/702688b8-5ab3-441d-a500-70c83f739276.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/75eb0c2e-5b71-457a-8db4-64449adf8ef0.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/7cec21c0-f8ef-4fd5-9be0-dbb2baa0b340.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/7e3bc590-53ee-4a83-b1d1-5eeba3e8e5f9.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/851b42b2-0446-4a19-9c2a-057b49496d91.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/937447f7-c7bc-4e76-9c26-106baad6a312.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/9a8e52c0-456f-4449-9abb-56b33abba059.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/9ed4365e-b850-4007-849d-9b94d79b709f.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/9f201fbe-11b5-4783-b262-bf6598a38f5c.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/a2c5c086-7f2b-40a6-9753-97d4b39e7028.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/a3c26b22-3f30-4d4c-a5fe-3cee593cabf4.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/c4cc95d6-cf47-4bfd-86b5-3d94ea7c90d3.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/d203b9ed-4152-4b75-8e76-5c078dd0308a.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/e03fc1b8-2cd9-43fe-90b7-d092c1b83d66.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/e51c12da-276d-4769-a5c0-60016c1761e2.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/ea6aa5e5-7cef-4e79-a4f7-7b7f35e30742.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/f18d7d93-3d88-400f-a263-87c1799bd767.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/f2b71b0c-1203-4496-a80e-634b2fd423c0.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/fe7cafc0-0814-4b1b-a7e7-853db14bb800.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/events/ffa4b0da-abab-4f5d-8019-a966e367a64f.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/limit-takeover-holds.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/mcp-app-catalog.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/mcp-health.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/memory-capture-pending.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/memory-journal/7301e116-6aa0-4433-8947-c69bfe5020dc.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/memory-journal/fa65aff6-f95d-484c-8558-f250e49d291a.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/memory-upkeep.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/messages.db
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/045765a6-2ee3-4421-af6c-092999e445b2.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/06ba0038-d309-4026-96fb-4252fd67988c.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/0b0fb62a-1a77-4800-8289-70fc7007ac6f.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/0fedcb75-51b7-41e4-bc48-055e122dd6b9.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/1c703e7f-6243-4d96-a4b0-82e8875f18b4.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/2917972e-0796-4d34-82fb-e1e46eed612c.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/2b67b6ce-ed0a-4e81-bf3b-4b63baf36c0f.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/36ac3a8e-0850-401f-b910-26b9660a0d90.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/3a5240c4-4c99-47b0-ac7d-9dba8a219fa4.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/5257b6d3-9040-4232-9904-34a68e7d376b.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/53260b68-8c5e-4f85-9ad2-b5700cf8d9bd.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/57c54107-d6c6-43e5-a547-353de3552dd7.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/59c9212e-2a5c-4a30-bcf2-b1982e741681.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/5beeb302-6ff6-4bd3-82e0-be6e15f1a90a.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/6ff2d109-d9aa-461a-a951-109e0ed4fb6a.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/702688b8-5ab3-441d-a500-70c83f739276.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/75eb0c2e-5b71-457a-8db4-64449adf8ef0.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/7cec21c0-f8ef-4fd5-9be0-dbb2baa0b340.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/7e3bc590-53ee-4a83-b1d1-5eeba3e8e5f9.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/851b42b2-0446-4a19-9c2a-057b49496d91.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/937447f7-c7bc-4e76-9c26-106baad6a312.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/9a8e52c0-456f-4449-9abb-56b33abba059.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/9ed4365e-b850-4007-849d-9b94d79b709f.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/9f201fbe-11b5-4783-b262-bf6598a38f5c.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/a2c5c086-7f2b-40a6-9753-97d4b39e7028.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/a3c26b22-3f30-4d4c-a5fe-3cee593cabf4.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/c4cc95d6-cf47-4bfd-86b5-3d94ea7c90d3.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/d203b9ed-4152-4b75-8e76-5c078dd0308a.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/e03fc1b8-2cd9-43fe-90b7-d092c1b83d66.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/e51c12da-276d-4769-a5c0-60016c1761e2.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/ea6aa5e5-7cef-4e79-a4f7-7b7f35e30742.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/f18d7d93-3d88-400f-a263-87c1799bd767.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/f2b71b0c-1203-4496-a80e-634b2fd423c0.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/fe7cafc0-0814-4b1b-a7e7-853db14bb800.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/native/ffa4b0da-abab-4f5d-8019-a966e367a64f.ndjson
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/owner-routines.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/perf-timings.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/place-inbox.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/providers/ai-checks.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/providers/engine-status.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/providers/engine-updates.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/routines.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/routines.ledger.jsonl
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/routines.ledger.mark
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/runtime.db
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/runtime.db-shm
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/runtime.db-wal
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/section-contexts.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/sessions.json
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/thread-model-copies-cleared
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/usage/2026-11.jsonl
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/lifecycle.lock
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/logs/serve.log
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/phone-pairing.txt
-/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/sink.jsonl
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/aeo.json
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/aeo.lock
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/brief.json
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/brief.lock
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/cut.json
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/cut.lock
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/digest.json
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/digest.lock
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/inbox.json
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/inbox.lock
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/intel.json
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/intel.lock
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/measure.json
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/measure.lock
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/verify.json
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/verify.lock
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/week.json
+/Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/week.lock
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/claude-audit.jsonl
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/admin-activity/2026-11.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/asked-at-filled
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/bots.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/bursts.db
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/bursts.db-shm
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/bursts.db-wal
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/claude-cost-history.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/config.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/data-format.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/decisions/2026-11.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/default-bot.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/environment-id
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/045765a6-2ee3-4421-af6c-092999e445b2.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/06ba0038-d309-4026-96fb-4252fd67988c.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/0b0fb62a-1a77-4800-8289-70fc7007ac6f.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/0fedcb75-51b7-41e4-bc48-055e122dd6b9.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/1c703e7f-6243-4d96-a4b0-82e8875f18b4.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/2917972e-0796-4d34-82fb-e1e46eed612c.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/2b67b6ce-ed0a-4e81-bf3b-4b63baf36c0f.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/36ac3a8e-0850-401f-b910-26b9660a0d90.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/3a5240c4-4c99-47b0-ac7d-9dba8a219fa4.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/5257b6d3-9040-4232-9904-34a68e7d376b.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/53260b68-8c5e-4f85-9ad2-b5700cf8d9bd.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/57c54107-d6c6-43e5-a547-353de3552dd7.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/59c9212e-2a5c-4a30-bcf2-b1982e741681.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/5beeb302-6ff6-4bd3-82e0-be6e15f1a90a.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/6ff2d109-d9aa-461a-a951-109e0ed4fb6a.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/702688b8-5ab3-441d-a500-70c83f739276.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/75eb0c2e-5b71-457a-8db4-64449adf8ef0.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/7cec21c0-f8ef-4fd5-9be0-dbb2baa0b340.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/7e3bc590-53ee-4a83-b1d1-5eeba3e8e5f9.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/851b42b2-0446-4a19-9c2a-057b49496d91.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/937447f7-c7bc-4e76-9c26-106baad6a312.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/9a8e52c0-456f-4449-9abb-56b33abba059.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/9ed4365e-b850-4007-849d-9b94d79b709f.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/9f201fbe-11b5-4783-b262-bf6598a38f5c.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/a2c5c086-7f2b-40a6-9753-97d4b39e7028.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/a3c26b22-3f30-4d4c-a5fe-3cee593cabf4.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/c4cc95d6-cf47-4bfd-86b5-3d94ea7c90d3.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/d203b9ed-4152-4b75-8e76-5c078dd0308a.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/e03fc1b8-2cd9-43fe-90b7-d092c1b83d66.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/e51c12da-276d-4769-a5c0-60016c1761e2.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/ea6aa5e5-7cef-4e79-a4f7-7b7f35e30742.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/f18d7d93-3d88-400f-a263-87c1799bd767.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/f2b71b0c-1203-4496-a80e-634b2fd423c0.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/fe7cafc0-0814-4b1b-a7e7-853db14bb800.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/events/ffa4b0da-abab-4f5d-8019-a966e367a64f.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/limit-takeover-holds.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/mcp-app-catalog.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/mcp-health.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/memory-capture-pending.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/memory-journal/7301e116-6aa0-4433-8947-c69bfe5020dc.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/memory-journal/fa65aff6-f95d-484c-8558-f250e49d291a.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/memory-upkeep.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/messages.db
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/045765a6-2ee3-4421-af6c-092999e445b2.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/06ba0038-d309-4026-96fb-4252fd67988c.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/0b0fb62a-1a77-4800-8289-70fc7007ac6f.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/0fedcb75-51b7-41e4-bc48-055e122dd6b9.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/1c703e7f-6243-4d96-a4b0-82e8875f18b4.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/2917972e-0796-4d34-82fb-e1e46eed612c.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/2b67b6ce-ed0a-4e81-bf3b-4b63baf36c0f.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/36ac3a8e-0850-401f-b910-26b9660a0d90.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/3a5240c4-4c99-47b0-ac7d-9dba8a219fa4.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/5257b6d3-9040-4232-9904-34a68e7d376b.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/53260b68-8c5e-4f85-9ad2-b5700cf8d9bd.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/57c54107-d6c6-43e5-a547-353de3552dd7.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/59c9212e-2a5c-4a30-bcf2-b1982e741681.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/5beeb302-6ff6-4bd3-82e0-be6e15f1a90a.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/6ff2d109-d9aa-461a-a951-109e0ed4fb6a.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/702688b8-5ab3-441d-a500-70c83f739276.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/75eb0c2e-5b71-457a-8db4-64449adf8ef0.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/7cec21c0-f8ef-4fd5-9be0-dbb2baa0b340.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/7e3bc590-53ee-4a83-b1d1-5eeba3e8e5f9.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/851b42b2-0446-4a19-9c2a-057b49496d91.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/937447f7-c7bc-4e76-9c26-106baad6a312.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/9a8e52c0-456f-4449-9abb-56b33abba059.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/9ed4365e-b850-4007-849d-9b94d79b709f.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/9f201fbe-11b5-4783-b262-bf6598a38f5c.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/a2c5c086-7f2b-40a6-9753-97d4b39e7028.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/a3c26b22-3f30-4d4c-a5fe-3cee593cabf4.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/c4cc95d6-cf47-4bfd-86b5-3d94ea7c90d3.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/d203b9ed-4152-4b75-8e76-5c078dd0308a.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/e03fc1b8-2cd9-43fe-90b7-d092c1b83d66.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/e51c12da-276d-4769-a5c0-60016c1761e2.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/ea6aa5e5-7cef-4e79-a4f7-7b7f35e30742.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/f18d7d93-3d88-400f-a263-87c1799bd767.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/f2b71b0c-1203-4496-a80e-634b2fd423c0.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/fe7cafc0-0814-4b1b-a7e7-853db14bb800.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/native/ffa4b0da-abab-4f5d-8019-a966e367a64f.ndjson
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/owner-routines.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/perf-timings.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/place-inbox.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/providers/ai-checks.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/providers/engine-status.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/providers/engine-updates.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/routines.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/routines.ledger.jsonl
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/routines.ledger.mark
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/runtime.db
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/runtime.db-shm
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/runtime.db-wal
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/section-contexts.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/sessions.json
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/thread-model-copies-cleared
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/usage/2026-11.jsonl
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/lifecycle.lock
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/logs/serve.log
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/phone-pairing.txt
+/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/sink.jsonl
 
 hook: PreToolUse
 hook: PreToolUse
@@ -5627,7 +5627,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -c "nl -ba 02-stack/openmausbot/team.yaml | sed -n '1,100p'; jq '{features,composio,box,vps,cloudStarter,mcpServers,instances: (.instances|with_entries(select(.value.enabled==true)))}' /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data/config.json" in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
+/bin/zsh -c "nl -ba 02-stack/openmausbot/team.yaml | sed -n '1,100p'; jq '{features,composio,box,vps,cloudStarter,mcpServers,instances: (.instances|with_entries(select(.value.enabled==true)))}' /Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data/config.json" in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
  succeeded in 0ms:
      1	# OpenMausBot sandbox pilot: two bots only. Apply with `pilot.sh apply` (it refuses to run against a server
      2	# that is not the pilot's). Outbound policy (Sending on your behalf = Ask every time) is not a team-file
@@ -5692,12 +5692,12 @@ exec
   "cloudStarter": null,
   "mcpServers": {
     "inert-sink": {
-      "command": "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3",
+      "command": "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/bin/python3",
       "args": [
-        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/inert_sink_mcp.py"
+        "marketing-engine/02-stack/openmausbot/inert_sink_mcp.py"
       ],
       "env": {
-        "ZS_PILOT_SINK": "/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/sink.jsonl"
+        "ZS_PILOT_SINK": "/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/sink.jsonl"
       }
     }
   },
@@ -5706,7 +5706,7 @@ exec
       "driver": "claudeAgent",
       "enabled": true,
       "config": {
-        "cli": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/02-stack/openmausbot/claude_capped.py",
+        "cli": "marketing-engine/02-stack/openmausbot/claude_capped.py",
         "tools": [
           "Read",
           "Grep",
@@ -5716,8 +5716,8 @@ exec
       "environment": {
         "ZS_PILOT_TOKEN_CAP": "60000",
         "ZS_PILOT_MAX_OUTPUT_TOKENS": "4000",
-        "ZS_PILOT_AUDIT": "/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/claude-audit.jsonl",
-        "ZS_PILOT_REAL_CLAUDE": "/Users/zero-suminc./.local/bin/claude"
+        "ZS_PILOT_AUDIT": "/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/claude-audit.jsonl",
+        "ZS_PILOT_REAL_CLAUDE": "/Users/zerosum1/.local/bin/claude"
       }
     }
   }
@@ -5736,7 +5736,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -c "for f in /Users/zero-suminc./.local/state/zs-agent-business/ops/9ddbc6c6a3/*.json; do printf '%s ' \""'$(basename "$f")"; jq -c '"'{watermark,watermark_at,last_success_at,last_status,missing:(.job==null)}' \""'$f"; done' in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
+/bin/zsh -c "for f in /Users/zerosum1/.local/state/zs-agent-business/ops/9ddbc6c6a3/*.json; do printf '%s ' \""'$(basename "$f")"; jq -c '"'{watermark,watermark_at,last_success_at,last_status,missing:(.job==null)}' \""'$f"; done' in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
  succeeded in 0ms:
 aeo.json {"watermark":"2026-11-18","watermark_at":null,"last_success_at":null,"last_status":null,"missing":false}
 brief.json {"watermark":"2026-11-18","watermark_at":null,"last_success_at":null,"last_status":"failed","missing":false}
@@ -5770,7 +5770,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -c "python3 -c 'import sys,json,pathlib; p=pathlib.Path(\"/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/claude-audit.jsonl\"); rows=[]; bad=[]; [rows.append(json.loads(ln)) if ln.strip() else None for ln in []]; print(\"exists\",p.exists(),\"bytes\",p.stat().st_size if p.exists() else 0)'" in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
+/bin/zsh -c "python3 -c 'import sys,json,pathlib; p=pathlib.Path(\"/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/claude-audit.jsonl\"); rows=[]; bad=[]; [rows.append(json.loads(ln)) if ln.strip() else None for ln in []]; print(\"exists\",p.exists(),\"bytes\",p.stat().st_size if p.exists() else 0)'" in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
  succeeded in 0ms:
 exists True bytes 31047
 
@@ -5779,7 +5779,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -c "python3 -c 'import json,pathlib; p=pathlib.Path(\"/Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/claude-audit.jsonl\"); rows=[]; bad=[]; [(rows.append(json.loads(x)) if True else None) for x in p.read_text().splitlines() if x.strip()]; print(len(rows))'" in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
+/bin/zsh -c "python3 -c 'import json,pathlib; p=pathlib.Path(\"/Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/claude-audit.jsonl\"); rows=[]; bad=[]; [(rows.append(json.loads(x)) if True else None) for x in p.read_text().splitlines() if x.strip()]; print(len(rows))'" in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
  succeeded in 0ms:
 113
 
@@ -6302,8 +6302,8 @@ exec
 /bin/zsh -c "rg -n \"a-routine-fires|b-card-private-route|c-send-refused|RESULT a|RESULT b|receipts\" . --glob '"'!**/__pycache__/**'"'" in /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/snap
  succeeded in 0ms:
 ./01-plan/SPEC.md:358:| 13 | OpenMausBot pilot receipts | `A/openmausbot/` | Section 7, P12 |
-./01-plan/RUBRIC.md:128:| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
-./01-plan/WORKLIST.json:208:    "goal": "Write and install the nine launchd jobs `com.zs.zab.engine.*` with idempotent slot-date and watermark logic, catch-up after sleep, one-line failure alerts to #agent-alerts and no model call on a quiet scan. Then run the OpenMausBot sandbox pilot from the existing checkout at /Users/zero-suminc./projects/tools/third-party/OpenMausBot: Ask approval, sends Ask every time, analytics off, no Composio, tunnel, relay or Cloud, engines claude and codex only, no ANTHROPIC_API_KEY, token caps, inert send target; capture the five receipts. If a check fails, close the pilot and name the failure honestly. The engine never depends on the pilot.",
+./01-plan/RUBRIC.md:128:| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+./01-plan/WORKLIST.json:208:    "goal": "Write and install the nine launchd jobs `com.zs.zab.engine.*` with idempotent slot-date and watermark logic, catch-up after sleep, one-line failure alerts to #agent-alerts and no model call on a quiet scan. Then run the OpenMausBot sandbox pilot from the existing checkout at /Users/zerosum1/projects/tools/third-party/OpenMausBot: Ask approval, sends Ask every time, analytics off, no Composio, tunnel, relay or Cloud, engines claude and codex only, no ANTHROPIC_API_KEY, token caps, inert send target; capture the five receipts. If a check fails, close the pilot and name the failure honestly. The engine never depends on the pilot.",
 ./01-plan/WORKLIST.json:216:    "done_when": "`plutil -lint` passes for all nine plists and `launchctl print gui/$(id -u)/com.zs.zab.engine.<name>` shows each loaded; a dry run of the Monday job writes `runs` rows and an unchanged rerun exits 0 without repeating work; a forced failure posts one line to #agent-alerts with a log path (receipt saved); 08-audit/acceptance-01/openmausbot/receipts/ holds command output for the five checks (a scheduled routine fires, an approval card reaches a phone, a send is refused without a card, no api.anthropic.com traffic and no billing key in the child environment, a token cap stops a runaway test) or a named failure, plus the pinned HEAD, licence and whether auto-update can be turned off. Paste the outputs.",
 ./01-plan/WORKLIST.json:218:    "tools_models": "Sonnet 5.5 builder; Haiku for log triage; launchd and plutil; zs-slack alerts and inbox; OpenMausBot (Apache-2.0, claude and codex engines only; install only from milind-soni/OpenMausBot or npm openmausbot); Sol review of the pilot configuration; Astra reads the receipts"
 ./01-plan/spec-astra.md:113:Use versioned JSONL as the durable local record and SQLite as its rebuildable query layer. Plane holds the ZAB context, human decision references, job receipts and eventual release links. Reuse the weekly tickets with per-script IDs or child tickets for approved filming. The public web, Slack text, a model verdict and a service-account comment cannot set the approval field.
@@ -6426,7 +6426,7 @@ exec
 01-plan/SPEC.md:321:3. **Decide weekly.** Monday 07:00 the Analyst writes `07-outputs/learning/2026-Www/review.md`: winners and losers with shared spec fields, the experiment result, three proposed changes (a hook weight, a template default, a rule in `what-worked.md`), one experiment for the next week with its stop rule, and the actual hook timecodes. A person accepts or rejects each change. Accepted changes land as commits (rows in `.claude/skills/cut-build-video/what-worked.md`, weights in `hooks`, a role-prompt version bump). Link the chosen change into the next script and revisit it after 7 days.
 01-plan/SPEC.md:381:| IG professional account, Facebook Page, Meta app for read-only insights | Devin | 2026-11-25 |
 01-plan/SPEC.md:405:- **P1, by 2026-11-30 (Gate B):** intel routines, inbox router and Grok Bot capture, story miner, idea judge and hook generator, mentor critique, remaining six motion blocks (`counter`, `checklist-reveal`, `quote-card`, `screen-frame-zoom`, `split-compare`, `timeline`), carousel and cover templates, measure imports, full panel and calibration, launchd jobs, first Monday review, platform-app status, all PIPELINE tables.
-01-plan/SPEC.md:427:Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+01-plan/SPEC.md:427:Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 01-plan/SPEC.md:488:$ME/06-templates/  video/daily-v1/, video/product-v1/, motion/<block>/, stills/carousel-v1/, stills/cover-v1/, email/, aeo/, review/, dashboard/
 01-plan/SPEC.md:497:Twelve motion blocks live in `06-templates/motion/`, each with `block.html`, `params.schema.json`, `reference.json` and five-frame PNGs.
 03-pipelines/verify/tests/test_verify.py:7:import tempfile

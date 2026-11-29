@@ -96,7 +96,7 @@ Two systems, in two zones, never mixed.
 7. (Caution) Do not copy the 0.17 s double cut or the sponsor slate. And do not assume the reach came from the format: likes and comments suggest it did not.
 
 ## Artefacts
-- Media: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/3McCkdRMEig.mp4`
-- Cuts JSON: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/3McCkdRMEig.cuts.json`
-- Poster: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/3McCkdRMEig.jpg` (frame at 0.9 s, title card over the wide hook frame)
-- Preview: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/3McCkdRMEig.preview.mp4` (whole 59 s, 540x960, h264+aac, 7.3 MB)
+- Media: `marketing-engine/00-research/reference-videos/media/3McCkdRMEig.mp4`
+- Cuts JSON: `marketing-engine/00-research/reference-videos/measure/3McCkdRMEig.cuts.json`
+- Poster: `marketing-engine/00-research/reference-videos/gallery/3McCkdRMEig.jpg` (frame at 0.9 s, title card over the wide hook frame)
+- Preview: `marketing-engine/00-research/reference-videos/gallery/3McCkdRMEig.preview.mp4` (whole 59 s, 540x960, h264+aac, 7.3 MB)

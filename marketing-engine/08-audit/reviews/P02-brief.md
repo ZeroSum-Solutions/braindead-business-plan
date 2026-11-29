@@ -1,6 +1,6 @@
 # Review brief: marketing-engine package P02 (Approval gate, isolation and audit chain)
 
-Root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+Root: marketing-engine
 Spec: 01-plan/SPEC.md. Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLIST.json (id P02). Nothing is committed; use `git status` and read the files directly. You are read-only: do not run tests or write files; read code and outputs.
 
 ## Files owned by P02 (WORKLIST paths point at the main checkout; the same files live under the root above)

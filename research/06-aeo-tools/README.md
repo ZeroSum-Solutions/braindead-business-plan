@@ -1,7 +1,7 @@
 # 06 AEO tools: test of the open-source candidates (ZAB-6)
 
 Date: 2026-11-19. Target for every run: https://zerosumsolutions.com. Clones live in
-`/Users/zero-suminc./projects/tools/third-party/aeo-*`. Raw outputs: `runs/`.
+`/Users/zerosum1/projects/tools/third-party/aeo-*`. Raw outputs: `runs/`.
 elmo was run from its own clone, `aeo-elmo-test` (ZAB-50 owns the other copy and it was not touched).
 
 ## Pick
@@ -58,11 +58,11 @@ Perplexity free web UI (not a repo): run in EGO Lite on a free account for all 2
 ## How to rerun (no billed APIs)
 
 Proxies speak OpenAI `chat/completions` with a bearer key from ZS Vault: Claude :11455 (`zs_proxy_key`), Codex :11456 (`zs_codex_proxy_key`),
-Gemini :11458 (`zs_gemini_proxy_key`). Pass keys with `zsvault run --env NAME=<id> -- cmd`.
+Gemini through `agy -p` (the :11458 proxy and `zs_gemini_proxy_key` were retired 2026-11-27). Pass keys with `zsvault run --env NAME=<id> -- cmd`.
 
 ```bash
 npx aeo.js@latest check zerosumsolutions.com
-node /Users/zero-suminc./projects/tools/third-party/aeo-gtm-engineer-skills/audit-website-aeo/scripts/aeo-audit.mjs https://zerosumsolutions.com --max-pages=13 --out=aeo-audit.json
+node /Users/zerosum1/projects/tools/third-party/aeo-gtm-engineer-skills/audit-website-aeo/scripts/aeo-audit.mjs https://zerosumsolutions.com --max-pages=13 --out=aeo-audit.json
 ```
 
 Aperture notes: `docker compose -p aeo-aperture up -d --build` after two local edits in the clone: ports 18000/13000 (ours were free), and the OpenAI model allow-list
