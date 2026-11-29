@@ -49,9 +49,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
                               ("cookie", "cookie.html", 200), ("scoped", "scoped.html", 200), ("unbounded", "unbounded.html", 200),
                               ("jsreload", "jscheck.html", 200), ("jsotherq", "jscheck_otherq.html", 200),
                               ("jsotherhost", "jscheck_otherhost.html", 200), ("jschain", "jscheck_chain.html", 200),
-                              ("jsnever", "jscheck_never.html", 200)):
+                              ("jsnever", "jscheck_never.html", 200),
+                              ("cssexp", "css_expander.html", 200), ("cssbtn", "css_button.html", 200),
+                              ("noopbtn", "noop_button.html", 200), ("noexp", "no_expander.html", 200),
+                              ("jsshell", "jscheck_shell.html", 200), ("jsshellnever", "jscheck_shell_never.html", 200)):
             if key in q:
                 name, status = page, st
+        if "ovonly" in q and "udm=50" not in self.path:
+            name = "failing_expand.html"   # only the Overview surface fails; AI Mode answers
         body = (FIX / name).read_bytes()
         self.send_response(status)
         self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -255,6 +260,48 @@ class PureTests(unittest.TestCase):
         self.assertIn("offsetParent", gc.PROBE_JS)
         self.assertNotIn("innerHTML.includes", gc.PROBE_JS)
 
+    def test_zab167_js_check_shell_is_classified_as_the_readme_says(self):
+        g = "https://www.google.com/search"
+        self.assertEqual(gc.classify_page(g, "", 200, shell=True), "blocked")
+        self.assertIsNone(gc.classify_page(g, "x", 200, results=True, shell=True))   # a good SERP carries the same noscript
+        self.assertEqual(gc.classify_page(g, "x", 429, shell=True), "captcha")
+        self.assertEqual(gc.classify_page("https://www.google.com/sorry/index", "x", 200, shell=True), "captcha")
+        self.assertIsNone(gc.classify_page(g, "x", 200))   # no signal, no stop: a blank page is not called a shell
+        # the probe reports the shell: a noscript refresh to enablejs, no results container, an empty body
+        self.assertIn("shell:", gc.PROBE_JS)
+        self.assertIn("noscript", gc.PROBE_JS)
+        self.assertIn("#search, #rso", gc.PROBE_JS)
+
+    def test_zab167_expand_outcome(self):
+        o = gc.expand_outcome
+        # CSS-only collapse: same text, the bound control flips aria-expanded (and may hide itself)
+        self.assertEqual(o(True, "false", "true", 4943, 4943, 100, 100), "clicked")
+        self.assertEqual(o(False, "false", "true", 4943, 4943, 100, 100), "clicked")
+        # a click that changes nothing, or a bound control that stays false, is failed even when the text grew
+        self.assertEqual(o(True, "false", "false", 4943, 4943, 100, 100), "failed")
+        self.assertEqual(o(True, "false", "false", 100, 400, 100, 300), "failed")
+        self.assertEqual(o(False, None, None, 4943, 4943, 100, 100), "failed")
+        self.assertEqual(o(False, None, None, 4943, 4943, 100, 104), "failed")   # under the height tolerance
+        # no flag: the text or the rendered height grew
+        self.assertEqual(o(False, None, None, 100, 400, 100, 100), "clicked")
+        self.assertEqual(o(False, None, None, 4943, 4943, 100, 400), "clicked")
+        # the control was re-rendered and cannot be read: growth decides
+        self.assertEqual(o(True, "false", None, 4943, 4943, 100, 400), "clicked")
+        self.assertEqual(o(True, "false", None, 4943, 4943, 100, 100), "failed")
+        # the block is gone or never settled
+        self.assertEqual(o(True, "false", "true", 100, -1, 100, -1), "failed")
+        self.assertEqual(o(False, None, None, 100, -2, 100, -2), "failed")
+
+    def test_zab167_unscored_rows_are_counted_per_surface(self):
+        ov, mo = "google_ai_overview", "google_ai_mode"
+        c = {}
+        for surface, state, want in ((ov, "incomplete", {ov: 1}), (mo, "answer", {ov: 1, mo: 0}),
+                                     (ov, "incomplete", {ov: 2, mo: 0}), (mo, "incomplete", {ov: 2, mo: 1}),
+                                     (ov, "answer", {ov: 0, mo: 1}), (mo, "consent_wall", {ov: 0, mo: 2})):
+            c = gc.count_unscored(c, surface, state)
+            self.assertEqual(c, want)
+        self.assertGreaterEqual(c[mo], gc.MAX_OTHER_ERRORS)
+
     def test_capture_lock_is_exclusive_across_processes_and_released_on_close(self):
         import fcntl
         import os
@@ -423,6 +470,59 @@ class BrowserTests(unittest.TestCase):
             row = self.raw(run)["results"][0]
             self.assertEqual(row["expanded"]["show_more"], "failed", q)
             self.assertEqual(row["state"], "incomplete", q)
+
+    def test_zab167_css_only_expansion_is_recorded_clicked(self):
+        # Google keeps the text the same and flips aria-expanded on a control it then hides. The page also carries the
+        # noscript enablejs refresh that every real results page has: it must not read as a JS-check shell.
+        r, run = self.capture(["cssexp here"])
+        self.assertEqual(r.returncode, 0, r.stderr)
+        row = self.raw(run)["results"][0]
+        self.assertEqual((row["state"], row["expanded"]["show_more"]), ("answer", "clicked"))
+        self.assertTrue(row["complete"])
+        self.assertTrue(row["url"].startswith("http://127.0.0.1:") and "cssexp" in row["url"], row["url"])
+        self.assertTrue((run.path / row["crop"]).is_file())
+
+    def test_zab167_css_only_expansion_of_a_control_without_aria_expanded_uses_the_height(self):
+        r, run = self.capture(["cssbtn here"])
+        row = self.raw(run)["results"][0]
+        self.assertEqual((row["state"], row["expanded"]["show_more"]), ("answer", "clicked"))
+
+    def test_zab167_a_click_that_changes_nothing_stays_failed_and_no_control_stays_absent(self):
+        r, run = self.capture(["noopbtn here"])
+        row = self.raw(run)["results"][0]
+        self.assertEqual((row["state"], row["expanded"]["show_more"]), ("incomplete", "failed"))
+        r, run = self.capture(["noexp here"])
+        row = self.raw(run)["results"][0]
+        self.assertEqual((row["state"], row["expanded"]["show_more"], row["expanded"]["show_all"]), ("answer", "absent", "absent"))
+
+    def test_zab167_js_check_shell_that_reloads_once_is_blocked_and_costs_two_grants(self):
+        r, run = self.capture(["jsshell one", "second"], env={"ZS_CAPTURE_MAX_WAIT_S": "6"})
+        self.assertEqual(r.returncode, 75, r.stderr)
+        rows = self.raw(run)["results"]
+        self.assertEqual([x["state"] for x in rows], ["blocked"])
+        self.assertIn("jsshell", rows[0]["url"])
+        self.assertEqual(len(Handler.log), 2)   # the page and one allowed reload; nothing more
+        self.assertEqual(self.status()["used"], 2)   # one grant per request
+        self.assertIsNone(self.status()["cooldown_until"])
+        obs = evidence.read_lines(run.path / evidence.OBS)
+        self.assertEqual([(o["state"], "jsshell" in o["url"]) for o in obs], [("blocked", True)])
+
+    def test_zab167_js_check_shell_that_never_reloads_is_blocked_with_one_grant(self):
+        r, run = self.capture(["jsshellnever one", "second"], env={"ZS_CAPTURE_MAX_WAIT_S": "6"})
+        self.assertEqual(r.returncode, 75, r.stderr)
+        self.assertEqual([x["state"] for x in self.raw(run)["results"]], ["blocked"])
+        self.assertEqual(len(Handler.log), 1)
+        self.assertEqual(self.status()["used"], 1)
+        self.assertIsNone(self.status()["cooldown_until"])
+
+    def test_zab167_two_incomplete_overviews_stop_a_two_surface_job(self):
+        # Overview rows are incomplete, AI Mode rows are answers: they alternate, so only a per-surface count reaches two.
+        r, run = self.capture(["ovonly a", "ovonly b", "ovonly c"], surfaces=("google_ai_overview", "google_ai_mode"))
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("two unscored google_ai_overview rows in a row", r.stderr)
+        self.assertEqual([x["state"] for x in self.raw(run)["results"]], ["incomplete", "incomplete"])
+        self.assertEqual([x["state"] for x in self.raw(run, "google_ai_mode")["results"]], ["answer", "answer"][:1] + [])
+        self.assertEqual(self.status()["used"], 3)   # O a, M a, O b; the third prompt never takes a grant
 
     def test_consent_wall_is_not_clicked_through_and_two_stop(self):
         r, run = self.capture(["consent one", "consent two", "consent three"])

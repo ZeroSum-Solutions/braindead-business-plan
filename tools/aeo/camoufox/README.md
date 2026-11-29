@@ -36,6 +36,15 @@ Rules:
   writes the row and exits 75 without tripping. The page is re-checked after every expand click.
 - A consent wall is not clicked through. A failed expand click, a blocked navigation or an answer that never stops
   streaming is `incomplete`; no Overview is `no_ai_overview`.
+- An expand click is `clicked` only when it worked. Google collapses the Overview with CSS, so the answer text is the same
+  collapsed and expanded and its length proves nothing. The control's own `aria-expanded` is read straight after the click
+  (Google hides the control once it is expanded): a flip from `"false"` to `"true"` is success; a bound control that stays
+  `"false"` is `failed` even if the text grew. A control without that attribute counts when the block's text or rendered
+  height grew. A click that changes nothing is `failed`.
+- Two unscored rows (`incomplete` or `consent_wall`) in a row on the same surface stop the job (exit 1). The count is per
+  surface, so an AI Mode answer does not reset the Overview count.
+- Every row carries `url`, the page the browser ended on, and so does its observation line: a JS-check shell or a redirect
+  shows there.
 - Google runs use `/Users/zerosum1/bin/zs-google-budget` (never PATH) and refuse the test-only variables, even when empty (`ZS_GOOGLE_BUDGET_*`, `ZS_CAPTURE_*`). `--search-url` accepts only
   Google or a plain loopback `http` URL, and a loopback run needs an isolated `ZS_GOOGLE_BUDGET_DIR` and
   `ZS_AEO_EVIDENCE`. Tests use local HTML files; none touches Google.
@@ -43,9 +52,12 @@ Rules:
 Exit codes: 0 done, 75 budget, CAPTCHA, block or sign-in stop, 2 bad arguments, 1 other failure.
 
 Google's JS-check page (a noscript refresh to `/httpservice/retry/enablejs`, then a script reload of `/search`) is
-followed: the guard lets at most 2 extra top-level navigations through, only to the same host's `/search` with the
-granted `q` or to the enablejs path, and everything else is aborted. If the page is still the JS-check page (no
-`#search` or `#rso`), the row is `blocked`: exit 75, no budget trip.
+followed: the guard lets at most 1 extra top-level navigation through, only to the same host's `/search` with the
+granted `q` or to the enablejs path, and everything else is aborted. The extra navigation is a second request, so it takes
+its own grant: a JS-check that reloads costs 2 grants, one that never reloads costs 1. If the page is still the JS-check page
+afterwards, the row is `blocked`: exit 75, no budget trip. The page counts as the JS-check page when it shows a visible
+enablejs link, or when it is the shell as it looks with JavaScript on: a `<noscript>` refresh to enablejs, no `#search` or
+`#rso`, and an empty body (a real results page carries the same noscript, so the noscript alone is no signal).
 
 The answer block is the AI Overview container only: the visible "AI Overview" heading inside `#rcnt`, `#center_col` or `#search`
 (not the nav), climbed and widened but never into an ancestor that holds `#rso`, `#searchform`, a navigation role or

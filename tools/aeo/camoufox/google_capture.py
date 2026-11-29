@@ -42,7 +42,7 @@ TEST_ONLY_ENV = ("ZS_GOOGLE_BUDGET_BIN", "ZS_GOOGLE_BUDGET_DIR", "ZS_GOOGLE_BUDG
 PINNED_BUDGET = "/Users/zerosum1/bin/zs-google-budget"   # Google runs never resolve the binary from PATH
 SCORED_STATES = ("answer", "no_ai_overview", "location_mismatch")   # only these rows can be skipped on resume
 JOB_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
-MAX_OTHER_ERRORS = 2   # two unscored rows in a row stop the job
+MAX_OTHER_ERRORS = 2   # two unscored rows in a row on one surface stop the job
 PROMPT_ID = re.compile(r"[a-z0-9-]+")
 
 # Selectors are heuristics: Google's markup moves. SS-014 owns the parser; this lane saves the evidence.
@@ -103,7 +103,21 @@ TAG_JS = """(mode) => {
   return true;
 }"""
 BLOCK_LEN_JS = """(s) => { const b = document.querySelector(s); return b ? (b.innerText || '').trim().length : -1; }"""
-EXPANDER_JS = """() => { const e = document.querySelector('[data-capture-expander]'); return e ? e.getAttribute('aria-expanded') : null; }"""
+# Google collapses the Overview with CSS only: the text length is the same collapsed and expanded. The rendered height of the
+# block, of the element its expander controls and of three ancestors (the clipping wrapper) shows the difference. Sum, not max:
+# a large constant ancestor must not hide the growth of a small one.
+BLOCK_HEIGHT_JS = """(arg) => { const b = document.querySelector(arg.s); if (!b) return -1;
+  const els = [b]; const t = arg.id ? document.getElementById(arg.id) : null; if (t) els.push(t);
+  let p = b.parentElement;
+  for (let i = 0; i < 3 && p && !['BODY', 'HTML'].includes(p.tagName); i++) { els.push(p); p = p.parentElement; }
+  return Math.round(els.reduce((n, e) => n + e.getBoundingClientRect().height, 0)); }"""
+# Read the control's own aria-expanded, hidden or not: Google hides the control once it is expanded, so a re-tag (visible
+# controls only) can no longer find it. `null` when the control is gone or never had the attribute.
+EXPANDED_OF_JS = """(e) => e.isConnected ? e.getAttribute('aria-expanded') : null"""
+# Fallback when the control was re-rendered: every control that points at the same target, visible or not.
+EXPANDED_BY_ID_JS = """(id) => { const v = [...document.querySelectorAll('[aria-controls]')]
+  .filter(c => c.getAttribute('aria-controls') === id).map(c => c.getAttribute('aria-expanded')).filter(x => x !== null);
+  return v.includes('true') ? 'true' : (v.length ? 'false' : null); }"""
 # Result cards: the innermost div.MjjYud inside the first #rso, at most 10, each with a title link (div.yuRUbf a h3). The
 # parser (zs_aeo/google.py result_cards) uses the same scope. There is no document-wide fallback.
 ORGANIC_JS = """() => { const rso = document.querySelector('#rso'); if (!rso) return [];
@@ -120,6 +134,8 @@ PROBE_JS = """() => ({
   form: !!document.querySelector('#captcha-form'),
   results: !!document.querySelector('#search, #rso'),
   jscheck: [...document.querySelectorAll('a[href*="/httpservice/retry/enablejs"]')].some(a => a.offsetParent !== null),
+  shell: [...document.querySelectorAll('noscript')].some(n => (n.textContent || '').indexOf('/httpservice/retry/enablejs') >= 0)
+    && !document.querySelector('#search, #rso') && ((document.body && document.body.innerText) || '').trim().length < 100,
   text: ((document.body && document.body.innerText) || '').slice(0, 3000)})"""
 UNUSUAL = re.compile(r"unusual traffic|our systems have detected", re.I)
 CONSENT_TEXT = re.compile(r"before you continue to google|before you continue", re.I)
@@ -163,18 +179,20 @@ def is_google_host(host):
     return host == "google.com" or host.endswith(".google.com")
 
 
-def classify_page(url, text, status=200, recaptcha=False, form=False, results=False, jscheck=False):
+def classify_page(url, text, status=200, recaptcha=False, form=False, results=False, jscheck=False, shell=False):
     """A stop state ('captcha', 'blocked', 'signin_redirect'), 'consent_wall', or None. Structure decides:
     the /sorry/ or /httpservice/retry path, 429, a reCAPTCHA iframe or sitekey (`recaptcha`), #captcha-form (`form`).
     The "unusual traffic" and consent phrases count only when the page has no results container (`results`).
-    Only a CAPTCHA trips the cooldown; any other 4xx, a 5xx or no response is `blocked`."""
+    Only a CAPTCHA trips the cooldown; any other 4xx, a 5xx or no response is `blocked`.
+    `jscheck` is a visible enablejs link; `shell` is Google's JS-check shell as it looks with JavaScript on (a <noscript>
+    refresh to enablejs, no results container, an empty body). Either one without results is the JS-check page: `blocked`."""
     u = urlsplit(url or "")
     host, path = (u.hostname or "").lower().rstrip("."), u.path or ""
     head = (text or "")[:3000]
     if (path.startswith("/sorry") or (path.startswith("/httpservice/retry") and not path.startswith("/httpservice/retry/enablejs"))
             or status == 429 or recaptcha or form or (not results and UNUSUAL.search(head))):
         return "captcha"   # every CAPTCHA signal wins over the JS-check "blocked" below
-    if path.startswith("/httpservice/retry/enablejs") or (jscheck and not results):
+    if path.startswith("/httpservice/retry/enablejs") or ((jscheck or shell) and not results):
         return "blocked"   # the JS-check page: not a CAPTCHA, never trips the budget
     if host == "accounts.google.com":
         return "signin_redirect"
@@ -253,6 +271,37 @@ def decide_state(page_state, has_answer, expand, loc_ok, stream_ok=True, nav_blo
     if "failed" in (expand.get("show_more"), expand.get("show_all")) or nav_blocked or not stream_ok:
         return "incomplete"
     return "answer" if has_answer else "no_ai_overview"
+
+
+HEIGHT_EPS = 8   # px: a collapsed block that grew by less than this did not expand
+UNSCORED_STOP_STATES = ("incomplete", "consent_wall")
+
+
+def expand_outcome(bound, flag_before, flag_after, len_before, len_after, h_before=0, h_after=0):
+    """'clicked' or 'failed' for one click on an expand control. `flag_*` is the control's own aria-expanded (None when it
+    has none or is gone). The block's text length cannot decide alone: Google collapses the Overview with CSS, so the text
+    is the same collapsed and expanded.
+    - the block is gone or never settled (`len_after` < 0): failed.
+    - the control says aria-expanded="false" before the click and is readable after it: the flip to "true" is success. When
+      the control is the one bound to the block, no flip is failed even if the text grew (a stuck control).
+    - otherwise (no usable flag): the text grew or the rendered height grew."""
+    if len_after < 0:
+        return "failed"
+    readable = flag_before == "false" and flag_after is not None
+    if readable and flag_after == "true":
+        return "clicked"
+    if readable and bound:
+        return "failed"
+    grew = (len_before >= 0 and len_after > len_before) or (h_before >= 0 and h_after > h_before + HEIGHT_EPS)
+    return "clicked" if grew else "failed"
+
+
+def count_unscored(counts, surface, state):
+    """Unscored rows in a row, per surface: Overview and AI Mode rows alternate in a two-surface job, so one counter would
+    be reset by the other surface's answer and never reach the stop."""
+    out = dict(counts)
+    out[surface] = out.get(surface, 0) + 1 if state in UNSCORED_STOP_STATES else 0
+    return out
 
 
 def budget_outcome(state):
@@ -567,9 +616,9 @@ class Guard:
         try:
             p = self.page.evaluate(PROBE_JS)
         except Exception:
-            p = {"recaptcha": False, "form": False, "results": False, "jscheck": False, "text": ""}
+            p = {"recaptcha": False, "form": False, "results": False, "jscheck": False, "shell": False, "text": ""}
         state = classify_page(self.page.url, p["text"], self.status, p["recaptcha"], p["form"], p["results"],
-                              p.get("jscheck", False))
+                              p.get("jscheck", False), p.get("shell", False))
         if state in STOP_STATES:
             self.latched = state
         return state
@@ -581,7 +630,7 @@ def wait_past_jscheck(page, settle_ms):
     while time.monotonic() < deadline:
         try:
             p = page.evaluate(PROBE_JS)
-            if p["results"] or not p["jscheck"]:
+            if p["results"] or not (p["jscheck"] or p.get("shell")):
                 return
         except Exception:
             pass   # mid-navigation
@@ -618,42 +667,69 @@ def tag_answer_block(page, surface):
     return last, ("unstable" if seen else "none")
 
 
-def settled_len(page):
-    """Length of the tagged block's text once it stops changing; -1 for no block, -2 when it never settles."""
+def block_metrics(page, ctl=""):
+    """(text length, rendered height) of the tagged block; (-1, -1) when there is no block."""
+    return (page.evaluate(BLOCK_LEN_JS, AI_BLOCK), page.evaluate(BLOCK_HEIGHT_JS, {"s": AI_BLOCK, "id": ctl}))
+
+
+def settled_metrics(page, ctl=""):
+    """Metrics of the tagged block once text length and height stop changing; (-1, -1) for no block, (-2, -2) when they
+    never settle."""
     try:
-        last = page.evaluate(BLOCK_LEN_JS, AI_BLOCK)
+        last = block_metrics(page, ctl)
         for _ in range(8):
             page.wait_for_timeout(500)
-            cur = page.evaluate(BLOCK_LEN_JS, AI_BLOCK)
+            cur = block_metrics(page, ctl)
             if cur == last:
                 return cur
             last = cur
     except Exception:
-        return -1
-    return -2
+        return (-1, -1)
+    return (-2, -2)
+
+
+def read_expanded(page, handle, ctl):
+    """The control's aria-expanded after the click: read from the element itself (Google hides it once expanded, so the
+    visible-only re-tag cannot find it), or by its aria-controls target when it was re-rendered. None when unreadable."""
+    value = None
+    try:
+        value = handle.evaluate(EXPANDED_OF_JS)
+    except Exception:
+        pass
+    if value is None and ctl:
+        try:
+            value = page.evaluate(EXPANDED_BY_ID_JS, ctl)
+        except Exception:
+            pass
+    return value
 
 
 def click_expand(page, selector, mode="overview"):
     """'clicked' | 'absent' | 'failed' for the first VISIBLE control that matches and is not inside a link.
 
-    'clicked' means it worked: the block's text grew and settled, and the Overview's own expander (the one bound to the
-    block) now says aria-expanded="true" when it still exists. A click that changes nothing is 'failed'."""
+    'clicked' means it worked (see expand_outcome): the control's aria-expanded flipped to "true", or, for a control without
+    that attribute, the block's text or rendered height grew. Google expands the Overview with CSS only, so the text length
+    alone proves nothing. A click that changes nothing is 'failed'."""
     try:
         for loc in page.locator(selector).all():
             if not loc.is_visible() or loc.evaluate("e => !!e.closest('a[href]')"):
                 continue
             try:
-                bound = loc.get_attribute("data-capture-expander") is not None
-                before = page.evaluate(BLOCK_LEN_JS, AI_BLOCK)
+                handle = loc.element_handle(timeout=2000)
+                bound = handle.get_attribute("data-capture-expander") is not None
+                flag_before, ctl = handle.get_attribute("aria-expanded"), handle.get_attribute("aria-controls") or ""
+                len_before, h_before = block_metrics(page, ctl)
                 loc.click(timeout=4000)
                 page.wait_for_timeout(800)
-                after = settled_len(page)
+                len_after, h_after = settled_metrics(page, ctl)
+                flag_after = read_expanded(page, handle, ctl)   # before the re-tag: that keeps visible controls only
+                for _ in range(6):   # the flip can land a moment after the layout settles
+                    if flag_before != "false" or flag_after in (None, "true"):
+                        break
+                    page.wait_for_timeout(250)
+                    flag_after = read_expanded(page, handle, ctl)
                 page.evaluate(TAG_JS, mode)   # the click can re-render the block and its expander
-                if after < 0 or after <= before:
-                    return "failed"
-                if bound and page.evaluate(EXPANDER_JS) not in (None, "true"):
-                    return "failed"
-                return "clicked"
+                return expand_outcome(bound, flag_before, flag_after, len_before, len_after, h_before, h_after)
             except Exception:
                 return "failed"
         return "absent"
@@ -768,7 +844,8 @@ def capture_one(browser, url, cell, run, names, surface, close=lambda state: Non
         settle = int(os.environ.get("ZS_CAPTURE_SETTLE_MS", "2500"))
         page.wait_for_timeout(settle)
         try:
-            maybe_js = bool(page.evaluate(PROBE_JS)["jscheck"])   # the visible JS-check state, not a <noscript> link
+            probe = page.evaluate(PROBE_JS)   # a visible JS-check link, or the shell: noscript refresh, no results, empty body
+            maybe_js = bool(probe["jscheck"] or probe.get("shell"))
         except Exception:
             maybe_js = True   # the page was mid-navigation
         if nav.extra or maybe_js:
@@ -820,6 +897,10 @@ def capture_one(browser, url, cell, run, names, surface, close=lambda state: Non
         row["state"] = decide_state(stop, bool(row["answer"]), expand, loc_ok, tag_status not in ("unstable", "unbounded"),
                                     nav.blocked > 0)
         row["complete"] = row["state"] == "answer"
+        try:
+            row["url"] = page.url   # where the page ended up: a JS-check shell or a redirect shows here
+        except Exception:
+            row["url"] = ""
         row["location_ok"] = True if loc_ok is None else loc_ok
         close(row["state"])   # finalize the grant first
         errs = []
@@ -911,7 +992,7 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
     except ResumeError as e:
         loud(f"resume state unreadable, nothing taken: {e}")
         return EX_FAIL
-    other_errors, token, closed, close_ok, write_failed = 0, None, [True], [True], [False]
+    unscored, token, closed, close_ok, write_failed = {}, None, [True], [True], [False]   # unscored: per surface
 
     def flush(s):
         doc = {"date": date, "engine": s,
@@ -1017,7 +1098,7 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                 attempt("observation", lambda: run.append(
                     {"engine": s, "run": run_no, "captured_at": row["captured_at"], "id": p["id"], "q": p["q"],
                      "state": row["state"], "signed_in": False, "expanded": row["expanded"], "shot": row["shot"],
-                     "html": row["html"]}), errs)
+                     "html": row["html"], "url": row.get("url", "")}), errs)
                 write_failed[0] = write_failed[0] or bool(errs) or bool(row.get("write_errors"))
                 token = None
                 if not close_ok[0]:
@@ -1032,9 +1113,9 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                 if row["state"] in STOP_STATES:
                     print(f"{row['state']}: stopping (budget not tripped)", file=out)
                     return EX_STOP
-                other_errors = other_errors + 1 if row["state"] in ("incomplete", "consent_wall") else 0
-                if other_errors >= MAX_OTHER_ERRORS:
-                    print("two unscored rows in a row; stopping", file=out)
+                unscored = count_unscored(unscored, s, row["state"])
+                if unscored[s] >= MAX_OTHER_ERRORS:
+                    print(f"two unscored {s} rows in a row; stopping", file=out)
                     return EX_FAIL
     except Terminated:
         print("SIGTERM: closing the open grant and stopping", file=out)
