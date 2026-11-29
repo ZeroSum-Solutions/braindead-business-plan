@@ -15,8 +15,11 @@ from verify import checklib, daylib
 M = "06-templates/motion"
 EXPECT = ["checklist-reveal", "counter", "day-label", "end-question", "hook-title", "lower-third",
           "name-reveal", "quote-card", "screen-frame-zoom", "split-compare", "timeline", "word-caption"]
-# 16:9 footage blocks (Ben Marriott study, 2026-11-28): not part of the twelve-block 9:16 pack
+# 16:9 footage blocks (Ben Marriott study, 2026-11-28): audited like every block (reference, motion scan, mb lint, hyperframes
+# check, brand sync, rebrand and saved-PNG freshness at their own 1920x1080 size) but not part of the twelve-block 9:16 pack,
+# the daily 9:16 plan or the panel. mb holds the same list (FOOTAGE in _tools/mb); this check asserts the two agree.
 FOOTAGE = ["match-push", "presenter-split"]
+CANVAS = {**{n: (1080, 1920) for n in EXPECT}, **{n: (1920, 1080) for n in FOOTAGE}}
 MB = f"{M}/_tools/mb"
 HF = "hyperframes@0.9.70"
 RESERVED = re.compile(r"(^|\.)(example\.(com|net|org)|invalid|test|example|localhost|local)$", re.I)
@@ -183,7 +186,7 @@ def direct_rebrand(ctx, root, names, brand):
     fails, note = [], []
     try:
         base, chg = work / "base" / "motion", work / "chg" / "motion"
-        ign = shutil.ignore_patterns("frame-*.png", "contact-sheet.png", "_reports", "_tests", "__pycache__")
+        ign = shutil.ignore_patterns("frame-*.png", "tall-*.png", "demo*.mp4", "contact-sheet.png", "_reports", "_tests", "__pycache__")
         shutil.copytree(root, base, symlinks=False, ignore=ign)
         shutil.copytree(root, chg, symlinks=False, ignore=ign)
         old = str((brand.get("color") or {}).get("accent", "")).lower()
@@ -509,7 +512,7 @@ def motion_panel_part(ctx, root, names):
     bad = []
     try:
         copy = work / "motion"
-        shutil.copytree(root, copy, symlinks=False, ignore=shutil.ignore_patterns("frame-*.png", "_reports", "_tests", "__pycache__"))
+        shutil.copytree(root, copy, symlinks=False, ignore=shutil.ignore_patterns("frame-*.png", "tall-*.png", "demo*.mp4", "_reports", "_tests", "__pycache__"))
         brand_path = scratch_brand(ctx, work)
 
         def one(n):
@@ -1056,11 +1059,19 @@ def run(ctx):
     extra = sorted(set(names) - set(EXPECT) - set(FOOTAGE))
     parts.append(("the twelve named 9:16 blocks exist, plus only the known 16:9 footage blocks", set(EXPECT) <= set(names) and not extra,
                   f"{len(names)} found; missing {sorted(set(EXPECT) - set(names))}; extra {extra}"))
-    names = [n for n in names if n in EXPECT]  # footage blocks are 16:9 and are checked by 06-templates/motion/_tests
+    m = re.search(r"^FOOTAGE = (\[[^\]\n]*\])", ctx.text(MB) if ctx.exists(MB) else "", re.M)
+    try:
+        mb_footage = json.loads(m.group(1)) if m else None
+    except ValueError:
+        mb_footage = None
+    parts.append(("mb's footage list (FOOTAGE in _tools/mb, which also feeds the judge pack, overlay and daily builder) equals this check's",
+                  mb_footage == FOOTAGE, f"mb {mb_footage}; D7 {FOOTAGE}"))
+    audited = [n for n in names if n in EXPECT or n in FOOTAGE]   # aspect-independent checks: every known block
+    names = [n for n in names if n in EXPECT]                     # 9:16-only checks: the twelve
 
     # files, reference, frames
     bad = []
-    for n in names:
+    for n in audited:
         d = root / n
         for f in ("block.html", "params.schema.json", "reference.json"):
             if not (d / f).is_file():
@@ -1077,24 +1088,25 @@ def run(ctx):
         except (OSError, ValueError):
             bad.append(f"{n}/params.schema.json unreadable")
         for pct in (0, 25, 50, 75, 100):
-            if png_size(d / f"frame-{pct:03d}.png") != (1080, 1920):
-                bad.append(f"{n}/frame-{pct:03d}.png is not a 1080x1920 PNG")
-    parts.append(("every block has block.html, params.schema.json, a reference.json with https url, what_we_took and rights, and five 1080x1920 frame PNGs", not bad, "; ".join(bad[:5])))
+            if png_size(d / f"frame-{pct:03d}.png") != CANVAS[n]:
+                bad.append(f"{n}/frame-{pct:03d}.png is not a {CANVAS[n][0]}x{CANVAS[n][1]} PNG")
+    parts.append(("every block has block.html, params.schema.json, a reference.json with https url, what_we_took and rights, "
+                  "and five frame PNGs at its canvas (the twelve at 1080x1920, the footage blocks at 1920x1080)", not bad, "; ".join(bad[:5])))
 
     # live hyperframes check, run by this check on one scratch project per block (staged from a scratch copy: nothing is written in the tree)
     work = checklib.tempdir("d7-stage-")
     try:
         copy, stage = work / "motion", work / "stage"
-        shutil.copytree(root, copy, symlinks=False, ignore=shutil.ignore_patterns("frame-*.png", "contact-sheet.png", "_reports", "_tests", "__pycache__"))
+        shutil.copytree(root, copy, symlinks=False, ignore=shutil.ignore_patterns("frame-*.png", "tall-*.png", "demo*.mp4", "contact-sheet.png", "_reports", "_tests", "__pycache__"))
         brand_path = scratch_brand(ctx, work)
         st = scratch_sh(ctx, work, [str(ctx.path(MB)), "stage", "--root", str(copy), "--stage", str(stage), "--brand", brand_path], timeout=240)
         fails = []
-        for n in names:
+        for n in audited:
             c = scratch_sh(ctx, work, ["npx", "--yes", HF, "check", str(stage / n), "--no-cache"], timeout=240)
             if not st.ok or not (stage / n).is_dir() or not c.ok or "outside_safe_zone" in c.out:
                 fails.append(f"{n} (exit {c.rc})")
         parts.append((f"npx {HF} check passes for every block, run here on a scratch stage (no outside_safe_zone finding)", bool(names) and st.ok and not fails,
-                      f"{len(names) - len(fails)} of {len(names)} pass; failed {fails[:4]}"))
+                      f"{len(audited) - len(fails)} of {len(audited)} pass; failed {fails[:4]}"))
         for sub in ("lint-motion", "lint-copy", "validate"):
             c = scratch_sh(ctx, work, [str(ctx.path(MB)), sub], timeout=120)
             parts.append((f"mb {sub} passes", c.ok and "PASS" in c.out, c.out.strip().splitlines()[-1][:120] if c.out.strip() else ""))
@@ -1104,37 +1116,37 @@ def run(ctx):
     # tween scan, independent of mb lint
     lin = []
     brand0 = ctx.json("05-brand/brand.json", {}) or {}
-    for n in names:
+    for n in audited:
         lin.extend(f"{n}: {e}" for e in motion_scan(ctx.text(f"{M}/{n}/block.html"), brand0, ctx))
     parts.append(("an independent scan finds no linear tween on UI, scale(0) or transition: all in any block", not lin, "; ".join(lin[:4])))
 
-    parts.append(("direct validate: block variables equal params.schema.json (ids and defaults) and the brand regions exist, computed in this check", not direct_validate(ctx, root, names),
-                  "; ".join(direct_validate(ctx, root, names)[:3])))
-    e = direct_copy(ctx, root, names)
+    parts.append(("direct validate: block variables equal params.schema.json (ids and defaults) and the brand regions exist, computed in this check", not direct_validate(ctx, root, audited),
+                  "; ".join(direct_validate(ctx, root, audited)[:3])))
+    e = direct_copy(ctx, root, audited)
     parts.append(("direct copy lint: no banned phrase, banned pattern, price or hook over 7 words in any variable default (claims.md read here)", not e, "; ".join(e[:3])))
-    e = direct_tokens(root, names, brand0)
+    e = direct_tokens(root, audited, brand0)
     parts.append(("direct token check: every block's brand regions hold exactly brand.json's colour tokens and version, and no withheld name (compared here, no sync run)", bool(names) and not e, "; ".join(e[:3])))
 
     # tokens come from brand.json: a sync of a scratch copy changes no byte
     brand = ctx.json("05-brand/brand.json", {}) or {}
     accent = (brand.get("color") or {}).get("accent", "")
-    no_tok = [n for n in names if accent and accent.lower() not in ctx.text(f"{M}/{n}/block.html").lower()]
+    no_tok = [n for n in audited if accent and accent.lower() not in ctx.text(f"{M}/{n}/block.html").lower()]
     parts.append(("every block carries the brand.json accent colour in its brand region", bool(accent) and not no_tok, f"accent {accent}; missing in {no_tok}"))
     tmp = checklib.tempdir("d7-sync-")
     try:
-        for n in names:
+        for n in audited:
             (tmp / n).mkdir()
             shutil.copy(root / n / "block.html", tmp / n / "block.html")
         if (root / "_shared").is_dir():
             shutil.copytree(root / "_shared", tmp / "_shared", symlinks=False)
         c = scratch_sh(ctx, tmp, [str(ctx.path(MB)), "sync", "--root", str(tmp), "--brand", str(ctx.path("05-brand/brand.json"))], timeout=120)
-        drift = [n for n in names if (tmp / n / "block.html").read_bytes() != (root / n / "block.html").read_bytes()]
+        drift = [n for n in audited if (tmp / n / "block.html").read_bytes() != (root / n / "block.html").read_bytes()]
         parts.append(("a fresh sync from brand.json (scratch copy) changes no block: tokens are read from brand.json, none are stale", c.ok and not drift, f"drifted {drift}"))
     finally:
         checklib.rmtree(tmp)
 
     # live rebrand, run here through hyperframes snapshot (not through `mb rebrand-test`)
-    e = direct_rebrand(ctx, root, names, brand0)
+    e = direct_rebrand(ctx, root, audited, brand0)
     parts.append(("direct rebrand test: scratch brand.json color.accent change and mb sync change a fresh frame of every block, the control render "
                   "is identical, and all five saved PNGs decode and match fresh renders at 0/25/50/75/100% (ffmpeg psnr)", bool(names) and not e, "; ".join(e[:3])))
 

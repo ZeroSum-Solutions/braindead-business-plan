@@ -1,2 +1,11 @@
 # The synthetic clips and measurement fixtures here are test inputs (made by _tools/make_synth_media.py); keep them in git.
-!*.mp4
+# Unignore only these named files: any other video dropped here stays ignored by the parent rules.
+!synth-screen-a.mp4
+!synth-screen-b.mp4
+!synth-presenter.mp4
+!fixture-square-a.mp4
+!fixture-square-b.mp4
+!fixture-solid-a.mp4
+!fixture-solid-b.mp4
+!fixture-edge-a.mp4
+!fixture-edge-b.mp4

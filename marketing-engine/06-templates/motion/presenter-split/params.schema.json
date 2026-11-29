@@ -8,12 +8,18 @@
     "src_example": {
       "type": "string",
       "title": "Example / screen video",
-      "default": "assets/media/synth-screen-a.mp4"
+      "default": "assets/media/synth-screen-a.mp4",
+      "minLength": 1,
+      "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9._-]+\\.(?:mp4|webm|mov)$",
+      "description": "A local media file under assets/ (no URL, no ../)."
     },
     "src_presenter": {
       "type": "string",
       "title": "Presenter camera video",
-      "default": "assets/media/synth-presenter.mp4"
+      "default": "assets/media/synth-presenter.mp4",
+      "minLength": 1,
+      "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9._-]+\\.(?:mp4|webm|mov)$",
+      "description": "A local media file under assets/ (no URL, no ../)."
     },
     "layout": {
       "type": "string",
@@ -41,24 +47,21 @@
       "title": "Presenter crop focus x, 0-1",
       "default": 0.5,
       "minimum": 0,
-      "maximum": 1,
-      "multipleOf": 0.01
+      "maximum": 1
     },
     "presenter_y": {
       "type": "number",
       "title": "Presenter crop focus y, 0-1",
       "default": 0.35,
       "minimum": 0,
-      "maximum": 1,
-      "multipleOf": 0.01
+      "maximum": 1
     },
     "example_x": {
       "type": "number",
       "title": "Example crop focus x, 0-1 (matters in tall)",
       "default": 0.5,
       "minimum": 0,
-      "maximum": 1,
-      "multipleOf": 0.01
+      "maximum": 1
     }
   },
   "additionalProperties": false,

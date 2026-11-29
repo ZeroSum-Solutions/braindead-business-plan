@@ -35,16 +35,18 @@
 #root .seamline{position:absolute;top:0;height:100%;left:calc((100% - var(--seam)) * 2 / 3);width:var(--seam);background:var(--canvas)}
 #root .seamline i{position:absolute;left:calc(50% - 1px);top:0;width:2px;height:100%;background:var(--accent)}
 #root .chip{position:absolute;left:10%;bottom:10%;max-width:calc((100% - var(--seam)) * 2 / 3 - 14%);display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+#root .chip>*{max-width:100%;overflow-wrap:anywhere}   /* long copy wraps inside the chip, even a single unbroken token */
 #root .chip .lab{display:flex;align-items:center;gap:14px;padding:12px 22px 12px 18px;background:color-mix(in srgb,var(--canvas) 80%,transparent);border:1px solid var(--edge);border-radius:var(--r-action)}
 #root .chip .dot{width:12px;height:12px;border-radius:50%;background:var(--accent)}
-#root .chip .mono{font-size:28px;color:var(--heading)}
+#root .chip .mono{font-size:28px;color:var(--heading);min-width:0}
 #root .chip .cap{padding:10px 22px 14px;background:color-mix(in srgb,var(--canvas) 80%,transparent);border-radius:var(--r-action);font-family:var(--font-display);font-weight:var(--display-weight);font-size:56px;line-height:1.05;letter-spacing:-0.01em;color:var(--heading)}
 /* tall: example on top, presenter below; the chip sits at the foot of the example pane, inside the platform content band */
 #root.tall #pe{width:100%;height:calc((100% - var(--seam)) / 2)}
 #root.tall #pp{left:0;right:auto;top:auto;bottom:0;width:100%;height:calc((100% - var(--seam)) / 2)}
 #root.tall .seamline{left:0;width:100%;top:calc((100% - var(--seam)) / 2);height:var(--seam)}
 #root.tall .seamline i{left:0;top:calc(50% - 1px);width:100%;height:2px}
-#root.tall .chip{left:120px;bottom:auto;top:calc((100% - var(--seam)) / 2 - 300px);max-width:660px}
+/* tall chip: inside x 120-780 (the narrower content band), its foot fixed at y 810, so wrapped copy grows upward and never reaches the seam */
+#root.tall .chip{left:120px;bottom:calc((100% + var(--seam)) / 2 + 150px);max-width:660px}
 #root.tall .chip .cap{font-size:52px}
 </style>
 <div id="root" data-composition-id="mb-presenter-split" data-width="1920" data-height="1080" data-mb-duration="5">
@@ -111,9 +113,11 @@ const P = MB.params({ src_example: "assets/media/synth-screen-a.mp4", src_presen
 const TALL = P.layout === "tall";
 /* the runtime sizes #root from its declared data-width/height (1920x1080); the tall layout declares its own 1080x1920 canvas */
 if (TALL) { const R = document.getElementById("root"); R.classList.add("tall"); R.style.width = "1080px"; R.style.height = "1920px"; }
-const pct = v => Math.max(0, Math.min(1, Number(v))) * 100 + "%";
-document.getElementById("vp").style.objectPosition = pct(P.presenter_x) + " " + pct(P.presenter_y);
-document.getElementById("ve").style.objectPosition = pct(P.example_x) + " 50%";
+/* a number, or the fallback when the value is missing, empty, boolean or not finite (0 stays 0) */
+const num = (v, fb) => { const n = v === null || v === undefined || v === "" || typeof v === "boolean" ? NaN : Number(v); return Number.isFinite(n) ? n : fb; };
+const pct = (v, fb) => Math.max(0, Math.min(1, num(v, fb))) * 100 + "%";
+document.getElementById("vp").style.objectPosition = pct(P.presenter_x, 0.5) + " " + pct(P.presenter_y, 0.35);
+document.getElementById("ve").style.objectPosition = pct(P.example_x, 0.5) + " 50%";
 document.getElementById("labt").textContent = P.label;
 document.getElementById("cap").textContent = P.caption;
 if (!P.label) document.getElementById("lab").style.display = "none";

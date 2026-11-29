@@ -12,6 +12,10 @@ links into every staged project as assets/media/.
                        centred on a 1920x1080 frame (b: a 400 px square too, on a different ground). Tests measure the
                        square's rendered width to read the match-push scale.
   fixture-solid-a.mp4 / fixture-solid-b.mp4     static solid fills (red / green) for the column test.
+  fixture-edge-a.mp4 / fixture-edge-b.mp4       saturated grounds (a blue, b orange: both far from the canvas colour and
+                       from each other) with the source frame number in an 8-bit code of white cells across the centre
+                       (cell i at x = 480 + 120 i, y 480-600; bit i of the frame index). Tests read which source frame
+                       shows and whether the canvas or clip A shows at the frame edges.
 
 Usage: make_synth_media.py [outdir]
 """
@@ -58,9 +62,34 @@ def overlay_clip(src, png, out, dur=5, crf="30"):
          "-t", str(dur), "-crf", crf, "-preset", "veryfast", "-g", "30", *ENC, str(out)])
 
 
+EDGE_GROUND = {"a": (40, 90, 216), "b": (224, 122, 30)}
+CODE_X0, CODE_Y0, CODE_CELL, CODE_BITS = 480, 480, 120, 8
+
+
+def edge_clip(tmp, name, out, frames=180):
+    """Numbered frames: the ground colour plus the frame index as 8 white cells (1 = white), all-intra."""
+    seq = tmp / f"edge-{name}"
+    seq.mkdir()
+    for n in range(frames):
+        im = Image.new("RGB", (1920, 1080), EDGE_GROUND[name])
+        d = ImageDraw.Draw(im)
+        for i in range(CODE_BITS):
+            if n >> i & 1:
+                x = CODE_X0 + i * CODE_CELL
+                d.rectangle([x + 10, CODE_Y0 + 10, x + CODE_CELL - 11, CODE_Y0 + CODE_CELL - 11], fill=(255, 255, 255))
+        im.save(seq / f"{n:04d}.png")
+    run(["-framerate", "30", "-i", str(seq / "%04d.png"), "-vf", "format=yuv420p", "-crf", "16", "-g", "1", *ENC, str(out)])
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    tmp = Path(tempfile.mkdtemp(prefix="synth-"))
+    with tempfile.TemporaryDirectory(prefix="synth-") as t:
+        make(Path(t))
+    for p in sorted(OUT.glob("*.mp4")):
+        print(f"{p}  {p.stat().st_size // 1024} KB")
+
+
+def make(tmp):
     W, H = 1280, 720
     label_png(tmp / "a.png", W, H, "SCREEN A", "synthetic test clip")
     overlay_clip(f"testsrc2=size={W}x{H}:rate=30", tmp / "a.png", OUT / "synth-screen-a.mp4")
@@ -69,7 +98,7 @@ def main():
     label_png(tmp / "p.png", W, H, "PRESENTER CAM", silhouette=True)
     overlay_clip(f"gradients=size={W}x{H}:rate=30:c0=0x3a2f8f:c1=0x1d6fa8:c2=0x6b4fd0:n=3:speed=0.02:seed=7",
                  tmp / "p.png", OUT / "synth-presenter.mp4")
-    # static fixtures (1 s, all-intra so every frame is the same picture)
+    # static fixtures (6 s, all-intra so every frame is the same picture)
     for name, ground in (("a", "0x101018"), ("b", "0x181010")):
         run(["-f", "lavfi", "-i", f"color=c={ground}:s=1920x1080:r=30:d=6",
              "-vf", "drawbox=x=760:y=340:w=400:h=400:color=white:t=fill,format=yuv420p",
@@ -77,8 +106,8 @@ def main():
     for name, c in (("a", "0xd03030"), ("b", "0x30c050")):
         run(["-f", "lavfi", "-i", f"color=c={c}:s=1280x720:r=30:d=6", "-crf", "30", "-g", "30", *ENC,
              str(OUT / f"fixture-solid-{name}.mp4")])
-    for p in sorted(OUT.glob("*.mp4")):
-        print(f"{p}  {p.stat().st_size // 1024} KB")
+    for name in ("a", "b"):
+        edge_clip(tmp, name, OUT / f"fixture-edge-{name}.mp4")
 
 
 if __name__ == "__main__":

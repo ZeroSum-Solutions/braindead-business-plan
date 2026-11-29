@@ -2,18 +2,24 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "zs-motion-block/match-push/params",
   "title": "match-push parameters",
-  "description": "Match push across a cut: clip A pushes 0 to amount with power3.in, landing on its last frame; clip B starts at rest at the cut and pushes 0 to amount with power3.out. Optional 2-frame directional wipe and 1-2 frame early swap.",
+  "description": "Match push across a cut (1920x1080 only): clip A pushes 0 to amount with power3.in, peaking one frame before the cut; clip B starts at rest at its first visible frame and pushes 0 to amount with power3.out. Optional 2-frame directional wipe and 1-2 frame early swap.",
   "type": "object",
   "properties": {
     "src_a": {
       "type": "string",
       "title": "Clip A (outgoing) video",
-      "default": "assets/media/synth-screen-a.mp4"
+      "default": "assets/media/synth-screen-a.mp4",
+      "minLength": 1,
+      "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9._-]+\\.(?:mp4|webm|mov)$",
+      "description": "A local media file under assets/ (no URL, no ../)."
     },
     "src_b": {
       "type": "string",
       "title": "Clip B (incoming) video",
-      "default": "assets/media/synth-screen-b.mp4"
+      "default": "assets/media/synth-screen-b.mp4",
+      "minLength": 1,
+      "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9._-]+\\.(?:mp4|webm|mov)$",
+      "description": "A local media file under assets/ (no URL, no ../)."
     },
     "property": {
       "type": "string",
@@ -38,9 +44,17 @@
       "type": "number",
       "title": "Push duration each side of the cut (s)",
       "default": 0.4,
-      "minimum": 0.2,
-      "maximum": 0.6,
-      "multipleOf": 0.05
+      "enum": [
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6
+      ]
     },
     "wipe": {
       "type": "string",
@@ -55,12 +69,11 @@
       ]
     },
     "swap_frames": {
-      "type": "number",
+      "type": "integer",
       "title": "Swap to clip B this many frames early",
       "default": 0,
       "minimum": 0,
-      "maximum": 2,
-      "multipleOf": 1
+      "maximum": 2
     },
     "label_a": {
       "type": "string",

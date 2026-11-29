@@ -1,6 +1,6 @@
 {
   "block": "match-push",
-  "purpose": "Match push across a cut, for YouTube explainers and reels: a subtle push that carries the eye through a hard cut.",
+  "purpose": "Match push across a cut, for 16:9 YouTube explainers (1920x1080 only): a subtle push that carries the eye through a hard cut.",
   "duration_s": 4.0,
   "references": [
     {
@@ -33,5 +33,11 @@
       "what_we_took": "Five-frame check at 0/25/50/75/100 percent and the ten-point craft checklist"
     }
   ],
-  "notes": "Defaults use synthetic lavfi clips from _tools/make_synth_media.py. GSAP power3 is a quartic curve (t^4), so mid-push values are about 1.003 (A) and 1.047 (B) at 5 percent. The cut is fixed at 2.0 s in the block: trim clips so the matching moment sits there, or mount the block at (cut - 2 s)."
+  "notes": "Defaults use synthetic lavfi clips from _tools/make_synth_media.py. GSAP power3 is a quartic curve (t^4), so mid-push values are about 1.003 (A) and 1.047 (B) at 5 percent. The cut is fixed at 2.0 s in the block: trim clip A so its matching moment sits at 2.0 s, or mount the block at (cut - 2 s). 16:9 only: the block is not offered to the 9:16 daily pipeline.",
+  "timing": {
+    "cut_s": 2.0,
+    "a_endpoint": "A's push is timed to peak on the frame before the nominal cut (1.967 s). swap_frames 1 or 2 cuts A off that many frames before its peak on purpose (the early swap): at amount 5 the last visible A frame is at about 3.5 percent (1 frame) or 2.4 percent (2 frames).",
+    "b_first_frame": "B's source frame 0 is always B's first visible frame, whatever swap_frames is: the block holds three static B videos that start 0, 1 and 2 frames before the cut and shows the one for swap_frames (a script-set data-start does not reach hyperframes render). Checked by decoding the source frame in both snapshot and render. Trim clip B so its matching image is its first frame.",
+    "a_hidden": "Hard cut: A is hidden on B's first frame, so an alpha clip B never shows A through it. Wipe: A stays only for the wipe's first frame, under the half that B does not yet cover."
+  }
 }

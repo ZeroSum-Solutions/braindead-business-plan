@@ -24,21 +24,23 @@
 .accent{color:var(--accent)}
 .w{display:inline-block;will-change:transform,opacity}
 /*brand:end*/
-/* footage block: 1920x1080 (YouTube explainers). Every size below is a percentage of #root, so a 1080x1920 host also works. */
+/* footage block: 1920x1080 only (YouTube explainers). It is not a 9:16 block and stays out of the daily 9:16 pipeline. */
 #root{width:100%;height:100%}
 #root .stage{width:100%;height:100%}
+/* .view is stationary and takes the wipe's clip-path and the swap's opacity; .push inside it moves; the video inside .push is
+   oversized (overscan), so a moving clip never shows the canvas and a wipe mask never travels with the push */
+#root .view{position:absolute;left:0;top:0;width:100%;height:100%}
+#root #wb{z-index:2}
 #root .push{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 50%}
 #root .push video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
-#root #pb{z-index:2}
-#root .lab{position:absolute;left:10%;bottom:10%;z-index:3;display:flex;align-items:center;gap:16px;padding:14px 24px 14px 20px;background:color-mix(in srgb,var(--canvas) 78%,transparent);border:1px solid var(--edge);border-radius:var(--r-action)}
+#root .lab{position:absolute;left:10%;bottom:10%;z-index:3;display:flex;align-items:center;gap:16px;padding:14px 24px 14px 20px;background:color-mix(in srgb,var(--canvas) 78%,transparent);border:1px solid var(--edge);border-radius:var(--r-action);box-shadow:inset 0 -3px 0 var(--accent)}
 #root .lab .dot{width:14px;height:14px;border-radius:50%;background:var(--accent)}
 #root .lab .mono{font-size:30px;color:var(--heading)}
-#root .lab .mono b{font-weight:500;color:var(--accent)}
 </style>
 <div id="root" data-composition-id="mb-match-push" data-width="1920" data-height="1080" data-mb-duration="4">
   <div id="stage" class="stage">
-    <div class="push" id="pa" data-layout-allow-overflow><video id="va" class="clip" data-start="0" data-duration="2.2" data-track-index="1" src="assets/media/synth-screen-a.mp4" data-var-src="src_a" muted playsinline></video></div>
-    <div class="push" id="pb" data-layout-allow-overflow><video id="vb" class="clip" data-start="1.933" data-duration="2.067" data-track-index="2" data-hf-media-start-basis="local" src="assets/media/synth-screen-b.mp4" data-var-src="src_b" muted playsinline></video></div>
+    <div class="view" id="wa"><div class="push" id="pa" data-layout-allow-overflow><video id="va" class="clip" data-start="0" data-duration="2.2" data-track-index="1" src="assets/media/synth-screen-a.mp4" data-var-src="src_a" muted playsinline></video></div></div>
+    <div class="view" id="wb"><div class="push" id="pb" data-layout-allow-overflow><video id="vb0" class="clip vb" data-start="2" data-duration="2" data-track-index="2" data-hf-media-start-basis="local" src="assets/media/synth-screen-b.mp4" data-var-src="src_b" muted playsinline></video><video id="vb1" class="clip vb" data-start="1.9666" data-duration="2.0334" data-track-index="3" data-hf-media-start-basis="local" src="assets/media/synth-screen-b.mp4" data-var-src="src_b" muted playsinline></video><video id="vb2" class="clip vb" data-start="1.9333" data-duration="2.0667" data-track-index="4" data-hf-media-start-basis="local" src="assets/media/synth-screen-b.mp4" data-var-src="src_b" muted playsinline></video></div></div>
     <div class="lab" id="la"><span class="dot"></span><span class="mono" id="lat"></span></div>
     <div class="lab" id="lb"><span class="dot"></span><span class="mono" id="lbt"></span></div>
   </div>
@@ -97,30 +99,38 @@ const MB = (() => {
 /*brand-js:end*/
 /* Match push (after Ben Marriott's match-cut breakdown): clip A pushes 0 -> amount with power3.in and lands on its last drawn
    frame; at the cut clip B starts at rest and pushes 0 -> amount with power3.out, so the speed is matched across the seam.
-   The cut sits at CUT. B's video starts 2 frames early (the most swap_frames allows) and stays hidden until the swap, because
-   a variable cannot move data-start. */
+   The cut sits at CUT. A's push is timed to peak on CUT - 1 frame; an early swap (swap_frames 1-2) cuts A off 1-2 frames
+   before that peak on purpose (the eye reads B as arriving early). B's source frame 0 is always B's first visible frame:
+   clip B is three static videos (#vb0-#vb2) whose data-start is the cut minus 0, 1 or 2 frames, and only the one for
+   swap_frames shows. A data-start set from this script reaches `hyperframes snapshot` but not `hyperframes render`, which
+   schedules media from the markup, so the start times are written out here (1.9666 and 1.9333 sit just before frames 59 and
+   58 so each video is already live on its first frame). _tests decode the source frame on snapshots; the render was decoded too. */
 const P = MB.params({ src_a: "assets/media/synth-screen-a.mp4", src_b: "assets/media/synth-screen-b.mp4", property: "scale", amount: 5, push_s: 0.4, wipe: "none", swap_frames: 0, label_a: "Step one", label_b: "Step two" });
 const FR = 1 / 30, CUT = 2.0;
+/* a number, or the fallback when the value is missing, empty, boolean or not finite (0 stays 0) */
+const num = (v, fb) => { const n = v === null || v === undefined || v === "" || typeof v === "boolean" ? NaN : Number(v); return Number.isFinite(n) ? n : fb; };
 const PROP = ["scale", "x", "y", "rotation"].includes(P.property) ? P.property : "scale";
-const AMT = Math.max(-15, Math.min(15, Number(P.amount) || 0));
-const PUSH = Math.max(0.2, Math.min(0.6, Number(P.push_s) || 0.4));   /* clamped once: the start time and the tween use the same value */
-const SWAP = Math.max(0, Math.min(2, Math.round(Number(P.swap_frames) || 0)));
+const WIPE = ["left", "right", "up", "down"].includes(P.wipe);
+const AMT = Math.max(-15, Math.min(15, num(P.amount, 5)));
+const PUSH = Math.max(0.2, Math.min(0.6, num(P.push_s, 0.4)));   /* clamped once: the start time and the tween use the same value */
+const SWAP = Math.max(0, Math.min(2, Math.round(num(P.swap_frames, 0))));
 const TS = CUT - SWAP * FR;                      /* first frame of clip B */
-const A_END = CUT - FR;                          /* clip A's last drawn frame: its push lands here, at full amount */
-const va = document.getElementById("va"), vb = document.getElementById("vb");
+const A_END = CUT - FR;                          /* the frame A's push peaks on (A's last frame when swap_frames is 0) */
+const va = document.getElementById("va"), vbs = [0, 1, 2].map(i => document.getElementById("vb" + i));
+vbs.forEach((v, i) => { if (i !== SWAP) v.style.opacity = "0"; });   /* only the B whose start matches the swap shows (the runtime owns visibility) */
 /* overscan: x, y, rotation and a negative scale would show the canvas at the frame edge, so the media (not the pushed wrapper) is made larger */
 const R = document.getElementById("root"), W = R.clientWidth || 1920, H = R.clientHeight || 1080;
 let os = 0;
 if (PROP === "x") os = Math.abs(AMT) / 100;
 if (PROP === "y") os = Math.abs(AMT) / 100;
 if (PROP === "rotation") { const t = Math.abs(AMT) * Math.PI / 180; os = (Math.cos(t) + Math.max(W / H, H / W) * Math.sin(t) - 1) / 2 + 0.005; }
-if (PROP === "scale" && AMT < 0) os = (100 / (100 + AMT) - 1) / 2;
-[va, vb].forEach(v => { v.style.left = v.style.top = (-os * 100) + "%"; v.style.width = v.style.height = (100 + 2 * os * 100) + "%"; });
+if (PROP === "scale" && AMT < 0) os = (100 / (100 + AMT) - 1) / 2 + 0.005;
+[va, ...vbs].forEach(v => { v.style.left = v.style.top = (-os * 100) + "%"; v.style.width = v.style.height = (100 + 2 * os * 100) + "%"; });
 document.getElementById("lat").textContent = P.label_a;
 document.getElementById("lbt").textContent = P.label_b;
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
-gsap.set(["#pb", "#lb"], { opacity: 0 });
+gsap.set(["#wb", "#lb"], { opacity: 0 });
 if (!P.label_a) gsap.set("#la", { opacity: 0 }); else MB.focus(tl, "#la", 0, { y: 12, blur: 3, d: 0.6, from: 0.9 });
 /* clip A: the push in, ease-in, ending on A's last drawn frame (it is A's exit) */
 /* one literal tween per property, so the static motion scan can read every option */
@@ -128,13 +138,14 @@ if (PROP === "x") tl.fromTo("#pa", { xPercent: 0 }, { xPercent: AMT, duration: M
 else if (PROP === "y") tl.fromTo("#pa", { yPercent: 0 }, { yPercent: AMT, duration: Math.min(0.6, PUSH), ease: "power3.in" }, A_END - PUSH); /*exit*/
 else if (PROP === "rotation") tl.fromTo("#pa", { rotation: 0 }, { rotation: AMT, duration: Math.min(0.6, PUSH), ease: "power3.in" }, A_END - PUSH); /*exit*/
 else tl.fromTo("#pa", { scale: 1 }, { scale: 1 + AMT / 100, duration: Math.min(0.6, PUSH), ease: "power3.in" }, A_END - PUSH); /*exit*/
-/* the cut: B appears at rest; with a wipe it fills in two frames (half on the first, all on the second) */
-tl.set("#pb", { opacity: 1 }, TS);
-if (P.wipe === "left") tl.fromTo("#pb", { clipPath: "inset(0 0 0 50%)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
-else if (P.wipe === "right") tl.fromTo("#pb", { clipPath: "inset(0 50% 0 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
-else if (P.wipe === "up") tl.fromTo("#pb", { clipPath: "inset(50% 0 0 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
-else if (P.wipe === "down") tl.fromTo("#pb", { clipPath: "inset(0 0 50% 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
-tl.set("#pa", { opacity: 0 }, TS + 2 * FR);
+/* the cut: B appears at rest; with a wipe it fills in two frames (half on the first, all on the second). The wipe clips the
+   stationary #wb, so the mask stays put while #pb pushes. A is hidden at the swap (hard cut) or once the wipe has covered it. */
+tl.set("#wb", { opacity: 1 }, TS);
+if (P.wipe === "left") tl.fromTo("#wb", { clipPath: "inset(0 0 0 50%)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
+else if (P.wipe === "right") tl.fromTo("#wb", { clipPath: "inset(0 50% 0 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
+else if (P.wipe === "up") tl.fromTo("#wb", { clipPath: "inset(50% 0 0 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
+else if (P.wipe === "down") tl.fromTo("#wb", { clipPath: "inset(0 0 50% 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
+tl.set("#wa", { opacity: 0 }, WIPE ? TS + FR : TS);
 /* clip B: the same push continued, ease-out, so the speed matches across the cut */
 if (PROP === "x") tl.fromTo("#pb", { xPercent: 0 }, { xPercent: AMT, duration: Math.min(0.6, PUSH), ease: "power3.out" }, TS);
 else if (PROP === "y") tl.fromTo("#pb", { yPercent: 0 }, { yPercent: AMT, duration: Math.min(0.6, PUSH), ease: "power3.out" }, TS);
