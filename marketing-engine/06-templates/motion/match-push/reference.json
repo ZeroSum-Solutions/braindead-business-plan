@@ -1,0 +1,37 @@
+{
+  "block": "match-push",
+  "purpose": "Match push across a cut, for YouTube explainers and reels: a subtle push that carries the eye through a hard cut.",
+  "duration_s": 4.0,
+  "references": [
+    {
+      "url": "https://www.benmarriott.com/about",
+      "what_we_took": "The match-cut breakdown studied by the team: before the cut the outgoing shot pushes about 5 percent with an ease-in, the incoming shot continues the push from rest with an ease-out; optional 2-frame wipe and a 1-2 frame early swap",
+      "rights": "Ben Marriott's tutorial; technique only, no footage or frames stored. The exact video URL was not on record outside research/, so the creator's own site is linked."
+    },
+    {
+      "url": "https://schoolofmotion.com/blog/ben-marriott",
+      "what_we_took": "Context on Marriott's tutorial channel (the source of the technique)",
+      "rights": "Article; reference only, no media stored"
+    },
+    {
+      "url": "https://savee.com/devszerosum/boards/zs-agent-business-canvas-refs/",
+      "what_we_took": "Board of the team's own picks: dark canvas, mono label chip, one violet accent",
+      "rights": "Team-curated Savee board; reference only, no media stored"
+    }
+  ],
+  "craft_sources": [
+    {
+      "name": "hyperframes skill, references/motion.md",
+      "what_we_took": "Cut at the fastest frame of a move with matching direction and speed; mirror the ease across the seam (power3.in out, power3.out in); tween transforms on a wrapper, never on the timed media"
+    },
+    {
+      "name": "motion-craft skill",
+      "what_we_took": "Ease-in only on exits (clip A's push is its exit), ease-out on arrivals, short subtle moves"
+    },
+    {
+      "name": "rise-motion skill",
+      "what_we_took": "Five-frame check at 0/25/50/75/100 percent and the ten-point craft checklist"
+    }
+  ],
+  "notes": "Defaults use synthetic lavfi clips from _tools/make_synth_media.py. GSAP power3 is a quartic curve (t^4), so mid-push values are about 1.003 (A) and 1.047 (B) at 5 percent. The cut is fixed at 2.0 s in the block: trim clips so the matching moment sits there, or mount the block at (cut - 2 s)."
+}

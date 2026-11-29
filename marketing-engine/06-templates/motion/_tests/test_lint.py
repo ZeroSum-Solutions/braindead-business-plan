@@ -61,7 +61,7 @@ def test_seam_glow_exempt_from_max_tween(mb, brand):
 def test_every_shipped_block_is_clean(mb, brand):
     root = Path(mb.ROOT_DEFAULT)
     names = mb.blocks(root)
-    assert len(names) == 12
+    assert len(names) == 14
     for n in names:
         errs, _ = mb.lint_block(n, (root / n / "block.html").read_text(), brand)
         assert errs == [], errs
@@ -123,3 +123,24 @@ def test_long_marker_allows_a_long_computed_duration(mb, brand):
 def test_second_literal_duration_is_checked_not_only_the_first(mb, brand):
     js = 'tl.to("#a",{opacity:1,duration:0.4,ease:BRAND.motion.ease_arrive},0);tl.to("#a",{x:1,duration:3,ease:BRAND.motion.ease_arrive},1);'
     assert lint(mb, brand, js)
+
+
+# ---- a param clamped under a literal ceiling is statically bounded (match-push's push_s) ----
+def test_math_min_ceiling_within_cap_passes(mb, brand):
+    assert lint(mb, brand, 'tl.to("#a",{scale:1.05,duration:Math.min(0.6, PUSH),ease:"power3.out"},0);') == []
+
+
+def test_math_min_ceiling_over_cap_fails(mb, brand):
+    assert any("exceeds max_tween_s" in e for e in lint(mb, brand, 'tl.to("#a",{scale:1.05,duration:Math.min(3, PUSH),ease:"power3.out"},0);'))
+
+
+def test_unclamped_param_duration_still_fails(mb, brand):
+    assert any("cannot be resolved" in e for e in lint(mb, brand, 'tl.to("#a",{scale:1.05,duration:PUSH,ease:"power3.out"},0);'))
+
+
+def test_math_max_is_not_a_ceiling(mb, brand):
+    assert lint(mb, brand, 'tl.to("#a",{scale:1.05,duration:Math.max(0.2, PUSH),ease:"power3.out"},0);')
+
+
+def test_math_min_with_trailing_arithmetic_is_not_bounded(mb, brand):
+    assert lint(mb, brand, 'tl.to("#a",{scale:1.05,duration:Math.min(0.6, PUSH) * (10),ease:"power3.out"},0);')

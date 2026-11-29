@@ -1,0 +1,148 @@
+<!doctype html>
+<html data-composition-variables='[{"id":"src_a","type":"string","label":"Clip A (outgoing) video","default":"assets/media/synth-screen-a.mp4"},{"id":"src_b","type":"string","label":"Clip B (incoming) video","default":"assets/media/synth-screen-b.mp4"},{"id":"property","type":"enum","label":"Pushed property","default":"scale","options":[{"value":"scale","label":"Scale"},{"value":"x","label":"X (percent of width)"},{"value":"y","label":"Y (percent of height)"},{"value":"rotation","label":"Rotation (degrees)"}]},{"id":"amount","type":"number","label":"Push amount (percent; degrees for rotation)","default":5,"min":-15,"max":15,"step":0.5},{"id":"push_s","type":"number","label":"Push duration each side of the cut (s)","default":0.4,"min":0.2,"max":0.6,"step":0.05,"unit":"s"},{"id":"wipe","type":"enum","label":"2-frame wipe at the cut","default":"none","options":[{"value":"none","label":"None (hard cut)"},{"value":"left","label":"Left"},{"value":"right","label":"Right"},{"value":"up","label":"Up"},{"value":"down","label":"Down"}]},{"id":"swap_frames","type":"number","label":"Swap to clip B this many frames early","default":0,"min":0,"max":2,"step":1},{"id":"label_a","type":"string","label":"Label over clip A (empty hides it)","default":"Step one","maxLength":28},{"id":"label_b","type":"string","label":"Label over clip B (empty hides it)","default":"Step two","maxLength":28}]'>
+<head><meta charset="UTF-8"><meta name="credit" content="zs-agent-business marketing-engine, motion block match-push"></head>
+<body>
+<template>
+<style>
+/*brand:begin*/
+@font-face{font-family:"Lyondisplay App";font-style:normal;font-weight:300 700;src:url("assets/fonts/CormorantGaramond-normal.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Lyondisplay App";font-style:italic;font-weight:300 700;src:url("assets/fonts/CormorantGaramond-italic.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;src:url("assets/fonts/Inter.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Roboto Mono";font-style:normal;font-weight:100 700;src:url("assets/fonts/RobotoMono.woff2") format("woff2");font-display:block}
+#root{--canvas:#050505;--card:#0f0f0f;--edge:#191919;--rule:#282828;--muted:#555555;--support:#9b9b9b;--heading:#fafafa;--white:#ffffff;--accent:#847dff;--accent-alt:#219ff8;--font-display:"Lyondisplay App",serif;--font-body:"Inter",system-ui,sans-serif;--font-mono:"Roboto Mono",ui-monospace,monospace;--mono-track:0.14em;--r-action:8px;--r-card:24px;--hook-size:148px;--hook-lh:0.98;--hook-track:-0.02em;--cap-size:64px;--cap-lh:1.12;--cap-weight:700;--display-weight:300;}
+/* Shared by every block. Generated into each block.html by `mb sync`; edit here, never in a block. */
+#root{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--canvas);color:var(--heading);font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.stage{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.mono{font-family:var(--font-mono);font-weight:500;font-size:66px;letter-spacing:var(--mono-track);text-transform:uppercase;color:var(--heading);line-height:1.18}
+.serif{font-family:var(--font-display);font-weight:300;letter-spacing:-0.01em}
+.serif i,.serif em{font-style:italic;font-weight:300}
+.hair{position:absolute;height:2px;background:var(--rule)}
+.hair.live{background:var(--accent)}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:var(--r-card)}
+.seam{position:absolute;pointer-events:none;background:radial-gradient(60% 60% at 50% 50%,color-mix(in srgb,var(--accent) 55%,transparent) 0%,color-mix(in srgb,var(--accent-alt) 22%,transparent) 45%,transparent 75%);filter:blur(60px)}
+.accent{color:var(--accent)}
+.w{display:inline-block;will-change:transform,opacity}
+/*brand:end*/
+/* footage block: 1920x1080 (YouTube explainers). Every size below is a percentage of #root, so a 1080x1920 host also works. */
+#root{width:100%;height:100%}
+#root .stage{width:100%;height:100%}
+#root .push{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 50%}
+#root .push video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
+#root #pb{z-index:2}
+#root .lab{position:absolute;left:10%;bottom:10%;z-index:3;display:flex;align-items:center;gap:16px;padding:14px 24px 14px 20px;background:color-mix(in srgb,var(--canvas) 78%,transparent);border:1px solid var(--edge);border-radius:var(--r-action)}
+#root .lab .dot{width:14px;height:14px;border-radius:50%;background:var(--accent)}
+#root .lab .mono{font-size:30px;color:var(--heading)}
+#root .lab .mono b{font-weight:500;color:var(--accent)}
+</style>
+<div id="root" data-composition-id="mb-match-push" data-width="1920" data-height="1080" data-mb-duration="4">
+  <div id="stage" class="stage">
+    <div class="push" id="pa" data-layout-allow-overflow><video id="va" class="clip" data-start="0" data-duration="2.2" data-track-index="1" src="assets/media/synth-screen-a.mp4" data-var-src="src_a" muted playsinline></video></div>
+    <div class="push" id="pb" data-layout-allow-overflow><video id="vb" class="clip" data-start="1.933" data-duration="2.067" data-track-index="2" data-hf-media-start-basis="local" src="assets/media/synth-screen-b.mp4" data-var-src="src_b" muted playsinline></video></div>
+    <div class="lab" id="la"><span class="dot"></span><span class="mono" id="lat"></span></div>
+    <div class="lab" id="lb"><span class="dot"></span><span class="mono" id="lbt"></span></div>
+  </div>
+</div>
+<script>
+/*brand-js:begin*/
+const BRAND = {"brand_version":"0.1.0-prename","name_approved":false,"price_approved":false,"name":null,"product_name":null,"motion":{"ease_arrive":"expo.out","ease_arrive_alt":"power4.out","ease_move":"power2.inOut","ease_exit":"power3.in","ease_draw":"power3.out","enter_s":0.7,"move_s":0.6,"exit_s":0.35,"stagger_s":0.08,"start_scale":0.94,"enter_distance_px":36,"max_tween_s":1.4},"color":{"canvas":"#050505","card":"#0f0f0f","edge":"#191919","rule":"#282828","muted":"#555555","support":"#9b9b9b","heading":"#fafafa","white":"#ffffff","accent":"#847dff","accent_alt":"#219ff8"},"caption":{"size_px":64,"max_lines":2},"hook_max_words":7};
+/* Shared helpers. Generated into each block.html by `mb sync`. No Date.now, no Math.random, no timers. */
+const MB = (() => {
+  const B = BRAND;
+  const raw = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+  return {
+    params(defaults){ return Object.assign({}, defaults, raw || {}); },
+    words(el, text, cls){
+      el.textContent = "";
+      const out = [];
+      String(text).trim().split(/\s+/).forEach((w, i, a) => {
+        const s = document.createElement("span");
+        s.className = "w" + (cls ? " " + cls : "");
+        s.textContent = w;
+        el.appendChild(s);
+        if (i < a.length - 1) el.appendChild(document.createTextNode(" "));
+        out.push(s);
+      });
+      return out;
+    },
+    /* arrival: long-tail ease-out, small rise, opacity from 0, never from scale 0 */
+    enter(tl, targets, at, o){
+      o = o || {};
+      tl.fromTo(targets,
+        { opacity: 0, y: o.y === undefined ? B.motion.enter_distance_px : o.y, scale: o.scale === undefined ? B.motion.start_scale : o.scale },
+        { opacity: 1, y: 0, scale: 1, duration: o.d || B.motion.enter_s, ease: o.ease || B.motion.ease_arrive, stagger: o.stagger === undefined ? 0 : o.stagger },
+        at);
+    },
+    /* focus pull: already on screen and readable at frame 0 (thumbnail-safe: opacity 0.9, blur 3px), then resolves. Long-tail ease-out, no scale(0). */
+    focus(tl, targets, at, o){
+      o = o || {};
+      tl.fromTo(targets,
+        { opacity: o.from === undefined ? 0.9 : o.from, y: o.y === undefined ? B.motion.enter_distance_px : o.y, filter: "blur(" + (o.blur || 3) + "px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: o.d || B.motion.enter_s, ease: o.ease || B.motion.ease_arrive, stagger: o.stagger || 0 },
+        at);
+    },
+    /* exit: shorter than the entrance, ease-in allowed only here */
+    exit(tl, targets, at, o){
+      o = o || {};
+      tl.to(targets, { opacity: 0, y: o.y === undefined ? -B.motion.enter_distance_px * 0.5 : o.y, duration: o.d || B.motion.exit_s, ease: B.motion.ease_exit /*exit*/, stagger: o.stagger || 0 }, at);
+    },
+    /* hairline draw via clip-path, never scale(0) */
+    draw(tl, el, at, o){
+      o = o || {};
+      tl.fromTo(el, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: o.d || B.motion.move_s, ease: B.motion.ease_draw }, at);
+    },
+    gate: { nameApproved: B.name_approved === true, priceApproved: B.price_approved === true }
+  };
+})();
+/*brand-js:end*/
+/* Match push (after Ben Marriott's match-cut breakdown): clip A pushes 0 -> amount with power3.in and lands on its last drawn
+   frame; at the cut clip B starts at rest and pushes 0 -> amount with power3.out, so the speed is matched across the seam.
+   The cut sits at CUT. B's video starts 2 frames early (the most swap_frames allows) and stays hidden until the swap, because
+   a variable cannot move data-start. */
+const P = MB.params({ src_a: "assets/media/synth-screen-a.mp4", src_b: "assets/media/synth-screen-b.mp4", property: "scale", amount: 5, push_s: 0.4, wipe: "none", swap_frames: 0, label_a: "Step one", label_b: "Step two" });
+const FR = 1 / 30, CUT = 2.0;
+const PROP = ["scale", "x", "y", "rotation"].includes(P.property) ? P.property : "scale";
+const AMT = Math.max(-15, Math.min(15, Number(P.amount) || 0));
+const PUSH = Math.max(0.2, Math.min(0.6, Number(P.push_s) || 0.4));   /* clamped once: the start time and the tween use the same value */
+const SWAP = Math.max(0, Math.min(2, Math.round(Number(P.swap_frames) || 0)));
+const TS = CUT - SWAP * FR;                      /* first frame of clip B */
+const A_END = CUT - FR;                          /* clip A's last drawn frame: its push lands here, at full amount */
+const va = document.getElementById("va"), vb = document.getElementById("vb");
+/* overscan: x, y, rotation and a negative scale would show the canvas at the frame edge, so the media (not the pushed wrapper) is made larger */
+const R = document.getElementById("root"), W = R.clientWidth || 1920, H = R.clientHeight || 1080;
+let os = 0;
+if (PROP === "x") os = Math.abs(AMT) / 100;
+if (PROP === "y") os = Math.abs(AMT) / 100;
+if (PROP === "rotation") { const t = Math.abs(AMT) * Math.PI / 180; os = (Math.cos(t) + Math.max(W / H, H / W) * Math.sin(t) - 1) / 2 + 0.005; }
+if (PROP === "scale" && AMT < 0) os = (100 / (100 + AMT) - 1) / 2;
+[va, vb].forEach(v => { v.style.left = v.style.top = (-os * 100) + "%"; v.style.width = v.style.height = (100 + 2 * os * 100) + "%"; });
+document.getElementById("lat").textContent = P.label_a;
+document.getElementById("lbt").textContent = P.label_b;
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+gsap.set(["#pb", "#lb"], { opacity: 0 });
+if (!P.label_a) gsap.set("#la", { opacity: 0 }); else MB.focus(tl, "#la", 0, { y: 12, blur: 3, d: 0.6, from: 0.9 });
+/* clip A: the push in, ease-in, ending on A's last drawn frame (it is A's exit) */
+/* one literal tween per property, so the static motion scan can read every option */
+if (PROP === "x") tl.fromTo("#pa", { xPercent: 0 }, { xPercent: AMT, duration: Math.min(0.6, PUSH), ease: "power3.in" }, A_END - PUSH); /*exit*/
+else if (PROP === "y") tl.fromTo("#pa", { yPercent: 0 }, { yPercent: AMT, duration: Math.min(0.6, PUSH), ease: "power3.in" }, A_END - PUSH); /*exit*/
+else if (PROP === "rotation") tl.fromTo("#pa", { rotation: 0 }, { rotation: AMT, duration: Math.min(0.6, PUSH), ease: "power3.in" }, A_END - PUSH); /*exit*/
+else tl.fromTo("#pa", { scale: 1 }, { scale: 1 + AMT / 100, duration: Math.min(0.6, PUSH), ease: "power3.in" }, A_END - PUSH); /*exit*/
+/* the cut: B appears at rest; with a wipe it fills in two frames (half on the first, all on the second) */
+tl.set("#pb", { opacity: 1 }, TS);
+if (P.wipe === "left") tl.fromTo("#pb", { clipPath: "inset(0 0 0 50%)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
+else if (P.wipe === "right") tl.fromTo("#pb", { clipPath: "inset(0 50% 0 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
+else if (P.wipe === "up") tl.fromTo("#pb", { clipPath: "inset(50% 0 0 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
+else if (P.wipe === "down") tl.fromTo("#pb", { clipPath: "inset(0 0 50% 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
+tl.set("#pa", { opacity: 0 }, TS + 2 * FR);
+/* clip B: the same push continued, ease-out, so the speed matches across the cut */
+if (PROP === "x") tl.fromTo("#pb", { xPercent: 0 }, { xPercent: AMT, duration: Math.min(0.6, PUSH), ease: "power3.out" }, TS);
+else if (PROP === "y") tl.fromTo("#pb", { yPercent: 0 }, { yPercent: AMT, duration: Math.min(0.6, PUSH), ease: "power3.out" }, TS);
+else if (PROP === "rotation") tl.fromTo("#pb", { rotation: 0 }, { rotation: AMT, duration: Math.min(0.6, PUSH), ease: "power3.out" }, TS);
+else tl.fromTo("#pb", { scale: 1 }, { scale: 1 + AMT / 100, duration: Math.min(0.6, PUSH), ease: "power3.out" }, TS);
+tl.set("#la", { opacity: 0 }, TS);
+if (P.label_b) tl.set("#lb", { opacity: 1 }, TS);
+window.__timelines["mb-match-push"] = tl;
+</script>
+</template>
+</body></html>

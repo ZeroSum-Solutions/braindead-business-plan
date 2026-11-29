@@ -1,0 +1,2 @@
+# The synthetic clips and measurement fixtures here are test inputs (made by _tools/make_synth_media.py); keep them in git.
+!*.mp4

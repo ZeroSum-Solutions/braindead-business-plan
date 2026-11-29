@@ -1,5 +1,5 @@
 #!/usr/bin/env -S uv run --quiet --python 3.12 --with pillow --with numpy python
-"""mb: build, check and test the twelve motion blocks.
+"""mb: build, check and test the motion blocks.
 
 Usage (from anywhere):
   mb sync          inject brand.json tokens + shared base into every block.html
@@ -114,6 +114,12 @@ def block_meta(root, name):
     dur = float(re.search(r'data-mb-duration="([\d.]+)"', t).group(1))
     return cid, dur
 
+def block_canvas(root, name):
+    """(width, height) the block's #root declares. Most blocks are 1080x1920; footage blocks may be 1920x1080."""
+    t = (Path(root) / name / "block.html").read_text()
+    m = re.search(r'<div id="root"[^>]*?data-width="(\d+)" data-height="(\d+)"', t)
+    return (int(m.group(1)), int(m.group(2))) if m else (1080, 1920)
+
 def host_html(cid, dur, src, vars_json=None, w=1080, h=1920):
     vv = ""
     if vars_json:
@@ -134,8 +140,10 @@ def host_html(cid, dur, src, vars_json=None, w=1080, h=1920):
 def fonts_dir(a):
     return Path(a.brand).resolve().parent / "fonts"
 
-def stage_one(a, name, vars_json=None):
+def stage_one(a, name, vars_json=None, canvas=None):
+    """canvas=(w, h) overrides the declared canvas, for a block variant (e.g. presenter-split layout=tall at 1080x1920)."""
     cid, dur = block_meta(a.root, name)
+    w, h = canvas or block_canvas(a.root, name)
     sd = Path(a.stage) / name
     if sd.exists():
         shutil.rmtree(sd)
@@ -146,7 +154,7 @@ def stage_one(a, name, vars_json=None):
     media = Path(a.root) / "_shared" / "media"
     if media.exists():
         os.symlink(media, sd / "assets" / "media")   # real capture stills a block references as assets/media/...
-    (sd / "index.html").write_text(host_html(cid, dur, "compositions/block.html", vars_json))
+    (sd / "index.html").write_text(host_html(cid, dur, "compositions/block.html", vars_json, w, h))
     (sd / "hyperframes.json").write_text(json.dumps({"paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"}, "media": {"autoProxy": True}}))
     (sd / "meta.json").write_text(json.dumps({"id": f"mb-{name}", "name": f"mb-{name}"}))
     return sd
@@ -191,10 +199,11 @@ def frame_times(dur):
     ts[-1] = round(dur - 1 / 30, 3)   # last drawn frame
     return ts
 
-def snap_block(a, name, outdir=None, vars_json=None):
-    sd = stage_one(a, name, vars_json)
+def snap_block(a, name, outdir=None, vars_json=None, canvas=None, times=None, prefix="frame"):
+    """Write five frames (0/25/50/75/100%) as <prefix>-NNN.png, or with times=[...] one frame per time as <prefix>-<i>.png."""
+    sd = stage_one(a, name, vars_json, canvas)
     cid, dur = block_meta(a.root, name)
-    ts = frame_times(dur)
+    ts = list(times) if times else frame_times(dur)
     tmp = Path(a.stage) / f"_snap_{name}"
     if tmp.exists():
         shutil.rmtree(tmp)
@@ -202,8 +211,8 @@ def snap_block(a, name, outdir=None, vars_json=None):
     if r.returncode != 0:
         raise SystemExit(f"snapshot failed for {name}:\n{r.stdout}\n{r.stderr}")
     pngs = sorted(p for p in tmp.glob("*.png") if not p.name.startswith("contact"))
-    if len(pngs) != 5:
-        raise SystemExit(f"{name}: expected 5 frames, got {[p.name for p in pngs]}")
+    if len(pngs) != len(ts):
+        raise SystemExit(f"{name}: expected {len(ts)} frames, got {[p.name for p in pngs]}")
     # order by the time in the name
     def key(p):
         m = re.search(r"([\d.]+)s", p.name)
@@ -211,8 +220,9 @@ def snap_block(a, name, outdir=None, vars_json=None):
     pngs.sort(key=key)
     dest = Path(outdir) if outdir else Path(a.root) / name
     dest.mkdir(parents=True, exist_ok=True)
-    for p, pct in zip(pngs, FRAME_PCT):
-        shutil.copy(p, dest / f"frame-{pct:03d}.png")
+    names = [f"{prefix}-{pct:03d}.png" for pct in FRAME_PCT] if not times else [f"{prefix}-{i}.png" for i in range(len(ts))]
+    for p, fn in zip(pngs, names):
+        shutil.copy(p, dest / fn)
     shutil.rmtree(tmp)
     return dest
 
@@ -269,6 +279,10 @@ def resolve_duration(expr, brand):
     for alt in [x.strip() for x in expr.split("||")]:
         if alt == "o.d":
             continue                       # caller-supplied: the `d:` option at the call site is linted on its own
+        mm = re.fullmatch(r"Math\.min\(\s*([\d.]+)\s*,\s*[A-Za-z_$][\w$.]*\s*\)", alt)
+        if mm:                             # a param clamped under a literal ceiling: the ceiling is the longest it can be
+            out.append(float(mm.group(1)))
+            continue
         m = TOKEN.match(alt)
         if m and isinstance(brand["motion"].get(m.group(1)), (int, float)):
             out.append(float(brand["motion"][m.group(1)]))
@@ -516,6 +530,16 @@ def cmd_phone_overlay(a):
     szp.write_text(json.dumps(sz, indent=2) + "\n")
     print(f"phone-overlay: {out}\nA person must now open it, confirm no platform UI covers the white box, then set safe-zones.json status to phone_confirmed.")
 
+def fit(im, box):
+    """Letterbox an image into box (w, h) on the canvas colour, so a 16:9 block is not squashed into a 9:16 cell."""
+    from PIL import Image
+    w, h = box
+    s = min(w / im.width, h / im.height)
+    r = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
+    out = Image.new("RGB", box, (5, 5, 5))
+    out.paste(r, ((w - r.width) // 2, (h - r.height) // 2))
+    return out
+
 def cmd_pack(a):
     from PIL import Image, ImageDraw
     names = blocks(a.root, a.only)
@@ -527,7 +551,7 @@ def cmd_pack(a):
         y = pad + r * (th + pad)
         d.text((pad, y + th // 2), n, fill=(155, 155, 155))
         for c, pct in enumerate(FRAME_PCT):
-            im = Image.open(Path(a.root) / n / f"frame-{pct:03d}.png").convert("RGB").resize((tw, th), Image.LANCZOS)
+            im = fit(Image.open(Path(a.root) / n / f"frame-{pct:03d}.png").convert("RGB"), (tw, th))
             sheet.paste(im, (150 + pad + c * (tw + pad), y))
     out = Path(a.root) / "_reports" / "contact-sheet.png"
     out.parent.mkdir(exist_ok=True)
@@ -564,7 +588,7 @@ def cmd_rebrand(a):
     for tag, brand_obj in (("base", base_b), ("changed", b2)):
         d = work / tag
         root2 = d / "motion"
-        shutil.copytree(a.root, root2, ignore=shutil.ignore_patterns("frame-*.png", "contact-sheet.png", "_reports", "_tests", "__pycache__"))
+        shutil.copytree(a.root, root2, ignore=shutil.ignore_patterns("frame-*.png", "tall-*.png", "demo*.mp4", "contact-sheet.png", "_reports", "_tests", "__pycache__"))
         (d / "brand.json").write_text(json.dumps(brand_obj, indent=2))
         shutil.copytree(fonts_dir(a), d / "fonts")
         n2 = argparse.Namespace(**vars(a))
@@ -610,8 +634,8 @@ def cmd_rebrand(a):
     tw, th = 216, 384
     sheet = Image.new("RGB", (len(rows) * (tw + 8) + 8, 2 * (th + 8) + 8), (5, 5, 5))
     for i, (n, *_r) in enumerate(rows):
-        sheet.paste(Image.open(work / "frames-base" / n / "frame-100.png").convert("RGB").resize((tw, th)), (8 + i * (tw + 8), 8))
-        sheet.paste(Image.open(work / "frames-changed" / n / "frame-100.png").convert("RGB").resize((tw, th)), (8 + i * (tw + 8), th + 16))
+        sheet.paste(fit(Image.open(work / "frames-base" / n / "frame-100.png").convert("RGB"), (tw, th)), (8 + i * (tw + 8), 8))
+        sheet.paste(fit(Image.open(work / "frames-changed" / n / "frame-100.png").convert("RGB"), (tw, th)), (8 + i * (tw + 8), th + 16))
     sheet.save(rep / "rebrand-before-after.png")
     if failed:
         sys.exit(1)
@@ -620,7 +644,8 @@ def cmd_rebrand(a):
 # Seconds at which each block's entrance has settled (its last entrance tween ends). The judge pack cuts five frames across the entrance, at
 # 0, 25, 50, 75 and 100 percent of this time, so the sheet shows the motion itself and not a long static hold.
 SETTLE_S = {"checklist-reveal": 2.1, "counter": 1.2, "day-label": 0.4, "end-question": 1.9, "hook-title": 0.8, "lower-third": 0.9,
-            "name-reveal": 1.1, "quote-card": 2.0, "screen-frame-zoom": 3.0, "split-compare": 2.0, "timeline": 2.5, "word-caption": 2.9}
+            "name-reveal": 1.1, "quote-card": 2.0, "screen-frame-zoom": 3.0, "split-compare": 2.0, "timeline": 2.5, "word-caption": 2.9,
+            "match-push": 3.9, "presenter-split": 1.6}
 # Where an entrance front-loads (expo.out), even spacing shows four near-identical end frames. Each block therefore lists the five seconds
 # at which its motion actually changes: the first frame, three steps along the move, and the fully settled end frame.
 JP_TIMES = {"hook-title": [0, 0.15, 0.4, 1.0, 1.9], "lower-third": [0, 0.15, 0.4, 0.75, 1.4], "name-reveal": [0, 0.2, 0.5, 0.95, 1.6],
@@ -653,7 +678,7 @@ def cmd_judgepack(a):
                       key=lambda p: float(re.search(r"([\d.]+)s", p.name).group(1)) if re.search(r"([\d.]+)s", p.name) else 0)
         if len(pngs) != 5:
             raise SystemExit(f"{n}: expected 5 frames, got {[p.name for p in pngs]}")
-        rows[n] = [Image.open(p).convert("RGB").resize(JP_FRAME, Image.LANCZOS) for p in pngs]
+        rows[n] = [fit(Image.open(p).convert("RGB"), JP_FRAME) for p in pngs]
         times[n] = {"duration": dur, "entrance_settles_s": settle, "frames_at_s": ts}
         shutil.rmtree(tmp)
         print(f"judgepack {n}: frames at {ts}")

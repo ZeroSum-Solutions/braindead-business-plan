@@ -27,7 +27,12 @@ def test_settled_text_stays_inside_content_bands(block):
         png = MOTION / block / f"frame-{pct}.png"
         if not png.exists():
             pytest.skip(f"{png} missing")
-        lum = np.asarray(Image.open(png).convert("L"), dtype=np.int16)
+        im = Image.open(png)
+        if im.size != (1080, 1920):
+            # the platform bands are a 9:16 rule; 16:9 footage blocks (match-push, presenter-split) are YouTube frames.
+            # presenter-split's tall variant is held to these bands in test_footage_blocks.py.
+            pytest.skip(f"{block}: {im.size[0]}x{im.size[1]} frame, the 1080x1920 content bands do not apply")
+        lum = np.asarray(im.convert("L"), dtype=np.int16)
         allowed = np.zeros(lum.shape, bool)
         for b in BANDS:
             allowed[b["y"][0]:b["y"][1], b["x"][0]:b["x"][1]] = True

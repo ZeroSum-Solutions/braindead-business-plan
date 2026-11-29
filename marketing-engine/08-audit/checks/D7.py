@@ -15,6 +15,8 @@ from verify import checklib, daylib
 M = "06-templates/motion"
 EXPECT = ["checklist-reveal", "counter", "day-label", "end-question", "hook-title", "lower-third",
           "name-reveal", "quote-card", "screen-frame-zoom", "split-compare", "timeline", "word-caption"]
+# 16:9 footage blocks (Ben Marriott study, 2026-11-28): not part of the twelve-block 9:16 pack
+FOOTAGE = ["match-push", "presenter-split"]
 MB = f"{M}/_tools/mb"
 HF = "hyperframes@0.9.70"
 RESERVED = re.compile(r"(^|\.)(example\.(com|net|org)|invalid|test|example|localhost|local)$", re.I)
@@ -1051,7 +1053,10 @@ def run(ctx):
     parts = []
     root = ctx.path(M)
     names = sorted(p.name for p in root.iterdir() if p.is_dir() and (p / "block.html").is_file()) if root.is_dir() else []
-    parts.append(("exactly the twelve named blocks exist", names == EXPECT, f"{len(names)} found; missing {sorted(set(EXPECT) - set(names))}; extra {sorted(set(names) - set(EXPECT))}"))
+    extra = sorted(set(names) - set(EXPECT) - set(FOOTAGE))
+    parts.append(("the twelve named 9:16 blocks exist, plus only the known 16:9 footage blocks", set(EXPECT) <= set(names) and not extra,
+                  f"{len(names)} found; missing {sorted(set(EXPECT) - set(names))}; extra {extra}"))
+    names = [n for n in names if n in EXPECT]  # footage blocks are 16:9 and are checked by 06-templates/motion/_tests
 
     # files, reference, frames
     bad = []

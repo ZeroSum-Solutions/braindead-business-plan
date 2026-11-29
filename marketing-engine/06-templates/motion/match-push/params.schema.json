@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-motion-block/match-push/params",
+  "title": "match-push parameters",
+  "description": "Match push across a cut: clip A pushes 0 to amount with power3.in, landing on its last frame; clip B starts at rest at the cut and pushes 0 to amount with power3.out. Optional 2-frame directional wipe and 1-2 frame early swap.",
+  "type": "object",
+  "properties": {
+    "src_a": {
+      "type": "string",
+      "title": "Clip A (outgoing) video",
+      "default": "assets/media/synth-screen-a.mp4"
+    },
+    "src_b": {
+      "type": "string",
+      "title": "Clip B (incoming) video",
+      "default": "assets/media/synth-screen-b.mp4"
+    },
+    "property": {
+      "type": "string",
+      "title": "Pushed property",
+      "default": "scale",
+      "enum": [
+        "scale",
+        "x",
+        "y",
+        "rotation"
+      ]
+    },
+    "amount": {
+      "type": "number",
+      "title": "Push amount (percent; degrees for rotation)",
+      "default": 5,
+      "minimum": -15,
+      "maximum": 15,
+      "multipleOf": 0.5
+    },
+    "push_s": {
+      "type": "number",
+      "title": "Push duration each side of the cut (s)",
+      "default": 0.4,
+      "minimum": 0.2,
+      "maximum": 0.6,
+      "multipleOf": 0.05
+    },
+    "wipe": {
+      "type": "string",
+      "title": "2-frame wipe at the cut",
+      "default": "none",
+      "enum": [
+        "none",
+        "left",
+        "right",
+        "up",
+        "down"
+      ]
+    },
+    "swap_frames": {
+      "type": "number",
+      "title": "Swap to clip B this many frames early",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 2,
+      "multipleOf": 1
+    },
+    "label_a": {
+      "type": "string",
+      "title": "Label over clip A (empty hides it)",
+      "default": "Step one",
+      "maxLength": 28
+    },
+    "label_b": {
+      "type": "string",
+      "title": "Label over clip B (empty hides it)",
+      "default": "Step two",
+      "maxLength": 28
+    }
+  },
+  "additionalProperties": false,
+  "x-block": "match-push",
+  "x-duration_s": 4.0,
+  "x-canvas": "1920x1080@30"
+}
