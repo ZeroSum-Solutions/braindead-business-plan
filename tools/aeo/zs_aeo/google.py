@@ -8,7 +8,8 @@ Fail closed. A row scores only when its state is `answer`, the saved page is rea
 exactly one rendered answer block (not inside a template, noscript, `[hidden]` or `display:none`), the cleaned answer is
 not empty and is found, line by line, inside that block's text and in the page text, no expand step failed, the Overview's
 own expander (bound to the block through `aria-controls`) is not left `aria-expanded="false"`, and the cell is known and
-(for a local cell) the row's location matches. Anything else is `incomplete` and carries a `reason`. `no_ai_overview` is
+(for a `local` cell) the row's location matches. A `local_named` cell never asserts the location: its prompts name the
+city and the row only records Google's label. Anything else is `incomplete` and carries a `reason`. `no_ai_overview` is
 not absence of the brand: it needs a verified results page (cards in `#rso`), no Overview heading or expander, and the same
 CAPTCHA and cell guards; it is reported apart and is not in the denominator.
 
@@ -81,17 +82,28 @@ def known_cell(cell):
 
 
 def location_ok(row, cell):
-    """True for a known cell that is not local. For a local cell the row must say `location_ok` is True, must not be a
-    `location_mismatch`, and its location label must name the cell's city (and region, when the cell has one). A cell
-    that is not known (None) is never ok."""
+    """Whether the row's location lets it score. A cell that is not known (None) is never ok. A `local_named` cell is
+    always ok: its prompts name the city, and the capture only records the Google location label on the row (any
+    label, another city or none, scores). For a `local` cell the row must say `location_ok` is True, must not be a
+    `location_mismatch`, and its location label must name the cell's city (and region, when the cell has one). Any
+    other kind (`maker`) is ok."""
     if not known_cell(cell):
         return False
+    if cell.get("kind") == "local_named":
+        return True
     if cell.get("kind") != "local":
         return True
     if row.get("location_ok") is not True or row.get("state") == "location_mismatch":
         return False
     label = row.get("location_label")
     return isinstance(label, str) and bool(_capture_module().location_ok(cell, label))
+
+
+def places_expected(cell):
+    """True when a Places block is expected for the cell: a `local` or `local_named` cell. The one shared rule (the check
+    and derive import it). Cell shape: {"id", "kind": "local|local_named|maker", "city", "region"}; rows keep
+    `location_label` (str) and `location_ok` (bool, True when not asserted)."""
+    return isinstance(cell, dict) and cell.get("kind") in ("local", "local_named")
 
 
 # ---- the saved page ----

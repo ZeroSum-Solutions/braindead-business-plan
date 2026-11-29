@@ -15,11 +15,23 @@ The script starts its own headless Camoufox and closes it when it ends. It does 
 `CAMOUFOX_WS`: only a browser it launches itself carries the no-proxy preference.
 
 `job.json` shape: spec 2.1 (`job_id`, `priority`, `cell`, `run`, `surfaces`, `prompts`). Prompt ids are unique and
-match `[a-z0-9-]+` (or are integers). `job_id` matches `[A-Za-z0-9][A-Za-z0-9._-]*`; `surfaces` may be omitted (both surfaces) but not empty; a local cell needs a non-empty `city` and `region`. The run dir comes from `zs_aeo.evidence.open_run`. Output:
+match `[a-z0-9-]+` (or are integers). `job_id` matches `[A-Za-z0-9][A-Za-z0-9._-]*`; `surfaces` may be omitted (both surfaces) but not empty; a `local` or `local_named` cell needs a non-empty `city` and `region`; a present `cell.kind` must be `local`, `local_named` or `maker`. The run dir comes from `zs_aeo.evidence.open_run`. Output:
 `raw/<surface>-run<n>.json` (rewritten after every query), `shots/<surface>-run<n>/<id>.full.png` and `.crop.png`, `raw/<surface>-run<n>/<id>.html` and `observations.jsonl` in the evidence
 store, never in git. Run the same command again on the same run dir to resume: only a query whose SCORED observation (`answer`, `no_ai_overview`,
 `location_mismatch`), raw-summary row, saved screenshot and saved html all exist is skipped; anything less is captured again; blocked, incomplete, consent and CAPTCHA rows are retried. An unreadable
 `observations.jsonl` or raw file stops the job before any grant. SIGTERM closes every open grant and stops.
+
+Cell kinds (the location rule). `local`: the capture asserts the place. The Google location label must name the cell's
+city and region, or the row is `location_mismatch` (an empty label counts as a mismatch). `local_named`: for a city cell
+captured from outside that city (the Studio's label is "Los Angeles, CA", or empty on AI Mode). The location is never
+asserted: every row stores Google's label in `location_label` (an empty string when the page names none) and `location_ok`
+is true. The prompts carry the city instead: `validate_job` (so `queue add` and the drain agree) refuses a `local_named`
+cell whose prompt of type `category` does not name the city and the region. A prompt of type `branded`, listed in
+`NAMED_EXEMPT_TYPES`, is exempt; a prompt with no type counts as `category`. The city matches as whole words ("Port" is not
+"Portland"). The region matches as the full state name ("Oregon") or as the state code right after the city ("Portland,
+OR"); a code elsewhere never counts, because "or", "in", "me", "ok" and "hi" are English words. The city's own words do
+not name the region ("Oklahoma City" alone is refused). A Places block is expected for `local` and `local_named`
+(`zs_aeo.google.places_expected`). `maker`: no place. Any other kind is refused.
 
 Rules:
 - Never signs in. Every query opens a new context with no storage state, no cookies and no downloads (R1).
