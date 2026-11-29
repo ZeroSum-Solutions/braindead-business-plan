@@ -1,5 +1,5 @@
 #!/usr/bin/env -S uv run --quiet --python 3.12 --with pillow --with numpy python
-"""mb: build, check and test the twelve motion blocks.
+"""mb: build, check and test the motion blocks.
 
 Usage (from anywhere):
   mb sync          inject brand.json tokens + shared base into every block.html
@@ -13,11 +13,14 @@ Usage (from anywhere):
   mb phone-overlay --image shot.png --platform instagram   record a REAL phone screenshot as safe-zone evidence
   mb pack          contact sheet of all blocks x five frames
   mb rebrand-test  change one token in a COPY of brand.json, re-render, prove every block changed
-  mb judgepack     cut five frames across each block's entrance and write the blind-panel sheets (_reports/judge-pack)
+  mb judgepack     cut five frames across each 9:16 block's entrance and write the blind-panel sheets (_reports/judge-pack);
+                   the 16:9 footage blocks get their own sheet in _reports/judge-pack-footage
   mb all           sync, validate, lint-*, stage, check, snap, pack
 Options: --root DIR (motion dir)  --brand FILE  --stage DIR  --only a,b
+         --variant NAME  a block variant (stage, check, snap only; one block): e.g. `mb snap --only presenter-split --variant tall`
+         --fps N --start S  the host mount to check (stage, check, snap): the blocks need 30 fps and a start on a 1/30 s frame
 """
-import argparse, json, os, re, shutil, subprocess, sys, textwrap, hashlib
+import argparse, html, json, math, os, re, shutil, subprocess, sys, textwrap, hashlib
 from pathlib import Path
 
 HF = "hyperframes@0.9.70"
@@ -30,12 +33,23 @@ STAGE_DEFAULT = ME / "assets" / "generated" / "p05-motion-stage"
 FRAME_PCT = [0, 25, 50, 75, 100]
 CHANGE_PCT = 0.02  # percent of the 1080x1920 frame (about 400 pixels). Renders are deterministic, so an unchanged block differs by exactly 0.
 
+# 16:9 footage blocks. They are full motion blocks (sync, lint, validate, check, snap, rebrand) but never part of the 9:16
+# pipeline: not in the twelve-block judge pack, not drawn on the 9:16 safe-zone overlay, not in the daily 9:16 builder's
+# catalog. One list for every caller (mb, daily-v1/build.py); 08-audit/checks/D7.py holds its own copy and asserts it equals this.
+FOOTAGE = ["match-push", "presenter-split"]
+# Block variants: vars that select a layout and the host canvas that layout needs. The two always travel together.
+VARIANTS = {"presenter-split": {"tall": {"vars": {"layout": "tall"}, "canvas": (1080, 1920), "prefix": "tall-frame"}}}
+
 def blocks(root, only=None):
     names = sorted(p.name for p in Path(root).iterdir() if p.is_dir() and (p / "block.html").exists())
     if only:
         want = only.split(",")
         names = [n for n in names if n in want]
     return names
+
+def portrait_blocks(root, only=None):
+    """The 9:16 blocks: every block except the footage blocks."""
+    return [n for n in blocks(root, only) if n not in FOOTAGE]
 
 def load_brand(path):
     return json.loads(Path(path).read_text())
@@ -114,17 +128,157 @@ def block_meta(root, name):
     dur = float(re.search(r'data-mb-duration="([\d.]+)"', t).group(1))
     return cid, dur
 
-def host_html(cid, dur, src, vars_json=None, w=1080, h=1920):
+def root_tag(root, name):
+    """The block's live <div id="root" ...> start tag, HTML comments removed first (a commented-out root is not the root)."""
+    t = re.sub(r"<!--.*?-->", "", (Path(root) / name / "block.html").read_text(), flags=re.S)
+    m = re.search(r'<div\s[^>]*\bid="root"[^>]*>', t)
+    return m.group(0) if m else None
+
+def block_fps(root, name):
+    """The frame rate the block's #root declares (data-fps), or None. Footage blocks declare 30: their cut sits on a frame."""
+    tag = root_tag(root, name) or ""
+    m = re.search(r'\bdata-fps\s*=\s*"([^"]*)"', tag)
+    if not m:
+        return None
+    if not re.fullmatch(r"[1-9]\d{0,2}", m.group(1)):
+        raise SystemExit(f"{name}: #root data-fps must be a whole number, got {m.group(1)!r}")
+    return int(m.group(1))
+
+HOST_FPS = 30   # the only host frame rate: mb's stage host and the daily builder both render at 30 fps
+
+def mount_contract(root, name, fps=HOST_FPS, start=0):
+    """Refuse a mount the block's frame grid cannot survive: the host must run at the block's declared fps (30) and the
+    slot must start on a whole frame, or a hard cut lands between frames. Returns error strings (empty = OK)."""
+    errs = []
+    want = block_fps(root, name)
+    if not isinstance(fps, (int, float)) or isinstance(fps, bool) or not math.isfinite(fps) or fps != HOST_FPS:
+        errs.append(f"{name}: host fps {fps!r} is not {HOST_FPS}; the blocks are cut on a {HOST_FPS} fps grid")
+    if want is not None and want != HOST_FPS:
+        errs.append(f"{name}: #root declares data-fps={want}, the host renders at {HOST_FPS}")
+    if not isinstance(start, (int, float)) or isinstance(start, bool) or not math.isfinite(start) or start < 0:
+        errs.append(f"{name}: slot start {start!r} must be a finite time >= 0")
+    elif abs(start * HOST_FPS - round(start * HOST_FPS)) > 1e-6:
+        errs.append(f"{name}: slot start {start}s is not on a {HOST_FPS} fps frame (k/{HOST_FPS} s)")
+    return errs
+
+def block_canvas(root, name):
+    """(width, height) the block's #root declares. Most blocks are 1080x1920; footage blocks may be 1920x1080.
+    The attributes are read by name, in any order; a root that declares neither is 1080x1920, a malformed one is an error."""
+    tag = root_tag(root, name)
+    if not tag:
+        raise SystemExit(f"{name}: block.html has no <div id=\"root\">")
+    attrs = dict(re.findall(r'\b(data-width|data-height)\s*=\s*"([^"]*)"', tag))
+    if not attrs:
+        return (1080, 1920)
+    if set(attrs) != {"data-width", "data-height"} or not all(re.fullmatch(r"[1-9]\d{1,4}", v) for v in attrs.values()):
+        raise SystemExit(f"{name}: #root needs both data-width and data-height as whole pixels, got {attrs}")
+    return (int(attrs["data-width"]), int(attrs["data-height"]))
+
+def variant_canvas(root, name, vars_json=None, canvas=None):
+    """The host canvas for these vars. A variant's vars and its canvas must come together; anything else is refused."""
+    declared = block_canvas(root, name)
+    vs = vars_json or {}
+    for vname, spec in VARIANTS.get(name, {}).items():
+        if all(vs.get(k) == v for k, v in spec["vars"].items()):
+            if canvas and tuple(canvas) != spec["canvas"]:
+                raise SystemExit(f"{name}: variant {vname} ({spec['vars']}) renders at {spec['canvas'][0]}x{spec['canvas'][1]}, not {canvas[0]}x{canvas[1]}")
+            return spec["canvas"]
+    if canvas and tuple(canvas) != declared:
+        raise SystemExit(f"{name}: a {canvas[0]}x{canvas[1]} canvas needs a variant that declares it (have {sorted(VARIANTS.get(name, {}))}); the block declares {declared[0]}x{declared[1]}")
+    return declared
+
+def num_ok(v):
+    """A JSON number that is finite. Python ints of any size count (no float conversion, so no OverflowError)."""
+    if isinstance(v, bool):
+        return False
+    if isinstance(v, int):
+        return True
+    return isinstance(v, float) and math.isfinite(v)
+
+def exact(v):
+    """v as an exact fraction: an int exactly, a float by its shortest decimal (0.1 -> 1/10), so step checks are exact."""
+    from fractions import Fraction
+    return Fraction(v) if isinstance(v, int) else Fraction(repr(v))
+
+def show(v):
+    """A short, safe text for a value in an error: no str() of a huge int (Python refuses over 4300 digits)."""
+    if isinstance(v, int) and not isinstance(v, bool) and v.bit_length() > 100:
+        return f"<{'-' if v < 0 else ''}integer of {v.bit_length()} bits>"
+    return repr(v)[:80]
+
+def check_value(where, p, v):
+    """Errors for one value against one schema property (type, enum, range, step, length, full-string pattern)."""
+    t = p.get("type")
+    ok = {"string": isinstance(v, str), "number": num_ok(v), "integer": num_ok(v) and exact(v).denominator == 1,
+          "boolean": isinstance(v, bool), "array": isinstance(v, list), "object": isinstance(v, dict)}.get(t, True)
+    if not ok:
+        return [f"{where}: must be a {'finite ' if t in ('number', 'integer') else ''}{t}, got {show(v)}"]
+    errs = []
+    if "enum" in p and v not in p["enum"]:
+        errs.append(f"{where}: {show(v)} is not one of {p['enum']}")
+    if num_ok(v):
+        if "minimum" in p and exact(v) < exact(p["minimum"]):
+            errs.append(f"{where}: {show(v)} is below the minimum {p['minimum']}")
+        if "maximum" in p and exact(v) > exact(p["maximum"]):
+            errs.append(f"{where}: {show(v)} is above the maximum {p['maximum']}")
+        if "multipleOf" in p and (exact(v) / exact(p["multipleOf"])).denominator != 1:
+            errs.append(f"{where}: {show(v)} is not a multiple of {p['multipleOf']}")
+    if isinstance(v, str):
+        if len(v) < p.get("minLength", 0):
+            errs.append(f"{where}: shorter than minLength {p['minLength']}")
+        if len(v) > p.get("maxLength", 10 ** 9):
+            errs.append(f"{where}: {len(v)} chars exceeds maxLength {p['maxLength']}")
+        if "pattern" in p and not re.fullmatch(p["pattern"], v):
+            errs.append(f"{where}: {show(v)} does not match {p['pattern']}")
+    return errs
+
+def check_vars(root, name, vars_json):
+    """Validate override values against the block's params.schema.json (no jsonschema dependency). Returns error strings,
+    one per field. vars_json must be a dict ({} is fine); anything else is refused."""
+    sch = json.loads((Path(root) / name / "params.schema.json").read_text())
+    props = sch.get("properties", {})
+    if not isinstance(vars_json, dict):
+        return [f"{name}: vars must be a JSON object, got {type(vars_json).__name__}"]
+    errs = []
+    for k, v in vars_json.items():
+        if k not in props:
+            if sch.get("additionalProperties") is False:
+                errs.append(f"{name}.{k}: unknown field (allowed: {sorted(props)})")
+            continue
+        errs += check_value(f"{name}.{k}", props[k], v)
+    return errs
+
+def check_defaults(root, name):
+    """The schema's own defaults and block.html's variable defaults must pass the schema's constraints."""
+    sch = json.loads((Path(root) / name / "params.schema.json").read_text())
+    props = sch.get("properties", {})
+    errs = [e + " (schema default)" for k, p in props.items() if "default" in p for e in check_value(f"{name}.{k}", p, p["default"])]
+    t = (Path(root) / name / "block.html").read_text()
+    m = re.search(r"data-composition-variables='(.*?)'", t, re.S)
+    for var in (json.loads(m.group(1)) if m else []):
+        if var.get("id") in props and "default" in var:
+            errs += [e + " (block.html default)" for e in check_value(f"{name}.{var['id']}", props[var["id"]], var["default"])]
+    return errs
+
+def host_html(cid, dur, src, vars_json=None, w=1080, h=1920, slot_clip=False):
+    """slot_clip=True gives the block's slot overflow:hidden (a strict host, to prove a block fills the slot it is given).
+    The host runs at HOST_FPS and mounts the slot at 0, the mount contract mount_contract() checks."""
     vv = ""
     if vars_json:
-        vv = " data-variable-values='" + json.dumps(vars_json).replace("'", "&#39;") + "'"
+        try:
+            vj = json.dumps(vars_json, allow_nan=False)   # NaN/Infinity are not JSON: the browser would refuse the whole attribute
+        except ValueError as e:
+            raise SystemExit(f"vars are not valid JSON: {e}")
+        vv = " data-variable-values=\"" + html.escape(vj, quote=True) + "\""
+    if slot_clip:
+        vv += ' style="overflow:hidden"'
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width={w}, height={h}">
 <meta name="credit" content="zs-agent-business marketing-engine, block stage host">
 <script src="{GSAP}"></script>
 <style>*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{w}px;height:{h}px;overflow:hidden;background:#050505}}</style></head>
 <body>
-<div id="main" data-composition-id="main" data-start="0" data-duration="{dur}" data-width="{w}" data-height="{h}">
+<div id="main" data-composition-id="main" data-start="0" data-duration="{dur}" data-width="{w}" data-height="{h}" data-fps="{HOST_FPS}">
   <div id="slot" data-composition-id="{cid}" data-composition-src="{src}" data-start="0" data-duration="{dur}" data-track-index="0" data-width="{w}" data-height="{h}"{vv}></div>
 </div>
 <script>window.__timelines=window.__timelines||{{}};window.__timelines["main"]=gsap.timeline({{paused:true}});</script>
@@ -134,8 +288,18 @@ def host_html(cid, dur, src, vars_json=None, w=1080, h=1920):
 def fonts_dir(a):
     return Path(a.brand).resolve().parent / "fonts"
 
-def stage_one(a, name, vars_json=None):
+def stage_one(a, name, vars_json=None, canvas=None, validate=True, slot_clip=False):
+    """Stage one block. vars_json is checked against params.schema.json first (validate=False only for tests of the block's own
+    guards). canvas=(w, h) must match the variant the vars select (e.g. presenter-split layout=tall at 1080x1920)."""
+    if vars_json is not None and validate:
+        errs = check_vars(a.root, name, vars_json)
+        if errs:
+            raise SystemExit("invalid vars: " + "; ".join(errs))
+    errs = mount_contract(a.root, name, getattr(a, "fps", HOST_FPS), getattr(a, "start", 0))
+    if errs:
+        raise SystemExit("mount contract: " + "; ".join(errs))
     cid, dur = block_meta(a.root, name)
+    w, h = variant_canvas(a.root, name, vars_json, canvas)
     sd = Path(a.stage) / name
     if sd.exists():
         shutil.rmtree(sd)
@@ -146,21 +310,33 @@ def stage_one(a, name, vars_json=None):
     media = Path(a.root) / "_shared" / "media"
     if media.exists():
         os.symlink(media, sd / "assets" / "media")   # real capture stills a block references as assets/media/...
-    (sd / "index.html").write_text(host_html(cid, dur, "compositions/block.html", vars_json))
+    (sd / "index.html").write_text(host_html(cid, dur, "compositions/block.html", vars_json, w, h, slot_clip))
     (sd / "hyperframes.json").write_text(json.dumps({"paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"}, "media": {"autoProxy": True}}))
     (sd / "meta.json").write_text(json.dumps({"id": f"mb-{name}", "name": f"mb-{name}"}))
     return sd
 
+def variant_args(a):
+    """(vars, canvas, prefix) for --variant, or the defaults. A variant names one block."""
+    v = getattr(a, "variant", None)
+    if not v:
+        return None, None, "frame"
+    names = blocks(a.root, a.only)
+    if not a.only or len(names) != 1 or v not in VARIANTS.get(names[0], {}):
+        raise SystemExit(f"--variant {v} needs --only <one block that has it>; variants: {{{', '.join(f'{b}: {sorted(x)}' for b, x in VARIANTS.items())}}}")
+    spec = VARIANTS[names[0]][v]
+    return dict(spec["vars"]), spec["canvas"], spec["prefix"]
+
 def cmd_stage(a):
+    vj, cv, _ = variant_args(a)
     for n in blocks(a.root, a.only):
-        sd = stage_one(a, n)
+        sd = stage_one(a, n, vj, cv)
     print(f"stage: {len(blocks(a.root, a.only))} projects under {a.stage}")
 
 def run(cmd, cwd=None, timeout=600):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
 
 def cmd_check(a):
-    cmd_stage(a)
+    cmd_stage(a)   # with --variant, stages that variant
     out = []
     bad = 0
     for n in blocks(a.root, a.only):
@@ -180,7 +356,7 @@ def cmd_check(a):
         print(f"check {n}: {status} errors={errs} warnings={warn}")
     rep = Path(a.root) / "_reports"
     rep.mkdir(exist_ok=True)
-    if not a.only:  # a partial run must not overwrite the full report
+    if not a.only and not getattr(a, "variant", None):  # a partial run must not overwrite the full report
         (rep / "check-all.txt").write_text(f"npx {HF} check <stage>/<block>  (one HyperFrames project per block)\n\n" + "\n".join(out))
     if bad:
         sys.exit(1)
@@ -191,35 +367,63 @@ def frame_times(dur):
     ts[-1] = round(dur - 1 / 30, 3)   # last drawn frame
     return ts
 
-def snap_block(a, name, outdir=None, vars_json=None):
-    sd = stage_one(a, name, vars_json)
-    cid, dur = block_meta(a.root, name)
-    ts = frame_times(dur)
-    tmp = Path(a.stage) / f"_snap_{name}"
+def match_frames(ts, files, fps=HOST_FPS):
+    """Pair each requested time with the snapshot file whose time (in its name, e.g. frame-1.767s.png) is nearest, within
+    half a frame. Every request needs its own file and every file one request; anything else is an error (string)."""
+    found = []
+    for p in files:
+        m = re.search(r"(\d+(?:\.\d+)?)s\.png$", Path(p).name)
+        if m and not Path(p).name.startswith("contact"):
+            found.append((float(m.group(1)), p))
+    half = 0.5 / fps
+    picked, used = [], set()
+    for t in ts:
+        near = sorted((abs(ft - float(t)), k) for k, (ft, _) in enumerate(found) if abs(ft - float(t)) <= half + 1e-9)
+        if not near:
+            return f"no frame within half a frame of {t}s (have {sorted(f for f, _ in found)})"
+        k = near[0][1]
+        if k in used:
+            return f"requested time {t}s shares its nearest frame {found[k][0]}s with another request"
+        used.add(k)
+        picked.append(found[k][1])
+    if len(found) != len(ts):
+        return f"expected {len(ts)} frames, got {len(found)}"
+    return picked
+
+def snapshot(sd, ts, tmp, label):
+    """`hyperframes snapshot` at times ts; returns the PNGs in the order of ts, each matched to the file whose time is
+    nearest the request within half a frame (match_frames)."""
     if tmp.exists():
         shutil.rmtree(tmp)
     r = run(["npx", "--yes", HF, "snapshot", str(sd), "--at", ",".join(map(str, ts)), "--no-end", "-o", str(tmp), "--json"], timeout=300)
     if r.returncode != 0:
-        raise SystemExit(f"snapshot failed for {name}:\n{r.stdout}\n{r.stderr}")
-    pngs = sorted(p for p in tmp.glob("*.png") if not p.name.startswith("contact"))
-    if len(pngs) != 5:
-        raise SystemExit(f"{name}: expected 5 frames, got {[p.name for p in pngs]}")
-    # order by the time in the name
-    def key(p):
-        m = re.search(r"([\d.]+)s", p.name)
-        return float(m.group(1)) if m else 0
-    pngs.sort(key=key)
+        raise SystemExit(f"snapshot failed for {label}:\n{r.stdout}\n{r.stderr}")
+    got = match_frames(ts, sorted(tmp.glob("*.png")))
+    if isinstance(got, str):
+        raise SystemExit(f"{label}: {got}")
+    return got
+
+def snap_block(a, name, outdir=None, vars_json=None, canvas=None, times=None, prefix="frame", validate=True, slot_clip=False):
+    """Write five frames (0/25/50/75/100%) as <prefix>-NNN.png, or with times=[...] one frame per time as <prefix>-<i>.png
+    (i is the index in times, in the caller's order)."""
+    sd = stage_one(a, name, vars_json, canvas, validate, slot_clip)
+    cid, dur = block_meta(a.root, name)
+    ts = list(times) if times else frame_times(dur)
+    tmp = Path(a.stage) / f"_snap_{name}"
+    pngs = snapshot(sd, ts, tmp, name)
     dest = Path(outdir) if outdir else Path(a.root) / name
     dest.mkdir(parents=True, exist_ok=True)
-    for p, pct in zip(pngs, FRAME_PCT):
-        shutil.copy(p, dest / f"frame-{pct:03d}.png")
+    names = [f"{prefix}-{pct:03d}.png" for pct in FRAME_PCT] if not times else [f"{prefix}-{i}.png" for i in range(len(ts))]
+    for p, fn in zip(pngs, names):
+        shutil.copy(p, dest / fn)
     shutil.rmtree(tmp)
     return dest
 
 def cmd_snap(a):
+    vj, cv, prefix = variant_args(a)
     for n in blocks(a.root, a.only):
-        d = snap_block(a, n)
-        print(f"snap {n}: 5 frames -> {d}")
+        d = snap_block(a, n, vars_json=vj, canvas=cv, prefix=prefix)
+        print(f"snap {n}: 5 frames ({prefix}-*.png) -> {d}")
 
 # ---------- lints ----------
 def tween_calls(js):
@@ -264,7 +468,8 @@ def eval_arith(src):
         return None
 
 def resolve_duration(expr, brand):
-    """Return the list of possible values of a duration expression, or None when it cannot be resolved statically."""
+    """Return the list of possible values of a duration expression, or None when it cannot be resolved statically.
+    Only literals, brand motion tokens and their arithmetic resolve: no function call (Math.min or any other) is trusted."""
     out = []
     for alt in [x.strip() for x in expr.split("||")]:
         if alt == "o.d":
@@ -393,6 +598,7 @@ def cmd_validate(a):
             pd = props.get(v["id"], {}).get("default")
             if pd != v["default"]:
                 errs.append(f"{n}: default of '{v['id']}' differs between block.html and params.schema.json")
+        errs += check_defaults(a.root, n)   # a default the schema itself forbids would ship as the block's look
         try:
             ref = json.loads((d / "reference.json").read_text())
             if not ref.get("references") or not all(r.get("url", "").startswith("http") and r.get("what_we_took") for r in ref["references"]):
@@ -410,14 +616,20 @@ def cmd_validate(a):
         errs += check_zones(json.loads(szp.read_text()))
     if errs:
         print("\n".join(errs)); print("validate: FAIL"); sys.exit(1)
-    print(f"validate: PASS ({len(blocks(a.root, a.only))} blocks: schema == variables, real reference, regions present; safe-zones.json == intersection of the platform bands)")
+    print(f"validate: PASS ({len(blocks(a.root, a.only))} blocks: schema == variables, defaults meet the schema, real reference, regions present; safe-zones.json == intersection of the platform bands)")
 
 # ---------- overlay / pack ----------
 def cmd_overlay(a):
     from PIL import Image
     sz = json.loads((Path(a.brand).parent / "safe-zones.json").read_text())
-    src = Path(a.root) / (a.only.split(",")[0] if a.only else "hook-title") / "frame-100.png"
-    ov2 = draw_zones(Image.open(src).convert("RGBA"), sz).convert("RGB").resize((360, 640), Image.LANCZOS)
+    name = a.only.split(",")[0] if a.only else "hook-title"
+    if name in FOOTAGE:
+        raise SystemExit(f"overlay: {name} is a 16:9 footage block; the safe-zone overlay is 9:16 evidence, left unchanged")
+    src = Path(a.root) / name / "frame-100.png"
+    im = Image.open(src)
+    if im.size != (1080, 1920):
+        raise SystemExit(f"overlay: {name} is not a 1080x1920 block ({im.size[0]}x{im.size[1]}); the safe-zone overlay is 9:16 evidence, left unchanged")
+    ov2 = draw_zones(im.convert("RGBA"), sz).convert("RGB").resize((360, 640), Image.LANCZOS)
     out = Path(a.brand).parent / "references" / "safe-zone-overlay-360x640.png"
     out.parent.mkdir(exist_ok=True)
     ov2.save(out)
@@ -516,9 +728,21 @@ def cmd_phone_overlay(a):
     szp.write_text(json.dumps(sz, indent=2) + "\n")
     print(f"phone-overlay: {out}\nA person must now open it, confirm no platform UI covers the white box, then set safe-zones.json status to phone_confirmed.")
 
+def fit(im, box):
+    """Letterbox an image into box (w, h) on the canvas colour, so a 16:9 block is not squashed into a 9:16 cell."""
+    from PIL import Image
+    w, h = box
+    s = min(w / im.width, h / im.height)
+    r = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
+    out = Image.new("RGB", box, (5, 5, 5))
+    out.paste(r, ((w - r.width) // 2, (h - r.height) // 2))
+    return out
+
 def cmd_pack(a):
     from PIL import Image, ImageDraw
-    names = blocks(a.root, a.only)
+    names = portrait_blocks(a.root, a.only)  # 9:16 sheet; footage blocks have their own judge pack
+    if not names:
+        raise SystemExit(f"pack: no 9:16 block selected (--only {a.only}); the contact sheet is 9:16 only and is left unchanged")
     tw, th = 216, 384
     pad = 12
     sheet = Image.new("RGB", (pad + 5 * (tw + pad) + 150, pad + len(names) * (th + pad)), (5, 5, 5))
@@ -527,7 +751,7 @@ def cmd_pack(a):
         y = pad + r * (th + pad)
         d.text((pad, y + th // 2), n, fill=(155, 155, 155))
         for c, pct in enumerate(FRAME_PCT):
-            im = Image.open(Path(a.root) / n / f"frame-{pct:03d}.png").convert("RGB").resize((tw, th), Image.LANCZOS)
+            im = fit(Image.open(Path(a.root) / n / f"frame-{pct:03d}.png").convert("RGB"), (tw, th))
             sheet.paste(im, (150 + pad + c * (tw + pad), y))
     out = Path(a.root) / "_reports" / "contact-sheet.png"
     out.parent.mkdir(exist_ok=True)
@@ -564,7 +788,7 @@ def cmd_rebrand(a):
     for tag, brand_obj in (("base", base_b), ("changed", b2)):
         d = work / tag
         root2 = d / "motion"
-        shutil.copytree(a.root, root2, ignore=shutil.ignore_patterns("frame-*.png", "contact-sheet.png", "_reports", "_tests", "__pycache__"))
+        shutil.copytree(a.root, root2, ignore=shutil.ignore_patterns("frame-*.png", "tall-*.png", "demo*.mp4", "contact-sheet.png", "_reports", "_tests", "__pycache__"))
         (d / "brand.json").write_text(json.dumps(brand_obj, indent=2))
         shutil.copytree(fonts_dir(a), d / "fonts")
         n2 = argparse.Namespace(**vars(a))
@@ -610,8 +834,8 @@ def cmd_rebrand(a):
     tw, th = 216, 384
     sheet = Image.new("RGB", (len(rows) * (tw + 8) + 8, 2 * (th + 8) + 8), (5, 5, 5))
     for i, (n, *_r) in enumerate(rows):
-        sheet.paste(Image.open(work / "frames-base" / n / "frame-100.png").convert("RGB").resize((tw, th)), (8 + i * (tw + 8), 8))
-        sheet.paste(Image.open(work / "frames-changed" / n / "frame-100.png").convert("RGB").resize((tw, th)), (8 + i * (tw + 8), th + 16))
+        sheet.paste(fit(Image.open(work / "frames-base" / n / "frame-100.png").convert("RGB"), (tw, th)), (8 + i * (tw + 8), 8))
+        sheet.paste(fit(Image.open(work / "frames-changed" / n / "frame-100.png").convert("RGB"), (tw, th)), (8 + i * (tw + 8), th + 16))
     sheet.save(rep / "rebrand-before-after.png")
     if failed:
         sys.exit(1)
@@ -620,59 +844,82 @@ def cmd_rebrand(a):
 # Seconds at which each block's entrance has settled (its last entrance tween ends). The judge pack cuts five frames across the entrance, at
 # 0, 25, 50, 75 and 100 percent of this time, so the sheet shows the motion itself and not a long static hold.
 SETTLE_S = {"checklist-reveal": 2.1, "counter": 1.2, "day-label": 0.4, "end-question": 1.9, "hook-title": 0.8, "lower-third": 0.9,
-            "name-reveal": 1.1, "quote-card": 2.0, "screen-frame-zoom": 3.0, "split-compare": 2.0, "timeline": 2.5, "word-caption": 2.9}
+            "name-reveal": 1.1, "quote-card": 2.0, "screen-frame-zoom": 3.0, "split-compare": 2.0, "timeline": 2.5, "word-caption": 2.9,
+            "match-push": 2.4, "presenter-split": 1.6}
 # Where an entrance front-loads (expo.out), even spacing shows four near-identical end frames. Each block therefore lists the five seconds
 # at which its motion actually changes: the first frame, three steps along the move, and the fully settled end frame.
 JP_TIMES = {"hook-title": [0, 0.15, 0.4, 1.0, 1.9], "lower-third": [0, 0.15, 0.4, 0.75, 1.4], "name-reveal": [0, 0.2, 0.5, 0.95, 1.6],
-            "day-label": [0, 0.5, 1.1, 1.8, 2.8], "end-question": [0, 0.3, 0.8, 1.5, 2.4], "screen-frame-zoom": [0, 0.6, 1.4, 2.2, 3.3]}
-JP_FRAME, JP_GAP, JP_ROWS = (250, 444), 6, 4
+            "day-label": [0, 0.5, 1.1, 1.8, 2.8], "end-question": [0, 0.3, 0.8, 1.5, 2.4], "screen-frame-zoom": [0, 0.6, 1.4, 2.2, 3.3],
+            # match-push: A mid-push, A's last frame, B's first frame, B mid-push, B settled (the cut is at 2.0 s)
+            "match-push": [1.767, 1.967, 2.001, 2.201, 2.6]}
+JP_FRAME, JP_FRAME_WIDE, JP_GAP, JP_ROWS = (250, 444), (444, 250), 6, 4
+
+def judge_frames(a, n):
+    """Five judge-pack frames for one block, in time order: JP_TIMES when listed, else 0-100 percent of its settle time."""
+    sd = stage_one(a, n)
+    cid, dur = block_meta(a.root, n)
+    settle = SETTLE_S[n]
+    ts = JP_TIMES.get(n) or [round(settle * p / 100, 3) for p in FRAME_PCT]
+    tmp = Path(a.stage) / f"_jp_{n}"
+    pngs = snapshot(sd, ts, tmp, n)
+    return pngs, tmp, {"duration": dur, "entrance_settles_s": settle, "frames_at_s": ts}
+
+def judge_sheet(rows, names, cell, dest):
+    from PIL import Image
+    w = 5 * cell[0] + 4 * JP_GAP
+    h = len(names) * cell[1] + (len(names) - 1) * JP_GAP
+    s = Image.new("RGB", (w, h), (30, 30, 30))
+    for r_, n in enumerate(names):
+        for c, im in enumerate(rows[n]):
+            s.paste(im, (c * (cell[0] + JP_GAP), r_ * (cell[1] + JP_GAP)))
+    s.save(dest)
 
 def cmd_judgepack(a):
-    """Cut five frames across each block's entrance with `hyperframes snapshot` and write the blind-panel contact sheets
-    (`_reports/judge-pack/sheet-N.png`, four blocks per sheet, one row per block) and `_reports/judge-pack-times.json`."""
+    """Cut five frames across each 9:16 block's entrance with `hyperframes snapshot` and write the blind-panel contact sheets
+    (`_reports/judge-pack/sheet-N.png`, four blocks per sheet, one row per block) and `_reports/judge-pack-times.json`.
+    The footage blocks are 16:9 and not part of that pack (08-audit D7 binds it to the twelve 9:16 blocks): they get one
+    sheet of their own, `_reports/judge-pack-footage/sheet-footage.png`, with match-push sampled around its cut."""
     from PIL import Image
-    names = blocks(a.root, a.only)
     if a.only:
         raise SystemExit("judgepack builds the whole pack: run it without --only")
     rep = Path(a.root) / "_reports"
-    out = rep / "judge-pack"
-    out.mkdir(parents=True, exist_ok=True)
-    times, rows = {}, {}
-    for n in names:
-        sd = stage_one(a, n)
-        cid, dur = block_meta(a.root, n)
-        settle = SETTLE_S[n]
-        ts = JP_TIMES.get(n) or [round(settle * p / 100, 3) for p in FRAME_PCT]
-        tmp = Path(a.stage) / f"_jp_{n}"
-        if tmp.exists():
+    for group, names, out, cell, times_file in (
+            ("portrait", portrait_blocks(a.root), rep / "judge-pack", JP_FRAME, rep / "judge-pack-times.json"),
+            ("footage", [n for n in blocks(a.root) if n in FOOTAGE], rep / "judge-pack-footage", JP_FRAME_WIDE, rep / "judge-pack-footage" / "times.json")):
+        if not names:
+            continue
+        out.mkdir(parents=True, exist_ok=True)
+        times, rows = {}, {}
+        for n in names:
+            pngs, tmp, times[n] = judge_frames(a, n)
+            rows[n] = [fit(Image.open(p).convert("RGB"), cell) for p in pngs]
             shutil.rmtree(tmp)
-        r = run(["npx", "--yes", HF, "snapshot", str(sd), "--at", ",".join(map(str, ts)), "--no-end", "-o", str(tmp), "--json"], timeout=300)
-        if r.returncode != 0:
-            raise SystemExit(f"snapshot failed for {n}:\n{r.stdout}\n{r.stderr}")
-        pngs = sorted((p for p in tmp.glob("*.png") if not p.name.startswith("contact")),
-                      key=lambda p: float(re.search(r"([\d.]+)s", p.name).group(1)) if re.search(r"([\d.]+)s", p.name) else 0)
-        if len(pngs) != 5:
-            raise SystemExit(f"{n}: expected 5 frames, got {[p.name for p in pngs]}")
-        rows[n] = [Image.open(p).convert("RGB").resize(JP_FRAME, Image.LANCZOS) for p in pngs]
-        times[n] = {"duration": dur, "entrance_settles_s": settle, "frames_at_s": ts}
-        shutil.rmtree(tmp)
-        print(f"judgepack {n}: frames at {ts}")
-    w = 5 * JP_FRAME[0] + 4 * JP_GAP
-    h = JP_ROWS * JP_FRAME[1] + (JP_ROWS - 1) * JP_GAP
-    for i in range(0, len(names), JP_ROWS):
-        grp = names[i:i + JP_ROWS]
-        s = Image.new("RGB", (w, h), (30, 30, 30))
-        for r_, n in enumerate(grp):
-            for c, im in enumerate(rows[n]):
-                s.paste(im, (c * (JP_FRAME[0] + JP_GAP), r_ * (JP_FRAME[1] + JP_GAP)))
-        dest = out / f"sheet-{i // JP_ROWS + 1}.png"
-        s.save(dest)
-        print(f"judgepack: {dest} ({', '.join(grp)})")
-    (rep / "judge-pack-times.json").write_text(json.dumps(times, indent=1) + "\n")
+            print(f"judgepack {n}: frames at {times[n]['frames_at_s']}")
+        if group == "portrait":
+            for i in range(0, len(names), JP_ROWS):
+                dest = out / f"sheet-{i // JP_ROWS + 1}.png"
+                judge_sheet(rows, names[i:i + JP_ROWS], cell, dest)
+                print(f"judgepack: {dest} ({', '.join(names[i:i + JP_ROWS])})")
+        else:
+            dest = out / "sheet-footage.png"
+            judge_sheet(rows, names, cell, dest)
+            print(f"judgepack: {dest} ({', '.join(names)})")
+        times_file.write_text(json.dumps(times, indent=1) + "\n")
 
 def cmd_all(a):
-    for f in (cmd_sync, cmd_validate, cmd_lint_motion, cmd_lint_copy, cmd_check, cmd_snap, cmd_overlay, cmd_pack):
+    """Every step for the selection. --only is checked first (each name a real block); the 9:16-only steps (overlay, pack)
+    run only when the selection holds a 9:16 block, so `mb all --only match-push` touches no 9:16 evidence."""
+    if a.only:
+        unknown = sorted(set(a.only.split(",")) - set(blocks(a.root)))
+        if unknown:
+            raise SystemExit(f"all: unknown block(s) {unknown}; blocks: {blocks(a.root)}")
+    for f in (cmd_sync, cmd_validate, cmd_lint_motion, cmd_lint_copy, cmd_check, cmd_snap):
         f(a)
+    portrait = portrait_blocks(a.root, a.only)
+    if portrait:
+        pa = argparse.Namespace(**{**vars(a), "only": ",".join(portrait) if a.only else None})
+        cmd_overlay(pa)
+        cmd_pack(pa)
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -686,7 +933,14 @@ def main():
     ap.add_argument("--image")
     ap.add_argument("--platform", default="instagram", choices=["instagram", "tiktok", "youtube"])
     ap.add_argument("--need-frames", action="store_true")
+    ap.add_argument("--variant", help="a block variant, with --only <block> (stage, check, snap): " + ", ".join(f"{b} {sorted(v)}" for b, v in VARIANTS.items()))
+    ap.add_argument("--fps", type=float, default=HOST_FPS, help=f"host frame rate to stage at (stage, check, snap); only {HOST_FPS} passes the mount contract")
+    ap.add_argument("--start", type=float, default=0.0, help="slot start time in s to check against the mount contract (stage, check, snap)")
     a = ap.parse_args()
+    if a.variant and a.cmd not in ("stage", "check", "snap"):
+        ap.error(f"--variant is for stage, check and snap, not {a.cmd}")
+    if (a.fps != HOST_FPS or a.start != 0) and a.cmd not in ("stage", "check", "snap"):
+        ap.error(f"--fps/--start are for stage, check and snap, not {a.cmd}")
     a.root, a.brand, a.stage = str(Path(a.root).resolve()), str(Path(a.brand).resolve()), str(Path(a.stage).resolve())
     {"sync": cmd_sync, "stage": cmd_stage, "check": cmd_check, "snap": cmd_snap, "lint-motion": cmd_lint_motion,
      "lint-copy": cmd_lint_copy, "validate": cmd_validate, "overlay": cmd_overlay, "pack": cmd_pack,

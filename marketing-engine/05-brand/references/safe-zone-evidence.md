@@ -6,7 +6,7 @@ Version: safe-zones.json 0.1, brand 0.1.0-prename. Status: `adopted_pending_phon
 
 | Check | Command | Result |
 |---|---|---|
-| No element outside the TikTok, Reels and Shorts clear bands | `hyperframes check` with the default `--safe-zone` (run by `mb check`) | 12 of 12 blocks, 0 `outside_safe_zone` findings. Output: `06-templates/motion/_reports/check-all.txt` |
+| No element outside the TikTok, Reels and Shorts clear bands | `hyperframes check` with the default `--safe-zone` (run by `mb check`) | 12 of 12 blocks, 0 `outside_safe_zone` findings. Output: `06-templates/motion/_reports/check-all.txt` (it also holds the two 16:9 footage blocks, match-push and presenter-split, which pass the same check) |
 | Adopted zone drawn over a real block frame | `mb overlay` | `05-brand/references/safe-zone-overlay-360x640.png` |
 | Text under 28 px or contrast under 4.5:1 | same check run | 0 findings |
 
