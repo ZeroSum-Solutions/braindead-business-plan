@@ -1,6 +1,7 @@
 """ZAB-140: Google capture lane. Every page comes from a local HTML file on loopback; no test touches Google.
 
-The browser tests run the script under the Camoufox tool's Python and skip when it is not installed."""
+The browser tests run the script under the Camoufox tool's Python. They are off by default (they are about 97% of
+suite time) and run only with ZS_AEO_BROWSER_TESTS=1; they also skip when Camoufox is not installed."""
 import http.server
 import json
 import os
@@ -511,6 +512,7 @@ class PureTests(unittest.TestCase):
         self.assertFalse(gc.check_base_url("http://192.168.1.5/search"))
 
 
+@unittest.skipUnless(os.environ.get("ZS_AEO_BROWSER_TESTS") == "1", "slow Camoufox tests: set ZS_AEO_BROWSER_TESTS=1 to run")
 @unittest.skipUnless(CF_PY.exists() and Path(BUDGET).exists(), "Camoufox python or zs-google-budget not installed")
 class BrowserTests(unittest.TestCase):
     @classmethod
