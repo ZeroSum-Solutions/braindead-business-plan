@@ -183,7 +183,8 @@ are copied into the build unchanged.
   URLs until assets have their own store.
 - While the board is mounted, the Excalidraw scene owns positions of existing frames. A position
   change made through `updateProject` is not applied to the scene, and the next drag overwrites
-  it. New, renamed and removed artboards are applied. A slice that moves artboards needs a scene
+  it. New, renamed, resized and removed artboards are applied: a resized artboard's frame keeps
+  its scale and its top-left corner. A slice that moves artboards needs a scene
   update path in `Board.tsx` first.
 - Hot-linked reference previews (`previewUrl`) show nothing yet: the app CSP allows no remote
   image or media host. ZAB-23 records one response per connector and adds the exact hosts then.
