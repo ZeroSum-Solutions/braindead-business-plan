@@ -224,19 +224,49 @@ def test_malformed_canvas_is_an_error(mb, tmp_path, tag):
         mb.block_canvas(tmp_path, "b")
 
 
-def test_frames_match_the_nearest_time_within_half_a_frame(mb):
-    files = [Path(f"o/frame-{s}s.png") for s in ("0.000", "0.063", "1.967", "2.001")]
-    got = mb.match_frames([2.001, 0.0625, 0, 1.9667], files)
-    assert [p.name for p in got] == ["frame-2.001s.png", "frame-0.063s.png", "frame-0.000s.png", "frame-1.967s.png"]
+def frames_of(*times):
+    return [{"path": f"/o/frame-{i:02d}-at-{t}s.png", "time": t} for i, t in enumerate(times)]
 
 
-@pytest.mark.parametrize("ts,names", [
-    ([1.0, 1.0004], ["1.000"]),                 # two requests, one frame
-    ([1.0], ["1.030"]),                         # nearest is more than half a frame away
-    ([1.0], ["1.000", "1.010"]),                # an extra frame nobody asked for
+def test_frames_are_paired_by_the_clis_output_index(mb):
+    """Request i gets the CLI's frame i, whatever the file names or reported times say between them."""
+    got = mb.pair_frames([2.001, 0.0625, 0, 1.9667], frames_of(2.001, 0.063, 0.0, 1.967))
+    assert [Path(p).name for p in got] == ["frame-00-at-2.001s.png", "frame-01-at-0.063s.png", "frame-02-at-0.0s.png", "frame-03-at-1.967s.png"]
+
+
+def test_two_requests_that_report_the_same_millisecond_are_both_served(mb):
+    """1.0 and 1.0004 both come back as time 1: the old time-based matcher refused them as one frame (or paired them crosswise)."""
+    got = mb.pair_frames([1.0, 1.0004], frames_of(1, 1))
+    assert [Path(p).name for p in got] == ["frame-00-at-1s.png", "frame-01-at-1s.png"]
+
+
+@pytest.mark.parametrize("ts,frames", [
+    ([1.0], frames_of(1.030)),                          # reported time is more than half a frame from the request
+    ([1.0, 2.0], frames_of(2.0, 1.0)),                  # the CLI's order is not the request order: refuse, never re-pair by time
+    ([1.0], frames_of(1.0, 1.01)),                      # an extra frame nobody asked for
+    ([1.0, 2.0], frames_of(1.0)),                       # a missing frame
+    ([1.0], [{"path": "/o/f.png"}]),                    # no time
+    ([1.0], [{"time": 1.0}]),                           # no path
+    ([1.0], None),
 ])
-def test_frame_matching_refuses_ambiguity(mb, ts, names):
-    assert isinstance(mb.match_frames(ts, [Path(f"frame-{n}s.png") for n in names]), str)
+def test_frame_pairing_refuses_what_it_cannot_prove(mb, ts, frames):
+    assert isinstance(mb.pair_frames(ts, frames), str)
+
+
+def test_snapshot_json_is_read_after_progress_lines(mb):
+    out = 'check: starting Chrome\n[hyperframes] loading {the page}\n{\n  "ok": true,\n  "frames": [{"path": "/o/a.png", "time": 1}]\n}\n'
+    assert mb.snapshot_json(out) == [{"path": "/o/a.png", "time": 1}]
+    assert mb.snapshot_json("no json here") is None and mb.snapshot_json('{"ok": true}') is None
+
+
+def test_snapshot_pairs_requests_with_the_cli_frames(mb, tmp_path, monkeypatch):
+    import subprocess
+    out = json.dumps({"ok": True, "frames": [{"path": str(tmp_path / "x0.png"), "time": 1}, {"path": str(tmp_path / "x1.png"), "time": 1}]})
+    monkeypatch.setattr(mb, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, "log line\n" + out, ""))
+    assert mb.snapshot(tmp_path, [1.0, 1.0004], tmp_path / "t", "x") == [tmp_path / "x0.png", tmp_path / "x1.png"]
+    monkeypatch.setattr(mb, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, "no frames printed", ""))
+    with pytest.raises(SystemExit, match="no frame list"):
+        mb.snapshot(tmp_path, [1.0], tmp_path / "t", "x")
 
 
 def test_a_commented_out_root_is_not_the_root(mb, tmp_path):
@@ -315,3 +345,115 @@ def test_judgepack_pack_is_the_twelve(mb):
     assert len(names) == 12 and not set(names) & set(mb.FOOTAGE)
     ts = mb.JP_TIMES["match-push"]
     assert any(1.9667 <= t < 2.0 for t in ts) and any(2.0 <= t < 2.0333 for t in ts), "match-push judge frames must straddle the cut"
+
+
+# ---------------- mount contract: extreme numbers, and the fps a footage block must declare ----------------
+@pytest.mark.parametrize("fps,start", [
+    (30, 1e308), (30, 10 ** 400), (30, -(10 ** 400)), (30, float("inf")), (30, 2 ** 40), (30, 1e300),
+    (10 ** 400, 0), (1e308, 0), (float("inf"), 0), (30, True), (True, 0), (30, "0"), (None, 0),
+])
+def test_mount_contract_never_raises_on_an_extreme_number(mb, fps, start):
+    errs = mb.mount_contract(mb.ROOT_DEFAULT, "match-push", fps, start)
+    assert errs and all(isinstance(e, str) for e in errs)
+
+
+def test_mount_contract_accepts_a_large_but_whole_frame_start(mb):
+    assert mb.mount_contract(mb.ROOT_DEFAULT, "match-push", 30, 3600) == []
+    assert mb.mount_contract(mb.ROOT_DEFAULT, "match-push", 30, 10 ** 6) == []
+
+
+def test_a_footage_block_must_declare_data_fps_30(mb, tmp_path):
+    """A footage block with no data-fps used to pass (only a wrong value failed); a portrait block may still omit it."""
+    for name in ("match-push", "hook-title"):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "block.html").write_text('<template><div id="root" data-composition-id="x"></div></template>')
+    errs = mb.mount_contract(tmp_path, "match-push")
+    assert any("must declare data-fps=30" in e for e in errs), errs
+    assert mb.mount_contract(tmp_path, "hook-title") == []
+    (tmp_path / "match-push" / "block.html").write_text('<template><div id="root" data-fps="30"></div></template>')
+    assert mb.mount_contract(tmp_path, "match-push") == []
+    (tmp_path / "match-push" / "block.html").write_text('<template><div id="root" data-fps="24"></div></template>')
+    assert any("data-fps=24" in e for e in mb.mount_contract(tmp_path, "match-push"))
+
+
+def test_staging_refuses_a_footage_block_without_data_fps(mb, sandbox):
+    a = sandbox()
+    bp = Path(a.root) / "presenter-split" / "block.html"
+    bp.write_text(bp.read_text().replace(' data-fps="30"', "", 1))
+    with pytest.raises(SystemExit, match="must declare data-fps=30"):
+        mb.stage_one(a, "presenter-split")
+
+
+# ---------------- media sources must exist under _shared/media before the stage is replaced ----------------
+def test_staging_refuses_a_media_source_that_is_not_a_file_and_keeps_the_old_stage(mb, sandbox):
+    a = sandbox()
+    old = mb.stage_one(a, "match-push")
+    keep = old / "marker.txt"
+    keep.write_text("the previous stage")
+    for bad in ("assets/media/not-there.mp4", "assets/media/sub/x.webm", "assets/media/.."):
+        with pytest.raises(SystemExit, match=r"media: match-push\.src_b"):
+            mb.stage_one(a, "match-push", {"src_b": bad}, validate=False)
+        assert keep.read_text() == "the previous stage", "the stage was replaced before the media check"
+    (Path(a.root) / "_shared" / "media" / "dir.mp4").mkdir()   # a directory is not a file
+    with pytest.raises(SystemExit, match="src_a"):
+        mb.stage_one(a, "match-push", {"src_a": "assets/media/dir.mp4"})
+    assert keep.read_text() == "the previous stage"
+
+
+def test_staging_refuses_a_media_symlink_that_leaves_the_media_folder(mb, sandbox, tmp_path):
+    a = sandbox()
+    outside = tmp_path / "outside.mp4"
+    outside.write_bytes(b"x")
+    (Path(a.root) / "_shared" / "media" / "escape.mp4").symlink_to(outside)
+    assert mb.media_errors(a.root, "match-push", {"src_a": "assets/media/escape.mp4"})
+    with pytest.raises(SystemExit, match="src_a"):
+        mb.stage_one(a, "match-push", {"src_a": "assets/media/escape.mp4"})
+
+
+def test_media_check_covers_the_defaults_and_good_overrides(mb, sandbox):
+    a = sandbox()
+    assert mb.media_errors(a.root, "match-push") == [] and mb.media_errors(a.root, "presenter-split", {}) == []
+    assert mb.media_errors(a.root, "match-push", {"src_a": "assets/media/fixture-alpha-b.webm", "wipe": "right"}) == []
+    (Path(a.root) / "_shared" / "media" / "synth-screen-b.mp4").unlink()   # a missing default is caught with no override at all
+    errs = mb.media_errors(a.root, "match-push")
+    assert errs and "src_b" in errs[0]
+    with pytest.raises(SystemExit, match="src_b"):
+        mb.stage_one(a, "match-push")
+
+
+# ---------------- validators: multipleOf must be above 0 ----------------
+@pytest.mark.parametrize("bad", [0, 0.0, -1, -0.5, "0.5", None, True, float("inf")])
+def test_a_schema_multiple_of_at_or_below_zero_is_an_error_not_a_crash(mb, bad):
+    errs = mb.check_value("b.x", {"type": "number", "multipleOf": bad}, 1)
+    assert errs and "multipleOf" in errs[0] and "above 0" in errs[0], errs
+
+
+def test_a_positive_multiple_of_still_judges_the_value(mb):
+    assert mb.check_value("b.x", {"type": "number", "multipleOf": 0.5}, 1.5) == []
+    assert any("not a multiple" in e for e in mb.check_value("b.x", {"type": "number", "multipleOf": 0.5}, 1.3))
+
+
+# ---------------- text is cut by code point ----------------
+NODE_TXT = r"""
+const e = "\u{1F600}", max = 24;
+const full = e.repeat(max), over = e.repeat(max + 5) + "tail";
+console.log(JSON.stringify({ n_full: Array.from(txt(full, max)).length, n_over: Array.from(txt(over, max)).length,
+  same: txt(full, max) === full, lone: /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/.test(txt(over, max)),
+  none: txt(undefined, 5), num: txt(7, 5), plain: txt("abcdef", 3) }));
+"""
+
+
+@pytest.mark.parametrize("name,field", [("match-push", "label_a"), ("presenter-split", "label")])
+def test_text_is_cut_by_code_point_like_the_schema_counts(mb, name, field):
+    """JSON Schema maxLength and mb's check_vars count code points, so the block's txt() must keep every emoji the schema allows
+    and never split one in half. txt() is read from the shipped block.html and run in node (a UTF-16 slice kept 12 of 24)."""
+    import shutil, subprocess
+    node = shutil.which("node")
+    assert node, "node is needed to run the block's own txt()"
+    line = re.search(r"^const txt = .*;$", (MOTION / name / "block.html").read_text(), re.M).group(0)
+    out = subprocess.run([node, "-e", line + NODE_TXT], capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0, out.stderr
+    assert json.loads(out.stdout) == {"n_full": 24, "n_over": 24, "same": True, "lone": False, "none": "", "num": "", "plain": "abc"}
+    limit = json.loads((MOTION / name / "params.schema.json").read_text())["properties"][field]["maxLength"]
+    assert mb.check_vars(mb.ROOT_DEFAULT, name, {field: "\U0001F600" * limit}) == []          # the schema allows `limit` code points
+    assert mb.check_vars(mb.ROOT_DEFAULT, name, {field: "\U0001F600" * (limit + 1)})
