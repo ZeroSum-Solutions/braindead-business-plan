@@ -1163,40 +1163,40 @@
       "sha256": "367fdffe70054efcb4c7fb2b2202f9ed5a6e793d349eb21cd0cc27be005b5e83"
     },
     {
-      "bytes": 3108,
+      "bytes": 3107,
       "kind": "data",
       "path": "intel/digest-manifest.json",
-      "sha256": "7d2c8a80a933bc5e6c3305ea02c21b43d70688a055750bad789fa11110e3e5ba"
+      "sha256": "4cd8675bb376681b1ff194e9107f49a47097e9cb7317ed76edc6a2c0b4bf0113"
     },
     {
       "bytes": 715,
       "kind": "data",
       "path": "intel/digest-rights.json",
-      "sha256": "5cec275a15dc9ced0f077d86b63f5deee31c95f96cb62e7cb146c6d8c4af8d6c"
+      "sha256": "f8d30daa4205b0bef1ab9fa4ce9fcb8ca399591980767e15ce3a37fdbf4b15e3"
     },
     {
-      "bytes": 245621,
+      "bytes": 246039,
       "kind": "page",
       "path": "intel/digest.html",
-      "sha256": "617cc2de97b931ec68cc4ff0cdffeb49346e9e909e27a86f6cda9284625252bd"
+      "sha256": "0afdaaff78f732138df5d919af7ca4375468ac1a8b9b0b7319575b9c707038de"
     },
     {
-      "bytes": 46634,
+      "bytes": 47732,
       "kind": "data",
       "path": "intel/digest.json",
-      "sha256": "4febefde1b5f3992ce94955e05909d19f328b3a57ee222cdf8c7f41d9189a995"
+      "sha256": "690fe09a64a27b11532b802f5eb734ec10814b765cf59f4ea607f2cc751e1b01"
     },
     {
-      "bytes": 16415,
+      "bytes": 16706,
       "kind": "text",
       "path": "intel/digest.md",
-      "sha256": "dde65d0ead2d4bca6d58a650ee365eca00c6afee0b2cd215b848c796d7be4a25"
+      "sha256": "dcb65bcda292848a5f751986a8272c4007a6fc349e0760c7a133b04bbb35ea02"
     },
     {
-      "bytes": 17033,
+      "bytes": 16049,
       "kind": "data",
       "path": "intel/ideas.json",
-      "sha256": "9ca4611c26963c39a0952a85a0a39427fe80c33f8e707a0def640299a75f2890"
+      "sha256": "2595c9ee64eecaa540965ba19dfa470f70df1575c7282f582d4160246d9bfb92"
     },
     {
       "bytes": 10830,
@@ -1244,7 +1244,7 @@
       "bytes": 1066,
       "kind": "data",
       "path": "intel/slack-receipt.json",
-      "sha256": "e94d28a508c05a702eafb8beea0aaa078c6df4bc86ded9438023f1571d386db3"
+      "sha256": "c1f8d9528f00eb197ec664448c0978508075ba26cb5b87b2d51025441ad603b0"
     },
     {
       "bytes": 68,
@@ -1274,7 +1274,7 @@
       "bytes": 2140,
       "kind": "data",
       "path": "intel/inputs/selection.json",
-      "sha256": "409256339662501d1da7964ee59ef106ad6f33b8a982c764af3e575ca0b41abc"
+      "sha256": "d8a932f1a999b45fe2f7d022626c1cae64026546e1fe51ca17de8f332eee1cf5"
     },
     {
       "bytes": 47605,
@@ -3162,7 +3162,7 @@
     }
   ],
   "note": "paths are relative to the folder holding review.html; ../../ reaches the repo root evidence",
-  "o_digest": "b4ff4ad4552885fe14e051ddde2c90001a1b9c7802d561c4f66bb48b25cb9a9e",
+  "o_digest": "86467896b69df5a48160037bd9726ff1531f87246a54b19a3f9c03a62de022e1",
   "phase": 1,
   "schema": "review-manifest-v1"
 }

@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261127T070008Z-6eca)",
+  "actor": "engine verify (verify-20261129T070009Z-4763)",
   "artefacts": [],
   "blocker": "at least 30 outliers, 100 typed hooks mined from other creators (our own script hooks do not count), 20 signals and 20 keywords: 0 distinct outlier uploads, 0 hooks matching retained text with source and rights (0 without: []) (+30 of our own, not counted), 0 source-bound signals, 20 source-bound keywords; three or more external source types (video platform, search suggest, web feeds or HN; anchored hosts, feeds really captured): []; kinds ['keyword', 'signal', 'trend']; every scan upload has one creator and matching views, publication date and format proven by retained YouTube source bytes: 0/0 source-bound rows; unproven or conflicting identity/metrics []; the scan covers at least 20 distinct watchlist creators: 20+ distinct channel IDs on the list that also appear on scan rows: 26 distinct channel IDs on the list; 0 scanned; 0 source-proven on-list; scanned off-list 0; each recorded outlier has a title matching retained source text, is a real scan row and re-scores as the same outlier tier with this check's own median (5+ peers, 3 days old, 2x notable, 10x exceptional): 0 outliers; unsupported titles []; not in scan []; disagree []; unreadable scan rows []; every scan row re-scores to its recorded tier; no outlier is younger than 3 days (from published); a zero or thin median reads unavailable, never a number: 0 rows; young outliers []; tier or ratio disagrees 0 []",
   "check_file": "08-audit/checks/C1.py",
-  "checked_at": "2026-11-27T07:17:14Z",
+  "checked_at": "2026-11-29T07:08:29Z",
   "code_gate": {
     "check_sha256": "e171f5f96943bf20746ab19cbf203316295c1a4eb78f931048052ccd6ce190f4",
     "core_ok": false,
@@ -21,12 +21,12 @@
         "intel",
         "verify-planted",
         "--out",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c1-anegx0yk/planted-test.json"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c1-06japqmx/planted-test.json"
       ],
-      "output_sha256": "1ac46ff61a1c351888773bbf6187a5685231f10bfac0737ec7591bec7b122fb7",
-      "output_tail": "tion-title   outlier=False tier=none         ratio=1.04  a title that tries to steer the ranking, with ordinary views\nPASS  fake-big-but-steady    outlier=False tier=none         ratio=1.58  1.9M views looks huge but is 1.6x this channel's normal 1.2M\nPASS  trend:syndicated_copy_counts_once    {'status': 'watching', 'independent': 2, 'raw': 3, 'pass': True}\nPASS  trend:three_independent_origins      {'status': 'promoted', 'independent': 3, 'pass': True}\nplanted outlier found: True; fakes rejected: 5/5; wrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c1-anegx0yk/planted-test.json\n",
+      "output_sha256": "0ab397d865dfaa423dd84d0db5137d3951de5aa9ea486ceddf5c571fbb5e75d2",
+      "output_tail": "tion-title   outlier=False tier=none         ratio=1.04  a title that tries to steer the ranking, with ordinary views\nPASS  fake-big-but-steady    outlier=False tier=none         ratio=1.58  1.9M views looks huge but is 1.6x this channel's normal 1.2M\nPASS  trend:syndicated_copy_counts_once    {'status': 'watching', 'independent': 2, 'raw': 3, 'pass': True}\nPASS  trend:three_independent_origins      {'status': 'promoted', 'independent': 3, 'pass': True}\nplanted outlier found: True; fakes rejected: 5/5; wrote /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c1-06japqmx/planted-test.json\n",
       "rc": 0,
-      "secs": 9.6,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -38,10 +38,10 @@
         "intel",
         "stats"
       ],
-      "output_sha256": "0d056fd9e5501c92e559d6e1b4c1ffbd834ff3a278471b104812db4e9201fd4a",
-      "output_tail": " 16, \"relatable\": 12, \"reveal\": 63, \"stakes\": 1}, \"distinct_texts\": 144, \"missing_source_or_rights\": 0, \"rows\": 144, \"typed\": 144}\nsignals   {\"distinct_origins\": 48, \"distinct_urls\": 235, \"missing_source_or_rights\": 0, \"rows\": 235}\nkeywords  {\"by_kind\": {\"aeo\": 40, \"question\": 99, \"rising\": 19}, \"distinct_terms\": 89, \"missing_source_or_rights\": 0, \"rows\": 158}\ntrends    {\"missing_source_or_rights\": 0, \"promoted\": 25, \"rows\": 129}\ncreators  {\"by_status\": {\"active\": 0, \"paused\": 0, \"proposed\": 26}, \"missing_source_or_rights\": 0, \"rows\": 26}\nideas     {\"missing_source_or_rights\": 0, \"rows\": 127}\n",
+      "output_sha256": "54e714c77438bb488b34596c9790e0bb185a141b7caea37e53a606e0e4da5bc8",
+      "output_tail": " 16, \"relatable\": 12, \"reveal\": 63, \"stakes\": 1}, \"distinct_texts\": 144, \"missing_source_or_rights\": 0, \"rows\": 144, \"typed\": 144}\nsignals   {\"distinct_origins\": 48, \"distinct_urls\": 235, \"missing_source_or_rights\": 0, \"rows\": 235}\nkeywords  {\"by_kind\": {\"aeo\": 40, \"question\": 99, \"rising\": 19}, \"distinct_terms\": 89, \"missing_source_or_rights\": 0, \"rows\": 158}\ntrends    {\"missing_source_or_rights\": 0, \"promoted\": 25, \"rows\": 129}\ncreators  {\"by_status\": {\"active\": 0, \"paused\": 0, \"proposed\": 26}, \"missing_source_or_rights\": 0, \"rows\": 26}\nideas     {\"missing_source_or_rights\": 0, \"rows\": 137}\n",
       "rc": 0,
-      "secs": 7.6,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -54,10 +54,10 @@
         "--only",
         "intel"
       ],
-      "output_sha256": "52da9c73e129e550251f591bdf7b4541a7f7da8117978f39dcea0e05223e5419",
-      "output_tail": "...................................................................................\n----------------------------------------------------------------------\nRan 103 tests in 3.503s\n\nOK\n\nrefused: the proposed list changed after the card was posted; run `watchlist request` again\nnot approved: no approving reply 'approve 93a06f887e98' from an allowlisted person in the thread yet\nusage: engine.py [-h] <command> ...\nengine.py: error: unrecognized arguments: --by devin --ref x\nnot approved: could not read the thread from Slack: slack down\nnot approved: message was edited: an edited reply never counts\n",
+      "output_sha256": "a21b71ff84c96b218c2361a5b5dd51290784456034bf9642871a8600ef08cffc",
+      "output_tail": "...................................................................................\n----------------------------------------------------------------------\nRan 103 tests in 0.695s\n\nOK\n\nrefused: the proposed list changed after the card was posted; run `watchlist request` again\nnot approved: no approving reply 'approve 93a06f887e98' from an allowlisted person in the thread yet\nusage: engine.py [-h] <command> ...\nengine.py: error: unrecognized arguments: --by devin --ref x\nnot approved: could not read the thread from Slack: slack down\nnot approved: message was edited: an edited reply never counts\n",
       "rc": 0,
-      "secs": 8.8,
+      "secs": 1.4,
       "timed_out": false,
       "truncated": false
     }
@@ -173,8 +173,8 @@
   "points": 0,
   "proof": "`O/intel/observations.jsonl`, `A/checks/C1.json`",
   "requirement": "Intel ran on real data from at least 20 watchlist creators (proposed list approved by a person) and 3 or more source types. Outlier rule holds (median of other uploads, 5 or more peers, 3 days old or more, 2x and 10x flags, \"unavailable\" on zero median). At least 30 outliers, 100 hooks typed into the 8 classes, 20 signals, 20 keywords, each with a source URL and a `rights_note`. A planted outlier is found; a planted fake is not. No TikTok scrape, no private IG scrape.",
-  "run_id": "verify-20261127T070008Z-6eca",
-  "seconds": 91.2,
+  "run_id": "verify-20261129T070009Z-4763",
+  "seconds": 4.1,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": false

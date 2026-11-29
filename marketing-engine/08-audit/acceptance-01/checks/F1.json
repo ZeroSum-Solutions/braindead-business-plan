@@ -1,0 +1,66 @@
+{
+  "actor": "engine verify (verify-20261129T070009Z-4763)",
+  "artefacts": [],
+  "blocker": "F1 rendered-source measurement or PNG binding failed: exit 1; ModuleNotFoundError: No module named 'PIL'",
+  "check_file": "08-audit/checks/F1.py",
+  "checked_at": "2026-11-29T07:56:39Z",
+  "code_gate": {
+    "check_sha256": "5453976b816c9e85ccd3df41c57d72008479be381384b75ad4776f31f1602ea6",
+    "core_ok": false,
+    "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/__init__.py', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py']",
+    "ok": false,
+    "reason": "08-audit/checks/F1.py changed since its Sol review (record 273dafebde83, now 5453976b816c)"
+  },
+  "command": "bin/engine verify F1",
+  "commands": [
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-f1-qz_5pwko/render.py",
+        "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-f1-qz_5pwko",
+        "/opt/homebrew/bin/tesseract",
+        "07-outputs/acceptance-01/stills/source/slide-01.html",
+        "07-outputs/acceptance-01/stills/source/slide-02.html",
+        "07-outputs/acceptance-01/stills/source/slide-03.html",
+        "07-outputs/acceptance-01/stills/source/slide-04.html",
+        "07-outputs/acceptance-01/stills/source/slide-05.html",
+        "07-outputs/acceptance-01/stills/source/slide-06.html"
+      ],
+      "output_sha256": "e0193e48618a48c5aad90c8f04b5ba1ee75012f21c6ad2ae92fbf3b84044cab8",
+      "output_tail": "\nTraceback (most recent call last):\n  File \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-f1-qz_5pwko/render.py\", line 4, in <module>\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "rc": 1,
+      "secs": 0.1,
+      "timed_out": false,
+      "truncated": false
+    }
+  ],
+  "id": "F1",
+  "inputs": {
+    "07-outputs/acceptance-01/stills/slide-01.png": "faea900fface6d6fa23ee3c58f44804f18764bde286bd17e41bcb5a92a560592",
+    "07-outputs/acceptance-01/stills/slide-02.png": "27baf7dbf7162a88e8a1e9ee55921f960f4af67d8aa9811baa9e90c4da22929b",
+    "07-outputs/acceptance-01/stills/slide-03.png": "c07b70ee7c5d37e3eb3615bbf8aef94654a48701a6d240b7f0f1ae0309400509",
+    "07-outputs/acceptance-01/stills/slide-04.png": "d8ce1609c1ebad657001e993c62039f138083954635d9b1c78f8bdd42c33436d",
+    "07-outputs/acceptance-01/stills/slide-05.png": "008d9c1da2653978f0d709cb3219f61fc109d5c35681e02e6e69dbaec40c3e4b",
+    "07-outputs/acceptance-01/stills/slide-06.png": "b72a340df3025f855aeaa97bbe0399146eb44a7565e4fee0aaae32490338575f",
+    "07-outputs/acceptance-01/stills/source/slide-01.html": "1aa8e32dcab18cb983eb25129a54984845360324f90c8ebeb3e57b5f05670968",
+    "07-outputs/acceptance-01/stills/source/slide-02.html": "ae823421584ffaefc19c2d5181ab4b6605764b3b84c0e6f04d60f3a70b7af255",
+    "07-outputs/acceptance-01/stills/source/slide-03.html": "f97de449149b048fb33f1d2d89d0c67c8cf04e7d279318dc766c211ccc8424cf",
+    "07-outputs/acceptance-01/stills/source/slide-04.html": "2a29030679fbc3ac89eecbbfc1d123ecf4f25487f0e247ca5f734e7e9184cd93",
+    "07-outputs/acceptance-01/stills/source/slide-05.html": "a2111d2499c1f99ba6a100c66a45ae16c9a554417204ecba0694034c66c7afdc",
+    "07-outputs/acceptance-01/stills/source/slide-06.html": "205bfaa1dcb1c9169d9814018b29702907e5ef4e2aa4336fc6f15d39f9b28635"
+  },
+  "inputs_sha256": "3ace06a8f3b716759616d82a5f11ac0049757521c32eb77cb0542bf1aef9396c",
+  "judge": "CMD plus PANEL",
+  "kind": "row",
+  "observed": "F1 rendered-source measurement or PNG binding failed: exit 1; ModuleNotFoundError: No module named 'PIL'",
+  "passed": false,
+  "points": 0,
+  "proof": "`O/stills/slide-01.png` to `slide-06.png`, `A/blind/carousel/`",
+  "requirement": "Six-slide carousel at 1080x1350. 30 words or fewer per slide, text 40 px or more, slide 1 headline 9 words or fewer, last slide a real question, `alt.json` describes the actual image, editable sources included. Panel (vision): passes section 6.3.",
+  "run_id": "verify-20261129T070009Z-4763",
+  "seconds": 0.1,
+  "status": "fail",
+  "weight": 3,
+  "would_pass_without_code_gate": false
+}

@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261127T070008Z-6eca)",
+  "actor": "engine verify (verify-20261129T070009Z-4763)",
   "artefacts": [],
   "blocker": "  File \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/D2.py\", line 120, in overlay_only;     from PIL import Image, ImageChops, ImageFilter; ModuleNotFoundError: No module named 'PIL'",
   "check_file": "08-audit/checks/D2.py",
-  "checked_at": "2026-11-27T07:27:22Z",
+  "checked_at": "2026-11-29T07:09:47Z",
   "code_gate": {
     "check_sha256": "aaf63f9994bb4b74f6fe782ca65639e9c543f3bc5935696aacc3534681ea86bd",
     "core_ok": false,
@@ -24,10 +24,10 @@
         "-show_streams",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4"
       ],
-      "output_sha256": "a8d2daa8df727c21f49064a2728c131b12ba09ad7479b36d489f440869cdc8ee",
+      "output_sha256": "244614b2577eb57e9f8d5f1e15a99a091585093ce4e7397560291784f346391d",
       "output_tail": "/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"nb_stream_groups\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"21.900000\",\n        \"size\": \"24786580\",\n        \"bit_rate\": \"9054458\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf63.1.102\"\n        }\n    }\n}\n",
       "rc": 0,
-      "secs": 0.3,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -44,10 +44,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "a300173cb5a1459dfe2b21220d3b365812fe4809ffc16bbe03ebdf2ccaf714c7",
-      "output_tail": "channels:1 chlayout:mono rate:48000 nb_samples:1024 checksum:00000000 plane_checksums: [ 00000000 ]\n[Parsed_ashowinfo_2 @ 0x7543042040] n:1026 pts:1050624 pts_time:21.888 fmt:fltp channels:1 chlayout:mono rate:48000 nb_samples:576 checksum:00000000 plane_checksums: [ 00000000 ]\n[Parsed_silencedetect_0 @ 0x7543041ec0] silence_end: 21.9 | silence_duration: 1.142042\n[out#0/null @ 0x7543040300] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps= 22 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed=0.73x elapsed=0:00:30.01    \n",
+      "output_sha256": "ae48c211b68bace122020aab3ed76ddf0a24801f5c95678f75ecce4e98cfc772",
+      "output_tail": "channels:1 chlayout:mono rate:48000 nb_samples:1024 checksum:00000000 plane_checksums: [ 00000000 ]\n[Parsed_ashowinfo_2 @ 0x7cf0c2a4c0] n:1026 pts:1050624 pts_time:21.888 fmt:fltp channels:1 chlayout:mono rate:48000 nb_samples:576 checksum:00000000 plane_checksums: [ 00000000 ]\n[Parsed_silencedetect_0 @ 0x7cf0c2a340] silence_end: 21.9 | silence_duration: 1.142042\n[out#0/null @ 0x7cf0c28300] video:272KiB audio:2053KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  657 fps=285 q=-0.0 Lsize=N/A time=00:00:21.90 bitrate=N/A speed=9.51x elapsed=0:00:02.30    \n",
       "rc": 0,
-      "secs": 30.3,
+      "secs": 2.4,
       "timed_out": false,
       "truncated": false
     },
@@ -67,10 +67,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "a8fa51a284ca5205491031b8cc8ff91f9333800ac468d520e24c122dd7448aec",
-      "output_tail": "tats.UAVG=0.462722\nlavfi.signalstats.UHIGH=2\nlavfi.signalstats.UMAX=11\nlavfi.signalstats.VMIN=0\nlavfi.signalstats.VLOW=0\nlavfi.signalstats.VAVG=0.301842\nlavfi.signalstats.VHIGH=2\nlavfi.signalstats.VMAX=3\nlavfi.signalstats.SATMIN=173\nlavfi.signalstats.SATLOW=178\nlavfi.signalstats.SATAVG=180.363\nlavfi.signalstats.SATHIGH=181\nlavfi.signalstats.SATMAX=181\nlavfi.signalstats.HUEMED=45\nlavfi.signalstats.HUEAVG=44.8823\nlavfi.signalstats.YDIF=1.03694\nlavfi.signalstats.UDIF=0.242766\nlavfi.signalstats.VDIF=0.215808\nlavfi.signalstats.YBITDEPTH=6\nlavfi.signalstats.UBITDEPTH=4\nlavfi.signalstats.VBITDEPTH=2\n",
+      "output_sha256": "241f196e7cb7e9956ddd7d9246428f882056ff776c8efa302813fd21b4dfba99",
+      "output_tail": "tats.UAVG=0.462481\nlavfi.signalstats.UHIGH=2\nlavfi.signalstats.UMAX=11\nlavfi.signalstats.VMIN=0\nlavfi.signalstats.VLOW=0\nlavfi.signalstats.VAVG=0.301794\nlavfi.signalstats.VHIGH=2\nlavfi.signalstats.VMAX=3\nlavfi.signalstats.SATMIN=173\nlavfi.signalstats.SATLOW=178\nlavfi.signalstats.SATAVG=180.364\nlavfi.signalstats.SATHIGH=181\nlavfi.signalstats.SATMAX=181\nlavfi.signalstats.HUEMED=45\nlavfi.signalstats.HUEAVG=44.8832\nlavfi.signalstats.YDIF=1.03694\nlavfi.signalstats.UDIF=0.242911\nlavfi.signalstats.VDIF=0.215374\nlavfi.signalstats.YBITDEPTH=6\nlavfi.signalstats.UBITDEPTH=4\nlavfi.signalstats.VBITDEPTH=2\n",
       "rc": 0,
-      "secs": 92.7,
+      "secs": 3.5,
       "timed_out": false,
       "truncated": false
     },
@@ -85,7 +85,7 @@
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/day01/v1/final-9x16.mp4",
         "-an",
         "-filter_complex",
-        "fps=30,select='(((((((((eq(n,0)+eq(n,1))+(eq(n,2)+eq(n,3)))+((eq(n,4)+eq(n,5))+(eq(n,6)+eq(n,7))))+(((eq(n,8)+eq(n,9))+(eq(n,10)+eq(n,39)))+((eq(n,40)+eq(n,41))+(eq(n,75)+eq(n,76)))))+((((eq(n,77)+eq(n,78))+(eq(n,79)+eq(n,82)))+((eq(n,83)+eq(n,86))+(eq(n,87)+eq(n,89))))+(((eq(n,90)+eq(n,92))+(eq(n,93)+eq(n,94)))+((eq(n,95)+eq(n,96))+(eq(n,97)+eq(n,99))))))+(((((eq(n,100)+eq(n,106))+(eq(n,107)+eq(n,108)))+((eq(n,110)+eq(n,111))+(eq(n,113)+eq(n,114))))+(((eq(n,117)+eq(n,118))+(eq(n,119)+eq(n,120)))+((eq(n,123)+eq(n,124))+(eq(n,125)+eq(n,128)))))+((((eq(n,129)+eq(n,130))+(eq(n,131)+eq(n,137)))+((eq(n,138)+eq(n,141))+(eq(n,142)+eq(n,143))))+(((eq(n,144)+eq(n,147))+(eq(n,148)+eq(n,154)))+((eq(n,155)+eq(n,158))+(eq(n,159)+eq(n,198)))))))+((((((eq(n,199)+eq(n,209))+(eq(n,210)+eq(n,211)))+((eq(n,212)+eq(n,215))+(eq(n,216)+eq(n,219))))+(((eq(n,220)+eq(n,222))+(eq(n,223)+eq(n,225)))+((eq(n,226)+eq(n,227))+(eq(n,228)+eq(n,229)))))+((((eq(n,232)+eq(n,233))+(eq(n,235)+eq(n,236)))+((eq(n,239)+eq(n,240))+(eq(n,243)+eq(n,244))))+(((eq(n,246)+eq(n,247))+(eq(n,250)+eq(n,251)))+((eq(n,252)+eq(n,253))+(eq(n,256)+eq(n,257))))))+(((((eq(n,259)+eq(n,260))+(eq(n,263)+eq(n,264)))+((eq(n,267)+eq(n,268))+(eq(n,270)+eq(n,271))))+(((eq(n,274)+eq(n,275))+(eq(n,280)+eq(n,281)))+((eq(n,298)+eq(n,299))+(eq(n,300)+eq(n,301)))))+((((eq(n,302)+eq(n,304))+(eq(n,305)+eq(n,307)))+((eq(n,308)+eq(n,313))+(eq(n,314)+eq(n,326))))+(((eq(n,327)+eq(n,328))+(eq(n,334)+eq(n,335)))+((eq(n,364)+eq(n,365))+(eq(n,366)+eq(n,367))))))))+(((((((eq(n,368)+eq(n,371))+(eq(n,372)+eq(n,373)))+((eq(n,374)+eq(n,377))+(eq(n,378)+eq(n,383))))+(((eq(n,384)+eq(n,440))+(eq(n,441)+eq(n,448)))+((eq(n,449)+eq(n,450))+(eq(n,451)+eq(n,452)))))+((((eq(n,454)+eq(n,455))+(eq(n,457)+eq(n,458)))+((eq(n,459)+eq(n,460))+(eq(n,461)+eq(n,462))))+(((eq(n,463)+eq(n,464))+(eq(n,468)+eq(n,469)))+((eq(n,470)+eq(n,471))+(eq(n,472)+eq(n,474))))))+(((((eq(n,475)+eq(n,477))+(eq(n,478)+eq(n,479)))+((eq(n,480)+eq(n,481))+(eq(n,482)+eq(n,485))))+(((eq(n,486)+eq(n,494))+(eq(n,495)+eq(n,496)))+((eq(n,499)+eq(n,500))+(eq(n,502)+eq(n,503)))))+((((eq(n,505)+eq(n,506))+(eq(n,513)+eq(n,514)))+((eq(n,515)+eq(n,516))+(eq(n,519)+eq(n,520))))+(((eq(n,526)+eq(n,527))+(eq(n,529)+eq(n,530)))+((eq(n,533)+eq(n,534))+(eq(n,535)+eq(n,536)))))))+((((((eq(n,537)+eq(n,538))+(eq(n,540)+eq(n,541)))+((eq(n,546)+eq(n,547))+(eq(n,567)+eq(n,568))))+(((eq(n,573)+eq(n,574))+(eq(n,575)+eq(n,576)))+((eq(n,577)+eq(n,578))+(eq(n,579)+eq(n,581)))))+((((eq(n,582)+eq(n,583))+(eq(n,584)+eq(n,585)))+((eq(n,586)+eq(n,588))+(eq(n,589)+eq(n,592))))+(((eq(n,593)+eq(n,594))+(eq(n,595)+eq(n,598)))+((eq(n,599)+eq(n,600))+(eq(n,601)+eq(n,602))))))+(((((eq(n,605)+eq(n,606))+(eq(n,608)+eq(n,609)))+((eq(n,611)+eq(n,612))+(eq(n,614)+eq(n,615))))+(((eq(n,618)+eq(n,619))+(eq(n,622)+eq(n,623)))+((eq(n,624)+eq(n,625))+(eq(n,628)+eq(n,629)))))+((((eq(n,631)+eq(n,632))+(eq(n,635)+eq(n,636)))+((eq(n,638)+eq(n,639))+(eq(n,642)+eq(n,643))))+(((eq(n,646)+eq(n,647))+(eq(n,649)+eq(n,650)))+((eq(n,652)+eq(n,653))+(eq(n,654)+eq(n,655)))))))))+((((((((eq(n,656))))))))))',split[a][b];[a]scale=108:192,format=yuv444p[small];[b]scale=540:960:flags=area,format=gray[large]",
+        "fps=30,select='((((((((eq(n,0)+eq(n,1))+(eq(n,2)+eq(n,3)))+((eq(n,4)+eq(n,5))+(eq(n,6)+eq(n,7))))+(((eq(n,8)+eq(n,9))+(eq(n,10)+eq(n,39)))+((eq(n,40)+eq(n,41))+(eq(n,75)+eq(n,76)))))+((((eq(n,77)+eq(n,78))+(eq(n,79)+eq(n,82)))+((eq(n,83)+eq(n,86))+(eq(n,87)+eq(n,89))))+(((eq(n,90)+eq(n,92))+(eq(n,93)+eq(n,94)))+((eq(n,95)+eq(n,96))+(eq(n,97)+eq(n,99))))))+(((((eq(n,100)+eq(n,106))+(eq(n,107)+eq(n,108)))+((eq(n,110)+eq(n,111))+(eq(n,113)+eq(n,114))))+(((eq(n,117)+eq(n,118))+(eq(n,119)+eq(n,120)))+((eq(n,123)+eq(n,124))+(eq(n,125)+eq(n,128)))))+((((eq(n,129)+eq(n,130))+(eq(n,131)+eq(n,137)))+((eq(n,138)+eq(n,141))+(eq(n,142)+eq(n,143))))+(((eq(n,144)+eq(n,147))+(eq(n,148)+eq(n,154)))+((eq(n,155)+eq(n,158))+(eq(n,159)+eq(n,198)))))))+((((((eq(n,199)+eq(n,209))+(eq(n,210)+eq(n,211)))+((eq(n,212)+eq(n,215))+(eq(n,216)+eq(n,219))))+(((eq(n,220)+eq(n,222))+(eq(n,223)+eq(n,225)))+((eq(n,226)+eq(n,227))+(eq(n,228)+eq(n,229)))))+((((eq(n,232)+eq(n,233))+(eq(n,235)+eq(n,236)))+((eq(n,239)+eq(n,240))+(eq(n,243)+eq(n,244))))+(((eq(n,246)+eq(n,247))+(eq(n,250)+eq(n,251)))+((eq(n,252)+eq(n,253))+(eq(n,256)+eq(n,257))))))+(((((eq(n,259)+eq(n,260))+(eq(n,263)+eq(n,264)))+((eq(n,267)+eq(n,268))+(eq(n,270)+eq(n,271))))+(((eq(n,274)+eq(n,275))+(eq(n,280)+eq(n,281)))+((eq(n,298)+eq(n,299))+(eq(n,300)+eq(n,301)))))+((((eq(n,302)+eq(n,304))+(eq(n,305)+eq(n,307)))+((eq(n,308)+eq(n,313))+(eq(n,314)+eq(n,326))))+(((eq(n,327)+eq(n,328))+(eq(n,334)+eq(n,335)))+((eq(n,364)+eq(n,365))+(eq(n,366)+eq(n,367))))))))+(((((((eq(n,368)+eq(n,371))+(eq(n,372)+eq(n,373)))+((eq(n,374)+eq(n,377))+(eq(n,378)+eq(n,383))))+(((eq(n,384)+eq(n,440))+(eq(n,441)+eq(n,448)))+((eq(n,449)+eq(n,450))+(eq(n,451)+eq(n,452)))))+((((eq(n,454)+eq(n,455))+(eq(n,457)+eq(n,458)))+((eq(n,461)+eq(n,462))+(eq(n,463)+eq(n,464))))+(((eq(n,468)+eq(n,469))+(eq(n,470)+eq(n,471)))+((eq(n,472)+eq(n,474))+(eq(n,475)+eq(n,477))))))+(((((eq(n,478)+eq(n,479))+(eq(n,480)+eq(n,481)))+((eq(n,482)+eq(n,485))+(eq(n,486)+eq(n,494))))+(((eq(n,495)+eq(n,496))+(eq(n,499)+eq(n,500)))+((eq(n,502)+eq(n,503))+(eq(n,505)+eq(n,506)))))+((((eq(n,513)+eq(n,514))+(eq(n,515)+eq(n,516)))+((eq(n,519)+eq(n,520))+(eq(n,526)+eq(n,527))))+(((eq(n,529)+eq(n,530))+(eq(n,533)+eq(n,534)))+((eq(n,535)+eq(n,536))+(eq(n,537)+eq(n,538)))))))+((((((eq(n,540)+eq(n,541))+(eq(n,546)+eq(n,547)))+((eq(n,567)+eq(n,568))+(eq(n,573)+eq(n,574))))+(((eq(n,575)+eq(n,576))+(eq(n,577)+eq(n,578)))+((eq(n,579)+eq(n,581))+(eq(n,582)+eq(n,583)))))+((((eq(n,584)+eq(n,585))+(eq(n,586)+eq(n,588)))+((eq(n,589)+eq(n,592))+(eq(n,593)+eq(n,594))))+(((eq(n,595)+eq(n,598))+(eq(n,599)+eq(n,600)))+((eq(n,601)+eq(n,602))+(eq(n,605)+eq(n,606))))))+(((((eq(n,608)+eq(n,609))+(eq(n,611)+eq(n,612)))+((eq(n,614)+eq(n,615))+(eq(n,618)+eq(n,619))))+(((eq(n,622)+eq(n,623))+(eq(n,624)+eq(n,625)))+((eq(n,628)+eq(n,629))+(eq(n,631)+eq(n,632)))))+((((eq(n,635)+eq(n,636))+(eq(n,638)+eq(n,639)))+((eq(n,641)+eq(n,642))+(eq(n,643)+eq(n,646))))+(((eq(n,647)+eq(n,649))+(eq(n,650)+eq(n,652)))+((eq(n,653)+eq(n,654))+(eq(n,655)+eq(n,656)))))))))',split[a][b];[a]scale=108:192,format=yuv444p[small];[b]scale=540:960:flags=area,format=gray[large]",
         "-map",
         "[small]",
         "-fps_mode",
@@ -94,33 +94,33 @@
         "yuv444p",
         "-f",
         "rawvideo",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-k048dqok/small.yuv",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-x09wgsyc/small.yuv",
         "-map",
         "[large]",
         "-fps_mode",
         "passthrough",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-k048dqok/frame-%04d.png"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-x09wgsyc/frame-%04d.png"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 128.5,
+      "secs": 8.8,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
         "tesseract",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-k048dqok/frames.txt",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-x09wgsyc/frames.txt",
         "stdout",
         "--psm",
         "11",
         "tsv"
       ],
-      "output_sha256": "1acf72247122da135b3f68ccd086fb28f9430e305a6d7af2ea357a5015754a57",
-      "output_tail": "ion as 467\nDetected 1 diacritics\nPage 253 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-k048dqok/frame-0254.png\nEstimating resolution as 471\nDetected 1 diacritics\nPage 254 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-k048dqok/frame-0255.png\nEstimating resolution as 471\nDetected 1 diacritics\nPage 255 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-k048dqok/frame-0256.png\nEstimating resolution as 253\nPage 256 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-k048dqok/frame-0257.png\nEstimating resolution as 251\nDetected 19 diacritics\n",
+      "output_sha256": "5768a31a7cb3f9ecbec6f296e220b2d616f81224da5c147d79e8e43ecfdd015e",
+      "output_tail": "ion as 467\nDetected 1 diacritics\nPage 252 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-x09wgsyc/frame-0253.png\nEstimating resolution as 471\nDetected 1 diacritics\nPage 253 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-x09wgsyc/frame-0254.png\nEstimating resolution as 471\nDetected 1 diacritics\nPage 254 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-x09wgsyc/frame-0255.png\nEstimating resolution as 253\nPage 255 : /var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d2-overlays-x09wgsyc/frame-0256.png\nEstimating resolution as 251\nDetected 19 diacritics\n",
       "rc": 0,
-      "secs": 86.9,
+      "secs": 43.5,
       "timed_out": false,
       "truncated": false
     }
@@ -140,8 +140,8 @@
   "points": 0,
   "proof": "`O/day01/v1/qc.json`, `edl.json`",
   "requirement": "Every cut sits in silence. No dead air over 0.6 s. `blackdetect` and `freezedetect` empty. No repeated take (text similarity under 0.8 between kept segments). A visible change at least every 4 s.",
-  "run_id": "verify-20261127T070008Z-6eca",
-  "seconds": 342.3,
+  "run_id": "verify-20261129T070009Z-4763",
+  "seconds": 59.5,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": false

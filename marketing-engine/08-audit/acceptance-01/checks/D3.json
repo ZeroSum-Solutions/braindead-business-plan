@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261127T070008Z-6eca)",
+  "actor": "engine verify (verify-20261129T070009Z-4763)",
   "artefacts": [],
   "blocker": "  File \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/D3.py\", line 513, in caption_parts;     import numpy as np; ModuleNotFoundError: No module named 'numpy'",
   "check_file": "08-audit/checks/D3.py",
-  "checked_at": "2026-11-27T07:28:01Z",
+  "checked_at": "2026-11-29T07:10:07Z",
   "code_gate": {
     "check_sha256": "a9250b089abd0041a4f9085dfd60852e50e99592f6fe0b56545d00d810620cf6",
     "core_ok": false,
@@ -29,12 +29,12 @@
         "16000",
         "-c:a",
         "pcm_s16le",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-fa4dj3d4/v1.wav"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-cgm2ooqo/v1.wav"
       ],
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 0,
-      "secs": 0.5,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -44,36 +44,36 @@
         "-m",
         "/Users/zero-suminc./.cache/high-frequency/weights/ggerganov/whisper.cpp/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo.bin",
         "-f",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-fa4dj3d4/v1.wav",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-cgm2ooqo/v1.wav",
         "-l",
         "en",
         "-otxt",
         "-of",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-fa4dj3d4/v1.w",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-cgm2ooqo/v1.w",
         "-np",
         "-nt"
       ],
-      "output_sha256": "9c6bc4d951de736c1b425508004f73fc611eed73c0ffc5a02e8d9f87ac77101f",
-      "output_tail": " works yet. We start anyway. Three friends. One company. We do. Not. Have a name yet. We are building it in public. One short video every day. This screen is our engine checking itself. Every line you see is real output from this machine. Today the plan is simple. Run every check. Then fix whatever breaks. What should we build next?\nread_audio_data: reading audio data from '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-fa4dj3d4/v1.wav' ...\nread_audio_data: trying to decode with miniaudio\noutput_txt: saving output to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-fa4dj3d4/v1.w.txt'\n",
+      "output_sha256": "ee046773b029e5627a1856c3867aa88b50e5f46554438d69275a321f07eea07b",
+      "output_tail": " works yet. We start anyway. Three friends. One company. We do. Not. Have a name yet. We are building it in public. One short video every day. This screen is our engine checking itself. Every line you see is real output from this machine. Today the plan is simple. Run every check. Then fix whatever breaks. What should we build next?\nread_audio_data: reading audio data from '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-cgm2ooqo/v1.wav' ...\nread_audio_data: trying to decode with miniaudio\noutput_txt: saving output to '/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-cgm2ooqo/v1.w.txt'\n",
       "rc": 0,
-      "secs": 4.1,
+      "secs": 3.4,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
-        "/Users/zero-suminc./.cache/uv/archive-v0/64XOd4Vo6xSAuo8b/bin/python",
+        "/Users/zero-suminc./.cache/uv/archive-v0/JQ0Gq9_4CuvoRGD-/bin/python",
         "-c",
         "import runpy,sys; worker,model,jobs,out=sys.argv[1:]; main=runpy.run_path(worker)['main']; main.__globals__['MODEL']=model; sys.argv=[worker,jobs,out]; raise SystemExit(main())",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/cut/ctc_worker.py",
         "/Users/zero-suminc./.cache/huggingface/hub/models--facebook--wav2vec2-base-960h/snapshots/22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-fa4dj3d4/v1.ctc.json",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-fa4dj3d4/v1.aligned.json"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-cgm2ooqo/v1.ctc.json",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/d3-cgm2ooqo/v1.aligned.json"
       ],
-      "output_sha256": "1fb1898d735367eb4f6edf27783f003ed5263f176cd4cfa3503b6a80a8e04233",
-      "output_tail": " 0/212 [00:00<?, ?it/s]\nLoading weights:   4%|▍         | 9/212 [00:00<00:02, 85.94it/s]\nLoading weights: 100%|██████████| 212/212 [00:00<00:00, 1755.06it/s]\n[transformers] \u001b[1mWav2Vec2ForCTC LOAD REPORT\u001b[0m from: /Users/zero-suminc./.cache/huggingface/hub/models--facebook--wav2vec2-base-960h/snapshots/22aad52d435eb6dbaf354bdad9b0da84ce7d6156\nKey                        | Status  | \n---------------------------+---------+-\nwav2vec2.masked_spec_embed | MISSING | \n\nNotes:\n- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n",
+      "output_sha256": "089bc75c3cf7b65f16ac095ab4f92e7bc852c479626d0ba30ae2d51bcbe8bf32",
+      "output_tail": "rently not supported in MacOs.\n\nLoading weights:   0%|          | 0/212 [00:00<?, ?it/s]\nLoading weights: 100%|██████████| 212/212 [00:00<00:00, 3052.29it/s]\n[transformers] \u001b[1mWav2Vec2ForCTC LOAD REPORT\u001b[0m from: /Users/zero-suminc./.cache/huggingface/hub/models--facebook--wav2vec2-base-960h/snapshots/22aad52d435eb6dbaf354bdad9b0da84ce7d6156\nKey                        | Status  | \n---------------------------+---------+-\nwav2vec2.masked_spec_embed | MISSING | \n\nNotes:\n- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n",
       "rc": 0,
-      "secs": 33.6,
+      "secs": 14.9,
       "timed_out": false,
       "truncated": false
     }
@@ -92,8 +92,8 @@
   "points": 0,
   "proof": "`O/day01/v1/qc.json`, `captions.vtt`",
   "requirement": "Re-transcribing the render gives word error rate 2% or less against captions. Caption offset median 80 ms or less and p95 200 ms or less. No zero or negative cue. The last spoken sentence is covered. At most two displayed lines. Every caption box inside the safe zone in every sampled frame. Font 56 px or more. Contrast 4.5:1 or more.",
-  "run_id": "verify-20261127T070008Z-6eca",
-  "seconds": 39.3,
+  "run_id": "verify-20261129T070009Z-4763",
+  "seconds": 19.1,
   "status": "fail",
   "weight": 4,
   "would_pass_without_code_gate": false

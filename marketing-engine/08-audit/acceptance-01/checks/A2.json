@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261127T070008Z-6eca)",
+  "actor": "engine verify (verify-20261129T070009Z-4763)",
   "artefacts": [],
   "blocker": "CODE gate: the stored session has supplemental instructions after the review began",
   "check_file": "08-audit/checks/A2.py",
-  "checked_at": "2026-11-27T07:04:30Z",
+  "checked_at": "2026-11-29T07:04:22Z",
   "code_gate": {
     "check_sha256": "99dfa42ad2bf78febc37d91e016207686a6403ccc5727ec816cb3d11af77184f",
     "core_ok": false,
@@ -17,14 +17,14 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-rebuild-e_c1lrn3",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-rebuild-v8r80ock",
         "db",
         "scan"
       ],
       "output_sha256": "511df23785192fa905dac075c25c5864f1d4ead2002946baa0a166efd60b6a37",
       "output_tail": "{\n  \"audit_chain\": \"chain intact\",\n  \"files\": 39,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 1.5,
+      "secs": 1.3,
       "timed_out": false,
       "truncated": false
     },
@@ -32,14 +32,14 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-rebuild-e_c1lrn3",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-rebuild-v8r80ock",
         "db",
         "rebuild"
       ],
-      "output_sha256": "e711fa9c9c6ca70addcb648d6466c324fe33e4835fb1e6ac164b229aa1042c3d",
-      "output_tail": "\n      \"rehearsal\": 59\n    },\n    \"posts\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"renders\": {\n      \"live\": 0,\n      \"rehearsal\": 0\n    },\n    \"reviews\": {\n      \"live\": 1,\n      \"rehearsal\": 3\n    },\n    \"runs\": {\n      \"live\": 11132,\n      \"rehearsal\": 630\n    },\n    \"scripts\": {\n      \"live\": 45,\n      \"rehearsal\": 10\n    },\n    \"signals\": {\n      \"live\": 235,\n      \"rehearsal\": 133\n    },\n    \"specs\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"spend\": {\n      \"live\": 9,\n      \"rehearsal\": 1\n    },\n    \"trends\": {\n      \"live\": 129,\n      \"rehearsal\": 45\n    }\n  }\n}\n",
+      "output_sha256": "02114cd0245ad4fc75ac3e40918d45bcf2ea463ca6c5cd261982f506b8cd7bc8",
+      "output_tail": "\n      \"rehearsal\": 59\n    },\n    \"posts\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"renders\": {\n      \"live\": 0,\n      \"rehearsal\": 0\n    },\n    \"reviews\": {\n      \"live\": 1,\n      \"rehearsal\": 3\n    },\n    \"runs\": {\n      \"live\": 11411,\n      \"rehearsal\": 630\n    },\n    \"scripts\": {\n      \"live\": 45,\n      \"rehearsal\": 10\n    },\n    \"signals\": {\n      \"live\": 235,\n      \"rehearsal\": 133\n    },\n    \"specs\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"spend\": {\n      \"live\": 9,\n      \"rehearsal\": 1\n    },\n    \"trends\": {\n      \"live\": 129,\n      \"rehearsal\": 45\n    }\n  }\n}\n",
       "rc": 0,
-      "secs": 3.4,
+      "secs": 5.2,
       "timed_out": false,
       "truncated": false
     }
@@ -539,7 +539,7 @@
       "ok": true
     },
     {
-      "detail": "24 tables, 13106 live and 1244 rehearsal rows",
+      "detail": "24 tables, 13395 live and 1244 rehearsal rows",
       "name": "engine db rebuild recreates engine.sqlite with equal live and rehearsal counts",
       "ok": true
     },
@@ -569,7 +569,7 @@
       "ok": true
     },
     {
-      "detail": "ScanReport(table='creators', path='/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-oq526yut/data/creators.js",
+      "detail": "ScanReport(table='creators', path='/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-_fhjjuh9/data/creators.js",
       "name": "a planted torn last record is detected",
       "ok": true
     },
@@ -713,8 +713,8 @@
   "points": 0,
   "proof": "`A/checks/A2.json`, `data/`",
   "requirement": "JSONL tables exist for every table in SPEC 3.5 with schema validation. `engine db rebuild` recreates `data/engine.sqlite` from JSONL with equal row counts. Two concurrent writers produce no lost or torn row; a planted torn last record is quarantined. A repeated idempotency key writes once. Rehearsal rows sit in `data/_rehearsal/` and are excluded from live totals.",
-  "run_id": "verify-20261127T070008Z-6eca",
-  "seconds": 7.6,
+  "run_id": "verify-20261129T070009Z-4763",
+  "seconds": 9.0,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": true
