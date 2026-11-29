@@ -102,8 +102,12 @@ def value_errs(where, p, v):
     if isnum:
         if "minimum" in p and exact(v) < exact(p["minimum"]) or "maximum" in p and exact(v) > exact(p["maximum"]):
             e.append(f"{where}: default {v} outside [{p.get('minimum')}, {p.get('maximum')}]")
-        if "multipleOf" in p and (exact(v) / exact(p["multipleOf"])).denominator != 1:
-            e.append(f"{where}: default {v} not a multiple of {p['multipleOf']}")
+        if "multipleOf" in p:
+            m = p["multipleOf"]
+            if not (isinstance(m, int) and not isinstance(m, bool) or isinstance(m, float) and math.isfinite(m)) or exact(m) <= 0:
+                e.append(f"{where}: the schema's multipleOf {m!r} must be a number above 0")   # JSON Schema: strictly above 0; 0 would divide by zero
+            elif (exact(v) / exact(m)).denominator != 1:
+                e.append(f"{where}: default {v} not a multiple of {m}")
     if isinstance(v, str):
         if not p.get("minLength", 0) <= len(v) <= p.get("maxLength", 10 ** 9):
             e.append(f"{where}: default length {len(v)} outside the schema's length bounds")
@@ -247,18 +251,30 @@ def direct_rebrand(ctx, root, names, brand):
             a = snap_pair(ctx, base, brand_path, n, work, "a", at)
             b = snap_pair(ctx, chg, changed_path, n, work, "b", at)
             c = snap_pair(ctx, base, brand_path, n, work, "c", at)
-            t = snap_pair(ctx, base, brand_path, n, work, "t", at, ("--variant", TALL[n][0])) if n in TALL else None
-            return n, a, b, c, t
+            v = ("--variant", TALL[n][0]) if n in TALL else None
+            t = snap_pair(ctx, base, brand_path, n, work, "t", at, v) if v else None
+            tb = snap_pair(ctx, chg, changed_path, n, work, "tb", at, v) if v else None   # the variant with the accent changed
+            tc = snap_pair(ctx, base, brand_path, n, work, "tc", at, v) if v else None    # its control
+            return n, a, b, c, (t, tb, tc)
 
         with ThreadPoolExecutor(4) as ex:
             for n, a, b, c, t in ex.map(one, names):
                 res[n] = (a, b, c, t)
         for n in names:
-            a, b, c, t = res[n]
-            if n in TALL:   # the tall variant's saved frames get the same freshness test as the default frames
-                if not t:
+            a, b, c, tv = res[n]
+            if n in TALL:   # the tall variant gets the whole rebrand comparison too: changed, control, and its saved frames
+                t, tb, tc = tv
+                if not (t and tb and tc):
                     fails.append(f"{n}: the {TALL[n][0]} variant render failed")
                 else:
+                    tchg, tctl = [psnr(ctx, x, y) for x, y in zip(t, tb)], [psnr(ctx, x, y) for x, y in zip(t, tc)]
+                    if None in tchg or None in tctl:
+                        fails.append(f"{n}: a {TALL[n][0]} variant frame compare failed")
+                    else:
+                        if not any(tchg[i] < 60 for i in (2, 4)):
+                            fails.append(f"{n}: changing the accent changed no {TALL[n][0]} variant frame (psnr {tchg})")
+                        if not all(x == float("inf") for x in tctl):
+                            fails.append(f"{n}: the {TALL[n][0]} variant control render differs from its baseline (psnr {tctl})")
                     for pct, fresh in zip((0, 25, 50, 75, 100), t):
                         saved = root / n / f"{TALL[n][2]}-{pct:03d}.png"
                         sp = psnr(ctx, saved, fresh) if saved.is_file() else None
@@ -1101,6 +1117,40 @@ def motion_scan(text, brand, ctx):
         checklib.rmtree(work)
 
 
+def footage_grid(root, stage, names=None):
+    """Problems with the footage blocks' mount contract, read from block.html and the staged host. Every name in FOOTAGE
+    (or `names`) is judged: one that is missing from the tree or from the stage fails, it is never skipped. Each block must
+    declare data-fps=30 on #root; its staged host must run at 30 fps with the slot at a finite, non-negative start on a whole frame."""
+    grid = []
+    for n in FOOTAGE if names is None else names:
+        bh = root / n / "block.html"
+        if not bh.is_file():
+            grid.append(f"{n}: block.html is missing")
+            continue
+        tag = re.search(r'<div\s[^>]*\bid="root"[^>]*>', re.sub(r"<!--.*?-->", "", bh.read_text(), flags=re.S))
+        fps = re.search(r'\bdata-fps="([^"]*)"', tag.group(0)) if tag else None
+        if not fps or fps.group(1) != str(FPS):
+            grid.append(f"{n}: #root does not declare data-fps=\"{FPS}\"")
+        host = stage / n / "index.html"
+        if not host.is_file():
+            grid.append(f"{n}: not staged (no {host.name} under {stage.name})")
+            continue
+        ht = host.read_text()
+        main = re.search(r'<div id="main"[^>]*>', ht)
+        slot = re.search(r'<div id="slot"[^>]*>', ht)
+        mf = re.search(r'\bdata-fps="([^"]*)"', main.group(0)) if main else None
+        ss = re.search(r'\bdata-start="([^"]*)"', slot.group(0)) if slot else None
+        try:
+            start = float(ss.group(1)) if ss else None
+            aligned = (start is not None and math.isfinite(start) and start >= 0 and start * FPS < 2 ** 40
+                       and abs(start * FPS - round(start * FPS)) < 1e-6)
+        except (ValueError, OverflowError):
+            aligned = False
+        if not mf or mf.group(1) != str(FPS) or not aligned:
+            grid.append(f"{n}: the staged host is not {FPS} fps with the slot at a finite start >= 0 on a whole frame (fps {mf and mf.group(1)}, start {ss and ss.group(1)})")
+    return grid
+
+
 def run(ctx):
     parts = []
     root = ctx.path(M)
@@ -1157,27 +1207,18 @@ def run(ctx):
             c = scratch_sh(ctx, work, ["npx", "--yes", HF, "check", str(stage / n), "--no-cache"], timeout=240)
             if not st.ok or not (stage / n).is_dir() or not c.ok or "outside_safe_zone" in c.out:
                 fails.append(f"{n} (exit {c.rc})")
-        grid = []
-        for n in [x for x in audited if x in FOOTAGE]:
-            tag = re.search(r'<div\s[^>]*\bid="root"[^>]*>', re.sub(r"<!--.*?-->", "", (root / n / "block.html").read_text(), flags=re.S))
-            fps = re.search(r'\bdata-fps="([^"]*)"', tag.group(0)) if tag else None
-            if not fps or fps.group(1) != str(FPS):
-                grid.append(f"{n}: #root does not declare data-fps=\"{FPS}\"")
-            host = stage / n / "index.html"
-            ht = host.read_text() if host.is_file() else ""
-            main = re.search(r'<div id="main"[^>]*>', ht)
-            slot = re.search(r'<div id="slot"[^>]*>', ht)
-            mf = re.search(r'\bdata-fps="([^"]*)"', main.group(0)) if main else None
-            ss = re.search(r'\bdata-start="([^"]*)"', slot.group(0)) if slot else None
-            try:
-                aligned = ss is not None and abs(float(ss.group(1)) * FPS - round(float(ss.group(1)) * FPS)) < 1e-6
-            except ValueError:
-                aligned = False
-            if not mf or mf.group(1) != str(FPS) or not aligned:
-                grid.append(f"{n}: the staged host is not {FPS} fps with the slot on a whole frame (fps {mf and mf.group(1)}, start {ss and ss.group(1)})")
+        # the variants that render at their own canvas (presenter-split --variant tall, 1080x1920) get the same live layout check
+        tall_stage, tall_n = work / "stage-tall", [n for n in audited if n in TALL]
+        for n in tall_n:
+            stt = scratch_sh(ctx, work, [str(ctx.path(MB)), "stage", "--root", str(copy), "--stage", str(tall_stage), "--brand", brand_path,
+                                         "--only", n, "--variant", TALL[n][0]], timeout=240)
+            c = scratch_sh(ctx, work, ["npx", "--yes", HF, "check", str(tall_stage / n), "--no-cache"], timeout=240)
+            if not stt.ok or not (tall_stage / n).is_dir() or not c.ok or "outside_safe_zone" in c.out:
+                fails.append(f"{n} --variant {TALL[n][0]} (exit {c.rc})")
+        grid = footage_grid(root, stage) + footage_grid(root, tall_stage, list(TALL))
         parts.append((f"the footage blocks declare data-fps={FPS} and mb mounts them on a {FPS} fps host at a whole-frame start (read here)", not grid, "; ".join(grid[:3])))
-        parts.append((f"npx {HF} check passes for every block, run here on a scratch stage (no outside_safe_zone finding)", bool(names) and st.ok and not fails,
-                      f"{len(audited) - len(fails)} of {len(audited)} pass; failed {fails[:4]}"))
+        parts.append((f"npx {HF} check passes for every block and for presenter-split's tall variant, run here on a scratch stage (no outside_safe_zone finding)",
+                      bool(names) and st.ok and not fails, f"{len(audited) + len(tall_n) - len(fails)} of {len(audited) + len(tall_n)} pass; failed {fails[:4]}"))
         for sub in ("lint-motion", "lint-copy", "validate"):
             c = scratch_sh(ctx, work, [str(ctx.path(MB)), sub], timeout=120)
             parts.append((f"mb {sub} passes", c.ok and "PASS" in c.out, c.out.strip().splitlines()[-1][:120] if c.out.strip() else ""))
