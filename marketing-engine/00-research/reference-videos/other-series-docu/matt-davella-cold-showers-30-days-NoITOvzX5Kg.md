@@ -1,7 +1,7 @@
 # Matt D'Avella - "I took cold showers for 30 days. Here's what I learned." (YouTube Short)
 
 Study only. Local and private. Techniques are reusable; the content, footage, music and graphics are not.
-Rights line: input = third-party YouTube Short, source = youtube.com via yt-dlp, licence = none (study copy, never republished). Key frames are small stills kept in this private repo for reference only. The full video is in `../media/` (git-ignored).
+Rights line: input = third-party YouTube Short, source = youtube.com via yt-dlp, licence = none (study copy, never republished). Key frames are small stills kept on the local machine only (git-ignored, never committed). The full video is in `../media/` (git-ignored).
 
 Content note: the clip is built on shirtless, body-forward footage and clips of other people. We take the editing method only. ZAB footage is a founder at a desk with a phone; the "body in water" content is not copied.
 

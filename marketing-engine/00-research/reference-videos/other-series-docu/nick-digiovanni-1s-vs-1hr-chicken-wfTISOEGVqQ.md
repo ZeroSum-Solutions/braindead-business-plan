@@ -1,7 +1,7 @@
 # Nick DiGiovanni - "1 Second vs 1 Hour Chicken" (YouTube Short)
 
 Study only. Local and private. Techniques are reusable; the content, footage, graphics and the third-party reaction cutout are not.
-Rights line: input = third-party YouTube Short, source = youtube.com via yt-dlp, licence = none (study copy, never republished). Key frames are small stills kept in this private repo for reference only. The full video is in `../media/wfTISOEGVqQ.mp4` (git-ignored).
+Rights line: input = third-party YouTube Short, source = youtube.com via yt-dlp, licence = none (study copy, never republished). Key frames are small stills kept on the local machine only (git-ignored, never committed). The full video is in `../media/wfTISOEGVqQ.mp4` (git-ignored).
 
 ## Source and real metadata (yt-dlp `info.json`, fetched 2026-11-19)
 | Field | Value |
