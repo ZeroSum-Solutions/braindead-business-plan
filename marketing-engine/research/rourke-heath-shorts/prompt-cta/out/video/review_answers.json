@@ -1,0 +1,691 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-7.88",
+   "label_probs": {
+    "ai_video": 0.8,
+    "live_action": 0.2
+   },
+   "image_source": "photo",
+   "evidence": [
+    "POV iPhone street footage where a tossed object assembles into a red supercar: parts fly in with no physical rig",
+    "Monospace shot-script types on above the clip",
+    "Arched webcam card and 'How to make AI transitions' pill below"
+   ],
+   "description": "Typed prompt on black, AI transition of a toy into a red supercar on a London street, title pill, presenter in an arched webcam card.",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on an impossible transition with the prompt typing above it"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Rourke Heath",
+    "emotion": "excited",
+    "intensity": "high",
+    "face": "mouth wide open, eyebrows up on the first word",
+    "body": "leans in, points",
+    "arc": [],
+    "voice": "fast, energetic",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "mouth wide open and eyebrows raised on the first word, then leans in and points"
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "7.88-19.12",
+   "label_probs": {
+    "ai_video": 0.8,
+    "live_action": 0.2
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Living room with a headset; floor and room dissolve to black, then a jungle grows around him"
+   ],
+   "description": "AI transition: living room dissolves to black and becomes a jungle; prompt text updates above.",
+   "narrative": {
+    "role": "proof",
+    "point": "Second demo: the room disappears"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "19.12-25.17",
+   "label_probs": {
+    "ai_video": 0.85,
+    "live_action": 0.15
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Watch projects a cyan hologram, dinosaurs appear in a car park"
+   ],
+   "description": "AI transition: smartwatch hologram, then life-size dinosaurs around him.",
+   "narrative": {
+    "role": "proof",
+    "point": "Third demo: hologram to dinosaurs"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "25.17-27.33",
+   "label_probs": {
+    "screen_capture": 0.6,
+    "live_action": 0.4
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Phone camera recording UI with red record button and 'Record your video' label"
+   ],
+   "description": "'Record your video' card showing a phone recording of him in the living room.",
+   "narrative": {
+    "role": "info",
+    "point": "Step 1: record yourself"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "27.33-31.17",
+   "label_probs": {
+    "code_render": 0.6,
+    "ai_video": 0.4
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "Labelled cards 'Screenshot' and 'AI' (motorbike in the same room), then 'First Frame' / 'Last Frame'"
+   ],
+   "description": "Card animation: screenshot frame above an AI-generated last frame with a motorbike.",
+   "narrative": {
+    "role": "info",
+    "point": "Step 2: screenshot, then make an AI last frame"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "31.17-49.92",
+   "label_probs": {
+    "screen_capture": 0.55,
+    "code_render": 0.45
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "First/last frame upload UI with 'AI Video' dropdown",
+    "Prompt document",
+    "Edit timeline with 'iPhone Footage' and 'AI Video' clips; 'Comment \"AI\"' caption from about 46 s"
+   ],
+   "description": "Tool UI cards, prompt doc, then the edit timeline joining iPhone footage and the AI clip; 'Comment \"AI\"' caption appears.",
+   "narrative": {
+    "role": "cta",
+    "point": "Step 3: generate, stitch, then the keyword CTA"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "49.92-52.42",
+   "label_probs": {
+    "code_render": 0.9,
+    "static_hold": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "White PDF pages fold open in a 3D page-turn on dark background with 'Comment \"AI\"' below"
+   ],
+   "description": "Animated PDF of the prompts with a page-fold, 'Comment \"AI\"' caption, webcam card below.",
+   "narrative": {
+    "role": "cta",
+    "point": "Show the free PDF behind the comment keyword"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "Fixed webcam/front camera in an arched-top card; iPhone footage as the base for AI transitions",
+   "gear_guess": "Webcam or phone with a dynamic mic in frame"
+  },
+  "lighting": {
+   "lighting_overall": "Soft daylight in a home office"
+  },
+  "grade": {
+   "grade_overall": "Natural; AI clips grey-daylight London then saturated jungle"
+  },
+  "editing": {
+   "editing": "Stacked layers: typed prompt, result clip, title pill, webcam; card-style UI steps on a dark grid"
+  },
+  "format": {
+   "format": "Vertical 9:16 AI-tool tutorial, 52.5 s"
+  }
+ },
+ "story": {
+  "summary": "Three-layer stack tutorial: typed shot-script prompt on top, the AI transition result in the middle, arched webcam card at the bottom; ends on a 'Comment \"AI\"' keyword CTA with a prompt PDF.",
+  "hook": "0 s: shot-script text types on ('SHOT (00:00-00:04) - POV Walk / The Drop ... EFFECT: Handheld POV + natural camera bob + slow motion release'), a POV hand tosses a small object on a London street, and he opens with 'I've just spent the last 48 hours playing with this new AI video model'. By 5-7 s the object has assembled into a red supercar.",
+  "highlights": [
+   "0-25 s three AI transition demos back to back (supercar 0-8 s, room dissolves to jungle 8-19 s, watch hologram to dinosaurs 19-25 s) before any instruction",
+   "Prompt text types on above each clip: the viewer reads the recipe while watching the result",
+   "25-45 s method as labelled cards: 'Record your video', 'Screenshot', 'First Frame' / 'Last Frame', then an edit timeline labelled 'iPhone Footage' and 'AI Video'",
+   "about 46-52 s keyword CTA: 'Comment \"AI\"' caption plus an animated PDF of the prompts; spoken 'type AI in the comments and I'll send you the links'"
+  ]
+ },
+ "narration": {
+  "type": "human",
+  "note": "He talks to camera in the arched webcam card from 0 s ('I've just spent the last 48 hours...'); mouth shapes change in sync (10 fps crop 0-2 s), big open-mouth expression on the first word."
+ },
+ "cast": {
+  "style": "Dark UI with monospace typed prompt, photoreal AI-on-iPhone transitions, rounded labelled cards on a dark grid.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "",
+    "kind": "",
+    "look": "",
+    "role": "",
+    "voice": "",
+    "shots": []
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "",
+    "when": "",
+    "look": "",
+    "shots": []
+   }
+  ],
+  "props": [
+   {
+    "name": "",
+    "note": "",
+    "shots": []
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   },
+   {
+    "id": "text_081",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

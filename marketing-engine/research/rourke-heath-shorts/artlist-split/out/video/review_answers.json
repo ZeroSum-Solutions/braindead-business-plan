@@ -1,0 +1,725 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-18.10",
+   "label_probs": {
+    "ai_video": 0.8,
+    "code_render": 0.2
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "Gold casino scenes morph into each other (chip, roulette ball, dice) with AI first/last-frame transitions; no physical camera cut",
+    "Start Frame / End Frame thumbnails and a coloured edit timeline sit on top as composited cards",
+    "Webcam card of the presenter composited at the bottom throughout"
+   ],
+   "description": "0-15 s: AI casino montage (poker player, chip toss, roulette, dice, gold 'Artlist AI Toolkit' dice) with Start/End frame cards and an edit timeline overlaid; presenter in a rounded webcam card at the bottom points up and reacts silently.",
+   "narrative": {
+    "role": "hook",
+    "point": "Show the finished AI result first, before any instruction"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Rourke Heath",
+    "emotion": "curious",
+    "intensity": "mid",
+    "face": "looks at camera, smiles, then hand on chin",
+    "body": "points up with both index fingers at 0-1 s, then rests chin on hand",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "points up with both index fingers, then rests his chin on his hand while watching"
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "18.10-20.23",
+   "label_probs": {
+    "screen_capture": 0.7,
+    "code_render": 0.3
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real Artlist web UI with thumbnails inside a floating card",
+    "Purple brand gradient background behind the card (added in edit)"
+   ],
+   "description": "Artlist home page screenshot floats as a card on a purple gradient; webcam card below, presenter talking.",
+   "narrative": {
+    "role": "context",
+    "point": "Name the tool and show its home page"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "20.23-20.67",
+   "label_probs": {
+    "code_render": 0.6,
+    "screen_capture": 0.4
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Yellow Artlist wordmark on purple gradient, then UI nav pill over a collage of AI images"
+   ],
+   "description": "Brief Artlist logo card then the AI Toolkit nav over an AI image collage.",
+   "narrative": {
+    "role": "info",
+    "point": "Brand card, then the generate menu"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "20.67-22.50",
+   "label_probs": {
+    "screen_capture": 0.6,
+    "code_render": 0.4
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Motion-blurred scroll through a grid of generated images",
+    "UI prompt box at bottom"
+   ],
+   "description": "Fast vertical scroll of an image gallery with heavy motion blur, prompt box visible; webcam card below.",
+   "narrative": {
+    "role": "info",
+    "point": "Fast scroll through example outputs"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "22.50-25.77",
+   "label_probs": {
+    "screen_capture": 0.75,
+    "code_render": 0.25
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Readable model list: Artlist Original 1.0, Nano Banana, Imagen 4.0 Ultra, Kling O1 Image, with prices"
+   ],
+   "description": "Model picker list from the tool, scaled into the top panel; presenter explains below.",
+   "narrative": {
+    "role": "info",
+    "point": "Pick the image model"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "25.77-29.00",
+   "label_probs": {
+    "code_render": 0.6,
+    "still_motion": 0.4
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "Grid of AI casino stills under an 'Artlist Original 1.0' label laid out as cards",
+    "'Nano Banana Pro' card with the presenter's own face photo and a green plus"
+   ],
+   "description": "Generated casino image grid on black, then a Nano Banana Pro card with his face photo being added.",
+   "narrative": {
+    "role": "proof",
+    "point": "Show the generated stills and the face-insert step"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "29.00-44.53",
+   "label_probs": {
+    "code_render": 0.7,
+    "ai_video": 0.3
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean redrawn UI on black: image/video toggle with a hand cursor, 'Kling 2.5 Turbo Pro' pill, two frame thumbnails with a swap arrow",
+    "PDF document mock-up with 'Artlist AI Toolkit' header",
+    "AI casino clip plays under the frame pair at 41-44 s"
+   ],
+   "description": "Motion-graphic recreation of the UI on black: PDF of prompts, image/video toggle clicked by a cursor icon, Kling 2.5 Turbo Pro first/last frame pair, then the resulting AI clip; webcam card below.",
+   "narrative": {
+    "role": "cta",
+    "point": "Offer the free prompt PDF, then show the video step"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "One webcam/phone setup: frontal medium close-up, window behind, rounded-top card at the bottom of a 9:16 frame",
+   "gear_guess": "Front camera or webcam, fixed"
+  },
+  "lighting": {
+   "lighting_overall": "Soft daylight from windows behind and to the side; no visible key light"
+  },
+  "grade": {
+   "grade_overall": "Natural webcam; the AI panel carries warm gold casino grade"
+  },
+  "editing": {
+   "editing": "Split screen: top panel of AI video and motion-graphic UI cards, bottom webcam card; morph transitions between AI clips; no burned-in subtitles"
+  },
+  "format": {
+   "format": "Vertical 9:16 AI-tool tutorial, 44.6 s"
+  }
+ },
+ "story": {
+  "summary": "Split-screen AI-tool tutorial: a polished AI casino result plays in the top two thirds, the creator sits in a rounded webcam card at the bottom and then walks through the tool step by step.",
+  "hook": "0 s: the frame opens on the finished AI result (casino scene) with 'Start Frame / End Frame' cards and an edit timeline over it; he points up at it with both index fingers. No spoken words until about 15 s: music and the result carry the first 15 s.",
+  "highlights": [
+   "0-15 s result-first montage: Kling-style first/last-frame morphs (poker table, chip, roulette, dice, 'Artlist AI Toolkit' dice) prove the payoff before any instruction",
+   "Webcam card fixed at the bottom for all 44.6 s: face stays on screen while the top panel changes about every 1.5 s",
+   "29-44 s UI is redrawn as clean motion-graphic cards on black (buttons, cursor, model pill), not raw screen recording",
+   "33-35 s lead magnet: a PDF of the prompts is promised and shown"
+  ]
+ },
+ "narration": {
+  "type": "human",
+  "note": "Rourke Heath talks to camera in the webcam card from about 15 s; mouth shapes change in sync with speech at 16-18 s (10 fps crop). 0-15 s he only reacts silently (hand on chin, mouth closed at 5-7 s) under music."
+ },
+ "cast": {
+  "style": "Composite: AI-generated photoreal casino video (gold, high contrast, bokeh chandeliers) over black motion-graphic UI cards, plus a natural-light webcam card.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "",
+    "kind": "",
+    "look": "",
+    "role": "",
+    "voice": "",
+    "shots": []
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "",
+    "when": "",
+    "look": "",
+    "shots": []
+   }
+  ],
+  "props": [
+   {
+    "name": "",
+    "note": "",
+    "shots": []
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [
+   {
+    "id": "sticker_01",
+    "is_overlay": null,
+    "what": ""
+   },
+   {
+    "id": "sticker_02",
+    "is_overlay": null,
+    "what": ""
+   },
+   {
+    "id": "sticker_03",
+    "is_overlay": null,
+    "what": ""
+   },
+   {
+    "id": "sticker_04",
+    "is_overlay": null,
+    "what": ""
+   },
+   {
+    "id": "sticker_05",
+    "is_overlay": null,
+    "what": ""
+   },
+   {
+    "id": "sticker_06",
+    "is_overlay": null,
+    "what": ""
+   }
+  ],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   },
+   {
+    "id": "text_081",
+    "kind": ""
+   },
+   {
+    "id": "text_082",
+    "kind": ""
+   },
+   {
+    "id": "text_083",
+    "kind": ""
+   },
+   {
+    "id": "text_084",
+    "kind": ""
+   },
+   {
+    "id": "text_085",
+    "kind": ""
+   },
+   {
+    "id": "text_086",
+    "kind": ""
+   },
+   {
+    "id": "text_087",
+    "kind": ""
+   },
+   {
+    "id": "text_088",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_089",
+    "kind": ""
+   },
+   {
+    "id": "text_090",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}
