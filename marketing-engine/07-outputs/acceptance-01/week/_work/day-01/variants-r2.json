@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "One shop for solo sellers.",
+      "type": "number"
+    },
+    {
+      "text": "One place to start and run.",
+      "type": "number"
+    },
+    {
+      "text": "Where does a solo seller start?",
+      "type": "question"
+    },
+    {
+      "text": "Selling online alone is a lot.",
+      "type": "relatable"
+    },
+    {
+      "text": "Solo sellers do everything themselves.",
+      "type": "relatable"
+    },
+    {
+      "text": "We're building this for solo sellers.",
+      "type": "reveal"
+    },
+    {
+      "text": "Too many tools, one seller.",
+      "type": "contrarian"
+    },
+    {
+      "text": "What if one shop ran it?",
+      "type": "question"
+    },
+    {
+      "text": "Can AI run a solo business?",
+      "type": "question"
+    },
+    {
+      "text": "We haven't proven this yet.",
+      "type": "confession"
+    },
+    {
+      "text": "I'm still building this.",
+      "type": "confession"
+    },
+    {
+      "text": "Your website is only one piece.",
+      "type": "contrarian"
+    },
+    {
+      "text": "A website alone isn't a business.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Start and run, in one place.",
+      "type": "reveal"
+    },
+    {
+      "text": "Marketing, video, websites, one canvas.",
+      "type": "reveal"
+    },
+    {
+      "text": "The canvas handles marketing, video, websites.",
+      "type": "reveal"
+    },
+    {
+      "text": "Your knowledge is the product.",
+      "type": "relatable"
+    },
+    {
+      "text": "You sell what you know.",
+      "type": "relatable"
+    },
+    {
+      "text": "Whatever you sell, same shape.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Online businesses share one shape.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We're not picking one niche.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Does AI recommend your business?",
+      "type": "question"
+    },
+    {
+      "text": "Who does AI recommend?",
+      "type": "question"
+    },
+    {
+      "text": "Not featured by AI yet?",
+      "type": "stakes"
+    },
+    {
+      "text": "We're studying businesses AI recommends.",
+      "type": "reveal"
+    },
+    {
+      "text": "We're reverse-engineering what AI recommends.",
+      "type": "reveal"
+    },
+    {
+      "text": "Solo sellers need back-end systems too.",
+      "type": "stakes"
+    },
+    {
+      "text": "We build websites, now the rest.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "We already build websites.",
+      "type": "reveal"
+    },
+    {
+      "text": "Running alone means doing everything.",
+      "type": "relatable"
+    },
+    {
+      "text": "You're the whole team.",
+      "type": "relatable"
+    },
+    {
+      "text": "Starting is one job, running another.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Start it and run it, together.",
+      "type": "reveal"
+    },
+    {
+      "text": "What does a solo seller need?",
+      "type": "question"
+    },
+    {
+      "text": "Can one shop replace the stack?",
+      "type": "question"
+    },
+    {
+      "text": "We're building it on AI.",
+      "type": "reveal"
+    },
+    {
+      "text": "Run your business on AI.",
+      "type": "reveal"
+    },
+    {
+      "text": "Selling online alone, with AI.",
+      "type": "reveal"
+    },
+    {
+      "text": "This is for solo sellers.",
+      "type": "reveal"
+    },
+    {
+      "text": "Service or product, same shop.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Not just a website builder.",
+      "type": "contrarian"
+    },
+    {
+      "text": "A website is where we started.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Websites first, now the whole business.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Websites came first, business next.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Will AI recommend you someday?",
+      "type": "question"
+    },
+    {
+      "text": "Marketing, video, websites: no separate tools.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Our first prospect does interior design.",
+      "type": "reveal"
+    },
+    {
+      "text": "One shop, whatever you sell.",
+      "type": "number"
+    },
+    {
+      "text": "Whatever you sell, start here.",
+      "type": "reveal"
+    },
+    {
+      "text": "Starting and running shouldn't be separate.",
+      "type": "contrarian"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_e91eb846afb8ae45a129",
+      "hook_type": "reveal",
+      "similarity": 0.5296,
+      "source_url": "https://www.youtube.com/watch?v=G2tBWRHif6Q",
+      "text": "Start your business through Stan."
+    },
+    {
+      "hook_id": "hok_88498642320d49af9615",
+      "hook_type": "question",
+      "similarity": 0.5152,
+      "source_url": "https://www.youtube.com/watch?v=pvl3z_GyU2Y",
+      "text": "What if you could use AI agents to manage your emails, organize your schedule, create content, and help run your entire business?"
+    },
+    {
+      "hook_id": "hok_85042699d512f2dd0f3a",
+      "hook_type": "reveal",
+      "similarity": 0.4865,
+      "source_url": "https://www.youtube.com/shorts/emdx7im23ao",
+      "text": "The easiest way to build AI agents for your business #shorts"
+    },
+    {
+      "hook_id": "hok_4278b90b5c884a761697",
+      "hook_type": "question",
+      "similarity": 0.4849,
+      "source_url": "https://www.youtube.com/watch?v=qF5il_9IwME",
+      "text": "Want to start freelancing?"
+    },
+    {
+      "hook_id": "hok_4f0e034660c53d6044e5",
+      "hook_type": "reveal",
+      "similarity": 0.4803,
+      "source_url": "https://www.youtube.com/watch?v=pvl3z_GyU2Y",
+      "text": "How To Build An AI Operating System For Your Life"
+    }
+  ]
+}

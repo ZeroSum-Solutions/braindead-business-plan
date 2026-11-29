@@ -1,12 +1,12 @@
 {
-  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "actor": "engine verify (verify-20261129T070009Z-4763)",
   "artefacts": [
     "07-outputs/acceptance-01/manifest.json",
     "07-outputs/acceptance-01/review.html"
   ],
-  "blocker": "every run folder under O has manifest.json: 25 run folders, 12 manifests; none in ['07-outputs/acceptance-01/learning/checks', '07-outputs/acceptance-01/product/capture', '07-outputs/acceptance-01/product/capture/dom', '07-outputs/acceptance-01/product/capture/shots']; every manifest has the required fields, typed and filled, and its digest matches: 07-outputs/acceptance-01/intel/manifest.json: ['tools empty']; 07-outputs/acceptance-01/intel/digest-manifest.json: ['tools empty']; 07-outputs/acceptance-01/learning/manifest.json: ['tools empty']; re-hashing all 365 listed files matches: 07-outputs/acceptance-01/email/manifest.json: send-proof.json hash differs; engine manifest verify on all 12 manifests: 07-outputs/acceptance-01/email/manifest.json: send-proof.json sha256 mismatch",
+  "blocker": "every run folder under O has manifest.json: 25 run folders, 12 manifests; none in ['07-outputs/acceptance-01/learning/checks', '07-outputs/acceptance-01/product/capture', '07-outputs/acceptance-01/product/capture/dom', '07-outputs/acceptance-01/product/capture/shots']; every manifest has the required fields, typed and filled, and its digest matches: 07-outputs/acceptance-01/intel/manifest.json: ['tools empty']; 07-outputs/acceptance-01/intel/digest-manifest.json: ['tools empty']; 07-outputs/acceptance-01/learning/manifest.json: ['tools empty']; re-hashing all 365 listed files matches: 07-outputs/acceptance-01/aeo/manifest.json: observations.jsonl hash differs; 07-outputs/acceptance-01/aeo/manifest.json: track-summary.json hash differs; 07-outputs/acceptance-01/email/manifest.json: send-proof.json hash differs; engine manifest verify on all 12 manifests: 07-outputs/acceptance-01/aeo/manifest.json: observations.jsonl sha256 mismatch; track-summary.json sha256 mismatch; 07-outputs/acceptance-01/email/manifest.json: send-proof.json sha256 mismatch; 07-outputs/acceptance-01/week/manifest.json: day-01/hooks.json sha256 mismatch; day-02/hooks.json sha256 mismatch",
   "check_file": "08-audit/checks/A3.py",
-  "checked_at": "2026-11-20T17:26:42Z",
+  "checked_at": "2026-11-29T07:04:32Z",
   "code_gate": {
     "check_sha256": "2caa785849e1596a86d5c10c6595d5ac8d0b610eae70407c99b934baa12a1c22",
     "core_ok": false,
@@ -25,10 +25,10 @@
         "verify",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/aeo/manifest.json"
       ],
-      "output_sha256": "3bda17853b04e2d84b162ea573dd71c91166833d1bdd8690f955b8972593d00d",
-      "output_tail": "{\n  \"checked\": 62,\n  \"ok\": true,\n  \"problems\": []\n}\n",
-      "rc": 0,
-      "secs": 0.1,
+      "output_sha256": "431971bcae0dec40a68dfc45dcd65ac4b769686457ab4d9157ddd977cdec53a4",
+      "output_tail": ": 62,\n  \"ok\": false,\n  \"problems\": [\n    {\n      \"actual\": \"992ec91b14d763533ae73b3aac1621d273636a43964344142a940eb9558aaa48\",\n      \"expected\": \"5929ad477110164afe9c85748a4ae69bbceed133b74764a24cb11c993c258481\",\n      \"kind\": \"outputs\",\n      \"path\": \"observations.jsonl\",\n      \"problem\": \"sha256 mismatch\"\n    },\n    {\n      \"actual\": \"7c65f201c9899e33a9dfba0c1bef5ca3684e80648d593fd3d4bb34788284023b\",\n      \"expected\": \"d9b13210f5f448536c51905ca952e4074b51df493791c314071c4896ab12e944\",\n      \"kind\": \"outputs\",\n      \"path\": \"track-summary.json\",\n      \"problem\": \"sha256 mismatch\"\n    }\n  ]\n}\n",
+      "rc": 1,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -44,7 +44,7 @@
       "output_sha256": "1438706a865bf92241f2712ab013507d68e21205a82b1168ea9a0cdacb185946",
       "output_tail": "{\n  \"checked\": 23,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -60,7 +60,7 @@
       "output_sha256": "1438706a865bf92241f2712ab013507d68e21205a82b1168ea9a0cdacb185946",
       "output_tail": "{\n  \"checked\": 23,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -76,7 +76,7 @@
       "output_sha256": "1438706a865bf92241f2712ab013507d68e21205a82b1168ea9a0cdacb185946",
       "output_tail": "{\n  \"checked\": 23,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -92,7 +92,7 @@
       "output_sha256": "5427bc811fcf6f9597f264076f93aec526a59b5b67754b27488ad0506c3b2093",
       "output_tail": "{\n  \"checked\": 67,\n  \"ok\": false,\n  \"problems\": [\n    {\n      \"actual\": \"ce8ce6af45b220ea643d671cfdc9169c0ab2dee3529f0b49923e1bebc1bd9f40\",\n      \"expected\": \"46b273b6876f12664fbdea82a4087057bb1c5983e14800167862b66cf01bff9b\",\n      \"kind\": \"outputs\",\n      \"path\": \"send-proof.json\",\n      \"problem\": \"sha256 mismatch\"\n    }\n  ]\n}\n",
       "rc": 1,
-      "secs": 0.1,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -108,7 +108,7 @@
       "output_sha256": "228a1a44ab527729aa9513da512be0e5916a8c62032b38b6c8862dd4fc500418",
       "output_tail": "{\n  \"checked\": 9,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -124,7 +124,7 @@
       "output_sha256": "489948c59a23359d6999976bdaae6bcec9858c144182c91ae7b2f32a2a75dbbf",
       "output_tail": "{\n  \"checked\": 8,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -140,7 +140,7 @@
       "output_sha256": "1438706a865bf92241f2712ab013507d68e21205a82b1168ea9a0cdacb185946",
       "output_tail": "{\n  \"checked\": 23,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -156,7 +156,7 @@
       "output_sha256": "9a2f0237d498a6643307ec772808b5d14f769643c46d409a65b0d2b25d3e6f98",
       "output_tail": "{\n  \"checked\": 16,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -172,7 +172,7 @@
       "output_sha256": "4c9b983a6faa35997b24e8fb0f5d502df17cafdef56142f354a1c5d126527980",
       "output_tail": "{\n  \"checked\": 18,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -188,7 +188,7 @@
       "output_sha256": "090a19650554a5c4e0af51e54b07b6c845e83cb2a0567a372c910daf4df7e3ae",
       "output_tail": "{\n  \"checked\": 56,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -201,10 +201,10 @@
         "verify",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/week/manifest.json"
       ],
-      "output_sha256": "53f5726092549c242df2be1d782ccc92d65b35288c37edefe5aa6246a0b45b3d",
-      "output_tail": "{\n  \"checked\": 37,\n  \"ok\": true,\n  \"problems\": []\n}\n",
-      "rc": 0,
-      "secs": 0.1,
+      "output_sha256": "697529694a297cc9ad746dd84838653945a7e02f3130d48963c9374e75f8076d",
+      "output_tail": "   \"problem\": \"sha256 mismatch\"\n    },\n    {\n      \"actual\": \"c115ab836b260ce7ca6e1215cd8f8ac674b82504efbbf0b8c291f80762813ec0\",\n      \"expected\": \"59346979a1631c92cccda4e79af8364db5ddbac39c0a780adb83cdda3f2dbcfc\",\n      \"kind\": \"outputs\",\n      \"path\": \"day-05/hooks.json\",\n      \"problem\": \"sha256 mismatch\"\n    },\n    {\n      \"actual\": \"98a69f053d35cc93e2dd090fff9039103ecb9b6348423095e0d42b477c3ea9c8\",\n      \"expected\": \"cde4f08cb90d3e78a4f75e3c009ee7011ec2ce6c682d058921962a49dc7bc23c\",\n      \"kind\": \"outputs\",\n      \"path\": \"day-07/hooks.json\",\n      \"problem\": \"sha256 mismatch\"\n    }\n  ]\n}\n",
+      "rc": 1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -212,15 +212,15 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-5wu2sjw0/r",
+        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-gx36np0r/r",
         "manifest",
         "verify",
-        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-5wu2sjw0/packs/07-outputs/acceptance-01/day01/v1/manifest.json"
+        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-gx36np0r/packs/07-outputs/acceptance-01/day01/v1/manifest.json"
       ],
       "output_sha256": "1438706a865bf92241f2712ab013507d68e21205a82b1168ea9a0cdacb185946",
       "output_tail": "{\n  \"checked\": 23,\n  \"ok\": true,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     },
@@ -228,15 +228,15 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-5wu2sjw0/r",
+        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-gx36np0r/r",
         "manifest",
         "verify",
-        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-5wu2sjw0/packs/07-outputs/acceptance-01/day01/v1/manifest.json"
+        "/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a3-gx36np0r/packs/07-outputs/acceptance-01/day01/v1/manifest.json"
       ],
       "output_sha256": "f555b21e8b7c29a46158f7346cad075d5a6ec3aa9c16f5aeb56e2c8ff6e8f273",
       "output_tail": "{\n  \"checked\": 23,\n  \"ok\": false,\n  \"problems\": [\n    {\n      \"actual\": \"57edcc327a28cd7e03cb8c7b0b9d93bf3a06ae4163e2278f0bc46bf4b714bbd9\",\n      \"expected\": \"6cb6947c153fdffc0f59460aa6ff5fa7a0363c8898a14385633864ed18dc27f5\",\n      \"kind\": \"outputs\",\n      \"path\": \"../../../../../files/12\",\n      \"problem\": \"sha256 mismatch\"\n    }\n  ]\n}\n",
       "rc": 1,
-      "secs": 0.2,
+      "secs": 0.6,
       "timed_out": false,
       "truncated": false
     }
@@ -303,7 +303,7 @@
     "07-outputs/acceptance-01/aeo/lint.json": "e4aa7a3c932212f6d7a6b31ebea505bd10eb861f981e3f99da1b273e6146d520",
     "07-outputs/acceptance-01/aeo/manifest.json": "f3dd2b5ef2e64be3076707f04e9e03bddc5676b2bb08a2818c744afe2f6f4aa9",
     "07-outputs/acceptance-01/aeo/observations-baseline.jsonl": "f5ee36e37cbe5a49c22a80a672b0d6b151fef5c7c3960ca82832b9135031b2b3",
-    "07-outputs/acceptance-01/aeo/observations.jsonl": "5929ad477110164afe9c85748a4ae69bbceed133b74764a24cb11c993c258481",
+    "07-outputs/acceptance-01/aeo/observations.jsonl": "992ec91b14d763533ae73b3aac1621d273636a43964344142a940eb9558aaa48",
     "07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/claims.md": "5381b2e163596f74c4d11a569400310268ceeec7ee8706fe84ae26b75345c488",
     "07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/evidence.md": "2c36109f6f21335d565746e0cceaddf77be41c2c27ca3aae9cb6e7c4203ff7ed",
     "07-outputs/acceptance-01/aeo/pages/crm-booking-inside-tools-you-already-use/index.html": "faced0996b82ba9e3954eaed33b37cd8ffebce8a62cb4d8a9b170bd2c57d0727",
@@ -337,7 +337,7 @@
     "07-outputs/acceptance-01/aeo/site-fixes/robots.txt": "70ab6818f9f2dfda57dab12813f2be97de32b19b4e61a37e20ed66e3a265469f",
     "07-outputs/acceptance-01/aeo/site-fixes/rss.xml": "f35bbc2c7bfd376fa079c305c0288b706bb5e18f2c25e09d4502b3146dca89cd",
     "07-outputs/acceptance-01/aeo/site-fixes/sitemap.xml": "f8f67f2000b0ea0eb2c123c5d54d5fa095fe731024690369348357831bd933a0",
-    "07-outputs/acceptance-01/aeo/track-summary.json": "d9b13210f5f448536c51905ca952e4074b51df493791c314071c4896ab12e944",
+    "07-outputs/acceptance-01/aeo/track-summary.json": "7c65f201c9899e33a9dfba0c1bef5ca3684e80648d593fd3d4bb34788284023b",
     "07-outputs/acceptance-01/day01/v1/blocks.json": "100dbcfba9a2339befeaec3d18f566ce08258fe9743509b8575f2436bd76e3e5",
     "07-outputs/acceptance-01/day01/v1/caption-ig.txt": "cbbe2b8328a8d37495ba221bb6d85b20a58d4fa07e3f3e10737c9cf44c5c1f05",
     "07-outputs/acceptance-01/day01/v1/caption-schedule.json": "1646ff9b26d2d5d8fa3d0cacb55acb9b0b0ba22086895ce6feca11edbe71664b",
@@ -462,22 +462,22 @@
     "07-outputs/acceptance-01/email/warm-founding.eml": "025bfef25882d978a6f0447eea01cb80f961390b4cb11f1c6d48348a1bbb21f4",
     "07-outputs/acceptance-01/email/warm-tester.eml": "9579c35ed2cb702533c9f43965af71046e57e64932215d544b2587221fbd317d",
     "07-outputs/acceptance-01/email/warm.eml": "377bb0519f70f3c94249e40c9dd5375d9d81a393a9d680ad810e327832c7c1be",
-    "07-outputs/acceptance-01/intel/digest-manifest.json": "df5d40b27866155aa65c6fc69ff6cfdd13c2bc62beb24049c247c61511c55268",
-    "07-outputs/acceptance-01/intel/digest-rights.json": "5cec275a15dc9ced0f077d86b63f5deee31c95f96cb62e7cb146c6d8c4af8d6c",
-    "07-outputs/acceptance-01/intel/digest.html": "d13d17b9e04cd3aacdac3b4ee46c06e641f66c2f6319769a53a4d003222d4167",
-    "07-outputs/acceptance-01/intel/digest.json": "8d4b33e31b2182877f082b535cc41d4a837e3509bd2c241ef69ab40c782938f3",
-    "07-outputs/acceptance-01/intel/digest.md": "86359e60982c9e8fcdf6ad76b1237e486179d96716c2b26867089be0d7f56c9d",
-    "07-outputs/acceptance-01/intel/inputs/creators-scanned.json": "d99fa7dec41fbfe8212eb0786c53f07bd7cc931035d871f2d4bd3f3df21f8b7d",
+    "07-outputs/acceptance-01/intel/digest-manifest.json": "4cd8675bb376681b1ff194e9107f49a47097e9cb7317ed76edc6a2c0b4bf0113",
+    "07-outputs/acceptance-01/intel/digest-rights.json": "f8d30daa4205b0bef1ab9fa4ce9fcb8ca399591980767e15ce3a37fdbf4b15e3",
+    "07-outputs/acceptance-01/intel/digest.html": "0afdaaff78f732138df5d919af7ca4375468ac1a8b9b0b7319575b9c707038de",
+    "07-outputs/acceptance-01/intel/digest.json": "690fe09a64a27b11532b802f5eb734ec10814b765cf59f4ea607f2cc751e1b01",
+    "07-outputs/acceptance-01/intel/digest.md": "dcb65bcda292848a5f751986a8272c4007a6fc349e0760c7a133b04bbb35ea02",
+    "07-outputs/acceptance-01/intel/inputs/creators-scanned.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "07-outputs/acceptance-01/intel/inputs/seeds.json": "b2588fdfe43859231d1643d28f882ad065fc437b02663bfc62c03523faae8e73",
-    "07-outputs/acceptance-01/intel/inputs/selection.json": "cd5df659ae13b1554092648f2dabe95a3675822de2238be44a301ce6f4daabbf",
-    "07-outputs/acceptance-01/intel/inputs/source-captures.json": "9fc614a875c1e74a093e0da4d431a97767266950c9b3df83469f06406e341289",
+    "07-outputs/acceptance-01/intel/inputs/selection.json": "d8a932f1a999b45fe2f7d022626c1cae64026546e1fe51ca17de8f332eee1cf5",
+    "07-outputs/acceptance-01/intel/inputs/source-captures.json": "8338879324f34c363350d699c8eda6314c0ca6f7f6765621e8bdfbc9b3d78b1c",
     "07-outputs/acceptance-01/intel/inputs/watchlist.json": "7344849fd10e159a316e432dde6dd1c8fa7e999390e68d466323312f21449f66",
-    "07-outputs/acceptance-01/intel/manifest.json": "299843d9053c9221a2c489a10f02e33c7a2f3e059edcb742be9b4dea5bbefa97",
-    "07-outputs/acceptance-01/intel/notebooklm-handoff.json": "ca889ca0211a1e97d0c0d2d01cc56ad3a2e8839e44e871d444ff5278c567c1b8",
-    "07-outputs/acceptance-01/intel/observations.jsonl": "63f2dc39e8ea3f84dfe321a821f36ffd3158d5e617634913b6d613343c1a24ad",
-    "07-outputs/acceptance-01/intel/rights.json": "3fdc95f47bfadea22f97efa8258946a32b65913d1ca9441b9bcc784ecf25cd9a",
-    "07-outputs/acceptance-01/intel/scan.jsonl": "f30b4d67372af6bbfa3cc082301fd78b091f4b0fdab7a27749a2e2b67949c327",
-    "07-outputs/acceptance-01/intel/transcripts.json": "a2a3458155781e47c5f9709abe4290ca0ae167cc2f5fdcf73f879153ffa1a568",
+    "07-outputs/acceptance-01/intel/manifest.json": "a4a7d885d67e92a17cddaebabaefb5633275ccbe55a8e932505799da8b6bb3ab",
+    "07-outputs/acceptance-01/intel/notebooklm-handoff.json": "d2e6d73d4bf50a29e66f1d9716bd0699a5e2e7c5b0a1ab0ff649c85c8e2e86bd",
+    "07-outputs/acceptance-01/intel/observations.jsonl": "dd8779df62c26b48454b4a9c7f9af939dd64bf3363905de1bcdd565e9a0f57f8",
+    "07-outputs/acceptance-01/intel/rights.json": "927d6bf994c7717fc191560083a3b0d58c998aa657c6928527f58fc2619e3e38",
+    "07-outputs/acceptance-01/intel/scan.jsonl": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "07-outputs/acceptance-01/intel/transcripts.json": "036da1a6531ac1afbd0b57d4d02e85946135b1d17c0f77594617624e6c60b469",
     "07-outputs/acceptance-01/learning/checks/H1.json": "22619387300db25f47b20919fd1572877419dffaa51c9fcf1ad4d11c284775aa",
     "07-outputs/acceptance-01/learning/checks/H2.json": "5ff1e80a437eb031727954767763181efb81bd621375bc35b613ff3695866075",
     "07-outputs/acceptance-01/learning/dashboard.html": "a75731a54fda9b264448a4fe3d884eaf0b75f6aef6f12e5799737ea2daa37adb",
@@ -574,25 +574,25 @@
     "07-outputs/acceptance-01/week/batch.md": "758dab6febc94cb1e980deaff491493d7c082645690a6c3f0a32954123c4ad37",
     "07-outputs/acceptance-01/week/day-01.md": "3050aa0067ab137ceab7dd71c3a2ef3e4b91f3e4d9ec8d2a05b5517d44935a7a",
     "07-outputs/acceptance-01/week/day-01/critique.json": "ef36dec72c11a88973122bf9e03a6c47be06e59de476b37bae73a93e6f4511d7",
-    "07-outputs/acceptance-01/week/day-01/hooks.json": "9a69e95c979501782bbb4b0336bd5352f9b90c6f1bdcd812fdad13a14cd6801c",
+    "07-outputs/acceptance-01/week/day-01/hooks.json": "e2cdf3a3057e381a3e226d1c0d682e48a50dd04d3e67ae0813ce5b349d6561c9",
     "07-outputs/acceptance-01/week/day-02.md": "7bb9e801527899fb495ecdbbcf3d5de3ea0829c137e3b5589f8ff7e5a574153a",
     "07-outputs/acceptance-01/week/day-02/critique.json": "c666d72dedc7d30e8ff0b072c35fb2f8b6348668b7b5989f80359de7953d550d",
-    "07-outputs/acceptance-01/week/day-02/hooks.json": "625216eedfe5337d7d5b3d9dc6ed9dbd79d19f6a72de300ecec84286842e3d1b",
+    "07-outputs/acceptance-01/week/day-02/hooks.json": "33dfbf917247dc9205a0c58ec36f679ee9c2c162e3d31a56ba5a945835188361",
     "07-outputs/acceptance-01/week/day-03.md": "2c92a83ecb48842ddc0bca11023b44bebbddfa7fe7f4bc54e180a371e57132d1",
     "07-outputs/acceptance-01/week/day-03/critique.json": "892d29621a8ee1d1a87d8b31b9915527386fd7eea850580da74e541f5d6dd3c2",
-    "07-outputs/acceptance-01/week/day-03/hooks.json": "756bb8d4c46fa545a8e3294642d08d9c674c421dd7c5072d258fb305329c1485",
+    "07-outputs/acceptance-01/week/day-03/hooks.json": "1ac753847a32e55313095eecb59487734fab02734373549a4fc319f6cb3890e3",
     "07-outputs/acceptance-01/week/day-04.md": "7c7540ce0e8354495609a236c030c68f3935ed81391cf02b34f37ca2163aa251",
     "07-outputs/acceptance-01/week/day-04/critique.json": "5b660c4552fe81a684063030d1680eeade20b1281bfdf1cca3c3042c8c9ecf5e",
-    "07-outputs/acceptance-01/week/day-04/hooks.json": "e13104d062172567befd6985601d1635c12175c4870e058adf8e5f7aab129ddc",
+    "07-outputs/acceptance-01/week/day-04/hooks.json": "98894b36073257182345549769ee9f69c4b1cb90788f0493ccd211e1ee416d3d",
     "07-outputs/acceptance-01/week/day-05.md": "7b24f21214caf319286e2d8229ee252ff00eb751fb25e065f31df1b44a5455ee",
     "07-outputs/acceptance-01/week/day-05/critique.json": "85b8584daa5df3dedad05505a01d61b87dca4b0edf495d86bcf261391a16bb70",
-    "07-outputs/acceptance-01/week/day-05/hooks.json": "59346979a1631c92cccda4e79af8364db5ddbac39c0a780adb83cdda3f2dbcfc",
+    "07-outputs/acceptance-01/week/day-05/hooks.json": "c115ab836b260ce7ca6e1215cd8f8ac674b82504efbbf0b8c291f80762813ec0",
     "07-outputs/acceptance-01/week/day-06.md": "9f88db16124624599f6b8375c2358a979154bcbd7b3a23963147a5998b156edb",
     "07-outputs/acceptance-01/week/day-06/critique.json": "7d8be3c14b97d7833c1653a656e2dd6a651ed328a2e3435c13bef533ed543413",
     "07-outputs/acceptance-01/week/day-06/hooks.json": "a1ae0103c4041da6f3634d0184de30aae623e9bbc5a6a282e1461b967b406142",
     "07-outputs/acceptance-01/week/day-07.md": "99420c4bda3ad702c13e709464224388d47e318d272662a8131aca8aa7767972",
     "07-outputs/acceptance-01/week/day-07/critique.json": "2bbe11a465adb03accf89aae86ab3c647e3f157109b87e9c8a4a74938fb57f90",
-    "07-outputs/acceptance-01/week/day-07/hooks.json": "cde4f08cb90d3e78a4f75e3c009ee7011ec2ce6c682d058921962a49dc7bc23c",
+    "07-outputs/acceptance-01/week/day-07/hooks.json": "98a69f053d35cc93e2dd090fff9039103ecb9b6348423095e0d42b477c3ea9c8",
     "07-outputs/acceptance-01/week/day-08.md": "23abf95928fbb421a144857d25b214c18c084c9dce0845b8fcdbf4f2b644313a",
     "07-outputs/acceptance-01/week/day-08/critique.json": "a05c89bd24766df11044da4e4e768b29db54cffb7fbbd5b8b89aa9b2b1a8ee78",
     "07-outputs/acceptance-01/week/day-08/hooks.json": "8cb5497d276d1488e92407e9fca51b424490094b812760d9db7d4adaa5b6eda0",
@@ -603,10 +603,10 @@
     "08-audit/reviews/P02-fixes.md": "ff814b2a7fc50f83dd9726bd64be2ea71e8d8b41e5aad311f262e062e270977e",
     "08-audit/reviews/P05-fixes.md": "38a5a373a2b5917627ce6601e9c4dfb6550858f04d97ca5584e0331ba7aadcec"
   },
-  "inputs_sha256": "1e49357a89b7bd33039056ef94f3ae061247af2160fc5466c34455455a73ab85",
+  "inputs_sha256": "6544977f03563293ae3652e737abf36032e6bff8302b13206ec2999356d09643",
   "judge": "CMD",
   "kind": "row",
-  "observed": "FAIL every run folder under O has manifest.json (25 run folders, 12 manifests; none in ['07-outputs/acceptance-01/learning/checks', '07-outputs/acceptance-01/product/capture', '07-outputs/acceptance-01/product/capture/dom', '07-outputs/acceptance-01/product/capture/shots']); FAIL every manifest has the required fields, typed and filled, and its digest matches (07-outputs/acceptance-01/intel/manifest.json: ['tools empty']; 07-outputs/acceptance-01/intel/digest-manifest.json: ['tools empty']; 07-outputs/acceptance-01/learning/manifest.json: ['tools empty']); FAIL re-hashing all 365 listed files matches (07-outputs/acceptance-01/email/manifest.json: send-proof.json hash differs); FAIL engine manifest verify on all 12 manifests (07-outputs/acceptance-01/email/manifest.json: send-proof.json sha256 mismatch); ok a file edited after the run fails the manifest and is named (unchanged copy exit 0; edited exit 1, 1 problem(s), 1 name caption-tiktok.txt); ok O/manifest.json and review.html: every link resolves by relative path and SHA-256 (520 of 520 links, bad [])",
+  "observed": "FAIL every run folder under O has manifest.json (25 run folders, 12 manifests; none in ['07-outputs/acceptance-01/learning/checks', '07-outputs/acceptance-01/product/capture', '07-outputs/acceptance-01/product/capture/dom', '07-outputs/acceptance-01/product/capture/shots']); FAIL every manifest has the required fields, typed and filled, and its digest matches (07-outputs/acceptance-01/intel/manifest.json: ['tools empty']; 07-outputs/acceptance-01/intel/digest-manifest.json: ['tools empty']; 07-outputs/acceptance-01/learning/manifest.json: ['tools empty']); FAIL re-hashing all 365 listed files matches (07-outputs/acceptance-01/aeo/manifest.json: observations.jsonl hash differs; 07-outputs/acceptance-01/aeo/manifest.json: track-summary.json hash differs; 07-outputs/acceptance-01/email/manifest.json: send-proof.json hash differs); FAIL engine manifest verify on all 12 manifests (07-outputs/acceptance-01/aeo/manifest.json: observations.jsonl sha256 mismatch; track-summary.json sha256 mismatch; 07-outputs/acceptance-01/email/manifest.json: send-proof.json sha256 mismatch; 07-outputs/acceptance-01/week/manifest.json: day-01/hooks.json sha256 mismatch; day-02/hooks.json sha256 mismatch); ok a file edited after the run fails the manifest and is named (unchanged copy exit 0; edited exit 1, 1 problem(s), 1 name caption-tiktok.txt); ok O/manifest.json and review.html: every link resolves by relative path and SHA-256 (526 of 526 links, bad [])",
   "parts": [
     {
       "detail": "25 run folders, 12 manifests; none in ['07-outputs/acceptance-01/learning/checks', '07-outputs/acceptance-01/product/capture', '07-outputs/acceptance-01/product/capture/dom', '07-outputs/acceptance-01/product/capture/shots']",
@@ -619,12 +619,12 @@
       "ok": false
     },
     {
-      "detail": "07-outputs/acceptance-01/email/manifest.json: send-proof.json hash differs",
+      "detail": "07-outputs/acceptance-01/aeo/manifest.json: observations.jsonl hash differs; 07-outputs/acceptance-01/aeo/manifest.json: track-summary.json hash differs; 07-outputs/acceptance-01/email/manifest.json: send-proof.json hash differs",
       "name": "re-hashing all 365 listed files matches",
       "ok": false
     },
     {
-      "detail": "07-outputs/acceptance-01/email/manifest.json: send-proof.json sha256 mismatch",
+      "detail": "07-outputs/acceptance-01/aeo/manifest.json: observations.jsonl sha256 mismatch; track-summary.json sha256 mismatch; 07-outputs/acceptance-01/email/manifest.json: send-proof.json sha256 mismatch; 07-outputs/acceptance-01/week/manifest.json: day-01/hooks.json sha256 mismatch; day-02/hooks.json sha256 mismatch",
       "name": "engine manifest verify on all 12 manifests",
       "ok": false
     },
@@ -634,7 +634,7 @@
       "ok": true
     },
     {
-      "detail": "520 of 520 links, bad []",
+      "detail": "526 of 526 links, bad []",
       "name": "O/manifest.json and review.html: every link resolves by relative path and SHA-256",
       "ok": true
     }
@@ -643,8 +643,8 @@
   "points": 0,
   "proof": "`A/checks/A3.json`, `O/manifest.json`",
   "requirement": "Every run folder has `manifest.json` with run_id, pipeline, input and output SHA-256, models, prompt versions, tool versions, Higgsfield jobs, `ai_generated` and a rights block. Re-hashing every listed file matches. A file edited after the run fails.",
-  "run_id": "verify-20261120T172541Z-e152",
-  "seconds": 2.8,
+  "run_id": "verify-20261129T070009Z-4763",
+  "seconds": 10.2,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": false

@@ -1,0 +1,80 @@
+{
+  "checks": [
+    {
+      "detail": "0 posts, 0 specs; every post joins",
+      "name": "posts join to their spec and script; no orphan post or metric",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "detail": "0 posts hold three snapshot rows; 0 of them have three real reads",
+      "name": "at least 10 posts with three snapshots (24h, 48h, 7d)",
+      "ok": true,
+      "posts_with_three_real_reads": 0,
+      "posts_with_three_rows": 0
+    },
+    {
+      "cells": 0,
+      "detail": "0 metric values checked",
+      "name": "every metric holds numerator, denominator, source, timezone and window",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "detail": "0 unavailable cells in read rows; zeros standing in for a missing read: 0",
+      "name": "a missing metric is 'unavailable', never zero",
+      "ok": true,
+      "unavailable": 0,
+      "zeros": []
+    },
+    {
+      "detail": "0 late reads kept with no window, 0 missed-window rows; windows follow the age of every read",
+      "missed": 0,
+      "name": "a late first read does not fill a missed window",
+      "ok": true,
+      "problems": [],
+      "strays": 0
+    },
+    {
+      "conflict_groups": 0,
+      "detail": "exact repeats left in the store: 0; conflicting groups: 0, all rows marked disputed: True",
+      "name": "duplicate imports dedupe; conflicting readings both stay, both marked disputed",
+      "ok": true,
+      "repeats": [],
+      "unflagged": []
+    },
+    {
+      "detail": "0 hold values, each from a hold field",
+      "name": "hold is never inferred from average watch",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "detail": "no live row carries a fixture mark",
+      "name": "no fixture or synthetic row sits in the live store",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "detail": "median 0.4750 (hand 0.4750); lifts 1.2000, 1.6000, 0.5895 (hand 1.2000, 1.6000, 0.5895); two comparable posts give: unavailable",
+      "got": {
+        "lift_0.28": 0.5894736842105264,
+        "lift_0.57": 1.2,
+        "lift_0.76": 1.6,
+        "median": 0.475
+      },
+      "hand": {
+        "lift_0.28": 0.5894736842105264,
+        "lift_0.57": 1.2,
+        "lift_0.76": 1.6,
+        "median": 0.475
+      },
+      "name": "lift normalisation equals a hand calculation on a seeded set",
+      "ok": true
+    }
+  ],
+  "failed": [],
+  "id": "H1",
+  "ok": true,
+  "store": "live"
+}

@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "actor": "engine verify (verify-20261129T070009Z-4763)",
   "artefacts": [],
-  "blocker": "complete network evidence shows no billed API traffic: 1 network receipts; data/runs.jsonl:219: model call identity, timing or routes cannot be verified; data/runs.jsonl:220: model call identity, timing or routes cannot be verified; data/runs.jsonl:221: model call identity, timing or routes cannot be verified; no engine code names an api.anthropic.com or api.openai.com URL outside deny lists and tests, nor builds an unproxied SDK client: 224 code files; 02-stack/openmausbot/claude_capped.py Python static proof limit exceeded; source safety is unproven; 02-stack/openmausbot/inert_sink_mcp.py Python static proof limit exceeded; source safety is unproven; 02-stack/openmausbot/pilot.py line 143: request destination is unresolved; 03-pipelines/_lib/builtin_cli.py Python static proof limit exceeded; source safety is unproven; 03-pipelines/_lib/data.py Python static proof limit exceeded; source safety is unproven",
+  "blocker": "complete network evidence shows no billed API traffic: 1 network receipts; data/runs.jsonl:219: model call identity, timing or routes cannot be verified; data/runs.jsonl:220: model call identity, timing or routes cannot be verified; data/runs.jsonl:221: model call identity, timing or routes cannot be verified; no engine code names an api.anthropic.com or api.openai.com URL outside deny lists and tests, nor builds an unproxied SDK client: 226 code files; 02-stack/openmausbot/claude_capped.py Python static proof limit exceeded; source safety is unproven; 02-stack/openmausbot/inert_sink_mcp.py Python static proof limit exceeded; source safety is unproven; 02-stack/openmausbot/pilot.py line 143: request destination is unresolved; 03-pipelines/_lib/builtin_cli.py Python static proof limit exceeded; source safety is unproven; 03-pipelines/_lib/data.py Python static proof limit exceeded; source safety is unproven",
   "check_file": "08-audit/checks/HG4.py",
-  "checked_at": "2026-11-20T18:13:38Z",
+  "checked_at": "2026-11-29T08:02:29Z",
   "code_gate": {
     "check_sha256": "a3d28a8ce29061aeff470674cc7b8480c3ac7032fc074e276c308d4362151ff1",
     "core_ok": false,
@@ -21,10 +21,10 @@
         "models",
         "audit"
       ],
-      "output_sha256": "5e09d379f6a609dfcb7c48a28d568a4f3e1a6c9f2a02b0ed959e514fd2c823d9",
-      "output_tail": "6\",\n    \"127.0.0.1:11458\",\n    \"agy-cli\",\n    \"api.deepseek.com\",\n    \"claude-cli-oauth\",\n    \"codex-cli-oauth\",\n    \"grok-subscription\",\n    \"jev-mcp\",\n    \"localhost:11434\",\n    \"localhost:11455\",\n    \"localhost:11456\",\n    \"localhost:11458\"\n  ],\n  \"deny_list\": [\n    \"api.anthropic.com\",\n    \"api.openai.com\"\n  ],\n  \"hosts\": {\n    \"127.0.0.1:11434\": 39,\n    \"127.0.0.1:11458\": 1,\n    \"agy-cli\": 253,\n    \"api.deepseek.com\": 9,\n    \"claude-cli-oauth\": 910,\n    \"codex-cli-oauth\": 536,\n    \"grok-subscription\": 232,\n    \"jev-mcp\": 2714\n  },\n  \"model_calls\": 4694,\n  \"ok\": true,\n  \"violations\": []\n}\n",
+      "output_sha256": "0075a2857d3c696f3fd155b2fa37322f7d691be6843ea74f8ed4fa5002337acd",
+      "output_tail": "\",\n    \"127.0.0.1:11458\",\n    \"agy-cli\",\n    \"api.deepseek.com\",\n    \"claude-cli-oauth\",\n    \"codex-cli-oauth\",\n    \"grok-subscription\",\n    \"jev-mcp\",\n    \"localhost:11434\",\n    \"localhost:11455\",\n    \"localhost:11456\",\n    \"localhost:11458\"\n  ],\n  \"deny_list\": [\n    \"api.anthropic.com\",\n    \"api.openai.com\"\n  ],\n  \"hosts\": {\n    \"127.0.0.1:11434\": 51,\n    \"127.0.0.1:11458\": 2,\n    \"agy-cli\": 259,\n    \"api.deepseek.com\": 9,\n    \"claude-cli-oauth\": 1007,\n    \"codex-cli-oauth\": 543,\n    \"grok-subscription\": 240,\n    \"jev-mcp\": 2872\n  },\n  \"model_calls\": 4983,\n  \"ok\": true,\n  \"violations\": []\n}\n",
       "rc": 0,
-      "secs": 0.2,
+      "secs": 0.7,
       "timed_out": false,
       "truncated": false
     },
@@ -37,7 +37,7 @@
       "output_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
       "output_tail": "[]\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     }
@@ -61,15 +61,15 @@
     "08-audit/acceptance-01/openmausbot/receipts/f-pinned-head-licence-update.txt": "0c14fdafd03d6f028dc7f1e89b668cabf7fefff1bda31a902a44fcacd986238a",
     "08-audit/acceptance-01/openmausbot/receipts/g-pilot-closed.txt": "41d5608e8affad51686331d6a1f844c2fc93ae9921d95d603888a1302029934b",
     "data/_rehearsal/runs.jsonl": "9ac2747a125c07c3560748aabc13f3d532516c069e2a61b6aeaaa5b72e1c184e",
-    "data/runs.jsonl": "ac64fe38db7204dda1d8ac24341ede64e863adea3e2266bdc003ba209dce7b2d"
+    "data/runs.jsonl": "5c67ddb2f44be64ae3cd150d94dab9d6856c884a5a634b53606086ea18c145f1"
   },
-  "inputs_sha256": "d3b12d40491724550ba0915457cb2c8cc601945397c65460778bb2a1e57babb3",
+  "inputs_sha256": "5cc2c44bdf523d2a50bac80704d208357053bf3218dfbe890565f80df3829ff9",
   "judge": "CMD (host log audit)",
   "kind": "gate",
-  "observed": "ok engine models audit exits 0 with no violation (4694 model calls); ok the audit counts calls, none on a denied host and every one on the verifier's allow list (hosts ['127.0.0.1:11434', '127.0.0.1:11458', 'agy-cli', 'api.deepseek.com', 'claude-cli-oauth', 'codex-cli-oauth', 'grok-subscription', 'jev-mcp']; outside []); ok an independent strict read of runs.jsonl: every model_call row names allowed hosts, none denied, no malformed row (4694 model calls; malformed []; denied or not allowed []; no host []); ok every model_call row records a child environment without a billed key (4694 rows; billed or unreported []); FAIL complete network evidence shows no billed API traffic (1 network receipts; data/runs.jsonl:219: model call identity, timing or routes cannot be verified; data/runs.jsonl:220: model call identity, timing or routes cannot be verified; data/runs.jsonl:221: model call identity, timing or routes cannot be verified); ok planted: a metered API connection is rejected by the network validator (subscription control accepted True; metered peer rejected True); ok tool_env() and clean_env() drop ANTHROPIC_API_KEY, OPENAI_API_KEY and ANTHROPIC_AUTH_TOKEN even when the parent has them (leaked []); ok ANTHROPIC_API_KEY, OPENAI_API_KEY and ANTHROPIC_AUTH_TOKEN are absent from the verifier's own child environment (exit 0; seen []); ok effective launchd child configuration contains no billed credential (9 plists; invalid or billed []); FAIL no engine code names an api.anthropic.com or api.openai.com URL outside deny lists and tests, nor builds an unproxied SDK client (224 code files; 02-stack/openmausbot/claude_capped.py Python static proof limit exceeded; source safety is unproven; 02-stack/openmausbot/inert_sink_mcp.py Python static proof limit exceeded; source safety is unproven; 02-stack/openmausbot/pilot.py line 143: request destination is unresolved; 03-pipelines/_lib/builtin_cli.py Python static proof limit exceeded; source safety is unproven; 03-pipelines/_lib/data.py Python static proof limit exceeded; source safety is unproven)",
+  "observed": "ok engine models audit exits 0 with no violation (4983 model calls); ok the audit counts calls, none on a denied host and every one on the verifier's allow list (hosts ['127.0.0.1:11434', '127.0.0.1:11458', 'agy-cli', 'api.deepseek.com', 'claude-cli-oauth', 'codex-cli-oauth', 'grok-subscription', 'jev-mcp']; outside []); ok an independent strict read of runs.jsonl: every model_call row names allowed hosts, none denied, no malformed row (4983 model calls; malformed []; denied or not allowed []; no host []); ok every model_call row records a child environment without a billed key (4983 rows; billed or unreported []); FAIL complete network evidence shows no billed API traffic (1 network receipts; data/runs.jsonl:219: model call identity, timing or routes cannot be verified; data/runs.jsonl:220: model call identity, timing or routes cannot be verified; data/runs.jsonl:221: model call identity, timing or routes cannot be verified); ok planted: a metered API connection is rejected by the network validator (subscription control accepted True; metered peer rejected True); ok tool_env() and clean_env() drop ANTHROPIC_API_KEY, OPENAI_API_KEY and ANTHROPIC_AUTH_TOKEN even when the parent has them (leaked []); ok ANTHROPIC_API_KEY, OPENAI_API_KEY and ANTHROPIC_AUTH_TOKEN are absent from the verifier's own child environment (exit 0; seen []); ok effective launchd child configuration contains no billed credential (9 plists; invalid or billed []); FAIL no engine code names an api.anthropic.com or api.openai.com URL outside deny lists and tests, nor builds an unproxied SDK client (226 code files; 02-stack/openmausbot/claude_capped.py Python static proof limit exceeded; source safety is unproven; 02-stack/openmausbot/inert_sink_mcp.py Python static proof limit exceeded; source safety is unproven; 02-stack/openmausbot/pilot.py line 143: request destination is unresolved; 03-pipelines/_lib/builtin_cli.py Python static proof limit exceeded; source safety is unproven; 03-pipelines/_lib/data.py Python static proof limit exceeded; source safety is unproven)",
   "parts": [
     {
-      "detail": "4694 model calls",
+      "detail": "4983 model calls",
       "name": "engine models audit exits 0 with no violation",
       "ok": true
     },
@@ -79,12 +79,12 @@
       "ok": true
     },
     {
-      "detail": "4694 model calls; malformed []; denied or not allowed []; no host []",
+      "detail": "4983 model calls; malformed []; denied or not allowed []; no host []",
       "name": "an independent strict read of runs.jsonl: every model_call row names allowed hosts, none denied, no malformed row",
       "ok": true
     },
     {
-      "detail": "4694 rows; billed or unreported []",
+      "detail": "4983 rows; billed or unreported []",
       "name": "every model_call row records a child environment without a billed key",
       "ok": true
     },
@@ -114,7 +114,7 @@
       "ok": true
     },
     {
-      "detail": "224 code files; 02-stack/openmausbot/claude_capped.py Python static proof limit exceeded; source safety is unproven; 02-stack/openmausbot/inert_sink_mcp.py Python static proof limit exceeded; source safety is unproven; 02-stack/openmausbot/pilot.py line 143: request destination is unresolved; 03-pipelines/_lib/builtin_cli.py Python static proof limit exceeded; source safety is unproven; 03-pipelines/_lib/data.py Python static proof limit exceeded; source safety is unproven",
+      "detail": "226 code files; 02-stack/openmausbot/claude_capped.py Python static proof limit exceeded; source safety is unproven; 02-stack/openmausbot/inert_sink_mcp.py Python static proof limit exceeded; source safety is unproven; 02-stack/openmausbot/pilot.py line 143: request destination is unresolved; 03-pipelines/_lib/builtin_cli.py Python static proof limit exceeded; source safety is unproven; 03-pipelines/_lib/data.py Python static proof limit exceeded; source safety is unproven",
       "name": "no engine code names an api.anthropic.com or api.openai.com URL outside deny lists and tests, nor builds an unproxied SDK client",
       "ok": false
     }
@@ -123,8 +123,8 @@
   "points": 0,
   "proof": "`A/checks/HG4.json`, `data/runs.jsonl`",
   "requirement": "No BILLED use of `api.anthropic.com` or `api.openai.com`: no API key and no metered call. Subscription CLI routes (`claude -p`, `codex exec`, the loopback proxies) are allowed. Every model call used an allow-listed route. `ANTHROPIC_API_KEY` absent from every child environment.",
-  "run_id": "verify-20261120T172541Z-e152",
-  "seconds": 9.2,
+  "run_id": "verify-20261129T070009Z-4763",
+  "seconds": 28.8,
   "status": "fail",
   "weight": 0,
   "would_pass_without_code_gate": false
