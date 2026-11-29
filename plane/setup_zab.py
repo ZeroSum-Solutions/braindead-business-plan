@@ -159,13 +159,14 @@ def load(plane, spec, spec_path):
         if not issue:
             body = {"name": t["title"], "description_html": desc_html(t), "priority": t.get("priority", "medium"),
                     "state": state_id(t.get("state", "todo")), "labels": want_labels}
+            module_id = need(modules, t["module"], "module")  # check before any write
             issue = plane.write("POST", "projects/%s/issues/" % pid, body,
                                 {"id": "<new:issue:%s>" % t["title"], "sequence_id": None})
-            module_id = need(modules, t["module"], "module")
-            plane.write("POST", "projects/%s/modules/%s/module-issues/" % (pid, module_id),
-                        {"issues": [issue["id"]]}, None)
             ident = "" if dry else "%s-%s " % (spec["identifier"], issue["sequence_id"])
             plane.note("+ issue %s%s" % (ident, t["title"]))
+            plane.write("POST", "projects/%s/modules/%s/module-issues/" % (pid, module_id),
+                        {"issues": [issue["id"]]}, None)
+            plane.note("+ module %s +1 issue" % t["module"])
         else:
             patch = {}
             if sorted(issue.get("labels") or []) != want_labels:

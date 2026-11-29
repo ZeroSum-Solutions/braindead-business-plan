@@ -327,6 +327,7 @@ class DryRunTests(SetupTestCase):
         r = self.dry()
         n = self.changes(r.stdout)
         self.assertGreater(n, 0)
+        self.assertEqual(len([l for l in r.stdout.splitlines() if l.startswith("would ")]), n)  # one line per call
         self.assertEqual(self.fake.writes, [])
         real = self.real()
         self.assertEqual(real.returncode, 0, real.stderr)
