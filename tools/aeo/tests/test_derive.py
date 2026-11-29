@@ -255,6 +255,20 @@ class Named(DeriveCase):
         row = {"answer": "Sell on Amazon Handmade, or on Amazon itself.", "places": []}
         self.assertEqual([n["name"] for n in derive.named_for(row, "answer", brand)], ["Amazon Handmade", "Amazon"])
 
+    def test_list_names_in_an_answer_match_case_sensitively(self):
+        # Master ruling (zab-master, 2026-11-28): in the answer text, list names and Places names match case-sensitively
+        # with word boundaries; `tag` stays case-insensitive. "tie the knot" is no entry; "The Knot" is the directory.
+        brand = derive.load_brand(FIX / "subjects" / f"{ALPHA}.json")
+        row = {"answer": "Some couples tie the knot at the studio, then sell on etsy or check yelp.", "places": []}
+        self.assertEqual(derive.named_for(row, "answer", brand), [])
+        row = {"answer": "Some couples book the studio through The Knot.", "places": []}
+        self.assertEqual([(n["name"], n["source"], n["tag"]) for n in derive.named_for(row, "answer", brand)],
+                         [("The Knot", "answer", "directory")])
+        row = {"answer": "Oak placeholder lab 7 is near.", "places": [{"name": "Oak Placeholder Lab 7"}]}
+        self.assertEqual([(n["name"], n["source"]) for n in derive.named_for(row, "answer", brand)],
+                         [("Oak Placeholder Lab 7", "places")])
+        self.assertEqual(derive.tag_of("the knot"), "directory")
+
     def test_marketplace_and_directory_tags(self):
         s = self.build()
         self.run_ok(s)

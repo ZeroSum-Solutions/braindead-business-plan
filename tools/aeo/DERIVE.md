@@ -99,7 +99,8 @@ Folders are 0700, files 0600.
 
 Copied from the ZAB-169 brief (section 6.4, which holds the synthesis 2B text and the [pin] items) and from the
 master's rulings of 2026-11-28. The master confirmed the pins; they are part of `zs.aeo.derive/1`. Where a ruling and
-6.4 differ, the ruling wins: ruling (c) adds `state` and `tag` in spite of 6.4 "add no other field". Section and line
+6.4 differ, the ruling wins: ruling (c) adds `state` and `tag` in spite of 6.4 "add no other field", and the list-detection
+ruling replaces the "case-insensitive" pin for answer text (`tag` stays case-insensitive). Section and line
 references (queue.py:57 and the like) point at the code as the brief read it.
 
 ### Brief 6.4
@@ -173,10 +174,16 @@ references (queue.py:57 and the like) point at the code as the brief read it.
 - (c) Changed: add state+tag. Every derived row carries `state` (the raw capture state, copied unchanged) and `tag` only when the raw row has one, like `url`. Reason: the ZAB-144 gate must key on a field, not on the text of `error`. Keep `surface_state` and `error` as they are. List both keys in DERIVE.md as part of zs.aeo.derive/1 and add one test (state copied on an answer row, an incomplete row and a location_mismatch row; tag present only when raw has it). This ruling wins over 6.4 "add no other field".
 - New fact for your capture_dates test: a run can span three calendar days with a gap (run B1 is captured on drain day 2 and day 4; another cell's run sits between). `capture_dates` is the sorted set of Studio dates of the rows, with no assumption that the dates are adjacent.
 
+### Master ruling on list detection (zab-master to w-ZAB-169, 2026-11-28)
+
+This ruling replaces the "case-insensitive" pin for answer text. `tag` stays case-insensitive.
+
+- RULING, list detection: keep what you built. In the answer text, list names and Places names match case-sensitively with word boundaries; `tag` stays case-insensitive. Reason: a wrong name in a sales-facing check is worse than a missed lower-case one, and AI answers write brand names with capitals.
+
 ## Rules this slice adds (not in the brief text)
 
-Each one tightens a pin above. Rule 5 reads the pin "word-boundary, case-insensitive" as the rule for `tag`
-(`tag_of` matches any case); it finds list names in an answer case-sensitively. That reading waits for a master ruling.
+Each one tightens a pin above. Rule 5 is the master ruling on list detection (zab-master, 2026-11-28, above): it
+replaces the "case-insensitive" pin for answer text; `tag` stays case-insensitive.
 
 1. **Containment.** `--cell-dir` must resolve to exactly `<evidence root>/prospects/<cell>` and must not be a
    symlink. A `--run` folder must be `<cell dir>/runs/<date>/<run_id>` of that cell, and its manifest must name scope
