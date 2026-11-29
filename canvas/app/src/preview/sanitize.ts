@@ -120,6 +120,10 @@ function sanitizeAttributes(element: Element): void {
       name === "xmlns" ||
       name.startsWith("xmlns:") ||
       !XML_NAME.test(attribute.name) ||
+      // A prefixed name with no namespace (`x-on:click`, `xlink:href` on an HTML element)
+      // serialises with an unbound prefix and breaks the snapshot XML. The HTML parser gives
+      // SVG's `xlink:href` its namespace, so that one stays; `xml:` is always bound.
+      (attribute.namespaceURI === null && attribute.name.includes(":") && !name.startsWith("xml:")) ||
       (URL_ATTRIBUTES.has(name) && !isAllowedUrl(value)) ||
       (LINK_ELEMENTS.has(element.localName) && (name === "href" || name === "xlink:href"))
     ) {

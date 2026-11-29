@@ -84,6 +84,20 @@ describe("inactive artboards", () => {
     }
   });
 
+  it("render well-formed SVG when attributes carry a prefix", () => {
+    const base = fixtureProject().artboards[0];
+    if (base === undefined) throw new Error("fixture has no artboards");
+    for (const html of ['<p preview:label="d">a</p>', '<button x-on:click="go()">b</button>', '<p xlink:href="#a">c</p>']) {
+      const svg = buildSnapshotSvg({ ...base, content: { html } });
+      const parsed = new DOMParser().parseFromString(svg, "image/svg+xml");
+      expect(parsed.querySelector("parsererror"), html).toBeNull();
+    }
+    const svg = buildSnapshotSvg({ ...base, content: { html: '<svg><defs><g id="a"></g></defs><use xlink:href="#a"/></svg>' } });
+    const parsed = new DOMParser().parseFromString(svg, "image/svg+xml");
+    expect(parsed.querySelector("parsererror")).toBeNull();
+    expect(parsed.getElementsByTagNameNS("http://www.w3.org/2000/svg", "use")[0]?.getAttributeNS("http://www.w3.org/1999/xlink", "href")).toBe("#a");
+  });
+
   it("are cached by artboard id and revision", () => {
     const cache = new SnapshotCache();
     const project = fixtureProject();
