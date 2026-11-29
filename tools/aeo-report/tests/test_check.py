@@ -160,9 +160,12 @@ class CheckTests(support.Case):
         self.assertIn(f"SearchGoogle AI Overview · Google showed: {label}Google AI Mode · Google showed: {label}", text)
         self.assertEqual(text.count("Google showed:"), 3)
         labels = doc["payload"]["sections"][1]["location_labels"]
-        self.assertEqual([(h["surface"], h["location_label"], h["every_line_same"], h["lines_with_own_label"])
+        self.assertEqual([(h["surface"], h["by_run"], h["location_label"], h["every_line_same"], h["lines_with_own_label"])
                           for h in labels["headers"]],
-                         [("google_ai_overview", label, True, 0), ("google_ai_mode", label, True, 0)])
+                         [("google_ai_overview", False, label, True, 0), ("google_ai_mode", False, label, True, 0)])
+        self.assertEqual([[(r["run"], r["location_label"], r["every_line_same"]) for r in h["runs"]]
+                          for h in labels["headers"]], [[(1, label, True), (2, label, True)]] * 2)
+        self.assertIsNone(labels["run_band"])
         self.assertEqual(doc["payload"]["cell"]["kind"], "local_named")
         # A local cell prints no label.
         self.reset("local")
@@ -207,6 +210,74 @@ class CheckTests(support.Case):
         text = self.text()
         self.assertEqual(text.count("Google showed: no location"), 3)
         self.assertEqual(text.count("Google showed:"), 3)
+
+    def test_local_named_label_that_drifts_between_runs_prints_per_run(self):
+        """zab-master ruling of 2026-11-28 on label drift: the header label is per run, a line prints its own label only
+        when it differs from its own run's label, and an empty label is stated per run as well."""
+        label, other = make_fixtures.LABEL, make_fixtures.OTHER_LABEL
+
+        def labelled(**odd):
+            def change(name, surface, row):
+                row["location_label"] = other if name == "run2" else label
+                row["location_label"] = odd.get(f"{name}_{surface}_{row['id']}", row["location_label"])
+            return change
+
+        def payload_labels(doc):
+            return doc["payload"]["sections"][1]["location_labels"]
+
+        def own_label_lines(doc):
+            return sorted((x["run"], s, row["prompt_id"]) for row in doc["payload"]["sections"][1]["prompts"]
+                          for s, xs in row["surfaces"].items() for x in xs if x["label_on_line"])
+
+        # All of run 2 under another label, in both columns: the two run labels print once, above both column names,
+        # and no line prints its own.
+        self.variant("drift", kind="local_named", change=labelled())
+        doc = self.ok()
+        text = self.text()
+        self.assertIn(f"Run 1 · Google showed: {label}Run 2 · Google showed: {other}SearchGoogle AI OverviewGoogle AI Mode",
+                      text)
+        self.assertEqual(text.count("Google showed:"), 3)   # 2 run lines, 1 caption
+        lb = payload_labels(doc)
+        self.assertEqual(lb["run_band"], [{"run": 1, "location_label": label}, {"run": 2, "location_label": other}])
+        self.assertEqual([(h["by_run"], h["location_label"], h["every_line_same"], h["lines_with_own_label"])
+                          for h in lb["headers"]], [(True, None, False, 0)] * 2)
+        self.assertEqual(own_label_lines(doc), [])
+
+        # One line inside the drifted run still shows run 1's label: only that line prints it.
+        self.reset("base")
+        self.variant("drift-odd", kind="local_named", change=labelled(run2_google_ai_mode_c3=label))
+        doc = self.ok()
+        text = self.text()
+        self.assertIn("Studio date 2026-12-02 · Google showed: " + label, text)
+        self.assertEqual(text.count("Google showed:"), 4)
+        self.assertEqual(own_label_lines(doc), [(2, "google_ai_mode", "c3")])
+        modes = {h["surface"]: h for h in payload_labels(doc)["headers"]}["google_ai_mode"]
+        self.assertEqual([(r["run"], r["location_label"], r["every_line_same"], r["lines_with_own_label"])
+                          for r in modes["runs"]], [(1, label, True, 0), (2, other, False, 1)])
+
+        # Only one column drifted, with a tie inside run 2 (two lines each): that column's header prints one line per
+        # run, the run's label is the one met first, and the other column keeps its single header label.
+        self.reset("base")
+
+        def one_column(name, surface, row):
+            row["location_label"] = label
+            if (name, surface) == ("run2", "google_ai_mode") and row["id"] in ("c1", "c2"):
+                row["location_label"] = other
+        self.variant("drift-tie", kind="local_named", change=one_column)
+        doc = self.ok()
+        text = self.text()
+        self.assertIn(f"SearchGoogle AI Overview · Google showed: {label}"
+                      f"Google AI ModeRun 1 · Google showed: {label}Run 2 · Google showed: {other}", text)
+        self.assertIsNone(payload_labels(doc)["run_band"])
+        self.assertEqual(own_label_lines(doc), [(2, "google_ai_mode", "c3"), (2, "google_ai_mode", "c4")])
+
+        # Run 2 shows no location at all: stated, per run.
+        self.reset("base")
+        self.variant("drift-empty", kind="local_named", change=labelled(**{
+            f"run2_{s}_{p}": " " for s in ("google_ai_overview", "google_ai_mode") for p in ("c1", "c2", "c3", "c4")}))
+        doc = self.ok()
+        self.assertIn(f"Run 1 · Google showed: {label}Run 2 · Google showed: no location", self.text())
+        self.assertEqual(payload_labels(doc)["run_band"][1], {"run": 2, "location_label": None})
 
     def test_check_json_is_validated_as_a_check_before_it_is_stored(self):
         real_validate, real_wrap = contract.validate, check.wrap_envelope
@@ -452,8 +523,8 @@ BROWSER = os.environ.get("ZS_AEO_BROWSER_TESTS") == "1" and shutil.which("agent-
 
 @unittest.skipUnless(BROWSER, "real PDF tests need ZS_AEO_BROWSER_TESTS=1, agent-browser and pdfinfo")
 class RealPdfTests(support.Case):
-    """The one-page gate with the real printer: a local_named check with 16 dated lines, the longest realistic label on
-    every line and a second long label on some AI Mode lines, prints on one page."""
+    """The one-page gate with the real printer: a local_named check with 16 dated lines and the longest realistic
+    location labels prints on one page, with two labels in one column and with all of run 2 under another label."""
 
     def test_local_named_with_long_labels_prints_on_one_page(self):
         long_label, other = make_fixtures.LONG_LABEL, make_fixtures.OTHER_LABEL
@@ -471,3 +542,20 @@ class RealPdfTests(support.Case):
         self.assertIn(f"Google AI Overview · Google showed: {long_label}", text)
         self.assertEqual(text.count("Google showed: " + other), 2)
         self.assertIn("Google showed: no location", text)
+
+    def test_local_named_with_long_labels_drifted_between_runs_prints_on_one_page(self):
+        long_label, other = make_fixtures.LONG_LABEL, make_fixtures.OTHER_LABEL
+        for name, odd in (("drift", None), ("drift-odd", ("run2", "google_ai_mode", "c3"))):
+            with self.subTest(name):
+                self.reset("base")
+
+                def change(run, surface, row):
+                    row["location_label"] = other if run == "run2" else long_label
+                    if (run, surface, row["id"]) == odd:
+                        row["location_label"] = long_label
+                self.variant(name, kind="local_named", change=change)
+                doc = self.ok(pdf=True, render=gates.render_pdf, count=gates.pdf_pages)
+                self.assertEqual(doc["payload"]["gates"]["pages"], 1)
+                text = self.text()
+                self.assertIn(f"Run 1 · Google showed: {long_label}Run 2 · Google showed: {other}", text)
+                self.assertEqual(text.count("Google showed: " + long_label), 2 if odd else 1)

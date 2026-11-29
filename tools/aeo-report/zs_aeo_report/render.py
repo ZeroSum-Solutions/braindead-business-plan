@@ -58,10 +58,18 @@ def _date_tag(line, labels):
 
 
 def _col_head(surface, labels):
+    name = esc(SURFACE_NAMES[surface])
     if not labels:
-        return esc(SURFACE_NAMES[surface])
+        return name
     h = next(x for x in labels["headers"] if x["surface"] == surface)
-    return f'{esc(SURFACE_NAMES[surface])} · Google showed: {_label(h["location_label"], labels)}'
+    if not h["by_run"]:
+        return f'{name} · Google showed: {_label(h["location_label"], labels)}'
+    return name if labels["run_band"] else name + _run_lines(h["runs"], labels)
+
+
+def _run_lines(runs, labels):
+    return "".join(f'<span class="hl">Run {r["run"]} · Google showed: {_label(r["location_label"], labels)}</span>'
+                   for r in runs)
 
 
 def _line(line, brand, labels):
@@ -84,6 +92,8 @@ def named(m):
     if a["no_ai_overview"]:
         out.append(f'<p class="absent"><span class="tag">Google AI Overview</span>{esc(a["no_ai_overview"])}.</p>')
     lb = m.get("labels")
+    if lb and lb["run_band"]:
+        out.append(f'<div class="srow h"><div></div><div class="band">{_run_lines(lb["run_band"], lb)}</div></div>')
     out.append(f'<div class="srow h"><div>Search</div><div>{_col_head("google_ai_overview", lb)}</div>'
                f'<div>{_col_head("google_ai_mode", lb)}</div></div>')
     for row in m["named"]:

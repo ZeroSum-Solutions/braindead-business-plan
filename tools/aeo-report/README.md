@@ -73,8 +73,8 @@ for the one-page gate to refuse, and the footer sits in the flow.
 - **Highlight markers** (`[Highlight start]`, `[Highlight end]`): a quote is verified raw, then the markers are removed
   for display. `payload.display.highlight_markers_stripped` records it.
 - The subject slug is never printed.
-- **Location label** (`local_named` cells only). The zab-master ruling of 2026-11-28, word for word; it replaces the
-  C5 words "in the dated row caption" for the table lines:
+- **Location label** (`local_named` cells only). Two zab-master rulings of 2026-11-28, word for word; they replace the
+  C5 words "in the dated row caption" for the table lines. The first:
 
   > - Print "Google showed: <label>" once in the surface column header when every line in that column has the same
   >   label. Print it on a line only when that line's label differs from the header. An empty label prints as a
@@ -83,17 +83,42 @@ for the one-page gate to refuse, and the footer sits in the flow.
   > - Keep the one-page gate. A local_named check must fit on one page with real 16-line data; add a test with the
   >   longest realistic label and with two different labels in one column.
 
-  When a column's lines do not all share one label, its header prints the label most of them share (on a tie, the
-  one met first: run 1, the first search), so only the lines that differ print theirs. An empty label prints as
-  "no location". A recorded label keeps its own case and normal letter spacing inside the mono header and date tag,
-  as in the screenshot caption. `check.json` records it in the named section as `location_labels`
-  (`{no_location, headers: [{surface, location_label, every_line_same, lines_with_own_label}]}`) and on each line as
-  `label_on_line`. Measured at print size (sheet height against the 1,056px page): `local` 989px; `local_named` with a
-  21-character label 1,001px; with the longest realistic label (46 characters) on every line 1,013px, with one line
-  under a second long label 1,025px, and with two such lines and one empty label in one column 1,044px. When all of
-  run 2 carries another label (4 of 8 lines in each column print it): 1,045px with a 24-character second label, and
-  1,069px with two 46-character labels, which the one-page gate refuses. These lines name at most 3 businesses; a
-  line with more names wraps and uses the margin.
+  The second, on label drift across a run:
+
+  > 1. The header label is per run, not per column. When every line of run 1 shares one label and every line of run 2
+  >    shares another, the column header prints both, one short line each: "Run 1 · Google showed: <label>" and
+  >    "Run 2 · Google showed: <label>". No line prints its own label in that case.
+  > 2. When both runs share one label, the header prints it once, as today.
+  > 3. A line prints its own label only when it differs from the label of its own run. Your reading for a mixed run
+  >    holds, applied per run: the run's header label is the one most of its lines share; on a tie, the first one met.
+  > 4. An empty label stays a stated value ("no location"), per run as well.
+  > 5. The one-page gate stays. Two long labels with run drift must now print on one page; add that as a test (two
+  >    46-character labels, run 2 drifted, plus the case of one differing line inside a drifted run). If it still
+  >    cannot fit, do not shrink type: report the measured height to me.
+
+  How the builder applies them. In each surface column, a run's label is the one most of that run's lines share (on
+  a tie, the one met first, in search order). When both runs of a column share it, the column header prints
+  "<surface> · Google showed: <label>". When they differ, the header prints one line per run. When both columns
+  drifted the same way (the usual case: both surfaces of a run are captured from the same place), the two run lines
+  print once, in a band above both column names, so each fits on one line; when only one column drifted, or the
+  columns drifted differently, that column's own header prints them. A line prints its own label, after its date, only
+  when it differs from its run's label. An empty label prints as "no location". A recorded label keeps its own case
+  and normal letter spacing inside the mono header and date tag, as in the screenshot caption.
+
+  `check.json` records this in the named section as `location_labels`:
+  `{no_location, run_band, headers: [{surface, by_run, location_label, every_line_same, lines_with_own_label, runs:
+  [{run, location_label, every_line_same, lines_with_own_label}]}]}`. `run_band` is null, or the two
+  `{run, location_label}` lines the band prints. A header's `location_label` is the label it prints once; it is null
+  when `by_run` is true (read `runs`) and also null for an empty label, so read `by_run` first. Each line carries
+  `label_on_line`.
+
+  Measured at print size (sheet height against the 1,056px page): `local` 989px. `local_named`: a 21-character label
+  1,001px; the longest realistic label (46 characters) on every line 1,013px; with one line under a second long label
+  1,025px; with two such lines and one empty label in one column 1,044px. All of run 2 under another label: 1,015px
+  with a 24-character second label, 1,026px with two 46-character labels, and 1,046px with one run-2 line that still
+  shows run 1's long label. With such lines in two different rows the sheet is 1,058px, and with only one column
+  drifted plus one such line 1,067px; the one-page gate refuses both. These lines name at most 3 businesses; a line
+  with more names wraps and uses the margin.
 
 ## check.json
 
@@ -140,8 +165,10 @@ The fixtures (`tests/fixtures`) are invented: the `fixture-cell` cell, `.test` d
 with `python3 tests/fixtures/make_fixtures.py`; tests build other variants (cell kind, Studio region, renamed texts,
 location labels) in a temp folder.
 
-The real-printer test (`RealPdfTests`: a `local_named` check with the longest realistic label, two labels in one
-column and an empty one, printed on one page) needs agent-browser and pdfinfo, so it runs only on request; CI skips it:
+The real-printer tests (`RealPdfTests`: `local_named` checks with the longest realistic label, two labels in one
+column and an empty one, and two long labels with all of run 2 drifted, with and without one run-2 line that still
+shows run 1's label, each printed on one page) need agent-browser and pdfinfo, so they run only on request; CI skips
+them:
 
 ```bash
 cd tools/aeo-report && ZS_AEO_BROWSER_TESTS=1 TZ=UTC python3 -m unittest tests.test_check.RealPdfTests

@@ -221,23 +221,35 @@ def named_section(rows, cats, cell, brand):
 
 
 def location_labels(named, cell):
-    """Where a local_named check prints the recorded location label (zab-master ruling, 2026-11-28; it replaces the C5
-    words "in the dated row caption" for the table lines). Each surface column header prints the label most of its
-    lines share, so a column whose lines all share one label prints it once; a line prints its own label only when it
-    differs from its header. An empty label is stated as NO_LOCATION. Sets each line's `label_on_line`; returns None
-    for other cell kinds."""
+    """Where a local_named check prints the recorded location label (zab-master rulings of 2026-11-28; they replace the
+    C5 words "in the dated row caption" for the table lines). The header label is per run: in each surface column, a
+    run's label is the one most of its lines share (on a tie, the one met first). When both runs share it, the column
+    header prints it once; when they differ, the header prints one line per run. When both columns drifted the same way
+    (the usual case: both surfaces of a run are captured from the same place), the two run lines print once, in a band
+    above both column names (`run_band`), so each fits on one line. A line prints its own label only when it differs
+    from the label of its own run. An empty label is stated as NO_LOCATION. Sets each line's `label_on_line`; returns
+    None for other cell kinds."""
     if cell["kind"] != "local_named":
         return None
     headers = []
     for s in SURFACES:
-        lines = [x for row in named for x in row["surfaces"][s]]
-        shown = [render.shown_label(x["location_label"]) for x in lines]
-        head = collections.Counter(shown).most_common(1)[0][0]   # ties: the label met first
-        for x, v in zip(lines, shown):
-            x["label_on_line"] = v != head
-        headers.append({"surface": s, "location_label": head, "every_line_same": len(set(shown)) == 1,
-                        "lines_with_own_label": sum(v != head for v in shown)})
-    return {"no_location": NO_LOCATION, "headers": headers}
+        runs = []
+        for n in (1, 2):
+            lines = [x for row in named for x in row["surfaces"][s] if x["run"] == n]
+            shown = [render.shown_label(x["location_label"]) for x in lines]
+            head = collections.Counter(shown).most_common(1)[0][0]   # ties: the label met first
+            for x, v in zip(lines, shown):
+                x["label_on_line"] = v != head
+            runs.append({"run": n, "location_label": head, "every_line_same": len(set(shown)) == 1,
+                         "lines_with_own_label": sum(v != head for v in shown)})
+        by_run = runs[0]["location_label"] != runs[1]["location_label"]
+        headers.append({"surface": s, "by_run": by_run, "location_label": None if by_run else runs[0]["location_label"],
+                        "every_line_same": not by_run and all(r["every_line_same"] for r in runs),
+                        "lines_with_own_label": sum(r["lines_with_own_label"] for r in runs), "runs": runs})
+    per_run = [[r["location_label"] for r in h["runs"]] for h in headers]
+    band = all(h["by_run"] for h in headers) and all(p == per_run[0] for p in per_run)
+    return {"no_location": NO_LOCATION, "headers": headers,
+            "run_band": [{"run": n, "location_label": v} for n, v in zip((1, 2), per_run[0])] if band else None}
 
 
 def _http(url):
