@@ -83,7 +83,7 @@ All files sit in `<ev>/clients/<slug>/`. A slug matches `[a-z0-9][a-z0-9._-]{0,8
 | File | Content |
 |---|---|
 | `config/prompts.json` | The queue spec (below). |
-| `config/brand.json` | `{"name", "domain", "aliases", "weak_aliases", "competitors"}`, the shape of `tools/aeo/configs/*.json`. `name` and `domain` are required. Only `track` reads it (section 7). |
+| `config/brand.json` | `{"name", "domain", "aliases", "weak_aliases", "competitors"}`, the shape of `tools/aeo/configs/*.json`. `name` and `domain` are required. `track` and `import-ui` read it, through the global `--brand` flag (section 7). |
 | `config/facts.json` | Verified facts for the JSON-LD snippet (section 8c). |
 
 `config/prompts.json` is one JSON object:
@@ -184,7 +184,7 @@ python3 -m zs_aeo indexcheck --scope clients --client <slug> --domain <domain> -
 
 Flags: `--domain` and `--out` are required. `--scope clients --client <slug>` files it under the client and uses priority `paid_audit`.
 `--force` replaces an existing `--out`. The command refuses an `--out` inside a git tree and exits 2 before any query.
-Do not use the flags `--google-search-url`, `--bing-url`, `--bing-state` and `--bing-gap`: they are for tests.
+Do not use `--google-search-url`, `--bing-url` and `--bing-state`: they are for tests. Leave `--bing-gap` at its default.
 
 - It runs one `site:` query on Google through the capture lane and one anonymous, paced GET on Bing.
 - It opens its own run folder (not run 1's). Verify that folder too.
@@ -209,7 +209,7 @@ Traps, from the code:
   `python3 -c "import json,sys;print(json.dumps(json.load(open(sys.argv[1]))['prompts']))" <ev>/clients/<slug>/config/prompts.json > <list file>`
 - Lane names: `chatgpt` is the "Codex agent with web search" (never call it "ChatGPT app"). `claude_web` is "Claude with web search".
   The lane `claude` has no web search. Do not use it as the web-search surface. The lane `gemini` has none either.
-- `chatgpt` exits 3 until the dedicated Codex home (`~/.config/zs-aeo/codex-home`) holds a ChatGPT login. That login is SS-005 (ZAB-137), done through EGO Lite by a person.
+- `chatgpt` exits 3 before any lane runs, so `--lanes chatgpt claude_web` gives nothing until the login exists. Until then run `--lanes claude_web` alone. The login lives in the dedicated Codex home (`~/.config/zs-aeo/codex-home`). That login is SS-005 (ZAB-137), done through EGO Lite by a person.
   If Codex needs a paid plan, stop and ask Devin (spend).
 - `track --out` has no git guard. Choose a path outside git yourself.
 - The lane `openrouter` is metered. Using it in an audit is a spend call: not decided (Devin).
@@ -222,7 +222,8 @@ Free tiers only. Credentials stay in ZS Vault.
 - The EGO Lite scripts in `tools/aeo/ego/` are `perplexity.mjs` (free web UI) and `google_ai_mode.mjs` (signed in).
   The Google surfaces of a paid audit come from the queue, not from `google_ai_mode.mjs`.
 - Not built yet: a ChatGPT app capture. The folder has no script for it and `import-ui` has no ChatGPT engine.
-- Scoring an EGO Lite capture uses `python3 -m zs_aeo import-ui --engine perplexity --raw <raw file> --prompts <list file> --out <file>`.
+- Scoring an EGO Lite capture uses `python3 -m zs_aeo --brand <ev>/clients/<slug>/config/brand.json import-ui --engine perplexity --raw <raw file> --prompts <list file> --out <file>`.
+  Without `--brand` it scores against the agency's own brand.
 
 ## 8. Person steps
 
@@ -314,7 +315,7 @@ This runbook states no rule for a client whose answers depend on a city. The tes
 
 Tick each line, in order.
 
-1. Signed agreement exists. Devin approved taking the client. (person)
+1. The signed agreement exists. (person)
 2. Consent PDF and sidecar are in `<ev>/clients/<slug>/consent/` (section 3). (person)
 3. `prompts.json` (12 prompts, `site_url`, kind `maker`), `brand.json` and `facts.json` are in `config/` (section 4). (person)
 4. `ZS_AEO_EVIDENCE` is set to the real store. (zab-master)
@@ -323,7 +324,7 @@ Tick each line, in order.
 7. `queue drain` runs until run 1 is done. `evidence verify <run dir>` prints `OK`. (zab-master)
 8. Manual `indexcheck` ran once after run 1; its run folder verifies (section 6). (person with zab-master)
 9. `queue drain` runs until run 2 is done. `evidence verify <run dir>` prints `OK` for run 2. (zab-master)
-10. `track` ran for `chatgpt` and `claude_web` with the client's brand and prompt list, if the Codex login exists (section 7). (zab-master)
+10. `track` ran with the client's brand and prompt list: `--lanes chatgpt claude_web` when the Codex login exists, else `--lanes claude_web` alone (section 7). (zab-master)
 11. EGO Lite captures: only on the agency accounts, only if they exist, started by a person (section 7). (person)
 12. `gbp.json` is filled (section 8a). (person)
 13. One test inquiry sent after the signed consent, with a person's yes; `inquiry.json` is filled (section 8b). (person)
