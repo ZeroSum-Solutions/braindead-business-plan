@@ -38,9 +38,22 @@ class CheckTests(support.Case):
         # Every evidence item is a sealed file with its manifest hash.
         for item in doc["evidence"]:
             self.assertTrue(item["storage_key"].startswith("evidence://aeo/prospects/fixture-cell/runs/"))
-        # The subject slug is never printed.
+
+    def test_subject_slug_is_never_printed(self):
+        # With the documented layout (subjects/<slug>.json) the slug is in the subject file name. The page never prints
+        # it; check.json carries it only in the input file paths.
+        f = self.tmp / "subjects" / "fixture-subject-a.json"
+        f.parent.mkdir()
+        f.write_bytes(self.subject.read_bytes())
+        doc = self.ok(subject=f)
         self.assertNotIn("fixture-subject-a", self.page())
-        self.assertNotIn("fixture-subject-a", json.dumps(doc))
+        self.assertIn("fixture-subject-a", doc["payload"]["provenance"]["subject_file"])
+        d = json.loads(json.dumps(doc))
+        del d["payload"]["provenance"]["subject_file"]
+        d["payload"]["lead"]["site"].pop("input_file")
+        for c in d["payload"]["sections"][2]["columns"]:
+            c.pop("input_file")
+        self.assertNotIn("fixture-subject-a", json.dumps(d))
 
     def test_absence_wording_is_the_fixed_sentence(self):
         doc = self.ok()
@@ -310,8 +323,38 @@ class CheckTests(support.Case):
         cols = doc["payload"]["sections"][2]["columns"]
         self.assertEqual([c["name"] for c in cols], ["Fixture Bakehouse", "Sample Loaf Co"])
         self.assertEqual(cols[1]["facts"]["home_words"], 980)
-        self.assertIn("sample-loaf.test", doc["payload"]["sections"][5]["rights"])
+        rt = doc["payload"]["sections"][5]["rights"]
+        self.assertEqual(rt["sites"], ["fixture-bakehouse.test", "sample-loaf.test"])
+        self.assertIn("public pages of fixture-bakehouse.test and sample-loaf.test", rt["sentence"])
+        self.assertIn("public pages of fixture-bakehouse.test and sample-loaf.test", self.text())
         self.reset("homefacts-2")
         g = Path(self.tmp / "stranger.json")
         g.write_text(json.dumps(dict(hf, name="Stranger Bakery")))
         self.assertRejected("input", named_homefacts=[str(g)], reason="no used answer named")
+
+    def test_recorded_data_with_refused_words_passes_claim_lint(self):
+        # Claim lint reads only the builder's words. Names, the brand, domains, the region, the location label, a search
+        # and a file name that hold refused words are recorded data, on the page and in check.json.
+        self.variant("hostile", kind="local_named", region="Never Summer, OR", rename={
+            "Demo Crumb Bakery": "Always Fresh Bakery", "fixture-bakehouse.test": "never-stale-bakehouse.test",
+            "Fixture Bakehouse": "Guaranteed Rise Bakehouse", "Fixtureville, OR, USA": "Wrong Turn Junction, OR, USA",
+            "best bakery in Fixtureville": "best bakery in Fixtureville that never closes"})
+        hf = dict(json.loads(self.subject.read_text())["homefacts"], name="Always Fresh Bakery",
+                  url="https://always-fresh-bakery.test/", final_url="https://always-fresh-bakery.test/")
+        f = self.tmp / "always-fresh-ranking-homefacts.json"
+        f.write_text(json.dumps(hf))
+        doc = self.ok(named_homefacts=[str(f)])
+        text = self.text()
+        for seen in ("Always Fresh Bakery", "never-stale-bakehouse.test", "Guaranteed Rise Bakehouse", "Never Summer, OR",
+                     "Wrong Turn Junction, OR, USA", "that never closes", "always-fresh-bakery.test"):
+            self.assertIn(seen, text)
+        self.assertTrue(gates.lint_text(text))   # the words are there; only the data-src spans keep them out of lint
+        self.assertEqual(gates.lint_html(self.page()), [])
+        self.assertEqual(gates.lint_json(doc, check.EXEMPT_KEYS), [])
+        a = doc["payload"]["sections"][1]["absence"]
+        self.assertTrue(any("Always Fresh Bakery" in x["sentence"] and "Never Summer, OR" in x["sentence"] for x in a))
+        self.assertIn("always-fresh-ranking-homefacts.json", doc["payload"]["sections"][2]["columns"][1]["input_file"])
+        # Builder text is still linted: the same data beside a refused word in a template is refused.
+        self.reset("hostile-2")
+        with mock.patch.object(check, "SAMPLE_NOTE", "Dated sample, answers always change."):
+            self.assertRejected("claim_lint", reason="'always'")

@@ -8,6 +8,7 @@ a temp folder outside git and then copied here. The derived rows are scored with
 
 Tests also call `make_store` and `write_derived` to build variants (another cell kind, a changed row) in a temp folder.
 """
+import contextlib
 import datetime
 import hashlib
 import json
@@ -370,10 +371,38 @@ def subject_doc(slug="fixture-subject-a"):
             "source_row": 7}
 
 
-def build_all(fixtures, kind="local", change=None, region=REGION):
-    """Build the store in a temp folder, then copy it to <fixtures>/evidence with the derived runs and subject.json."""
+def _swap(obj, mapping):
+    if isinstance(obj, str):
+        for old, new in mapping.items():
+            obj = obj.replace(old, new)
+        return obj
+    if isinstance(obj, (list, tuple)):
+        return type(obj)(_swap(x, mapping) for x in obj)
+    if isinstance(obj, dict):
+        return {_swap(k, mapping): _swap(v, mapping) for k, v in obj.items()}
+    return obj
+
+
+_TEXT = ("PROMPTS", "COMPETITORS", "SUBJECTS", "P", "CONTENT", "LABEL", "MARKETPLACES", "DIRECTORIES")
+
+
+@contextlib.contextmanager
+def renamed(mapping):
+    """Every fixture text (searches, answers, names, domains, the location label) with each `old` replaced by `new`, for
+    variants whose recorded data holds other words."""
+    saved = {n: globals()[n] for n in _TEXT}
+    try:
+        globals().update({n: _swap(v, mapping) for n, v in saved.items()})
+        yield
+    finally:
+        globals().update(saved)
+
+
+def build_all(fixtures, kind="local", change=None, region=REGION, rename=None):
+    """Build the store in a temp folder, then copy it to <fixtures>/evidence with the derived runs and subject.json.
+    `rename` ({old: new}) changes the fixture texts and the subject file the same way (see `renamed`)."""
     fixtures = Path(fixtures)
-    with tempfile.TemporaryDirectory() as tmp:
+    with renamed(rename or {}), tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp) / "ev"
         runs = make_store(root, kind=kind, change=change, region=region)
         for name, run_dir in runs.items():
@@ -381,7 +410,7 @@ def build_all(fixtures, kind="local", change=None, region=REGION):
         if (fixtures / "evidence").exists():
             shutil.rmtree(fixtures / "evidence")
         shutil.copytree(root, fixtures / "evidence")
-    (fixtures / "subject.json").write_text(json.dumps(subject_doc(), indent=1) + "\n")
+        (fixtures / "subject.json").write_text(json.dumps(_swap(subject_doc(), rename or {}), indent=1) + "\n")
 
 
 if __name__ == "__main__":

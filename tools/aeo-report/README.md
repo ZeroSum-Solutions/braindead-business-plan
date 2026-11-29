@@ -21,7 +21,9 @@ Exit codes: `0` the check was written; `1` a gate refused it and `--out` holds o
 - **Derived runs** (`zs.aeo.derive/1`): `derive.json` plus `<subject>/google_ai_overview.json` and
   `<subject>/google_ai_mode.json`. `derive.json` binds the folder to one sealed run: `source_run`
   (`evidence://aeo/prospects/<cell>/runs/<date>/<run_id>`) and `source_manifest_sha256`. Both runs need the same
-  `job_id` (never null), cell and non-empty Studio region, and `run_no` 1 and 2.
+  `job_id` (never null), cell and Studio region, and `run_no` 1 and 2. An empty Studio region does not refuse the
+  check: the absence sentences are left out and each pair records `no_studio_region` (zab-master ruling, which wins
+  over C6).
 - **Sealed runs** in the evidence store (`ZS_AEO_EVIDENCE`, default `~/zs-evidence/aeo`). The builder reads them only.
 - **Subject file**: `subject`, `cell`, `name`, `domain`, `aliases`, `weak_aliases`, `competitors`, `branded_prompts`
   (2 ids), `facts.price|hours` (`quote`, `source_url`, `ai_quote`; a person supplies them) and `homefacts`.
@@ -78,7 +80,9 @@ The envelope comes from `zs_aeo.contract.envelope` through one function, `check.
 `check_version`, `sections` (in page order: `lead`, `named`, `site_facts`, `screenshot`, `next_step`, `footer`),
 `lead` and `lead_skipped`, `lead_considered`, `absence`, `not_competitors`, `display`, `rows`, `gates`, `cell`,
 `studio_region` and `provenance` (per run: folder, run id, manifest SHA-256, cell, capture dates, derived folder and its
-hash; the subject file and its hash; `input_digest`).
+hash; the subject file and its hash; `input_digest`). The footer section keeps the method and rights lines as
+`{template, values or sites, sentence}`, and the named section keeps each printed absence sentence as
+`{surface, prompt_id, sentence}`, so recorded data never sits inside builder text.
 
 `input_digest` is the SHA-256 of the compact JSON array `[derive 1, derive 2, manifest 1, manifest 2, subject,
 sorted named homefacts]` of SHA-256 hex values; the contract turns it into `idempotency_key`.
@@ -87,8 +91,9 @@ Claim lint skips the values (never the keys) under these data keys: `quote`, `ai
 `names`, `q`, `location_label`, `labels`, `url`, `source_url`, `domain`, `brand`, `studio_region`, `sentence`,
 `storage_key`, `source_run`, `run_folder`, `derived_folder`, `subject_file`, `input_file`, `sha256`,
 `manifest_sha256`, `derive_sha256`, `idempotency_key`, `input_digest`, `job_id`, `id`, `prompt_id`, `run_id`,
-`git_sha`, `captured_at`, `city`, `region`, `ld_types`, `files`. In the HTML every recorded value sits in a
-`data-src` span and is skipped the same way.
+`git_sha`, `captured_at`, `city`, `region`, `ld_types`, `files`, `sites`, `cell_id`. A `sentence` is a fixed template
+filled with recorded data; the template itself is linted. In the HTML every recorded value sits in a `data-src` span
+and is skipped the same way, including the region, domains and dates in the footer.
 
 ## Rules it keeps
 
@@ -98,7 +103,8 @@ Claim lint skips the values (never the keys) under these data keys: `quote`, `ai
 - The sealed runs stay as they were: same files, bytes, modes and mtimes, and no new `.lock`.
 - `--pdf` prints a local `file://` page with agent-browser in its own session and closes it. Nothing goes to the
   network but the page's font request.
-- The next-step sentence is a draft for Devin and Meagan to review before any send; `check.json` records that.
+- The next-step sentence is a draft for Devin and Meagan to review before any send; `check.json` records that and
+  the page marks the section `data-review="next-step"`.
 
 ## Tests
 
@@ -107,4 +113,5 @@ cd tools/aeo-report && TZ=UTC python3 -m unittest discover -s tests -t .
 ```
 
 The fixtures (`tests/fixtures`) are invented: the `fixture-cell` cell, `.test` domains, no real business. Rebuild them
-with `python3 tests/fixtures/make_fixtures.py`; tests build other variants (cell kind, Studio region) in a temp folder.
+with `python3 tests/fixtures/make_fixtures.py`; tests build other variants (cell kind, Studio region, renamed texts) in
+a temp folder.

@@ -19,7 +19,7 @@ from pathlib import Path
 from . import CHECK_VERSION, __version__, gates, inputs, render
 from ._aeo import contract, evidence
 from .gates import Failure
-from .inputs import SURFACE_NAMES, SURFACES, Refused, refuse
+from .inputs import SURFACES, Refused, refuse
 
 OUT_NAMES = ("check.json", "check.html", "check.pdf")
 REJECTED = "rejected.json"
@@ -40,17 +40,24 @@ RIGHTS = ("Rights. Inputs: Google result pages for these searches, captured sign
           "Studio dates shown{site_input}. Source: Google AI Overview and Google AI Mode{site_source}. Licence: the "
           "quotes and the screenshot are short excerpts used for comment and stay with their owners; fonts Inter, "
           "Cormorant Garamond and Roboto Mono, SIL Open Font License 1.1; text and layout © {year} Zero Sum Solutions.")
-FIXED_TEXT = (ABSENCE, NO_OVERVIEW, NEXT_STEP, NEXT_STEP_REVIEW, SAMPLE_NOTE, METHOD, RIGHTS)
+RIGHTS_SITE_INPUT = ", and public pages of {sites}"
+RIGHTS_SITE_SOURCE = ", and {sites}"
+NO_REGION = "the Studio"
+FIXED_TEXT = (ABSENCE, NO_OVERVIEW, NEXT_STEP, NEXT_STEP_REVIEW, SAMPLE_NOTE, METHOD, RIGHTS, RIGHTS_SITE_INPUT,
+              RIGHTS_SITE_SOURCE, NO_REGION)
+NAMED_KEYS = ("name", "source", "tag", "quote")
 LIMITS = ["dated sample; answers change",
           "Google AI Overview and Google AI Mode only, signed out, from one Studio region",
           "4 category and 2 branded searches, each run twice on later Studio dates"]
-# Values under these keys of check.json are recorded data (quotes, names, searches, ids, hashes), not builder text:
-# claim lint skips them. Every other key and value is linted.
+# Values under these keys of check.json are recorded data (quotes, names, searches, ids, hashes) or a sentence filled
+# from a linted template, not builder text: claim lint skips them. Every other key and value is linted, and the
+# templates are linted as FIXED_TEXT.
 EXEMPT_KEYS = frozenset((
     "quote", "ai_quote", "display_quote", "name", "names", "q", "location_label", "labels", "url", "source_url",
     "domain", "brand", "studio_region", "sentence", "storage_key", "source_run", "run_folder", "derived_folder",
     "subject_file", "input_file", "sha256", "manifest_sha256", "derive_sha256", "idempotency_key", "input_digest",
-    "job_id", "id", "prompt_id", "run_id", "git_sha", "captured_at", "city", "region", "ld_types", "files"))
+    "job_id", "id", "prompt_id", "run_id", "git_sha", "captured_at", "city", "region", "ld_types", "files", "sites",
+    "cell_id"))
 
 
 class OutRefused(Exception):
@@ -295,16 +302,18 @@ def site_facts(subject, rows, cats, named_hf):
         for n in _business(r["named"]):
             counts[n] = counts.get(n, 0) + 1
             first.setdefault(n, i)
+    has = _facts_of(subject["homefacts"]) is not None
     cols = [{"name": subject["brand"].name, "is_subject": True, "facts": _facts_of(subject["homefacts"]),
-             "source": "subject file" if subject["homefacts"] else None}]
+             "source": "subject file" if has else None, "input_file": subject["file"] if has else None}]
     if named_hf:
         for h in named_hf:
             if h["name"] not in counts:
                 refuse("input", h["file"], "the named homefacts file is for a business no used answer named")
-            cols.append({"name": h["name"], "is_subject": False, "facts": _facts_of(h["facts"]), "source": h["file"]})
+            cols.append({"name": h["name"], "is_subject": False, "facts": _facts_of(h["facts"]),
+                         "source": "named homefacts file", "input_file": h["file"]})
     else:
         for n in sorted(counts, key=lambda n: (-counts[n], first[n]))[:2]:
-            cols.append({"name": n, "is_subject": False, "facts": None, "source": None})
+            cols.append({"name": n, "is_subject": False, "facts": None, "source": None, "input_file": None})
     return cols
 
 
@@ -314,7 +323,8 @@ def _host(url):
 
 
 def rights(subject, the_lead, named_hf, year):
-    """The rights line: inputs, source, licence. It names a site only when the page uses facts or a quote from it."""
+    """The rights line: inputs, source, licence. It names a site only when the page uses facts or a quote from it.
+    Returns the template, the sites and the filled sentence; the page puts each site in a data-src span."""
     sites = []
     if the_lead or _facts_of(subject["homefacts"]):
         sites.append(subject["brand"].domain)
@@ -323,8 +333,18 @@ def rights(subject, the_lead, named_hf, year):
         if host and _facts_of(h["facts"]) and host not in sites:
             sites.append(host)
     pages = " and ".join(sites)
-    return RIGHTS.format(site_input=f", and public pages of {pages}" if sites else "",
-                         site_source=f", and {pages}" if sites else "", year=year)
+    sentence = RIGHTS.format(site_input=RIGHTS_SITE_INPUT.format(sites=pages) if sites else "",
+                             site_source=RIGHTS_SITE_SOURCE.format(sites=pages) if sites else "", year=year)
+    return {"template": RIGHTS, "fragments": {"site_input": RIGHTS_SITE_INPUT, "site_source": RIGHTS_SITE_SOURCE},
+            "sites": sites, "year": year, "sentence": sentence}
+
+
+def method(n_cat, n_br, region, dates1, dates2):
+    """The method line: the template, its values and the filled sentence; the page puts the region in a data-src span."""
+    values = {"n_cat": n_cat, "n_br": n_br, "region": region, "dates1": list(dates1), "dates2": list(dates2)}
+    sentence = METHOD.format(n_cat=n_cat, n_br=n_br, region=region or NO_REGION, dates1=" and ".join(dates1),
+                             dates2=" and ".join(dates2))
+    return {"template": METHOD, "no_region": NO_REGION, "values": values, "sentence": sentence}
 
 
 def _git_sha():
@@ -403,8 +423,7 @@ def build(subject_path, run_dirs, tmp, root, pdf=False, named_homefacts=(), rend
     shot = screenshot(absent, the_lead, rows, runs, cats, cell)
     facts = site_facts(subject, rows, cats, named_hf)
     dates = {"run1": r1["dates"], "run2": r2["dates"]}
-    foot = {"method": METHOD.format(n_cat=len(cats), n_br=len(used) - len(cats), region=region or "the Studio",
-                                    dates1=" and ".join(r1["dates"]), dates2=" and ".join(r2["dates"])),
+    foot = {"method": method(len(cats), len(used) - len(cats), region, r1["dates"], r2["dates"]),
             "sample_note": SAMPLE_NOTE,
             "rights": rights(subject, the_lead, named_hf, r2["dates"][-1][:4]),
             "dates": dates}
@@ -432,7 +451,7 @@ def build(subject_path, run_dirs, tmp, root, pdf=False, named_homefacts=(), rend
         "check_version": CHECK_VERSION,
         "sections": [
             {"id": "lead", "shown": the_lead is not None},
-            {"id": "named", "absence": [p["sentence"] for p in absent["printed"]],
+            {"id": "named", "absence": [{k: p[k] for k in ("surface", "prompt_id", "sentence")} for p in absent["printed"]],
              "no_ai_overview": absent["no_ai_overview"], "prompts": named},
             {"id": "site_facts", "columns": facts},
             {"id": "screenshot", **shot_meta},
@@ -450,7 +469,8 @@ def build(subject_path, run_dirs, tmp, root, pdf=False, named_homefacts=(), rend
                   "captured_at": r["captured_at"], "studio_date": r["date"], "state": r["raw"].get("state"),
                   "surface_state": r["scored"].get("surface_state"), "visible": bool(r["scored"].get("visible")),
                   "location_label": r["raw"].get("location_label"),
-                  "named": [{**e, "display_quote": gates.strip_markers(e["quote"])} for e in r["named"]]}
+                  "named": [{**{k: e[k] for k in NAMED_KEYS if k in e}, "display_quote": gates.strip_markers(e["quote"])}
+                            for e in r["named"]]}
                  for _, r in sorted(rows.items(), key=lambda kv: (kv[0][0], SURFACES.index(kv[0][1])))],
         "gates": {"verbatim": "pass", "two_run": "pass", "claim_lint": "pass", "no_error_rows": "pass",
                   "one_page": "pass" if pdf else "not_run", "pages": pages},

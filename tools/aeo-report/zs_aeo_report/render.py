@@ -112,14 +112,28 @@ def shot(m):
 
 def next_step(m):
     n = m["next_step"]
-    return (f'<!-- {esc(n["review"]["note"])} -->'
-            f'<section class="panel block" data-review="next-step"><h3>One next step</h3>'
+    return (f'<section class="panel block" data-review="next-step"><h3>One next step</h3>'
             f'<p class="next">{esc(n["text"])}</p></section>')
+
+
+def _method(mt):
+    v = mt["values"]
+    region = data("studio_region", v["region"]) if v["region"] else esc(mt["no_region"])
+    return esc(mt["template"]).format(n_cat=esc(v["n_cat"]), n_br=esc(v["n_br"]), region=region,
+                                      dates1=esc(" and ".join(v["dates1"])), dates2=esc(" and ".join(v["dates2"])))
+
+
+def _rights(rt):
+    sites = " and ".join(data("domain", s) for s in rt["sites"])
+    fill = (lambda t: esc(t).format(sites=sites)) if rt["sites"] else (lambda t: "")
+    fr = rt["fragments"]
+    return esc(rt["template"]).format(site_input=fill(fr["site_input"]), site_source=fill(fr["site_source"]),
+                                      year=esc(rt["year"]))
 
 
 def foot(m):
     f = m["foot"]
-    return f'<b>{esc(f["sample_note"])}</b> {esc(f["method"])}<br>{esc(f["rights"])}'
+    return f'<b>{esc(f["sample_note"])}</b> {_method(f["method"])}<br>{_rights(f["rights"])}'
 
 
 def sub(m):
