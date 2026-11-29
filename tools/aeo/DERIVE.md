@@ -1,0 +1,234 @@
+# zs_aeo.derive — scoring import (ZAB-169)
+
+`python3 -m zs_aeo.derive` reads one sealed capture run, or every sealed run of one queue job. It splits the run per
+subject and scores each subject's rows with the existing parser (`uiimport.load_ui_rows`) and scorer (`track.ui_rows`).
+Then it writes derived track files in the shape `zs.aeo.derive/1`. The sealed run is only read. The output goes outside
+the run, outside every `runs/` folder and outside git. ZAB-144 reads this output.
+
+Stdlib only. Code: `zs_aeo/derive.py`. Tests: `tests/test_derive.py`. Fixture: `tests/fixtures/derive/`.
+
+## Command
+
+```
+python3 -m zs_aeo.derive (--run <sealed run dir> | --job <job_id>) --cell-dir <cell dir>
+                         [--out <derived root>] [--force] [--dry-run]
+```
+
+| Option | Meaning |
+|---|---|
+| `--run <dir>` | One sealed run folder: `<cell dir>/runs/<date>/<run_id>`. |
+| `--job <job_id>` | A queue job id (no `-r<n>` suffix). Imports every sealed run of that job under `<cell dir>/runs`, in run order. |
+| `--cell-dir <dir>` | `<evidence root>/prospects/<cell>`. It holds `cell.json` and `subjects/`. |
+| `--out <dir>` | The derived root. The tool adds `<run_id>/`. Default: `<cell dir>/derived`. |
+| `--force` | Rebuild a derived run that exists. The rebuild goes through staging and is byte-identical when the inputs did not change. |
+| `--dry-run` | Print the plan (target, job, run, capture dates, studio region, rows per subject and surface) and write nothing. |
+
+The evidence root comes from `ZS_AEO_EVIDENCE` (as for every `zs_aeo` command). Exit codes: **0** ok or skipped;
+**1** refusal or error (nothing written, staging removed); **2** usage (argparse).
+
+`add_arguments(ap)` and `main(args)` follow the `queue.py` pair, so a later slice (ZAB-161b) can register `derive` in
+`cli.py` without a rewrite. This slice does not register it.
+
+Example, on a scratch store built from the fixture (`tests/fixtures/derive/build_store.py <empty dir>`):
+
+```
+ZS_AEO_EVIDENCE=<scratch>/ev python3 -m zs_aeo.derive --run <scratch>/ev/prospects/fixture-la-pottery/runs/2026-11-30/<run_id> \
+    --cell-dir <scratch>/ev/prospects/fixture-la-pottery --out <scratch>/ev/prospects/fixture-la-pottery/derived
+```
+
+## Shape `zs.aeo.derive/1`
+
+### Synthesis 2B, word for word (brief 6.1)
+
+```
+<evidence root>/prospects/<cell>/derived/<run_id>/
+  derive.json
+  <subject>/google_ai_overview.json
+  <subject>/google_ai_mode.json
+```
+- `derive.json`: `schema` ("zs.aeo.derive/1"), `cell` (id, kind, city, region), `job_id`, `run_no`, `run_id`, `source_run` (`evidence://aeo/prospects/<cell>/runs/<date>/<run_id>`), `source_manifest_sha256`, `capture_dates` (Studio dates, one or two), `studio_region`, `producer`, `subjects`.
+- Each surface file has the `track.save` shape. `date` is the capture date. Each row adds `captured_at`, `shot`, `crop`, `html`, `location_label`, `places` and `named` (`[{name, source, tag, quote}]`, tag is `business`, `marketplace` or `directory`).
+- The builder resolves `source_run` against the evidence root (`ZS_AEO_EVIDENCE`). It reads the sealed `manifest.json`, `observations.jsonl` and `shots/` for the verbatim gate and the screenshot hash. It never writes there.
+
+### Added by the master rulings (2026-11-28), part of `zs.aeo.derive/1`
+
+- `derive.json` also holds `studio_region_source`: `run`, `config` or `none`.
+- `capture_dates` is the sorted set of the Studio dates of the rows. A run can span two or more Studio days, with gaps
+  (a run captured on drain day 2 and day 4). No date is invented between them.
+- Every derived row carries `state`: the raw capture state, copied unchanged. A row carries `tag` only when the raw
+  row has one, like `url`. `surface_state` and `error` stay as the scorer writes them.
+
+### derive.json, as written
+
+Keys in this order, JSON with `indent=1` and a final newline, no wall-clock value:
+
+```json
+{
+ "schema": "zs.aeo.derive/1",
+ "cell": {"id": "fixture-la-pottery", "kind": "local", "city": "Los Angeles", "region": "CA"},
+ "job_id": "aeo-fixture0001",
+ "run_no": 1,
+ "run_id": "<HHMMSS-hex>",
+ "source_run": "evidence://aeo/prospects/fixture-la-pottery/runs/2026-11-30/<run_id>",
+ "source_manifest_sha256": "<sha256 of the manifest.json bytes>",
+ "capture_dates": ["2026-11-30"],
+ "studio_region": "Example City, CA",
+ "studio_region_source": "run",
+ "producer": {"name": "zs_aeo.derive", "version": "<zs_aeo.__version__>"},
+ "subjects": ["alpha-sample-clay", "beta-placeholder-kiln"]
+}
+```
+
+### A surface file, as written
+
+`track.save(path, rows, brand, extra={"date": <date>})`: keys `date`, `brand`, `domain`, `lanes` (`{}` for the Google
+surfaces), `summary`, `results`. Each row in `results` is a `track.ui_rows` row, then these keys, joined to the raw row
+by `id`:
+
+| Key | Value |
+|---|---|
+| `captured_at`, `shot`, `crop`, `html`, `location_label` | Copied as is (`null` when the raw row has no such key). `shot`, `crop` and `html` are paths relative to the sealed run folder. |
+| `places` | `google.places(raw_row)`: `[{name, rating, reviews}]`, names stripped, malformed entries dropped. |
+| `named` | `[{name, source, tag, quote}]`, below. |
+| `state` | The raw capture state, unchanged. |
+| `tag`, `url` | Only when the raw row has the key; copied unchanged. |
+
+Folders are 0700, files 0600.
+
+## Pins, word for word
+
+From brief 6.4 ([pin] items) and the master rulings. The master confirmed them; they are part of `zs.aeo.derive/1`.
+
+- [pin] `--out` is the derived root; the tool appends `<run_id>/`. Default `<cell dir>/derived`. `--dry-run` prints the
+  plan (target dir, subjects, rows per surface, capture_dates) and writes nothing.
+- Prompts [pin]: from `cell.json` of `--cell-dir`. `track.ui_rows` already turns a raw `q` that differs into a
+  "prompt mismatch" error row. Per subject: category prompts plus the subject's `branded_prompts`.
+- Capture date: convert each row's `captured_at` (UTC, `...Z`) to a Studio date with `queue.STUDIO_TZ` (queue.py:57).
+  Never slice the string: QA run 005010-af5476 sits in folder 2026-11-28 and its rows say 2026-11-29T00:50Z.
+  `capture_dates` = the sorted distinct Studio dates of all rows in the run. [pin] A surface file's `date` = the latest
+  Studio date of its rows. A row with no valid `captured_at` is a refusal.
+- [pin] `job_id`, `run_no`: `run_no` from the raw file name (`-run<n>`, one n per run, else refuse); `job_id` from
+  `out/job-run<n>.json` with the `-r<n>` suffix removed, or null when that file is absent (print a warning).
+- `source_run` = `evidence://aeo/` + the run path relative to the root. [pin] `source_manifest_sha256` = SHA-256 of the
+  `manifest.json` bytes. [pin] `producer` = `{"name": "zs_aeo.derive", "version": zs_aeo.__version__}`. [pin] `subjects`
+  = sorted list of subject slugs (strings).
+- [pin] `studio_region`: `capture.studio_region` from the raw summaries (all surfaces must agree); when it is "", use
+  `<root>/config/studio.json`; when both are empty, write "" and print a warning.
+- `named` [pin]: `source` is `places` (each `google.places` name; `quote` = that name exactly as in the raw row) or
+  `answer` (only when `surface_state == "answer"`: a subject competitor (`brand.competitor_patterns()`), a Places name or
+  a marketplace or directory name found in the raw `answer`; `quote` = the `split_sentences` sentence that holds it, and
+  it must be an exact substring of the raw row's `answer`, else drop the entry). `tag`: `marketplace` or `directory`
+  from two constant lists in derive.py (word-boundary, case-insensitive), else `business`. Never list the subject itself.
+  Deduplicate on (name, source).
+- `--job <job_id>` [pin]: scan `<cell dir>/runs/*/*/out/job-run*.json` for `job_id == "<job_id>-r<n>"`. Every match must
+  be sealed and verify clean, else exit 1 and write nothing for any run. Zero matches: exit 1. Import in run order.
+- Master ruling (a): `named[].quote` stays the exact raw substring, markers included. Derive strips nothing.
+- Master ruling (b): exit 1 and write nothing when a cell.json prompt has no row on a surface, a row id is duplicated or
+  unknown, or the raw `engine` differs from the file's surface. Name the first failing row id and the reason in the
+  error line. A row with state `incomplete` is still a row and does not trigger this.
+- Master ruling (c): every derived row carries `state` (the raw capture state, copied unchanged) and `tag` only when the
+  raw row has one, like `url`. Keep `surface_state` and `error` as they are.
+- Master ruling, studio_region: the fallback to config/studio.json is allowed. Add `studio_region_source` to
+  derive.json with the value `run`, `config` or `none`. With `none`, write the files and print a warning.
+
+## Rules this slice adds (not in the brief text)
+
+Each one tightens a pin above; none changes a value that a pinned rule sets.
+
+1. **Containment.** `--cell-dir` must resolve to exactly `<evidence root>/prospects/<cell>` and must not be a
+   symlink. A `--run` folder must be `<cell dir>/runs/<date>/<run_id>` of that cell, and its manifest must name scope
+   `prospects`, the cell, the run id and the date of its folders.
+2. **Full branded set.** Each subject file's `branded_prompts` must be branded prompts of that subject in cell.json, and
+   every branded prompt in cell.json must be in its subject's file. A missing branded row would otherwise vanish.
+3. **Job file.** When `out/job-run<n>.json` exists, its `job_id` must end in `-r<n>` and its `run` must be `n`. A job
+   file of another run number is a refusal.
+4. **Inputs are re-hashed.** Each JSON input of the run is checked against its manifest entry as it is read (after
+   `evidence.verify`), so a change between the verify and the read is a refusal.
+5. **Answer detection.** In an answer, a Places name and a marketplace or directory name are found case-sensitively,
+   with word boundaries (a proper noun: "tie the knot" is not The Knot). Competitors use `brand.competitor_patterns()`
+   as the scorer does (any case). A longer list name claims all its spans first, so "Amazon" inside "Amazon Handmade"
+   is not a second entry.
+6. **Competitor aliases.** A competitor found by one of its aliases is named by its canonical name (the key in
+   `competitors`), as `citation.score_answer` counts it. The quote is the sentence that holds the alias, so it can lack
+   the canonical name. A reader checks the quote against the sealed answer, never the name against the quote.
+7. **Order and dedupe.** `places` entries come first, in Places order; then `answer` entries by sentence, then
+   position, then kind (competitor, Places name, list name). The first sentence that names an entry gives its quote.
+   Dedupe on (name, source) ignores case.
+8. **Subject test.** A name is the subject when the subject's strong pattern (name and aliases) matches it or it holds
+   the subject's domain.
+9. **Interrupted import.** A target folder without `derive.json` is a refusal unless `--force` is given.
+
+## Refusals (exit 1, nothing written)
+
+Every error line starts with `error:` on stderr and names the input and the reason. Warnings start with `warning:`.
+
+**The run**
+- `evidence.verify` is not clean: `run <dir> failed verify: run is not sealed`, `<file>: hash or size mismatch`,
+  `<file>: missing`, `<file>: not in manifest`, or a path refused by `evidence.Run` (outside the root, a symlink, in git).
+- Not `<cell dir>/runs/<date>/<run_id>` of the cell, or a manifest that does not match its folders.
+- Raw files of no run number or of two (`needs raw files of exactly one run number`).
+- A raw surface that is not in cell.json, or a cell.json surface with no raw file.
+- An `out/job-run*.json` name that does not parse, a job file of another run number, a `job_id` that does not end in
+  `-r<n>`, or a job file `run` that is not `n`.
+- A JSON input that is not valid JSON or does not match its manifest entry.
+
+**The raw summaries**
+- `engine` is not the file's surface; no `capture.cell` or no `results` list.
+- `capture.cell` differs from cell.json on id, kind, city or region. `kind` is not checked against a list.
+- `capture.studio_region` is not a string, or the surfaces disagree on it.
+- A row that is not an object; an id that is not a cell.json prompt; an id twice; a state that is not a known capture
+  state; a `q` that is not a string; no valid `captured_at` (an ISO time with a zone).
+- A cell.json prompt with no row on a surface (`no row for this cell.json prompt (partial run)`).
+
+**cell.json and subjects/**
+- cell.json unreadable or malformed: no prompts, a prompt without an id or question, a duplicate id, a type that is not
+  `category` or `branded`, a category prompt with a subject, a branded prompt without a subject slug, unknown or
+  repeated surfaces. String prompts and a missing cell id or kind are normalized as `queue.validate_spec` does.
+- No `subjects/` folder; a subject file that is a symlink, not an object, or not JSON.
+- A subject file with `branded_prompts` whose `subject` is not its file stem, whose `cell` is not the cell id, whose
+  ids are not distinct branded prompts of that subject, or whose Brand keys are malformed.
+- A branded prompt in cell.json that no subject file lists; no subject file with `branded_prompts`.
+- `config/studio.json` with a `studio_region` that is not a string.
+
+**--out and the target**
+- `--out` is a symlink, is inside git or git is redirected (`GIT_DIR`, `GIT_WORK_TREE`), is or sits inside a run
+  folder (it or a parent holds `manifest.json`), sits under a `runs/` folder of the store, or exists and is not a folder.
+- The target is a symlink, or exists without `derive.json` and no `--force` is given.
+
+**--job**
+- No run of the job; two runs with the same `<job>-r<n>`; any matched run not clean (nothing is written for any run).
+
+**Not refusals**
+- A subject file with no `branded_prompts` (absent, null or []) is homefacts only: skipped, with a line on stdout.
+- `<out>/<run_id>/derive.json` exists and no `--force`: `<target>: exists, skipped`, exit 0, no byte or mtime changed.
+- A raw file in `raw/` whose name is not `<surface>-run<n>.json`: a warning, then ignored.
+- No job file: `job_id` is null, with a warning. Empty studio region in the run and in config: `""`, source `none`,
+  with a warning.
+- Error, captcha, incomplete and no_ai_overview rows are written, not dropped.
+
+## Writing
+
+1. `evidence.root()`; `evidence.verify(run)` must be `[]` for every run.
+2. Check `--cell-dir` and `--out`; read and validate every input; build every file in memory.
+3. Skip each target that holds `derive.json` (no `--force`): this happens before any folder or lock is made.
+4. Create `--out` with `evidence.ensure_dir` (0700), take `evidence.dir_lock(<out>)`, and build each run in a staging
+   folder beside its target (`.<run_id>.<random>.staging`): subject files first, `derive.json` last, every file synced.
+5. Rename each staging folder into place. With `--force`, the old target moves aside first and is removed only after
+   every run is in place; a failure puts the old targets back.
+6. Any failure removes every staging folder and exits 1.
+
+## Fixture and tests
+
+`tests/fixtures/derive/` holds invented inputs only: `cell.json` (cell `fixture-la-pottery`, four category and four
+branded prompts), two subject files and one homefacts-only file, `rows.json` (the raw rows) and
+`pages/named-answer.html`. `build_store.py` builds a sealed run in a scratch evidence root from them and from the
+scrubbed pages in `tests/fixtures/google/` (read only). A committed fixture inside git cannot be a run:
+`evidence.Run` refuses it.
+
+`pages/named-answer.html` is a hand-written page, like `captcha.html` in the Google fixture. No scrubbed page gives a
+complete answer that names businesses, marketplaces and a directory: the Places page is collapsed, so its answer can
+never score as `answer`.
+
+```
+cd tools/aeo && python3 -m unittest tests.test_derive -v
+```

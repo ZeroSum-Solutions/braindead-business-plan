@@ -3,7 +3,7 @@
  "domain": "alpha-sample-clay.example",
  "aliases": ["Alpha Sample Clay Studio"],
  "weak_aliases": ["alpha sample"],
- "competitors": {"Pine Example Pottery": [], "Beta Placeholder Kiln": []},
+ "competitors": {"Pine Example Pottery": ["Pine Example"], "Beta Placeholder Kiln": []},
  "subject": "alpha-sample-clay",
  "cell": "fixture-la-pottery",
  "rank": 1,

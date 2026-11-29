@@ -204,7 +204,7 @@ class Named(DeriveCase):
         for n in named:
             if n["source"] == "answer":
                 self.assertIn(n["quote"], answer)
-                self.assertIn(n["name"], n["quote"])
+                self.assertIn(n["name"], n["quote"])   # no alias hit in this answer; see the alias test
         # the subject itself is never listed, from Places or from the answer
         self.assertNotIn("Alpha Sample Clay", [n["name"] for n in named])
         beta = self.rows(s, BETA, MODE)["c1"]["named"]
@@ -228,6 +228,32 @@ class Named(DeriveCase):
             self.assertEqual(derive.named_for(row, "answer", brand), [])
         self.assertEqual([n["name"] for n in derive.named_for(row, "answer", brand)], ["Pine Example Pottery"])
         self.assertEqual(derive.named_for(row, "incomplete", brand), [])
+
+    def test_competitor_found_by_alias_keeps_its_canonical_name(self):
+        # The subject file lists "Pine Example" as an alias of the competitor "Pine Example Pottery". The scrubbed
+        # expanded Overview holds "Pine Example Guild": the scorer counts it as that competitor (citation.score_answer),
+        # and `named` says the same, under the canonical name. The quote holds the alias text, not the canonical name:
+        # a reader checks the quote against the sealed answer, never the name against the quote.
+        s = self.build()
+        self.run_ok(s)
+        raw_answer = self.raw(s, OV)["c2"]["answer"]
+        row = self.rows(s, ALPHA, OV)["c2"]
+        hits = [n for n in row["named"] if n["name"] == "Pine Example Pottery"]
+        self.assertEqual(len(hits), 1)
+        quote = hits[0]["quote"]
+        self.assertEqual((hits[0]["source"], hits[0]["tag"]), ("answer", "business"))
+        self.assertIn(quote, raw_answer)
+        self.assertIn("Pine Example", quote)
+        self.assertNotIn("Pine Example Pottery", quote)
+        self.assertIn("Pine Example Pottery", row["competitors"])   # the scorer agrees
+        self.assertNotIn("Pine Example Pottery", [n["name"] for n in self.rows(s, BETA, OV)["c2"]["named"]])
+
+    def test_longer_list_name_claims_every_span(self):
+        brand = derive.load_brand(FIX / "subjects" / f"{ALPHA}.json")
+        row = {"answer": "Sell on Amazon Handmade or Etsy, and again on Amazon Handmade.", "places": []}
+        self.assertEqual([n["name"] for n in derive.named_for(row, "answer", brand)], ["Amazon Handmade", "Etsy"])
+        row = {"answer": "Sell on Amazon Handmade, or on Amazon itself.", "places": []}
+        self.assertEqual([n["name"] for n in derive.named_for(row, "answer", brand)], ["Amazon Handmade", "Amazon"])
 
     def test_marketplace_and_directory_tags(self):
         s = self.build()

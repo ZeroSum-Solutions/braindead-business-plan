@@ -136,13 +136,13 @@ def named_for(raw_row, surface_state, b):
             m = rx.search(sentence)
             if m:
                 hits.append((si, m.start(), order, name, sentence))
-        claimed = []
+        claimed = []   # every span of a longer list name, so "Amazon" inside "Amazon Handmade" is never a hit
         for name, rx in _LIST_RX:
-            for m in rx.finditer(sentence):
-                if not any(a <= m.start() and m.end() <= z for a, z in claimed):
-                    claimed.append(m.span())
-                    hits.append((si, m.start(), 2, name, sentence))
-                    break
+            spans = [m.span() for m in rx.finditer(sentence)]
+            free = [(a, z) for a, z in spans if not any(ca <= a and z <= cz for ca, cz in claimed)]
+            claimed.extend(spans)
+            if free:
+                hits.append((si, free[0][0], 2, name, sentence))
     for _, _, _, name, sentence in sorted(hits, key=lambda h: h[:3]):
         add(name, "answer", sentence)
     return out
@@ -486,6 +486,15 @@ def _fsync(path):
         os.close(fd)
 
 
+def _remove(path):
+    """Remove a staging or replaced folder; a failure is a warning that names the folder left behind."""
+    try:
+        if os.path.lexists(path):
+            shutil.rmtree(path)
+    except OSError as e:
+        warn(f"{path}: not fully removed ({e})")
+
+
 def _fill(staging, plan):
     """Surface files first, derive.json last. Folders 0700, files 0600, every file synced."""
     for f in plan["files"]:
@@ -545,14 +554,15 @@ def commit(plans, out, force):
                     os.rename(plan["target"], st)
                     if old is not None:
                         os.rename(old, plan["target"])
-                except OSError:
-                    pass
+                except OSError as e:
+                    warn(f"{plan['target']}: the earlier version was not put back ({e}); "
+                         f"it is in {old if old is not None else 'no folder (the run was new)'}")
             for _, st in staged:
-                shutil.rmtree(st, ignore_errors=True)
+                _remove(st)
             raise
         for plan, _, old in swapped:
             if old is not None:
-                shutil.rmtree(old)
+                _remove(old)
             done.append(plan)
         _fsync(out)
     return done
