@@ -79,6 +79,20 @@ const URL_ATTRIBUTES = new Set([
 const SAFE_DATA_URL =
   /^data:(?:image\/(?:png|jpeg|gif|webp|avif|bmp|svg\+xml)|video\/(?:mp4|webm|ogg)|audio\/(?:mpeg|mp4|ogg|wav|webm)|font\/(?:woff2?|ttf|otf))[;,]/i;
 
+/** Longest resolved asset URL (characters). */
+export const MAX_RESOLVED_URL_LENGTH = 16 * 1024 * 1024;
+
+/**
+ * A resolved asset URL: an image, video, audio or font data: URL whose body holds only base64 or
+ * percent-encoding characters, so it cannot end a quoted attribute or a CSS url("...") early.
+ */
+const RESOLVED_DATA_URL =
+  /^data:(?:image\/(?:png|jpeg|gif|webp|avif|bmp|svg\+xml)|video\/(?:mp4|webm|ogg)|audio\/(?:mpeg|mp4|ogg|wav|webm)|font\/(?:woff2?|ttf|otf))(?:;[A-Za-z0-9=._-]+)*,[A-Za-z0-9+/=%._~-]*$/i;
+
+export function isResolvedDataUrl(value: unknown): value is string {
+  return typeof value === "string" && value.length <= MAX_RESOLVED_URL_LENGTH && RESOLVED_DATA_URL.test(value);
+}
+
 const XML_NAME = /^[A-Za-z_][A-Za-z0-9_.-]*(?::[A-Za-z_][A-Za-z0-9_.-]*)?$/;
 const XML_ELEMENT_NAME = /^[A-Za-z_][A-Za-z0-9_.-]*$/;
 // Characters XML 1.0 cannot hold: C0 controls other than tab, LF and CR; U+FFFE; U+FFFF;
@@ -96,10 +110,15 @@ export function isAllowedUrl(value: string): boolean {
   return url.startsWith("#") || SAFE_DATA_URL.test(url) || /^blob:/i.test(url);
 }
 
-/** The value with an `asset:` reference swapped for its resolved URL ("" when unresolved). */
+/**
+ * The value with an `asset:` reference swapped for its resolved URL; "" when the reference is
+ * unresolved or its URL is not a strict resolved data: URL (isResolvedDataUrl).
+ */
 function resolveAssetRef(value: string, assetUrls: AssetUrls): string {
   const assetId = parseAssetRef(value);
-  return assetId === null ? value : (assetUrls.get(assetId) ?? "");
+  if (assetId === null) return value;
+  const url = assetUrls.get(assetId);
+  return isResolvedDataUrl(url) ? url : "";
 }
 
 /**

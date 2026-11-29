@@ -91,6 +91,8 @@ describe("C2 reference assets and the asset URI allowlist", () => {
       "data:image/png;base64,AA==",
       "mish:proj-1/hero.png",
       "mish:proj-1/renders/2026-11/hero_final.v2.mp4",
+      "mish:_scratch/café-plakat.png",
+      "mish:.hidden-project/x.png",
     ]) {
       expect(parseProject(withProject((p) => ({ ...p, assets: [asset({ uri })] }))).assets[0]?.uri).toBe(uri);
     }
@@ -127,6 +129,8 @@ describe("C2 reference assets and the asset URI allowlist", () => {
       "mish:proj-1/%2e%2e/x.png",
       "mish:proj-1/x.png?y=1",
       "mish:../x.png",
+      "mish:./x.png",
+      "mish:proj 1/x.png",
       "mish:proj-1/x\npng",
       "mish:proj-1/hero final.mp4",
     ]) {

@@ -195,8 +195,13 @@ function httpsUrl(value: unknown, path: string): string {
   return s;
 }
 
-/** A Mish output reference: `mish:<projectId>/<relPath>`, relPath made of plain path segments. */
-const MISH_PROJECT_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
+/**
+ * A Mish output reference: `mish:<projectId>/<relPath>`. The project id follows Mish's own rule
+ * (`isSafeId`: 1-128 of `A-Za-z0-9._-`, not only dots). relPath is one or more segments with no
+ * `.` or `..`, no empty part, no backslash, `%`, `?`, `#`, whitespace or control character. Mish
+ * output names (`sanitizeName`: Unicode letters, digits, `._-`) always pass.
+ */
+const MISH_PROJECT_ID = /^(?!\.+$)[A-Za-z0-9._-]{1,128}$/;
 const MISH_SEGMENT = /^[^\u0000-\u0020\u007f/\\?#%]+$/;
 
 export function isMishUri(value: string): boolean {

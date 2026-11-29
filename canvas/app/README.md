@@ -78,9 +78,8 @@ reported, never replaced.
 - `createMemoryProjectStore()` (`store.memory.ts`): for tests and tools.
 - `createLocalProjectStore()` (`store.local.ts`): the browser adapter. It uses `localStorage`
   because its writes are synchronous: the save that runs on `pagehide` completes before the page
-  unloads, so a reload never loses the last move. Projects are small (HTML and positions, no
-  binary assets). An IndexedDB adapter can replace it behind the same interface when assets
-  arrive.
+  unloads, so a reload never loses the last move. Projects stay small (HTML, positions and
+  asset references): media bytes live in Mish, so there is no IndexedDB adapter.
 
 Project data lives only in the browser. Nothing is written to the repo.
 

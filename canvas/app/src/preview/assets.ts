@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { assetRefsInHtml } from "../core/assetRef";
 import type { Asset } from "../core/types";
+import { isResolvedDataUrl } from "./sanitize";
+
+export { isResolvedDataUrl, MAX_RESOLVED_URL_LENGTH } from "./sanitize";
 
 /**
  * Asset resolution for artboard HTML (C5). Artboard HTML names assets as `asset:<assetId>`
@@ -11,7 +14,9 @@ import type { Asset } from "../core/types";
  *
  * An asset whose uri is already a data: URL resolves to itself. Anything else needs a resolver,
  * for example ZAB-24's, which fetches Mish outputs (`mish:` uris) through the app's own server.
- * An unknown, unresolved or failed reference renders blank.
+ * An unknown, unresolved or failed reference renders blank. Answers are cached by asset id, uri
+ * and revision: a failed answer is asked again only when a resolver registers or the asset's
+ * revision or uri changes, so a slice that re-exports to the same path bumps `Asset.revision`.
  */
 
 export interface AssetResolver {
@@ -25,21 +30,8 @@ export interface AssetResolver {
   resolve(asset: Asset, signal: AbortSignal): Promise<string | null>;
 }
 
-/** Longest data: URL a resolver may return (characters). */
-export const MAX_RESOLVED_URL_LENGTH = 16 * 1024 * 1024;
 /** Resolved assets kept in memory. */
 const CACHE_LIMIT = 128;
-
-/**
- * An image, video, audio or font data: URL whose body holds only base64 or percent-encoding
- * characters, so it cannot end a quoted attribute or a CSS url("...") early.
- */
-const RESOLVED_DATA_URL =
-  /^data:(?:image\/(?:png|jpeg|gif|webp|avif|bmp|svg\+xml)|video\/(?:mp4|webm|ogg)|audio\/(?:mpeg|mp4|ogg|wav|webm)|font\/(?:woff2?|ttf|otf))(?:;[A-Za-z0-9=._-]+)*,[A-Za-z0-9+/=%._~-]*$/i;
-
-export function isResolvedDataUrl(value: unknown): value is string {
-  return typeof value === "string" && value.length <= MAX_RESOLVED_URL_LENGTH && RESOLVED_DATA_URL.test(value);
-}
 
 /** What the renderers need: the URL for each resolved asset id, and a key that changes with it. */
 export interface ResolvedAssets {
@@ -56,10 +48,10 @@ type Entry =
   | { status: "missing" };
 
 function entryKey(asset: Asset): string {
-  return `${asset.id}\u0000${asset.uri}`;
+  return `${asset.id}\u0000${asset.revision ?? ""}\u0000${asset.uri}`;
 }
 
-/** Resolvers plus an in-memory cache of their answers, keyed by asset id and uri. */
+/** Resolvers plus an in-memory cache of their answers, keyed by asset id, revision and uri. */
 export class AssetUrlCache {
   #resolvers: readonly AssetResolver[] = [];
   readonly #entries = new Map<string, Entry>();

@@ -61,6 +61,15 @@ describe("sanitizer asset substitution", () => {
     expect(doc.querySelector("div")?.getAttribute("style")).toBe("background:none");
   });
 
+  it("refuses a resolved value that could break out of a CSS string or an attribute", () => {
+    const breakout = 'data:image/png;base64,AA");background:url(https://example.invalid/x';
+    const urls = new Map([["hero", breakout]]);
+    const doc = sanitizeArtboardHtml(`<img src="asset:hero"><div style="background:url(asset:hero)"></div>`, urls);
+    expect(doc.querySelector("img")?.hasAttribute("src")).toBe(false);
+    expect(doc.querySelector("div")?.getAttribute("style")).toBe("background:none");
+    expect(buildSrcdoc('<p style="background:url(asset:hero)">x</p>', urls)).not.toContain("example.invalid");
+  });
+
   it("still applies the URL allowlist to a resolved value", () => {
     const urls = new Map([["hero", "javascript:alert(1)"], ["remote", "https://example.invalid/x.png"]]);
     const doc = sanitizeArtboardHtml(`<img src="asset:hero"><img src="asset:remote"><a href="asset:hero">x</a>`, urls);
@@ -119,6 +128,19 @@ describe("AssetUrlCache", () => {
     cache.request([mishAsset()]);
     await settle();
     expect(cache.lookup([mishAsset()]).urls.get("hero")).toBe(PNG);
+  });
+
+  it("asks again when the asset's revision changes", async () => {
+    const cache = new AssetUrlCache();
+    const resolver = resolverReturning(PNG);
+    cache.register(resolver);
+    cache.request([{ ...mishAsset(), revision: 1 }]);
+    await settle();
+    cache.request([{ ...mishAsset(), revision: 1 }]);
+    cache.request([{ ...mishAsset(), revision: 2 }]);
+    await settle();
+    expect(resolver.calls).toEqual(["hero", "hero"]);
+    expect(cache.lookup([{ ...mishAsset(), revision: 2 }]).urls.get("hero")).toBe(PNG);
   });
 
   it("refuses two resolvers with one id", () => {
