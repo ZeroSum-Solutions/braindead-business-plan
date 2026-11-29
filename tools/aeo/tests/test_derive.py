@@ -1,0 +1,549 @@
+"""ZAB-169: the scoring import (`python3 -m zs_aeo.derive`): one sealed capture run -> per-subject derived track files.
+
+Every store is built in a temporary folder from the invented fixture in tests/fixtures/derive/ (build_store.py)."""
+import contextlib
+import hashlib
+import importlib.util
+import io
+import json
+import os
+import stat
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from tests import helpers  # noqa: F401
+from zs_aeo import __version__, derive, evidence
+
+FIX = Path(__file__).resolve().parent / "fixtures" / "derive"
+_spec = importlib.util.spec_from_file_location("derive_build_store", FIX / "build_store.py")
+bs = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bs)
+
+OV, MODE = "google_ai_overview", "google_ai_mode"
+ALPHA, BETA, GAMMA = "alpha-sample-clay", "beta-placeholder-kiln", "gamma-sample-glaze"
+
+
+def snapshot(top):
+    """{relative path: (kind, bytes, mtime_ns, mode)} for every entry under top, top included."""
+    top = Path(top)
+    out = {}
+    for p in [top, *sorted(top.rglob("*"))]:
+        st = p.lstat()
+        data = p.read_bytes() if stat.S_ISREG(st.st_mode) else None
+        out[str(p.relative_to(top))] = (stat.S_IFMT(st.st_mode), data, st.st_mtime_ns, stat.S_IMODE(st.st_mode))
+    return out
+
+
+class DeriveCase(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmp.name).resolve()
+        self.addCleanup(self._tmp.cleanup)
+
+    def build(self, **kw):
+        s = bs.build(self.tmp, **kw)
+        self.root, self.cell_dir = s["root"], s["cell_dir"]
+        return s
+
+    def derive(self, *argv):
+        """(exit code, stdout, stderr) of the command, run in process against the temporary store."""
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.dict(os.environ, {evidence.ENV_ROOT: str(self.root)}), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = derive.cli([str(a) for a in argv])
+            except SystemExit as e:   # argparse usage errors
+                code = e.code
+        return code, out.getvalue(), err.getvalue()
+
+    def run_ok(self, s, *extra):
+        code, out, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"], *extra)
+        self.assertEqual(code, 0, out + err)
+        return out, err
+
+    def target(self, s, out=None):
+        return Path(out or s["cell_dir"] / "derived") / s["run_id"]
+
+    def surface(self, s, subject, surface, out=None):
+        return json.loads((self.target(s, out) / subject / f"{surface}.json").read_text())
+
+    def rows(self, s, subject, surface):
+        return {r["id"]: r for r in self.surface(s, subject, surface)["results"]}
+
+    def raw(self, s, surface):
+        rows = json.loads((s["run_dir"] / "raw" / f"{surface}-run1.json").read_text())["results"]
+        return {r["id"]: r for r in rows}
+
+    def assert_refused(self, s, needle, *extra, out=None):
+        before = snapshot(s["run_dir"])
+        code, so, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"], *extra)
+        self.assertEqual(code, 1, so + err)
+        self.assertIn(needle, err)
+        self.assertFalse((s["cell_dir"] / "derived").exists(), "a refusal wrote the default derived root")
+        if out is not None:
+            self.assertFalse(Path(out).exists() and any(Path(out).iterdir()), "a refusal wrote into --out")
+        self.assertEqual(snapshot(s["run_dir"]), before, "the sealed run changed")
+        return err
+
+
+class Dates(DeriveCase):
+    def test_date_is_capture_date_not_import_date(self):
+        # The run folder says 2026-12-05 (the drain day); one row is stamped 2026-12-01T07:30:00Z, which is
+        # 2026-11-30 23:30 at the Studio. Every date comes from captured_at in Studio time, never from the folder,
+        # the import day or a slice of the stamp.
+        s = self.build(run_date="2026-12-05")
+        self.assertEqual(self.raw(s, MODE)["b4"]["captured_at"], "2026-12-01T07:30:00Z")
+        self.run_ok(s)
+        d = json.loads((self.target(s) / "derive.json").read_text())
+        self.assertEqual(d["capture_dates"], ["2026-11-30"])
+        for subject in (ALPHA, BETA):
+            for surface in (OV, MODE):
+                self.assertEqual(self.surface(s, subject, surface)["date"], "2026-11-30")
+        self.assertEqual(self.rows(s, BETA, MODE)["b4"]["captured_at"], "2026-12-01T07:30:00Z")
+
+    def test_studio_date_converts_and_never_slices(self):
+        self.assertEqual(derive.studio_date("2026-11-29T00:50:55Z"), "2026-11-28")
+        self.assertEqual(derive.studio_date("2026-11-29T07:59:59Z"), "2026-11-28")
+        self.assertEqual(derive.studio_date("2026-11-29T08:00:00Z"), "2026-11-29")
+        self.assertEqual(derive.studio_date("2026-07-01T06:30:00Z"), "2026-06-30")   # PDT, not PST
+        self.assertEqual(derive.studio_date("2026-11-29T00:50:55.123+00:00"), "2026-11-28")
+        for bad in (None, "", "2026-11-29", "2026-11-29T00:50:55", "2026-13-01T00:00:00Z", "yesterday", 1764377455):
+            self.assertIsNone(derive.studio_date(bad), bad)
+
+    def test_row_without_valid_captured_at_is_refused(self):
+        def edit(surface, rows):
+            if surface == MODE:
+                rows[2]["captured_at"] = "2026-11-30"
+        s = self.build(edit_rows=edit)
+        self.assert_refused(s, "row 'c3': no valid captured_at")
+
+    def test_resumed_run_lists_both_capture_dates(self):
+        # A resumed drain: b1 was captured again on a later day (with a day between) and, like google_capture does,
+        # its row moved to the end of the results list.
+        def edit(surface, rows):
+            row = next(r for r in rows if r["id"] == "b1")
+            rows.remove(row)
+            row["captured_at"] = "2026-12-02T17:00:00Z"
+            rows.append(row)
+        s = self.build(edit_rows=edit)
+        self.run_ok(s)
+        d = json.loads((self.target(s) / "derive.json").read_text())
+        self.assertEqual(d["capture_dates"], ["2026-11-30", "2026-12-02"])   # 2026-12-01 is not invented
+        self.assertEqual(self.surface(s, ALPHA, MODE)["date"], "2026-12-02")    # alpha holds b1
+        self.assertEqual(self.surface(s, BETA, MODE)["date"], "2026-11-30")     # beta does not
+        self.assertEqual([r["id"] for r in self.surface(s, ALPHA, MODE)["results"]], ["c1", "c2", "c3", "c4", "b1", "b2"])
+
+
+class Prompts(DeriveCase):
+    def test_prompts_filtered_to_category_plus_subject_branded(self):
+        s = self.build()
+        self.run_ok(s)
+        cell = json.loads((FIX / "cell.json").read_text())
+        q = {p["id"]: p for p in cell["prompts"]}
+        want = {ALPHA: ["c1", "c2", "c3", "c4", "b1", "b2"], BETA: ["c1", "c2", "c3", "c4", "b3", "b4"]}
+        for subject, ids in want.items():
+            for surface in (OV, MODE):
+                rows = self.surface(s, subject, surface)["results"]
+                self.assertEqual([r["id"] for r in rows], ids, (subject, surface))
+                for r in rows:
+                    self.assertEqual(r["type"], q[r["id"]]["type"])
+                    self.assertEqual(r["q"], q[r["id"]]["q"])
+                    self.assertEqual(r["engine"], surface)
+
+    def test_error_rows_are_kept(self):
+        s = self.build()
+        self.run_ok(s)
+        alpha_mode, alpha_ov = self.rows(s, ALPHA, MODE), self.rows(s, ALPHA, OV)
+        self.assertEqual(len(alpha_mode), 6)
+        self.assertEqual(alpha_mode["c4"]["error"], "prompt mismatch")
+        self.assertEqual(alpha_mode["b2"]["error"], "incomplete capture: no answer (saved page missing)")   # capture error
+        self.assertEqual(alpha_mode["c3"]["error"], "incomplete capture: no answer (location mismatch)")
+        self.assertEqual(alpha_ov["b2"]["error"], "captcha")
+        self.assertEqual(alpha_ov["c4"]["error"], "incomplete capture: no answer (unbounded)")
+        for rows in (alpha_mode, alpha_ov):
+            for r in rows.values():
+                if r["error"]:
+                    self.assertFalse(r["visible"])
+                    self.assertEqual(r["surface_state"], "incomplete")
+        summary = self.surface(s, ALPHA, MODE)["summary"][MODE]["all"]
+        self.assertEqual(summary["errors"], 3)
+        self.assertEqual(summary["n"], 3)
+
+    def test_homefacts_only_file_is_skipped(self):
+        s = self.build()
+        out, _ = self.run_ok(s)
+        self.assertIn(f"skipped subjects/{GAMMA}.json: no branded_prompts (homefacts only)", out)
+        d = json.loads((self.target(s) / "derive.json").read_text())
+        self.assertEqual(d["subjects"], [ALPHA, BETA])
+        self.assertFalse((self.target(s) / GAMMA).exists())
+        self.assertEqual(sorted(p.name for p in self.target(s).iterdir()), [ALPHA, BETA, "derive.json"])
+
+
+class Named(DeriveCase):
+    def test_named_from_places_and_answer_with_verbatim_quote(self):
+        s = self.build()
+        self.run_ok(s)
+        raw = self.raw(s, MODE)["c1"]
+        answer = raw["answer"]
+        named = self.rows(s, ALPHA, MODE)["c1"]["named"]
+        self.assertEqual([(n["name"], n["source"]) for n in named], [
+            ("Cedar Sample Lab 7", "places"), ("Oak Placeholder Lab 7", "places"),
+            ("Pine Example Pottery", "answer"), ("Cedar Sample Lab 7", "answer"),
+            ("Etsy", "answer"), ("Amazon Handmade", "answer"), ("Yelp", "answer"),
+            ("Beta Placeholder Kiln", "answer")])
+        by = {(n["name"], n["source"]): n for n in named}
+        # places: the quote is the raw name exactly (padding kept), the name is stripped
+        self.assertEqual(by[("Oak Placeholder Lab 7", "places")]["quote"], " Oak Placeholder Lab 7 ")
+        self.assertIn(" Oak Placeholder Lab 7 ", [p["name"] for p in raw["places"]])
+        # answer: the quote is the raw sentence, highlight markers kept, an exact substring of the sealed answer
+        pine = by[("Pine Example Pottery", "answer")]["quote"]
+        self.assertEqual(pine, "Pine Example Pottery and Cedar Sample Lab 7 both offer [Highlight start] six-week "
+                               "courses near downtown [Highlight end] .")
+        for n in named:
+            if n["source"] == "answer":
+                self.assertIn(n["quote"], answer)
+                self.assertIn(n["name"], n["quote"])
+        # the subject itself is never listed, from Places or from the answer
+        self.assertNotIn("Alpha Sample Clay", [n["name"] for n in named])
+        beta = self.rows(s, BETA, MODE)["c1"]["named"]
+        self.assertIn(("Alpha Sample Clay", "places"), [(n["name"], n["source"]) for n in beta])
+        self.assertIn(("Alpha Sample Clay", "answer"), [(n["name"], n["source"]) for n in beta])
+        self.assertNotIn("Beta Placeholder Kiln", [n["name"] for n in beta])
+        # one entry per (name, source)
+        self.assertEqual(len({(n["name"], n["source"]) for n in named}), len(named))
+        # a row that is not an answer lists its Places names only
+        ov = self.rows(s, ALPHA, OV)["c1"]
+        self.assertEqual(ov["surface_state"], "incomplete")
+        self.assertEqual({n["source"] for n in ov["named"]}, {"places"})
+        self.assertEqual([n["name"] for n in ov["named"]], [p["name"] for p in ov["places"]])
+        # an incomplete row with the same answer text names nothing from the answer
+        self.assertEqual(self.rows(s, BETA, MODE)["b3"]["named"], [])
+
+    def test_quote_that_is_not_verbatim_is_dropped(self):
+        brand = derive.load_brand(FIX / "subjects" / f"{ALPHA}.json")
+        row = {"answer": "Pine Example Pottery is near.", "places": []}
+        with mock.patch.object(derive, "split_sentences", return_value=["Pine  Example Pottery is near."]):
+            self.assertEqual(derive.named_for(row, "answer", brand), [])
+        self.assertEqual([n["name"] for n in derive.named_for(row, "answer", brand)], ["Pine Example Pottery"])
+        self.assertEqual(derive.named_for(row, "incomplete", brand), [])
+
+    def test_marketplace_and_directory_tags(self):
+        s = self.build()
+        self.run_ok(s)
+        tags = {n["name"]: n["tag"] for n in self.rows(s, ALPHA, MODE)["c1"]["named"]}
+        self.assertEqual(tags["Etsy"], "marketplace")
+        self.assertEqual(tags["Amazon Handmade"], "marketplace")
+        self.assertEqual(tags["Yelp"], "directory")
+        self.assertEqual(tags["Pine Example Pottery"], "business")
+        self.assertNotIn("Amazon", tags)       # inside the longer "Amazon Handmade"
+        self.assertNotIn("The Knot", tags)     # "tie the knot" is not the directory
+        for name, tag in (("Etsy", "marketplace"), ("etsy shop of a maker", "marketplace"), ("Amazon", "marketplace"),
+                          ("Faire", "marketplace"), ("Yelp", "directory"), ("yelp", "directory"),
+                          ("Thumbtack Pros", "directory"), ("Angi", "directory"), ("Angie's List", "directory"),
+                          ("The Knot", "directory"), ("Better Business Bureau", "directory"),
+                          ("Angina Clinic", "business"), ("Etsyland Studio", "business"), ("Knotwork Pottery", "business"),
+                          ("Cedar Sample Lab 7", "business")):
+            self.assertEqual(derive.tag_of(name), tag, name)
+
+
+class StateAndTag(DeriveCase):
+    def test_state_and_tag_copied(self):
+        s = self.build()
+        self.run_ok(s)
+        mode, ov = self.rows(s, ALPHA, MODE), self.rows(s, ALPHA, OV)
+        beta_mode = self.rows(s, BETA, MODE)
+        self.assertEqual(mode["c2"]["state"], "answer")                 # an answer row
+        self.assertEqual(mode["b2"]["state"], "incomplete")             # a capture error row
+        self.assertEqual(ov["c4"]["state"], "incomplete")               # an incomplete row with a tag
+        self.assertEqual(mode["c3"]["state"], "location_mismatch")      # a location_mismatch row
+        self.assertEqual(ov["c3"]["state"], "no_ai_overview")
+        self.assertEqual(ov["b2"]["state"], "captcha")
+        self.assertEqual(mode["c4"]["state"], "answer")                 # raw state, even when scoring says error
+        self.assertEqual(mode["c4"]["surface_state"], "incomplete")
+        self.assertEqual(ov["c4"]["tag"], "unbounded")
+        self.assertEqual(beta_mode["b3"]["tag"], "surface_mismatch")
+        for subject in (ALPHA, BETA):
+            for surface in (OV, MODE):
+                raw = self.raw(s, surface)
+                for r in self.surface(s, subject, surface)["results"]:
+                    self.assertEqual(r["state"], raw[r["id"]]["state"])
+                    self.assertEqual("tag" in r, "tag" in raw[r["id"]], (subject, surface, r["id"]))
+                    self.assertEqual("url" in r, "url" in raw[r["id"]])
+
+    def test_url_is_copied_when_present(self):
+        def edit(surface, rows):
+            rows[0]["url"] = "https://www.google.com/search?q=example"
+        s = self.build(edit_rows=edit)
+        self.run_ok(s)
+        self.assertEqual(self.rows(s, ALPHA, OV)["c1"]["url"], "https://www.google.com/search?q=example")
+        self.assertNotIn("url", self.rows(s, ALPHA, OV)["c2"])
+
+
+class Shape(DeriveCase):
+    def test_derive_json_shape(self):
+        s = self.build()
+        self.run_ok(s)
+        t = self.target(s)
+        data = (t / "derive.json").read_bytes()
+        d = json.loads(data)
+        self.assertEqual(data, (json.dumps(d, indent=1) + "\n").encode())
+        manifest = (s["run_dir"] / evidence.MANIFEST).read_bytes()
+        self.assertEqual(d, {
+            "schema": "zs.aeo.derive/1",
+            "cell": {"id": "fixture-la-pottery", "kind": "local", "city": "Los Angeles", "region": "CA"},
+            "job_id": "aeo-fixture0001",
+            "run_no": 1,
+            "run_id": s["run_id"],
+            "source_run": f"evidence://aeo/prospects/fixture-la-pottery/runs/2026-11-30/{s['run_id']}",
+            "source_manifest_sha256": hashlib.sha256(manifest).hexdigest(),
+            "capture_dates": ["2026-11-30"],
+            "studio_region": "Example City, CA",
+            "studio_region_source": "run",
+            "producer": {"name": "zs_aeo.derive", "version": __version__},
+            "subjects": [ALPHA, BETA],
+        })
+        self.assertEqual(list(d), ["schema", "cell", "job_id", "run_no", "run_id", "source_run", "source_manifest_sha256",
+                                   "capture_dates", "studio_region", "studio_region_source", "producer", "subjects"])
+        f = self.surface(s, ALPHA, MODE)
+        self.assertEqual(list(f), ["date", "brand", "domain", "lanes", "summary", "results"])
+        self.assertEqual((f["brand"], f["domain"], f["lanes"]), ("Alpha Sample Clay", "alpha-sample-clay.example", {}))
+        row = self.rows(s, ALPHA, MODE)["c1"]
+        for k in ("captured_at", "shot", "crop", "html", "location_label", "places", "named", "state",
+                  "surface_state", "error", "visible", "brand_mention", "competitors"):
+            self.assertIn(k, row)
+        self.assertEqual(row["html"], "raw/google_ai_mode-run1/c1.html")
+        self.assertEqual(row["shot"], "shots/google_ai_mode-run1/c1.full.png")
+        self.assertEqual(row["places"][2], {"name": "Oak Placeholder Lab 7", "rating": 4.5, "reviews": 8})
+        self.assertEqual(set(row["named"][0]), {"name", "source", "tag", "quote"})
+        self.assertEqual(stat.S_IMODE(t.stat().st_mode), 0o700)
+        self.assertEqual(stat.S_IMODE((t / "derive.json").stat().st_mode), 0o600)
+        self.assertEqual(stat.S_IMODE((t / ALPHA / f"{MODE}.json").stat().st_mode), 0o600)
+
+    def test_studio_region_from_config_or_none(self):
+        cap = dict(bs.spec()["capture"], studio_region="")
+        s = self.build(capture=cap)
+        (self.root / "config" / "studio.json").write_text(json.dumps(dict(evidence.STUDIO_DEFAULT, studio_region="Example Valley, CA")))
+        self.run_ok(s)
+        d = json.loads((self.target(s) / "derive.json").read_text())
+        self.assertEqual((d["studio_region"], d["studio_region_source"]), ("Example Valley, CA", "config"))
+        (self.root / "config" / "studio.json").write_text(json.dumps(evidence.STUDIO_DEFAULT))
+        _, err = self.run_ok(s, "--force")
+        d = json.loads((self.target(s) / "derive.json").read_text())
+        self.assertEqual((d["studio_region"], d["studio_region_source"]), ("", "none"))
+        self.assertIn("warning: run", err)
+        self.assertIn("studio_region is empty", err)
+
+    def test_job_file_absent_gives_null_job_id_and_a_warning(self):
+        s = self.build(job_id=None)
+        _, err = self.run_ok(s)
+        self.assertIsNone(json.loads((self.target(s) / "derive.json").read_text())["job_id"])
+        self.assertIn("out/job-run1.json absent; job_id is null", err)
+
+    def test_dry_run_prints_the_plan_and_writes_nothing(self):
+        s = self.build()
+        out_dir = self.tmp / "dry"
+        code, out, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"], "--out", out_dir, "--dry-run")
+        self.assertEqual(code, 0, err)
+        self.assertIn(f"target {out_dir / s['run_id']} (new)", out)
+        self.assertIn("capture_dates 2026-11-30", out)
+        self.assertIn(f"subject {ALPHA}: google_ai_overview 6 rows, google_ai_mode 6 rows", out)
+        self.assertIn("dry run: nothing written", out)
+        self.assertFalse(out_dir.exists())
+
+
+class Refusals(DeriveCase):
+    def test_unsealed_or_mismatched_run_is_refused(self):
+        s = self.build(seal=False)
+        self.assert_refused(s, "run is not sealed")
+
+        with tempfile.TemporaryDirectory() as other:
+            self.tmp = Path(other).resolve()
+            s = self.build()
+            f = s["run_dir"] / "raw" / f"{MODE}-run1.json"
+            data = bytearray(f.read_bytes())
+            data[-2] = ord(" ") if data[-2] != ord(" ") else ord("\t")   # one changed byte
+            os.chmod(f, 0o600)
+            f.write_bytes(bytes(data))
+            os.chmod(f, 0o400)
+            self.assert_refused(s, f"raw/{MODE}-run1.json: hash or size mismatch")
+
+    def test_out_inside_sealed_run_or_git_tree_is_refused(self):
+        s = self.build()
+        git = self.tmp / "repo"
+        (git / ".git").mkdir(parents=True)
+        link = self.tmp / "link"
+        link.symlink_to(self.tmp / "elsewhere", target_is_directory=True)
+        cases = [
+            (s["run_dir"], "inside a run folder"),
+            (s["run_dir"] / "out" / "derived", "inside a run folder"),
+            (s["cell_dir"] / "runs" / "derived", "under a runs/ folder"),
+            (s["cell_dir"] / "runs" / "2026-11-30" / "derived", "under a runs/ folder"),
+            (git / "derived", "inside a git repository"),
+            (link, "is a symlink"),
+        ]
+        for out, needle in cases:
+            with self.subTest(out=str(out)):
+                self.assert_refused(s, needle, "--out", out)
+                self.assertFalse((Path(out) / s["run_id"]).exists())
+        self.assertFalse((self.tmp / "elsewhere").exists())
+        (self.tmp / "afile").write_text("x")
+        self.assert_refused(s, "exists and is not a folder", "--out", self.tmp / "afile")
+
+    def test_inputs_that_do_not_fit_are_refused(self):
+        def rows(fn, surface=MODE):
+            return {"edit_rows": lambda s, r: fn(r) if s == surface else None}
+
+        def summary(fn, surface=MODE):
+            return {"edit_summary": lambda s, d: fn(d) if s == surface else None}
+
+        def other_cell(d):
+            d["capture"]["cell"] = dict(d["capture"]["cell"], city="Example Town")
+
+        def region(d):
+            d["capture"]["studio_region"] = "Example Other, CA"
+
+        cases = [
+            (rows(lambda r: r.pop(2)), "row 'c3': no row for this cell.json prompt (partial run)"),
+            (rows(lambda r: r.append(dict(r[0]))), "row 'c1': id appears twice"),
+            (rows(lambda r: r[1].update(id="zz")), "row 'zz': id is not a prompt in cell.json"),
+            (rows(lambda r: r[1].update(state="weird")), "row 'c2': unknown capture state 'weird'"),
+            (rows(lambda r: r[1].pop("captured_at")), "row 'c2': no valid captured_at"),
+            (summary(lambda d: d.update(engine=OV)), f"raw/{MODE}-run1.json: engine '{OV}' is not {MODE}"),
+            (summary(other_cell), "capture cell city 'Example Town' is not 'Los Angeles' (cell.json)"),
+            (summary(region), "the raw files disagree on capture.studio_region"),
+            ({"surfaces": [OV]}, f"no raw/{MODE}-run1.json for cell.json surface {MODE}"),
+            ({"extra_files": {f"raw/{MODE}-run2.json": b"{}"}}, "exactly one run number, found [1, 2]"),
+            ({"extra_files": {"out/job-run2.json": b"{}"}}, "job file of another run number"),
+            ({"job_id": "aeo-fixture0001-r7"}, "does not end in -r1"),
+        ]
+        for kw, needle in cases:
+            with self.subTest(needle=needle), tempfile.TemporaryDirectory() as t:
+                self.tmp = Path(t).resolve()
+                self.assert_refused(self.build(**kw), needle)
+
+    def test_cell_and_subject_files_that_do_not_fit_are_refused(self):
+        s = self.build()
+        cj = json.loads((self.cell_dir / "cell.json").read_text())
+        sub = self.cell_dir / "subjects" / f"{BETA}.json"
+        beta = json.loads(sub.read_text())
+        cases = [
+            (lambda: sub.write_text(json.dumps(dict(beta, branded_prompts=["b3"]))),
+             "branded prompt b4 of beta-placeholder-kiln is in no subject file's branded_prompts"),
+            (lambda: sub.write_text(json.dumps(dict(beta, branded_prompts=["b3", "b4", "b1"]))),
+             "'b1' is not a branded prompt of beta-placeholder-kiln"),
+            (lambda: sub.write_text(json.dumps(dict(beta, cell="another-cell"))), "cell 'another-cell' is not"),
+            (lambda: sub.write_text(json.dumps(dict(beta, competitors=["x"]))), "Brand keys"),
+            (lambda: (self.cell_dir / "cell.json").write_text(json.dumps(dict(cj, surfaces=[OV]))),
+             f"surface {MODE} is not in cell.json surfaces"),
+            (lambda: (self.cell_dir / "cell.json").write_text(json.dumps(dict(cj, cell=dict(cj["cell"], region="NV")))),
+             "capture cell region 'CA' is not 'NV' (cell.json)"),
+        ]
+        for change, needle in cases:
+            with self.subTest(needle=needle):
+                change()
+                self.assert_refused(s, needle)
+                sub.write_text(json.dumps(beta))
+                (self.cell_dir / "cell.json").write_text(json.dumps(cj))
+        code, _, err = self.derive("--run", s["run_dir"], "--cell-dir", self.root / "prospects")
+        self.assertEqual(code, 1)
+        self.assertIn("is not <evidence root>/prospects/<cell>", err)
+
+    def test_usage_errors_exit_2(self):
+        s = self.build()
+        for argv in ([], ["--cell-dir", s["cell_dir"]], ["--run", s["run_dir"], "--job", "aeo-x", "--cell-dir", s["cell_dir"]],
+                     ["--job", "../bad", "--cell-dir", s["cell_dir"]], ["--run", s["run_dir"]]):
+            with self.subTest(argv=argv):
+                code, _, _ = self.derive(*argv)
+                self.assertEqual(code, 2)
+
+
+class Writing(DeriveCase):
+    def test_out_folder_is_created(self):
+        s = self.build()
+        out = self.tmp / "new" / "derived-root"
+        self.run_ok(s, "--out", out)
+        self.assertEqual(stat.S_IMODE(out.stat().st_mode), 0o700)
+        self.assertEqual(stat.S_IMODE((self.tmp / "new").stat().st_mode), 0o700)
+        self.assertTrue((out / s["run_id"] / "derive.json").is_file())
+        self.assertFalse((s["cell_dir"] / "derived").exists())
+        self.assertEqual([p.name for p in out.iterdir() if not p.name.startswith(".")], [s["run_id"]])   # no staging left
+        self.run_ok(s)   # the default: <cell dir>/derived
+        self.assertTrue((s["cell_dir"] / "derived" / s["run_id"] / "derive.json").is_file())
+        self.assertEqual(stat.S_IMODE((s["cell_dir"] / "derived").stat().st_mode), 0o700)
+
+    def test_rerun_is_idempotent(self):
+        s = self.build()
+        run_before = snapshot(s["run_dir"])
+        self.run_ok(s)
+        root = s["cell_dir"] / "derived"
+        first = snapshot(root)
+        out, _ = self.run_ok(s)
+        self.assertIn(f"{self.target(s)}: exists, skipped", out)
+        self.assertEqual(snapshot(root), first, "a skipped rerun changed a byte, a mode or an mtime")
+        self.run_ok(s, "--force")
+        forced = snapshot(root)
+        files = {k: v[1] for k, v in first.items() if v[1] is not None}
+        self.assertEqual({k: v[1] for k, v in forced.items() if v[1] is not None}, files, "--force output differs")
+        self.assertEqual(set(forced), set(first), "--force left a staging or old folder")
+        self.assertEqual(snapshot(s["run_dir"]), run_before, "the sealed run changed")
+        self.assertEqual(evidence.verify(s["run_dir"], self.root), [])
+
+    def test_target_without_derive_json_needs_force(self):
+        s = self.build()
+        partial = s["cell_dir"] / "derived" / s["run_id"]
+        evidence.ensure_dir(partial)
+        code, _, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"])
+        self.assertEqual(code, 1)
+        self.assertIn("exists without derive.json", err)
+        self.run_ok(s, "--force")
+        self.assertTrue((partial / "derive.json").is_file())
+
+    def test_failure_while_writing_removes_staging(self):
+        s = self.build()
+        with mock.patch.object(derive.track, "save", side_effect=OSError("disk full (invented)")):
+            code, _, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"])
+        self.assertEqual(code, 1)
+        self.assertIn("disk full", err)
+        root = s["cell_dir"] / "derived"
+        self.assertEqual([p.name for p in root.iterdir()], [".lock"])   # no target, no staging folder
+        self.run_ok(s)
+        first = snapshot(self.target(s))
+        with mock.patch.object(derive, "_fill", side_effect=OSError("disk full (invented)")):
+            code, _, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"], "--force")
+        self.assertEqual(code, 1)
+        self.assertEqual(snapshot(self.target(s)), first, "a failed --force changed the derived run")
+        self.assertEqual(sorted(p.name for p in root.iterdir()), [".lock", s["run_id"]])   # staging removed
+
+
+class JobForm(DeriveCase):
+    def test_job_form_imports_every_sealed_run(self):
+        r1 = self.build()
+        r2 = self.build(run_no=2, job_id="aeo-fixture0001-r2", run_date="2026-12-01")
+        other = self.build(job_id="aeo-other0002-r1")
+        code, out, err = self.derive("--job", "aeo-fixture0001", "--cell-dir", self.cell_dir)
+        self.assertEqual(code, 0, out + err)
+        root = self.cell_dir / "derived"
+        self.assertEqual(sorted(p.name for p in root.iterdir() if not p.name.startswith(".")),
+                         sorted([r1["run_id"], r2["run_id"]]))
+        self.assertFalse((root / other["run_id"]).exists())
+        for s, n in ((r1, 1), (r2, 2)):
+            d = json.loads((root / s["run_id"] / "derive.json").read_text())
+            self.assertEqual((d["job_id"], d["run_no"]), ("aeo-fixture0001", n))
+        self.assertLess(out.index(r1["run_id"]), out.index(r2["run_id"]))   # run order
+
+    def test_job_form_refuses_when_any_run_is_not_clean(self):
+        self.build()
+        self.build(run_no=2, job_id="aeo-fixture0001-r2", seal=False)
+        code, _, err = self.derive("--job", "aeo-fixture0001", "--cell-dir", self.cell_dir)
+        self.assertEqual(code, 1)
+        self.assertIn("run is not sealed", err)
+        self.assertFalse((self.cell_dir / "derived").exists())
+        code, _, err = self.derive("--job", "aeo-nothing0003", "--cell-dir", self.cell_dir)
+        self.assertEqual(code, 1)
+        self.assertIn("no run of job aeo-nothing0003", err)
+
+
+if __name__ == "__main__":
+    unittest.main()
