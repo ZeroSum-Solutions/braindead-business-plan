@@ -1,0 +1,25 @@
+{
+ "job_id": "fixture-job-0001-r2",
+ "priority": "prospecting",
+ "cell": {
+  "id": "fixture-cell",
+  "kind": "local",
+  "city": "Fixtureville",
+  "region": "OR"
+ },
+ "run": 2,
+ "surfaces": [
+  "google_ai_overview",
+  "google_ai_mode"
+ ],
+ "prompts": [
+  "c1",
+  "b1",
+  "c2",
+  "b3",
+  "c3",
+  "b2",
+  "c4",
+  "b4"
+ ]
+}

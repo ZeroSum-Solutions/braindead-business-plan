@@ -1,0 +1,317 @@
+"""The check as a whole: the envelope, the page, the inputs it refuses, and what it leaves untouched."""
+import base64
+import hashlib
+import json
+import os
+import re
+import time
+from pathlib import Path
+from unittest import mock
+
+from tests import support
+from tests.fixtures import make_fixtures
+from zs_aeo_report import check, gates, inputs
+from zs_aeo_report._aeo import contract
+
+SECTION_ORDER = ["lead", "named", "site_facts", "screenshot", "next_step", "footer"]
+
+
+class CheckTests(support.Case):
+    def test_check_json_is_valid_envelope(self):
+        doc = self.ok()
+        contract.validate(doc)
+        contract.validate(doc, kind="check")
+        self.assertEqual((doc["kind"], doc["status"], doc["errors"]), ("check", "ok", []))
+        self.assertEqual(doc["job_id"], make_fixtures.JOB)
+        p = doc["payload"]
+        self.assertEqual(p["check_version"], check.CHECK_VERSION)
+        self.assertEqual([s["id"] for s in p["sections"]], SECTION_ORDER)
+        # The input digest covers both derive files, both sealed manifests and the subject file.
+        sha = lambda b: hashlib.sha256(b).hexdigest()  # noqa: E731
+        parts = [sha((self.base / "run1" / "derive.json").read_bytes()), sha((self.base / "run2" / "derive.json").read_bytes()),
+                 sha((self.sealed("run1") / "manifest.json").read_bytes()),
+                 sha((self.sealed("run2") / "manifest.json").read_bytes()), sha(self.subject.read_bytes()), []]
+        digest = sha(json.dumps(parts, separators=(",", ":")).encode())
+        self.assertEqual(p["provenance"]["input_digest"], digest)
+        self.assertEqual(doc["idempotency_key"],
+                         contract.idempotency_key(doc["job_id"], "check", doc["producer"]["version"], digest))
+        # Every evidence item is a sealed file with its manifest hash.
+        for item in doc["evidence"]:
+            self.assertTrue(item["storage_key"].startswith("evidence://aeo/prospects/fixture-cell/runs/"))
+        # The subject slug is never printed.
+        self.assertNotIn("fixture-subject-a", self.page())
+        self.assertNotIn("fixture-subject-a", json.dumps(doc))
+
+    def test_absence_wording_is_the_fixed_sentence(self):
+        doc = self.ok()
+        expected = [
+            "In two expanded Google searches run from Fixtureville, OR on 2026-11-30 and 2026-12-02, these businesses "
+            "appeared: Sample Loaf Co, Demo Crumb Bakery, Placeholder Pastry. Fixture Bakehouse did not appear.",
+            "In two expanded Google searches run from Fixtureville, OR on 2026-11-30 and 2026-12-02, these businesses "
+            "appeared: Demo Crumb Bakery, Sample Loaf Co. Fixture Bakehouse did not appear."]
+        a = doc["payload"]["absence"]
+        self.assertEqual([p["sentence"] for p in a["printed"]], expected)
+        self.assertEqual([(p["surface"], p["prompt_id"]) for p in a["printed"]],
+                         [("google_ai_overview", "c1"), ("google_ai_mode", "c2")])
+        self.assertEqual(a["template"], check.ABSENCE)
+        text = self.text()
+        for s in expected:
+            self.assertIn(s, text)
+        self.assertEqual(text.count("did not appear"), 2)   # only in the fixed sentence, at most one per surface
+        # Pairs that do not qualify carry their reasons: the brand in organic results, page text or the answer.
+        why = {(p["surface"], p["prompt_id"]): p["reasons"] for p in a["not_qualifying"]}
+        self.assertIn("brand_in_organic", why[("google_ai_overview", "c2")])
+        self.assertIn("brand_in_page_text", why[("google_ai_mode", "c1")])
+        self.assertIn("not_an_answer", why[("google_ai_overview", "c3")])
+        self.assertIn("brand_in_answer_score", why[("google_ai_overview", "c4")])
+
+        # No Studio region: no sentence, and the reason is recorded.
+        self.variant("no-region", region="")
+        doc = self.ok()
+        a = doc["payload"]["absence"]
+        self.assertEqual(a["printed"], [])
+        self.assertTrue(all("no_studio_region" in p["reasons"] for p in a["not_qualifying"]))
+        self.assertNotIn("did not appear", self.text())
+
+    def test_row_dates_come_from_captured_at(self):
+        # A UTC time after midnight is the evening before in Los Angeles, whatever the process timezone is.
+        old = os.environ.get("TZ")
+        try:
+            for tz in ("UTC", "Asia/Tokyo", "America/New_York"):
+                os.environ["TZ"] = tz
+                time.tzset()
+                self.assertEqual(gates.studio_date("2026-12-01T00:05:00Z"), "2026-11-30")
+                self.assertEqual(gates.studio_date("2026-12-01T08:05:00Z"), "2026-12-01")
+        finally:
+            if old is None:
+                os.environ.pop("TZ", None)
+            else:
+                os.environ["TZ"] = old
+            time.tzset()
+        for bad in ("2026-12-01T00:05:00", "2026-12-01T00:05:00+00:00", "2026-12-01", None, 7):
+            with self.assertRaises(ValueError):
+                gates.studio_date(bad)
+
+        doc = self.ok()
+        row = next(r for r in doc["payload"]["rows"]
+                   if (r["run"], r["surface"], r["prompt_id"]) == (1, "google_ai_mode", "c2"))
+        self.assertEqual((row["captured_at"], row["studio_date"]), ("2026-12-01T00:05:00Z", "2026-11-30"))
+        # The surface file's own `date` (the latest row) is 2026-12-01; the page uses the row's Studio date.
+        surface = json.loads((self.base / "run1" / "fixture-subject-a" / "google_ai_mode.json").read_text())
+        self.assertEqual(surface["date"], "2026-12-01")
+        named = next(p for p in doc["payload"]["sections"][1]["prompts"] if p["prompt_id"] == "c2")
+        self.assertEqual(named["surfaces"]["google_ai_mode"][0]["date"], "2026-11-30")
+
+    def test_no_lead_without_site_quote(self):
+        def no_site_quote(d):
+            for k in ("price", "hours"):
+                d["facts"][k]["quote"] = None
+        self.edit_subject(no_site_quote)
+        doc = self.ok()
+        p = doc["payload"]
+        self.assertIsNone(p["lead"])
+        self.assertEqual(p["lead_skipped"], "no_site_quote")
+        self.assertEqual(p["lead_considered"], [{"fact": "price", "state": "no_site_quote"},
+                                                {"fact": "hours", "state": "no_site_quote"}])
+        self.assertEqual(p["sections"][0], {"id": "lead", "shown": False})
+        self.assertNotIn("what your site says", self.text())
+
+        # A site quote without a Google quote is skipped with its own reason.
+        self.reset("lead-2")
+        self.edit_subject(lambda d: d["facts"]["hours"].__setitem__("ai_quote", None))
+        p = self.ok()["payload"]
+        self.assertEqual((p["lead"], p["lead_skipped"]), (None, "no_ai_quote"))
+
+        # With both sides the lead is shown, the site side is person-supplied, and the flag is unconfirmed.
+        self.reset("lead-3")
+        p = self.ok()["payload"]
+        self.assertEqual(p["lead"]["fact"], "hours")
+        self.assertEqual(p["lead"]["site"]["supplied_by"], "person_supplied")
+        self.assertEqual(p["lead"]["site"]["input_file"], "subject.json")
+        self.assertEqual(p["lead"]["flag"], {"state": "unconfirmed"})
+        self.assertNotIn("lead_skipped", p)
+
+    def test_local_named_prints_the_recorded_label(self):
+        self.variant("local-named", kind="local_named")
+        doc = self.ok()
+        shot = doc["payload"]["sections"][3]
+        raw = self.raw_row("run2", shot["surface"], shot["prompt_id"])
+        self.assertEqual(shot["location_label"], raw["location_label"])
+        self.assertIn(f"Studio date {shot['date']} · Google showed: {raw['location_label']}", self.text())
+        self.assertEqual(doc["payload"]["cell"]["kind"], "local_named")
+        # A local cell prints no label.
+        self.reset("local")
+        self.ok()
+        self.assertNotIn("Google showed:", self.text())
+
+    def test_marketplace_is_not_listed_as_a_competitor(self):
+        doc = self.ok()
+        p = doc["payload"]
+        self.assertNotIn("Mockmart", self.page())
+        self.assertTrue(p["not_competitors"])
+        self.assertTrue(all(e["name"] == "Mockmart" and e["tag"] == "marketplace" for e in p["not_competitors"]))
+        names = {n for s in p["absence"]["printed"] for n in s["names"]}
+        names |= {c["name"] for c in p["sections"][2]["columns"]}
+        for prompt in p["sections"][1]["prompts"]:
+            for lines in prompt["surfaces"].values():
+                for line in lines:
+                    names |= set(line["names"])
+        self.assertNotIn("Mockmart", names)
+        # Without --named-homefacts the other businesses' site facts read "not checked".
+        self.assertIn("not checked", self.text())
+
+    def test_rejected_build_writes_only_rejected_json(self):
+        self.assertEqual(self.build(runs=("run1", "run-one-day-only"), pdf=True), 1)
+        self.assertEqual(os.listdir(self.out), ["rejected.json"])
+        # A passing build over it removes rejected.json; a later rejected build (with --force) removes the check.
+        self.assertEqual(self.build(pdf=True), 0, self.stderr)
+        self.assertEqual(sorted(os.listdir(self.out)), ["check.html", "check.json", "check.pdf"])
+        self.assertEqual(self.build(runs=("run1", "run-one-day-only")), 2)   # an existing check needs --force
+        self.assertEqual(sorted(os.listdir(self.out)), ["check.html", "check.json", "check.pdf"])
+        self.assertEqual(self.build(runs=("run1", "run-one-day-only"), force=True), 1)
+        self.assertEqual(os.listdir(self.out), ["rejected.json"])
+        # An unexpected error is a rejection too.
+        self.reset("rejected-2")
+        with mock.patch.object(check, "named_section", side_effect=KeyError("boom")):
+            self.assertEqual(self.build(), 1)
+        self.assertEqual(self.rejected(), [{"gate": "builder", "where": "check", "reason": "unexpected KeyError"}])
+
+    def test_screenshot_hash_must_match_the_sealed_manifest(self):
+        doc = self.ok()
+        shot = doc["payload"]["sections"][3]
+        rel = shot["storage_key"].split("/runs/", 1)[1].split("/", 2)[2]
+        manifest = json.loads((self.sealed("run2") / "manifest.json").read_text())
+        self.assertEqual(shot["sha256"], manifest["files"][rel]["sha256"])
+        uri = re.search(r'src="data:image/png;base64,([^"]+)"', self.page()).group(1)
+        self.assertEqual(hashlib.sha256(base64.b64decode(uri)).hexdigest(), shot["sha256"])
+        self.assertIn({"id": "screenshot", "sha256": shot["sha256"], "media_type": "image/png", "bytes": shot["bytes"],
+                       "storage_key": shot["storage_key"]}, doc["evidence"])
+        # A crop that differs from the manifest stops the build.
+        self.reset("shot-2")
+        crop = self.sealed("run2") / rel
+        self.tamper(crop, make_fixtures.png(560, 220, seed=99))
+        self.assertRejected("verbatim", where="run2", reason=f"{rel}: hash or size mismatch")
+        # The file read itself re-checks the hash against the manifest.
+        self.reset("shot-3")
+        run = inputs.SealedRun(self.ev, str(self.sealed("run2").relative_to(self.ev)), "run2")
+        self.tamper(self.sealed("run2") / rel, b"\x89PNG\r\n\x1a\nnot the sealed crop")
+        with self.assertRaises(inputs.Refused):
+            run.read(rel)
+        self.assertTrue(gates.png_ok(make_fixtures.png(2, 2)))
+        self.assertFalse(gates.png_ok(b"GIF89a"))
+
+    def test_two_run_gate_uses_captured_at_dates(self):
+        # The one-day run sits in a folder dated 2026-12-04 and its derive capture_dates are correct (2026-12-01):
+        # the gate reads the rows' captured_at, so the folder date does not let it pass.
+        self.assertIn("/runs/2026-12-04/", json.loads((self.base / "run-one-day-only" / "derive.json").read_text())["source_run"])
+        g = self.assertRejected("two_run", runs=("run1", "run-one-day-only"))
+        self.assertNotIn("2026-12-04", json.dumps(g))
+        # Later `date` fields in the derived surface files do not help either.
+        self.reset("dates-2")
+        for s in ("google_ai_overview", "google_ai_mode"):
+            self.edit_json(self.base / "run-one-day-only" / "fixture-subject-a" / f"{s}.json",
+                           lambda d: d.__setitem__("date", "2026-12-09"))
+        self.assertRejected("two_run", runs=("run1", "run-one-day-only"), reason="2026-12-01")
+        # And derive capture_dates that disagree with the sealed rows are refused.
+        self.reset("dates-3")
+        self.edit_json(self.base / "run-one-day-only" / "derive.json",
+                       lambda d: d.__setitem__("capture_dates", ["2026-12-04"]))
+        self.assertRejected("input", runs=("run1", "run-one-day-only"), reason="capture_dates")
+
+    def test_sealed_run_is_unchanged_after_check(self):
+        locks = sorted(str(p) for p in self.ev.rglob(".lock"))
+        self.assertEqual(len(locks), 3)
+        before = self.snapshots()
+        self.ok(pdf=True)
+        self.assertEqual(self.snapshots(), before)
+        self.assertEqual(sorted(str(p) for p in self.ev.rglob(".lock")), locks)
+        # Without a lock file, the check relies on its own hash check and creates no .lock.
+        self.reset("no-lock")
+        for r in ("run1", "run2"):
+            (self.sealed(r) / ".lock").unlink()
+        before = self.snapshots()
+        doc = self.ok()
+        self.assertEqual(self.snapshots(), before)
+        self.assertFalse((self.sealed("run1") / ".lock").exists())
+        self.assertTrue(all(r["integrity"].startswith("own hash check") for r in doc["payload"]["provenance"]["runs"]))
+        # A rejected build leaves the runs untouched too.
+        self.reset("rejected")
+        before = self.snapshots()
+        self.build(runs=("run1", "run-one-day-only"))
+        self.assertEqual(self.snapshots(), before)
+
+    def test_out_inside_git_tree_is_refused(self):
+        repo = self.tmp / "repo"
+        (repo / ".git").mkdir(parents=True)
+        out = repo / "reports" / "check"
+        self.assertEqual(self.build(out=out), 2)
+        self.assertIn("inside a git repository", self.stderr)
+        self.assertFalse((repo / "reports").exists())
+        # GIT_DIR or GIT_WORK_TREE set: refused.
+        with mock.patch.dict(os.environ, {"GIT_DIR": str(repo / ".git")}):
+            self.assertEqual(self.build(out=self.tmp / "elsewhere"), 2)
+        self.assertFalse((self.tmp / "elsewhere").exists())
+        # Inside a sealed run, a derived run or the evidence store's runs folder: refused.
+        for bad in (self.sealed("run1") / "check-out", self.base / "run1" / "check-out", self.ev / "prospects" / "fixture-cell" / "runs" / "x"):
+            self.assertEqual(self.build(out=bad), 2, bad)
+            self.assertFalse(bad.exists())
+        # A folder with other files in it, and a symlink: refused.
+        busy = self.tmp / "busy"
+        busy.mkdir()
+        (busy / "notes.txt").write_text("x")
+        self.assertEqual(self.build(out=busy), 2)
+        link = self.tmp / "link"
+        link.symlink_to(self.tmp / "target", target_is_directory=True)
+        self.assertEqual(self.build(out=link), 2)
+
+    def test_highlight_markers_are_stripped_for_display_after_the_raw_quote_is_verified(self):
+        doc = self.ok()
+        p = doc["payload"]
+        q = p["sections"][3]["quote"]
+        raw = self.raw_row("run2", "google_ai_overview", "c1")
+        self.assertIn("[Highlight start]", q["quote"])
+        self.assertIn(q["quote"], raw["answer"])          # verified raw, markers and all
+        self.assertEqual(q["display_quote"],
+                         "For bakeries in Fixtureville, Sample Loaf Co is known for its sourdough and morning buns.")
+        self.assertTrue(q["markers_stripped"])
+        self.assertTrue(p["display"]["highlight_markers_stripped"])
+        self.assertNotIn("[Highlight", self.page())
+        self.assertIn(q["display_quote"], self.text())
+        # The display form alone is not proof: a derived quote without the raw markers is refused.
+        self.reset("markers-2")
+
+        def stripped(row):
+            e = next(e for e in row["named"] if "[Highlight start]" in e["quote"])
+            e["quote"] = gates.strip_markers(e["quote"])
+        self.edit_derived("run2", "google_ai_overview", "c1", stripped)
+        self.assertRejected("verbatim", where="google_ai_overview:run2:c1", reason="not in the sealed answer")
+
+    def test_derived_row_must_match_the_sealed_row(self):
+        self.edit_derived("run2", "google_ai_mode", "c1", lambda row: row.__setitem__("visible", True))
+        self.assertRejected("input", where="google_ai_mode:run2:c1", reason="derived visible differs")
+        self.reset("derived-2")
+        self.edit_json(self.base / "run2" / "derive.json", lambda d: d.__setitem__("job_id", None))
+        self.assertRejected("input", reason="job_id")
+        self.reset("derived-3")
+        self.edit_json(self.base / "run2" / "derive.json",
+                       lambda d: d.__setitem__("source_manifest_sha256", "0" * 64))
+        self.assertRejected("verbatim", reason="source_manifest_sha256")
+        self.reset("derived-4")
+        self.edit_json(self.base / "run2" / "derive.json",
+                       lambda d: d.__setitem__("source_run", d["source_run"].replace("/runs/", "/runs/../runs/")))
+        self.assertRejected("input", reason="source_run")
+
+    def test_named_homefacts_must_name_a_business_the_answers_named(self):
+        hf = dict(json.loads(self.subject.read_text())["homefacts"], name="Sample Loaf Co", home_words=980,
+                  url="https://sample-loaf.test/", final_url="https://sample-loaf.test/")
+        f = self.tmp / "sample-loaf.json"
+        f.write_text(json.dumps(hf))
+        doc = self.ok(named_homefacts=[str(f)])
+        cols = doc["payload"]["sections"][2]["columns"]
+        self.assertEqual([c["name"] for c in cols], ["Fixture Bakehouse", "Sample Loaf Co"])
+        self.assertEqual(cols[1]["facts"]["home_words"], 980)
+        self.assertIn("sample-loaf.test", doc["payload"]["sections"][5]["rights"])
+        self.reset("homefacts-2")
+        g = Path(self.tmp / "stranger.json")
+        g.write_text(json.dumps(dict(hf, name="Stranger Bakery")))
+        self.assertRejected("input", named_homefacts=[str(g)], reason="no used answer named")

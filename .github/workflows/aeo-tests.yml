@@ -24,3 +24,7 @@ jobs:
         if: hashFiles('tools/aeo-fix/tests/**') != ''
         working-directory: tools/aeo-fix
         run: python3 -m unittest discover -s tests -t .
+      - name: tools/aeo-report
+        if: hashFiles('tools/aeo-report/tests/**') != ''
+        working-directory: tools/aeo-report
+        run: python3 -m unittest discover -s tests -t .
