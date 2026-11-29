@@ -30,7 +30,16 @@ def register(parser) -> None:
     p.add_argument("--out", help="output folder (default 07-outputs/acceptance-01/aeo)")
     p.add_argument("--now", help="ISO time to stamp the run (default: the clock)")
     p.add_argument("--run-id", help="stable id for the live run (default: from the time)")
+    p.add_argument("--google-queue", action="store_true",
+                   help="import google_ai_mode from the newest sealed own-site run in the evidence store (7 days before "
+                        "--now); never waits for a drain; not with --ui google_ai_mode=FILE")
     p.set_defaults(func=cmd_track)
+
+    p = sub.add_parser("own-site-enqueue",
+                       help="queue one own-site Google AI Mode job (20 prompts) when <evidence root>/config/own-site-queue.json allows it")
+    p.add_argument("--dry-run", action="store_true", help="print the gate state and the action; write nothing")
+    p.add_argument("--today", help="Studio date YYYY-MM-DD (tests only; default: today in America/Los_Angeles)")
+    p.set_defaults(func=cmd_own_site_enqueue)
 
     p = sub.add_parser("gaps", help="rank prompts by visibility gap and public evidence; pick pages (17 first)")
     p.add_argument("--out", help="folder for gaps.json")
@@ -104,9 +113,26 @@ def _write_jsonl(path: Path, rows: list[dict]) -> None:
 
 
 # ---- track -------------------------------------------------------------------------------------
+def _google_queue_usage(args) -> str | None:
+    """A usage problem with --google-queue, or None."""
+    if not args.google_queue:
+        return None
+    if args.replay_baseline:
+        return "--google-queue is for a live run, not --replay-baseline"
+    if any(item.partition("=")[0].strip() == "google_ai_mode" for item in args.ui):
+        return "--google-queue imports google_ai_mode from the evidence store; do not also pass --ui google_ai_mode=FILE"
+    if "google_ai_mode" not in [e.strip() for e in args.engines.split(",")]:
+        return "--google-queue needs google_ai_mode in --engines"
+    return None
+
+
 def cmd_track(args) -> int:
     from _lib.atomic import atomic_write_json
     from aeo import tracker
+    problem = _google_queue_usage(args)
+    if problem:
+        print(f"usage error: {problem}", file=sys.stderr)
+        return 2
     out = _out(args)
     out.mkdir(parents=True, exist_ok=True)
     if args.replay_baseline:
@@ -154,7 +180,8 @@ def _live(args, out: Path, tracker, atomic_write_json) -> int:
         ui[eng] = Path(f)
     ids = [int(x) for x in args.prompts.split(",")] if args.prompts else None
     obs = tracker.run_live(engines, now=now, ui_files=ui, prompt_ids=ids, workers=args.workers,
-                           log=lambda m: print(m, flush=True), rehearsal=args.rehearsal)
+                           log=lambda m: print(m, flush=True), rehearsal=args.rehearsal,
+                           google_queue=args.google_queue)
     summ = tracker.summarize_observations(obs, engines)
     for eng, s in summ.items():
         if s["state"] == "observed":
@@ -169,6 +196,24 @@ def _live(args, out: Path, tracker, atomic_write_json) -> int:
         print("recorded:", tracker.write_rows(obs, run_id=run_id, rehearsal=args.rehearsal))
     print(f"wrote {out / 'observations.jsonl'} and track-summary.json")
     return 0
+
+
+# ---- own site through the queue -----------------------------------------------------------------
+def cmd_own_site_enqueue(args) -> int:
+    from aeo import tracker
+    if args.today:
+        today = tracker.strict_date(args.today)
+        if today is None:
+            print(f"usage error: --today must be YYYY-MM-DD, got {args.today!r}", file=sys.stderr)
+            return 2
+    else:
+        today = tracker.studio_today()
+    try:
+        root = tracker.evidence_root()
+    except Exception as exc:                          # a refused root (git repo, symlink): report, do not guess
+        print(f"error: evidence root refused: {tracker._scrub(exc)}")
+        return 1
+    return tracker.own_site_enqueue(root, today=today, dry_run=args.dry_run, log=lambda m: print(m, flush=True))
 
 
 # ---- gaps --------------------------------------------------------------------------------------
