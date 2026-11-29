@@ -838,7 +838,8 @@ class BrowserTests(Server):
         rc, doc = self.command("snippet.example")
         self.assertEqual((rc, doc["google"]["state"]), (1, "unclear"))
         rc, doc = self.command("plain.example")
-        self.assertEqual((rc, doc["google"]["state"]), (1, "unclear"))
+        # a page with no SERP container is not a results page: the capture row is `incomplete` (ZAB-167), never a verdict
+        self.assertEqual((rc, doc["google"]["state"]), (1, "incomplete"))
 
     def test_captcha_stops_with_75_and_still_writes_both(self):
         rc, doc = self.command("captcha.example")
