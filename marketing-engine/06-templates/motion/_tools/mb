@@ -17,7 +17,8 @@ Usage (from anywhere):
                    the 16:9 footage blocks get their own sheet in _reports/judge-pack-footage
   mb all           sync, validate, lint-*, stage, check, snap, pack
 Options: --root DIR (motion dir)  --brand FILE  --stage DIR  --only a,b
-         --variant NAME  a block variant (stage, check, snap; one block): e.g. `mb snap --only presenter-split --variant tall`
+         --variant NAME  a block variant (stage, check, snap only; one block): e.g. `mb snap --only presenter-split --variant tall`
+         --fps N --start S  the host mount to check (stage, check, snap): the blocks need 30 fps and a start on a 1/30 s frame
 """
 import argparse, html, json, math, os, re, shutil, subprocess, sys, textwrap, hashlib
 from pathlib import Path
@@ -127,14 +128,46 @@ def block_meta(root, name):
     dur = float(re.search(r'data-mb-duration="([\d.]+)"', t).group(1))
     return cid, dur
 
+def root_tag(root, name):
+    """The block's live <div id="root" ...> start tag, HTML comments removed first (a commented-out root is not the root)."""
+    t = re.sub(r"<!--.*?-->", "", (Path(root) / name / "block.html").read_text(), flags=re.S)
+    m = re.search(r'<div\s[^>]*\bid="root"[^>]*>', t)
+    return m.group(0) if m else None
+
+def block_fps(root, name):
+    """The frame rate the block's #root declares (data-fps), or None. Footage blocks declare 30: their cut sits on a frame."""
+    tag = root_tag(root, name) or ""
+    m = re.search(r'\bdata-fps\s*=\s*"([^"]*)"', tag)
+    if not m:
+        return None
+    if not re.fullmatch(r"[1-9]\d{0,2}", m.group(1)):
+        raise SystemExit(f"{name}: #root data-fps must be a whole number, got {m.group(1)!r}")
+    return int(m.group(1))
+
+HOST_FPS = 30   # the only host frame rate: mb's stage host and the daily builder both render at 30 fps
+
+def mount_contract(root, name, fps=HOST_FPS, start=0):
+    """Refuse a mount the block's frame grid cannot survive: the host must run at the block's declared fps (30) and the
+    slot must start on a whole frame, or a hard cut lands between frames. Returns error strings (empty = OK)."""
+    errs = []
+    want = block_fps(root, name)
+    if not isinstance(fps, (int, float)) or isinstance(fps, bool) or not math.isfinite(fps) or fps != HOST_FPS:
+        errs.append(f"{name}: host fps {fps!r} is not {HOST_FPS}; the blocks are cut on a {HOST_FPS} fps grid")
+    if want is not None and want != HOST_FPS:
+        errs.append(f"{name}: #root declares data-fps={want}, the host renders at {HOST_FPS}")
+    if not isinstance(start, (int, float)) or isinstance(start, bool) or not math.isfinite(start) or start < 0:
+        errs.append(f"{name}: slot start {start!r} must be a finite time >= 0")
+    elif abs(start * HOST_FPS - round(start * HOST_FPS)) > 1e-6:
+        errs.append(f"{name}: slot start {start}s is not on a {HOST_FPS} fps frame (k/{HOST_FPS} s)")
+    return errs
+
 def block_canvas(root, name):
     """(width, height) the block's #root declares. Most blocks are 1080x1920; footage blocks may be 1920x1080.
     The attributes are read by name, in any order; a root that declares neither is 1080x1920, a malformed one is an error."""
-    t = (Path(root) / name / "block.html").read_text()
-    tag = re.search(r'<div\s[^>]*\bid="root"[^>]*>', t)
+    tag = root_tag(root, name)
     if not tag:
         raise SystemExit(f"{name}: block.html has no <div id=\"root\">")
-    attrs = dict(re.findall(r'\b(data-width|data-height)\s*=\s*"([^"]*)"', tag.group(0)))
+    attrs = dict(re.findall(r'\b(data-width|data-height)\s*=\s*"([^"]*)"', tag))
     if not attrs:
         return (1080, 1920)
     if set(attrs) != {"data-width", "data-height"} or not all(re.fullmatch(r"[1-9]\d{1,4}", v) for v in attrs.values()):
@@ -154,49 +187,89 @@ def variant_canvas(root, name, vars_json=None, canvas=None):
         raise SystemExit(f"{name}: a {canvas[0]}x{canvas[1]} canvas needs a variant that declares it (have {sorted(VARIANTS.get(name, {}))}); the block declares {declared[0]}x{declared[1]}")
     return declared
 
+def num_ok(v):
+    """A JSON number that is finite. Python ints of any size count (no float conversion, so no OverflowError)."""
+    if isinstance(v, bool):
+        return False
+    if isinstance(v, int):
+        return True
+    return isinstance(v, float) and math.isfinite(v)
+
+def exact(v):
+    """v as an exact fraction: an int exactly, a float by its shortest decimal (0.1 -> 1/10), so step checks are exact."""
+    from fractions import Fraction
+    return Fraction(v) if isinstance(v, int) else Fraction(repr(v))
+
+def show(v):
+    """A short, safe text for a value in an error: no str() of a huge int (Python refuses over 4300 digits)."""
+    if isinstance(v, int) and not isinstance(v, bool) and v.bit_length() > 100:
+        return f"<{'-' if v < 0 else ''}integer of {v.bit_length()} bits>"
+    return repr(v)[:80]
+
+def check_value(where, p, v):
+    """Errors for one value against one schema property (type, enum, range, step, length, full-string pattern)."""
+    t = p.get("type")
+    ok = {"string": isinstance(v, str), "number": num_ok(v), "integer": num_ok(v) and exact(v).denominator == 1,
+          "boolean": isinstance(v, bool), "array": isinstance(v, list), "object": isinstance(v, dict)}.get(t, True)
+    if not ok:
+        return [f"{where}: must be a {'finite ' if t in ('number', 'integer') else ''}{t}, got {show(v)}"]
+    errs = []
+    if "enum" in p and v not in p["enum"]:
+        errs.append(f"{where}: {show(v)} is not one of {p['enum']}")
+    if num_ok(v):
+        if "minimum" in p and exact(v) < exact(p["minimum"]):
+            errs.append(f"{where}: {show(v)} is below the minimum {p['minimum']}")
+        if "maximum" in p and exact(v) > exact(p["maximum"]):
+            errs.append(f"{where}: {show(v)} is above the maximum {p['maximum']}")
+        if "multipleOf" in p and (exact(v) / exact(p["multipleOf"])).denominator != 1:
+            errs.append(f"{where}: {show(v)} is not a multiple of {p['multipleOf']}")
+    if isinstance(v, str):
+        if len(v) < p.get("minLength", 0):
+            errs.append(f"{where}: shorter than minLength {p['minLength']}")
+        if len(v) > p.get("maxLength", 10 ** 9):
+            errs.append(f"{where}: {len(v)} chars exceeds maxLength {p['maxLength']}")
+        if "pattern" in p and not re.fullmatch(p["pattern"], v):
+            errs.append(f"{where}: {show(v)} does not match {p['pattern']}")
+    return errs
+
 def check_vars(root, name, vars_json):
-    """Validate override values against the block's params.schema.json (no jsonschema dependency). Returns error strings."""
+    """Validate override values against the block's params.schema.json (no jsonschema dependency). Returns error strings,
+    one per field. vars_json must be a dict ({} is fine); anything else is refused."""
     sch = json.loads((Path(root) / name / "params.schema.json").read_text())
     props = sch.get("properties", {})
-    errs = []
     if not isinstance(vars_json, dict):
-        return [f"{name}: vars must be an object"]
+        return [f"{name}: vars must be a JSON object, got {type(vars_json).__name__}"]
+    errs = []
     for k, v in vars_json.items():
         if k not in props:
             if sch.get("additionalProperties") is False:
                 errs.append(f"{name}.{k}: unknown field (allowed: {sorted(props)})")
             continue
-        p = props[k]
-        t = p.get("type")
-        isnum = isinstance(v, (int, float)) and not isinstance(v, bool)
-        ok = {"string": isinstance(v, str), "number": isnum and math.isfinite(v), "integer": isnum and math.isfinite(v) and float(v).is_integer(),
-              "boolean": isinstance(v, bool), "array": isinstance(v, list), "object": isinstance(v, dict)}.get(t, True)
-        if not ok:
-            errs.append(f"{name}.{k}: must be a finite {t}, got {v!r}")
-            continue
-        if "enum" in p and v not in p["enum"]:
-            errs.append(f"{name}.{k}: {v!r} is not one of {p['enum']}")
-        if isnum:
-            if "minimum" in p and v < p["minimum"]:
-                errs.append(f"{name}.{k}: {v} is below the minimum {p['minimum']}")
-            if "maximum" in p and v > p["maximum"]:
-                errs.append(f"{name}.{k}: {v} is above the maximum {p['maximum']}")
-            if "multipleOf" in p and abs(v / p["multipleOf"] - round(v / p["multipleOf"])) > 1e-9:
-                errs.append(f"{name}.{k}: {v} is not a multiple of {p['multipleOf']}")
-        if isinstance(v, str):
-            if len(v) < p.get("minLength", 0):
-                errs.append(f"{name}.{k}: shorter than minLength {p['minLength']}")
-            if len(v) > p.get("maxLength", 10 ** 9):
-                errs.append(f"{name}.{k}: {len(v)} chars exceeds maxLength {p['maxLength']}")
-            if "pattern" in p and not re.search(p["pattern"], v):
-                errs.append(f"{name}.{k}: {v!r} does not match {p['pattern']}")
+        errs += check_value(f"{name}.{k}", props[k], v)
+    return errs
+
+def check_defaults(root, name):
+    """The schema's own defaults and block.html's variable defaults must pass the schema's constraints."""
+    sch = json.loads((Path(root) / name / "params.schema.json").read_text())
+    props = sch.get("properties", {})
+    errs = [e + " (schema default)" for k, p in props.items() if "default" in p for e in check_value(f"{name}.{k}", p, p["default"])]
+    t = (Path(root) / name / "block.html").read_text()
+    m = re.search(r"data-composition-variables='(.*?)'", t, re.S)
+    for var in (json.loads(m.group(1)) if m else []):
+        if var.get("id") in props and "default" in var:
+            errs += [e + " (block.html default)" for e in check_value(f"{name}.{var['id']}", props[var["id"]], var["default"])]
     return errs
 
 def host_html(cid, dur, src, vars_json=None, w=1080, h=1920, slot_clip=False):
-    """slot_clip=True gives the block's slot overflow:hidden (a strict host, to prove a block fills the slot it is given)."""
+    """slot_clip=True gives the block's slot overflow:hidden (a strict host, to prove a block fills the slot it is given).
+    The host runs at HOST_FPS and mounts the slot at 0, the mount contract mount_contract() checks."""
     vv = ""
     if vars_json:
-        vv = " data-variable-values=\"" + html.escape(json.dumps(vars_json), quote=True) + "\""
+        try:
+            vj = json.dumps(vars_json, allow_nan=False)   # NaN/Infinity are not JSON: the browser would refuse the whole attribute
+        except ValueError as e:
+            raise SystemExit(f"vars are not valid JSON: {e}")
+        vv = " data-variable-values=\"" + html.escape(vj, quote=True) + "\""
     if slot_clip:
         vv += ' style="overflow:hidden"'
     return f"""<!doctype html>
@@ -205,7 +278,7 @@ def host_html(cid, dur, src, vars_json=None, w=1080, h=1920, slot_clip=False):
 <script src="{GSAP}"></script>
 <style>*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{w}px;height:{h}px;overflow:hidden;background:#050505}}</style></head>
 <body>
-<div id="main" data-composition-id="main" data-start="0" data-duration="{dur}" data-width="{w}" data-height="{h}">
+<div id="main" data-composition-id="main" data-start="0" data-duration="{dur}" data-width="{w}" data-height="{h}" data-fps="{HOST_FPS}">
   <div id="slot" data-composition-id="{cid}" data-composition-src="{src}" data-start="0" data-duration="{dur}" data-track-index="0" data-width="{w}" data-height="{h}"{vv}></div>
 </div>
 <script>window.__timelines=window.__timelines||{{}};window.__timelines["main"]=gsap.timeline({{paused:true}});</script>
@@ -218,10 +291,13 @@ def fonts_dir(a):
 def stage_one(a, name, vars_json=None, canvas=None, validate=True, slot_clip=False):
     """Stage one block. vars_json is checked against params.schema.json first (validate=False only for tests of the block's own
     guards). canvas=(w, h) must match the variant the vars select (e.g. presenter-split layout=tall at 1080x1920)."""
-    if vars_json and validate:
+    if vars_json is not None and validate:
         errs = check_vars(a.root, name, vars_json)
         if errs:
             raise SystemExit("invalid vars: " + "; ".join(errs))
+    errs = mount_contract(a.root, name, getattr(a, "fps", HOST_FPS), getattr(a, "start", 0))
+    if errs:
+        raise SystemExit("mount contract: " + "; ".join(errs))
     cid, dur = block_meta(a.root, name)
     w, h = variant_canvas(a.root, name, vars_json, canvas)
     sd = Path(a.stage) / name
@@ -291,26 +367,41 @@ def frame_times(dur):
     ts[-1] = round(dur - 1 / 30, 3)   # last drawn frame
     return ts
 
+def match_frames(ts, files, fps=HOST_FPS):
+    """Pair each requested time with the snapshot file whose time (in its name, e.g. frame-1.767s.png) is nearest, within
+    half a frame. Every request needs its own file and every file one request; anything else is an error (string)."""
+    found = []
+    for p in files:
+        m = re.search(r"(\d+(?:\.\d+)?)s\.png$", Path(p).name)
+        if m and not Path(p).name.startswith("contact"):
+            found.append((float(m.group(1)), p))
+    half = 0.5 / fps
+    picked, used = [], set()
+    for t in ts:
+        near = sorted((abs(ft - float(t)), k) for k, (ft, _) in enumerate(found) if abs(ft - float(t)) <= half + 1e-9)
+        if not near:
+            return f"no frame within half a frame of {t}s (have {sorted(f for f, _ in found)})"
+        k = near[0][1]
+        if k in used:
+            return f"requested time {t}s shares its nearest frame {found[k][0]}s with another request"
+        used.add(k)
+        picked.append(found[k][1])
+    if len(found) != len(ts):
+        return f"expected {len(ts)} frames, got {len(found)}"
+    return picked
+
 def snapshot(sd, ts, tmp, label):
-    """`hyperframes snapshot` at times ts; returns the PNGs in the order of ts (each matched by the time in its file name).
-    Two requested times that round to the same millisecond are refused: their files would collide."""
-    keys = [round(float(t), 3) for t in ts]
-    if len(set(keys)) != len(keys):
-        raise SystemExit(f"{label}: requested times {list(ts)} repeat after rounding to 1 ms")
+    """`hyperframes snapshot` at times ts; returns the PNGs in the order of ts, each matched to the file whose time is
+    nearest the request within half a frame (match_frames)."""
     if tmp.exists():
         shutil.rmtree(tmp)
     r = run(["npx", "--yes", HF, "snapshot", str(sd), "--at", ",".join(map(str, ts)), "--no-end", "-o", str(tmp), "--json"], timeout=300)
     if r.returncode != 0:
         raise SystemExit(f"snapshot failed for {label}:\n{r.stdout}\n{r.stderr}")
-    by_t = {}
-    for p in tmp.glob("*.png"):
-        m = re.search(r"(\d+(?:\.\d+)?)s\.png$", p.name)
-        if m and not p.name.startswith("contact"):
-            by_t[round(float(m.group(1)), 3)] = p
-    missing = [t for t in keys if t not in by_t]
-    if missing or len(by_t) != len(keys):
-        raise SystemExit(f"{label}: expected frames at {keys}, got {sorted(p.name for p in tmp.glob('*.png'))}")
-    return [by_t[t] for t in keys]
+    got = match_frames(ts, sorted(tmp.glob("*.png")))
+    if isinstance(got, str):
+        raise SystemExit(f"{label}: {got}")
+    return got
 
 def snap_block(a, name, outdir=None, vars_json=None, canvas=None, times=None, prefix="frame", validate=True, slot_clip=False):
     """Write five frames (0/25/50/75/100%) as <prefix>-NNN.png, or with times=[...] one frame per time as <prefix>-<i>.png
@@ -376,20 +467,13 @@ def eval_arith(src):
     except Exception:
         return None
 
-NUM = r"(?:\d+(?:\.\d+)?|\.\d+)"
-SHADOW_MATH = re.compile(r"\b(?:const|let|var|function|class)\s+Math\b|(?<![\w$.])Math\s*=[^=]|[(,]\s*Math\s*[,)=]")
-
-def resolve_duration(expr, brand, math_ok=True):
+def resolve_duration(expr, brand):
     """Return the list of possible values of a duration expression, or None when it cannot be resolved statically.
-    math_ok=False (the script rebinds `Math`) turns the Math.min clamp off: it may not be the built-in."""
+    Only literals, brand motion tokens and their arithmetic resolve: no function call (Math.min or any other) is trusted."""
     out = []
     for alt in [x.strip() for x in expr.split("||")]:
         if alt == "o.d":
             continue                       # caller-supplied: the `d:` option at the call site is linted on its own
-        mm = re.fullmatch(rf"Math\.min\(\s*({NUM})\s*,\s*[A-Za-z_$][\w$.]*\s*\)", alt)
-        if mm and math_ok:                 # a param clamped under a literal ceiling: the ceiling is the longest it can be
-            out.append(float(mm.group(1)))
-            continue
         m = TOKEN.match(alt)
         if m and isinstance(brand["motion"].get(m.group(1)), (int, float)):
             out.append(float(brand["motion"][m.group(1)]))
@@ -405,7 +489,6 @@ def lint_block(name, text, brand):
     max_t = brand["motion"]["max_tween_s"]
     script = "\n".join(re.findall(r"<script>(.*?)</script>", text, re.S))
     script = re.sub(r"/\*brand-js:begin\*/.*?/\*brand-js:end\*/", "", script, flags=re.S)  # helpers are linted once in base.js
-    math_ok = not SHADOW_MATH.search(re.sub(r"/\*.*?\*/", "", script, flags=re.S))
     style = "\n".join(re.findall(r"<style>(.*?)</style>", text, re.S))
     style = re.sub(r"/\*brand:begin\*/.*?/\*brand:end\*/", "", style, flags=re.S)
     for i, line in enumerate(script.splitlines(), 1):
@@ -434,7 +517,7 @@ def lint_block(name, text, brand):
         exempt = "/*long*/" in line or '"#seam"' in line  # #seam = ambient background glow, not a UI element
         for key in ("duration", "d"):
             for ex in expr_after(code, key):
-                vals = resolve_duration(ex, brand, math_ok)
+                vals = resolve_duration(ex, brand)
                 if vals is None:
                     if not exempt:
                         errs.append(f"{name}: script line {i}: {key} expression {ex!r} cannot be resolved to a number, so it cannot be checked against max_tween_s {max_t}s (use literals or brand tokens, or mark /*long*/ if a deliberate hold)")
@@ -515,6 +598,7 @@ def cmd_validate(a):
             pd = props.get(v["id"], {}).get("default")
             if pd != v["default"]:
                 errs.append(f"{n}: default of '{v['id']}' differs between block.html and params.schema.json")
+        errs += check_defaults(a.root, n)   # a default the schema itself forbids would ship as the block's look
         try:
             ref = json.loads((d / "reference.json").read_text())
             if not ref.get("references") or not all(r.get("url", "").startswith("http") and r.get("what_we_took") for r in ref["references"]):
@@ -532,7 +616,7 @@ def cmd_validate(a):
         errs += check_zones(json.loads(szp.read_text()))
     if errs:
         print("\n".join(errs)); print("validate: FAIL"); sys.exit(1)
-    print(f"validate: PASS ({len(blocks(a.root, a.only))} blocks: schema == variables, real reference, regions present; safe-zones.json == intersection of the platform bands)")
+    print(f"validate: PASS ({len(blocks(a.root, a.only))} blocks: schema == variables, defaults meet the schema, real reference, regions present; safe-zones.json == intersection of the platform bands)")
 
 # ---------- overlay / pack ----------
 def cmd_overlay(a):
@@ -657,6 +741,8 @@ def fit(im, box):
 def cmd_pack(a):
     from PIL import Image, ImageDraw
     names = portrait_blocks(a.root, a.only)  # 9:16 sheet; footage blocks have their own judge pack
+    if not names:
+        raise SystemExit(f"pack: no 9:16 block selected (--only {a.only}); the contact sheet is 9:16 only and is left unchanged")
     tw, th = 216, 384
     pad = 12
     sheet = Image.new("RGB", (pad + 5 * (tw + pad) + 150, pad + len(names) * (th + pad)), (5, 5, 5))
@@ -821,8 +907,19 @@ def cmd_judgepack(a):
         times_file.write_text(json.dumps(times, indent=1) + "\n")
 
 def cmd_all(a):
-    for f in (cmd_sync, cmd_validate, cmd_lint_motion, cmd_lint_copy, cmd_check, cmd_snap, cmd_overlay, cmd_pack):
+    """Every step for the selection. --only is checked first (each name a real block); the 9:16-only steps (overlay, pack)
+    run only when the selection holds a 9:16 block, so `mb all --only match-push` touches no 9:16 evidence."""
+    if a.only:
+        unknown = sorted(set(a.only.split(",")) - set(blocks(a.root)))
+        if unknown:
+            raise SystemExit(f"all: unknown block(s) {unknown}; blocks: {blocks(a.root)}")
+    for f in (cmd_sync, cmd_validate, cmd_lint_motion, cmd_lint_copy, cmd_check, cmd_snap):
         f(a)
+    portrait = portrait_blocks(a.root, a.only)
+    if portrait:
+        pa = argparse.Namespace(**{**vars(a), "only": ",".join(portrait) if a.only else None})
+        cmd_overlay(pa)
+        cmd_pack(pa)
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -837,7 +934,13 @@ def main():
     ap.add_argument("--platform", default="instagram", choices=["instagram", "tiktok", "youtube"])
     ap.add_argument("--need-frames", action="store_true")
     ap.add_argument("--variant", help="a block variant, with --only <block> (stage, check, snap): " + ", ".join(f"{b} {sorted(v)}" for b, v in VARIANTS.items()))
+    ap.add_argument("--fps", type=float, default=HOST_FPS, help=f"host frame rate to stage at (stage, check, snap); only {HOST_FPS} passes the mount contract")
+    ap.add_argument("--start", type=float, default=0.0, help="slot start time in s to check against the mount contract (stage, check, snap)")
     a = ap.parse_args()
+    if a.variant and a.cmd not in ("stage", "check", "snap"):
+        ap.error(f"--variant is for stage, check and snap, not {a.cmd}")
+    if (a.fps != HOST_FPS or a.start != 0) and a.cmd not in ("stage", "check", "snap"):
+        ap.error(f"--fps/--start are for stage, check and snap, not {a.cmd}")
     a.root, a.brand, a.stage = str(Path(a.root).resolve()), str(Path(a.brand).resolve()), str(Path(a.stage).resolve())
     {"sync": cmd_sync, "stage": cmd_stage, "check": cmd_check, "snap": cmd_snap, "lint-motion": cmd_lint_motion,
      "lint-copy": cmd_lint_copy, "validate": cmd_validate, "overlay": cmd_overlay, "pack": cmd_pack,

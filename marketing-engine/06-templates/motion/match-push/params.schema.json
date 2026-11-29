@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "zs-motion-block/match-push/params",
   "title": "match-push parameters",
-  "description": "Match push across a cut (1920x1080 only): clip A pushes 0 to amount with power3.in, peaking one frame before the cut; clip B starts at rest at its first visible frame and pushes 0 to amount with power3.out. Optional 2-frame directional wipe and 1-2 frame early swap.",
+  "description": "Match push across a hard cut on frame 60 at 30 fps (1920x1080 only): clip A pushes 0 to amount with power3.in for 0.4 s, peaking on the frame before the cut; clip B starts at rest on the cut frame (its source frame 0) and pushes 0 to amount with power3.out for 0.4 s. Optional 2-frame directional wipe.",
   "type": "object",
   "properties": {
     "src_a": {
@@ -10,16 +10,16 @@
       "title": "Clip A (outgoing) video",
       "default": "assets/media/synth-screen-a.mp4",
       "minLength": 1,
-      "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9._-]+\\.(?:mp4|webm|mov)$",
-      "description": "A local media file under assets/ (no URL, no ../)."
+      "pattern": "^assets/media/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9._-]+\\.(?:mp4|webm|mov)$",
+      "description": "A local media file under assets/media/ (the folder staging provides; no URL, no ../)."
     },
     "src_b": {
       "type": "string",
       "title": "Clip B (incoming) video",
       "default": "assets/media/synth-screen-b.mp4",
       "minLength": 1,
-      "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9._-]+\\.(?:mp4|webm|mov)$",
-      "description": "A local media file under assets/ (no URL, no ../)."
+      "pattern": "^assets/media/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9._-]+\\.(?:mp4|webm|mov)$",
+      "description": "A local media file under assets/media/ (the folder staging provides; no URL, no ../)."
     },
     "property": {
       "type": "string",
@@ -40,22 +40,6 @@
       "maximum": 15,
       "multipleOf": 0.5
     },
-    "push_s": {
-      "type": "number",
-      "title": "Push duration each side of the cut (s)",
-      "default": 0.4,
-      "enum": [
-        0.2,
-        0.25,
-        0.3,
-        0.35,
-        0.4,
-        0.45,
-        0.5,
-        0.55,
-        0.6
-      ]
-    },
     "wipe": {
       "type": "string",
       "title": "2-frame wipe at the cut",
@@ -67,13 +51,6 @@
         "up",
         "down"
       ]
-    },
-    "swap_frames": {
-      "type": "integer",
-      "title": "Swap to clip B this many frames early",
-      "default": 0,
-      "minimum": 0,
-      "maximum": 2
     },
     "label_a": {
       "type": "string",

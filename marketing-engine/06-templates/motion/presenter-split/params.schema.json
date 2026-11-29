@@ -10,16 +10,16 @@
       "title": "Example / screen video",
       "default": "assets/media/synth-screen-a.mp4",
       "minLength": 1,
-      "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9._-]+\\.(?:mp4|webm|mov)$",
-      "description": "A local media file under assets/ (no URL, no ../)."
+      "pattern": "^assets/media/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9._-]+\\.(?:mp4|webm|mov)$",
+      "description": "A local media file under assets/media/ (the folder staging provides; no URL, no ../)."
     },
     "src_presenter": {
       "type": "string",
       "title": "Presenter camera video",
       "default": "assets/media/synth-presenter.mp4",
       "minLength": 1,
-      "pattern": "^assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9._-]+\\.(?:mp4|webm|mov)$",
-      "description": "A local media file under assets/ (no URL, no ../)."
+      "pattern": "^assets/media/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9._-]+\\.(?:mp4|webm|mov)$",
+      "description": "A local media file under assets/media/ (the folder staging provides; no URL, no ../)."
     },
     "layout": {
       "type": "string",

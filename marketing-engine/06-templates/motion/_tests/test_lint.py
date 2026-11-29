@@ -125,38 +125,13 @@ def test_second_literal_duration_is_checked_not_only_the_first(mb, brand):
     assert lint(mb, brand, js)
 
 
-# ---- a param clamped under a literal ceiling is statically bounded (match-push's push_s) ----
-def test_math_min_ceiling_within_cap_passes(mb, brand):
-    assert lint(mb, brand, 'tl.to("#a",{scale:1.05,duration:Math.min(0.6, PUSH),ease:"power3.out"},0);') == []
-
-
-def test_math_min_ceiling_over_cap_fails(mb, brand):
-    assert any("exceeds max_tween_s" in e for e in lint(mb, brand, 'tl.to("#a",{scale:1.05,duration:Math.min(3, PUSH),ease:"power3.out"},0);'))
+# ---- durations from a function call are never trusted (decision A: the Math.min clamp was removed) ----
+@pytest.mark.parametrize("expr", ["Math.min(0.6, PUSH)", "Math.min(.6, PUSH)", "Math.max(0.2, PUSH)", "Math.min(0.6, PUSH) * (10)"])
+def test_a_function_call_duration_is_unresolved(mb, brand, expr):
+    """No call is trusted as a bound (Math may be shadowed): a duration must be a literal, a brand token or their arithmetic."""
+    errs = lint(mb, brand, f'tl.to("#a",{{scale:1.05,duration:{expr},ease:"power3.out"}},0);')
+    assert any("cannot be resolved" in e for e in errs), errs
 
 
 def test_unclamped_param_duration_still_fails(mb, brand):
     assert any("cannot be resolved" in e for e in lint(mb, brand, 'tl.to("#a",{scale:1.05,duration:PUSH,ease:"power3.out"},0);'))
-
-
-def test_math_max_is_not_a_ceiling(mb, brand):
-    assert lint(mb, brand, 'tl.to("#a",{scale:1.05,duration:Math.max(0.2, PUSH),ease:"power3.out"},0);')
-
-
-def test_math_min_with_trailing_arithmetic_is_not_bounded(mb, brand):
-    assert lint(mb, brand, 'tl.to("#a",{scale:1.05,duration:Math.min(0.6, PUSH) * (10),ease:"power3.out"},0);')
-
-
-@pytest.mark.parametrize("bad", ["Math.min(1.2.3, PUSH)", "Math.min(., PUSH)", "Math.min(0.6., PUSH)"])
-def test_malformed_math_min_number_is_unresolved_not_a_crash(mb, brand, bad):
-    errs = lint(mb, brand, f'tl.to("#a",{{scale:1.05,duration:{bad},ease:"power3.out"}},0);')
-    assert any("cannot be resolved" in e for e in errs), errs
-
-
-@pytest.mark.parametrize("shadow", ["const Math = { min: () => 9 };", "let Math = window.M;", "function f(Math) { return 1; }"])
-def test_shadowed_math_turns_the_clamp_off(mb, brand, shadow):
-    errs = lint(mb, brand, shadow + '\ntl.to("#a",{scale:1.05,duration:Math.min(0.6, PUSH),ease:"power3.out"},0);')
-    assert any("cannot be resolved" in e for e in errs), errs
-
-
-def test_math_min_accepts_a_leading_dot_number(mb, brand):
-    assert lint(mb, brand, 'tl.to("#a",{scale:1.05,duration:Math.min(.6, PUSH),ease:"power3.out"},0);') == []

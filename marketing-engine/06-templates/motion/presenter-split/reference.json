@@ -38,8 +38,10 @@
       "seam_px": 6,
       "why_not_2_3": "A 16:9 screen recording at 1080 wide is only 608 px tall, so a 2/3 top pane crops it hard; a 1/3 bottom pane would put the presenter's face under the Reels/TikTok caption and button UI (bottom ~420 px). Half and half keeps the face near y 1150-1300 and the label inside the platform content band.",
       "mount_contract": "layout=tall must be mounted in a 1080x1920 host slot (data-width 1080, data-height 1920); the block then sizes #root to 1080x1920 itself. mb stages exactly that: `mb snap --only presenter-split --variant tall` (tall-frame-*.png). _tests render it inside an overflow:hidden slot.",
-      "chip": "x 120-780, foot at y 810; long copy wraps and grows upward (40-character caption stays inside the content bands)"
+      "chip": "x 120-780, foot at y 807 (bottom = (H + seam) / 2 + 150 px); long copy wraps and grows upward (40-character caption stays inside the content bands)",
+      "caption_placement": "In tall the label and caption are a top-pane label: they describe the example, so they sit inside the example pane (y 0-957) and never cross the seam into the presenter pane. Rule: the chip's foot is fixed 150 px above the seam and the copy grows upward; at the 24-character label and 40-character caption maximums the whole chip stays between y 0 and 957 (tested in _tests/test_footage_blocks.py)."
     }
   },
-  "notes": "Defaults use synthetic lavfi clips from _tools/make_synth_media.py. A 16:9 camera cover-cropped to the 1/3 column keeps a 0.59:1 slice: steer it with presenter_x / presenter_y. Render tall with `mb ... --variant tall` (layout=tall on a 1080x1920 host). Both layouts are footage layouts: the block is not offered to the 9:16 daily pipeline."
+  "notes": "Defaults use synthetic lavfi clips from _tools/make_synth_media.py. A 16:9 camera cover-cropped to the 1/3 column keeps a 0.59:1 slice: steer it with presenter_x / presenter_y. Render tall with `mb ... --variant tall` (layout=tall on a 1080x1920 host). Both layouts are footage layouts: the block is not offered to the 9:16 daily pipeline.",
+  "mount_contract": "Both layouts render at 30 fps (#root data-fps=\"30\") and mount at a whole-frame start (k/30 s); `mb stage/check/snap` refuse any other host fps or start, and D7 checks the staged host. Wide needs a 1920x1080 slot, tall a 1080x1920 slot (layout.tall.mount_contract). src_example/src_presenter must be local assets/media/... clips, validated by mb before staging."
 }

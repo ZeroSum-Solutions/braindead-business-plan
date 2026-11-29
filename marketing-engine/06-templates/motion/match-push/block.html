@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-composition-variables='[{"id":"src_a","type":"string","label":"Clip A (outgoing) video","default":"assets/media/synth-screen-a.mp4"},{"id":"src_b","type":"string","label":"Clip B (incoming) video","default":"assets/media/synth-screen-b.mp4"},{"id":"property","type":"enum","label":"Pushed property","default":"scale","options":[{"value":"scale","label":"Scale"},{"value":"x","label":"X (percent of width)"},{"value":"y","label":"Y (percent of height)"},{"value":"rotation","label":"Rotation (degrees)"}]},{"id":"amount","type":"number","label":"Push amount (percent; degrees for rotation)","default":5,"min":-15,"max":15,"step":0.5},{"id":"push_s","type":"number","label":"Push duration each side of the cut (s)","default":0.4,"min":0.2,"max":0.6,"step":0.05,"unit":"s"},{"id":"wipe","type":"enum","label":"2-frame wipe at the cut","default":"none","options":[{"value":"none","label":"None (hard cut)"},{"value":"left","label":"Left"},{"value":"right","label":"Right"},{"value":"up","label":"Up"},{"value":"down","label":"Down"}]},{"id":"swap_frames","type":"number","label":"Swap to clip B this many frames early","default":0,"min":0,"max":2,"step":1},{"id":"label_a","type":"string","label":"Label over clip A (empty hides it)","default":"Step one","maxLength":28},{"id":"label_b","type":"string","label":"Label over clip B (empty hides it)","default":"Step two","maxLength":28}]'>
+<html data-composition-variables='[{"id":"src_a","type":"string","label":"Clip A (outgoing) video","default":"assets/media/synth-screen-a.mp4"},{"id":"src_b","type":"string","label":"Clip B (incoming) video","default":"assets/media/synth-screen-b.mp4"},{"id":"property","type":"enum","label":"Pushed property","default":"scale","options":[{"value":"scale","label":"Scale"},{"value":"x","label":"X (percent of width)"},{"value":"y","label":"Y (percent of height)"},{"value":"rotation","label":"Rotation (degrees)"}]},{"id":"amount","type":"number","label":"Push amount (percent; degrees for rotation)","default":5,"min":-15,"max":15,"step":0.5},{"id":"wipe","type":"enum","label":"2-frame wipe at the cut","default":"none","options":[{"value":"none","label":"None (hard cut)"},{"value":"left","label":"Left"},{"value":"right","label":"Right"},{"value":"up","label":"Up"},{"value":"down","label":"Down"}]},{"id":"label_a","type":"string","label":"Label over clip A (empty hides it)","default":"Step one","maxLength":28},{"id":"label_b","type":"string","label":"Label over clip B (empty hides it)","default":"Step two","maxLength":28}]'>
 <head><meta charset="UTF-8"><meta name="credit" content="zs-agent-business marketing-engine, motion block match-push"></head>
 <body>
 <template>
@@ -34,13 +34,13 @@
 #root .push{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 50%}
 #root .push video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
 #root .lab{position:absolute;left:10%;bottom:10%;z-index:3;display:flex;align-items:center;gap:16px;padding:14px 24px 14px 20px;background:color-mix(in srgb,var(--canvas) 78%,transparent);border:1px solid var(--edge);border-radius:var(--r-action);box-shadow:inset 0 -3px 0 var(--accent)}
-#root .lab .dot{width:14px;height:14px;border-radius:50%;background:var(--accent)}
+#root .lab .dot{flex-shrink:0;width:14px;height:14px;border-radius:50%;background:var(--accent)}
 #root .lab .mono{font-size:30px;color:var(--heading)}
 </style>
-<div id="root" data-composition-id="mb-match-push" data-width="1920" data-height="1080" data-mb-duration="4">
+<div id="root" data-composition-id="mb-match-push" data-width="1920" data-height="1080" data-fps="30" data-mb-duration="4">
   <div id="stage" class="stage">
     <div class="view" id="wa"><div class="push" id="pa" data-layout-allow-overflow><video id="va" class="clip" data-start="0" data-duration="2.2" data-track-index="1" src="assets/media/synth-screen-a.mp4" data-var-src="src_a" muted playsinline></video></div></div>
-    <div class="view" id="wb"><div class="push" id="pb" data-layout-allow-overflow><video id="vb0" class="clip vb" data-start="2" data-duration="2" data-track-index="2" data-hf-media-start-basis="local" src="assets/media/synth-screen-b.mp4" data-var-src="src_b" muted playsinline></video><video id="vb1" class="clip vb" data-start="1.9666" data-duration="2.0334" data-track-index="3" data-hf-media-start-basis="local" src="assets/media/synth-screen-b.mp4" data-var-src="src_b" muted playsinline></video><video id="vb2" class="clip vb" data-start="1.9333" data-duration="2.0667" data-track-index="4" data-hf-media-start-basis="local" src="assets/media/synth-screen-b.mp4" data-var-src="src_b" muted playsinline></video></div></div>
+    <div class="view" id="wb"><div class="push" id="pb" data-layout-allow-overflow><video id="vb" class="clip" data-start="2" data-duration="2" data-track-index="2" data-hf-media-start-basis="local" src="assets/media/synth-screen-b.mp4" data-var-src="src_b" muted playsinline></video></div></div>
     <div class="lab" id="la"><span class="dot"></span><span class="mono" id="lat"></span></div>
     <div class="lab" id="lb"><span class="dot"></span><span class="mono" id="lbt"></span></div>
   </div>
@@ -98,61 +98,60 @@ const MB = (() => {
 })();
 /*brand-js:end*/
 /* Match push (after Ben Marriott's match-cut breakdown): clip A pushes 0 -> amount with power3.in and lands on its last drawn
-   frame; at the cut clip B starts at rest and pushes 0 -> amount with power3.out, so the speed is matched across the seam.
-   The cut sits at CUT. A's push is timed to peak on CUT - 1 frame; an early swap (swap_frames 1-2) cuts A off 1-2 frames
-   before that peak on purpose (the eye reads B as arriving early). B's source frame 0 is always B's first visible frame:
-   clip B is three static videos (#vb0-#vb2) whose data-start is the cut minus 0, 1 or 2 frames, and only the one for
-   swap_frames shows. A data-start set from this script reaches `hyperframes snapshot` but not `hyperframes render`, which
-   schedules media from the markup, so the start times are written out here (1.9666 and 1.9333 sit just before frames 59 and
-   58 so each video is already live on its first frame). _tests decode the source frame on snapshots; the render was decoded too. */
-const P = MB.params({ src_a: "assets/media/synth-screen-a.mp4", src_b: "assets/media/synth-screen-b.mp4", property: "scale", amount: 5, push_s: 0.4, wipe: "none", swap_frames: 0, label_a: "Step one", label_b: "Step two" });
-const FR = 1 / 30, CUT = 2.0;
+   frame; on the cut frame clip B starts at rest and pushes 0 -> amount with power3.out, so the speed is matched across the seam.
+   30 fps contract: the block declares data-fps="30" and every time below comes from that frame grid. CUT_F is the cut frame;
+   the markup mirrors it (A: data-start 0, data-duration 2.2; B: data-start 2 = CUT_F / FPS, data-duration 2), and B's source
+   frame 0 is its first visible frame. `mb stage` refuses a host at another fps or a slot start off the grid.
+   The push lasts 0.4 s each side (a literal, so the lint can read it). Early swap and a push-length knob are follow-ups.
+   src_a/src_b are not rewritten here: render fetches the markup src before scripts run, so mb validates them (^assets/media/). */
+const P = MB.params({ src_a: "assets/media/synth-screen-a.mp4", src_b: "assets/media/synth-screen-b.mp4", property: "scale", amount: 5, wipe: "none", label_a: "Step one", label_b: "Step two" });
+const FPS = 30, CUT_F = 60;                      /* the one place the frame grid is set */
+const CUT = CUT_F / FPS, A_END = (CUT_F - 1) / FPS, WIPE2 = (CUT_F + 1) / FPS;
 /* a number, or the fallback when the value is missing, empty, boolean or not finite (0 stays 0) */
 const num = (v, fb) => { const n = v === null || v === undefined || v === "" || typeof v === "boolean" ? NaN : Number(v); return Number.isFinite(n) ? n : fb; };
+/* text: a string, cut to the schema's maxLength */
+const txt = (v, max) => (typeof v === "string" ? v : "").slice(0, max);
 const PROP = ["scale", "x", "y", "rotation"].includes(P.property) ? P.property : "scale";
 const WIPE = ["left", "right", "up", "down"].includes(P.wipe);
 const AMT = Math.max(-15, Math.min(15, num(P.amount, 5)));
-const PUSH = Math.max(0.2, Math.min(0.6, num(P.push_s, 0.4)));   /* clamped once: the start time and the tween use the same value */
-const SWAP = Math.max(0, Math.min(2, Math.round(num(P.swap_frames, 0))));
-const TS = CUT - SWAP * FR;                      /* first frame of clip B */
-const A_END = CUT - FR;                          /* the frame A's push peaks on (A's last frame when swap_frames is 0) */
-const va = document.getElementById("va"), vbs = [0, 1, 2].map(i => document.getElementById("vb" + i));
-vbs.forEach((v, i) => { if (i !== SWAP) v.style.opacity = "0"; });   /* only the B whose start matches the swap shows (the runtime owns visibility) */
-/* overscan: x, y, rotation and a negative scale would show the canvas at the frame edge, so the media (not the pushed wrapper) is made larger */
+const va = document.getElementById("va"), vb = document.getElementById("vb");
+/* overscan: x, y, rotation and a negative scale would show the canvas at the frame edge, so the media (not the pushed wrapper)
+   is made larger; +0.005 covers the renderer's whole-pixel rounding of the media box */
 const R = document.getElementById("root"), W = R.clientWidth || 1920, H = R.clientHeight || 1080;
 let os = 0;
-if (PROP === "x") os = Math.abs(AMT) / 100;
-if (PROP === "y") os = Math.abs(AMT) / 100;
+if (PROP === "x") os = Math.abs(AMT) / 100 + 0.005;
+if (PROP === "y") os = Math.abs(AMT) / 100 + 0.005;
 if (PROP === "rotation") { const t = Math.abs(AMT) * Math.PI / 180; os = (Math.cos(t) + Math.max(W / H, H / W) * Math.sin(t) - 1) / 2 + 0.005; }
 if (PROP === "scale" && AMT < 0) os = (100 / (100 + AMT) - 1) / 2 + 0.005;
-[va, ...vbs].forEach(v => { v.style.left = v.style.top = (-os * 100) + "%"; v.style.width = v.style.height = (100 + 2 * os * 100) + "%"; });
-document.getElementById("lat").textContent = P.label_a;
-document.getElementById("lbt").textContent = P.label_b;
+[va, vb].forEach(v => { v.style.left = v.style.top = (-os * 100) + "%"; v.style.width = v.style.height = (100 + 2 * os * 100) + "%"; });
+document.getElementById("lat").textContent = txt(P.label_a, 28);
+document.getElementById("lbt").textContent = txt(P.label_b, 28);
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
 gsap.set(["#wb", "#lb"], { opacity: 0 });
-if (!P.label_a) gsap.set("#la", { opacity: 0 }); else MB.focus(tl, "#la", 0, { y: 12, blur: 3, d: 0.6, from: 0.9 });
+if (!txt(P.label_a, 28)) gsap.set("#la", { opacity: 0 }); else MB.focus(tl, "#la", 0, { y: 12, blur: 3, d: 0.6, from: 0.9 });
 /* clip A: the push in, ease-in, ending on A's last drawn frame (it is A's exit) */
 /* one literal tween per property, so the static motion scan can read every option */
-if (PROP === "x") tl.fromTo("#pa", { xPercent: 0 }, { xPercent: AMT, duration: Math.min(0.6, PUSH), ease: "power3.in" }, A_END - PUSH); /*exit*/
-else if (PROP === "y") tl.fromTo("#pa", { yPercent: 0 }, { yPercent: AMT, duration: Math.min(0.6, PUSH), ease: "power3.in" }, A_END - PUSH); /*exit*/
-else if (PROP === "rotation") tl.fromTo("#pa", { rotation: 0 }, { rotation: AMT, duration: Math.min(0.6, PUSH), ease: "power3.in" }, A_END - PUSH); /*exit*/
-else tl.fromTo("#pa", { scale: 1 }, { scale: 1 + AMT / 100, duration: Math.min(0.6, PUSH), ease: "power3.in" }, A_END - PUSH); /*exit*/
-/* the cut: B appears at rest; with a wipe it fills in two frames (half on the first, all on the second). The wipe clips the
-   stationary #wb, so the mask stays put while #pb pushes. A is hidden at the swap (hard cut) or once the wipe has covered it. */
-tl.set("#wb", { opacity: 1 }, TS);
-if (P.wipe === "left") tl.fromTo("#wb", { clipPath: "inset(0 0 0 50%)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
-else if (P.wipe === "right") tl.fromTo("#wb", { clipPath: "inset(0 50% 0 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
-else if (P.wipe === "up") tl.fromTo("#wb", { clipPath: "inset(50% 0 0 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
-else if (P.wipe === "down") tl.fromTo("#wb", { clipPath: "inset(0 0 50% 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.033, ease: "power2.out" }, TS);
-tl.set("#wa", { opacity: 0 }, WIPE ? TS + FR : TS);
+if (PROP === "x") tl.fromTo("#pa", { xPercent: 0 }, { xPercent: AMT, duration: 0.4, ease: "power3.in" }, A_END - 0.4); /*exit*/
+else if (PROP === "y") tl.fromTo("#pa", { yPercent: 0 }, { yPercent: AMT, duration: 0.4, ease: "power3.in" }, A_END - 0.4); /*exit*/
+else if (PROP === "rotation") tl.fromTo("#pa", { rotation: 0 }, { rotation: AMT, duration: 0.4, ease: "power3.in" }, A_END - 0.4); /*exit*/
+else tl.fromTo("#pa", { scale: 1 }, { scale: 1 + AMT / 100, duration: 0.4, ease: "power3.in" }, A_END - 0.4); /*exit*/
+/* the cut: B appears at rest on frame CUT_F. A wipe is two frame-grid steps on the stationary #wb (half of B on the cut frame,
+   all of B on the next), so the mask stays put while #pb pushes. A is hidden on the cut frame, or once the wipe has covered it. */
+tl.set("#wb", { opacity: 1 }, CUT);
+if (P.wipe === "left") tl.set("#wb", { clipPath: "inset(0 0 0 50%)" }, CUT);
+else if (P.wipe === "right") tl.set("#wb", { clipPath: "inset(0 50% 0 0)" }, CUT);
+else if (P.wipe === "up") tl.set("#wb", { clipPath: "inset(50% 0 0 0)" }, CUT);
+else if (P.wipe === "down") tl.set("#wb", { clipPath: "inset(0 0 50% 0)" }, CUT);
+if (WIPE) tl.set("#wb", { clipPath: "inset(0 0 0 0)" }, WIPE2);
+tl.set("#wa", { opacity: 0 }, WIPE ? WIPE2 : CUT);
 /* clip B: the same push continued, ease-out, so the speed matches across the cut */
-if (PROP === "x") tl.fromTo("#pb", { xPercent: 0 }, { xPercent: AMT, duration: Math.min(0.6, PUSH), ease: "power3.out" }, TS);
-else if (PROP === "y") tl.fromTo("#pb", { yPercent: 0 }, { yPercent: AMT, duration: Math.min(0.6, PUSH), ease: "power3.out" }, TS);
-else if (PROP === "rotation") tl.fromTo("#pb", { rotation: 0 }, { rotation: AMT, duration: Math.min(0.6, PUSH), ease: "power3.out" }, TS);
-else tl.fromTo("#pb", { scale: 1 }, { scale: 1 + AMT / 100, duration: Math.min(0.6, PUSH), ease: "power3.out" }, TS);
-tl.set("#la", { opacity: 0 }, TS);
-if (P.label_b) tl.set("#lb", { opacity: 1 }, TS);
+if (PROP === "x") tl.fromTo("#pb", { xPercent: 0 }, { xPercent: AMT, duration: 0.4, ease: "power3.out" }, CUT);
+else if (PROP === "y") tl.fromTo("#pb", { yPercent: 0 }, { yPercent: AMT, duration: 0.4, ease: "power3.out" }, CUT);
+else if (PROP === "rotation") tl.fromTo("#pb", { rotation: 0 }, { rotation: AMT, duration: 0.4, ease: "power3.out" }, CUT);
+else tl.fromTo("#pb", { scale: 1 }, { scale: 1 + AMT / 100, duration: 0.4, ease: "power3.out" }, CUT);
+tl.set("#la", { opacity: 0 }, CUT);
+if (txt(P.label_b, 28)) tl.set("#lb", { opacity: 1 }, CUT);
 window.__timelines["mb-match-push"] = tl;
 </script>
 </template>

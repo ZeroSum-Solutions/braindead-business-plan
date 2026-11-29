@@ -32,9 +32,18 @@ def test_slot_clip_gives_the_slot_overflow_hidden(mb):
 
 @pytest.mark.parametrize("block,vars_json,field", [
     ("match-push", {"amount": 15.25}, "amount"),
-    ("match-push", {"push_s": 0.33}, "push_s"),
-    ("match-push", {"swap_frames": 1.5}, "swap_frames"),
-    ("match-push", {"swap_frames": 3}, "swap_frames"),
+    ("match-push", {"amount": 10 ** 400}, "amount"),
+    ("match-push", {"amount": -(10 ** 400)}, "amount"),
+    ("match-push", {"amount": 10 ** 5000}, "amount"),     # over Python's 4300-digit str() limit: no crash
+    ("match-push", {"wipe": 10 ** 5000}, "wipe"),
+    ("match-push", {"amount": 1e-10}, "amount"),
+    ("match-push", {"amount": float("inf")}, "amount"),
+    ("match-push", {"amount": True}, "amount"),
+    ("match-push", {"src_a": "assets/media/synth-screen-a.mp4\n"}, "src_a"),
+    ("match-push", {"src_a": "x/assets/media/a.mp4"}, "src_a"),
+    ("match-push", {"src_a": "assets/media/a.mp4?x=1"}, "src_a"),
+    ("match-push", {"swap_frames": 1}, "swap_frames"),
+    ("match-push", {"push_s": 0.3}, "push_s"),
     ("match-push", {"src_a": "https://example.com/a.mp4"}, "src_a"),
     ("match-push", {"src_b": "../secret/a.mp4"}, "src_b"),
     ("match-push", {"src_b": ""}, "src_b"),
@@ -51,12 +60,107 @@ def test_bad_overrides_are_refused_and_name_the_field(mb, block, vars_json, fiel
 
 
 @pytest.mark.parametrize("block,vars_json", [
-    ("match-push", {"push_s": p}) for p in (0.2, 0.3, 0.35, 0.45, 0.55, 0.6)] + [
-    ("match-push", {"amount": -15, "swap_frames": 2, "src_a": "assets/media/fixture-edge-a.mp4", "wipe": "right"}),
+    ("match-push", {"amount": a}) for a in (-15, -0.5, 1.5, 5, 15)] + [
+    ("match-push", {}),
+    ("match-push", {"amount": -15, "src_a": "assets/media/fixture-edge-a.mp4", "src_b": "assets/media/sub/b-1.webm", "wipe": "right"}),
     ("presenter-split", {"presenter_x": 0.35, "presenter_y": 0.07, "example_x": 1, "caption": "W" * 40, "layout": "tall"}),
 ])
 def test_schema_valid_overrides_pass(mb, block, vars_json):
     assert mb.check_vars(mb.ROOT_DEFAULT, block, vars_json) == []
+
+
+@pytest.mark.parametrize("bad", [[], "amount=5", 5, None.__class__])
+def test_non_object_vars_are_refused(mb, bad):
+    errs = mb.check_vars(mb.ROOT_DEFAULT, "match-push", bad)
+    assert errs and "must be a JSON object" in errs[0]
+
+
+def test_staging_validates_any_vars_that_are_given(mb, sandbox):
+    """{} and [] are vars too: validation runs whenever vars_json is not None (a falsy [] used to skip it)."""
+    a = sandbox()
+    with pytest.raises(SystemExit, match="JSON object"):
+        mb.stage_one(a, "match-push", [])
+    assert mb.stage_one(a, "match-push", {}).is_dir()
+
+
+def test_host_refuses_nan_in_vars(mb):
+    with pytest.raises(SystemExit, match="not valid JSON"):
+        mb.host_html("mb-x", 4, "c.html", {"presenter_x": float("nan")}, 1920, 1080)
+
+
+def test_host_declares_the_30_fps_grid(mb):
+    m = re.search(r'<div id="main"[^>]*>', mb.host_html("mb-x", 4, "c.html", None, 1920, 1080)).group(0)
+    assert 'data-fps="30"' in m
+
+
+@pytest.mark.parametrize("fps,start,ok", [(30, 0, True), (30, 2 / 30, True), (30, 1.0, True), (60, 0, False), (24, 0, False),
+                                          (30, 0.01, False), (30, 0.5 / 30, False), (30, -1 / 30, False), (30, float("nan"), False)])
+def test_mount_contract_needs_30_fps_and_a_whole_frame_start(mb, fps, start, ok):
+    for n in mb.FOOTAGE:
+        assert mb.block_fps(mb.ROOT_DEFAULT, n) == 30
+        assert (mb.mount_contract(mb.ROOT_DEFAULT, n, fps, start) == []) is ok
+
+
+def test_staging_refuses_a_bad_mount_before_writing(mb, sandbox):
+    a = sandbox()
+    a.fps = 60
+    with pytest.raises(SystemExit, match="host fps 60"):
+        mb.stage_one(a, "match-push")
+    a.fps, a.start = 30, 0.01
+    with pytest.raises(SystemExit, match="not on a 30 fps frame"):
+        mb.stage_one(a, "match-push")
+    assert not (Path(a.stage) / "match-push").exists()
+
+
+def test_cli_rejects_a_bad_mount_and_misplaced_flags(mb):
+    import subprocess
+    tool = str(MOTION / "_tools" / "mb")
+    r = subprocess.run([tool, "stage", "--only", "match-push", "--fps", "60", "--stage", "/nonexistent-mb-stage"], capture_output=True, text=True)
+    assert r.returncode != 0 and "host fps 60" in r.stderr + r.stdout
+    for cmd in ("pack", "validate", "judgepack", "all", "lint-motion"):
+        r = subprocess.run([tool, cmd, "--only", "presenter-split", "--variant", "tall"], capture_output=True, text=True)
+        assert r.returncode == 2 and "--variant is for stage, check and snap" in r.stderr, (cmd, r.stderr)
+
+
+def test_schema_and_html_defaults_meet_the_schema(mb, sandbox):
+    for n in mb.blocks(mb.ROOT_DEFAULT):
+        assert mb.check_defaults(mb.ROOT_DEFAULT, n) == [], n
+    a = sandbox()
+    sp = Path(a.root) / "match-push" / "params.schema.json"
+    s = json.loads(sp.read_text())
+    s["properties"]["amount"]["default"] = 99
+    sp.write_text(json.dumps(s))
+    bp = Path(a.root) / "match-push" / "block.html"
+    bp.write_text(bp.read_text().replace('"default":"Step one"', '"default":"' + "x" * 40 + '"', 1))
+    errs = mb.check_defaults(a.root, "match-push")
+    assert any("amount" in e and "schema default" in e for e in errs) and any("label_a" in e and "block.html default" in e for e in errs), errs
+
+
+def test_pack_refuses_an_empty_portrait_selection(mb, sandbox):
+    a = sandbox(only="match-push")
+    with pytest.raises(SystemExit, match="no 9:16 block"):
+        mb.cmd_pack(a)
+    assert not (Path(a.root) / "_reports" / "contact-sheet.png").exists()
+
+
+def test_all_checks_the_selection_first(mb, sandbox):
+    a = sandbox(only="match-push,no-such-block")
+    with pytest.raises(SystemExit, match="unknown block"):
+        mb.cmd_all(a)
+
+
+@pytest.mark.parametrize("only,overlay_only", [("match-push", None), ("match-push,hook-title", "hook-title"), (None, None)])
+def test_all_runs_the_9_16_steps_only_for_9_16_blocks(mb, sandbox, monkeypatch, only, overlay_only):
+    calls = []
+    for f in ("cmd_sync", "cmd_validate", "cmd_lint_motion", "cmd_lint_copy", "cmd_check", "cmd_snap", "cmd_overlay", "cmd_pack"):
+        monkeypatch.setattr(mb, f, lambda a, f=f: calls.append((f, a.only)))
+    mb.cmd_all(sandbox(only=only))
+    steps = [f for f, _ in calls]
+    assert steps[:6] == ["cmd_sync", "cmd_validate", "cmd_lint_motion", "cmd_lint_copy", "cmd_check", "cmd_snap"]
+    if only == "match-push":
+        assert steps == steps[:6], "a footage-only selection must not touch the 9:16 overlay or contact sheet"
+    else:
+        assert steps[6:] == ["cmd_overlay", "cmd_pack"] and calls[6][1] == overlay_only == calls[7][1]
 
 
 def test_staging_refuses_bad_vars_before_writing(mb, sandbox):
@@ -73,9 +177,9 @@ def test_schema_steps_validate_under_draft_2020_12(mb):
             step = p.get("multipleOf")
             assert step is None or float(step).is_integer() or step in (0.5, 0.25), f"{n}.{k}: multipleOf {step}"
             if k.startswith("src_"):
-                assert p["minLength"] == 1 and p["pattern"].startswith("^assets/")
-    sw = json.loads((MOTION / "match-push" / "params.schema.json").read_text())["properties"]["swap_frames"]
-    assert sw["type"] == "integer"
+                assert p["minLength"] == 1 and p["pattern"].startswith("^assets/media/") and p["pattern"].endswith("$")
+    props = json.loads((MOTION / "match-push" / "params.schema.json").read_text())["properties"]
+    assert "swap_frames" not in props and "push_s" not in props   # removed: early swap and push length are follow-ups
 
 
 def test_variant_vars_and_canvas_travel_together(mb):
@@ -120,9 +224,59 @@ def test_malformed_canvas_is_an_error(mb, tmp_path, tag):
         mb.block_canvas(tmp_path, "b")
 
 
-def test_snapshot_refuses_times_that_collide(mb, tmp_path):
-    with pytest.raises(SystemExit, match="repeat"):
-        mb.snapshot(tmp_path, [1.0, 1.0004], tmp_path / "o", "x")
+def test_frames_match_the_nearest_time_within_half_a_frame(mb):
+    files = [Path(f"o/frame-{s}s.png") for s in ("0.000", "0.063", "1.967", "2.001")]
+    got = mb.match_frames([2.001, 0.0625, 0, 1.9667], files)
+    assert [p.name for p in got] == ["frame-2.001s.png", "frame-0.063s.png", "frame-0.000s.png", "frame-1.967s.png"]
+
+
+@pytest.mark.parametrize("ts,names", [
+    ([1.0, 1.0004], ["1.000"]),                 # two requests, one frame
+    ([1.0], ["1.030"]),                         # nearest is more than half a frame away
+    ([1.0], ["1.000", "1.010"]),                # an extra frame nobody asked for
+])
+def test_frame_matching_refuses_ambiguity(mb, ts, names):
+    assert isinstance(mb.match_frames(ts, [Path(f"frame-{n}s.png") for n in names]), str)
+
+
+def test_a_commented_out_root_is_not_the_root(mb, tmp_path):
+    (tmp_path / "b").mkdir()
+    (tmp_path / "b" / "block.html").write_text('<template><!-- <div id="root" data-width="1080" data-height="1920"> -->'
+                                               '<div id="root" data-width="1920" data-height="1080" data-fps="30"></div></template>')
+    assert mb.block_canvas(tmp_path, "b") == (1920, 1080) and mb.block_fps(tmp_path, "b") == 30
+
+
+def test_judgepack_writes_the_portrait_pack_and_the_footage_sheet(mb, sandbox, monkeypatch):
+    """Integration on a temp root: a 12-row portrait pack over three sheets, a separate footage sheet, and both times files."""
+    from PIL import Image
+    a = sandbox()
+    seen = {}
+
+    def fake_snapshot(sd, ts, tmp, label):
+        tmp.mkdir(parents=True, exist_ok=True)
+        w, h = mb.block_canvas(a.root, label)
+        seen[label] = list(ts)
+        out = []
+        for i, t in enumerate(ts):
+            p = tmp / f"f{i}-{t}s.png"
+            Image.new("RGB", (w, h), (i * 40, 10, 10)).save(p)
+            out.append(p)
+        return out
+    monkeypatch.setattr(mb, "snapshot", fake_snapshot)
+    mb.cmd_judgepack(a)
+    rep = Path(a.root) / "_reports"
+    sheets = sorted((rep / "judge-pack").glob("sheet-*.png"))
+    assert [s.name for s in sheets] == ["sheet-1.png", "sheet-2.png", "sheet-3.png"]
+    cw, ch = mb.JP_FRAME
+    for s in sheets:
+        assert Image.open(s).size == (5 * cw + 4 * mb.JP_GAP, 4 * ch + 3 * mb.JP_GAP)   # four rows each: twelve rows in all
+    times = json.loads((rep / "judge-pack-times.json").read_text())
+    assert sorted(times) == mb.portrait_blocks(a.root) and len(times) == 12
+    fw, fh = mb.JP_FRAME_WIDE
+    assert Image.open(rep / "judge-pack-footage" / "sheet-footage.png").size == (5 * fw + 4 * mb.JP_GAP, 2 * fh + mb.JP_GAP)
+    ft = json.loads((rep / "judge-pack-footage" / "times.json").read_text())
+    assert sorted(ft) == mb.FOOTAGE and ft["match-push"]["frames_at_s"] == mb.JP_TIMES["match-push"]
+    assert not set(times) & set(mb.FOOTAGE)
 
 
 def test_footage_list_is_one_list(mb):

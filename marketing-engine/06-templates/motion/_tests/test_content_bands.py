@@ -23,18 +23,15 @@ TOLERANCE = 40
 @pytest.mark.parametrize("block", BLOCKS)
 def test_settled_text_stays_inside_content_bands(block, mb):
     assert BLOCKS, "no blocks found"
-    declared = mb.block_canvas(MOTION, block)
+    if block in mb.FOOTAGE:
+        # the platform bands are a 9:16 rule; the footage blocks (mb.FOOTAGE) make 16:9 YouTube frames. presenter-split's tall
+        # variant is held to these bands in test_footage_blocks.py. The exemption is the list, not the canvas a block declares.
+        pytest.skip(f"{block}: a 16:9 footage block (mb.FOOTAGE)")
     for pct in ("050", "075", "100"):
         png = MOTION / block / f"frame-{pct}.png"
-        if not png.exists():
-            pytest.skip(f"{png} missing")
+        assert png.exists(), f"{png} missing"
         im = Image.open(png)
-        if declared == (1920, 1080):
-            # the platform bands are a 9:16 rule; a block that declares a 16:9 canvas (match-push, presenter-split) makes
-            # YouTube frames. presenter-split's tall variant is held to these bands in test_footage_blocks.py.
-            assert im.size == (1920, 1080), f"{block} {pct}: declares 1920x1080 but its frame is {im.size}"
-            pytest.skip(f"{block}: 1920x1080 block, the 1080x1920 content bands do not apply")
-        assert declared == (1080, 1920) and im.size == (1080, 1920), f"{block} {pct}: canvas {declared}, frame {im.size}; only 1920x1080 blocks are exempt"
+        assert im.size == (1080, 1920), f"{block} {pct}: frame is {im.size}; every block outside mb.FOOTAGE is 1080x1920"
         lum = np.asarray(im.convert("L"), dtype=np.int16)
         allowed = np.zeros(lum.shape, bool)
         for b in BANDS:
