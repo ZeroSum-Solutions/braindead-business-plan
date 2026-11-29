@@ -1,3 +1,4 @@
+import { parseAssetRef } from "./assetRef";
 import {
   PROJECT_SCHEMA,
   type Artboard,
@@ -6,14 +7,18 @@ import {
   type AssetKind,
   type BoardPosition,
   type BoardState,
+  type BrandKitRef,
   type FlowEdge,
   type FlowNode,
   type FlowState,
+  type FlowViewport,
   type Job,
   type JobStatus,
   type JsonValue,
+  type Meta,
   type Project,
   type Version,
+  type VersionContent,
 } from "./types";
 
 /**
@@ -41,7 +46,17 @@ const MAX_JSON_DEPTH = 64;
 
 const ARTBOARD_KINDS: readonly ArtboardKind[] = ["web", "ad", "social", "storyboard"];
 const ASSET_KINDS: readonly AssetKind[] = ["image", "video", "audio", "html", "font", "reference", "other"];
-const JOB_STATUSES: readonly JobStatus[] = ["queued", "running", "done", "failed"];
+const JOB_STATUSES: readonly JobStatus[] = ["queued", "running", "done", "failed", "cancelled"];
+
+/**
+ * URI schemes an Asset.uri may use. Anything else (http:, javascript:, file:, a bare path) is
+ * rejected, so a consumer never has to guess what a stored uri can be.
+ */
+export const ASSET_URI_SCHEMES = ["https:", "data:", "blob:", "asset:"] as const;
+export type AssetUriScheme = (typeof ASSET_URI_SCHEMES)[number];
+
+/** Meta keys: `<namespace>:<name>`, one lower-case namespace per slice, for example `refs:pinnedAt`. */
+export const META_KEY_PATTERN = /^[a-z][a-z0-9-]{0,31}:[A-Za-z0-9._-]{1,128}$/;
 
 type Obj = Record<string, unknown>;
 
@@ -155,6 +170,44 @@ function jsonObject(value: unknown, path: string, depth = 0): { [key: string]: J
   return out;
 }
 
+/** Meta: a JSON object whose top-level keys follow META_KEY_PATTERN. */
+function meta(value: unknown, path: string): Meta {
+  const out = jsonObject(value, path);
+  for (const key of Object.keys(out)) {
+    if (!META_KEY_PATTERN.test(key)) fail(`${path}.${key}`, "is not a <namespace>:<name> meta key");
+  }
+  return out;
+}
+
+/** A link to an https: resource on a named host. */
+function httpsUrl(value: unknown, path: string): string {
+  const s = nonEmpty(value, path);
+  let url: URL;
+  try {
+    url = new URL(s);
+  } catch {
+    fail(path, `is not a URL (got ${describe(s)})`);
+  }
+  if (url.protocol !== "https:" || url.hostname === "" || s !== s.trim()) fail(path, `must be an https: URL (got ${describe(s)})`);
+  return s;
+}
+
+/** An Asset.uri: non-empty, with a scheme from ASSET_URI_SCHEMES and a well-formed body. */
+function assetUri(value: unknown, path: string): string {
+  const s = nonEmpty(value, path);
+  const colon = s.indexOf(":");
+  const scheme = colon > 0 ? s.slice(0, colon + 1).toLowerCase() : "";
+  if (!(ASSET_URI_SCHEMES as readonly string[]).includes(scheme)) {
+    fail(path, `must use one of ${ASSET_URI_SCHEMES.join(", ")} (got ${describe(s)})`);
+  }
+  if (scheme === "https:") return httpsUrl(s, path);
+  const wellFormed =
+    s === s.trim() &&
+    (scheme === "data:" ? /^data:[^,]*,/i.test(s) : scheme === "blob:" ? s.length > scheme.length : parseAssetRef(s) !== null);
+  if (!wellFormed) fail(path, `is not a well-formed ${scheme} URI (got ${describe(s)})`);
+  return s;
+}
+
 function uniqueIds(items: readonly { id: string }[], path: string): Set<string> {
   const seen = new Set<string>();
   items.forEach((item, i) => {
@@ -177,6 +230,8 @@ function parseArtboard(value: unknown, path: string): Artboard {
     revision: int(o.revision, `${path}.revision`, 0),
   };
   opt(artboard, "assetIds", o, path, (v, p) => arr(v, p).map((item, i) => id(item, `${p}[${i}]`)));
+  opt(artboard, "presetId", o, path, id);
+  opt(artboard, "meta", o, path, meta);
   return artboard;
 }
 
@@ -218,6 +273,11 @@ function parseFlowNode(value: unknown, path: string, artboardIds: ReadonlySet<st
     if (!artboardIds.has(artboardId)) fail(p, "names no artboard in this project");
     return artboardId;
   });
+  opt(node, "inputRevisions", o, path, (v, p) => {
+    const out: Record<string, number> = {};
+    for (const [key, revision] of Object.entries(obj(v, p))) out[id(key, `${p} key`)] = int(revision, `${p}.${key}`, 0);
+    return out;
+  });
   return node;
 }
 
@@ -237,7 +297,19 @@ function parseFlow(value: unknown, path: string, artboardIds: ReadonlySet<string
   const nodeIds = uniqueIds(nodes, `${path}.nodes`);
   const edges = arr(o.edges, `${path}.edges`).map((v, i) => parseFlowEdge(v, `${path}.edges[${i}]`, nodeIds));
   uniqueIds(edges, `${path}.edges`);
-  return { nodes, edges };
+  nodes.forEach((node, i) => {
+    for (const inputId of Object.keys(node.inputRevisions ?? {})) {
+      if (!nodeIds.has(inputId)) fail(`${path}.nodes[${i}].inputRevisions.${inputId}`, "names no flow node");
+    }
+  });
+  const flow: FlowState = { nodes, edges };
+  opt(flow, "viewport", o, path, parseViewport);
+  return flow;
+}
+
+function parseViewport(value: unknown, path: string): FlowViewport {
+  const o = obj(value, path);
+  return { x: finite(o.x, `${path}.x`), y: finite(o.y, `${path}.y`), zoom: positive(o.zoom, `${path}.zoom`) };
 }
 
 function parseAsset(value: unknown, path: string): Asset {
@@ -246,7 +318,7 @@ function parseAsset(value: unknown, path: string): Asset {
   const asset: Asset = {
     id: id(o.id, `${path}.id`),
     kind: oneOf(o.kind, `${path}.kind`, ASSET_KINDS),
-    uri: nonEmpty(o.uri, `${path}.uri`),
+    uri: assetUri(o.uri, `${path}.uri`),
     rights: {
       inputs: arr(rights.inputs, `${path}.rights.inputs`).map((v, i) => nonEmpty(v, `${path}.rights.inputs[${i}]`)),
       source: nonEmpty(rights.source, `${path}.rights.source`),
@@ -257,6 +329,12 @@ function parseAsset(value: unknown, path: string): Asset {
   opt(asset, "mime", o, path, nonEmpty);
   opt(asset, "jobId", o, path, id);
   opt(asset, "createdAt", o, path, timestamp);
+  opt(asset, "provider", o, path, nonEmpty);
+  opt(asset, "externalId", o, path, nonEmpty);
+  opt(asset, "previewUrl", o, path, httpsUrl);
+  opt(asset, "targetId", o, path, id);
+  opt(asset, "revision", o, path, (v, p) => int(v, p, 0));
+  opt(asset, "meta", o, path, meta);
   return asset;
 }
 
@@ -269,6 +347,8 @@ function parseJob(value: unknown, path: string): Job {
     createdAt: timestamp(o.createdAt, `${path}.createdAt`),
   };
   opt(job, "externalId", o, path, nonEmpty);
+  opt(job, "runtimeId", o, path, nonEmpty);
+  opt(job, "model", o, path, nonEmpty);
   opt(job, "updatedAt", o, path, timestamp);
   opt(job, "targetId", o, path, id);
   opt(job, "credits", o, path, (v, p) => {
@@ -277,6 +357,7 @@ function parseJob(value: unknown, path: string): Job {
     return n;
   });
   opt(job, "error", o, path, str);
+  opt(job, "meta", o, path, meta);
   return job;
 }
 
@@ -289,7 +370,30 @@ function parseVersion(value: unknown, path: string): Version {
     createdAt: timestamp(o.createdAt, `${path}.createdAt`),
   };
   opt(version, "note", o, path, str);
+  opt(version, "content", o, path, parseVersionContent);
+  opt(version, "approvedAt", o, path, timestamp);
+  opt(version, "approvedBy", o, path, nonEmpty);
+  if ((version.approvedAt === undefined) !== (version.approvedBy === undefined)) {
+    fail(`${path}.${version.approvedAt === undefined ? "approvedAt" : "approvedBy"}`, "must be set together with approvedAt and approvedBy");
+  }
+  opt(version, "meta", o, path, meta);
   return version;
+}
+
+function parseVersionContent(value: unknown, path: string): VersionContent {
+  const o = obj(value, path);
+  return {
+    html: str(o.html, `${path}.html`),
+    width: int(o.width, `${path}.width`, 1, MAX_ARTBOARD_SIDE),
+    height: int(o.height, `${path}.height`, 1, MAX_ARTBOARD_SIDE),
+  };
+}
+
+function parseBrandKitRef(value: unknown, path: string): BrandKitRef {
+  const o = obj(value, path);
+  const ref: BrandKitRef = { source: nonEmpty(o.source, `${path}.source`), id: nonEmpty(o.id, `${path}.id`) };
+  opt(ref, "version", o, path, nonEmpty);
+  return ref;
 }
 
 /** Validates `input` as a schema "zs.canvas.project/1" project and returns a fresh copy. */
@@ -317,7 +421,7 @@ export function parseProject(input: unknown): Project {
     if (asset.jobId !== undefined && !jobIds.has(asset.jobId)) fail(`project.assets[${i}].jobId`, "names no job in this project");
   });
 
-  return {
+  const project: Project = {
     schema: PROJECT_SCHEMA,
     id: id(o.id, "project.id"),
     name: nonEmpty(o.name, "project.name"),
@@ -330,4 +434,7 @@ export function parseProject(input: unknown): Project {
     jobs,
     versions,
   };
+  opt(project, "brandKitRef", o, "project", parseBrandKitRef);
+  opt(project, "meta", o, "project", meta);
+  return project;
 }
