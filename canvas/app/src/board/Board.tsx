@@ -30,6 +30,7 @@ import {
   hitTest,
   layoutPositions,
   planReconcile,
+  positionOf,
   positionsFromScene,
   samePositions,
   viewportToScene,
@@ -174,7 +175,7 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
       byStackingOrder(artboards, initialPositions).map((artboard) => ({
         artboardId: artboard.id,
         name: artboard.name,
-        position: initialPositions[artboard.id] as BoardPosition,
+        position: positionOf(initialPositions, artboard.id) as BoardPosition,
       })),
     ),
     appState: { viewBackgroundColor: "transparent" },
@@ -278,7 +279,7 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
       if (state.drag.hasOccurred || moved > CLICK_SLOP_PX) return;
       const hitElement = state.hit.element;
       const hitId = hitElement ? artboardIdOfElement(hitElement) : null;
-      const target = hitId !== null && positionsRef.current[hitId] ? hitId : hitTest(positionsRef.current, state.origin);
+      const target = hitId !== null && positionOf(positionsRef.current, hitId) ? hitId : hitTest(positionsRef.current, state.origin);
       latest.current.onFocusChange(target);
     },
     [],
@@ -320,7 +321,7 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
   }, []);
 
   const focused = artboards.find((artboard) => artboard.id === focusedArtboardId) ?? null;
-  const focusedPosition = focused ? positions[focused.id] : undefined;
+  const focusedPosition = focused ? positionOf(positions, focused.id) : undefined;
   const layerStyle = {
     transform: `scale(${viewport.zoom}) translate(${viewport.scrollX}px, ${viewport.scrollY}px)`,
     "--zs-zoom": viewport.zoom,
@@ -330,7 +331,7 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
     <div className="zs-board" data-testid="board">
       <div className="zs-board__layer zs-board__layer--snapshots" style={layerStyle}>
         {byStackingOrder(artboards, positions).map((artboard) => {
-          const position = positions[artboard.id];
+          const position = positionOf(positions, artboard.id);
           if (position === undefined || artboard.id === focused?.id) return null;
           return (
             <ArtboardSlot key={artboard.id} artboard={artboard} position={position} live={false}>

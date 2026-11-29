@@ -23,6 +23,14 @@ export interface SceneElement {
   readonly name?: string | null;
 }
 
+/**
+ * The stored position of an artboard. Positions are keyed by artboard id, and an id may name an
+ * Object.prototype member (`constructor`), so a lookup checks own keys only.
+ */
+export function positionOf(positions: Positions, artboardId: string): BoardPosition | undefined {
+  return Object.hasOwn(positions, artboardId) ? positions[artboardId] : undefined;
+}
+
 export function frameIdFor(artboardId: string): string {
   return `${FRAME_ID_PREFIX}${artboardId}`;
 }
@@ -36,7 +44,7 @@ export function artboardIdOfElement(element: Pick<SceneElement, "id" | "type">):
 export function byStackingOrder(artboards: readonly Artboard[], positions: Positions): Artboard[] {
   return artboards
     .map((artboard, index) => ({ artboard, index }))
-    .sort((a, b) => (positions[a.artboard.id]?.z ?? 0) - (positions[b.artboard.id]?.z ?? 0) || a.index - b.index)
+    .sort((a, b) => (positionOf(positions, a.artboard.id)?.z ?? 0) - (positionOf(positions, b.artboard.id)?.z ?? 0) || a.index - b.index)
     .map(({ artboard }) => artboard);
 }
 
@@ -49,7 +57,7 @@ export function layoutPositions(artboards: readonly Artboard[], stored: Position
   let right = Number.NEGATIVE_INFINITY;
   let topZ = Number.NEGATIVE_INFINITY;
   for (const artboard of artboards) {
-    const position = stored[artboard.id];
+    const position = positionOf(stored, artboard.id);
     if (position === undefined) continue;
     out[artboard.id] = position;
     right = Math.max(right, position.x + position.w);
@@ -58,7 +66,7 @@ export function layoutPositions(artboards: readonly Artboard[], stored: Position
   let x = Number.isFinite(right) ? right + LAYOUT_GAP : 0;
   let z = Number.isFinite(topZ) ? Math.floor(topZ) + 1 : 0;
   for (const artboard of artboards) {
-    if (out[artboard.id] !== undefined) continue;
+    if (positionOf(out, artboard.id) !== undefined) continue;
     out[artboard.id] = { x, y: 0, w: artboard.width, h: artboard.height, z };
     x += artboard.width + LAYOUT_GAP;
     z += 1;
@@ -76,7 +84,7 @@ export function positionsFromScene(elements: readonly SceneElement[], artboardId
   for (const element of elements) {
     if (element.isDeleted) continue;
     const artboardId = artboardIdOfElement(element);
-    if (artboardId === null || !artboardIds.has(artboardId) || out[artboardId] !== undefined) continue;
+    if (artboardId === null || !artboardIds.has(artboardId) || positionOf(out, artboardId) !== undefined) continue;
     out[artboardId] = {
       x: element.x,
       y: element.y,
@@ -92,8 +100,8 @@ export function samePositions(a: Positions, b: Positions): boolean {
   const keys = Object.keys(a);
   if (keys.length !== Object.keys(b).length) return false;
   return keys.every((key) => {
-    const p = a[key];
-    const q = b[key];
+    const p = positionOf(a, key);
+    const q = positionOf(b, key);
     return p !== undefined && q !== undefined && p.x === q.x && p.y === q.y && p.w === q.w && p.h === q.h && p.z === q.z;
   });
 }
@@ -151,7 +159,7 @@ export function planReconcile(
     frameIds.add(frameId);
     const element = byId.get(frameId);
     if (element === undefined) {
-      const position = positions[artboard.id] ?? { x: 0, y: 0, w: artboard.width, h: artboard.height, z: 0 };
+      const position = positionOf(positions, artboard.id) ?? { x: 0, y: 0, w: artboard.width, h: artboard.height, z: 0 };
       plan.create.push({ artboardId: artboard.id, name: artboard.name, position });
     } else if (element.isDeleted || element.name !== artboard.name) {
       plan.update.push({ elementId: frameId, name: artboard.name, restore: element.isDeleted });

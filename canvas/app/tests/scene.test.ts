@@ -12,6 +12,7 @@ import {
   viewportToScene,
   type SceneElement,
 } from "../src/board/scene";
+import type { Artboard } from "../src/core/types";
 import { fixtureProject } from "./helpers";
 
 function frame(artboardId: string, x: number, y: number, w: number, h: number, extra: Partial<SceneElement> = {}): SceneElement {
@@ -129,5 +130,16 @@ describe("board scene logic", () => {
       const plan = planReconcile([named("ab-web"), named("ab-ad"), named("ab-social"), frame("ab-old", 0, 0, 1, 1)], artboards, positions);
       expect(plan).toEqual({ create: [], update: [], remove: ["artboard:ab-old"] });
     });
+  });
+
+  it("handles artboard ids that name Object.prototype members", () => {
+    expect(positionsFromScene([frame("constructor", 5, 6, 10, 10)], new Set(["constructor"]))).toEqual({
+      constructor: { x: 5, y: 6, w: 10, h: 10, z: 0 },
+    });
+    const board = { ...fixtureProject().artboards[0], id: "constructor", width: 10, height: 10 } as Artboard;
+    expect(layoutPositions([board], {})).toEqual({ constructor: { x: 0, y: 0, w: 10, h: 10, z: 0 } });
+    expect(byStackingOrder([board], {})).toEqual([board]);
+    expect(planReconcile([], [board], {})?.create).toEqual([{ artboardId: "constructor", name: board.name, position: { x: 0, y: 0, w: 10, h: 10, z: 0 } }]);
+    expect(samePositions({ constructor: { x: 1, y: 1, w: 1, h: 1, z: 0 } }, { toString: { x: 1, y: 1, w: 1, h: 1, z: 0 } })).toBe(false);
   });
 });
