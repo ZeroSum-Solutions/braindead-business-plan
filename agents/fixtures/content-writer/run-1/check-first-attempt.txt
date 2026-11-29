@@ -1,0 +1,5 @@
+$ cd marketing-engine && bin/engine script lint --no-critique --no-events <scratch>/out/day-12.md
+FAIL day-12.md  pillar=build format=short words={'body': 111, 'min_total': 120, 'max_total': 120} hook_words=6 hook_s=2.0 ending=question
+   error S10: evidence needs an https source link or a `human: <note>` line
+1 scripts, 1 pillars ['build']: FAIL
+exit code: 1

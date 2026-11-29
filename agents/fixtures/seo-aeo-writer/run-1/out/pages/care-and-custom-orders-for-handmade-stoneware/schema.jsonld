@@ -1,0 +1,88 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://fennel-flint.example/#organization",
+      "name": "Fennel & Flint Ceramics",
+      "url": "https://fennel-flint.example",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://fennel-flint.example/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "Fennel & Flint Ceramics is a small stoneware studio in Alder Bay. Every mug, bowl and plate is thrown by hand on the wheel and fired in the studio's own kiln.",
+      "disambiguatingDescription": "Fennel & Flint Ceramics (fennel-flint.example) is a stoneware studio in Alder Bay, founded by Ines Calloway.",
+      "founder": {
+        "@type": "Person",
+        "name": "Ines Calloway"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Alder Bay",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://social.example/fennelandflint"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://fennel-flint.example/answers/care-and-custom-orders-for-handmade-stoneware#webpage",
+      "url": "https://fennel-flint.example/answers/care-and-custom-orders-for-handmade-stoneware",
+      "name": "Care and custom orders for handmade stoneware",
+      "description": "How to look after handmade stoneware from Fennel & Flint Ceramics, and how to order a custom set of mugs or bowls.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-11-20",
+      "dateModified": "2026-11-20",
+      "about": {
+        "@id": "https://fennel-flint.example/#organization"
+      },
+      "publisher": {
+        "@id": "https://fennel-flint.example/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://fennel-flint.example/answers/care-and-custom-orders-for-handmade-stoneware#faq"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fennel-flint.example/answers/care-and-custom-orders-for-handmade-stoneware#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I put the mugs in the dishwasher?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every piece is dishwasher safe on a normal cycle. Washing by hand keeps the glaze glossy for longer. Fennel & Flint stoneware is fired to a hard, glazed finish. Every mug, bowl and plate is thrown by hand on the wheel and fired in the studio's own kiln."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the mugs safe in the microwave?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Plain glazed pieces are microwave safe. Pieces with a gold rim are not microwave safe. Do not move a hot piece straight onto a cold surface, because a sudden change in temperature can crack stoneware. The glaze on every piece is food safe and free of lead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I order a custom set?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The studio takes custom orders for sets of four or more mugs or bowls. You choose the glaze colour from the studio's current glaze list. A custom set takes six to eight weeks to make, because each piece is thrown, dried, fired and glazed in turn."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if a piece arrives broken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If a piece arrives broken, send a photo to the studio and the studio will replace it. Each piece is wrapped in recycled paper and packed in a double-walled box. Orders leave the studio within five working days of payment. The studio ships within the United States only."
+          }
+        }
+      ]
+    }
+  ]
+}

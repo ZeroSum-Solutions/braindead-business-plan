@@ -23,4 +23,5 @@ Drift found while writing the profiles (listed, not fixed; the engine is not edi
 - The engine names GPT-6.1 Sol (`gpt-6.1-sol`) in `04-agents/ROUTING.md`, `04-agents/routing.json`, `aeo-writer.md`, `writer.md`, `email-writer.md`, `03-pipelines/script/rules.json` and the AEO, email and script pipelines. The machine table says GPT-6.2 Sol (`gpt-6.2-sol`).
 - The engine names Gemini 4 Neon as `gemini-4-neon-medium` (`routing.json`, `03-pipelines/script/rules.json`). The machine table says `gemini-4-neon-high`.
 - `engine aeo claim-check`, `engine email review` and `engine script week` call the model ids above, so changing the lane is an engine change with its own review.
+- `06-templates/email/draft-skeleton.json` gives the draft id as `warm-<segment>-<n>`, and warm segments already start with `warm-`, so ids read `warm-warm-referral-1`. Valid, ugly; the sales-ops profile copies the skeleton.
 - `claims.json` for email drafts needs an `eml_sha256` that exists only after `engine email build`. A single-call fixture run cannot write it, so the sales-ops profile leaves it to the later review step.

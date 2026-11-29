@@ -1,0 +1,22 @@
+{
+  "id": "warm-warm-referral-1",
+  "kind": "warm",
+  "segment": "warm-referral",
+  "step": 1,
+  "recipient_ref": "ref:fixture-warm-1",
+  "to": "sam.rivera@recipient.invalid",
+  "from_name": "Riley Okafor",
+  "from_addr": "riley@sender-studio.invalid",
+  "subject": "The coffee line at the Lakeside swap meet",
+  "date": "2026-12-04T09:00:00+00:00",
+  "body": [
+    "Hi Sam,",
+    "We stood in the same coffee line at the Lakeside swap meet last spring. We are three friends building a company in public. We build websites and booking pages for small makers.",
+    "Who do you know who is starting a small business and might want a website and booking page built for them?"
+  ],
+  "relationship": {
+    "ref": "rel:fixture-18a-1",
+    "text": "We stood in the same coffee line at the Lakeside swap meet last spring"
+  },
+  "fixture": true
+}

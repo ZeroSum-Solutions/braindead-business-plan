@@ -1,0 +1,4 @@
+$ cd marketing-engine && bin/engine script lint --no-critique --no-events <scratch>/out/day-12.md
+PASS day-12.md  pillar=build format=short words={'body': 111, 'min_total': 120, 'max_total': 120} hook_words=6 hook_s=2.0 ending=question
+1 scripts, 1 pillars ['build']: PASS
+exit code: 0

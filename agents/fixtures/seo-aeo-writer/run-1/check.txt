@@ -1,0 +1,7 @@
+$ cd marketing-engine && bin/engine aeo build --out <scratch>/out --org <scratch>/org.json
+built <scratch>/out/pages/care-and-custom-orders-for-handmade-stoneware/index.html
+preview site: <scratch>/out/preview (6 files)
+exit code: 0
+$ bin/engine aeo lint --out <scratch>/out --org <scratch>/org.json <scratch>/out/pages/care-and-custom-orders-for-handmade-stoneware
+PASS  care-and-custom-orders-for-handmade-stoneware  (21/21 checks; pending person ticks: 22)
+exit code: 0

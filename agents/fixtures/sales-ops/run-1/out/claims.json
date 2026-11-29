@@ -1,0 +1,60 @@
+{
+  "drafts": {
+    "warm-warm-referral-1": {
+      "claims": [
+        {
+          "id": "C1",
+          "claim": "We stood in the same coffee line at the Lakeside swap meet last spring.",
+          "evidence": [
+            {
+              "kind": "internal",
+              "ref": "lead.json",
+              "quote": "We stood in the same coffee line at the Lakeside swap meet last spring."
+            }
+          ],
+          "covers": [
+            "We stood in the same coffee line at the Lakeside swap meet last spring."
+          ]
+        },
+        {
+          "id": "C2",
+          "claim": "We are three friends building a company in public.",
+          "evidence": [
+            {
+              "kind": "internal",
+              "ref": "lead.json",
+              "quote": "We are three friends building a company in public."
+            }
+          ],
+          "covers": [
+            "We are three friends building a company in public."
+          ]
+        },
+        {
+          "id": "C3",
+          "claim": "We build websites and booking pages for small makers.",
+          "evidence": [
+            {
+              "kind": "internal",
+              "ref": "lead.json",
+              "quote": "We build websites and booking pages for small makers."
+            }
+          ],
+          "covers": [
+            "We build websites and booking pages for small makers."
+          ]
+        }
+      ],
+      "not_claims": [
+        {
+          "text": "Hi Sam,",
+          "reason": "Greeting. It states no fact."
+        },
+        {
+          "text": "Who do you know who is starting a small business and might want a website and booking page built for them?",
+          "reason": "The one ask, a question to the reader. It states no fact."
+        }
+      ]
+    }
+  }
+}

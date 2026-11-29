@@ -1,0 +1,7 @@
+$ cd marketing-engine && bin/engine email build --src <scratch>/out/src --out <scratch>/out
+built warm-warm-referral-1.eml: warm step 1, 74 words, sha256 b7778b6a6acf
+built 1 drafts into <scratch>/out
+exit code: 0
+$ bin/engine email lint <scratch>/out/*.eml
+PASS warm-warm-referral-1.eml: warm step 1, 74/150 words, failed none
+exit code: 0
