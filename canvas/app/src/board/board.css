@@ -1,0 +1,135 @@
+/*
+ * Board stage: three stacked layers that share the Excalidraw viewport.
+ *   0  snapshots of inactive artboards (no pointer events)
+ *   1  Excalidraw (frames, selection, drag and resize)
+ *   2  the live preview of the focused artboard (only its iframe takes pointer events)
+ * Each overlay layer is scaled and translated to match Excalidraw's zoom and scroll.
+ */
+.zs-board {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--zs-color-canvas);
+}
+
+.zs-board__layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.zs-board__layer--snapshots {
+  z-index: 0;
+}
+
+.zs-board__excalidraw {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.zs-board__layer--live {
+  z-index: 2;
+}
+
+.zs-slot {
+  position: absolute;
+  overflow: hidden;
+  background: var(--zs-color-card);
+}
+
+.zs-slot__content {
+  transform-origin: 0 0;
+}
+
+.zs-snapshot,
+.zs-preview {
+  display: block;
+  border: 0;
+  user-select: none;
+}
+
+.zs-slot--live {
+  overflow: visible;
+  pointer-events: auto;
+  outline: calc(2px / var(--zs-zoom, 1)) solid var(--zs-focus);
+}
+
+.zs-slot--live .zs-slot__content {
+  overflow: hidden;
+}
+
+/* "Live" marking above the focused frame's top-right corner, kept at screen size. */
+.zs-slot__tag {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: calc(8px / var(--zs-zoom, 1));
+  padding: 4px 8px;
+  border-radius: var(--zs-radius-action);
+  background: var(--zs-focus);
+  color: var(--zs-color-black);
+  font: 500 12px/1.5 var(--zs-font-mono);
+  letter-spacing: var(--zs-tracking-mono);
+  text-transform: uppercase;
+  transform: scale(calc(1 / var(--zs-zoom, 1)));
+  transform-origin: 100% 100%;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.zs-board__controls {
+  position: absolute;
+  z-index: 3;
+  right: var(--zs-nav-inset);
+  bottom: var(--zs-nav-inset);
+  display: flex;
+  gap: 8px;
+}
+
+.zs-board__controls .zs-chip {
+  background: var(--zs-fill-secondary);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.zs-board__controls .zs-chip:hover {
+  background: var(--zs-fill-secondary-hover);
+}
+
+/*
+ * Excalidraw chrome. The board keeps selection, drag, resize, pan and zoom; drawing tools,
+ * menus, hints, help and undo buttons are hidden (the board allows only artboard frames).
+ */
+.zs-board .excalidraw {
+  --color-primary: var(--zs-color-blue);
+  --color-primary-darker: var(--zs-color-blue);
+  --color-primary-darkest: var(--zs-color-blue);
+  --island-bg-color: rgba(255, 255, 255, 0.04);
+  --ui-font: var(--zs-font-mono);
+  background: transparent;
+}
+
+.zs-board .excalidraw .App-menu_top,
+.zs-board .excalidraw .HintViewer,
+.zs-board .excalidraw .undo-redo-buttons,
+.zs-board .excalidraw .help-icon,
+.zs-board .excalidraw .layer-ui__wrapper__footer-right,
+.zs-board .excalidraw .default-sidebar-trigger,
+.zs-board .excalidraw .main-menu-trigger,
+.zs-board .excalidraw .App-bottom-bar,
+.zs-board .excalidraw .footer-center {
+  display: none !important;
+}
+
+.zs-board .excalidraw .layer-ui__wrapper__footer-left {
+  margin-left: calc(var(--zs-nav-inset) - 16px);
+  margin-bottom: calc(var(--zs-nav-inset) - 16px);
+}
