@@ -66,6 +66,11 @@ Never run `cost`, `run` or `fetch` against the real engine root for a test: the 
 
 Over a budget cap is exit 1, not 3: an approval cannot fix it.
 
+After exit 3: run `spend_request.register` as printed (it parses with `engine gate spend-register`; add `--post-card`
+for a live card), Devin replies `approve <short digest>` on the card, then run `storyboard run` again. The reservation
+row then carries `approved_ref`, and a gate `spend.receipt` binds that approval to the row before `create` is called
+(`test_devin_approval_reaches_create_once` runs this whole path on the rehearsal ledger).
+
 ## Storyboard rules (`validate` codes)
 
 | code | rule |

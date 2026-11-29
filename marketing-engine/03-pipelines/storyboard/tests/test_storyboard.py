@@ -616,20 +616,91 @@ class RunTests(Base):
         self.assertEqual(fake.created_keys(), [])
         self.assertEqual(self.spend_rows(True), [])
 
-    def test_a_retry_after_reserve_reuses_the_row(self):
+    def test_an_interrupted_create_keeps_one_row_and_a_retry_is_refused(self):
         d, fake = self.costed()
-        r = self.responses()
-        r["jobs"]["s1-frame"]["status"] = "queued"
-        slow = self.fake(r)
 
         def stop(job):
             raise KeyboardInterrupt
-        slow.on_create = stop
+        fake.on_create = stop
         with self.assertRaises(KeyboardInterrupt):
-            self.run_job(d, "s1-frame", slow)
+            self.run_job(d, "s1-frame", fake)
         self.assertEqual(self.job(d, "s1-frame")["state"], "creating")
-        rows = self.spend_rows(True)
+        self.assertEqual(len(self.spend_rows(True)), 1)
+        fake.on_create = None
+        with self.assertRaisesRegex(jobs.JobError, "never created again"):
+            self.run_job(d, "s1-frame", fake)
+        self.assertEqual(len(self.spend_rows(True)), 1)
+        self.assertEqual(fake.created_keys(), ["s1-frame"])
+
+    def test_reserved_job_retry_reuses_the_row(self):
+        # A run that stopped after the reservation (state `reserved`) adopts the same row on the next run.
+        d, fake = self.costed()
+        plan = self.plan_doc(d)
+        j = plan["jobs"][0]
+        row = jobs.reserve(self.store, plan, j, rehearsal=True, live=False)
+        again = jobs.reserve(self.store, plan, j, rehearsal=True, live=False)
+        self.assertEqual(again["id"], row["id"])
+        j.update(state="reserved", reservation_row_id=row["id"])
+        (d / "job-plan.json").write_text(json.dumps(plan))
+        self.run_job(d, "s1-frame", fake)
+        self.assertEqual(len(self.spend_rows(True)), 1)
+        self.assertEqual(self.job(d, "s1-frame")["reservation_row_id"], row["id"])
+
+    def test_devin_approval_reaches_create_once(self):
+        """The whole approval path on the rehearsal ledger: exit 3 -> the printed register command, parsed by the gate's
+        own CLI -> a card -> Devin's `approve <digest>` reply -> run reserves with approved_ref and a receipt -> create once."""
+        import argparse
+        import shlex
+        from datetime import timedelta
+        from gate import cli as gate_cli, ledger
+        root = make_root(self.tmp / "approved-root")            # the real budget: the owner hold is on
+        people_src = DEFAULT_ROOT / "05-brand" / "people.json"
+        (root / "05-brand").mkdir()
+        (root / "05-brand" / "people.json").write_bytes(people_src.read_bytes())
+        people = json.loads(people_src.read_text())
+        devin = next(p["slack_user_id"] for p in people["people"] if p["id"] == "devin")
+        channel = people["carriers"]["slack_thread"]["channel_ids"][0]
+        store = Store(root)
+        with mock.patch.dict(os.environ, {"ZS_ENGINE_ROOT": str(root)}), \
+                mock.patch.object(socket, "socket", side_effect=_fail), \
+                mock.patch.object(subprocess, "run", side_effect=_fail), \
+                mock.patch.object(subprocess, "Popen", side_effect=_fail):
+            d, fake = self.costed()
+            with self.assertRaises(jobs.NeedsSpend) as cm:
+                self.run_job(d, "s1-frame", fake, store=store)
+            argv = shlex.split(cm.exception.request["register"])
+            self.assertEqual(argv[:4], ["bin/engine", "--root", str(root), "gate"])
+            parser = argparse.ArgumentParser()
+            gate_cli.register(parser)
+            a = parser.parse_args(argv[4:])
+            self.assertEqual((a.gate_cmd, a.rehearsal, a.package, a.job_id, a.amount), ("spend-register", True, "ZAB-12",
+                             cm.exception.request["gate_job_id"], 2.0))
+            rc, out, _ = self.call_cli(lambda: a.func(a))
+            self.assertEqual(rc, 0, out)
+            reg = json.loads(out)
+            now = ledger.now_utc()
+            card_ts = f"{(now - timedelta(seconds=20)).timestamp():.0f}.000001"
+            ledger.record_card(store, reg["digest"], carrier="slack_thread", channel=channel, ts=card_ts, rehearsal=True)
+            msg = {"type": "message", "user": devin, "text": f"approve {reg['short']}",
+                   "ts": f"{(now - timedelta(seconds=10)).timestamp():.0f}.000002", "thread_ts": card_ts}
+            dec = ledger.record_decision(store, people, carrier="slack_thread", message=msg, channel=channel,
+                                         thread_ts=card_ts, rehearsal=True, now=now)
+            self.assertEqual(dec["status"], "recorded", dec)
+            self.assertEqual(fake.created_keys(), [])
+            res = self.run_job(d, "s1-frame", fake, store=store)
+            self.assertEqual(res["state"], "downloaded")
+            with self.assertRaisesRegex(jobs.JobError, "never created again"):
+                self.run_job(d, "s1-frame", fake, store=store)
+        self.assertEqual(fake.created_keys(), ["s1-frame"])
+        j = self.job(d, "s1-frame")
+        self.assertEqual(j["approval_id"], dec["approval_id"])
+        rows = store.current("spend", rehearsal=True)
         self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]["approved_ref"], rows[0]["job_id"]), (dec["approval_id"], j["job_id"]))
+        receipts = [r for r in ledger.audit_rows(store, True, "spend.receipt") if r["detail"]["approval_id"] == dec["approval_id"]]
+        self.assertEqual(len(receipts), 1)
+        self.assertEqual(receipts[0]["detail"]["spend_id"], j["reservation_row_id"])
+        self.assertEqual(store.current("spend", rehearsal=False), [])
 
     def test_fetch_waits_and_downloads_without_creating(self):
         r = self.responses()

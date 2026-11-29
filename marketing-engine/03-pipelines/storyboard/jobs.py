@@ -157,14 +157,15 @@ def register_command(plan: dict, j: dict, rehearsal: bool) -> str:
              "--purpose", purpose(plan, j), "--package", PACKAGE, "--job-id", gate_job_id(plan, j)]
     if rehearsal:
         argv.append("--rehearsal")
-    return shlex.join(argv) + "   (add --post-card to raise the review card)"
+    return shlex.join(argv)
 
 
 def spend_request(plan: dict, j: dict, reasons: list[str], rehearsal: bool) -> dict:
     return {"vendor": VENDOR, "unit": UNIT, "credits": j["credits"], "job_key": j["key"], "gate_job_id": gate_job_id(plan, j),
             "prompt_sha256": j["prompt_sha256"], "purpose": purpose(plan, j), "package": PACKAGE, "ticket": TICKET,
             "model": j["model"], "cost_probe": j["cost_probe"], "rehearsal": rehearsal, "reasons": reasons,
-            "approval": "Devin SPEND approval for this exact job", "register": register_command(plan, j, rehearsal)}
+            "approval": "Devin SPEND approval for this exact job", "register": register_command(plan, j, rehearsal),
+            "register_note": "run `register` as printed (add --post-card to raise the review card; never with --rehearsal), then Devin replies `approve <short digest>` on the card and `storyboard run` is run again"}
 
 
 # ---- reserve and verify --------------------------------------------------------------------------------------
