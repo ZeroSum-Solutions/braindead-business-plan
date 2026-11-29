@@ -1,4 +1,4 @@
-The refined plan is written to `/Users/zero-suminc./projects/zs-agent-business/plans/v2-fable-refined-plan.md`. It is the only file I created; `plans/v1-original-plan.md` is unchanged and nothing is committed.
+The refined plan is written to `~/projects/zs-agent-business/plans/v2-fable-refined-plan.md`. It is the only file I created; `plans/v1-original-plan.md` is unchanged and nothing is committed.
 
 **Main change:** v1 built three products in 30 days. v2 sells one offer in 30 days, delivers it with tools that work today, and builds platform parts only after a customer pays.
 
