@@ -1,0 +1,56 @@
+{
+  "site": "https://fennel-flint.example",
+  "site_lastmod": "2026-11-20",
+  "og_image": "https://fennel-flint.example/og.png",
+  "site_pages": [
+    [
+      "/",
+      "Home"
+    ],
+    [
+      "/care",
+      "Care"
+    ],
+    [
+      "/shipping",
+      "Shipping"
+    ],
+    [
+      "/custom",
+      "Custom orders"
+    ]
+  ],
+  "organization": {
+    "@type": "Organization",
+    "@id": "https://fennel-flint.example/#organization",
+    "name": "Fennel & Flint Ceramics",
+    "url": "https://fennel-flint.example",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://fennel-flint.example/logo.png",
+      "width": 512,
+      "height": 512
+    },
+    "description": "Fennel & Flint Ceramics is a small stoneware studio in Alder Bay. Every mug, bowl and plate is thrown by hand on the wheel and fired in the studio's own kiln.",
+    "disambiguatingDescription": "Fennel & Flint Ceramics (fennel-flint.example) is a stoneware studio in Alder Bay, founded by Ines Calloway.",
+    "founder": {
+      "@type": "Person",
+      "name": "Ines Calloway"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Alder Bay",
+      "addressCountry": "US"
+    },
+    "sameAs": [
+      "https://social.example/fennelandflint"
+    ]
+  },
+  "copy": {
+    "hub_title": "Answers from Fennel & Flint Ceramics",
+    "hub_description": "Short answers to questions people ask about handmade stoneware from Fennel & Flint Ceramics.",
+    "hub_intro": "Questions people ask, with a short direct answer under each and the public source of every fact.",
+    "footer_blurb": "Fennel & Flint Ceramics is a stoneware studio in Alder Bay.",
+    "apply_text": "Fixture only. Nothing here is published.\n"
+  }
+}

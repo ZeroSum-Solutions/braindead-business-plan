@@ -1,0 +1,6 @@
+{
+  "_note": "Invented fixture sender. The address is a reserved .invalid name and can never receive mail.",
+  "from_name": "Riley Okafor",
+  "from_addr": "riley@sender-studio.invalid",
+  "date": "2026-12-04T09:00:00+00:00"
+}

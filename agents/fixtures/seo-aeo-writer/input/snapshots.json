@@ -1,0 +1,41 @@
+{
+  "note": "Invented fixture. The snapshot step of the role stores each public page as text and records its URL, fetch date and SHA-256. Copy these values into evidence.md; never compute or change them.",
+  "snapshots": [
+    {
+      "snapshot": "evidence/snapshots/home.txt",
+      "url": "https://fennel-flint.example/",
+      "fetched": "2026-11-20",
+      "sha256": "f9918e07f92a0a70e423db9e2fdb9350c049b3e4a84bb6540d708736d46f1233"
+    },
+    {
+      "snapshot": "evidence/snapshots/care.txt",
+      "url": "https://fennel-flint.example/care",
+      "fetched": "2026-11-20",
+      "sha256": "1c1c49d6c4f7dee3c9c8d4133b37060fcd324e9c69ef605ac0c2590bc92b8f8f"
+    },
+    {
+      "snapshot": "evidence/snapshots/shipping.txt",
+      "url": "https://fennel-flint.example/shipping",
+      "fetched": "2026-11-20",
+      "sha256": "ae49f5e6ad75a25546f252efced650ae4bf21686721581f6c975fb20cc74b65e"
+    },
+    {
+      "snapshot": "evidence/snapshots/custom.txt",
+      "url": "https://fennel-flint.example/custom",
+      "fetched": "2026-11-20",
+      "sha256": "5e613db63da1942d4fc2de93ee51f8c815ff0fe81a2d9b981a382382a1a6d667"
+    },
+    {
+      "snapshot": "evidence/snapshots/brand.txt",
+      "url": "https://fennel-flint.example/brand",
+      "fetched": "2026-11-20",
+      "sha256": "42e105d963218f1374e01385be4435411be73a6fbf7c28bf114722b5c3591be1"
+    },
+    {
+      "snapshot": "evidence/snapshots/social.txt",
+      "url": "https://social.example/fennelandflint",
+      "fetched": "2026-11-20",
+      "sha256": "a4501dc67449f49e80607ced78918020ce34511c93aac8b18396da080d71f696"
+    }
+  ]
+}

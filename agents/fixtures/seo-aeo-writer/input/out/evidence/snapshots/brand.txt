@@ -1,0 +1,5 @@
+Brand files
+
+Logo: https://fennel-flint.example/logo.png
+
+The logo is a PNG image, 512 by 512 pixels.

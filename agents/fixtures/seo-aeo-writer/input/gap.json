@@ -1,0 +1,25 @@
+{
+  "note": "Invented fixture. Stands in for one pick from gaps.json plus its evidence-map entry.",
+  "prompt_id": "F1",
+  "prompt": "How do I look after handmade stoneware mugs, and can I order a custom set?",
+  "slug": "care-and-custom-orders-for-handmade-stoneware",
+  "published": "2026-11-20",
+  "modified": "2026-11-20",
+  "public_pages_that_may_support_an_answer": [
+    "evidence/snapshots/home.txt",
+    "evidence/snapshots/care.txt",
+    "evidence/snapshots/shipping.txt",
+    "evidence/snapshots/custom.txt"
+  ],
+  "schema_pages": {
+    "logo": "evidence/snapshots/brand.txt",
+    "sameAs": "evidence/snapshots/social.txt"
+  },
+  "suggested_questions": [
+    "Can I put the mugs in the dishwasher?",
+    "Are the mugs safe in the microwave?",
+    "Can I order a custom set?",
+    "How long does a custom set take?",
+    "What happens if a piece arrives broken?"
+  ]
+}

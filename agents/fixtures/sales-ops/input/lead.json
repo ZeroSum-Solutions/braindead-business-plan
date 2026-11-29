@@ -1,0 +1,18 @@
+{
+  "_note": "Invented fixture. Not a real person, business or address. A real lead record lives in zs-business and is read there, never copied here.",
+  "recipient_ref": "ref:fixture-warm-1",
+  "to": "sam.rivera@recipient.invalid",
+  "first_name": "Sam",
+  "segment": "warm-referral",
+  "relationship": {
+    "ref": "rel:fixture-18a-1",
+    "text": "We stood in the same coffee line at the Lakeside swap meet last spring"
+  },
+  "facts_the_sender_may_state": [
+    "We stood in the same coffee line at the Lakeside swap meet last spring.",
+    "We are three friends building a company in public.",
+    "We build websites and booking pages for small makers."
+  ],
+  "history": "One earlier contact: the swap meet conversation. No email has been sent to this person before.",
+  "blockers_note": "Warm mail. No cold blockers apply."
+}
