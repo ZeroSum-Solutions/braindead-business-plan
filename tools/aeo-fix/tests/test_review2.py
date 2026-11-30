@@ -108,5 +108,14 @@ class Measure(unittest.TestCase):
         self.assertEqual(s["dates"], ["2026-11-19"])
 
 
+class Repeats(unittest.TestCase):
+    def test_two_runs_of_one_engine_stay_apart(self):
+        t1 = {"date": "2026-11-19", "domain": "z.example", "results": [row("chatgpt", "q")]}
+        t2 = {"date": "2026-11-19", "domain": "z.example", "results": [row("chatgpt", "q")]}
+        r = summary([t1, t2])["rates"]["2026-11-19"]
+        self.assertEqual(r["chatgpt"]["all"]["n"], 1)
+        self.assertEqual(r["chatgpt (run 2)"]["all"]["n"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

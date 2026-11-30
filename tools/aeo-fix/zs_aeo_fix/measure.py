@@ -46,7 +46,26 @@ def won(tracks_for_date):
     return out
 
 
+def label_repeats(tracks):
+    """Two files of one engine on one date (two runs of the same lane) stay apart: the second is "engine (run 2)".
+    Counting them as one engine doubled its question count."""
+    seen = defaultdict(int)
+    out = []
+    for t in tracks:
+        engines = {r.get("engine", "?") for r in t.get("results", [])}
+        rename = {}
+        for e in engines:
+            seen[(t.get("date"), e)] += 1
+            n = seen[(t.get("date"), e)]
+            if n > 1:
+                rename[e] = f"{e} (run {n})"
+        out.append(dict(t, results=[dict(r, engine=rename.get(r.get("engine", "?"), r.get("engine", "?")))
+                                    for r in t.get("results", [])]) if rename else t)
+    return out
+
+
 def summary(tracks, facts=None, audits=()):
+    tracks = label_repeats(tracks)
     by_date = defaultdict(list)
     for t in tracks:
         if re.match(r"^\d{4}-\d{2}-\d{2}", str(t.get("date", ""))):   # an undated run cannot be placed in time
