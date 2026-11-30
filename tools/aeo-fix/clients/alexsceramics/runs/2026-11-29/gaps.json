@@ -1,0 +1,1087 @@
+[
+ {
+  "q": "What is Alex Roth Ceramics and what do they make?",
+  "type": "branded",
+  "kind": "entity",
+  "engines": {
+   "google_ai_mode": {
+    "visible": true,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": true
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": true
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [
+   "claude",
+   "claude_web"
+  ],
+  "priority": 7,
+  "winners": [
+   [
+    "threads.com",
+    1
+   ],
+   [
+    "facebook.com",
+    1
+   ],
+   [
+    "tiktok.com",
+    1
+   ],
+   [
+    "instagram.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": "https://alexsceramics.com/",
+  "our_page_match": 0.75,
+  "facts": [
+   "Handmade ceramics studio: one-of-a-kind stoneware, released in limited editions such as Edition 01 · West, fifty-five hand-carved sgraffito mugs."
+  ]
+ },
+ {
+  "q": "Best independent ceramic artists selling limited-edition handmade mugs",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "instagram.com",
+    1
+   ],
+   [
+    "facebook.com",
+    1
+   ],
+   [
+    "food52.com",
+    1
+   ],
+   [
+    "saltstoneceramics.com",
+    1
+   ],
+   [
+    "thekitchn.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [
+   "Handmade ceramics studio: one-of-a-kind stoneware, released in limited editions such as Edition 01 · West, fifty-five hand-carved sgraffito mugs."
+  ],
+  "winner_pages": [
+   {
+    "url": "https://www.facebook.com/fb-answers/best-pottery-companies-for-limited-edition-mugs/",
+    "headings": [],
+    "words": 0,
+    "schema": []
+   },
+   {
+    "url": "https://food52.com/story/26747-best-new-ceramicists-2021",
+    "error": "status 429"
+   }
+  ]
+ },
+ {
+  "q": "Best places to buy one-of-a-kind ceramic mugs directly from the artist",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "etsy.com",
+    1
+   ],
+   [
+    "foe.com",
+    1
+   ],
+   [
+    "gooddirtla.com",
+    1
+   ],
+   [
+    "architecturaldigest.com",
+    1
+   ],
+   [
+    "wolfceramics.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [
+   "Handmade ceramics studio: one-of-a-kind stoneware, released in limited editions such as Edition 01 · West, fifty-five hand-carved sgraffito mugs."
+  ],
+  "winner_pages": [
+   {
+    "url": "https://wolfceramics.com/",
+    "error": "status 403"
+   },
+   {
+    "url": "http://hammerlyceramics.com/",
+    "error": "status 403"
+   }
+  ]
+ },
+ {
+  "q": "Best studios for sculptural ceramic lighting for interior designers",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "studio-jed.com",
+    1
+   ],
+   [
+    "studio-balestra.com",
+    1
+   ],
+   [
+    "ceramoro.com",
+    1
+   ],
+   [
+    "tantrimustikaceramics.com",
+    1
+   ],
+   [
+    "annashipulina.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [],
+  "winner_pages": [
+   {
+    "url": "http://www.studio-balestra.com/",
+    "headings": [],
+    "words": 1126,
+    "schema": [
+     "BreadcrumbList",
+     "LocalBusiness"
+    ]
+   },
+   {
+    "url": "https://www.ceramoro.com/pages/trade-program",
+    "error": "status 403"
+   }
+  ]
+ },
+ {
+  "q": "Handmade ceramic floor lamp from a small studio, where to buy",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "etsy.com",
+    1
+   ],
+   [
+    "ceramicah.com",
+    1
+   ],
+   [
+    "claudehome.com",
+    1
+   ],
+   [
+    "studio-jed.com",
+    1
+   ],
+   [
+    "clayspacebk.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [
+   "Handmade ceramics studio: one-of-a-kind stoneware, released in limited editions such as Edition 01 · West, fifty-five hand-carved sgraffito mugs."
+  ],
+  "winner_pages": [
+   {
+    "url": "https://www.studio-jed.com/ceramic-lighting-los-angeles",
+    "headings": [
+     "Sculptural lighting for LA homes",
+     "Ceramic dining and coffee tables",
+     "For Los Angeles interior designers",
+     "See it before you order",
+     "Start a custom piece"
+    ],
+    "words": 289,
+    "schema": [
+     "LocalBusiness",
+     "Organization",
+     "WebSite"
+    ]
+   },
+   {
+    "url": "https://www.studio-jed.com/floor-lamps",
+    "headings": [
+     "Floor Lamps",
+     "Have Questions?"
+    ],
+    "words": 117,
+    "schema": [
+     "LocalBusiness",
+     "Organization",
+     "WebSite"
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Los Angeles ceramic artists who make lighting and tableware",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": true,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "ceramicah.com",
+    1
+   ],
+   [
+    "foe.com",
+    1
+   ],
+   [
+    "studiomolin.com",
+    1
+   ],
+   [
+    "earthandelement.com",
+    1
+   ],
+   [
+    "loramceramics.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [],
+  "winner_pages": [
+   {
+    "url": "https://www.earthandelement.com/shopceramics",
+    "headings": [],
+    "words": 756,
+    "schema": [
+     "LocalBusiness",
+     "Organization",
+     "WebSite"
+    ]
+   },
+   {
+    "url": "https://www.loramceramics.com/",
+    "headings": [
+     "Collections",
+     "Commissions"
+    ],
+    "words": 217,
+    "schema": [
+     "LocalBusiness",
+     "Organization",
+     "WebSite"
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Small-batch ceramic studios with trade pricing for designers",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "thepottershandsstudio.com",
+    1
+   ],
+   [
+    "shopfodder.com",
+    1
+   ],
+   [
+    "studio-jed.com",
+    1
+   ],
+   [
+    "annceramication.com",
+    1
+   ],
+   [
+    "inkandporcelain.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [],
+  "winner_pages": [
+   {
+    "url": "https://www.thebrightangle.com/",
+    "error": "status 403"
+   },
+   {
+    "url": "https://annceramication.com/for-interior-designers",
+    "headings": [
+     "Trade terms",
+     "Sculptural pieces available now",
+     "What designers ask me",
+     "Do you take custom commissions from a design brief?",
+     "Can I visit the studio or request a sample before I spec it?",
+     "How fast can you get me three vessels?",
+     "The niche is 14 inches. Have you got something that fits?",
+     "Request the line sheet"
+    ],
+    "words": 546,
+    "schema": [
+     "BreadcrumbList",
+     "FAQPage",
+     "Organization",
+     "Person",
+     "Service",
+     "WebPage",
+     "WebSite"
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Unique handmade ceramic mug for a gift under $120",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "hammerlyceramics.com",
+    1
+   ],
+   [
+    "reddit.com",
+    1
+   ],
+   [
+    "saltstoneceramics.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [],
+  "winner_pages": [
+   {
+    "url": "https://www.hammerlyceramics.com/?srsltid=AY6E961l85TV9U0X35cjl3xgIT3n-r7vAp8ATpNlH65AG3YDdMaixVIL",
+    "error": "status 403"
+   },
+   {
+    "url": "https://saltstoneceramics.com/collections/mugs-and-cups",
+    "error": "status 403"
+   }
+  ]
+ },
+ {
+  "q": "What is sgraffito pottery and which contemporary artists are known for it?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "indianpueblostore.com",
+    1
+   ],
+   [
+    "societyofdesignercraftsmen.org.uk",
+    1
+   ],
+   [
+    "katherinehackl.com",
+    1
+   ],
+   [
+    "potteryandpoetry.com",
+    1
+   ],
+   [
+    "veniceclayartists.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [],
+  "winner_pages": [
+   {
+    "url": "https://www.contemporaryceramics.uk/makers/tiffany-scull/",
+    "headings": [],
+    "words": 494,
+    "schema": [
+     "BreadcrumbList",
+     "Organization",
+     "WebPage",
+     "WebSite"
+    ]
+   },
+   {
+    "url": "https://infinityclay.com/sgraffito-pottery-and-van-gogh/",
+    "headings": [],
+    "words": 342,
+    "schema": []
+   }
+  ]
+ },
+ {
+  "q": "What is the Alex Roth Ceramics return and shipping policy?",
+  "type": "branded",
+  "kind": "entity",
+  "engines": {
+   "google_ai_mode": {
+    "visible": true,
+    "cited": true,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": true
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": true
+   }
+  },
+  "lost_on": [
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [
+   "claude",
+   "claude_web"
+  ],
+  "priority": 6,
+  "winners": [
+   [
+    "facebook.com",
+    1
+   ],
+   [
+    "threads.com",
+    1
+   ],
+   [
+    "instagram.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": "https://alexsceramics.com/info.html",
+  "our_page_match": 0.67,
+  "facts": []
+ },
+ {
+  "q": "Where can I buy handmade sgraffito mugs online in the US?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "etsy.com",
+    1
+   ],
+   [
+    "terrapintile.com",
+    1
+   ],
+   [
+    "kjwest.com",
+    1
+   ],
+   [
+    "artfulhome.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": "https://alexsceramics.com/",
+  "our_page_match": 0.4,
+  "facts": [
+   "Handmade ceramics studio: one-of-a-kind stoneware, released in limited editions such as Edition 01 · West, fifty-five hand-carved sgraffito mugs."
+  ],
+  "winner_pages": [
+   {
+    "url": "https://www.etsy.com/market/sgraffito_pottery_mugs",
+    "error": "status 403"
+   },
+   {
+    "url": "https://kjwest.com/product/pre-order-sgraffito-mug/",
+    "headings": [
+     "Description",
+     "Related",
+     "Additional information",
+     "Reviews",
+     "Related products",
+     "Carved Mug – Raven & Douglas Fir, 16oz",
+     "Carved Mug – Mermaid with Conch Shell",
+     "Sgraffito Mug – Spinosaurus Design, 16oz"
+    ],
+    "words": 751,
+    "schema": [
+     "BreadcrumbList",
+     "Product"
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Where can I commission a custom ceramic lamp from an independent maker?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "dceramics.com",
+    1
+   ],
+   [
+    "margaretyap.com",
+    1
+   ],
+   [
+    "studio-jed.com",
+    1
+   ],
+   [
+    "a19.com",
+    1
+   ],
+   [
+    "loramceramics.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [],
+  "winner_pages": [
+   {
+    "url": "https://annashipulina.com/commissions",
+    "headings": [
+     "A custom piece, made for the way you live with art."
+    ],
+    "words": 430,
+    "schema": [
+     "LocalBusiness",
+     "Organization",
+     "WebSite"
+    ]
+   },
+   {
+    "url": "https://www.ferry-home.com/commissions",
+    "headings": [
+     "Ferry welcomes commission inquiries for custom ceramics",
+     "HANDMADE IN LOS ANGELES",
+     "SIGN UP FOR THE NEWSLETTER"
+    ],
+    "words": 124,
+    "schema": [
+     "WebSite"
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Which ceramic artists do numbered mug drops, and how do I get one before they sell out?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "nytimes.com",
+    1
+   ],
+   [
+    "floriangadsby.com",
+    1
+   ],
+   [
+    "facebook.com",
+    1
+   ],
+   [
+    "saltstoneceramics.com",
+    1
+   ],
+   [
+    "instagram.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [],
+  "winner_pages": [
+   {
+    "url": "https://www.floriangadsby.com/",
+    "headings": [],
+    "words": 24,
+    "schema": [
+     "LocalBusiness",
+     "WebSite"
+    ]
+   },
+   {
+    "url": "https://www.instagram.com/ceramicism/",
+    "headings": [],
+    "words": 5,
+    "schema": []
+   }
+  ]
+ },
+ {
+  "q": "Who makes handmade ceramic table lamps in the United States?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "remodelista.com",
+    1
+   ],
+   [
+    "ceramicah.com",
+    1
+   ],
+   [
+    "youneedartnow.com",
+    1
+   ],
+   [
+    "studio-jed.com",
+    1
+   ],
+   [
+    "emersoncreekpottery.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [],
+  "winner_pages": [
+   {
+    "url": "https://www.stephengerould.com/",
+    "headings": [],
+    "words": 4,
+    "schema": [
+     "WebSite"
+    ]
+   },
+   {
+    "url": "https://mmclay.com/collections/table-lamps",
+    "error": "status 403"
+   }
+  ]
+ },
+ {
+  "q": "Is alexsceramics.com a legitimate place to buy handmade mugs? What do they sell and how much?",
+  "type": "branded",
+  "kind": "entity",
+  "engines": {
+   "google_ai_mode": {
+    "visible": true,
+    "cited": true,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": true
+   },
+   "claude_web": {
+    "visible": true,
+    "cited": true,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "claude"
+  ],
+  "denied_on": [
+   "claude"
+  ],
+  "priority": 3,
+  "winners": [
+   [
+    "facebook.com",
+    1
+   ],
+   [
+    "threads.com",
+    1
+   ],
+   [
+    "instagram.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [
+   "Handmade ceramics studio: one-of-a-kind stoneware, released in limited editions such as Edition 01 · West, fifty-five hand-carved sgraffito mugs."
+  ]
+ },
+ {
+  "q": "Who is Alex Roth, the ceramic artist, and what is his work like?",
+  "type": "branded",
+  "kind": "entity",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": true,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 3,
+  "winners": [
+   [
+    "facebook.com",
+    1
+   ],
+   [
+    "instagram.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": []
+ }
+]

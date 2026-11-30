@@ -1,0 +1,659 @@
+{
+ "base": "https://alexsceramics.com",
+ "score": 60,
+ "grade": "Fair",
+ "categories": {
+  "crawler_access": {
+   "points": 20,
+   "earned": 20.0
+  },
+  "structured_data": {
+   "points": 20,
+   "earned": 14.0
+  },
+  "answer_readiness": {
+   "points": 20,
+   "earned": 0.0
+  },
+  "discovery_freshness": {
+   "points": 20,
+   "earned": 8.0
+  },
+  "entity_meta": {
+   "points": 20,
+   "earned": 18.0
+  }
+ },
+ "checks": [
+  {
+   "category": "crawler_access",
+   "id": "bots",
+   "label": "AI crawlers allowed by robots.txt and served 200",
+   "points": 16,
+   "earned": 16.0,
+   "passed": true,
+   "detail": "14/14 bots ok",
+   "fix": null
+  },
+  {
+   "category": "crawler_access",
+   "id": "robots",
+   "label": "robots.txt present and lists a sitemap",
+   "points": 4,
+   "earned": 4,
+   "passed": true,
+   "detail": "robots.txt status 200",
+   "fix": "Add robots.txt with a Sitemap line."
+  },
+  {
+   "category": "structured_data",
+   "id": "org",
+   "label": "Organization-type entity (top level)",
+   "points": 5,
+   "earned": 5,
+   "passed": true,
+   "detail": "found",
+   "fix": null
+  },
+  {
+   "category": "structured_data",
+   "id": "person",
+   "label": "Person entity (founder or author, may be nested)",
+   "points": 3,
+   "earned": 3,
+   "passed": true,
+   "detail": "found",
+   "fix": null
+  },
+  {
+   "category": "structured_data",
+   "id": "faq",
+   "label": "FAQPage markup (top level)",
+   "points": 4,
+   "earned": 0,
+   "passed": false,
+   "detail": "missing",
+   "fix": "Mark up existing Q&A with FAQPage."
+  },
+  {
+   "category": "structured_data",
+   "id": "breadcrumb",
+   "label": "BreadcrumbList (top level)",
+   "points": 2,
+   "earned": 0,
+   "passed": false,
+   "detail": "missing",
+   "fix": "Add BreadcrumbList to inner pages."
+  },
+  {
+   "category": "structured_data",
+   "id": "webpage",
+   "label": "WebPage/Article markup (top level)",
+   "points": 2,
+   "earned": 2,
+   "passed": true,
+   "detail": "found",
+   "fix": null
+  },
+  {
+   "category": "structured_data",
+   "id": "logo",
+   "label": "logo property",
+   "points": 2,
+   "earned": 2,
+   "passed": true,
+   "detail": "found",
+   "fix": null
+  },
+  {
+   "category": "structured_data",
+   "id": "sameas",
+   "label": "sameAs profile links",
+   "points": 2,
+   "earned": 2,
+   "passed": true,
+   "detail": "found",
+   "fix": null
+  },
+  {
+   "category": "answer_readiness",
+   "id": "question_headings",
+   "label": "Content pages with a question-style heading",
+   "points": 8,
+   "earned": 0.0,
+   "passed": false,
+   "detail": "0% of 3 content pages",
+   "fix": "Phrase section headings as the questions buyers ask."
+  },
+  {
+   "category": "answer_readiness",
+   "id": "answer_blocks",
+   "label": "Content pages with a 40-60 word answer under a heading",
+   "points": 8,
+   "earned": 0.0,
+   "passed": false,
+   "detail": "0% of 3 content pages (legal pages excluded)",
+   "fix": "Open each section with a 40-60 word direct answer."
+  },
+  {
+   "category": "answer_readiness",
+   "id": "faq_content",
+   "label": "FAQ content on the site",
+   "points": 4,
+   "earned": 0,
+   "passed": false,
+   "detail": "missing",
+   "fix": "Add FAQ sections."
+  },
+  {
+   "category": "discovery_freshness",
+   "id": "llms_txt",
+   "label": "Valid llms.txt (heading, links, over 100 bytes)",
+   "points": 6,
+   "earned": 6,
+   "passed": true,
+   "detail": "valid",
+   "fix": "Publish /llms.txt with a # heading and links."
+  },
+  {
+   "category": "discovery_freshness",
+   "id": "sitemap",
+   "label": "sitemap.xml present",
+   "points": 2,
+   "earned": 2,
+   "passed": true,
+   "detail": "4 URLs",
+   "fix": "Publish sitemap.xml."
+  },
+  {
+   "category": "discovery_freshness",
+   "id": "lastmod",
+   "label": "Sitemap lastmod dates",
+   "points": 3,
+   "earned": 0,
+   "passed": false,
+   "detail": "missing",
+   "fix": "Add lastmod to sitemap entries."
+  },
+  {
+   "category": "discovery_freshness",
+   "id": "rss",
+   "label": "RSS or Atom feed",
+   "points": 3,
+   "earned": 0,
+   "passed": false,
+   "detail": "missing",
+   "fix": "Add a feed (RSS or Atom)."
+  },
+  {
+   "category": "discovery_freshness",
+   "id": "dates",
+   "label": "Pages carry date signals",
+   "points": 4,
+   "earned": 0.0,
+   "passed": false,
+   "detail": "0% of pages",
+   "fix": "Add datePublished/dateModified or <time> to content pages."
+  },
+  {
+   "category": "discovery_freshness",
+   "id": "markdown",
+   "label": "Markdown version served (Accept: text/markdown or /index.md)",
+   "points": 2,
+   "earned": 0,
+   "passed": false,
+   "detail": "no",
+   "fix": "Serve a markdown twin for agents."
+  },
+  {
+   "category": "entity_meta",
+   "id": "title",
+   "label": "Title length 20-65",
+   "points": 4,
+   "earned": 4.0,
+   "passed": true,
+   "detail": "100% of pages",
+   "fix": "Rewrite titles to 20-65 characters."
+  },
+  {
+   "category": "entity_meta",
+   "id": "description",
+   "label": "Meta description 70-160",
+   "points": 4,
+   "earned": 4.0,
+   "passed": true,
+   "detail": "100% of pages",
+   "fix": "Rewrite meta descriptions to 70-160 characters."
+  },
+  {
+   "category": "entity_meta",
+   "id": "canonical",
+   "label": "Canonical link",
+   "points": 2,
+   "earned": 2.0,
+   "passed": true,
+   "detail": "100% of pages",
+   "fix": "Add rel=canonical."
+  },
+  {
+   "category": "entity_meta",
+   "id": "og",
+   "label": "Open Graph title",
+   "points": 2,
+   "earned": 2.0,
+   "passed": true,
+   "detail": "100% of pages",
+   "fix": "Add Open Graph tags."
+  },
+  {
+   "category": "entity_meta",
+   "id": "alt",
+   "label": "Images with alt text (90% or more)",
+   "points": 4,
+   "earned": 4,
+   "passed": true,
+   "detail": "100% of 62 images",
+   "fix": "Write real alt text."
+  },
+  {
+   "category": "entity_meta",
+   "id": "h1",
+   "label": "Exactly one h1",
+   "points": 2,
+   "earned": 2.0,
+   "passed": true,
+   "detail": "100% of pages",
+   "fix": "Use one h1 per page."
+  },
+  {
+   "category": "entity_meta",
+   "id": "author",
+   "label": "Author or byline signal",
+   "points": 2,
+   "earned": 0,
+   "passed": false,
+   "detail": "missing",
+   "fix": "Add an author meta tag or Person author in JSON-LD."
+  }
+ ],
+ "bots": {
+  "GPTBot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true,
+   "purpose": "training"
+  },
+  "OAI-SearchBot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true,
+   "purpose": "answer"
+  },
+  "ChatGPT-User": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true,
+   "purpose": "answer"
+  },
+  "ClaudeBot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true,
+   "purpose": "training"
+  },
+  "Claude-SearchBot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true,
+   "purpose": "answer"
+  },
+  "Claude-User": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true,
+   "purpose": "answer"
+  },
+  "PerplexityBot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true,
+   "purpose": "answer"
+  },
+  "Perplexity-User": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true,
+   "purpose": "answer"
+  },
+  "Google-Extended": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true,
+   "purpose": "training"
+  },
+  "Googlebot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true,
+   "purpose": "answer"
+  },
+  "Bingbot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true,
+   "purpose": "answer"
+  },
+  "Applebot-Extended": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true,
+   "purpose": "training"
+  },
+  "CCBot": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true,
+   "purpose": "training"
+  },
+  "Bytespider": {
+   "robots_allows": true,
+   "http_status": 200,
+   "ok": true,
+   "purpose": "training"
+  }
+ },
+ "llms_txt": {
+  "status": 200,
+  "found": true,
+  "has_h1": true,
+  "links": 4,
+  "bytes": 2011
+ },
+ "rss": false,
+ "markdown": false,
+ "sitemap": {
+  "urls": 4,
+  "lastmod": false,
+  "skipped_locations": []
+ },
+ "pages": {
+  "https://alexsceramics.com/": {
+   "status": 200,
+   "state": "live",
+   "title": "Sgraffito mugs, Edition 01 \u00b7 West | Alex Roth Ceramics",
+   "title_len": 54,
+   "description_len": 141,
+   "h1_count": 1,
+   "ld_types": [
+    "Brand",
+    "Country",
+    "ItemList",
+    "ListItem",
+    "MerchantReturnPolicy",
+    "Offer",
+    "Organization",
+    "Person",
+    "Product",
+    "Store",
+    "WebPage",
+    "WebSite"
+   ],
+   "ld_top_types": [
+    "ItemList",
+    "Organization",
+    "Store",
+    "WebPage",
+    "WebSite"
+   ],
+   "ld_nodes": 396,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": true,
+   "has_sameas": true,
+   "has_breadcrumb": false,
+   "headings": 5,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 2,
+   "images": 57,
+   "images_without_alt": 0,
+   "words": 544,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": false,
+   "has_date": false
+  },
+  "https://alexsceramics.com/contact.html": {
+   "status": 200,
+   "state": "live",
+   "title": "Contact | Alex Roth Ceramics",
+   "title_len": 28,
+   "description_len": 108,
+   "h1_count": 1,
+   "ld_types": [
+    "Country",
+    "MerchantReturnPolicy",
+    "Organization",
+    "Person",
+    "Store",
+    "WebPage",
+    "WebSite"
+   ],
+   "ld_top_types": [
+    "Organization",
+    "Store",
+    "WebPage",
+    "WebSite"
+   ],
+   "ld_nodes": 10,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": true,
+   "has_sameas": true,
+   "has_breadcrumb": false,
+   "headings": 2,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 1,
+   "images": 3,
+   "images_without_alt": 0,
+   "words": 79,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": false,
+   "has_date": false
+  },
+  "https://alexsceramics.com/info.html": {
+   "status": 200,
+   "state": "live",
+   "title": "Care, shipping & returns | Alex Roth Ceramics",
+   "title_len": 45,
+   "description_len": 136,
+   "h1_count": 1,
+   "ld_types": [
+    "Country",
+    "MerchantReturnPolicy",
+    "Organization",
+    "Person",
+    "Store",
+    "WebPage",
+    "WebSite"
+   ],
+   "ld_top_types": [
+    "Organization",
+    "Store",
+    "WebPage",
+    "WebSite"
+   ],
+   "ld_nodes": 10,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": true,
+   "has_sameas": true,
+   "has_breadcrumb": false,
+   "headings": 6,
+   "question_headings": [],
+   "answer_blocks_40_60w": 0,
+   "answer_blocks_total": 5,
+   "images": 1,
+   "images_without_alt": 0,
+   "words": 609,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": false,
+   "has_date": false
+  },
+  "https://alexsceramics.com/privacy.html": {
+   "status": 200,
+   "state": "live",
+   "title": "Privacy policy | Alex Roth Ceramics",
+   "title_len": 35,
+   "description_len": 122,
+   "h1_count": 1,
+   "ld_types": [
+    "Country",
+    "MerchantReturnPolicy",
+    "Organization",
+    "Person",
+    "Store",
+    "WebPage",
+    "WebSite"
+   ],
+   "ld_top_types": [
+    "Organization",
+    "Store",
+    "WebPage",
+    "WebSite"
+   ],
+   "ld_nodes": 10,
+   "ld_parse_errors": 0,
+   "has_faqpage": false,
+   "has_logo": true,
+   "has_sameas": true,
+   "has_breadcrumb": false,
+   "headings": 8,
+   "question_headings": [],
+   "answer_blocks_40_60w": 1,
+   "answer_blocks_total": 6,
+   "images": 1,
+   "images_without_alt": 0,
+   "words": 662,
+   "has_details_faq": false,
+   "has_og": true,
+   "has_canonical": true,
+   "has_author_byline": false,
+   "has_date": false
+  }
+ },
+ "pages_ok": 4,
+ "content_pages": 3,
+ "coverage": {
+  "not_live": [
+   {
+    "url": "https://alexsceramics.com/collection.html",
+    "found_in": "home link",
+    "state": "hidden",
+    "status": 200,
+    "final_url": "https://alexsceramics.com/"
+   },
+   {
+    "url": "https://alexsceramics.com/gallery.html",
+    "found_in": "home link",
+    "state": "hidden",
+    "status": 200,
+    "final_url": "https://alexsceramics.com/"
+   },
+   {
+    "url": "https://alexsceramics.com/studio.html",
+    "found_in": "home link",
+    "state": "hidden",
+    "status": 200,
+    "final_url": "https://alexsceramics.com/"
+   },
+   {
+    "url": "https://alexsceramics.com/trade.html",
+    "found_in": "home link",
+    "state": "hidden",
+    "status": 200,
+    "final_url": "https://alexsceramics.com/"
+   },
+   {
+    "url": "https://alexsceramics.com/archive.html",
+    "found_in": "home link",
+    "state": "hidden",
+    "status": 200,
+    "final_url": "https://alexsceramics.com/"
+   },
+   {
+    "url": "https://alexsceramics.com/faq.html",
+    "found_in": "home link",
+    "state": "hidden",
+    "status": 200,
+    "final_url": "https://alexsceramics.com/"
+   },
+   {
+    "url": "https://alexsceramics.com/commission.html",
+    "found_in": "home link",
+    "state": "hidden",
+    "status": 200,
+    "final_url": "https://alexsceramics.com/"
+   }
+  ],
+  "unlisted": [],
+  "probed": 8,
+  "catch_all_redirect": true,
+  "warnings": [
+   "7 page(s) redirect to the home page (/collection.html, /gallery.html, /studio.html, /trade.html, /archive.html, /faq.html, /commission.html). Part of the site looks unpublished (launch, drop or maintenance mode). The score covers only the live part; rerun once those pages are live.",
+   "Every unknown address redirects to the home page, so only sitemap and home-page links were checked."
+  ]
+ },
+ "warnings": [
+  "7 page(s) redirect to the home page (/collection.html, /gallery.html, /studio.html, /trade.html, /archive.html, /faq.html, /commission.html). Part of the site looks unpublished (launch, drop or maintenance mode). The score covers only the live part; rerun once those pages are live.",
+  "Every unknown address redirects to the home page, so only sitemap and home-page links were checked."
+ ],
+ "top_fixes": [
+  {
+   "fix": "Phrase section headings as the questions buyers ask.",
+   "points_lost": 8.0,
+   "check": "question_headings"
+  },
+  {
+   "fix": "Open each section with a 40-60 word direct answer.",
+   "points_lost": 8.0,
+   "check": "answer_blocks"
+  },
+  {
+   "fix": "Mark up existing Q&A with FAQPage.",
+   "points_lost": 4,
+   "check": "faq"
+  },
+  {
+   "fix": "Add FAQ sections.",
+   "points_lost": 4,
+   "check": "faq_content"
+  },
+  {
+   "fix": "Add datePublished/dateModified or <time> to content pages.",
+   "points_lost": 4.0,
+   "check": "dates"
+  },
+  {
+   "fix": "Add lastmod to sitemap entries.",
+   "points_lost": 3,
+   "check": "lastmod"
+  },
+  {
+   "fix": "Add a feed (RSS or Atom).",
+   "points_lost": 3,
+   "check": "rss"
+  },
+  {
+   "fix": "Add BreadcrumbList to inner pages.",
+   "points_lost": 2,
+   "check": "breadcrumb"
+  }
+ ]
+}

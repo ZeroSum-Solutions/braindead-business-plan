@@ -1,0 +1,1722 @@
+[
+ {
+  "q": "Best AI workflow automation agency in Los Angeles",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "aiautomationagency360.com",
+    1
+   ],
+   [
+    "dmaiagency.com",
+    1
+   ],
+   [
+    "aiagencyla.com",
+    1
+   ],
+   [
+    "startgrowscale.ai",
+    1
+   ],
+   [
+    "adaptiveautomation.io",
+    1
+   ]
+  ],
+  "competitors": [
+   [
+    "Zapier",
+    3
+   ],
+   [
+    "Clutch",
+    2
+   ],
+   [
+    "Make.com",
+    1
+   ]
+  ],
+  "our_page": "https://zerosumsolutions.com/",
+  "our_page_match": 0.6,
+  "facts": [
+   "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see.",
+   "Where is Zero Sum based? Los Angeles. In person across Southern California; remote everywhere else."
+  ],
+  "winner_pages": [
+   {
+    "url": "https://automationace.com/",
+    "headings": [
+     "Certified. Ranked. Proven.",
+     "Aced Accolades",
+     "Automation Advantages",
+     "Busywork to Business",
+     "Automate Almost Anything",
+     "Automation Assurance: $25/week",
+     "Tech Tools",
+     "Automation Assets for Smarter Systems",
+     "Tips, Tricks, Tools, Tutorials & Templates",
+     "Ready to Automate?"
+    ],
+    "words": 770,
+    "schema": [
+     "Person",
+     "ProfessionalService",
+     "WebSite"
+    ]
+   },
+   {
+    "url": "http://www.startgrowscale.ai/",
+    "headings": [
+     "How We Help Businesses Modernize Their Digital Systems",
+     "We help businesses build the systems that support visibility, communication, and growth.",
+     "Built by an entrepreneur focused on business growth",
+     "Frequently Asked Questions",
+     "What are automation systems?"
+    ],
+    "words": 1279,
+    "schema": []
+   }
+  ]
+ },
+ {
+  "q": "Best operations automation studio for yoga and fitness studios",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "pandaflow.io",
+    1
+   ],
+   [
+    "delegatedai.com",
+    1
+   ],
+   [
+    "machstudios.ai",
+    1
+   ],
+   [
+    "flowbots.ai",
+    1
+   ],
+   [
+    "innovat3solutions.com",
+    1
+   ]
+  ],
+  "competitors": [
+   [
+    "Zapier",
+    2
+   ],
+   [
+    "Make.com",
+    1
+   ]
+  ],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [],
+  "winner_pages": [
+   {
+    "url": "https://machstudios.ai/industries/gyms-studios.html",
+    "headings": [
+     "You're not short on interest. You're short on follow-through.",
+     "Grow membership while you're on the floor.",
+     "New-member leads answered fast",
+     "Class & trial bookings",
+     "Renewals secured",
+     "Lapsed-member win-backs",
+     "Missed-call rescue",
+     "Waivers & onboarding",
+     "From missed to managed",
+     "Live in weeks, not quarters.",
+     "Free automation audit",
+     "We build it on your stack",
+     "Tested against your real signups",
+     "Live, monitored, improved",
+     "Two people. Built like software. Measured in members."
+    ],
+    "words": 942,
+    "schema": [
+     "BreadcrumbList",
+     "FAQPage",
+     "Service"
+    ]
+   },
+   {
+    "url": "https://talosautomation.ai/industries/fitness-wellness",
+    "error": "status 403"
+   }
+  ]
+ },
+ {
+  "q": "Best workflow automation consultants for independent jewelers",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "valigara.com",
+    1
+   ],
+   [
+    "logicmate.com",
+    1
+   ],
+   [
+    "mvp.dev",
+    1
+   ],
+   [
+    "theedgeforjewelers.com",
+    1
+   ],
+   [
+    "itshco.com",
+    1
+   ]
+  ],
+  "competitors": [
+   [
+    "Zapier",
+    2
+   ],
+   [
+    "Make.com",
+    1
+   ]
+  ],
+  "our_page": "https://zerosumsolutions.com/for/jewelers",
+  "our_page_match": 0.4,
+  "facts": [],
+  "winner_pages": [
+   {
+    "url": "https://www.itshco.com/services/ai-marketing-automation",
+    "headings": [
+     "Automation starts with one task your team repeats every week.",
+     "The repeat task is different for a retailer, a brand and a wholesaler.",
+     "For a retailer: inquiries, client dates and repairs",
+     "For a brand: launches, product content and retail partners",
+     "For a manufacturer or wholesaler: catalogs, prices and orders",
+     "For every business: a person where the client needs judgment",
+     "The task nobody has time for is the one that costs the most.",
+     "How we set it up inside the systems you already run.",
+     "Follow-up that reaches the whole client book",
+     "Fast answers with a salesperson behind them",
+     "Product, price and order updates that run from your data",
+     "Event pages, emails and ads ready on time",
+     "Where the data comes from, and where a person signs off.",
+     "Your own systems supply the data",
+     "Three kinds of software, kept separate"
+    ],
+    "words": 2036,
+    "schema": [
+     "BreadcrumbList",
+     "FAQPage",
+     "Organization",
+     "ProfessionalService",
+     "Service",
+     "WebPage",
+     "WebSite"
+    ]
+   },
+   {
+    "url": "https://www.valigara.com/features/jewelry-management-software/jewelry-ecommerce-automation-ai/",
+    "headings": [
+     "Jewelry eCommerce Automation & AI",
+     "Your Jewelry Business Performance Booster",
+     "Key Features to love in Jewelry Automation & AI",
+     "Automate Your Jewelry Business Operations",
+     "AI-Powered Assistance",
+     "AI Advisor",
+     "AI-based support"
+    ],
+    "words": 973,
+    "schema": [
+     "BreadcrumbList",
+     "ImageObject",
+     "Organization",
+     "WebPage",
+     "WebSite"
+    ]
+   }
+  ]
+ },
+ {
+  "q": "How can a jewelry store follow up on bridal and custom enquiries automatically?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "jewellink.com",
+    1
+   ],
+   [
+    "luxare.com",
+    1
+   ],
+   [
+    "useryze.com",
+    1
+   ],
+   [
+    "showroompro.ai",
+    1
+   ],
+   [
+    "youtube.com",
+    1
+   ]
+  ],
+  "competitors": [
+   [
+    "Make.com",
+    2
+   ],
+   [
+    "Zapier",
+    2
+   ]
+  ],
+  "our_page": "https://zerosumsolutions.com/for/jewelers",
+  "our_page_match": 0.57,
+  "facts": [],
+  "winner_pages": [
+   {
+    "url": "https://www.clientbook.com/blog/bridal-wishlists-and-engagement-ring-follow-up-for-jewelry-stores",
+    "headings": [
+     "The Short Answer",
+     "What to Capture During a Bridal Consultation",
+     "Build the Wishlist Before They Leave",
+     "Building a wishlist in Clientbook, step by step",
+     "Keep Client Preferences Consistent Across Associates",
+     "A note template for bridal consultations",
+     "Track Every Unsold Shopper as an Open Opportunity",
+     "A Follow-Up Cadence for Shoppers Who Didn't Buy",
+     "Messages to adapt",
+     "An email for shoppers who prefer it",
+     "Discretion Comes First",
+     "After the Yes",
+     "What to Look For in Bridal Clienteling Software",
+     "Frequently Asked Questions",
+     "How do bridal jewelry stores manage customer relationships and wishlists?"
+    ],
+    "words": 2589,
+    "schema": [
+     "BlogPosting"
+    ]
+   },
+   {
+    "url": "https://jwero.ai/how-to-automate-jewellery-follow-ups",
+    "error": "status 0"
+   }
+  ]
+ },
+ {
+  "q": "How do I fix my costliest business workflow using software I already pay for?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "volanosoftware.com",
+    1
+   ],
+   [
+    "reddit.com",
+    1
+   ],
+   [
+    "facebook.com",
+    1
+   ],
+   [
+    "instagram.com",
+    1
+   ],
+   [
+    "paradigmmarketinganddesign.com",
+    1
+   ]
+  ],
+  "competitors": [
+   [
+    "Zapier",
+    2
+   ],
+   [
+    "Make.com",
+    1
+   ]
+  ],
+  "our_page": "https://zerosumsolutions.com/",
+  "our_page_match": 0.88,
+  "facts": [
+   "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see."
+  ],
+  "winner_pages": [
+   {
+    "url": "https://www.youtube.com/watch?v=iqIytMWTMAo",
+    "headings": [],
+    "words": 12,
+    "schema": []
+   },
+   {
+    "url": "https://www.reddit.com/r/growmybusiness/comments/1rxc62d/what_can_i_do_to_make_my_companys_workflow/",
+    "headings": [],
+    "words": 0,
+    "schema": []
+   }
+  ]
+ },
+ {
+  "q": "How do I make my small business website show up in ChatGPT and Google AI answers?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "x.com",
+    1
+   ],
+   [
+    "kallkwik.co.uk",
+    1
+   ],
+   [
+    "community.openai.com",
+    1
+   ],
+   [
+    "reddit.com",
+    1
+   ],
+   [
+    "instagram.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [],
+  "winner_pages": [
+   {
+    "url": "https://www.youtube.com/watch?v=YvhaCRBchCo",
+    "headings": [],
+    "words": 15,
+    "schema": []
+   },
+   {
+    "url": "https://www.bing.com/webmasters/about",
+    "headings": [],
+    "words": 0,
+    "schema": []
+   }
+  ]
+ },
+ {
+  "q": "How do I stop losing custom jewelry enquiries from Instagram DMs and email?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [],
+  "competitors": [
+   [
+    "Zapier",
+    3
+   ],
+   [
+    "Make.com",
+    2
+   ]
+  ],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [],
+  "winner_pages": []
+ },
+ {
+  "q": "How do marketing agencies automate client onboarding and reporting without buying new software?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "crmautomates.com",
+    1
+   ],
+   [
+    "wayfront.com",
+    1
+   ],
+   [
+    "kaizan.ai",
+    1
+   ],
+   [
+    "viktor.com",
+    1
+   ],
+   [
+    "youtube.com",
+    1
+   ]
+  ],
+  "competitors": [
+   [
+    "Zapier",
+    3
+   ],
+   [
+    "Make.com",
+    1
+   ]
+  ],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [],
+  "winner_pages": [
+   {
+    "url": "https://www.youtube.com/watch?v=iOGwsyRUu8M&vl=en&t=440",
+    "headings": [],
+    "words": 10,
+    "schema": []
+   },
+   {
+    "url": "https://crmautomates.com/post/crm-automation-for-marketing-agencies",
+    "headings": [
+     "What is CRM automation for a marketing agency?",
+     "Why agencies automate now",
+     "What should a marketing agency automate first?",
+     "Which marketing automation platforms are best for agencies managing multiple client accounts?",
+     "How can a marketing agency automate client onboarding and reporting?",
+     "The 5 mistakes agencies make with CRM automation",
+     "Build it yourself or hand it to a team?",
+     "The bottom line",
+     "Frequently asked questions",
+     "What is the best CRM for a marketing agency?",
+     "Which marketing automation platforms are best for agencies managing multiple client accounts?",
+     "How much does CRM automation cost a marketing agency?",
+     "How can a marketing agency automate client onboarding?",
+     "Can one CRM run every client account?",
+     "How long does it take to automate an agency's client work?"
+    ],
+    "words": 2474,
+    "schema": [
+     "Article",
+     "FAQPage"
+    ]
+   }
+  ]
+ },
+ {
+  "q": "How much does Zero Sum Solutions charge for a workflow automation project?",
+  "type": "branded",
+  "kind": "entity",
+  "engines": {
+   "google_ai_mode": {
+    "visible": true,
+    "cited": true,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": true
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": true
+   }
+  },
+  "lost_on": [
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [
+   "claude",
+   "claude_web"
+  ],
+  "priority": 6,
+  "winners": [],
+  "competitors": [
+   [
+    "Zapier",
+    2
+   ],
+   [
+    "Make.com",
+    1
+   ]
+  ],
+  "our_page": "https://zerosumsolutions.com/",
+  "our_page_match": 0.43,
+  "facts": [
+   "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see.",
+   "Where is Zero Sum based? Los Angeles. In person across Southern California; remote everywhere else."
+  ]
+ },
+ {
+  "q": "How much does a website audit cost for a small business?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "dsdillon.com",
+    1
+   ],
+   [
+    "webfx.com",
+    1
+   ],
+   [
+    "accesslevelup.com",
+    1
+   ],
+   [
+    "sempite.com",
+    1
+   ],
+   [
+    "casperb2b.com",
+    1
+   ]
+  ],
+  "competitors": [],
+  "our_page": "https://zerosumsolutions.com/services",
+  "our_page_match": 0.6,
+  "facts": [],
+  "winner_pages": [
+   {
+    "url": "https://topmarketingagency.com/seo-audit-pricing-how-much-should-a-website-seo-audit-cost/",
+    "headings": [
+     "SEO Audit Pricing: How Much Should A Website & SEO Audit Cost?",
+     "Expert SEO Audit Service Cost",
+     "Ready to get started now?",
+     "What is an SEO Audit?",
+     "Professional SEO Audits vs. SEO Audit Tools",
+     "SEO Audits – What is Included?",
+     "What SEO Audit Do I Need?",
+     "How Long Should an SEO Audit Take?",
+     "Frequently Asked Questions",
+     "Top Marketing Agency provides a full range of digital marketing services, including:",
+     "We work with a wide range of industries, including:",
+     "Stay updated with our latest insights, case studies, and marketing strategies by following us on:",
+     "SEO Audit Pricing: How Much Should A Website & SEO Audit Cost?",
+     "Make The Right Choice To Power Your Growth",
+     "Top Marketing Agency Platform"
+    ],
+    "words": 2021,
+    "schema": [
+     "BreadcrumbList",
+     "Organization",
+     "WebPage",
+     "WebSite"
+    ]
+   },
+   {
+    "url": "https://nexalitservices.com/guides/seo-audit-cost",
+    "headings": [
+     "Key Takeaways:",
+     "Average SEO Audit Cost in 2026: What Should You Budget?",
+     "SEO Audit Prices by Website Size",
+     "Small Websites: Up to 100 Pages",
+     "Medium Websites: About 100–1,000 Pages",
+     "Large Websites: About 1,000–10,000 Pages",
+     "Enterprise Websites: More Than 10,000 Pages",
+     "What Do Different Types of SEO Audits Cost?",
+     "Technical SEO Audit Pricing",
+     "On-Page SEO Audit Pricing",
+     "Content Audit Pricing",
+     "Backlink Audit Pricing",
+     "Local SEO Audit Pricing",
+     "E-commerce SEO Audit Pricing",
+     "Website Migration Audit Pricing"
+    ],
+    "words": 4413,
+    "schema": [
+     "FAQPage"
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Operations consultant or agency for a small business in Los Angeles: which should I hire?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [],
+  "competitors": [
+   [
+    "Zapier",
+    2
+   ],
+   [
+    "Clutch",
+    1
+   ]
+  ],
+  "our_page": "https://zerosumsolutions.com/",
+  "our_page_match": 0.38,
+  "facts": [
+   "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see.",
+   "Where is Zero Sum based? Los Angeles. In person across Southern California; remote everywhere else."
+  ],
+  "winner_pages": []
+ },
+ {
+  "q": "What is Zero Sum Solutions in Los Angeles and what do they do?",
+  "type": "branded",
+  "kind": "entity",
+  "engines": {
+   "google_ai_mode": {
+    "visible": true,
+    "cited": true,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": true
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": true
+   }
+  },
+  "lost_on": [
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [
+   "claude",
+   "claude_web"
+  ],
+  "priority": 6,
+  "winners": [],
+  "competitors": [],
+  "our_page": "https://zerosumsolutions.com/",
+  "our_page_match": 0.8,
+  "facts": [
+   "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see.",
+   "Where is Zero Sum based? Los Angeles. In person across Southern California; remote everywhere else."
+  ]
+ },
+ {
+  "q": "What is a Business OS for a small business and who builds them?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "business-in-a-box.com",
+    1
+   ],
+   [
+    "rivera.tech",
+    1
+   ],
+   [
+    "eosworldwide.com",
+    1
+   ],
+   [
+    "monsterops.io",
+    1
+   ],
+   [
+    "operationsmavenue.com",
+    1
+   ]
+  ],
+  "competitors": [
+   [
+    "Zapier",
+    1
+   ]
+  ],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [
+   "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see."
+  ],
+  "winner_pages": [
+   {
+    "url": "https://www.eosworldwide.com/ultimate-guide-to-business-operating-systems",
+    "headings": [
+     "TABLE OF CONTENTS",
+     "Chapter 1 How do you know if you need a business operating system?",
+     "Chapter 2 What is a business operating system?",
+     "Chapter 3 What is the purpose of a business operating system?",
+     "Chapter 4 What should you look for in a business operating system?",
+     "Chapter 5 What are the methods to manage a business operating system?",
+     "Chapter 6 How do you build a business operating system?",
+     "Check out our glossary of EOS terms",
+     "How do you know if you need a business operating system?",
+     "Wasting Time in Inefficient Meetings?",
+     "What is a business operating system?",
+     "What are business operating system examples?",
+     "What is the purpose of a business operating system?",
+     "Crystalize Your Vision and Align your Team",
+     "What should you look for in a business operating system?"
+    ],
+    "words": 3102,
+    "schema": [
+     "BreadcrumbList",
+     "ImageObject",
+     "Organization",
+     "WebPage",
+     "WebSite"
+    ]
+   },
+   {
+    "url": "https://operationsmavenue.com/blogs/all-blogs/what-is-a-business-operating-system?srsltid=AY6E960lyIAXqhQwZpzd4A27eNyZ_WIcU97tvbiZeWFJMZVKLujsbZEu",
+    "error": "status 403"
+   }
+  ]
+ },
+ {
+  "q": "What should a fitness studio automate first to book more consults?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "wellnessliving.com",
+    1
+   ],
+   [
+    "kitss.tech",
+    1
+   ],
+   [
+    "thatsgonna.help",
+    1
+   ],
+   [
+    "mindbodyonline.com",
+    1
+   ],
+   [
+    "telomereconsulting.com",
+    1
+   ]
+  ],
+  "competitors": [
+   [
+    "Zapier",
+    2
+   ]
+  ],
+  "our_page": "https://zerosumsolutions.com/for/fitness",
+  "our_page_match": 0.43,
+  "facts": [
+   "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see."
+  ],
+  "winner_pages": [
+   {
+    "url": "https://www.wellnessliving.com/blog/put-business-autopilot-top-5-ways-automate-fitness-studio/",
+    "headings": [
+     "5 Fitness Automations to Make Your Life Easier",
+     "1. Online Booking and Self Check-Ins",
+     "2. Automated Marketing",
+     "3. Recurring Membership Payments",
+     "4. Email and SMS Notifications",
+     "5. Rewards Program",
+     "So, Why Don’t You Get Started?",
+     "❓ Automating a Fitness Studio: FAQs ❓",
+     "Subscribe To Our Newsletter"
+    ],
+    "words": 2073,
+    "schema": [
+     "FAQPage",
+     "ImageObject",
+     "Person",
+     "Question",
+     "WebPage",
+     "WebSite"
+    ]
+   },
+   {
+    "url": "https://thatsgonna.help/blog/fitness-studio-automation",
+    "headings": [
+     "What is fitness studio automation?",
+     "Which automations should a fitness studio set up first?",
+     "How do you convert more free trials into memberships?",
+     "How do waitlists cut the cost of no-shows and late cancellations?",
+     "How do you automate gym membership renewals?",
+     "Case study: five-location chain cuts no-shows in half",
+     "How to implement studio automation in six steps",
+     "1. Baseline four leaks for four weeks",
+     "2. Switch on instant lead reply and trial booking",
+     "3. Turn on class confirmations and waitlist backfill",
+     "4. Automate renewal reminders and failed-payment recovery",
+     "5. Add lapse detection and win-back",
+     "6. Set stop rules, an owner, and a weekly review",
+     "How much does fitness studio automation cost?",
+     "When studio automation is not a good fit — and mistakes that break it"
+    ],
+    "words": 3814,
+    "schema": [
+     "BlogPosting",
+     "BreadcrumbList",
+     "Organization",
+     "WebSite"
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Who are the best business systems studios in Los Angeles for small businesses?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "genailabs.io",
+    1
+   ],
+   [
+    "aiautomationagency360.com",
+    1
+   ],
+   [
+    "platinumwebstudio.com",
+    1
+   ],
+   [
+    "thesaint.studio",
+    1
+   ],
+   [
+    "lacreativetech.com",
+    1
+   ]
+  ],
+  "competitors": [
+   [
+    "Zapier",
+    3
+   ],
+   [
+    "Clutch",
+    1
+   ]
+  ],
+  "our_page": "https://zerosumsolutions.com/",
+  "our_page_match": 0.57,
+  "facts": [
+   "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see.",
+   "Where is Zero Sum based? Los Angeles. In person across Southern California; remote everywhere else."
+  ],
+  "winner_pages": [
+   {
+    "url": "https://platinumwebstudio.com/van-nuys-marketing-agency",
+    "headings": [
+     "Who do we help in Van Nuys?",
+     "Which trades do we serve in Van Nuys?",
+     "Plumbing & drain services",
+     "Electrical contractors",
+     "Appliance & HVAC repair",
+     "General contractors & ADUs",
+     "AI, software and marketing services in Van Nuys",
+     "Why do Van Nuys businesses choose us?",
+     "Van Nuys web design and web development for contractors",
+     "A web design company near me in Van Nuys",
+     "AI services for Van Nuys businesses",
+     "What businesses near Van Nuys say about us",
+     "Recent work and case study",
+     "Which areas do we serve from Van Nuys?",
+     "Why LA businesses switch to us"
+    ],
+    "words": 3511,
+    "schema": [
+     "BreadcrumbList",
+     "FAQPage",
+     "LocalBusiness",
+     "Organization",
+     "ProfessionalService",
+     "Service",
+     "WebPage",
+     "WebSite"
+    ]
+   },
+   {
+    "url": "https://genailabs.io/?utm_source=google&utm_medium=organic&utm_campaign=gbp-los-angeles",
+    "headings": [
+     "End-to-end AI, from idea to production.",
+     "Business Workflow Automation",
+     "AI Consulting & Strategy",
+     "Custom AI Product Development",
+     "AI Agents & Knowledge Systems",
+     "A clear path from problem to product.",
+     "Results, measured.",
+     "Customer support transformed by an LLM-routed agent layer.",
+     "Computer vision for automated echocardiogram analysis.",
+     "AI-tuned acquisition and onsite experience.",
+     "Questions, answered.",
+     "Let's talk about your project.",
+     "Schedule your free consultation.",
+     "Schedule your free consultation!",
+     "Don't take our word for it."
+    ],
+    "words": 2747,
+    "schema": [
+     "ProfessionalService",
+     "WebSite"
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Who can set up a CRM and booking page inside the tools I already use for a design studio?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "thestudiocreative.com",
+    1
+   ],
+   [
+    "keyescode.com",
+    1
+   ],
+   [
+    "automationace.com",
+    1
+   ],
+   [
+    "thesaint.studio",
+    1
+   ],
+   [
+    "risonaitech.com",
+    1
+   ]
+  ],
+  "competitors": [
+   [
+    "Zapier",
+    3
+   ],
+   [
+    "Make.com",
+    1
+   ]
+  ],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [
+   "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see."
+  ],
+  "winner_pages": [
+   {
+    "url": "https://automationace.com/locations/los-angeles-automation-consultant",
+    "headings": [
+     "Automation expertise wherever your team works",
+     "Local base, remote delivery",
+     "Automation for fast-moving Los Angeles teams",
+     "Senior expertise from discovery through handoff",
+     "Teams and industries served",
+     "Connect the tools you already use",
+     "Explore nearby service areas",
+     "Southern California",
+     "Orange County",
+     "San Diego",
+     "South Bay",
+     "South Bay",
+     "Manhattan Beach",
+     "Hermosa Beach",
+     "Redondo Beach"
+    ],
+    "words": 542,
+    "schema": [
+     "BreadcrumbList",
+     "Service"
+    ]
+   },
+   {
+    "url": "https://thestudiocreative.com/crm-integration",
+    "headings": [
+     "Everything connected, set up for how you sell.",
+     "Every deal at a glance",
+     "Your history, moved and cleaned",
+     "Every form feeds one list",
+     "Fewer no-shows",
+     "Every message in one inbox",
+     "No missed call left hanging",
+     "Follow-up that runs itself",
+     "Calls and chats answered for you",
+     "More reviews, automatically",
+     "Paid where you sell",
+     "Works with your other tools",
+     "A team that actually uses it",
+     "Help from the people who built it.",
+     "Answers from the source"
+    ],
+    "words": 1728,
+    "schema": [
+     "BreadcrumbList",
+     "FAQPage",
+     "LocalBusiness",
+     "Service"
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Who is Devin Wiggins, founder of Zero Sum Solutions in Los Angeles?",
+  "type": "branded",
+  "kind": "entity",
+  "engines": {
+   "google_ai_mode": {
+    "visible": true,
+    "cited": true,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": true
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": true
+   }
+  },
+  "lost_on": [
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [
+   "claude",
+   "claude_web"
+  ],
+  "priority": 6,
+  "winners": [
+   [
+    "voyagela.com",
+    1
+   ],
+   [
+    "famousbirthdays.com",
+    1
+   ]
+  ],
+  "competitors": [
+   [
+    "Clutch",
+    1
+   ]
+  ],
+  "our_page": "https://zerosumsolutions.com/",
+  "our_page_match": 0.5,
+  "facts": [
+   "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see.",
+   "Where is Zero Sum based? Los Angeles. In person across Southern California; remote everywhere else."
+  ]
+ },
+ {
+  "q": "Who offers website audits for small businesses in Los Angeles and how much do they cost?",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "google_ai_mode",
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 6,
+  "winners": [
+   [
+    "sempite.com",
+    1
+   ],
+   [
+    "dillonmediagroup.com",
+    1
+   ],
+   [
+    "seooptimizers.com",
+    1
+   ],
+   [
+    "coalitiontechnologies.com",
+    1
+   ],
+   [
+    "brandlume.com",
+    1
+   ]
+  ],
+  "competitors": [
+   [
+    "Clutch",
+    2
+   ],
+   [
+    "UpCity",
+    1
+   ]
+  ],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [
+   "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see.",
+   "Where is Zero Sum based? Los Angeles. In person across Southern California; remote everywhere else."
+  ],
+  "winner_pages": [
+   {
+    "url": "https://websitedepot.com/",
+    "headings": [
+     "Start Now!"
+    ],
+    "words": 580,
+    "schema": [
+     "BreadcrumbList",
+     "Organization",
+     "ProfessionalService",
+     "WebPage",
+     "WebSite"
+    ]
+   },
+   {
+    "url": "https://pagesurgeon.com/audit/",
+    "headings": [
+     "Frequently Asked Questions"
+    ],
+    "words": 298,
+    "schema": [
+     "FAQPage",
+     "WebApplication"
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Boutique studios that build a Business OS for established small businesses",
+  "type": "category",
+  "kind": "content",
+  "engines": {
+   "google_ai_mode": {
+    "visible": true,
+    "cited": true,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   },
+   "claude_web": {
+    "visible": false,
+    "cited": false,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "claude",
+   "claude_web"
+  ],
+  "denied_on": [],
+  "priority": 4,
+  "winners": [
+   [
+    "nodsystem.com",
+    1
+   ],
+   [
+    "webcraftr.co",
+    1
+   ],
+   [
+    "cjwray.com",
+    1
+   ],
+   [
+    "zero-sum-its.co.in",
+    1
+   ],
+   [
+    "thesaint.studio",
+    1
+   ]
+  ],
+  "competitors": [
+   [
+    "Make.com",
+    2
+   ],
+   [
+    "Zapier",
+    2
+   ],
+   [
+    "Clutch",
+    1
+   ]
+  ],
+  "our_page": null,
+  "our_page_match": 0.0,
+  "facts": [
+   "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see."
+  ],
+  "winner_pages": [
+   {
+    "url": "https://cjwray.com/business-operating-system/",
+    "headings": [
+     "The Business OS is a five-layer framework that turns your business into a system your team can actually run.",
+     "A Complete Operating System, Built for Your Business",
+     "Done-for-you. Fully bespoke. Ready in 90 days.",
+     "Why Every Business Needs a Business Operating System",
+     "What Your Business Operating System Includes",
+     "This is Bespoke, Not a Template",
+     "How the Business Operating System Framework Works",
+     "What You Walk Away With",
+     "This service is right for you if:",
+     "Every Business OS build includes:",
+     "Testimonials",
+     "Frequently Asked Questions",
+     "Ready to build the system your business runs on?",
+     "Pipedrive Consultants – Lessons from Reddit",
+     "Why AI Agents Aren’t Giving You Your Time Back"
+    ],
+    "words": 2240,
+    "schema": [
+     "ImageObject",
+     "Organization",
+     "Person",
+     "Service",
+     "VideoObject",
+     "WebPage",
+     "WebSite"
+    ]
+   },
+   {
+    "url": "https://www.thesaint.studio/",
+    "headings": [
+     "What We Do Best",
+     "Brand Strategy & Identity Design",
+     "Web Design & Development",
+     "Business Operations & Systems",
+     "Why Work With Us",
+     "Strategy - first",
+     "Built by founders",
+     "One partner",
+     "Transparent workflow",
+     "No fluff, no bloat",
+     "Startup Plan available",
+     "Why Brands Get Stuck - And How to Scale Smarter",
+     "Why Brands Get Stuck And How to Scale Smarter",
+     "Unclear brand narrative",
+     "Ineffective or Outdated websites"
+    ],
+    "words": 1403,
+    "schema": [
+     "BreadcrumbList",
+     "LocalBusiness",
+     "ProfessionalService",
+     "WebSite"
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Is zerosumsolutions.com a legitimate business systems studio? What do they offer?",
+  "type": "branded",
+  "kind": "entity",
+  "engines": {
+   "google_ai_mode": {
+    "visible": true,
+    "cited": true,
+    "denial": false
+   },
+   "claude": {
+    "visible": false,
+    "cited": false,
+    "denial": true
+   },
+   "claude_web": {
+    "visible": true,
+    "cited": true,
+    "denial": false
+   }
+  },
+  "lost_on": [
+   "claude"
+  ],
+  "denied_on": [
+   "claude"
+  ],
+  "priority": 3,
+  "winners": [
+   [
+    "zerosum.solutions",
+    1
+   ]
+  ],
+  "competitors": [
+   [
+    "Clutch",
+    1
+   ]
+  ],
+  "our_page": "https://zerosumsolutions.com/",
+  "our_page_match": 0.43,
+  "facts": [
+   "Zero Sum is a business systems studio in Los Angeles. It fixes the costliest workflow in an established business first, inside the software the business already pays for, and improves the websites its customers see."
+  ]
+ }
+]

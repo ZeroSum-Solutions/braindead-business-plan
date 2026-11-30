@@ -1,0 +1,165 @@
+{
+ "dates": [
+  "2026-11-19",
+  "2026-11-29"
+ ],
+ "rates": {
+  "2026-11-19": {
+   "google_ai_mode": {
+    "branded": {
+     "n": 4,
+     "visible": 3,
+     "cited": 2,
+     "denied": 0
+    },
+    "all": {
+     "n": 16,
+     "visible": 3,
+     "cited": 2,
+     "denied": 0
+    },
+    "category": {
+     "n": 12,
+     "visible": 0,
+     "cited": 0,
+     "denied": 0
+    }
+   },
+   "claude": {
+    "branded": {
+     "n": 4,
+     "visible": 0,
+     "cited": 0,
+     "denied": 3
+    },
+    "all": {
+     "n": 16,
+     "visible": 0,
+     "cited": 0,
+     "denied": 3
+    },
+    "category": {
+     "n": 12,
+     "visible": 0,
+     "cited": 0,
+     "denied": 0
+    }
+   },
+   "claude_web": {
+    "branded": {
+     "n": 4,
+     "visible": 0,
+     "cited": 0,
+     "denied": 3
+    },
+    "all": {
+     "n": 16,
+     "visible": 0,
+     "cited": 0,
+     "denied": 3
+    },
+    "category": {
+     "n": 12,
+     "visible": 0,
+     "cited": 0,
+     "denied": 0
+    }
+   }
+  },
+  "2026-11-29": {
+   "google_ai_mode": {
+    "branded": {
+     "n": 4,
+     "visible": 3,
+     "cited": 2,
+     "denied": 0
+    },
+    "all": {
+     "n": 16,
+     "visible": 4,
+     "cited": 2,
+     "denied": 0
+    },
+    "category": {
+     "n": 12,
+     "visible": 1,
+     "cited": 0,
+     "denied": 0
+    }
+   },
+   "claude": {
+    "branded": {
+     "n": 4,
+     "visible": 1,
+     "cited": 0,
+     "denied": 3
+    },
+    "all": {
+     "n": 16,
+     "visible": 1,
+     "cited": 0,
+     "denied": 3
+    },
+    "category": {
+     "n": 12,
+     "visible": 0,
+     "cited": 0,
+     "denied": 0
+    }
+   },
+   "claude_web": {
+    "branded": {
+     "n": 4,
+     "visible": 1,
+     "cited": 1,
+     "denied": 2
+    },
+    "all": {
+     "n": 16,
+     "visible": 1,
+     "cited": 1,
+     "denied": 2
+    },
+    "category": {
+     "n": 12,
+     "visible": 0,
+     "cited": 0,
+     "denied": 0
+    }
+   }
+  }
+ },
+ "audits": [
+  {
+   "date": "2026-11-19",
+   "score": 60
+  },
+  {
+   "date": "2026-11-29",
+   "score": 60
+  }
+ ],
+ "changes": {
+  "from": "2026-11-19",
+  "to": "2026-11-29",
+  "newly_won": [
+   "claude_web: Is alexsceramics.com a legitimate place to buy handmade mugs? What do they sell and how much?",
+   "google_ai_mode: What is the Alex Roth Ceramics return and shipping policy?"
+  ],
+  "newly_lost": [
+   "google_ai_mode: What is Alex Roth Ceramics and what do they make?"
+  ]
+ },
+ "alerts": [
+  "Lost on google_ai_mode: What is Alex Roth Ceramics and what do they make?",
+  "claude on \"What is Alex Roth Ceramics and what do they make?\": does not know the business",
+  "claude on \"Is alexsceramics.com a legitimate place to buy handmade mugs? What do they sell and how much?\": does not know the business; price $10; price $15; price $30; price $60",
+  "claude on \"What is the Alex Roth Ceramics return and shipping policy?\": does not know the business",
+  "claude_web on \"What is Alex Roth Ceramics and what do they make?\": does not know the business",
+  "claude_web on \"What is the Alex Roth Ceramics return and shipping policy?\": does not know the business"
+ ],
+ "not_connected": [
+  "search clicks (ZAB-129)",
+  "AI referral visits (ZAB-129)"
+ ]
+}

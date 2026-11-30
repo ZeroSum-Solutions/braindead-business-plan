@@ -1,0 +1,18 @@
+{
+ "_note": "DRAFT for testing the AEO/SEO tools, from the site's tools/seo.py (2026-11-29). Alex replaces it with the true facts before anything is published.",
+ "name": "Alex Roth Ceramics",
+ "alternate_name": "alex roth ceramics",
+ "url": "https://alexsceramics.com",
+ "type": "Store",
+ "description": "Handmade ceramics studio: one-of-a-kind stoneware, released in limited editions such as Edition 01 · West, fifty-five hand-carved sgraffito mugs.",
+ "logo": "https://alexsceramics.com/assets/images/logo/alex-roth-ceramics-logo.png",
+ "image": "https://alexsceramics.com/assets/images/editions/edition-01-west-share.jpg",
+ "email": "help@alexsceramics.com",
+ "founder": "Alex Roth",
+ "author": "Alex Roth",
+ "same_as": ["https://www.instagram.com/thealexroth", "https://www.tiktok.com/@thealexroth", "https://thealexroth.substack.com"],
+ "area_served": "United States",
+ "prices": ["Edition 01 · West mugs $85–$115"],
+ "approved_by": "Draft from the site (not approved, test data only)",
+ "approved_on": "2026-11-29"
+}

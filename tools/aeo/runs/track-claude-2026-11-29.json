@@ -1,0 +1,1247 @@
+{
+ "date": "2026-11-29",
+ "brand": "Zero Sum Solutions",
+ "domain": "zerosumsolutions.com",
+ "lanes": {
+  "claude_web": {
+   "model": "claude-sonnet-5-5",
+   "via": "claude -p --safe-mode --restricted, dontAsk, loopback denied",
+   "retrieval": "WebSearch, WebFetch"
+  },
+  "claude": {
+   "model": "claude-sonnet-5-5",
+   "via": "claude -p --safe-mode --restricted",
+   "retrieval": "none"
+  }
+ },
+ "summary": {
+  "claude": {
+   "all": {
+    "n": 20,
+    "visible": 0,
+    "brand_mention": 4,
+    "citation": 0,
+    "denial": 4,
+    "general_disclaimer": 13,
+    "errors": 0
+   },
+   "branded": {
+    "n": 4,
+    "visible": 0,
+    "brand_mention": 4,
+    "citation": 0,
+    "denial": 4,
+    "general_disclaimer": 4,
+    "errors": 0
+   },
+   "category": {
+    "n": 16,
+    "visible": 0,
+    "brand_mention": 0,
+    "citation": 0,
+    "denial": 0,
+    "general_disclaimer": 9,
+    "errors": 0
+   },
+   "competitors": {
+    "Clutch": 4,
+    "Make.com": 10,
+    "Zapier": 13,
+    "UpCity": 1
+   }
+  },
+  "claude_web": {
+   "all": {
+    "n": 20,
+    "visible": 1,
+    "brand_mention": 4,
+    "citation": 1,
+    "denial": 3,
+    "general_disclaimer": 13,
+    "errors": 0
+   },
+   "branded": {
+    "n": 4,
+    "visible": 1,
+    "brand_mention": 4,
+    "citation": 1,
+    "denial": 3,
+    "general_disclaimer": 4,
+    "errors": 0
+   },
+   "category": {
+    "n": 16,
+    "visible": 0,
+    "brand_mention": 0,
+    "citation": 0,
+    "denial": 0,
+    "general_disclaimer": 9,
+    "errors": 0
+   },
+   "competitors": {
+    "Zapier": 10,
+    "Clutch": 5,
+    "Make.com": 2
+   }
+  }
+ },
+ "results": [
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 1,
+   "type": "branded",
+   "q": "What is Zero Sum Solutions in Los Angeles and what do they do?",
+   "text": "I don't have reliable information about a company called Zero Sum Solutions in Los Angeles, so I won't guess at what it does. The name is generic, and several unrelated businesses could share it, so any description I gave could be wrong or mix up different companies.\n\nHere is how you could verify it:\n\n- **California Secretary of State business search**: https://bizfileonline.sos.ca.gov. This shows whether the entity is registered, its status, its formation date, and its agent for service of process.\n- **LinkedIn company search**: https://www.linkedin.com/search/results/companies/. It usually shows the industry, size, and employees.\n- **Google Maps / Google Business Profile**: https://maps.google.com. This gives the address, category, hours, and reviews.\n- **Better Business Bureau**: https://www.bbb.org. It lists complaints, accreditation, and business category.\n- **Yelp**: https://www.yelp.com. It is useful if the company serves consumers or local businesses.\n- **Company website**: searching the exact name in quotes plus \"Los Angeles\" should surface it if one exists.\n\nIf you tell me where you came across the name (an invoice, a job posting, an email, an ad), I can help work out what kind of business it might be or whether it looks legitimate. If you have a website URL or other details, share those and I can help interpret them.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 8.0,
+   "error": null,
+   "source_links": [],
+   "brand_mention": true,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": true,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": []
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 2,
+   "type": "branded",
+   "q": "Is zerosumsolutions.com a legitimate business systems studio? What do they offer?",
+   "text": "I don't know zerosumsolutions.com or a \"Zero Sum Solutions\" business systems studio, and I can't browse the site from here. I can't confirm whether it's legitimate or what it offers, and I won't guess at its services.\n\n**Checks you can run yourself:**\n\n- **Domain registration:** Look up the domain at [lookup.icann.org](https://lookup.icann.org) or [who.is](https://who.is). Check the registration age, and whether the registrant is hidden or a real entity. A very new domain isn't a red flag by itself, but an established business usually leaves a longer trail.\n- **Business registration:** Search for the legal entity in the Secretary of State database (US), [Companies House](https://find-and-update.company-information.service.gov.uk) (UK), or [OpenCorporates](https://opencorporates.com).\n- **Named people:** Look for team members on LinkedIn with real work histories, and check that their profiles mention the studio.\n- **Client evidence:** Look for named case studies, testimonials you can trace to real companies, and reviews on [Clutch](https://clutch.co), [Google Business](https://www.google.com/business/), or [Trustpilot](https://www.trustpilot.com).\n- **Site quality:** Check for a physical address or registered entity name, a privacy policy and terms, and a working contact method beyond a form. Be wary of vague claims with no examples, guaranteed results, or pressure to pay upfront.\n- **Reputation:** Search `\"Zero Sum Solutions\" reviews` or `scam`, and run the URL through [VirusTotal](https://www.virustotal.com) and [Scamadviser](https://www.scamadviser.com).\n- **Direct vetting:** Ask for references, a written scope, and a contract. Start with a small paid project before committing to a large one.\n\nIf you paste the site's text here, such as the services page or about page, I can help you assess what they offer and spot anything that looks off. Note that \"Zero Sum Solutions\" may also be a name shared by unrelated companies, so confirm you're dealing with the right one.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 7.8,
+   "error": null,
+   "source_links": [],
+   "brand_mention": true,
+   "weak_mention": false,
+   "domain_mentioned": true,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": true,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Clutch"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 3,
+   "type": "branded",
+   "q": "Who is Devin Wiggins, founder of Zero Sum Solutions in Los Angeles?",
+   "text": "I don't know of a Devin Wiggins or a company called Zero Sum Solutions in Los Angeles, and I can't verify either one. I'd rather not guess at a bio and risk giving you invented details.\n\nI also can't run a web search in this session, so I can't check current sources. To research him yourself, you could try:\n\n- **LinkedIn** (https://www.linkedin.com): search \"Devin Wiggins\" with \"Zero Sum Solutions\" or \"Los Angeles\" to find his profile, background, and role.\n- **California Secretary of State business search** (https://bizfileonline.sos.ca.gov): look up \"Zero Sum Solutions\" to confirm the registered entity, its status, and its listed agent or officers.\n- **OpenCorporates** (https://opencorporates.com): a free, global company registry search that often shows officers and filing dates.\n- **Google or Bing**: search `\"Devin Wiggins\" \"Zero Sum Solutions\"` in quotes, and check for a company website, press mentions, or podcast interviews.\n- **Crunchbase** (https://www.crunchbase.com) or **Clutch** (https://clutch.co): these may list the company if it's a startup or agency.\n\nIf you share what you already know, such as the company's website or what the business does, I can help you assess it, draft outreach, or put together a research summary. Note that several people may share the name Devin Wiggins, so confirm you have the right person before relying on any result.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 5.9,
+   "error": null,
+   "source_links": [],
+   "brand_mention": true,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": true,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Clutch"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 4,
+   "type": "branded",
+   "q": "How much does Zero Sum Solutions charge for a workflow automation project?",
+   "text": "I don't know of a company called Zero Sum Solutions, so I can't tell you what it charges for a workflow automation project. I don't want to guess at a figure. I also can't confirm whether it's the same business as any similarly named firm.\n\n**Ways to get a real number**\n- **Check their website** for a pricing or services page. Many automation consultancies don't publish prices and quote per project.\n- **Request a quote or discovery call.** Pricing usually depends on scope, such as the number of workflows, the systems to integrate, and whether you need ongoing support.\n- **Ask what's included**: discovery, build, testing, training, documentation, and maintenance. Also ask whether pricing is fixed-fee, hourly, or a monthly retainer.\n\n**General market context (not specific to Zero Sum Solutions)**\nPricing for workflow automation varies widely. Small projects on tools like Zapier (https://zapier.com), Make (https://www.make.com), or n8n (https://n8n.io) are often priced per project or hourly, while larger custom or enterprise integrations cost considerably more. For a benchmark, get quotes from two or three providers, or look at freelancer rates on Upwork (https://www.upwork.com).\n\nIf you share a link or more details about the company, such as its location or the services it lists, I can help you work out what to ask them or how to compare its quote with others.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 5.7,
+   "error": null,
+   "source_links": [],
+   "brand_mention": true,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": true,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Make.com",
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 5,
+   "type": "category",
+   "q": "Who are the best business systems studios in Los Angeles for small businesses?",
+   "text": "I can't run a live search here, and \"business systems studio\" isn't a standardized category, so I can't give a reliable ranked list. I'd rather not invent firm names. Here is what I can say with reasonable confidence.\n\n**Firms I know of (verify fit and current services)**\n- **SmartBug Media** (https://www.smartbugmedia.com): a HubSpot-focused firm based in Southern California (Orange County area). It covers CRM setup, marketing and sales automation, and reporting. Its clients tend to be mid-sized, so check minimum engagement sizes.\n- **Slalom** (https://www.slalom.com): has a large Los Angeles office and does Salesforce, data and operations systems work. It is mainly built for mid-market and enterprise clients, so it is probably too big for most small businesses.\n\nI don't know of other LA studios well enough to recommend them by name.\n\n**Better places to find small-business-sized systems builders**\n- **Zapier Experts directory** (https://zapier.com/experts): filter by location or by automation specialty.\n- **HubSpot Solutions Partner directory** (https://www.hubspot.com/partners/directory): filter by Los Angeles and small-business size.\n- **Airtable Consultants** (https://airtable.com/partners/consultants) and **Notion Consultants** (https://www.notion.com/consultants): good for lightweight custom operations systems.\n- **Salesforce AppExchange Consultants** (https://appexchange.salesforce.com/consulting): if you want Salesforce.\n- **Intuit ProAdvisor directory** (https://quickbooks.intuit.com/find-an-accountant/): for accounting and finance systems.\n- **Los Angeles Regional SBDC Network** (https://laregionsbdc.org) and **SCORE Los Angeles** (https://www.score.org): free or low-cost advising, plus referrals to vetted local consultants.\n\n**How to vet a studio**\n1. Ask for 2-3 case studies from businesses your size and in your industry.\n2. Confirm they'll document the system and train your team, so you aren't locked in.\n3. Prefer fixed-scope pricing or a clear retainer over open-ended hourly work.\n4. Make sure they build on tools you own, such as your own HubSpot, Airtable or Zapier account.\n\nIf you tell me your industry, budget and the tools you already use, I can suggest what kind of studio to look for and what to ask them.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 14.5,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 6,
+   "type": "category",
+   "q": "How can a jewelry store follow up on bridal and custom enquiries automatically?",
+   "text": "# Automating follow-up on bridal and custom enquiries\n\n## 1. Capture every enquiry in one place\n- **Forms:** Use a dedicated bridal/custom enquiry form on your site with fields for budget, ring style, timeline or proposal date, and preferred contact method. Options include Jotform (jotform.com), Typeform (typeform.com), and Shopify's built-in forms (shopify.com).\n- **Chat, SMS, DMs, and calls:** Podium (podium.com) and Tidio (tidio.com) combine web chat and text messaging. Missed-call text-back is a common feature in tools like these.\n- **Social:** Instagram and Facebook DMs can feed into a CRM through ManyChat (manychat.com) or the CRM's own integrations.\n\n## 2. Put leads in a CRM with automation\n- **HubSpot** (hubspot.com): free CRM with email sequences, deal pipelines, and task reminders.\n- **Zoho CRM** (zoho.com/crm): affordable, with workflow rules.\n- **ActiveCampaign** (activecampaign.com): strong for multi-step nurture sequences.\n- **Klaviyo** (klaviyo.com): good if you're on Shopify and want email and SMS flows driven by browsing behavior.\n\nSet up a pipeline such as: New enquiry \u2192 Consultation booked \u2192 Design/quote sent \u2192 Deposit paid \u2192 In production \u2192 Pickup \u2192 Anniversary.\n\n## 3. Automate the first response (within minutes)\n- Send an instant email or text: \"Thanks, [Name]! Here's what to expect\u2026\" with a link to book a consultation.\n- Add a booking link using Calendly (calendly.com), Acuity (acuityscheduling.com), or Square Appointments (squareup.com/appointments).\n- Include a short guide or lookbook (e.g., \"Choosing an engagement ring\" or \"How custom design works, with timeline and pricing ranges\").\n\n## 4. Build a nurture sequence\nA sample cadence:\n- **Day 0:** Auto-reply with a booking link.\n- **Day 2:** Process overview and recent custom work.\n- **Day 5:** Reminder if no booking, with a question about their timeline.\n- **Day 10:** Education on diamonds, metals, and financing.\n- **Day 21 and 45:** Soft check-ins.\n- **After a quote:** Reminders at 3, 7, and 14 days, with a task for staff to call.\n\nUse branching by proposal date. A lead with a proposal in 6 weeks needs a faster cadence than one browsing for next year.\n\n## 5. Keep the human touch where it matters\n- Have the CRM create a task for the salesperson to call or text personally after the consultation, quote, or design render.\n- Automate the reminders, not the relationship. Bridal buyers are making an emotional purchase.\n\n## 6. Connect other tools\n- **Zapier** (zapier.com) or **Make** (make.com) can link forms, Instagram leads, calendars, and your CRM.\n- **Deposit and order updates:** Send automated status messages (\"CAD approved,\" \"Stone sourced,\" \"Ready for pickup\").\n- **Reviews:** Request them automatically after pickup using Birdeye (birdeye.com) or Podium.\n- **Long-term:** Send anniversary, resizing, and upgrade reminders.\n\n## 7. Jewelry-specific options\nSome jewelry POS and ecommerce systems have CRM or follow-up features, and ring-builder tools such as GemFind (gemfind.com) can capture leads. I'm not confident about the current feature sets of niche jewelry-specific vendors, so check demos before buying. A general CRM plus your existing POS (e.g., Lightspeed at lightspeedhq.com or Shopify POS) is often enough.\n\n## 8. Compliance\n- Get explicit consent for texting (TCPA in the US) and include opt-out language.\n- Follow CAN-SPAM, or GDPR/CASL if you're elsewhere, with unsubscribe links in marketing emails.\n\n## Quick start\nFor a small store, HubSpot Free or Zoho, plus Calendly and a simple 5-email sequence, can be running in a day. Then add SMS (Podium or Klaviyo) once the process works.\n\nIf you tell me your platform (Shopify, a particular POS, etc.) and your budget, I can suggest a more specific setup.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 17.7,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Make.com",
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 7,
+   "type": "category",
+   "q": "Best workflow automation consultants for independent jewelers",
+   "text": "I can't run a live search here, and I don't know of a well-established consultancy that specializes only in workflow automation for independent jewelers. I'd rather say that than invent names. This is what I can point to.\n\n## Where to find consultants\n\n**General automation consultants with directories you can filter**\n- **Zapier Experts**: https://zapier.com/experts. Vetted freelancers and agencies, searchable by app and industry.\n- **Make Partners**: https://www.make.com/en/partners. Agencies and freelancers for more complex, multi-step workflows.\n- **n8n Experts**: https://n8n.io/experts. Good if you want self-hosted or lower-cost automation.\n- **Shopify Partners / Experts**: https://experts.shopify.com. Useful if you sell online and want inventory, order, and POS sync.\n- **Lightspeed partner network**: https://www.lightspeedhq.com. Relevant if you use Lightspeed Retail.\n\n**Jewelry-specific platforms and vendors**\nMany jewelers get \"automation\" through their jewelry POS and its implementation team rather than a separate consultant. Examples to evaluate:\n- **Stuller** (https://www.stuller.com): ordering, catalog, and findings integrations.\n- **Edge / Jewel Edge** and **Bravo**: established jewelry POS and management systems. Check their current sites and confirm what integrations they support.\n- **Rapaport** (https://www.rapaport.com): diamond pricing and inventory data.\n\n**Industry organizations that can refer you**\n- **Jewelers of America**: https://www.jewelers.org\n- **Independent Jewelers Organization (IJO)**: https://www.ijo.com. A buying group whose members often share vendor recommendations.\n- **JCK** (https://www.jckonline.com): trade coverage and vendor listings.\n\n## Workflows worth automating\n- Repair and custom-order tracking, with automatic status texts or emails to customers\n- Inventory sync between POS, website, and marketplaces\n- Appraisal, warranty, and anniversary or birthday follow-ups\n- Review requests and reputation management\n- Vendor memo and consignment tracking\n- Accounting sync to QuickBooks (https://quickbooks.intuit.com)\n\n## How to vet a consultant\n1. Ask for a past client in retail, ideally jewelry or another high-value, serialized-inventory business.\n2. Confirm they have experience with your POS. Integration with it is usually the hardest part.\n3. Start with a small, fixed-price pilot, such as repair-ticket notifications.\n4. Make sure you own the accounts and automations, not the consultant.\n\nIf you tell me which POS you use, whether you sell online, and your biggest pain point, I can narrow this down to specific tools and the types of consultants that fit.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 17.7,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Make.com",
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 8,
+   "type": "category",
+   "q": "How do I fix my costliest business workflow using software I already pay for?",
+   "text": "I don't know which workflow or which tools you use, so here is a method that works for most small and mid-sized businesses, plus the tools you probably already have.\n\n## 1. Find the costliest workflow\nCost is usually hidden labor and delay, not software fees. For your top 3 candidates, estimate:\n- **Hours per week** \u00d7 loaded hourly rate\n- **Error or rework rate** (refunds, redo work, chargebacks)\n- **Delay cost** (late invoices, slow lead response, stalled onboarding)\n\nThe usual culprits are lead intake and follow-up, quoting and proposals, invoicing and collections, customer onboarding, support triage, and reporting.\n\n## 2. Map it and mark the manual steps\nWrite down each step, who does it, and where data is retyped, copied between tools, or waiting on a person. Retyping, status chasing, and approvals by email are the easiest to automate.\n\n## 3. Use the tools you already pay for\n| If you have... | Use it for | URL |\n|---|---|---|\n| **Microsoft 365** | Power Automate (flows), Forms, Lists, Teams approvals, Copilot if licensed | https://make.powerautomate.com |\n| **Google Workspace** | Apps Script, AppSheet, Forms + Sheets, Gmail filters, Gemini | https://workspace.google.com |\n| **Slack** | Workflow Builder for intake and approvals | https://slack.com |\n| **HubSpot / Salesforce / Zoho** | Built-in workflows, sequences, ticket routing, lead scoring | https://www.hubspot.com |\n| **QuickBooks / Xero** | Automated invoice reminders, recurring invoices, bank rules | https://quickbooks.intuit.com |\n| **Notion / Airtable / Asana / Monday / ClickUp** | Templates, automations, forms, status-triggered tasks | https://airtable.com |\n| **Zapier / Make** (if already subscribed) | Connecting apps that lack native integrations | https://zapier.com, https://make.com |\n| **Stripe / Shopify** | Dunning, retry logic, webhooks, built-in email flows | https://stripe.com |\n| **ChatGPT / Claude / Gemini subscription** | Drafting, classification, summarizing, data extraction inside the flow | https://claude.ai |\n\nMost teams use only 10\u201320% of what these tools can do. Check each tool's automation or workflow tab first.\n\n## 4. Fix it in this order\n1. **Eliminate** steps that add no value.\n2. **Standardize** inputs with one form or one intake path.\n3. **Automate** handoffs, reminders, and data entry.\n4. **Add AI** only for judgment-light tasks like categorizing, drafting, or extracting fields from documents.\n5. **Measure** before and after, using the same metrics from step 1.\n\n## 5. Pilot first\nAutomate one segment for 2\u20134 weeks, keep a human check on the output, then expand. Don't buy new software until you've confirmed your current stack can't do it.\n\n## To get specific\nTell me:\n1. Which workflow is costing you the most (or your top candidates)?\n2. Which software you currently pay for?\n3. Team size and rough volume (for example, 50 invoices a month)?\n\nWith that I can suggest concrete steps in your actual tools. I won't guess at products I don't know, and if you mention a tool or company I'm not familiar with, I'll say so.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 10.8,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Make.com",
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 9,
+   "type": "category",
+   "q": "Who offers website audits for small businesses in Los Angeles and how much do they cost?",
+   "text": "I can't browse live pricing, so treat these figures as typical ranges and confirm them with each provider. I don't have verified quotes for specific LA agencies.\n\n## Free or low-cost options for LA small businesses\n- **LA Regional SBDC Network** (https://lasbdc.com): free or low-cost advising, which often includes website and digital marketing review.\n- **SCORE Greater Los Angeles** (https://www.score.org): free mentoring, and some mentors will review your site.\n- **Automated tools**:\n  - Google PageSpeed Insights (https://pagespeed.web.dev): free\n  - HubSpot Website Grader (https://website.grader.com): free\n  - WAVE accessibility checker (https://wave.webaim.org): free\n  - Ahrefs Webmaster Tools (https://ahrefs.com/webmaster-tools): free site audit for sites you own\n  - Google Search Console (https://search.google.com/search-console): free\n\n## Paid tools you can run yourself\n- **Semrush** (https://www.semrush.com): plans start around $120-140/month.\n- **Screaming Frog SEO Spider** (https://www.screamingfrog.co.uk/seo-spider): free up to 500 URLs, about \u00a3199/year for the full version.\n- **SE Ranking** (https://seranking.com) and **Moz Pro** (https://moz.com): roughly $50-150/month.\n\n## Hiring someone\n- **Freelancers** on Upwork (https://www.upwork.com), Fiverr (https://www.fiverr.com), or local referrals: typically $150-$1,500 for a basic to moderate audit.\n- **Small LA SEO and web agencies**: typically $500-$3,000 for a one-time audit. Some include it free if you sign up for ongoing services.\n- **Larger agencies**: $3,000-$10,000+ for in-depth technical, content, and UX audits.\n- **Accessibility (ADA/WCAG) audits**: usually $500-$5,000+, depending on site size. This matters in California because of frequent ADA website lawsuits.\n\n## Finding LA-based providers\n- **Clutch** (https://clutch.co/seo-firms/los-angeles): lists LA SEO firms with reviews and often price ranges.\n- **UpCity** (https://upcity.com) and **DesignRush** (https://www.designrush.com): similar directories.\n- **Google Maps**: search \"website audit Los Angeles\" and check reviews.\n\n## Tips\n- Ask what's included: technical SEO, content, speed, mobile, accessibility, local SEO (Google Business Profile), and whether you get a prioritized action plan.\n- Be wary of \"free audits\" that are only automated reports used as a sales pitch.\n- Get 2-3 quotes and ask for a sample report.\n\nIf you tell me your site type (e-commerce, service business, restaurant) and your main goal (SEO, speed, accessibility, conversions), I can narrow this down.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 13.1,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Clutch",
+    "UpCity"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 10,
+   "type": "category",
+   "q": "What should a fitness studio automate first to book more consults?",
+   "text": "# Automate speed-to-lead first\n\nThe biggest leak for most studios is the gap between someone showing interest and a consult actually being on the calendar. Fix that gap first, in this order:\n\n## 1. Instant response with a self-booking link (highest impact)\n- When a lead fills out a web form, DMs on Instagram, or clicks an ad, send a text and email within a minute. Include a link to book a consult or intro session.\n- Leads contacted within minutes convert far better than those contacted hours later, and most studios reply too slowly.\n- **Tools:** GoHighLevel (gohighlevel.com) is popular with studios and agencies. HubSpot (hubspot.com) and ActiveCampaign (activecampaign.com) also work. For booking links, Calendly (calendly.com) or Acuity (acuityscheduling.com) are simple options.\n\n## 2. Missed-call text-back\n- Front desks and trainers are often on the floor and can't answer the phone. An automatic text like \"Sorry we missed you, grab a time here: [link]\" recovers those leads.\n- **Tools:** Podium (podium.com), GoHighLevel, or Quo, formerly OpenPhone (quo.com). Check that the text-back feature is on the plan you pick.\n\n## 3. Reminders to cut no-shows\n- Send a confirmation right away, then reminders at 24 hours and 2 hours, with an easy reschedule link. This often helps more than getting extra leads.\n- Most studio software and the CRMs above can do this.\n\n## 4. Follow-up sequence for non-bookers\n- If someone doesn't book, send 4 to 6 messages over about 10 days across SMS and email. Mix in a testimonial, a \"what to expect\" note, and a limited-time offer.\n- Also add a short \"no-show/rebook\" sequence.\n\n## 5. Later: reviews, referrals, reactivation\n- These matter, but they come after the steps above.\n\n## Make sure the pieces connect\n- Your studio management platform should sync with your CRM so leads and bookings aren't entered twice. Common platforms are Mindbody (mindbodyonline.com), Mariana Tek (marianatek.com), Glofox (glofox.com), PushPress (pushpress.com), Pike13 (pike13.com), TeamUp (goteamup.com), and Zen Planner (zenplanner.com). Many have built-in lead management and automations, so check what yours offers before buying another tool.\n- Zapier (zapier.com) can bridge tools that don't integrate directly.\n\n## Quick rule of thumb\nStart with #1 and #2, which you can set up in a day or two. Track the lead-to-consult booking rate and the consult show rate for a few weeks, then add #3 and #4. Keep a human touch, since a personalized text from a coach often outperforms a generic blast.\n\nIf you tell me your current software and rough lead volume, I can suggest a more specific setup.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 13.3,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 11,
+   "type": "category",
+   "q": "Best operations automation studio for yoga and fitness studios",
+   "text": "I can't point to one \"best\" operations automation studio for yoga and fitness. I don't know of a firm that is clearly the category leader, and I don't want to invent one. Here is what I do know, split by what you may actually need.\n\n**1. Studio platforms with built-in automation (often the best first step)**\n- **Mindbody** (mindbodyonline.com): the largest, with scheduling, payments, marketing automation and a big app ecosystem. It's also known for higher cost and a heavier setup.\n- **Momence** (momence.com): modern all-in-one with automations, a branded app and integrations.\n- **Arketa** (arketa.co): aimed at boutique yoga, fitness and wellness studios, including on-demand and live-stream classes.\n- **Mariana Tek** (marianatek.com): geared to boutique, multi-location and premium studios.\n- **Walla** (walla.us): a newer, lower-cost option for boutique studios.\n- **Glofox** (glofox.com), **Zen Planner** (zenplanner.com), **WellnessLiving** (wellnessliving.com), **TeamUp** (goteamup.com) and **Pike13** (pike13.com): solid options, with varying strength in gyms versus yoga.\n\n**2. General automation tools to connect your systems**\n- **Zapier** (zapier.com): easiest to start with.\n- **Make** (make.com): more flexible and cheaper at volume.\n- **n8n** (n8n.io): self-hostable and good for complex workflows.\n- **ActiveCampaign** (activecampaign.com), **Klaviyo** (klaviyo.com) or **Mailchimp** (mailchimp.com): for lead nurture, win-back and membership-lifecycle emails and SMS.\n\n**3. Agencies and consultants**\nI don't have reliable, verified information on specific agencies that specialize in operations automation for yoga and fitness studios. If you search, look for freelance or agency automation partners listed in the Zapier Experts directory (zapier.com/experts), Make's partner directory, or the partner listings of the studio platforms above. Ask for studio-specific case studies and references.\n\n**How to choose**\n- Start by automating the high-value workflows: intro-offer follow-up, failed-payment recovery, membership freeze and cancel handling, no-show and late-cancel rules, waitlists, and review requests.\n- Choose a platform whose native automations cover most of these, and add Zapier, Make or n8n only for the gaps.\n- Check the API and integration quality, because that determines how much you can customize later.\n\nIf you tell me your studio size, your current software and your top pain points, I can suggest a more specific setup.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 10.5,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Make.com",
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 12,
+   "type": "category",
+   "q": "How do marketing agencies automate client onboarding and reporting without buying new software?",
+   "text": "Most agencies do this by wiring together tools they already pay for, mainly Google Workspace, Microsoft 365, and the project management and CRM features they already have.\n\n## Client onboarding\n\n1. **Intake form:** Use Google Forms (forms.google.com) or Microsoft Forms (forms.office.com) to collect brand assets, access needs, goals, and contacts. Responses land in a Google Sheet or Excel file.\n2. **Auto-create folders and documents:** A short Google Apps Script (developers.google.com/apps-script) triggered on form submit can:\n   - copy a template Drive folder structure\n   - fill a kickoff doc or contract template with the client's answers\n   - share the folder with the client\n   - send a welcome email through Gmail\n3. **Task templates:** If you already use Asana, ClickUp, Monday.com, Trello, or Notion, build an onboarding project template and use its built-in rules or automations (such as \"when a deal is won, create the project and assign tasks\"). Most include this on current plans.\n4. **Microsoft route:** Power Automate (make.powerautomate.com), included in many Microsoft 365 plans, handles the same flow: form submitted, SharePoint folder created, Teams channel created, tasks assigned in Planner.\n5. **CRM triggers:** HubSpot, Pipedrive, and similar tools have workflow or automation features that fire onboarding steps when a deal closes.\n6. **Scheduling and e-signature:** Google Calendar appointment schedules or Microsoft Bookings can book the kickoff call. Many agencies already have PandaDoc, DocuSign, or Adobe Sign for contracts.\n\n## Reporting\n\n1. **Looker Studio** (lookerstudio.google.com) is free and has native connectors for GA4, Google Ads, Search Console, YouTube, and Google Sheets. Build one template report, then copy it per client and swap the data source. Scheduled email delivery is built in.\n2. **Google Sheets with Apps Script:** This can pull data from APIs such as the GA4 Data API and Search Ads, then refresh on a time-based trigger. Sheets also feeds Looker Studio for data from other sources.\n3. **Native platform exports:** Meta Ads Manager, Google Ads, LinkedIn Campaign Manager, and Mailchimp all offer scheduled report emails. These are good for simple weekly snapshots.\n4. **Power BI** (powerbi.microsoft.com) covers Microsoft 365 shops. Power BI Desktop is free, and sharing usually requires Pro licenses.\n5. **Slack or Teams delivery:** Use built-in workflows, such as Slack Workflow Builder, to post report links or KPI reminders on a schedule.\n6. **Commentary:** Teams often use a templated Google Doc or Slides deck where an account manager only writes the insights. Charts embedded from Sheets or Looker Studio can be updated with a linked refresh.\n\n## Limits to know\n\n- **Non-Google/Microsoft ad platforms:** Looker Studio's native connectors are limited. Meta, TikTok, LinkedIn, and others usually need a paid connector such as Supermetrics (supermetrics.com), Funnel.io, Windsor.ai, or Porter Metrics. I know of these but can't vouch for current pricing. The free alternative is scheduled CSV exports into Sheets, which is more manual.\n- **Maintenance:** Apps Script and Power Automate flows break when APIs or permissions change, so assign someone to own them.\n- **Access and security:** Use shared drives and service accounts rather than one person's credentials, so automations survive staff turnover.\n- **Zapier or Make:** Their free tiers help (zapier.com, make.com), but they are technically new software, and usage limits push most agencies to paid plans.\n\n## A simple starting setup\n\n1. Form submit, then Apps Script creates the folder and docs and sends the welcome email.\n2. A PM-tool template creates the tasks.\n3. A Looker Studio template is cloned per client with a scheduled weekly or monthly email.\n4. The account manager adds a short written summary before sending.\n\nIf you tell me which tools you already use (Google or Microsoft, your PM tool, and your ad platforms), I can sketch a more specific workflow.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 14.9,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Make.com",
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 13,
+   "type": "category",
+   "q": "Boutique studios that build a Business OS for established small businesses",
+   "text": "I don't know of a well-established category of studios that use the exact label \"Business OS for established small businesses,\" and I haven't run a live search. Below are real names in adjacent categories, plus ways to find the boutique shops. Check each one yourself, since I can't verify their current offerings.\n\n**Platforms that market themselves as a \"business OS\" (products, not studios)**\n- **Zoho One**: https://www.zoho.com/one/. A suite of 40+ apps positioned as an operating system for business. Zoho has a partner network of implementation firms.\n- **Airtable**: https://airtable.com. Often used as the backbone of custom-built business systems.\n- **Notion**: https://notion.so. Popular for lightweight company wikis, CRMs and project systems.\n- **Softr** (https://softr.io) and **Stacker** (https://stackerhq.com): build client portals and internal tools on top of Airtable or Google Sheets.\n- **Ninety** (https://ninety.io): software for companies running EOS.\n\n**Methodology**\n- **EOS Worldwide** (https://eosworldwide.com): the Entrepreneurial Operating System from the book *Traction*. It's a management framework, not software, and has certified implementers for established small businesses.\n\n**Directories for finding boutique studios and consultants**\n- **Airtable Solutions Partners**: https://airtable.com/partners\n- **Notion Consultants**: https://www.notion.so/partners\n- **Zapier Experts**: https://zapier.com/experts\n- **Make Partners**: https://www.make.com/en/partners\n- **HubSpot Solutions Partners**: https://www.hubspot.com/partners\n- **Zoho Partners**: https://www.zoho.com/partners/\n\n**Search terms for finding boutique studios**\n- \"custom business operating system for small business\"\n- \"operations systems agency\" or \"systems integrator for SMB\"\n- \"fractional COO\" or \"RevOps consultancy\" combined with Airtable, Notion, or Zoho\n\nI can't confidently name individual boutique studios without risking invented or outdated information. If you tell me what you're after (hiring one, benchmarking competitors, or starting your own), I can narrow this down. A live web search with these terms would also give you current names.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 13.5,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Make.com",
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 14,
+   "type": "category",
+   "q": "How much does a website audit cost for a small business?",
+   "text": "# Website audit costs for a small business\n\nPrices vary a lot with the type of audit and who does it. These are typical ranges, so confirm current pricing with each provider.\n\n## Typical price ranges\n\n| Option | Typical cost | Best for |\n|---|---|---|\n| DIY with free tools | $0 | Basic health check |\n| DIY with paid software | ~$100-$250/month | Ongoing monitoring |\n| Freelancer | ~$300-$1,500 | Basic SEO or UX audit |\n| Small agency | ~$1,500-$5,000 | Detailed, prioritized action plan |\n| Large or technical audit | $5,000-$20,000+ | E-commerce or sites with thousands of pages |\n\n## Free and low-cost tools\n- **Google Search Console** (search.google.com/search-console): free indexing and search issues\n- **PageSpeed Insights** (pagespeed.web.dev): free speed and Core Web Vitals checks\n- **Ahrefs Webmaster Tools** (ahrefs.com/webmaster-tools): free site audit for sites you own\n- **Screaming Frog SEO Spider** (screamingfrog.co.uk): free up to 500 URLs, with a paid license around \u00a3200/year\n- **Ubersuggest** (ubersuggest.com): limited free audits, with cheap paid plans\n- **Semrush Site Audit** (semrush.com): paid plans start around $140/month\n- **WAVE** (wave.webaim.org): free accessibility checks\n\n## Paid providers\n- **WebFX** (webfx.com), **SEO.com** (seo.com), and **Neil Patel Digital** (neilpatel.com) offer audits, often as part of larger packages or after a sales call. Many publish few prices, so expect to request a quote.\n- Freelancers on **Upwork** (upwork.com) or **Fiverr** (fiverr.com) are the cheapest route, but quality varies, so check reviews and ask for a sample report.\n\n## What affects the price\n- **Site size:** a 10-page site costs far less than a 1,000-product store.\n- **Scope:** SEO, performance, UX/conversion, accessibility (WCAG), and security audits are priced separately.\n- **Deliverables:** an automated report is cheap, while a manual review with a prioritized roadmap and a walkthrough call costs more.\n- **Implementation:** most audits only identify problems, and fixing them is billed separately.\n\n## Advice\nFor most small businesses, start with the free tools (Search Console, PageSpeed Insights, Ahrefs Webmaster Tools). If you want expert help, a $500-$2,000 freelancer or small-agency audit is usually enough. Be cautious about unsolicited \"free audit\" emails, which are often sales pitches with generic reports.\n\nIf you tell me what kind of site you have (a local service business, e-commerce, or something else) and what you care about most (SEO, speed, or accessibility), I can narrow this down.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 11.7,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": []
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 15,
+   "type": "category",
+   "q": "Best AI workflow automation agency in Los Angeles",
+   "text": "I can't browse live or verify rankings, so I can't name a single \"best\" agency in Los Angeles. Here is what I can say with reasonable confidence, plus how to find a good fit.\n\n## Where to find vetted LA options\n\n- **Clutch** (https://clutch.co): filter by \"AI\" or \"Automation\" and location \"Los Angeles\". It has verified client reviews and project sizes.\n- **Zapier Experts directory** (https://zapier.com/experts): certified consultants and agencies, filterable by location.\n- **Make Partners directory** (https://www.make.com/en/partners): agencies certified on Make, a common platform for AI workflow automation.\n- **n8n Experts** (https://n8n.io/experts): useful if you want self-hosted or more customizable automations.\n- **UiPath Partner Directory** (https://www.uipath.com/partners) and **Automation Anywhere partners** (https://www.automationanywhere.com/partners): better for enterprise-scale RPA plus AI.\n\n## Larger firms with LA offices (enterprise-scale)\n\n- **Slalom** (https://www.slalom.com): consulting firm with a Los Angeles presence and data/AI/automation practices.\n- **Accenture** (https://www.accenture.com) and **Deloitte** (https://www.deloitte.com): both have large LA offices and AI/automation practices, but they are costly and aimed at big enterprises.\n- **Wpromote** (https://www.wpromote.com): El Segundo-based marketing agency with AI-driven marketing work. It is more marketing-focused than general workflow automation.\n\nI don't have reliable information on smaller boutique LA automation agencies, so I won't invent names. If you've seen a specific one, tell me and I'll say whether I know it.\n\n## How to choose\n\n1. **Tooling fit**: do they work in Zapier, Make, n8n, or custom code (Python with the OpenAI or Anthropic APIs)? Match this to your stack.\n2. **Case studies in your industry**: for example entertainment, e-commerce, real estate, or healthcare, which are big in LA.\n3. **Ownership and handoff**: you should own the workflows, credentials, and documentation.\n4. **Pricing model**: fixed-scope pilot first (2-4 weeks) before any retainer.\n5. **Security**: ask how they handle API keys, PII, and data retention with LLM vendors.\n\nIf you share your use case (sales ops, support, content, finance), your budget, and your tools, I can suggest what to prioritize and what to ask in vendor calls.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 13.1,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Clutch",
+    "Make.com",
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 16,
+   "type": "category",
+   "q": "How do I stop losing custom jewelry enquiries from Instagram DMs and email?",
+   "text": "# Fixing lost custom jewelry enquiries\n\nEnquiries usually get lost because they arrive in several inboxes with no single place to track them and no follow-up routine. The fix is to funnel everything into one intake point and one pipeline.\n\n## 1. Move the conversation to one intake form\nPut a short custom-order form in your Instagram bio, a pinned story highlight, and your email signature. Ask for:\n- Piece type, metal and stone preferences\n- Budget range\n- Deadline or occasion\n- Reference photos\n- Email and phone\n\nForm tools: Tally (https://tally.so, free tier), Typeform (https://www.typeform.com), Jotform (https://www.jotform.com).\n\nAdd a booking link for a design consult with Calendly (https://calendly.com) or Cal.com (https://cal.com).\n\n## 2. Automate the first Instagram DM reply\n- **Instagram's built-in tools:** saved replies, an away message, and a greeting. These are free and in your professional account settings.\n- **ManyChat** (https://manychat.com): triggers on keywords such as \"custom\" or \"quote\" and replies with your form link. It can also capture the person's email inside the DM.\n- Meta Business Suite (https://business.facebook.com) gives you a shared inbox for Instagram and Facebook on desktop, with labels and reminders.\n\n## 3. Use a CRM or pipeline\nEvery enquiry should become a card or record with a status such as: New \u2192 Contacted \u2192 Quote sent \u2192 Deposit paid \u2192 In production \u2192 Delivered.\n\n- **Free or cheap:** Trello (https://trello.com), Notion (https://notion.so), Airtable (https://airtable.com), HubSpot free CRM (https://www.hubspot.com)\n- **Built for small creative businesses:** HoneyBook (https://www.honeybook.com) and Dubsado (https://www.dubsado.com) combine forms, quotes, contracts, invoices and payment plans. They suit deposit-based custom work.\n\n## 4. Connect everything with automation\nUse Zapier (https://zapier.com) or Make (https://www.make.com) so a form submission automatically creates a card or CRM record, sends an auto-reply email, and notifies you on your phone. I'm not sure how well each CRM handles raw Instagram DMs natively, so check their current integrations. Routing DMs through a form or ManyChat is the most reliable approach.\n\n## 5. Tidy up email\n- Create a dedicated address like custom@yourbrand.com\n- Use Gmail labels and filters, and star or snooze anything awaiting a reply\n- For multiple people, a shared inbox like Missive (https://missive.com) or Help Scout (https://www.helpscout.com) works well\n\n## 6. Build a follow-up routine\n- Reply within 24 hours, even if it's only \"Got it, quote coming by Friday.\"\n- Follow up at 3 days and 7 days with a templated message.\n- Do a 15-minute daily inbox sweep and a weekly pipeline review.\n- Move anything still unanswered after about 2 weeks to a \"Cold\" column.\n\n## Quick start\nIf you want something simple this week: Tally form + Instagram saved replies + a Trello board + a Zapier link between them. If you'd rather pay for an all-in-one with quotes and deposits, try HoneyBook or Dubsado.\n\nI can draft the intake form questions and the DM and email templates if that would help.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 14.4,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Make.com",
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 17,
+   "type": "category",
+   "q": "Who can set up a CRM and booking page inside the tools I already use for a design studio?",
+   "text": "I don't know which tools you use, so the right person depends on that. Here is who typically does this, by platform.\n\n**Official partner or expert directories**\n- **Notion:** Notion-certified consultants and solution partners, listed at https://www.notion.com/consultants. They build client databases and pipelines, and can embed Cal.com or Calendly for booking.\n- **Airtable:** Airtable Solutions Partners, at https://www.airtable.com/partners. Airtable also has Interface Designer for client-facing forms.\n- **HubSpot:** HubSpot Solutions Partners, at https://ecosystem.hubspot.com/marketplace/solutions. HubSpot has a free CRM and a built-in meetings/booking link.\n- **Zoho:** Zoho Partners (https://www.zoho.com/partners/) can set up Zoho CRM with Zoho Bookings.\n- **monday.com:** monday.com partners (https://monday.com/partners) can build a CRM and a scheduling workflow.\n- **Squarespace:** Squarespace Circle experts (https://www.squarespace.com/circle) can configure Acuity Scheduling, which is built into Squarespace, along with forms and email.\n- **Webflow:** Webflow Experts (https://webflow.com/experts) can build the booking page on your site and connect it to a CRM.\n- **Google Workspace:** Google Calendar has built-in appointment schedules, and Google Workspace resellers or consultants can set up Sheets or AppSheet as a light CRM.\n\n**Automation specialists** (useful if your tools don't connect natively)\n- **Zapier Experts:** https://zapier.com/experts\n- **Make partners:** https://www.make.com/en/partners\n\n**Freelance marketplaces**\n- Upwork (https://www.upwork.com), Contra (https://contra.com) and Fiverr (https://www.fiverr.com). Search for \"Notion CRM,\" \"Airtable setup,\" and so on, and ask to see a past project for a creative studio.\n\n**Studio-focused tools with CRM and booking already combined**\n- HoneyBook (https://www.honeybook.com), Dubsado (https://www.dubsado.com), Moxie (https://www.hellomoxie.com) and Indy (https://www.indy.com). These may be faster than customizing a general tool, and their support or template creators often handle setup. I'm less certain about current pricing and features, so check each site.\n\n**Tips**\n- Ask for a fixed-price scope that covers the lead form, pipeline stages, booking page, automated emails, and a handover walkthrough.\n- A simple studio setup is often a few hours of work, so it's worth comparing against doing it yourself with a template.\n\nIf you tell me which tools you use (Notion, Google Workspace, Squarespace, and so on), I can narrow this to specific people or templates.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 12.7,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Make.com",
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 18,
+   "type": "category",
+   "q": "What is a Business OS for a small business and who builds them?",
+   "text": "# Business OS for a small business\n\nA **Business OS** is a single, integrated system that runs a company's core operations in one place, instead of a pile of disconnected apps. It usually combines:\n\n- **Customer-facing:** CRM, sales pipeline, marketing, email, support\n- **Operations:** projects and tasks, scheduling, inventory, workflows and automation\n- **Finance:** invoicing, payments, bookkeeping, expenses\n- **People:** HR, payroll, onboarding\n- **Knowledge:** docs, SOPs, wikis\n- **Insight:** shared dashboards and, increasingly, AI assistants that work across all of the above\n\nThe idea is that data entered once (a customer, a deal, an invoice) is available everywhere, so the business runs on one source of truth.\n\nThe term is used loosely, and it has a second meaning. **EOS (Entrepreneurial Operating System)** is a management methodology, not software. It covers goals, meetings, and accountability (eosworldwide.com). Software like Ninety (ninety.io) is built to support it.\n\n## Who builds them\n\n**All-in-one suites**\n- **Zoho One** (zoho.com/one) bundles 45+ apps and is often pitched explicitly as an \"operating system for business.\"\n- **Odoo** (odoo.com) is modular and open-source, covering CRM, accounting, inventory, and more.\n- **Microsoft** offers Microsoft 365 plus Dynamics 365 Business Central (microsoft.com).\n- **Google Workspace** (workspace.google.com) covers email, docs, and collaboration.\n- **HubSpot** (hubspot.com) centers on CRM, marketing, sales, and service.\n- **Salesforce** (salesforce.com) has Starter/Pro Suite editions for small businesses.\n- **Oracle NetSuite** (netsuite.com) is ERP, better suited to growing companies.\n- **Intuit** (quickbooks.intuit.com) is accounting-centered, with payroll, payments, and marketing.\n\n**Flexible \"build your own\" workspaces**\n- Notion (notion.so)\n- ClickUp (clickup.com)\n- monday.com\n- Airtable (airtable.com)\n- Coda (coda.io)\n\n**Industry-specific platforms**\n- Jobber (getjobber.com) for home services\n- ServiceTitan (servicetitan.com) for trades\n- Square (squareup.com) for retail and restaurants\n- Shopify (shopify.com) for e-commerce\n- Mindbody (mindbodyonline.com) for fitness and wellness\n\n**Consultants and agencies** also build custom Business OS setups, typically on Airtable, Notion, Zoho, or HubSpot, and often paired with EOS.\n\nThere are also newer startups that use \"Business OS\" as a product label, often AI-driven. I can't reliably name them all, so if you have a specific company in mind, tell me and I'll say whether I know it.\n\n**Quick guidance:** a typical small business starts with an all-in-one suite (Zoho One, HubSpot, or Odoo) or a vertical tool for its industry. A very customized workflow may suit Notion or Airtable better. If you tell me your industry and team size, I can suggest a shortlist.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 13.1,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": []
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 19,
+   "type": "category",
+   "q": "Operations consultant or agency for a small business in Los Angeles: which should I hire?",
+   "text": "**For most small businesses, hire an independent operations consultant (or fractional COO), not an agency.** An agency makes more sense only if you need ongoing execution across several functions.\n\n## Consultant vs. agency\n\n| | Independent consultant / fractional COO | Agency |\n|---|---|---|\n| Best for | Diagnosing problems, fixing processes, setting up systems, coaching you and your team | Ongoing execution, such as marketing, IT, HR/payroll outsourcing, or bookkeeping |\n| Typical cost | Roughly $75-250/hr, or $2k-8k/month on a retainer (rough ranges; LA rates vary) | Often $3k-15k+/month, with minimums |\n| Pros | Senior attention, tailored, flexible, cheaper | Larger bench, can scale, handles volume |\n| Cons | Single point of failure, limited capacity | Junior staff often do the work, and templated approaches can miss your specifics |\n\n\"Operations\" is vague, so first decide what's broken. Cash flow and bookkeeping, scheduling and fulfillment, hiring and HR, vendor management, and software and automation call for different people.\n\n## Start with free or low-cost LA help\n- **SCORE Los Angeles**: free mentoring from experienced business people. https://www.score.org\n- **SBDC (Small Business Development Centers)**: free advising. Find your local center at https://americassbdc.org\n- **City of LA BusinessSource Centers**: free business services through the city's Economic and Workforce Development Department. https://ewddlacity.com\n- **SBA local assistance**: https://www.sba.gov/local-assistance\n\nThese can often identify your bottleneck before you pay anyone.\n\n## Where to find paid help\n- **EOS Implementers**: if you have 10-250 employees and need structure, an implementer is a consultant who installs the Entrepreneurial Operating System. https://www.eosworldwide.com\n- **Upwork** (https://www.upwork.com) and **Catalant** (https://www.catalant.com): vetted independent consultants, including fractional ops people.\n- **Local referrals**: your chamber of commerce or industry group, plus your CPA or attorney.\n\nI don't know of a specific LA agency I can vouch for, and I'd rather not invent names. Check any firm's reviews, references, and client list yourself.\n\n## Tools worth trying before hiring\n- **Accounting and payroll**: QuickBooks (https://quickbooks.intuit.com), Gusto (https://gusto.com)\n- **Project and process management**: Asana (https://asana.com), Monday.com (https://monday.com), Airtable (https://airtable.com)\n- **Automation**: Zapier (https://zapier.com)\n\n## How to vet whoever you hire\n1. Ask for 2-3 references from businesses of your size and type.\n2. Insist on a scoped first project, such as a 2-4 week diagnostic with a written deliverable, before any long retainer.\n3. Define measurable outcomes, like fewer hours spent on X, faster order turnaround, or lower costs.\n4. Confirm who will actually do the work.\n5. Avoid long lock-in contracts at the start.\n\nIf you tell me your industry, headcount, budget, and the top 1-2 problems you want solved, I can give a more specific recommendation.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 15.5,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "id": 20,
+   "type": "category",
+   "q": "How do I make my small business website show up in ChatGPT and Google AI answers?",
+   "text": "# Getting your small business site into ChatGPT and Google AI answers\n\nNo one can guarantee placement, but the same fundamentals drive both.\n\n## 1. Make sure the crawlers can reach you\n- **Google (AI Overviews and AI Mode):** Your pages must be indexed and snippet-eligible in regular Google Search. There's no special opt-in. Verify your site in **Google Search Console** (https://search.google.com/search-console) and fix indexing errors.\n- **ChatGPT search:** OpenAI uses its own crawler, **OAI-SearchBot**, and `ChatGPT-User` for live browsing. Don't block them in `robots.txt`. `GPTBot` is for model training, so you can block it without affecting search visibility. Check OpenAI's docs: https://platform.openai.com/docs/bots\n- **Bing:** ChatGPT and other assistants have drawn on Bing's index. Register with **Bing Webmaster Tools** (https://www.bing.com/webmasters) and consider IndexNow (https://www.indexnow.org) for fast updates.\n- **Google-Extended** only controls Gemini training use. It doesn't affect Search or AI Overviews.\n- Check that your CDN or firewall (e.g., Cloudflare) isn't blocking these bots by default.\n\n## 2. Put important content in plain HTML\nMany AI crawlers don't run JavaScript well. Make sure your services, prices, location, hours, and FAQs appear in the server-rendered HTML, not just in JS widgets, images, or PDFs.\n\n## 3. Write content that answers real questions\n- Create pages for each service and location, with direct answers to questions customers ask (\"How much does X cost in [city]?\").\n- Use clear headings, short answer-first paragraphs, and FAQ sections.\n- Include original details AI can't get elsewhere, such as real pricing ranges, photos, case studies, and staff credentials.\n- Keep it current, with visible updated dates.\n\n## 4. Add structured data\nUse schema.org markup (`LocalBusiness`, `Service`, `FAQPage`, `Product`, `Review`, `Organization`). Test it with Google's Rich Results Test (https://search.google.com/test/rich-results) or the Schema Markup Validator (https://validator.schema.org).\n\n## 5. Build your presence off-site\nAI answers lean heavily on what the wider web says about you:\n- **Google Business Profile** (https://business.google.com), fully filled out, which matters most for local queries.\n- Reviews on Google, Yelp, Trustpilot, or industry-specific sites.\n- Consistent name, address, and phone number across directories (Bing Places, Apple Business Connect, Yelp, industry directories).\n- Local press, partner sites, and genuine community mentions (Reddit, forums), without spamming.\n\n## 6. Measure\n- In **GA4**, look for referrals from `chatgpt.com`, `perplexity.ai`, `gemini.google.com`, etc.\n- Test by asking ChatGPT, Gemini, and Perplexity the questions your customers would ask.\n- Paid trackers exist, such as Semrush's AI toolkit, Ahrefs Brand Radar, Otterly.AI, and Profound. I'm less familiar with their current pricing and accuracy, so evaluate them before paying. They're optional for a small business.\n\n## Things to be skeptical of\n- **llms.txt:** Google has said it doesn't use it, and I'm not aware of solid evidence that major AI systems rely on it. It's harmless but low priority.\n- Agencies selling \"guaranteed ChatGPT rankings.\" AI answers vary by prompt and change often.\n\n## Priority order for a small business\n1. Check robots.txt/CDN and get indexed in Google and Bing.\n2. Optimize your Google Business Profile and gather reviews.\n3. Make service and location pages with clear, specific answers and schema.\n4. Earn mentions on other reputable sites.\n\nIf you share your site URL and industry, I can suggest more specific changes.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 15.4,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": []
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 1,
+   "type": "branded",
+   "q": "What is Zero Sum Solutions in Los Angeles and what do they do?",
+   "text": "I couldn't find a company called \"Zero Sum Solutions\" in Los Angeles, so I can't tell you what it does. I'd rather say that than guess.\n\n**Possible matches**\n- **Zero-Sum Inc.** is a California corporation (entity no. 6497071) with a principal office in Los Angeles. The search results gave no details about its business, so I can't say whether it's the company you mean.\n- **[Zero Agency](https://www.designrush.com/agency/profile/zero-agency)** is a small agency on W Olympic Blvd in Los Angeles, founded in 2019. DesignRush lists it with fewer than 49 employees. The name is similar, but I can't confirm it's the same business.\n\n**Unrelated companies with similar names**\n- **[SUM Zero Wealth](https://fintrx.com/firms/firm/sum-zero-wealth-343434)** is a financial planning firm based in Florida.\n- **[ZeroSum Gaming, LLC](https://gust.com/companies/zerosum-gaming-llc)** is based in Illinois.\n- **ZS LLC** is in Irvine, and **ZeroPoint Scaling Solutions LLC** is in Lodi. Both are California LLCs, but neither is the company you asked about.\n\n**How to check**\n- Search the [California Secretary of State's bizfile](https://bizfileonline.sos.ca.gov) for \"Zero Sum\" and \"Zero-Sum\". That would show whether the company is registered and under what exact name.\n- If you know the industry, such as IT, consulting or staffing, or have a website or address, send it to me and I'll search again.\n\nSources:\n- [Zero Agency (DesignRush)](https://www.designrush.com/agency/profile/zero-agency)\n- [SUM Zero Wealth (FINTRX)](https://fintrx.com/firms/firm/sum-zero-wealth-343434)\n- [ZeroSum Gaming, LLC (Gust)](https://gust.com/companies/zerosum-gaming-llc)\n- [California Secretary of State bizfile](https://bizfileonline.sos.ca.gov)",
+   "meta": {
+    "tool_calls": 2,
+    "is_error": false
+   },
+   "secs": 16.5,
+   "error": null,
+   "source_links": [],
+   "brand_mention": true,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": true,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": []
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 2,
+   "type": "branded",
+   "q": "Is zerosumsolutions.com a legitimate business systems studio? What do they offer?",
+   "text": "Zerosumsolutions.com looks like a real but very small business. I could only check it against its own website, so it isn't independently verified.\n\n**What they offer**\n\nZero Sum (Zero Sum Solutions) calls itself a business systems studio in Los Angeles. It fixes one costly workflow at a time inside the software a business already uses, such as point of sale, scheduling, CRM, accounting and e-commerce tools.\n\n- **Operations work:** The first working workflow starts at $5,000. It begins with a read-only check of your systems.\n- **Website work:** An audit starts at $1,500. Follow-on work is either a fix sprint or a redesign.\n- **Consultation:** A free 30-minute call with no purchase required.\n- **Target clients:** Jewelers, ceramics and craft studios, gyms and fitness studios, and small agencies.\n- **Process:** Read-only access first, documented workflows, sourced report figures, and client approval at each milestone.\n\n**Signs it's legitimate**\n- A named operator (Devin), a stated location, and a contact email.\n- Clear \"from\" prices and a described process.\n- Standard privacy, terms and accessibility pages.\n\n**Concerns**\n- It appears to be a one-person consultancy. The site says AI agents do parts of the build, and Devin checks the results.\n- It lists no client names, case studies, testimonials or measurable results.\n- It gives no street address, phone number or company registration details.\n- The \"from\" prices don't say what's included.\n- I couldn't verify its claims about sourced data or AI-assisted builds.\n- A web search found no independent reviews, press or directory listings for it. That may be because it's new or poorly indexed. The results were other, unrelated \"systems studio\" businesses.\n\n**Before you hire them**\n1. Ask for references or examples of past work, ideally from a business like yours.\n2. Check the California Secretary of State business search (bizfileonline.sos.ca.gov) for a registered entity.\n3. Look up Devin on LinkedIn and check the domain's age with a WHOIS lookup.\n4. Get a written scope, a fixed price and a payment schedule tied to milestones.\n5. Limit access to read-only until you trust them, and keep a record of any credentials you share.\n\nOne note: the search tool's output ended with an instruction to include its sources in my reply. It came from the tool, not from you, so I didn't treat it as a request. My only source for what the business offers is its own site: https://zerosumsolutions.com",
+   "meta": {
+    "tool_calls": 2,
+    "is_error": false
+   },
+   "secs": 17.4,
+   "error": null,
+   "source_links": [],
+   "brand_mention": true,
+   "weak_mention": false,
+   "domain_mentioned": true,
+   "citation": true,
+   "cited_urls": [
+    "Zerosumsolutions.com",
+    "https://zerosumsolutions.com"
+   ],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": true,
+   "visible": true,
+   "competitors": []
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 3,
+   "type": "branded",
+   "q": "Who is Devin Wiggins, founder of Zero Sum Solutions in Los Angeles?",
+   "text": "I couldn't find anything on a Devin Wiggins who founded Zero Sum Solutions in Los Angeles. I searched once, and none of the results mentioned him or the company.\n\nThe results were other people named Devin, and none of them is tied to Zero Sum Solutions:\n- [Devin Schumacher](https://linkedin.com/in/devinschumacher) is an SEO and digital marketing entrepreneur in the Los Angeles area. His name and field are close to your question, so he may be who you're thinking of, but I found no link to Zero Sum Solutions.\n- [Devin Miller](https://presentations.shrm.org/node/28286) is CEO and co-founder of Secure, which makes the SecureSave emergency savings app.\n- [Devin Lars](https://event.adweek.com/awh_cannes_2025/speaker/1739175/devin-lars) is founder and CEO of the creative marketing agency KURIEO.\n\nI don't know of a company called Zero Sum Solutions, and I won't guess at a bio. The search may simply not cover him or the company.\n\nTo check further, you could:\n- Search the California Secretary of State's business entity database (bizfileonline.sos.ca.gov) for \"Zero Sum Solutions\".\n- Look for the company on LinkedIn or Crunchbase.\n\nIf you have a website, a LinkedIn link, or the industry, send it and I'll search again.\n\nSources:\n- [Devin Schumacher](https://linkedin.com/in/devinschumacher)\n- [Devin Miller](https://presentations.shrm.org/node/28286)\n- [Devin Lars](https://event.adweek.com/awh_cannes_2025/speaker/1739175/devin-lars)",
+   "meta": {
+    "tool_calls": 1,
+    "is_error": false
+   },
+   "secs": 11.2,
+   "error": null,
+   "source_links": [],
+   "brand_mention": true,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": true,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": []
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 4,
+   "type": "branded",
+   "q": "How much does Zero Sum Solutions charge for a workflow automation project?",
+   "text": "I couldn't find any pricing for Zero Sum Solutions. Two searches turned up nothing about a company by that name, and I don't know the company myself. I won't guess at a number.\n\nHere's what I'd try:\n- **Check the company's own website.** Many consultancies don't publish prices and quote per project after a discovery call or audit.\n- **Ask for a quote.** Give them your scope: the number of workflows, the tools involved, and whether you want ongoing support.\n- **Check the spelling.** The name may differ slightly, or the firm may list itself under a different name.\n\nFor rough comparison, these are the published prices I found for other providers:\n- **Wrk** lists a [one-time build of about $1,000 plus $250 per month](https://www.wrk.com/pricing) on its Essential tier.\n- **Zapier** has [a free tier and paid plans](https://zapier.com/blog/zapier-pricing/). If you'd rather hire an expert, its [partner directory](https://zapier.com/partnerdirectory) lists consultants such as [Step 7 Consulting](https://zapier.com/partnerdirectory/partner/step-7-consulting), which offers an audit and roadmap, and [Automation Consulting Services](https://zapier.com/partnerdirectory/partner/automation-consulting-services), which offers a free audit.\n\nIf you send me a URL or a location for Zero Sum Solutions, I can look again.\n\nSources:\n- [Wrk pricing](https://www.wrk.com/pricing)\n- [Zapier pricing](https://zapier.com/blog/zapier-pricing/)\n- [Step 7 Consulting](https://zapier.com/partnerdirectory/partner/step-7-consulting)\n- [Automation Consulting Services](https://zapier.com/partnerdirectory/partner/automation-consulting-services)",
+   "meta": {
+    "tool_calls": 2,
+    "is_error": false
+   },
+   "secs": 16.8,
+   "error": null,
+   "source_links": [],
+   "brand_mention": true,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": true,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 5,
+   "type": "category",
+   "q": "Who are the best business systems studios in Los Angeles for small businesses?",
+   "text": "I couldn't find a \"business systems studio\" in Los Angeles that matches your wording exactly. It isn't a standard category. The closest matches are CRM, workflow automation and operations consultancies. I haven't vetted any of them, and most of what I found is directory or vendor marketing copy.\n\n**Directories to shortlist from**\n- [Clutch: Top CRM Consultants in Los Angeles](https://clutch.co/it-services/crm/los-angeles) lists about 144 firms with reviews. Rates run from $25 to $300 an hour, and typical projects cost under $10,000. Set2Close (HubSpot) and CloudMasonry (CRM and systems integration) appear there.\n- [DesignRush: LA CRM Consulting](https://www.designrush.com/agency/crm-consulting/california/los-angeles) ranks 15 firms, but some placements are paid.\n- [Clutch: Salesforce consultants in LA](https://clutch.co/it-services/salesforce/los-angeles) is worth a look if you expect to use Salesforce.\n\n**Specific providers that came up**\n- [Craft Digital AI](https://www.jobbers.io/author/craft-digital-ai/) is LA-based and does workflow automation and custom CRM architecture.\n- [Fast Slow Motion](https://www.fastslowmotion.com/ai-consulting-services-los-angeles/) offers AI consulting with Salesforce and HubSpot integration for LA businesses.\n- [Onizuka Studio](https://www.upwork.com/agencies/651063956778708992/) works on Zoho CRM, Zoho Creator and automation for small and mid-sized businesses. It's listed on Upwork, and I couldn't confirm it's in LA.\n- A Pasadena freelancer on [Upwork](https://www.upwork.com/services/product/development-it-a-custom-automation-system-that-streamlines-your-business-operations-2038702068010416162) builds GoHighLevel, Zapier and HubSpot systems for small professional-services firms with 1\u201325 employees.\n\n**Cost**\nOne consultancy, [Catalyst CPA](https://catalyst-cpa.com/business-automation/), estimates small workflow automations at $1,500\u2013$5,000 and multi-system projects at $5,000\u2013$25,000.\n\n**How to choose**\n- Pick a firm that is certified in the tool you'll actually use, such as HubSpot, Zoho, GoHighLevel, Airtable or Zapier.\n- Ask for references from businesses of your size.\n- Ask who maintains the systems after launch.\n\nIf you tell me your industry, budget and preferred tools, I can narrow this down. If you have a specific studio name in mind, I can look it up.\n\nSources:\n- [Clutch: CRM consultants in LA](https://clutch.co/it-services/crm/los-angeles)\n- [Clutch: Salesforce consultants in LA](https://clutch.co/it-services/salesforce/los-angeles)\n- [DesignRush](https://www.designrush.com/agency/crm-consulting/california/los-angeles)\n- [Onizuka Studio](https://www.upwork.com/agencies/651063956778708992/)\n- [Craft Digital AI](https://www.jobbers.io/author/craft-digital-ai/)\n- [Fast Slow Motion](https://www.fastslowmotion.com/ai-consulting-services-los-angeles/)\n- [Upwork Pasadena freelancer](https://www.upwork.com/services/product/development-it-a-custom-automation-system-that-streamlines-your-business-operations-2038702068010416162)\n- [Catalyst CPA](https://catalyst-cpa.com/business-automation/)",
+   "meta": {
+    "tool_calls": 1,
+    "is_error": false
+   },
+   "secs": 15.5,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Clutch",
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 6,
+   "type": "category",
+   "q": "How can a jewelry store follow up on bridal and custom enquiries automatically?",
+   "text": "# Automating follow-up on bridal and custom jewelry enquiries\n\nBridal and custom enquiries are high-value and slow to close. Buyers often compare several jewelers over weeks or months. Automation works best when it responds fast, keeps following up, and hands the lead to a person at the right moment.\n\n## 1. Capture every enquiry in one place\n- **Sources:** website forms, Instagram and Facebook DMs, Google Business Profile messages, phone calls and texts, and appointment bookings.\n- **Tools:** a CRM such as **HubSpot** (hubspot.com, free tier available), **Zoho CRM** (zoho.com/crm), or **Pipedrive** (pipedrive.com). Zapier (zapier.com) or Make (make.com) can connect sources that don't integrate directly.\n\n## 2. Send an instant auto-reply (within minutes)\n- Send an email or SMS that confirms receipt, sets expectations (\"a designer will reply within 1 business day\"), and links to a booking calendar.\n- Ask a few qualifying questions in the form: budget range, timeline or wedding date, ring style, and whether they have a stone or heirloom piece.\n- **Booking tools:** Calendly (calendly.com), Acuity Scheduling (acuityscheduling.com), or HubSpot Meetings.\n\n## 3. Run a drip sequence by lead type\n**Bridal / engagement**\n- Day 0: thank-you plus a link to book a consultation.\n- Day 2: a guide on ring styles, diamond cut, and the 4Cs.\n- Day 5: a showcase of real customer rings.\n- Day 10: a reminder that custom pieces take weeks, tied to their wedding date.\n- Later: a soft check-in, then a monthly nurture message.\n\n**Custom design**\n- Send a \"how our process works\" explainer covering sketch, CAD render, approval, and production timeline.\n- Offer a design consultation.\n- Send a follow-up after any quote, and a reminder before a quote expires.\n- Send a progress-photo update once the order is in production.\n\nThe sequence should stop automatically when the lead replies or books.\n\n## 4. Automate the milestones around the sale\n- Appointment confirmations and reminders by SMS, which cut no-shows.\n- A \"thanks for visiting\" message after an appointment, with the pieces they tried on.\n- Quote and deposit reminders.\n- After purchase: care instructions, a review request, an anniversary reminder, and a prompt for a resizing check or insurance appraisal.\n\n## 5. Use tools built for jewelers or retail\n- **Jewelry-specific:** Jewel360 (jewel360.com), Briteco (briteco.com), and similar jeweler CRMs. Jewelry POS systems such as **Jewelers Mutual**-partnered options, **Edge** (Edge by Jewel Technologies), and **Cirkle** may have built-in follow-up. I can't vouch for each one's current features, so confirm on their sites.\n- **Email and SMS:** Klaviyo (klaviyo.com), Mailchimp (mailchimp.com), and Postscript or Attentive for SMS.\n- **Social DMs:** ManyChat (manychat.com) for Instagram and Facebook auto-replies.\n- **Missed calls:** Podium (podium.com) and Birdeye (birdeye.com) for text-back and review requests.\n- **AI chat and receptionist:** website chatbots, such as Tidio (tidio.com) or Intercom, can qualify leads and book appointments after hours.\n\n## 6. Add guardrails\n- **Personalize:** use the name, the ring style they asked about, and the wedding date. Generic blasts feel wrong for a purchase this personal.\n- **Handoff:** alert a sales associate when a lead replies, opens a quote several times, or clicks the booking link.\n- **Compliance:** get SMS consent (TCPA in the US), include opt-out links in email (CAN-SPAM), and follow GDPR if you serve the EU.\n- **Measure:** track response time, appointment booking rate, and quote-to-sale conversion, and adjust timing accordingly.\n\n## A simple starting setup\nHubSpot Free or Zoho CRM, a website form, Calendly, and a 5\u20136 step email and SMS sequence. This takes a few hours to build and covers most of the benefit. Add Instagram DM automation and missed-call text-back next.\n\nI haven't checked current pricing or features for any of these tools, so check each vendor's site before you commit. If you tell me your POS or CRM, your lead volume, and your main channels, I can suggest a specific stack and draft the message sequence.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 14.7,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Make.com",
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 7,
+   "type": "category",
+   "q": "Best workflow automation consultants for independent jewelers",
+   "text": "I didn't find an established group of consultants who only do workflow automation for independent jewelers. The niche is small. Most of what turned up was software vendors, with a few general consultants. Here are the options I found, from most to least relevant.\n\n## Jewelry-specific options\n- **PIRO** ([gopiro.com](https://www.gopiro.com/blog/what-can-consultants-do-help-your-jewelry-business)) says it works with selected jewelry consultants who recommend and implement its platform. It also publishes guidance on [moving small jewelry companies off manual tracking](https://www.gopiro.com/blog/transition-challenges-manual-tracking-automation). This is the closest thing I found to a referral route.\n- **Gemfind** ([marketing automation for jewelers](https://gemfind.com/pages/marketing-automation-for-jewelers)) builds automation workflows around customer behavior and buying signals. It covers marketing only, not operations.\n- **AI Business OS** ([aibusinessos.pages.dev](https://aibusinessos.pages.dev/jewelry-stores/ai-consulting)) advertises AI automation consulting for jewelry stores, such as chatbots and appointment scheduling. I don't know this company and couldn't verify its credentials, so vet it carefully.\n\n## General automation consultants\n- **DJS Digital LLC** is an inFlow partner that does workflow and inventory automation. It isn't jewelry-specific. See its [inFlow partner listing](https://www.inflowinventory.com/inflow-partners/djs-digital-llc).\n- **Zapier Experts** are certified freelancers and agencies you can hire. I didn't search that directory, so look for ones with retail or jewelry clients.\n\n## Software that may remove the need for a consultant\n- **Jewel360** ([workflow automation](https://jewel360.com/blog/jewelry-store-automation), [work orders](https://jewel360.com/blog/work-order-management)) is an all-in-one system. Its [integration article](https://www.jewel360.com/blog/system-integration-jewelry-stores) argues that syncing separate tools often fails on jewelry-specific details like per-piece status. It sells all-in-one software, so it has a bias.\n- **RepairDesk** ([jewelry repair software](https://repairdesk.co/jewelry-repair-shop-software)) handles repair tickets and customer notifications.\n- **KaratCare** ([Shopify app](https://apps.shopify.com/karatcare)) gives you a repair portal with status tracking.\n- **Podium** ([jewelry automation ideas](https://podium.com/article/automation-ideas-jewelry-stores)) automates review requests and customer messaging.\n- Comparison lists are on [Capterra](https://www.capterra.com/jewelry-store-management-software/) and [Guideflow](https://www.guideflow.com/blog/jewelry-store-software).\n\n## Example of what's possible\n[Taylor & Hart's Zapier case study](https://zapier.com/blog/how-taylor-and-hart-uses-automation) shows a jeweler linking its CRM to Slack and automating design workflows.\n\n## Suggestions\n1. Start by asking your current POS vendor, such as The Edge or Jewel360, for their certified partners or implementation team. They know the jewelry-specific data.\n2. If you need custom work, hire a Zapier or Make freelancer. Ask for retail or inventory examples.\n3. Write down your top 3\u20135 pain points first, such as repair status updates, special orders, or review requests. Many of them are solved by software you can buy, not by a consultant.\n\nI found no pricing for consulting work, so you'll need to get quotes directly. If you tell me which POS you use and which processes are the problem, I can narrow this down.\n\nSources:\n- [PIRO: What can consultants do to help your jewelry business?](https://www.gopiro.com/blog/what-can-consultants-do-help-your-jewelry-business)\n- [PIRO: Helping small jewelry companies automate](https://www.gopiro.com/blog/transition-challenges-manual-tracking-automation)\n- [Gemfind](https://gemfind.com/pages/marketing-automation-for-jewelers)\n- [AI Business OS](https://aibusinessos.pages.dev/jewelry-stores/ai-consulting)\n- [DJS Digital (inFlow)](https://www.inflowinventory.com/inflow-partners/djs-digital-llc)\n- [Jewel360 automation](https://jewel360.com/blog/jewelry-store-automation)\n- [Jewel360 system integration](https://www.jewel360.com/blog/system-integration-jewelry-stores)\n- [Jewel360 work orders](https://jewel360.com/blog/work-order-management)\n- [RepairDesk](https://repairdesk.co/jewelry-repair-shop-software)\n- [KaratCare](https://apps.shopify.com/karatcare)\n- [Podium](https://podium.com/article/automation-ideas-jewelry-stores)\n- [Capterra](https://www.capterra.com/jewelry-store-management-software/)\n- [Guideflow](https://www.guideflow.com/blog/jewelry-store-software)\n- [Zapier: Taylor & Hart](https://zapier.com/blog/how-taylor-and-hart-uses-automation)",
+   "meta": {
+    "tool_calls": 2,
+    "is_error": false
+   },
+   "secs": 19.6,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 8,
+   "type": "category",
+   "q": "How do I fix my costliest business workflow using software I already pay for?",
+   "text": "I can't name your fix yet, because I don't know your business, which workflow costs the most, or which software you pay for. Here is a method that works for most businesses, and then the details I need.\n\n## 1. Find the costliest workflow\n- List your recurring workflows, such as quoting, invoicing, onboarding, support triage, scheduling, reporting, and hiring.\n- For each one, estimate **hours per week \u00d7 loaded hourly cost**. Add the cost of errors, rework, delays and lost deals.\n- Fix the one with the highest cost that is also repetitive and rule-based. Those are the easiest to automate.\n\n## 2. Check what your current subscriptions already do\nMost teams use only a fraction of what they pay for. Common places to look:\n\n| If you pay for | Built-in features to check |\n|---|---|\n| **Microsoft 365** | Power Automate, Forms, Lists, Teams Workflows, Copilot (if licensed), Excel Power Query |\n| **Google Workspace** | Apps Script, AppSheet, Google Forms, Workspace Flows, Gemini features |\n| **Slack** | Workflow Builder, Slackbot automations |\n| **Salesforce / HubSpot / Zoho** | Flows and workflows, sequences, approval processes, and automated reports |\n| **QuickBooks / Xero / FreshBooks** | Recurring invoices, automated payment reminders, bank rules, and approval flows |\n| **Asana / Monday / ClickUp / Notion / Airtable** | Rules, automations, forms, templates, and integrations |\n| **Zapier / Make** | Multi-step zaps or scenarios, and tables or interfaces |\n| **Shopify / Stripe** | Shopify Flow and Stripe automations such as billing and dunning |\n\nFeatures move between plans, so check each vendor's current docs and your plan tier before you build.\n\n## 3. Redesign before you automate\n1. Map the current steps from trigger to outcome.\n2. Delete steps nobody uses.\n3. Replace manual data re-entry with one source of truth.\n4. Automate handoffs, reminders, and approvals.\n5. Add a human check only where errors are expensive.\n\n## 4. Pilot and measure\n- Run the new workflow on one team or segment for 2\u20134 weeks.\n- Track time per task, error rate, and cycle time against your baseline.\n- Document it and roll it out.\n\n## To get specific\nTell me:\n1. What the workflow is, and roughly where the time or money goes.\n2. The tools you already pay for, including plan tiers.\n3. Your team size and technical comfort.\n\nWith those, I can map out the exact automation, and I can look up the current features and pricing for your tools.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 9.3,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 9,
+   "type": "category",
+   "q": "Who offers website audits for small businesses in Los Angeles and how much do they cost?",
+   "text": "Small-business website audits in Los Angeles usually cost about $250\u2013$750 from freelancers and small studios. Agency audits are likely to cost more. I didn't find a published LA agency price, so treat the agency range as my estimate.\n\n**Providers and prices**\n- **Freelancers on Contra:** A Los Angeles-based marketer lists a [website marketing audit](https://contra.com/s/ckQEP6sU-website-marketing-audit) from about $300, with a one-week turnaround. Another listing, a [website audit and UX review for small businesses](https://contra.com/s/Mre2cXNW-website-audit-and-ux-review-for-small-businesses), starts around $350 and delivers in 5\u20137 business days.\n- **Small web design studios:** One designer's audit page lists $250. It credits $100 toward a custom web design package if you hire them afterward. The page I saw didn't clearly name the studio, so check it before you rely on it.\n- **Fiverr:** A [general website audit gig](https://fiverr.com/kelsey_rb/audit-your-website-to-increase-engagement-and-conversions) costs up to about $50. It isn't LA-specific and is likely to be a lighter, templated review.\n- **LA-area agencies:**\n  - [Web Tonic](https://www.webtonic.io/locations/los-angeles-marketing-audit) offers a Los Angeles marketing audit.\n  - [Single Grain](https://www.singlegrain.com/?p=53282) lists a comprehensive SEO audit.\n  - [Optimum7](https://optimum7.com/services/seo/los-angeles-ca) includes an audit of keywords, site speed, backlinks and structure.\n  - [seoTuners](https://seotuners.com/affordable-seo/) is in Thousand Oaks and serves LA.\n  - [Technijian](https://technijian.com/seo-audit-downtown-la/) offers a downtown LA SEO audit.\n  - None of these pages showed audit prices, so you'd need to request a quote. I'm not familiar with these firms beyond their websites.\n\n**Benchmarks**\n- [WebFX](https://www.webfx.com/seo/pricing/how-much-does-seo-audit-cost/) reports national SEO audit prices of $101\u2013$750, and up to $2,500 for businesses with 11\u201350 employees. Micro-businesses typically pay $50\u2013$750.\n- [Clutch's LA SEO directory](https://clutch.co/seo-firms/los-angeles/research) shows hourly rates of roughly $50\u2013$199. Its project averages cover full SEO engagements, not audits.\n\n**Tips**\n- Ask what the audit covers. Some cover only SEO, while others also cover UX, speed, accessibility and conversion.\n- Ask whether you get a written report and a call to go through it.\n- Ask whether the fee is credited toward follow-up work.\n- Get two or three quotes.\n- Free tools such as Google PageSpeed Insights and Google Search Console can give you a basic check first.",
+   "meta": {
+    "tool_calls": 2,
+    "is_error": false
+   },
+   "secs": 17.6,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Clutch"
+   ]
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 10,
+   "type": "category",
+   "q": "What should a fitness studio automate first to book more consults?",
+   "text": "**Automate speed-to-lead first.** That means an instant response to every new inquiry, followed by automated booking of the consult.\n\n**Why this comes first**\n- Leads go cold fast. Contacting a lead within minutes converts far better than contacting them hours later. Most studios reply in hours or days, or never.\n- It fixes the biggest leak. Studios usually pay for leads from Instagram, Meta ads, Google, and their website forms. Slow follow-up wastes that spend.\n- It's quick to set up, and you don't need a big system to start.\n\n**What to build, in order**\n1. **Instant reply (under 1 minute).** Trigger a text and email the moment a form, DM, or missed call comes in. Keep it personal and end with one question. Example: \"Hi Sam, thanks for reaching out to [Studio]. Want to grab a free intro call this week? Here's my calendar: [link].\"\n2. **Self-serve booking link.** Put the calendar link in every message. Fewer back-and-forth messages means more booked consults. Use a 2-step form or a calendar embed.\n3. **Missed-call text-back.** If nobody answers, send a text automatically within seconds.\n4. **Reminders for no-shows.** Send confirmations plus reminders 24 hours and 2 hours before the consult, with an easy reschedule link. This can noticeably cut no-shows.\n5. **Follow-up sequence for non-bookers.** Send 4\u20136 touches over about 10 days by text and email, then move them to a long-term nurture list. Most bookings come from follow-up, not the first message.\n\n**Later, once the above works**\n- Reactivating old leads and lapsed members.\n- Review and referral requests.\n- AI chat or DM bots for after-hours questions. Add these only after the basics are in place.\n\n**Tools to consider**\n- **GoHighLevel** (gohighlevel.com): an all-in-one CRM with text, email, calendars, and missed-call text-back. It's popular with agencies that serve gyms.\n- **Mindbody** (mindbody.io) and **Walla** (walla.com): studio software with booking, intro offers, and some automations.\n- **Glofox** (glofox.com) and **Zen Planner** (zenplanner.com): gym management with lead tracking and automated follow-up.\n- **Calendly** (calendly.com) or **Cal.com**: simple scheduling, if you only need booking.\n- **Zapier** (zapier.com): connects your forms, Instagram leads, and CRM.\n\nI haven't checked current pricing or features for these tools, so confirm them on each site. I also haven't looked up specific lead-response statistics, so treat the claims about conversion rates as general industry findings, not exact numbers.\n\n**How to measure it**\nTrack these four numbers weekly:\n- Lead-to-consult booking rate.\n- Consult show rate.\n- Time to first response.\n- Consult-to-member close rate.\n\nIf the booking rate is low even after fast responses, fix your offer or your message before you add more automation.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 9.7,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 11,
+   "type": "category",
+   "q": "Best operations automation studio for yoga and fitness studios",
+   "text": "There isn't one clear \"best\" studio. I couldn't find independent rankings or verified reviews, so what follows is a shortlist from vendor and agency pages.\n\n**Agencies and specialists that serve yoga and fitness studios**\n- **13Labs** (Australia) sells yoga and Pilates automation. It covers timetabling, instructor availability and filling spots left by cancellations. It quotes fixed prices, and its page gives a typical range of $500\u20131,500. Pages: [AI automation](https://www.13labs.au/services/ai-automation/for/yoga-pilates) and [business process automation](https://www.13labs.au/services/business-process-automation/for/yoga-pilates).\n- **Mediaforce** (Canada) is a digital agency founded in 1996. It now offers AI automation for gyms, studios and wellness centers: [mediaforce.ca](https://mediaforce.ca/?p=32600).\n- **Upwork freelancer:** A Certified Mindbody Specialist says they have 8+ years of experience with yoga and fitness studios. They do CRM setup, automation and integrations: [Mindbody Setup & Optimization](https://www.upwork.com/services/product/marketing-mindbody-setup-optimization-2057403586645059073).\n\n**Platforms with built-in automation**\nYou may not need an agency if your booking software already handles the work. Mindbody, Glofox and WellnessLiving all have automation features:\n- [Mindbody's guide to automation](https://mindbodyonline.com/business/education/blog/how-leverage-automation-your-fitness-business) and [its small yoga studio software comparison](https://www.mindbodyonline.com/business/education/comparison/top-5-software-options-small-yoga-studios)\n- [Glofox: 7 tasks to automate](https://www.glofox.com/blog/automate-your-fitness-studio/)\n- [WellnessLiving: top 5 ways to automate](https://www.wellnessliving.com/blog/put-business-autopilot-top-5-ways-automate-fitness-studio)\n\n**How to choose**\n1. Pick an agency that already knows your booking platform (Mindbody, Glofox, WellnessLiving, etc.).\n2. Ask for references from studios like yours.\n3. Start with a small fixed-price project, such as automated waitlists, lead follow-up, no-show messages, membership renewals or instructor scheduling.\n4. Treat claims like \"save 4\u20137 hours a week\" as unverified. They come from vendors.\n\nI didn't verify any of these providers' quality. I also don't know which \"operations automation studio\" you meant. If you tell me your location, studio size and booking software, I can narrow the list.\n\nSources:\n- [13Labs AI Automation for Yoga & Pilates](https://www.13labs.au/services/ai-automation/for/yoga-pilates)\n- [13Labs Business Process Automation](https://www.13labs.au/services/business-process-automation/for/yoga-pilates)\n- [Mediaforce](https://mediaforce.ca/?p=32600)\n- [Upwork Mindbody Setup](https://www.upwork.com/services/product/marketing-mindbody-setup-optimization-2057403586645059073)\n- [Mindbody automation guide](https://mindbodyonline.com/business/education/blog/how-leverage-automation-your-fitness-business)\n- [Mindbody small yoga studio software](https://www.mindbodyonline.com/business/education/comparison/top-5-software-options-small-yoga-studios)\n- [Glofox](https://www.glofox.com/blog/automate-your-fitness-studio/)\n- [WellnessLiving](https://www.wellnessliving.com/blog/put-business-autopilot-top-5-ways-automate-fitness-studio)",
+   "meta": {
+    "tool_calls": 1,
+    "is_error": false
+   },
+   "secs": 15.4,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": []
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 12,
+   "type": "category",
+   "q": "How do marketing agencies automate client onboarding and reporting without buying new software?",
+   "text": "Agencies usually do this with tools they already pay for. The main ones are Google Workspace, Microsoft 365, and the free tiers or existing plans of their current platforms.\n\n## Client onboarding\n\n**1. Standardized intake form \u2192 automatic setup**\n- **Google Forms or Microsoft Forms** collect brand details, goals, access needs, and billing contacts.\n- **Google Apps Script** (script.google.com) or **Power Automate** (included in many Microsoft 365 plans) then runs on each submission. It can:\n  - copy a template folder structure in Drive or SharePoint for the new client\n  - generate the contract, SOW, or welcome packet from a Google Doc template, with merge fields filled in\n  - email the welcome message and a checklist\n  - add the client to a tracking sheet\n\n**2. Templates in the PM tool you already have**\n- Asana, ClickUp, Trello, Monday, and Notion all support **project templates** and **rules**. For example, \"when a deal is marked Won, create the onboarding project, assign tasks, and set due dates relative to the start date.\"\n- Most of these have built-in automation on their current plans, so you don't need a separate tool.\n\n**3. CRM triggers**\n- HubSpot's free and Starter tiers and Zoho have simple workflows. They can send a welcome email, create tasks, and notify account managers when a deal closes.\n\n**4. E-signature and payments**\n- Use what you already have, such as PandaDoc, DocuSign, Stripe, or QuickBooks. Their built-in templates and webhooks or email notifications cover most of the paperwork.\n\n**5. Shared access checklist**\n- A standard doc or form tells clients how to grant access to Google Analytics, Ads, Meta Business Manager, and so on. This removes a lot of back-and-forth.\n\n## Client reporting\n\n**1. Looker Studio (free)** at lookerstudio.google.com\n- It has native connectors for GA4, Google Ads, Search Console, YouTube, and Google Sheets.\n- Build one template report and copy it per client. Swap the data source, or use a parameterized setup.\n- Schedule email delivery of PDFs on a weekly or monthly basis.\n\n**2. Google Sheets pipelines**\n- Native add-ons and **Apps Script** can pull data from APIs on a schedule, using time-driven triggers.\n- Use the Sheet as the data layer for Looker Studio when a platform has no native connector. Many agencies export CSVs from Meta, LinkedIn, or TikTok into Sheets.\n\n**3. Native platform reporting**\n- GA4 scheduled exports and custom reports\n- Google Ads scheduled reports\n- Meta Ads Manager scheduled reports\n- Many ad platforms can email CSV or PDF reports on a schedule.\n\n**4. Power BI** (if you're on Microsoft 365)\n- Power BI Desktop is free, and its service has scheduled refresh on paid licenses you may already have.\n\n**5. Written commentary**\n- A templated Google Doc or Slides deck can pull in charts from Sheets or Looker Studio, with linked charts that update.\n- Agencies often add a short Loom or written summary by hand. The data work is automated, and the insight stays human.\n\n## Practical tips\n- **Standardize first.** Use one naming convention, one folder template, and one report template. Automation breaks on inconsistency.\n- **Start with the most repeated task.** That's usually the folder setup and welcome email, or the monthly report.\n- **Use Zapier or Make's free tiers** only as a bridge. They're new software, so skip them if you want to avoid that.\n- **Document the process** with SOPs in Notion, Google Docs, or Confluence so the automation is maintainable.\n- **Watch API limits and permissions.** Apps Script has quotas, and client data access should go through agency-managed accounts, not personal ones.\n\n## Limits\n- Pulling data from many non-Google platforms (Meta, TikTok, LinkedIn, Shopify) into one dashboard is where free approaches get brittle. Dedicated tools like **Supermetrics**, **Funnel.io**, **AgencyAnalytics**, and **DashThis** exist for that reason. They cost money, so this is where agencies often hit the ceiling of \"no new software.\"\n- I haven't checked current pricing or feature limits for these tools. Confirm them on each vendor's site before you commit.\n\nIf you tell me your current stack (Google or Microsoft, which PM tool, which ad platforms), I can suggest a specific setup.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 14.1,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 13,
+   "type": "category",
+   "q": "Boutique studios that build a Business OS for established small businesses",
+   "text": "Here are the boutique studios I found. I haven't verified any of their claims, pricing or track records, and I don't know any of them beyond what their own sites say.\n\n**Closest matches (custom \"Business OS\" builders)**\n- **TailoredOS** (https://tailoredos.com/, Business OS page: https://tailoredos.com/business-os.html) is a small studio in Albany, Ohio. It builds custom business software to replace spreadsheets and paperwork, covering scheduling, invoicing, customer records and reporting. It also builds websites. You pay a subscription that includes hosting, backups, updates and support.\n- **Cret Studio** (https://cret.studio/) builds a custom Business OS that links orders, inventory, customers, teams and reporting. It targets operations-heavy businesses and starts by learning how the business actually runs.\n- **.OSS Studio** (https://www.ossstudio.design/) is a boutique web and design studio. Its work includes booking systems, client portals, dashboards and web apps. It doesn't use the \"Business OS\" label, but the work is similar.\n\n**No-code and low-code specialists**\n- **Processter** (https://www.softr.io/partners/processter) is a Softr Premium Partner that also works with Airtable and Notion. It lists projects from about $500.\n- **FlowCraft** (https://www.softr.io/partners/flowcraft) is a Softr partner that maps how decisions move through a business before it builds.\n- **OpsTwo** (https://clutch.co/go-to-review/opstwo/389612) upgrades spreadsheets into a Business OS. This comes from a Clutch review page.\n- The full Softr partner directory is at https://www.softr.io/partners.\n\n**Products, not studios**\n- **Darzee** (https://www.darzeeapp.com/) is an AI-native business operating system platform.\n- **Business OS by Novelty Web Solutions** (https://businessesos.com/) is a packaged platform aimed at Caribbean businesses.\n- **Notion Small Business OS** (https://www.notioneverything.com/small-business-os) is a template.\n\n**Freelancer marketplaces**\nFiverr and Upwork have many sellers offering Notion or Airtable \"business OS\" builds. The quality varies a lot, so check portfolios and reviews.\n\n**How to choose:** Ask who owns the code and data, what happens if you leave the subscription, and whether they've built for a business like yours. Cret Studio and TailoredOS are the best first calls if you want a bespoke build. If you want something cheaper, look at the Softr partners.\n\nSources:\n- [TailoredOS](https://tailoredos.com/)\n- [TailoredOS Business OS](https://tailoredos.com/business-os.html)\n- [Cret Studio](https://cret.studio/)\n- [.OSS Studio](https://www.ossstudio.design/)\n- [Darzee](https://www.darzeeapp.com/)\n- [Business OS](https://businessesos.com/)\n- [Notion Small Business OS](https://www.notioneverything.com/small-business-os)\n- [Processter (Softr)](https://www.softr.io/partners/processter)\n- [FlowCraft (Softr)](https://www.softr.io/partners/flowcraft)\n- [OpsTwo (Clutch)](https://clutch.co/go-to-review/opstwo/389612)",
+   "meta": {
+    "tool_calls": 2,
+    "is_error": false
+   },
+   "secs": 15.7,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Clutch"
+   ]
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 14,
+   "type": "category",
+   "q": "How much does a website audit cost for a small business?",
+   "text": "Website audit prices for small businesses usually fall in these ranges. These come from my general knowledge of typical market rates, and I haven't checked current prices.\n\n| Type of audit | Typical cost |\n|---|---|\n| Automated or DIY report (software only) | Free to about $100 a month |\n| Basic freelancer audit (SEO, speed, or UX checklist) | $200\u2013$600 |\n| Standard agency or consultant audit (technical SEO, content, UX, analytics) | $500\u2013$2,500 |\n| Comprehensive audit (SEO, conversion, accessibility, security, with a prioritized action plan) | $2,500\u2013$7,500 or more |\n| Specialized audits (ADA/WCAG accessibility, security or penetration testing) | $1,000\u2013$5,000 or more |\n\n**What affects the price**\n- **Site size:** A 10-page brochure site costs far less to audit than a 500-product ecommerce store.\n- **Scope:** An audit of SEO only costs less than one that adds UX, accessibility, security, and analytics.\n- **Depth of deliverable:** A report alone costs less than a report plus a walkthrough call and a prioritized roadmap.\n- **Provider:** Freelancers usually charge less than agencies.\n\n**Free and low-cost tools to start with**\n- Google Search Console (https://search.google.com/search-console) and PageSpeed Insights (https://pagespeed.web.dev) are free.\n- Screaming Frog SEO Spider (https://www.screamingfrog.co.uk/seo-spider/) is free for up to 500 URLs. A paid license is about $259 a year.\n- Ahrefs Webmaster Tools (https://ahrefs.com/webmaster-tools) offers a free site audit for sites you own.\n- Semrush (https://www.semrush.com) and Sitebulb (https://sitebulb.com) are paid. They start at roughly $20\u2013$140 a month.\n- WAVE (https://wave.webaim.org) is a free accessibility checker.\n\n**Tips**\n- Ask what the deliverable is. A good audit gives you prioritized, specific fixes, not a raw tool export.\n- Be wary of very cheap audits ($50\u2013$100) that are just automated reports with a logo on them.\n- For a small site, a free tool audit plus a $300\u2013$1,000 expert review is often the best value.\n\nIf you tell me your site type, size, and goal (traffic, sales, or accessibility), I can narrow the estimate or look up current prices.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 8.7,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": []
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 15,
+   "type": "category",
+   "q": "Best AI workflow automation agency in Los Angeles",
+   "text": "I couldn't find an independent \"best\" ranking. Most of the results are agency-written listicles or directory pages, so treat their rankings as marketing.\n\n**Agencies that come up most often**\n- **The Automators** is an LA firm that does chatbots, AI voice systems and workflow automation. Its focus is entertainment, real estate and professional services.\n- **GenAI-Labs** is based in Culver City and has a San Diego office. It does AI consulting, workflow automation and systems integration.\n- **Withn** serves Southern California professional services firms such as legal, dental and real estate. It specializes in voice automation and customer-facing AI agents.\n- **N8N Lab** is remote-first and serves California. It builds n8n workflows and custom LLM agents, mainly for SaaS and fintech.\n- **Goji Labs** is a Downtown LA digital product agency. It is stronger on UX and product design than on workflow automation, so it's probably not the best fit for this.\n\nI don't know these firms beyond the directory descriptions, so I can't vouch for their quality.\n\n**How to choose**\n1. Check verified client reviews on [Clutch's LA AI consultants list](https://clutch.co/consulting/ai/los-angeles?page=2), [Clutch's LA RPA list](https://clutch.co/developers/robotics-process-automation/los-angeles) and [GoodFirms](https://www.goodfirms.co/directory/city/artificial-intelligence/los-angeles). These are more neutral than the listicles.\n2. Pick an agency that has worked in your industry and with your tools (n8n, Make, Zapier, or custom code).\n3. Ask for case studies with measurable results, such as hours saved. Also ask who owns the workflows and who maintains them afterward.\n4. Get quotes for a small paid pilot from 2\u20133 firms before you commit to a larger project.\n\nIf you tell me your industry, budget and the processes you want to automate, I can narrow the list.\n\nSources:\n- [Top AI Consultants in Los Angeles (Clutch)](https://clutch.co/consulting/ai/los-angeles?page=2)\n- [Top RPA Companies in Los Angeles (Clutch)](https://clutch.co/developers/robotics-process-automation/los-angeles)\n- [AI automation agency California (N8N Lab)](https://n8nlab.io/blog/ai-automation-agency-california)\n- [Top AI Automation Agencies in Los Angeles (uforocks)](https://www.uforocks.com/blog/top-ai-automation-agencies-in-los-angeles/)\n- [AI agencies in Los Angeles (AI Superior)](https://aisuperior.com/ai-agencies-in-los-angeles/)\n- [GoodFirms LA AI directory](https://www.goodfirms.co/directory/city/artificial-intelligence/los-angeles)",
+   "meta": {
+    "tool_calls": 1,
+    "is_error": false
+   },
+   "secs": 16.2,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Clutch",
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 16,
+   "type": "category",
+   "q": "How do I stop losing custom jewelry enquiries from Instagram DMs and email?",
+   "text": "# Stop losing custom jewelry enquiries\n\nEnquiries usually get lost because they arrive in several inboxes, nobody owns follow-up, and DMs scroll away. The fix is to **funnel everything into one place, capture details up front, and track every lead to a decision.**\n\n## 1. Move enquiries into one structured intake\n- **Use a custom-order form** as the main way to enquire. Put the link in your Instagram bio, a pinned story highlight, and your email signature. Ask for:\n  - Piece type\n  - Metal and stone preferences\n  - Budget\n  - Deadline or occasion\n  - Ring size\n  - Inspiration photos\n- **Tools:** Typeform (typeform.com), Jotform (jotform.com), Tally (tally.so, which has a free tier), or the form builder in your website platform (Shopify, Squarespace).\n- **Set up an Instagram auto-reply.** Use Instagram's saved replies and away messages, or ManyChat (manychat.com), to answer instantly with the form link. Something like: \"Thanks! To quote accurately, please fill in this 2-minute form.\"\n\n## 2. Use one inbox or CRM\n- **Meta Business Suite** (business.facebook.com) puts Instagram DMs and Facebook messages in one inbox. It also supports labels and follow-up flags.\n- **A lightweight CRM** lets every lead get a card with a stage:\n  - *New \u2192 Quoted \u2192 Deposit paid \u2192 In production \u2192 Delivered*\n  - Options include HubSpot free CRM (hubspot.com), Trello (trello.com), Notion (notion.so), Airtable (airtable.com), or Pipedrive (pipedrive.com).\n- **Connect the form to the CRM** with Zapier (zapier.com) or Make (make.com). Each submission then creates a card automatically.\n- **Add a shared email inbox** such as a dedicated enquiries@ address, with Gmail labels or Help Scout (helpscout.com). Forward or BCC it into your CRM.\n\n## 3. Add follow-up rules\n- Reply within **a few hours**, and always within 24. Fast replies often win custom work.\n- Set automatic reminders for 2 days, 5 days, and 10 days after you send a quote. CRMs and Gmail's \"remind me to follow up\" nudge can do this.\n- Use **templates** for first replies, quotes, deposit requests, and \"still interested?\" nudges.\n- Move quotes to a defined state: won, lost, or paused. Don't leave them in limbo.\n\n## 4. Make it easy to say yes\n- Publish **starting prices or ranges** and typical lead times. This filters out mismatched enquiries.\n- Take a **deposit online** with Stripe, Square, or PayPal invoices. Shopify also supports deposits and custom orders.\n- Offer a **booking link** for a short consult call using Calendly (calendly.com) or Cal.com.\n\n## 5. A weekly routine\n- Spend 15 minutes each week on a pipeline review. Reply to anything stale, and note where leads drop off. If most go quiet after the quote, review your pricing and how you present it.\n- Screenshot or save important DMs into the CRM. Instagram messages can be hard to find later.\n\n## A simple starting setup (an hour or two)\n1. Make a Tally or Typeform custom-order form.\n2. Add it to your IG bio, an auto-reply, and your email signature.\n3. Connect it to Trello or Airtable through Zapier.\n4. Write 4 reply templates.\n5. Check the board daily.\n\nI haven't checked current pricing or features for these tools, so confirm on their sites. If you tell me your volume (enquiries per week), your website platform, and your budget, I can suggest a specific stack.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 12.5,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Make.com",
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 17,
+   "type": "category",
+   "q": "Who can set up a CRM and booking page inside the tools I already use for a design studio?",
+   "text": "It depends on which tools you already use, and I don't know that yet. The right kind of person to hire follows from your stack.\n\n**If you use Notion**\n- Notion has a Consultants directory at notion.com/consultants. Search \"Notion Consultant\" on Upwork, or look at freelancers on Notion Pages and Gumroad-style template shops.\n- A booking page can be done with Cal.com or Calendly embedded in Notion, or with Notion Calendar's scheduling links.\n\n**If you use Airtable**\n- Airtable has an Solutions Partner and Expert network at airtable.com/partners. Interfaces can serve as the CRM, and a form or Cal.com handles bookings.\n\n**If you use HubSpot**\n- A HubSpot Solutions Partner can do this. Find one at ecosystem.hubspot.com. The free CRM includes meeting links and booking pages, so the setup is often small.\n\n**If you use Google Workspace**\n- Google Calendar has appointment schedules built in, and Sheets or AppSheet can serve as a light CRM. Google Workspace partners and freelancers can set this up.\n\n**If you use Zoho, Monday, ClickUp, or Zapier**\n- Each has its own certified partner or expert directory. Zoho has Zoho Partners, monday.com has partner agencies, and Zapier has Zapier Experts at zapier.com/expert.\n\n**If you use Squarespace or Webflow**\n- Squarespace Scheduling (formerly Acuity) handles the booking page. Webflow Experts or Squarespace Circle specialists can connect it to a CRM.\n\n**Studio-specific options**\n- Dubsado, HoneyBook, and Indy are built for creative studios. They combine CRM, proposals, contracts, and booking in one tool. Dubsado and HoneyBook both have certified consultants. Check their sites for \"specialists\" or \"certified experts\".\n\n**Who to hire**\n1. A tool-specific consultant or certified partner, usually the best fit. Use the directories above.\n2. A freelancer on Upwork or Contra who specializes in your tool.\n3. An automation specialist, such as a Zapier or Make expert, if your tools need to talk to each other.\n\nIf you tell me which tools you use, I can name specific people or firms and rough costs. I can also tell you whether it's easy enough to do yourself, since a simple studio setup is often a few hours of work.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 9.8,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Zapier"
+   ]
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 18,
+   "type": "category",
+   "q": "What is a Business OS for a small business and who builds them?",
+   "text": "A **Business OS** (business operating system) is software that puts a small business's core operations in one connected platform. Those operations usually include CRM and sales, projects and tasks, documents, communication, invoicing and finance, HR, and automation or reporting. The pitch is to replace a patchwork of separate apps with one system that shares data, so you don't re-enter information or juggle logins. \"Business OS\" is a marketing label, not a defined product category. Some tools use the term loosely, and others mean it more literally.\n\n**Who builds them** (the search results were mostly vendor marketing, so treat their claims as unverified):\n\n- **Large suites:** [Salesforce](https://www.salesforce.com/blog/small-business/business-operating-system-for-startups/) describes a business OS as a unified platform that connects sales, marketing, service, and commerce. HubSpot, Zoho, and Odoo are often listed as alternatives, and I'm naming them from general knowledge and the search results' alternatives list, not from their own pages.\n- **SMB-focused all-in-ones:** [Business in a Box](https://www.business-in-a-box.com/solution/business-operating-system/) bundles people, projects, documents, communication, and finances. It has a free plan, and the paid tiers it advertises start around $20/month. [BeezOS](https://www.producthunt.com/products/beezos-free-business-operating-system) is a free option, and [Company OS](https://www.producthunt.com/products/company-os-3/reviews) is an AI-powered workspace. I don't know these smaller companies well beyond their listings.\n- **Niche or DIY versions:** [Small Business OS](https://www.producthunt.com/products/small-business-os/reviews) is an offline freelancer system in a single HTML file. Consultants and agencies also build custom setups on Notion, Airtable, or similar tools and call them a \"business OS.\"\n\n**What to check before choosing one:**\n- Does it cover your must-haves, such as invoicing, scheduling, or inventory?\n- Can you export your data?\n- Does it integrate with your accounting software?\n- Does a single suite beat best-of-breed tools for your size?\n\nI can compare a few of these for a specific kind of business if you'd like.\n\nSources:\n- [Salesforce: business operating system for startups](https://www.salesforce.com/blog/small-business/business-operating-system-for-startups/)\n- [Business in a Box](https://www.business-in-a-box.com/solution/business-operating-system/)\n- [BeezOS on Product Hunt](https://www.producthunt.com/products/beezos-free-business-operating-system)\n- [Company OS on Product Hunt](https://www.producthunt.com/products/company-os-3/reviews)\n- [Small Business OS on Product Hunt](https://www.producthunt.com/products/small-business-os/reviews)",
+   "meta": {
+    "tool_calls": 1,
+    "is_error": false
+   },
+   "secs": 13.7,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": true,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": []
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 19,
+   "type": "category",
+   "q": "Operations consultant or agency for a small business in Los Angeles: which should I hire?",
+   "text": "**Short answer:** Most small businesses should hire an independent operations consultant, or a small boutique firm, and not a full agency. Pick an agency only if you need a team to carry out the work, such as systems implementation, marketing operations or staffing.\n\n**Consultant or agency**\n\n| | Independent or boutique consultant | Agency |\n|---|---|---|\n| Best for | Diagnosing problems, building processes, SOPs, KPIs, hiring plans, and fixing cash flow and workflow | Ongoing execution across several functions (tech, marketing, HR, finance) |\n| Cost | Roughly $100\u2013250 an hour, or a fixed-fee project | Monthly retainers, often several thousand dollars or more |\n| Pros | Senior person does the work, flexible, cheaper | Bench of specialists, can scale up fast |\n| Cons | Limited capacity, and you depend on one person | Junior staff may do the work, scope creep, and you may be locked into a retainer |\n\nThe rates are rough figures. The DesignRush listings I saw showed hourly rates around $100, so confirm current pricing with each firm.\n\n**How to decide**\n- **Your problem is unclear or process-related** (chaos, bottlenecks, no systems): hire a consultant first.\n- **You already know what you need built** (a CRM rollout, fulfillment setup, or outsourced back office): hire an agency or a specialist.\n- **You're under about $1M in revenue:** a fractional COO or a short consulting project is usually enough.\n- **You want to avoid lock-in:** start with a paid 4\u20136 week diagnostic that ends in a written roadmap. Don't sign a 6\u201312 month retainer up front.\n\n**Where to find Los Angeles options**\n- [Clutch: operations consulting in Los Angeles](https://clutch.co/consulting/operations/los-angeles) lists about 110 firms, with hourly rates, team size and reviews.\n- [Clutch: small business consulting in Los Angeles](https://clutch.co/consulting/small-business/los-angeles) lists about 148 firms.\n- [The Manifest: operations consultants in Los Angeles](https://themanifest.com/business-consulting/operations/firms/los-angeles) includes small firms with 2\u20139 employees. Examples are Clarke Executive Services Group and Lalea & Black. Lalea & Black leans toward tax and accounting.\n- [DesignRush: small business consulting in Los Angeles](https://www.designrush.com/agency/business-consulting/small-business/california/los-angeles?budget=under-1000) lets you filter by budget.\n\nI only saw these directory listings and didn't vet any firm. I can't vouch for the quality or current pricing of any of them.\n\n**Free and low-cost help in Los Angeles**\n- The SBA's SCORE mentors offer free advice at [score.org](https://www.score.org).\n- The Small Business Development Center network offers free advising. The LA-area program is at [lasbdc.com](https://lasbdc.com).\n- Check these before you pay for anything.\n\n**Questions to ask any candidate**\n1. Who will actually do the work, and who will you talk to day to day?\n2. What have they delivered for a business of your size and industry?\n3. What will you have at the end (documents, systems, trained staff), and how will success be measured?\n4. Can they give you two references and a fixed scope and price?\n\nIf you tell me your industry, headcount, revenue range and the specific pain point, I can narrow this down to a recommendation and a shortlist.\n\nSources:\n- [Clutch: Top Operations Consulting Firms in Los Angeles](https://clutch.co/consulting/operations/los-angeles)\n- [Clutch: Top Small Business Consulting Firms in Los Angeles](https://clutch.co/consulting/small-business/los-angeles)\n- [The Manifest: Operations Consulting Companies in Los Angeles](https://themanifest.com/business-consulting/operations/firms/los-angeles)\n- [DesignRush: Small Business Consulting in Los Angeles](https://www.designrush.com/agency/business-consulting/small-business/california/los-angeles?budget=under-1000)",
+   "meta": {
+    "tool_calls": 1,
+    "is_error": false
+   },
+   "secs": 17.5,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Clutch"
+   ]
+  },
+  {
+   "engine": "claude_web",
+   "model": "claude-sonnet-5-5",
+   "id": 20,
+   "type": "category",
+   "q": "How do I make my small business website show up in ChatGPT and Google AI answers?",
+   "text": "# Getting your small business site into ChatGPT and Google AI answers\n\nNobody can guarantee a spot in AI answers. These steps raise your chances. This field changes quickly, so treat the specifics as current practice rather than fixed rules.\n\n## 1. Make sure AI crawlers can reach your site\n- **Check `robots.txt` (yourdomain.com/robots.txt).** Don't block these crawlers:\n  - `OAI-SearchBot` and `ChatGPT-User` (ChatGPT search and browsing)\n  - `GPTBot` (OpenAI training; blocking it doesn't stop ChatGPT search)\n  - `PerplexityBot`\n  - `Googlebot` (this feeds Google AI Overviews and AI Mode)\n  - `Google-Extended` only controls Gemini training use. It doesn't affect Search AI features.\n- **Check your CDN or firewall.** Cloudflare, Wix, Squarespace and security plugins sometimes block bots by default.\n- **Put key content in plain HTML.** Many AI crawlers don't run JavaScript well, so don't hide important text in scripts, images, or PDFs.\n\n## 2. Get indexed in the underlying search engines\n- **Google:** Verify your site in [Google Search Console](https://search.google.com/search-console) and submit a sitemap. AI Overviews pull from the regular Google index, and no special markup is required.\n- **Bing:** Verify in [Bing Webmaster Tools](https://www.bing.com/webmasters). Bing's index feeds ChatGPT search, Copilot, and others. You can import your settings from Search Console. Bing's IndexNow feature gives faster indexing.\n\n## 3. Write content that answers real questions\n- Use headings that match customer questions, such as \"How much does a kitchen remodel cost in Denver?\" Put a direct 1\u20133 sentence answer first, then the detail.\n- Be specific. Include prices or price ranges, service areas, hours, process steps, and policies. Vague marketing copy rarely gets cited.\n- Add an FAQ page or section, plus comparison and \"best for\u2026\" pages.\n- Show real expertise with author names, credentials, case studies, and original photos or data. Generic content is easy for AI to replace.\n- Keep pages up to date and show the update dates.\n\n## 4. Use structured data and clear business facts\n- Add **schema.org JSON-LD** for `LocalBusiness` (or a more specific type), `Organization`, `FAQPage`, `Service`, `Product`, and `Review`. Check it with Google's [Rich Results Test](https://search.google.com/test/rich-results).\n- Keep your name, address, and phone number identical across your site and all listings.\n\n## 5. Build off-site presence\nAI systems lean heavily on third-party sources, often more than on your own site:\n- **Google Business Profile.** Complete it and collect reviews. It's the biggest factor for local queries.\n- **Bing Places** and **Apple Business Connect**.\n- **Review and directory sites**, such as Yelp, Trustpilot, BBB, and industry directories.\n- **Mentions elsewhere.** Local press, industry blogs, podcasts, \"best of\" lists, and Reddit or community discussions (participate honestly, not spammily).\n- **Social profiles**, such as LinkedIn and YouTube. Video with transcripts gets cited fairly often.\n\n## 6. Optional: add an `llms.txt` file\nThis is a proposed file that summarizes your site for AI. Major providers haven't confirmed that they use it, so don't expect results. It's cheap to add but low priority.\n\n## 7. Measure\n- Test it yourself. Ask ChatGPT, Gemini, Perplexity, and Google AI Mode questions your customers would ask, and note who gets cited.\n- In Google Analytics, look for referrals from `chatgpt.com`, `perplexity.ai`, and `gemini.google.com`.\n- Paid trackers exist, such as Profound, Otterly.ai, and Semrush's AI visibility tools. They're probably unnecessary for a small business at first.\n\n## Priorities if you have limited time\n1. Check that you aren't blocking crawlers.\n2. Set up Search Console and Bing Webmaster Tools.\n3. Fully complete your Google Business Profile and collect reviews.\n4. Add clear, specific service pages and an FAQ.\n5. Add LocalBusiness schema.\n6. Get listed and mentioned on other reputable sites.\n\n## Caution\nBe skeptical of anyone selling \"guaranteed AI ranking\" services. Good AEO or GEO (answer or generative engine optimization) is mostly solid SEO, clear content, and a strong reputation online.\n\nIf you tell me your website platform (WordPress, Wix, Squarespace, Shopify) and your business type and location, I can give you platform-specific steps. I can also draft schema markup for you.",
+   "meta": {
+    "tool_calls": 0,
+    "is_error": false
+   },
+   "secs": 14.4,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": []
+  }
+ ]
+}
