@@ -1,0 +1,1095 @@
+# whisper base.en local transcription of original English audio (YouTube captions returned 429); expect mishearings
+[0:00] You're going to get an open source AI tool that will sell for you.
+[0:03] You'll get a cloud scale that will turn your AI into a hundred thousand dollar a year marketing
+[0:07] agency that brings you customers.
+[0:09] You're going to get an app that turns customer conversations into sales.
+[0:13] You're going to get an app that turns people who cancel into repeat customers magically.
+[0:18] All that and so much more, each tool is going to help you grow your business or can be used
+[0:22] to frankly build a whole new agency where you sell it as a service to other businesses.
+[0:26] you see in this video is an open source project
+[0:28] that people love on GitHub, which means it's free,
+[0:31] can be customized and run by your AI.
+[0:34] Let's get into it.
+[0:35] Presented by Zapier, the AI automation company.
+[0:38] Jesse, the first find that I want you to look at
+[0:40] from GitHub is it's called Cell Bird.
+[0:43] It's basically like having one of these agents,
+[0:46] like a Hermes agent that does nothing but close sales for you.
+[0:49] It'll find companies that you can sell to,
+[0:52] it'll find the right person there,
+[0:53] it'll check their email, it'll write the cold messages to them,
+[0:56] It will follow up with them.
+[0:58] It looks beautiful like this.
+[0:59] You can run it on your own setup
+[1:00] or you can pay them and have it hosted.
+[1:03] It replaces, I don't even think it replaces
+[1:05] any one of these tools so much as it replaces
+[1:06] a collection of tools like Apollo plus a Hermes agent,
+[1:10] plus a this, plus a that.
+[1:11] Here's what it ships with.
+[1:12] What do you think of this?
+[1:13] Would you want someone at your company to use it?
+[1:16] What do you think?
+[1:17] - Yeah, I think I immediately feel a little skeptical.
+[1:22] Like, is it that good?
+[1:23] Would be my question.
+[1:25] 'Cause the, you know, you can find some companies to sell to,
+[1:28] but are they the right companies?
+[1:30] And I'm looking at this buying signals.
+[1:33] I think the big thing now,
+[1:35] you also have to think about is where's this gonna go?
+[1:37] Like if everyone starts using this,
+[1:39] then everyone's gonna get blind to these emails
+[1:41] and these inbounds.
+[1:42] And I think the next level of it is,
+[1:44] are they, you know, how are you adding value to customers?
+[1:48] How are you gonna actually get people responding?
+[1:49] I think it's gonna get harder and harder to get people
+[1:51] to just respond based on, they're the right person
+[1:53] and I'm gonna send them an email.
+[1:55] For example, one of the companies we have growth assistant,
+[1:58] like we can tell that people just respond less and less.
+[2:00] So they're like, should we send them direct mail?
+[2:03] Should we send them other things
+[2:04] that are gonna get their attention?
+[2:04] Or how do you add a lot of value?
+[2:06] Like if they're looking for a certain role
+[2:08] or you see something that they're actually out in the world
+[2:11] trying to do, how do you actually help them do that better?
+[2:14] So, I mean, I see no reason.
+[2:16] Again, I'd have to like triple check on how good is it?
+[2:20] Because look, the difference between $0 and even $1,000 a month
+[2:23] or $5,000 a month, if you're finding me great people
+[2:26] and it works well, that's what I want.
+[2:28] I want something that works extremely well.
+[2:32] - Okay.
+[2:33] - Like the automation aspect of it is cool,
+[2:34] but it's not as cool.
+[2:35] Like I had to make sure the quality of it is really high.
+[2:39] - Okay.
+[2:40] - So what I would probably do, by the way,
+[2:41] or have someone on my team do is like,
+[2:43] have them do it manually and then have this thing run it.
+[2:47] It's almost like an eval, right?
+[2:48] and I'd want them to see how close.
+[2:50] Like if I said, hey, go find 10 prospects.
+[2:53] Like for the next new thing,
+[2:55] go find those 10 sponsors and then write an email to them
+[2:59] and then look at them and then do it manually
+[3:00] and say like, how good of a job does it do?
+[3:05] - Okay, let's go on to the next one.
+[3:07] Number two is called marketing skills.
+[3:10] This is Corey Haines, he's a well-known marketer
+[3:14] who basically said, let's take all the tools
+[3:16] that I use when I market SaaS and turn it into skills.
+[3:19] I actually think for this one,
+[3:20] we need to go into the GitHub repo and take a look at it.
+[3:24] It's a set of skills like, for example,
+[3:27] he's got a cold email, okay?
+[3:30] He's got a copywriting.
+[3:32] I did a whole session with him, Jesse.
+[3:34] One of the things that I liked was he said,
+[3:35] "Look, both humans and search engines
+[3:38] love to see your product compared to your competition,
+[3:41] and every one of your competitors should have a whole page.
+[3:44] But it takes a while to create it.
+[3:46] If you just answer a few questions with cloud code,
+[3:48] it can create these things for you,
+[3:50] increase your SEO, increase traffic coming to you
+[3:52] from tools like chat GPT,
+[3:55] and make it better for your customers
+[3:57] to find you and understand how to use it.
+[3:59] And he's got a collection of skills like this.
+[4:01] You just hand this link to your agent,
+[4:04] and it'll start to create these drafts for you.
+[4:06] What do you think?
+[4:07] - Yeah, I love it.
+[4:08] - This one you like, okay.
+[4:10] - Yeah.
+[4:11] - You know what do you love for me?
+[4:12] - What's coming up for me is like,
+[4:13] nobody has an excuse anymore.
+[4:14] no matter what business you're running now.
+[4:18] I mean, to your point, I think the competitive comparison
+[4:20] is one of the easiest ways to get traffic on SEO
+[4:23] is just Coke versus Pepsi, OpenAI versus Anthropic.
+[4:28] And it's one of the most common keywords that are searched.
+[4:31] And you could go to your business right now
+[4:32] and just search versus competitors
+[4:34] and look what the SEO looks like.
+[4:36] And if you're telling me that within days
+[4:38] and I can have that problem solved here,
+[4:40] like no one has an excuse anymore.
+[4:42] Okay, your venture studio is backing multiple companies.
+[4:45] Would you recommend this to them?
+[4:47] - Yeah, again, I'd have to try it.
+[4:49] It's unclear to me sitting here
+[4:52] what the quality of the output looks like.
+[4:54] Does he have any examples?
+[4:56] - You know what, he's using Claude in it
+[4:58] and it's the model that you use
+[5:00] and what you give it that will determine the output.
+[5:02] I think for some things it's exceptionally good.
+[5:04] Like if you have enough information,
+[5:06] creating an onboarding set of emails is good
+[5:10] and it's way better than what most people have
+[5:12] is nothing. For SEO, because it doesn't have data connected into it, it can't do programmatic
+[5:20] SEO as much as other tools. One of the lessons with these things is, use it for what it may
+[5:27] produce for. Again, maybe as an experiment, if one of our companies wanted to quickly get a
+[5:33] comparison website up and then they get traffic to it, it was a way to prove it. Maybe so it's more
+[5:38] more of a testing tool for them that then they'll go back
+[5:41] and do higher quality versions once they,
+[5:43] 'cause if testing costs very little,
+[5:45] it used to be that if you make all those landers,
+[5:47] it would take you time and effort.
+[5:49] Now you're telling me, I can snap my fingers.
+[5:50] The other idea, one of my first businesses,
+[5:52] we just, we crushed it with like geo-related programmatic SEO.
+[5:58] So if you think of like, when you hit a lander,
+[6:01] it's just, it's a total human psychology thing.
+[6:02] Like if I hit a landing page for a CRM and it's like,
+[6:07] Top companies in St. Louis use this CRM and I'm in St. Louis,
+[6:10] I'm like, oh, they kind of know me.
+[6:12] And it works especially well for any considered purchase,
+[6:16] especially consumer like mortgages or things that feel like,
+[6:19] oh, this is really local to me.
+[6:21] People like another trick we used to in the early days
+[6:23] of Facebook was you could really hyper target.
+[6:26] And so my suburb is called Frontenac, Missouri.
+[6:31] And so it's like Frontenac residents are using this tool.
+[6:34] So I think that some of the, if you can get clever
+[6:36] with the programmatic stuff,
+[6:38] and then this one that you do it at a very low cost,
+[6:40] like I think it's super interesting.
+[6:43] - Okay, number three, it's called Novu.
+[6:46] I hope I'm pronouncing this right.
+[6:47] This will help you bring back customers
+[6:50] who've either paid on a subscription
+[6:52] and for some reason their card failed
+[6:54] or they didn't continue to their trials.
+[6:55] I've used tools like this in the past, Jesse,
+[6:58] and it works incredibly well
+[7:01] because it takes the human element now.
+[7:04] If someone's credit card stops working,
+[7:05] I feel awkward going to them and saying,
+[7:07] "Did you mean to cancel?"
+[7:07] Or what? - Yeah, yeah, yeah.
+[7:08] I love this. - It will do follow up with them
+[7:10] over and over.
+[7:11] It has brought so much business to me.
+[7:13] I've been sheepish about it.
+[7:15] What do you think of this tool?
+[7:17] - I love it.
+[7:18] I mean, this has been a thing
+[7:19] for every single subscription business out there
+[7:22] for a long time.
+[7:23] And this is, by the way,
+[7:24] what's like really troubling if you're a SaaS business?
+[7:27] (laughs)
+[7:28] 'Cause there's a whole set of SaaS companies that solve,
+[7:31] you know, all of this, like,
+[7:32] managing your, managing all your subscribers,
+[7:34] and this is one of the features of them,
+[7:35] and it's like, man, this stuff now,
+[7:37] somebody's just throwing this up on a repo for free.
+[7:39] But I think this kind of thing, you know,
+[7:42] one thing we always coach our founders on doing is,
+[7:45] can you sell money?
+[7:47] And people go, first of all,
+[7:48] what are you talking about?
+[7:49] What do you mean sell money?
+[7:50] And I go, you can, if you're selling,
+[7:52] like people tend to sell, oh, look at my,
+[7:54] I'm a creative agency, or I help with
+[7:58] your employee retention.
+[8:00] And thus, you can tell someone, like,
+[8:02] I am literally, if you buy my product, you get money.
+[8:05] So this feels like the kind of thing
+[8:07] that you're literally selling money to people.
+[8:09] So you sign this up, you get it going,
+[8:11] and the customer the next month or the next week
+[8:14] is just gonna see less churn.
+[8:16] And that is the kind of business you wanna be in
+[8:18] where you're just selling money.
+[8:20] - You're saying essentially,
+[8:21] if you've got a subscription business,
+[8:23] and I think all businesses should aim
+[8:24] for being a subscription business,
+[8:26] even if you're in a service business,
+[8:28] create a contract that auto renews every month
+[8:30] or every year.
+[8:32] So use this if you're one of those types of businesses.
+[8:34] And if you're not, this could be a good agency.
+[8:36] You're basically selling money.
+[8:37] You're saying, I will help you win back customers,
+[8:41] bring back money that disappeared.
+[8:43] Okay, quick message from our sponsor,
+[8:45] Jesse, frickin' hyper agent.
+[8:46] We ran 'em last time.
+[8:48] They said we killed, and then I was talking to Bronwyn.
+[8:50] She goes, Andrew, you weren't the number one sales person
+[8:54] here, and I go, but if I'm running for you,
+[8:56] I wanna be number one, and so they didn't even pay for this.
+[8:58] I'm doing this for free because I got to be their number one person because we frickin
+[9:01] use hyper agent all the time.
+[9:03] Here's what it is.
+[9:04] Hyper agent is like the professional agent.
+[9:06] With most of these agents, you've got them on your desktop, you've got them in your
+[9:10] own world.
+[9:12] You need an agent that works for your whole team.
+[9:14] That's what hyper agent is.
+[9:15] It gives you all the same controls that if you're using like a Google workspace, you
+[9:18] know where I could give Jesse access to Google Drive and email, but not access to this tool,
+[9:23] not access that tool.
+[9:24] It has all of that.
+[9:25] people get to be provisioned the agents, you can have multiple people on your team be
+[9:30] managers of the agents.
+[9:31] You can talk to these agents in Slack, in iMessage, on their website.
+[9:36] A lot of people like using it on their website.
+[9:38] It will do things for you, like create videos for you, landing pages.
+[9:41] It does real work.
+[9:42] What's the most powerful thing you've done with it, Andrew?
+[9:47] You know what?
+[9:48] The best, easiest thing is take this guy, Krishna, who's in India, who whenever we do
+[9:52] something like this, we'll turn it into a landing page and use to have to go and create
+[9:56] a whole tool for all this.
+[9:58] He just now you see him on Slack, say here's the page, Andrew created a landing page so
+[10:02] the people can get these presentations.
+[10:05] Like that, we empower him to do things all over the place.
+[10:08] The other thing that I like doing with it is create a freaking video.
+[10:11] It will use your software, use your stuff and then create a demo video that looks, and
+[10:16] because it uses all the major LLMs, you can say, you know what, I like Claude.
+[10:20] You could even say, Jesse, I don't even want to pay you guys.
+[10:22] I wanna bring my own chat GPT subscription
+[10:25] and use it on the web.
+[10:27] All right, have a link below so I get credit.
+[10:29] Honestly, if you don't wanna give me credit,
+[10:30] just go to hyperagent.com.
+[10:31] You'll thank me either way.
+[10:33] And I hope they sponsor all of next year.
+[10:35] We're talking to them now.
+[10:36] Next, chatwood, wood, chatwood.
+[10:40] Okay, this is the way that you can turn those conversations
+[10:43] with people who get upset with you
+[10:44] into customers and repeat business.
+[10:46] What it does essentially is,
+[10:48] it brings all the customer conversations you have
+[10:50] from Instagram, from WhatsApp, from your website chat,
+[10:53] email, SMS, into one place where everyone can chat.
+[10:57] Now, just so you know, most of us who use,
+[10:59] oops, most of us who use tools like intercomer,
+[11:02] we love Help Scout.
+[11:03] It ends up charging you per user,
+[11:06] and the problem with charging per user is you say,
+[11:08] you know what, only the most important people are in.
+[11:10] And you don't say, hey, you know,
+[11:11] someone a person can answer some of these messages,
+[11:13] let's throw them an account.
+[11:14] Here, because you can host it yourself,
+[11:16] because it's open source, you can just add your whole team
+[11:19] into it, and one last thing,
+[11:20] and then I'll take your feedback on it,
+[11:21] you can bring your AI agent in meaning,
+[11:25] you can actually have AI respond to a lot of messages.
+[11:28] What do you think of this one?
+[11:29] - What does, do they want to make money?
+[11:31] Like, what's their goal?
+[11:33] Chat.
+[11:34] - Here's the model behind a lot of these
+[11:35] and probably almost every single one of these.
+[11:38] If you don't want to host it yourself,
+[11:40] they will host it for you.
+[11:41] For today, this model is the way
+[11:44] that a lot of these open source projects work.
+[11:45] They say, look, we have our place.
+[11:47] We'll open source it so the world can use it for free
+[11:49] and maybe help us improve it.
+[11:50] And most people are not going to want to host it.
+[11:53] I'm talking to founders Jesse now who are creating companies
+[11:55] that will host these things for you easily.
+[11:57] So it's becoming easier and easier.
+[11:59] But our audience could--
+[12:00] What about support?
+[12:01] Are they offer support?
+[12:03] Or are they charge for support?
+[12:04] No, you're basically self-hosting it
+[12:07] and managing it and asking questions online.
+[12:10] Yeah, I mean, look, I think it's an interesting solution.
+[12:13] I think maybe the business opportunity is you go take this
+[12:18] and you sell it to small businesses or restaurants,
+[12:24] like you pick a vertical, I love picking a vertical,
+[12:27] and the software's already there,
+[12:28] so you just literally offer support for it,
+[12:29] 'cause what would happen if a restaurant tried to use this?
+[12:32] I mean, they wouldn't know what the hell to do with it.
+[12:35] And it seems like a good, cheap solution for them,
+[12:37] or anyone who's using intercom or any of the tools,
+[12:40] they immediately are gonna need some form of support,
+[12:44] themselves, right?
+[12:46] And so I think I always wonder about who ends up using these.
+[12:50] This is a helpful tool, but who ends up using it?
+[12:53] - I'll tell you the type of person that I imagined
+[12:55] when I see this, like as one example.
+[12:58] There is this trainer on Instagram,
+[13:01] has blown up, did personal training,
+[13:03] then did videos, then did other content.
+[13:05] He gets people who will buy his service.
+[13:08] I featured him in past videos,
+[13:10] who will pay to work out with him remotely
+[13:12] or pay to hire to get his stuff.
+[13:15] He's going and doing customer support in Instagram.
+[13:19] He's having his people go and do customer support in Instagram.
+[13:22] And he's talked about how he's missing some Instagram messages
+[13:25] and he's trying to use Muse to do it.
+[13:26] This is the kind of thing that will take someone
+[13:28] who's basically handling email or one other channel
+[13:31] and ignoring all the others and give them the power
+[13:34] to put it all together.
+[13:35] - But could you set this up himself?
+[13:37] - I think so, but the question of,
+[13:40] can he set this up himself?
+[13:42] Comes back to me like this, Jesse.
+[13:43] When I set up any one of these,
+[13:44] I copy the URL from right here,
+[13:46] I give it to whatever agent I happen to use at the moment
+[13:49] and I say, you set this up.
+[13:50] And if I want it on my desktop,
+[13:51] I go to chat GPT 'cause I trust that.
+[13:53] If I want it in the cloud, I go to hyper-agent,
+[13:55] I say, you set it up, I'm moving on.
+[13:56] - Why aren't you using it?
+[13:58] - We don't have that much email.
+[13:59] I would love more email.
+[14:00] Everybody, my email address is high at the next thing, right?
+[14:04] No, we were with you.
+[14:05] We were using Helpskout.
+[14:06] And so there was like a question,
+[14:08] do we want Krishna to have access to your Helpskout?
+[14:10] Do we want you to have access to it, you know?
+[14:13] Helpskout is fantastic.
+[14:14] I actually in many ways, I like help scout better than this
+[14:17] because of the simplicity of it,
+[14:18] but I don't like that I have to pay for everything,
+[14:19] including the AI agent that I can't bring myself.
+[14:22] - Yeah, I mean, I think it's a powerful tool.
+[14:24] If you could install it and it works,
+[14:28] but then the second I need it, I have an issue or support,
+[14:31] what do I do?
+[14:33] - I'll tell you what I do today.
+[14:34] Honestly, I don't even bother going to the company.
+[14:36] I go, if it's a desktop app, I say chat GPT, you solve it.
+[14:39] Just right now, I got a brand new computer.
+[14:41] Somehow whenever I disconnect the power,
+[14:43] the thing goes dimmer.
+[14:44] I thought I changed it.
+[14:46] Go, why am I even finding--
+[14:47] - But you just go to Kodak's or Claude code
+[14:48] and say, fix this issue.
+[14:50] - I say, it's a dumb thing.
+[14:52] - But you're pretty AI-12-year, right?
+[14:53] Like, is this--
+[14:54] - I'm super AI.
+[14:55] - Is that healthcare guy, is the workout guy AI-filled?
+[14:58] - I think more and more people are becoming that.
+[15:00] And honestly, if they're not,
+[15:01] this is the opportunity to set up these businesses for them.
+[15:04] And I think the world is catching up.
+[15:06] I talked with Ben from Open SEO.
+[15:08] He's like, I'm not in the Open SEO game anymore.
+[15:10] I'm in the enabling people to host
+[15:12] all of these repos game.
+[15:14] And that's what Y Combinator is funding him for.
+[15:17] He wants you to be able to take this
+[15:18] and just say go host this for me.
+[15:19] - Yeah, the idea that came to my brain was just like,
+[15:22] you know, you think of like the old school IT guys
+[15:25] who you would call or your parents would call
+[15:27] and like they have some problem with their computer.
+[15:29] Like should there be an on-demand AI person
+[15:33] for every man or for all the small business?
+[15:36] 'Cause basically what you're saying,
+[15:37] I'm just thinking out loud,
+[15:38] but what you're saying now is like,
+[15:40] basically any application is available now.
+[15:42] and they're all free, right?
+[15:44] So what I actually just need is people to help me
+[15:46] make sure they're working and set them up.
+[15:48] And obviously if you like, you know,
+[15:49] we have Adam as a CTO here in the other engineering,
+[15:52] like business, any real, real business,
+[15:54] any like business that's a startup or sophisticated
+[15:57] will have technical chops, but there's millions
+[16:00] of small businesses that all probably need to be able
+[16:03] to call someone and be like, hey, get chat woots set up.
+[16:06] Like this could give a whole birth.
+[16:07] Like, you remember how the Shopify agencies
+[16:09] became a big business?
+[16:11] - Yeah, this could be just basically a version of.
+[16:13] - My brother had one of those.
+[16:14] - Yeah.
+[16:15] - And you think Shopify, I used to think,
+[16:16] I had Shopify as an early sponsor,
+[16:18] I asked Toby, why are you even sponsoring?
+[16:19] My people know how to set this up
+[16:20] and they know about Shopify goes,
+[16:21] because your audience is cutting edge
+[16:23] and I want them to tell their friends to Shopify.
+[16:26] So then I go, Shopify's so easy,
+[16:27] that they're the easiest solution,
+[16:28] why would anyone hire an agency?
+[16:30] Then my brother goes and he creates a Shopify agency
+[16:33] and people who are smart,
+[16:33] just say I don't want to deal with it.
+[16:35] So yes, I do think that's the model.
+[16:36] - Super interesting.
+[16:37] - All right, let me go to the next one.
+[16:39] Number five, it's called Matic.
+[16:41] I freaking love this for one big reason
+[16:43] because I do not like Go High level.
+[16:45] And a lot of these marketing automation companies
+[16:48] are way too complicated.
+[16:49] What you want is an easy way to do
+[16:51] if this then that style follow ups with your audience,
+[16:54] but they overcomplicate it
+[16:56] and it's being sold by some of the best marketers
+[16:58] on the planet because they know they could buy ads,
+[17:02] they could do all this stuff to close sales for you.
+[17:04] So they charge you a hundred bucks a month
+[17:05] and they charge you 500 bucks a month
+[17:06] and then it goes up and up and up
+[17:08] and they don't increase the value.
+[17:10] So, in comes Matic, and they say we're gonna be open source.
+[17:13] We essentially do this.
+[17:14] I like this little screenshot here, Jesse,
+[17:16] 'cause you can see how everything in your marketing
+[17:18] can connect to each other.
+[17:19] It all is open source and can be run by your agent.
+[17:23] It replaces these types of tools.
+[17:25] I don't even know that I would say active campaign
+[17:27] is necessarily one of the examples of what it replaces,
+[17:29] because active campaign is just straight up sending messages
+[17:31] with a little bit of automation.
+[17:32] Go high level is the one that really does a ton of automation.
+[17:36] - And it ships and it works.
+[17:40] - Yeah.
+[17:41] - Would you explain why that stuff is down
+[17:42] like 70% in the last three years?
+[17:45] - No.
+[17:46] - Is it really?
+[17:47] Oh, I feel bad.
+[17:48] I love Darmash.
+[17:49] - I love those guys too, but holy shit.
+[17:50] I mean, that's why they have to reinvent the company.
+[17:54] - Go back to the, there was a,
+[17:57] they go back a couple of slides.
+[17:59] - Mm-hmm.
+[18:00] - The, what it does.
+[18:00] - Let me go to the intro.
+[18:05] This is the campaign builder.
+[18:07] - I mean, why wouldn't you use it?
+[18:12] - And I, my issue has always been going back
+[18:14] to the infusion soft days.
+[18:16] It's so good.
+[18:17] And then the more you use it, the worse it gets
+[18:19] because you over complicate the automation.
+[18:21] Now you don't even need to do it.
+[18:23] You just say, look, I want this to happen.
+[18:26] - Can I ask a dumb question to intro for a second?
+[18:29] What is 11,000 stars mean?
+[18:32] - Oh, okay.
+[18:33] This is super simple.
+[18:35] Basically, when you go to GitHub, I'm in the incognito,
+[18:38] so I can't do it.
+[18:38] People will say, you know what, I start, I like it,
+[18:41] I favorite it, I want to be able to get it again.
+[18:43] And so, it's a significant number of stars.
+[18:45] Adam, the CTO of Gateway Access,
+[18:47] taught me to look for forks.
+[18:48] This is how many people are taking it
+[18:50] and making it their own.
+[18:51] The fact that there's 3,500 is a significant.
+[18:54] - Right.
+[18:55] - I also like these people. - But who are these people?
+[18:56] That's where my head went.
+[18:59] - Who are the people who are doing this?
+[19:00] - Who are the 11,000 or the 3,500 people
+[19:03] who are grabbing this?
+[19:05] - I don't know, but I do know that if I go,
+[19:07] that's a good question.
+[19:09] And it's way more than 11,000
+[19:10] because a small minority of people are saying
+[19:12] I'm grabbing it and I'm gonna come back
+[19:14] and pat these people on the back
+[19:15] 'cause we're all too selfish or moving too quickly
+[19:17] to come back and pat them on the back.
+[19:19] But if you go into the discussions,
+[19:20] you can start to see the feedback that they're giving in.
+[19:24] Do not support, do not post support features in here.
+[19:27] You get a sense of the people who are here.
+[19:28] I don't know that the Matic has a discord community.
+[19:32] I don't think they do, but they might.
+[19:34] And that's where you can really start to see
+[19:35] what people are doing with it.
+[19:37] - And these things win because they get, again,
+[19:39] you're like, you said they have people hosting them?
+[19:43] - More and more, yes, because people are hosting it.
+[19:45] - This is basically just a code base that they can...
+[19:49] - Yes, here it is.
+[19:51] If I were here with Adam, he might actually have me open up
+[19:54] some of these to go through and look at how it works.
+[19:57] And then he'd figure it out.
+[19:59] What I do is, I don't even do whatever
+[20:02] their installation instructions are.
+[20:03] I am the total new, but I grab the URL from this,
+[20:06] I go to my agent and I say, can I use this?
+[20:09] And then I go, how can I use it?
+[20:11] How can you make it work?
+[20:12] And then it just makes it work for me with that.
+[20:15] - Yeah, I just wonder who it's for, right?
+[20:18] Because again, most businesses of scale
+[20:20] don't care about saving a few hundred dollars, right?
+[20:25] Now, HubSpot has gotten more expensive,
+[20:26] Salesforce is expensive and both of them
+[20:30] have gotten so convoluted and complex, as you said,
+[20:32] that people are frustrated with that.
+[20:34] And so I think where this becomes,
+[20:36] I'm just thinking out loud,
+[20:37] but I think where it becomes really interesting is,
+[20:40] you could argue that the way a CRM for a pet store works
+[20:44] is totally different than the CRM for a venture firm.
+[20:47] It's totally different than the CRM
+[20:48] for a media business like yours.
+[20:51] And again, who's gonna win to be
+[20:55] this sort of open source foundation.
+[20:57] It's kind of like PHP or any of the old school things
+[21:02] where they started and then they become the kind of core
+[21:05] of a bunch of custom solutions on top.
+[21:09] And so I can see where people are going with that,
+[21:11] which is like, does this become the foundational solution?
+[21:14] Now I'm not well-versed enough in open source
+[21:17] to know why did people end up picking PHP
+[21:20] versus a non-open source language.
+[21:22] But basically what you're kind of telling me
+[21:24] every application is going to become the way we think of PHP today is like every
+[21:28] application will be that. Like you'll have the bones to everything I'm seeing a
+[21:33] world where everything is like that and the reason people are coming here is
+[21:36] they just kind of want to discover what's out there on GitHub that they could go
+[21:40] and use it's a bit complicated now to set stuff like this up the fact that you
+[21:45] even that you can't just press a button and start using it is an obstacle but
+[21:49] but it's becoming less and less.
+[21:50] - So that's kind of why I wonder like,
+[21:53] I mean, what's a good example of this like automatic WordPress
+[21:57] became a big business doing this, right?
+[22:00] They were, they were open source,
+[22:04] then anyone could use WordPress for free.
+[22:06] Then obviously the bigger companies ended up paying them
+[22:08] a lot of money for support, I think, right?
+[22:11] And then they had a paid solution.
+[22:14] Oh, go, although again, a lot of people looked at that
+[22:16] and said, man, Shopify really kicked your butt
+[22:18] because you guys were early to commerce,
+[22:20] but then you didn't, you know, they went in one and won it.
+[22:25] So that's why I wonder who uses Modic.
+[22:27] Like, is it some, you know, random developer
+[22:30] in a five-person company?
+[22:32] And then that's who ends up using these things
+[22:33] because anyone who wants anything
+[22:35] that's got more enterprise orientation
+[22:36] is gonna go to HubSpot
+[22:38] or is gonna take this fork it and build their own.
+[22:42] Like, I'm just trying to think how the market sort of evolves
+[22:44] based on what you're showing me.
+[22:47] I don't know where it goes in the future.
+[22:49] When I talk to people who are using it now,
+[22:51] they're people who want their agents to have more power
+[22:54] and they're upset that a lot of tools
+[22:57] do not give their agents enough power.
+[22:59] - Right, so if I'm using go-high level,
+[23:01] the functionality starts to be deeper.
+[23:03] So it's less a question of cost
+[23:05] and more a question of functionality.
+[23:08] - Control, control and functionality and customization.
+[23:11] Now with go-high level, one of our past guests,
+[23:14] man, I can't think, I'm blanking on his name,
+[23:16] One of my early guests, he does videos showing you
+[23:18] how you can control go high level, use and clog.
+[23:21] But it will spit out HTML pages that you put.
+[23:23] It's just still too complicated.
+[23:25] I don't want that in between period.
+[23:28] I just want to tell my agent go do it and know that it's done.
+[23:30] A great example of that is a cloud flare or a Versailles
+[23:33] website.
+[23:34] I just connect into it, and it publishes.
+[23:36] And I never have to-- well, I do have to go to their sites
+[23:38] to give them more permissions for whatever I need to do.
+[23:40] But it's not me building on the site.
+[23:44] But that's my take on this.
+[23:45] I'm wondering what people out there are thinking about it too, and I know some people are super strongly opinionated on this, and some people are actually sitting using Matic right now, and they could tell us a little bit more.
+[23:56] But do you think before we go to the next one, do you think there's an agency to be built here to say, look, I know most people, maybe they're getting comfortable installing this, but they're not thinking through marketing automation enough.
+[24:07] I'm going to set up marketing automation for them.
+[24:09] I could think through this than that process.
+[24:12] - It seems like there's definitely some kind of
+[24:15] services business that is modding the only one.
+[24:20] I presume there's 10 of these sitting in.
+[24:22] - There are others.
+[24:23] The reason that I like this one
+[24:25] is because of the granularity of this process.
+[24:28] - But like you go to someone and you go,
+[24:30] hey, you're spending $50,000 a year on your CRM
+[24:33] and the cost is one issue.
+[24:36] But the bigger issue is that it doesn't actually do
+[24:39] 30% of the things you wish it did.
+[24:40] And frankly, the last mile things
+[24:42] and the things that are most important,
+[24:43] you still need a human to do those things.
+[24:45] I'm gonna go, I'm gonna find you the open source thing
+[24:48] that makes sense, I'm gonna completely customize it
+[24:50] to your company and it's gonna be five times more powerful
+[24:53] than what you're using today.
+[24:55] I think that pitch would really resonate in the market
+[24:57] and then it's mostly a services business.
+[25:00] But a great one, and I don't see,
+[25:01] and then you could even do a monthly thing
+[25:03] because again, everyone's gonna want to sit there
+[25:05] and go, hey, I need some more changes this month.
+[25:08] I need some more changes this month.
+[25:09] And by the way, I mean, we talked last time,
+[25:11] like the cloud services infrastructure was the same size.
+[25:14] I mean, it's a huge business.
+[25:16] And it's like, this just shows you
+[25:17] that there's gonna be even more opportunity
+[25:19] for building businesses around all of these subcategories.
+[25:23] - Would you invest in a business like that
+[25:24] that says, look, I happen to be using that today.
+[25:26] I might use something else tomorrow,
+[25:28] but what I do is marketing automation for dentists.
+[25:30] It's no longer just email, it's marketing automation.
+[25:33] If somebody forgot to show up
+[25:34] for their six month, whatever, I'm gonna say.
+[25:36] - Yeah, I think we would be interested in learning
+[25:39] more about is that the right customer segment,
+[25:41] like, are dentists good?
+[25:44] Like, the things I would look at, first of all,
+[25:46] it sounds less about a price issue.
+[25:47] Although, price, they're spending a lot of money
+[25:49] and you can make it cheaper.
+[25:50] That's always the best reason, right, for any business.
+[25:53] Second one, though, what you're just saying is like,
+[25:55] there's functionality that today they just,
+[25:57] the current solutions don't deliver
+[25:59] and they'll never be able to deliver structurally,
+[26:01] meaning because of the way HubSpot or Salesforce works,
+[26:04] Like, it'll just never, it's not as agentic,
+[26:06] it'll just never be as agentic, right?
+[26:09] And then the third thing is like, is the category,
+[26:12] does it really need this and is it sizable enough?
+[26:14] And like, it's a real pain in the butt.
+[26:15] Like, and if we could think of like some really,
+[26:19] I'm making up one, like, my brother is a big car guy
+[26:24] and like, those car guys, man,
+[26:26] like they're so specific about what they want.
+[26:28] Like, I wonder what the Salesforce looks like
+[26:30] inside of a Ferrari dealership.
+[26:32] And is it just a bunch of fields
+[26:33] of like all these custom fields
+[26:35] because my brother has some preference
+[26:37] that they want to include in whatever his blah, blah, blah.
+[26:39] And again, is that such a,
+[26:40] it's just completely retrofitted to the point
+[26:42] where it's why are you being used salesforce or HubSpot?
+[26:45] You should just be building one from the ground up.
+[26:47] And now they look at something you can do
+[26:49] as the services business and you save them money,
+[26:52] you increase the functionality
+[26:53] and the core sort of thing is just way better for them.
+[26:56] Like, and it sounds less like it's gonna be a tech firm
+[26:59] and more like it's gonna be people
+[27:01] who know how to take something like this
+[27:03] or whatever else is out there and build
+[27:05] just build custom CRM implementations.
+[27:10] - Number six is called plain.
+[27:13] This one is, oops, this one,
+[27:15] keep accidentally clicking the next one on here.
+[27:18] This is basically project management that is agentic
+[27:22] and that you can create yourself.
+[27:23] It's not a direct thing that will sell.
+[27:25] It'll help you organize what you're selling
+[27:26] and how your team works to deliver it.
+[27:28] The reason I wanted to include this is
+[27:30] because I'm noticing that a lot of people,
+[27:32] As soon as they start working with an agent, start creating their own project management
+[27:35] from scratch.
+[27:37] And there's so many little features to include in it that you might actually, instead of
+[27:40] creating something from scratch, just take this one and start working on this.
+[27:45] It will replace linear.
+[27:46] It will replace your Monday.com account if that's what you're looking for.
+[27:50] But for most people, this is a start from scratch.
+[27:52] Just build a thing for me and then let me rip out the parts I don't want and keep in
+[27:57] the ones that I do with some adjustments.
+[28:00] idea behind this one. I mean, why not? Well, there's two reasons. One, I think you know,
+[28:06] I hate project management software. I just I've always hated it. I always think like it's just a
+[28:13] symptom of a of a weak accountability culture where someone is sitting and it's like someone's
+[28:18] job then or everyone's job and like half their job is I need to go put it in the thing and make
+[28:22] sure that it's doing this thing. And when I see some value in it, but but then this other thing is
+[28:26] because I hate project management software.
+[28:28] But the second thing is, this definitely reminds me
+[28:31] of that famous Henry Ford quote of,
+[28:33] if I'd asked my customers what they would have wanted,
+[28:35] they would have said faster horses.
+[28:37] And I mean, shouldn't an agent project management
+[28:41] require no interface at all?
+[28:44] Like, shouldn't it be a context layer
+[28:45] that sits inside of my Slack and my email?
+[28:47] And it basically, whoever I am, it can be like,
+[28:51] hey, by the way, the projects that matter to you,
+[28:52] here's where they stand, and here's who needs a nudge,
+[28:55] and this one's not tracking.
+[28:56] Like, why do I need any of this?
+[28:57] Like, this interface feels like a relic at this point.
+[29:01] It should be complete context and intelligence
+[29:03] in my agentic system that then just tells me
+[29:06] what I need to know when.
+[29:08] And if I'm a manager, if I'm the CEO, I get a summary,
+[29:10] these three projects are behind,
+[29:12] these ones are doing well.
+[29:13] By the way, I've already written the note for you
+[29:15] to nudge the person.
+[29:17] If I'm the one working on it, it should be like,
+[29:18] hey, you signed up for this.
+[29:20] I'm looking at your calendar.
+[29:21] I don't see how you're gonna have time to get this done.
+[29:23] And if I'm the mid-level manager,
+[29:24] like it shows me what matters or what, where am I can,
+[29:26] like, it just feels, it feels like the concept
+[29:29] of this is a relic.
+[29:30] Like, it's a relic of a world that needed to look
+[29:32] at interfaces that we no longer have.
+[29:35] - It would be interesting to grab everything you just said
+[29:38] and put it in cloth and say,
+[29:39] "Now, what would that look like, that solution?"
+[29:43] Okay, for me, I still do like the visual layout,
+[29:45] but I hear your point, which is maybe this is not
+[29:48] the right visual layout, and it should be the visual layout
+[29:51] when you need it, but the rest of the time,
+[29:53] You should just start doing the work
+[29:54] and nudging you when you need to do it.
+[29:55] And I like the part that you said,
+[29:58] looking at my calendar and then seeing when am I doing it?
+[30:02] How can I get it done?
+[30:02] Why didn't I do it?
+[30:03] - Five things you promised by Friday
+[30:04] and I can see it half your time is taking your kids
+[30:06] wanna be here, like how the hell are you gonna get
+[30:07] this work done?
+[30:08] You better tell people you're not gonna get to it
+[30:10] or let me prioritize it for you.
+[30:12] But it just, these things, I mean,
+[30:14] I always tell this story, it's such a funny story.
+[30:17] If you tell my kids, I don't know if you've ever
+[30:19] done this with your kids, but tell your kids
+[30:21] about CDs today.
+[30:23] I want you to do this and tell me what happens.
+[30:25] But you've got to tell them about tapes first, OK?
+[30:28] So you go, when I was a kid, there was this thing,
+[30:30] and there were songs on it.
+[30:32] And you know, you had a Walkman.
+[30:35] And then, by the way, this other thing called a compact disc
+[30:38] popped up.
+[30:40] And then, obviously, they know how music works today,
+[30:42] which is on-demand streaming.
+[30:43] And my kids do not understand why compact disc existed.
+[30:47] They go, wait.
+[30:48] But there was already a small form of the music
+[30:50] that you could take anywhere.
+[30:51] And I'm like, but you could move the tracks faster.
+[30:54] And it didn't, you know, it didn't get all jumbled up.
+[30:57] And to them, those value props make no sense
+[31:00] because they just start in a world where at the end point,
+[31:02] which is like, well, of course, all music should be on demand
+[31:04] as I want it anytime.
+[31:06] What are you talking about, Rewind, bro?
+[31:08] Like, that's what they say to me.
+[31:09] And I think a lot of these things that you're showing me,
+[31:11] kind of like this plain thing, it's like, dude,
+[31:13] it's a relic of a thing that just won't exist
+[31:16] when, you know, the way Project Management's gonna work
+[31:18] in a few years, if not already.
+[31:22] - Well, I wonder what people think in the comments.
+[31:24] Hit me up, let me know if you're covering me.
+[31:26] - Project management software.
+[31:27] - You're converting me, I liked it until you talked.
+[31:30] - It's an interim solution.
+[31:33] - Next, Zapier MCP, this is a way to make it easier
+[31:37] for your agent to connect, to do its tasks
+[31:40] without having to use up all of your tokens.
+[31:43] I'm really proud that Zapier supported us
+[31:45] in the beginning of the year.
+[31:46] If you don't mind, just say thank you to them
+[31:47] in the comments.
+[31:49] Next, paper mark.
+[31:51] All right, you know how when you get a pitch tech,
+[31:53] tell me if you still get this.
+[31:54] Well, sometimes people use these tools
+[31:57] that will tell them when an investor has eat.
+[32:02] Is it like DocuSign?
+[32:03] - Docsend.
+[32:03] - Like Docsend, there it is.
+[32:05] Yes, Docsend, I keep forgetting their name.
+[32:08] So this is essentially that and it's free,
+[32:11] it's open source, it's easy for you to use with your agent.
+[32:14] But do you as a recipient of this,
+[32:16] like to know, just for people who want to know what this is,
+[32:19] you want to send a doc to someone,
+[32:20] and you want to know when they opened it, who opened it,
+[32:22] maybe even how many times they opened it,
+[32:24] sometimes it's like how long they spent on each page here,
+[32:27] like this time spent on each page is in this.
+[32:29] What do you think of this as a recipient
+[32:31] of a document like that?
+[32:32] - I mean, people should share the stuff
+[32:33] the way they want to share it.
+[32:34] As someone who's used data rooms and sent this,
+[32:37] it's, you know, it's hilariously,
+[32:40] it's nerve-wracking, but it's super valuable data, right?
+[32:42] When I was selling my company,
+[32:44] And even when some of the stuff we've done,
+[32:47] you can say, oh, this guy is not interested.
+[32:49] They haven't been in the data room in a week.
+[32:51] And you see someone else who's just ripping through every file,
+[32:54] who's looking at them, who looked at them three times.
+[32:57] And you can even see where the interest goes
+[32:58] and where the curiosity goes, because they're this massive.
+[33:01] So these things, when you're doing deals,
+[33:03] whether it's fundraising or they're just the most common thing,
+[33:06] and everyone can get a clearer picture of who actually
+[33:09] is interested and who's not.
+[33:11] And even for you and you're selling sponsorships, Andrew,
+[33:13] like start sending something through this.
+[33:15] - I know I was thinking I should be doing this
+[33:17] based on what you said to tell who's looking at it
+[33:19] multiple times.
+[33:20] - Exactly, and you go, do they open it up again?
+[33:21] Nope, they open it once for seven seconds.
+[33:24] And they sent you an email saying we're really interested
+[33:27] and you're like, well, no, you're not.
+[33:30] And so, I mean, for a selling and for deals,
+[33:32] these are super valuable.
+[33:33] I, as a thing, like I just, I wonder, again,
+[33:36] like we're kind of going on this theme of like,
+[33:39] man, these tools are all just out there.
+[33:41] Like, why doesn't Superhuman just integrate this
+[33:44] and then this offer this to me right in my inbox?
+[33:47] Like, as I'm sending a file,
+[33:49] or why isn't Google Docs is gonna, you know, like--
+[33:51] - Yeah.
+[33:55] - Well, more and more people are starting to get these
+[33:57] and then build them into their tools,
+[33:59] they're learning how it works
+[34:00] and then making their own version of it.
+[34:01] - I'm selling all my SaaS stocks as we talk right now.
+[34:04] (laughing)
+[34:05] I know it's all free.
+[34:06] Okay, next is something called growth book.
+[34:10] You know this, Jesse, you've been in this space long enough
+[34:12] to know AB testing the significance of it.
+[34:15] And this is a tool that will make it easy for people
+[34:17] to do AB tests.
+[34:18] It looks good, it works beautifully,
+[34:20] gives you all the charts and graphs.
+[34:22] It replaces a lot of tools that people already use
+[34:24] optimally as the one that I do the longest,
+[34:26] but there are tons of these types of tools.
+[34:28] And now you get it in a free way
+[34:31] that you can build on agentically.
+[34:35] - Yeah, I mean, again, again, like what's coming up for me
+[34:37] for agencies, especially our marketing organizations
+[34:39] across the world, you have no excuse now
+[34:42] to not be testing it.
+[34:43] I do have skepticism, and it's actually a good solution.
+[34:49] Like, again, does it do all the things you'd wanna do?
+[34:52] And I don't know, we're just looking at it
+[34:54] for the first time here.
+[34:56] But yeah, I mean, everyone needs an A/B testing solution
+[34:58] for everything.
+[35:00] I think if it's truly agentic, and like you said,
+[35:02] you could just throw it in, maybe I'll ask you,
+[35:04] like for your website, you know, for the next new thing,
+[35:08] like, do you have this testing up and running?
+[35:12] - You know, we don't have enough traffic on the site.
+[35:15] It's all YouTube, and here's what I've discovered, Jesse.
+[35:18] I love that YouTube does A/B testing.
+[35:21] We do it for every single video out there.
+[35:25] My issue is that we don't have enough creativity
+[35:28] to have big successes and failures.
+[35:30] So we're always basically the same.
+[35:33] I've done A/B testing on landing pages in the past.
+[35:35] It's a pain to come up with the ideas.
+[35:37] and I don't want to give it into the chat you need cloud.
+[35:41] No, and that's the hard part.
+[35:43] The part that's missing is someone to say,
+[35:45] you know what I really want to try is this new approach
+[35:48] completely, and that's what's missing from there.
+[35:50] - Yeah, there was a company that we looked at
+[35:52] that is coming up for me now that actually goes
+[35:54] and like, it's crawling the web basically,
+[35:57] and both competitors or adjacent companies,
+[35:59] it's finding things that are similar,
+[36:02] and it's a source of ideas.
+[36:03] 'Cause I think we have hit on something important here,
+[36:05] which is the feature set sure, it's good,
+[36:08] but it kind of looks again, I think the question
+[36:10] for all these AI repos is if it's just cost,
+[36:14] you can't get lower than zero.
+[36:16] And there's an old saying in business
+[36:18] that you can't cut your way to growth.
+[36:19] So just being a cost cutter is probably not gonna be enough
+[36:23] if we just play the movie forward.
+[36:25] Being a productivity driver, driving more growth,
+[36:31] that becomes super interesting.
+[36:32] And so I think the next evolution of stuff like this,
+[36:34] I don't know, but if it's just a tool, it's fine.
+[36:37] It's just going to get a bunch of cheap people using it.
+[36:38] Because again, I don't really care if I have to pay $1,000 a month.
+[36:41] Even a few million dollar business, $1,000 a month is not going to make me do something
+[36:47] that just because of functionality.
+[36:48] But if it gives me more upside and it creates more growth for me, that's then I'm in.
+[36:55] That is the big advantage here.
+[36:56] With a lot of these, people are customizing them because they don't just have to log into
+[37:01] a web page and sign up and get what they get and that actually that's the hard part
+[37:06] and the benefit. The hard part is that you don't just get to go to a website, sign up
+[37:09] and get what you get. The benefit is that you don't have to take what you're given.
+[37:13] You get to adjust it and make it your own. Okay, that's growth book. Next is form bricks.
+[37:19] This is where you get to ask questions of your customers like why didn't you buy. I think
+[37:22] the best way to see this is to take a look at their homepage here and is that where I
+[37:27] I know their home page is now featuring all the stats
+[37:30] that you can get.
+[37:31] But you know when you're sometimes on a site
+[37:32] and I think it might be on there on their GitHub page,
+[37:36] when you're on there and they suddenly,
+[37:38] there it is, they pop up a question like this.
+[37:41] Like what's your role, why didn't you buy, right?
+[37:44] These things are really effective when they're subtle,
+[37:47] when they're pretty and that's what form bricks gives you.
+[37:51] Subtle, pretty easy to integrate, open source,
+[37:53] you can adjust it and make it show up.
+[37:55] There's businesses like Qualtrics that became multi-billion dollar businesses and in some of the like on the back of basically
+[38:01] Good serving serving monkey became like who would have thought serving and it just became one of the best SaaS categories
+[38:07] And so I love this as a as an idea again
+[38:11] I
+[38:14] Who who use it like I would use it if I had a website like why not if we think it's as just as good as those other sites
+[38:22] But I don't I don't know. How does this become a bit like?
+[38:25] This may not be a business
+[38:27] I think the the vision for this list is here tools that you can add to your business to help you get customers and close more sales
+[38:33] Yeah, why not and yeah, absolutely every one of these added here's another tool. This was a github repo of the day
+[38:40] Super popular. Yeah, I think where I'm struggling with that question though Andrew is who's gonna add it to their business
+[38:46] It has to be somebody who's sophisticated enough or a I-pilled like you
+[38:51] It is the AI pill and that's who I'm that's who I'm after here
+[38:55] Yeah, I don't think that the rest of the world is gonna do much with this this one. It's not worth the investment. No brainer
+[39:00] Just take and by the way, here's what people are doing with this
+[39:02] They're giving this the thing that I have here up on the screen
+[39:05] They're giving it to their agent and they're saying go see what my business like which of these should I use or they're saying
+[39:10] You know what that form thing
+[39:11] I don't even remember the name of it is useful
+[39:15] People is and I've told you a lot of stories about this
+[39:19] But one of the reasons I love B2B sales is because when I'm pitching someone and I hear their language the next pitch
+[39:24] I'm in I use the same language that the customer just shared and I think as anyone running a business
+[39:29] Things that give you your customers language that you can then turn around and use
+[39:34] Like it's so powerful and and this kind of thing just helps you get the customer or how they're talking about it
+[39:39] What they're saying and I would change copy and I change things based on what people how do they describe the problem?
+[39:45] How do they describe what they want and and I would turn that into the way you sell the product then or market the throttle?
+[39:50] I like that. It's not even like why didn't you buy why did you cancel or what?
+[39:54] I want the richness in the color that comes from customer feedback. Yeah
+[40:02] Okay, oh by the way, we're trying to get to I've dropped a zero here a hundred thousand subscribers
+[40:08] We already have more than ten thousand we're seventy five thousand as of yesterday go I
+[40:13] I want to get to 100,000 by the end of the year, and this sloppy slide is not going to get me there,
+[40:18] but the heart and soul that I pour into every one of these videos will, if you haven't subscribed,
+[40:22] subscribe, it's a good way to support us, but also to get more of what we're publishing and
+[40:27] we're here for the AI-pilled people. All right, final one. This one comes Jesse from a pain point
+[40:32] that I personally had. You know that for years, for well over a decade, I interviewed some of the
+[40:38] best entrepreneurs on my site. In order to find something on my site, you had to go to Google,
+[40:43] to search my site, which meant I often ended up losing you or making your life more difficult.
+[40:47] I then needed to find software that would let me do search. It gets freaking expensive to search
+[40:52] site. And so thankfully, because of my audience, I got free tools that usually would cost tens of
+[40:57] thousands of dollars. And now in walks this tool, melee search, melee search. I don't even know how
+[41:04] to pronounce it. Folks, tell me, we're going to email them and make sure that they tell me how
+[41:07] to pronounce it. What it does is it doesn't just make it easy for people to search on your site.
+[41:12] it makes it easy for them to search using AI and it even will let them, as they're typing,
+[41:18] find the thing that the thing thinks that they're looking for. It replaces Algolia, which is what
+[41:24] I considered when I was trying to put something on the site, which is so freaking expensive. We're
+[41:28] talking about thousands of dollars even for a blog makes no sense. It replaces it with an AI
+[41:33] based search that you can now integrate into your site, bring your own AI, and make it easy for
+[41:39] for people to find stuff.
+[41:40] - Yeah, I'm super skeptical of this.
+[41:43] I did that whole windup in your skeptical.
+[41:45] Why are you skeptical?
+[41:46] - I just, a search is like, I mean,
+[41:49] anyone who uses super human versus Google
+[41:53] for search in their email, like super human search,
+[41:56] I love super human by the way, but it searches not good.
+[41:59] Like when I need to search something in my inbox,
+[42:01] I go to Google and if search was such a commodity,
+[42:05] then super human should be great at it.
+[42:07] And so I just think, I think, I just don't believe
+[42:09] that this would be as good of a search
+[42:11] as one of these more enterprisey tools.
+[42:12] So I would be experimenting,
+[42:14] I would test a bunch of different things.
+[42:16] I'd wanna see, you know, I mean,
+[42:18] Algolia does like million SKU products,
+[42:21] you know, where the site needs you to be able
+[42:23] to search the right product, right SKU.
+[42:26] You know, if you look at a company like Netflix,
+[42:27] this is an example of what's watching,
+[42:29] like they probably have a 20 person in-house engineering team
+[42:31] that builds on search, because figure out
+[42:34] what the person needs and what they want.
+[42:36] So I just don't believe this is such a simple problem
+[42:38] that this random repo tool can frink and build for it.
+[42:44] - If you could afford Algolia, I say Algolia, go for it,
+[42:49] but I don't think most of us can afford Algolia,
+[42:51] and we do still need good search on our site.
+[42:53] What's the alternative?
+[42:54] Google now no longer cares about that.
+[42:57] I don't know that they,
+[42:58] do they have an open source product now?
+[42:59] Maybe they do and I missed it.
+[43:01] They have a product that they don't love
+[43:04] and but basically puts their Google junk search.
+[43:07] - Even like LinkedIn, like when I look for a person
+[43:09] on LinkedIn, I use Google search.
+[43:11] - Right, right.
+[43:12] It is, you're saying it's a hard, it's a hard job.
+[43:14] - It's just a hard problem.
+[43:15] I just don't believe that--
+[43:16] - And you don't believe that these guys have it solved.
+[43:19] - I don't know, we again, we're looking at it.
+[43:20] We've never tried it, but yeah, I would be,
+[43:23] I'm very skeptical.
+[43:25] - Okay.
+[43:26] - All right.
+[43:27] - Like the serving tool I can believe fully,
+[43:29] 'cause it doesn't feel like a complex problem.
+[43:31] - This feels like a pretty complex problem.
+[43:34] - Search is, okay.
+[43:36] Fair enough, we'll have a link to everything
+[43:38] that we talked about below, including this document.
+[43:41] I'd love to hear what you all think of this last time.
+[43:43] They love that, Jesse, when you didn't like
+[43:46] the things that I was bringing up on the screen,
+[43:48] I put all this effort, I spent hours on it,
+[43:50] and then I show it to you and you're like,
+[43:51] I don't like it, and I thought the audience would be like,
+[43:53] ah, then I don't want to pay attention to Andrew,
+[43:54] 'cause even this co-host doesn't like it.
+[43:57] It turns out people freaking love
+[43:58] that you didn't like this stuff,
+[43:59] and that you gave it like it is and like you saw it,
+[44:02] and let's see what they think this time.
+[44:03] - All right.
+[44:04] - All right, and if you like it,
+[44:06] I did mention that last video.
+[44:07] There's a link to it right here,
+[44:08] and both Jessie and I are gonna see you in that one.
+[44:10] If you love this one,
+[44:11] you're gonna love this next one too.
+[44:13] Bye.

@@ -316,7 +316,7 @@ exec
      3	100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
      4	Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
      5	
-     6	Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+     6	Paths are relative to `ME=marketing-engine`.
      7	`O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
      8	
      9	## How scoring works
@@ -438,7 +438,7 @@ exec
    125	
    126	| ID | Pts | Observable check | Proof artefact | Judge |
    127	|---|---|---|---|---|
-   128	| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+   128	| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
    129	
    130	---
    131	
@@ -3966,7 +3966,7 @@ exec
  succeeded in 0ms:
 error: Could not acquire lock
   cause: Could not create temporary file
-  cause: Operation not permitted (os error 1) at path "/Users/zero-suminc./.cache/uv/.tmpZV08dS"
+  cause: Operation not permitted (os error 1) at path "/Users/zerosum1/.cache/uv/.tmpZV08dS"
 
 hook: PreToolUse
 hook: PreToolUse

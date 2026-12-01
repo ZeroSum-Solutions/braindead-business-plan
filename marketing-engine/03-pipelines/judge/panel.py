@@ -5,8 +5,8 @@ log). The adapter builds the argv; a judge runner only changes how the call is d
 
   openai    codex exec     prompt on stdin; stills and frames attached with `-i`
   anthropic claude -p      prompt on stdin; runs inside the judge folder, Read tool only for images
-  google    agy            prompt inline as `-p=<prompt>`; runs inside the judge folder (text only on the
-                           :11458 proxy: frames and video are attended-only until the probe says otherwise)
+  google    agy            prompt inline as `-p=<prompt>`; runs inside the judge folder (text only:
+                           frames and video are attended-only until the probe says otherwise)
   xai       grok           prompt file; runs inside the judge folder with the Read tool only
 
 Standard library only.
@@ -38,7 +38,7 @@ DEFAULT_REGISTRY: dict[str, dict] = {
     "opus": {"family": "anthropic", "backend": "claude", "model": "claude-opus-5-5",
              "note": "a fresh Opus 5.5 with no memory of the build, through claude -p on Max OAuth"},
     "carbon": {"family": "google", "backend": "agy", "model": "gemini-4-neon-medium",
-               "note": "Gemini 4 Neon through agy on the Ultra subscription; the :11458 proxy is text-only"},
+               "note": "Gemini 4 Neon through agy on the Ultra subscription; text only"},
     "grok": {"family": "xai", "backend": "grok", "model": "grok-4.7",
              "note": "Grok through grok-subscription on SuperGrok"},
 }

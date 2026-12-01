@@ -4,13 +4,13 @@
     "day": 4,
     "ending_known": true,
     "ending_type": "question",
-    "event": "evt_a5f57b0c98ca24f876c8",
+    "event": "evt_78058d2b025e494f25d7",
     "evidence": [
       "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
     ],
-    "format": "moment",
+    "format": "short",
     "pillar": "human",
-    "target_seconds": 12
+    "target_seconds": 30
   },
   "lint_rounds": [
     {
@@ -19,41 +19,43 @@
     }
   ],
   "sections": {
-    "caption": "We decided there's no director and no studio. Three builders at a laptop.",
+    "caption": "Three friends building a company in public: one Monday meeting, one short note a day, no Tuesday meetings.",
     "check_before_posting": [
-      "Meagan is not in any shot or cut.",
-      "The laptop screen and desk show no product name, client name or private data.",
-      "The dates on screen, November 17 and Monday, November 23, match the facts.",
-      "The \"Alex directs\" line sounds like the joke it was, not a dig at Alex."
+      "No face of Meagan appears in any shot, and no one else is on camera.",
+      "No product, company, client or tester name is readable on the board or calendar in frame.",
+      "The closing question is spoken exactly as written and matches the last on-screen text.",
+      "The script speaks about Nov 17 as a decision and claims nothing about how the rhythm has worked since."
     ],
-    "cuts": "0:00-0:02 handheld wide shot of a builder at a laptop on a plain desk, under 'No studio, just three builders'. 0:02-0:06 same wide shot, held, under 'We're three friends building a company in public, one video a day'. 0:06-0:08 close shot of hands typing on the laptop, under 'We decided there's no director'. 0:08-0:11 over-the-shoulder shot of the laptop screen with nothing readable on it, under '\"Alex directs\" was a joke that got written down'. 0:11-0:13 back to the wide desk shot, under 'So we planned to film together'. 0:13-0:15 same wide shot, held, under the closing question.",
+    "cuts": "0:00 close phone shot of the board with done, next and stuck notes, under 'Who needs a Tuesday meeting?' and 'We're three friends building a company in public'; 0:06 calendar with Monday circled, under 'On November 17, we decided how we'd meet' and 'One meeting a week: a Monday review'; 0:12 board again, slow pan across the notes, under 'Every day, a short written note' through 'log decisions the same day'; 0:20 calendar, slow push to the empty Tuesday column, under 'Tuesday meetings came up, and we said no'; 0:24 close shot of the board, under 'Honestly, we doubted', 'Our bet is that the note does the rest' and the closing question.",
     "endings": [
       {
         "label": "",
-        "text": "Could a laptop be your studio?",
+        "text": "Which meeting would you cut from your week?",
         "when": ""
       }
     ],
-    "first_line": "No studio, just three builders.",
-    "onscreen_hook": "No studio, just three builders.",
+    "first_line": "Who needs a Tuesday meeting?",
+    "onscreen_hook": "Who needs a Tuesday meeting?",
     "onscreen_text": [
-      "0:00 No studio, just three builders.",
-      "0:06 Decided November 17",
-      "0:11 First shoot: Monday, November 23",
-      "0:13 Could a laptop be your studio?"
+      "0:00 Who needs a Tuesday meeting?",
+      "0:06 Nov 17, 2026",
+      "0:12 Weekly: 1 meeting. Daily: 1 note.",
+      "0:20 Tuesday column: empty",
+      "0:27 Which meeting would you cut from your week?"
     ],
-    "picture": "Handheld phone shot, wide enough to show a plain desk, of a builder at a laptop.",
-    "script": "No studio, just three builders. We're three friends building a company in public, one video a day. We decided there's no director. \"Alex directs\" was a joke that got written down. So we planned to film together.",
+    "picture": "A close phone shot of the team's board, with short done, next and stuck notes in view and no faces.",
+    "script": "Who needs a Tuesday meeting? We're three friends building a company in public, one video a day. On November 17, we decided how we'd meet. One meeting a week: a Monday review. Every day, a short written note goes on our board. Done, next, stuck. That's it. We also decided to log decisions the same day. Tuesday meetings came up, and we said no. Honestly, we doubted one call a week could be enough. Our bet is that the note does the rest.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Handheld phone, vertical, wide enough to show the plain desk setup, no glam lighting.",
+      "framing": "Vertical phone shots of the board and a calendar, held steady, no people in frame.",
       "list": [
-        "Shot 1: handheld wide shot of a builder at a laptop on a plain desk, 6 seconds.",
-        "Shot 2: close shot of hands typing on the laptop, 2 seconds.",
-        "Shot 3: over-the-shoulder shot of the laptop screen with nothing readable on it, 3 seconds.",
-        "Shot 4: the wide desk shot again for the last line and the closing question, 4 seconds."
+        "Close shot of the board with done, next and stuck notes readable, held about 6 seconds.",
+        "Calendar with Monday circled, held about 6 seconds.",
+        "Board again with the notes in focus, slow pan across them, about 8 seconds.",
+        "Calendar, slow push toward the empty Tuesday column, about 4 seconds.",
+        "Close shot of the board for the closing question, about 6 seconds."
       ],
-      "location": "A plain desk where one of the builders works on a laptop."
+      "location": "The team's board on a screen or wall, and a wall or desk calendar."
     }
   }
 }

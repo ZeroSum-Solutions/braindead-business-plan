@@ -2,7 +2,7 @@
 
 Verdict key: REAL = confirmed in the code and fixed; PARTIAL = confirmed, fixed as far as the engine can, a named input is still open. None of the 18 was false.
 Regression tests: `03-pipelines/stills/tests/test_stills.py` (58 tests, was 22) and `03-pipelines/_lib/tests/test_runlog_call_ids.py` (3 tests). `bin/engine test`: 318 tests (the count grows as other packages add tests), 1 failure outside P07 (`test_lint_passes_for_the_pipelines_here`: another package's in-progress `email` pipeline has no cli.py or PIPELINE.md). One other test (`ops` start/end rows) failed once while another package's agent wrote the shared `data/` folder; it passed in the next runs.
-All paths are under `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/`.
+All paths are under `marketing-engine/`.
 
 | # | Finding | Verdict | Fix | Evidence |
 |---|---|---|---|---|

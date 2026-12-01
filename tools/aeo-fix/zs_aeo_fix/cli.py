@@ -1,4 +1,4 @@
-"""CLI: python3 -m zs_aeo_fix <plan|llms|bundle|apply|runbook|verify> ..."""
+"""CLI: python3 -m zs_aeo_fix <plan|llms|jsonld|bundle|apply|runbook|verify|gaps|sources|measure|index|feed|profiles|video> ..."""
 import argparse
 from urllib.parse import urlsplit
 import json
@@ -17,6 +17,55 @@ def same_file(a, b):
         return os.path.samefile(a, b)
     except OSError:
         return False
+
+
+def run_jsonld(ap, a):
+    from .jsonld import build
+    for src in (a.facts, a.homefacts):
+        if src and a.out and same_file(a.out, src):
+            ap.error(f"--out {a.out} is the same file as the input {src}; choose another output path")
+    if a.out:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "aeo"))
+        from zs_aeo.evidence import EvidenceError, _no_git
+        try:  # R7: client facts and the block built from them never go into a git checkout
+            _no_git(os.path.dirname(os.path.realpath(a.out)))
+        except EvidenceError as e:
+            ap.error(f"--out refused: {e}")
+    try:
+        with open(a.facts) as f:
+            data = json.load(f)
+        if a.homefacts and isinstance(data, dict) and not data.get("homefacts"):
+            with open(a.homefacts) as f:
+                data["homefacts"] = json.load(f)
+        doc, left = build(data)
+    except (OSError, ValueError) as e:  # FactsError and bad JSON are both ValueErrors
+        ap.error(str(e))
+    for field, why in left:
+        print(f"left out: {field} ({why})", file=sys.stderr)
+    text = json.dumps(doc, indent=2, ensure_ascii=False)
+    if a.script:
+        text = '<script type="application/ld+json">\n' + text.replace("</", "<\\/") + "\n</script>"
+    text += "\n"
+    if a.out:
+        with open(a.out, "w") as f:
+            f.write(text)
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
+def out_ok(ap, path):
+    """R7 (tools/aeo evidence rules): client facts and anything built from them never go into a git checkout.
+    `apply` is the one exception: it writes into the client's own site files by design."""
+    if not path:
+        return
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "aeo"))
+    from zs_aeo.evidence import EvidenceError, _no_git
+    target = path if os.path.isdir(path) else os.path.dirname(os.path.realpath(path)) or "."
+    try:
+        _no_git(os.path.realpath(target))
+    except EvidenceError as e:
+        ap.error(f"--out refused: {e}")
 
 
 def _load_facts(ap, path):
@@ -187,7 +236,11 @@ def _fix_cmd(ap, a):
         for u, why in skipped:
             print(f"skipped {u}: {why}", file=sys.stderr)
         try:
-            b = bd.build(facts, pages, audit=audit, previous_dates=prev)
+            org = None
+            if a.org_jsonld:
+                with open(a.org_jsonld) as f:
+                    org = json.load(f)
+            b = bd.build(facts, pages, audit=audit, previous_dates=prev, org_jsonld=org)
         except ValueError as e:
             ap.error(str(e))
         bd.write(b, a.out)
@@ -231,8 +284,14 @@ def main(argv=None):
     l.add_argument("--name", required=True)
     l.add_argument("--audit", help="audit JSON: pages it found not live are left out of the draft")
     l.add_argument("--out", help="write here instead of stdout")
+    j = sub.add_parser("jsonld", help="schema.org JSON-LD from verified facts; a field without one is left out")
+    j.add_argument("--facts", required=True, help='facts JSON: confirmed facts, optionally with a homefacts output under "homefacts"')
+    j.add_argument("--homefacts", help='JSON from python3 -m zs_aeo homefacts (used when --facts has no "homefacts")')
+    j.add_argument("--script", action="store_true", help='wrap in <script type="application/ld+json"> for pasting into a page')
+    j.add_argument("--out", help="write here instead of stdout")
     b = sub.add_parser("bundle", help="build the fix bundle from the facts file and the live pages")
     b.add_argument("--facts", required=True, help="the client's approved facts (see examples/facts.example.json)")
+    b.add_argument("--org-jsonld", help="Organization block from `zs_aeo_fix jsonld` (verified facts); added only when the site has none")
     b.add_argument("--audit", help="audit JSON: not-live pages are left out; robots.txt only when it failed")
     b.add_argument("--previous", help="an earlier bundle dir: keeps the page dates that have not changed")
     b.add_argument("--out", required=True, help="bundle directory")
@@ -284,6 +343,10 @@ def main(argv=None):
     vd.add_argument("--video", required=True, help="video.json the owner approved")
     vd.add_argument("--out", required=True, help="output JSON")
     a = ap.parse_args(argv)
+    if a.cmd == "jsonld":
+        return run_jsonld(ap, a)
+    if a.cmd in ("bundle", "gaps", "sources", "measure", "profiles", "video", "feed", "runbook"):
+        out_ok(ap, a.out)
     if a.cmd == "profiles":
         from .profiles import kit, report as profile_report
         facts = _load_facts(ap, a.facts)

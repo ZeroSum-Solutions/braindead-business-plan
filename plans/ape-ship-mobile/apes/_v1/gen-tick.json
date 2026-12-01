@@ -1,0 +1,29 @@
+[
+  {
+    "created_at": "2026-11-26T08:41:51.701851Z",
+    "display_name": "Nano Banana Pro",
+    "id": "3b349a26-1280-4675-b09f-dee0e3c06fe5",
+    "job_type": "nano_banana_pro",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261126_084151_3b349a26-1280-4675-b09f-dee0e3c06fe5_min.webp",
+    "params": {
+      "application": null,
+      "aspect_ratio": "1:1",
+      "batch_size": 1,
+      "height": 2048,
+      "input_image": null,
+      "input_images": [
+        {
+          "id": "8753a664-0f20-4e60-a9ef-822c6e749b61",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/8753a664-0f20-4e60-a9ef-822c6e749b61.png"
+        }
+      ],
+      "prompt": "Same exact character style, render, materials, lighting, framing and helmet design as the reference image: soft 3D animated companion character, premium plush vinyl toy look, matte clay-like fur, clear round glass space helmet with soft white rim, white suit collar, head and shoulders centred, three-quarter view, lovable and friendly. Pure solid black background, no gradient, no stars, no text, no logo, NO orange light on the helmet. Simple silhouette that reads as a 24px avatar. Character: TICK, the operator, a calm chimpanzee with small round spectacles inside the helmet, neat and precise, slight smile, a tiny white stopwatch clipped to the suit collar.",
+      "resolution": "2k",
+      "surface": null,
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261126_084151_3b349a26-1280-4675-b09f-dee0e3c06fe5.png",
+    "status": "completed"
+  }
+]

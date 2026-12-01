@@ -10,7 +10,7 @@ Study only. Local and private. Techniques, not content.
 - Like rate 11.8%. Creator median views 47,450 (from the pick brief, not re-checked), so outlier_x = 103.3.
 - File: 576x1024 HEVC (TikTok served only a 540p rendition), 30 fps, AAC audio.
 - Track: "original sound" (artist field: Corp). Description: "Why can't people just walk?!"
-- Media: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/7701179084646239501.mp4`
+- Media: `marketing-engine/00-research/reference-videos/media/7701179084646239501.mp4`
 
 ## Correction to the pick brief and to the raw cut tool
 The brief says "POV-to-reaction pacing". Measured, there is no POV and no reaction shot. It is a
@@ -45,7 +45,7 @@ The white-blazer man appears from walker 2 on. It reads as the creator playing m
 walkers, so the series has a recurring character even though the caption says "people".
 
 ## Cut data (HyperFrames `measure cuts` plus frame review)
-- Raw tool JSON: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/7701179084646239501.cuts.json`
+- Raw tool JSON: `marketing-engine/00-research/reference-videos/measure/7701179084646239501.cuts.json`
   (cuts at 1.633, 3.2, 3.267, 5.8, 7.733; "flash" at 3.133; longest "hold" 5.41 s, but that
   one contains two hidden cuts).
 - Verified JSON: `.../measure/7701179084646239501.cuts.verified.json`.

@@ -74,7 +74,7 @@ Done when: 3 draft pages exist, with time spent, review notes on what a person h
 - Brand-sameness: output that follows one author's frameworks looks like everyone else's. Our own voice and "nothing generic" rules must override.
 
 ## Test 2 result (2026-11-19, local trial; full log in `tests/marketingskills-pages/RESULT.md`)
-Path: `/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/marketingskills-pages/RESULT.md`. Note: the task named this doc `marketingskills-pages.md`; no such file exists, so this one was updated.
+Path: `/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/tests/marketingskills-pages/RESULT.md`. Note: the task named this doc `marketingskills-pages.md`; no such file exists, so this one was updated.
 - Done check met: 4 drafts (3 comparison pages vs EfficientScale, Evenbuilt, Elevate Operations; 1 jeweler FAQ page with FAQPage markup) with before and after scores. aeo.js 81 to 89 on every page (live control pages: 73 and 77). The rise is a JSON-LD split that works around an aeo.js `@graph` blind spot, not a quality gain.
 - Time: context file 1 m 09 s; 4 drafts 2 m 20 s wall (parallel); review 23 min for all 4 (5.8 agent minutes a page; human estimate, a guess, 10 to 35 min a page). Under the 45 minute pass line.
 - Accuracy: GPT-6.1 Sol checked 603 claims: 515 supported. About 34 real problems, including 3 invented or stretched claims (for example "does not sell a software product" and an "OpsElevate" name no source gave). After 2 fix rounds: 521 of 577 supported; the rest are mostly draft-date and URL lines.

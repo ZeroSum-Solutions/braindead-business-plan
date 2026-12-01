@@ -1,8 +1,8 @@
 # Bigger idea: what the hosts miss
 
 Date: 2026-11-19, revised the same day after two cross-family reviews (`REVIEW-LOG.md`).
-Inputs: `INDEX.md`, the market docs, ZAB-6 (`/Users/zero-suminc./projects/zs-agent-business/research/07-aeo-baseline`), ZAB-50 (`/Users/zero-suminc./projects/zs-agent-business/research/08-ai-recommendations`), Devin's Codex ideas (`sources/codex-ideas.md`).
-Everything below is a proposal. No buyer has seen it. Prices are guesses anchored on the BRIEF ladder (`/Users/zero-suminc./projects/zs-agent-business/BRIEF.md`, lines 55 to 56: $200 per founder hour floor) and `market/pricing.md`.
+Inputs: `INDEX.md`, the market docs, ZAB-6 (`research/07-aeo-baseline`), ZAB-50 (`research/08-ai-recommendations`), Devin's Codex ideas (`sources/codex-ideas.md`).
+Everything below is a proposal. No buyer has seen it. Prices are guesses anchored on the BRIEF ladder (`BRIEF.md`, lines 55 to 56: $200 per founder hour floor) and `market/pricing.md`.
 
 ## What the hosts miss
 

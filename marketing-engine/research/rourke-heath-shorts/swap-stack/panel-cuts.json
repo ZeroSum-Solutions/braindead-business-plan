@@ -1,0 +1,26 @@
+{
+ "ok": true,
+ "video": "swap-stack/panel.mp4",
+ "start": 0,
+ "end": 39.273,
+ "fps": 29.97,
+ "cuts": [
+  { "t": 2.169, "frame": 65, "change": 18.6 },
+  { "t": 5.839, "frame": 175, "change": 21.1 },
+  { "t": 9.009, "frame": 270, "change": 47.7 },
+  { "t": 16.65, "frame": 499, "change": 42.1 },
+  { "t": 26.627, "frame": 798, "change": 145.4 },
+  { "t": 34.935, "frame": 1047, "frames": 3, "change": 120.2 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 2.169, "seconds": 2.17 },
+  { "start": 2.169, "end": 5.839, "seconds": 3.67 },
+  { "start": 5.839, "end": 9.009, "seconds": 3.17 },
+  { "start": 9.009, "end": 16.65, "seconds": 7.64 },
+  { "start": 16.65, "end": 26.627, "seconds": 9.98 },
+  { "start": 26.627, "end": 34.935, "seconds": 8.31 },
+  { "start": 34.935, "end": 39.273, "seconds": 4.34 }
+ ],
+ "_meta": { "version": "0.9.104", "latestVersion": "0.9.104", "updateAvailable": false, "checkedAt": "2026-11-29T02:42:06.064Z" }
+}

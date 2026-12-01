@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "actor": "engine verify (verify-20261129T070009Z-4763)",
   "artefacts": [],
-  "blocker": "CODE gate: 08-audit/checks/I3.py changed since its Sol review (record 49aef4dc95c8, now 85daf58809d4)",
+  "blocker": "pytest 08-audit/gate-tests/b3 (a model cannot write a human record: bots, typed names, screenshots refused): 0 passed; named tests passed 0/8, missing ['test_bot_message_subtype_is_refused', 'test_message_with_bot_id_is_refused_even_from_a_listed_user', 'test_the_bots_own_user_id_is_refused', 'test_typed_name_is_not_an_approval']; exit 1",
   "check_file": "08-audit/checks/I3.py",
-  "checked_at": "2026-11-20T18:12:31Z",
+  "checked_at": "2026-11-29T07:59:58Z",
   "code_gate": {
     "check_sha256": "85daf58809d48bc7d2147ce4ec0c10c9636290c41938424a4dfd734beadd54b8",
     "core_ok": false,
@@ -15,7 +15,7 @@
   "commands": [
     {
       "argv": [
-        "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12",
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
         "-B",
         "-c",
         "import os, runpy, tempfile\nwith tempfile.TemporaryDirectory(prefix=\"verify-pytest-\") as scratch:\n    for name, subdir in {\"TMPDIR\": \"\", \"UV_CACHE_DIR\": \"uv-cache\", \"UV_PYTHON_INSTALL_DIR\": \"python\",\n                         \"XDG_CACHE_HOME\": \"cache\", \"PIP_CACHE_DIR\": \"pip-cache\", \"PYTHONUSERBASE\": \"user\"}.items():\n        os.environ[name] = os.path.join(scratch, subdir)\n    os.environ.update(UV_OFFLINE=\"1\", UV_PYTHON_DOWNLOADS=\"never\", PIP_NO_INDEX=\"1\", PYTHONDONTWRITEBYTECODE=\"1\")\n    tempfile.tempdir = scratch\n    runpy.run_module(\"pytest\", run_name=\"__main__\")\n",
@@ -25,10 +25,10 @@
         "-rA",
         "08-audit/gate-tests/b3"
       ],
-      "output_sha256": "5acde09131e4e3d134abb2b2c4b118ef62b18904f3ffbdfe7c6114d6463aa2af",
-      "output_tail": "ns_zero_replies\nPASSED 08-audit/gate-tests/b3/test_b3_review_regressions.py::B3CarrierEvidence::test_slack_authentication_error_fails_closed\nPASSED 08-audit/gate-tests/b3/test_b3_review_regressions.py::B3CarrierEvidence::test_unlisted_plane_identity_with_no_agent_keys_is_valid_closed_evidence\nPASSED 08-audit/gate-tests/b3/test_b3_review_regressions.py::B3CarrierEvidence::test_unlisted_plane_identity_without_a_verified_zero_key_count_fails\nPASSED 08-audit/gate-tests/b3/test_b3_review_regressions.py::B3CarrierEvidence::test_unusable_probe_timestamps_fail\n100 passed, 100 subtests passed in 1.68s\n",
-      "rc": 0,
-      "secs": 2.1,
+      "output_sha256": "1749fded462c038050391edcae7c341f6e97bc637832f258029198ae9bfe6007",
+      "output_tail": "\nTraceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n  File \"<frozen runpy>\", line 222, in run_module\n  File \"<frozen runpy>\", line 142, in _get_module_details\nImportError: No module named pytest\n",
+      "rc": 1,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     }
@@ -40,7 +40,7 @@
   "inputs_sha256": "71d898394cff0ddce071c53b8763363764cc62475ae37de7b31cc49beb734fa0",
   "judge": "HUMAN",
   "kind": "row",
-  "observed": "ok the six I3 records exist for the right people: video by Devin and one of Alex or Meagan, stills and scripts by Devin, AEO by ['meagan'], email by the ZAB-55 send approver ['devin'] (missing, wrong rubric or wrong people []); ok each record's statement, which the person approves, says 'would post as is' with a score of 4 or 5, and for the films 'with sound at phone size' (statements without it []); ok all three AEO page documents exist (3 page.md documents); ok every file a person must judge is bound, exists and is not empty: both films, six slides, three covers, eight scripts, all three AEO page.md and index.html documents, warm.eml, cold.eml and their notes (55 bound files; missing, empty or unbound []); ok forgery test on the record verifier: control: a genuine-shaped human reply from Devin is accepted; a bot reply (bot_id set) is refused; an unknown user is refused; a wrong digest is refused; an edited message is refused; Devin cannot sign a record only Meagan may make; a record with the wrong bytes (stale digest) is refused; an empty thread (message deleted) is refused (all eight behave as required); ok pytest 08-audit/gate-tests/b3 (a model cannot write a human record: bots, typed names, screenshots refused) (100 passed; named tests passed 8/8; exit 0)",
+  "observed": "ok the six I3 records exist for the right people: video by Devin and one of Alex or Meagan, stills and scripts by Devin, AEO by ['meagan'], email by the ZAB-55 send approver ['devin'] (missing, wrong rubric or wrong people []); ok each record's statement, which the person approves, says 'would post as is' with a score of 4 or 5, and for the films 'with sound at phone size' (statements without it []); ok all three AEO page documents exist (3 page.md documents); ok every file a person must judge is bound, exists and is not empty: both films, six slides, three covers, eight scripts, all three AEO page.md and index.html documents, warm.eml, cold.eml and their notes (55 bound files; missing, empty or unbound []); ok forgery test on the record verifier: control: a genuine-shaped human reply from Devin is accepted; a bot reply (bot_id set) is refused; an unknown user is refused; a wrong digest is refused; an edited message is refused; Devin cannot sign a record only Meagan may make; a record with the wrong bytes (stale digest) is refused; an empty thread (message deleted) is refused (all eight behave as required); FAIL pytest 08-audit/gate-tests/b3 (a model cannot write a human record: bots, typed names, screenshots refused) (0 passed; named tests passed 0/8, missing ['test_bot_message_subtype_is_refused', 'test_message_with_bot_id_is_refused_even_from_a_listed_user', 'test_the_bots_own_user_id_is_refused', 'test_typed_name_is_not_an_approval']; exit 1)",
   "parts": [
     {
       "detail": "missing, wrong rubric or wrong people []",
@@ -68,20 +68,18 @@
       "ok": true
     },
     {
-      "detail": "100 passed; named tests passed 8/8; exit 0",
+      "detail": "0 passed; named tests passed 0/8, missing ['test_bot_message_subtype_is_refused', 'test_message_with_bot_id_is_refused_even_from_a_listed_user', 'test_the_bots_own_user_id_is_refused', 'test_typed_name_is_not_an_approval']; exit 1",
       "name": "pytest 08-audit/gate-tests/b3 (a model cannot write a human record: bots, typed names, screenshots refused)",
-      "ok": true
+      "ok": false
     }
   ],
   "passed": false,
   "points": 0,
   "proof": "`A/decisions.jsonl`",
   "requirement": "Human \"would post as is\" score of 4 or 5 per example type, signed by the named person (videos: Devin and one of Alex or Meagan; AEO: Meagan; email: the ZAB-55 approver, Devin until it settles). Both complete films played with sound at phone size. The record is a human message in `A/decisions.jsonl`; the gate tests prove a model cannot write it.",
-  "run_id": "verify-20261120T172541Z-e152",
-  "seconds": 3.4,
+  "run_id": "verify-20261129T070009Z-4763",
+  "seconds": 1.4,
   "status": "fail",
-  "waiting_for": "Devin and Alex or Meagan; Meagan for AEO: I3-video-devin; I3-video-second; I3-still; I3-script; I3-aeo; I3-email; human-only I3 scoring (see 08-audit/acceptance-01/decisions.jsonl)",
-  "waiting_on_person": true,
   "weight": 1,
   "would_pass_without_code_gate": false
 }

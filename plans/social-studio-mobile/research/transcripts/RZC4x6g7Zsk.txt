@@ -1,0 +1,28 @@
+# whisper base.en local transcription, first 90 s only (no YouTube captions: 429)
+
+[0:00]   U.S. is inventing AI, frontier models, pumping money, trillions of dollars.
+[0:05]   China is industrializing AI.
+[0:07]   It's embedding AI on every goddamn thing you can think of.
+[0:11]   India can do a great job of democratizing AI.
+[0:14]   How do I use AI to solve for health or financial services for 500 million people, masses at scale?
+[0:22]   The way UPI went global.
+[0:23]   Did you ever go global?
+[0:24]   But it means India can build stuff that 100 other countries want.
+[0:28]   Internet came, e-commerce happened.
+[0:30]   Social came, social commerce happened.
+[0:32]   Then if AI is going to be such a big thing that we all will consume,
+[0:35]   why shouldn't shopping and commerce change in this AI world?
+[0:39]   And he said let's be one of the first few people to disrupt shopping in this AI first world.
+[0:45]   This is going to be the chat jiggity moment of shopping.
+[0:47]   You've mentored and backed so many 20+ founders.
+[0:51]   How do you figure out that they have their kikai sorted out?
+[0:55]   I don't understand how anyone can build a meaningful business without
+[0:59]   being super deep on the superpower of AI.
+[1:02]   I don't understand. It doesn't matter what you do.
+[1:05]   Why are you guys thinking, "I am this marketing person."
+[1:08]   Kissiness which I don't think like that anymore.
+[1:15]   Very warm welcome, Piyush.
+[1:17]   Thank you.
+[1:17]   You spent your entire career trying to own where a person's attention actually goes.
+[1:22]   Fifteen years ago it was mobile ads, then the lock screen and now the shopping agent.
+[1:26]   What do you see in a normal day that most people walking past do not?

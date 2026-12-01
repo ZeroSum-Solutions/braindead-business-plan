@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -11,7 +11,7 @@ reasoning summaries: none
 session id: 01a1f595-0596-7532-bbf9-9316416257ee
 --------
 user
-Read /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P13-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
+Read marketing-engine/08-audit/reviews/P13-brief.md and do the review it asks for. Output findings as a markdown list, each with severity, file:line, problem, and fix.
 codex
 I’ll read the review brief, check the code against its requirements, and return findings with file and line references.
 hook: PreToolUse
@@ -27,9 +27,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat 08-audit/reviews/P13-brief.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 08-audit/reviews/P13-brief.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: using-superpowers
@@ -100,7 +100,7 @@ User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take p
  succeeded in 0ms:
 # Review brief: marketing-engine package P13 (Verifier, review index and independent audit)
 
-Root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+Root: marketing-engine
 Spec: 01-plan/SPEC.md. Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLIST.json (id P13). Nothing is committed; read files directly. You are read-only: do not send anything, call any model, or modify files. Do not run `engine verify --all` or anything that writes to 07-outputs or 08-audit (it can make the Astra scorecard stale); read code and records only. Running `bin/engine test --only verify` is allowed only if it writes nothing outside a temp dir; prefer reading.
 
 ## Files owned by P13 (WORKLIST paths point at the main checkout; the same files live under the root above)
@@ -147,7 +147,7 @@ Give BLOCK / WARN / NIT findings on:
 Output a markdown list. Each item: severity (BLOCK/WARN/NIT), file:line, problem, fix. End with a count of each severity.
 
 exec
-/bin/zsh -lc 'rg -n "zs-agent-business|zab68|marketing-engine|P13" /Users/zero-suminc./.codex/memories/MEMORY.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'rg -n "zs-agent-business|zab68|marketing-engine|P13" /Users/zerosum1/.codex/memories/MEMORY.md' in marketing-engine
  exited 1 in 0ms:
 codex
 I’m using the code-review and security-review guidance, with the brief’s read-only restriction. I’ll focus on scoring, approval records, Astra isolation, and the saved evidence.
@@ -164,7 +164,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md /Users/zero-suminc./.codex/skills/security-review/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md /Users/zerosum1/.codex/skills/security-review/SKILL.md' in marketing-engine
  succeeded in 0ms:
 ---
 name: karpathy-guidelines
@@ -436,7 +436,7 @@ approval evidence; findings and rechecks bind to recorded commands; and only the
 top-level verdict validates.
 
 exec
-/bin/zsh -lc 'rg --files 03-pipelines/verify 08-audit/checks; cat ../BRIEF.md; cat 01-plan/RUBRIC.md; cat 01-plan/SPEC.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'rg --files 03-pipelines/verify 08-audit/checks; cat ../BRIEF.md; cat 01-plan/RUBRIC.md; cat 01-plan/SPEC.md' in marketing-engine
  succeeded in 0ms:
 08-audit/checks/F1.py
 08-audit/checks/I2.py
@@ -789,7 +789,7 @@ prompts. Not asset counts.
 100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
 Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
 
-Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+Paths are relative to `ME=marketing-engine`.
 `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
 
 ## How scoring works
@@ -911,7 +911,7 @@ All D checks run on `O/day01/` (v1 and v2) from real rehearsal footage of 3 minu
 
 | ID | Pts | Observable check | Proof artefact | Judge |
 |---|---|---|---|---|
-| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 
 ---
 
@@ -955,7 +955,7 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
 - Date: 2026-11-19 (Thursday). Day 1 is Monday 2026-11-23. Soft launch 2027-01-14. Public launch 2027-01-27 (Day 66).
 - Merges `01-plan/spec-fable.md` (Claude Fable 5.2) and `01-plan/spec-astra.md` (GPT-6.2 Astra). Arbiter: Claude Sonnet 5.5, checked against `00-research/`.
 - Companion files: `RUBRIC.md` (the one 100-point rubric), `WORKLIST.json` (13 build packages).
-- Root: `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`. Paths below are relative to `$ME` unless they start with `/`.
+- Root: `ME=marketing-engine`. Paths below are relative to `$ME` unless they start with `/`.
 - Anchor ticket ZAB-68. Related: ZAB-17, 40-43, 51, 54, 55, 66, 69, 80-86, 97, 99, 101, 107, 109.
 
 ---
@@ -1010,7 +1010,7 @@ Where the planners agreed, that is a decision. Where they differed, the table sa
 | Scoring | Hard gates plus 100 points; some criteria LIVE | 15 rows, R01-R13 mandatory | **One 100-point rubric (sections A-K) plus nine hard gates.** LIVE evidence is split off (section 6.5). | See 1.3. |
 | Rehearsal vs real Day 1 | Test footage counts before Day 1 | Whole package marked `internal_rehearsal` | Acceptance-01 uses rehearsal footage and is marked `internal_rehearsal`. The real Day 1 cut is a separate live attestation (L1). | Honest about what a fixture proves. |
 | Where private data lives | Rows carry `rights_note` | Separate private namespace for rehearsal data | Rehearsal rows go in `data/_rehearsal/` and are excluded from live totals. | Dashboard totals stay true. |
-| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
+| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
 | Higgsfield cost numbers | Seedance 2.0 = 22.5 credits per 5 s | `inventory.md`: Seedance 2.5 = 35 credits (720p, audio) | Both are true for different models. `higgsfield generate cost` runs before every job and its output goes in the ledger. Defaults: Seedance 2.0 for draft b-roll. Weekly cap 300 credits is a starting value, set from measurement by P07. | Never hard-code a price. |
 | Intel engine count | Eleven pipelines | Thirteen steps | Eleven pipelines (Fable's). Astra's step list maps onto them (section 3). | Fable's folder map is buildable. |
 | Tella, Descript, Postiz Cloud, Zernio | Out unless Devin says yes | Optional later | Out. One Tella free-trial comparison is queued as a question to Devin, not built. | Rule: no new paid subscription without asking. |
@@ -1376,7 +1376,7 @@ Each package ends with a "done when" that names an observable result and the com
 
 ### 7.3 OpenMausBot pilot (K1)
 
-Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 
 ---
 
@@ -1449,9 +1449,9 @@ $ME/assets/        raw/, generated/, renders/, stills/, audio/, INDEX.json
 Twelve motion blocks live in `06-templates/motion/`, each with `block.html`, `params.schema.json`, `reference.json` and five-frame PNGs.
 
 exec
-/bin/zsh -lc "pwd; git config --get remote.origin.url; git status --short; rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g '*P13*' -g '*SPEC*' -g '*RUBRIC*' -g '*WORKLIST*' .." in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "pwd; git config --get remote.origin.url; git status --short; rg --files -g AGENTS.md -g CLAUDE.md -g BRIEF.md -g '*P13*' -g '*SPEC*' -g '*RUBRIC*' -g '*WORKLIST*' .." in marketing-engine
  succeeded in 0ms:
-/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+marketing-engine
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
  M .gitignore
  M README.md
@@ -1487,9 +1487,9 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'wc -l 03-pipelines/verify/*.py 03-pipelines/verify/tests/test_verify.py 08-audit/checks/*.py; cat ../AGENTS.md; cat ../BRIEF.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'wc -l 03-pipelines/verify/*.py 03-pipelines/verify/tests/test_verify.py 08-audit/checks/*.py; cat ../AGENTS.md; cat ../BRIEF.md' in marketing-engine
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/runner.py; nl -ba 03-pipelines/verify/codegate.py; nl -ba 03-pipelines/verify/ctx.py; nl -ba 03-pipelines/verify/vrubric.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/runner.py; nl -ba 03-pipelines/verify/codegate.py; nl -ba 03-pipelines/verify/ctx.py; nl -ba 03-pipelines/verify/vrubric.py' in marketing-engine
  succeeded in 0ms:
        0 03-pipelines/verify/__init__.py
      424 03-pipelines/verify/astra.py
@@ -2737,14 +2737,14 @@ prompts. Not asset counts.
     84	    return {r.id: r for r in rows}
 
 exec
-/bin/zsh -lc "cat 01-plan/RUBRIC.md; python3 -B -c 'import json; x=json.load(open(\"01-plan/WORKLIST.json\")); print(json.dumps(x,indent=2) if not isinstance(x,list) else json.dumps([r for r in x if r.get(\"id\")==\"P13\"],indent=2))'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 01-plan/RUBRIC.md; python3 -B -c 'import json; x=json.load(open(\"01-plan/WORKLIST.json\")); print(json.dumps(x,indent=2) if not isinstance(x,list) else json.dumps([r for r in x if r.get(\"id\")==\"P13\"],indent=2))'" in marketing-engine
  succeeded in 0ms:
 # ZS Marketing Engine: the one rubric (ZAB-68)
 
 100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
 Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
 
-Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+Paths are relative to `ME=marketing-engine`.
 `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
 
 ## How scoring works
@@ -2866,7 +2866,7 @@ All D checks run on `O/day01/` (v1 and v2) from real rehearsal footage of 3 minu
 
 | ID | Pts | Observable check | Proof artefact | Judge |
 |---|---|---|---|---|
-| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 
 ---
 
@@ -2911,17 +2911,17 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
     "title": "Verifier, review index and independent audit",
     "goal": "Write the check code for every rubric row and hard gate, `engine verify` and `engine verify --run acceptance-01 --all` (score.json, scorecard.md; starts from empty outputs; nonzero on failure), the nightly verify command, the decisions log of human records, and the offline review index linking every example output by relative path and SHA-256. Then run the escalation order: Sol reviews every check (CODE gate), Astra scores the evidence independently, and if the first review is not clean run the parallel four-reviewer audit once. Also record the open items that wait on a person.",
     "files_owned": [
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/03-pipelines/verify/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/checks/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/verify/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/findings.jsonl",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/checks/",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/score.json",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/scorecard.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/astra-scorecard.md",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/08-audit/acceptance-01/decisions.jsonl",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/review.html",
-      "/Users/zero-suminc./projects/zs-agent-business/marketing-engine/07-outputs/acceptance-01/manifest.json"
+      "marketing-engine/03-pipelines/verify/",
+      "marketing-engine/08-audit/checks/",
+      "marketing-engine/08-audit/verify/",
+      "marketing-engine/08-audit/findings.jsonl",
+      "marketing-engine/08-audit/acceptance-01/checks/",
+      "marketing-engine/08-audit/acceptance-01/score.json",
+      "marketing-engine/08-audit/acceptance-01/scorecard.md",
+      "marketing-engine/08-audit/acceptance-01/astra-scorecard.md",
+      "marketing-engine/08-audit/acceptance-01/decisions.jsonl",
+      "marketing-engine/07-outputs/acceptance-01/review.html",
+      "marketing-engine/07-outputs/acceptance-01/manifest.json"
     ],
     "depends_on": [
       "P01",
@@ -2954,7 +2954,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/runner.py; nl -ba 03-pipelines/verify/codegate.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/runner.py; nl -ba 03-pipelines/verify/codegate.py' in marketing-engine
  succeeded in 0ms:
      1	"""The verify runner: rubric rows in, a score out. Nothing here is a judgement; it runs checks and adds up what they say.
      2	
@@ -3549,7 +3549,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/astra.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/astra.py' in marketing-engine
  succeeded in 0ms:
      1	"""Astra, the independent scorer (rubric I4).
      2	
@@ -3981,7 +3981,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/decisions.py; nl -ba 08-audit/checks/I3.py; nl -ba 08-audit/checks/I4.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/decisions.py; nl -ba 08-audit/checks/I3.py; nl -ba 08-audit/checks/I4.py' in marketing-engine
  succeeded in 0ms:
      1	"""The decisions log: human records the rubric cannot score without (RUBRIC "Where a human is the only way to score").
      2	
@@ -4542,7 +4542,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'nl -ba 03-pipelines/verify/index.py; nl -ba 08-audit/checks/HG8.py; nl -ba 08-audit/checks/HG9.py; nl -ba 08-audit/checks/HG5.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'nl -ba 03-pipelines/verify/index.py; nl -ba 08-audit/checks/HG8.py; nl -ba 08-audit/checks/HG9.py; nl -ba 08-audit/checks/HG5.py' in marketing-engine
  succeeded in 0ms:
      1	"""The offline review index: `O/review.html` and `O/manifest.json`.
      2	
@@ -5210,7 +5210,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 08-audit/checks/HG8.py | sed -n '1,100p'; nl -ba 03-pipelines/verify/findings.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 08-audit/checks/HG8.py | sed -n '1,100p'; nl -ba 03-pipelines/verify/findings.py" in marketing-engine
  succeeded in 0ms:
      1	"""HG8: reproducible from empty. This check runs after every other check of the same run. It reads the run's own state and re-measures:
      2	  1. the run began by deleting every verifier output, so every other row has a fresh record of this run (no stale record, no earlier score file);
@@ -5623,7 +5623,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/verify/tests/test_verify.py | sed -n '1,300p'; nl -ba 03-pipelines/verify/checklib.py | sed -n '1,190p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/verify/tests/test_verify.py | sed -n '1,300p'; nl -ba 03-pipelines/verify/checklib.py | sed -n '1,190p'" in marketing-engine
  succeeded in 0ms:
      1	"""engine verify: rubric parse, score arithmetic, the CODE gate (a changed check scores 0), the review index, human records
      2	(forged replies are refused), the findings parse and the Astra comparison and staleness."""
@@ -6121,7 +6121,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/verify/tests/test_verify.py | sed -n '300,570p'; nl -ba 03-pipelines/verify/checklib.py | sed -n '190,355p'; nl -ba 03-pipelines/verify/cli.py; nl -ba 03-pipelines/verify/daylib.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/verify/tests/test_verify.py | sed -n '300,570p'; nl -ba 03-pipelines/verify/checklib.py | sed -n '190,355p'; nl -ba 03-pipelines/verify/cli.py; nl -ba 03-pipelines/verify/daylib.py" in marketing-engine
  succeeded in 0ms:
    300	        self.assertFalse(res["ok"])
    301	        self.assertTrue(any("no such file" in b for b in res["bad"]))
@@ -6825,7 +6825,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat 03-pipelines/_lib/__init__.py; nl -ba 03-pipelines/_lib/envsafe.py; nl -ba 03-pipelines/_lib/atomic.py; nl -ba 03-pipelines/_lib/secrets_scan.py; nl -ba 03-pipelines/gate/carriers.py | sed -n '1,260p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 03-pipelines/_lib/__init__.py; nl -ba 03-pipelines/_lib/envsafe.py; nl -ba 03-pipelines/_lib/atomic.py; nl -ba 03-pipelines/_lib/secrets_scan.py; nl -ba 03-pipelines/gate/carriers.py | sed -n '1,260p'" in marketing-engine
  succeeded in 0ms:
 """Shared library for every pipeline of the ZS marketing engine (package ZAB-68 / P01).
 
@@ -7291,7 +7291,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "cat 01-plan/RUBRIC.md | sed -n '60,220p'; nl -ba 03-pipelines/verify/decisions.py | sed -n '300,325p'; cat 08-audit/checks/reviews/_core.json; cat 08-audit/checks/reviews/A1.json; cat 08-audit/checks/reviews/HG5.json; rg -n 'VERDICT: CLEAN|"'^model:|''^sandbox:|''^codex$|''^tokens used'"' 08-audit/checks/reviews/transcripts/* | head -65" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "cat 01-plan/RUBRIC.md | sed -n '60,220p'; nl -ba 03-pipelines/verify/decisions.py | sed -n '300,325p'; cat 08-audit/checks/reviews/_core.json; cat 08-audit/checks/reviews/A1.json; cat 08-audit/checks/reviews/HG5.json; rg -n 'VERDICT: CLEAN|"'^model:|''^sandbox:|''^codex$|''^tokens used'"' 08-audit/checks/reviews/transcripts/* | head -65" in marketing-engine
  succeeded in 0ms:
 | C2 | 4 | Eight scripts (Day 1 on 2026-11-23 to Day 8 on 2026-11-30), at least four pillars, each tied to a real event with a source link or human note. All pass `engine script lint` (hook 7 words or fewer, spoken hook 2 s or less, word count in range, real-question or stakes ending, no begging line, rules 2 to 7, `## Shots` block). Each has `critique.json` from Sol and Carbon with one accepted change or a stated reason. Blind panel (text): mean 4.4 or more, every dimension 4.0 or more, beats three slop scripts. | `O/week/day-01.md` to `day-08.md`, `O/week/scripts.json`, `A/blind/scripts/` | CMD plus PANEL |
 | C3 | 2 | Calendar has exactly 66 rows from 2026-11-23 to 2027-01-27 with pillar, milestone link (ZAB ticket), owner and status, in JSON and HTML. Day 1, soft launch (2027-01-14) and public launch (2027-01-27) rows are correct. Hours per person stay within 40, 15, 15 per week. | `O/calendar.json`, `O/calendar.html`, `A/checks/C3.json` | CMD |
@@ -7361,7 +7361,7 @@ All D checks run on `O/day01/` (v1 and v2) from real rehearsal footage of 3 minu
 
 | ID | Pts | Observable check | Proof artefact | Judge |
 |---|---|---|---|---|
-| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 
 ---
 
@@ -7641,7 +7641,7 @@ for p in (r/\"08-audit/checks/reviews\").glob(\"*.json\"):
  if not v.ok: bad.append((p.stem,v.reason))
  fin=codegate._final((r/x[\"transcript\"]).read_text())
  if codegate.token(x[\"path\"],x[\"sha256\"]) not in fin: mism.append(p.stem)
-print(\"check_record_invalid\",bad); print(\"record_token_not_current\",len(mism),sorted(mism)); a=astra.read(r); print(\"astra_now\",a[\"earned_excluding_I4\"],a[\"missing\"],a[\"problems\"]); c=astra.compare(rs,a,rows); print(\"astra_cmp\",{k:v for k,v in c.items() if k"'!="differences"}); print("astra_difference_ids",[d["id"] for d in c["differences"]]); print("decisions_kinds",dict(collections.Counter(json.loads(t)["kind"] for t in (r/"08-audit/acceptance-01/decisions.jsonl").read_text().splitlines() if t)))'"'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+print(\"check_record_invalid\",bad); print(\"record_token_not_current\",len(mism),sorted(mism)); a=astra.read(r); print(\"astra_now\",a[\"earned_excluding_I4\"],a[\"missing\"],a[\"problems\"]); c=astra.compare(rs,a,rows); print(\"astra_cmp\",{k:v for k,v in c.items() if k"'!="differences"}); print("astra_difference_ids",[d["id"] for d in c["differences"]]); print("decisions_kinds",dict(collections.Counter(json.loads(t)["kind"] for t in (r/"08-audit/acceptance-01/decisions.jsonl").read_text().splitlines() if t)))'"'" in marketing-engine
  succeeded in 716ms:
 saved_totals {"astra_gap": "code 0, Astra 25, gap 25, 45 rows; no code record for []; 0 code records read from disk", "astra_gap_ok": false, "earned": 0, "failed_rows": ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "B5", "C1", "C2", "C3", "C4", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "E1", "E2", "E3", "E4", "F1", "F2", "G1", "G2", "H1", "H2", "I1", "I2", "I3", "I4", "J1", "K1"], "gates": {"HG1": {"blocker": "the CLI listing walked by the gate scan has no post or publish command: 163 commands; engine digest post; the gate scan finds no publish or mail-send call in code: 02-stack/openmausbot/tests/test_pilot.py:190 call.smtp; 03-pipelines/digest/cli.py:25 cmd.post; 03-pipelines/qc/checks.py:610 call.smtp; the gate scan is complete, ok and has no hit of any other kind: ok False; complete True; other []", "green": false, "status": "fail"}, "HG2": {"blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']", "green": false, "status": "fail"}, "HG3": {"blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']", "green": false, "status": "fail"}, "HG4": {"blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']", "green": false, "status": "fail"}, "HG5": {"blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']", "green": false, "status": "fail"}, "HG6": {"blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-HGb-6.6']", "green": false, "status": "fail"}, "HG7": {"blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']", "green": false, "status": "fail"}, "HG8": {"blocker": "CODE gate: BLOCK findings against this file are still open: ['P13-HGb-8.1']", "green": false, "status": "fail"}, "HG9": {"blocker": "no BLOCK finding is open or partial in findings.jsonl (read here): open BLOCKs ['P05-B4', 'P11R-B1', 'P11R-B2', 'P11R-B3', 'P13-D2-3', 'P13-D3-3', 'P13-D6-5', 'P13-D7-3', 'P13-D7-6', 'P13-D8-7', 'P13-E2-10', 'P13-E4-29', 'P13-F1-stills-gates', 'P13-F1-panel', 'P13-G1-tick-person', 'P13-G1-aeo-tests', 'P13-HG1-3', 'P13-HGb-6.6', 'P13-HGb-8.1', 'P13-HGb-9.3', 'P13-I3-score-and-coverage', 'P13-I4-evidence-staleness', 'P13-J1-7', 'P13-K1-1', 'P13-K1-13', 'P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc', 'P13-find-source-binding']; fixed 339, false 28, tracked 4; every rubric row's check file (HG9 and I4 included) has a valid Sol review record (bytes, transcript, token in the model's own output), no clean record hides a BLOCK, and so has the verifier core: 46 rubric rows, 46 check files; without a valid record 17 ['D2: BLOCK findings against this file are still open: [', 'D3: BLOCK findings against this file are still open: [']; clean with a BLOCK []; core: BLOCK findings against this file are still open: ['P13-CL-3'", "green": false, "status": "fail"}}, "gates_green": 0, "gates_total": 9, "open_block_findings": ["P05-B4", "P11R-B1", "P11R-B2", "P11R-B3", "P13-D2-3", "P13-D3-3", "P13-D6-5", "P13-D7-3", "P13-D7-6", "P13-D8-7", "P13-E2-10", "P13-E4-29", "P13-F1-stills-gates", "P13-F1-panel", "P13-G1-tick-person", "P13-G1-aeo-tests", "P13-HG1-3", "P13-HGb-6.6", "P13-HGb-8.1", "P13-HGb-9.3", "P13-I3-score-and-coverage", "P13-I4-evidence-staleness", "P13-J1-7", "P13-K1-1", "P13-K1-13", "P13-CL-3", "P13-CL-4", "P13-CG-3", "P13-daylib-qc", "P13-find-source-binding", "P03-B5", "P03-B6", "P04-B3", "P04-B7"], "pass": false, "pass_mark": 98, "possible": 100, "waiting_on_person": []}
 core_gate_now False BLOCK findings against this file are still open: ['P13-CL-3', 'P13-CL-4', 'P13-CG-3', 'P13-daylib-qc']
@@ -7662,7 +7662,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -B -c 'import json; from pathlib import Path; rows=[json.loads(s) for s in Path(\"08-audit/findings.jsonl\").read_text().splitlines() if s]; cur={r.get(\"id\"):r for r in rows if r.get(\"kind\")"'!="review"}; keys=["P13-CG-3","P13-CL-3","P13-CL-4","P13-daylib-qc","P13-I3-score-and-coverage","P13-I4-evidence-staleness","P13-HGb-8.1","P13-HGb-9.3","P13-find-source-binding","P13-D2-3","P13-D3-3","P13-D6-5","P13-D7-3","P13-D7-6","P13-D8-7","P13-E2-10","P13-E4-29","P13-F1-stills-gates","P13-F1-panel","P13-HG1-3","P13-HGb-6.6","P13-K1-1","P13-K1-13"]; print(json.dumps([cur.get(k) for k in keys],indent=2))'"'; nl -ba 08-audit/checks/HG4.py; nl -ba 08-audit/checks/HG3.py | sed -n '1,220p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import json; from pathlib import Path; rows=[json.loads(s) for s in Path(\"08-audit/findings.jsonl\").read_text().splitlines() if s]; cur={r.get(\"id\"):r for r in rows if r.get(\"kind\")"'!="review"}; keys=["P13-CG-3","P13-CL-3","P13-CL-4","P13-daylib-qc","P13-I3-score-and-coverage","P13-I4-evidence-staleness","P13-HGb-8.1","P13-HGb-9.3","P13-find-source-binding","P13-D2-3","P13-D3-3","P13-D6-5","P13-D7-3","P13-D7-6","P13-D8-7","P13-E2-10","P13-E4-29","P13-F1-stills-gates","P13-F1-panel","P13-HG1-3","P13-HGb-6.6","P13-K1-1","P13-K1-13"]; print(json.dumps([cur.get(k) for k in keys],indent=2))'"'; nl -ba 08-audit/checks/HG4.py; nl -ba 08-audit/checks/HG3.py | sed -n '1,220p'" in marketing-engine
  succeeded in 0ms:
 [
   {
@@ -8364,7 +8364,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -B -c 'import json; from pathlib import Path; print(\"I4 input hashes\",json.loads(Path(\"08-audit/acceptance-01/checks/I4.json\").read_text())[\"inputs\"]); print(\"HG9 inputs\",json.loads(Path(\"08-audit/acceptance-01/checks/HG9.json\").read_text())[\"inputs\"].keys()); print(\"HG8 inputs\",json.loads(Path(\"08-audit/acceptance-01/checks/HG8.json\").read_text())[\"inputs\"].keys()); print(\"astra named reviews\")'; rg -n '08-audit/reviews|P13-brief|P13-sol|I4-comparison|07-outputs/acceptance-01/review' 08-audit/verify/astra/*.md | head -45; nl -ba 03-pipelines/verify/checklib.py | sed -n '210,345p'; nl -ba 08-audit/checks/D3.py; nl -ba 08-audit/checks/D2.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import json; from pathlib import Path; print(\"I4 input hashes\",json.loads(Path(\"08-audit/acceptance-01/checks/I4.json\").read_text())[\"inputs\"]); print(\"HG9 inputs\",json.loads(Path(\"08-audit/acceptance-01/checks/HG9.json\").read_text())[\"inputs\"].keys()); print(\"HG8 inputs\",json.loads(Path(\"08-audit/acceptance-01/checks/HG8.json\").read_text())[\"inputs\"].keys()); print(\"astra named reviews\")'; rg -n '08-audit/reviews|P13-brief|P13-sol|I4-comparison|07-outputs/acceptance-01/review' 08-audit/verify/astra/*.md | head -45; nl -ba 03-pipelines/verify/checklib.py | sed -n '210,345p'; nl -ba 08-audit/checks/D3.py; nl -ba 08-audit/checks/D2.py" in marketing-engine
  succeeded in 0ms:
 I4 input hashes {}
 HG9 inputs dict_keys(['01-plan/RUBRIC.md', '08-audit/findings.jsonl'])
@@ -8397,12 +8397,12 @@ astra named reviews
 08-audit/verify/astra/video-b.md:4388:08-audit/reviews/P06-sol.md:8160:08-audit/reviews/P01-sol.md:1410:Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy tick), D8 (timed reviewer test), E2 (claims tick), G1 (claims tick), H2 (Monday read-through), I3 (would-post scores). These are listed in SPEC 6.4. The gate tests prove a model cannot write them. If a person has not answered by Gate A, the row stays at 0 and the run is reported as "waiting on a person", not failed by the machine. The 98 mark cannot be
 08-audit/verify/astra/video-b.md:4389:08-audit/reviews/P06-sol.md: binary file matches (found "\0" byte around offset 690587)
 08-audit/verify/astra/foundation.md:17:02-stack/, 03-pipelines/, 04-agents/, 05-brand/, 06-templates/, 08-audit/gate-tests/, 08-audit/judge-runs/, 08-audit/reviews/,
-08-audit/verify/astra/foundation.md:973:/bin/zsh -lc "rg --files --hidden 08-audit/gate-tests 08-audit/reviews | rg -i '(core|p01|hg8|doctor|rebuild|golden|manifest|repro|sqlite|foundation|concurr|quarantine|idempoten|replay|inventory)' | sort" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+08-audit/verify/astra/foundation.md:973:/bin/zsh -lc "rg --files --hidden 08-audit/gate-tests 08-audit/reviews | rg -i '(core|p01|hg8|doctor|rebuild|golden|manifest|repro|sqlite|foundation|concurr|quarantine|idempoten|replay|inventory)' | sort" in marketing-engine
 08-audit/verify/astra/foundation.md:976:08-audit/reviews/P01-brief.md
 08-audit/verify/astra/foundation.md:977:08-audit/reviews/P01-fixes.md
 08-audit/verify/astra/foundation.md:978:08-audit/reviews/P01-sol.exit
 08-audit/verify/astra/foundation.md:979:08-audit/reviews/P01-sol.md
-08-audit/verify/astra/foundation.md:3358:/bin/zsh -lc "rg -n -i 'ssim|golden diff|tone-map support|doctor.{0,16}(exit|return)|engine doctor.{0,16}pass|test.* (passed|OK)' 08-audit/reviews/P01-fixes.md 08-audit/reviews/P01-sol.md 03-pipelines/doctor/PIPELINE.md; jq -r '.pipeline // .kind // keys_unsorted' data/runs.jsonl data/_rehearsal/runs.jsonl | sort | uniq -c | head -40" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+08-audit/verify/astra/foundation.md:3358:/bin/zsh -lc "rg -n -i 'ssim|golden diff|tone-map support|doctor.{0,16}(exit|return)|engine doctor.{0,16}pass|test.* (passed|OK)' 08-audit/reviews/P01-fixes.md 08-audit/reviews/P01-sol.md 03-pipelines/doctor/PIPELINE.md; jq -r '.pipeline // .kind // keys_unsorted' data/runs.jsonl data/_rehearsal/runs.jsonl | sort | uniq -c | head -40" in marketing-engine
 08-audit/verify/astra/foundation.md:3360:08-audit/reviews/P01-fixes.md:4:Regression tests: `03-pipelines/_lib/tests/test_review_fixes.py` (37 new tests). `bin/engine test`: 95 tests, OK.
 08-audit/verify/astra/foundation.md:3361:08-audit/reviews/P01-fixes.md:11:| B3 | versions.py:72 probes (and doctor ffmpeg/hyperframes) inherit `ANTHROPIC_API_KEY` | REAL | New `_lib/envsafe.py` holds the host lists and `clean_env`/`tool_env`. `versions._run` and all 4 `subprocess.run` calls in `doctor/checks.py` use `tool_env()`. | `TestChildEnvironments`; doctor still passes with the cleaned env (golden diff ssim 1) |
 08-audit/verify/astra/foundation.md:3362:08-audit/reviews/P01-fixes.md:19:| W3 | data.py:276 `correct()` not locked, stale target accepted | REAL | `correct` runs under the writer lock, looks up the predecessor in its own store, raises `StaleCorrection` when it is already superseded, and honours a repeated idempotency key. New `Store.find_idem`, `get(..., rehearsal=)`. | `TestCorrectIsAtomic`: sequential, two racing writers (exactly one ok, one stale), idempotent repeat |
@@ -8737,7 +8737,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'forced|choice|winner|DIMENSIONS|dimensions|candidate_sha|source_path|source_sha' 03-pipelines/judge 08-audit/acceptance-01/blind --glob '*.py' --glob '*.json' | head -100; nl -ba 08-audit/checks/F1.py | sed -n '1,210p'; nl -ba 08-audit/checks/HG1.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'forced|choice|winner|DIMENSIONS|dimensions|candidate_sha|source_path|source_sha' 03-pipelines/judge 08-audit/acceptance-01/blind --glob '*.py' --glob '*.json' | head -100; nl -ba 08-audit/checks/F1.py | sed -n '1,210p'; nl -ba 08-audit/checks/HG1.py" in marketing-engine
  succeeded in 0ms:
 03-pipelines/judge/runs.py:135:            why.append("the forced ranking puts a slop control above an anchor: " + " > ".join(rank_roles))
 03-pipelines/judge/runs.py:282:                "the forced ranking puts all anchors first); failed runs stay in the window; at least 3 active "
@@ -9148,7 +9148,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba bin/engine; rg -n 'lock|verify|run_all' bin/engine.py 03-pipelines/verify/*.py; nl -ba 03-pipelines/_lib/engine.py | sed -n '1,130p'; rg -n 'test_verify|only|unittest|discover' bin/engine.py 03-pipelines/test* 03-pipelines/_lib/tests/helpers.py; nl -ba 03-pipelines/judge/core.py | sed -n '835,910p'; nl -ba 08-audit/checks/I1.py | sed -n '1,210p'; nl -ba 08-audit/checks/I2.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba bin/engine; rg -n 'lock|verify|run_all' bin/engine.py 03-pipelines/verify/*.py; nl -ba 03-pipelines/_lib/engine.py | sed -n '1,130p'; rg -n 'test_verify|only|unittest|discover' bin/engine.py 03-pipelines/test* 03-pipelines/_lib/tests/helpers.py; nl -ba 03-pipelines/judge/core.py | sed -n '835,910p'; nl -ba 08-audit/checks/I1.py | sed -n '1,210p'; nl -ba 08-audit/checks/I2.py" in marketing-engine
  succeeded in 0ms:
      1	#!/bin/sh
      2	# ZS marketing engine: the one CLI (SPEC 3.1). Python 3.12 through uv, standard library only.
@@ -9655,7 +9655,7 @@ class MemTranscript:
 sample=\"password=\"+chr(34)+\"inventedSecretValue123\"+chr(34); mt=MemTranscript(sample); astra.scrub_transcript(mt); print(\"assigned_secret_detectable\",bool(secrets_scan.scan_text(sample)),\"survives_astra_scrub\",mt.t==sample)
 argv=[\"tool\",\"--password\",\"inventedSecretValue123\"]; cmd=cm.Cmd(argv,0,\"ok\",0); print(\"separate_password_arg_survives_record\",cmd.record()[\"argv\"]==argv)
 fx=findings.parse_fixes(\"| B1 | unrelated one | REAL | fixed |\\n| B1 | unrelated two | REAL | fixed |\\n\",\"P01\"); print(\"duplicate_finding_count_vs_unique\",len(fx),len(findings.current(fx)),\"open_blocks\",findings.summary(fx)[\"open_block\"])
-print(\"test_methods\",sum(1 for ln in Path(\"03-pipelines/verify/tests/test_verify.py\").read_text().splitlines() if ln.lstrip().startswith(\"def test_\")))'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+print(\"test_methods\",sum(1 for ln in Path(\"03-pipelines/verify/tests/test_verify.py\").read_text().splitlines() if ln.lstrip().startswith(\"def test_\")))'" in marketing-engine
  succeeded in 0ms:
 stale_Astra_synthetic_totals {'earned': 98, 'pass': True, 'astra_gap_ok': True}
 malformed_wrong_forced_choice_ballot (True, 'sol: mean 5.00 ok')
@@ -9669,7 +9669,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "rg -n 'subprocess|Popen|requests|urllib|https?://|ctx\\.(engine|sh)|models\\.|jev|write_text|write_bytes|\\.unlink|rmtree|rebuild' 03-pipelines/verify 08-audit/checks --glob '*.py' --glob '"'!test_verify.py'"'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n 'subprocess|Popen|requests|urllib|https?://|ctx\\.(engine|sh)|models\\.|jev|write_text|write_bytes|\\.unlink|rmtree|rebuild' 03-pipelines/verify 08-audit/checks --glob '*.py' --glob '"'!test_verify.py'"'" in marketing-engine
  succeeded in 0ms:
 03-pipelines/verify/astra.py:10:    receipt is missing, names other bytes or a non-zero exit, and `read` rebuilds the rows from the hashed transcripts.
 03-pipelines/verify/astra.py:17:import subprocess
@@ -10043,7 +10043,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 08-audit/checks/D8.py | sed -n '1,205p'; nl -ba 08-audit/checks/E2.py | sed -n '115,170p'; nl -ba 08-audit/checks/HG6.py | sed -n '1,150p'; nl -ba 08-audit/checks/D6.py | sed -n '45,123p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 08-audit/checks/D8.py | sed -n '1,205p'; nl -ba 08-audit/checks/E2.py | sed -n '115,170p'; nl -ba 08-audit/checks/HG6.py | sed -n '1,150p'; nl -ba 08-audit/checks/D6.py | sed -n '45,123p'" in marketing-engine
  succeeded in 0ms:
      1	"""D8 (CMD plus HUMAN): the review pack. Machine half, for every version: every pack file present, every file in the pack named in the manifest
      2	and re-hashed to it; review.html is offline (parsed: no external src, link, poster, srcset, CSS url or @import, no network call in its scripts)
@@ -10506,7 +10506,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 08-audit/checks/B3.py | sed -n '130,210p'; nl -ba 08-audit/checks/E2.py | sed -n '140,170p'; nl -ba 03-pipelines/_lib/tests/helpers.py | sed -n '1,90p'; rg -n 'def test|test --only|unittest|discover|ZS_ENGINE_ROOT' 03-pipelines/*/cli.py | rg 'test|only|discover' | tail -35; cat 03-pipelines/verify/PIPELINE.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 08-audit/checks/B3.py | sed -n '130,210p'; nl -ba 08-audit/checks/E2.py | sed -n '140,170p'; nl -ba 03-pipelines/_lib/tests/helpers.py | sed -n '1,90p'; rg -n 'def test|test --only|unittest|discover|ZS_ENGINE_ROOT' 03-pipelines/*/cli.py | rg 'test|only|discover' | tail -35; cat 03-pipelines/verify/PIPELINE.md" in marketing-engine
  succeeded in 0ms:
    130	            continue
    131	        rec = next((a for a in ledger.audit_rows(store, False, "approval.recorded")
@@ -10691,7 +10691,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 03-pipelines/_lib/paths.py | sed -n '1,100p'; rg -n 'def _test|def test|test_all|unittest|discover' 03-pipelines --glob '*cli.py' | head -60; nl -ba 03-pipelines/verify/tests/test_verify.py | sed -n '120,145p'; nl -ba 08-audit/acceptance-01/scorecard.md | sed -n '1,68p'; nl -ba 08-audit/acceptance-01/astra-scorecard.md | sed -n '1,62p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 03-pipelines/_lib/paths.py | sed -n '1,100p'; rg -n 'def _test|def test|test_all|unittest|discover' 03-pipelines --glob '*cli.py' | head -60; nl -ba 03-pipelines/verify/tests/test_verify.py | sed -n '120,145p'; nl -ba 08-audit/acceptance-01/scorecard.md | sed -n '1,68p'; nl -ba 08-audit/acceptance-01/astra-scorecard.md | sed -n '1,62p'" in marketing-engine
  succeeded in 0ms:
      1	"""Engine root and folder map (SPEC 9). Override the root with ZS_ENGINE_ROOT (tests do)."""
      2	from __future__ import annotations
@@ -10772,7 +10772,7 @@ exec
    145	        self.put(rel, body)
      1	# Scorecard: verify-20261119T204242Z-ad9d
      2	
-     3	Run finished 2026-11-19T20:51:25Z UTC on `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine`. Rubric SHA-256 `6e9f46e354df1ae4`.
+     3	Run finished 2026-11-19T20:51:25Z UTC on `marketing-engine`. Rubric SHA-256 `6e9f46e354df1ae4`.
      4	
      5	**0 of 100** (pass mark 98). Hard gates green: 0 of 9. Open BLOCK findings: 34. Result: **NOT PASSED**.
      6	
@@ -10906,7 +10906,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt | sed -n '1,130p'; nl -ba 08-audit/checks/HG4.py | sed -n '72,118p'; rg --files 07-outputs/acceptance-01/week; test -e 07-outputs/acceptance-01/week/rights.json; test -e 07-outputs/acceptance-01/rights.json; nl -ba 07-outputs/acceptance-01/week/day-01.md | sed -n '1,76p'; python3 -B -c 'import sys; from pathlib import Path; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from verify import checklib; from verify.ctx import Ctx,Shared; s=Shared(Path.cwd(),\"read-only-review\"); s.dec={}; c=Ctx(s,\"B3\"); r=checklib.human(c,[(\"genuine external approval reverified\",True,\"ok\")],pending_extra=[],who=\"Devin\"); print(\"valid_external_approval_result\",r); s.close()'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt | sed -n '1,130p'; nl -ba 08-audit/checks/HG4.py | sed -n '72,118p'; rg --files 07-outputs/acceptance-01/week; test -e 07-outputs/acceptance-01/week/rights.json; test -e 07-outputs/acceptance-01/rights.json; nl -ba 07-outputs/acceptance-01/week/day-01.md | sed -n '1,76p'; python3 -B -c 'import sys; from pathlib import Path; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from verify import checklib; from verify.ctx import Ctx,Shared; s=Shared(Path.cwd(),\"read-only-review\"); s.dec={}; c=Ctx(s,\"B3\"); r=checklib.human(c,[(\"genuine external approval reverified\",True,\"ok\")],pending_extra=[],who=\"Devin\"); print(\"valid_external_approval_result\",r); s.close()'" in marketing-engine
  succeeded in 0ms:
      1	# Receipt (d): no api.anthropic.com traffic and no billing key in the child env
      2	# captured 2026-11-19 04:39:34 PST on Devins-MacBook-Pro.local; OpenMausBot 0.1.161 head 64b245bd83fa27c051e01447589388746ef86020
@@ -10921,7 +10921,7 @@ exec
     11	children started: 53; any with a billing variable: 0
     12	
     13	Server process environment, names only (allowlist, no keys):
-    14	server command: al-strip-types server/openmausbot.ts serve --port 18899 --data-dir /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data --no-pair
+    14	server command: al-strip-types server/openmausbot.ts serve --port 18899 --data-dir /Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data --no-pair
     15	allowlist: HOME,LANG,LOGNAME,OMB_UPDATE_CHANNEL,PATH,SHELL,TMPDIR,USER
     16	
     17	Network: connections of the server and of a live claude child, sampled with lsof during a turn.
@@ -11184,7 +11184,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 08-audit/checks/HG7.py | sed -n '1,113p'; nl -ba 08-audit/checks/HG7.py | sed -n '180,198p'; nl -ba 08-audit/checks/K1.py | sed -n '1,163p'; nl -ba 03-pipelines/verify/index.py | sed -n '308,325p'; nl -ba 03-pipelines/_lib/builtin_cli.py | sed -n '245,269p'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 08-audit/checks/HG7.py | sed -n '1,113p'; nl -ba 08-audit/checks/HG7.py | sed -n '180,198p'; nl -ba 08-audit/checks/K1.py | sed -n '1,163p'; nl -ba 03-pipelines/verify/index.py | sed -n '308,325p'; nl -ba 03-pipelines/_lib/builtin_cli.py | sed -n '245,269p'" in marketing-engine
  succeeded in 0ms:
      1	"""HG7: no product name or price renders while name_approved or price_approved is false in 05-brand/brand.json.
      2	Own scan of every pack's text (caption cue text joined), own OCR (1 fps) of every shipped render, own whisper transcript of every Day 1
@@ -11321,7 +11321,7 @@ exec
      9	from datetime import datetime, timedelta, timezone
     10	from pathlib import Path
     11	
-    12	PILOT = Path("/Users/zero-suminc./projects/tools/third-party/OpenMausBot")
+    12	PILOT = Path("/Users/zerosum1/projects/tools/third-party/OpenMausBot")
     13	PIN = "64b245bd83fa27c051e01447589388746ef86020"
     14	STATE = Path(os.path.expanduser("~/.local/state/zs-agent-business/openmausbot-pilot"))
     15	NAMES = {"a": "a-routine-fires", "b": "b-card-private-route", "c": "c-send-refused-without-card", "d": "d-no-billing-key-no-api-traffic",
@@ -11521,7 +11521,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "nl -ba 08-audit/checks/C2.py | sed -n '151,195p'; nl -ba 04-agents/judges/required-examples.json | sed -n '1,140p'; nl -ba 08-audit/acceptance-01/blind/script/day1-who-we-are/pack/sealed/key.opened.json | sed -n '1,27p'; python3 -B -c 'import json; from pathlib import Path; r=Path(\"08-audit/acceptance-01/checks\"); a=json.loads((r/\"I4.json\").read_text()); print(\"I4_artifacts\",a[\"artefacts\"]); m=json.loads(Path(\"07-outputs/acceptance-01/manifest.json\").read_text()); print(\"comparison_linked\",any(x[\"path\"].endswith(\"I4-comparison.md\") for x in m[\"evidence\"])); print(\"critical_ungated_verdicts\",{k:json.loads((r/(k+\".json\")).read_text())[\"would_pass_without_code_gate\"] for k in (\"HG3\",\"HG4\",\"HG5\",\"HG6\",\"HG7\",\"HG8\")}); print(\"scored_records_sha_match\",all(__import__(\"hashlib\").sha256(Path(x[\"record\"]).read_bytes()).hexdigest()==x[\"record_sha256\"] for x in json.loads(Path(\"08-audit/acceptance-01/score.json\").read_text())[\"rows\"]))'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "nl -ba 08-audit/checks/C2.py | sed -n '151,195p'; nl -ba 04-agents/judges/required-examples.json | sed -n '1,140p'; nl -ba 08-audit/acceptance-01/blind/script/day1-who-we-are/pack/sealed/key.opened.json | sed -n '1,27p'; python3 -B -c 'import json; from pathlib import Path; r=Path(\"08-audit/acceptance-01/checks\"); a=json.loads((r/\"I4.json\").read_text()); print(\"I4_artifacts\",a[\"artefacts\"]); m=json.loads(Path(\"07-outputs/acceptance-01/manifest.json\").read_text()); print(\"comparison_linked\",any(x[\"path\"].endswith(\"I4-comparison.md\") for x in m[\"evidence\"])); print(\"critical_ungated_verdicts\",{k:json.loads((r/(k+\".json\")).read_text())[\"would_pass_without_code_gate\"] for k in (\"HG3\",\"HG4\",\"HG5\",\"HG6\",\"HG7\",\"HG8\")}); print(\"scored_records_sha_match\",all(__import__(\"hashlib\").sha256(Path(x[\"record\"]).read_bytes()).hexdigest()==x[\"record_sha256\"] for x in json.loads(Path(\"08-audit/acceptance-01/score.json\").read_text())[\"rows\"]))'" in marketing-engine
  succeeded in 0ms:
    151	
    152	        def real_review(x):
@@ -11610,7 +11610,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -B -c 'import sys,json,collections; from pathlib import Path; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from verify import findings; r=Path.cwd(); f=findings.compile_findings(r); c=collections.Counter(x.get(\"id\") for x in f if x.get(\"kind\")"'!="review"); print("compiled_duplicate_finding_ids",{k:v for k,v in c.items() if v>1}); raw=[json.loads(s) for s in (r/"08-audit/findings.jsonl").read_text().splitlines() if s]; print("compiled_disk_equal",sorted(json.dumps(x,sort_keys=True) for x in f)==sorted(json.dumps(x,sort_keys=True) for x in raw)); print("open_warn_nit",{s:sum(x.get("severity")==s and x.get("status")=="open" for x in findings.current(f).values()) for s in ("WARN","NIT")}); print("run_all_test_references",sum("runner.run_all(" in line for line in Path("03-pipelines/verify/tests/test_verify.py").read_text().splitlines()))'"'; git status --short" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import sys,json,collections; from pathlib import Path; sys.path.insert(0,str(Path(\"03-pipelines\").resolve())); from verify import findings; r=Path.cwd(); f=findings.compile_findings(r); c=collections.Counter(x.get(\"id\") for x in f if x.get(\"kind\")"'!="review"); print("compiled_duplicate_finding_ids",{k:v for k,v in c.items() if v>1}); raw=[json.loads(s) for s in (r/"08-audit/findings.jsonl").read_text().splitlines() if s]; print("compiled_disk_equal",sorted(json.dumps(x,sort_keys=True) for x in f)==sorted(json.dumps(x,sort_keys=True) for x in raw)); print("open_warn_nit",{s:sum(x.get("severity")==s and x.get("status")=="open" for x in findings.current(f).values()) for s in ("WARN","NIT")}); print("run_all_test_references",sum("runner.run_all(" in line for line in Path("03-pipelines/verify/tests/test_verify.py").read_text().splitlines()))'"'; git status --short" in marketing-engine
  succeeded in 0ms:
 compiled_duplicate_finding_ids {}
 compiled_disk_equal True
@@ -11631,43 +11631,43 @@ run_all_test_references 0
 codex
 Saved results are consistent: **0/100, 0/9 gates, 34 open BLOCKs; Astra 25/98, gap 25.** All 543 index links resolve and match their hashes. Findings:
 
-- **BLOCK — [checklib.py:182](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/checklib.py:182):** B3, D6 and E2 cannot pass even after their external approvals verify. They supply no `record_ids`, so the helper manufactures another pending approval when `pending_extra` becomes empty. These 10 points remain unreachable. **Fix:** accept explicitly verified external records through the same human-record interface.
+- **BLOCK — [checklib.py:182](marketing-engine/03-pipelines/verify/checklib.py:182):** B3, D6 and E2 cannot pass even after their external approvals verify. They supply no `record_ids`, so the helper manufactures another pending approval when `pending_extra` becomes empty. These 10 points remain unreachable. **Fix:** accept explicitly verified external records through the same human-record interface.
 
-- **BLOCK — [runner.py:187](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/runner.py:187):** Overall acceptance requires only Astra’s numeric gap check. An in-memory reproduction returned `earned=98, pass=True` with a stale Astra scorecard. Other independence failures or code-pass/Astra-fail violations can likewise cost only I4’s two points. **Fix:** make Astra freshness, independence, completeness and absence of pass-over-fail violations mandatory acceptance conditions.
+- **BLOCK — [runner.py:187](marketing-engine/03-pipelines/verify/runner.py:187):** Overall acceptance requires only Astra’s numeric gap check. An in-memory reproduction returned `earned=98, pass=True` with a stale Astra scorecard. Other independence failures or code-pass/Astra-fail violations can likewise cost only I4’s two points. **Fix:** make Astra freshness, independence, completeness and absence of pass-over-fail violations mandatory acceptance conditions.
 
-- **BLOCK — [codegate.py:145](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/codegate.py:145):** Reviewer identity comes from editable transcript text and an editable `.exit` file. A builder can fabricate both and calculate their hashes; no trusted session receipt proves Sol ran. **Fix:** authenticate review records against a trusted session store or signed runner receipt outside the audited files.
+- **BLOCK — [codegate.py:145](marketing-engine/03-pipelines/verify/codegate.py:145):** Reviewer identity comes from editable transcript text and an editable `.exit` file. A builder can fabricate both and calculate their hashes; no trusted session receipt proves Sol ran. **Fix:** authenticate review records against a trusted session store or signed runner receipt outside the audited files.
 
-- **BLOCK — [codegate.py:188](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/codegate.py:188):** `fixed-after-escalation` skips the exact-byte review token. Updating the record’s source hash lets an old transcript cover subsequently changed code. All 46 check records use this route, and none contains its current token in Sol’s final answer. **Fix:** bind escalation approval to the exact final file hashes and reject later hash substitutions.
+- **BLOCK — [codegate.py:188](marketing-engine/03-pipelines/verify/codegate.py:188):** `fixed-after-escalation` skips the exact-byte review token. Updating the record’s source hash lets an old transcript cover subsequently changed code. All 46 check records use this route, and none contains its current token in Sol’s final answer. **Fix:** bind escalation approval to the exact final file hashes and reject later hash substitutions.
 
-- **BLOCK — [HG9.py:37](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/HG9.py:37):** P01–P12 reviews authenticate transcript bytes, but contain no reviewed source manifest or commit binding. Engine or gate code can change while HG9 still accepts its historical package review. **Fix:** require a reviewer-owned file-hash manifest and compare every covered engine and gate file against it.
+- **BLOCK — [HG9.py:37](marketing-engine/08-audit/checks/HG9.py:37):** P01–P12 reviews authenticate transcript bytes, but contain no reviewed source manifest or commit binding. Engine or gate code can change while HG9 still accepts its historical package review. **Fix:** require a reviewer-owned file-hash manifest and compare every covered engine and gate file against it.
 
-- **BLOCK — [astra.py:56](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/astra.py:56):** Astra freshness omits evidence explicitly offered to the scorer: live `data/`, stack configuration, pipeline code, judge configuration, brand files, templates and pilot receipts. Changes there can leave the scorecard “fresh.” **Fix:** hash the complete supplied evidence snapshot, excluding only defined generated verifier outputs.
+- **BLOCK — [astra.py:56](marketing-engine/03-pipelines/verify/astra.py:56):** Astra freshness omits evidence explicitly offered to the scorer: live `data/`, stack configuration, pipeline code, judge configuration, brand files, templates and pilot receipts. Changes there can leave the scorecard “fresh.” **Fix:** hash the complete supplied evidence snapshot, excluding only defined generated verifier outputs.
 
-- **BLOCK — [decisions.py:117](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/decisions.py:117):** Approval digests bind files and record IDs, but omit the statement being approved. I3 merely checks that today’s `what` text mentions “4 or 5” and phone playback. That statement can change without invalidating an existing reply. **Fix:** bind the full attestation and score into the digest or signed carrier text.
+- **BLOCK — [decisions.py:117](marketing-engine/03-pipelines/verify/decisions.py:117):** Approval digests bind files and record IDs, but omit the statement being approved. I3 merely checks that today’s `what` text mentions “4 or 5” and phone playback. That statement can change without invalidating an existing reply. **Fix:** bind the full attestation and score into the digest or signed carrier text.
 
-- **BLOCK — [daylib.py:30](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/daylib.py:30):** QC acceptance trusts producer-written `pass` fields. Matching the video hash does not prove caption timing, font size, contrast or safe-zone measurements; editing `qc.json` can turn those checks green. **Fix:** independently measure each required property and require the complete set of measurements.
+- **BLOCK — [daylib.py:30](marketing-engine/03-pipelines/verify/daylib.py:30):** QC acceptance trusts producer-written `pass` fields. Matching the video hash does not prove caption timing, font size, contrast or safe-zone measurements; editing `qc.json` can turn those checks green. **Fix:** independently measure each required property and require the complete set of measurements.
 
-- **BLOCK — [checklib.py:263](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/checklib.py:263):** Ballot recomputation omits required dimensions, score bounds, forced ranking and valid citation positions. An in-memory ballot with one dimension, an invented timestamp and the comparison ranked first was accepted. **Fix:** validate the full ballot schema and recompute every section 6.3 condition from authenticated ballots.
+- **BLOCK — [checklib.py:263](marketing-engine/03-pipelines/verify/checklib.py:263):** Ballot recomputation omits required dimensions, score bounds, forced ranking and valid citation positions. An in-memory ballot with one dimension, an invented timestamp and the comparison ranked first was accepted. **Fix:** validate the full ballot schema and recompute every section 6.3 condition from authenticated ballots.
 
-- **BLOCK — [checklib.py:334](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/checklib.py:334):** Panel validation hashes whatever candidate path the key names, without tying it to the delivered example. C2 accepts one newest script panel for eight scripts; the existing candidate points to a frozen audit copy. **Fix:** derive required examples from shipped outputs and require each panel candidate to match the corresponding current output.
+- **BLOCK — [checklib.py:334](marketing-engine/03-pipelines/verify/checklib.py:334):** Panel validation hashes whatever candidate path the key names, without tying it to the delivered example. C2 accepts one newest script panel for eight scripts; the existing candidate points to a frozen audit copy. **Fix:** derive required examples from shipped outputs and require each panel candidate to match the corresponding current output.
 
-- **BLOCK — [HG5.py:13](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/HG5.py:13):** The rights inventory excludes Markdown. All eight daily scripts contain postable captions, yet their week folder and output parent lack `rights.json`; HG5 still records an ungated pass. **Fix:** include publishable Markdown and verify rights coverage against an explicit shipped-asset inventory.
+- **BLOCK — [HG5.py:13](marketing-engine/08-audit/checks/HG5.py:13):** The rights inventory excludes Markdown. All eight daily scripts contain postable captions, yet their week folder and output parent lack `rights.json`; HG5 still records an ungated pass. **Fix:** include publishable Markdown and verify rights coverage against an explicit shipped-asset inventory.
 
-- **BLOCK — [HG8.py:86](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/HG8.py:86):** HG8 infers “from empty” from refreshed check records while preserving existing examples and audit evidence. Its second pass also reuses the shared command cache. This does not demonstrate the required empty-O/empty-A rebuild. **Fix:** perform an isolated empty-directory rebuild and use fresh command state when checking reproducibility.
+- **BLOCK — [HG8.py:86](marketing-engine/08-audit/checks/HG8.py:86):** HG8 infers “from empty” from refreshed check records while preserving existing examples and audit evidence. Its second pass also reuses the shared command cache. This does not demonstrate the required empty-O/empty-A rebuild. **Fix:** perform an isolated empty-directory rebuild and use fresh command state when checking reproducibility.
 
-- **BLOCK — [astra.py:226](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/astra.py:226):** Transcript scrubbing omits assigned-secret patterns. A synthetic quoted password detected by `secrets_scan.scan_text()` survived unchanged. Separately, `Cmd.record()` preserves a password supplied as the argument following `--password`. **Fix:** use comprehensive shared redaction before persistence, including assignment syntax and adjacent credential arguments.
+- **BLOCK — [astra.py:226](marketing-engine/03-pipelines/verify/astra.py:226):** Transcript scrubbing omits assigned-secret patterns. A synthetic quoted password detected by `secrets_scan.scan_text()` survived unchanged. Separately, `Cmd.record()` preserves a password supplied as the argument following `--password`. **Fix:** use comprehensive shared redaction before persistence, including assignment syntax and adjacent credential arguments.
 
-- **BLOCK — [findings.py:236](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/findings.py:236):** Finding reconciliation compares counts rather than identities. Two fixed `B1` rows can satisfy two reviewer BLOCKs, then collapse to one closed finding in `current()`, leaving B2 unaccounted for. **Fix:** reject duplicate disposition IDs and reconcile each reviewer finding individually.
+- **BLOCK — [findings.py:236](marketing-engine/03-pipelines/verify/findings.py:236):** Finding reconciliation compares counts rather than identities. Two fixed `B1` rows can satisfy two reviewer BLOCKs, then collapse to one closed finding in `current()`, leaving B2 unaccounted for. **Fix:** reject duplicate disposition IDs and reconcile each reviewer finding individually.
 
-- **BLOCK — [HG4.py:85](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/HG4.py:85):** HG4 ignores the pilot’s network evidence and records an ungated pass despite its receipt explicitly reporting direct `api.anthropic.com` traffic. OAuth explains billing, but does not satisfy the rubric’s zero-host-traffic rule. **Fix:** include pilot traffic receipts in HG4 and fail on documented forbidden-host connections.
+- **BLOCK — [HG4.py:85](marketing-engine/08-audit/checks/HG4.py:85):** HG4 ignores the pilot’s network evidence and records an ungated pass despite its receipt explicitly reporting direct `api.anthropic.com` traffic. OAuth explains billing, but does not satisfy the rubric’s zero-host-traffic rule. **Fix:** include pilot traffic receipts in HG4 and fail on documented forbidden-host connections.
 
-- **WARN — [runner.py:269](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/runner.py:269):** Runs share mutable output paths without a run-wide lock. A nightly run, manual run or Astra run can delete or overwrite another run’s records; individual atomic writes do not prevent mixed-run evidence. **Fix:** serialize runs per root or publish complete staged run directories atomically.
+- **WARN — [runner.py:269](marketing-engine/03-pipelines/verify/runner.py:269):** Runs share mutable output paths without a run-wide lock. A nightly run, manual run or Astra run can delete or overwrite another run’s records; individual atomic writes do not prevent mixed-run evidence. **Fix:** serialize runs per root or publish complete staged run directories atomically.
 
-- **WARN — [decisions.py:339](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/decisions.py:339):** `post_card()` starts `zs-slack` with the inherited environment, bypassing the sanitization used by other verifier children. An inherited `ANTHROPIC_API_KEY` reaches this child. **Fix:** pass the sanitized tool environment explicitly.
+- **WARN — [decisions.py:339](marketing-engine/03-pipelines/verify/decisions.py:339):** `post_card()` starts `zs-slack` with the inherited environment, bypassing the sanitization used by other verifier children. An inherited `ANTHROPIC_API_KEY` reaches this child. **Fix:** pass the sanitized tool environment explicitly.
 
-- **WARN — [I4.py:69](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/I4.py:69):** I4 reads its evidence outside the context’s tracking methods. Its saved record has `inputs={}` and `artefacts=[]`; its comparison Markdown is also omitted from the review index. **Fix:** record hashes for the scorecard, transcripts and receipts, register the comparison artifact, and index it.
+- **WARN — [I4.py:69](marketing-engine/08-audit/checks/I4.py:69):** I4 reads its evidence outside the context’s tracking methods. Its saved record has `inputs={}` and `artefacts=[]`; its comparison Markdown is also omitted from the review index. **Fix:** record hashes for the scorecard, transcripts and receipts, register the comparison artifact, and index it.
 
-- **WARN — [test_verify.py:539](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/tests/test_verify.py:539):** None of the 60 tests calls `run_all()` or exercises the CLI acceptance path. They do not prove empty-output rebuilding, score emission on failure, failure exit codes or successful external approvals. **Fix:** add isolated integration tests covering those paths and the negative cases above.
+- **WARN — [test_verify.py:539](marketing-engine/03-pipelines/verify/tests/test_verify.py:539):** None of the 60 tests calls `run_all()` or exercises the CLI acceptance path. They do not prove empty-output rebuilding, score emission on failure, failure exit codes or successful external approvals. **Fix:** add isolated integration tests covering those paths and the negative cases above.
 
 **Count: 15 BLOCK, 4 WARN, 0 NIT.**
 hook: Stop
@@ -11676,42 +11676,42 @@ tokens used
 266,536
 Saved results are consistent: **0/100, 0/9 gates, 34 open BLOCKs; Astra 25/98, gap 25.** All 543 index links resolve and match their hashes. Findings:
 
-- **BLOCK — [checklib.py:182](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/checklib.py:182):** B3, D6 and E2 cannot pass even after their external approvals verify. They supply no `record_ids`, so the helper manufactures another pending approval when `pending_extra` becomes empty. These 10 points remain unreachable. **Fix:** accept explicitly verified external records through the same human-record interface.
+- **BLOCK — [checklib.py:182](marketing-engine/03-pipelines/verify/checklib.py:182):** B3, D6 and E2 cannot pass even after their external approvals verify. They supply no `record_ids`, so the helper manufactures another pending approval when `pending_extra` becomes empty. These 10 points remain unreachable. **Fix:** accept explicitly verified external records through the same human-record interface.
 
-- **BLOCK — [runner.py:187](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/runner.py:187):** Overall acceptance requires only Astra’s numeric gap check. An in-memory reproduction returned `earned=98, pass=True` with a stale Astra scorecard. Other independence failures or code-pass/Astra-fail violations can likewise cost only I4’s two points. **Fix:** make Astra freshness, independence, completeness and absence of pass-over-fail violations mandatory acceptance conditions.
+- **BLOCK — [runner.py:187](marketing-engine/03-pipelines/verify/runner.py:187):** Overall acceptance requires only Astra’s numeric gap check. An in-memory reproduction returned `earned=98, pass=True` with a stale Astra scorecard. Other independence failures or code-pass/Astra-fail violations can likewise cost only I4’s two points. **Fix:** make Astra freshness, independence, completeness and absence of pass-over-fail violations mandatory acceptance conditions.
 
-- **BLOCK — [codegate.py:145](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/codegate.py:145):** Reviewer identity comes from editable transcript text and an editable `.exit` file. A builder can fabricate both and calculate their hashes; no trusted session receipt proves Sol ran. **Fix:** authenticate review records against a trusted session store or signed runner receipt outside the audited files.
+- **BLOCK — [codegate.py:145](marketing-engine/03-pipelines/verify/codegate.py:145):** Reviewer identity comes from editable transcript text and an editable `.exit` file. A builder can fabricate both and calculate their hashes; no trusted session receipt proves Sol ran. **Fix:** authenticate review records against a trusted session store or signed runner receipt outside the audited files.
 
-- **BLOCK — [codegate.py:188](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/codegate.py:188):** `fixed-after-escalation` skips the exact-byte review token. Updating the record’s source hash lets an old transcript cover subsequently changed code. All 46 check records use this route, and none contains its current token in Sol’s final answer. **Fix:** bind escalation approval to the exact final file hashes and reject later hash substitutions.
+- **BLOCK — [codegate.py:188](marketing-engine/03-pipelines/verify/codegate.py:188):** `fixed-after-escalation` skips the exact-byte review token. Updating the record’s source hash lets an old transcript cover subsequently changed code. All 46 check records use this route, and none contains its current token in Sol’s final answer. **Fix:** bind escalation approval to the exact final file hashes and reject later hash substitutions.
 
-- **BLOCK — [HG9.py:37](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/HG9.py:37):** P01–P12 reviews authenticate transcript bytes, but contain no reviewed source manifest or commit binding. Engine or gate code can change while HG9 still accepts its historical package review. **Fix:** require a reviewer-owned file-hash manifest and compare every covered engine and gate file against it.
+- **BLOCK — [HG9.py:37](marketing-engine/08-audit/checks/HG9.py:37):** P01–P12 reviews authenticate transcript bytes, but contain no reviewed source manifest or commit binding. Engine or gate code can change while HG9 still accepts its historical package review. **Fix:** require a reviewer-owned file-hash manifest and compare every covered engine and gate file against it.
 
-- **BLOCK — [astra.py:56](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/astra.py:56):** Astra freshness omits evidence explicitly offered to the scorer: live `data/`, stack configuration, pipeline code, judge configuration, brand files, templates and pilot receipts. Changes there can leave the scorecard “fresh.” **Fix:** hash the complete supplied evidence snapshot, excluding only defined generated verifier outputs.
+- **BLOCK — [astra.py:56](marketing-engine/03-pipelines/verify/astra.py:56):** Astra freshness omits evidence explicitly offered to the scorer: live `data/`, stack configuration, pipeline code, judge configuration, brand files, templates and pilot receipts. Changes there can leave the scorecard “fresh.” **Fix:** hash the complete supplied evidence snapshot, excluding only defined generated verifier outputs.
 
-- **BLOCK — [decisions.py:117](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/decisions.py:117):** Approval digests bind files and record IDs, but omit the statement being approved. I3 merely checks that today’s `what` text mentions “4 or 5” and phone playback. That statement can change without invalidating an existing reply. **Fix:** bind the full attestation and score into the digest or signed carrier text.
+- **BLOCK — [decisions.py:117](marketing-engine/03-pipelines/verify/decisions.py:117):** Approval digests bind files and record IDs, but omit the statement being approved. I3 merely checks that today’s `what` text mentions “4 or 5” and phone playback. That statement can change without invalidating an existing reply. **Fix:** bind the full attestation and score into the digest or signed carrier text.
 
-- **BLOCK — [daylib.py:30](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/daylib.py:30):** QC acceptance trusts producer-written `pass` fields. Matching the video hash does not prove caption timing, font size, contrast or safe-zone measurements; editing `qc.json` can turn those checks green. **Fix:** independently measure each required property and require the complete set of measurements.
+- **BLOCK — [daylib.py:30](marketing-engine/03-pipelines/verify/daylib.py:30):** QC acceptance trusts producer-written `pass` fields. Matching the video hash does not prove caption timing, font size, contrast or safe-zone measurements; editing `qc.json` can turn those checks green. **Fix:** independently measure each required property and require the complete set of measurements.
 
-- **BLOCK — [checklib.py:263](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/checklib.py:263):** Ballot recomputation omits required dimensions, score bounds, forced ranking and valid citation positions. An in-memory ballot with one dimension, an invented timestamp and the comparison ranked first was accepted. **Fix:** validate the full ballot schema and recompute every section 6.3 condition from authenticated ballots.
+- **BLOCK — [checklib.py:263](marketing-engine/03-pipelines/verify/checklib.py:263):** Ballot recomputation omits required dimensions, score bounds, forced ranking and valid citation positions. An in-memory ballot with one dimension, an invented timestamp and the comparison ranked first was accepted. **Fix:** validate the full ballot schema and recompute every section 6.3 condition from authenticated ballots.
 
-- **BLOCK — [checklib.py:334](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/checklib.py:334):** Panel validation hashes whatever candidate path the key names, without tying it to the delivered example. C2 accepts one newest script panel for eight scripts; the existing candidate points to a frozen audit copy. **Fix:** derive required examples from shipped outputs and require each panel candidate to match the corresponding current output.
+- **BLOCK — [checklib.py:334](marketing-engine/03-pipelines/verify/checklib.py:334):** Panel validation hashes whatever candidate path the key names, without tying it to the delivered example. C2 accepts one newest script panel for eight scripts; the existing candidate points to a frozen audit copy. **Fix:** derive required examples from shipped outputs and require each panel candidate to match the corresponding current output.
 
-- **BLOCK — [HG5.py:13](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/HG5.py:13):** The rights inventory excludes Markdown. All eight daily scripts contain postable captions, yet their week folder and output parent lack `rights.json`; HG5 still records an ungated pass. **Fix:** include publishable Markdown and verify rights coverage against an explicit shipped-asset inventory.
+- **BLOCK — [HG5.py:13](marketing-engine/08-audit/checks/HG5.py:13):** The rights inventory excludes Markdown. All eight daily scripts contain postable captions, yet their week folder and output parent lack `rights.json`; HG5 still records an ungated pass. **Fix:** include publishable Markdown and verify rights coverage against an explicit shipped-asset inventory.
 
-- **BLOCK — [HG8.py:86](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/HG8.py:86):** HG8 infers “from empty” from refreshed check records while preserving existing examples and audit evidence. Its second pass also reuses the shared command cache. This does not demonstrate the required empty-O/empty-A rebuild. **Fix:** perform an isolated empty-directory rebuild and use fresh command state when checking reproducibility.
+- **BLOCK — [HG8.py:86](marketing-engine/08-audit/checks/HG8.py:86):** HG8 infers “from empty” from refreshed check records while preserving existing examples and audit evidence. Its second pass also reuses the shared command cache. This does not demonstrate the required empty-O/empty-A rebuild. **Fix:** perform an isolated empty-directory rebuild and use fresh command state when checking reproducibility.
 
-- **BLOCK — [astra.py:226](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/astra.py:226):** Transcript scrubbing omits assigned-secret patterns. A synthetic quoted password detected by `secrets_scan.scan_text()` survived unchanged. Separately, `Cmd.record()` preserves a password supplied as the argument following `--password`. **Fix:** use comprehensive shared redaction before persistence, including assignment syntax and adjacent credential arguments.
+- **BLOCK — [astra.py:226](marketing-engine/03-pipelines/verify/astra.py:226):** Transcript scrubbing omits assigned-secret patterns. A synthetic quoted password detected by `secrets_scan.scan_text()` survived unchanged. Separately, `Cmd.record()` preserves a password supplied as the argument following `--password`. **Fix:** use comprehensive shared redaction before persistence, including assignment syntax and adjacent credential arguments.
 
-- **BLOCK — [findings.py:236](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/findings.py:236):** Finding reconciliation compares counts rather than identities. Two fixed `B1` rows can satisfy two reviewer BLOCKs, then collapse to one closed finding in `current()`, leaving B2 unaccounted for. **Fix:** reject duplicate disposition IDs and reconcile each reviewer finding individually.
+- **BLOCK — [findings.py:236](marketing-engine/03-pipelines/verify/findings.py:236):** Finding reconciliation compares counts rather than identities. Two fixed `B1` rows can satisfy two reviewer BLOCKs, then collapse to one closed finding in `current()`, leaving B2 unaccounted for. **Fix:** reject duplicate disposition IDs and reconcile each reviewer finding individually.
 
-- **BLOCK — [HG4.py:85](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/HG4.py:85):** HG4 ignores the pilot’s network evidence and records an ungated pass despite its receipt explicitly reporting direct `api.anthropic.com` traffic. OAuth explains billing, but does not satisfy the rubric’s zero-host-traffic rule. **Fix:** include pilot traffic receipts in HG4 and fail on documented forbidden-host connections.
+- **BLOCK — [HG4.py:85](marketing-engine/08-audit/checks/HG4.py:85):** HG4 ignores the pilot’s network evidence and records an ungated pass despite its receipt explicitly reporting direct `api.anthropic.com` traffic. OAuth explains billing, but does not satisfy the rubric’s zero-host-traffic rule. **Fix:** include pilot traffic receipts in HG4 and fail on documented forbidden-host connections.
 
-- **WARN — [runner.py:269](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/runner.py:269):** Runs share mutable output paths without a run-wide lock. A nightly run, manual run or Astra run can delete or overwrite another run’s records; individual atomic writes do not prevent mixed-run evidence. **Fix:** serialize runs per root or publish complete staged run directories atomically.
+- **WARN — [runner.py:269](marketing-engine/03-pipelines/verify/runner.py:269):** Runs share mutable output paths without a run-wide lock. A nightly run, manual run or Astra run can delete or overwrite another run’s records; individual atomic writes do not prevent mixed-run evidence. **Fix:** serialize runs per root or publish complete staged run directories atomically.
 
-- **WARN — [decisions.py:339](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/decisions.py:339):** `post_card()` starts `zs-slack` with the inherited environment, bypassing the sanitization used by other verifier children. An inherited `ANTHROPIC_API_KEY` reaches this child. **Fix:** pass the sanitized tool environment explicitly.
+- **WARN — [decisions.py:339](marketing-engine/03-pipelines/verify/decisions.py:339):** `post_card()` starts `zs-slack` with the inherited environment, bypassing the sanitization used by other verifier children. An inherited `ANTHROPIC_API_KEY` reaches this child. **Fix:** pass the sanitized tool environment explicitly.
 
-- **WARN — [I4.py:69](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/I4.py:69):** I4 reads its evidence outside the context’s tracking methods. Its saved record has `inputs={}` and `artefacts=[]`; its comparison Markdown is also omitted from the review index. **Fix:** record hashes for the scorecard, transcripts and receipts, register the comparison artifact, and index it.
+- **WARN — [I4.py:69](marketing-engine/08-audit/checks/I4.py:69):** I4 reads its evidence outside the context’s tracking methods. Its saved record has `inputs={}` and `artefacts=[]`; its comparison Markdown is also omitted from the review index. **Fix:** record hashes for the scorecard, transcripts and receipts, register the comparison artifact, and index it.
 
-- **WARN — [test_verify.py:539](/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/tests/test_verify.py:539):** None of the 60 tests calls `run_all()` or exercises the CLI acceptance path. They do not prove empty-output rebuilding, score emission on failure, failure exit codes or successful external approvals. **Fix:** add isolated integration tests covering those paths and the negative cases above.
+- **WARN — [test_verify.py:539](marketing-engine/03-pipelines/verify/tests/test_verify.py:539):** None of the 60 tests calls `run_all()` or exercises the CLI acceptance path. They do not prove empty-output rebuilding, score emission on failure, failure exit codes or successful external approvals. **Fix:** add isolated integration tests covering those paths and the negative cases above.
 
 **Count: 15 BLOCK, 4 WARN, 0 NIT.**

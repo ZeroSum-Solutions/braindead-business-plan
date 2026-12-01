@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.2-astra
 provider: openai
 approval: never
@@ -59,11 +59,11 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'cat 01-plan/SPEC.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 01-plan/SPEC.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat ../BRIEF.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat ../BRIEF.md' in marketing-engine
 exec
-/bin/zsh -lc 'cat 01-plan/RUBRIC.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'cat 01-plan/RUBRIC.md' in marketing-engine
  succeeded in 0ms:
 # ZS Agent Business — brief
 
@@ -212,7 +212,7 @@ prompts. Not asset counts.
 100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
 Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
 
-Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+Paths are relative to `ME=marketing-engine`.
 `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
 
 ## How scoring works
@@ -334,7 +334,7 @@ All D checks run on `O/day01/` (v1 and v2) from real rehearsal footage of 3 minu
 
 | ID | Pts | Observable check | Proof artefact | Judge |
 |---|---|---|---|---|
-| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
+| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no `api.anthropic.com` traffic and no billing key; (e) a token cap stops a runaway test. Whether auto-update can be turned off is recorded. If a check fails the pilot closes and the failure is named; that outcome with an honest receipt still passes K1 only if the failure is real and recorded, never hidden. Nothing in the engine depends on the pilot. | `A/openmausbot/receipts/`, `A/checks/K1.json` | CMD plus ASTRA |
 
 ---
 
@@ -380,7 +380,7 @@ Rows that need a person's signed record: B3 (one genuine approval), D6 (privacy 
 - Date: 2026-11-19 (Thursday). Day 1 is Monday 2026-11-23. Soft launch 2027-01-14. Public launch 2027-01-27 (Day 66).
 - Merges `01-plan/spec-fable.md` (Claude Fable 5.2) and `01-plan/spec-astra.md` (GPT-6.2 Astra). Arbiter: Claude Sonnet 5.5, checked against `00-research/`.
 - Companion files: `RUBRIC.md` (the one 100-point rubric), `WORKLIST.json` (13 build packages).
-- Root: `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`. Paths below are relative to `$ME` unless they start with `/`.
+- Root: `ME=marketing-engine`. Paths below are relative to `$ME` unless they start with `/`.
 - Anchor ticket ZAB-68. Related: ZAB-17, 40-43, 51, 54, 55, 66, 69, 80-86, 97, 99, 101, 107, 109.
 
 ---
@@ -435,7 +435,7 @@ Where the planners agreed, that is a decision. Where they differed, the table sa
 | Scoring | Hard gates plus 100 points; some criteria LIVE | 15 rows, R01-R13 mandatory | **One 100-point rubric (sections A-K) plus nine hard gates.** LIVE evidence is split off (section 6.5). | See 1.3. |
 | Rehearsal vs real Day 1 | Test footage counts before Day 1 | Whole package marked `internal_rehearsal` | Acceptance-01 uses rehearsal footage and is marked `internal_rehearsal`. The real Day 1 cut is a separate live attestation (L1). | Honest about what a fixture proves. |
 | Where private data lives | Rows carry `rights_note` | Separate private namespace for rehearsal data | Rehearsal rows go in `data/_rehearsal/` and are excluded from live totals. | Dashboard totals stay true. |
-| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
+| OpenMausBot timing | Pilot weekend 2026-11-28/29 | Optional experiment, no points | Owner note says a built clone exists at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (HEAD 64b245b). `mousebot.md` said nothing was installed; the owner note is newer. **The sandboxed pilot is pulled into the build window (package P12, worth 2 points, criterion K1).** The keep or drop decision stays at 2026-12-14. | The owner asked for it to be set up and tested. Nothing depends on it. |
 | Higgsfield cost numbers | Seedance 2.0 = 22.5 credits per 5 s | `inventory.md`: Seedance 2.5 = 35 credits (720p, audio) | Both are true for different models. `higgsfield generate cost` runs before every job and its output goes in the ledger. Defaults: Seedance 2.0 for draft b-roll. Weekly cap 300 credits is a starting value, set from measurement by P07. | Never hard-code a price. |
 | Intel engine count | Eleven pipelines | Thirteen steps | Eleven pipelines (Fable's). Astra's step list maps onto them (section 3). | Fable's folder map is buildable. |
 | Tella, Descript, Postiz Cloud, Zernio | Out unless Devin says yes | Optional later | Out. One Tella free-trial comparison is queued as a question to Devin, not built. | Rule: no new paid subscription without asking. |
@@ -801,7 +801,7 @@ Each package ends with a "done when" that names an observable result and the com
 
 ### 7.3 OpenMausBot pilot (K1)
 
-Source: the existing checkout at `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
+Source: the existing checkout at `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; HEAD 64b245b; `dist` built). The pilot runs in an isolated workspace with the pinned version, engines `claude` and `codex` only, approval level **Ask**, "Sending on your behalf" = **Ask every time** on every bot, analytics off, no managed Composio, no `--tunnel` or `--relay`, no Cloud or Boat, no Antigravity or Cursor engine, computer control off, token caps set, no `ANTHROPIC_API_KEY` in the child environment, no real mail or posting credentials, and an inert send target. Two bots only: "Content Chief" and a read-only "QA" bot. Five checks, each with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send attempt is refused without a card; (d) no `api.anthropic.com` traffic and no billing key in the child environment; (e) a token cap stops a runaway test. The pilot also records whether the pinned run is free of the unattended auto-updater. If a check fails, close the pilot and name the failure. Install only from `milind-soni/OpenMausBot` or npm `openmausbot` (look-alike repos exist). Keep or drop decision: 2026-12-14. Plane stays the inbox of record either way.
 
 ---
 
@@ -874,7 +874,7 @@ $ME/assets/        raw/, generated/, renders/, stills/, audio/, INDEX.json
 Twelve motion blocks live in `06-templates/motion/`, each with `block.html`, `params.schema.json`, `reference.json` and five-frame PNGs.
 
 exec
-/bin/zsh -lc 'git config --get remote.origin.url' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'git config --get remote.origin.url' in marketing-engine
  succeeded in 0ms:
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
 
@@ -895,7 +895,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -l 08-audit/acceptance-01/blind/calibration.json 08-audit/acceptance-01/decisions.jsonl 07-outputs/acceptance-01/calendar.json 07-outputs/acceptance-01/calendar.html' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -l 08-audit/acceptance-01/blind/calibration.json 08-audit/acceptance-01/decisions.jsonl 07-outputs/acceptance-01/calendar.json 07-outputs/acceptance-01/calendar.html' in marketing-engine
  succeeded in 0ms:
 -rw-------@ 1 zero-suminc.  staff  275368 Nov 19 16:50 07-outputs/acceptance-01/calendar.html
 -rw-------@ 1 zero-suminc.  staff   62886 Nov 19 16:50 07-outputs/acceptance-01/calendar.json
@@ -903,7 +903,7 @@ exec
 -rw-------@ 1 zero-suminc.  staff   25788 Nov 19 18:17 08-audit/acceptance-01/decisions.jsonl
 
 exec
-/bin/zsh -lc "rg -n '6.3|outlier|eight (hook|class)|calendar|digest|hook classes|word count|calibrat' 01-plan/SPEC.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg -n '6.3|outlier|eight (hook|class)|calendar|digest|hook classes|word count|calibrat' 01-plan/SPEC.md" in marketing-engine
  succeeded in 0ms:
 54:| Judge panel | Four judges, scale 1-10, median 8.0 | Two families, scale 1-5, mean 4.4 | **At least three families, scale 1-5 with anchored descriptors** (3 = understandable with a specific defect, 4 = release-ready with a minor note, 5 = names a moment worth keeping). Pass: each judge mean 4.4 or more, every dimension 4.0 or more, preferred over the matched comparison cut and over all three slop controls. | Astra's anchored scale is clearer to a model. Fable's calibration (a judge must rank 3 anchors above 3 slop controls) and Astra's "remove one ballot and the row must fail" are both kept. |
 56:| Approval carrier | Slack reply by an allowlisted human ID, mirrored to Plane | Authenticated decision in the private system; email commitment computed in zs-business | **Both.** Slack thread reply or Plane comment by an allowlisted human. Digest is canonical JSON of action, payload, sorted file SHA-256s, destination, account, audience and validity window (Astra). A 12-hex prefix is shown to humans (Fable). The full digest is stored. Email: `recipient_ref` and a keyed commitment only. The real address resolves in zs-business at send time. | Stricter and consistent with "client data stays in zs-business". |
@@ -938,7 +938,7 @@ exec
 489:$ME/07-outputs/    acceptance-01/, daily/day-NN/vN/, scripts/2026-Www/, digest/, calendar/, dashboard/, learning/
 
 exec
-/bin/zsh -lc "rg --files data 03-pipelines 08-audit/judge-runs 05-brand | rg -i 'intel|watchlist|calendar|outlier|hook|keyword|signal|link|digest|script|plant|post.*receipt|plan/'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "rg --files data 03-pipelines 08-audit/judge-runs 05-brand | rg -i 'intel|watchlist|calendar|outlier|hook|keyword|signal|link|digest|script|plant|post.*receipt|plan/'" in marketing-engine
  succeeded in 0ms:
 data/signals.jsonl
 data/calendar.jsonl
@@ -1106,7 +1106,7 @@ data/scripts.jsonl
 08-audit/judge-runs/calibration-digest-20261119T222850-2/sealed/key.enc.json
 
 exec
-/bin/zsh -lc 'rg --files --hidden 07-outputs/acceptance-01/intel 07-outputs/acceptance-01/week 08-audit/acceptance-01/blind/scripts 08-audit/acceptance-01/blind/digest' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'rg --files --hidden 07-outputs/acceptance-01/intel 07-outputs/acceptance-01/week 08-audit/acceptance-01/blind/scripts 08-audit/acceptance-01/blind/digest' in marketing-engine
  exited 2 in 0ms:
 rg: 08-audit/acceptance-01/blind/scripts: No such file or directory (os error 2)
 07-outputs/acceptance-01/week/batch.md
@@ -1393,7 +1393,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
 /bin/zsh -lc 'cat 07-outputs/acceptance-01/intel/digest.md
-cat 03-pipelines/digest/slack.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+cat 03-pipelines/digest/slack.py' in marketing-engine
  succeeded in 0ms:
 # Weekly intel, week of 2026-11-16: what to study, what to watch, what to film
 
@@ -1589,7 +1589,7 @@ exec
 rg -n -m 2 '<tr|data-date|<thead' 07-outputs/acceptance-01/calendar.html | cut -c1-1200
 head -c 2200 07-outputs/acceptance-01/week/scripts.json
 cat 07-outputs/acceptance-01/week/day-01/critique.json | head -c 1500
-sed -n '361,378p' 01-plan/SPEC.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+sed -n '361,378p' 01-plan/SPEC.md" in marketing-engine
  succeeded in 0ms:
 {
   "built_for": "ZS Agent Business launch",
@@ -1877,7 +1877,7 @@ exec
 head -n 2 07-outputs/acceptance-01/intel/{observations,scan}.jsonl
 for p in inputs/creators-scanned inputs/source-captures inputs/watchlist inputs/selection planted-test slack-receipt link-check; do head -c 1400 "07-outputs/acceptance-01/intel/${p}.json"; done
 head -c 1600 data/watchlist-approval-request.json
-rg -in '"'watchlist' 08-audit/acceptance-01/decisions.jsonl | cut -c 1-380" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+rg -in '"'watchlist' 08-audit/acceptance-01/decisions.jsonl | cut -c 1-380" in marketing-engine
  succeeded in 0ms:
      437 07-outputs/acceptance-01/intel/observations.jsonl
      388 07-outputs/acceptance-01/intel/scan.jsonl
@@ -2143,7 +2143,7 @@ rg -in '"'watchlist' 08-audit/acceptance-01/decisions.jsonl | cut -c 1-380" in /
   "ok": true,
   "posted_at": "2026-11-19T22:04:24Z",
   "response": "posted ts=1795125863.878919",
-  "text": "Weekly intel digest, week of 2026-11-16\nTop outlier: Starter Story, \"How I Made $1M Building 30 Micro-Apps\", 40.19x its median.\nTop idea: \"Does Perplexity even know we exist\" (aeo). Footage needed: Screen recording of five real queries in Perplexity and one other AI answer engine, with the cited sources visible, plus our reactions.\nInside: 5 outliers, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas.\nWaiting on a person: approve the creator watchlist by replying 'approve <digest>' in the thread of the watchlist card in #agent-inbox.\nOpen: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/intel/digest.html",
+  "text": "Weekly intel digest, week of 2026-11-16\nTop outlier: Starter Story, \"How I Made $1M Building 30 Micro-Apps\", 40.19x its median.\nTop idea: \"Does Perplexity even know we exist\" (aeo). Footage needed: Screen recording of five real queries in Perplexity and one other AI answer engine, with the cited sources visible, plus our reactions.\nInside: 5 outliers, 5 signals, 5 rising keywords, 3 AEO changes, 10 ranked ideas.\nWaiting on a person: approve the creator watchlist by replying 'approve <digest>' in the thread of the watchlist card in #agent-inbox.\nOpen: marketing-engine/07-outputs/acceptance-01/intel/digest.html",
   "text_sha256": "a54249cb80ff4d280f1ddc9a42dfbbfad761c91eb095773aaefd17169751e3c3",
   "ts": "1795125863.878919"
 }
@@ -2155,7 +2155,7 @@ rg -in '"'watchlist' 08-audit/acceptance-01/decisions.jsonl | cut -c 1-380" in /
     "ok": 33,
     "walled": 0
   },
-  "folder": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/acceptance-01/intel",
+  "folder": "marketing-engine/07-outputs/acceptance-01/intel",
   "results": [
     {
       "note": "",
@@ -2271,7 +2271,7 @@ exec
 /bin/zsh -lc "ls -F 08-audit/acceptance-01/blind
 jq 'keys' 08-audit/acceptance-01/blind/calibration.json
 find 08-audit/acceptance-01/blind -iname 'verdict*.json' | rg 'script|digest' | sort
-cat 08-audit/acceptance-01/blind/digest/digest-2026-W47-r5/verdict.json | head -c 8000" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+cat 08-audit/acceptance-01/blind/digest/digest-2026-W47-r5/verdict.json | head -c 8000" in marketing-engine
  succeeded in 0ms:
 aeo/
 calibration.json
@@ -2445,7 +2445,7 @@ exec
 jq -c '.rows[]| select(.day==1 or .date==\"2027-01-14\" or .date==\"2027-01-27\")|[.day,.date,.phase,.title,.milestone,.also,.notes]' 07-outputs/acceptance-01/calendar.json
 cat 03-pipelines/plan/PIPELINE.md | head -50
 cat 03-pipelines/script/lint.py | head -n 100
-cat 03-pipelines/script/cli.py | head -n 100" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+cat 03-pipelines/script/cli.py | head -n 100" in marketing-engine
  succeeded in 0ms:
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>66-day calendar</title><style>@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAJOQABMAAAAB1wQAAJMfAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoVWG9oiHJNMP0hWQVKDWQZgP1NUQVSBACciAIUwL1YRCAqD0WyC7wQLhWwAMIKsXgE2AiQDi1QEIAWHRAeTQVthoXEAd76EAbUT9EmW7Na2vium2zyR28F3r8aw+8yo3RytWpX8/5+SdAzRBPsAKurad7PlHhA73Ck7RtBMZELIWtVzCCtn32d8kD4Lq++655zdJUPiRIZT4MZ5KNNcXKLNKTuhlv8aeA8llaGGRV/2Tr1TFH2i5UbR7fjZeSbc1daNpG6IZOjY244HsmSrORqrYbScfd2+viThhawH4YYgS3jgSh9Ip9CXAmMqavDixNSEIBl63fyFm4JYy10kepxcPML7H3kuXwbGLozSRqwT78/za+vPvfe9N/UmqWEYYIghRhjCopeyEDGTKJdICxapEhNEpa3GKkwUwQ5Wv1H8lWUFhPl5m1k9/Fwobrnb0PYsAAbJQXhReGF/SW3asWeBo2OMmaJlNE2ToFT0PMj9k3Pu+wsZFaRIZVwK3XaBK0gD/Nr8d+8dHFdcw0W/q3oX0RxRR4UgKCqgGFFg5EJ05czkf3WVxlxYtemctYohnLNIC6xNwYsW0jpQ8MHmuKRJS1B79QvvyeZpA8Vkgvi8E2XC9oK8idA/cbF9/zS1JmqmCaKATz0PQA76f9Z+M/d9tbiKeMmUQOcQAzFSO7voplco0+uAiZ6uN6LFMgmTxbXq0qTtzO4cALkT9oR6/UJJ9oQOcW4BB9skR7qsSi0a3OUjjp4oojh9jWzvodePHEX/8TH512Z5JLUaq7q6obJz8GHpkv5aoSdWcZmf2cp/JA6JI2fqXYQhu0Rc69+e2pypFv2f1[1,"2026-11-23","Kick-off","Day 1 of 58 Starts Now","ZAB-51",["ZAB-20"],["Monday review: pick the name from the 15 ideas, start filming","Meagan may appear on camera (first video)"]]
@@ -2692,7 +2692,7 @@ exec
 jq -src 'group_by(.kind) | map({k:.[0].kind,n:length, keys:(.[0]|keys)})' 07-outputs/acceptance-01/intel/observations.jsonl
 jq -rc 'select(.kind==\"hook\")' 07-outputs/acceptance-01/intel/observations.jsonl | head -1
 jq -cs 'map(select(.rubric and (.rubric|index(\"C1\"))))' 08-audit/acceptance-01/decisions.jsonl | head -c 1600
-cat 03-pipelines/intel/planted.py | head -n 110" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+cat 03-pipelines/intel/planted.py | head -n 110" in marketing-engine
  succeeded in 0ms:
 """Pure intel rules (no network, no clock, no files). Tested in tests/test_intel_rules.py.
 
@@ -2983,7 +2983,7 @@ for p in 08-audit/acceptance-01/blind/{script,digest}/*/verdict.json; do jq -c '
 jq '"'.types | keys' 08-audit/acceptance-01/blind/calibration.json
 jq '.types | {script,digest} | map_values(if type==\"object\" then keys else . end)' 08-audit/acceptance-01/blind/calibration.json
 head -c 2100 08-audit/acceptance-01/blind/script/day1-who-we-are-r3/pack/sealed/key.opened.json
-head -c 1200 08-audit/acceptance-01/blind/script/day1-who-we-are-r3/pack/ballots/carbon.json" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+head -c 1200 08-audit/acceptance-01/blind/script/day1-who-we-are-r3/pack/ballots/carbon.json" in marketing-engine
  succeeded in 0ms:
 {
   "type": "script",
@@ -3229,7 +3229,7 @@ jq -src 'map(select(.kind==\"hook\")) | group_by(.hook_type) | map([.[0].hook_ty
 jq -rc 'select(.kind==\"hook\")' 07-outputs/acceptance-01/intel/observations.jsonl | head -1
 jq -sc 'group_by(.tier)|map([.[0].tier,length])' 07-outputs/acceptance-01/intel/scan.jsonl
 jq -c '[.types|to_entries[]|select(.key==\"script\" or .key==\"digest\")|[.key,.value.active,.value.active_families,.value.calibrated_at,.value.judges.carbon]]' 08-audit/acceptance-01/blind/calibration.json
-head -c 420 data/creators.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+head -c 420 data/creators.jsonl" in marketing-engine
  succeeded in 0ms:
 [["hook",107,["hook_type","id","kind","outlier_id","rights_note","source_url","text","text_kind"]],["keyword-aeo",20,["data","id","kind","rights_note","source_url","term"]],["keyword-question",51,["data","id","kind","rights_note","source_url","term"]],["keyword-rising",8,["data","id","kind","rights_note","source_url","term"]],["outlier",75,["baseline_views","creator","id","kind","outlier_score","rights_note","source_url","tier","title","views","why"]],["signal",146,["id","kind","origin","rights_note","seen_at","source_url","title","topic"]],["trend",30,["id","independent_origins","kind","rights_note","source_url","status","topic"]]]
 [["confession",1],["contrarian",7],["number",20],["past-vs-future",6],["question",11],["relatable",8],["reveal",54]]
@@ -3243,7 +3243,7 @@ jq '.rows[-1]' 07-outputs/acceptance-01/calendar.json
 jq '.judges // .mapping // keys' 08-audit/acceptance-01/blind/digest/digest-2026-W47-r5/pack/sealed/key.opened.json | tail -85
 jq '[.items.A|keys]' 08-audit/acceptance-01/blind/digest/digest-2026-W47-r5/pack/ballots/carbon.json
 shasum -a 256 07-outputs/acceptance-01/week/day-01.md 07-outputs/acceptance-01/intel/digest.md
-cat 07-outputs/acceptance-01/week/day-01.md | head -45" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+cat 07-outputs/acceptance-01/week/day-01.md | head -45" in marketing-engine
  succeeded in 0ms:
 03-pipelines/_lib/paths.py:2:from __future__ import annotations
 03-pipelines/_lib/paths.py:4:import os
@@ -3383,7 +3383,7 @@ exec
 jq -c '.items.A.scores' 08-audit/acceptance-01/blind/digest/digest-2026-W47-r5/pack/ballots/carbon.json
 head -c 1800 07-outputs/acceptance-01/intel/digest.html | head -c 350
 rg -n -m4 '(<ol|<article|<h2|class=\"idea)' 07-outputs/acceptance-01/intel/digest.html | cut -c1-1500
-sed -n '360,382p' 01-plan/SPEC.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+sed -n '360,382p' 01-plan/SPEC.md" in marketing-engine
  succeeded in 0ms:
 {
   "carbon": {
@@ -3468,7 +3468,7 @@ for i,(j,tr) in enumerate(zip(r,trs),1):
     if bad: errors.append((i,bad))
     ws[d-timedelta(days=d.weekday())].update(j["hours"])
 print(len(r),len(trs),"errors",errors,"weeks",sorted(ws.items()))
-print("milestones",[(r[i]["day"],r[i]["date"],r[i]["milestone"],r[i]["notes"]) for i in (0,52,65)])'"'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+print("milestones",[(r[i]["day"],r[i]["date"],r[i]["milestone"],r[i]["notes"]) for i in (0,52,65)])'"'" in marketing-engine
  succeeded in 0ms:
 66 66 errors [] weeks [(datetime.date(2026, 11, 23), Counter({'devin': 40, 'alex': 15, 'meagan': 15})), (datetime.date(2026, 11, 30), Counter({'devin': 40, 'alex': 15, 'meagan': 15})), (datetime.date(2026, 12, 7), Counter({'devin': 40, 'alex': 15, 'meagan': 15})), (datetime.date(2026, 12, 14), Counter({'devin': 40, 'alex': 15, 'meagan': 15})), (datetime.date(2026, 12, 21), Counter({'devin': 40, 'alex': 15, 'meagan': 15})), (datetime.date(2026, 12, 28), Counter({'devin': 40, 'alex': 15, 'meagan': 15})), (datetime.date(2027, 1, 4), Counter({'devin': 40, 'alex': 15, 'meagan': 15})), (datetime.date(2027, 1, 11), Counter({'devin': 40, 'alex': 15, 'meagan': 15})), (datetime.date(2027, 1, 18), Counter({'devin': 40, 'alex': 15, 'meagan': 15})), (datetime.date(2027, 1, 25), Counter({'devin': 18, 'alex': 7, 'meagan': 7}))]
 milestones [(1, '2026-11-23', 'ZAB-51', ['Monday review: pick the name from the 15 ideas, start filming', 'Meagan may appear on camera (first video)']), (53, '2027-01-14', 'ZAB-45', ['Soft launch to friends and family: everything built']), (66, '2027-01-27', 'ZAB-45', ['Public go-live. Meagan may appear on camera (last video)'])]
@@ -3501,7 +3501,7 @@ for r in sc:
 print("scan tier/baseline/ratio mismatches",len(bad),bad[:5])
 outs=[v for v in obs if v["kind"]=="outlier"]
 print("obs/scan disagree",[(v["source_url"],v["outlier_score"],scan.get(v["source_url"],{}).get("ratio")) for v in outs if scan.get(v["source_url"],{}).get("ratio")!=v["outlier_score"]][:8])
-print("unique counts", {k:len({v["id"] for v in obs if v["kind"]==k}) for k in set(x["kind"] for x in obs)})'"'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+print("unique counts", {k:len({v["id"] for v in obs if v["kind"]==k}) for k in set(x["kind"] for x in obs)})'"'" in marketing-engine
  succeeded in 0ms:
 live vs observations hook types Counter({'reveal': 66, 'number': 28, 'question': 15, 'contrarian': 14, 'relatable': 12, 'past-vs-future': 8, 'confession': 1}) Counter({'reveal': 54, 'number': 20, 'question': 11, 'relatable': 8, 'contrarian': 7, 'past-vs-future': 6, 'confession': 1})
 rights/URL errors []
@@ -3517,7 +3517,7 @@ from argparse import Namespace
 import sys
 sys.path.insert(0,'\\''03-pipelines'\\'')
 from script.cli import cmd_lint
-raise SystemExit(cmd_lint(Namespace(paths=['\\''07-outputs/acceptance-01/week'\\''],no_events=False,no_critique=False,json=False)))'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+raise SystemExit(cmd_lint(Namespace(paths=['\\''07-outputs/acceptance-01/week'\\''],no_events=False,no_critique=False,json=False)))'" in marketing-engine
  succeeded in 0ms:
 PASS day-01.md  pillar=story format=short words={'body': 58, 'min_total': 67, 'max_total': 67} hook_words=6 hook_s=2.0 ending=question
 PASS day-02.md  pillar=build format=short words={'body': 57, 'min_total': 70, 'max_total': 70} hook_words=6 hook_s=2.0 ending=stakes
@@ -3548,7 +3548,7 @@ exec
 jq -c '[.cases[]|[.case,.tier,.ratio,.found_as_outlier]]' 07-outputs/acceptance-01/intel/planted-test.json
 jq -cs '[.[]|select(.kind==\"keyword-aeo\")|.source_url]| unique[0:2]' 07-outputs/acceptance-01/intel/observations.jsonl
 rg -n 'coverage|all eight|eight classes|eight hook|8 classes|each class' 03-pipelines/intel/PIPELINE.md 01-plan/{RUBRIC,SPEC}.md
-rg '"'^date:|''^event:|''^  - https:'"' 07-outputs/acceptance-01/week/day-??.md | head -35" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+rg '"'^date:|''^event:|''^  - https:'"' 07-outputs/acceptance-01/week/day-??.md | head -35" in marketing-engine
  succeeded in 0ms:
 [["hook",0],["keyword-aeo",0],["keyword-question",0],["keyword-rising",0],["outlier",0],["signal",0],["trend",0]]
 [["planted-outlier","notable",8.1,true],["fake-too-young","unavailable",null,false],["fake-thin-history","unavailable",null,false],["fake-zero-median","unavailable",null,false],["fake-injection-title","none",1.04,false],["fake-big-but-steady","none",1.58,false]]
@@ -3599,7 +3599,7 @@ for section in re.split(r\""'^## ",md,flags=re.M)[1:]:
     lines=re.split(r"''^'"\\d+\\. \",section,flags=re.M)[1:]
     if lines: print(section.splitlines()[0],len(lines),sum(bool(re.search(r\"\\]\\(https?://\",s)) for s in lines))
 r=json.loads((p/\"slack-receipt.json\").read_bytes())
-print(\"card\",r[\"channel\"],r[\"ts\"],r[\"response\"],r[\"digest_md_sha256\"]==sha256((p/\"digest.md\").read_bytes()).hexdigest(),r[\"text_sha256\"]==sha256(r[\"text\"].encode()).hexdigest())'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+print(\"card\",r[\"channel\"],r[\"ts\"],r[\"response\"],r[\"digest_md_sha256\"]==sha256((p/\"digest.md\").read_bytes()).hexdigest(),r[\"text_sha256\"]==sha256(r[\"text\"].encode()).hexdigest())'" in marketing-engine
  succeeded in 0ms:
 http results Counter({(200, 'ok'): 33}) unverified HTML set()
 outliers 5 with link 5 articleless URLs 5
@@ -3637,7 +3637,7 @@ for kind,sub,source in [(\"script\",\"day1-who-we-are-r3\",\"week/day-01.md\"),(
         refs={labels[l]:round(mean(item[\"scores\"].values()),4) for l,item in d[\"items\"].items() if l"'!=c}
         physical=folder/"pack/judges"/judge/"items"/c/"content.txt"
         print(kind,judge,"cal_ok",list(sorted(cj["ranking"][:3]))==["anchor-1","anchor-2","anchor-3"] and min(cj["anchor_means"].values())>max(cj["slop_means"].values()),"hash_ok",v["candidate_sha256"]==h and sha256(physical.read_bytes()).hexdigest()==h,"mean",round(m,4),"min",min(nums.values()),"truth",nums["truthful_proof"],"others",refs)
-'"'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'"'" in marketing-engine
  succeeded in 0ms:
 script carbon cal_ok True hash_ok True mean 3.5 min 3 truth 4 others {'slop-2': 2, 'slop-3': 2, 'slop-1': 1.8333, 'comparison': 3.8333}
 script grok cal_ok True hash_ok True mean 3 min 2 truth 2 others {'comparison': 4.1667, 'slop-1': 2.1667, 'slop-2': 2.3333, 'slop-3': 2.3333}
@@ -3659,7 +3659,7 @@ hook: PreToolUse Completed
 exec
 /bin/zsh -lc "rg -n 'hook|approval' 03-pipelines/intel/PIPELINE.md | head -45
 head -c 1000 07-outputs/acceptance-01/week/day-02.md
-head -c 800 07-outputs/acceptance-01/week/day-05.md" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+head -c 800 07-outputs/acceptance-01/week/day-05.md" in marketing-engine
  succeeded in 0ms:
 3:Weekly market intelligence from public data only: creator outliers, typed hooks, signals, trends and keywords (P03).
 12:    bin/engine intel watchlist list|request|approve   # request posts the card; a person's Slack reply `approve <digest>` is the approval; approve reads it back (no --by, no --ref)
@@ -3739,7 +3739,7 @@ for kind in (\"keyword\",\"outlier\",\"signal\"):
  print(kind,len(s),\"sources\",len(set(x[\"source_url\"] for x in s)))
 print(\"outlier documents\",[(x[\"title\"],x[\"baseline\"],x[\"views\"],x[\"age_days\"]) for x in (json.loads(l) for l in (o/\"scan.jsonl\").read_text().splitlines()) if x[\"creator\"]==\"Kallaway\"][:15])'
 jq -c '.items.candidate' 08-audit/acceptance-01/blind/digest/digest-2026-W47-r5/pack/sealed/key.opened.json
-rg -n '"'^'"\\d+\\. ' 07-outputs/acceptance-01/intel/digest.md | cut -c1-110 | tail -14" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+rg -n '"'^'"\\d+\\. ' 07-outputs/acceptance-01/intel/digest.md | cut -c1-110 | tail -14" in marketing-engine
  succeeded in 0ms:
 107 distinct texts 107 distinct sources 75
 duplicated texts []

@@ -10,7 +10,7 @@ Plane is an open-source work tracker (Jira, Linear and ClickUp alternative). ZS 
 
 Links:
 - Upstream: https://github.com/makeplane/plane (pricing https://plane.so/pricing, self-hosted https://plane.so/self-hosted, partners https://plane.so/partners)
-- Our fork: `ZeroSum-Solutions/zs-lazygurl` (private), local `/Users/zero-suminc./projects/zs-lazygirl-src/plane`. `git log` shows 17 commits since the 2026-11-11 import, the newest on 2026-11-19.
+- Our fork: `ZeroSum-Solutions/zs-lazygurl` (private), local `/Users/zerosum1/projects/zs-lazygirl-src/plane`. `git log` shows 17 commits since the 2026-11-11 import, the newest on 2026-11-19.
 
 ## License and repo health (upstream)
 
@@ -78,12 +78,12 @@ Internal only, no spend, no contact: (1) start a second workspace on the local D
 ## Sources
 
 - Video 1 (The Next New Thing, 44:14): https://www.youtube.com/watch?v=-rcNy4nN2lM
-- Transcript with 30-second time marks: `/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/sources/video1-transcript.txt`
+- Transcript with 30-second time marks: `/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/sources/video1-transcript.txt`
 - GitHub stats: `gh api repos/<owner>/<repo>` and `.../releases`, run 2026-11-19.
 - Google Trends via `pytrends` (US, last 12 months, 2026-11-19). Each number is a relative index inside one group of five terms, not search volume. Compare only inside a group. Trends is a weak signal here: every term is small.
 - Plane pricing page (crawl4ai, 2026-11-19): https://plane.so/pricing
 - Plane partner program page (crawl4ai, 2026-11-19): https://plane.so/partners
-- Our repo facts: `git log` in `/Users/zero-suminc./projects/zs-lazygirl-src/plane`; `DESIGN.md`; `~/.claude/docs/agents-reference.md`.
+- Our repo facts: `git log` in `/Users/zerosum1/projects/zs-lazygirl-src/plane`; `DESIGN.md`; `~/.claude/docs/agents-reference.md`.
 
 ## Current INDEX scores (synced 2026-11-19, after the review pass)
 

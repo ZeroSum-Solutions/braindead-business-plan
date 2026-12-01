@@ -10,7 +10,7 @@ Origin: Codex thread 01a1b438 (2026-11-07). Related: WordPress video migration p
 
 ## Links
 
-- Codex 30-idea doc (I07-I09): /Users/zero-suminc./Documents/Codex/2026-11-06/hey-can-you-go-ahead-and/outputs/2026-11-11-youtube-repositories-and-business-ideas.md
+- Codex 30-idea doc (I07-I09): /Users/zerosum1/Documents/Codex/2026-11-06/hey-can-you-go-ahead-and/outputs/2026-11-11-youtube-repositories-and-business-ideas.md
 - WhisperX: https://github.com/m-bain/whisperX
 - AI-Youtube-Shorts-Generator: https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator
 - VideoLingo: https://github.com/Huanshere/VideoLingo

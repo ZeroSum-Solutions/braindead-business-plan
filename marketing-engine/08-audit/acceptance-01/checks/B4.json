@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "actor": "engine verify (verify-20261129T070009Z-4763)",
   "artefacts": [],
-  "blocker": "CODE gate: the stored prompt is not the canonical CODE review request for every covered file",
+  "blocker": "pytest 08-audit/gate-tests/b4 (expired, consumed, revoked, wrong destination, concurrent): 0 passed; named tests passed 0/8, missing ['test_an_expired_approval_writes_nothing', 'test_valid_at_71_hours_and_refused_at_73', 'test_ttl_never_passes_168_hours_whatever_people_json_says', 'test_second_use_of_one_approval_is_refused']; exit 1",
   "check_file": "08-audit/checks/B4.py",
-  "checked_at": "2026-11-20T17:27:39Z",
+  "checked_at": "2026-11-29T07:08:19Z",
   "code_gate": {
     "check_sha256": "e54ead9c7c7b956370e1eb1b0958139483d2b160c4ae648fa24d8994c34bafa5",
     "core_ok": false,
@@ -15,7 +15,7 @@
   "commands": [
     {
       "argv": [
-        "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12",
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
         "-B",
         "-c",
         "import os, runpy, tempfile\nwith tempfile.TemporaryDirectory(prefix=\"verify-pytest-\") as scratch:\n    for name, subdir in {\"TMPDIR\": \"\", \"UV_CACHE_DIR\": \"uv-cache\", \"UV_PYTHON_INSTALL_DIR\": \"python\",\n                         \"XDG_CACHE_HOME\": \"cache\", \"PIP_CACHE_DIR\": \"pip-cache\", \"PYTHONUSERBASE\": \"user\"}.items():\n        os.environ[name] = os.path.join(scratch, subdir)\n    os.environ.update(UV_OFFLINE=\"1\", UV_PYTHON_DOWNLOADS=\"never\", PIP_NO_INDEX=\"1\", PYTHONDONTWRITEBYTECODE=\"1\")\n    tempfile.tempdir = scratch\n    runpy.run_module(\"pytest\", run_name=\"__main__\")\n",
@@ -25,10 +25,10 @@
         "-rA",
         "08-audit/gate-tests/b4"
       ],
-      "output_sha256": "09b1b88e9e0a242bb48935160a634664dd3fb0f56f9c5a5125fd7d8dab33a70f",
-      "output_tail": "oked_before_use_is_refused\nPASSED 08-audit/gate-tests/b4/test_b4_lifecycle.py::Destination::test_action_gate_mismatch_is_refused\nPASSED 08-audit/gate-tests/b4/test_b4_lifecycle.py::Destination::test_an_approval_row_for_another_destination_is_refused\nPASSED 08-audit/gate-tests/b4/test_b4_lifecycle.py::Destination::test_gate_mismatch_post_approval_cannot_send\nPASSED 08-audit/gate-tests/b4/test_b4_lifecycle.py::Destination::test_wrong_destination_is_refused\nPASSED 08-audit/gate-tests/b4/test_b4_lifecycle.py::Destination::test_wrong_destination_through_the_action_writes_nothing\n25 passed in 0.80s\n",
-      "rc": 0,
-      "secs": 1.0,
+      "output_sha256": "1749fded462c038050391edcae7c341f6e97bc637832f258029198ae9bfe6007",
+      "output_tail": "\nTraceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n  File \"<frozen runpy>\", line 222, in run_module\n  File \"<frozen runpy>\", line 142, in _get_module_details\nImportError: No module named pytest\n",
+      "rc": 1,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     }
@@ -41,12 +41,12 @@
   "inputs_sha256": "df896a093954e528013aac7a2f3915fa788e940dcd514858d5efae0c805eba80",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok pytest 08-audit/gate-tests/b4 (expired, consumed, revoked, wrong destination, concurrent) (25 passed; named tests passed 8/8; exit 0); ok the approval life is 72 hours: people.json policy, the gate's default and the life the gate applies (people.json policy.approval_ttl_hours 72; gate default 72.0; applied 72.0); ok a recorded approval lives 72 hours: it authorizes at 71 hours and is refused once expired (recorded life 72 h; at 71 h allowed True; after expiry allowed False (approval apr_1cbaedcdc72315a5e776 expired at 2026-11-23T17:17:40Z)); ok one approval is used once: the second use is refused as consumed (first use allowed True; second allowed False (approval apr_2dca685a5215097c95ea is consumed at 2026-11-20T17:27:39Z)); ok a revoked approval is refused (allowed before True; revoke recorded; allowed after False (approval apr_78275b385c6dd7dbc520 is revoked)); ok an approval authorizes only its own destination (own destination allowed True; other destination allowed False (destination 'instagram:@someone-else' is not the approved destination 'instagram:@zsagent')); ok 8 processes racing one approval get exactly one receipt, one write and one consumed row (8/8 callers answered; allowed 1, receipts 1, sink writes 1, consumed rows 1)",
+  "observed": "FAIL pytest 08-audit/gate-tests/b4 (expired, consumed, revoked, wrong destination, concurrent) (0 passed; named tests passed 0/8, missing ['test_an_expired_approval_writes_nothing', 'test_valid_at_71_hours_and_refused_at_73', 'test_ttl_never_passes_168_hours_whatever_people_json_says', 'test_second_use_of_one_approval_is_refused']; exit 1); ok the approval life is 72 hours: people.json policy, the gate's default and the life the gate applies (people.json policy.approval_ttl_hours 72; gate default 72.0; applied 72.0); ok a recorded approval lives 72 hours: it authorizes at 71 hours and is refused once expired (recorded life 72 h; at 71 h allowed True; after expiry allowed False (approval apr_af302371bf0d309e236d expired at 2026-12-02T06:58:19Z)); ok one approval is used once: the second use is refused as consumed (first use allowed True; second allowed False (approval apr_9c6502b74b7a03b912a4 is consumed at 2026-11-29T07:08:18Z)); ok a revoked approval is refused (allowed before True; revoke recorded; allowed after False (approval apr_a6bfc010d0374d1b761a is revoked)); ok an approval authorizes only its own destination (own destination allowed True; other destination allowed False (destination 'instagram:@someone-else' is not the approved destination 'instagram:@zsagent')); ok 8 processes racing one approval get exactly one receipt, one write and one consumed row (8/8 callers answered; allowed 1, receipts 1, sink writes 1, consumed rows 1)",
   "parts": [
     {
-      "detail": "25 passed; named tests passed 8/8; exit 0",
+      "detail": "0 passed; named tests passed 0/8, missing ['test_an_expired_approval_writes_nothing', 'test_valid_at_71_hours_and_refused_at_73', 'test_ttl_never_passes_168_hours_whatever_people_json_says', 'test_second_use_of_one_approval_is_refused']; exit 1",
       "name": "pytest 08-audit/gate-tests/b4 (expired, consumed, revoked, wrong destination, concurrent)",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "people.json policy.approval_ttl_hours 72; gate default 72.0; applied 72.0",
@@ -54,17 +54,17 @@
       "ok": true
     },
     {
-      "detail": "recorded life 72 h; at 71 h allowed True; after expiry allowed False (approval apr_1cbaedcdc72315a5e776 expired at 2026-11-23T17:17:40Z)",
+      "detail": "recorded life 72 h; at 71 h allowed True; after expiry allowed False (approval apr_af302371bf0d309e236d expired at 2026-12-02T06:58:19Z)",
       "name": "a recorded approval lives 72 hours: it authorizes at 71 hours and is refused once expired",
       "ok": true
     },
     {
-      "detail": "first use allowed True; second allowed False (approval apr_2dca685a5215097c95ea is consumed at 2026-11-20T17:27:39Z)",
+      "detail": "first use allowed True; second allowed False (approval apr_9c6502b74b7a03b912a4 is consumed at 2026-11-29T07:08:18Z)",
       "name": "one approval is used once: the second use is refused as consumed",
       "ok": true
     },
     {
-      "detail": "allowed before True; revoke recorded; allowed after False (approval apr_78275b385c6dd7dbc520 is revoked)",
+      "detail": "allowed before True; revoke recorded; allowed after False (approval apr_a6bfc010d0374d1b761a is revoked)",
       "name": "a revoked approval is refused",
       "ok": true
     },
@@ -83,9 +83,9 @@
   "points": 0,
   "proof": "`A/checks/B4.json`",
   "requirement": "Approvals expire (default 72 h), are consumed by first valid use, can be revoked until the external action, and name one destination. Tests: expired, consumed, revoked, wrong destination all refused. Concurrent handoff attempts yield at most one receipt.",
-  "run_id": "verify-20261120T172541Z-e152",
+  "run_id": "verify-20261129T070009Z-4763",
   "seconds": 1.1,
   "status": "fail",
   "weight": 2,
-  "would_pass_without_code_gate": true
+  "would_pass_without_code_gate": false
 }

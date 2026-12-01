@@ -1,7 +1,7 @@
 # P03 fixes after the Sol review
 
-Review: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/reviews/P03-sol.md` (6 BLOCK, 10 WARN, 1 NIT).
-Fixed on 2026-11-19. Nothing committed. Root: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine`.
+Review: `marketing-engine/08-audit/reviews/P03-sol.md` (6 BLOCK, 10 WARN, 1 NIT).
+Fixed on 2026-11-19. Nothing committed. Root: `marketing-engine`.
 Tests after the fixes: `bin/engine test --only links` 10 OK, `--only intel` 72 OK, `--only digest` 31 OK.
 Full `bin/engine test`: 444 run, 4 fail, none in P03 files: the known email lint failure (`_lib...test_lint_passes_for_the_pipelines_here`, lint says `intel` is clean), `test_email_lint.GoodDrafts` (email) and two `test_aeo_pages.Claims` (AEO pages).
 

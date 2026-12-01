@@ -1,0 +1,127 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0
+--------
+workdir: /Users/zero-suminc./projects/zs-agent-business/plans/ape-ship-mobile/reviews/2026-11-26-brand-separation
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a216fa-d576-7b13-91a3-dd458c82967a
+--------
+user
+You cannot run tools or read files beyond the attached images. Everything you need is below. Answer in this one reply.
+
+# Review: is the APE SHIP product brand getting mixed up with the mock customer brand NIGHTSHIFT?
+
+## What the product is
+APE SHIP is an iPhone app: "a company in your pocket". The user talks to one agent ("Ham") and a team of AI agents builds
+the user's business: brand, site, store, daily tasks. The screens are the APE SHIP OS shell. Inside the shell we show a
+SAMPLE customer business, NIGHTSHIFT (a cold brew coffee brand for night-shift nurses), whose brand assets the agents made.
+
+The owner's worry: the APE SHIP identity (the OS chrome) and the NIGHTSHIFT identity (user content) are blending, so a
+viewer cannot tell which is the app and which is the customer's brand.
+
+## Attached images
+1. all-four.png: the four current app screens, left to right: 01 Voice home, 02 Grid (brand board), 03 Canvas (artboard editor), 04 Today (daily dashboard).
+2. g-hero.png: NIGHTSHIFT wordmark lockup (customer content).
+3. g-type.png: NIGHTSHIFT type specimen (customer content).
+4. g-palette.png: NIGHTSHIFT palette (customer content).
+
+## APE SHIP's own identity (from the approved plan, section 7)
+- Mood "Liftoff": quiet, dark, weighty; ONE orange thing with energy. Mark: a rocket; agents are helmet glyphs. Splash is a helmet-visor reveal.
+- Ground: cool ink-black #08090B (owner later ordered "no gradients, black only"; the build uses #000000).
+- Ink off-white #F8F7F3; secondary #A9AFB8; tertiary #6B727C; hairline slate #2C333C.
+- ONE orange #FD5C0E (hot #FF7A2E, deep #B93A00, glow #FFC07A). Rule: "only the orb, risk controls and live states may use orange." "No role gets its own colour: orange belongs to the orb."
+- Type: Archivo heavy (800-900) narrow width for stacked-caps labels and numbers-as-headlines; Geist for UI; Geist Mono for money/time/counts. "No Inter."
+- Radius: tile 16, card 28, glass 36, pill 999. Glass: blur 40, tint rgb(14 16 19 / .62), 1px edge white 14%.
+
+## NIGHTSHIFT's identity (customer content, made by the agents)
+- Wordmark: ultra-condensed heavy sans caps "NIGHTSHIFT" + crescent moon. Headlines in the same ultra-condensed caps
+  ("COLD BREW FOR NIGHT OWLS", "LATE NIGHTS EARLY MORNINGS", "BREWED DIFFERENTLY"). Owl mark on the cans.
+- Palette swatches: #101010, #2D2D2A, cream #DBD5C9, olive #544F3F, ORANGE #F25D25.
+- Photography: black can, wet black ground, low-key monochrome.
+
+## What the OS chrome in the build currently uses (facts)
+- Section labels (BRAND, SHELF, FOR YOU, TASKS, SCHEDULE): Anton 21px, #F4F4F4 (a condensed heavy caps face, used because Archivo's width axis does not render in the design tool).
+- Today header "TUE 25": Anton 52px, #F2EFE8 (warm cream).
+- All UI text: Inter Variable (plan says Geist, no Inter). Mono: Geist Mono.
+- Agent "thinking" indicator: 7x7 dot matrix in ambers #F68627/#EF7B10 (not the token #FD5C0E). Canvas selection outline #F7931E and an orange "390 x 844" size badge.
+- The orb is a silver/chrome sphere (from the approved mockups), not orange.
+- Glass dock: rgba(38,38,38,.72), blur 24. Cards #0D0D0D with 9% white inset rim, radius 6 (plan says 16/28).
+- APE SHIP's own mark (rocket, helmet) appears nowhere on any screen. The island reads "brand-guide.pdf · 3 for you"; avatar "H" for Ham.
+- Content shown: NIGHTSHIFT hero lockup, palette, can photo, type specimen, video still, email, social post, box, shelf items; canvas artboards; Today "Post" card uses the NIGHTSHIFT can photo.
+
+## What I need from you
+1. Every place where APE SHIP chrome and NIGHTSHIFT content blur together. For each: screen, element, why it blurs, severity (BLOCK = a viewer would attribute the wrong brand; WARN = weakens separation; NIT).
+2. A concrete fix for each, using APE SHIP tokens where possible. Say which side should move: the OS token or the sample brand (the sample brand is fictional and can be re-styled freely; the owner approved the overall black, glass, condensed look of the mockups).
+3. A short separation rule set (max 8 rules) the design system should adopt so OS chrome and user content can never collide again, including what to do when a user's own brand uses orange or condensed caps.
+4. Anything the four screens get wrong that is not about brand, only if it is a BLOCK.
+Be specific (hex values, font names, sizes). No preamble.
+2026-11-26T08:31:08.966201Z ERROR codex_memories_write::phase2: Phase 2 no changes
+codex
+## Brand separation findings
+
+| Screen and element | Severity | Where the identities blur | Fix and which side moves |
+|---|---|---|---|
+| **All four · Product and agent identity** | **BLOCK** | NIGHTSHIFT has a wordmark, crescent and owl. APE SHIP has no visible name, rocket or helmet. The filename in the island and the `H` avatar leave the customer brand as the only recognizable identity. | **OS.** Put an 18 px rocket and `APE SHIP` in 13 px Geist Semibold on a consistent app rail below the system status area. Show `NIGHTSHIFT` as the workspace in 13 px Geist inside that rail. Use a 16 px helmet beside `Ham` for agent status. |
+| **Grid · BRAND label, hero lockup and type specimen** | **BLOCK** | The oversized NIGHTSHIFT lockup reads as the app’s masthead. The Anton `BRAND` and `SHELF` labels echo the condensed specimen immediately beside them, so the customer’s typography appears to carry into navigation. | **OS.** Place the lockup under a visible `NIGHTSHIFT · Brand assets` caption within the workspace. Render section labels in a static Archivo instance at weight 850 and 85% width, 16/20 px with `0.06em` tracking, in `#F8F7F3`. A static instance resolves the design tool’s width-axis limitation. |
+| **Today · Date and section headings** | **BLOCK** | Cream Anton `TUE 25`, followed by `FOR YOU`, `TASKS` and `SCHEDULE`, looks like NIGHTSHIFT’s editorial typography. The can image directly beneath it reinforces the impression that NIGHTSHIFT owns the dashboard. | **OS.** Set `25` in the same Archivo instance at 52/52 px in `#F8F7F3`. Put `TUE` and `November` in Geist at 13 and 16 px, using `#A9AFB8`. Apply the Grid’s section-label treatment here. |
+| **All four · UI type, cards and glass** | **WARN** | Inter provides limited visual distinction from the UI depicted inside the sample email and social post. The small-radius, near-black app cards also resemble the dark customer tiles. | **OS.** Set controls, metadata and task copy in Geist at 13–16 px. Use Geist Mono for money, time, counts and dimensions. Keep the ground `#000000`. Use `#2C333C` dividers, 16 px tiles and 28 px cards. Apply the approved glass to app overlays and the dock with `rgb(14 16 19 / .62)`, blur 40, a 1 px white edge at 14%, 36 px overlay corners and a pill-shaped dock. |
+| **Voice · Blurred brand board, spoken brief and silver orb** | **WARN** | The blurred NIGHTSHIFT lockup and crescent remain recognizable behind the voice overlay. In that setting, the silver orb can read as another NIGHTSHIFT moon, and the spoken brief can read as campaign copy. | **OS.** Give the voice layer a black backing that obscures the lockup and crescent. Keep the approved silver orb in the APE SHIP voice layer, with the Ham helmet on its status line. Add a 13 px Geist `Your brief` label above the spoken text. |
+| **Voice, Canvas and Today · Amber agent indicators** | **WARN** | The `#F68627` and `#EF7B10` dot matrices appear as a second brand accent near NIGHTSHIFT’s `#F25D25`. On Today, the same icon also marks multiple task rows, where it can read as an agent-role color. | **OS.** Use `#A9AFB8` helmets for agent identity and assignment. Use `#FD5C0E` for one focal control or state at a time. On Voice, that can be a thin active ring on the silver orb. Render the island and duplicate status text in neutral ink. |
+| **Grid · Palette** | **WARN** | The `#F25D25` swatch is close enough to APE SHIP’s orange that an unlabeled display can suggest a shared palette. | **OS framing.** Caption the tile `NIGHTSHIFT palette` in 13 px Geist and show `#F25D25` in 12 px Geist Mono with the swatch. Keeping this swatch in the sample gives you a direct test of whether the framing works when customer and OS colors are close. |
+| **Grid · Media, email, social and Shelf** | **WARN** | The email and social previews depict their own app-like controls. The can, box, video and asset thumbnails sit among file and memo controls with similar black surfaces, so the edge between preview and interface is easy to miss. | **OS.** Give each preview a visible `#2C333C` frame and put its format or playback control in an app-owned strip outside the artwork. Apply the same frame to the can, video and box. In Shelf, separate the thumbnail from the Geist filename and Geist Mono file metadata. |
+| **Canvas · Toolbar, artboard captions and right-edge strip** | **WARN** | `Site hero · 390` and `Undo` float over the workspace without a product anchor. The partially visible can, type and box at the right edge read like additional artboards. | **OS.** Put the toolbar under the APE SHIP rail and identify the workspace as `NIGHTSHIFT`. Set artboard captions in 11 px Geist Mono outside the frames. Clip the right-edge imagery from the editor viewport. |
+| **Canvas · Selection outline and size badge** | **WARN** | The `#F7931E` outline and orange dimension badge sit directly against customer artwork, where they can look like part of the design. The orange also competes with the live indicator below. | **OS.** Use a 2 px `#A9AFB8` selection outline and neutral handles in the gutter outside the artboard. Place `390 × 844` below the frame in 12 px Geist Mono on `#000000`. |
+| **Canvas · Edit receipt, orb and command dock** | **WARN** | The receipt and orb float near the boards. Their dark surfaces and repeated amber indicator weaken the distinction between tool feedback and the material being edited. | **OS.** Anchor the receipt and orb to the command dock. Use 13 px Geist for `Edited hero.tsx` and 12 px Geist Mono for `12 lines`. Use the helmet and live text in the receipt, with any active orange accent on the orb. |
+| **Today · Post preview, domain, tasks, schedule and numbers** | **WARN** | The lead can image can read as a NIGHTSHIFT promotion. The domain, task descriptions and business totals then inherit that same ambiguous ownership. | **OS.** Frame the can as a customer preview within the `NIGHTSHIFT` workspace. Put the post time and approval controls in a separate app-owned area of the card. Use Geist for action labels and task copy, and Geist Mono for the domain, `$18.00`, times and totals. Give `Hold to pay` the orange risk treatment while the hold is active. |
+
+## Separation rules
+
+1. Keep the APE SHIP rocket and name visible on every surface. Label the active workspace in Geist and use the helmet for Ham.
+2. Apply OS colors, type and radii to controls, labels and frames. Render customer marks, imagery, colors and type inside those frames.
+3. Keep OS caps in the fixed Archivo treatment at app-label scale. When a customer uses condensed caps, keep their display headlines inside the artwork and their workspace name in Geist.
+4. Reserve `#FD5C0E` in the shell for one active orb, live state or risk control at a time. Use neutral styling for selection, agent assignment and file metadata.
+5. When a customer uses orange, render their actual color inside the preview. Use a visible frame, external captions and distinct control shapes to make ownership legible even when both oranges appear.
+6. Place toolbars, selection handles, dimensions, receipts and action buttons outside customer artwork. Clear customer marks from behind voice controls and other overlays.
+7. Check all four screens with a dark customer brand that uses orange and condensed caps. A viewer should be able to point to the app, the customer artwork and the active control on each screen.
+
+## Non-brand blocker
+
+**Voice · Microphone state.** The island says `Ham · listening`, the center says `Thinking`, and the crossed microphone can read as either a muted state or a mute action. Show `Mic on` or `Mic off` beside the control, driven by the actual capture state. Show `Thinking` separately as agent activity.
+hook: Stop
+hook: Stop Completed
+tokens used
+54,707
+## Brand separation findings
+
+| Screen and element | Severity | Where the identities blur | Fix and which side moves |
+|---|---|---|---|
+| **All four · Product and agent identity** | **BLOCK** | NIGHTSHIFT has a wordmark, crescent and owl. APE SHIP has no visible name, rocket or helmet. The filename in the island and the `H` avatar leave the customer brand as the only recognizable identity. | **OS.** Put an 18 px rocket and `APE SHIP` in 13 px Geist Semibold on a consistent app rail below the system status area. Show `NIGHTSHIFT` as the workspace in 13 px Geist inside that rail. Use a 16 px helmet beside `Ham` for agent status. |
+| **Grid · BRAND label, hero lockup and type specimen** | **BLOCK** | The oversized NIGHTSHIFT lockup reads as the app’s masthead. The Anton `BRAND` and `SHELF` labels echo the condensed specimen immediately beside them, so the customer’s typography appears to carry into navigation. | **OS.** Place the lockup under a visible `NIGHTSHIFT · Brand assets` caption within the workspace. Render section labels in a static Archivo instance at weight 850 and 85% width, 16/20 px with `0.06em` tracking, in `#F8F7F3`. A static instance resolves the design tool’s width-axis limitation. |
+| **Today · Date and section headings** | **BLOCK** | Cream Anton `TUE 25`, followed by `FOR YOU`, `TASKS` and `SCHEDULE`, looks like NIGHTSHIFT’s editorial typography. The can image directly beneath it reinforces the impression that NIGHTSHIFT owns the dashboard. | **OS.** Set `25` in the same Archivo instance at 52/52 px in `#F8F7F3`. Put `TUE` and `November` in Geist at 13 and 16 px, using `#A9AFB8`. Apply the Grid’s section-label treatment here. |
+| **All four · UI type, cards and glass** | **WARN** | Inter provides limited visual distinction from the UI depicted inside the sample email and social post. The small-radius, near-black app cards also resemble the dark customer tiles. | **OS.** Set controls, metadata and task copy in Geist at 13–16 px. Use Geist Mono for money, time, counts and dimensions. Keep the ground `#000000`. Use `#2C333C` dividers, 16 px tiles and 28 px cards. Apply the approved glass to app overlays and the dock with `rgb(14 16 19 / .62)`, blur 40, a 1 px white edge at 14%, 36 px overlay corners and a pill-shaped dock. |
+| **Voice · Blurred brand board, spoken brief and silver orb** | **WARN** | The blurred NIGHTSHIFT lockup and crescent remain recognizable behind the voice overlay. In that setting, the silver orb can read as another NIGHTSHIFT moon, and the spoken brief can read as campaign copy. | **OS.** Give the voice layer a black backing that obscures the lockup and crescent. Keep the approved silver orb in the APE SHIP voice layer, with the Ham helmet on its status line. Add a 13 px Geist `Your brief` label above the spoken text. |
+| **Voice, Canvas and Today · Amber agent indicators** | **WARN** | The `#F68627` and `#EF7B10` dot matrices appear as a second brand accent near NIGHTSHIFT’s `#F25D25`. On Today, the same icon also marks multiple task rows, where it can read as an agent-role color. | **OS.** Use `#A9AFB8` helmets for agent identity and assignment. Use `#FD5C0E` for one focal control or state at a time. On Voice, that can be a thin active ring on the silver orb. Render the island and duplicate status text in neutral ink. |
+| **Grid · Palette** | **WARN** | The `#F25D25` swatch is close enough to APE SHIP’s orange that an unlabeled display can suggest a shared palette. | **OS framing.** Caption the tile `NIGHTSHIFT palette` in 13 px Geist and show `#F25D25` in 12 px Geist Mono with the swatch. Keeping this swatch in the sample gives you a direct test of whether the framing works when customer and OS colors are close. |
+| **Grid · Media, email, social and Shelf** | **WARN** | The email and social previews depict their own app-like controls. The can, box, video and asset thumbnails sit among file and memo controls with similar black surfaces, so the edge between preview and interface is easy to miss. | **OS.** Give each preview a visible `#2C333C` frame and put its format or playback control in an app-owned strip outside the artwork. Apply the same frame to the can, video and box. In Shelf, separate the thumbnail from the Geist filename and Geist Mono file metadata. |
+| **Canvas · Toolbar, artboard captions and right-edge strip** | **WARN** | `Site hero · 390` and `Undo` float over the workspace without a product anchor. The partially visible can, type and box at the right edge read like additional artboards. | **OS.** Put the toolbar under the APE SHIP rail and identify the workspace as `NIGHTSHIFT`. Set artboard captions in 11 px Geist Mono outside the frames. Clip the right-edge imagery from the editor viewport. |
+| **Canvas · Selection outline and size badge** | **WARN** | The `#F7931E` outline and orange dimension badge sit directly against customer artwork, where they can look like part of the design. The orange also competes with the live indicator below. | **OS.** Use a 2 px `#A9AFB8` selection outline and neutral handles in the gutter outside the artboard. Place `390 × 844` below the frame in 12 px Geist Mono on `#000000`. |
+| **Canvas · Edit receipt, orb and command dock** | **WARN** | The receipt and orb float near the boards. Their dark surfaces and repeated amber indicator weaken the distinction between tool feedback and the material being edited. | **OS.** Anchor the receipt and orb to the command dock. Use 13 px Geist for `Edited hero.tsx` and 12 px Geist Mono for `12 lines`. Use the helmet and live text in the receipt, with any active orange accent on the orb. |
+| **Today · Post preview, domain, tasks, schedule and numbers** | **WARN** | The lead can image can read as a NIGHTSHIFT promotion. The domain, task descriptions and business totals then inherit that same ambiguous ownership. | **OS.** Frame the can as a customer preview within the `NIGHTSHIFT` workspace. Put the post time and approval controls in a separate app-owned area of the card. Use Geist for action labels and task copy, and Geist Mono for the domain, `$18.00`, times and totals. Give `Hold to pay` the orange risk treatment while the hold is active. |
+
+## Separation rules
+
+1. Keep the APE SHIP rocket and name visible on every surface. Label the active workspace in Geist and use the helmet for Ham.
+2. Apply OS colors, type and radii to controls, labels and frames. Render customer marks, imagery, colors and type inside those frames.
+3. Keep OS caps in the fixed Archivo treatment at app-label scale. When a customer uses condensed caps, keep their display headlines inside the artwork and their workspace name in Geist.
+4. Reserve `#FD5C0E` in the shell for one active orb, live state or risk control at a time. Use neutral styling for selection, agent assignment and file metadata.
+5. When a customer uses orange, render their actual color inside the preview. Use a visible frame, external captions and distinct control shapes to make ownership legible even when both oranges appear.
+6. Place toolbars, selection handles, dimensions, receipts and action buttons outside customer artwork. Clear customer marks from behind voice controls and other overlays.
+7. Check all four screens with a dark customer brand that uses orange and condensed caps. A viewer should be able to point to the app, the customer artwork and the active control on each screen.
+
+## Non-brand blocker
+
+**Voice · Microphone state.** The island says `Ham · listening`, the center says `Thinking`, and the crossed microphone can read as either a muted state or a mute action. Show `Mic on` or `Mic off` beside the control, driven by the actual capture state. Show `Thinking` separately as agent activity.

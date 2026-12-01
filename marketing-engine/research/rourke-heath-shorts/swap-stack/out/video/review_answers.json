@@ -1,0 +1,607 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-9.01",
+   "label_probs": {
+    "ai_video": 0.75,
+    "live_action": 0.25
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Top panel: same pose and room as the bottom 'Original' panel but a different person and props (woman, green glowing jar, protein tub)",
+    "Bottom panel: real handheld phone footage labelled 'Original'",
+    "Neon-green glow on the subject at 5.2-5.7 s marks the switch to a suited man"
+   ],
+   "description": "Stacked comparison under the 'Higgsfield GENJUTSU / Infinite Content Era' header: AI version on top (woman in kitchen, then suited man), original take below.",
+   "narrative": {
+    "role": "hook",
+    "point": "Show the swap result next to the original on frame 1"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Rourke Heath (original) and AI characters",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "talks to the lens, eyebrows up",
+    "body": "holds up a jar, gestures with both hands",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "holds a jar up to the lens, then gestures with both hands while talking"
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "9.01-16.65",
+   "label_probs": {
+    "ai_video": 0.75,
+    "live_action": 0.25
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Top panel: suited man in a busy open-plan office while the bottom original stays in the living room",
+    "Motion and framing match the original frame by frame"
+   ],
+   "description": "AI panel moves the suited character into a crowded trading-floor office; original take below continues.",
+   "narrative": {
+    "role": "proof",
+    "point": "Same take, new character and new location"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "16.65-26.63",
+   "label_probs": {
+    "ai_video": 0.75,
+    "live_action": 0.25
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Top: bearded man in a fur coat, then a close-up with a phone; bottom original follows the same moves"
+   ],
+   "description": "Further swaps: fur-coat character in the same room, then a phone-to-lens close-up mirrored from the original.",
+   "narrative": {
+    "role": "proof",
+    "point": "Keep stacking swaps to show range"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "26.63-35.00",
+   "label_probs": {
+    "screen_capture": 0.6,
+    "code_render": 0.4
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Higgsfield GENJUTSU UI panel with 'Any motion is yours', upload slots and a yellow Generate button",
+    "Panels sit on a blurred copy of the UI; outfit reference grid; cursor clicks Generate"
+   ],
+   "description": "Rounded webcam card at the bottom, tool UI panels scaled up above on a blurred background; cursor clicks Generate.",
+   "narrative": {
+    "role": "info",
+    "point": "Show the tool steps"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "35.00-39.27",
+   "label_probs": {
+    "ai_video": 0.6,
+    "code_render": 0.4
+   },
+   "image_source": "photo",
+   "evidence": [
+    "'Change character' then 'Change location' label with a yellow vertical wipe line sliding across the clip"
+   ],
+   "description": "Wipe before/after of the original and AI version with yellow wipe bar and two-word labels, webcam card below.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Closing wipe comparison names the two features"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "Original: handheld/selfie take walking through a house with a clip-on mic; tutorial: fixed front camera in a rounded card",
+   "gear_guess": "Phone front camera"
+  },
+  "lighting": {
+   "lighting_overall": "Available daylight in a bright house"
+  },
+  "grade": {
+   "grade_overall": "Natural; AI panel follows the original's light"
+  },
+  "editing": {
+   "editing": "Stacked comparison with persistent header, then webcam card under UI cards; few hard cuts"
+  },
+  "format": {
+   "format": "Vertical 9:16 AI-tool demo, 39.3 s"
+  }
+ },
+ "story": {
+  "summary": "Before/after stack: an AI-swapped version of one handheld take plays on top and the 'Original' below, under a fixed two-line header; then a short webcam-card walkthrough of the tool.",
+  "hook": "0 s: header 'Higgsfield GENJUTSU / Infinite Content Era' over two stacked panels: top a woman holding a glowing green jar in a kitchen, bottom 'Original' of him holding a plain glass jar in the same kitchen. The payoff (the swap) is visible on frame 1, no title card.",
+  "highlights": [
+   "0-26.6 s the whole proof is one continuous original take; only the AI panel changes character and location every 3-8 s (woman, suited man, office, fur-coat viking, phone close-up)",
+   "5.2-5.7 s the swap is marked by a neon-green glow over the subject before the new character appears",
+   "27-35 s webcam card plus blurred, enlarged UI cards for the how-to: no full screen recording",
+   "35-39 s 'Change character' / 'Change location' wipe comparison with a yellow wipe line as the closing proof"
+  ]
+ },
+ "narration": {
+  "type": "human",
+  "note": "His own voice: in the bottom 'Original' panel he speaks with a clip-on mic and the AI panel above repeats the same mouth movements; from about 27 s he talks to camera in a rounded webcam card, mouth shapes change in sync (10 fps crop 29-31 s)."
+ },
+ "cast": {
+  "style": "Photoreal AI video-to-video swaps over phone footage, black frame, white/green sans header.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "",
+    "kind": "",
+    "look": "",
+    "role": "",
+    "voice": "",
+    "shots": []
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "",
+    "when": "",
+    "look": "",
+    "shots": []
+   }
+  ],
+  "props": [
+   {
+    "name": "",
+    "note": "",
+    "shots": []
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

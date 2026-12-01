@@ -1,0 +1,29 @@
+[
+ {
+  "created_at": "2026-11-27T05:37:03.749228Z",
+  "display_name": "Nano Banana Pro",
+  "id": "dec18314-e41b-4a98-a517-3c181e3fe5c7",
+  "job_type": "nano_banana_pro",
+  "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_053703_dec18314-e41b-4a98-a517-3c181e3fe5c7_min.webp",
+  "params": {
+   "application": null,
+   "aspect_ratio": "1:1",
+   "batch_size": 1,
+   "height": 2048,
+   "input_image": null,
+   "input_images": [
+    {
+     "id": "5133d532-f4bb-4834-ae9f-75e3fb2502d1",
+     "type": "media_input",
+     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/5133d532-f4bb-4834-ae9f-75e3fb2502d1.png"
+    }
+   ],
+   "prompt": "Match ONLY the render style, materials and lighting of the reference image: soft 3D animated companion character, premium plush vinyl toy look, matte clay-like fur, soft studio key light. Do NOT copy the reference helmet, species or face: this is a different character with a clearly different helmet. Head and shoulders centred, three-quarter view, lovable and friendly, white space suit collar. Pure solid black background, no gradient, no stars, no text, no logo, no orange light. Bold simple silhouette that reads at 24px avatar size. Character: DEAL, the partnerships lead: an older OLIVE BABOON with a long muzzle and a distinguished grey-silver mane. Helmet: a vintage brass-and-white deep-sea-diver style space helmet with a round porthole window and rivets. A small white bow tie under the collar. Warm knowing smile, one raised eyebrow.",
+   "resolution": "2k",
+   "surface": null,
+   "width": 2048
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_053703_dec18314-e41b-4a98-a517-3c181e3fe5c7.png",
+  "status": "completed"
+ }
+]

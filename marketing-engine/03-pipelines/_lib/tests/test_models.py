@@ -131,6 +131,27 @@ class TestHostAudit(RootCase):
         for needle in ("billed API host", "no host record", "billed key", "banned model"):
             self.assertIn(needle, problems)
 
+    def test_retired_proxy_is_accepted_only_on_receipts_written_before_retirement(self):
+        def row(created):
+            return {"event": "model_call", "id": "run_" + created[:10], "created_at": created, "hosts": ["127.0.0.1:%d" % 11458],
+                    "env_report": {"billed_keys_present": False}, "models": ["gemini-3.8-flash"]}
+
+        class Ledger:
+            def __init__(self, rows):
+                self.rows = rows
+
+            def read(self, *_a, **_k):
+                return self.rows
+        self.assertTrue(runlog.host_audit(Ledger([row("2026-11-19T12:18:15.834Z")]))["ok"])
+        rep = runlog.host_audit(Ledger([row("2026-11-27T09:00:00.000Z")]))
+        self.assertFalse(rep["ok"])
+        self.assertIn("not on the host allow-list", rep["violations"][0]["problem"])
+        self.assertEqual(envsafe.retired_since("localhost:%d" % 11458), "2026-11-27")
+        for odd in ("localhost:1145\u00b2", "localhost:0" + "11458", "127.0.0.1:", "127.0.0.2:%d" % 11458, "[::1]:%d" % 11458):
+            self.assertIsNone(envsafe.retired_since(odd), odd)
+        for bad in ("", "yesterday", "2026-11-19T12:00:00"):  # missing, malformed, no zone
+            self.assertFalse(runlog.host_audit(Ledger([row(bad) if bad else {**row("x"), "created_at": None}]))["ok"], bad)
+
     def test_run_context_records_failure(self):
         with self.assertRaises(RuntimeError):
             with runlog.run("audit-test", "boom", store=self.store):

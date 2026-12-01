@@ -10,7 +10,7 @@ Origin: Codex thread 01a14a25 (2026-10-17); ZS Business Shopify and CRM-related 
 
 ## Links
 
-- Codex offers note (offers 6 and 7): /Users/zero-suminc./Inbox/notes/_unassigned/2026-10/2026-10-17-cloudflare-local-business-offers.md
+- Codex offers note (offers 6 and 7): /Users/zerosum1/Inbox/notes/_unassigned/2026-10/2026-10-17-cloudflare-local-business-offers.md
 - Google Maps review policy (cited in the note): https://support.google.com/contributionpolicy/answer/7400114
 - Twenty CRM: https://github.com/twentyhq/twenty
 

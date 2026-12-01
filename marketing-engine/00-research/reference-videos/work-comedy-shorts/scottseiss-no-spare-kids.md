@@ -8,8 +8,8 @@ Study only. Local, private. Media is git-ignored and never republished.
 - Views 7,200,000 / likes 796,700 (11.1%) / comments 10,300 / reposts 85,100
 - Upload date 2024-05-23. Creator median views 306,500, so **outlier_x = 23.5**
 - Track: "original sound" (his own voice; no licensed song in metadata)
-- Local file: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/7372333936602582314.mp4`
-- Cut data: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/7372333936602582314.cuts.json`
+- Local file: `marketing-engine/00-research/reference-videos/media/7372333936602582314.mp4`
+- Cut data: `marketing-engine/00-research/reference-videos/measure/7372333936602582314.cuts.json`
 - Transcript: no captions on the file, Whisper skipped (--no-whisper). Words below are read from the burned-in captions, which carry the whole script.
 
 Correction to the pick note: this is not a "home-built set". It is a handheld phone selfie in a living room (plant, door, shelf, basket), one outfit, one take-feel. The edit does less pointing than the writing does. The pointing is done by caption timing and by how he moves his body toward and away from the lens.

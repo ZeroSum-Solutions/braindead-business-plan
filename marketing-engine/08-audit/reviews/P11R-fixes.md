@@ -4,7 +4,7 @@ Source: the Sol re-review of P11, `08-audit/checks/reviews/transcripts/P11-sol.m
 against the code, found real, fixed, and covered by a test. No finding was false. B1 to B3 are the BLOCK findings, W1 to W16 the WARN findings in
 the order the reviewer listed them.
 
-Root: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine`
+Root: `marketing-engine`
 
 Tests after the fixes: `bin/engine test --only measure` 34 OK, `--only learn` 42 OK, `--only ops` 42 OK. The learning bundle was regenerated with
 `bin/engine learn build --rehearsal` (H1 true, H2 command true).

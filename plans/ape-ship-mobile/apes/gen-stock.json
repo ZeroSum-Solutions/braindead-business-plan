@@ -1,0 +1,29 @@
+[
+ {
+  "created_at": "2026-11-27T05:42:34.69586Z",
+  "display_name": "Nano Banana Pro",
+  "id": "171a1307-cf2d-4385-9be7-73b9c177373b",
+  "job_type": "nano_banana_pro",
+  "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_054234_171a1307-cf2d-4385-9be7-73b9c177373b_min.webp",
+  "params": {
+   "application": null,
+   "aspect_ratio": "1:1",
+   "batch_size": 1,
+   "height": 2048,
+   "input_image": null,
+   "input_images": [
+    {
+     "id": "5fd9f0cc-7ef7-41e7-ac8e-cc105063c80e",
+     "type": "media_input",
+     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/5fd9f0cc-7ef7-41e7-ac8e-cc105063c80e.png"
+    }
+   ],
+   "prompt": "Match ONLY the render style, materials and lighting of the reference image. Do NOT copy the reference helmet, species or face: a different character with a clearly different helmet. No orange light anywhere. soft 3D animated companion character, premium plush vinyl toy look, matte clay-like fur, soft studio key light. Head and shoulders centred, three-quarter view, white space suit collar. Pure solid black background, no gradient, no stars, no text, no logo. Bold simple silhouette that reads at 24px avatar size. Strong readable facial expression. Character: STOCK, the merchant: a CAPUCHIN monkey, famous for trading tokens, with a cream-white face and a dark brown cap of fur on top. Helmet: a cosy quilted white padded helmet like a puffer jacket, with a wide rounded-square clear visor. Expression: friendly shopkeeper, big toothy welcoming grin, one eye in a playful wink.",
+   "resolution": "2k",
+   "surface": null,
+   "width": 2048
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_054234_171a1307-cf2d-4385-9be7-73b9c177373b.png",
+  "status": "completed"
+ }
+]

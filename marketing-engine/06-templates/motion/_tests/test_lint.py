@@ -61,7 +61,7 @@ def test_seam_glow_exempt_from_max_tween(mb, brand):
 def test_every_shipped_block_is_clean(mb, brand):
     root = Path(mb.ROOT_DEFAULT)
     names = mb.blocks(root)
-    assert len(names) == 12
+    assert len(names) == 14
     for n in names:
         errs, _ = mb.lint_block(n, (root / n / "block.html").read_text(), brand)
         assert errs == [], errs
@@ -123,3 +123,15 @@ def test_long_marker_allows_a_long_computed_duration(mb, brand):
 def test_second_literal_duration_is_checked_not_only_the_first(mb, brand):
     js = 'tl.to("#a",{opacity:1,duration:0.4,ease:BRAND.motion.ease_arrive},0);tl.to("#a",{x:1,duration:3,ease:BRAND.motion.ease_arrive},1);'
     assert lint(mb, brand, js)
+
+
+# ---- durations from a function call are never trusted (decision A: the Math.min clamp was removed) ----
+@pytest.mark.parametrize("expr", ["Math.min(0.6, PUSH)", "Math.min(.6, PUSH)", "Math.max(0.2, PUSH)", "Math.min(0.6, PUSH) * (10)"])
+def test_a_function_call_duration_is_unresolved(mb, brand, expr):
+    """No call is trusted as a bound (Math may be shadowed): a duration must be a literal, a brand token or their arithmetic."""
+    errs = lint(mb, brand, f'tl.to("#a",{{scale:1.05,duration:{expr},ease:"power3.out"}},0);')
+    assert any("cannot be resolved" in e for e in errs), errs
+
+
+def test_unclamped_param_duration_still_fails(mb, brand):
+    assert any("cannot be resolved" in e for e in lint(mb, brand, 'tl.to("#a",{scale:1.05,duration:PUSH,ease:"power3.out"},0);'))

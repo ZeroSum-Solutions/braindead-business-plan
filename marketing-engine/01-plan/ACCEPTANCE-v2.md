@@ -1,7 +1,7 @@
 # Acceptance v2 — frozen definition
 
 Source: audit 2026-11-19, action 12
-(`/Users/zero-suminc./Inbox/notes/zs-agent-business/2026-11/2026-11-19-zs-agent-business-sol-audit-videos-vs-engine.md`).
+(`/Users/zerosum1/Inbox/notes/zs-agent-business/2026-11/2026-11-19-zs-agent-business-sol-audit-videos-vs-engine.md`).
 Frozen on 2026-11-20. This file replaces score-chasing. The 100-point rubric (`01-plan/RUBRIC.md`) stays a
 diagnostic. A rubric score (98/100 or any other) is NOT the acceptance bar. Acceptance passes only when every
 criterion A1 to A9 below passes on one revision, with the evidence named in each row.

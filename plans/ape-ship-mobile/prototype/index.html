@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="APE SHIP">
+<meta name="theme-color" content="#0E0E0E">
+<title>APE SHIP Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E0E0E; --card:#171717; --sheet:#1D1D1D; --field:#2A2A2A; --sep:#2E2E2E;
+    --t1:#FCFCFC; --t2:#9A9A9A; --t3:#6E6E6E; --sel:#E5E5E5; --red:#FF453A;
+    --live:linear-gradient(90deg,#7B61FF,#3DD6F5,#FF7AD9);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  html,body{margin:0;height:100%;background:#000;color:var(--t1);font-family:Geist,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
+  /* stage keeps the 390:844 frame and fills the phone; on a phone in standalone mode it is edge to edge */
+  #stage{position:relative;aspect-ratio:390/844;height:100dvh;max-width:100vw;overflow:hidden;background:var(--bg)}
+  @supports not (height:100dvh){#stage{height:100vh}}
+  @media (max-aspect-ratio:390/844){#stage{width:100vw;height:auto}}
+  /* computer (mouse pointer): real iPhone size, 390 × 844 pt, shrunk only when the window is too short */
+  @media (hover:hover) and (pointer:fine){
+    #wrap{background:#050505}
+    #stage{height:auto;width:min(390px, calc(100vw - 48px), calc((100dvh - 48px) * 390 / 844));
+      border-radius:min(55px, calc((100dvh - 48px) * 55 / 844));
+      box-shadow:0 0 0 10px #161616, 0 0 0 11px #2E2E2E, 0 30px 80px rgba(0,0,0,.7)}
+  }
+  .screen{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .18s cubic-bezier(.16,1,.3,1),transform .26s cubic-bezier(.16,1,.3,1),visibility 0s .18s;pointer-events:none;overflow:hidden}
+  .screen.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .18s cubic-bezier(.16,1,.3,1),transform .26s cubic-bezier(.16,1,.3,1),visibility 0s}
+  .screen img{display:block;width:100%;-webkit-user-drag:none}
+  .screen .base{position:absolute;inset:0;height:100%;object-fit:cover;pointer-events:none}
+  .sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;background:#000}
+  .sc::-webkit-scrollbar{display:none}
+  .ct{position:relative;width:100%}
+  .ct img{height:100%;pointer-events:none}
+  .blur{position:absolute;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);pointer-events:none;z-index:2}
+  .chrome{position:absolute;inset:0;height:100%;pointer-events:none;z-index:3}
+  .fixed{position:absolute;inset:0;pointer-events:none;z-index:4}
+  .fixed .hs{pointer-events:auto}
+  .screen.in-r{transform:translateX(6%)} .screen.in-l{transform:translateX(-6%)} .screen.in-u{transform:translateY(5%)}
+  .hs{position:absolute;border-radius:10px;cursor:pointer}
+  .hs.flash{animation:flash .7s ease-out}
+  @keyframes flash{0%{background:rgba(61,214,245,.0);box-shadow:inset 0 0 0 0 rgba(61,214,245,0)}25%{background:rgba(61,214,245,.18);box-shadow:inset 0 0 0 1.5px rgba(61,214,245,.85)}100%{background:rgba(61,214,245,0);box-shadow:inset 0 0 0 0 rgba(61,214,245,0)}}
+  .hs:active{background:rgba(255,255,255,.08)}
+  /* screen menu */
+  #menu{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:none;align-items:flex-end;justify-content:center;z-index:20}
+  #menu.open{display:flex}
+  #sheet{width:min(100vw,460px);max-height:82dvh;overflow:auto;background:var(--sheet);border-radius:28px 28px 0 0;padding:8px 16px calc(20px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+  #sheet .grab{width:34px;height:3px;border-radius:2px;background:#5C5C5C;margin:0 auto 14px}
+  #sheet h2{font:600 20px/1.2 Geist;margin:0 0 4px}
+  #sheet p.sub{font:400 13px/1.4 Geist;color:var(--t2);margin:0 0 14px}
+  .grp{font:500 11px/1 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin:16px 0 8px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#000}
+  .grid button{all:unset;position:relative;display:block;aspect-ratio:390/844;background:#000 center/cover no-repeat;cursor:pointer}
+  .grid button span{position:absolute;left:0;right:0;bottom:0;padding:18px 6px 6px;font:500 11px/1.2 Geist;background:linear-gradient(0deg,#000000CC,#00000000)}
+  .grid button.cur{outline:2px solid transparent;box-shadow:inset 0 0 0 2px #3DD6F5}
+  .row{display:flex;gap:8px;margin-top:16px}
+  .row button{all:unset;flex:1;text-align:center;height:44px;line-height:44px;border-radius:22px;background:var(--field);font:600 14px/44px Geist;cursor:pointer}
+  .row button.pri{background:var(--sel);color:#0E0E0E}
+  #hint{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(29,29,29,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px 16px;font:400 13px/1.45 Geist;color:var(--t1);width:min(86vw,330px);z-index:15;transition:opacity .4s}
+  #hint b{font-weight:600}
+  #hint .m{font:500 10px/1 'Geist Mono',monospace;letter-spacing:.08em;color:var(--t3);display:block;margin-bottom:6px}
+  #hint.hide{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage"></div></div>
+
+<div id="menu"><div id="sheet">
+  <div class="grab"></div>
+  <h2>All screens</h2>
+  <p class="sub">Jump to any screen. Long-press anywhere to open this again.</p>
+  <div id="groups"></div>
+  <div class="row"><button id="hintsBtn">Show tap areas</button><button class="pri" id="closeBtn">Done</button></div>
+</div></div>
+
+<div id="hint"><span class="m">APE SHIP · PROTOTYPE</span><b>Tap</b> to move through the app. Galleries <b>scroll</b>. A tap that misses shows the tap areas. <b>Long-press</b> for all screens. Swipe from the left edge to go back.</div>
+
+<script>
+// All coordinates are design points on the 390 × 844 frame.
+const TAB = [ // shared tab bar
+  [78,769,46,50,'h1'], [124,769,47,50,'v1'], [171,769,47,50,'s7'], [218,769,47,50,'t1'], [265,769,47,50,'s2']
+];
+const TOPTABS = [ // Today / Tasks / Calendar / Roadmap row
+  [52,62,56,40,'s5'], [114,62,54,40,'s8'], [174,62,78,40,'s9'], [257,62,80,40,'s10']
+];
+const S = {
+  // Screens with `scroll` have a tall base image that scrolls under a fixed chrome layer.
+  // `hs` = fixed tap areas (chrome); `scroll.hs` = tap areas in the scrolling content (390 × scroll.h).
+  // `blur` = backdrop-blur spots behind the chrome: [x,y,w,h,radius].
+  h1:{name:'Home · Now stage', file:'h1-home-now-stage', grp:'Home',
+    hs:[[55,62,280,36,'c1'], ...TAB], blur:[[72,769,246,50,25]],
+    scroll:{h:2386, hs:[[40,474,150,44,'s3'], [200,474,150,44,'s4'],
+      [0,560,390,110,'t1'], [0,676,390,200,'s1'], [20,150,350,310,'s3'], [0,878,390,1508,'s4']]}},
+  s1:{name:'Home · gallery (alt)', file:'s1-home', grp:'Home',
+    hs:[[104,11,182,37,'s6'], ...TAB], blur:[[72,769,246,50,25]],
+    scroll:{h:2186, hs:[[0,0,194,2186,'s4'], [196,0,194,2186,'s4']]}},
+  v1:{name:'Ham · voice stage', file:'v1-ham-voice-stage', grp:'Ham voice', hs:[
+    [24,754,44,44,'h1'], [30,616,120,44,'h1'], [160,616,210,44,'s5'],
+    [20,470,350,50,'s4'], [322,754,44,44,'s6'], [100,90,190,190,'s6']]},
+  s6:{name:'Ham · chat sheet', file:'s6-voice-sheet', grp:'Ham voice', hs:[
+    [0,0,390,200,'h1'], [20,390,350,70,'s4'], [30,570,120,44,'h1'], [160,570,210,44,'s5'], [0,760,390,60,'v1']]},
+  t1:{name:'Crew · race', file:'t1-tasks-crew-race', grp:'Tasks and crew', hs:[
+    [55,62,280,36,'c1'], [300,150,90,30,'h1'], [20,188,290,210,'s4'], [320,188,70,210,'s4'],
+    [0,420,390,330,'r1'], ...TAB]},
+  s8:{name:'Tasks list', file:'s8-tasks', grp:'Tasks and crew', hs:[
+    ...TOPTABS, [16,170,374,60,'s4'], [16,230,374,60,'s3'], [16,290,374,60,'s4'],
+    [16,395,374,55,'r2'], [16,455,374,165,'t1'], [16,580,374,55,'c1'], ...TAB]},
+  s2:{name:'Business · boards', file:'s2-business-boards', grp:'Business and boards',
+    hs:[[104,11,182,37,'t1'], ...TAB], blur:[[72,769,246,50,25]],
+    scroll:{h:1160, hs:[[214,212,160,40,'r2'], [0,322,390,838,'s3']]}},
+  s3:{name:'Board · Logo', file:'s3-board-logo', grp:'Business and boards',
+    hs:[...TAB], blur:[[72,769,246,50,25]],
+    scroll:{h:1878, hs:[[12,62,44,40,'s2'], [257,186,117,36,'s7'], [0,240,194,1638,'s4'], [196,240,194,1638,'s4']]}},
+  s4:{name:'Item · approve post', file:'s4-item-approval', grp:'Business and boards', hs:[
+    [12,62,44,40,'s3'], [226,512,148,46,'s5'], [0,100,390,400,'s6'], ...TAB]},
+  s5:{name:'Today', file:'s5-today', grp:'Today and calendar', hs:[
+    ...TOPTABS, [16,165,374,58,'v1'], [16,233,374,58,'s4'], [16,330,374,200,'r1'], [0,12,100,36,'c3'], [104,11,182,37,'s6'], ...TAB]},
+  s9:{name:'Calendar', file:'s9-calendar', grp:'Today and calendar', hs:[
+    ...TOPTABS, [16,170,374,290,'c1'], [16,510,374,60,'s4'], [16,570,374,60,'v1'], [16,630,374,60,'s5'], [16,690,374,60,'s4'], ...TAB]},
+  c1:{name:'Island calendar · open', file:'c1-island-calendar-open', grp:'Today and calendar', hs:[
+    [12,236,366,62,'r2'], [0,0,390,236,'c2'], [0,300,390,460,'c2'], ...TAB]},
+  c2:{name:'Island calendar · closed', file:'c2-island-calendar-collapsed', grp:'Today and calendar',
+    hs:[[55,62,280,36,'c1'], [12,640,366,77,'r2'], ...TAB], blur:[[72,769,246,50,25],[12,640,366,77,24]],
+    scroll:{h:1864, hs:[[0,0,390,1864,'s3']]}},
+  c3:{name:'Lock screen · live activity', file:'c3-live-activity', grp:'Create and outside the app', hs:[
+    [0,0,390,844,'h1']]},
+  s10:{name:'Roadmap list', file:'s10-roadmap', grp:'Roadmap', hs:[
+    ...TOPTABS, [16,120,374,60,'r1'], [16,370,374,60,'r2'], [16,430,374,60,'r2'], [16,500,374,60,'v1'], ...TAB]},
+  r1:{name:'Roadmap · portals', file:'r1-roadmap-portals', grp:'Roadmap', hs:[
+    [108,236,174,174,'r2'], [330,66,46,46,'s10'], [0,60,120,140,'s10'], [140,420,110,110,'s4'], [140,540,110,110,'c1'], ...TAB]},
+  r2:{name:'Roadmap · step open', file:'r2-roadmap-portal-open', grp:'Roadmap', hs:[
+    [16,66,44,44,'r1'], [198,690,176,48,'c1'], [16,690,176,48,'s2'], [12,760,366,50,'v1']]},
+  s7:{name:'Create', file:'s7-create', grp:'Create and outside the app', hs:[
+    [336,511,44,44,'h1'], [0,0,390,480,'h1'], [0,565,390,52,'s3'], [0,625,390,52,'s4'], [0,685,390,52,'s3'], [0,745,390,52,'s2']]},
+};
+const ORDER = ['Home','Ham voice','Tasks and crew','Business and boards','Today and calendar','Roadmap','Create and outside the app'];
+
+const stage = document.getElementById('stage');
+const pct = (v,b)=> (v/b*100)+'%';
+function hotspots(parent, list, H){
+  // later entries sit under earlier ones: first-listed wins on overlap
+  list.slice().reverse().forEach(([x,y,w,h,t])=>{
+    const d=document.createElement('div'); d.className='hs';
+    Object.assign(d.style,{left:pct(x,390),top:pct(y,H),width:pct(w,390),height:pct(h,H)});
+    d.dataset.to=t; parent.appendChild(d);
+  });
+}
+const scr = {}, scrollers = {};
+for (const [id,s] of Object.entries(S)) {
+  const el=document.createElement('div'); el.className='screen'; el.dataset.id=id;
+  if (s.scroll){
+    const sc=document.createElement('div'); sc.className='sc';
+    const ct=document.createElement('div'); ct.className='ct'; ct.style.aspectRatio=`390/${s.scroll.h}`;
+    const im=new Image(); im.src=`screens/${id}-scroll.jpg`; im.alt=s.name; im.draggable=false; im.loading='eager';
+    ct.appendChild(im); hotspots(ct, s.scroll.hs, s.scroll.h); sc.appendChild(ct); el.appendChild(sc);
+    scrollers[id]=sc;
+    (s.blur||[]).forEach(([x,y,w,h,r])=>{
+      const b=document.createElement('div'); b.className='blur';
+      Object.assign(b.style,{left:pct(x,390),top:pct(y,844),width:pct(w,390),height:pct(h,844),borderRadius:`calc(${r} / 390 * var(--sw))`});
+      el.appendChild(b);
+    });
+    const ch=new Image(); ch.src=`screens/${id}-chrome.webp`; ch.className='chrome'; ch.alt=''; ch.draggable=false;
+    el.appendChild(ch);
+  } else {
+    const im=new Image(); im.src=`screens/${s.file}.jpg`; im.className='base'; im.alt=s.name; im.draggable=false;
+    el.appendChild(im);
+  }
+  const fx=document.createElement('div'); fx.className='fixed'; hotspots(fx, s.hs, 844); el.appendChild(fx);
+  stage.appendChild(el); scr[id]=el;
+}
+new ResizeObserver(()=>stage.style.setProperty('--sw', stage.clientWidth+'px')).observe(stage);
+
+let cur = null; const hist = [];
+function show(id, dir, keepScroll){
+  if (!S[id]) id='h1';
+  cur = id;
+  for (const k in scr){ scr[k].classList.remove('on','in-r','in-l','in-u'); }
+  const el = scr[id];
+  if (scrollers[id] && !keepScroll) scrollers[id].scrollTop = 0;
+  if (dir){ el.classList.add('in-'+dir); void el.offsetWidth; }
+  el.classList.add('on'); requestAnimationFrame(()=>el.classList.remove('in-r','in-l','in-u'));
+  try{ history.replaceState(null,'','#'+id); localStorage.setItem('apeship-proto',id);}catch(e){}
+}
+function go(to){ if(to===cur) return flash(); hist.push(cur); show(to, ['s6','s7','c1','v1'].includes(to)?'u':'r'); }
+function back(){ const p=hist.pop(); if(p) show(p,'l',true); }
+function flash(){ scr[cur].querySelectorAll('.hs').forEach(h=>{h.classList.remove('flash'); void h.offsetWidth; h.classList.add('flash');}); }
+
+// tap / long-press / edge swipe. A scroll fires pointercancel or moves > 10 px: never a tap.
+let sx=0, sy=0, lp=null, moved=false, fromEdge=false, down=false;
+stage.addEventListener('pointerdown',e=>{
+  down=true; sx=e.clientX; sy=e.clientY; moved=false;
+  fromEdge = sx - stage.getBoundingClientRect().left < 24;
+  lp=setTimeout(()=>{lp=null; down=false; openMenu();},550);
+});
+stage.addEventListener('pointermove',e=>{
+  if (down && Math.hypot(e.clientX-sx,e.clientY-sy)>10){ moved=true; if(lp){clearTimeout(lp);lp=null;} }
+});
+stage.addEventListener('pointercancel',()=>{ down=false; moved=true; if(lp){clearTimeout(lp);lp=null;} });
+stage.addEventListener('pointerup',e=>{
+  if (!down) return; down=false;
+  if (lp){clearTimeout(lp);lp=null;}
+  if (moved){ if(fromEdge && e.clientX-sx>60) back(); return; }
+  hideHint();
+  const hs=e.target.closest('.hs'); if(hs) go(hs.dataset.to); else flash();
+});
+stage.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ menu.classList.contains('open')?closeMenu():openMenu(); }
+  if(e.key==='Backspace'||e.key==='ArrowLeft') back();
+  if(e.key==='h') flash();
+});
+
+// menu
+const menu=document.getElementById('menu'), groups=document.getElementById('groups');
+function openMenu(){
+  hideHint(); groups.innerHTML='';
+  ORDER.forEach(g=>{
+    const ids=Object.keys(S).filter(k=>S[k].grp===g); if(!ids.length) return;
+    groups.insertAdjacentHTML('beforeend',`<div class="grp">${g}</div>`);
+    const grid=document.createElement('div'); grid.className='grid';
+    ids.forEach(k=>{ const b=document.createElement('button'); b.style.backgroundImage=`url(screens/${S[k].file}.jpg)`;
+      b.innerHTML=`<span>${S[k].name}</span>`; if(k===cur) b.classList.add('cur');
+      b.onclick=()=>{closeMenu(); if(k!==cur){hist.push(cur); show(k);}}; grid.appendChild(b); });
+    groups.appendChild(grid);
+  });
+  menu.classList.add('open');
+}
+function closeMenu(){ menu.classList.remove('open'); }
+menu.addEventListener('click',e=>{ if(e.target===menu) closeMenu(); });
+document.getElementById('closeBtn').onclick=closeMenu;
+document.getElementById('hintsBtn').onclick=()=>{closeMenu(); setTimeout(flash,120);};
+
+const hint=document.getElementById('hint');
+function hideHint(){ hint.classList.add('hide'); }
+setTimeout(hideHint,6500);
+
+window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(S[h] && h!==cur){ hist.push(cur); show(h); } });
+let start = (location.hash||'').slice(1);
+show(S[start]?start:'h1');
+</script>
+</body>
+</html>

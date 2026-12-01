@@ -3,7 +3,7 @@
 Source review: `08-audit/reviews/P05-sol.md` (GPT-6.1 Sol, xhigh, read-only).
 Verdict key: REAL = confirmed in the code and fixed. REAL, PERSON = confirmed, and the remaining step needs a person.
 13 of 14 findings were fully fixed by an agent. One (B4) cannot be closed without a real phone. No finding was false.
-All paths are under `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/`.
+All paths are under `marketing-engine/`.
 
 Regression tests (new): `06-templates/video/daily-v1/_tests/test_build.py` (61 tests, conftest alongside) and additions to
 `06-templates/motion/_tests/test_lint.py` and `test_copy_validate.py` (53 motion tests in total).

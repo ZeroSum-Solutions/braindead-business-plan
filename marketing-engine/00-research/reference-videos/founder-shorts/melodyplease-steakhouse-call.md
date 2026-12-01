@@ -10,7 +10,7 @@ Study only. Local and private. Techniques, not content.
 - Creator median views 1,582, so outlier_x 6.8. Small reach: craft over reach.
 - Caption on post: "The way she clocked me at the end sent me" + #funny #prankcall.
 - Sound: original sound. No music.
-- Local media: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/7699681013051493645.mp4
+- Local media: marketing-engine/00-research/reference-videos/media/7699681013051493645.mp4
 - Note on the title: it is not a sales call. It is a prank call to a restaurant host. The "aggressive sales call" label is the creator's. The useful part for us is the one-take phone-call shape and the polite shutdown at the end.
 
 ## Transcript
@@ -47,7 +47,7 @@ No captions on the platform and Whisper is off. Lines below are read from the bu
 | 50.9-51.6 | Lens covered by the cap/hand wipe, last caption "Okay, love you. Ha." Hard end, no outro. |
 
 ## Cut data (HyperFrames measure cuts)
-File: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/7699681013051493645.cuts.json
+File: marketing-engine/00-research/reference-videos/measure/7699681013051493645.cuts.json
 - 19 shots, 18 cuts in 51.6 s.
 - Average shot 2.72 s, median 1.83 s, longest hold 10.0 s (8.5-18.5), shortest 0.37 s (the lens wipe at 36.8-37.2).
 - Cut times (s): 2.13, 7.13, 8.5, 18.5, 25.13, 30.03, 31.0, 33.53, 35.23, 36.83, 37.2, 38.03, 38.43, 40.33, 41.17, 45.47, 47.3, 50.93.

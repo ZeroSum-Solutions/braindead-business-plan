@@ -1,7 +1,7 @@
 # Opportunity scan: index and ranking
 
 Date: 2026-11-19. Synthesis of five research passes (video 1 part one, video 1 part two, video 2, Codex history, market).
-Folder: `/Users/zero-suminc./Inbox/misc/zs-agent-business/2026-11/opportunity-scan/`.
+Folder: `/Users/zerosum1/Inbox/misc/zs-agent-business/2026-11/opportunity-scan/`.
 How the scan was done: `METHOD.md`. What the hosts miss: `BIGGER-IDEA.md`. What to try first: `TEST-PLAN.md`.
 
 ## Bottom line
@@ -9,9 +9,9 @@ How the scan was done: `METHOD.md`. What the hosts miss: `BIGGER-IDEA.md`. What 
 Updated 2026-11-19 after two cross-family reviews (GPT-6.2 Sol and Gemini 4 Carbon). Each finding and what I did with it: `REVIEW-LOG.md`.
 
 1. **Test the AEO audit as a paid pilot. Do not treat it as proven.** It stays first (40 of 52.5), but its demand is now marked unvalidated (D 3). Rising searches for "AEO" and survey numbers do not show that owners pay: "AEO" is also the American Eagle stock ticker, and the BrightLocal 6% (2025) and 45% (2026) figures answer different questions (`market/search-trends.md`, `market/smb-needs.md`). The proof is a paid acceptance or a deposit, not a request for the price.
-2. **Sell fixes to facts and listings, not "markup that gets you named".** ZAB-50 shows no causal link: FAQ markup was on 4% of featured sites and 8% of unfeatured ones. Answers linked mostly to the business's own site (869 of 1,002 links), while the engines' searches retrieved Reddit, directories and press most often. So correct facts on the site and on the listings both count (`/Users/zero-suminc./projects/zs-agent-business/research/08-ai-recommendations/README.md`). The new "Entity and listing fix sprint" row (2) is the fix the audit leads to. Its scores are guesses until a client buys it.
+2. **Sell fixes to facts and listings, not "markup that gets you named".** ZAB-50 shows no causal link: FAQ markup was on 4% of featured sites and 8% of unfeatured ones. Answers linked mostly to the business's own site (869 of 1,002 links), while the engines' searches retrieved Reddit, directories and press most often. So correct facts on the site and on the listings both count (`research/08-ai-recommendations/README.md`). The new "Entity and listing fix sprint" row (2) is the fix the audit leads to. Its scores are guesses until a client buys it.
 3. **The video repos are add-ons or internal tools, not products.** The highest video-1 repo row is the Compare pages pack (3), and it is a service we deliver with marketingskills, not a sale of the repo. Searches for the tool names are near zero (`market/search-trends.md`). Hosting is a commodity (PikaPods from $1.20, Elestio $16 for Mautic).
-4. **Nothing on this list has sold yet.** Every price is a guess or a vendor's asking price. Prices below now pass the $200 founder-hour floor on the stated hours (`/Users/zero-suminc./projects/zs-agent-business/BRIEF.md` line 56), but the hours themselves are estimates until a full delivery is timed.
+4. **Nothing on this list has sold yet.** Every price is a guess or a vendor's asking price. Prices below now pass the $200 founder-hour floor on the stated hours (`BRIEF.md` line 56), but the hours themselves are estimates until a full delivery is timed.
 5. **Before Jan 14, run only the AEO audit and the fix sprint.** Ideas 2 and 3 in `BIGGER-IDEA.md` wait until after the public launch on Jan 27.
 
 ## Categories
@@ -153,4 +153,4 @@ Unchanged on purpose: rows 5 and 11 keep R 4 because each has an optional monthl
 - Market: `market/smb-needs.md`, `market/search-trends.md`, `market/pricing.md`, `market/competition.md`, raw Trends data in `market/data/`.
 - Videos: `sources/video1-transcript.txt`, `sources/video1-claims.md`, `sources/video2-transcript.txt`, `sources/video2-skipped.md`, `sources/video2-evidence/`.
 - Codex history: `sources/codex-ideas.md`.
-- Our own work: `/Users/zero-suminc./projects/zs-agent-business/BRIEF.md`, `research/06-aeo-tools`, `research/07-aeo-baseline`, `research/08-ai-recommendations`.
+- Our own work: `BRIEF.md`, `research/06-aeo-tools`, `research/07-aeo-baseline`, `research/08-ai-recommendations`.

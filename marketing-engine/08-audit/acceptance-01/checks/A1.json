@@ -1,11 +1,11 @@
 {
-  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "actor": "engine verify (verify-20261129T070009Z-4763)",
   "artefacts": [
     "02-stack/versions.lock.json"
   ],
-  "blocker": "CODE gate: the stored prompt is not the canonical CODE review request for every covered file",
+  "blocker": "doctor exit 0: exit 1; doctor ok flag: failed: ['version:ffmpeg', 'version:ffprobe', 'version:whisper-cli', 'version:higgsfield']; doctor: ffmpeg installed meets the pin: doctor says 9.1, pin 9.0.2 (exact); ffmpeg version read here meets the pin: read 9.1, doctor 9.1, pin 9.0.2 (exact); doctor: ffprobe installed meets the pin: doctor says 9.1, pin 9.0.2 (exact); ffprobe version read here meets the pin: read 9.1, doctor 9.1, pin 9.0.2 (exact); doctor: whisper-cli installed meets the pin: doctor says 1.9.6, pin 1.9.5_2 (exact); whisper-cli version read here meets the pin: read 1.9.6, doctor 1.9.6, pin 1.9.5_2 (exact) /opt/homebrew/Cellar/whisper.cpp/1.9.6/bin/whisper-cli; doctor: higgsfield installed meets the pin: doctor says 1.1.23, pin 1.2.2 (exact); higgsfield version read here meets the pin: read 1.1.23, doctor 1.1.23, pin 1.2.2 (exact)",
   "check_file": "08-audit/checks/A1.py",
-  "checked_at": "2026-11-20T17:26:38Z",
+  "checked_at": "2026-11-29T07:04:13Z",
   "code_gate": {
     "check_sha256": "f6ffbd9baa3ea11752c95db04126de83a893ffa1c61415a51c6dbcc02f2f453d",
     "core_ok": false,
@@ -23,10 +23,10 @@
         "doctor",
         "--json"
       ],
-      "output_sha256": "507bf00d3c74d6e56dfcad7789930735fb1a9877218fc383dc101c55cf32431a",
-      "output_tail": "\",\n      \"policy\": \"exact\"\n    },\n    \"node\": {\n      \"installed\": \"24.22.1\",\n      \"ok\": true,\n      \"pin\": \"24.22.1\",\n      \"policy\": \"min\"\n    },\n    \"python\": {\n      \"installed\": \"3.12.13\",\n      \"ok\": true,\n      \"pin\": \"3.12\",\n      \"policy\": \"prefix\"\n    },\n    \"uv\": {\n      \"installed\": \"0.13.7\",\n      \"ok\": true,\n      \"pin\": \"0.13.7\",\n      \"policy\": \"min\"\n    },\n    \"whisper-cli\": {\n      \"installed\": \"1.9.5_2\",\n      \"ok\": true,\n      \"pin\": \"1.9.5_2\",\n      \"policy\": \"exact\"\n    }\n  },\n  \"versions_lock_sha256\": \"3c1765d5fcbafa7270d22dc4806f90c72f0ecc04ecdeec80d0586a90f885bbdb\"\n}\n",
-      "rc": 0,
-      "secs": 48.1,
+      "output_sha256": "bc8d2decdd72dbfc8709faa1dd724f133623d7a765a0d229e188c9e12bcd996a",
+      "output_tail": "\",\n      \"policy\": \"exact\"\n    },\n    \"node\": {\n      \"installed\": \"26.13.1\",\n      \"ok\": true,\n      \"pin\": \"24.22.1\",\n      \"policy\": \"min\"\n    },\n    \"python\": {\n      \"installed\": \"3.12.16\",\n      \"ok\": true,\n      \"pin\": \"3.12\",\n      \"policy\": \"prefix\"\n    },\n    \"uv\": {\n      \"installed\": \"0.13.10\",\n      \"ok\": true,\n      \"pin\": \"0.13.7\",\n      \"policy\": \"min\"\n    },\n    \"whisper-cli\": {\n      \"installed\": \"1.9.6\",\n      \"ok\": false,\n      \"pin\": \"1.9.5_2\",\n      \"policy\": \"exact\"\n    }\n  },\n  \"versions_lock_sha256\": \"3c1765d5fcbafa7270d22dc4806f90c72f0ecc04ecdeec80d0586a90f885bbdb\"\n}\n",
+      "rc": 1,
+      "secs": 195.1,
       "timed_out": false,
       "truncated": false
     },
@@ -40,7 +40,7 @@
       "output_sha256": "1d46ee6d5897a090681bdf0b401826c48c4605a2071275053173eab7d30c0113",
       "output_tail": "0.9.70\n",
       "rc": 0,
-      "secs": 0.7,
+      "secs": 2.6,
       "timed_out": false,
       "truncated": false
     },
@@ -49,10 +49,10 @@
         "ffmpeg",
         "-version"
       ],
-      "output_sha256": "47c46eab3fa1ee4a3373b813fa318d762740e144b95e8df599bb49c9e7776d29",
-      "output_tail": "able-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon\nlibavutil      61.  1.102 / 61.  1.102\nlibavcodec     63.  1.102 / 63.  1.102\nlibavformat    63.  1.102 / 63.  1.102\nlibavdevice    63.  1.102 / 63.  1.102\nlibavfilter    12.  1.102 / 12.  1.102\nlibswscale     10.  1.102 / 10.  1.102\nlibswresample   7.  1.102 /  7.  1.102\n\nExiting with exit code 0\n",
+      "output_sha256": "7daafc421af9e9d65e32aa865924bf9e496d03773cade69d89d88b0c64214b3f",
+      "output_tail": "cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -61,10 +61,10 @@
         "ffprobe",
         "-version"
       ],
-      "output_sha256": "a6a9ae98aff38c33ee55a2afb1a50f23992d289224c42ffc5245b6990dd92ca3",
-      "output_tail": "red --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon\nlibavutil      61.  1.102 / 61.  1.102\nlibavcodec     63.  1.102 / 63.  1.102\nlibavformat    63.  1.102 / 63.  1.102\nlibavdevice    63.  1.102 / 63.  1.102\nlibavfilter    12.  1.102 / 12.  1.102\nlibswscale     10.  1.102 / 10.  1.102\nlibswresample   7.  1.102 /  7.  1.102\n",
+      "output_sha256": "0f73fd82e728f1787ffd181f57ef644a1f781953f38d6dad9cdb7b7450a1a67a",
+      "output_tail": "ersion3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --disable-libxcb --disable-xlib --enable-neon\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -75,10 +75,10 @@
         "--versions",
         "whisper.cpp"
       ],
-      "output_sha256": "cd71e5156985b109b3781ccafcedfba1891d17e4fc6d07919fa62237a0863204",
-      "output_tail": "whisper.cpp 1.9.5_2\n",
+      "output_sha256": "424892a7575003e4a1a3984c3614cfec1e1369cf7f7f9f3a9d898a0517297f5a",
+      "output_tail": "whisper.cpp 1.9.6\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -96,13 +96,13 @@
     },
     {
       "argv": [
-        "/opt/homebrew/Cellar/whisper.cpp/1.9.5_2/bin/whisper-cli",
+        "/opt/homebrew/Cellar/whisper.cpp/1.9.6/bin/whisper-cli",
         "--help"
       ],
-      "output_sha256": "84fd4a3c65b77ed0ec775395a0b0e4c48c4f1a1601e3ea24c8aadcc12cc1c348",
+      "output_sha256": "8d0ad1739c0550cf6c8a78492975664fee003881a26311d5b369ba3dfdd340e9",
       "output_tail": "[       ] VAD model path\n  -vt N,     --vad-threshold N               [0.50   ] VAD threshold for speech recognition\n  -vspd N,   --vad-min-speech-duration-ms  N [250    ] VAD min speech duration (0.0-1.0)\n  -vsd N,    --vad-min-silence-duration-ms N [100    ] VAD min silence duration (to split segments)\n  -vmsd N,   --vad-max-speech-duration-s   N [FLT_MAX] VAD max speech duration (auto-split longer)\n  -vp N,     --vad-speech-pad-ms           N [30     ] VAD speech padding (extend segments)\n  -vo N,     --vad-samples-overlap         N [0.10   ] VAD samples overlap (seconds between segments)\n\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -111,10 +111,10 @@
         "higgsfield",
         "--version"
       ],
-      "output_sha256": "06edd8a64abffc2e44d1a51ddf0482182a96e5645034f273e89f67fd4b290c55",
-      "output_tail": "higgsfield 1.2.2 (53301eadf7311fc6a6a4c024cf4aff432028e974) built 2026-10-16T23:42:35Z\n",
+      "output_sha256": "36352e65720bdacf262297cfabbd6c61c3e4ea8d76b5d979722fda51f00af1b8",
+      "output_tail": "higgsfield 1.1.23 (dd8d00a83d46aa443eaa605a75c246e1226010c1) built 2026-08-08T19:50:15Z\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -123,10 +123,10 @@
         "claude",
         "--version"
       ],
-      "output_sha256": "13fe4a7762d525f8b31c9bae78dd1f6b7fa7d25750f71bf6db5da2c0d86b865c",
-      "output_tail": "2.1.329 (Claude Code)\n",
+      "output_sha256": "56753082b8bc297c3983e5b1d72b79c9f68a31317e2ad392d23de8a79b20fe0a",
+      "output_tail": "2.1.332 (Claude Code)\n",
       "rc": 0,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -135,10 +135,10 @@
         "codex",
         "--version"
       ],
-      "output_sha256": "49bcf97ef847bee772d62cb10e2f37b103a8e532171c7d12b9015f8dc0392df9",
-      "output_tail": "codex-cli 0.170.0\n",
+      "output_sha256": "6c6519d679ed72f92aa1bf49fcba7998064d683b8e58007cfe01d1763da2a956",
+      "output_tail": "codex-cli 0.171.0\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
@@ -147,10 +147,10 @@
         "agy",
         "--version"
       ],
-      "output_sha256": "42c4a6120f79b4a9745000fe22d0d4c91dc462231c7f98421e26f26992cd1d42",
-      "output_tail": "1.5.13\n",
+      "output_sha256": "60aab0c46cf782f486d1dd020b3531bb98a7fecb24855c3a2daaa03e318c7586",
+      "output_tail": "1.5.20\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -172,10 +172,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "b0476f7a84a884cce554a4fd9e44030e6730a39f9e10a7dd560355dd88121e83",
-      "output_tail": "\n[AVFilterGraph @ 0xb08c1c200] No such filter: 'zscale'\nError opening output file -.\nError opening output files: Filter not found\n",
+      "output_sha256": "be02f3ce6e8f077739183797c3bec7bab26064de2250a5fbfc04be0c8ae3a22b",
+      "output_tail": "\n[AVFilterGraph @ 0x780b02c200] No such filter: 'zscale'\nError opening output file -.\nError opening output files: Filter not found\n",
       "rc": 8,
-      "secs": 0.0,
+      "secs": 0.3,
       "timed_out": false,
       "truncated": false
     },
@@ -197,10 +197,10 @@
         "null",
         "-"
       ],
-      "output_sha256": "b778874eda7062e6a7b396476bb67b5af075e5a4792a1b7558124c3cf262ffa2",
-      "output_tail": "\n[AVFilterGraph @ 0x886c1c200] No such filter: 'libplacebo'\nError opening output file -.\nError opening output files: Filter not found\n",
+      "output_sha256": "8a1a198d5f168a09103f93f33b4fd894cb6de9e6ca0e2cc85602e5e0c7dac829",
+      "output_tail": "\n[AVFilterGraph @ 0x78e502c200] No such filter: 'libplacebo'\nError opening output file -.\nError opening output files: Filter not found\n",
       "rc": 8,
-      "secs": 0.0,
+      "secs": 0.1,
       "timed_out": false,
       "truncated": false
     },
@@ -218,13 +218,13 @@
         "1",
         "--quiet",
         "-o",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-a8d3xll_/fresh.mp4",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-a8d3xll_/golden"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-yqwkmshu/fresh.mp4",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-yqwkmshu/golden"
       ],
       "output_sha256": "151bc52458c85e3a89f9951604f318df6dba05aee1d569bd245ec412f598d5a5",
       "output_tail": "\n[INFO] [Compiler] Fetched 11 font face(s) for \"Inter\" from Google Fonts (cached to /Users/zero-suminc./.cache/hyperframes/fonts/inter)\n[INFO] [Compiler] Fetched 11 font face(s) for \"Inter\" from Google Fonts (cached to /Users/zero-suminc./.cache/hyperframes/fonts/inter)\n[INFO] [Compiler] Injected deterministic @font-face rules for 2 requested font families\n[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor=\"Google Inc. (Apple)\" renderer=\"ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)\")\n",
       "rc": 0,
-      "secs": 4.1,
+      "secs": 25.3,
       "timed_out": false,
       "truncated": false
     },
@@ -235,15 +235,15 @@
         "hyperframes@0.9.70",
         "diff",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/doctor/golden/golden.mp4",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-a8d3xll_/fresh.mp4",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-yqwkmshu/fresh.mp4",
         "--json",
         "--out",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-a8d3xll_/diff"
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-yqwkmshu/diff"
       ],
-      "output_sha256": "2b855fd10fb0a8ba87d6aabd3d5a8303e161c7699da13ec7200defcd5e7a05b2",
-      "output_tail": "pans\": [],\n  \"pass\": true,\n  \"texture\": {\n   \"share\": 0,\n   \"spans\": []\n  }\n },\n \"worst\": [],\n \"cuts\": {\n  \"reference\": [],\n  \"yours\": [],\n  \"missing\": [],\n  \"extra\": [],\n  \"not_cuts\": [],\n  \"pass\": true\n },\n \"duration\": { \"reference\": 2, \"yours\": 2, \"pass\": true },\n \"sound\": { \"original\": false, \"yours\": false, \"pass\": true },\n \"log\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-a8d3xll_/diff/ssim.log\",\n \"frames\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-a8d3xll_/diff/frames.tsv\",\n \"warnings\": [],\n \"_meta\": { \"version\": \"0.9.70\", \"updateAvailable\": false }\n}\n",
+      "output_sha256": "a8dfa49999091bf1fde0606257ed581c12e85a4741f7b5f847706f0590c9fcf2",
+      "output_tail": "eference\": [],\n  \"yours\": [],\n  \"missing\": [],\n  \"extra\": [],\n  \"not_cuts\": [],\n  \"pass\": true\n },\n \"duration\": { \"reference\": 2, \"yours\": 2, \"pass\": true },\n \"sound\": { \"original\": false, \"yours\": false, \"pass\": true },\n \"log\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-yqwkmshu/diff/ssim.log\",\n \"frames\": \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a1-golden-yqwkmshu/diff/frames.tsv\",\n \"warnings\": [],\n \"_meta\": { \"version\": \"0.9.70\", \"latestVersion\": \"0.9.106\", \"updateAvailable\": true, \"checkedAt\": \"2026-11-29T06:43:44.989Z\", \"skillsOutdated\": 0, \"skillsMissing\": 0 }\n}\n",
       "rc": 0,
-      "secs": 1.1,
+      "secs": 7.3,
       "timed_out": false,
       "truncated": false
     }
@@ -257,17 +257,17 @@
   "inputs_sha256": "8f07477f088973cbb354dba77fb40c834696dc537210c7e2e4770756e404ea54",
   "judge": "CMD",
   "kind": "row",
-  "observed": "ok doctor exit 0 (exit 0); ok doctor ok flag (failed: []); ok hyperframes pin is 0.9.70 (lock says 0.9.70 (exact)); ok doctor: hyperframes installed meets the pin (doctor says 0.9.70, pin 0.9.70 (exact)); ok hyperframes version read here meets the pin (read 0.9.70, doctor 0.9.70, pin 0.9.70 (exact)); ok ffmpeg pin is 9.0.2 (lock says 9.0.2 (exact)); ok doctor: ffmpeg installed meets the pin (doctor says 9.0.2, pin 9.0.2 (exact)); ok ffmpeg version read here meets the pin (read 9.0.2, doctor 9.0.2, pin 9.0.2 (exact)); ok ffprobe pin is 9.0.2 (lock says 9.0.2 (exact)); ok doctor: ffprobe installed meets the pin (doctor says 9.0.2, pin 9.0.2 (exact)); ok ffprobe version read here meets the pin (read 9.0.2, doctor 9.0.2, pin 9.0.2 (exact)); ok whisper-cli pin is 1.9.5_2 (lock says 1.9.5_2 (exact)); ok doctor: whisper-cli installed meets the pin (doctor says 1.9.5_2, pin 1.9.5_2 (exact)); ok whisper-cli version read here meets the pin (read 1.9.5_2, doctor 1.9.5_2, pin 1.9.5_2 (exact) /opt/homebrew/Cellar/whisper.cpp/1.9.5_2/bin/whisper-cli); ok higgsfield pin is 1.2.2 (lock says 1.2.2 (exact)); ok doctor: higgsfield installed meets the pin (doctor says 1.2.2, pin 1.2.2 (exact)); ok higgsfield version read here meets the pin (read 1.2.2, doctor 1.2.2, pin 1.2.2 (exact)); ok claude is pinned (lock says 2.1.328 (min)); ok doctor: claude installed meets the pin (doctor says 2.1.329, pin 2.1.328 (min)); ok claude version read here meets the pin (read 2.1.329, doctor 2.1.329, pin 2.1.328 (min)); ok codex is pinned (lock says 0.170.0 (min)); ok doctor: codex installed meets the pin (doctor says 0.170.0, pin 0.170.0 (min)); ok codex version read here meets the pin (read 0.170.0, doctor 0.170.0, pin 0.170.0 (min)); ok agy is pinned (lock says 1.5.12 (min)); ok doctor: agy installed meets the pin (doctor says 1.5.13, pin 1.5.12 (min)); ok agy version read here meets the pin (read 1.5.13, doctor 1.5.13, pin 1.5.12 (min)); ok whisper large-v3-turbo model on disk matches its pinned SHA-256 (ggml-large-v3-turbo.bin: sha 1fc70f774d38 vs 1fc70f774d38, 1624555275 bytes); ok doctor runs a tone-map check that answers yes or no (check answer no, summary no); ok tone-map answer agrees with a filter run here (doctor no, measured no); ok doctor ran hyperframes diff against the golden render (pass: ssim mean 1, p05 1, min 1 over 60 frames; golden sha256 7a53bc47f26a); ok hyperframes diff run here: a fresh render of the golden project matches the golden render (exit 0, pass True, ssim min 1 over 60 frames)",
+  "observed": "FAIL doctor exit 0 (exit 1); FAIL doctor ok flag (failed: ['version:ffmpeg', 'version:ffprobe', 'version:whisper-cli', 'version:higgsfield']); ok hyperframes pin is 0.9.70 (lock says 0.9.70 (exact)); ok doctor: hyperframes installed meets the pin (doctor says 0.9.70, pin 0.9.70 (exact)); ok hyperframes version read here meets the pin (read 0.9.70, doctor 0.9.70, pin 0.9.70 (exact)); ok ffmpeg pin is 9.0.2 (lock says 9.0.2 (exact)); FAIL doctor: ffmpeg installed meets the pin (doctor says 9.1, pin 9.0.2 (exact)); FAIL ffmpeg version read here meets the pin (read 9.1, doctor 9.1, pin 9.0.2 (exact)); ok ffprobe pin is 9.0.2 (lock says 9.0.2 (exact)); FAIL doctor: ffprobe installed meets the pin (doctor says 9.1, pin 9.0.2 (exact)); FAIL ffprobe version read here meets the pin (read 9.1, doctor 9.1, pin 9.0.2 (exact)); ok whisper-cli pin is 1.9.5_2 (lock says 1.9.5_2 (exact)); FAIL doctor: whisper-cli installed meets the pin (doctor says 1.9.6, pin 1.9.5_2 (exact)); FAIL whisper-cli version read here meets the pin (read 1.9.6, doctor 1.9.6, pin 1.9.5_2 (exact) /opt/homebrew/Cellar/whisper.cpp/1.9.6/bin/whisper-cli); ok higgsfield pin is 1.2.2 (lock says 1.2.2 (exact)); FAIL doctor: higgsfield installed meets the pin (doctor says 1.1.23, pin 1.2.2 (exact)); FAIL higgsfield version read here meets the pin (read 1.1.23, doctor 1.1.23, pin 1.2.2 (exact)); ok claude is pinned (lock says 2.1.328 (min)); ok doctor: claude installed meets the pin (doctor says 2.1.332, pin 2.1.328 (min)); ok claude version read here meets the pin (read 2.1.332, doctor 2.1.332, pin 2.1.328 (min)); ok codex is pinned (lock says 0.170.0 (min)); ok doctor: codex installed meets the pin (doctor says 0.171.0, pin 0.170.0 (min)); ok codex version read here meets the pin (read 0.171.0, doctor 0.171.0, pin 0.170.0 (min)); ok agy is pinned (lock says 1.5.12 (min)); ok doctor: agy installed meets the pin (doctor says 1.5.20, pin 1.5.12 (min)); ok agy version read here meets the pin (read 1.5.20, doctor 1.5.20, pin 1.5.12 (min)); ok whisper large-v3-turbo model on disk matches its pinned SHA-256 (ggml-large-v3-turbo.bin: sha 1fc70f774d38 vs 1fc70f774d38, 1624555275 bytes); ok doctor runs a tone-map check that answers yes or no (check answer no, summary no); ok tone-map answer agrees with a filter run here (doctor no, measured no); ok doctor ran hyperframes diff against the golden render (pass: ssim mean 0.9996, p05 0.9995, min 0.9995 over 60 frames; golden sha256 7a53bc47f26a); ok hyperframes diff run here: a fresh render of the golden project matches the golden render (exit 0, pass True, ssim min 0.9995 over 60 frames)",
   "parts": [
     {
-      "detail": "exit 0",
+      "detail": "exit 1",
       "name": "doctor exit 0",
-      "ok": true
+      "ok": false
     },
     {
-      "detail": "failed: []",
+      "detail": "failed: ['version:ffmpeg', 'version:ffprobe', 'version:whisper-cli', 'version:higgsfield']",
       "name": "doctor ok flag",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "lock says 0.9.70 (exact)",
@@ -290,14 +290,14 @@
       "ok": true
     },
     {
-      "detail": "doctor says 9.0.2, pin 9.0.2 (exact)",
+      "detail": "doctor says 9.1, pin 9.0.2 (exact)",
       "name": "doctor: ffmpeg installed meets the pin",
-      "ok": true
+      "ok": false
     },
     {
-      "detail": "read 9.0.2, doctor 9.0.2, pin 9.0.2 (exact)",
+      "detail": "read 9.1, doctor 9.1, pin 9.0.2 (exact)",
       "name": "ffmpeg version read here meets the pin",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "lock says 9.0.2 (exact)",
@@ -305,14 +305,14 @@
       "ok": true
     },
     {
-      "detail": "doctor says 9.0.2, pin 9.0.2 (exact)",
+      "detail": "doctor says 9.1, pin 9.0.2 (exact)",
       "name": "doctor: ffprobe installed meets the pin",
-      "ok": true
+      "ok": false
     },
     {
-      "detail": "read 9.0.2, doctor 9.0.2, pin 9.0.2 (exact)",
+      "detail": "read 9.1, doctor 9.1, pin 9.0.2 (exact)",
       "name": "ffprobe version read here meets the pin",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "lock says 1.9.5_2 (exact)",
@@ -320,14 +320,14 @@
       "ok": true
     },
     {
-      "detail": "doctor says 1.9.5_2, pin 1.9.5_2 (exact)",
+      "detail": "doctor says 1.9.6, pin 1.9.5_2 (exact)",
       "name": "doctor: whisper-cli installed meets the pin",
-      "ok": true
+      "ok": false
     },
     {
-      "detail": "read 1.9.5_2, doctor 1.9.5_2, pin 1.9.5_2 (exact) /opt/homebrew/Cellar/whisper.cpp/1.9.5_2/bin/whisper-cli",
+      "detail": "read 1.9.6, doctor 1.9.6, pin 1.9.5_2 (exact) /opt/homebrew/Cellar/whisper.cpp/1.9.6/bin/whisper-cli",
       "name": "whisper-cli version read here meets the pin",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "lock says 1.2.2 (exact)",
@@ -335,14 +335,14 @@
       "ok": true
     },
     {
-      "detail": "doctor says 1.2.2, pin 1.2.2 (exact)",
+      "detail": "doctor says 1.1.23, pin 1.2.2 (exact)",
       "name": "doctor: higgsfield installed meets the pin",
-      "ok": true
+      "ok": false
     },
     {
-      "detail": "read 1.2.2, doctor 1.2.2, pin 1.2.2 (exact)",
+      "detail": "read 1.1.23, doctor 1.1.23, pin 1.2.2 (exact)",
       "name": "higgsfield version read here meets the pin",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "lock says 2.1.328 (min)",
@@ -350,12 +350,12 @@
       "ok": true
     },
     {
-      "detail": "doctor says 2.1.329, pin 2.1.328 (min)",
+      "detail": "doctor says 2.1.332, pin 2.1.328 (min)",
       "name": "doctor: claude installed meets the pin",
       "ok": true
     },
     {
-      "detail": "read 2.1.329, doctor 2.1.329, pin 2.1.328 (min)",
+      "detail": "read 2.1.332, doctor 2.1.332, pin 2.1.328 (min)",
       "name": "claude version read here meets the pin",
       "ok": true
     },
@@ -365,12 +365,12 @@
       "ok": true
     },
     {
-      "detail": "doctor says 0.170.0, pin 0.170.0 (min)",
+      "detail": "doctor says 0.171.0, pin 0.170.0 (min)",
       "name": "doctor: codex installed meets the pin",
       "ok": true
     },
     {
-      "detail": "read 0.170.0, doctor 0.170.0, pin 0.170.0 (min)",
+      "detail": "read 0.171.0, doctor 0.171.0, pin 0.170.0 (min)",
       "name": "codex version read here meets the pin",
       "ok": true
     },
@@ -380,12 +380,12 @@
       "ok": true
     },
     {
-      "detail": "doctor says 1.5.13, pin 1.5.12 (min)",
+      "detail": "doctor says 1.5.20, pin 1.5.12 (min)",
       "name": "doctor: agy installed meets the pin",
       "ok": true
     },
     {
-      "detail": "read 1.5.13, doctor 1.5.13, pin 1.5.12 (min)",
+      "detail": "read 1.5.20, doctor 1.5.20, pin 1.5.12 (min)",
       "name": "agy version read here meets the pin",
       "ok": true
     },
@@ -405,12 +405,12 @@
       "ok": true
     },
     {
-      "detail": "pass: ssim mean 1, p05 1, min 1 over 60 frames; golden sha256 7a53bc47f26a",
+      "detail": "pass: ssim mean 0.9996, p05 0.9995, min 0.9995 over 60 frames; golden sha256 7a53bc47f26a",
       "name": "doctor ran hyperframes diff against the golden render",
       "ok": true
     },
     {
-      "detail": "exit 0, pass True, ssim min 1 over 60 frames",
+      "detail": "exit 0, pass True, ssim min 0.9995 over 60 frames",
       "name": "hyperframes diff run here: a fresh render of the golden project matches the golden render",
       "ok": true
     }
@@ -419,9 +419,9 @@
   "points": 0,
   "proof": "`A/checks/A1.json`, `02-stack/versions.lock.json`",
   "requirement": "`engine doctor` exits 0 and prints versions that match `02-stack/versions.lock.json`: HyperFrames 0.9.70, ffmpeg 9.0.2, whisper-cli large-v3-turbo, Higgsfield 1.2.2, `claude`, `codex`, `agy`. It reports tone-map support yes or no, and runs a `hyperframes diff` against a golden render.",
-  "run_id": "verify-20261120T172541Z-e152",
-  "seconds": 55.7,
+  "run_id": "verify-20261129T070009Z-4763",
+  "seconds": 237.4,
   "status": "fail",
   "weight": 2,
-  "would_pass_without_code_gate": true
+  "would_pass_without_code_gate": false
 }

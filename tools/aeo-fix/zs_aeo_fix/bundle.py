@@ -48,26 +48,6 @@ def short_title(page, facts):
     return t.strip()
 
 
-def org_node(facts):
-    base = facts["url"]
-    n = {"@type": facts["type"], "@id": base + "/#organization", "name": facts["name"], "url": base + "/",
-         "description": facts["description"]}
-    for src, dst in (("logo", "logo"), ("image", "image"), ("email", "email"), ("phone", "telephone"),
-                     ("alternate_name", "alternateName")):
-        if facts.get(src):
-            n[dst] = facts[src]
-    if facts.get("same_as"):
-        n["sameAs"] = facts["same_as"]
-    if facts.get("founder"):
-        n["founder"] = {"@type": "Person", "name": facts["founder"]}
-    if facts.get("area_served"):
-        n["areaServed"] = facts["area_served"]
-    addr = facts.get("address")
-    if isinstance(addr, dict) and any(addr.values()):
-        n["address"] = {"@type": "PostalAddress", **{k: v for k, v in addr.items() if v}}
-    return n
-
-
 def service_nodes(facts, org_id):
     """Agent-readable offers (ZAB-132): each service with its price and, where there is one, a booking action."""
     provider = {"@id": org_id} if org_id else {"@type": facts["type"], "name": facts["name"], "url": facts["url"] + "/"}
@@ -229,7 +209,17 @@ def failed_checks(audit):
     return {c["id"] for c in (audit or {}).get("checks", []) if not c.get("passed")}
 
 
-def build(facts, pages, audit=None, previous_dates=None, today=None):
+def org_from_jsonld(doc, facts):
+    """The Organization node from `zs_aeo_fix jsonld` (main's builder, verified facts only). Main owns the
+    Organization; the bundle only gives it a stable @id so pages and services can point at it."""
+    if not isinstance(doc, dict) or doc.get("@type") not in ("Organization", "LocalBusiness"):
+        raise ValueError("--org-jsonld must be the output of `zs_aeo_fix jsonld` (an Organization or LocalBusiness)")
+    node = {k: v for k, v in doc.items() if k != "@context"}
+    node.setdefault("@id", facts["url"] + "/#organization")
+    return node
+
+
+def build(facts, pages, audit=None, previous_dates=None, today=None, org_jsonld=None):
     if not pages:
         raise ValueError("no live pages: nothing to fix (check the address, or whether the site is in launch mode)")
     home = next((p for p in pages if p.get("home")), None)
@@ -238,9 +228,10 @@ def build(facts, pages, audit=None, previous_dates=None, today=None):
     dates = update_dates(pages, previous_dates, today)
     tops = {t for p in pages for t in p["ld_top_types"]}
     site_nodes, ids = [], {}
-    if not tops - NOT_ORG:
-        site_nodes.append(org_node(facts))
-        ids["org"] = facts["url"] + "/#organization"
+    if not tops - NOT_ORG and org_jsonld:   # the Organization comes from main's verified-facts builder only
+        node = org_from_jsonld(org_jsonld, facts)
+        site_nodes.append(node)
+        ids["org"] = node["@id"]
     if "WebSite" not in tops:
         site_nodes.append(website_node(facts, ids.get("org")))
         ids["website"] = facts["url"] + "/#website"
@@ -262,6 +253,9 @@ def build(facts, pages, audit=None, previous_dates=None, today=None):
     if "robots" in failed:
         files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {facts['url']}/sitemap.xml\n"
     notes = []
+    if not tops - NOT_ORG and not org_jsonld:
+        notes.append("The site has no Organization markup. Build it from verified facts with `zs_aeo_fix jsonld` and "
+                     "pass it as --org-jsonld; the bundle does not write one itself.")
     if not feed:
         notes.append("No news items in the facts file, so no feed. Add drops, launches or posts to `news`.")
     unused = [qa["q"] for qa in facts["faq"] if qa["q"] not in faq_used]

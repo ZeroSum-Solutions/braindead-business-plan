@@ -1,0 +1,9 @@
+You are a senior mobile design auditor. Read these PNG screenshots (390x844pt at 2x) of an iOS app called APE SHIP, a dark Savee-style visual app where a crew of AI ape agents runs a small business:
+/Users/zero-suminc./projects/zs-agent-business/plans/ape-ship-mobile/savee-base/s5-today.png (existing reference screen)
+/Users/zero-suminc./projects/zs-agent-business/plans/ape-ship-mobile/savee-base/s8-tasks.png (NEW)
+/Users/zero-suminc./projects/zs-agent-business/plans/ape-ship-mobile/savee-base/s9-calendar.png (NEW)
+/Users/zero-suminc./projects/zs-agent-business/plans/ape-ship-mobile/savee-base/s10-roadmap.png (NEW)
+/Users/zero-suminc./projects/zs-agent-business/plans/ape-ship-mobile/savee-base/s6-voice-sheet.png (fixed: sheet now covers tab bar)
+/Users/zero-suminc./projects/zs-agent-business/plans/ape-ship-mobile/savee-base/s1-home.png (new floating pill tab bar)
+Rules: ground #0E0E0E; ink #FFF/#9A9A9A/#6E6E6E; orange #FD5C0E only for risk, listening, thinking, max one orange item per screen; titles Inter 15/500, meta 13, mono meta Geist Mono 11. The floating pill tab bar and the Today/Tasks/Calendar/Roadmap tab header copy Savee's profile header pattern. The composer "Ask Ham anything" floats above the tab bar; content scrolls under it.
+Audit only S8, S9, S10 and the pill tab bar for: hierarchy, consistency across the three plan screens and with S5, spacing/alignment, legibility, orange-rule violations, anything that looks unfinished or generic. Return findings as BLOCK/WARN/NIT, each with screen, what is wrong, concrete fix with pt values. Max 12 findings. Be specific; no praise.

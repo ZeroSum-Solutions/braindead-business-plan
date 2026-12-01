@@ -157,7 +157,7 @@ Claude as an answer engine: no tracking data found; unverified.
 
 ## 7. Hormozi frameworks as Q1 checklists
 
-Local skills: `/Users/zero-suminc./projects/tools/zs-skills/skills/research/100m-offers/SKILL.md` and `/Users/zero-suminc./projects/tools/zs-skills/skills/research/100m-leads/SKILL.md`. Run them; do not copy their content here. Money Models and Rule of 100 have no local skill (candidate to add).
+Local skills: `/Users/zerosum1/projects/tools/zs-skills/skills/research/100m-offers/SKILL.md` and `/Users/zerosum1/projects/tools/zs-skills/skills/research/100m-leads/SKILL.md`. Run them; do not copy their content here. Money Models and Rule of 100 have no local skill (candidate to add).
 
 **Grand Slam Offer / Value Equation ($100M Offers).** Run `100m-offers` per business.
 - [ ] Name the dream outcome in the customer's words.

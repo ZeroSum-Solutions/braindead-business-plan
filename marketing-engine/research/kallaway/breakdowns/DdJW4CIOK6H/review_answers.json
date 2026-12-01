@@ -1,0 +1,1555 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-3.67",
+   "label_probs": {
+    "code_render": 0.86,
+    "still_motion": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector and UI-card graphics with glow, vignette and dotted texture; crisp type; spring-eased motion; speaker shown in a rounded-corner live card in the bottom ~25% (split screen). Template-rendered motion graphics, not AI video and not 3D"
+   ],
+   "description": "Hook scene (split screen). Title top 'This Is Why You Are Not Growing On Social Media' (sans + italic serif, red underline), hand-drawn arrow down at a blurred red pyramid with blurred red labels; then an Instagram profile phone (@realchristianibanez, 141 posts) slides in, the follower count ticks 473, 833, 900 and is then hidden under a red bar.",
+   "narrative": {
+    "role": "hook",
+    "point": "Pain-framed diagnosis plus a real profile as proof"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "is_real_material": true,
+     "what": "Hook scene (split screen). Title top 'This Is Why You Are No"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "This Is Why You Are Not Growing On Social Media"
+  },
+  {
+   "id": "shot_002",
+   "time": "3.67-5.42",
+   "label_probs": {
+    "live_action": 0.96,
+    "ai_video": 0.03,
+    "avatar": 0.01
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera footage of the creator: natural skin texture, hand and mouth motion, shallow depth of field, same room in every face shot (the tool's 'AI video' label is wrong)"
+   ],
+   "description": "Full-screen talking head: Kallaway on camera (dark cap, black tee, Kith logo), close punch-in, studio with warm practical lights, hand gestures; one-word white caption mid-frame. Says 'the format pyramid'; caption 'Format Pyramid'.",
+   "narrative": {
+    "role": "info",
+    "point": "Names the model"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true,
+     "what": "Full-screen talking head: Kallaway on camera (dark cap, blac"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "engaged, upbeat teacher",
+    "intensity": "medium",
+    "face": "direct to camera, raised brows, occasional smile",
+    "body": "left hand holds a small object at chest, right hand gestures to count/emphasize",
+    "arc": [],
+    "voice": "fast, wide pitch movement",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "direct-to-camera explainer"
+   },
+   "overlay_text": []
+  },
+  {
+   "id": "shot_003",
+   "time": "5.42-8.83",
+   "label_probs": {
+    "code_render": 0.86,
+    "still_motion": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector and UI-card graphics with glow, vignette and dotted texture; crisp type; spring-eased motion; speaker shown in a rounded-corner live card in the bottom ~25% (split screen). Template-rendered motion graphics, not AI video and not 3D"
+   ],
+   "description": "Title chip 'The Format Pyramid' (red box, italic serif word); red 4-layer pyramid with callout labels (Stories, Application, Explanation, Facts) connected by thin lines; the bottom layer lights up.",
+   "narrative": {
+    "role": "context",
+    "point": "Pyramid overview then first layer: Facts"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "The Format Pyramid; Stories; Application; Explanation; Facts"
+  },
+  {
+   "id": "shot_004",
+   "time": "8.83-11.67",
+   "label_probs": {
+    "code_render": 0.86,
+    "still_motion": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector and UI-card graphics with glow, vignette and dotted texture; crisp type; spring-eased motion; speaker shown in a rounded-corner live card in the bottom ~25% (split screen). Template-rendered motion graphics, not AI video and not 3D"
+   ],
+   "description": "Red chip 'Facts'; two mini cards Listicles and Ranking with real reel thumbnails, then Comparison below.",
+   "narrative": {
+    "role": "evidence",
+    "point": "Real reel examples of fact formats"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "is_real_material": true,
+     "what": "Red chip 'Facts'; two mini cards Listicles and Ranking with "
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Facts; Listicles; Ranking; Comparison"
+  },
+  {
+   "id": "shot_005",
+   "time": "11.67-13.96",
+   "label_probs": {
+    "live_action": 0.96,
+    "ai_video": 0.03,
+    "avatar": 0.01
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera footage of the creator: natural skin texture, hand and mouth motion, shallow depth of field, same room in every face shot (the tool's 'AI video' label is wrong)"
+   ],
+   "description": "Full-screen talking head: Kallaway on camera (dark cap, black tee, Kith logo), close punch-in, studio with warm practical lights, hand gestures; one-word white caption mid-frame. 'list ... in the video'.",
+   "narrative": {
+    "role": "info",
+    "point": "Defines layer 1"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true,
+     "what": "Full-screen talking head: Kallaway on camera (dark cap, blac"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "engaged, upbeat teacher",
+    "intensity": "medium",
+    "face": "direct to camera, raised brows, occasional smile",
+    "body": "left hand holds a small object at chest, right hand gestures to count/emphasize",
+    "arc": [],
+    "voice": "fast, wide pitch movement",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "direct-to-camera explainer"
+   },
+   "overlay_text": []
+  },
+  {
+   "id": "shot_006",
+   "time": "13.96-16.29",
+   "label_probs": {
+    "code_render": 0.86,
+    "still_motion": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector and UI-card graphics with glow, vignette and dotted texture; crisp type; spring-eased motion; speaker shown in a rounded-corner live card in the bottom ~25% (split screen). Template-rendered motion graphics, not AI video and not 3D"
+   ],
+   "description": "Pyramid returns, second layer highlighted ('Explanation').",
+   "narrative": {
+    "role": "context",
+    "point": "Chapter marker for layer 2"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Explanation"
+  },
+  {
+   "id": "shot_007",
+   "time": "16.29-20.54",
+   "label_probs": {
+    "code_render": 0.86,
+    "still_motion": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector and UI-card graphics with glow, vignette and dotted texture; crisp type; spring-eased motion; speaker shown in a rounded-corner live card in the bottom ~25% (split screen). Template-rendered motion graphics, not AI video and not 3D"
+   ],
+   "description": "Red chip 'Explanation'; cards Breakdowns, Tutorials, Problem Solution with real reel thumbnails.",
+   "narrative": {
+    "role": "evidence",
+    "point": "Examples for layer 2"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "is_real_material": true,
+     "what": "Red chip 'Explanation'; cards Breakdowns, Tutorials, Problem"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Explanation; Breakdowns; Tutorials; Problem Solution"
+  },
+  {
+   "id": "shot_008",
+   "time": "20.54-23.96",
+   "label_probs": {
+    "live_action": 0.96,
+    "ai_video": 0.03,
+    "avatar": 0.01
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera footage of the creator: natural skin texture, hand and mouth motion, shallow depth of field, same room in every face shot (the tool's 'AI video' label is wrong)"
+   ],
+   "description": "Full-screen talking head: Kallaway on camera (dark cap, black tee, Kith logo), close punch-in, studio with warm practical lights, hand gestures; one-word white caption mid-frame. 'Your opinion on how or why it matters'.",
+   "narrative": {
+    "role": "info",
+    "point": "Defines layer 2"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true,
+     "what": "Full-screen talking head: Kallaway on camera (dark cap, blac"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "engaged, upbeat teacher",
+    "intensity": "medium",
+    "face": "direct to camera, raised brows, occasional smile",
+    "body": "left hand holds a small object at chest, right hand gestures to count/emphasize",
+    "arc": [],
+    "voice": "fast, wide pitch movement",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "direct-to-camera explainer"
+   },
+   "overlay_text": []
+  },
+  {
+   "id": "shot_009",
+   "time": "23.96-25.67",
+   "label_probs": {
+    "code_render": 0.86,
+    "still_motion": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector and UI-card graphics with glow, vignette and dotted texture; crisp type; spring-eased motion; speaker shown in a rounded-corner live card in the bottom ~25% (split screen). Template-rendered motion graphics, not AI video and not 3D"
+   ],
+   "description": "Pyramid with 'Application' label lit.",
+   "narrative": {
+    "role": "context",
+    "point": "Chapter marker for layer 3"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Application"
+  },
+  {
+   "id": "shot_010",
+   "time": "25.67-28.83",
+   "label_probs": {
+    "code_render": 0.86,
+    "still_motion": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector and UI-card graphics with glow, vignette and dotted texture; crisp type; spring-eased motion; speaker shown in a rounded-corner live card in the bottom ~25% (split screen). Template-rendered motion graphics, not AI video and not 3D"
+   ],
+   "description": "Red chip 'Application'; cards Scenarios, Live Case Studies, Challenges with reel thumbnails.",
+   "narrative": {
+    "role": "evidence",
+    "point": "Examples for layer 3"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "is_real_material": true,
+     "what": "Red chip 'Application'; cards Scenarios, Live Case Studies, "
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Application; Scenarios; Live Case Studies; Challenges"
+  },
+  {
+   "id": "shot_011",
+   "time": "28.83-32.58",
+   "label_probs": {
+    "live_action": 0.96,
+    "ai_video": 0.03,
+    "avatar": 0.01
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera footage of the creator: natural skin texture, hand and mouth motion, shallow depth of field, same room in every face shot (the tool's 'AI video' label is wrong)"
+   ],
+   "description": "Full-screen talking head: Kallaway on camera (dark cap, black tee, Kith logo), close punch-in, studio with warm practical lights, hand gestures; one-word white caption mid-frame. 'Apply your skills ... to prove you have authority'.",
+   "narrative": {
+    "role": "info",
+    "point": "Defines layer 3"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true,
+     "what": "Full-screen talking head: Kallaway on camera (dark cap, blac"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "engaged, upbeat teacher",
+    "intensity": "medium",
+    "face": "direct to camera, raised brows, occasional smile",
+    "body": "left hand holds a small object at chest, right hand gestures to count/emphasize",
+    "arc": [],
+    "voice": "fast, wide pitch movement",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "direct-to-camera explainer"
+   },
+   "overlay_text": []
+  },
+  {
+   "id": "shot_012",
+   "time": "32.58-35.12",
+   "label_probs": {
+    "code_render": 0.86,
+    "still_motion": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector and UI-card graphics with glow, vignette and dotted texture; crisp type; spring-eased motion; speaker shown in a rounded-corner live card in the bottom ~25% (split screen). Template-rendered motion graphics, not AI video and not 3D"
+   ],
+   "description": "Pyramid lights top label 'Stories'.",
+   "narrative": {
+    "role": "context",
+    "point": "Chapter marker for layer 4"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Stories"
+  },
+  {
+   "id": "shot_013",
+   "time": "35.12-39.00",
+   "label_probs": {
+    "code_render": 0.86,
+    "still_motion": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector and UI-card graphics with glow, vignette and dotted texture; crisp type; spring-eased motion; speaker shown in a rounded-corner live card in the bottom ~25% (split screen). Template-rendered motion graphics, not AI video and not 3D"
+   ],
+   "description": "Red chip 'Stories'; cards Client Conversations, Day In The Life, Personal Epiphanies with thumbnails.",
+   "narrative": {
+    "role": "evidence",
+    "point": "Examples for layer 4"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "is_real_material": true,
+     "what": "Red chip 'Stories'; cards Client Conversations, Day In The L"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Stories; Client Conversations; Day In The Life; Personal Epiphanies"
+  },
+  {
+   "id": "shot_014",
+   "time": "39.00-42.00",
+   "label_probs": {
+    "live_action": 0.96,
+    "ai_video": 0.03,
+    "avatar": 0.01
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera footage of the creator: natural skin texture, hand and mouth motion, shallow depth of field, same room in every face shot (the tool's 'AI video' label is wrong)"
+   ],
+   "description": "Full-screen talking head: Kallaway on camera (dark cap, black tee, Kith logo), close punch-in, studio with warm practical lights, hand gestures; one-word white caption mid-frame. 'Stories you can share that only you would have'.",
+   "narrative": {
+    "role": "info",
+    "point": "Defines layer 4"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true,
+     "what": "Full-screen talking head: Kallaway on camera (dark cap, blac"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "engaged, upbeat teacher",
+    "intensity": "medium",
+    "face": "direct to camera, raised brows, occasional smile",
+    "body": "left hand holds a small object at chest, right hand gestures to count/emphasize",
+    "arc": [],
+    "voice": "fast, wide pitch movement",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "direct-to-camera explainer"
+   },
+   "overlay_text": []
+  },
+  {
+   "id": "shot_015",
+   "time": "42.00-52.00",
+   "label_probs": {
+    "code_render": 0.86,
+    "still_motion": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector and UI-card graphics with glow, vignette and dotted texture; crisp type; spring-eased motion; speaker shown in a rounded-corner live card in the bottom ~25% (split screen). Template-rendered motion graphics, not AI video and not 3D"
+   ],
+   "description": "Title chip 'Unsaturated Niches'; solid labelled pyramid, bottom layer turns green, person icons (1,2,4,6) per level show audience size, glow grows.",
+   "narrative": {
+    "role": "info",
+    "point": "Slice size equals possible audience"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Unsaturated Niches; Stories; Application; Explanation; Facts"
+  },
+  {
+   "id": "shot_016",
+   "time": "52.00-53.96",
+   "label_probs": {
+    "live_action": 0.96,
+    "ai_video": 0.03,
+    "avatar": 0.01
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera footage of the creator: natural skin texture, hand and mouth motion, shallow depth of field, same room in every face shot (the tool's 'AI video' label is wrong)"
+   ],
+   "description": "Full-screen talking head: Kallaway on camera (dark cap, black tee, Kith logo), close punch-in, studio with warm practical lights, hand gestures; one-word white caption mid-frame. 'As your niche gets more saturated'.",
+   "narrative": {
+    "role": "twist",
+    "point": "Pivots to saturation"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true,
+     "what": "Full-screen talking head: Kallaway on camera (dark cap, blac"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "engaged, upbeat teacher",
+    "intensity": "medium",
+    "face": "direct to camera, raised brows, occasional smile",
+    "body": "left hand holds a small object at chest, right hand gestures to count/emphasize",
+    "arc": [],
+    "voice": "fast, wide pitch movement",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "direct-to-camera explainer"
+   },
+   "overlay_text": []
+  },
+  {
+   "id": "shot_017",
+   "time": "53.96-58.29",
+   "label_probs": {
+    "code_render": 0.86,
+    "still_motion": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector and UI-card graphics with glow, vignette and dotted texture; crisp type; spring-eased motion; speaker shown in a rounded-corner live card in the bottom ~25% (split screen). Template-rendered motion graphics, not AI video and not 3D"
+   ],
+   "description": "Title 'When Your Niche Saturates'; pyramid with a red vertical line labelled 'Saturated Niches' rising from the bottom, layers below it dim.",
+   "narrative": {
+    "role": "twist",
+    "point": "The red-line mechanism"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "When Your Niche Saturates; Saturated Niches"
+  },
+  {
+   "id": "shot_018",
+   "time": "58.29-60.42",
+   "label_probs": {
+    "live_action": 0.96,
+    "ai_video": 0.03,
+    "avatar": 0.01
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera footage of the creator: natural skin texture, hand and mouth motion, shallow depth of field, same room in every face shot (the tool's 'AI video' label is wrong)"
+   ],
+   "description": "Full-screen talking head: Kallaway on camera (dark cap, black tee, Kith logo), close punch-in, studio with warm practical lights, hand gestures; one-word white caption mid-frame. 'Unless you're the best in a particular format'.",
+   "narrative": {
+    "role": "info",
+    "point": "Caveat"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true,
+     "what": "Full-screen talking head: Kallaway on camera (dark cap, blac"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "engaged, upbeat teacher",
+    "intensity": "medium",
+    "face": "direct to camera, raised brows, occasional smile",
+    "body": "left hand holds a small object at chest, right hand gestures to count/emphasize",
+    "arc": [],
+    "voice": "fast, wide pitch movement",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "direct-to-camera explainer"
+   },
+   "overlay_text": []
+  },
+  {
+   "id": "shot_019",
+   "time": "60.42-63.83",
+   "label_probs": {
+    "code_render": 0.86,
+    "still_motion": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector and UI-card graphics with glow, vignette and dotted texture; crisp type; spring-eased motion; speaker shown in a rounded-corner live card in the bottom ~25% (split screen). Template-rendered motion graphics, not AI video and not 3D"
+   ],
+   "description": "Same title; 'Unsaturated Niches' label moves left; red line rises above Explanation, layers fade.",
+   "narrative": {
+    "role": "proof",
+    "point": "Only formats above the line perform"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "When Your Niche Saturates"
+  },
+  {
+   "id": "shot_020",
+   "time": "63.83-66.08",
+   "label_probs": {
+    "live_action": 0.96,
+    "ai_video": 0.03,
+    "avatar": 0.01
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera footage of the creator: natural skin texture, hand and mouth motion, shallow depth of field, same room in every face shot (the tool's 'AI video' label is wrong)"
+   ],
+   "description": "Full-screen talking head: Kallaway on camera (dark cap, black tee, Kith logo), close punch-in, studio with warm practical lights, hand gestures; one-word white caption mid-frame. 'Content has stopped performing'.",
+   "narrative": {
+    "role": "info",
+    "point": "Diagnosis"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true,
+     "what": "Full-screen talking head: Kallaway on camera (dark cap, blac"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "engaged, upbeat teacher",
+    "intensity": "medium",
+    "face": "direct to camera, raised brows, occasional smile",
+    "body": "left hand holds a small object at chest, right hand gestures to count/emphasize",
+    "arc": [],
+    "voice": "fast, wide pitch movement",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "direct-to-camera explainer"
+   },
+   "overlay_text": []
+  },
+  {
+   "id": "shot_021",
+   "time": "66.08-69.92",
+   "label_probs": {
+    "code_render": 0.86,
+    "still_motion": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector and UI-card graphics with glow, vignette and dotted texture; crisp type; spring-eased motion; speaker shown in a rounded-corner live card in the bottom ~25% (split screen). Template-rendered motion graphics, not AI video and not 3D"
+   ],
+   "description": "Title 'That's Why Your Videos Are Stuck Below The Red Line' (italic serif 'The Red Line'); pyramid with rising line labelled Saturated Niche, lower layers darken.",
+   "narrative": {
+    "role": "conclusion",
+    "point": "Payoff of the hook: why growth stalls"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "That's Why Your Videos Are Stuck Below The Red Line; Saturated Niche"
+  },
+  {
+   "id": "shot_022",
+   "time": "69.92-75.17",
+   "label_probs": {
+    "code_render": 0.86,
+    "still_motion": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector and UI-card graphics with glow, vignette and dotted texture; crisp type; spring-eased motion; speaker shown in a rounded-corner live card in the bottom ~25% (split screen). Template-rendered motion graphics, not AI video and not 3D"
+   ],
+   "description": "Light off-white grid ground end card: 'Comment \"Formats\" To Get The Full Database' (red box); preview tile of the 'Short-Form Video Formats' database sheet; speaker card below.",
+   "narrative": {
+    "role": "cta",
+    "point": "Names keyword and the deliverable"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "is_real_material": true,
+     "what": "Light off-white grid ground end card: 'Comment \"Formats\" To "
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Comment \"Formats\" To Get The Full Database; Short-Form Video Formats"
+  },
+  {
+   "id": "shot_023",
+   "time": "75.17-76.46",
+   "label_probs": {
+    "live_action": 0.96,
+    "ai_video": 0.03,
+    "avatar": 0.01
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera footage of the creator: natural skin texture, hand and mouth motion, shallow depth of field, same room in every face shot (the tool's 'AI video' label is wrong)"
+   ],
+   "description": "Full-screen talking head: Kallaway on camera (dark cap, black tee, Kith logo), close punch-in, studio with warm practical lights, hand gestures; one-word white caption mid-frame. 'So you know exactly what to make'.",
+   "narrative": {
+    "role": "conclusion",
+    "point": "Last line, hard stop"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true,
+     "what": "Full-screen talking head: Kallaway on camera (dark cap, blac"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "engaged, upbeat teacher",
+    "intensity": "medium",
+    "face": "direct to camera, raised brows, occasional smile",
+    "body": "left hand holds a small object at chest, right hand gestures to count/emphasize",
+    "arc": [],
+    "voice": "fast, wide pitch movement",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "direct-to-camera explainer"
+   },
+   "overlay_text": []
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "One locked-off medium close-up, punched in 100-130% for full-screen shots and shown small in a rounded card for split screen",
+   "gear_guess": "mirrorless camera with lav or shotgun mic"
+  },
+  "lighting": {
+   "lighting_overall": "soft key from front, warm practicals behind, teal/cyan accent strip"
+  },
+  "grade": {
+   "grade_overall": "dark, warm skin, teal-cyan shadows"
+  },
+  "editing": {
+   "editing": "Alternates full-screen face and split-screen (title top, animation centre, speaker card bottom); one-word captions; hard cuts at layout changes; animation elements spring in between holds"
+  },
+  "format": {
+   "format": "education_motion_graphics"
+  }
+ },
+ "story": {
+  "summary": "A 76 s education reel presenting the 'format pyramid' (facts, explanation, application, stories) and a rising red saturation line, with 12 format names shown as reel-thumbnail cards.",
+  "hook": "Spoken diagnosis ('This visual explains exactly why you're having trouble growing on social media') over a title, arrow, blurred pyramid and an Instagram profile follower counter.",
+  "highlights": [
+   "Pyramid tracker returns after each layer (5.4, 14, 24, 32.6 s)",
+   "Real reel thumbnails as proof cards for each format",
+   "CTA at about 70 s: comment FORMATS for a database of examples"
+  ]
+ },
+ "cast": {
+  "style": "Dark near-black ground with dotted texture and vignette (light off-white grid ground for proof/CTA scenes), bold sans titles with one italic serif word, one red accent, rounded 20px-style cards, thin strokes, glow",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Kane Kallaway",
+    "kind": "real person, on camera",
+    "look": "dark cap, black tee with small Kith logo, warm studio with practical lights",
+    "role": "presenter",
+    "voice": "his own voice, fast, 200-230 wpm",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "home studio",
+    "when": "night, warm practicals",
+    "look": "shallow depth of field",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "motion-graphic template",
+    "when": "n/a",
+    "look": "dark or light ground with red accent",
+    "shots": []
+   }
+  ],
+  "props": []
+ },
+ "packaging": {
+  "stickers": [
+   {
+    "id": "sticker_01",
+    "is_overlay": false,
+    "what": "part of the template graphic or speaker card, not a post-added sticker"
+   },
+   {
+    "id": "sticker_02",
+    "is_overlay": false,
+    "what": "part of the template graphic or speaker card, not a post-added sticker"
+   },
+   {
+    "id": "sticker_03",
+    "is_overlay": false,
+    "what": "part of the template graphic or speaker card, not a post-added sticker"
+   }
+  ],
+  "text": [
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_082",
+    "kind": ""
+   },
+   {
+    "id": "text_083",
+    "kind": ""
+   },
+   {
+    "id": "text_084",
+    "kind": ""
+   },
+   {
+    "id": "text_085",
+    "kind": ""
+   },
+   {
+    "id": "text_087",
+    "kind": ""
+   },
+   {
+    "id": "text_088",
+    "kind": ""
+   },
+   {
+    "id": "text_089",
+    "kind": ""
+   },
+   {
+    "id": "text_090",
+    "kind": ""
+   },
+   {
+    "id": "text_091",
+    "kind": ""
+   },
+   {
+    "id": "text_092",
+    "kind": ""
+   },
+   {
+    "id": "text_093",
+    "kind": ""
+   },
+   {
+    "id": "text_094",
+    "kind": ""
+   },
+   {
+    "id": "text_095",
+    "kind": ""
+   },
+   {
+    "id": "text_096",
+    "kind": ""
+   },
+   {
+    "id": "text_097",
+    "kind": ""
+   },
+   {
+    "id": "text_098",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

@@ -9,7 +9,7 @@ Study only. Local and private. Media is git-ignored and never republished.
 - Views 131,900. Likes 6,566 (brief said 6,563; yt-dlp now says 6,566). Comments 35. Reposts 544. Like rate 4.98 percent.
 - Creator median views 7,233 (from the pick brief) so outlier_x = 18.2.
 - Caption/description: "Do not try this" (no hashtags). Sound: "original sound" (the real call audio, no music track).
-- Files: media `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/7698979140145253638.mp4`; cuts JSON `.../measure/7698979140145253638.cuts.json`; poster and preview in `.../gallery/`.
+- Files: media `marketing-engine/00-research/reference-videos/media/7698979140145253638.mp4`; cuts JSON `.../measure/7698979140145253638.cuts.json`; poster and preview in `.../gallery/`.
 
 ## Why it works (one line)
 One locked handheld iPhone-style frame, a deadpan man in a bathrobe and call-centre headset, a ridiculous opener ("would you karate chop my sack"), and a prospect who answers like it is normal; the face does the comedy and the captions carry the call.

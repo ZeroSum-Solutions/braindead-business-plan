@@ -445,7 +445,7 @@ Every recipe also passes the house gate, whatever the reference did:
 ## 3. Our three edits: which recipes, what to change
 
 Edits are described in
-`/Users/zero-suminc./Inbox/html/zs-agent-business/2026-11/2026-11-19-zs-agent-business-phone-edits.html`.
+`/Users/zerosum1/Inbox/html/zs-agent-business/2026-11/2026-11-19-zs-agent-business-phone-edits.html`.
 
 ### A. Take 5 (comedy, 45.7 s)
 Recipes: R2 retake ladder, R6 silence, R12 loop end, R5 day label.

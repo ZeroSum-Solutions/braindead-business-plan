@@ -84,7 +84,7 @@ Two separate caption systems, never mixed.
 7. (Bonus) Close on a type-on recap title that echoes the hook. No CTA slate.
 
 ## Artefacts
-- Media: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/_HI_QPwLlGw.mp4`
-- Cuts JSON: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/_HI_QPwLlGw.cuts.json`
-- Poster: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/_HI_QPwLlGw.jpg` (frame at 2.4 s)
-- Preview: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/_HI_QPwLlGw.preview.mp4` (0-60 s: densest motion inserts, 540p)
+- Media: `marketing-engine/00-research/reference-videos/media/_HI_QPwLlGw.mp4`
+- Cuts JSON: `marketing-engine/00-research/reference-videos/measure/_HI_QPwLlGw.cuts.json`
+- Poster: `marketing-engine/00-research/reference-videos/gallery/_HI_QPwLlGw.jpg` (frame at 2.4 s)
+- Preview: `marketing-engine/00-research/reference-videos/gallery/_HI_QPwLlGw.preview.mp4` (0-60 s: densest motion inserts, 540p)

@@ -1,6 +1,6 @@
 # Review brief: marketing-engine package P11 (Measure, learn and dashboard)
 
-Root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+Root: marketing-engine
 Spec: 01-plan/SPEC.md. Rubric: 01-plan/RUBRIC.md (H1, H2). Worklist entry: 01-plan/WORKLIST.json (id P11, depends on P01, P06). Nothing is committed; read files directly. You are read-only: do not write files; read code and outputs.
 
 ## Files owned by P11 (WORKLIST paths point at the main checkout; the same files live under the root above)

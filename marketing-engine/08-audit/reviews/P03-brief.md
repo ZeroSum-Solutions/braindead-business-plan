@@ -1,6 +1,6 @@
 # Review brief: marketing-engine package P03 (Intel and weekly digest)
 
-Root: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+Root: marketing-engine
 Spec: 01-plan/SPEC.md (P1 `intel` in 3.4, judge panel in 6.3). Rubric: 01-plan/RUBRIC.md. Worklist entry: 01-plan/WORKLIST.json (id P03). Nothing is committed; read files directly (`git status` shows untracked trees). You are read-only: do not run tests or write files; read code and outputs.
 
 ## Files owned by P03 (WORKLIST paths point at the main checkout; the same files live under the root above)

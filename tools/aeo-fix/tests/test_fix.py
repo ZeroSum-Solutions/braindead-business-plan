@@ -109,7 +109,16 @@ class Build(unittest.TestCase):
         b = built(files=dict(FILES, **{"/": dentist}))
         self.assertNotIn("Store", [n["@type"] for n in b["site_jsonld"]])
         none = HOME.replace('"@type":"Store"', '"@type":"Product"')
-        self.assertIn("Store", [n["@type"] for n in built(files=dict(FILES, **{"/": none}))["site_jsonld"]])
+        b = built(files=dict(FILES, **{"/": none}))
+        self.assertEqual([n["@type"] for n in b["site_jsonld"]], ["WebSite"], "no Organization without main's jsonld block")
+        self.assertTrue(any("zs_aeo_fix jsonld" in n for n in b["notes"]))
+        pages, _ = crawl(B, Fake(dict(FILES, **{"/": none})))
+        org = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Example Studio", "url": B + "/"}
+        b2 = bd.build(facts(), pages, org_jsonld=org)
+        self.assertEqual(b2["site_jsonld"][0]["@type"], "LocalBusiness")
+        self.assertEqual(b2["site_jsonld"][1]["publisher"], {"@id": B + "/#organization"})
+        with self.assertRaises(ValueError):
+            bd.build(facts(), pages, org_jsonld={"@type": "Thing"})
 
     def test_faq_only_where_visible(self):
         b = built()

@@ -1,7 +1,7 @@
 # P06 fixes after the Sol review
 
 Package P06, cut pipeline, QC and review pack. Reviewer: GPT-6.1 Sol (`P06-sol.md`). Fixed on 2026-11-19.
-Root: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine`.
+Root: `marketing-engine`.
 
 Numbering: Sol's final list holds 8 BLOCK and 19 WARN items. B1 to B8 and W1 to W19 follow Sol's order. The file:line is the key.
 All 27 items were real. None was false. Verdicts: CONFIRMED (reproduced or read in code), PARTLY (real, but a limit remains, stated).

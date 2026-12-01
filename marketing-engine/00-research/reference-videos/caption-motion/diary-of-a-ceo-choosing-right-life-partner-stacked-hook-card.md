@@ -94,7 +94,7 @@ Very little, all of it small and each with one job.
 7. **Leave the breaths in.** The clip keeps 28 pauses over 0.3 s. For "comedy of nerves" the silence before the answer is the joke. Cut dead air only above ~1 s.
 
 ## Artefacts
-- Media: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/eMnyT7e1F_8.mp4`
-- Cuts JSON: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/eMnyT7e1F_8.cuts.json`
-- Poster: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/eMnyT7e1F_8.jpg` (frame at 1.0 s)
-- Preview: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/eMnyT7e1F_8.preview.mp4` (0-60 s: hook, speaker swaps, Like sticker, tightest cut density; 540p)
+- Media: `marketing-engine/00-research/reference-videos/media/eMnyT7e1F_8.mp4`
+- Cuts JSON: `marketing-engine/00-research/reference-videos/measure/eMnyT7e1F_8.cuts.json`
+- Poster: `marketing-engine/00-research/reference-videos/gallery/eMnyT7e1F_8.jpg` (frame at 1.0 s)
+- Preview: `marketing-engine/00-research/reference-videos/gallery/eMnyT7e1F_8.preview.mp4` (0-60 s: hook, speaker swaps, Like sticker, tightest cut density; 540p)

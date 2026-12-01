@@ -13,6 +13,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import Iterator
 
+from . import envsafe
 from .data import Store, default_store, utc_now
 from .manifest import new_run_id
 from .secrets_scan import redact
@@ -90,6 +91,18 @@ def run(pipeline: str, step: str, **kw) -> Iterator[RunHandle]:
 
 
 # ---- HG4 host audit --------------------------------------------------------------------------
+def _before(created, day: str) -> bool:
+    """True only for a valid ISO timestamp earlier than `day` (YYYY-MM-DD, UTC). Missing or malformed is False."""
+    from datetime import datetime, timezone
+    try:
+        t = datetime.fromisoformat(str(created).replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if t.tzinfo is None:
+        return False
+    return t < datetime.fromisoformat(day).replace(tzinfo=timezone.utc)
+
+
 def host_audit(store: Store | None = None) -> dict:
     """Audit every model_call row (live and rehearsal). `ok` is true only when nothing is wrong."""
     from . import models
@@ -107,6 +120,9 @@ def host_audit(store: Store | None = None) -> dict:
         for h in hosts:
             host_counts[h] = host_counts.get(h, 0) + 1
             why = models.host_problem(h)
+            retired = envsafe.retired_since(h)
+            if why and retired and _before(row.get("created_at"), retired):
+                why = None  # allowed when the call was made; retired since
             if why:
                 violations.append({"id": row["id"], "host": h, "problem": why})
         env = row.get("env_report") or {}

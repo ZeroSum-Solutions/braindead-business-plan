@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.170.0
 --------
-workdir: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+workdir: marketing-engine
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -26,7 +26,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py /Users/zero-suminc./.codex/skills/superpowers/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py /Users/zerosum1/.codex/skills/superpowers/using-superpowers/SKILL.md' in marketing-engine
  exited 1 in 495ms:
 Traceback (most recent call last):
   File "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py", line 35, in <module>
@@ -35,7 +35,7 @@ Traceback (most recent call last):
   File "/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py", line 23, in lines
     with open(p, encoding="utf-8", errors="replace") as fh:
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/Users/zero-suminc./.codex/skills/superpowers/using-superpowers/SKILL.md'
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/zerosum1/.codex/skills/superpowers/using-superpowers/SKILL.md'
 
 hook: PreToolUse
 hook: PreToolUse
@@ -52,11 +52,11 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la . .. 08-audit/checks 03-pipelines/verify' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la . .. 08-audit/checks 03-pipelines/verify' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py /Users/zero-suminc./.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py /Users/zerosum1/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md' in marketing-engine
  succeeded in 678ms:
 .:
 total 24
@@ -75,7 +75,7 @@ drwxr-xr-x@  9 zero-suminc.  staff   288 Nov 20 00:12 07-outputs
 drwxr-xr-x@ 10 zero-suminc.  staff   320 Nov 19 21:12 08-audit
 drwxr-xr-x@  9 zero-suminc.  staff   288 Nov 20 00:09 09-mausbot
 -rw-r--r--@  1 zero-suminc.  staff  8048 Nov 20 00:23 README.md
-lrwxr-xr-x@  1 zero-suminc.  staff    70 Nov 19 02:25 assets -> /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets
+lrwxr-xr-x@  1 zero-suminc.  staff    70 Nov 19 02:25 assets -> marketing-engine/assets
 drwxr-xr-x@  5 zero-suminc.  staff   160 Nov 19 04:30 bin
 drwxr-xr-x@ 34 zero-suminc.  staff  1088 Nov 19 23:00 data
 
@@ -513,7 +513,7 @@ drwxr-xr-x@ 50 zero-suminc.  staff   1600 Nov 20 00:32 reviews
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'git config --get remote.origin.url' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'git config --get remote.origin.url' in marketing-engine
  succeeded in 18ms:
 git@github.com:ZeroSum-Solutions/zs-agent-business.git
 
@@ -604,19 +604,19 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py ../BRIEF.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py ../BRIEF.md' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py /Users/zero-suminc./.codex/skills/karpathy-guidelines/SKILL.md' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py /Users/zerosum1/.codex/skills/karpathy-guidelines/SKILL.md' in marketing-engine
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/verify/ctx.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/verify/ctx.py' in marketing-engine
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la 03-pipelines/verify/tests 03-pipelines/tests 08-audit 02-stack 03-pipelines/_lib 08-audit/acceptance-01/openmausbot/receipts' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 03-pipelines/verify/tests 03-pipelines/tests 08-audit 02-stack 03-pipelines/_lib 08-audit/acceptance-01/openmausbot/receipts' in marketing-engine
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'HG4|billing|billed|Anthropic|OpenAI' 01-plan/RUBRIC.md 08-audit/findings.jsonl" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'HG4|billing|billed|Anthropic|OpenAI' 01-plan/RUBRIC.md 08-audit/findings.jsonl" in marketing-engine
  exited 1 in 337ms:
 ls: 03-pipelines/tests: No such file or directory
 02-stack:
@@ -1187,7 +1187,7 @@ drwxr-xr-x@ 7 zero-suminc.  staff   224 Nov 19 04:17 ..
 
  succeeded in 1315ms:
 01-plan/RUBRIC.md:27:| HG4 | No billed API | No BILLED use of `api.anthropic.com` or `api.openai.com`: no API key and no metered call. Subscription CLI routes (`claude -p`, `codex exec`, the loopback proxies) are allowed. Every model call used an allow-listed route. `ANTHROPIC_API_KEY` absent from every child environment. | `A/checks/HG4.json`, `data/runs.jsonl` | CMD (host log audit) |
-01-plan/RUBRIC.md:128:| K1 | 2 | The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled 
+01-plan/RUBRIC.md:128:| K1 | 2 | The pilot runs from `/Users/zerosum1/projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, "Ask every time" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled 
 08-audit/findings.jsonl:114:{"fix":"New `stills/procs.py`: `run` uses `envsafe.tool_env()`, `clean_run` uses `envsafe.clean_env` with only the named keep list and returns the real sanitation report. Every subprocess in stills (ffmpeg, ffprobe, curl, tesseract, agent-browser, higgsfield, jev-decide) goes through it; callers may not pas","id":"P07-B3","package":"P07","severity":"BLOCK","source":"08-audit/reviews/P07-fixes.md",
 08-audit/findings.jsonl:135:{"fix":"All checks go through `procs` (cleaned env). `tick.post_request` was also moved to `procs.run`.","id":"P08-B5","package":"P08","severity":"BLOCK","source":"08-audit/reviews/P08-fixes.md","status":"fixed","title":"`checks.py:199` HG7 OCR ran ffmpeg and tesseract with the inherited environment (HG4).","verdict":"Real."}
 08-audit/findings.jsonl:236:{"fix":"`evaluate(obs, strict)` is pure and checks 29 conditions: wrapper path, 4 allowed instance variables with no billing prefix, no other instance with a billing variable, token cap bound, audit path, exactly one MCP server (command, args, envKeys) in API and config file, QA deny of all 3 send tools, cl","id":"P12-B4","package":"P12","severity":"BLOCK","source":"08-audit/reviews/P12-fixes.md",
@@ -1299,15 +1299,15 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/findings.jsonl 625 637' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/findings.jsonl 625 637' in marketing-engine
 exec
-/bin/zsh -lc 'ls -la 08-audit/gate-tests 03-pipelines/_lib/tests' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 08-audit/gate-tests 03-pipelines/_lib/tests' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/models.py 1 260' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/models.py 1 260' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/findings.jsonl 450 470' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/findings.jsonl 450 470' in marketing-engine
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
@@ -1349,9 +1349,9 @@ drwxr-xr-x@ 19 zero-suminc.  staff   608 Nov 20 01:02 fixes
 -rw-r--r--@  1 zero-suminc.  staff  7903 Nov 20 00:25 gatelib.py
 
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'HG4|_network_part|_py_hits|_config_part|_dests' 03-pipelines/verify/tests/test_verify.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'HG4|_network_part|_py_hits|_config_part|_dests' 03-pipelines/verify/tests/test_verify.py" in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/verify/ctx.py 234 345' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/verify/ctx.py 234 345' in marketing-engine
  succeeded in 582ms:
    625  {"file":"03-pipelines/verify/daylib.py","fix":"capmeasure.py measures safe zone, font, contrast and onset from the final.","id":"P13S-B8","package":"P13S","severity":"BLOCK","source":"08-audit/reviews/P13-sol.md; 08-audit/reviews/P13-fixes.md","status":"fixed","title":"QC trusts producer pass fields","verdict":"Real"}
    626  {"file":"03-pipelines/verify/checklib.py","fix":"_judge_from_ballot validates six dimensions, bounds, forced ranking and citations; pack authenticated by ledger.","id":"P13S-B9","package":"P13S","severity":"BLOCK","source":"08-audit/reviews/P13-sol.md; 08-audit/reviews/P13-fixes.md","status":"fixed","title":"Ballot recomputation skips schema","verdict":"Real"}
@@ -1404,7 +1404,7 @@ exec
     11  children started: 84; any with a billing variable: 0
     12  
     13  Server process environment, names only (allowlist, no keys):
-    14  server command: al-strip-types server/openmausbot.ts serve --port 18899 --data-dir /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data --no-pair
+    14  server command: al-strip-types server/openmausbot.ts serve --port 18899 --data-dir /Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data --no-pair
     15  allowlist: HOME,LANG,LOGNAME,OMB_UPDATE_CHANNEL,PATH,SHELL,TMPDIR,USER
     16  
     17  Network: connections of the pilot's own process tree (the server, claude_capped.py and the claude child it starts),
@@ -1825,11 +1825,11 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la 08-audit/gate-tests 03-pipelines/_lib/tests' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 08-audit/gate-tests 03-pipelines/_lib/tests' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/verify/tests/test_verify.py 1040 1130' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/verify/tests/test_verify.py 1040 1130' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/acceptance-01/openmausbot/receipts/d-no-billing-key-no-api-traffic.txt' in marketing-engine
  succeeded in 870ms:
 03-pipelines/_lib/tests:
 total 184
@@ -1880,7 +1880,7 @@ drwxr-xr-x@ 19 zero-suminc.  staff   608 Nov 20 01:02 fixes
     11  children started: 84; any with a billing variable: 0
     12  
     13  Server process environment, names only (allowlist, no keys):
-    14  server command: al-strip-types server/openmausbot.ts serve --port 18899 --data-dir /Users/zero-suminc./.local/state/zs-agent-business/openmausbot-pilot/data --no-pair
+    14  server command: al-strip-types server/openmausbot.ts serve --port 18899 --data-dir /Users/zerosum1/.local/state/zs-agent-business/openmausbot-pilot/data --no-pair
     15  allowlist: HOME,LANG,LOGNAME,OMB_UPDATE_CHANNEL,PATH,SHELL,TMPDIR,USER
     16  
     17  Network: connections of the pilot's own process tree (the server, claude_capped.py and the claude child it starts),
@@ -2018,13 +2018,13 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 01-plan/RUBRIC.md 1 38' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 01-plan/RUBRIC.md 1 38' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/envsafe.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/envsafe.py' in marketing-engine
 exec
-/bin/zsh -lc 'ls -la 08-audit/gate-tests/fixes' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 08-audit/gate-tests/fixes' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/models.py 350 450' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/models.py 350 450' in marketing-engine
  succeeded in 289ms:
 total 400
 drwxr-xr-x@ 19 zero-suminc.  staff    608 Nov 20 01:02 .
@@ -2053,7 +2053,7 @@ drwxr-xr-x@  4 zero-suminc.  staff    128 Nov 19 22:50 __pycache__
      3  100 points. **Pass mark 98.** Nine hard gates must also be green. No open BLOCK finding.
      4  Date: 2026-11-19. Merged from `spec-fable.md` (A1-J4) and `spec-astra.md` (R01-R15). Spec: `SPEC.md`.
      5  
-     6  Paths are relative to `ME=/Users/zero-suminc./projects/zs-agent-business/marketing-engine`.
+     6  Paths are relative to `ME=marketing-engine`.
      7  `O` = `07-outputs/acceptance-01`. `A` = `08-audit/acceptance-01`.
      8  
      9  ## How scoring works
@@ -2261,15 +2261,15 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/gate-tests/fixes/test_hg4_acceptance.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/gate-tests/fixes/test_hg4_acceptance.py' in marketing-engine
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/models.py 305 354' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/models.py 305 354' in marketing-engine
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'HG4|capture|deny-list|network|launchd' 08-audit/gate-tests/fixes/test_p02_review_fixes.py 03-pipelines/verify/tests/test_verify.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'HG4|capture|deny-list|network|launchd' 08-audit/gate-tests/fixes/test_p02_review_fixes.py 03-pipelines/verify/tests/test_verify.py" in marketing-engine
  succeeded in 2071ms:
    305      dur = round(time.monotonic() - t0, 3)
    306      ok = err is None
@@ -2531,13 +2531,13 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'ls -la 02-stack/launchd bin' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'ls -la 02-stack/launchd bin' in marketing-engine
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/verify/checklib.py 1 90' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/verify/checklib.py 1 90' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py /Users/zero-suminc./.codex/skills/typesafe-jev/SKILL.md 1 190' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py /Users/zerosum1/.codex/skills/typesafe-jev/SKILL.md 1 190' in marketing-engine
  succeeded in 338ms:
 02-stack/launchd:
 total 80
@@ -2564,7 +2564,7 @@ drwxr-xr-x@  3 zero-suminc.  staff    96 Nov 19 04:30 __pycache__
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'def.*audit|models_audit|def.*models|model_calls|violations' 03-pipelines/_lib/builtin_cli.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'def.*audit|models_audit|def.*models|model_calls|violations' 03-pipelines/_lib/builtin_cli.py" in marketing-engine
  succeeded in 824ms:
      1  ---
      2  name: typesafe-jev
@@ -2607,7 +2607,7 @@ exec
     39  
     40  In Claude Code the tool is `mcp__mishmash-jev__jev_evaluate` (load it with ToolSearch if deferred). In Codex, discover `mcp__mishmash_jev__jev_evaluate` and `mcp__mishmash_jev__jev_list_models`. In Antigravity (`agy`), the server is `mishmash-jev` in `~/.gemini/config/mcp_config.json` (added 2026-10-13). Other harnesses may expose the same suffixes under another server name. The local server ID is `mishmash-jev`; retain this compatibility name.
     41  
-    42  The adapter at `/Users/zero-suminc./projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
+    42  The adapter at `/Users/zerosum1/projects/tools/dsh-jev-mcp/bridge.mjs` resolves credentials through ZS Vault. Call the MCP tools without handling the key. Each evaluation makes one billable TypeSafe request: input tokens only, about $0.042 per million, so cost is not a reason to skip it. Limits per request: 64k tokens total, 32k for state plus the longest question. Local limits: 32 questions, 96 KB serialized JSON, 20-second API timeout. The byte limit does not prove compliance with provider token limits.
     43  
     44  ## Shape the judgment
     45  
@@ -2758,7 +2758,7 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/builtin_cli.py 125 145' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/builtin_cli.py 125 145' in marketing-engine
 exec
 /bin/zsh -lc "python3 -B - <<'PY'
 import subprocess, sys
@@ -2782,14 +2782,14 @@ probes = {
 }
 for name, src in probes.items():
  print(name + ': scanner_hits=' + str(len(m._py_hits(src))))
-PY" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+PY" in marketing-engine
 hook: PreToolUse Completed
 hook: PreToolUse Completed
  exited 1 in 156ms:
 zsh:1: can't create temp file for here document: operation not permitted
 
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'def audit|def .*audit|model_calls|host_problem' 03-pipelines/_lib/schema.py 03-pipelines/_lib/data.py 03-pipelines/_lib/runlog.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'def audit|def .*audit|model_calls|host_problem' 03-pipelines/_lib/schema.py 03-pipelines/_lib/data.py 03-pipelines/_lib/runlog.py" in marketing-engine
  succeeded in 862ms:
    125      return 0 if rep.ok else 1
    126  
@@ -2824,7 +2824,7 @@ exec
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 02-stack/launchd/com.zs.zab.engine.verify.plist' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 02-stack/launchd/com.zs.zab.engine.verify.plist' in marketing-engine
  succeeded in 1476ms:
      1  <?xml version="1.0" encoding="UTF-8"?>
      2  <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -2953,7 +2953,7 @@ run_case('\\''shell_exact_flag_control'\\'', lambda c: shell_case(c,'\\''-c'\\''
 run_case('\\''zero_connection_records'\\'', lambda c: setattr(c,'\\''connections'\\'',[]))
 run_case('\\''child_outside_capture_window'\\'', lambda c: c.child.update({'\\''at'\\'':'\\''2026-11-21T12:00:00+00:00'\\''}))
 run_case('\\''stale_unrelated_window'\\'', lambda c: c.capture.update({'\\''started_at'\\'':'\\''2000-01-01T12:00:00+00:00'\\'','\\''ended_at'\\'':'\\''2000-01-01T12:00:10+00:00'\\''}))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 1555ms:
 clean_control: passed=True, failed_parts=0
 sdk_alias: passed=True, failed_parts=0
@@ -2973,13 +2973,13 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/runlog.py 90 125' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/runlog.py 90 125' in marketing-engine
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 -B -c 'import importlib.util; print({n: (s.origin if (s := importlib.util.find_spec(n)) else None) for n in (\"openai\", \"anthropic\", \"pytest\")})'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 -B -c 'import importlib.util; print({n: (s.origin if (s := importlib.util.find_spec(n)) else None) for n in (\"openai\", \"anthropic\", \"pytest\")})'" in marketing-engine
  succeeded in 258ms:
-{'openai': None, 'anthropic': None, 'pytest': '/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pytest/__init__.py'}
+{'openai': None, 'anthropic': None, 'pytest': '/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pytest/__init__.py'}
 
  succeeded in 1234ms:
     90  
@@ -3092,7 +3092,7 @@ run_case('\\''stale_unrelated_window'\\'', lambda c: c.capture.update({'\\''star
 run_case('\\''safe_locals_in_separate_functions'\\'', lambda c: setattr(c,'\\''code'\\'','\\''HOST_DENY = (\"api.openai.com\",)\\ndef policy_check():\\n    for host in HOST_DENY:\\n        blocked.add(host)\\ndef safe_proxy_probe():\\n    host = \"http://127.0.0.1:11455\"\\n    return requests.get(host)\\n'\\''))
 run_case('\\''safe_reassignment'\\'', lambda c: setattr(c,'\\''code'\\'','\\''HOST_DENY = (\"api.openai.com\",)\\nhost = HOST_DENY[0]\\nhost = \"http://127.0.0.1:11455\"\\nrequests.get(host)\\n'\\''))
 run_case('\\''billed_peer_control'\\'', lambda c: setattr(c,'\\''connections'\\'',['\\''claude[42] 127.0.0.1:1234->192.0.2.1:443 (ESTABLISHED)'\\'']) or c.child.update({'\\''billing'\\'':{'\\''api_key_present'\\'':True,'\\''metered'\\'':True}}))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 2027ms:
 clean_control: passed=True, failed_parts=0
 sdk_alias: passed=True, failed_parts=0
@@ -3120,7 +3120,7 @@ p = subprocess.run(['\\''python3'\\'','\\''-B'\\'','\\''-m'\\'','\\''pytest'\\''
 print('\\''acceptance_test_exit='\\''+str(p.returncode))
 summaries = re.findall(r'\\''\\b\\d+ (?:passed|failed|errors?|skipped)(?:, \\d+ (?:passed|failed|errors?|skipped))* in [0-9.]+s'\\'',p.stdout)
 print('\\''summary='\\''+('\\'' | '\\''.join(summaries) if summaries else '\\''no test summary; '\\''+str(p.stdout.count('\\''ERROR'\\''))+'\\'' error markers'\\''))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 4469ms:
 acceptance_test_exit=1
 summary=no test summary; 0 error markers
@@ -3135,85 +3135,85 @@ reader = '\\''/private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be7
 p = subprocess.run(['\\''python3'\\'','\\''-B'\\'','\\''-m'\\'','\\''pytest'\\'','\\''-p'\\'','\\''no:cacheprovider'\\'','\\''08-audit/gate-tests/fixes/test_hg4_acceptance.py'\\'','\\''-q'\\''],capture_output=True,text=True)
 masked = subprocess.run(['\\''python3'\\'',reader,'\\''/dev/stdin'\\''],input=p.stdout+p.stderr,capture_output=True,text=True,check=True)
 print(masked.stdout)
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 5685ms:
      1  Traceback (most recent call last):
      2    File "<frozen runpy>", line 198, in _run_module_as_main
      3    File "<frozen runpy>", line 88, in _run_code
-     4    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pytest/__main__.py", line 9, in <module>
+     4    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pytest/__main__.py", line 9, in <module>
      5      raise SystemExit(_console_main())
      6                       ^^^^^^^^^^^^^^^
-     7    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/config/__init__.py", line 253, in _console_main
+     7    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/config/__init__.py", line 253, in _console_main
      8      code = _main(prog=_get_prog_name(sys.argv))
      9             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    10    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/config/__init__.py", line 223, in _main
+    10    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/config/__init__.py", line 223, in _main
     11      config = _prepareconfig(new_args, plugins, prog=prog)
     12               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    13    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/config/__init__.py", line 410, in _prepareconfig
+    13    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/config/__init__.py", line 410, in _prepareconfig
     14      config: Config = pluginmanager.hook.pytest_cmdline_parse(
     15                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    16    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_hooks.py", line 512, in __call__
+    16    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_hooks.py", line 512, in __call__
     17      return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
     18             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    19    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    19    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_manager.py", line 120, in _hookexec
     20      return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
     21             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    22    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_callers.py", line 167, in _multicall
+    22    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_callers.py", line 167, in _multicall
     23      raise exception
-    24    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
+    24    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
     25      teardown.throw(exception)
-    26    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/helpconfig.py", line 124, in pytest_cmdline_parse
+    26    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/helpconfig.py", line 124, in pytest_cmdline_parse
     27      config = yield
     28               ^^^^^
-    29    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_callers.py", line 121, in _multicall
+    29    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_callers.py", line 121, in _multicall
     30      res = hook_impl.function(*args)
     31            ^^^^^^^^^^^^^^^^^^^^^^^^^
-    32    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/config/__init__.py", line 1232, in pytest_cmdline_parse
+    32    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/config/__init__.py", line 1232, in pytest_cmdline_parse
     33      self.parse(args)
-    34    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/config/__init__.py", line 1605, in parse
+    34    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/config/__init__.py", line 1605, in parse
     35      self.hook.pytest_load_initial_conftests(
-    36    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_hooks.py", line 512, in __call__
+    36    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_hooks.py", line 512, in __call__
     37      return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
     38             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    39    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    39    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_manager.py", line 120, in _hookexec
     40      return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
     41             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    42    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_callers.py", line 167, in _multicall
+    42    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_callers.py", line 167, in _multicall
     43      raise exception
-    44    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
+    44    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
     45      teardown.throw(exception)
-    46    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/warnings.py", line 129, in pytest_load_initial_conftests
+    46    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/warnings.py", line 129, in pytest_load_initial_conftests
     47      return (yield)
     48              ^^^^^
-    49    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_callers.py", line 116, in _multicall
+    49    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/pluggy/_callers.py", line 116, in _multicall
     50      next(function_gen)  # first yield
     51      ^^^^^^^^^^^^^^^^^^
-    52    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/capture.py", line 170, in pytest_load_initial_conftests
+    52    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/capture.py", line 170, in pytest_load_initial_conftests
     53      capman.start_global_capturing()
-    54    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/capture.py", line 773, in start_global_capturing
+    54    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/capture.py", line 773, in start_global_capturing
     55      self._global_capturing = _get_multicapture(self._method)
     56                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    57    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/capture.py", line 714, in _get_multicapture
+    57    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/capture.py", line 714, in _get_multicapture
     58      return MultiCapture(in_=FDCapture(0), out=FDCapture(1), err=FDCapture(2))
     59                                                ^^^^^^^^^^^^
-    60    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/capture.py", line 493, in __init__
+    60    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/site-packages/_pytest/capture.py", line 493, in __init__
     61      TemporaryFile(buffering=0),
     62      ^^^^^^^^^^^^^^^^^^^^^^^^^^
-    63    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 631, in TemporaryFile
+    63    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 631, in TemporaryFile
     64      prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
     65                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    66    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+    66    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 126, in _sanitize_params
     67      dir = gettempdir()
     68            ^^^^^^^^^^^^
-    69    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
+    69    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 315, in gettempdir
     70      return _os.fsdecode(_gettempdir())
     71                          ^^^^^^^^^^^^^
-    72    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
+    72    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 308, in _gettempdir
     73      tempdir = _get_default_tempdir()
     74                ^^^^^^^^^^^^^^^^^^^^^^
-    75    File "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+    75    File "/Users/zerosum1/.local/share/mise/installs/python/3.12.13/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
     76      raise FileNotFoundError(_errno.ENOENT,
-    77  FileNotFoundError: [Errno 2] No usable temporary directory found in ['/tmp', '/tmp', '/var/tmp', '/usr/tmp', '/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine']
+    77  FileNotFoundError: [Errno 2] No usable temporary directory found in ['/tmp', '/tmp', '/var/tmp', '/usr/tmp', 'marketing-engine']
 
 
 hook: PreToolUse
@@ -3221,7 +3221,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'def cmd_json|def test|HG4' 03-pipelines/verify/checklib.py 08-audit/gate-tests/fixes/test_hg4_acceptance.py" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc "python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py --grep 'def cmd_json|def test|HG4' 03-pipelines/verify/checklib.py 08-audit/gate-tests/fixes/test_hg4_acceptance.py" in marketing-engine
  succeeded in 1493ms:
 03-pipelines/verify/checklib.py:163:def cmd_json(cmd):
 03-pipelines/verify/checklib.py:266:def tests_part(ctx, name: str, pipeline: str, *, min_tests: int = 1) -> tuple[str, bool, str]:
@@ -3326,7 +3326,7 @@ run_case('\\''stale_unrelated_window'\\'', lambda c: c.capture.update({'\\''star
 run_case('\\''policy_dictionary_lookup'\\'', lambda c: setattr(c,'\\''code'\\'','\\''HOST_DENY = (\"api.openai.com\",)\\nstatistics = {}\\nstatistics.get(HOST_DENY[0], 0)\\n'\\''))
 run_case('\\''sdk_alias_with_request'\\'', lambda c: setattr(c,'\\''code'\\'','\\''from openai import OpenAI as Client\\nclient = Client(api_key=[REDACTED_SECRET]"example\", input=\"hello\")\\n'\\''))
 run_case('\\''sdk_none_with_request'\\'', lambda c: setattr(c,'\\''code'\\'','\\''from openai import OpenAI\\nclient = OpenAI(base_url=None, api_key=[REDACTED_SECRET]"example\", input=\"hello\")\\n'\\''))
-'" in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+'" in marketing-engine
  succeeded in 2821ms:
 clean_control: passed=True, failed_parts=0
 sdk_alias: passed=True, failed_parts=0
@@ -3357,11 +3357,11 @@ hook: PreToolUse Completed
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 221 243' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 221 243' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 175 218' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 175 218' in marketing-engine
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 78 103' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 08-audit/checks/HG4.py 78 103' in marketing-engine
  succeeded in 1259ms:
     78      # Aliases, indexed values and loop variables must not hide a policy collection's use as a destination.
     79      assignments += [([t.id for t in ast.walk(n.target) if isinstance(t, ast.Name)], n.iter)
@@ -3468,11 +3468,11 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/builtin_cli.py 1 65' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/builtin_cli.py 1 65' in marketing-engine
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/data.py 1 160' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'python3 /private/tmp/claude-501/-Users-zero-suminc-/61490852-f98b-4e49-be77-460724862f24/scratchpad/fixloop2/safe-read.py 03-pipelines/_lib/data.py 1 160' in marketing-engine
  succeeded in 1867ms:
      1  """Built-in `engine` subcommands: db, data, manifest, models, assets, budget, scan, pipelines, test.
      2  
@@ -3707,7 +3707,7 @@ hook: PreToolUse
 hook: PreToolUse Completed
 hook: PreToolUse Completed
 exec
-/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG4.py' in /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine
+/bin/zsh -lc 'shasum -a 256 08-audit/checks/HG4.py' in marketing-engine
  succeeded in 272ms:
 277e251caadd7808e9fccde8cfc01b07e0a9a386461a4cdd81abe87a41d4f1e7  08-audit/checks/HG4.py
 

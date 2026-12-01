@@ -1,0 +1,29 @@
+[
+ {
+  "created_at": "2026-11-27T05:42:33.491388Z",
+  "display_name": "Nano Banana Pro",
+  "id": "a38cd54c-dd6d-43c9-82af-f9b047201c4b",
+  "job_type": "nano_banana_pro",
+  "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_054233_a38cd54c-dd6d-43c9-82af-f9b047201c4b_min.webp",
+  "params": {
+   "application": null,
+   "aspect_ratio": "1:1",
+   "batch_size": 1,
+   "height": 2048,
+   "input_image": null,
+   "input_images": [
+    {
+     "id": "fb534508-1824-47a9-9359-9a17daf993ce",
+     "type": "media_input",
+     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/fb534508-1824-47a9-9359-9a17daf993ce.png"
+    }
+   ],
+   "prompt": "Match ONLY the render style, materials and lighting of the reference image. Do NOT copy the reference helmet, species or face: a different character with a clearly different helmet. No orange light anywhere. soft 3D animated companion character, premium plush vinyl toy look, matte clay-like fur, soft studio key light. Head and shoulders centred, three-quarter view, white space suit collar. Pure solid black background, no gradient, no stars, no text, no logo. Bold simple silhouette that reads at 24px avatar size. Strong readable facial expression. Character: LOOP, the marketer: a white-handed GIBBON, the loud singer of the forest, pale cream fur ringing a dark small face. Helmet: a minimal open-face helmet made of one thin white halo ring with a clear curved face shield, very light and airy. Expression: joyful, mouth open in a round 'ooo' mid-song, eyes bright, like calling out an announcement.",
+   "resolution": "2k",
+   "surface": null,
+   "width": 2048
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_054233_a38cd54c-dd6d-43c9-82af-f9b047201c4b.png",
+  "status": "completed"
+ }
+]

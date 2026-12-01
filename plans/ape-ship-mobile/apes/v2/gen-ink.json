@@ -1,0 +1,29 @@
+[
+ {
+  "created_at": "2026-11-27T05:37:04.946871Z",
+  "display_name": "Nano Banana Pro",
+  "id": "f93a1d14-97b2-4520-8f9b-f32f5bad7d8b",
+  "job_type": "nano_banana_pro",
+  "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_053704_f93a1d14-97b2-4520-8f9b-f32f5bad7d8b_min.webp",
+  "params": {
+   "application": null,
+   "aspect_ratio": "1:1",
+   "batch_size": 1,
+   "height": 2048,
+   "input_image": null,
+   "input_images": [
+    {
+     "id": "27390e0b-aa3b-4eb0-a966-59da888ce989",
+     "type": "media_input",
+     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/27390e0b-aa3b-4eb0-a966-59da888ce989.png"
+    }
+   ],
+   "prompt": "Match ONLY the render style, materials and lighting of the reference image: soft 3D animated companion character, premium plush vinyl toy look, matte clay-like fur, soft studio key light. Do NOT copy the reference helmet, species or face: this is a different character with a clearly different helmet. Head and shoulders centred, three-quarter view, lovable and friendly, white space suit collar. Pure solid black background, no gradient, no stars, no text, no logo, no orange light. Bold simple silhouette that reads at 24px avatar size. Character: INK, the brand designer: a young ORANGUTAN with long shaggy auburn-orange hair and wide cheek pads. Helmet: a tall vertical oval glass dome with a thick white ribbed collar ring, hair filling the top of the dome. A tiny white pencil tucked in the collar. Dreamy creative half-smile.",
+   "resolution": "2k",
+   "surface": null,
+   "width": 2048
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_053704_f93a1d14-97b2-4520-8f9b-f32f5bad7d8b.png",
+  "status": "completed"
+ }
+]

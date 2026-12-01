@@ -30,9 +30,9 @@ Snapshots
   ◇ disabled
 
 ◇  Check passed
-Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/checklist-reveal/.hyperframes/artifacts/checks/71ec99ac-8fd2-419a-99b4-3e3b8a283489.json
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/checklist-reveal/.hyperframes/artifacts/checks/d8ec56f2-2d02-46a5-8fd8-f4b1a13dba45.json
 Revision: none (unversioned)
-[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/checklist-reveal/.hyperframes/artifacts/checks/71ec99ac-8fd2-419a-99b4-3e3b8a283489.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/checklist-reveal/.hyperframes/artifacts/checks/d8ec56f2-2d02-46a5-8fd8-f4b1a13dba45.json when the check ends, unless a warning says it could not be saved
 [hyperframes] check: starting Chrome
 [hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
 [hyperframes] check: loading the page
@@ -124,11 +124,11 @@ Snapshots
   ◇ disabled
 
 ◇  Check passed
-Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/counter/.hyperframes/artifacts/checks/71a10a27-81b4-4ba9-858f-c476a275e286.json
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/counter/.hyperframes/artifacts/checks/15d4804b-92dd-418b-bfc6-db0ad0c6ea84.json
 Revision: none (unversioned)
-[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/counter/.hyperframes/artifacts/checks/71a10a27-81b4-4ba9-858f-c476a275e286.json when the check ends, unless a warning says it could not be saved
-[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/counter/.hyperframes/artifacts/checks/15d4804b-92dd-418b-bfc6-db0ad0c6ea84.json when the check ends, unless a warning says it could not be saved
 [hyperframes] check: starting Chrome
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
 [hyperframes] check: loading the page
 [hyperframes] check: waiting for the page to be ready
 [hyperframes] check: checking samples
@@ -205,9 +205,9 @@ Snapshots
   ◇ disabled
 
 ◇  Check passed
-Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/day-label/.hyperframes/artifacts/checks/7a33e249-6b4c-447d-9d45-1d0e6b510b8e.json
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/day-label/.hyperframes/artifacts/checks/6a7d96de-279a-463a-994b-7b2c289c4a83.json
 Revision: none (unversioned)
-[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/day-label/.hyperframes/artifacts/checks/7a33e249-6b4c-447d-9d45-1d0e6b510b8e.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/day-label/.hyperframes/artifacts/checks/6a7d96de-279a-463a-994b-7b2c289c4a83.json when the check ends, unless a warning says it could not be saved
 [hyperframes] check: starting Chrome
 [hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
 [hyperframes] check: loading the page
@@ -286,9 +286,9 @@ Snapshots
   ◇ disabled
 
 ◇  Check passed
-Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/end-question/.hyperframes/artifacts/checks/0b1c4d34-2950-4102-b728-766d5b5dc5c6.json
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/end-question/.hyperframes/artifacts/checks/4a569fed-97eb-48f7-8199-3c67be4948f4.json
 Revision: none (unversioned)
-[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/end-question/.hyperframes/artifacts/checks/0b1c4d34-2950-4102-b728-766d5b5dc5c6.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/end-question/.hyperframes/artifacts/checks/4a569fed-97eb-48f7-8199-3c67be4948f4.json when the check ends, unless a warning says it could not be saved
 [hyperframes] check: starting Chrome
 [hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
 [hyperframes] check: loading the page
@@ -376,9 +376,9 @@ Snapshots
   ◇ disabled
 
 ◇  Check passed
-Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/hook-title/.hyperframes/artifacts/checks/e54e5a30-7def-42a2-9b38-d173f04e9718.json
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/hook-title/.hyperframes/artifacts/checks/2fb3e7f3-eda9-49be-9acb-b576b6e6053f.json
 Revision: none (unversioned)
-[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/hook-title/.hyperframes/artifacts/checks/e54e5a30-7def-42a2-9b38-d173f04e9718.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/hook-title/.hyperframes/artifacts/checks/2fb3e7f3-eda9-49be-9acb-b576b6e6053f.json when the check ends, unless a warning says it could not be saved
 [hyperframes] check: starting Chrome
 [hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
 [hyperframes] check: loading the page
@@ -457,11 +457,10 @@ Snapshots
   ◇ disabled
 
 ◇  Check passed
-Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/lower-third/.hyperframes/artifacts/checks/d32b12c7-7ee7-41be-b39f-5d5567bd7af2.json
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/lower-third/.hyperframes/artifacts/checks/6fb285a2-ea56-4bba-b75c-1edb7324129e.json
 Revision: none (unversioned)
-[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/lower-third/.hyperframes/artifacts/checks/d32b12c7-7ee7-41be-b39f-5d5567bd7af2.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/lower-third/.hyperframes/artifacts/checks/6fb285a2-ea56-4bba-b75c-1edb7324129e.json when the check ends, unless a warning says it could not be saved
 [hyperframes] check: starting Chrome
-[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
 [hyperframes] check: loading the page
 [hyperframes] check: waiting for the page to be ready
 [hyperframes] check: checking samples
@@ -513,6 +512,96 @@ Revision: none (unversioned)
 [hyperframes] check: analyze 1/3
 [hyperframes] check: analyze 2/3
 
+===== match-push: PASS (exit 0, 0 errors, 0 warnings)
+◆  Checking match-push
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 5/5 text checks pass WCAG AA
+
+Craft
+  ◇ 0 errors, 0 warnings
+
+Audio
+  ℹ audio_none: The film has no sound: no clip in it plays audio.
+    index.html [data-composition-id] t=0s
+  0 error(s), 0 warning(s), 1 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/match-push/.hyperframes/artifacts/checks/9e4e7bc2-befe-4ef9-b751-2dd3f5b15ccb.json
+Revision: none (unversioned)
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/match-push/.hyperframes/artifacts/checks/9e4e7bc2-befe-4ef9-b751-2dd3f5b15ccb.json when the check ends, unless a warning says it could not be saved
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: starting Chrome
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/32
+[hyperframes] check: craft 2/32
+[hyperframes] check: craft 3/32
+[hyperframes] check: craft 4/32
+[hyperframes] check: craft 5/32
+[hyperframes] check: craft 6/32
+[hyperframes] check: craft 7/32
+[hyperframes] check: craft 8/32
+[hyperframes] check: craft 9/32
+[hyperframes] check: craft 10/32
+[hyperframes] check: craft 11/32
+[hyperframes] check: craft 12/32
+[hyperframes] check: craft 13/32
+[hyperframes] check: craft 14/32
+[hyperframes] check: craft 15/32
+[hyperframes] check: craft 16/32
+[hyperframes] check: craft 17/32
+[hyperframes] check: craft 18/32
+[hyperframes] check: craft 19/32
+[hyperframes] check: craft 20/32
+[hyperframes] check: craft 21/32
+[hyperframes] check: craft 22/32
+[hyperframes] check: craft 23/32
+[hyperframes] check: craft 24/32
+[hyperframes] check: craft 25/32
+[hyperframes] check: craft 26/32
+[hyperframes] check: craft 27/32
+[hyperframes] check: craft 28/32
+[hyperframes] check: craft 29/32
+[hyperframes] check: craft 30/32
+[hyperframes] check: craft 31/32
+[hyperframes] check: craft 32/32
+[hyperframes] check: overlap 1/4
+[hyperframes] check: overlap 2/4
+[hyperframes] check: overlap 3/4
+[hyperframes] check: overlap 4/4
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+
 ===== name-reveal: PASS (exit 0, 0 errors, 0 warnings)
 ◆  Checking name-reveal
 
@@ -543,11 +632,11 @@ Snapshots
   ◇ disabled
 
 ◇  Check passed
-Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/name-reveal/.hyperframes/artifacts/checks/76e54f54-ec09-496a-9a76-4ce18f012d19.json
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/name-reveal/.hyperframes/artifacts/checks/96446f3f-c9cd-478d-948c-3568eef4580f.json
 Revision: none (unversioned)
-[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/name-reveal/.hyperframes/artifacts/checks/76e54f54-ec09-496a-9a76-4ce18f012d19.json when the check ends, unless a warning says it could not be saved
-[hyperframes] check: starting Chrome
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/name-reveal/.hyperframes/artifacts/checks/96446f3f-c9cd-478d-948c-3568eef4580f.json when the check ends, unless a warning says it could not be saved
 [hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: starting Chrome
 [hyperframes] check: loading the page
 [hyperframes] check: waiting for the page to be ready
 [hyperframes] check: checking samples
@@ -607,6 +696,105 @@ Revision: none (unversioned)
 [hyperframes] check: analyze 1/3
 [hyperframes] check: analyze 2/3
 
+===== presenter-split: PASS (exit 0, 0 errors, 0 warnings)
+◆  Checking presenter-split
+
+Lint
+  ◇ 0 errors, 0 warnings
+
+Runtime
+  ◇ 0 errors, 0 warnings
+
+Layout
+  ◇ 0 issues across 9 sample(s)
+
+Motion
+  ◇ 0 errors, 0 warnings
+
+Contrast
+  ◇ 10/10 text checks pass WCAG AA
+
+Craft
+  ◇ 0 errors, 0 warnings
+
+Audio
+  ℹ audio_none: The film has no sound: no clip in it plays audio.
+    index.html [data-composition-id] t=0s
+  0 error(s), 0 warning(s), 1 info(s)
+
+Snapshots
+  ◇ disabled
+
+◇  Check passed
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/presenter-split/.hyperframes/artifacts/checks/eb8498bd-6c91-42d0-ab2d-a2a5c4cae5a2.json
+Revision: none (unversioned)
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/presenter-split/.hyperframes/artifacts/checks/eb8498bd-6c91-42d0-ab2d-a2a5c4cae5a2.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 1/40
+[hyperframes] check: craft 2/40
+[hyperframes] check: craft 3/40
+[hyperframes] check: craft 4/40
+[hyperframes] check: craft 5/40
+[hyperframes] check: craft 6/40
+[hyperframes] check: craft 7/40
+[hyperframes] check: craft 8/40
+[hyperframes] check: craft 9/40
+[hyperframes] check: craft 10/40
+[hyperframes] check: craft 11/40
+[hyperframes] check: craft 12/40
+[hyperframes] check: craft 13/40
+[hyperframes] check: craft 14/40
+[hyperframes] check: craft 15/40
+[hyperframes] check: craft 16/40
+[hyperframes] check: craft 17/40
+[hyperframes] check: craft 18/40
+[hyperframes] check: craft 19/40
+[hyperframes] check: craft 20/40
+[hyperframes] check: craft 21/40
+[hyperframes] check: craft 22/40
+[hyperframes] check: craft 23/40
+[hyperframes] check: craft 24/40
+[hyperframes] check: craft 25/40
+[hyperframes] check: craft 26/40
+[hyperframes] check: craft 27/40
+[hyperframes] check: craft 28/40
+[hyperframes] check: craft 29/40
+[hyperframes] check: craft 30/40
+[hyperframes] check: craft 31/40
+[hyperframes] check: craft 32/40
+[hyperframes] check: craft 33/40
+[hyperframes] check: craft 34/40
+[hyperframes] check: craft 35/40
+[hyperframes] check: craft 36/40
+[hyperframes] check: craft 37/40
+[hyperframes] check: craft 38/40
+[hyperframes] check: craft 39/40
+[hyperframes] check: craft 40/40
+[hyperframes] check: overlap 1/5
+[hyperframes] check: overlap 2/5
+[hyperframes] check: overlap 3/5
+[hyperframes] check: overlap 4/5
+[hyperframes] check: overlap 5/5
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+
 ===== quote-card: PASS (exit 0, 0 errors, 0 warnings)
 ◆  Checking quote-card
 
@@ -637,9 +825,9 @@ Snapshots
   ◇ disabled
 
 ◇  Check passed
-Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/quote-card/.hyperframes/artifacts/checks/daea8c44-3f42-448c-8ebd-d26fa4df15aa.json
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/quote-card/.hyperframes/artifacts/checks/c7661551-dbec-4616-8e73-0b255e6a055c.json
 Revision: none (unversioned)
-[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/quote-card/.hyperframes/artifacts/checks/daea8c44-3f42-448c-8ebd-d26fa4df15aa.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/quote-card/.hyperframes/artifacts/checks/c7661551-dbec-4616-8e73-0b255e6a055c.json when the check ends, unless a warning says it could not be saved
 [hyperframes] check: starting Chrome
 [hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
 [hyperframes] check: loading the page
@@ -727,9 +915,9 @@ Snapshots
   ◇ disabled
 
 ◇  Check passed
-Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/screen-frame-zoom/.hyperframes/artifacts/checks/50606da8-70a7-4d4d-8b2f-6bd4d0ecf72c.json
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/screen-frame-zoom/.hyperframes/artifacts/checks/eb6b66ef-3baa-4263-803d-57fc9b8aec9e.json
 Revision: none (unversioned)
-[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/screen-frame-zoom/.hyperframes/artifacts/checks/50606da8-70a7-4d4d-8b2f-6bd4d0ecf72c.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/screen-frame-zoom/.hyperframes/artifacts/checks/eb6b66ef-3baa-4263-803d-57fc9b8aec9e.json when the check ends, unless a warning says it could not be saved
 [hyperframes] check: starting Chrome
 [hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
 [hyperframes] check: loading the page
@@ -821,9 +1009,9 @@ Snapshots
   ◇ disabled
 
 ◇  Check passed
-Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/split-compare/.hyperframes/artifacts/checks/5dcc293c-31ac-4e34-a4c8-dcd18f4f65cf.json
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/split-compare/.hyperframes/artifacts/checks/e085a097-2553-45c9-b7a5-14e0eb98a08d.json
 Revision: none (unversioned)
-[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/split-compare/.hyperframes/artifacts/checks/5dcc293c-31ac-4e34-a4c8-dcd18f4f65cf.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/split-compare/.hyperframes/artifacts/checks/e085a097-2553-45c9-b7a5-14e0eb98a08d.json when the check ends, unless a warning says it could not be saved
 [hyperframes] check: starting Chrome
 [hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
 [hyperframes] check: loading the page
@@ -911,9 +1099,9 @@ Snapshots
   ◇ disabled
 
 ◇  Check passed
-Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/timeline/.hyperframes/artifacts/checks/377ed099-759d-4b02-9862-83e5f011bc21.json
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/timeline/.hyperframes/artifacts/checks/c2da0783-5358-4415-a3fa-8c5139ffb10f.json
 Revision: none (unversioned)
-[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/timeline/.hyperframes/artifacts/checks/377ed099-759d-4b02-9862-83e5f011bc21.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/timeline/.hyperframes/artifacts/checks/c2da0783-5358-4415-a3fa-8c5139ffb10f.json when the check ends, unless a warning says it could not be saved
 [hyperframes] check: starting Chrome
 [hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
 [hyperframes] check: loading the page
@@ -1010,9 +1198,9 @@ Snapshots
   ◇ disabled
 
 ◇  Check passed
-Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/word-caption/.hyperframes/artifacts/checks/4492dedf-f604-416a-888a-fbb759517162.json
+Report: /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/word-caption/.hyperframes/artifacts/checks/84a1a98a-bb95-4ccc-9ca9-86555cb66d2d.json
 Revision: none (unversioned)
-[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/word-caption/.hyperframes/artifacts/checks/4492dedf-f604-416a-888a-fbb759517162.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: the report is saved to /Users/zero-suminc./projects/zs-agent-business/marketing-engine/assets/generated/p05-motion-stage/word-caption/.hyperframes/artifacts/checks/84a1a98a-bb95-4ccc-9ca9-86555cb66d2d.json when the check ends, unless a warning says it could not be saved
 [hyperframes] check: starting Chrome
 [hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)")
 [hyperframes] check: loading the page

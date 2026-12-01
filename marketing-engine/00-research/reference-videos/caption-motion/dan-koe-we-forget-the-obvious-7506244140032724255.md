@@ -80,7 +80,7 @@ None. No cards, no icons, no arrows, no zoom, no transitions. The only "motion" 
 7. (Optional contrast) Use this as the **control version** for A/B tests: same footage with and without the standing title, or with one keyword in a second colour, to see if emphasis adds anything to a pure-caption format.
 
 ## Artefacts
-- Media: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/media/7506244140032724255.mp4`
-- Cuts JSON: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/7506244140032724255.cuts.json`
-- Poster: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/7506244140032724255.jpg` (frame at 1.0 s, 51 KB)
-- Preview: `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/gallery/7506244140032724255.preview.mp4` (whole video, 540x960, h264+aac, 1.6 MB)
+- Media: `marketing-engine/00-research/reference-videos/media/7506244140032724255.mp4`
+- Cuts JSON: `marketing-engine/00-research/reference-videos/measure/7506244140032724255.cuts.json`
+- Poster: `marketing-engine/00-research/reference-videos/gallery/7506244140032724255.jpg` (frame at 1.0 s, 51 KB)
+- Preview: `marketing-engine/00-research/reference-videos/gallery/7506244140032724255.preview.mp4` (whole video, 540x960, h264+aac, 1.6 MB)

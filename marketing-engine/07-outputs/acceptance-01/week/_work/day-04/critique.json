@@ -4,77 +4,58 @@
     "merged": {
       "accepted": [
         {
-          "applied_text": "0:11 Filming was planned for Monday, November 23",
-          "finding": "f3",
+          "applied_text": "So Monday is the only meeting on the calendar.",
+          "finding": "f1",
           "from": "sol"
         },
         {
-          "applied_text": "\"Alex directs\" was a joke. The plan was to film together, with no director and no glam.",
-          "finding": "f4",
+          "applied_text": "So Monday is the only meeting on the calendar.",
+          "finding": "f1",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "And we agreed to write a short note on our board every day: done, next, stuck.",
+          "finding": "f2",
           "from": "sol"
         },
         {
-          "applied_text": "\"Alex directs\" was a joke. The plan was to film together, with no director and no glam.",
+          "applied_text": "We also agreed to log decisions the same day.",
           "finding": "f5",
-          "from": "carbon"
-        },
-        {
-          "applied_text": "How would you film with no director?",
-          "finding": "f6",
           "from": "sol"
         },
         {
-          "applied_text": "How would you film with no director?",
-          "finding": "f3",
+          "applied_text": "We also agreed to log decisions the same day.",
+          "finding": "f2",
           "from": "carbon"
         },
         {
-          "applied_text": "We planned to film together.",
+          "applied_text": "Three friends building a company in public. Our November 17 decision: one Monday review, a short written note each day and decisions logged the same day. No Tuesday meetings.",
           "finding": "f7",
           "from": "sol"
         }
       ],
-      "hook_change_refused": {
-        "text": "No glam, just three builders.",
-        "why": "Jev: not clear to two viewers"
-      },
       "merged_by": "claude-opus-5-5",
-      "reason": "Both reviewers showed the hook's \"no studio\" claim is not in the facts, so the hook now uses the supported \"no glam\" wording everywhere, the studio-themed ending and caption follow it, and changes that would add facts, break the required identity line or risk private data on screen are rejected.",
+      "reason": "Every finding that removes an invented feeling, belief or routine claim is applied, and the hook, the closing question and the faceless shots stay because the facts and house rules support them.",
       "rejected": [
         {
-          "finding": "f1",
+          "finding": "f3",
           "from": "sol",
           "reason": "the merge editor named this change but its words are not in the final script"
-        },
-        {
-          "finding": "f1",
-          "from": "carbon",
-          "reason": "the merge editor named this change but its words are not in the final script"
-        },
-        {
-          "finding": "f2",
-          "from": "sol",
-          "reason": "The house rules require the line \"we're three friends building a company in public, one video a day\" within the first two spoken lines on this day, so it stays."
-        },
-        {
-          "finding": "f5",
-          "from": "sol",
-          "reason": "The sheet has no target_seconds key and its keys must stay the same; the cuts and shot list already agree on 15 seconds, and the script got shorter by dropping \"So\"."
-        },
-        {
-          "finding": "f8",
-          "from": "sol",
-          "reason": "A readable script or calendar risks showing a product, client or private data, which the house rules and the check before posting forbid; the unreadable screen stays."
-        },
-        {
-          "finding": "f2",
-          "from": "carbon",
-          "reason": "Batch filming, a weekly meeting and \"under an hour\" are not in the sheet, and no new fact may be added; the causal \"So\" was removed under sol f7 instead."
         },
         {
           "finding": "f4",
+          "from": "sol",
+          "reason": "The hook may change only when it says something the facts do not support; the sheet's facts include the rejected Tuesday meetings, so this is a taste note and the hook stays."
+        },
+        {
+          "finding": "f6",
+          "from": "sol",
+          "reason": "Its unsupported lines and pacing are already fixed by sol f1, f2, f3 and f5; the Tuesday line pays off the hook, and renaming the note a 'check-in' breaks the 'note' wording in the on-screen text and shots."
+        },
+        {
+          "finding": "f3",
           "from": "carbon",
-          "reason": "The sheet has no target_seconds field, the 15-second cuts match the shot list, and a tight speaker shot would break the agreed shot list for a nit."
+          "reason": "It names Devin and Alex, who are not in the sheet, and the sheet's own check requires no one on camera; adding people on camera would add facts and consents the sheet does not hold."
         }
       ]
     },
@@ -82,73 +63,63 @@
       "carbon": {
         "claims_checked": [
           {
-            "claim": "No studio / We decided there's no studio",
+            "claim": "We're three friends building a company in public, one video a day.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "On November 17, we decided how we'd meet. (On-screen: Nov 17, 2026)",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "One meeting a week: a Monday review. (On-screen: Weekly: 1 meeting.)",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Every day, a short written note goes on our board. (On-screen: Daily: 1 note.)",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Done, next, stuck.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "We also decided to log decisions the same day.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Tuesday meetings came up, and we said no.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Honestly, we doubted one call a week could be enough.",
             "supported_by": "none"
           },
           {
-            "claim": "Three builders at a computer/laptop",
-            "supported_by": "D18, D27"
-          },
-          {
-            "claim": "We're three friends building a company in public, one video a day",
+            "claim": "Our bet is that the note does the rest.",
             "supported_by": "none"
-          },
-          {
-            "claim": "We decided there's no director",
-            "supported_by": "D18, D27"
-          },
-          {
-            "claim": "\"Alex directs\" was a joke that got written down",
-            "supported_by": "D18, D27"
-          },
-          {
-            "claim": "So we planned to film together",
-            "supported_by": "D27"
-          },
-          {
-            "claim": "Decided November 17",
-            "supported_by": "D18, D27"
-          },
-          {
-            "claim": "First shoot: Monday, November 23",
-            "supported_by": "D27"
           }
         ],
         "family": "google",
         "findings": [
           {
-            "fix": "Our notes said \"Alex directs,\" except it was a joke.",
+            "fix": "So Monday is the only meeting on the calendar.",
             "id": "f1",
-            "problem": "Flat opening that fails the 3-second stranger test and clashes with the visual of a single builder at a desk; the real human moment in the script is the \"Alex directs\" joke.",
-            "quote": "No studio, just three builders.",
-            "severity": "warn"
+            "problem": "Invents a team reaction ('we doubted') that does not appear in D04, violating the rule against adding details not in the FACTS block and giving the speaker a line they may not be able to say as true.",
+            "quote": "Honestly, we doubted one call a week could be enough.",
+            "severity": "block"
           },
           {
-            "fix": "So the three of us batch-film a week of videos together at our weekly meeting, in under an hour.",
+            "fix": "And any decision gets logged the same day.",
             "id": "f2",
-            "problem": "Vague and past-tense for a Day 4 video (Nov 26, after the Nov 23 first shoot), and it leaves out the concrete process detail from D18/D27 that would show a developer viewer real discipline.",
-            "quote": "So we planned to film together.",
-            "severity": "warn"
-          },
-          {
-            "fix": "Would you film your own work with no director, or hand the camera to a friend?",
-            "id": "f3",
-            "problem": "Sounds like a generic ad tagline rather than a real person speaking, disconnects from the \"no director\" thread, and is inaccurate since they film on a phone, not a laptop.",
-            "quote": "Could a laptop be your studio?",
-            "severity": "warn"
-          },
-          {
-            "fix": "0:00-0:02 handheld tight shot of the speaker at a plain desk, under the hook. 0:02-0:05 cut to a wide shot of the desk and computer setup, under 'We're three friends building a company in public, one video a day'.",
-            "id": "f4",
-            "problem": "Holds one static wide shot for the first 6 seconds (and 10 of 15 total seconds), pushing the cut to 15 seconds against target_seconds: 12 and losing momentum early.",
-            "quote": "0:00-0:02 handheld wide shot of a builder at a laptop on a plain desk, under 'No studio, just three builders'. 0:02-0:06 same wide shot, held, under 'We're three friends building a company in public, one video a day'.",
+            "problem": "'That's it.' signals the end of the rules and is immediately contradicted by 'We also decided...', which slows the pacing and makes a concrete engineering habit feel tacked on.",
+            "quote": "That's it.\nWe also decided to log decisions the same day.",
             "severity": "nit"
           },
           {
-            "fix": "We decided there's no director and no glam. Just three builders at a computer.",
-            "id": "f5",
-            "problem": "D18 records \"no director needed\" and \"No glam; builders at a computer,\" not an explicit decision of \"no studio\" or \"laptop.\"",
-            "quote": "We decided there's no director and no studio. Three builders at a laptop.",
+            "fix": "Framing: Vertical phone shots of Devin or Alex at the board and calendar (never Meagan), mixing a brief on-camera hook and closing question with close-ups of real, non-identifying done, next and stuck notes.",
+            "id": "f3",
+            "problem": "For a human-pillar video where a stranger needs to like these people, 30 seconds of faceless shots of a board and calendar removes all human presence even though only Meagan is off-camera.",
+            "quote": "Framing: Vertical phone shots of the board and a calendar, held steady, no people in frame.",
             "severity": "nit"
           }
         ],
@@ -158,118 +129,95 @@
       "sol": {
         "claims_checked": [
           {
-            "claim": "There is no studio.",
+            "claim": "We're three friends building a company in public, one video a day.",
             "supported_by": "none"
           },
           {
-            "claim": "There are three builders.",
-            "supported_by": "D18, D27"
+            "claim": "On November 17, we decided how we'd meet.",
+            "supported_by": "D04"
           },
           {
-            "claim": "The three people are friends.",
+            "claim": "One meeting a week: a Monday review.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Every day, a short written note goes on our board.",
             "supported_by": "none"
           },
           {
-            "claim": "They are building a company in public.",
+            "claim": "Done, next, stuck.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "We also decided to log decisions the same day.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Tuesday meetings came up, and we said no.",
+            "supported_by": "D04"
+          },
+          {
+            "claim": "Honestly, we doubted one call a week could be enough.",
             "supported_by": "none"
           },
           {
-            "claim": "They publish one video a day.",
+            "claim": "Our bet is that the note does the rest.",
             "supported_by": "none"
           },
           {
-            "claim": "The team decided there is no director.",
-            "supported_by": "D27"
-          },
-          {
-            "claim": "\"Alex directs\" was a joke that was recorded in the notes.",
-            "supported_by": "D18, D27"
-          },
-          {
-            "claim": "The team planned to film together.",
-            "supported_by": "D27"
-          },
-          {
-            "claim": "The no-director decision was recorded on November 17.",
-            "supported_by": "D27"
-          },
-          {
-            "claim": "The first shoot occurred on Monday, November 23.",
-            "supported_by": "none"
-          },
-          {
-            "claim": "Filming was scheduled to start at the Monday, November 23 meeting.",
-            "supported_by": "D27"
-          },
-          {
-            "claim": "The team decided there would be no studio.",
-            "supported_by": "none"
-          },
-          {
-            "claim": "Three builders are together at one laptop.",
-            "supported_by": "none"
-          },
-          {
-            "claim": "The cut targets 12 seconds.",
+            "claim": "Three friends building a company in public: one Monday meeting, one short note a day, no Tuesday meetings.",
             "supported_by": "none"
           }
         ],
         "family": "openai",
         "findings": [
           {
-            "fix": "“Alex directs” started as a joke.",
+            "fix": "We chose a written check-in between Monday reviews.",
             "id": "f1",
-            "problem": "The facts specify no glam, not no studio. The opening shows routine laptop work rather than the moment of disagreement or decision. It gives a stranger little reason to stay.",
-            "quote": "No studio, just three builders.",
-            "severity": "warn"
-          },
-          {
-            "fix": "We're three people planning and filming these videos together.",
-            "id": "f2",
-            "problem": "The house rules require this identity, but the facts do not establish friendship, the company or daily publishing. Daily publishing is also an ongoing commitment that the speaker cannot substantiate here. The evidence and required wording must be reconciled before shipping.",
-            "quote": "We're three friends building a company in public, one video a day.",
+            "problem": "Invents a shared feeling and calls the meeting a call. Neither is established. The speaker cannot truthfully attribute this doubt to everyone from the supplied evidence.",
+            "quote": "Honestly, we doubted one call a week could be enough.",
             "severity": "block"
           },
           {
-            "fix": "Filming was planned for Monday, November 23",
+            "fix": "We agreed to write a daily board note.",
+            "id": "f2",
+            "problem": "Claims the routine happens. D04 establishes a decision, with no evidence of subsequent compliance.",
+            "quote": "Every day, a short written note goes on our board.",
+            "severity": "warn"
+          },
+          {
+            "fix": "The note covers done, next and stuck.",
             "id": "f3",
-            "problem": "For a November 26 post, this reads as a completed event. D27 establishes a schedule, not that the shoot happened.",
-            "quote": "First shoot: Monday, November 23",
+            "problem": "Adds an undocumented belief and vaguely implies the note replaces everything other meetings accomplish. There is no price, ranking or explicit guarantee elsewhere.",
+            "quote": "Our bet is that the note does the rest.",
             "severity": "warn"
           },
           {
-            "fix": "“Alex directs” was a joke. The plan was to film together, with no director.",
+            "fix": "We said no to Tuesday meetings.",
             "id": "f4",
-            "problem": "The caption repeats the unsupported studio decision and suggests three people at one laptop, while the shots show one person.",
-            "quote": "We decided there's no director and no studio. Three builders at a laptop.",
+            "problem": "Starts with a broad workplace question instead of the team's actual decision. A stranger gets little reason to care, and the opening board shot does not immediately explain Tuesday.",
+            "quote": "Who needs a Tuesday meeting?",
             "severity": "warn"
           },
           {
-            "fix": "target_seconds: 15",
+            "fix": "",
             "id": "f5",
-            "problem": "The cuts and shot durations total 15 seconds. The spoken script plus ending contains about 50 words, requiring roughly 200 words per minute even at 15 seconds. That leaves little room for the joke or a natural pause.",
-            "quote": "target_seconds: 12",
+            "problem": "Declares the explanation finished immediately before adding another rule. It also consumes time in a roughly 125-word cut, including the ending, that needs about 250 words per minute to fit 30 seconds. The phone shots are feasible in one session, but the developer audience needs readable evidence and the final question needs breathing room.",
+            "quote": "That's it.",
             "severity": "warn"
           },
           {
-            "fix": "How would you film with no director?",
+            "fix": "On November 17, we chose a Monday review and a daily written check-in on our board: done, next, stuck.\nWe also agreed to log decisions the same day.",
             "id": "f6",
-            "problem": "The question switches from shared filming and directing to equipment. The preceding shots do not establish why a laptop would function as a studio.",
-            "quote": "Could a laptop be your studio?",
+            "problem": "The body repeats the Tuesday decision and exceeds the available speaking time. Use this consolidated replacement to resolve the unsupported lines and pacing together. Keep the required identity line, which the house rules mandate despite its absence from D04. The existing closing question is relevant and requires no change.",
+            "quote": "On November 17, we decided how we'd meet.\nOne meeting a week: a Monday review.\nEvery day, a short written note goes on our board.\nDone, next, stuck.\nThat's it.\nWe also decided to log decisions the same day.\nTuesday meetings came up, and we said no.\nHonestly, we doubted one call a week could be enoug",
             "severity": "warn"
           },
           {
-            "fix": "The plan: film together, with no director.",
+            "fix": "Three friends building a company in public. Our November 17 decision: Monday reviews, daily written check-ins and decisions logged the same day. We rejected Tuesday meetings.",
             "id": "f7",
-            "problem": "After the revised hook, these lines would repeat the joke and remain too long for comfortable delivery. The current causal wording also implies the joke caused the shared-filming plan, which the facts do not establish.",
-            "quote": "We decided there's no director.\n\"Alex directs\" was a joke that got written down.\nSo we planned to film together.",
-            "severity": "warn"
-          },
-          {
-            "fix": "Over-the-shoulder phone shot of a builder editing a real, sanitized video script or content calendar; keep only nonprivate text readable.",
-            "id": "f8",
-            "problem": "The setup is filmable on a phone in one session, but generic typing and an unreadable screen give developers no evidence of actual work. The facts support showing script or calendar preparation.",
-            "quote": "over-the-shoulder shot of the laptop screen with nothing readable on it",
+            "problem": "The caption presents the agreed schedule as an established practice. Its identity wording is required by the house rules; the implementation claim is not supported.",
+            "quote": "Three friends building a company in public: one Monday meeting, one short note a day, no Tuesday meetings.",
             "severity": "warn"
           }
         ],
@@ -284,51 +232,53 @@
     "day": 4,
     "ending_known": true,
     "ending_type": "question",
-    "event": "evt_a5f57b0c98ca24f876c8",
+    "event": "evt_78058d2b025e494f25d7",
     "evidence": [
       "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
     ],
-    "format": "moment",
+    "format": "short",
     "pillar": "human",
-    "target_seconds": 12
+    "target_seconds": 30
   },
   "hook_change": null,
   "sections": {
-    "caption": "\"Alex directs\" was a joke. The plan was to film together, with no director and no glam.",
+    "caption": "Three friends building a company in public. Our November 17 decision: one Monday review, a short written note each day and decisions logged the same day. No Tuesday meetings.",
     "check_before_posting": [
-      "Meagan is not in any shot or cut.",
-      "The laptop screen and desk show no product name, client name or private data.",
-      "The dates on screen, November 17 and Monday, November 23, match the facts.",
-      "The \"Alex directs\" line sounds like the joke it was, not a dig at Alex."
+      "No face of Meagan appears in any shot, and no one else is on camera.",
+      "No product, company, client or tester name is readable on the board or calendar in frame.",
+      "The closing question is spoken exactly as written and matches the last on-screen text.",
+      "The script speaks about Nov 17 as a decision and claims nothing about how the rhythm has worked since."
     ],
-    "cuts": "0:00-0:02 handheld wide shot of a builder at a laptop on a plain desk, under 'No studio, just three builders'. 0:02-0:06 same wide shot, held, under 'We're three friends building a company in public, one video a day'. 0:06-0:08 close shot of hands typing on the laptop, under 'We decided there's no director'. 0:08-0:11 over-the-shoulder shot of the laptop screen with nothing readable on it, under '\"Alex directs\" was a joke that got written down'. 0:11-0:13 back to the wide desk shot, under 'We planned to film together'. 0:13-0:15 same wide shot, held, under the closing question.",
+    "cuts": "0:00 close phone shot of the board with done, next and stuck notes, under 'Who needs a Tuesday meeting?' and 'We're three friends building a company in public'; 0:06 calendar with Monday circled, under 'On November 17, we decided how we'd meet' and 'One meeting a week: a Monday review'; 0:12 board again, slow pan across the notes, under 'And we agreed to write a short note on our board every day' through 'log decisions the same day'; 0:20 calendar, slow push to the empty Tuesday column, under 'Tuesday meetings came up, and we said no' and 'So Monday is the only meeting on the calendar'; 0:24 close shot of the board, under the closing question.",
     "endings": [
       {
         "label": "",
-        "text": "How would you film with no director?",
+        "text": "Which meeting would you cut from your week?",
         "when": ""
       }
     ],
-    "first_line": "No studio, just three builders.",
-    "onscreen_hook": "No studio, just three builders.",
+    "first_line": "Who needs a Tuesday meeting?",
+    "onscreen_hook": "Who needs a Tuesday meeting?",
     "onscreen_text": [
-      "0:00 No studio, just three builders.",
-      "0:06 Decided November 17",
-      "0:11 Filming was planned for Monday, November 23",
-      "0:13 How would you film with no director?"
+      "0:00 Who needs a Tuesday meeting?",
+      "0:06 Nov 17, 2026",
+      "0:12 Weekly: 1 meeting. Daily: 1 note.",
+      "0:20 Tuesday column: empty",
+      "0:27 Which meeting would you cut from your week?"
     ],
-    "picture": "Handheld phone shot, wide enough to show a plain desk, of a builder at a laptop.",
-    "script": "No studio, just three builders. We're three friends building a company in public, one video a day. We decided there's no director. \"Alex directs\" was a joke that got written down. We planned to film together.",
+    "picture": "A close phone shot of the team's board, with short done, next and stuck notes in view and no faces.",
+    "script": "Who needs a Tuesday meeting? We're three friends building a company in public, one video a day. On November 17, we decided how we'd meet. One meeting a week: a Monday review. And we agreed to write a short note on our board every day: done, next, stuck. We also agreed to log decisions the same day. Tuesday meetings came up, and we said no. So Monday is the only meeting on the calendar.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Handheld phone, vertical, wide enough to show the plain desk setup, no glam lighting.",
+      "framing": "Vertical phone shots of the board and a calendar, held steady, no people in frame.",
       "list": [
-        "Shot 1: handheld wide shot of a builder at a laptop on a plain desk, 6 seconds.",
-        "Shot 2: close shot of hands typing on the laptop, 2 seconds.",
-        "Shot 3: over-the-shoulder shot of the laptop screen with nothing readable on it, 3 seconds.",
-        "Shot 4: the wide desk shot again for the last line and the closing question, 4 seconds."
+        "Close shot of the board with done, next and stuck notes readable, held about 6 seconds.",
+        "Calendar with Monday circled, held about 6 seconds.",
+        "Board again with the notes in focus, slow pan across them, about 8 seconds.",
+        "Calendar, slow push toward the empty Tuesday column, about 4 seconds.",
+        "Close shot of the board for the closing question, about 6 seconds."
       ],
-      "location": "A plain desk where one of the builders works on a laptop."
+      "location": "The team's board on a screen or wall, and a wall or desk calendar."
     }
   }
 }

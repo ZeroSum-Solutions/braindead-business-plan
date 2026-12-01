@@ -40,7 +40,7 @@ Cut data is from `measure cuts` (frame-accurate). Beat labels are from frames; w
 
 ## Cut data (`measure cuts`, JSON saved)
 
-Saved at `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/00-research/reference-videos/measure/7DKv5H5Frt0.cuts.json`.
+Saved at `marketing-engine/00-research/reference-videos/measure/7DKv5H5Frt0.cuts.json`.
 
 - 98 cuts, 99 shots across 490.3 s.
 - Cuts start at 289.72 s. Everything before it is one shot, 289.7 s long. That is the longest hold in the video and 59 % of the runtime.

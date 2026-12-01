@@ -1,0 +1,29 @@
+[
+  {
+    "created_at": "2026-11-26T08:41:49.337965Z",
+    "display_name": "Nano Banana Pro",
+    "id": "c5a367a9-db3a-48aa-b06c-44dadbace5b2",
+    "job_type": "nano_banana_pro",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261126_084149_c5a367a9-db3a-48aa-b06c-44dadbace5b2_min.webp",
+    "params": {
+      "application": null,
+      "aspect_ratio": "1:1",
+      "batch_size": 1,
+      "height": 2048,
+      "input_image": null,
+      "input_images": [
+        {
+          "id": "3b42ce24-f12f-44fd-957e-51dc9964668a",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/3b42ce24-f12f-44fd-957e-51dc9964668a.png"
+        }
+      ],
+      "prompt": "Same exact character style, render, materials, lighting, framing and helmet design as the reference image: soft 3D animated companion character, premium plush vinyl toy look, matte clay-like fur, clear round glass space helmet with soft white rim, white suit collar, head and shoulders centred, three-quarter view, lovable and friendly. Pure solid black background, no gradient, no stars, no text, no logo, NO orange light on the helmet. Simple silhouette that reads as a 24px avatar. Character: REEL, the producer, a lively bonobo with a neat centre-parted hairdo, excited open smile, a slim headset microphone inside the helmet.",
+      "resolution": "2k",
+      "surface": null,
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261126_084149_c5a367a9-db3a-48aa-b06c-44dadbace5b2.png",
+    "status": "completed"
+  }
+]

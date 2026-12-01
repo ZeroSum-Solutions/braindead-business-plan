@@ -7,7 +7,7 @@ against the code before a fix. Result: 14 real, 0 false. Nothing was committed, 
 
 One file outside P09's folders was changed on purpose, because BLOCK 1 cannot be closed inside P09:
 
-- `/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/gate/runner.py` (P02-owned).
+- `marketing-engine/03-pipelines/gate/runner.py` (P02-owned).
   `run(args, "send")` now routes every `engine send` and `engine email send` through
   `sendflow.run(...)` (the mail guard), and returns 0 only when `res["allowed"]`. A new `_mail_guard()`
   loads the `zsemail` package. The handoff path is unchanged. Review this edit in the P02 audit.

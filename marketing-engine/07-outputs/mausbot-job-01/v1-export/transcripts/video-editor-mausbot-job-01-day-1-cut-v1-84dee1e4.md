@@ -2,7 +2,7 @@
 
 **Marketing Chief:**
 
-@Video Editor Video Editor: Job MAUSBOT-JOB-01, step 4, cut v1 of the Day 1 founder video from real phone footage. Working folder: /Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine.
+@Video Editor Video Editor: Job MAUSBOT-JOB-01, step 4, cut v1 of the Day 1 founder video from real phone footage. Working folder: marketing-engine.
 
 Ready inputs (Story Miner, verified by me): assets/raw/real-footage/day-01/ holds phone-assembled-day01.mp4 (50.9 s, SDR), assembly.json, source.json, transcript.txt and script.json (loaded with `bin/engine cut script ... --lane real-footage`, exit 0). Script: hook L1 "Oh my gosh, that was... Terrible.", lines L2-L8, ending {type: question, line: L9} "You want to direct our social media campaign?". Content limits already applied: IMG_0310 is out entirely; no money claim, no lead details.
 

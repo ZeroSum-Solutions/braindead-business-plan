@@ -1,7 +1,9 @@
 """Page parsing and build, lint on the real pages and on planted faults, claim parsing, claim-check merge."""
 from __future__ import annotations
 
+import argparse
 import copy
+import json
 import shutil
 import tempfile
 import unittest
@@ -192,6 +194,115 @@ class Claims(unittest.TestCase):
         for p in pages:
             for c in p["claims"]:
                 self.assertIn(claimcheck.fingerprint(c), jev, f"{p['slug']} {c['id']} has no Jev answer for its current wording")
+
+
+
+
+def _custom_org() -> dict:
+    org = copy.deepcopy(ORG)
+    org["site"] = "https://custom-client.example"
+    org["og_image"] = "https://custom-client.example/og.png"
+    o = org["organization"]
+    o.update({"@id": "https://custom-client.example/#organization", "name": "Custom Client Co", "url": "https://custom-client.example",
+              "description": "Custom Client Co makes things.", "disambiguatingDescription": "Custom Client Co (custom-client.example) makes things."})
+    o["logo"]["url"] = "https://custom-client.example/logo.png"
+    o["address"]["addressLocality"] = "Springfield"
+    org.pop("copy", None)
+    for k in ("alternateName", "founder"):
+        o.pop(k, None)
+    return org
+
+
+class OrgArgument(unittest.TestCase):
+    """`--org <path>` swaps the Organization for one command; with no path the shipped org.json stays the default."""
+    def setUp(self):
+        self._t = tempfile.TemporaryDirectory()
+        self.addCleanup(self._t.cleanup)
+        self.dir = Path(self._t.name)
+        self.org_file = self.dir / "o.json"
+        self.org_file.write_text(json.dumps(_custom_org()), encoding="utf-8")
+
+    def _run(self, *argv) -> int:
+        from aeo import cli
+        ap = argparse.ArgumentParser()
+        cli.register(ap)
+        args = ap.parse_args(list(argv))
+        return args.func(args)
+
+    def _out(self) -> Path:
+        out = self.dir / "out"
+        shutil.copytree(OUT / "evidence", out / "evidence")
+        shutil.copytree(PAGES[0], out / "pages" / PAGES[0].name)
+        return out
+
+    def test_default_is_the_shipped_file(self):
+        self.assertEqual(pagebuild.load_org(), pagebuild.load_org(pagebuild.ORG_FILE))
+
+    def test_cli_build_lint_and_site_fixes_use_the_custom_org(self):
+        out = self._out()
+        self.assertEqual(self._run("build", "--org", str(self.org_file), "--out", str(out)), 0)
+        page = out / "pages" / PAGES[0].name
+        html_text = (page / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Custom Client Co", html_text)
+        self.assertIn("Springfield", html_text)
+        self.assertIn("Custom Client Co is based in Springfield.", html_text)  # footer comes from the org file
+        self.assertNotIn("business systems studio in Los Angeles", html_text.split("<footer>")[1])
+        self.assertNotIn("zerosumsolutions.com/apple-icon", html_text)  # the page body is the page's own text
+        self.assertIn("custom-client.example", (page / "schema.jsonld").read_text(encoding="utf-8"))
+        hub = (out / "preview" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Answers from Custom Client Co", hub)
+        self.assertNotIn("Zero Sum", hub)
+        self.assertEqual(self._run("site-fixes", "--org", str(self.org_file), "--out", str(out)), 0)
+        apply_txt = (out / "site-fixes" / "APPLY.txt").read_text(encoding="utf-8")
+        self.assertIn("custom-client.example", apply_txt)
+        self.assertNotIn("zerosumsolutions", apply_txt)
+        self.assertNotIn("Zero Sum", (out / "site-fixes" / "organization.jsonld").read_text(encoding="utf-8"))
+        # lint judges the page against the custom org: the shared-entity checks pass; only the page's claim row
+        # for the custom logo URL is missing, which is page data this test does not own
+        self._run("lint", "--org", str(self.org_file), "--out", str(out))
+        checks = {c["check"]: c for c in json.loads((out / "lint.json").read_text(encoding="utf-8"))["pages"][0]["checks"]}
+        self.assertTrue(checks["Organization @id is the one shared entity"]["pass"])
+        self.assertTrue(checks["Organization has @id, name, logo, sameAs"]["pass"])
+
+    def test_a_later_command_without_org_gets_the_default(self):
+        out = self._out()
+        self._run("build", "--org", str(self.org_file), "--out", str(out))
+        self._run("build", "--out", str(out))
+        self.assertIn("Zero Sum", (out / "pages" / PAGES[0].name / "index.html").read_text(encoding="utf-8"))
+        self.assertEqual(pagebuild.load_org(), ORG)
+
+    def test_org_needs_an_out_outside_a_checkout(self):
+        with self.assertRaises(SystemExit):
+            self._run("build", "--org", str(self.org_file))
+        with self.assertRaises(SystemExit):
+            self._run("build", "--org", str(self.org_file), "--out", str(OUT))
+
+    def test_invalid_org_is_refused_before_any_output(self):
+        out = self._out()
+        bad = _custom_org()
+        del bad["organization"]["disambiguatingDescription"]
+        f = self.dir / "bad.json"
+        f.write_text(json.dumps(bad), encoding="utf-8")
+        with self.assertRaises(SystemExit):
+            self._run("build", "--org", str(f), "--out", str(out))
+        self.assertFalse((out / "preview").exists())
+        for body in ("[1]", "{}", '{"site": 3}'):
+            f.write_text(body, encoding="utf-8")
+            with self.assertRaises(pagebuild.PageError):
+                pagebuild.load_org(f)
+        for p in (self.dir, self.dir / "missing.json"):
+            with self.assertRaises(pagebuild.PageError):
+                pagebuild.load_org(p)
+
+    def test_package_records_the_org_file_used(self):
+        import hashlib
+        from aeo import package
+        out = self._out()
+        res = package.run(paths.DEFAULT_ROOT, out, org_file=self.org_file)
+        m = json.loads(Path(res["manifest"]).read_text(encoding="utf-8"))
+        entry = next(e for e in m["inputs"] if e["path"] == "org-used.json")
+        self.assertEqual(entry["sha256"], hashlib.sha256(self.org_file.read_bytes()).hexdigest())
+        self.assertFalse(any(e["path"].endswith("aeo/org.json") for e in m["inputs"]))
 
 
 if __name__ == "__main__":

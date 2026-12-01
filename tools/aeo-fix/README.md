@@ -11,15 +11,26 @@ python3 -m zs_aeo_fix llms --url https://example.com --name "Business Name" > ll
 python3 -m unittest discover -s tests -t .
 ```
 
+```bash
+# client facts and output live in the evidence store, never in a git checkout (R7)
+python3 -m zs_aeo_fix jsonld --facts ~/zs-evidence/aeo/clients/<slug>/config/facts.json \
+  [--homefacts <home.json>] [--script] --out ~/zs-evidence/aeo/clients/<slug>/jsonld.json
+```
+
 ## Applying the fixes for the client (bundle, apply, runbook, verify)
 
-We do the fixes; the client never does. Their one step is to give ZeroSum access (below).
+We do the fixes; the client never does. Their one step is to give ZeroSum access (below). Client facts and
+everything built from them stay in the evidence store (`~/zs-evidence`), never in a git checkout (R7); every
+command below refuses an `--out` inside a repo. `apply` writes into the client's own site files by design.
+
+The site's Organization markup comes from `jsonld` above (verified facts: a value, its source and who confirmed
+it). `bundle --org-jsonld <jsonld.json>` adds that block; without it the bundle adds no Organization.
 
 ```bash
-python3 -m zs_aeo_fix bundle  --facts client/facts.json --audit ../aeo/runs/<site>/audit-<date>.json --out client/bundle
-python3 -m zs_aeo_fix apply   --bundle client/bundle --root <site files>            # static sites; add --write
-python3 -m zs_aeo_fix runbook --bundle client/bundle --platform wix --out client/   # or squarespace, shopify
-python3 -m zs_aeo_fix verify  --bundle client/bundle --platform wix                 # exit 1 until every fix is live
+python3 -m zs_aeo_fix bundle  --facts ~/zs-evidence/aeo/clients/<slug>/config/facts.json --audit ../aeo/runs/<site>/audit-<date>.json --out ~/zs-evidence/aeo/clients/<slug>/bundle
+python3 -m zs_aeo_fix apply   --bundle ~/zs-evidence/aeo/clients/<slug>/bundle --root <site files>            # static sites; add --write
+python3 -m zs_aeo_fix runbook --bundle ~/zs-evidence/aeo/clients/<slug>/bundle --platform wix --out ~/zs-evidence/aeo/clients/<slug>/   # or squarespace, shopify
+python3 -m zs_aeo_fix verify  --bundle ~/zs-evidence/aeo/clients/<slug>/bundle --platform wix                 # exit 1 until every fix is live
 ```
 
 1. **Facts file** (`examples/facts.example.json`): the only source for what we state about the business. Only
@@ -123,6 +134,8 @@ python3 -m zs_aeo_fix measure --facts f.json --track <every run> --audit <every 
   Plan: `docs/agent-readiness.md`.
 
 ## What it does
+
+- **jsonld** (ZAB-153) prints a schema.org `Organization` or `LocalBusiness` block from verified facts. A field is written only when its entry in `facts.json` states the exact `value`, a `source_url` and a named `confirmed_by` (placeholders such as TBD, unknown, n/a, `?`, `-` do not count); anything else is left out and named on stderr. Values from `zs_aeo homefacts` are never written: when a confirmed entry has no `value`, the candidate is shown on stderr as a suggestion ("confirm by adding value"). `openingHours` (schema.org form, `Mo-Fr 09:00-17:00`) and `priceRange` are written only for `LocalBusiness`. `--out` is refused inside a git checkout. Input shape: `tests/fixtures/facts.example.json` (invented data). Fields: name (required), url, description, logo, telephone, email, address (text or PostalAddress object), openingHours, priceRange, sameAs. `--script` wraps the block in a `<script>` tag.
 
 - **plan** writes a work order in markdown:
   - First, any pages the audit found not live (needs the not-live check in tools/aeo, PR #12). The owner decides on those before anything else.

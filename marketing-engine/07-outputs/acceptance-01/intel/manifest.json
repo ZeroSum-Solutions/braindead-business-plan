@@ -8,10 +8,10 @@
     "searchengineland.com": "HTTP 403",
     "tiktok.com": "No scraping; human drop-ins only"
   },
-  "content_digest": "a7ba9ebe59b1c29d948a23e7ac3e29c1a9ddb0b6d36b2e31276e857eaeea287a",
-  "created_at": "2026-11-19T21:58:51Z",
-  "creators_pending_approval": 26,
-  "creators_scanned": 26,
+  "content_digest": "ba8e8fc5c5c513fdf6b254f55ed104b83b4c35d349a33b819218ccd19d8debc7",
+  "created_at": "2026-11-23T02:01:48Z",
+  "creators_pending_approval": 0,
+  "creators_scanned": 0,
   "feed_errors": [],
   "higgsfield": [],
   "inputs": [
@@ -28,16 +28,16 @@
       "sha256": "b2588fdfe43859231d1643d28f882ad065fc437b02663bfc62c03523faae8e73"
     },
     {
-      "bytes": 5417,
+      "bytes": 3,
       "path": "inputs/creators-scanned.json",
       "role": "input snapshot",
-      "sha256": "d99fa7dec41fbfe8212eb0786c53f07bd7cc931035d871f2d4bd3f3df21f8b7d"
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
     },
     {
-      "bytes": 55502,
+      "bytes": 47605,
       "path": "inputs/source-captures.json",
       "role": "input snapshot",
-      "sha256": "9fc614a875c1e74a093e0da4d431a97767266950c9b3df83469f06406e341289"
+      "sha256": "8338879324f34c363350d699c8eda6314c0ca6f7f6765621e8bdfbc9b3d78b1c"
     }
   ],
   "intel_version": "intel-v1.0.0",
@@ -48,34 +48,58 @@
     "jev-1.14.0"
   ],
   "notes": [
-    "26 of 26 scanned creators are still PROPOSED: a person has not approved the list (C1)",
-    "transcripts: 75 of 75 have no spoken text ({'ip_blocked': 3, 'skipped_after_block': 72}); no hook was invented"
+    "StarterStory skipped: proposed, not approved",
+    "GregIsenberg skipped: proposed, not approved",
+    "MyFirstMillionPod skipped: proposed, not approved",
+    "ycombinator skipped: proposed, not approved",
+    "danmartell skipped: proposed, not approved",
+    "AlexHormozi skipped: proposed, not approved",
+    "CodieSanchezCT skipped: proposed, not approved",
+    "Kallaway skipped: proposed, not approved",
+    "levelsio skipped: proposed, not approved",
+    "rileybrown skipped: proposed, not approved",
+    "AIJasonZ skipped: proposed, not approved",
+    "nateherk skipped: proposed, not approved",
+    "LiamOttley skipped: proposed, not approved",
+    "NickSaraev skipped: proposed, not approved",
+    "mreflow skipped: proposed, not approved",
+    "matthew_berman skipped: proposed, not approved",
+    "ColeMedin skipped: proposed, not approved",
+    "JulianGoldieSEO skipped: proposed, not approved",
+    "NateBJones skipped: proposed, not approved",
+    "theo skipped: proposed, not approved",
+    "Fireship skipped: proposed, not approved",
+    "IndyDevDan skipped: proposed, not approved",
+    "DaveEbbelaar skipped: proposed, not approved",
+    "ThinkMediaTV skipped: proposed, not approved",
+    "aliabdaal skipped: proposed, not approved",
+    "garyvee skipped: proposed, not approved"
   ],
   "outputs": [
     {
-      "bytes": 187156,
+      "bytes": 1,
       "path": "scan.jsonl",
-      "sha256": "f30b4d67372af6bbfa3cc082301fd78b091f4b0fdab7a27749a2e2b67949c327"
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
     },
     {
-      "bytes": 188963,
+      "bytes": 108323,
       "path": "observations.jsonl",
-      "sha256": "63f2dc39e8ea3f84dfe321a821f36ffd3158d5e617634913b6d613343c1a24ad"
+      "sha256": "dd8779df62c26b48454b4a9c7f9af939dd64bf3363905de1bcdd565e9a0f57f8"
     },
     {
-      "bytes": 705,
+      "bytes": 513,
       "path": "rights.json",
-      "sha256": "3fdc95f47bfadea22f97efa8258946a32b65913d1ca9441b9bcc784ecf25cd9a"
+      "sha256": "927d6bf994c7717fc191560083a3b0d58c998aa657c6928527f58fc2619e3e38"
     },
     {
-      "bytes": 5642,
+      "bytes": 68,
       "path": "transcripts.json",
-      "sha256": "a2a3458155781e47c5f9709abe4290ca0ae167cc2f5fdcf73f879153ffa1a568"
+      "sha256": "036da1a6531ac1afbd0b57d4d02e85946135b1d17c0f77594617624e6c60b469"
     },
     {
-      "bytes": 164,
+      "bytes": 139,
       "path": "notebooklm-handoff.json",
-      "sha256": "ca889ca0211a1e97d0c0d2d01cc56ad3a2e8839e44e871d444ff5278c567c1b8"
+      "sha256": "d2e6d73d4bf50a29e66f1d9716bd0699a5e2e7c5b0a1ab0ff649c85c8e2e86bd"
     }
   ],
   "pipeline": "intel",
@@ -90,9 +114,6 @@
   "rights": {
     "ai_disclosure": "Topic and why-it-worked sentences written by Claude Sonnet 5.5; classes by TypeSafe Jev; no generated media",
     "inputs": [
-      "https://www.youtube.com/channel/UChhw6DlKKTQ9mYSpTfXUYqA",
-      "https://www.youtube.com/channel/UCPjNBjflYl0-HQtUvOx0Ibw",
-      "https://www.youtube.com/channel/UCyaN6mg5u8Cjy2ZI4ikWaug",
       "https://hn.algolia.com/api/v1/",
       "public blog feeds (seeds.json)"
     ],
@@ -101,15 +122,14 @@
     "source": "Public YouTube channel RSS, YouTube search suggest, Hacker News Algolia API, public blog and newsletter feeds"
   },
   "rows_written": {
-    "aeo_checks": 0,
-    "keywords": 8,
-    "outliers": 55,
-    "signals": 2,
-    "trends": 14
+    "aeo_checks": 8,
+    "keywords": 76,
+    "signals": 46,
+    "trends": 30
   },
-  "run_id": "intel-20261119T215737Z-3d0c4f",
+  "run_id": "intel-20261123T020009Z-b76536",
   "schema_version": 1,
   "source_errors": [],
   "tools": {},
-  "uploads_scanned": 388
+  "uploads_scanned": 0
 }

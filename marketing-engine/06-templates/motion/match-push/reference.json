@@ -1,0 +1,49 @@
+{
+  "block": "match-push",
+  "purpose": "Match push across a cut, for 16:9 YouTube explainers (1920x1080 only): a subtle push that carries the eye through a hard cut.",
+  "duration_s": 4.0,
+  "references": [
+    {
+      "url": "https://www.benmarriott.com/about",
+      "what_we_took": "The match-cut breakdown studied by the team: before the cut the outgoing shot pushes about 5 percent with an ease-in, the incoming shot continues the push from rest with an ease-out; an optional 2-frame wipe. Marriott's 1-2 frame early swap is not built yet (see follow_ups)",
+      "rights": "Ben Marriott's tutorial; technique only, no footage or frames stored. The exact video URL was not on record outside research/, so the creator's own site is linked."
+    },
+    {
+      "url": "https://schoolofmotion.com/blog/ben-marriott",
+      "what_we_took": "Context on Marriott's tutorial channel (the source of the technique)",
+      "rights": "Article; reference only, no media stored"
+    },
+    {
+      "url": "https://savee.com/devszerosum/boards/zs-agent-business-canvas-refs/",
+      "what_we_took": "Board of the team's own picks: dark canvas, mono label chip, one violet accent",
+      "rights": "Team-curated Savee board; reference only, no media stored"
+    }
+  ],
+  "craft_sources": [
+    {
+      "name": "hyperframes skill, references/motion.md",
+      "what_we_took": "Cut at the fastest frame of a move with matching direction and speed; mirror the ease across the seam (power3.in out, power3.out in); tween transforms on a wrapper, never on the timed media"
+    },
+    {
+      "name": "motion-craft skill",
+      "what_we_took": "Ease-in only on exits (clip A's push is its exit), ease-out on arrivals, short subtle moves"
+    },
+    {
+      "name": "rise-motion skill",
+      "what_we_took": "Five-frame check at 0/25/50/75/100 percent and the ten-point craft checklist"
+    }
+  ],
+  "notes": "Defaults use synthetic lavfi clips from _tools/make_synth_media.py. GSAP power3 is a quartic curve (t^4), so mid-push values are about 1.003 (A) and 1.047 (B) at 5 percent. The cut is fixed at frame 60 (2.0 s at 30 fps): trim clip A so its matching moment sits at 2.0 s and clip B so its matching image is its first frame. 16:9 only: the block is not offered to the 9:16 daily pipeline.",
+  "timing": {
+    "fps": 30,
+    "cut_frame": 60,
+    "cut_s": 2.0,
+    "frame_grid": "One place sets the grid: the block script's FPS = 30, CUT_F = 60. A's push ends on frame 59 (1.967 s); the hard cut shows B's source frame 0 on frame 60; the wipe covers frames 60 and 61 (left half of B, then all of B). The <video id=\"vb\"> data-start=\"2\" mirrors CUT_F / FPS because hyperframes render schedules media from markup.",
+    "a_hidden": "Hard cut: A is hidden on B's first frame, so an alpha clip B never shows A through it. Wipe: A stays only for the wipe's first frame, under the half that B does not yet cover."
+  },
+  "mount_contract": "The host must render at 30 fps and mount the block's slot at a whole-frame start (k/30 s), or the cut falls between frames. The block's #root declares data-fps=\"30\"; `mb stage/check/snap` refuse any other host fps (--fps) or an off-grid start (--start), and D7 checks the staged host. src_a/src_b must be local assets/media/... clips. mb validates the vars against params.schema.json before staging, and D7 checks the defaults; the block does not rewrite src itself, because hyperframes render fetches the markup src before any script runs (seen on a loopback listener) and a script src rewrite raises hyperframes' media_runtime_src_mutation warning.",
+  "follow_ups": [
+    "swap-early: Marriott's 1-2 frame early swap (cutting A before its peak) is a follow-up; it was removed because a script-set video start does not reach hyperframes render.",
+    "push length: a caller-set push length is a follow-up; every tween duration is a literal so mb lint can bound it."
+  ]
+}

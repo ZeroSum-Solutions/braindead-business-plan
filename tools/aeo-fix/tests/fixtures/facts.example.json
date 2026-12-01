@@ -1,0 +1,62 @@
+{
+  "schema_type": "LocalBusiness",
+  "homefacts": {
+    "url": "https://shop.example.com/",
+    "final_url": "https://shop.example.com/",
+    "state": "ok",
+    "facts": {
+      "phone": [
+        "(555) 010-0199"
+      ],
+      "address": [
+        "100 Example Street, Sampletown, EX 00000"
+      ],
+      "prices_found": false,
+      "social_links": [
+        "https://www.facebook.com/exampleshop",
+        "https://www.instagram.com/exampleshop"
+      ],
+      "home_words": 420
+    }
+  },
+  "facts": {
+    "name": {
+      "value": "Example Shop",
+      "source_url": "https://shop.example.com/about",
+      "confirmed_by": "Sample Owner"
+    },
+    "url": {
+      "value": "https://shop.example.com/",
+      "source_url": "https://shop.example.com/",
+      "confirmed_by": "Sample Owner"
+    },
+    "telephone": {
+      "confirmed_by": "Sample Owner",
+      "value": "(555) 010-0199",
+      "source_url": "https://shop.example.com/contact"
+    },
+    "address": {
+      "confirmed_by": "Sample Owner",
+      "value": "100 Example Street, Sampletown, EX 00000",
+      "source_url": "https://shop.example.com/contact"
+    },
+    "sameAs": {
+      "confirmed_by": "Sample Owner",
+      "value": [
+        "https://www.facebook.com/exampleshop",
+        "https://www.instagram.com/exampleshop"
+      ],
+      "source_url": "https://shop.example.com/"
+    },
+    "openingHours": {
+      "value": [
+        "Mo-Fr 09:00-17:00"
+      ],
+      "source_url": "https://shop.example.com/visit",
+      "confirmed_by": "Sample Owner"
+    },
+    "priceRange": {
+      "value": "$$"
+    }
+  }
+}

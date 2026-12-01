@@ -11,14 +11,14 @@ class BotPurpose(unittest.TestCase):
         self.assertEqual(set(BOT_PURPOSE.values()), {"answer", "training"})
 
     def test_blocked_answer_bot_is_named(self):
-        r = audit_site("https://z.example", FakeFetch(FILES, ua_status={"OAI-SearchBot": 403}))
+        r = audit_site("https://z.example", FakeFetch(FILES, ua_status={"OAI-SearchBot": 403}), bot_probe=True)
         self.assertEqual(r["bots"]["OAI-SearchBot"]["purpose"], "answer")
         bots = next(c for c in r["checks"] if c["id"] == "bots")
         self.assertIn("answer bots blocked (out of AI answers): OAI-SearchBot", bots["detail"])
         self.assertIn("Block known AI crawlers", bots["fix"])
 
     def test_blocked_training_bot_is_not_called_an_answer_bot(self):
-        r = audit_site("https://z.example", FakeFetch(FILES, ua_status={"GPTBot": 403}))
+        r = audit_site("https://z.example", FakeFetch(FILES, ua_status={"GPTBot": 403}), bot_probe=True)
         bots = next(c for c in r["checks"] if c["id"] == "bots")
         self.assertNotIn("answer bots blocked", bots["detail"])
 

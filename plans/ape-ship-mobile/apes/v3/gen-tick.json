@@ -1,0 +1,29 @@
+[
+ {
+  "created_at": "2026-11-27T05:42:31.982115Z",
+  "display_name": "Nano Banana Pro",
+  "id": "2cd7c200-0d33-47a0-881f-57ba22ef6e49",
+  "job_type": "nano_banana_pro",
+  "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_054231_2cd7c200-0d33-47a0-881f-57ba22ef6e49_min.webp",
+  "params": {
+   "application": null,
+   "aspect_ratio": "1:1",
+   "batch_size": 1,
+   "height": 2048,
+   "input_image": null,
+   "input_images": [
+    {
+     "id": "4d8fa191-8439-47d6-a35e-bed4b6b66b56",
+     "type": "media_input",
+     "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/4d8fa191-8439-47d6-a35e-bed4b6b66b56.png"
+    }
+   ],
+   "prompt": "Match ONLY the render style, materials and lighting of the reference image. Do NOT copy the reference helmet, species or face: a different character with a clearly different helmet. No orange light anywhere. soft 3D animated companion character, premium plush vinyl toy look, matte clay-like fur, soft studio key light. Head and shoulders centred, three-quarter view, white space suit collar. Pure solid black background, no gradient, no stars, no text, no logo. Bold simple silhouette that reads at 24px avatar size. Strong readable facial expression. Character: TICK, the operator: a JAPANESE MACAQUE (snow monkey), pink-red face and fluffy grey-brown fur, the calm keeper of routine. Helmet: a compact matte black helmet with a flat wraparound clear visor and a tiny round dial on the side. Small round wire glasses. Expression: serene, unflappable, eyes half-lidded and content, tiny calm smile.",
+   "resolution": "2k",
+   "surface": null,
+   "width": 2048
+  },
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3GvkjTQMspNeUGflCQUd4p6D2lb/hf_20261127_054231_2cd7c200-0d33-47a0-881f-57ba22ef6e49.png",
+  "status": "completed"
+ }
+]
