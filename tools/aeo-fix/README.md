@@ -118,12 +118,32 @@ python3 -m zs_aeo_fix measure --facts f.json --track <every run> --audit <every 
   another email or phone, and prices the facts file does not state (`prices` in the facts file).
 - **measure**: per run date and engine, the share of answers where the business is visible, cited or denied
   (category and branded apart), questions newly won and lost since the last run, audit scores, and alerts for
-  wrong facts. Search clicks and AI referral visits join when ZAB-129 connects the consoles.
+  wrong facts. Search clicks and AI referral visits join from CSV exports:
+  `--search [NAME=]queries.csv[@YYYY-MM-DD]` (Search Console or Bing Webmaster, Performance > Queries or
+  Pages) and `--referrals sources.csv[@YYYY-MM-DD]` (any analytics export with a source or referrer column;
+  ChatGPT, Perplexity, Gemini, Claude, Copilot and others are counted). The date is the end of the period; a
+  date in the file name works too. What is not given is reported as not connected, never as zero.
 
 - **index** (ZAB-129): `index key` makes an IndexNow key, `index ping --bundle b --key k [--send]` tells the
   IndexNow engines which pages changed (every page on a first build), `index report --bundle b` lists inbound
-  internal links per page, PageSpeed results (set `ZS_PSI_KEY` for more than a few checks) and the Search
-  Console and Bing Webmaster steps.
+  internal links per page, speed and the Search Console and Bing Webmaster steps. Speed uses PageSpeed
+  (field data from real Chrome users; `ZS_PSI_KEY` lifts its quota) and falls back to Lighthouse on this
+  machine (`npx lighthouse`, pinned, needs Chrome; lab score only) when PageSpeed refuses or with
+  `--speed-local`.
+
+### Weekly run (our own sites)
+
+`scripts/weekly.sh [slug...]` (default `braindead zerosumsolutions`) tracks each slug's prompts
+(`tools/aeo/configs/prompts-<slug>.json`) on the lanes this machine has (`claude`, `claude_web`; set
+`ZS_WEEKLY_LANES`), then writes `measure-<date>.md` from every run so far into
+`~/zs-evidence/aeo/clients/<slug>/runs/<date>/`. Console and analytics exports dropped in
+`clients/<slug>/inputs/` as `search-google-<date>.csv`, `search-bing-<date>.csv` or `referrals-<date>.csv` join
+the report. Google AI Mode, ChatGPT and Gemini run on the Studio (SS-005, SS-045); copy their track files into
+the slug's runs folder and the next report includes them. `scripts/com.braindead.aeo-weekly.plist` runs it
+Mondays at 07:00 (install steps in the file).
+
+Braindead's config sets `"ambiguous_name": true`: the bare word "Braindead" also names the Brain Dead apparel
+label, so only `gobraindead` and the domain count as a mention, and the bare name is reported as weak.
 - **feed** (ZAB-128): `feed --facts f --products products.json --out feed.xml`, a Google Merchant feed from
   owner-approved products. ChatGPT shopping accepts the same format once the merchant is onboarded.
 - **profiles** (ZAB-127): `profiles --facts f --out kit.md`, the Google Business Profile, Bing Places and Apple

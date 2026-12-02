@@ -11,6 +11,8 @@ class Brand:
     aliases: list = field(default_factory=list)       # strong: counts as a brand mention
     weak_aliases: list = field(default_factory=list)  # loose: reported apart, never counted (e.g. "zero sum")
     competitors: dict = field(default_factory=dict)   # name -> [aliases]
+    ambiguous_name: bool = False  # the bare name belongs to someone else too (Braindead vs Brain Dead apparel):
+                                  # only aliases and the domain count; the bare name is reported as weak
 
     def _rx(self, words, strict=True):
         parts = [re.escape(w).replace(r"\ ", r"[\s-]?") for w in words if w]
@@ -22,11 +24,11 @@ class Brand:
 
     @property
     def strong(self):
-        return self._rx([self.name, *self.aliases])
+        return self._rx(self.aliases if self.ambiguous_name else [self.name, *self.aliases])
 
     @property
     def weak(self):
-        return self._rx(self.weak_aliases)
+        return self._rx([self.name, *self.weak_aliases] if self.ambiguous_name else self.weak_aliases)
 
     def competitor_patterns(self):
         return {n: self._rx([n, *a], strict=False) for n, a in self.competitors.items()}
@@ -36,4 +38,5 @@ def load_brand(path: str) -> Brand:
     with open(path) as f:
         d = json.load(f)
     return Brand(name=d["name"], domain=d["domain"].lower(), aliases=d.get("aliases", []),
-                 weak_aliases=d.get("weak_aliases", []), competitors=d.get("competitors", {}))
+                 weak_aliases=d.get("weak_aliases", []), competitors=d.get("competitors", {}),
+                 ambiguous_name=bool(d.get("ambiguous_name", False)))
