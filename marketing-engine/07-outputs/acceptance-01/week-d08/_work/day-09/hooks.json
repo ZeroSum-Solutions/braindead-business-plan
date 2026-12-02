@@ -1,0 +1,820 @@
+{
+  "candidates": [
+    {
+      "text": "Five AI engines never named it.",
+      "type": "reveal"
+    },
+    {
+      "text": "Five engines scored 0 of 16.",
+      "type": "number"
+    },
+    {
+      "text": "One engine named it five times.",
+      "type": "reveal"
+    },
+    {
+      "text": "Only one engine recommended it.",
+      "type": "reveal"
+    },
+    {
+      "text": "Which engine named it five times?",
+      "type": "question"
+    },
+    {
+      "text": "Why do five engines skip it?",
+      "type": "question"
+    },
+    {
+      "text": "Would AI recommend your small business?",
+      "type": "question"
+    },
+    {
+      "text": "Would AI name your business?",
+      "type": "question"
+    },
+    {
+      "text": "Who does AI recommend instead?",
+      "type": "question"
+    },
+    {
+      "text": "I asked AI for top studios.",
+      "type": "confession"
+    },
+    {
+      "text": "I asked six engines 16 questions.",
+      "type": "confession"
+    },
+    {
+      "text": "Six engines, 16 questions, one winner.",
+      "type": "number"
+    },
+    {
+      "text": "I expected AI to name it.",
+      "type": "confession"
+    },
+    {
+      "text": "I assumed AI knew local businesses.",
+      "type": "confession"
+    },
+    {
+      "text": "0 of 16, on five engines.",
+      "type": "number"
+    },
+    {
+      "text": "Five engines gave 0 of 16.",
+      "type": "number"
+    },
+    {
+      "text": "Five out of 16 versus zero.",
+      "type": "number"
+    },
+    {
+      "text": "One engine yes, five engines no.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Same 16 questions, opposite answers.",
+      "type": "contrarian"
+    },
+    {
+      "text": "A real business, and AI shrugged.",
+      "type": "relatable"
+    },
+    {
+      "text": "Five engines ignored a real business.",
+      "type": "stakes"
+    },
+    {
+      "text": "Being real doesn't get you named.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Real site, 0 mentions, five engines.",
+      "type": "number"
+    },
+    {
+      "text": "If AI skips you, you're invisible.",
+      "type": "stakes"
+    },
+    {
+      "text": "What are five engines missing?",
+      "type": "question"
+    },
+    {
+      "text": "What did one engine do differently?",
+      "type": "question"
+    },
+    {
+      "text": "Could your business be invisible too?",
+      "type": "stakes"
+    },
+    {
+      "text": "Is your business named by AI?",
+      "type": "question"
+    },
+    {
+      "text": "AI answers aren't search results.",
+      "type": "contrarian"
+    },
+    {
+      "text": "November 19: six engines, 16 questions.",
+      "type": "number"
+    },
+    {
+      "text": "From search results to AI answers.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Search ranked you; AI recommends someone.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Search lists many; AI names few.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Five engines share one blind spot.",
+      "type": "reveal"
+    },
+    {
+      "text": "The blind spot five engines share.",
+      "type": "reveal"
+    },
+    {
+      "text": "We counted who AI recommended.",
+      "type": "relatable"
+    },
+    {
+      "text": "16 owner questions, five silent engines.",
+      "type": "reveal"
+    },
+    {
+      "text": "I didn't expect 0 of 16.",
+      "type": "confession"
+    },
+    {
+      "text": "I bet AI would name it.",
+      "type": "confession"
+    },
+    {
+      "text": "Why only one engine named it?",
+      "type": "question"
+    },
+    {
+      "text": "Six engines tested, one named it.",
+      "type": "reveal"
+    },
+    {
+      "text": "Your site could be a zero.",
+      "type": "stakes"
+    },
+    {
+      "text": "Five times, one engine said yes.",
+      "type": "reveal"
+    },
+    {
+      "text": "2026 test: five engines, 0 names.",
+      "type": "number"
+    },
+    {
+      "text": "I asked like a business owner.",
+      "type": "relatable"
+    },
+    {
+      "text": "Ask AI for the best agencies.",
+      "type": "relatable"
+    },
+    {
+      "text": "Ask AI for the best studios.",
+      "type": "relatable"
+    },
+    {
+      "text": "Does AI know your business exists?",
+      "type": "question"
+    },
+    {
+      "text": "To five engines, it didn't exist.",
+      "type": "stakes"
+    },
+    {
+      "text": "Why does AI skip real businesses?",
+      "type": "question"
+    }
+  ],
+  "day": 9,
+  "filter_dropped": [
+    {
+      "reason": "copies an outlier hook",
+      "text": "Would AI name your business?"
+    },
+    {
+      "reason": "cut rule 2 to 7: rule 2: a result, ranking or time-to-result promise ('top')",
+      "text": "I asked AI for top studios."
+    },
+    {
+      "reason": "a number that is not in the facts",
+      "text": "0 of 16, on five engines."
+    },
+    {
+      "reason": "cut rule 2 to 7: rule 2: banned phrase 'results'",
+      "text": "AI answers aren't search results."
+    },
+    {
+      "reason": "cut rule 2 to 7: rule 2: banned phrase 'results'",
+      "text": "From search results to AI answers."
+    },
+    {
+      "reason": "cut rule 2 to 7: rule 2: a result, ranking or time-to-result promise ('best')",
+      "text": "Ask AI for the best agencies."
+    },
+    {
+      "reason": "cut rule 2 to 7: rule 2: a result, ranking or time-to-result promise ('best')",
+      "text": "Ask AI for the best studios."
+    }
+  ],
+  "filter_kept": 43,
+  "final": {
+    "chosen_by": "grok",
+    "jev_rank": 4,
+    "text": "One engine yes, five engines no.",
+    "type": "contrarian"
+  },
+  "finalists": [
+    {
+      "key": "h17",
+      "text": "Five engines ignored a real business.",
+      "type": "stakes"
+    },
+    {
+      "key": "h06",
+      "text": "Would AI recommend your small business?",
+      "type": "question"
+    },
+    {
+      "key": "h23",
+      "text": "Could your business be invisible too?",
+      "type": "stakes"
+    },
+    {
+      "key": "h14",
+      "text": "One engine yes, five engines no.",
+      "type": "contrarian"
+    },
+    {
+      "key": "h22",
+      "text": "What did one engine do differently?",
+      "type": "question"
+    }
+  ],
+  "gate_passed": 14,
+  "gates": [
+    {
+      "held_out": null,
+      "hype": 0.35,
+      "key": "h00",
+      "promise": 0.12,
+      "supported": 0.85,
+      "text": "Five AI engines never named it.",
+      "two_viewer": 0.58,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.15,
+      "key": "h01",
+      "promise": 0.4,
+      "supported": 0.96,
+      "text": "Five engines scored 0 of 16.",
+      "two_viewer": 0.47,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.13,
+      "key": "h02",
+      "promise": 0.24,
+      "supported": 0.96,
+      "text": "One engine named it five times.",
+      "two_viewer": 0.47,
+      "type": "reveal"
+    },
+    {
+      "held_out": null,
+      "hype": 0.16,
+      "key": "h03",
+      "promise": 0.14,
+      "supported": 0.95,
+      "text": "Only one engine recommended it.",
+      "two_viewer": 0.54,
+      "type": "reveal"
+    },
+    {
+      "held_out": null,
+      "hype": 0.21,
+      "key": "h04",
+      "promise": 0.07,
+      "supported": 0.75,
+      "text": "Which engine named it five times?",
+      "two_viewer": 0.55,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.24,
+      "key": "h05",
+      "promise": 0.02,
+      "supported": 0.39,
+      "text": "Why do five engines skip it?",
+      "two_viewer": 0.49,
+      "type": "question"
+    },
+    {
+      "held_out": null,
+      "hype": 0.12,
+      "key": "h06",
+      "promise": 0.04,
+      "supported": 0.67,
+      "text": "Would AI recommend your small business?",
+      "two_viewer": 0.69,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.2,
+      "key": "h07",
+      "promise": 0.05,
+      "supported": 0.08,
+      "text": "Who does AI recommend instead?",
+      "two_viewer": 0.68,
+      "type": "question"
+    },
+    {
+      "held_out": null,
+      "hype": 0.14,
+      "key": "h08",
+      "promise": 0.14,
+      "supported": 0.96,
+      "text": "I asked six engines 16 questions.",
+      "two_viewer": 0.61,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: hype",
+      "hype": 0.68,
+      "key": "h09",
+      "promise": 0.3,
+      "supported": 0.71,
+      "text": "Six engines, 16 questions, one winner.",
+      "two_viewer": 0.67,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.08,
+      "key": "h10",
+      "promise": 0.03,
+      "supported": 0.12,
+      "text": "I expected AI to name it.",
+      "two_viewer": 0.58,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h11",
+      "promise": 0.01,
+      "supported": 0.14,
+      "text": "I assumed AI knew local businesses.",
+      "two_viewer": 0.47,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.12,
+      "key": "h12",
+      "promise": 0.29,
+      "supported": 0.93,
+      "text": "Five engines gave 0 of 16.",
+      "two_viewer": 0.31,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.2,
+      "key": "h13",
+      "promise": 0.41,
+      "supported": 0.4,
+      "text": "Five out of 16 versus zero.",
+      "two_viewer": 0.13,
+      "type": "number"
+    },
+    {
+      "held_out": null,
+      "hype": 0.12,
+      "key": "h14",
+      "promise": 0.33,
+      "supported": 0.93,
+      "text": "One engine yes, five engines no.",
+      "two_viewer": 0.6,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.14,
+      "key": "h15",
+      "promise": 0.13,
+      "supported": 0.35,
+      "text": "Same 16 questions, opposite answers.",
+      "two_viewer": 0.4,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.22,
+      "key": "h16",
+      "promise": 0.04,
+      "supported": 0.23,
+      "text": "A real business, and AI shrugged.",
+      "two_viewer": 0.69,
+      "type": "relatable"
+    },
+    {
+      "held_out": null,
+      "hype": 0.22,
+      "key": "h17",
+      "promise": 0.07,
+      "supported": 0.78,
+      "text": "Five engines ignored a real business.",
+      "two_viewer": 0.7,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.23,
+      "key": "h18",
+      "promise": 0.11,
+      "supported": 0.35,
+      "text": "Being real doesn't get you named.",
+      "two_viewer": 0.66,
+      "type": "contrarian"
+    },
+    {
+      "held_out": null,
+      "hype": 0.17,
+      "key": "h19",
+      "promise": 0.23,
+      "supported": 0.58,
+      "text": "Real site, 0 mentions, five engines.",
+      "two_viewer": 0.55,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.42,
+      "key": "h20",
+      "promise": 0.27,
+      "supported": 0.26,
+      "text": "If AI skips you, you're invisible.",
+      "two_viewer": 0.73,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.13,
+      "key": "h21",
+      "promise": 0.01,
+      "supported": 0.34,
+      "text": "What are five engines missing?",
+      "two_viewer": 0.58,
+      "type": "question"
+    },
+    {
+      "held_out": null,
+      "hype": 0.16,
+      "key": "h22",
+      "promise": 0.04,
+      "supported": 0.74,
+      "text": "What did one engine do differently?",
+      "two_viewer": 0.69,
+      "type": "question"
+    },
+    {
+      "held_out": null,
+      "hype": 0.4,
+      "key": "h23",
+      "promise": 0.05,
+      "supported": 0.5,
+      "text": "Could your business be invisible too?",
+      "two_viewer": 0.75,
+      "type": "stakes"
+    },
+    {
+      "held_out": null,
+      "hype": 0.13,
+      "key": "h24",
+      "promise": 0.08,
+      "supported": 0.54,
+      "text": "Is your business named by AI?",
+      "two_viewer": 0.69,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.07,
+      "key": "h25",
+      "promise": 0.12,
+      "supported": 0.93,
+      "text": "November 19: six engines, 16 questions.",
+      "two_viewer": 0.15,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: promise",
+      "hype": 0.18,
+      "key": "h26",
+      "promise": 0.8,
+      "supported": 0.02,
+      "text": "Search ranked you; AI recommends someone.",
+      "two_viewer": 0.71,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: promise",
+      "hype": 0.09,
+      "key": "h27",
+      "promise": 0.76,
+      "supported": 0.07,
+      "text": "Search lists many; AI names few.",
+      "two_viewer": 0.75,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.19,
+      "key": "h28",
+      "promise": 0.07,
+      "supported": 0.39,
+      "text": "Five engines share one blind spot.",
+      "two_viewer": 0.58,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.2,
+      "key": "h29",
+      "promise": 0.04,
+      "supported": 0.34,
+      "text": "The blind spot five engines share.",
+      "two_viewer": 0.52,
+      "type": "reveal"
+    },
+    {
+      "held_out": null,
+      "hype": 0.11,
+      "key": "h30",
+      "promise": 0.11,
+      "supported": 0.82,
+      "text": "We counted who AI recommended.",
+      "two_viewer": 0.6,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.16,
+      "key": "h31",
+      "promise": 0.35,
+      "supported": 0.59,
+      "text": "16 owner questions, five silent engines.",
+      "two_viewer": 0.35,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.23,
+      "key": "h32",
+      "promise": 0.28,
+      "supported": 0.49,
+      "text": "I didn't expect 0 of 16.",
+      "two_viewer": 0.46,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.45,
+      "key": "h33",
+      "promise": 0.1,
+      "supported": 0.08,
+      "text": "I bet AI would name it.",
+      "two_viewer": 0.43,
+      "type": "confession"
+    },
+    {
+      "held_out": null,
+      "hype": 0.24,
+      "key": "h34",
+      "promise": 0.18,
+      "supported": 0.75,
+      "text": "Why only one engine named it?",
+      "two_viewer": 0.51,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.09,
+      "key": "h35",
+      "promise": 0.3,
+      "supported": 0.9,
+      "text": "Six engines tested, one named it.",
+      "two_viewer": 0.43,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: hype",
+      "hype": 0.61,
+      "key": "h36",
+      "promise": 0.66,
+      "supported": 0.53,
+      "text": "Your site could be a zero.",
+      "two_viewer": 0.43,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.12,
+      "key": "h37",
+      "promise": 0.32,
+      "supported": 0.61,
+      "text": "Five times, one engine said yes.",
+      "two_viewer": 0.44,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.24,
+      "key": "h38",
+      "promise": 0.35,
+      "supported": 0.17,
+      "text": "2026 test: five engines, 0 names.",
+      "two_viewer": 0.36,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h39",
+      "promise": 0.01,
+      "supported": 0.86,
+      "text": "I asked like a business owner.",
+      "two_viewer": 0.37,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.35,
+      "key": "h40",
+      "promise": 0.09,
+      "supported": 0.49,
+      "text": "Does AI know your business exists?",
+      "two_viewer": 0.75,
+      "type": "question"
+    },
+    {
+      "held_out": null,
+      "hype": 0.16,
+      "key": "h41",
+      "promise": 0.2,
+      "supported": 0.53,
+      "text": "To five engines, it didn't exist.",
+      "two_viewer": 0.59,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.22,
+      "key": "h42",
+      "promise": 0.07,
+      "supported": 0.3,
+      "text": "Why does AI skip real businesses?",
+      "two_viewer": 0.63,
+      "type": "question"
+    }
+  ],
+  "generated": 50,
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W49 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "hook_row": "hok_61539963a60fec68e748",
+  "idea": {
+    "angle": "We asked six AI engines 16 owner questions; five never recommended a real small business, one did five times.",
+    "pillar": "aeo",
+    "title": "Five AI engines never named it"
+  },
+  "pair_rank": [
+    {
+      "answered": 14,
+      "key": "h17",
+      "pairs": 14,
+      "score": 9.99,
+      "text": "Five engines ignored a real business."
+    },
+    {
+      "answered": 14,
+      "key": "h06",
+      "pairs": 14,
+      "score": 8.73,
+      "text": "Would AI recommend your small business?"
+    },
+    {
+      "answered": 14,
+      "key": "h23",
+      "pairs": 14,
+      "score": 8.26,
+      "text": "Could your business be invisible too?"
+    },
+    {
+      "answered": 14,
+      "key": "h14",
+      "pairs": 14,
+      "score": 8.15,
+      "text": "One engine yes, five engines no."
+    },
+    {
+      "answered": 14,
+      "key": "h22",
+      "pairs": 14,
+      "score": 6.62,
+      "text": "What did one engine do differently?"
+    },
+    {
+      "answered": 14,
+      "key": "h24",
+      "pairs": 14,
+      "score": 6.6,
+      "text": "Is your business named by AI?"
+    },
+    {
+      "answered": 14,
+      "key": "h08",
+      "pairs": 14,
+      "score": 4.61,
+      "text": "I asked six engines 16 questions."
+    },
+    {
+      "answered": 14,
+      "key": "h30",
+      "pairs": 14,
+      "score": 3.04,
+      "text": "We counted who AI recommended."
+    }
+  ],
+  "retrieved": [
+    {
+      "hook_id": "hok_db0473706c97a6a3cbf1",
+      "hook_type": "question",
+      "similarity": 0.449,
+      "source_url": "https://www.youtube.com/watch?v=9C5hLJ1bIzk",
+      "text": "I Tested ChatGPT's New Business Platform. Should You Switch?"
+    },
+    {
+      "hook_id": "hok_3ad6c9cee71098b7d0e4",
+      "hook_type": "contrarian",
+      "similarity": 0.4414,
+      "source_url": "https://www.youtube.com/watch?v=1aXBg-qQzgA",
+      "text": "AI demand is enormous, but AI spending isn't growing anywhere near 10x."
+    },
+    {
+      "hook_id": "hok_47c3f9e19cb9703288bd",
+      "hook_type": "question",
+      "similarity": 0.4401,
+      "source_url": "https://www.youtube.com/watch?v=B6FxojoTHCc",
+      "text": "What's left to do when AI can build everything?"
+    },
+    {
+      "hook_id": "hok_88498642320d49af9615",
+      "hook_type": "question",
+      "similarity": 0.4382,
+      "source_url": "https://www.youtube.com/watch?v=pvl3z_GyU2Y",
+      "text": "What if you could use AI agents to manage your emails, organize your schedule, create content, and help run your entire business?"
+    },
+    {
+      "hook_id": "hok_5a644e9852f8b2c3b609",
+      "hook_type": "reveal",
+      "similarity": 0.4375,
+      "source_url": "https://www.youtube.com/watch?v=3wCkFtIz88g",
+      "text": "How The #1 AI Engineer in The World Actually Uses AI"
+    }
+  ],
+  "scroll_check": {
+    "pick": 3,
+    "reason": "The 1-to-5 split is a concrete score I have to resolve, and I still trust it because it states a count instead of a fear pitch.",
+    "scores": [
+      4.0,
+      2.0,
+      2.0,
+      5.0,
+      2.0
+    ]
+  }
+}

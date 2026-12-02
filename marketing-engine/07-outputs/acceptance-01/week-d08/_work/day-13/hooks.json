@@ -1,0 +1,777 @@
+{
+  "candidates": [
+    {
+      "text": "70 hours a week, still no name.",
+      "type": "number"
+    },
+    {
+      "text": "We have no name yet.",
+      "type": "confession"
+    },
+    {
+      "text": "Nothing's bought until the name's final.",
+      "type": "stakes"
+    },
+    {
+      "text": "Why can't we pick a name?",
+      "type": "question"
+    },
+    {
+      "text": "I put in 40 hours weekly.",
+      "type": "number"
+    },
+    {
+      "text": "Three people, 70 hours, zero name.",
+      "type": "number"
+    },
+    {
+      "text": "We haven't picked a domain either.",
+      "type": "confession"
+    },
+    {
+      "text": "Two people give 15 hours each.",
+      "type": "number"
+    },
+    {
+      "text": "I can't buy the domain yet.",
+      "type": "stakes"
+    },
+    {
+      "text": "Nobody's allowed to buy anything yet.",
+      "type": "stakes"
+    },
+    {
+      "text": "The name blocks every purchase.",
+      "type": "stakes"
+    },
+    {
+      "text": "Is a name worth 70 hours?",
+      "type": "question"
+    },
+    {
+      "text": "We're building before we're named.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Forty hours from me, still unnamed.",
+      "type": "confession"
+    },
+    {
+      "text": "Fifteen hours each, no name.",
+      "type": "number"
+    },
+    {
+      "text": "What do you call something unnamed?",
+      "type": "question"
+    },
+    {
+      "text": "Honestly, we haven't picked a name.",
+      "type": "confession"
+    },
+    {
+      "text": "Everything waits on one word.",
+      "type": "stakes"
+    },
+    {
+      "text": "No name, no domain, no purchases.",
+      "type": "reveal"
+    },
+    {
+      "text": "I give 40 hours weekly, unnamed.",
+      "type": "confession"
+    },
+    {
+      "text": "We've got hours, not a name.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Name first, then we spend.",
+      "type": "stakes"
+    },
+    {
+      "text": "Our wallet stays shut until naming.",
+      "type": "stakes"
+    },
+    {
+      "text": "Guess what we still haven't picked.",
+      "type": "question"
+    },
+    {
+      "text": "Can you guess what's missing?",
+      "type": "question"
+    },
+    {
+      "text": "The one thing we haven't picked.",
+      "type": "reveal"
+    },
+    {
+      "text": "Plenty of hours, zero name.",
+      "type": "contrarian"
+    },
+    {
+      "text": "70 hours weekly and no name.",
+      "type": "number"
+    },
+    {
+      "text": "One person does 40 hours.",
+      "type": "number"
+    },
+    {
+      "text": "Two of us give 15 each.",
+      "type": "number"
+    },
+    {
+      "text": "I'm not buying anything yet.",
+      "type": "confession"
+    },
+    {
+      "text": "Why we haven't bought a domain.",
+      "type": "question"
+    },
+    {
+      "text": "Why nothing's bought yet.",
+      "type": "question"
+    },
+    {
+      "text": "Everyone's working, nothing's named.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Everything hinges on one word.",
+      "type": "stakes"
+    },
+    {
+      "text": "70 hours a week, plus AI.",
+      "type": "reveal"
+    },
+    {
+      "text": "Three people plus AI, no name.",
+      "type": "reveal"
+    },
+    {
+      "text": "AI helps, but we're still unnamed.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Do we name it first?",
+      "type": "question"
+    },
+    {
+      "text": "Forty, fifteen, fifteen: the weekly split.",
+      "type": "number"
+    },
+    {
+      "text": "Here's our weekly hours split.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our name is still blank.",
+      "type": "confession"
+    },
+    {
+      "text": "The name field is empty.",
+      "type": "reveal"
+    },
+    {
+      "text": "Still deciding what to call it.",
+      "type": "relatable"
+    },
+    {
+      "text": "I admit we're nameless.",
+      "type": "confession"
+    },
+    {
+      "text": "Working this hard without a name.",
+      "type": "relatable"
+    },
+    {
+      "text": "We're 70 hours a week deep.",
+      "type": "number"
+    },
+    {
+      "text": "Can a team work unnamed?",
+      "type": "question"
+    },
+    {
+      "text": "No name means no spending.",
+      "type": "stakes"
+    },
+    {
+      "text": "We're naming it before we buy.",
+      "type": "past-vs-future"
+    }
+  ],
+  "day": 13,
+  "filter_dropped": [
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "70 hours a week, still no name."
+    },
+    {
+      "reason": "opens with a greeting, a label or the day count",
+      "text": "I'm not buying anything yet."
+    }
+  ],
+  "filter_kept": 48,
+  "final": {
+    "chosen_by": "grok",
+    "jev_rank": 1,
+    "text": "No name means no spending.",
+    "type": "stakes"
+  },
+  "finalists": [
+    {
+      "key": "h46",
+      "text": "No name means no spending.",
+      "type": "stakes"
+    }
+  ],
+  "gate_passed": 1,
+  "gates": [
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h00",
+      "promise": 0.0,
+      "supported": 0.98,
+      "text": "We have no name yet.",
+      "two_viewer": 0.45,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h01",
+      "promise": 0.09,
+      "supported": 0.96,
+      "text": "Nothing's bought until the name's final.",
+      "two_viewer": 0.42,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h02",
+      "promise": 0.0,
+      "supported": 0.24,
+      "text": "Why can't we pick a name?",
+      "two_viewer": 0.46,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h03",
+      "promise": 0.16,
+      "supported": 0.9,
+      "text": "I put in 40 hours weekly.",
+      "two_viewer": 0.17,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h04",
+      "promise": 0.2,
+      "supported": 0.73,
+      "text": "Three people, 70 hours, zero name.",
+      "two_viewer": 0.4,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h05",
+      "promise": 0.0,
+      "supported": 0.86,
+      "text": "We haven't picked a domain either.",
+      "two_viewer": 0.26,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h06",
+      "promise": 0.2,
+      "supported": 0.85,
+      "text": "Two people give 15 hours each.",
+      "two_viewer": 0.08,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h07",
+      "promise": 0.01,
+      "supported": 0.68,
+      "text": "I can't buy the domain yet.",
+      "two_viewer": 0.25,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h08",
+      "promise": 0.01,
+      "supported": 0.2,
+      "text": "Nobody's allowed to buy anything yet.",
+      "two_viewer": 0.27,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h09",
+      "promise": 0.01,
+      "supported": 0.47,
+      "text": "The name blocks every purchase.",
+      "two_viewer": 0.38,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.01,
+      "key": "h10",
+      "promise": 0.18,
+      "supported": 0.24,
+      "text": "Is a name worth 70 hours?",
+      "two_viewer": 0.53,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h11",
+      "promise": 0.0,
+      "supported": 0.21,
+      "text": "We're building before we're named.",
+      "two_viewer": 0.4,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h12",
+      "promise": 0.15,
+      "supported": 0.65,
+      "text": "Forty hours from me, still unnamed.",
+      "two_viewer": 0.3,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h13",
+      "promise": 0.19,
+      "supported": 0.62,
+      "text": "Fifteen hours each, no name.",
+      "two_viewer": 0.26,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h14",
+      "promise": 0.0,
+      "supported": 0.57,
+      "text": "What do you call something unnamed?",
+      "two_viewer": 0.42,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h15",
+      "promise": 0.0,
+      "supported": 0.97,
+      "text": "Honestly, we haven't picked a name.",
+      "two_viewer": 0.27,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h16",
+      "promise": 0.0,
+      "supported": 0.34,
+      "text": "Everything waits on one word.",
+      "two_viewer": 0.45,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h17",
+      "promise": 0.01,
+      "supported": 0.57,
+      "text": "No name, no domain, no purchases.",
+      "two_viewer": 0.36,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h18",
+      "promise": 0.2,
+      "supported": 0.42,
+      "text": "I give 40 hours weekly, unnamed.",
+      "two_viewer": 0.33,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h19",
+      "promise": 0.12,
+      "supported": 0.82,
+      "text": "We've got hours, not a name.",
+      "two_viewer": 0.4,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h20",
+      "promise": 0.1,
+      "supported": 0.61,
+      "text": "Name first, then we spend.",
+      "two_viewer": 0.38,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h21",
+      "promise": 0.14,
+      "supported": 0.53,
+      "text": "Our wallet stays shut until naming.",
+      "two_viewer": 0.42,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.37,
+      "key": "h22",
+      "promise": 0.0,
+      "supported": 0.63,
+      "text": "Guess what we still haven't picked.",
+      "two_viewer": 0.4,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.33,
+      "key": "h23",
+      "promise": 0.0,
+      "supported": 0.49,
+      "text": "Can you guess what's missing?",
+      "two_viewer": 0.34,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.07,
+      "key": "h24",
+      "promise": 0.0,
+      "supported": 0.67,
+      "text": "The one thing we haven't picked.",
+      "two_viewer": 0.32,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h25",
+      "promise": 0.09,
+      "supported": 0.68,
+      "text": "Plenty of hours, zero name.",
+      "two_viewer": 0.43,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h26",
+      "promise": 0.19,
+      "supported": 0.67,
+      "text": "70 hours weekly and no name.",
+      "two_viewer": 0.42,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h27",
+      "promise": 0.16,
+      "supported": 0.92,
+      "text": "One person does 40 hours.",
+      "two_viewer": 0.06,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h28",
+      "promise": 0.29,
+      "supported": 0.89,
+      "text": "Two of us give 15 each.",
+      "two_viewer": 0.06,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h29",
+      "promise": 0.01,
+      "supported": 0.67,
+      "text": "Why we haven't bought a domain.",
+      "two_viewer": 0.29,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h30",
+      "promise": 0.01,
+      "supported": 0.61,
+      "text": "Why nothing's bought yet.",
+      "two_viewer": 0.45,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h31",
+      "promise": 0.01,
+      "supported": 0.5,
+      "text": "Everyone's working, nothing's named.",
+      "two_viewer": 0.4,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.12,
+      "key": "h32",
+      "promise": 0.01,
+      "supported": 0.23,
+      "text": "Everything hinges on one word.",
+      "two_viewer": 0.51,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.1,
+      "key": "h33",
+      "promise": 0.24,
+      "supported": 0.84,
+      "text": "70 hours a week, plus AI.",
+      "two_viewer": 0.33,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h34",
+      "promise": 0.01,
+      "supported": 0.49,
+      "text": "Three people plus AI, no name.",
+      "two_viewer": 0.31,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h35",
+      "promise": 0.0,
+      "supported": 0.68,
+      "text": "AI helps, but we're still unnamed.",
+      "two_viewer": 0.31,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.01,
+      "key": "h36",
+      "promise": 0.0,
+      "supported": 0.4,
+      "text": "Do we name it first?",
+      "two_viewer": 0.51,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h37",
+      "promise": 0.19,
+      "supported": 0.88,
+      "text": "Forty, fifteen, fifteen: the weekly split.",
+      "two_viewer": 0.2,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h38",
+      "promise": 0.16,
+      "supported": 0.89,
+      "text": "Here's our weekly hours split.",
+      "two_viewer": 0.19,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h39",
+      "promise": 0.0,
+      "supported": 0.73,
+      "text": "Our name is still blank.",
+      "two_viewer": 0.4,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h40",
+      "promise": 0.0,
+      "supported": 0.63,
+      "text": "The name field is empty.",
+      "two_viewer": 0.34,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h41",
+      "promise": 0.0,
+      "supported": 0.85,
+      "text": "Still deciding what to call it.",
+      "two_viewer": 0.43,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h42",
+      "promise": 0.0,
+      "supported": 0.64,
+      "text": "I admit we're nameless.",
+      "two_viewer": 0.33,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h43",
+      "promise": 0.04,
+      "supported": 0.38,
+      "text": "Working this hard without a name.",
+      "two_viewer": 0.43,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h44",
+      "promise": 0.08,
+      "supported": 0.35,
+      "text": "We're 70 hours a week deep.",
+      "two_viewer": 0.34,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h45",
+      "promise": 0.0,
+      "supported": 0.53,
+      "text": "Can a team work unnamed?",
+      "two_viewer": 0.45,
+      "type": "question"
+    },
+    {
+      "held_out": null,
+      "hype": 0.03,
+      "key": "h46",
+      "promise": 0.09,
+      "supported": 0.81,
+      "text": "No name means no spending.",
+      "two_viewer": 0.51,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h47",
+      "promise": 0.05,
+      "supported": 0.63,
+      "text": "We're naming it before we buy.",
+      "two_viewer": 0.37,
+      "type": "past-vs-future"
+    }
+  ],
+  "generated": 50,
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W49 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "hook_row": "hok_02ab841739f0571988fc",
+  "idea": {
+    "angle": "Three people split about 70 hours a week, 40, 15 and 15, and nothing gets bought until the name is final.",
+    "pillar": "human",
+    "title": "Seventy hours, still no name"
+  },
+  "pair_rank": [
+    {
+      "answered": 0,
+      "key": "h46",
+      "pairs": 0,
+      "score": 0.0,
+      "text": "No name means no spending."
+    }
+  ],
+  "retrieved": [
+    {
+      "hook_id": "hok_9f3273f1088d2736e2d3",
+      "hook_type": "number",
+      "similarity": 0.3478,
+      "source_url": "https://www.youtube.com/shorts/H5LUL3750zk",
+      "text": "$148: the price of dinner or a diamond."
+    },
+    {
+      "hook_id": "hok_d3c2f1844f0b17bb2f50",
+      "hook_type": "number",
+      "similarity": 0.3238,
+      "source_url": "https://www.youtube.com/watch?v=AGwNx57ABfM",
+      "text": "Gimme 92 minutes and I’ll make you disgustingly fast in business"
+    },
+    {
+      "hook_id": "hok_1f402d0e0202164d8cc0",
+      "hook_type": "reveal",
+      "similarity": 0.3058,
+      "source_url": "https://www.youtube.com/watch?v=HiK0ztFJsm4",
+      "text": "How to Get Rich as a Startup Founder (and How Not To)"
+    },
+    {
+      "hook_id": "hok_4217c51bc0ee124ac62a",
+      "hook_type": "reveal",
+      "similarity": 0.3036,
+      "source_url": "https://www.youtube.com/watch?v=wk8pl7Iv6Do",
+      "text": "If I Started YouTube Today, I’d Buy This Setup"
+    },
+    {
+      "hook_id": "hok_23376e51cfa8a6f37717",
+      "hook_type": "reveal",
+      "similarity": 0.2914,
+      "source_url": "https://www.youtube.com/shorts/2BZ38nJ9ItY",
+      "text": "The billion-dollar app built around one addictive loop"
+    }
+  ],
+  "scroll_check": {
+    "pick": 0,
+    "reason": "I would slow but not stop: the hard rule is honest and I would trust them, but it is a slogan with no hours, split, or stakes.",
+    "scores": [
+      3.0
+    ]
+  }
+}

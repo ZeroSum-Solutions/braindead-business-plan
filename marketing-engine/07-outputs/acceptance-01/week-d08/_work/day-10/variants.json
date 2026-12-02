@@ -1,0 +1,254 @@
+{
+  "candidates": [
+    {
+      "text": "We replaced gates with three tracks.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Three tracks run at once now.",
+      "type": "number"
+    },
+    {
+      "text": "January 14 is the real deadline.",
+      "type": "stakes"
+    },
+    {
+      "text": "Nobody owns the three tracks yet.",
+      "type": "confession"
+    },
+    {
+      "text": "By hand, until January 14.",
+      "type": "reveal"
+    },
+    {
+      "text": "The portal opens January 14.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why three tracks instead of gates?",
+      "type": "question"
+    },
+    {
+      "text": "Version 3 has no gates.",
+      "type": "reveal"
+    },
+    {
+      "text": "Can three tracks beat one gate?",
+      "type": "question"
+    },
+    {
+      "text": "We still sell everything by hand.",
+      "type": "relatable"
+    },
+    {
+      "text": "No self-serve until January 14.",
+      "type": "reveal"
+    },
+    {
+      "text": "Backers need proof people want this.",
+      "type": "stakes"
+    },
+    {
+      "text": "Testing every step on real projects.",
+      "type": "relatable"
+    },
+    {
+      "text": "Three tracks, one date: January 14.",
+      "type": "number"
+    },
+    {
+      "text": "What happens before the portal opens?",
+      "type": "question"
+    },
+    {
+      "text": "Still undecided: who runs each track.",
+      "type": "confession"
+    },
+    {
+      "text": "I haven't named the track owners.",
+      "type": "confession"
+    },
+    {
+      "text": "The portal isn't open yet.",
+      "type": "reveal"
+    },
+    {
+      "text": "Right now, we deliver everything by hand.",
+      "type": "relatable"
+    },
+    {
+      "text": "Safety rules survived the rewrite.",
+      "type": "reveal"
+    },
+    {
+      "text": "We kept the credit cap.",
+      "type": "reveal"
+    },
+    {
+      "text": "Version two's gates are gone.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "From gates to parallel tracks.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "By hand now, portal January 14.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Hand-built today, self-serve on January 14.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Launch means people build their own.",
+      "type": "reveal"
+    },
+    {
+      "text": "Launch means the portal opens.",
+      "type": "reveal"
+    },
+    {
+      "text": "Does a plan need gates?",
+      "type": "contrarian"
+    },
+    {
+      "text": "Gates were the wrong shape.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Parallel beats sequential, we decided.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We chose parallel over gated.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Three tracks, no gates.",
+      "type": "number"
+    },
+    {
+      "text": "Can we run three tracks together?",
+      "type": "question"
+    },
+    {
+      "text": "The booking portal opens before launch.",
+      "type": "reveal"
+    },
+    {
+      "text": "The agency side opens first.",
+      "type": "reveal"
+    },
+    {
+      "text": "Selling by hand is the plan.",
+      "type": "relatable"
+    },
+    {
+      "text": "We prove demand by hand first.",
+      "type": "relatable"
+    },
+    {
+      "text": "Real projects come before the portal.",
+      "type": "reveal"
+    },
+    {
+      "text": "Which of three tracks leads?",
+      "type": "question"
+    },
+    {
+      "text": "Deadline: January 14, 2027.",
+      "type": "stakes"
+    },
+    {
+      "text": "Backers need to see demand.",
+      "type": "stakes"
+    },
+    {
+      "text": "We deliver every project ourselves.",
+      "type": "relatable"
+    },
+    {
+      "text": "I rewrote the plan, version three.",
+      "type": "confession"
+    },
+    {
+      "text": "Version two didn't survive.",
+      "type": "confession"
+    },
+    {
+      "text": "Plan three replaced plan two.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Who sells while the portal's unbuilt?",
+      "type": "question"
+    },
+    {
+      "text": "We sell before the product exists.",
+      "type": "confession"
+    },
+    {
+      "text": "Ticket rules stayed. Gates didn't.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Rights rules stayed through the rewrite.",
+      "type": "reveal"
+    },
+    {
+      "text": "Will January 14 hold?",
+      "type": "question"
+    },
+    {
+      "text": "Three tracks have to land together.",
+      "type": "stakes"
+    },
+    {
+      "text": "The public waits until January 14.",
+      "type": "stakes"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W49 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_3e2e4a192ae249df6c10",
+      "hook_type": "past-vs-future",
+      "similarity": 0.3011,
+      "source_url": "https://www.youtube.com/watch?v=_U-O5lYhJ7Q",
+      "text": "From SMART IFs to JEV IN AGENTS."
+    },
+    {
+      "hook_id": "hok_43d35d4dd7bd375cc022",
+      "hook_type": "reveal",
+      "similarity": 0.272,
+      "source_url": "https://www.youtube.com/watch?v=YupJhf2rRnM",
+      "text": "Inman/Boundary Trail"
+    },
+    {
+      "hook_id": "hok_d9f1224a7da0adbf9333",
+      "hook_type": "confession",
+      "similarity": 0.2658,
+      "source_url": "https://www.youtube.com/watch?v=uLGxb4F3SyI",
+      "text": "T3 Code broke me"
+    },
+    {
+      "hook_id": "hok_03c802a3b6c2dc7099ea",
+      "hook_type": "past-vs-future",
+      "similarity": 0.2549,
+      "source_url": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
+      "text": "Agents Sucked At UI (Until Today)"
+    },
+    {
+      "hook_id": "hok_f05a901289fa1c557833",
+      "hook_type": "reveal",
+      "similarity": 0.2513,
+      "source_url": "https://www.youtube.com/watch?v=LWYxwNrL9rU",
+      "text": "Pebble Creek Ski Trip"
+    }
+  ]
+}

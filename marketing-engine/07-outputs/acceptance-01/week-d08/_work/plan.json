@@ -1,0 +1,258 @@
+[
+  {
+    "angle": "One week of the build on paper: warm outreach calls, daily videos, canvas flows and tier limits, with a filmed week as the done check.",
+    "day": 8,
+    "ending_known": false,
+    "ending_type": "stakes",
+    "event": 8,
+    "event_id": "evt_760e8015422f6f08da9a",
+    "format": "recap",
+    "gates": {
+      "hype": {
+        "no": 1.0,
+        "yes": 0.0
+      },
+      "promise": {
+        "no": 0.99,
+        "yes": 0.01
+      },
+      "strength": {
+        "ok": 0.64,
+        "strong": 0.09,
+        "weak": 0.27
+      }
+    },
+    "hook_seed": "Here is this week's plan.",
+    "idea_blocked": null,
+    "idea_id": "ide_59d7a0fa8703a7c5be0d",
+    "needs_footage": "Monday meeting around the table, the week plan on a laptop screen, and close shots of the task list being checked.",
+    "next_day_tease": "Tomorrow: we asked six AI engines about a real small business.",
+    "pillar": "story",
+    "target_seconds": 80,
+    "title": "Our plan for December 1 to 7"
+  },
+  {
+    "angle": "We asked six AI engines 16 owner questions; five never recommended a real small business, one did five times.",
+    "day": 9,
+    "ending_known": true,
+    "ending_type": "question",
+    "event": 0,
+    "event_id": "evt_75928632874e912d64ab",
+    "format": "short",
+    "gates": {
+      "hype": {
+        "no": 0.89,
+        "yes": 0.11
+      },
+      "promise": {
+        "no": 0.98,
+        "yes": 0.02
+      },
+      "strength": {
+        "ok": 0.02,
+        "strong": 0.97,
+        "weak": 0.01
+      }
+    },
+    "hook_seed": "Zero out of sixteen answers.",
+    "idea_blocked": null,
+    "idea_id": "ide_efb946b7ac01f0fafe94",
+    "needs_footage": "Screen recording of the questions typed into AI chat tools, then a phone shot of the tally sheet with the counts.",
+    "next_day_tease": "Tomorrow: why our launch plan now runs three tracks at once.",
+    "pillar": "aeo",
+    "target_seconds": 40,
+    "title": "Five AI engines never named it"
+  },
+  {
+    "angle": "Plan v3 swaps gates for three parallel tracks; the agency sells and delivers by hand until the portal opens January 14.",
+    "day": 10,
+    "ending_known": true,
+    "ending_type": "stakes",
+    "event": 4,
+    "event_id": "evt_81ebc104350ac1ac1ca4",
+    "format": "short",
+    "gates": {
+      "hype": {
+        "no": 0.98,
+        "yes": 0.02
+      },
+      "promise": {
+        "no": 0.99,
+        "yes": 0.01
+      },
+      "strength": {
+        "ok": 0.3,
+        "strong": 0.49,
+        "weak": 0.21
+      }
+    },
+    "hook_seed": "We threw out the gates.",
+    "idea_blocked": null,
+    "idea_id": "ide_bbed98467a2069ef8f9b",
+    "needs_footage": "Whiteboard or screen showing the three tracks side by side, and a calendar shot circling January 14.",
+    "next_day_tease": "Tomorrow: the audit tool learns to be polite to websites.",
+    "pillar": "decisions",
+    "target_seconds": 40,
+    "title": "Three tracks to January 14"
+  },
+  {
+    "angle": "Three audit pieces merged: it now respects a site's Crawl-delay, and it only writes structured data from verified facts.",
+    "day": 11,
+    "ending_known": true,
+    "ending_type": "question",
+    "event": 11,
+    "event_id": "evt_940e345b56c429bcd14e",
+    "format": "short",
+    "gates": {
+      "hype": {
+        "no": 0.99,
+        "yes": 0.01
+      },
+      "promise": {
+        "no": 1.0,
+        "yes": 0.0
+      },
+      "strength": {
+        "ok": 0.31,
+        "strong": 0.59,
+        "weak": 0.1
+      }
+    },
+    "hook_seed": "This tool waits its turn.",
+    "idea_blocked": null,
+    "idea_id": "ide_4fc39d66a82b0ea44cdb",
+    "needs_footage": "Terminal running the audit with the Crawl-delay pause visible, then the fact collection and structured data output on screen.",
+    "next_day_tease": "Tomorrow: what counts as proof in a client report.",
+    "pillar": "build",
+    "target_seconds": 35,
+    "title": "An audit tool with manners"
+  },
+  {
+    "angle": "Client reports quote what AI search says about them as dated quotes with screenshots, because AI answers change over time.",
+    "day": 12,
+    "ending_known": true,
+    "ending_type": "stakes",
+    "event": 2,
+    "event_id": "evt_93a581817992898bab75",
+    "format": "short",
+    "gates": {
+      "hype": {
+        "no": 1.0,
+        "yes": 0.0
+      },
+      "promise": {
+        "no": 1.0,
+        "yes": 0.0
+      },
+      "strength": {
+        "ok": 0.44,
+        "strong": 0.5,
+        "weak": 0.06
+      }
+    },
+    "hook_seed": "AI answers change every week.",
+    "idea_blocked": null,
+    "idea_id": "ide_ffc0cd3a03933f651bc5",
+    "needs_footage": "Screenshot of an AI answer being captured, the date stamp highlighted, then placed inside a sample report page.",
+    "next_day_tease": "Tomorrow: how three people split seventy hours a week.",
+    "pillar": "aeo",
+    "target_seconds": 30,
+    "title": "Proof means dated screenshots"
+  },
+  {
+    "angle": "Three people split about 70 hours a week, 40, 15 and 15, and nothing gets bought until the name is final.",
+    "day": 13,
+    "ending_known": true,
+    "ending_type": "question",
+    "event": 12,
+    "event_id": "evt_1899b1e3ec8b339168c1",
+    "format": "moment",
+    "gates": {
+      "hype": {
+        "no": 0.98,
+        "yes": 0.02
+      },
+      "promise": {
+        "no": 0.98,
+        "yes": 0.02
+      },
+      "strength": {
+        "ok": 0.06,
+        "strong": 0.9,
+        "weak": 0.04
+      }
+    },
+    "hook_seed": "Forty, fifteen, fifteen. No name.",
+    "idea_blocked": null,
+    "idea_id": "ide_79066fe71451102deb00",
+    "needs_footage": "Quick shot of a handwritten hours split on paper, then a blank name card on the desk.",
+    "next_day_tease": "Tomorrow: why launch day ships smaller on purpose.",
+    "pillar": "human",
+    "target_seconds": 12,
+    "title": "Seventy hours, still no name"
+  },
+  {
+    "angle": "On Nov 28 we cut January 14 self-serve to the site audit and fix drafts, with no answer tracking that day.",
+    "day": 14,
+    "ending_known": true,
+    "ending_type": "stakes",
+    "event": 3,
+    "event_id": "evt_ce8a577ff72cd11f097a",
+    "format": "short",
+    "gates": {
+      "hype": {
+        "no": 0.98,
+        "yes": 0.02
+      },
+      "promise": {
+        "no": 1.0,
+        "yes": 0.0
+      },
+      "strength": {
+        "ok": 0.09,
+        "strong": 0.89,
+        "weak": 0.02
+      }
+    },
+    "hook_seed": "We cut answer tracking. On purpose.",
+    "idea_blocked": null,
+    "idea_id": "ide_6010eeae5dbeb4ad144a",
+    "needs_footage": "Scope list on screen with answer tracking crossed out, then the audit and fix drafts items highlighted.",
+    "next_day_tease": "Tomorrow: Monday meeting, our weekly recap of the run.",
+    "pillar": "decisions",
+    "target_seconds": 35,
+    "title": "Launch day ships smaller on purpose"
+  },
+  {
+    "angle": "We build in the open with a 58-day window, no agreed cash or client targets, and sell each tool only once it works.",
+    "day": 15,
+    "ending_known": false,
+    "ending_type": "question",
+    "event": 7,
+    "event_id": "evt_ac992c2a89e7bd916434",
+    "format": "recap",
+    "gates": {
+      "hype": {
+        "no": 1.0,
+        "yes": 0.0
+      },
+      "promise": {
+        "no": 0.98,
+        "yes": 0.02
+      },
+      "strength": {
+        "ok": 0.16,
+        "strong": 0.78,
+        "weak": 0.06
+      }
+    },
+    "hook_seed": "No targets. Fifty-eight days.",
+    "idea_blocked": null,
+    "idea_id": "ide_b583e3150d8963b9b90b",
+    "needs_footage": "Monday meeting wide shot, a countdown of days left on a screen, and close shots of tested tools marked ready.",
+    "next_day_tease": "After January 14, the public portal opens for people to build their own business.",
+    "pillar": "story",
+    "target_seconds": 85,
+    "title": "58 days, no promised numbers"
+  }
+]

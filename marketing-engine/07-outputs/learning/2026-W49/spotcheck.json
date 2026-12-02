@@ -1,0 +1,113 @@
+{
+ "ok": true,
+ "seed": "zab68-h2",
+ "sqlite_rebuilt": true,
+ "sqlite": "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/07-outputs/learning/2026-W49/input-snapshot/data/engine.sqlite",
+ "figures_on_page": 109,
+ "figures_checked": 218,
+ "by_kind": {
+  "derived": 51,
+  "json_page": 109,
+  "sql": 50,
+  "unavailable": 8
+ },
+ "sql_figures_checked": 50,
+ "monday_cells_checked": 4,
+ "mismatches": [],
+ "sample_10": [
+  {
+   "id": "cite_gemini_cited",
+   "page": 2.0,
+   "sql": 2,
+   "match": true
+  },
+  {
+   "id": "views7d:pst_73663a1c486d990b69ae",
+   "page": 8002.0,
+   "sql": 8002,
+   "match": true
+  },
+  {
+   "id": "prod_judgements",
+   "page": 644.0,
+   "sql": 644,
+   "match": true
+  },
+  {
+   "id": "prod_assets",
+   "page": 20.0,
+   "sql": 20,
+   "match": true
+  },
+  {
+   "id": "reh_watch_na",
+   "page": 3.0,
+   "sql": 3,
+   "match": true
+  },
+  {
+   "id": "views7d:pst_cdcf72ee99b59b611847",
+   "page": 11289.0,
+   "sql": 11289,
+   "match": true
+  },
+  {
+   "id": "reh_disputed",
+   "page": 2.0,
+   "sql": 2,
+   "match": true
+  },
+  {
+   "id": "views7d:pst_1540efe99f5508073e89",
+   "page": 8542.0,
+   "sql": 8542,
+   "match": true
+  },
+  {
+   "id": "views7d:pst_4f58a412c85b43bf127a",
+   "page": 11136.0,
+   "sql": 11136,
+   "match": true
+  },
+  {
+   "id": "reh_views7d_tiktok",
+   "page": 113224.0,
+   "sql": 113224,
+   "match": true
+  }
+ ],
+ "monday_sample": [
+  {
+   "id": "facts:monday.md:winners",
+   "kind": "monday",
+   "page": [],
+   "sql": [],
+   "match": true,
+   "how": "facts winners are the cohort posts SQL classes as winner"
+  },
+  {
+   "id": "facts:monday.md:losers",
+   "kind": "monday",
+   "page": [],
+   "sql": [],
+   "match": true,
+   "how": "facts losers are the cohort posts SQL classes as loser"
+  },
+  {
+   "id": "monday:monday.md:count:winners",
+   "kind": "monday",
+   "page": 0,
+   "sql": 0,
+   "match": true,
+   "how": "Monday heading count equals the SQL class count"
+  },
+  {
+   "id": "monday:monday.md:count:losers",
+   "kind": "monday",
+   "page": 0,
+   "sql": 0,
+   "match": true,
+   "how": "Monday heading count equals the SQL class count"
+  }
+ ]
+}

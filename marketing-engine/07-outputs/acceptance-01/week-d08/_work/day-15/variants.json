@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "We have 58 days and no targets.",
+      "type": "number"
+    },
+    {
+      "text": "No money target. No client target.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I won't sell it until it works.",
+      "type": "stakes"
+    },
+    {
+      "text": "We agreed on zero numbers.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why would we skip a revenue goal?",
+      "type": "question"
+    },
+    {
+      "text": "Our first clients might pay nothing.",
+      "type": "reveal"
+    },
+    {
+      "text": "Earlier work doesn't count. Clock restarted.",
+      "type": "reveal"
+    },
+    {
+      "text": "58 days to build something worth selling.",
+      "type": "number"
+    },
+    {
+      "text": "I'm building with no promised numbers.",
+      "type": "confession"
+    },
+    {
+      "text": "We have a window, not a goal.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Nobody has told us how much.",
+      "type": "relatable"
+    },
+    {
+      "text": "What if the target is nothing?",
+      "type": "question"
+    },
+    {
+      "text": "We'll sell it when it's tested.",
+      "type": "stakes"
+    },
+    {
+      "text": "Twenty free testers. Let's see what breaks.",
+      "type": "number"
+    },
+    {
+      "text": "I want 20 people to break it.",
+      "type": "number"
+    },
+    {
+      "text": "Free first clients. Here's why.",
+      "type": "reveal"
+    },
+    {
+      "text": "We don't sell anything untested.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Sell it first? We do the opposite.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I'm not chasing a revenue number.",
+      "type": "confession"
+    },
+    {
+      "text": "Honestly, we have no sales goal.",
+      "type": "confession"
+    },
+    {
+      "text": "58 days. Nothing promised. Everything public.",
+      "type": "number"
+    },
+    {
+      "text": "Will it work by day 58?",
+      "type": "question"
+    },
+    {
+      "text": "If it breaks, you'll see it.",
+      "type": "stakes"
+    },
+    {
+      "text": "We build first. We price later.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Most founders start with a target.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Targets first, product later. We flipped it.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Old way: promise. New way: prove.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "The whole platform isn't for sale yet.",
+      "type": "reveal"
+    },
+    {
+      "text": "Only finished tools get a buyer.",
+      "type": "stakes"
+    },
+    {
+      "text": "I'd rather ship one working tool.",
+      "type": "confession"
+    },
+    {
+      "text": "What do you sell with no numbers?",
+      "type": "question"
+    },
+    {
+      "text": "Could free clients be the smart move?",
+      "type": "question"
+    },
+    {
+      "text": "Our testers pay nothing. That's deliberate.",
+      "type": "reveal"
+    },
+    {
+      "text": "The clock is running. The targets aren't.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I can't tell you what we'll earn.",
+      "type": "confession"
+    },
+    {
+      "text": "We might fail in 58 days.",
+      "type": "stakes"
+    },
+    {
+      "text": "No backer, no quota, no safety net.",
+      "type": "stakes"
+    },
+    {
+      "text": "Nobody set a number for us.",
+      "type": "relatable"
+    },
+    {
+      "text": "Ever built something with no finish line?",
+      "type": "relatable"
+    },
+    {
+      "text": "Ever been asked for a number you lack?",
+      "type": "relatable"
+    },
+    {
+      "text": "Everything we build gets sold separately.",
+      "type": "reveal"
+    },
+    {
+      "text": "Each branch gets sold once it works.",
+      "type": "reveal"
+    },
+    {
+      "text": "We're testing in public with 20 people.",
+      "type": "number"
+    },
+    {
+      "text": "Twenty testers at once. Then we'll know.",
+      "type": "number"
+    },
+    {
+      "text": "Would you build with no target?",
+      "type": "question"
+    },
+    {
+      "text": "This is what no targets looks like.",
+      "type": "reveal"
+    },
+    {
+      "text": "We said no to a money goal.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I skipped the revenue goal on purpose.",
+      "type": "confession"
+    },
+    {
+      "text": "Working tools get sold. Everything else waits.",
+      "type": "stakes"
+    },
+    {
+      "text": "Fifty-eight days, and I can't promise anything.",
+      "type": "number"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W49 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_71ea225285dbdd029044",
+      "hook_type": "number",
+      "similarity": 0.4334,
+      "source_url": "https://www.youtube.com/watch?v=X2T92MVx7xs",
+      "text": "Over the past few years, Sanskar has built over 30 products and he just hit $1 million in revenue."
+    },
+    {
+      "hook_id": "hok_1f402d0e0202164d8cc0",
+      "hook_type": "reveal",
+      "similarity": 0.4268,
+      "source_url": "https://www.youtube.com/watch?v=HiK0ztFJsm4",
+      "text": "How to Get Rich as a Startup Founder (and How Not To)"
+    },
+    {
+      "hook_id": "hok_7199ef3d92ef11431c15",
+      "hook_type": "number",
+      "similarity": 0.4201,
+      "source_url": "https://www.youtube.com/watch?v=X2T92MVx7xs",
+      "text": "How I Made $1M Building 30 Micro-Apps"
+    },
+    {
+      "hook_id": "hok_e91eb846afb8ae45a129",
+      "hook_type": "reveal",
+      "similarity": 0.4065,
+      "source_url": "https://www.youtube.com/watch?v=G2tBWRHif6Q",
+      "text": "Start your business through Stan."
+    },
+    {
+      "hook_id": "hok_23376e51cfa8a6f37717",
+      "hook_type": "reveal",
+      "similarity": 0.4035,
+      "source_url": "https://www.youtube.com/shorts/2BZ38nJ9ItY",
+      "text": "The billion-dollar app built around one addictive loop"
+    }
+  ]
+}

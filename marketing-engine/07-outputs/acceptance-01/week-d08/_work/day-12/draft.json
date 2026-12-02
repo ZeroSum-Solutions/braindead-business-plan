@@ -1,0 +1,63 @@
+{
+  "front": {
+    "date": "2026-12-04",
+    "day": 12,
+    "ending_known": true,
+    "ending_type": "stakes",
+    "event": "evt_93a581817992898bab75",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "short",
+    "pillar": "aeo",
+    "target_seconds": 30
+  },
+  "lint_rounds": [
+    {
+      "errors": [],
+      "round": 0
+    }
+  ],
+  "sections": {
+    "caption": "Our client reports may quote what Google's AI says about a client, each with a date and a screenshot, because the answer changes.",
+    "check_before_posting": [
+      "The highlighted date stamp is readable in the close-up and in the sample report page.",
+      "No client name, tester name or real client data is visible in any screenshot or report page.",
+      "Only this one line of the service decisions list is readable on screen.",
+      "No person's face is in any shot, so Meagan does not appear."
+    ],
+    "cuts": "0:00-0:03 close-up of a laptop screen showing Google's AI answer, with its date stamp highlighted, under 'Google's AI answer about you changes.' | 0:03-0:07 hands on the laptop keyboard, the screen out of focus, under 'We're three friends building a company in public, one video a day.' | 0:07-0:11 screen capture of our service decisions list, only this line readable, under 'On November 28, Devin said yes to one rule for client reports.' | 0:11-0:15 sample report page with an empty quote block, then the quote filled in, under 'A report may quote what Google's AI says about that client.' | 0:15-0:19 the screenshot dragged into the report next to the quote, under 'Each quote gets a date and a screenshot, inside our own analysis.' | 0:19-0:26 slow push-in on the highlighted date stamp inside the report page, under 'We thought the screenshot would be enough. It isn't, because the answer can change. So the date is what makes it proof.' | 0:26-0:30 hands closing the laptop on the report page, under the ending line.",
+    "endings": [
+      {
+        "label": "",
+        "text": "Tomorrow: how three of us split seventy hours a week.",
+        "when": "Always. The next topic is known."
+      }
+    ],
+    "first_line": "Google's AI answer about you changes.",
+    "onscreen_hook": "Google's AI answer about you changes.",
+    "onscreen_text": [
+      "0:03 Day 12",
+      "0:07 Our service decisions list",
+      "0:11 Sample page, no real client",
+      "0:19 Same search, a new answer later",
+      "0:26 Tomorrow: how three of us split seventy hours a week."
+    ],
+    "picture": "Close-up of a laptop screen showing Google's AI answer, with its date stamp highlighted.",
+    "script": "Google's AI answer about you changes. We're three friends building a company in public, one video a day. On November 28, Devin said yes to one rule for client reports. A report may quote what Google's AI says about that client. Each quote gets a date and a screenshot, inside our own analysis. We thought the screenshot would be enough. It isn't, because the answer can change. So the date is what makes it proof. (beat on the highlighted date stamp)",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical close-ups of the laptop screen and hands only, steady, no faces.",
+      "list": [
+        "Close-up of a laptop screen showing Google's AI answer, with its date stamp highlighted.",
+        "Hands on the laptop keyboard, screen out of focus.",
+        "Screen capture of our service decisions list with only this decision's line readable.",
+        "Sample report page with an empty quote block, then the quote filled in.",
+        "Screenshot dragged into the sample report page next to the quote.",
+        "Slow push-in on the highlighted date stamp inside the report page.",
+        "Hands closing the laptop on the report page."
+      ],
+      "location": "Our usual desk, laptop on the table, soft window light."
+    }
+  }
+}

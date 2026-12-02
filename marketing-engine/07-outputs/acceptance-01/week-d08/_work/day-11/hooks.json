@@ -1,0 +1,766 @@
+{
+  "candidates": [
+    {
+      "text": "My audit tool now waits its turn.",
+      "type": "reveal"
+    },
+    {
+      "text": "It reads robots.txt before it knocks.",
+      "type": "reveal"
+    },
+    {
+      "text": "My crawler used to be rude.",
+      "type": "confession"
+    },
+    {
+      "text": "My crawler finally asks before crawling.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Does your auditor hammer sites?",
+      "type": "question"
+    },
+    {
+      "text": "Structured data should come from facts.",
+      "type": "contrarian"
+    },
+    {
+      "text": "My tool refuses to invent facts.",
+      "type": "reveal"
+    },
+    {
+      "text": "Three merges. One polite audit tool.",
+      "type": "number"
+    },
+    {
+      "text": "Pull request 20 taught it patience.",
+      "type": "number"
+    },
+    {
+      "text": "Ticket 136 makes it wait.",
+      "type": "number"
+    },
+    {
+      "text": "Ticket 153 bans guessed structured data.",
+      "type": "number"
+    },
+    {
+      "text": "Pull request 21 reads the footer.",
+      "type": "number"
+    },
+    {
+      "text": "Pull request 24 writes verified facts.",
+      "type": "number"
+    },
+    {
+      "text": "Ignoring Crawl-delay is rude.",
+      "type": "contrarian"
+    },
+    {
+      "text": "The audit now reads the footer.",
+      "type": "reveal"
+    },
+    {
+      "text": "Footer facts beat guessed facts.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Structured data without guessing.",
+      "type": "reveal"
+    },
+    {
+      "text": "Can an audit tool be polite?",
+      "type": "question"
+    },
+    {
+      "text": "What does your Crawl-delay say?",
+      "type": "question"
+    },
+    {
+      "text": "I taught my tool to wait.",
+      "type": "confession"
+    },
+    {
+      "text": "Slowing down is now a feature.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "No verified fact, no JSON-LD.",
+      "type": "stakes"
+    },
+    {
+      "text": "Unverified facts never reach JSON-LD.",
+      "type": "stakes"
+    },
+    {
+      "text": "Guessed markup is worse than none.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Three pull requests, one polite crawler.",
+      "type": "number"
+    },
+    {
+      "text": "My audit tool needed manners.",
+      "type": "confession"
+    },
+    {
+      "text": "Manners, now in the audit tool.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "The crawler now respects the rules.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "It asks the site how fast.",
+      "type": "reveal"
+    },
+    {
+      "text": "Robots.txt said wait. It waited.",
+      "type": "reveal"
+    },
+    {
+      "text": "Where do its facts come from?",
+      "type": "question"
+    },
+    {
+      "text": "Every markup fact is verified now.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "The footer is a source now.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Home facts come from the footer.",
+      "type": "reveal"
+    },
+    {
+      "text": "Three merges, one day, one audit.",
+      "type": "number"
+    },
+    {
+      "text": "Is your audit tool well behaved?",
+      "type": "question"
+    },
+    {
+      "text": "Crawl-delay is finally honoured.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "I stopped letting it guess.",
+      "type": "confession"
+    },
+    {
+      "text": "My tool guesses nothing anymore.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Can a crawler have manners?",
+      "type": "question"
+    },
+    {
+      "text": "Polite crawling is a build decision.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Pull request 20 added the wait.",
+      "type": "number"
+    },
+    {
+      "text": "Tickets 136, 143, 153, all merged.",
+      "type": "number"
+    },
+    {
+      "text": "Why does my crawler need permission?",
+      "type": "question"
+    },
+    {
+      "text": "Ask first, then crawl.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Structured data I can actually defend.",
+      "type": "stakes"
+    },
+    {
+      "text": "Facts first, then structured data.",
+      "type": "contrarian"
+    },
+    {
+      "text": "The audit reads before it writes.",
+      "type": "reveal"
+    },
+    {
+      "text": "It won't write unverified facts.",
+      "type": "stakes"
+    },
+    {
+      "text": "Pull request 24 stops the guessing.",
+      "type": "number"
+    }
+  ],
+  "day": 11,
+  "filter_dropped": [
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "My audit tool now waits its turn."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "It reads robots.txt before it knocks."
+    },
+    {
+      "reason": "spoken time over 2 s",
+      "text": "Three merges. One polite audit tool."
+    },
+    {
+      "reason": "spoken time over 2 s",
+      "text": "Robots.txt said wait. It waited."
+    },
+    {
+      "reason": "a number that is not in the facts",
+      "text": "Tickets 136, 143, 153, all merged."
+    }
+  ],
+  "filter_kept": 45,
+  "final": {
+    "chosen_by": "grok",
+    "jev_rank": 1,
+    "text": "Can an audit tool be polite?",
+    "type": "question"
+  },
+  "finalists": [
+    {
+      "key": "h14",
+      "text": "Can an audit tool be polite?",
+      "type": "question"
+    }
+  ],
+  "first_round": {
+    "error": "only question hooks passed the gates",
+    "filter_kept": 45,
+    "gate_passed": 1,
+    "generated": 50
+  },
+  "gate_passed": 1,
+  "gates": [
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.01,
+      "key": "h00",
+      "promise": 0.0,
+      "supported": 0.41,
+      "text": "My crawler used to be rude.",
+      "two_viewer": 0.51,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.03,
+      "key": "h01",
+      "promise": 0.0,
+      "supported": 0.36,
+      "text": "My crawler finally asks before crawling.",
+      "two_viewer": 0.54,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.07,
+      "key": "h02",
+      "promise": 0.0,
+      "supported": 0.24,
+      "text": "Does your auditor hammer sites?",
+      "two_viewer": 0.34,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h03",
+      "promise": 0.0,
+      "supported": 0.66,
+      "text": "Structured data should come from facts.",
+      "two_viewer": 0.4,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.06,
+      "key": "h04",
+      "promise": 0.01,
+      "supported": 0.17,
+      "text": "My tool refuses to invent facts.",
+      "two_viewer": 0.37,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h05",
+      "promise": 0.0,
+      "supported": 0.57,
+      "text": "Pull request 20 taught it patience.",
+      "two_viewer": 0.13,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h06",
+      "promise": 0.0,
+      "supported": 0.57,
+      "text": "Ticket 136 makes it wait.",
+      "two_viewer": 0.05,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h07",
+      "promise": 0.0,
+      "supported": 0.38,
+      "text": "Ticket 153 bans guessed structured data.",
+      "two_viewer": 0.19,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h08",
+      "promise": 0.0,
+      "supported": 0.73,
+      "text": "Pull request 21 reads the footer.",
+      "two_viewer": 0.16,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h09",
+      "promise": 0.0,
+      "supported": 0.75,
+      "text": "Pull request 24 writes verified facts.",
+      "two_viewer": 0.16,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h10",
+      "promise": 0.0,
+      "supported": 0.36,
+      "text": "Ignoring Crawl-delay is rude.",
+      "two_viewer": 0.32,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h11",
+      "promise": 0.0,
+      "supported": 0.54,
+      "text": "The audit now reads the footer.",
+      "two_viewer": 0.26,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.06,
+      "key": "h12",
+      "promise": 0.01,
+      "supported": 0.14,
+      "text": "Footer facts beat guessed facts.",
+      "two_viewer": 0.32,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h13",
+      "promise": 0.0,
+      "supported": 0.54,
+      "text": "Structured data without guessing.",
+      "two_viewer": 0.23,
+      "type": "reveal"
+    },
+    {
+      "held_out": null,
+      "hype": 0.01,
+      "key": "h14",
+      "promise": 0.0,
+      "supported": 0.55,
+      "text": "Can an audit tool be polite?",
+      "two_viewer": 0.66,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h15",
+      "promise": 0.0,
+      "supported": 0.17,
+      "text": "What does your Crawl-delay say?",
+      "two_viewer": 0.23,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.01,
+      "key": "h16",
+      "promise": 0.0,
+      "supported": 0.41,
+      "text": "I taught my tool to wait.",
+      "two_viewer": 0.51,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.09,
+      "key": "h17",
+      "promise": 0.02,
+      "supported": 0.43,
+      "text": "Slowing down is now a feature.",
+      "two_viewer": 0.42,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.11,
+      "key": "h18",
+      "promise": 0.03,
+      "supported": 0.48,
+      "text": "No verified fact, no JSON-LD.",
+      "two_viewer": 0.28,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h19",
+      "promise": 0.01,
+      "supported": 0.24,
+      "text": "Unverified facts never reach JSON-LD.",
+      "two_viewer": 0.26,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.14,
+      "key": "h20",
+      "promise": 0.01,
+      "supported": 0.03,
+      "text": "Guessed markup is worse than none.",
+      "two_viewer": 0.35,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h21",
+      "promise": 0.0,
+      "supported": 0.36,
+      "text": "Three pull requests, one polite crawler.",
+      "two_viewer": 0.35,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.01,
+      "key": "h22",
+      "promise": 0.0,
+      "supported": 0.38,
+      "text": "My audit tool needed manners.",
+      "two_viewer": 0.58,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h23",
+      "promise": 0.0,
+      "supported": 0.41,
+      "text": "Manners, now in the audit tool.",
+      "two_viewer": 0.35,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h24",
+      "promise": 0.0,
+      "supported": 0.35,
+      "text": "The crawler now respects the rules.",
+      "two_viewer": 0.36,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.01,
+      "key": "h25",
+      "promise": 0.0,
+      "supported": 0.35,
+      "text": "It asks the site how fast.",
+      "two_viewer": 0.53,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.01,
+      "key": "h26",
+      "promise": 0.0,
+      "supported": 0.32,
+      "text": "Where do its facts come from?",
+      "two_viewer": 0.58,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.16,
+      "key": "h27",
+      "promise": 0.05,
+      "supported": 0.03,
+      "text": "Every markup fact is verified now.",
+      "two_viewer": 0.3,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h28",
+      "promise": 0.0,
+      "supported": 0.45,
+      "text": "The footer is a source now.",
+      "two_viewer": 0.26,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h29",
+      "promise": 0.0,
+      "supported": 0.2,
+      "text": "Home facts come from the footer.",
+      "two_viewer": 0.16,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h30",
+      "promise": 0.0,
+      "supported": 0.56,
+      "text": "Three merges, one day, one audit.",
+      "two_viewer": 0.12,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h31",
+      "promise": 0.0,
+      "supported": 0.45,
+      "text": "Is your audit tool well behaved?",
+      "two_viewer": 0.44,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.12,
+      "key": "h32",
+      "promise": 0.01,
+      "supported": 0.38,
+      "text": "Crawl-delay is finally honoured.",
+      "two_viewer": 0.2,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h33",
+      "promise": 0.0,
+      "supported": 0.05,
+      "text": "I stopped letting it guess.",
+      "two_viewer": 0.22,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.1,
+      "key": "h34",
+      "promise": 0.0,
+      "supported": 0.02,
+      "text": "My tool guesses nothing anymore.",
+      "two_viewer": 0.24,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.07,
+      "key": "h35",
+      "promise": 0.0,
+      "supported": 0.26,
+      "text": "Can a crawler have manners?",
+      "two_viewer": 0.53,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h36",
+      "promise": 0.0,
+      "supported": 0.13,
+      "text": "Polite crawling is a build decision.",
+      "two_viewer": 0.26,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h37",
+      "promise": 0.0,
+      "supported": 0.66,
+      "text": "Pull request 20 added the wait.",
+      "two_viewer": 0.06,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h38",
+      "promise": 0.0,
+      "supported": 0.12,
+      "text": "Why does my crawler need permission?",
+      "two_viewer": 0.45,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.02,
+      "key": "h39",
+      "promise": 0.0,
+      "supported": 0.1,
+      "text": "Ask first, then crawl.",
+      "two_viewer": 0.5,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.13,
+      "key": "h40",
+      "promise": 0.01,
+      "supported": 0.12,
+      "text": "Structured data I can actually defend.",
+      "two_viewer": 0.29,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h41",
+      "promise": 0.01,
+      "supported": 0.38,
+      "text": "Facts first, then structured data.",
+      "two_viewer": 0.26,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h42",
+      "promise": 0.0,
+      "supported": 0.14,
+      "text": "The audit reads before it writes.",
+      "two_viewer": 0.33,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.06,
+      "key": "h43",
+      "promise": 0.01,
+      "supported": 0.12,
+      "text": "It won't write unverified facts.",
+      "two_viewer": 0.24,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.1,
+      "key": "h44",
+      "promise": 0.01,
+      "supported": 0.29,
+      "text": "Pull request 24 stops the guessing.",
+      "two_viewer": 0.09,
+      "type": "number"
+    }
+  ],
+  "generated": 50,
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W49 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "hook_row": "hok_4a47fda33855aafe1c03",
+  "idea": {
+    "angle": "Three audit pieces merged: it now respects a site's Crawl-delay, and it only writes structured data from verified facts.",
+    "pillar": "build",
+    "title": "An audit tool with manners"
+  },
+  "pair_rank": [
+    {
+      "answered": 0,
+      "key": "h14",
+      "pairs": 0,
+      "score": 0.0,
+      "text": "Can an audit tool be polite?"
+    }
+  ],
+  "question_kept": "no statement hook passed the gates in two rounds",
+  "retrieved": [
+    {
+      "hook_id": "hok_a7c65991b954be747d4c",
+      "hook_type": "reveal",
+      "similarity": 0.396,
+      "source_url": "https://www.youtube.com/shorts/zFcsXAEfKTE",
+      "text": "This is the AI Agent Audit Process every business should run to “agentify their workflow”"
+    },
+    {
+      "hook_id": "hok_e90eb6f9039976fade35",
+      "hook_type": "number",
+      "similarity": 0.3457,
+      "source_url": "https://www.youtube.com/watch?v=uRCskQbL1KY",
+      "text": "I Ranked Every Productivity Tool From Worst to Best"
+    },
+    {
+      "hook_id": "hok_03c802a3b6c2dc7099ea",
+      "hook_type": "past-vs-future",
+      "similarity": 0.3224,
+      "source_url": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
+      "text": "Agents Sucked At UI (Until Today)"
+    },
+    {
+      "hook_id": "hok_c10b4bf58cb3feda120a",
+      "hook_type": "contrarian",
+      "similarity": 0.3158,
+      "source_url": "https://www.youtube.com/watch?v=wajoP_5Cpw8",
+      "text": "Every app on Earth is now open source... whether it likes it or not"
+    },
+    {
+      "hook_id": "hok_01d190540276880a2382",
+      "hook_type": "reveal",
+      "similarity": 0.2921,
+      "source_url": "https://www.youtube.com/watch?v=o4Vi5uBZYH0",
+      "text": "Jev + Treg is a crazy combo for automation..."
+    }
+  ],
+  "scroll_check": {
+    "pick": 0,
+    "reason": "I'd pause because 'polite' is a strange word for an audit tool, and I'd still trust them since the line only asks a question and doesn't invent a result.",
+    "scores": [
+      3.0
+    ]
+  }
+}

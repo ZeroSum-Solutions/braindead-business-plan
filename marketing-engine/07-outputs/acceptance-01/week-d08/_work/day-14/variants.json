@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "Jan 14 ships without answer tracking.",
+      "type": "stakes"
+    },
+    {
+      "text": "We cut scope on Nov 28.",
+      "type": "confession"
+    },
+    {
+      "text": "Launch ships smaller on purpose.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Why cut answer tracking before launch?",
+      "type": "question"
+    },
+    {
+      "text": "I cut a feature from launch.",
+      "type": "confession"
+    },
+    {
+      "text": "Jan 14 gets audit and drafts.",
+      "type": "reveal"
+    },
+    {
+      "text": "Launch means audit and fix drafts.",
+      "type": "reveal"
+    },
+    {
+      "text": "Tenants get no answer tracking Jan 14.",
+      "type": "stakes"
+    },
+    {
+      "text": "Nov 28 was the day we cut.",
+      "type": "number"
+    },
+    {
+      "text": "We said no on Nov 28.",
+      "type": "confession"
+    },
+    {
+      "text": "Less on Jan 14, on purpose.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Would you ship less on launch?",
+      "type": "question"
+    },
+    {
+      "text": "Answer tracking can wait.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Launch day shouldn't do everything.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I'm shipping the small version first.",
+      "type": "relatable"
+    },
+    {
+      "text": "Our Jan 14 plan just shrank.",
+      "type": "reveal"
+    },
+    {
+      "text": "The Jan 14 scope shrank.",
+      "type": "number"
+    },
+    {
+      "text": "First launch: site audit, fix drafts.",
+      "type": "reveal"
+    },
+    {
+      "text": "Fix drafts yes, answer tracking no.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Nobody tracks answers on Jan 14.",
+      "type": "stakes"
+    },
+    {
+      "text": "We chose less for Jan 14.",
+      "type": "confession"
+    },
+    {
+      "text": "What we dropped from Jan 14.",
+      "type": "reveal"
+    },
+    {
+      "text": "Here's what Jan 14 won't include.",
+      "type": "reveal"
+    },
+    {
+      "text": "We decided against answer tracking first.",
+      "type": "confession"
+    },
+    {
+      "text": "Tracking answers waits until after launch.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Why ship the audit first?",
+      "type": "question"
+    },
+    {
+      "text": "Is a smaller launch braver?",
+      "type": "question"
+    },
+    {
+      "text": "Shipping less is the plan.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We trimmed launch on Nov 28.",
+      "type": "number"
+    },
+    {
+      "text": "Nov 28: launch got smaller.",
+      "type": "number"
+    },
+    {
+      "text": "Self-serve starts with audit and drafts.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Launch does audits and drafts only.",
+      "type": "reveal"
+    },
+    {
+      "text": "Everything else can wait.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Launch day, minus answer tracking.",
+      "type": "reveal"
+    },
+    {
+      "text": "Yes, we cut answer tracking.",
+      "type": "confession"
+    },
+    {
+      "text": "Fix drafts beat answer tracking.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Would you launch without tracking?",
+      "type": "question"
+    },
+    {
+      "text": "A launch with fewer features.",
+      "type": "relatable"
+    },
+    {
+      "text": "Jan 14 is audit-first.",
+      "type": "reveal"
+    },
+    {
+      "text": "Start small: audit, then drafts.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Our Jan 14 promise got smaller.",
+      "type": "confession"
+    },
+    {
+      "text": "No answer tracking on Jan 14.",
+      "type": "stakes"
+    },
+    {
+      "text": "We scoped Jan 14 down.",
+      "type": "confession"
+    },
+    {
+      "text": "The cut we made Nov 28.",
+      "type": "reveal"
+    },
+    {
+      "text": "Audit and fix drafts, nothing else.",
+      "type": "reveal"
+    },
+    {
+      "text": "Can a smaller launch win?",
+      "type": "question"
+    },
+    {
+      "text": "I cut the part everyone wants.",
+      "type": "confession"
+    },
+    {
+      "text": "Launch first, track answers later.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Cutting scope feels wrong. We did.",
+      "type": "relatable"
+    },
+    {
+      "text": "Jan 14 won't track answers.",
+      "type": "stakes"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W49 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_e4cad5e4ee5dee5960da",
+      "hook_type": "reveal",
+      "similarity": 0.367,
+      "source_url": "https://www.youtube.com/shorts/L2acYRMzig8",
+      "text": "AI made Box features obsolete before launch"
+    },
+    {
+      "hook_id": "hok_03c802a3b6c2dc7099ea",
+      "hook_type": "past-vs-future",
+      "similarity": 0.3494,
+      "source_url": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
+      "text": "Agents Sucked At UI (Until Today)"
+    },
+    {
+      "hook_id": "hok_397cd4cb089761d1e4f6",
+      "hook_type": "contrarian",
+      "similarity": 0.3318,
+      "source_url": "https://www.youtube.com/shorts/TJ2GD_w-bAY",
+      "text": "LET GO of your $20 tasks."
+    },
+    {
+      "hook_id": "hok_e3b80835d915d31db35e",
+      "hook_type": "number",
+      "similarity": 0.2936,
+      "source_url": "https://www.youtube.com/watch?v=IXDYEF22CG8",
+      "text": "I Rebuilt This 46-Person Accounting Firm With AI (in 4 Days)"
+    },
+    {
+      "hook_id": "hok_7b352780a26a22d446ba",
+      "hook_type": "reveal",
+      "similarity": 0.2884,
+      "source_url": "https://www.youtube.com/shorts/4xEuDOEwy5U",
+      "text": "Widespread flight cancellations across America may be tied to a new AI-powered air traffic management tool launched just hours ago."
+    }
+  ]
+}

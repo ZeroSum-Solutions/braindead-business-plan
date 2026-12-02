@@ -1,15 +1,15 @@
 {
-  "actor": "engine verify (verify-20261129T070009Z-4763)",
+  "actor": "engine verify (verify-20261202T070009Z-bb86)",
   "artefacts": [],
-  "blocker": "CODE gate: the stored session has supplemental instructions after the review began",
+  "blocker": "CODE gate: the Sol transcript changed after the record was made",
   "check_file": "08-audit/checks/A2.py",
-  "checked_at": "2026-11-29T07:04:22Z",
+  "checked_at": "2026-12-02T07:03:25Z",
   "code_gate": {
     "check_sha256": "99dfa42ad2bf78febc37d91e016207686a6403ccc5727ec816cb3d11af77184f",
     "core_ok": false,
     "core_reason": "the verifier core changed since its Sol review: ['01-plan/RUBRIC.md', '03-pipelines/verify/__init__.py', '03-pipelines/verify/astra.py', '03-pipelines/verify/capmeasure.py', '03-pipelines/verify/checklib.py', '03-pipelines/verify/cli.py']",
     "ok": false,
-    "reason": "the stored session has supplemental instructions after the review began"
+    "reason": "the Sol transcript changed after the record was made"
   },
   "command": "bin/engine verify A2",
   "commands": [
@@ -17,14 +17,14 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-rebuild-v8r80ock",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-rebuild-jmutgvf6",
         "db",
         "scan"
       ],
       "output_sha256": "511df23785192fa905dac075c25c5864f1d4ead2002946baa0a166efd60b6a37",
       "output_tail": "{\n  \"audit_chain\": \"chain intact\",\n  \"files\": 39,\n  \"problems\": []\n}\n",
       "rc": 0,
-      "secs": 1.3,
+      "secs": 1.4,
       "timed_out": false,
       "truncated": false
     },
@@ -32,23 +32,23 @@
       "argv": [
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-rebuild-v8r80ock",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-rebuild-jmutgvf6",
         "db",
         "rebuild"
       ],
-      "output_sha256": "02114cd0245ad4fc75ac3e40918d45bcf2ea463ca6c5cd261982f506b8cd7bc8",
-      "output_tail": "\n      \"rehearsal\": 59\n    },\n    \"posts\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"renders\": {\n      \"live\": 0,\n      \"rehearsal\": 0\n    },\n    \"reviews\": {\n      \"live\": 1,\n      \"rehearsal\": 3\n    },\n    \"runs\": {\n      \"live\": 11411,\n      \"rehearsal\": 630\n    },\n    \"scripts\": {\n      \"live\": 45,\n      \"rehearsal\": 10\n    },\n    \"signals\": {\n      \"live\": 235,\n      \"rehearsal\": 133\n    },\n    \"specs\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"spend\": {\n      \"live\": 9,\n      \"rehearsal\": 1\n    },\n    \"trends\": {\n      \"live\": 129,\n      \"rehearsal\": 45\n    }\n  }\n}\n",
+      "output_sha256": "79ab6fc4cbc87bab952acf8056251f84b4003785d71282f3b0557e9426de3249",
+      "output_tail": "\n      \"rehearsal\": 59\n    },\n    \"posts\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"renders\": {\n      \"live\": 0,\n      \"rehearsal\": 0\n    },\n    \"reviews\": {\n      \"live\": 2,\n      \"rehearsal\": 3\n    },\n    \"runs\": {\n      \"live\": 12000,\n      \"rehearsal\": 630\n    },\n    \"scripts\": {\n      \"live\": 45,\n      \"rehearsal\": 10\n    },\n    \"signals\": {\n      \"live\": 328,\n      \"rehearsal\": 133\n    },\n    \"specs\": {\n      \"live\": 0,\n      \"rehearsal\": 24\n    },\n    \"spend\": {\n      \"live\": 9,\n      \"rehearsal\": 1\n    },\n    \"trends\": {\n      \"live\": 156,\n      \"rehearsal\": 45\n    }\n  }\n}\n",
       "rc": 0,
-      "secs": 5.2,
+      "secs": 3.3,
       "timed_out": false,
       "truncated": false
     }
   ],
   "id": "A2",
   "inputs": {
-    "01-plan/SPEC.md": "6537f74e0343426c60a0e7c5ed04bd7cac1f2eee50209f9e1c0531ba2feed8a6"
+    "01-plan/SPEC.md": "4a3cc1943c8b6e1aaa257f1c539132e05bf2e15a5461df5c40e1c2fc71ec9c5f"
   },
-  "inputs_sha256": "8d74bd272bd3585b1b84d9f2809eccdce84a42dbd7cf3973ed5cc96c6cd53bfb",
+  "inputs_sha256": "c8166b8697a06f4b800a948385cb0a87f778a0c3fce0ff4b77ea4c4b6dfbcff1",
   "judge": "CMD",
   "kind": "row",
   "observed": "ok SPEC 3.5 names the table list (24 or more) (24 named); ok every SPEC table has a schema (missing []); ok every table has a JSONL file in data/ (no file for []); ok every SPEC table's schema refuses an empty row (accepts {}: []); ok creators: a complete schema probe is valid (valid); ok creators: schema refuses each missing SPEC common field (accepts missing []); ok outliers: a complete schema probe is valid (valid); ok outliers: schema refuses each missing SPEC common field (accepts missing []); ok outliers.views: rejects str and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok outliers.views: rejects float and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok outliers.views: rejects bool and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok outliers.baseline_views: rejects str and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok outliers.baseline_views: rejects float and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok outliers.baseline_views: rejects bool and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok hooks: a complete schema probe is valid (valid); ok hooks: schema refuses each missing SPEC common field (accepts missing []); ok signals: a complete schema probe is valid (valid); ok signals: schema refuses each missing SPEC common field (accepts missing []); ok trends: a complete schema probe is valid (valid); ok trends: schema refuses each missing SPEC common field (accepts missing []); ok trends.signal_count: rejects str and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok trends.signal_count: rejects float and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok trends.signal_count: rejects bool and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok keywords: a complete schema probe is valid (valid); ok keywords: schema refuses each missing SPEC common field (accepts missing []); ok events: a complete schema probe is valid (valid); ok events: schema refuses each missing SPEC common field (accepts missing []); ok ideas: a complete schema probe is valid (valid); ok ideas: schema refuses each missing SPEC common field (accepts missing []); ok scripts: a complete schema probe is valid (valid); ok scripts: schema refuses each missing SPEC common field (accepts missing []); ok scripts.version: rejects str and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok scripts.version: rejects float and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok scripts.version: rejects bool and preserves JSONL bytes (schema rejection True; append refused without byte changes True); ok scripts.day: rejects",
@@ -539,7 +539,7 @@
       "ok": true
     },
     {
-      "detail": "24 tables, 13395 live and 1244 rehearsal rows",
+      "detail": "24 tables, 14241 live and 1244 rehearsal rows",
       "name": "engine db rebuild recreates engine.sqlite with equal live and rehearsal counts",
       "ok": true
     },
@@ -569,7 +569,7 @@
       "ok": true
     },
     {
-      "detail": "ScanReport(table='creators', path='/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-_fhjjuh9/data/creators.js",
+      "detail": "ScanReport(table='creators', path='/private/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/a2-e9c2_kt6/data/creators.js",
       "name": "a planted torn last record is detected",
       "ok": true
     },
@@ -713,8 +713,8 @@
   "points": 0,
   "proof": "`A/checks/A2.json`, `data/`",
   "requirement": "JSONL tables exist for every table in SPEC 3.5 with schema validation. `engine db rebuild` recreates `data/engine.sqlite` from JSONL with equal row counts. Two concurrent writers produce no lost or torn row; a planted torn last record is quarantined. A repeated idempotency key writes once. Rehearsal rows sit in `data/_rehearsal/` and are excluded from live totals.",
-  "run_id": "verify-20261129T070009Z-4763",
-  "seconds": 9.0,
+  "run_id": "verify-20261202T070009Z-bb86",
+  "seconds": 7.2,
   "status": "fail",
   "weight": 3,
   "would_pass_without_code_gate": true

@@ -1,0 +1,329 @@
+{
+  "critique": {
+    "day": 11,
+    "merged": {
+      "accepted": [
+        {
+          "applied_text": "For us, polite comes down to two rules. Wait when a site asks. Build page data only from facts we verified.",
+          "finding": "f2",
+          "from": "sol"
+        },
+        {
+          "applied_text": "For us, polite comes down to two rules.",
+          "finding": "f2",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "Our audit now waits when a site asks it to, and our structured page data uses only facts we verified.",
+          "finding": "f3",
+          "from": "sol"
+        },
+        {
+          "applied_text": "0:24-0:31 the audit's wait message, then the jsonld output, under 'For us, polite comes down to two rules. Wait when a site asks. Build page data only from facts we verified.'. 0:31-0:35 hold the readable jsonld output, under 'What would make you trust this audit?'.",
+          "finding": "f4",
+          "from": "sol"
+        },
+        {
+          "applied_text": "What would make you trust this audit?",
+          "finding": "f5",
+          "from": "sol"
+        },
+        {
+          "applied_text": "Tight close-up of pull requests 20, 21 and 24 showing only their numbers, titles, merge status and merge dates. Crop out account, company and repository names.",
+          "finding": "f6",
+          "from": "sol"
+        },
+        {
+          "applied_text": "The pull request shot shows only numbers, titles, merge status and merge dates; account, company and repository names are cropped out.",
+          "finding": "f3",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "Wider phone shot of the same terminal, with the completed wait message visible in large text.",
+          "finding": "f7",
+          "from": "sol"
+        },
+        {
+          "applied_text": "Phone close-ups of a laptop screen at the desk, no people on camera, voice-over only; show the command running and scrolling output rather than holding a static paused terminal.",
+          "finding": "f4",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "On November 28, we merged three updates to our site audit work.",
+          "finding": "f5",
+          "from": "carbon"
+        }
+      ],
+      "merged_by": "claude-opus-5-5",
+      "reason": "Removed the unsupported expectation and the tool-wide verified-facts claim, tightened the cut to 35 seconds with a shorter real question, and cropped names from the pull request shot, while keeping the supported hook and the question ending.",
+      "rejected": [
+        {
+          "finding": "f1",
+          "from": "sol",
+          "reason": "The hook is a style concern, not a claim the facts fail to support; the rule keeps hook words unless the facts contradict them, and the robots.txt shot at 0:10 grounds the idea fast."
+        },
+        {
+          "finding": "f1",
+          "from": "carbon",
+          "reason": "The hook makes no unsupported claim, so the rule keeps it; the site context now arrives at 0:06 with 'our site audit work', which answers the what-kind-of-audit concern without changing the hook."
+        }
+      ]
+    },
+    "reviewers": {
+      "carbon": {
+        "claims_checked": [
+          {
+            "claim": "On November 28, we merged three pieces of our audit tool.",
+            "supported_by": "P20, P21, P24"
+          },
+          {
+            "claim": "The first reads a site's robots.txt. If the site asks for a pause between requests, the audit now waits.",
+            "supported_by": "P20"
+          },
+          {
+            "claim": "The second collects facts from a home page, footer included.",
+            "supported_by": "P21"
+          },
+          {
+            "claim": "The third builds structured page data, but only from facts we verified.",
+            "supported_by": "P24"
+          },
+          {
+            "claim": "We expected one rule.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Merged Nov 28, 2026",
+            "supported_by": "P20, P21, P24"
+          },
+          {
+            "claim": "Pull request 20: Crawl-delay",
+            "supported_by": "P20"
+          },
+          {
+            "claim": "Pull request 21: homefacts command",
+            "supported_by": "P21"
+          },
+          {
+            "claim": "Pull request 24: jsonld command",
+            "supported_by": "P24"
+          },
+          {
+            "claim": "Our audit tool now waits when a site asks it to, and writes down only what we verified.",
+            "supported_by": "P20, P24"
+          }
+        ],
+        "family": "google",
+        "findings": [
+          {
+            "fix": "Can a website audit tool be polite?",
+            "id": "f1",
+            "problem": "An everyday stranger does not know what kind of audit tool this is in the first 3 seconds (tax, financial, website?) while looking at a paused terminal; websites are not mentioned until 0:11.",
+            "quote": "Can an audit tool be polite?",
+            "severity": "warn"
+          },
+          {
+            "fix": "For us, polite comes down to two rules.",
+            "id": "f2",
+            "problem": "The FACTS block does not say the team expected one rule; this adds an unverified past expectation that the speaker may not be able to say as true.",
+            "quote": "We expected one rule.\nPolite turned out to be two.",
+            "severity": "warn"
+          },
+          {
+            "fix": "3. Tight close-up of the three merged pull request titles and numbers (20, 21, 24) with the organization and repository header cropped out.",
+            "id": "f3",
+            "problem": "Showing the GitHub pull request page risks exposing the company and repository name on screen, which violates the house rule against naming a company or product, and the pre-post check omits this shot.",
+            "quote": "3. Screen showing the three merged pull requests (20, 21, 24).",
+            "severity": "warn"
+          },
+          {
+            "fix": "Framing: Phone close-ups of a laptop screen at the desk, no people on camera, voice-over only; show the command running and scrolling output rather than holding a static paused terminal for 7+ seconds.",
+            "id": "f4",
+            "problem": "Mixing desktop screen capture with phone close-ups adds a second recording pipeline instead of filming on a phone in one session, and holding 18 of 37 seconds (0:00-0:07 and 0:26-0:37) on the same paused terminal makes the visual pacing flat.",
+            "quote": "Framing: Screen capture and close-ups of a laptop terminal, no people on camera, voice-over only.",
+            "severity": "warn"
+          },
+          {
+            "fix": "On November 28, we merged three updates to our site audit workflow.",
+            "id": "f5",
+            "problem": "Pull request 24 is scoped as aeo-fix (generating jsonld from verified facts) rather than strictly part of auditing, so calling all three pieces of the audit tool is slightly loose for a developer viewer.",
+            "quote": "On November 28, we merged three pieces of our audit tool.",
+            "severity": "nit"
+          }
+        ],
+        "model": "gemini-4-neon-medium",
+        "verdict": "revise"
+      },
+      "sol": {
+        "claims_checked": [
+          {
+            "claim": "We're three friends building a company in public, one video a day.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "On November 28, we merged three pieces of our audit tool.",
+            "supported_by": "P20, P21, P24"
+          },
+          {
+            "claim": "The first reads a site's robots.txt.",
+            "supported_by": "P20"
+          },
+          {
+            "claim": "If the site asks for a pause between requests, the audit now waits.",
+            "supported_by": "P20"
+          },
+          {
+            "claim": "The second collects facts from a home page, footer included.",
+            "supported_by": "P21"
+          },
+          {
+            "claim": "The third builds structured page data, but only from facts we verified.",
+            "supported_by": "P24"
+          },
+          {
+            "claim": "We expected one rule.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Polite turned out to be two.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Our audit tool now waits when a site asks it to, and writes down only what we verified.",
+            "supported_by": "P20 supports waiting; none supports restricting all audit output to verified facts"
+          },
+          {
+            "claim": "Merged Nov 28, 2026",
+            "supported_by": "P20, P21, P24"
+          },
+          {
+            "claim": "Pull request 20: Crawl-delay",
+            "supported_by": "P20"
+          },
+          {
+            "claim": "Pull request 21: homefacts command",
+            "supported_by": "P21"
+          },
+          {
+            "claim": "Pull request 24: jsonld command",
+            "supported_by": "P24"
+          }
+        ],
+        "family": "openai",
+        "findings": [
+          {
+            "fix": "The site asks us to wait. Our audit now waits.",
+            "id": "f1",
+            "problem": "The question starts with an abstract idea. A stranger must interpret a terminal and understand an audit before the concrete moment arrives. Replace both spoken and on-screen hook text.",
+            "quote": "Can an audit tool be polite?",
+            "severity": "warn"
+          },
+          {
+            "fix": "The audit respects the pause. The structured page data uses verified facts.",
+            "id": "f2",
+            "problem": "The facts do not establish the team's expectation. The final instruction also makes the verified-facts restriction sound tool-wide, although P24 establishes it for structured page data.",
+            "quote": "We expected one rule.\nPolite turned out to be two.\nWait when you're asked.\nWrite down only what you checked.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Our audit now respects Crawl-delay. Our jsonld command builds structured page data from verified facts.",
+            "id": "f3",
+            "problem": "The caption promises that all audit output contains only verified facts. P24 supports that restriction only for the jsonld command. No price, ranking, income claim or measured outcome appears elsewhere.",
+            "quote": "Our audit tool now waits when a site asks it to, and writes down only what we verified.",
+            "severity": "warn"
+          },
+          {
+            "fix": "0:26-0:31 show the audit pause and structured output, under 'The audit respects the pause. The structured page data uses verified facts.'. 0:31-0:35 hold the readable output, under 'What would make you trust this audit?'.",
+            "id": "f4",
+            "problem": "This assigns 23 words to six seconds, then a 16-word question to five seconds. The cut also runs 37 seconds against a 35-second target. Eleven seconds on a paused terminal weakens the finish. The question is real and relevant, but too long for its slot.",
+            "quote": "0:26-0:32 terminal back on the paused audit, under 'We expected one rule. Polite turned out to be two. Wait when you're asked. Write down only what you checked.'. 0:32-0:37 same terminal, held still, under the closing question.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Line: \"What would make you trust this audit?\"",
+            "id": "f5",
+            "problem": "Use the shorter ending consistently in speech and the 0:32 on-screen text so it fits the revised timing.",
+            "quote": "Line: \"What should an audit tool prove before you trust its report?\"",
+            "severity": "warn"
+          },
+          {
+            "fix": "3. Close-up of pull requests 20, 21 and 24 showing only their numbers, merge status and merge dates. Crop out account, company and repository names.",
+            "id": "f6",
+            "problem": "An uncropped GitHub view exposes the company or repository name. The posting checklist omits this screen from its name check.",
+            "quote": "3. Screen showing the three merged pull requests (20, 21, 24).",
+            "severity": "warn"
+          },
+          {
+            "fix": "2. Wider phone shot of the same terminal. Keep the completed wait message visible in large text.",
+            "id": "f7",
+            "problem": "The facts establish Crawl-delay support, not a pause long enough for repeated phone shots. The session is filmable, but the plan depends on unspecified pause duration and small terminal text remaining readable in vertical framing.",
+            "quote": "2. Wider shot of the same terminal with the pause still running.",
+            "severity": "warn"
+          }
+        ],
+        "model": "gpt-6.1-sol",
+        "verdict": "revise"
+      }
+    },
+    "version": 1
+  },
+  "front": {
+    "date": "2026-12-03",
+    "day": 11,
+    "ending_known": true,
+    "ending_type": "question",
+    "event": "evt_940e345b56c429bcd14e",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/20",
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/21",
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/24"
+    ],
+    "format": "short",
+    "pillar": "build",
+    "target_seconds": 35
+  },
+  "hook_change": null,
+  "sections": {
+    "caption": "Our audit now waits when a site asks it to, and our structured page data uses only facts we verified.",
+    "check_before_posting": [
+      "The terminal run shows the Crawl-delay pause on screen, not a cut-in from another run.",
+      "No client, company or site name, key or token is visible in the terminal, the homefacts output or robots.txt.",
+      "The pull request shot shows only numbers, titles, merge status and merge dates; account, company and repository names are cropped out.",
+      "No person is on camera; the video is screen and voice only.",
+      "Pull request numbers 20, 21 and 24 and the date Nov 28, 2026 match the merged pull requests."
+    ],
+    "cuts": "0:00-0:02 close-up of a terminal running the audit with the Crawl-delay pause visible, under 'Can an audit tool be polite?'. 0:02-0:06 wider phone shot of the same terminal with the completed wait message visible in large text, under 'We're three friends building a company in public, one video a day.'. 0:06-0:10 tight close-up of pull requests 20, 21 and 24 showing only their numbers, titles, merge status and merge dates, under 'On November 28, we merged three updates to our site audit work.'. 0:10-0:16 the site's robots.txt with the Crawl-delay line highlighted, then the audit pausing, under 'The first reads a site's robots.txt.' and 'If the site asks for a pause between requests, the audit now waits.'. 0:16-0:20 terminal output of the homefacts command scrolling, footer facts visible, under 'The second collects facts from a home page, footer included.'. 0:20-0:24 terminal output of the jsonld command scrolling, under 'The third builds structured page data, but only from facts we verified.'. 0:24-0:31 the audit's wait message, then the jsonld output, under 'For us, polite comes down to two rules. Wait when a site asks. Build page data only from facts we verified.'. 0:31-0:35 hold the readable jsonld output, under 'What would make you trust this audit?'.",
+    "endings": [
+      {
+        "label": "",
+        "text": "What would make you trust this audit?",
+        "when": "Always"
+      }
+    ],
+    "first_line": "Can an audit tool be polite?",
+    "onscreen_hook": "Can an audit tool be polite?",
+    "onscreen_text": [
+      "0:06 Merged Nov 28, 2026",
+      "0:10 Pull request 20: Crawl-delay",
+      "0:16 Pull request 21: homefacts command",
+      "0:20 Pull request 24: jsonld command",
+      "0:31 What would make you trust this audit?"
+    ],
+    "picture": "Close-up of a terminal running the audit with the Crawl-delay pause visible.",
+    "script": "Can an audit tool be polite? We're three friends building a company in public, one video a day. On November 28, we merged three updates to our site audit work. The first reads a site's robots.txt. If the site asks for a pause between requests, the audit now waits. The second collects facts from a home page, footer included. The third builds structured page data, but only from facts we verified. For us, polite comes down to two rules. Wait when a site asks. Build page data only from facts we verified. What would make you trust this audit?",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Phone close-ups of a laptop screen at the desk, no people on camera, voice-over only; show the command running and scrolling output rather than holding a static paused terminal.",
+      "list": [
+        "Close-up of a terminal running the audit with the Crawl-delay pause visible.",
+        "Wider phone shot of the same terminal, with the completed wait message visible in large text.",
+        "Tight close-up of pull requests 20, 21 and 24 showing only their numbers, titles, merge status and merge dates. Crop out account, company and repository names.",
+        "The site's robots.txt with the Crawl-delay line highlighted, then the audit pausing.",
+        "Terminal output of the homefacts command scrolling, with footer facts visible.",
+        "Terminal output of the jsonld command scrolling.",
+        "The audit's wait message, then the jsonld output, held readable for the closing question."
+      ],
+      "location": "The team's usual desk, laptop screen only."
+    }
+  }
+}

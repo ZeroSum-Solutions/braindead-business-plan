@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261129T070009Z-4763)",
+  "actor": "engine verify (verify-20261202T070009Z-bb86)",
   "artefacts": [],
   "blocker": "  File \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/03-pipelines/verify/capmeasure.py\", line 19, in <module>;     import numpy as np; ModuleNotFoundError: No module named 'numpy'",
   "check_file": "08-audit/checks/D1.py",
-  "checked_at": "2026-11-29T07:08:48Z",
+  "checked_at": "2026-12-02T07:09:11Z",
   "code_gate": {
     "check_sha256": "4540bc494b67335ba9c3a2f9727501ec3dae7353b0a1d6de83d23b66070a9038",
     "core_ok": false,
@@ -23,7 +23,7 @@
   "points": 0,
   "proof": "`O/day01/v1/qc.json`, `A/checks/D1.json`",
   "requirement": "`ffprobe` of `final-9x16.mp4`: 1080x1920, H.264 high, yuv420p, constant 30 fps, AAC 48 kHz, 8-12 Mbps, duration 20-45 s, no watermark. `proxy-480.mp4` is 4 MB or less. Original footage is hashed and unchanged.",
-  "run_id": "verify-20261129T070009Z-4763",
+  "run_id": "verify-20261202T070009Z-bb86",
   "seconds": 0.0,
   "status": "fail",
   "weight": 2,

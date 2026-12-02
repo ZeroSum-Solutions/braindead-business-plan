@@ -1,0 +1,159 @@
+{
+  "days": [
+    {
+      "date": "2026-11-30",
+      "day": 8,
+      "format": "recap",
+      "hours": {
+        "alex": 3,
+        "devin": 6,
+        "meagan": 3
+      },
+      "milestone": "ZAB-20",
+      "owner": "alex",
+      "pillar": "human",
+      "status": "scripted",
+      "title": "Week One Recap: Our Rhythm",
+      "unused_events_for_pillar": [
+        "evt_4470b7b0dc40bfd4e5db",
+        "evt_32ea4684a931b61c8974",
+        "evt_bc07913bb537ff8b73cc"
+      ],
+      "weekday": "Monday"
+    },
+    {
+      "date": "2026-12-01",
+      "day": 9,
+      "format": "short",
+      "hours": {
+        "alex": 2,
+        "devin": 6,
+        "meagan": 2
+      },
+      "milestone": "ZAB-25",
+      "owner": "devin",
+      "pillar": "build",
+      "status": "planned",
+      "title": "Wiring storyboard and video nodes into the canvas",
+      "unused_events_for_pillar": [
+        "evt_8b93dc3d97a752581545",
+        "evt_e4e1df1a9d4c4946e066",
+        "evt_b5cd02437142887e9e21"
+      ],
+      "weekday": "Tuesday"
+    },
+    {
+      "date": "2026-12-02",
+      "day": 10,
+      "format": "short",
+      "hours": {
+        "alex": 2,
+        "devin": 6,
+        "meagan": 2
+      },
+      "milestone": "ZAB-14",
+      "owner": "devin",
+      "pillar": "aeo",
+      "status": "planned",
+      "title": "How the operating brief tool feeds answer engines",
+      "unused_events_for_pillar": [
+        "evt_186a8429a2bb51eeda88",
+        "evt_7a3a91bd5fe2218856c8",
+        "evt_3b5cd6045ae43fb3ef64"
+      ],
+      "weekday": "Wednesday"
+    },
+    {
+      "date": "2026-12-03",
+      "day": 11,
+      "format": "short",
+      "hours": {
+        "alex": 2,
+        "devin": 6,
+        "meagan": 2
+      },
+      "milestone": "ZAB-17",
+      "owner": "devin",
+      "pillar": "story",
+      "status": "planned",
+      "title": "Why we film our own build log every week",
+      "unused_events_for_pillar": [
+        "evt_fd676efc6acd3f3e7e6e",
+        "evt_1a7cb3e2d762c64f2977",
+        "evt_73cc1d1c898db01a450e"
+      ],
+      "weekday": "Thursday"
+    },
+    {
+      "date": "2026-12-04",
+      "day": 12,
+      "format": "short",
+      "hours": {
+        "alex": 3,
+        "devin": 6,
+        "meagan": 3
+      },
+      "milestone": "ZAB-39",
+      "owner": "alex",
+      "pillar": "human",
+      "status": "planned",
+      "title": "Behind the screen building the ZeroSum demo site",
+      "unused_events_for_pillar": [
+        "evt_4470b7b0dc40bfd4e5db",
+        "evt_32ea4684a931b61c8974",
+        "evt_bc07913bb537ff8b73cc"
+      ],
+      "weekday": "Friday"
+    },
+    {
+      "date": "2026-12-05",
+      "day": 13,
+      "format": "short",
+      "hours": {
+        "alex": 2,
+        "devin": 5,
+        "meagan": 2
+      },
+      "milestone": "ZAB-25",
+      "owner": "alex",
+      "pillar": "decisions",
+      "status": "planned",
+      "title": "Choosing which video engines the storyboard node calls",
+      "unused_events_for_pillar": [
+        "evt_109d4c51d739bca4f7fa",
+        "evt_67e985b95fa4e3953fbd",
+        "evt_c27d85482cdaa709fffc"
+      ],
+      "weekday": "Saturday"
+    },
+    {
+      "date": "2026-12-06",
+      "day": 14,
+      "format": "short",
+      "hours": {
+        "alex": 1,
+        "devin": 5,
+        "meagan": 1
+      },
+      "milestone": "ZAB-14",
+      "owner": "devin",
+      "pillar": "build",
+      "status": "planned",
+      "title": "Building the read-only operating brief tool in zs-business",
+      "unused_events_for_pillar": [
+        "evt_8b93dc3d97a752581545",
+        "evt_e4e1df1a9d4c4946e066",
+        "evt_b5cd02437142887e9e21"
+      ],
+      "weekday": "Sunday"
+    }
+  ],
+  "from": "2026-11-30",
+  "hours": {
+    "alex": 15,
+    "devin": 40,
+    "meagan": 15
+  },
+  "open_ideas": 137,
+  "unused_events": 49
+}

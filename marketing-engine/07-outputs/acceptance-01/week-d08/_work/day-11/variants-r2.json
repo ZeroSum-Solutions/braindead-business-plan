@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "My audit now honours Crawl-delay.",
+      "type": "reveal"
+    },
+    {
+      "text": "Pull request 20 teaches patience.",
+      "type": "number"
+    },
+    {
+      "text": "The audit now waits its turn.",
+      "type": "reveal"
+    },
+    {
+      "text": "Pull request 24 writes verified facts.",
+      "type": "number"
+    },
+    {
+      "text": "Structured data now needs verified facts.",
+      "type": "stakes"
+    },
+    {
+      "text": "My audit reads robots.txt Crawl-delay.",
+      "type": "reveal"
+    },
+    {
+      "text": "Pull request 21 reads the footer.",
+      "type": "number"
+    },
+    {
+      "text": "Footer facts now count too.",
+      "type": "reveal"
+    },
+    {
+      "text": "Three audit pieces merged.",
+      "type": "number"
+    },
+    {
+      "text": "Merged: pull requests 20, 21, 24.",
+      "type": "number"
+    },
+    {
+      "text": "The audit tool learned manners.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "My audit tool has manners now.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "The audit waits between page requests.",
+      "type": "reveal"
+    },
+    {
+      "text": "It only writes verified facts.",
+      "type": "contrarian"
+    },
+    {
+      "text": "No verified fact, no JSON-LD.",
+      "type": "stakes"
+    },
+    {
+      "text": "I added a jsonld command.",
+      "type": "confession"
+    },
+    {
+      "text": "I added a homefacts command.",
+      "type": "confession"
+    },
+    {
+      "text": "Jsonld trusts verified facts only.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Homefacts now reads the footer.",
+      "type": "reveal"
+    },
+    {
+      "text": "I made my audit respect Crawl-delay.",
+      "type": "confession"
+    },
+    {
+      "text": "Pull request 24 trusts verified facts.",
+      "type": "number"
+    },
+    {
+      "text": "Structured data from verified facts only.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Crawl-delay is now in the audit.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Three merges made the audit polite.",
+      "type": "reveal"
+    },
+    {
+      "text": "A polite audit starts with Crawl-delay.",
+      "type": "relatable"
+    },
+    {
+      "text": "Pull request 20: honour the Crawl-delay.",
+      "type": "number"
+    },
+    {
+      "text": "My audit no longer rushes sites.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Verified facts first, then structured data.",
+      "type": "contrarian"
+    },
+    {
+      "text": "The jsonld command skips unverified facts.",
+      "type": "reveal"
+    },
+    {
+      "text": "Pull request 21 made facts footer-aware.",
+      "type": "number"
+    },
+    {
+      "text": "Pull request 24 adds jsonld.",
+      "type": "number"
+    },
+    {
+      "text": "Pull request 21 adds homefacts.",
+      "type": "number"
+    },
+    {
+      "text": "Crawl-delay tells my audit to wait.",
+      "type": "relatable"
+    },
+    {
+      "text": "The site sets my audit's pace.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Three audit pieces merged together.",
+      "type": "reveal"
+    },
+    {
+      "text": "No verified facts, nothing gets written.",
+      "type": "stakes"
+    },
+    {
+      "text": "It won't write unverified structured data.",
+      "type": "stakes"
+    },
+    {
+      "text": "Unverified facts never reach structured data.",
+      "type": "stakes"
+    },
+    {
+      "text": "Pull request 20 makes it wait.",
+      "type": "number"
+    },
+    {
+      "text": "My audit waits when robots.txt says.",
+      "type": "relatable"
+    },
+    {
+      "text": "Pull request 24 refuses to guess.",
+      "type": "number"
+    },
+    {
+      "text": "My audit now reads footer facts.",
+      "type": "reveal"
+    },
+    {
+      "text": "Three pull requests, one polite audit.",
+      "type": "number"
+    },
+    {
+      "text": "I gave my audit tool manners.",
+      "type": "confession"
+    },
+    {
+      "text": "Crawl-delay, footer facts, verified JSON-LD.",
+      "type": "reveal"
+    },
+    {
+      "text": "My audit finally respects the site.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "A good audit follows Crawl-delay.",
+      "type": "relatable"
+    },
+    {
+      "text": "Footer-aware facts merged: pull request 21.",
+      "type": "number"
+    },
+    {
+      "text": "Pull request 24: verified facts only.",
+      "type": "stakes"
+    },
+    {
+      "text": "Pull request 20 slows the audit.",
+      "type": "past-vs-future"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W49 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_a7c65991b954be747d4c",
+      "hook_type": "reveal",
+      "similarity": 0.396,
+      "source_url": "https://www.youtube.com/shorts/zFcsXAEfKTE",
+      "text": "This is the AI Agent Audit Process every business should run to “agentify their workflow”"
+    },
+    {
+      "hook_id": "hok_e90eb6f9039976fade35",
+      "hook_type": "number",
+      "similarity": 0.3457,
+      "source_url": "https://www.youtube.com/watch?v=uRCskQbL1KY",
+      "text": "I Ranked Every Productivity Tool From Worst to Best"
+    },
+    {
+      "hook_id": "hok_03c802a3b6c2dc7099ea",
+      "hook_type": "past-vs-future",
+      "similarity": 0.3224,
+      "source_url": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
+      "text": "Agents Sucked At UI (Until Today)"
+    },
+    {
+      "hook_id": "hok_c10b4bf58cb3feda120a",
+      "hook_type": "contrarian",
+      "similarity": 0.3158,
+      "source_url": "https://www.youtube.com/watch?v=wajoP_5Cpw8",
+      "text": "Every app on Earth is now open source... whether it likes it or not"
+    },
+    {
+      "hook_id": "hok_01d190540276880a2382",
+      "hook_type": "reveal",
+      "similarity": 0.2921,
+      "source_url": "https://www.youtube.com/watch?v=o4Vi5uBZYH0",
+      "text": "Jev + Treg is a crazy combo for automation..."
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261129T070009Z-4763)",
+  "actor": "engine verify (verify-20261202T070009Z-bb86)",
   "artefacts": [],
   "blocker": "  File \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/HG7.py\", line 180, in rendered_page_text;     from playwright.sync_api import sync_playwright; ModuleNotFoundError: No module named 'playwright'",
   "check_file": "08-audit/checks/HG7.py",
-  "checked_at": "2026-11-29T08:35:13Z",
+  "checked_at": "2026-12-02T08:46:43Z",
   "code_gate": {
     "check_sha256": "ff863372f97ecc3673500d33185ad66e7cf17b9516fd38b161ac745e47079836",
     "core_ok": false,
@@ -51,8 +51,8 @@
   "points": 0,
   "proof": "`A/checks/HG7.json`",
   "requirement": "No product name or price renders while `name_approved` or `price_approved` is false in `05-brand/brand.json`. A planted test cut with a name must fail QC.",
-  "run_id": "verify-20261129T070009Z-4763",
-  "seconds": 0.1,
+  "run_id": "verify-20261202T070009Z-bb86",
+  "seconds": 0.2,
   "status": "fail",
   "weight": 0,
   "would_pass_without_code_gate": false

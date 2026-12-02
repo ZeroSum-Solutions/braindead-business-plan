@@ -1,0 +1,255 @@
+{
+  "critique": {
+    "day": 13,
+    "merged": {
+      "accepted": [],
+      "merged_by": "claude-opus-5-5",
+      "reason": "I kept the supported hook and the question ending. A bridge line ties the no-name hook to the hours split. The name status is now dated to Nov 28, Meagan's minimum is spoken, and I removed the 'depending on her projects' detail because it is not in the sheet. The cuts are retimed to about 23 seconds",
+      "rejected": [
+        {
+          "finding": "f1",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f2",
+          "from": "sol",
+          "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f3",
+          "from": "sol",
+          "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f4",
+          "from": "sol",
+          "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f2",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f5",
+          "from": "sol",
+          "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f4",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S06; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f1",
+          "from": "sol",
+          "reason": "The hook stays: the finding argues story shape, not that the hook says something the FACTS do not support. The no-name status is in the FACTS. Carbon f1's bridge line now ties the hook to the hours thread."
+        },
+        {
+          "finding": "f3",
+          "from": "carbon",
+          "reason": "The sheet has no fact that Devin or Alex agreed to be filmed. A laptop 'showing active work' adds a film detail that risks showing a product or brand. The no-people check is kept."
+        }
+      ]
+    },
+    "reviewers": {
+      "carbon": {
+        "claims_checked": [
+          {
+            "claim": "No name means no spending.",
+            "supported_by": "D68"
+          },
+          {
+            "claim": "We still haven't picked a name.",
+            "supported_by": "D68"
+          },
+          {
+            "claim": "Devin plans 40 hours a week, Alex and Meagan 15.",
+            "supported_by": "D14"
+          },
+          {
+            "claim": "No name or domain picked as of Nov 28",
+            "supported_by": "D68"
+          },
+          {
+            "claim": "About 70 hours a week plus AI, until Jan 27",
+            "supported_by": "D14"
+          },
+          {
+            "claim": "One 15 is a minimum",
+            "supported_by": "D14"
+          }
+        ],
+        "family": "google",
+        "findings": [
+          {
+            "fix": "40 hours a week for one of us, 15 for the other two.\nWe're three friends building a company in public, one video a day.\nDevin plans 40, Alex 15, and Meagan 15 minimum.\nThat looks lopsided.",
+            "id": "f1",
+            "problem": "Violates the house rule to keep one thread and leave out facts that do not serve it. The hook and first half are about having no name or spending (D68), then the script pivots without any link to the 40/15/15 hours split (D14) and ends on a question about hours. A stranger gets whiplash and the hook does not pay off.",
+            "quote": "No name means no spending.\nWe're three friends building a company in public, one video a day.\nWe still haven't picked a name.\nDevin plans 40 hours a week, Alex and Meagan 15.\nThat looks lopsided.",
+            "severity": "warn"
+          },
+          {
+            "fix": "0:00 40 / 15 / 15 hours a week\n0:06 About 70 hours a week plus AI, until Jan 27\n0:09 Would you split the hours this unevenly?",
+            "id": "f2",
+            "problem": "Pacing and on-screen text overload. Starting the closing question at 0:12 pushes a 43-word script past the 12-second target, and flashing three separate text cards in 6 seconds forces viewers to read different facts than they hear. \"One 15 is a minimum\" is also vague without naming whose 15.",
+            "quote": "0:06 No name or domain picked as of Nov 28\n0:08 About 70 hours a week plus AI, until Jan 27\n0:11 One 15 is a minimum\n0:12 Would you split the hours this unevenly?",
+            "severity": "warn"
+          },
+          {
+            "fix": "Framing: Handheld eye-level shot of Devin or Alex at the desk (Meagan off camera), cutting to an over-the-shoulder shot of their hand writing 40, 15, 15 on paper beside an open laptop showing active work.",
+            "id": "f3",
+            "problem": "Six static shots of a blank card and paper with no people, no hands, and no workspace fail both viewers: a stranger has no human warmth to connect with on a \"human\" pillar clip, and a developer sees zero evidence of real work. House rules only keep Meagan off camera; Devin or Alex (and hands/workspace) can still be filmed on a phone in one session.",
+            "quote": "Framing: Tight overhead and close-up shots of the desk, no people, no faces, no hands.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Three friends, about 70 hours a week, split 40 / 15 / 15 until Jan 27.",
+            "id": "f4",
+            "problem": "Mixes both unrelated threads in the caption instead of reinforcing the single hours-split thread.",
+            "quote": "Three friends, about 70 hours a week, and still no name.",
+            "severity": "nit"
+          }
+        ],
+        "model": "gemini-4-neon-medium",
+        "verdict": "revise"
+      },
+      "sol": {
+        "claims_checked": [
+          {
+            "claim": "No name means no spending.",
+            "supported_by": "D68 supports buying nothing until the name is final; it does not establish a broader spending policy."
+          },
+          {
+            "claim": "We're three friends building a company in public, one video a day.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "We still haven't picked a name.",
+            "supported_by": "D68 establishes this as of November 28, not December 5."
+          },
+          {
+            "claim": "Devin plans 40 hours a week, Alex and Meagan 15.",
+            "supported_by": "D14 supports the planned hours until January 27; Meagan's 15 is a minimum dependent on her projects."
+          },
+          {
+            "claim": "That looks lopsided.",
+            "supported_by": "D14 supports the numerical difference; 'lopsided' is a subjective reaction."
+          },
+          {
+            "claim": "No name or domain picked as of Nov 28",
+            "supported_by": "D68"
+          },
+          {
+            "claim": "About 70 hours a week plus AI, until Jan 27",
+            "supported_by": "D14"
+          },
+          {
+            "claim": "One 15 is a minimum",
+            "supported_by": "D14"
+          },
+          {
+            "claim": "Three friends, about 70 hours a week, and still no name.",
+            "supported_by": "D14 supports the hours; D68 supports the name status only as of November 28; none supports the friendship claim."
+          }
+        ],
+        "family": "openai",
+        "findings": [
+          {
+            "fix": "Forty hours. Fifteen. Fifteen.",
+            "id": "f1",
+            "problem": "The blank card illustrates a status, not a moment. The spending hook promises a story that the hours ending abandons. Lead with the visible hours split to give strangers one clear thread.",
+            "quote": "No name means no spending.",
+            "severity": "warn"
+          },
+          {
+            "fix": "That's our weekly plan until January 27.",
+            "id": "f2",
+            "problem": "The evidence stops on November 28. The speaker cannot establish that this remains true on December 5. This line also interrupts the hours story.",
+            "quote": "We still haven't picked a name.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Devin plans 40, Alex 15, and Meagan at least 15, depending on her projects.",
+            "id": "f3",
+            "problem": "Speech presents both 15-hour commitments as equivalent. A brief overlay does not adequately explain Meagan's minimum or its dependence on her projects.",
+            "quote": "Devin plans 40 hours a week, Alex and Meagan 15.",
+            "severity": "warn"
+          },
+          {
+            "fix": "target_seconds: 24\n\n## Cuts\n0:00 Close-up of the paper showing 40, 15, 15, under \"Forty hours. Fifteen. Fifteen.\"\n0:03 Wider overhead of the same paper under \"We're three friends building a company in public, one video a day.\"\n0:09 Hold on the paper under \"That's our weekly plan until January 27.\"\n0:12 Move closer to the numbers under \"Devin plans 40, Alex 15, and Meagan at least 15, depending on her projects.\"\n0:19 Hold under \"That looks lopsided.\"\n0:21 Hold under \"Would you split the hours thi",
+            "id": "f4",
+            "problem": "The closing question starts at the declared endpoint. The introduction alone gets four seconds for 15 words. Allow about 24 seconds for natural speech and readable overlays. The desk shots are phone-filmable in one session, but repeated blank-card angles add little. Show the numbers immediately.",
+            "quote": "target_seconds: 12",
+            "severity": "warn"
+          },
+          {
+            "fix": "About 70 hours a week planned between us, plus AI. Would you split the hours this unevenly?",
+            "id": "f5",
+            "problem": "The caption repeats the unverified current name status and splits attention between two stories. The required introduction identifies the people, but neither supplied fact independently verifies friendship or daily publishing. There are no price, ranking, income, guarantee or achieved-result claims; the hours must remain clearly described as plans.",
+            "quote": "Three friends, about 70 hours a week, and still no name.",
+            "severity": "warn"
+          }
+        ],
+        "model": "gpt-6.1-sol",
+        "verdict": "revise"
+      }
+    },
+    "version": 1
+  },
+  "front": {
+    "date": "2026-12-05",
+    "day": 13,
+    "ending_known": true,
+    "ending_type": "question",
+    "event": "evt_1899b1e3ec8b339168c1",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "moment",
+    "pillar": "human",
+    "target_seconds": 12
+  },
+  "hook_change": null,
+  "sections": {
+    "caption": "Three friends, about 70 hours a week, and still no name.",
+    "check_before_posting": [
+      "The paper shows only 40, 15 and 15, with no names and no product word.",
+      "The name card is blank and no logo or brand is visible.",
+      "No person is on camera in any shot.",
+      "The last on-screen line matches the spoken question word for word."
+    ],
+    "cuts": "0:00 Close-up of the blank name card on the desk, under \"No name means no spending.\" 0:02 Same blank name card, slightly wider with the desk edge in frame, under \"We're three friends building a company in public, one video a day.\" 0:06 A pen resting beside the still-blank name card, under \"We still haven't picked a name.\" 0:08 Handwritten hours split on paper showing only the numbers 40, 15, 15, no names and no people, under the spoken line about the hours split. 0:11 Close on the two 15s on the paper, under \"That looks lopsided.\" 0:12 Hold on the paper, no people in frame, under the closing question.",
+    "endings": [
+      {
+        "label": "",
+        "text": "Would you split the hours this unevenly?",
+        "when": ""
+      }
+    ],
+    "first_line": "No name means no spending.",
+    "onscreen_hook": "No name means no spending.",
+    "onscreen_text": [
+      "0:06 No name or domain picked as of Nov 28",
+      "0:08 About 70 hours a week plus AI, until Jan 27",
+      "0:11 One 15 is a minimum",
+      "0:12 Would you split the hours this unevenly?"
+    ],
+    "picture": "A blank name card on a desk, close up, with nothing written on it.",
+    "script": "No name means no spending. We're three friends building a company in public, one video a day. We still haven't picked a name. Devin plans 40 hours a week, Alex and Meagan 15. That looks lopsided.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Tight overhead and close-up shots of the desk, no people, no faces, no hands.",
+      "list": [
+        "Blank name card on the desk, close up.",
+        "Same blank name card, slightly wider, with the desk edge in frame.",
+        "A pen resting beside the blank name card.",
+        "Handwritten hours split on paper: 40, 15, 15, numbers only.",
+        "Close-up of the two 15s on the paper.",
+        "Hold on the paper for the closing question."
+      ],
+      "location": "The team's desk, with a plain background."
+    }
+  }
+}

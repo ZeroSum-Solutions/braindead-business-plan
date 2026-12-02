@@ -1,0 +1,68 @@
+{
+  "front": {
+    "date": "2026-12-07",
+    "day": 15,
+    "ending_known": false,
+    "ending_type": "question",
+    "event": "evt_ac992c2a89e7bd916434",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "recap",
+    "pillar": "story",
+    "target_seconds": 85
+  },
+  "lint_rounds": [
+    {
+      "errors": [],
+      "round": 0
+    }
+  ],
+  "sections": {
+    "caption": "We set the rules for our next 58 days: no money target, and nothing sold until it works.",
+    "check_before_posting": [
+      "Pick ending A or B to match whether the numbers are still open on the filming day, and keep the same question on screen.",
+      "Check that Meagan is not in any shot, and that no product, company, client or tester name shows on the countdown screen, the notepad or the tool labels.",
+      "Check that the countdown on screen matches the real days left on the filming day, or keep the number out of frame.",
+      "Check that the tools marked ready on screen really passed testing."
+    ],
+    "cuts": "0:00 Wide shot of the team at a table with a countdown of days left on a screen behind them ('We don't sell anything untested' to 'one video a day'). 0:06 Close on the countdown screen ('We sat down and set our rules' to 'Earlier work does not count'). 0:12 Close on a notepad with two empty lines ('We did not set a money target' to 'It felt odd to leave both blank'). 0:20 Wide shot of the table during the meeting ('One of us wanted free first clients' to 'you might pay nothing'). 0:31 Close shots of tested tools marked ready ('We sell services, not the whole platform' to 'A tool that passes always gets sold'). 0:46 Hold on one tool marked ready ('That means a tool can be built' to 'sold only when it is ready'). 0:54 Wide shot of the table ('We plan to put about 20 free testers' to 'nothing earns money until it passes'). 1:05 Medium shot to camera ('So the rule is plain' to 'proves itself'). 1:09 Medium shot to camera, held for the ending and the closing question.",
+    "endings": [
+      {
+        "label": "A",
+        "text": "The numbers are still open. What would you want a tool to prove before you paid for it?",
+        "when": "On the filming day the tester numbers and any money or client numbers are still open."
+      },
+      {
+        "label": "B",
+        "text": "We have agreed our first numbers since then. What would you want a tool to prove before you paid for it?",
+        "when": "By the filming day the team has agreed its first numbers."
+      }
+    ],
+    "first_line": "We don't sell anything untested.",
+    "onscreen_hook": "We don't sell anything untested.",
+    "onscreen_text": [
+      "0:06 Start date: Nov 17",
+      "0:12 Targets agreed: 0",
+      "0:31 Pieces: AEO, websites, small tools",
+      "1:11 What would you want a tool to prove before you paid for it?"
+    ],
+    "picture": "Wide shot of the team at a table with a countdown of days left on a screen behind them.",
+    "script": "We don't sell anything untested. We're three friends building a company in public, one video a day. We sat down and set our rules for the next 58 days. Earlier work does not count. We did not set a money target. We did not set a client number either. It felt odd to leave both blank. One of us wanted free first clients. And no money goals until the product works. So our first clients may be free. If you're one of them, you might pay nothing. We sell services, not the whole platform. We build one piece at a time, like a website or a small tool. Each piece gets built, then tested. We sell it only once it works. A tool that passes always gets sold. That means a tool can be built and still not be for sale. The whole platform is sold only when it is ready. We plan to put about 20 free testers on the portal at once. We want to see what breaks. So nothing earns money until it passes. So the rule is plain. A fixed window, and nothing sold before it proves itself.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical wide shot of the table for the opening, then close shots of the screen, the notepad and the tools, then a medium shot to camera for the ending.",
+      "list": [
+        "Wide shot of the team at a table with a countdown of days left on a screen behind them.",
+        "Close on the countdown screen, with no product name visible.",
+        "Close on a notepad with two empty lines, one for money and one for clients.",
+        "Wide shot of the table during the meeting.",
+        "Close shots of tested tools marked ready, with no client or product names visible.",
+        "Hold on one tool marked ready.",
+        "Wide shot of the table for the free testers line.",
+        "Medium shot to camera for 'So the rule is plain' and the closing question."
+      ],
+      "location": "The room where the team holds its Monday meeting."
+    }
+  }
+}

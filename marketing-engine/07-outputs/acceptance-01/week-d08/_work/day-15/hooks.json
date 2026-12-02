@@ -1,0 +1,621 @@
+{
+  "candidates": [
+    {
+      "text": "We have 58 days and no targets.",
+      "type": "number"
+    },
+    {
+      "text": "No money target. No client target.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I won't sell it until it works.",
+      "type": "stakes"
+    },
+    {
+      "text": "We agreed on zero numbers.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why would we skip a revenue goal?",
+      "type": "question"
+    },
+    {
+      "text": "Our first clients might pay nothing.",
+      "type": "reveal"
+    },
+    {
+      "text": "Earlier work doesn't count. Clock restarted.",
+      "type": "reveal"
+    },
+    {
+      "text": "58 days to build something worth selling.",
+      "type": "number"
+    },
+    {
+      "text": "I'm building with no promised numbers.",
+      "type": "confession"
+    },
+    {
+      "text": "We have a window, not a goal.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Nobody has told us how much.",
+      "type": "relatable"
+    },
+    {
+      "text": "What if the target is nothing?",
+      "type": "question"
+    },
+    {
+      "text": "We'll sell it when it's tested.",
+      "type": "stakes"
+    },
+    {
+      "text": "Twenty free testers. Let's see what breaks.",
+      "type": "number"
+    },
+    {
+      "text": "I want 20 people to break it.",
+      "type": "number"
+    },
+    {
+      "text": "Free first clients. Here's why.",
+      "type": "reveal"
+    },
+    {
+      "text": "We don't sell anything untested.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Sell it first? We do the opposite.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I'm not chasing a revenue number.",
+      "type": "confession"
+    },
+    {
+      "text": "Honestly, we have no sales goal.",
+      "type": "confession"
+    },
+    {
+      "text": "58 days. Nothing promised. Everything public.",
+      "type": "number"
+    },
+    {
+      "text": "Will it work by day 58?",
+      "type": "question"
+    },
+    {
+      "text": "If it breaks, you'll see it.",
+      "type": "stakes"
+    },
+    {
+      "text": "We build first. We price later.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Most founders start with a target.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Targets first, product later. We flipped it.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Old way: promise. New way: prove.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "The whole platform isn't for sale yet.",
+      "type": "reveal"
+    },
+    {
+      "text": "Only finished tools get a buyer.",
+      "type": "stakes"
+    },
+    {
+      "text": "I'd rather ship one working tool.",
+      "type": "confession"
+    },
+    {
+      "text": "What do you sell with no numbers?",
+      "type": "question"
+    },
+    {
+      "text": "Could free clients be the smart move?",
+      "type": "question"
+    },
+    {
+      "text": "Our testers pay nothing. That's deliberate.",
+      "type": "reveal"
+    },
+    {
+      "text": "The clock is running. The targets aren't.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I can't tell you what we'll earn.",
+      "type": "confession"
+    },
+    {
+      "text": "We might fail in 58 days.",
+      "type": "stakes"
+    },
+    {
+      "text": "No backer, no quota, no safety net.",
+      "type": "stakes"
+    },
+    {
+      "text": "Nobody set a number for us.",
+      "type": "relatable"
+    },
+    {
+      "text": "Ever built something with no finish line?",
+      "type": "relatable"
+    },
+    {
+      "text": "Ever been asked for a number you lack?",
+      "type": "relatable"
+    },
+    {
+      "text": "Everything we build gets sold separately.",
+      "type": "reveal"
+    },
+    {
+      "text": "Each branch gets sold once it works.",
+      "type": "reveal"
+    },
+    {
+      "text": "We're testing in public with 20 people.",
+      "type": "number"
+    },
+    {
+      "text": "Twenty testers at once. Then we'll know.",
+      "type": "number"
+    },
+    {
+      "text": "Would you build with no target?",
+      "type": "question"
+    },
+    {
+      "text": "This is what no targets looks like.",
+      "type": "reveal"
+    },
+    {
+      "text": "We said no to a money goal.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I skipped the revenue goal on purpose.",
+      "type": "confession"
+    },
+    {
+      "text": "Working tools get sold. Everything else waits.",
+      "type": "stakes"
+    },
+    {
+      "text": "Fifty-eight days, and I can't promise anything.",
+      "type": "number"
+    }
+  ],
+  "day": 15,
+  "filter_dropped": [
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "We have 58 days and no targets."
+    },
+    {
+      "reason": "spoken time over 2 s",
+      "text": "No money target. No client target."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "I won't sell it until it works."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Why would we skip a revenue goal?"
+    },
+    {
+      "reason": "spoken time over 2 s",
+      "text": "Earlier work doesn't count. Clock restarted."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "58 days to build something worth selling."
+    },
+    {
+      "reason": "opens with a greeting, a label or the day count",
+      "text": "I'm building with no promised numbers."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "We have a window, not a goal."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Twenty free testers. Let's see what breaks."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "I want 20 people to break it."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Sell it first? We do the opposite."
+    },
+    {
+      "reason": "opens with a greeting, a label or the day count",
+      "text": "I'm not chasing a revenue number."
+    },
+    {
+      "reason": "spoken time over 2 s",
+      "text": "58 days. Nothing promised. Everything public."
+    },
+    {
+      "reason": "spoken time over 2 s",
+      "text": "We build first. We price later."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Targets first, product later. We flipped it."
+    },
+    {
+      "reason": "spoken time over 2 s",
+      "text": "Old way: promise. New way: prove."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "The whole platform isn't for sale yet."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "What do you sell with no numbers?"
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Could free clients be the smart move?"
+    },
+    {
+      "reason": "spoken time over 2 s",
+      "text": "Our testers pay nothing. That's deliberate."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "The clock is running. The targets aren't."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "I can't tell you what we'll earn."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "No backer, no quota, no safety net."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Ever built something with no finish line?"
+    },
+    {
+      "reason": "8 words (need 2 to 6)",
+      "text": "Ever been asked for a number you lack?"
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Each branch gets sold once it works."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "We're testing in public with 20 people."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Twenty testers at once. Then we'll know."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "This is what no targets looks like."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "We said no to a money goal."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "I skipped the revenue goal on purpose."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Working tools get sold. Everything else waits."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Fifty-eight days, and I can't promise anything."
+    }
+  ],
+  "filter_kept": 17,
+  "final": {
+    "chosen_by": "grok (statement hooks only)",
+    "jev_rank": 2,
+    "text": "We don't sell anything untested.",
+    "type": "contrarian"
+  },
+  "finalists": [
+    {
+      "key": "h16",
+      "text": "Would you build with no target?",
+      "type": "question"
+    },
+    {
+      "key": "h06",
+      "text": "We don't sell anything untested.",
+      "type": "contrarian"
+    }
+  ],
+  "gate_passed": 2,
+  "gates": [
+    {
+      "held_out": "Jev: promise",
+      "hype": 0.05,
+      "key": "h00",
+      "promise": 0.86,
+      "supported": 0.52,
+      "text": "We agreed on zero numbers.",
+      "two_viewer": 0.46,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: promise",
+      "hype": 0.04,
+      "key": "h01",
+      "promise": 0.91,
+      "supported": 0.84,
+      "text": "Our first clients might pay nothing.",
+      "two_viewer": 0.52,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h02",
+      "promise": 0.31,
+      "supported": 0.49,
+      "text": "Nobody has told us how much.",
+      "two_viewer": 0.38,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: promise",
+      "hype": 0.03,
+      "key": "h03",
+      "promise": 0.75,
+      "supported": 0.44,
+      "text": "What if the target is nothing?",
+      "two_viewer": 0.44,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h04",
+      "promise": 0.2,
+      "supported": 0.82,
+      "text": "We'll sell it when it's tested.",
+      "two_viewer": 0.43,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: promise",
+      "hype": 0.18,
+      "key": "h05",
+      "promise": 0.82,
+      "supported": 0.77,
+      "text": "Free first clients. Here's why.",
+      "two_viewer": 0.65,
+      "type": "reveal"
+    },
+    {
+      "held_out": null,
+      "hype": 0.07,
+      "key": "h06",
+      "promise": 0.2,
+      "supported": 0.55,
+      "text": "We don't sell anything untested.",
+      "two_viewer": 0.51,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: promise",
+      "hype": 0.02,
+      "key": "h07",
+      "promise": 0.77,
+      "supported": 0.3,
+      "text": "Honestly, we have no sales goal.",
+      "two_viewer": 0.46,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.09,
+      "key": "h08",
+      "promise": 0.31,
+      "supported": 0.08,
+      "text": "Will it work by day 58?",
+      "two_viewer": 0.4,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h09",
+      "promise": 0.15,
+      "supported": 0.44,
+      "text": "If it breaks, you'll see it.",
+      "two_viewer": 0.39,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h10",
+      "promise": 0.29,
+      "supported": 0.03,
+      "text": "Most founders start with a target.",
+      "two_viewer": 0.36,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h11",
+      "promise": 0.15,
+      "supported": 0.71,
+      "text": "Only finished tools get a buyer.",
+      "two_viewer": 0.45,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h12",
+      "promise": 0.09,
+      "supported": 0.17,
+      "text": "I'd rather ship one working tool.",
+      "two_viewer": 0.46,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h13",
+      "promise": 0.43,
+      "supported": 0.03,
+      "text": "We might fail in 58 days.",
+      "two_viewer": 0.4,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h14",
+      "promise": 0.32,
+      "supported": 0.77,
+      "text": "Nobody set a number for us.",
+      "two_viewer": 0.33,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h15",
+      "promise": 0.23,
+      "supported": 0.35,
+      "text": "Everything we build gets sold separately.",
+      "two_viewer": 0.26,
+      "type": "reveal"
+    },
+    {
+      "held_out": null,
+      "hype": 0.01,
+      "key": "h16",
+      "promise": 0.13,
+      "supported": 0.5,
+      "text": "Would you build with no target?",
+      "two_viewer": 0.56,
+      "type": "question"
+    }
+  ],
+  "generated": 50,
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W49 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "hook_row": "hok_5a39d47878d13e0a1bea",
+  "idea": {
+    "angle": "We build in the open with a 58-day window, no agreed cash or client targets, and sell each tool only once it works.",
+    "pillar": "story",
+    "title": "58 days, no promised numbers"
+  },
+  "pair_rank": [
+    {
+      "answered": 2,
+      "key": "h16",
+      "pairs": 2,
+      "score": 1.36,
+      "text": "Would you build with no target?"
+    },
+    {
+      "answered": 2,
+      "key": "h06",
+      "pairs": 2,
+      "score": 0.64,
+      "text": "We don't sell anything untested."
+    }
+  ],
+  "question_skipped": {
+    "question": "Would you build with no target?",
+    "scroll_check": {
+      "pick": 0,
+      "reason": "I would not stop — 'We don't sell anything untested' is a generic boast every founder makes, and while it matches the no-numbers idea enough that I still trust them, nothing in it is specific enough to halt a scroll.",
+      "scores": [
+        2.0
+      ]
+    },
+    "statements": [
+      {
+        "key": "h06",
+        "text": "We don't sell anything untested.",
+        "type": "contrarian"
+      }
+    ]
+  },
+  "retrieved": [
+    {
+      "hook_id": "hok_71ea225285dbdd029044",
+      "hook_type": "number",
+      "similarity": 0.4334,
+      "source_url": "https://www.youtube.com/watch?v=X2T92MVx7xs",
+      "text": "Over the past few years, Sanskar has built over 30 products and he just hit $1 million in revenue."
+    },
+    {
+      "hook_id": "hok_1f402d0e0202164d8cc0",
+      "hook_type": "reveal",
+      "similarity": 0.4268,
+      "source_url": "https://www.youtube.com/watch?v=HiK0ztFJsm4",
+      "text": "How to Get Rich as a Startup Founder (and How Not To)"
+    },
+    {
+      "hook_id": "hok_7199ef3d92ef11431c15",
+      "hook_type": "number",
+      "similarity": 0.4201,
+      "source_url": "https://www.youtube.com/watch?v=X2T92MVx7xs",
+      "text": "How I Made $1M Building 30 Micro-Apps"
+    },
+    {
+      "hook_id": "hok_e91eb846afb8ae45a129",
+      "hook_type": "reveal",
+      "similarity": 0.4065,
+      "source_url": "https://www.youtube.com/watch?v=G2tBWRHif6Q",
+      "text": "Start your business through Stan."
+    },
+    {
+      "hook_id": "hok_23376e51cfa8a6f37717",
+      "hook_type": "reveal",
+      "similarity": 0.4035,
+      "source_url": "https://www.youtube.com/shorts/2BZ38nJ9ItY",
+      "text": "The billion-dollar app built around one addictive loop"
+    }
+  ],
+  "scroll_check": {
+    "pick": 0,
+    "reason": "Line 1 is the only one that can stop a thumb, because it dares you personally, and I would still trust it since it asks instead of inventing a result; line 2 is believable and instantly skippable.",
+    "scores": [
+      3.0,
+      2.0
+    ]
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "First public post: December 1.",
+      "type": "reveal"
+    },
+    {
+      "text": "Nothing posts without my yes.",
+      "type": "stakes"
+    },
+    {
+      "text": "I'm going to film one whole week.",
+      "type": "reveal"
+    },
+    {
+      "text": "This week, I post daily videos.",
+      "type": "reveal"
+    },
+    {
+      "text": "One filmed week proves it works.",
+      "type": "stakes"
+    },
+    {
+      "text": "This week starts with warm calls.",
+      "type": "reveal"
+    },
+    {
+      "text": "Would a filmed week prove it?",
+      "type": "question"
+    },
+    {
+      "text": "Tier limits are due December 1.",
+      "type": "stakes"
+    },
+    {
+      "text": "Tier limits still need drafting.",
+      "type": "confession"
+    },
+    {
+      "text": "Seven days of calls and videos.",
+      "type": "number"
+    },
+    {
+      "text": "Can I film seven days straight?",
+      "type": "question"
+    },
+    {
+      "text": "The build, one week, on paper.",
+      "type": "reveal"
+    },
+    {
+      "text": "I'm calling warm contacts this week.",
+      "type": "relatable"
+    },
+    {
+      "text": "Will anyone answer my warm calls?",
+      "type": "question"
+    },
+    {
+      "text": "The test is a filmed week.",
+      "type": "stakes"
+    },
+    {
+      "text": "I go public December 1.",
+      "type": "reveal"
+    },
+    {
+      "text": "I'm planning storyboard and video flows.",
+      "type": "reveal"
+    },
+    {
+      "text": "I'm also building a business brief.",
+      "type": "reveal"
+    },
+    {
+      "text": "Seven days to prove the plan.",
+      "type": "stakes"
+    },
+    {
+      "text": "Warm calls, not cold ones.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Short videos, every day, all week.",
+      "type": "reveal"
+    },
+    {
+      "text": "Does a plan survive a week?",
+      "type": "question"
+    },
+    {
+      "text": "Plan first, then film it.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Every video waits for my yes.",
+      "type": "confession"
+    },
+    {
+      "text": "My week ends with a done check.",
+      "type": "reveal"
+    },
+    {
+      "text": "The done check is filmed footage.",
+      "type": "reveal"
+    },
+    {
+      "text": "Public posting begins December 1.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our week starts December 1.",
+      "type": "reveal"
+    },
+    {
+      "text": "We go public December 1.",
+      "type": "stakes"
+    },
+    {
+      "text": "What if the filmed week fails?",
+      "type": "question"
+    },
+    {
+      "text": "I wrote the week down first.",
+      "type": "confession"
+    },
+    {
+      "text": "Nobody has seen our first post.",
+      "type": "relatable"
+    },
+    {
+      "text": "I'm betting on a filmed week.",
+      "type": "stakes"
+    },
+    {
+      "text": "Warm outreach calls start this week.",
+      "type": "reveal"
+    },
+    {
+      "text": "Planning a week before living it.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "This is the week on paper.",
+      "type": "reveal"
+    },
+    {
+      "text": "I'll film the whole week.",
+      "type": "stakes"
+    },
+    {
+      "text": "Tier limits, drafted by December 1.",
+      "type": "reveal"
+    },
+    {
+      "text": "My calls this week are warm.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Our first post lands December 1.",
+      "type": "reveal"
+    },
+    {
+      "text": "I haven't posted anything public yet.",
+      "type": "confession"
+    },
+    {
+      "text": "The plan is done. The week isn't.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Calls and daily videos, same week.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Will a week of videos work?",
+      "type": "question"
+    },
+    {
+      "text": "I need one filmed week.",
+      "type": "stakes"
+    },
+    {
+      "text": "Here's my week, before I live it.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "I'm drafting the tier limits myself.",
+      "type": "confession"
+    },
+    {
+      "text": "One week decides what comes next.",
+      "type": "stakes"
+    },
+    {
+      "text": "Storyboards first, then the videos.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Could I film seven days of this?",
+      "type": "question"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W49 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_7199ef3d92ef11431c15",
+      "hook_type": "number",
+      "similarity": 0.3719,
+      "source_url": "https://www.youtube.com/watch?v=X2T92MVx7xs",
+      "text": "How I Made $1M Building 30 Micro-Apps"
+    },
+    {
+      "hook_id": "hok_a7c65991b954be747d4c",
+      "hook_type": "reveal",
+      "similarity": 0.333,
+      "source_url": "https://www.youtube.com/shorts/zFcsXAEfKTE",
+      "text": "This is the AI Agent Audit Process every business should run to “agentify their workflow”"
+    },
+    {
+      "hook_id": "hok_23376e51cfa8a6f37717",
+      "hook_type": "reveal",
+      "similarity": 0.3319,
+      "source_url": "https://www.youtube.com/shorts/2BZ38nJ9ItY",
+      "text": "The billion-dollar app built around one addictive loop"
+    },
+    {
+      "hook_id": "hok_23edfc7c24ce8e2b7bc6",
+      "hook_type": "reveal",
+      "similarity": 0.324,
+      "source_url": "https://www.youtube.com/watch?v=67BmkptgTms",
+      "text": "I sit down with Nick, co-founder of Orgo, to break down how to build a custom Grok Bot for a business and sell it…"
+    },
+    {
+      "hook_id": "hok_1f402d0e0202164d8cc0",
+      "hook_type": "reveal",
+      "similarity": 0.3223,
+      "source_url": "https://www.youtube.com/watch?v=HiK0ztFJsm4",
+      "text": "How to Get Rich as a Startup Founder (and How Not To)"
+    }
+  ]
+}

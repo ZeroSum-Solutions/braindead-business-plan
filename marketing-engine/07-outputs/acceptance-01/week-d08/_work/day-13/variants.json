@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "70 hours a week, still no name.",
+      "type": "number"
+    },
+    {
+      "text": "We have no name yet.",
+      "type": "confession"
+    },
+    {
+      "text": "Nothing's bought until the name's final.",
+      "type": "stakes"
+    },
+    {
+      "text": "Why can't we pick a name?",
+      "type": "question"
+    },
+    {
+      "text": "I put in 40 hours weekly.",
+      "type": "number"
+    },
+    {
+      "text": "Three people, 70 hours, zero name.",
+      "type": "number"
+    },
+    {
+      "text": "We haven't picked a domain either.",
+      "type": "confession"
+    },
+    {
+      "text": "Two people give 15 hours each.",
+      "type": "number"
+    },
+    {
+      "text": "I can't buy the domain yet.",
+      "type": "stakes"
+    },
+    {
+      "text": "Nobody's allowed to buy anything yet.",
+      "type": "stakes"
+    },
+    {
+      "text": "The name blocks every purchase.",
+      "type": "stakes"
+    },
+    {
+      "text": "Is a name worth 70 hours?",
+      "type": "question"
+    },
+    {
+      "text": "We're building before we're named.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Forty hours from me, still unnamed.",
+      "type": "confession"
+    },
+    {
+      "text": "Fifteen hours each, no name.",
+      "type": "number"
+    },
+    {
+      "text": "What do you call something unnamed?",
+      "type": "question"
+    },
+    {
+      "text": "Honestly, we haven't picked a name.",
+      "type": "confession"
+    },
+    {
+      "text": "Everything waits on one word.",
+      "type": "stakes"
+    },
+    {
+      "text": "No name, no domain, no purchases.",
+      "type": "reveal"
+    },
+    {
+      "text": "I give 40 hours weekly, unnamed.",
+      "type": "confession"
+    },
+    {
+      "text": "We've got hours, not a name.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Name first, then we spend.",
+      "type": "stakes"
+    },
+    {
+      "text": "Our wallet stays shut until naming.",
+      "type": "stakes"
+    },
+    {
+      "text": "Guess what we still haven't picked.",
+      "type": "question"
+    },
+    {
+      "text": "Can you guess what's missing?",
+      "type": "question"
+    },
+    {
+      "text": "The one thing we haven't picked.",
+      "type": "reveal"
+    },
+    {
+      "text": "Plenty of hours, zero name.",
+      "type": "contrarian"
+    },
+    {
+      "text": "70 hours weekly and no name.",
+      "type": "number"
+    },
+    {
+      "text": "One person does 40 hours.",
+      "type": "number"
+    },
+    {
+      "text": "Two of us give 15 each.",
+      "type": "number"
+    },
+    {
+      "text": "I'm not buying anything yet.",
+      "type": "confession"
+    },
+    {
+      "text": "Why we haven't bought a domain.",
+      "type": "question"
+    },
+    {
+      "text": "Why nothing's bought yet.",
+      "type": "question"
+    },
+    {
+      "text": "Everyone's working, nothing's named.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Everything hinges on one word.",
+      "type": "stakes"
+    },
+    {
+      "text": "70 hours a week, plus AI.",
+      "type": "reveal"
+    },
+    {
+      "text": "Three people plus AI, no name.",
+      "type": "reveal"
+    },
+    {
+      "text": "AI helps, but we're still unnamed.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Do we name it first?",
+      "type": "question"
+    },
+    {
+      "text": "Forty, fifteen, fifteen: the weekly split.",
+      "type": "number"
+    },
+    {
+      "text": "Here's our weekly hours split.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our name is still blank.",
+      "type": "confession"
+    },
+    {
+      "text": "The name field is empty.",
+      "type": "reveal"
+    },
+    {
+      "text": "Still deciding what to call it.",
+      "type": "relatable"
+    },
+    {
+      "text": "I admit we're nameless.",
+      "type": "confession"
+    },
+    {
+      "text": "Working this hard without a name.",
+      "type": "relatable"
+    },
+    {
+      "text": "We're 70 hours a week deep.",
+      "type": "number"
+    },
+    {
+      "text": "Can a team work unnamed?",
+      "type": "question"
+    },
+    {
+      "text": "No name means no spending.",
+      "type": "stakes"
+    },
+    {
+      "text": "We're naming it before we buy.",
+      "type": "past-vs-future"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W49 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_9f3273f1088d2736e2d3",
+      "hook_type": "number",
+      "similarity": 0.3478,
+      "source_url": "https://www.youtube.com/shorts/H5LUL3750zk",
+      "text": "$148: the price of dinner or a diamond."
+    },
+    {
+      "hook_id": "hok_d3c2f1844f0b17bb2f50",
+      "hook_type": "number",
+      "similarity": 0.3238,
+      "source_url": "https://www.youtube.com/watch?v=AGwNx57ABfM",
+      "text": "Gimme 92 minutes and I’ll make you disgustingly fast in business"
+    },
+    {
+      "hook_id": "hok_1f402d0e0202164d8cc0",
+      "hook_type": "reveal",
+      "similarity": 0.3058,
+      "source_url": "https://www.youtube.com/watch?v=HiK0ztFJsm4",
+      "text": "How to Get Rich as a Startup Founder (and How Not To)"
+    },
+    {
+      "hook_id": "hok_4217c51bc0ee124ac62a",
+      "hook_type": "reveal",
+      "similarity": 0.3036,
+      "source_url": "https://www.youtube.com/watch?v=wk8pl7Iv6Do",
+      "text": "If I Started YouTube Today, I’d Buy This Setup"
+    },
+    {
+      "hook_id": "hok_23376e51cfa8a6f37717",
+      "hook_type": "reveal",
+      "similarity": 0.2914,
+      "source_url": "https://www.youtube.com/shorts/2BZ38nJ9ItY",
+      "text": "The billion-dollar app built around one addictive loop"
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "Our reports quote AI with screenshots.",
+      "type": "reveal"
+    },
+    {
+      "text": "AI changes its answer without warning.",
+      "type": "stakes"
+    },
+    {
+      "text": "What did AI say about you?",
+      "type": "question"
+    },
+    {
+      "text": "What will AI say tomorrow?",
+      "type": "question"
+    },
+    {
+      "text": "I don't trust an undated quote.",
+      "type": "confession"
+    },
+    {
+      "text": "Undated claims aren't proof.",
+      "type": "contrarian"
+    },
+    {
+      "text": "In 2026, proof needs a date.",
+      "type": "number"
+    },
+    {
+      "text": "Two things make AI claims proof.",
+      "type": "number"
+    },
+    {
+      "text": "A quote, a date, a screenshot.",
+      "type": "reveal"
+    },
+    {
+      "text": "Tomorrow, AI may say something else.",
+      "type": "stakes"
+    },
+    {
+      "text": "You can't screenshot a memory.",
+      "type": "relatable"
+    },
+    {
+      "text": "Every AI quote in our reports.",
+      "type": "reveal"
+    },
+    {
+      "text": "Stop trusting what AI said yesterday.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Would that AI answer hold up?",
+      "type": "question"
+    },
+    {
+      "text": "I screenshot everything AI tells me.",
+      "type": "confession"
+    },
+    {
+      "text": "Each quote carries its own date.",
+      "type": "reveal"
+    },
+    {
+      "text": "No date, no proof.",
+      "type": "stakes"
+    },
+    {
+      "text": "Reports now quote what AI says.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "An AI answer is not permanent.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Your client asks, \"Where's the proof?",
+      "type": "relatable"
+    },
+    {
+      "text": "Can you prove what AI said?",
+      "type": "question"
+    },
+    {
+      "text": "Without a screenshot, it's just hearsay.",
+      "type": "stakes"
+    },
+    {
+      "text": "This is a dated AI quote.",
+      "type": "reveal"
+    },
+    {
+      "text": "I don't report AI answers undated.",
+      "type": "confession"
+    },
+    {
+      "text": "Last month's AI answer may differ.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "AI answers drift, your evidence shouldn't.",
+      "type": "stakes"
+    },
+    {
+      "text": "Which AI answer are you quoting?",
+      "type": "question"
+    },
+    {
+      "text": "Analysis without screenshots is just opinion.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Screenshots sit inside our analysis.",
+      "type": "reveal"
+    },
+    {
+      "text": "Ever lost an AI answer forever?",
+      "type": "relatable"
+    },
+    {
+      "text": "Lose the screenshot, lose the proof.",
+      "type": "stakes"
+    },
+    {
+      "text": "I stopped paraphrasing what AI says.",
+      "type": "confession"
+    },
+    {
+      "text": "Quote the AI, don't paraphrase it.",
+      "type": "contrarian"
+    },
+    {
+      "text": "In 2026, AI answers need dates.",
+      "type": "number"
+    },
+    {
+      "text": "Proof here means dated screenshots.",
+      "type": "reveal"
+    },
+    {
+      "text": "Proof now has a date attached.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Changed answers break undated reports.",
+      "type": "stakes"
+    },
+    {
+      "text": "Clients ask what AI says.",
+      "type": "relatable"
+    },
+    {
+      "text": "Is that quote still true today?",
+      "type": "question"
+    },
+    {
+      "text": "Every quote gets a date stamp.",
+      "type": "reveal"
+    },
+    {
+      "text": "I don't take AI's word.",
+      "type": "confession"
+    },
+    {
+      "text": "Trust the screenshot, not the summary.",
+      "type": "contrarian"
+    },
+    {
+      "text": "AI may describe you differently tomorrow.",
+      "type": "stakes"
+    },
+    {
+      "text": "Proof is quotes, dates, and screenshots.",
+      "type": "reveal"
+    },
+    {
+      "text": "Can a screenshot prove it?",
+      "type": "question"
+    },
+    {
+      "text": "Nobody remembers what AI said.",
+      "type": "relatable"
+    },
+    {
+      "text": "Two parts of proof: quote, screenshot.",
+      "type": "number"
+    },
+    {
+      "text": "Today's answer, saved before it changes.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "AI answers move. Our proof stays.",
+      "type": "contrarian"
+    },
+    {
+      "text": "What AI said, exactly, with a date.",
+      "type": "reveal"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W49 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_a7c65991b954be747d4c",
+      "hook_type": "reveal",
+      "similarity": 0.3541,
+      "source_url": "https://www.youtube.com/shorts/zFcsXAEfKTE",
+      "text": "This is the AI Agent Audit Process every business should run to “agentify their workflow”"
+    },
+    {
+      "hook_id": "hok_03c802a3b6c2dc7099ea",
+      "hook_type": "past-vs-future",
+      "similarity": 0.3066,
+      "source_url": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
+      "text": "Agents Sucked At UI (Until Today)"
+    },
+    {
+      "hook_id": "hok_12b10c4e9117aafb7f72",
+      "hook_type": "past-vs-future",
+      "similarity": 0.2993,
+      "source_url": "https://www.youtube.com/watch?v=G_Jrexy_5Bg",
+      "text": "AI News: Things Will Never Be The Same"
+    },
+    {
+      "hook_id": "hok_3e2e4a192ae249df6c10",
+      "hook_type": "past-vs-future",
+      "similarity": 0.2795,
+      "source_url": "https://www.youtube.com/watch?v=_U-O5lYhJ7Q",
+      "text": "From SMART IFs to JEV IN AGENTS."
+    },
+    {
+      "hook_id": "hok_7137ed7bd19b3399372a",
+      "hook_type": "reveal",
+      "similarity": 0.2723,
+      "source_url": "https://www.youtube.com/watch?v=y1-9yeYLJUo",
+      "text": "The Rise Of AI Coworkers"
+    }
+  ]
+}

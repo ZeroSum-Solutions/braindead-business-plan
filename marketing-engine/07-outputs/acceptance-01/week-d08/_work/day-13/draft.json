@@ -1,0 +1,67 @@
+{
+  "front": {
+    "date": "2026-12-05",
+    "day": 13,
+    "ending_known": true,
+    "ending_type": "question",
+    "event": "evt_1899b1e3ec8b339168c1",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "moment",
+    "pillar": "human",
+    "target_seconds": 12
+  },
+  "lint_rounds": [
+    {
+      "errors": [
+        "S15: `## Cuts` puts Meagan in the picture on Day 13; she is on camera only on no video until she says yes to the first or the last one"
+      ],
+      "round": 0
+    },
+    {
+      "errors": [],
+      "round": 1
+    }
+  ],
+  "sections": {
+    "caption": "Three friends, about 70 hours a week, and still no name.",
+    "check_before_posting": [
+      "The paper shows only 40, 15 and 15, with no names and no product word.",
+      "The name card is blank and no logo or brand is visible.",
+      "No person is on camera in any shot.",
+      "The last on-screen line matches the spoken question word for word."
+    ],
+    "cuts": "0:00 Close-up of the blank name card on the desk, under \"No name means no spending.\" 0:02 Same blank name card, slightly wider with the desk edge in frame, under \"We're three friends building a company in public, one video a day.\" 0:06 A pen resting beside the still-blank name card, under \"We still haven't picked a name.\" 0:08 Handwritten hours split on paper showing only the numbers 40, 15, 15, no names and no people, under the spoken line about the hours split. 0:11 Close on the two 15s on the paper, under \"That looks lopsided.\" 0:12 Hold on the paper, no people in frame, under the closing question.",
+    "endings": [
+      {
+        "label": "",
+        "text": "Would you split the hours this unevenly?",
+        "when": ""
+      }
+    ],
+    "first_line": "No name means no spending.",
+    "onscreen_hook": "No name means no spending.",
+    "onscreen_text": [
+      "0:06 No name or domain picked as of Nov 28",
+      "0:08 About 70 hours a week plus AI, until Jan 27",
+      "0:11 One 15 is a minimum",
+      "0:12 Would you split the hours this unevenly?"
+    ],
+    "picture": "A blank name card on a desk, close up, with nothing written on it.",
+    "script": "No name means no spending. We're three friends building a company in public, one video a day. We still haven't picked a name. Devin plans 40 hours a week, Alex and Meagan 15. That looks lopsided.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Tight overhead and close-up shots of the desk, no people, no faces, no hands.",
+      "list": [
+        "Blank name card on the desk, close up.",
+        "Same blank name card, slightly wider, with the desk edge in frame.",
+        "A pen resting beside the blank name card.",
+        "Handwritten hours split on paper: 40, 15, 15, numbers only.",
+        "Close-up of the two 15s on the paper.",
+        "Hold on the paper for the closing question."
+      ],
+      "location": "The team's desk, with a plain background."
+    }
+  }
+}

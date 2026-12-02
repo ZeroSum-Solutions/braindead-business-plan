@@ -1,0 +1,527 @@
+{
+  "critique": {
+    "day": 15,
+    "merged": {
+      "accepted": [
+        {
+          "applied_text": "We sat down on November 17 and set our rules for a 58-day window.",
+          "finding": "f2",
+          "from": "sol"
+        },
+        {
+          "applied_text": "We sat down on November 17 and set our rules for a 58-day window.",
+          "finding": "f2",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "Both numbers were still open.",
+          "finding": "f3",
+          "from": "sol"
+        },
+        {
+          "applied_text": "Both numbers were still open.",
+          "finding": "f1",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "One of us wanted to leave money targets open until the product worked.",
+          "finding": "f4",
+          "from": "sol"
+        },
+        {
+          "applied_text": "We agreed to offer each piece for sale after testing showed it worked.",
+          "finding": "f5",
+          "from": "sol"
+        },
+        {
+          "applied_text": "Testing comes before we offer a piece for sale.",
+          "finding": "f6",
+          "from": "sol"
+        },
+        {
+          "applied_text": "The rule is plain.",
+          "finding": "f7",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "We aim to have about 20 people testing the portal at once.",
+          "finding": "f7",
+          "from": "sol"
+        },
+        {
+          "applied_text": "0:13 Money and client targets: still open",
+          "finding": "f8",
+          "from": "sol"
+        },
+        {
+          "applied_text": "0:25 Pieces: websites, small tools",
+          "finding": "f9",
+          "from": "sol"
+        },
+        {
+          "applied_text": "0:25 Pieces: websites, small tools",
+          "finding": "f5",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "Close shot of an actual test being run on a tool, with names hidden. Show its real outcome without adding a ready label. If no test is available, film the written testing rule on the notepad.",
+          "finding": "f11",
+          "from": "sol"
+        },
+        {
+          "applied_text": "Close shot of an actual test being run on a tool, with names hidden. Show its real outcome without adding a ready label. If no test is available, film the written testing rule on the notepad.",
+          "finding": "f6",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "We build pieces like websites and small tools.",
+          "finding": "f12",
+          "from": "sol"
+        },
+        {
+          "applied_text": "On November 17 we set the rules for a 58-day window: money and client targets left open, and nothing sold until it works.",
+          "finding": "f13",
+          "from": "sol"
+        },
+        {
+          "applied_text": "On November 17 we set the rules for a 58-day window: money and client targets left open, and nothing sold until it works.",
+          "finding": "f3",
+          "from": "carbon"
+        }
+      ],
+      "merged_by": "claude-opus-5-5",
+      "reason": "Kept the supported hook and ending type, removed price and guarantee language, an unsupported feeling, jargon and a staged ready shot, fixed the window wording to its November 17 start, and cut repeated testing lines with rebuilt timings.",
+      "rejected": [
+        {
+          "finding": "f1",
+          "from": "sol",
+          "reason": "The finding calls the hook abstract but does not show it is unsupported; the testing-before-sale rule is in the facts, and the editor rule keeps a supported hook."
+        },
+        {
+          "finding": "f10",
+          "from": "sol",
+          "reason": "The two-branch ending is the day's ending type; ending B is used only if the numbers are agreed by filming day, and check_before_posting already makes the editor confirm which one is true."
+        },
+        {
+          "finding": "f4",
+          "from": "carbon",
+          "reason": "Its fix keeps 'may be free', which is still price language under the no-price house rule; sol f4 removes both lines instead."
+        }
+      ]
+    },
+    "reviewers": {
+      "carbon": {
+        "claims_checked": [
+          {
+            "claim": "We don't sell anything untested.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "We sat down and set our rules for the next 58 days. / Start date: Nov 17",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "Earlier work does not count.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "We did not set a money target.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "We did not set a client number either.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "Targets agreed: 0",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "It felt odd to leave both blank.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "One of us wanted free first clients. And no money goals until the product works.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "So our first clients may be free.",
+            "supported_by": "D23"
+          },
+          {
+            "claim": "If you're one of them, you might pay nothing.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "We sell services, not the whole platform.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "We build one piece at a time, like a website or a small tool. / Pieces: AEO, websites, small tools",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "Each piece gets built, then tested. We sell it only once it works.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "A tool that passes always gets sold.",
+            "supported_by": "D23"
+          },
+          {
+            "claim": "That means a tool can be built and still not be for sale.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "The whole platform is sold only when it is ready.",
+            "supported_by": "D23"
+          },
+          {
+            "claim": "We plan to put about 20 free testers on the portal at once. We want to see what breaks.",
+            "supported_by": "D23"
+          },
+          {
+            "claim": "So nothing earns money until it passes.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "The numbers are still open.",
+            "supported_by": "D23"
+          },
+          {
+            "claim": "We have agreed our first numbers since then. (Ending B, conditional on filming day)",
+            "supported_by": "none"
+          }
+        ],
+        "family": "google",
+        "findings": [
+          {
+            "fix": "Both lines stayed blank.",
+            "id": "f1",
+            "problem": "This emotional reaction is not in the FACTS block and may not be something the speaker can honestly say as true.",
+            "quote": "It felt odd to leave both blank.",
+            "severity": "warn"
+          },
+          {
+            "fix": "We sat down on November 17 and set our rules for a 58-day window.",
+            "id": "f2",
+            "problem": "The video is dated 2026-12-07 (Day 15), while D13 says the 58-day window runs from Nov 17. Saying 'the next 58 days' in speech without the start date makes the timeline misleading on Dec 7.",
+            "quote": "We sat down and set our rules for the next 58 days.",
+            "severity": "warn"
+          },
+          {
+            "fix": "We set the rules for our 58-day window starting November 17: no money target, and nothing sold until it works.",
+            "id": "f3",
+            "problem": "In a Dec 7 caption, 'our next 58 days' is inaccurate because the 58-day window started Nov 17.",
+            "quote": "We set the rules for our next 58 days: no money target, and nothing sold until it works.",
+            "severity": "warn"
+          },
+          {
+            "fix": "So our first clients for the build may be free.",
+            "id": "f4",
+            "problem": "The second line repeats the first, is not in the FACTS as an open pitch to viewers, and edges into a price/freebie tease ('pay nothing').",
+            "quote": "So our first clients may be free.\nIf you're one of them, you might pay nothing.",
+            "severity": "warn"
+          },
+          {
+            "fix": "0:31 Pieces: websites, small tools",
+            "id": "f5",
+            "problem": "'AEO' is unexplained industry jargon that an everyday stranger will not understand in 3 seconds, and the spoken script does not mention or explain it.",
+            "quote": "0:31 Pieces: AEO, websites, small tools",
+            "severity": "warn"
+          },
+          {
+            "fix": "Close shots of a tool being tested or a simple status board showing tools in testing, with no client or product names visible.",
+            "id": "f6",
+            "problem": "The FACTS do not establish that multiple tools have already passed testing and are marked ready; filming this risks staging fake 'ready' labels, which hurts credibility with a developer viewer and may not be filmable truthfully on shoot day.",
+            "quote": "Close shots of tested tools marked ready, with no client or product names visible.",
+            "severity": "warn"
+          },
+          {
+            "fix": "The rule is plain.",
+            "id": "f7",
+            "problem": "Two consecutive lines open with 'So', and the script already states the 'nothing sold until tested' rule five other times, which slows down the pacing.",
+            "quote": "So nothing earns money until it passes.\nSo the rule is plain.",
+            "severity": "nit"
+          }
+        ],
+        "model": "gemini-4-neon-medium",
+        "verdict": "revise"
+      },
+      "sol": {
+        "claims_checked": [
+          {
+            "claim": "We don't sell anything untested.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "We're three friends building a company in public, one video a day.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "We sat down and set our rules for the next 58 days.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "Earlier work does not count.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "We did not set a money target.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "We did not set a client number either.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "It felt odd to leave both blank.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "One of us wanted free first clients.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "And no money goals until the product works.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "So our first clients may be free.",
+            "supported_by": "D23"
+          },
+          {
+            "claim": "If you're one of them, you might pay nothing.",
+            "supported_by": "D23"
+          },
+          {
+            "claim": "We sell services, not the whole platform.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "We build one piece at a time, like a website or a small tool.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "Each piece gets built, then tested.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "We sell it only once it works.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "A tool that passes always gets sold.",
+            "supported_by": "D23"
+          },
+          {
+            "claim": "That means a tool can be built and still not be for sale.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "The whole platform is sold only when it is ready.",
+            "supported_by": "D23"
+          },
+          {
+            "claim": "We plan to put about 20 free testers on the portal at once.",
+            "supported_by": "D23"
+          },
+          {
+            "claim": "We want to see what breaks.",
+            "supported_by": "D23"
+          },
+          {
+            "claim": "So nothing earns money until it passes.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "A fixed window, and nothing sold before it proves itself.",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "Start date: Nov 17",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "Targets agreed: 0",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Pieces: AEO, websites, small tools",
+            "supported_by": "D13"
+          },
+          {
+            "claim": "The numbers are still open.",
+            "supported_by": "D23"
+          },
+          {
+            "claim": "We have agreed our first numbers since then.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "We set the rules for our next 58 days: no money target, and nothing sold until it works.",
+            "supported_by": "D13"
+          }
+        ],
+        "family": "openai",
+        "findings": [
+          {
+            "fix": "We left the money target blank.",
+            "id": "f1",
+            "problem": "The hook opens on an abstract policy. A stranger gets no immediate meeting moment or tension. Use the concrete decision in the facts, and match the opening picture to the notepad.",
+            "quote": "We don't sell anything untested.",
+            "severity": "warn"
+          },
+          {
+            "fix": "On November 17, we agreed on a 58-day window.",
+            "id": "f2",
+            "problem": "The window began November 17. On a December 7 recap, 'the next 58 days' sounds like a new window. The caption repeats this ambiguity.",
+            "quote": "We sat down and set our rules for the next 58 days.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Both numbers were still open.",
+            "id": "f3",
+            "problem": "Neither fact records this feeling. The speaker cannot claim it from the supplied evidence.",
+            "quote": "It felt odd to leave both blank.",
+            "severity": "warn"
+          },
+          {
+            "fix": "One of us wanted to leave money targets open until the product worked.",
+            "id": "f4",
+            "problem": "The preference is supported, but the free offer and direct invitation introduce price language forbidden by the house rules. They also pull attention away from testing.",
+            "quote": "One of us wanted free first clients.\nAnd no money goals until the product works.\nSo our first clients may be free.\nIf you're one of them, you might pay nothing.",
+            "severity": "block"
+          },
+          {
+            "fix": "We agreed to offer each piece for sale after testing showed it worked.",
+            "id": "f5",
+            "problem": "D23 supports this as an agreed policy. Spoken this way, it also guarantees a sales outcome. It then clashes with the next line about a built tool remaining unavailable.",
+            "quote": "A tool that passes always gets sold.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Testing comes before we offer a piece for sale.",
+            "id": "f6",
+            "problem": "The evidence restricts when tools are sold. It does not establish a universal rule covering every source of company income.",
+            "quote": "So nothing earns money until it passes.",
+            "severity": "warn"
+          },
+          {
+            "fix": "We aim to have about 20 people testing the portal at once.",
+            "id": "f7",
+            "problem": "The aim is supported, but 'free' introduces price language forbidden by the house rules.",
+            "quote": "We plan to put about 20 free testers on the portal at once.",
+            "severity": "block"
+          },
+          {
+            "fix": "Money and client targets: still open",
+            "id": "f8",
+            "problem": "Only cash and client-count targets were unagreed. The team did agree a window and a tester aim, so this broader label misleads.",
+            "quote": "Targets agreed: 0",
+            "severity": "warn"
+          },
+          {
+            "fix": "Websites and small tools",
+            "id": "f9",
+            "problem": "AEO is supported but unexplained jargon. Websites and small tools already give a stranger concrete examples.",
+            "quote": "Pieces: AEO, websites, small tools",
+            "severity": "nit"
+          },
+          {
+            "fix": "What would you want a tool to prove before you paid for it?",
+            "id": "f10",
+            "problem": "Ending B requires evidence absent from the facts. Ending A also needs a current check because D23 only establishes the earlier state. The closing question itself is relevant and works without either update.",
+            "quote": "We have agreed our first numbers since then.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Close shot of an actual test being run on an available tool, with names hidden. Show its real outcome without adding a ready label. If no test is available, film the written testing rule on the notepad.",
+            "id": "f11",
+            "problem": "The facts establish a testing policy, not available tools that passed. Ready labels risk staging proof. The remaining room, screen, notepad and camera shots are practical for one phone session; this shot needs a filmable fallback that still shows developers real work.",
+            "quote": "Close shots of tested tools marked ready, with no client or product names visible.",
+            "severity": "warn"
+          },
+          {
+            "fix": "0:31 Show one actual test while saying: 'We build pieces like websites and small tools. We test each piece before offering it for sale.' Leave time to see the test outcome.",
+            "id": "f12",
+            "problem": "This interval packs about 50 words into 15 seconds while asking viewers to inspect tools. Repeated versions of the testing rule then slow the ending. The 85-second target is achievable, but these cut timings need rebuilding after the deletions.",
+            "quote": "0:31 Close shots of tested tools marked ready ('We sell services, not the whole platform' to 'A tool that passes always gets sold').",
+            "severity": "warn"
+          },
+          {
+            "fix": "On November 17, we agreed on a 58-day window. Money and client targets were still open. Each piece had to be tested and work before sale.",
+            "id": "f13",
+            "problem": "The caption makes the historical window sound newly started and turns an unagreed target into a settled decision to have none.",
+            "quote": "We set the rules for our next 58 days: no money target, and nothing sold until it works.",
+            "severity": "warn"
+          }
+        ],
+        "model": "gpt-6.1-sol",
+        "verdict": "revise"
+      }
+    },
+    "version": 1
+  },
+  "front": {
+    "date": "2026-12-07",
+    "day": 15,
+    "ending_known": false,
+    "ending_type": "question",
+    "event": "evt_ac992c2a89e7bd916434",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "recap",
+    "pillar": "story",
+    "target_seconds": 85
+  },
+  "hook_change": null,
+  "sections": {
+    "caption": "On November 17 we set the rules for a 58-day window: money and client targets left open, and nothing sold until it works.",
+    "check_before_posting": [
+      "Pick ending A or B to match whether the numbers are still open on the filming day, and keep the same question on screen.",
+      "Check that Meagan is not in any shot, and that no product, company, client or tester name shows on the countdown screen, the notepad or the test screen.",
+      "Check that the countdown on screen matches the real days left on the filming day, or keep the number out of frame.",
+      "Check that the test on screen is real and shows its actual outcome, with no ready label added. If no test is available, film the written testing rule on the notepad."
+    ],
+    "cuts": "0:00 Wide shot of the team at a table with a countdown of days left on a screen behind them ('We don't sell anything untested' to 'one video a day'). 0:06 Close on the countdown screen ('We sat down on November 17' to 'Earlier work does not count'). 0:13 Close on a notepad with two empty lines ('We did not set a money target' to 'Both numbers were still open'). 0:20 Wide shot of the table during the meeting ('One of us wanted to leave money targets open' to 'until the product worked'). 0:25 Close shot of an actual test being run on a tool, with names hidden; leave time to see the test outcome ('We sell services, not the whole platform' to 'after testing showed it worked'). 0:36 Hold on the real test outcome on screen, with names hidden and no ready label ('That means a tool can be built' to 'sold only when it is ready'). 0:45 Wide shot of the table ('We aim to have about 20 people' to 'before we offer a piece for sale'). 0:56 Medium shot to camera ('The rule is plain' to 'proves itself'). 1:01 Medium shot to camera, held for the ending and the closing question.",
+    "endings": [
+      {
+        "label": "A",
+        "text": "The numbers are still open. What would you want a tool to prove before you paid for it?",
+        "when": "On the filming day the tester numbers and any money or client numbers are still open."
+      },
+      {
+        "label": "B",
+        "text": "We have agreed our first numbers since then. What would you want a tool to prove before you paid for it?",
+        "when": "By the filming day the team has agreed its first numbers."
+      }
+    ],
+    "first_line": "We don't sell anything untested.",
+    "onscreen_hook": "We don't sell anything untested.",
+    "onscreen_text": [
+      "0:06 Start date: Nov 17",
+      "0:13 Money and client targets: still open",
+      "0:25 Pieces: websites, small tools",
+      "1:03 What would you want a tool to prove before you paid for it?"
+    ],
+    "picture": "Wide shot of the team at a table with a countdown of days left on a screen behind them.",
+    "script": "We don't sell anything untested. We're three friends building a company in public, one video a day. We sat down on November 17 and set our rules for a 58-day window. Earlier work does not count. We did not set a money target. We did not set a client number either. Both numbers were still open. One of us wanted to leave money targets open until the product worked. We sell services, not the whole platform. We build pieces like websites and small tools. We agreed to offer each piece for sale after testing showed it worked. That means a tool can be built and still not be for sale. The whole platform is sold only when it is ready. We aim to have about 20 people testing the portal at once. We want to see what breaks. Testing comes before we offer a piece for sale. The rule is plain. A fixed window, and nothing sold before it proves itself.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical wide shot of the table for the opening, then close shots of the screen, the notepad and a real test, then a medium shot to camera for the ending.",
+      "list": [
+        "Wide shot of the team at a table with a countdown of days left on a screen behind them.",
+        "Close on the countdown screen, with no product name visible.",
+        "Close on a notepad with two empty lines, one for money and one for clients.",
+        "Wide shot of the table during the meeting.",
+        "Close shot of an actual test being run on a tool, with names hidden. Show its real outcome without adding a ready label. If no test is available, film the written testing rule on the notepad.",
+        "Hold on the real test outcome on screen, with names hidden and no ready label.",
+        "Wide shot of the table for the testers line.",
+        "Medium shot to camera for 'The rule is plain' and the closing question."
+      ],
+      "location": "The room where the team holds its Monday meeting."
+    }
+  }
+}

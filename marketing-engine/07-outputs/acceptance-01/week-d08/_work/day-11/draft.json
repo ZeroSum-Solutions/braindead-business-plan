@@ -1,0 +1,65 @@
+{
+  "front": {
+    "date": "2026-12-03",
+    "day": 11,
+    "ending_known": true,
+    "ending_type": "question",
+    "event": "evt_940e345b56c429bcd14e",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/20",
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/21",
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/24"
+    ],
+    "format": "short",
+    "pillar": "build",
+    "target_seconds": 35
+  },
+  "lint_rounds": [
+    {
+      "errors": [],
+      "round": 0
+    }
+  ],
+  "sections": {
+    "caption": "Our audit tool now waits when a site asks it to, and writes down only what we verified.",
+    "check_before_posting": [
+      "The terminal run shows the Crawl-delay pause on screen, not a cut-in from another run.",
+      "No client, company or site name, key or token is visible in the terminal, the homefacts output or robots.txt.",
+      "No person is on camera; the video is screen and voice only.",
+      "Pull request numbers 20, 21 and 24 and the date Nov 28, 2026 match the merged pull requests."
+    ],
+    "cuts": "0:00-0:02 close-up of a terminal running the audit with the Crawl-delay pause visible, under 'Can an audit tool be polite?'. 0:02-0:07 same terminal, wider, pause still running, under 'We're three friends building a company in public, one video a day.'. 0:07-0:11 screen showing the three merged pull requests, under 'On November 28, we merged three pieces of our audit tool.'. 0:11-0:18 the site's robots.txt with the Crawl-delay line highlighted, then the audit pausing, under 'The first reads a site's robots.txt.' and 'If the site asks for a pause between requests, the audit now waits.'. 0:18-0:22 terminal output of the homefacts command, footer facts visible, under 'The second collects facts from a home page, footer included.'. 0:22-0:26 terminal output of the jsonld command, under 'The third builds structured page data, but only from facts we verified.'. 0:26-0:32 terminal back on the paused audit, under 'We expected one rule. Polite turned out to be two. Wait when you're asked. Write down only what you checked.'. 0:32-0:37 same terminal, held still, under the closing question.",
+    "endings": [
+      {
+        "label": "",
+        "text": "What should an audit tool prove before you trust its report?",
+        "when": "Always"
+      }
+    ],
+    "first_line": "Can an audit tool be polite?",
+    "onscreen_hook": "Can an audit tool be polite?",
+    "onscreen_text": [
+      "0:07 Merged Nov 28, 2026",
+      "0:11 Pull request 20: Crawl-delay",
+      "0:18 Pull request 21: homefacts command",
+      "0:22 Pull request 24: jsonld command",
+      "0:32 What should an audit tool prove before you trust its report?"
+    ],
+    "picture": "Close-up of a terminal running the audit with the Crawl-delay pause visible.",
+    "script": "Can an audit tool be polite? We're three friends building a company in public, one video a day. On November 28, we merged three pieces of our audit tool. The first reads a site's robots.txt. If the site asks for a pause between requests, the audit now waits. The second collects facts from a home page, footer included. The third builds structured page data, but only from facts we verified. We expected one rule. Polite turned out to be two. Wait when you're asked. Write down only what you checked.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Screen capture and close-ups of a laptop terminal, no people on camera, voice-over only.",
+      "list": [
+        "Close-up of a terminal running the audit with the Crawl-delay pause visible.",
+        "Wider shot of the same terminal with the pause still running.",
+        "Screen showing the three merged pull requests (20, 21, 24).",
+        "The site's robots.txt with the Crawl-delay line highlighted, then the audit pausing.",
+        "Terminal output of the homefacts command with footer facts visible.",
+        "Terminal output of the jsonld command.",
+        "Terminal back on the paused audit, held still for the closing question."
+      ],
+      "location": "The team's usual desk, laptop screen only."
+    }
+  }
+}

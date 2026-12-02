@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261129T070009Z-4763)",
+  "actor": "engine verify (verify-20261202T070009Z-bb86)",
   "artefacts": [],
   "blocker": "F1 rendered-source measurement or PNG binding failed: exit 1; ModuleNotFoundError: No module named 'PIL'",
   "check_file": "08-audit/checks/F1.py",
-  "checked_at": "2026-11-29T07:56:39Z",
+  "checked_at": "2026-12-02T07:59:30Z",
   "code_gate": {
     "check_sha256": "5453976b816c9e85ccd3df41c57d72008479be381384b75ad4776f31f1602ea6",
     "core_ok": false,
@@ -16,9 +16,9 @@
     {
       "argv": [
         "/opt/homebrew/opt/python@3.12/bin/python3.12",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-f1-qz_5pwko/render.py",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-f1-2txc6tdy/render.py",
         "/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-f1-qz_5pwko",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-f1-2txc6tdy",
         "/opt/homebrew/bin/tesseract",
         "07-outputs/acceptance-01/stills/source/slide-01.html",
         "07-outputs/acceptance-01/stills/source/slide-02.html",
@@ -27,8 +27,8 @@
         "07-outputs/acceptance-01/stills/source/slide-05.html",
         "07-outputs/acceptance-01/stills/source/slide-06.html"
       ],
-      "output_sha256": "e0193e48618a48c5aad90c8f04b5ba1ee75012f21c6ad2ae92fbf3b84044cab8",
-      "output_tail": "\nTraceback (most recent call last):\n  File \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-f1-qz_5pwko/render.py\", line 4, in <module>\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "output_sha256": "8e673115e612b91db104a85d5bb00e399809d0587947cfa1aca98ee12872249e",
+      "output_tail": "\nTraceback (most recent call last):\n  File \"/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-f1-2txc6tdy/render.py\", line 4, in <module>\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
       "rc": 1,
       "secs": 0.1,
       "timed_out": false,
@@ -58,7 +58,7 @@
   "points": 0,
   "proof": "`O/stills/slide-01.png` to `slide-06.png`, `A/blind/carousel/`",
   "requirement": "Six-slide carousel at 1080x1350. 30 words or fewer per slide, text 40 px or more, slide 1 headline 9 words or fewer, last slide a real question, `alt.json` describes the actual image, editable sources included. Panel (vision): passes section 6.3.",
-  "run_id": "verify-20261129T070009Z-4763",
+  "run_id": "verify-20261202T070009Z-bb86",
   "seconds": 0.1,
   "status": "fail",
   "weight": 3,

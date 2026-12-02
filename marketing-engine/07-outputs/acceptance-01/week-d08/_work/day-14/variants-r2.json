@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "We cut answer tracking from launch.",
+      "type": "confession"
+    },
+    {
+      "text": "Launch day will not track answers.",
+      "type": "reveal"
+    },
+    {
+      "text": "A smaller launch is the plan.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I cut answer tracking on purpose.",
+      "type": "confession"
+    },
+    {
+      "text": "Why launch without answer tracking?",
+      "type": "question"
+    },
+    {
+      "text": "January 14 ships smaller on purpose.",
+      "type": "number"
+    },
+    {
+      "text": "Self-serve starts with a site audit.",
+      "type": "reveal"
+    },
+    {
+      "text": "Self-serve means audit and fix drafts.",
+      "type": "reveal"
+    },
+    {
+      "text": "We are shipping less on purpose.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Launch day goes without answer tracking.",
+      "type": "reveal"
+    },
+    {
+      "text": "What would you cut from launch?",
+      "type": "question"
+    },
+    {
+      "text": "Every launch wants more features.",
+      "type": "relatable"
+    },
+    {
+      "text": "Our launch skips answer tracking.",
+      "type": "reveal"
+    },
+    {
+      "text": "Tenants get audits and fix drafts.",
+      "type": "reveal"
+    },
+    {
+      "text": "Would you launch without answer tracking?",
+      "type": "question"
+    },
+    {
+      "text": "Launch day should be small.",
+      "type": "contrarian"
+    },
+    {
+      "text": "January 14 skips answer tracking.",
+      "type": "number"
+    },
+    {
+      "text": "On November 28, we cut scope.",
+      "type": "number"
+    },
+    {
+      "text": "We cut the plan down.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Answer tracking is not in launch.",
+      "type": "reveal"
+    },
+    {
+      "text": "No answer tracking on launch day.",
+      "type": "reveal"
+    },
+    {
+      "text": "We said no to answer tracking.",
+      "type": "confession"
+    },
+    {
+      "text": "Can a launch be too big?",
+      "type": "question"
+    },
+    {
+      "text": "What did we cut from launch?",
+      "type": "question"
+    },
+    {
+      "text": "Shipping smaller was the decision.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Extra scope can wreck launch day.",
+      "type": "stakes"
+    },
+    {
+      "text": "Here is what launch leaves out.",
+      "type": "reveal"
+    },
+    {
+      "text": "Launch leaves out answer tracking.",
+      "type": "reveal"
+    },
+    {
+      "text": "I approved a smaller launch.",
+      "type": "confession"
+    },
+    {
+      "text": "The launch plan just got smaller.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "On January 14, tenants get less.",
+      "type": "number"
+    },
+    {
+      "text": "Less on launch day, on purpose.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Launch day needs a short list.",
+      "type": "stakes"
+    },
+    {
+      "text": "Which feature misses launch day?",
+      "type": "question"
+    },
+    {
+      "text": "Fix drafts made the launch cut.",
+      "type": "reveal"
+    },
+    {
+      "text": "Site audit made the launch cut.",
+      "type": "reveal"
+    },
+    {
+      "text": "Answer tracking missed the launch cut.",
+      "type": "reveal"
+    },
+    {
+      "text": "Launch is for cutting, not adding.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Tenants start without answer tracking.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our January 14 launch is smaller.",
+      "type": "number"
+    },
+    {
+      "text": "January 14 gets a site audit.",
+      "type": "number"
+    },
+    {
+      "text": "Audit stays, answer tracking goes.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Is a smaller launch braver?",
+      "type": "question"
+    },
+    {
+      "text": "A smaller launch still counts.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I chose fewer features for launch.",
+      "type": "confession"
+    },
+    {
+      "text": "Fix drafts in, tracking out.",
+      "type": "reveal"
+    },
+    {
+      "text": "We shrank launch day deliberately.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Launch shrank to audits and drafts.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Why did answer tracking get cut?",
+      "type": "question"
+    },
+    {
+      "text": "Can fewer features launch better?",
+      "type": "question"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W49 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_e4cad5e4ee5dee5960da",
+      "hook_type": "reveal",
+      "similarity": 0.367,
+      "source_url": "https://www.youtube.com/shorts/L2acYRMzig8",
+      "text": "AI made Box features obsolete before launch"
+    },
+    {
+      "hook_id": "hok_03c802a3b6c2dc7099ea",
+      "hook_type": "past-vs-future",
+      "similarity": 0.3494,
+      "source_url": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
+      "text": "Agents Sucked At UI (Until Today)"
+    },
+    {
+      "hook_id": "hok_397cd4cb089761d1e4f6",
+      "hook_type": "contrarian",
+      "similarity": 0.3318,
+      "source_url": "https://www.youtube.com/shorts/TJ2GD_w-bAY",
+      "text": "LET GO of your $20 tasks."
+    },
+    {
+      "hook_id": "hok_e3b80835d915d31db35e",
+      "hook_type": "number",
+      "similarity": 0.2936,
+      "source_url": "https://www.youtube.com/watch?v=IXDYEF22CG8",
+      "text": "I Rebuilt This 46-Person Accounting Firm With AI (in 4 Days)"
+    },
+    {
+      "hook_id": "hok_7b352780a26a22d446ba",
+      "hook_type": "reveal",
+      "similarity": 0.2884,
+      "source_url": "https://www.youtube.com/shorts/4xEuDOEwy5U",
+      "text": "Widespread flight cancellations across America may be tied to a new AI-powered air traffic management tool launched just hours ago."
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "Five AI engines never named it.",
+      "type": "reveal"
+    },
+    {
+      "text": "Five engines scored 0 of 16.",
+      "type": "number"
+    },
+    {
+      "text": "One engine named it five times.",
+      "type": "reveal"
+    },
+    {
+      "text": "Only one engine recommended it.",
+      "type": "reveal"
+    },
+    {
+      "text": "Which engine named it five times?",
+      "type": "question"
+    },
+    {
+      "text": "Why do five engines skip it?",
+      "type": "question"
+    },
+    {
+      "text": "Would AI recommend your small business?",
+      "type": "question"
+    },
+    {
+      "text": "Would AI name your business?",
+      "type": "question"
+    },
+    {
+      "text": "Who does AI recommend instead?",
+      "type": "question"
+    },
+    {
+      "text": "I asked AI for top studios.",
+      "type": "confession"
+    },
+    {
+      "text": "I asked six engines 16 questions.",
+      "type": "confession"
+    },
+    {
+      "text": "Six engines, 16 questions, one winner.",
+      "type": "number"
+    },
+    {
+      "text": "I expected AI to name it.",
+      "type": "confession"
+    },
+    {
+      "text": "I assumed AI knew local businesses.",
+      "type": "confession"
+    },
+    {
+      "text": "0 of 16, on five engines.",
+      "type": "number"
+    },
+    {
+      "text": "Five engines gave 0 of 16.",
+      "type": "number"
+    },
+    {
+      "text": "Five out of 16 versus zero.",
+      "type": "number"
+    },
+    {
+      "text": "One engine yes, five engines no.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Same 16 questions, opposite answers.",
+      "type": "contrarian"
+    },
+    {
+      "text": "A real business, and AI shrugged.",
+      "type": "relatable"
+    },
+    {
+      "text": "Five engines ignored a real business.",
+      "type": "stakes"
+    },
+    {
+      "text": "Being real doesn't get you named.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Real site, 0 mentions, five engines.",
+      "type": "number"
+    },
+    {
+      "text": "If AI skips you, you're invisible.",
+      "type": "stakes"
+    },
+    {
+      "text": "What are five engines missing?",
+      "type": "question"
+    },
+    {
+      "text": "What did one engine do differently?",
+      "type": "question"
+    },
+    {
+      "text": "Could your business be invisible too?",
+      "type": "stakes"
+    },
+    {
+      "text": "Is your business named by AI?",
+      "type": "question"
+    },
+    {
+      "text": "AI answers aren't search results.",
+      "type": "contrarian"
+    },
+    {
+      "text": "November 19: six engines, 16 questions.",
+      "type": "number"
+    },
+    {
+      "text": "From search results to AI answers.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Search ranked you; AI recommends someone.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Search lists many; AI names few.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Five engines share one blind spot.",
+      "type": "reveal"
+    },
+    {
+      "text": "The blind spot five engines share.",
+      "type": "reveal"
+    },
+    {
+      "text": "We counted who AI recommended.",
+      "type": "relatable"
+    },
+    {
+      "text": "16 owner questions, five silent engines.",
+      "type": "reveal"
+    },
+    {
+      "text": "I didn't expect 0 of 16.",
+      "type": "confession"
+    },
+    {
+      "text": "I bet AI would name it.",
+      "type": "confession"
+    },
+    {
+      "text": "Why only one engine named it?",
+      "type": "question"
+    },
+    {
+      "text": "Six engines tested, one named it.",
+      "type": "reveal"
+    },
+    {
+      "text": "Your site could be a zero.",
+      "type": "stakes"
+    },
+    {
+      "text": "Five times, one engine said yes.",
+      "type": "reveal"
+    },
+    {
+      "text": "2026 test: five engines, 0 names.",
+      "type": "number"
+    },
+    {
+      "text": "I asked like a business owner.",
+      "type": "relatable"
+    },
+    {
+      "text": "Ask AI for the best agencies.",
+      "type": "relatable"
+    },
+    {
+      "text": "Ask AI for the best studios.",
+      "type": "relatable"
+    },
+    {
+      "text": "Does AI know your business exists?",
+      "type": "question"
+    },
+    {
+      "text": "To five engines, it didn't exist.",
+      "type": "stakes"
+    },
+    {
+      "text": "Why does AI skip real businesses?",
+      "type": "question"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W49 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_db0473706c97a6a3cbf1",
+      "hook_type": "question",
+      "similarity": 0.449,
+      "source_url": "https://www.youtube.com/watch?v=9C5hLJ1bIzk",
+      "text": "I Tested ChatGPT's New Business Platform. Should You Switch?"
+    },
+    {
+      "hook_id": "hok_3ad6c9cee71098b7d0e4",
+      "hook_type": "contrarian",
+      "similarity": 0.4414,
+      "source_url": "https://www.youtube.com/watch?v=1aXBg-qQzgA",
+      "text": "AI demand is enormous, but AI spending isn't growing anywhere near 10x."
+    },
+    {
+      "hook_id": "hok_47c3f9e19cb9703288bd",
+      "hook_type": "question",
+      "similarity": 0.4401,
+      "source_url": "https://www.youtube.com/watch?v=B6FxojoTHCc",
+      "text": "What's left to do when AI can build everything?"
+    },
+    {
+      "hook_id": "hok_88498642320d49af9615",
+      "hook_type": "question",
+      "similarity": 0.4382,
+      "source_url": "https://www.youtube.com/watch?v=pvl3z_GyU2Y",
+      "text": "What if you could use AI agents to manage your emails, organize your schedule, create content, and help run your entire business?"
+    },
+    {
+      "hook_id": "hok_5a644e9852f8b2c3b609",
+      "hook_type": "reveal",
+      "similarity": 0.4375,
+      "source_url": "https://www.youtube.com/watch?v=3wCkFtIz88g",
+      "text": "How The #1 AI Engineer in The World Actually Uses AI"
+    }
+  ]
+}

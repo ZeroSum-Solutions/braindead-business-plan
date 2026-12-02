@@ -1,0 +1,259 @@
+{
+  "events": [
+    {
+      "actor": "team",
+      "event_id": "evt_75928632874e912d64ab",
+      "fact_ids": [
+        "A01",
+        "A02"
+      ],
+      "happened_on": "2026-11-19",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/research/07-aeo-baseline/baseline-2026-11-19.md"
+      ],
+      "needs_footage": "Screen-record someone typing a 'best studio in my city' question into an AI chat tool on a phone and reading the answer.",
+      "pillar": "aeo",
+      "privacy": "public",
+      "summary": "On 2026-11-19 we asked six AI engines 16 category questions a business owner would type, and counted how often a real small-business site was recommended. Five engines named it in 0 of 16 answers; one named it in 5 of 16.",
+      "viewer_learns": "A small business can be invisible to most AI engines today, so a simple test shows where it stands."
+    },
+    {
+      "actor": "team",
+      "event_id": "evt_2ed3b254456348bcbdee",
+      "fact_ids": [
+        "D32"
+      ],
+      "happened_on": "2026-11-17",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+      ],
+      "needs_footage": "Film a laptop screen with a spreadsheet of recommended businesses while one teammate explains the columns.",
+      "pillar": "aeo",
+      "privacy": "internal",
+      "summary": "The team chose a niche method: build a data set of businesses that AI chat tools recommend, study what those businesses do, and sell to similar businesses that are not recommended yet.",
+      "viewer_learns": "You can pick a market by studying who AI tools already recommend and finding similar businesses that are missing."
+    },
+    {
+      "actor": "devin",
+      "event_id": "evt_93a581817992898bab75",
+      "fact_ids": [
+        "D38"
+      ],
+      "happened_on": "2026-11-28",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+      ],
+      "needs_footage": "Film a phone screenshot of an AI answer next to a report page showing the quote and its date.",
+      "pillar": "aeo",
+      "privacy": "internal",
+      "summary": "A client report may quote the AI answers a search engine gives about that client, as dated quotes with screenshots inside our own analysis.",
+      "viewer_learns": "Proof in a report means dated quotes and screenshots, not claims, and the date matters because AI answers change."
+    },
+    {
+      "actor": "team",
+      "event_id": "evt_ce8a577ff72cd11f097a",
+      "fact_ids": [
+        "D41"
+      ],
+      "happened_on": "2026-11-28",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+      ],
+      "needs_footage": "Film a whiteboard or notes page with the in-scope and out-of-scope lists for Jan 14.",
+      "pillar": "decisions",
+      "privacy": "internal",
+      "summary": "On Nov 28 the team decided the Jan 14 self-serve scope is the site audit and fix drafts only, with no answer tracking for customers on that day.",
+      "viewer_learns": "Shipping a smaller first version is a choice you can make on purpose and say out loud."
+    },
+    {
+      "actor": "alex",
+      "event_id": "evt_81ebc104350ac1ac1ca4",
+      "fact_ids": [
+        "D02",
+        "D03"
+      ],
+      "happened_on": "2026-11-17",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+      ],
+      "needs_footage": "Film the plan page on a laptop while one person traces the three tracks to Jan 14 with a finger.",
+      "pillar": "decisions",
+      "privacy": "internal",
+      "summary": "Plan v3 replaces the old gates with three parallel tracks to the 2027-01-14 launch. On Jan 14 the public side opens: an online portal where people build their own business. Until then the agency sells and delivers by hand.",
+      "viewer_learns": "A launch plan can run several tracks at once, and you can do the work by hand before you build the portal."
+    },
+    {
+      "actor": "devin",
+      "event_id": "evt_a61ae8a0c5ccd477244e",
+      "fact_ids": [
+        "D15",
+        "D30"
+      ],
+      "happened_on": "2026-11-17",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+      ],
+      "needs_footage": "Film the team at a Monday check-in, with one person pointing to the ads line on a shared list.",
+      "pillar": "decisions",
+      "privacy": "internal",
+      "summary": "Paid ads are a yes in principle but tabled until the product is further along. The team checks in every Monday. Start date and daily cap are open, and the cap needs approval before any spend.",
+      "viewer_learns": "Saying 'not yet' with a weekly check-in is a real decision, and spending waits until the product is ready."
+    },
+    {
+      "actor": "team",
+      "event_id": "evt_68ef665d6f52440189f0",
+      "fact_ids": [
+        "D05"
+      ],
+      "happened_on": "2026-11-17",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+      ],
+      "needs_footage": "Film one teammate saying the one-sentence direction to camera, then a quick shot of the team around the planning table.",
+      "pillar": "story",
+      "privacy": "public",
+      "summary": "In a planning session the team set its direction: a one-stop shop for starting a business and running it on AI, for solo operators who sell online, either products or their own services.",
+      "viewer_learns": "Here is the plain idea behind the company and who it is for, said in one sentence."
+    },
+    {
+      "actor": "team",
+      "event_id": "evt_ac992c2a89e7bd916434",
+      "fact_ids": [
+        "D13",
+        "D23"
+      ],
+      "happened_on": "2026-11-17",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+      ],
+      "needs_footage": "Film a calendar or countdown on a screen showing the 58-day window, with a teammate saying what is and is not set.",
+      "pillar": "story",
+      "privacy": "internal",
+      "summary": "The team has 58 days from Nov 17. No cash or client targets are agreed. First clients may be free, and each tool is sold once it is built, tested and works.",
+      "viewer_learns": "The team is building in the open with a fixed window and no promised numbers, and tests the product before selling it."
+    },
+    {
+      "actor": "team",
+      "event_id": "evt_760e8015422f6f08da9a",
+      "fact_ids": [
+        "W03",
+        "D50",
+        "D60"
+      ],
+      "happened_on": "2026-11-28",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/plans/v3-launch-plan-jan14.md",
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+      ],
+      "needs_footage": "Film the week's plan on a laptop, then the team checking off one day's video as it is filmed.",
+      "pillar": "story",
+      "privacy": "internal",
+      "summary": "The plan for Dec 1 to 7 has calls from warm outreach, daily videos, storyboard and video flows in the canvas, and tier limits drafted by Dec 1. A filmed week of short videos is the done check.",
+      "viewer_learns": "You see what one week of the build looks like on the plan, and that the videos themselves are part of the work."
+    },
+    {
+      "actor": "team",
+      "event_id": "evt_411c3c35d1e1db4c0e0e",
+      "fact_ids": [
+        "P47",
+        "P14"
+      ],
+      "happened_on": "2026-11-29",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/47",
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/14"
+      ],
+      "needs_footage": "Screen-record the editor opening a clip and applying one asked cut, with a teammate narrating.",
+      "pillar": "build",
+      "privacy": "public",
+      "summary": "The marketing engine gained an editor and asked cuts, merged on Nov 29. On Nov 21 the build of its first 13 packages merged, with reviews and fixes.",
+      "viewer_learns": "A video tool grows in steps: first the base packages, then an editor you can actually use."
+    },
+    {
+      "actor": "alex",
+      "event_id": "evt_3212616c108fef5fc72f",
+      "fact_ids": [
+        "P46",
+        "P48"
+      ],
+      "happened_on": "2026-11-29",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/46",
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/48"
+      ],
+      "needs_footage": "Screen-record the transition playing before and after the fix, side by side on one screen.",
+      "pillar": "build",
+      "privacy": "public",
+      "summary": "Two new video building blocks merged on Nov 29: a match-push transition and a presenter-split layout. A fix followed so one clip stays under the other's revealed half on the wipe.",
+      "viewer_learns": "Small visual details, like which clip sits under another during a wipe, take real fixes to get right."
+    },
+    {
+      "actor": "team",
+      "event_id": "evt_940e345b56c429bcd14e",
+      "fact_ids": [
+        "P20",
+        "P21",
+        "P24"
+      ],
+      "happened_on": "2026-11-28",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/20",
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/21",
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/24"
+      ],
+      "needs_footage": "Screen-record the terminal running the home-page facts command on a test site and showing the output.",
+      "pillar": "build",
+      "privacy": "public",
+      "summary": "On Nov 28 three pieces of the audit toolkit merged: the site audit now honours a site's robots.txt Crawl-delay, a command collects facts from a home page, and a command builds structured page data from verified facts.",
+      "viewer_learns": "A good audit tool is polite to the sites it checks and only writes down facts it has verified."
+    },
+    {
+      "actor": "team",
+      "event_id": "evt_1899b1e3ec8b339168c1",
+      "fact_ids": [
+        "D14",
+        "D68"
+      ],
+      "happened_on": "2026-11-28",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+      ],
+      "needs_footage": "Film the three teammates together saying their weekly hours and joking about the unsettled name.",
+      "pillar": "human",
+      "privacy": "public",
+      "summary": "Three people plan about 70 hours a week between them, plus AI: 40, 15 and 15. The team has not picked a name yet; nothing is bought until the name is final.",
+      "viewer_learns": "A small team splits its hours unevenly, still has no name, and is open about both."
+    }
+  ],
+  "rejected": [
+    {
+      "raw": {
+        "actor": "devin",
+        "fact_ids": [
+          "D37",
+          "D65"
+        ],
+        "happened_on": "2026-11-28",
+        "needs_footage": "Film the written limits on a screen or notepad while one person reads each rule aloud.",
+        "pillar": "decisions",
+        "privacy": "internal",
+        "summary": "The team said yes to automated, anonymous capture of search results for agency work: 30 searches a day, up to 60 after clean days, no proxies, stop at the first CAPTCHA, never resold as data.",
+        "viewer_learns": "Setting hard limits before automating a task, like a daily cap and a stop rule, keeps the work safe and honest."
+      },
+      "why": "summary breaks a cut rule: rule 2: banned phrase 'results'"
+    }
+  ]
+}

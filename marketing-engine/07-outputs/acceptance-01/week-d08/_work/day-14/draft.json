@@ -1,0 +1,65 @@
+{
+  "front": {
+    "date": "2026-12-06",
+    "day": 14,
+    "ending_known": true,
+    "ending_type": "stakes",
+    "event": "evt_ce8a577ff72cd11f097a",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "short",
+    "pillar": "decisions",
+    "target_seconds": 35
+  },
+  "lint_rounds": [
+    {
+      "errors": [],
+      "round": 0
+    }
+  ],
+  "sections": {
+    "caption": "We cut our January 14 first version down to two things, on purpose.",
+    "check_before_posting": [
+      "The dates read Nov 28 and Jan 14 on screen and in speech.",
+      "The scope list on screen shows no product name, company name, client or tester.",
+      "Meagan is not in any shot.",
+      "The last spoken question matches the last on-screen text word for word."
+    ],
+    "cuts": "0:00 a scope list on a laptop screen with the line 'Answer tracking' crossed out, held close and steady, under 'Launch day will not track answers' | 0:02 the three of us at the table, wide, under 'We're three friends building a company in public' | 0:07 scope list header showing the Jan 14 scope, under 'On November 28, we decided' | 0:12 the two kept items highlighted, under 'It does the site audit and the fix drafts' | 0:15 the crossed-out 'Answer tracking' line again, under 'Answer tracking for customers waits' | 0:17 to camera, under 'The surprise was how small the yes felt' | 0:20 scroll of the decisions list stopping on the one line, under 'It was one line on a list of decisions' | 0:24 to camera, under 'A smaller first version is a choice' | 0:29 to camera, under the ending",
+    "endings": [
+      {
+        "label": "",
+        "text": "Tomorrow is our Monday meeting, our weekly recap of the run. What would you cut from a first version?",
+        "when": ""
+      }
+    ],
+    "first_line": "Launch day will not track answers.",
+    "onscreen_hook": "Launch day will not track answers.",
+    "onscreen_text": [
+      "0:00 Launch day will not track answers.",
+      "0:07 Decided Nov 28, for Jan 14",
+      "0:12 In: 2 items",
+      "0:15 Out on day one: 1 item",
+      "0:20 Nov 28 decisions list",
+      "0:29 Tomorrow is our Monday meeting, our weekly recap of the run. What would you cut from a first version?"
+    ],
+    "picture": "A scope list on a laptop screen with the line 'Answer tracking' crossed out, held close and steady.",
+    "script": "Launch day will not track answers. (to camera, flat, no smile yet) We're three friends building a company in public, one video a day. On November 28, we decided what our self-serve version does on January 14. It does the site audit and the fix drafts. Answer tracking for customers waits. (small pause) The surprise was how small the yes felt. It was one line on a list of decisions. We said yes. (to camera, warmer) A smaller first version is a choice. You can make it on purpose, and say it out loud.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical, close on the laptop screen for the list shots; waist-up and level for the to-camera shots.",
+      "list": [
+        "A scope list on a laptop screen with the line 'Answer tracking' crossed out, held close and steady",
+        "Three of us at the table, wide, for the second line",
+        "Scope list header showing the Jan 14 scope",
+        "The two kept items (site audit, fix drafts) highlighted",
+        "The crossed-out 'Answer tracking' line again",
+        "Scroll of the decisions list stopping on the one line",
+        "To camera, flat delivery, for the surprise line",
+        "To camera, warmer, for the last lines and the question"
+      ],
+      "location": "Our usual work table, daylight, nothing branded in frame."
+    }
+  }
+}

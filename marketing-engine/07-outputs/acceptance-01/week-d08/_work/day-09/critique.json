@@ -1,0 +1,335 @@
+{
+  "critique": {
+    "day": 9,
+    "merged": {
+      "accepted": [
+        {
+          "applied_text": "Even an engine with web search turned on got zero.",
+          "finding": "f2",
+          "from": "sol"
+        },
+        {
+          "applied_text": "Even an engine with web search turned on got zero.",
+          "finding": "f1",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "So in our test, five of six engines never named it.",
+          "finding": "f4",
+          "from": "sol"
+        },
+        {
+          "applied_text": "Five never named the site we were tracking.",
+          "finding": "f5",
+          "from": "sol"
+        },
+        {
+          "applied_text": "No person is on camera, and Meagan does not appear in any shot.",
+          "finding": "f2",
+          "from": "carbon"
+        },
+        {
+          "applied_text": "The same question pasted into a second chat box, with tabs, logos and the URL bar cropped out",
+          "finding": "f5",
+          "from": "carbon"
+        }
+      ],
+      "merged_by": "claude-opus-5-5",
+      "reason": "Accepted every fix that removes unsupported or overbroad claims, merges the ending into one real question and protects on-camera and branding rules, while keeping the factually supported hook and the FACTS tally that carries the video.",
+      "rejected": [
+        {
+          "finding": "f3",
+          "from": "sol",
+          "reason": "the merge editor named this change but its words are not in the final script"
+        },
+        {
+          "finding": "f4",
+          "from": "carbon",
+          "reason": "the merge editor named this change but its words are not in the final script"
+        },
+        {
+          "finding": "f1",
+          "from": "sol",
+          "reason": "The hook is supported by the FACTS tally (one engine 5 of 16, five engines 0 of 16); the editor rule keeps hook words unless they are unsupported, and line 3 explains the test within six seconds."
+        },
+        {
+          "finding": "f3",
+          "from": "carbon",
+          "reason": "Same as sol f1: the hook is factually supported, so the hook rule keeps it; the clarity gap closes by line 3."
+        },
+        {
+          "finding": "f6",
+          "from": "sol",
+          "reason": "The reviewer concedes the tally is supported by FACTS; the house rule on results bars promised business outcomes, while the FACTS rule explicitly allows every number from FACTS, and the fix would discard the video's only thread."
+        },
+        {
+          "finding": "f7",
+          "from": "sol",
+          "reason": "After the accepted edits the spoken script is about 104 words in 41 seconds, roughly 150 words per minute, and the blank chat box directly supports the spoken 'Try it yourself' before the closing question."
+        }
+      ]
+    },
+    "reviewers": {
+      "carbon": {
+        "claims_checked": [
+          {
+            "claim": "One engine yes, five engines no.",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "We asked six AI engines 16 questions.",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "The kind a business owner would type, like a good studio in a city.",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "We counted how often a real small-business site got recommended.",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "Five engines named it in zero of 16 answers.",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "Even the one with web search got zero.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "One engine named it five times.",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "So a small business can be invisible to most AI engines today.",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "Tested on 19 November 2026",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "Another sample: agencies in a city",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "Out of 16 answers: 0, 0, 0, 0, 0, 5",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "We asked six AI engines 16 questions a business owner would type. Five never named a real small-business site.",
+            "supported_by": "A01"
+          }
+        ],
+        "family": "google",
+        "findings": [
+          {
+            "fix": "Even one with web search turned on got zero.",
+            "id": "f1",
+            "problem": "Fact A01 lists Claude with web search (0 of 16) alongside Perplexity (0 of 16) and Google AI Mode (5 of 16). Saying 'the one with web search' falsely implies only one of the six engines had web search, which the speaker cannot say as true and a developer will immediately flag.",
+            "quote": "Even the one with web search got zero.",
+            "severity": "block"
+          },
+          {
+            "fix": "No person is on camera (or at most hands; Meagan never appears on camera in this video).",
+            "id": "f2",
+            "problem": "House rules state Meagan may appear on camera only in the first or last video, and this is Day 9. Although the current shot list has no people on camera, this pre-post check explicitly permits all three friends on camera.",
+            "quote": "No person other than the three friends is on camera.",
+            "severity": "warn"
+          },
+          {
+            "fix": "One AI recommended a real small business. Five did not.",
+            "id": "f3",
+            "problem": "In the first 3 seconds, an everyday stranger does not know what 'engine' refers to or what 'yes' and 'no' mean, and line 2 immediately pivots to the intro so the premise stays unclear past 6 seconds.",
+            "quote": "One engine yes, five engines no.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Try it yourself. When you ask an AI who to pick in your category, does your business show up?",
+            "id": "f4",
+            "problem": "The closing question from the Ending section is omitted from the Script block, creating two stacked endings (a command here plus a separate question on screen), and switching from 'a business owner would type' (line 4) to 'a customer would type' (line 12) muddles the framing.",
+            "quote": "Try it.\nType what a customer would type, then count.",
+            "severity": "warn"
+          },
+          {
+            "fix": "The same question pasted into a second chat box with tabs, logos, and the URL bar cropped out (and tally sheet rows labeled Engine 1 through Engine 6).",
+            "id": "f5",
+            "problem": "Showing a browser tab switch in a cropped vertical screen recording risks exposing engine names, favicons, or URLs forbidden by the check list, and the tally sheet in shots 3-4 also needs anonymized row labels (e.g. Engine 1 to Engine 6) before filming. Also, relying on laptop screen recordings plus overhead paper means zero human presence for a stranger to warm up to.",
+            "quote": "The same question pasted into a second engine tab",
+            "severity": "nit"
+          }
+        ],
+        "model": "gemini-4-neon-medium",
+        "verdict": "revise"
+      },
+      "sol": {
+        "claims_checked": [
+          {
+            "claim": "One engine yes, five engines no.",
+            "supported_by": "A01, A02"
+          },
+          {
+            "claim": "We're three friends building a company in public, one video a day.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "We asked six AI engines 16 questions.",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "The questions resembled business-owner category searches, including studios in a city.",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "The test counted recommendations of one real small-business site.",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "Five engines named the site in zero of 16 answers.",
+            "supported_by": "A01, A02"
+          },
+          {
+            "claim": "Even the one with web search got zero.",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "That one surprised us most.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "One engine named the site five times.",
+            "supported_by": "A01, A02"
+          },
+          {
+            "claim": "A small business can be invisible to most AI engines today.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "The test occurred on 19 November 2026.",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "Agencies in a city were another category-question example.",
+            "supported_by": "A01"
+          },
+          {
+            "claim": "The six recommendation counts were 0, 0, 0, 0, 0 and 5, each out of 16.",
+            "supported_by": "A01, A02"
+          },
+          {
+            "claim": "The caption says five engines never named a real small-business site.",
+            "supported_by": "none"
+          }
+        ],
+        "family": "openai",
+        "findings": [
+          {
+            "fix": "Would AI recommend this small-business site?",
+            "id": "f1",
+            "problem": "A stranger cannot tell what yes and no mean. The hook starts with an unexplained tally rather than the visible test.",
+            "quote": "One engine yes, five engines no.",
+            "severity": "warn"
+          },
+          {
+            "fix": "The web-search variant we tested also got zero.",
+            "id": "f2",
+            "problem": "A01 supports zero for the explicitly identified web-search variant. It does not establish that only one tested engine had web search.",
+            "quote": "Even the one with web search got zero.",
+            "severity": "warn"
+          },
+          {
+            "fix": "That was zero recommendations in 16 answers.",
+            "id": "f3",
+            "problem": "Neither fact records the speakers' reaction. They cannot substantiate this as supplied.",
+            "quote": "That one surprised us most.",
+            "severity": "warn"
+          },
+          {
+            "fix": "In this test, five engines never recommended this site.",
+            "id": "f4",
+            "problem": "The evidence concerns one site's recommendations in a dated test. It does not establish present visibility, indexing or knowledge across engines.",
+            "quote": "So a small business can be invisible to most AI engines today.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Five never named the site we were tracking.",
+            "id": "f5",
+            "problem": "The caption can mean the engines recommended no real small businesses at all. The evidence tracks one specific site.",
+            "quote": "Five never named a real small-business site.",
+            "severity": "warn"
+          },
+          {
+            "fix": "We're checking whether AI recommends this small-business site.",
+            "id": "f6",
+            "problem": "This is supported, but the house rules literally prohibit any result. The tally is the whole video's subject, so factual fidelity and that rule cannot both be satisfied by preserving this cut's premise.",
+            "quote": "One engine named it five times.",
+            "severity": "block"
+          },
+          {
+            "fix": "0:32-0:41 Hold the readable tally sheet. Say only: \"When you ask an AI who to pick in your category, does your business show up?\"",
+            "id": "f7",
+            "problem": "The full spoken text is about 155 words, requiring roughly 227 words per minute. The final nine seconds alone contain 32 words. The shots are filmable in one desk session, but a blank cursor provides little payoff. End on the real question with the test visible.",
+            "quote": "0:32-0:41 Screen recording of a blank chat box with the cursor blinking, last line held on screen (lines 11-12 and the ending).",
+            "severity": "warn"
+          }
+        ],
+        "model": "gpt-6.1-sol",
+        "verdict": "revise"
+      }
+    },
+    "version": 1
+  },
+  "front": {
+    "date": "2026-12-01",
+    "day": 9,
+    "ending_known": true,
+    "ending_type": "question",
+    "event": "evt_75928632874e912d64ab",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/research/07-aeo-baseline/baseline-2026-11-19.md"
+    ],
+    "format": "short",
+    "pillar": "aeo",
+    "target_seconds": 40
+  },
+  "hook_change": null,
+  "sections": {
+    "caption": "We asked six AI engines 16 questions a business owner would type. Five never named the site we were tracking.",
+    "check_before_posting": [
+      "The tally on screen matches the sheet: 0, 0, 0, 0, 0 and 5, each out of 16.",
+      "No engine name, logo or product name is readable in the screen recordings or the phone shot.",
+      "No person is on camera, and Meagan does not appear in any shot.",
+      "The on-screen test date reads 19 November 2026."
+    ],
+    "cuts": "0:00-0:06 Screen recording close-up of an AI chat box with a category question being typed (lines 1-2). 0:06-0:18 Screen recording of the same question pasted into a second chat box, with tabs, logos and the URL bar cropped out (lines 3-5). 0:18-0:26 Phone shot of the tally sheet, rows labeled Engine 1 to Engine 6, slow pan across the six rows (lines 6-7). 0:26-0:32 Phone close-up on the one row with a 5 in it, then the rows of zeros (lines 8-9). 0:32-0:41 Screen recording of a blank chat box with the cursor blinking, last line held on screen (line 10 and the ending).",
+    "endings": [
+      {
+        "label": "",
+        "text": "When you ask an AI who to pick in your category, does your business show up?",
+        "when": ""
+      }
+    ],
+    "first_line": "One engine yes, five engines no.",
+    "onscreen_hook": "One engine yes, five engines no.",
+    "onscreen_text": [
+      "0:07 Tested on 19 November 2026",
+      "0:12 Another sample: agencies in a city",
+      "0:19 Out of 16 answers: 0, 0, 0, 0, 0, 5",
+      "0:35 When you ask an AI who to pick in your category, does your business show up?"
+    ],
+    "picture": "Screen recording close-up of an AI chat box with a category question being typed.",
+    "script": "One engine yes, five engines no. We're three friends building a company in public, one video a day. We asked six AI engines 16 questions. The kind a business owner would type, like a good studio in a city. We counted how often a real small-business site got recommended. Five engines named it in zero of 16 answers. Even an engine with web search turned on got zero. One engine named it five times. So in our test, five of six engines never named it. Try it yourself. When you ask an AI who to pick in your category, does your business show up?",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Screen recordings full frame, cropped to vertical, with tabs, logos and the URL bar cropped out. Tally sheet shot handheld from above, steady, text readable, rows labeled Engine 1 to Engine 6.",
+      "list": [
+        "Screen recording close-up of an AI chat box with a category question being typed",
+        "The same question pasted into a second chat box, with tabs, logos and the URL bar cropped out",
+        "Slow pan across the six rows of the tally sheet, rows labeled Engine 1 to Engine 6",
+        "Close-up on the row with the 5, then the rows of zeros",
+        "Blank chat box with the cursor blinking, held for the last line"
+      ],
+      "location": "At the desk with the laptop, plus the table where the tally sheet lies."
+    }
+  }
+}

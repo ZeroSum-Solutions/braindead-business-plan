@@ -1,0 +1,315 @@
+{
+  "critique": {
+    "day": 14,
+    "merged": {
+      "accepted": [],
+      "hook_change_refused": {
+        "text": "We left answer tracking out of our first version.",
+        "why": "9 words (need 2 to 6)"
+      },
+      "merged_by": "claude-opus-5-5",
+      "reason": "The hook's unsupported 'launch day' claim, the unsupported feelings and group-yes lines, and the meeting tease are removed, and the sheet is retimed and reshot so every line, cut and caption stays inside the facts and house rules while keeping the real-question ending.",
+      "rejected": [
+        {
+          "finding": "f1",
+          "from": "sol",
+          "reason": "the merged text failed `engine script lint` (S08; S08; S15; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f2",
+          "from": "sol",
+          "reason": "the merged text failed `engine script lint` (S08; S08; S15; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f3",
+          "from": "sol",
+          "reason": "the merged text failed `engine script lint` (S08; S08; S15; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f4",
+          "from": "sol",
+          "reason": "the merged text failed `engine script lint` (S08; S08; S15; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f5",
+          "from": "sol",
+          "reason": "the merged text failed `engine script lint` (S08; S08; S15; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f6",
+          "from": "sol",
+          "reason": "the merged text failed `engine script lint` (S08; S08; S15; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f1",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S08; S08; S15; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f3",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S08; S08; S15; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f5",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S08; S08; S15; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f6",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S08; S08; S15; S15), so the linted draft stands"
+        },
+        {
+          "finding": "f2",
+          "from": "carbon",
+          "reason": "Its fix keeps 'launch day', which sol f1 showed the facts do not establish; the hook now uses sol's supported wording, which also drops the awkward 'a day tracks' phrasing."
+        },
+        {
+          "finding": "f4",
+          "from": "carbon",
+          "reason": "The 'We said yes' line is removed under sol f2, and 'I said yes' assumes the speaker is Devin, which the sheet does not establish; the yes is attributed to Devin by name in the November 28 line instead."
+        }
+      ]
+    },
+    "reviewers": {
+      "carbon": {
+        "claims_checked": [
+          {
+            "claim": "Launch day / the January 14 self-serve version will not track answers for customers (1 item out on day one)",
+            "supported_by": "D41"
+          },
+          {
+            "claim": "The scope decision was made on November 28",
+            "supported_by": "D41"
+          },
+          {
+            "claim": "The January 14 self-serve version does the site audit and the fix drafts (2 items in)",
+            "supported_by": "D41"
+          },
+          {
+            "claim": "It was one line on the November 28 decisions list",
+            "supported_by": "D41"
+          },
+          {
+            "claim": "All of us ('we') decided and said yes on November 28 (D41 records Devin saying yes in a Claude session)",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Tomorrow is our Monday meeting, our weekly recap of the run",
+            "supported_by": "none"
+          }
+        ],
+        "family": "google",
+        "findings": [
+          {
+            "fix": "What would you cut from a first version?",
+            "id": "f1",
+            "problem": "\"Tomorrow is our Monday meeting, our weekly recap of the run.\" is not in the FACTS block (violating the rule that every fact comes from FACTS) and violates the house rule against an unrelated tease at the end. It also packs 19 words onto the screen for the final 6 seconds.",
+            "quote": "Tomorrow is our Monday meeting, our weekly recap of the run. What would you cut from a first version?",
+            "severity": "block"
+          },
+          {
+            "fix": "We crossed a feature off launch day: no answer tracking.",
+            "id": "f2",
+            "problem": "For an everyday stranger in the first 3 seconds, \"track answers\" is unexplained jargon and \"Launch day will not track...\" is awkwardly phrased (a day does not track answers; a product does). Lead with the plain human moment of cutting a feature from launch.",
+            "quote": "Launch day will not track answers.",
+            "severity": "warn"
+          },
+          {
+            "fix": "On November 28, I signed off on what our self-serve version does on January 14.",
+            "id": "f3",
+            "problem": "D41 records Devin saying yes to recommended answers in a Claude session on Nov 28, not a group decision. Saying \"we decided\" overstates the record; attributing the sign-off to the speaker keeps it strictly true.",
+            "quote": "On November 28, we decided what our self-serve version does on January 14.",
+            "severity": "warn"
+          },
+          {
+            "fix": "I said yes.",
+            "id": "f4",
+            "problem": "D41 attributes the \"yes\" to Devin in a Claude session, not the whole group.",
+            "quote": "We said yes.",
+            "severity": "warn"
+          },
+          {
+            "fix": "2. Speaker at the table, waist-up (without Meagan), for the second line",
+            "id": "f5",
+            "problem": "House rules forbid Meagan on camera outside the first or last video (this is day 14), and the checklist notes Meagan is not in any shot. If the three friends include Meagan, a \"three of us\" wide shot cannot be filmed; even otherwise, gathering three people for one 5-second shot adds friction to a single-session phone shoot.",
+            "quote": "2. Three of us at the table, wide, for the second line",
+            "severity": "warn"
+          },
+          {
+            "fix": "You can make it on purpose, and say it out loud.\nWhat would you cut from a first version?",
+            "id": "f6",
+            "problem": "The final spoken question is only in ## Ending and missing from ## Script, making it easy to drop while filming from the script block.",
+            "quote": "You can make it on purpose, and say it out loud.",
+            "severity": "nit"
+          }
+        ],
+        "model": "gemini-4-neon-medium",
+        "verdict": "block"
+      },
+      "sol": {
+        "claims_checked": [
+          {
+            "claim": "Launch day will not track answers.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "We're three friends building a company in public, one video a day.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "The scope decision was made on November 28.",
+            "supported_by": "D41"
+          },
+          {
+            "claim": "The decision concerns the January 14 self-serve version.",
+            "supported_by": "D41"
+          },
+          {
+            "claim": "The January 14 scope includes the site audit and fix drafts only.",
+            "supported_by": "D41"
+          },
+          {
+            "claim": "Answer tracking for customers waits.",
+            "supported_by": "D41"
+          },
+          {
+            "claim": "The speaker was surprised by how small the approval felt.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "The decision occupied one line on a decisions list.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "All three friends said yes.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "The first version was reduced from a larger scope to two things.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "Two capabilities are included and answer tracking is excluded on January 14.",
+            "supported_by": "D41"
+          },
+          {
+            "claim": "Tomorrow is a Monday meeting and a weekly recap of the run.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "A smaller first version can be chosen deliberately.",
+            "supported_by": "none"
+          }
+        ],
+        "family": "openai",
+        "findings": [
+          {
+            "fix": "We left answer tracking out of our first version.",
+            "id": "f1",
+            "problem": "A stranger cannot tell what answers means or why this matters. D41 specifies a January 14 scope decision; it does not establish a launch date or support an unrestricted promise about tracking.",
+            "quote": "Launch day will not track answers.",
+            "severity": "warn"
+          },
+          {
+            "fix": "The January 14 scope is site audits and draft fixes. Answer tracking is outside that scope.",
+            "id": "f2",
+            "problem": "The evidence records Devin's approval. It does not establish the speaker's feelings, a literal one-line record or collective approval. This passage also spends three beats repeating the decision without showing more work.",
+            "quote": "The surprise was how small the yes felt.\nIt was one line on a list of decisions.\nWe said yes.",
+            "severity": "warn"
+          },
+          {
+            "fix": "What would you leave out of your first version?",
+            "id": "f3",
+            "problem": "Neither the meeting nor the recap is supported. The meeting tease introduces another thread. Keep the real question and use it verbatim in speech and on screen.",
+            "quote": "Tomorrow is our Monday meeting, our weekly recap of the run. What would you cut from a first version?",
+            "severity": "warn"
+          },
+          {
+            "fix": "Our January 14 scope: site audits and draft fixes. Answer tracking is outside that scope.",
+            "id": "f4",
+            "problem": "D41 supports the selected scope, but does not establish that a previously larger version was cut down.",
+            "quote": "We cut our January 14 first version down to two things, on purpose.",
+            "severity": "warn"
+          },
+          {
+            "fix": "0:00 We left answer tracking out of our first version. | 0:03 We're three friends building a company in public, one video a day. | 0:08 On November 28, we agreed on the January 14 scope: site audits and draft fixes. | 0:16 Answer tracking is outside that scope. | 0:20 That's the decision. These are the two things included. | 0:26 What would you leave out of your first version?",
+            "id": "f5",
+            "problem": "The current 24-word ending gets six seconds, requiring 240 words per minute. The full narration also crowds out the specified pauses. Use the shorter ending and reduce the earlier narration.",
+            "quote": "0:29 to camera, under the ending",
+            "severity": "warn"
+          },
+          {
+            "fix": "Hold on a prepared scope card: 'January 14 scope. Included: site audit; fix drafts. Excluded: answer tracking.' Keep names and internal identifiers out of frame.",
+            "id": "f6",
+            "problem": "This assumes a source layout that the facts do not establish and risks showing internal identifiers. The phone shoot is otherwise practical in one session. A prepared scope card would show concrete work clearly without pretending to reproduce the original record.",
+            "quote": "Scroll of the decisions list stopping on the one line",
+            "severity": "warn"
+          }
+        ],
+        "model": "gpt-6.1-sol",
+        "verdict": "revise"
+      }
+    },
+    "version": 1
+  },
+  "front": {
+    "date": "2026-12-06",
+    "day": 14,
+    "ending_known": true,
+    "ending_type": "stakes",
+    "event": "evt_ce8a577ff72cd11f097a",
+    "evidence": [
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+    ],
+    "format": "short",
+    "pillar": "decisions",
+    "target_seconds": 35
+  },
+  "hook_change": null,
+  "sections": {
+    "caption": "We cut our January 14 first version down to two things, on purpose.",
+    "check_before_posting": [
+      "The dates read Nov 28 and Jan 14 on screen and in speech.",
+      "The scope list on screen shows no product name, company name, client or tester.",
+      "Meagan is not in any shot.",
+      "The last spoken question matches the last on-screen text word for word."
+    ],
+    "cuts": "0:00 a scope list on a laptop screen with the line 'Answer tracking' crossed out, held close and steady, under 'Launch day will not track answers' | 0:02 the three of us at the table, wide, under 'We're three friends building a company in public' | 0:07 scope list header showing the Jan 14 scope, under 'On November 28, we decided' | 0:12 the two kept items highlighted, under 'It does the site audit and the fix drafts' | 0:15 the crossed-out 'Answer tracking' line again, under 'Answer tracking for customers waits' | 0:17 to camera, under 'The surprise was how small the yes felt' | 0:20 scroll of the decisions list stopping on the one line, under 'It was one line on a list of decisions' | 0:24 to camera, under 'A smaller first version is a choice' | 0:29 to camera, under the ending",
+    "endings": [
+      {
+        "label": "",
+        "text": "Tomorrow is our Monday meeting, our weekly recap of the run. What would you cut from a first version?",
+        "when": ""
+      }
+    ],
+    "first_line": "Launch day will not track answers.",
+    "onscreen_hook": "Launch day will not track answers.",
+    "onscreen_text": [
+      "0:00 Launch day will not track answers.",
+      "0:07 Decided Nov 28, for Jan 14",
+      "0:12 In: 2 items",
+      "0:15 Out on day one: 1 item",
+      "0:20 Nov 28 decisions list",
+      "0:29 Tomorrow is our Monday meeting, our weekly recap of the run. What would you cut from a first version?"
+    ],
+    "picture": "A scope list on a laptop screen with the line 'Answer tracking' crossed out, held close and steady.",
+    "script": "Launch day will not track answers. (to camera, flat, no smile yet) We're three friends building a company in public, one video a day. On November 28, we decided what our self-serve version does on January 14. It does the site audit and the fix drafts. Answer tracking for customers waits. (small pause) The surprise was how small the yes felt. It was one line on a list of decisions. We said yes. (to camera, warmer) A smaller first version is a choice. You can make it on purpose, and say it out loud.",
+    "shots": {
+      "capture": "vertical 9:16, 4K, 30 fps",
+      "framing": "Vertical, close on the laptop screen for the list shots; waist-up and level for the to-camera shots.",
+      "list": [
+        "A scope list on a laptop screen with the line 'Answer tracking' crossed out, held close and steady",
+        "Three of us at the table, wide, for the second line",
+        "Scope list header showing the Jan 14 scope",
+        "The two kept items (site audit, fix drafts) highlighted",
+        "The crossed-out 'Answer tracking' line again",
+        "Scroll of the decisions list stopping on the one line",
+        "To camera, flat delivery, for the surprise line",
+        "To camera, warmer, for the last lines and the question"
+      ],
+      "location": "Our usual work table, daylight, nothing branded in frame."
+    }
+  }
+}

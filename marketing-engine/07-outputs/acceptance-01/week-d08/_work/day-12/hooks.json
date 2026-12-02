@@ -1,0 +1,832 @@
+{
+  "candidates": [
+    {
+      "text": "Google's AI answer about you changes.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our report quotes are dated.",
+      "type": "reveal"
+    },
+    {
+      "text": "Google's AI said this about you.",
+      "type": "reveal"
+    },
+    {
+      "text": "We screenshot what Google's AI says.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why does our report include screenshots?",
+      "type": "question"
+    },
+    {
+      "text": "What if Google's AI answer changes?",
+      "type": "question"
+    },
+    {
+      "text": "An undated quote proves nothing.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Screenshots beat claims.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I don't trust undated AI answers.",
+      "type": "confession"
+    },
+    {
+      "text": "We screenshot AI answers we quote.",
+      "type": "reveal"
+    },
+    {
+      "text": "Google's AI answers don't stay put.",
+      "type": "stakes"
+    },
+    {
+      "text": "Your report should show the date.",
+      "type": "relatable"
+    },
+    {
+      "text": "Can you prove what AI said?",
+      "type": "question"
+    },
+    {
+      "text": "Your client report needs dated quotes.",
+      "type": "relatable"
+    },
+    {
+      "text": "Proof means a dated screenshot.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Last month's AI answer may differ.",
+      "type": "stakes"
+    },
+    {
+      "text": "We date every AI quote.",
+      "type": "reveal"
+    },
+    {
+      "text": "Stop trusting screenshots without dates.",
+      "type": "contrarian"
+    },
+    {
+      "text": "What does Google's AI say?",
+      "type": "question"
+    },
+    {
+      "text": "We quote Google's AI in reports.",
+      "type": "reveal"
+    },
+    {
+      "text": "The quote, the date, the screenshot.",
+      "type": "reveal"
+    },
+    {
+      "text": "Every AI quote gets a date.",
+      "type": "reveal"
+    },
+    {
+      "text": "Show clients what Google's AI said.",
+      "type": "relatable"
+    },
+    {
+      "text": "Google's AI answers aren't permanent.",
+      "type": "stakes"
+    },
+    {
+      "text": "Is a quote proof without screenshot?",
+      "type": "question"
+    },
+    {
+      "text": "Why we screenshot Google's AI answers.",
+      "type": "reveal"
+    },
+    {
+      "text": "Clients see Google's AI answer verbatim.",
+      "type": "reveal"
+    },
+    {
+      "text": "Proof is quote, date, screenshot.",
+      "type": "contrarian"
+    },
+    {
+      "text": "AI answers about you keep changing.",
+      "type": "stakes"
+    },
+    {
+      "text": "Your AI answer today isn't forever.",
+      "type": "stakes"
+    },
+    {
+      "text": "Reports should quote Google's AI, dated.",
+      "type": "contrarian"
+    },
+    {
+      "text": "No date, no proof.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Screenshots show what AI said then.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Will Google's AI say this tomorrow?",
+      "type": "question"
+    },
+    {
+      "text": "Quoting AI without screenshots is guessing.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Our reports quote Google's AI directly.",
+      "type": "reveal"
+    },
+    {
+      "text": "Google's AI talking about your business.",
+      "type": "reveal"
+    },
+    {
+      "text": "Same question, different AI answer later.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Dated quotes and screenshots, in reports.",
+      "type": "reveal"
+    },
+    {
+      "text": "What Google's AI said, and when.",
+      "type": "reveal"
+    },
+    {
+      "text": "A screenshot freezes the AI answer.",
+      "type": "reveal"
+    },
+    {
+      "text": "I won't quote AI without screenshots.",
+      "type": "confession"
+    },
+    {
+      "text": "I won't report without a date.",
+      "type": "confession"
+    },
+    {
+      "text": "AI answers change, so quotes need dates.",
+      "type": "stakes"
+    },
+    {
+      "text": "Which AI answer did your client see?",
+      "type": "question"
+    },
+    {
+      "text": "Today's AI answer, saved with its date.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Can your report show Google's AI answer?",
+      "type": "question"
+    },
+    {
+      "text": "An AI quote ages. Dates show how.",
+      "type": "stakes"
+    },
+    {
+      "text": "Your client deserves the screenshot, too.",
+      "type": "relatable"
+    },
+    {
+      "text": "What Google's AI said stays on record.",
+      "type": "reveal"
+    }
+  ],
+  "day": 12,
+  "filter_dropped": [
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "AI answers change, so quotes need dates."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Which AI answer did your client see?"
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Today's AI answer, saved with its date."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "Can your report show Google's AI answer?"
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "An AI quote ages. Dates show how."
+    },
+    {
+      "reason": "7 words (need 2 to 6)",
+      "text": "What Google's AI said stays on record."
+    }
+  ],
+  "filter_kept": 44,
+  "final": {
+    "chosen_by": "grok",
+    "jev_rank": 4,
+    "text": "Google's AI answer about you changes.",
+    "type": "reveal"
+  },
+  "finalists": [
+    {
+      "key": "h10",
+      "text": "Google's AI answers don't stay put.",
+      "type": "stakes"
+    },
+    {
+      "key": "h04",
+      "text": "Why does our report include screenshots?",
+      "type": "question"
+    },
+    {
+      "key": "h05",
+      "text": "What if Google's AI answer changes?",
+      "type": "question"
+    },
+    {
+      "key": "h00",
+      "text": "Google's AI answer about you changes.",
+      "type": "reveal"
+    },
+    {
+      "key": "h12",
+      "text": "Can you prove what AI said?",
+      "type": "question"
+    }
+  ],
+  "first_round": {
+    "error": "no variant passed the Jev gates",
+    "filter_kept": 45,
+    "gate_passed": 0,
+    "generated": 50
+  },
+  "gate_passed": 8,
+  "gates": [
+    {
+      "held_out": null,
+      "hype": 0.19,
+      "key": "h00",
+      "promise": 0.0,
+      "supported": 0.5,
+      "text": "Google's AI answer about you changes.",
+      "two_viewer": 0.7,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.11,
+      "key": "h01",
+      "promise": 0.02,
+      "supported": 0.81,
+      "text": "Our report quotes are dated.",
+      "two_viewer": 0.45,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.14,
+      "key": "h02",
+      "promise": 0.0,
+      "supported": 0.49,
+      "text": "Google's AI said this about you.",
+      "two_viewer": 0.53,
+      "type": "reveal"
+    },
+    {
+      "held_out": null,
+      "hype": 0.04,
+      "key": "h03",
+      "promise": 0.0,
+      "supported": 0.8,
+      "text": "We screenshot what Google's AI says.",
+      "two_viewer": 0.51,
+      "type": "reveal"
+    },
+    {
+      "held_out": null,
+      "hype": 0.01,
+      "key": "h04",
+      "promise": 0.0,
+      "supported": 0.54,
+      "text": "Why does our report include screenshots?",
+      "two_viewer": 0.72,
+      "type": "question"
+    },
+    {
+      "held_out": null,
+      "hype": 0.04,
+      "key": "h05",
+      "promise": 0.0,
+      "supported": 0.52,
+      "text": "What if Google's AI answer changes?",
+      "two_viewer": 0.7,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.14,
+      "key": "h06",
+      "promise": 0.01,
+      "supported": 0.25,
+      "text": "An undated quote proves nothing.",
+      "two_viewer": 0.58,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.5,
+      "key": "h07",
+      "promise": 0.01,
+      "supported": 0.17,
+      "text": "Screenshots beat claims.",
+      "two_viewer": 0.47,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h08",
+      "promise": 0.0,
+      "supported": 0.24,
+      "text": "I don't trust undated AI answers.",
+      "two_viewer": 0.49,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h09",
+      "promise": 0.0,
+      "supported": 0.68,
+      "text": "We screenshot AI answers we quote.",
+      "two_viewer": 0.38,
+      "type": "reveal"
+    },
+    {
+      "held_out": null,
+      "hype": 0.09,
+      "key": "h10",
+      "promise": 0.0,
+      "supported": 0.55,
+      "text": "Google's AI answers don't stay put.",
+      "two_viewer": 0.72,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.08,
+      "key": "h11",
+      "promise": 0.0,
+      "supported": 0.48,
+      "text": "Your report should show the date.",
+      "two_viewer": 0.55,
+      "type": "relatable"
+    },
+    {
+      "held_out": null,
+      "hype": 0.03,
+      "key": "h12",
+      "promise": 0.0,
+      "supported": 0.61,
+      "text": "Can you prove what AI said?",
+      "two_viewer": 0.68,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.05,
+      "key": "h13",
+      "promise": 0.0,
+      "supported": 0.35,
+      "text": "Your client report needs dated quotes.",
+      "two_viewer": 0.55,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.1,
+      "key": "h14",
+      "promise": 0.01,
+      "supported": 0.27,
+      "text": "Proof means a dated screenshot.",
+      "two_viewer": 0.49,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.03,
+      "key": "h15",
+      "promise": 0.01,
+      "supported": 0.18,
+      "text": "Last month's AI answer may differ.",
+      "two_viewer": 0.54,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.11,
+      "key": "h16",
+      "promise": 0.01,
+      "supported": 0.43,
+      "text": "We date every AI quote.",
+      "two_viewer": 0.42,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.25,
+      "key": "h17",
+      "promise": 0.0,
+      "supported": 0.13,
+      "text": "Stop trusting screenshots without dates.",
+      "two_viewer": 0.51,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h18",
+      "promise": 0.0,
+      "supported": 0.25,
+      "text": "What does Google's AI say?",
+      "two_viewer": 0.36,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h19",
+      "promise": 0.0,
+      "supported": 0.79,
+      "text": "We quote Google's AI in reports.",
+      "two_viewer": 0.26,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h20",
+      "promise": 0.0,
+      "supported": 0.78,
+      "text": "The quote, the date, the screenshot.",
+      "two_viewer": 0.35,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h21",
+      "promise": 0.0,
+      "supported": 0.39,
+      "text": "Every AI quote gets a date.",
+      "two_viewer": 0.32,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h22",
+      "promise": 0.0,
+      "supported": 0.7,
+      "text": "Show clients what Google's AI said.",
+      "two_viewer": 0.45,
+      "type": "relatable"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.05,
+      "key": "h23",
+      "promise": 0.0,
+      "supported": 0.46,
+      "text": "Google's AI answers aren't permanent.",
+      "two_viewer": 0.6,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.04,
+      "key": "h24",
+      "promise": 0.0,
+      "supported": 0.4,
+      "text": "Is a quote proof without screenshot?",
+      "two_viewer": 0.58,
+      "type": "question"
+    },
+    {
+      "held_out": null,
+      "hype": 0.03,
+      "key": "h25",
+      "promise": 0.0,
+      "supported": 0.7,
+      "text": "Why we screenshot Google's AI answers.",
+      "two_viewer": 0.59,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h26",
+      "promise": 0.0,
+      "supported": 0.56,
+      "text": "Clients see Google's AI answer verbatim.",
+      "two_viewer": 0.38,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h27",
+      "promise": 0.0,
+      "supported": 0.57,
+      "text": "Proof is quote, date, screenshot.",
+      "two_viewer": 0.36,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.13,
+      "key": "h28",
+      "promise": 0.01,
+      "supported": 0.36,
+      "text": "AI answers about you keep changing.",
+      "two_viewer": 0.64,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.11,
+      "key": "h29",
+      "promise": 0.01,
+      "supported": 0.26,
+      "text": "Your AI answer today isn't forever.",
+      "two_viewer": 0.65,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h30",
+      "promise": 0.0,
+      "supported": 0.42,
+      "text": "Reports should quote Google's AI, dated.",
+      "two_viewer": 0.37,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h31",
+      "promise": 0.0,
+      "supported": 0.29,
+      "text": "No date, no proof.",
+      "two_viewer": 0.34,
+      "type": "contrarian"
+    },
+    {
+      "held_out": null,
+      "hype": 0.02,
+      "key": "h32",
+      "promise": 0.0,
+      "supported": 0.56,
+      "text": "Screenshots show what AI said then.",
+      "two_viewer": 0.52,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.06,
+      "key": "h33",
+      "promise": 0.01,
+      "supported": 0.12,
+      "text": "Will Google's AI say this tomorrow?",
+      "two_viewer": 0.61,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h34",
+      "promise": 0.0,
+      "supported": 0.45,
+      "text": "Quoting AI without screenshots is guessing.",
+      "two_viewer": 0.46,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h35",
+      "promise": 0.0,
+      "supported": 0.61,
+      "text": "Our reports quote Google's AI directly.",
+      "two_viewer": 0.31,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h36",
+      "promise": 0.0,
+      "supported": 0.34,
+      "text": "Google's AI talking about your business.",
+      "two_viewer": 0.3,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.03,
+      "key": "h37",
+      "promise": 0.01,
+      "supported": 0.16,
+      "text": "Same question, different AI answer later.",
+      "two_viewer": 0.55,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h38",
+      "promise": 0.0,
+      "supported": 0.75,
+      "text": "Dated quotes and screenshots, in reports.",
+      "two_viewer": 0.35,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h39",
+      "promise": 0.0,
+      "supported": 0.57,
+      "text": "What Google's AI said, and when.",
+      "two_viewer": 0.46,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.02,
+      "key": "h40",
+      "promise": 0.0,
+      "supported": 0.43,
+      "text": "A screenshot freezes the AI answer.",
+      "two_viewer": 0.55,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h41",
+      "promise": 0.0,
+      "supported": 0.24,
+      "text": "I won't quote AI without screenshots.",
+      "two_viewer": 0.41,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h42",
+      "promise": 0.0,
+      "supported": 0.17,
+      "text": "I won't report without a date.",
+      "two_viewer": 0.3,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.12,
+      "key": "h43",
+      "promise": 0.0,
+      "supported": 0.1,
+      "text": "Your client deserves the screenshot, too.",
+      "two_viewer": 0.37,
+      "type": "relatable"
+    }
+  ],
+  "generated": 50,
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W49 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "hook_row": "hok_732db9da7c11d0b90167",
+  "idea": {
+    "angle": "Client reports quote what AI search says about them as dated quotes with screenshots, because AI answers change over time.",
+    "pillar": "aeo",
+    "title": "Proof means dated screenshots"
+  },
+  "pair_rank": [
+    {
+      "answered": 14,
+      "key": "h10",
+      "pairs": 14,
+      "score": 8.51,
+      "text": "Google's AI answers don't stay put."
+    },
+    {
+      "answered": 14,
+      "key": "h04",
+      "pairs": 14,
+      "score": 8.48,
+      "text": "Why does our report include screenshots?"
+    },
+    {
+      "answered": 14,
+      "key": "h05",
+      "pairs": 14,
+      "score": 8.38,
+      "text": "What if Google's AI answer changes?"
+    },
+    {
+      "answered": 14,
+      "key": "h00",
+      "pairs": 14,
+      "score": 8.04,
+      "text": "Google's AI answer about you changes."
+    },
+    {
+      "answered": 14,
+      "key": "h12",
+      "pairs": 14,
+      "score": 7.38,
+      "text": "Can you prove what AI said?"
+    },
+    {
+      "answered": 14,
+      "key": "h25",
+      "pairs": 14,
+      "score": 7.04,
+      "text": "Why we screenshot Google's AI answers."
+    },
+    {
+      "answered": 14,
+      "key": "h32",
+      "pairs": 14,
+      "score": 4.95,
+      "text": "Screenshots show what AI said then."
+    },
+    {
+      "answered": 14,
+      "key": "h03",
+      "pairs": 14,
+      "score": 3.22,
+      "text": "We screenshot what Google's AI says."
+    }
+  ],
+  "retrieved": [
+    {
+      "hook_id": "hok_a7c65991b954be747d4c",
+      "hook_type": "reveal",
+      "similarity": 0.3541,
+      "source_url": "https://www.youtube.com/shorts/zFcsXAEfKTE",
+      "text": "This is the AI Agent Audit Process every business should run to “agentify their workflow”"
+    },
+    {
+      "hook_id": "hok_03c802a3b6c2dc7099ea",
+      "hook_type": "past-vs-future",
+      "similarity": 0.3066,
+      "source_url": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
+      "text": "Agents Sucked At UI (Until Today)"
+    },
+    {
+      "hook_id": "hok_12b10c4e9117aafb7f72",
+      "hook_type": "past-vs-future",
+      "similarity": 0.2993,
+      "source_url": "https://www.youtube.com/watch?v=G_Jrexy_5Bg",
+      "text": "AI News: Things Will Never Be The Same"
+    },
+    {
+      "hook_id": "hok_3e2e4a192ae249df6c10",
+      "hook_type": "past-vs-future",
+      "similarity": 0.2795,
+      "source_url": "https://www.youtube.com/watch?v=_U-O5lYhJ7Q",
+      "text": "From SMART IFs to JEV IN AGENTS."
+    },
+    {
+      "hook_id": "hok_7137ed7bd19b3399372a",
+      "hook_type": "reveal",
+      "similarity": 0.2723,
+      "source_url": "https://www.youtube.com/watch?v=y1-9yeYLJUo",
+      "text": "The Rise Of AI Coworkers"
+    }
+  ],
+  "scroll_check": {
+    "pick": 3,
+    "reason": "Line 4 is the only one that puts me in the claim and states a checkable fact, so I stop, and I still trust it because it does not hype or overpromise what a screenshot can prove.",
+    "scores": [
+      3.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0
+    ]
+  }
+}
