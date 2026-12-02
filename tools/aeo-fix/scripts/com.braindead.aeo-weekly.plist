@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Weekly AI-visibility run (ZAB-131), Mondays 07:00 local. Install:
+     sed "s|__REPO__|$HOME/Sites/zs-agent-business|g; s|__HOME__|$HOME|g" com.braindead.aeo-weekly.plist > ~/Library/LaunchAgents/com.braindead.aeo-weekly.plist
+     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.braindead.aeo-weekly.plist
+     Remove: launchctl bootout gui/$(id -u)/com.braindead.aeo-weekly -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.braindead.aeo-weekly</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string><string>-lc</string>
+    <string>__REPO__/tools/aeo-fix/scripts/weekly.sh braindead zerosumsolutions</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>7</integer><key>Minute</key><integer>0</integer></dict>
+  <key>StandardOutPath</key><string>__HOME__/Library/Logs/braindead-aeo-weekly.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/Library/Logs/braindead-aeo-weekly.log</string>
+  <key>LowPriorityIO</key><true/>
+  <key>Nice</key><integer>10</integer>
+</dict>
+</plist>

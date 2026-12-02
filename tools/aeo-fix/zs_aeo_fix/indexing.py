@@ -107,6 +107,22 @@ def internal_links(pages_html, base):
     return inbound
 
 
+def _speed_from_lighthouse(lh, url, strategy, field=None, source="pagespeed"):
+    score = (lh.get("categories", {}).get("performance", {}) or {}).get("score")
+    field = field or {}
+
+    def fm(k):
+        m = field.get(k) or {}
+        return {"p75": m.get("percentile"), "rating": m.get("category")} if m else None
+    audits = lh.get("audits", {})
+    return {"url": url, "strategy": strategy, "source": source,
+            "score": round(score * 100) if score is not None else None,
+            "lcp_ms": (audits.get("largest-contentful-paint") or {}).get("numericValue"),
+            "cls": (audits.get("cumulative-layout-shift") or {}).get("numericValue"),
+            "field": {"LCP": fm("LARGEST_CONTENTFUL_PAINT_MS"), "INP": fm("INTERACTION_TO_NEXT_PAINT"),
+                      "CLS": fm("CUMULATIVE_LAYOUT_SHIFT_SCORE")}}
+
+
 def pagespeed(url, fetch_json, strategy="mobile", api_key=None):
     """Performance score and field data for one URL. `fetch_json(url) -> dict` is injectable. Without an API key
     Google allows very few requests (429); a free key from a Google Cloud project lifts that."""
@@ -115,25 +131,37 @@ def pagespeed(url, fetch_json, strategy="mobile", api_key=None):
         params["key"] = api_key
     q = urllib.parse.urlencode(params)
     data = fetch_json(f"{PSI}?{q}")
-    lh = data.get("lighthouseResult", {})
-    score = (lh.get("categories", {}).get("performance", {}) or {}).get("score")
-    field = data.get("loadingExperience", {}).get("metrics", {})
-    def fm(k):
-        m = field.get(k) or {}
-        return {"p75": m.get("percentile"), "rating": m.get("category")} if m else None
-    audits = lh.get("audits", {})
-    return {"url": url, "strategy": strategy, "score": round(score * 100) if score is not None else None,
-            "lcp_ms": (audits.get("largest-contentful-paint") or {}).get("numericValue"),
-            "cls": (audits.get("cumulative-layout-shift") or {}).get("numericValue"),
-            "field": {"LCP": fm("LARGEST_CONTENTFUL_PAINT_MS"), "INP": fm("INTERACTION_TO_NEXT_PAINT"),
-                      "CLS": fm("CUMULATIVE_LAYOUT_SHIFT_SCORE")}}
+    return _speed_from_lighthouse(data.get("lighthouseResult", {}), url, strategy,
+                                  data.get("loadingExperience", {}).get("metrics", {}))
+
+
+LIGHTHOUSE = "lighthouse@12.6.0"   # pinned; run through npx, needs Chrome installed
+
+
+def lighthouse_cmd(url):
+    if urllib.parse.urlsplit(url).scheme not in ("http", "https"):
+        raise ValueError(f"not a web URL: {url!r}")
+    return ["npx", "--yes", LIGHTHOUSE, url, "--output=json", "--output-path=stdout", "--quiet",
+            "--only-categories=performance", "--form-factor=mobile", "--chrome-flags=--headless=new"]
+
+
+def lighthouse_local(url, run=None, timeout=180):
+    """The same lab score as PageSpeed, measured on this machine with Lighthouse (no key, no quota).
+    No field data: that only comes from Google's Chrome UX report through PageSpeed."""
+    import subprocess
+    run = run or (lambda cmd: subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+                                             stdin=subprocess.DEVNULL))
+    p = run(lighthouse_cmd(url))
+    if p.returncode != 0:
+        raise RuntimeError(f"lighthouse exit {p.returncode}")
+    return _speed_from_lighthouse(json.loads(p.stdout), url, "mobile", source="lighthouse (local)")
 
 
 def report(inbound, speeds, name):
     out = [f"# Indexing and speed: {name}", "", "## Internal links (inbound from other pages)", ""]
     for u, n in sorted(inbound.items(), key=lambda x: x[1]):
         out.append(f"- {n}  {u}" + ("  ← nothing links here: add links from related pages" if n == 0 else ""))
-    out += ["", "## Speed (PageSpeed Insights, mobile)", ""]
+    out += ["", "## Speed (mobile)", ""]
     for s in speeds:
         if s.get("error"):
             out.append(f"- {s['url']}: not measured ({s['error']})")
@@ -141,6 +169,8 @@ def report(inbound, speeds, name):
         f = s["field"]
         fld = ", ".join(f"{k} {v['p75']} ({v['rating']})" for k, v in f.items() if v) or "no field data (too little traffic)"
         lcp = f"{round(s['lcp_ms'] / 1000, 1)} s" if s.get("lcp_ms") else "?"
-        out.append(f"- {s['url']}: score {s['score']}/100, lab LCP {lcp}; real users: {fld}")
+        if s.get("source", "pagespeed") != "pagespeed":
+            fld = "no field data (measured locally; field data needs PageSpeed)"
+        out.append(f"- {s['url']}: score {s['score']}/100, lab LCP {lcp}; real users: {fld} [{s.get('source', 'pagespeed')}]")
     out += ["", "## Search consoles", ""] + [f"- **{s['where']}:** {s['do']}" for s in CONSOLE_STEPS] + [""]
     return "\n".join(out)

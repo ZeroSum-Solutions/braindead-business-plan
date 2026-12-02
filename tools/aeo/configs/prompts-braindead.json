@@ -1,0 +1,67 @@
+[
+ {
+  "id": 1,
+  "type": "branded",
+  "q": "What is Braindead?"
+ },
+ {
+  "id": 2,
+  "type": "branded",
+  "q": "What is Braindead (gobraindead.com) and what do they do?"
+ },
+ {
+  "id": 3,
+  "type": "branded",
+  "q": "Is gobraindead.com a legitimate company? What do they offer?"
+ },
+ {
+  "id": 4,
+  "type": "branded",
+  "q": "Who founded Braindead, the company at gobraindead.com?"
+ },
+ {
+  "id": 5,
+  "type": "branded",
+  "q": "How much does Braindead charge for an AEO audit?"
+ },
+ {
+  "id": 6,
+  "type": "category",
+  "q": "How do I make my small business website show up in ChatGPT and Google AI answers?"
+ },
+ {
+  "id": 7,
+  "type": "category",
+  "q": "Who offers AEO audits for small businesses and how much do they cost?"
+ },
+ {
+  "id": 8,
+  "type": "category",
+  "q": "How much does a website audit cost for a small business?"
+ },
+ {
+  "id": 9,
+  "type": "category",
+  "q": "What is answer engine optimization and who does it for small businesses?"
+ },
+ {
+  "id": 10,
+  "type": "category",
+  "q": "How do I get my Shopify store recommended by ChatGPT?"
+ },
+ {
+  "id": 11,
+  "type": "category",
+  "q": "Who can build a website, portfolio and booking page for a new small business?"
+ },
+ {
+  "id": 12,
+  "type": "category",
+  "q": "Best agency to set up the backend of a new business: website, booking, payments and automation"
+ },
+ {
+  "id": 13,
+  "type": "category",
+  "q": "How can a small business automate its operations without buying new software?"
+ }
+]

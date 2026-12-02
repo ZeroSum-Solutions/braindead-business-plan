@@ -3,6 +3,7 @@ import argparse
 from urllib.parse import urlsplit
 import json
 import os
+import shutil
 import re
 import sys
 
@@ -130,10 +131,19 @@ def _index_cmd(ap, a):
         return json.loads(r.body)
     psi_key = os.environ.get("ZS_PSI_KEY")   # e.g. zsvault run --env ZS_PSI_KEY=<id> -- python3 -m zs_aeo_fix index report ...
     speeds = []
+    local_ok = shutil.which("npx") is not None
     for p in b["pages"][:a.speed]:
         try:
+            if a.speed_local:
+                raise RuntimeError("local requested")
             speeds.append(ix.pagespeed(p["url"], fetch_json, api_key=psi_key))
-        except Exception as e:   # PageSpeed is rate-limited without a key; report and go on
+        except Exception as e:   # PageSpeed is rate-limited without a key: measure locally with Lighthouse instead
+            if local_ok:
+                try:
+                    speeds.append(ix.lighthouse_local(p["url"]))
+                    continue
+                except Exception as e2:
+                    e = e2
             msg = str(e)[:80] + ("; set ZS_PSI_KEY (a free Google Cloud API key)" if "429" in str(e) and not psi_key else "")
             speeds.append({"url": p["url"], "error": msg})
     text = ix.report(inbound, speeds, b["name"])
@@ -145,8 +155,20 @@ def _index_cmd(ap, a):
     return 0
 
 
+def _csv_spec(ap, spec, kind):
+    """[name=]path[@YYYY-MM-DD]. The date is the end of the period the export covers; default: from the file name."""
+    name, _, rest = spec.rpartition("=") if "=" in spec else ("", "", spec)
+    path, _, date = rest.rpartition("@") if re.search(r"@\d{4}-\d{2}-\d{2}$", rest) else (rest, "", "")
+    if not date:
+        m = re.search(r"(\d{4}-\d{2}-\d{2})", os.path.basename(path))
+        if not m:
+            ap.error(f"--{kind} {path}: add @YYYY-MM-DD (the end of the period the export covers)")
+        date = m.group(1)
+    return name or ("Bing Webmaster" if "bing" in path.lower() else "Google Search Console"), path, date
+
+
 def _measure_cmd(ap, a):
-    from .measure import report, summary
+    from .measure import ai_referrals, read_csv, report, search_totals, summary
     facts = _load_facts(ap, a.facts) if a.facts else None
     if facts:
         tracks = _tracks_for(ap, facts, a.track)
@@ -162,7 +184,20 @@ def _measure_cmd(ap, a):
         m = re.search(r"(\d{4}-\d{2}-\d{2})", os.path.basename(p))
         au.setdefault("date", m.group(1) if m else "?")   # audits carry no date; the file name does
         audits.append(au)
-    s = summary(tracks, facts, audits)
+    search, referrals = [], []
+    for spec in a.search:
+        name, path, date = _csv_spec(ap, spec, "search")
+        try:
+            search.append(dict(search_totals(*read_csv(path)), name=name, date=date))
+        except (OSError, ValueError) as e:
+            ap.error(f"--search {path}: {e}")
+    for spec in a.referrals:
+        _, path, date = _csv_spec(ap, spec, "referrals")
+        try:
+            referrals.append({"date": date, "by_engine": ai_referrals(*read_csv(path))})
+        except (OSError, ValueError) as e:
+            ap.error(f"--referrals {path}: {e}")
+    s = summary(tracks, facts, audits, search, referrals)
     name = a.name or (facts["name"] if facts else tracks[0].get("brand") or tracks[0].get("domain") or "the site")
     with open(a.out, "w") as f:
         f.write(report(s, name))
@@ -323,6 +358,10 @@ def main(argv=None):
     m.add_argument("--facts", help="approved facts: adds wrong-fact alerts")
     m.add_argument("--audit", action="append", default=[], help="audits over time (repeatable)")
     m.add_argument("--name", default="")
+    m.add_argument("--search", action="append", default=[], metavar="[NAME=]CSV[@DATE]",
+                   help="Search Console or Bing Webmaster performance export (repeatable)")
+    m.add_argument("--referrals", action="append", default=[], metavar="CSV[@DATE]",
+                   help="analytics export with a source or referrer column: visits from AI assistants (repeatable)")
     m.add_argument("--out", required=True, help="report path (.md); the data goes next to it as .json")
     ix = sub.add_parser("index", help="IndexNow, internal links, speed and search consoles (ZAB-129)")
     ix.add_argument("action", choices=["key", "ping", "report"])
@@ -330,6 +369,8 @@ def main(argv=None):
     ix.add_argument("--key", help="the site's IndexNow key (ping)")
     ix.add_argument("--send", action="store_true", help="ping: submit (default: print the request)")
     ix.add_argument("--speed", type=int, default=3, help="report: PageSpeed checks for the first N pages")
+    ix.add_argument("--speed-local", action="store_true",
+                    help="report: measure speed on this machine with Lighthouse (no key); used anyway when PageSpeed refuses")
     ix.add_argument("--out", help="report path")
     fd = sub.add_parser("feed", help="Google Merchant / AI shopping product feed (ZAB-128)")
     fd.add_argument("--facts", required=True)

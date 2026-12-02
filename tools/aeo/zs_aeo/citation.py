@@ -163,7 +163,7 @@ def score_answer(text: str, brand: Brand, links=None, branded: bool = False) -> 
     strong, weak = brand.strong, brand.weak
 
     def names_us(s):
-        return bool(strong.search(s)) or bool(re.search(r"(?<![\w.-])" + re.escape(domain) + r"(?![\w-]|\.\w)", s, re.I))
+        return bool(strong and strong.search(s)) or bool(re.search(r"(?<![\w.-])" + re.escape(domain) + r"(?![\w-]|\.\w)", s, re.I))
 
     sentences = split_sentences(scrub)
     any_denial = any(DENIAL.search(s) for s in sentences)
