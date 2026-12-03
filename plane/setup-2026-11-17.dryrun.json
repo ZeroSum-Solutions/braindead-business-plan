@@ -41,7 +41,7 @@
   "path": "/modules/659207f4-d2be-46e5-866e-f2186c9058cd/",
   "body": {
    "name": "Platform",
-   "description": "Devin leads domain MCPs, queue tooling and shared platform integration. Client data remains in zs-business; agents need approval of the exact action before writing client data."
+   "description": "Devin leads domain MCPs, queue tooling and shared platform integration. Client data remains in braindead-app; agents need approval of the exact action before writing client data."
   }
  },
  {
@@ -880,7 +880,7 @@
   "method": "POST",
   "path": "/issues/7344c8f8-39e0-4ead-af72-2cba095b5a59/comments/",
   "body": {
-   "comment_html": "<p>Resolve client brand kits from zs-business rather than creating another system of record. Website artboards use agency-build output; publication stays in Mish and requires human approval.</p>"
+   "comment_html": "<p>Resolve client brand kits from braindead-app rather than creating another system of record. Website artboards use agency-build output; publication stays in Mish and requires human approval.</p>"
   }
  },
  {
@@ -1015,7 +1015,7 @@
    "labels": [
     "26c35ba2-243e-4af5-9665-76005f213d71"
    ],
-   "description_html": "<div><p>Agents draft; humans send. Use the Offer Brief (ZAB-7).</p><p><strong>Done when:</strong> Done when warm candidates and their relationship context are recorded in zs-business, message drafts are ready, and unresolved sending roles and list sizes are linked to ZAB-55.</p></div>",
+   "description_html": "<div><p>Agents draft; humans send. Use the Offer Brief (ZAB-7).</p><p><strong>Done when:</strong> Done when warm candidates and their relationship context are recorded in braindead-app, message drafts are ready, and unresolved sending roles and list sizes are linked to ZAB-55.</p></div>",
    "name": "Build the warm list and message drafts",
    "target_date": "2026-11-23",
    "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
@@ -1026,7 +1026,7 @@
   "method": "POST",
   "path": "/issues/b72d4b90-4263-4443-8b50-1ede9ac17e00/comments/",
   "body": {
-   "comment_html": "<p>Include the named greeting-card and ceramic-artist candidates and potential founder stories. Mark is an example, not a confirmed prospect. Remove the unagreed 50-name quota and assumed Devin-only approver. Keep contact records in zs-business; ticket comments link record IDs.</p>"
+   "comment_html": "<p>Include the named greeting-card and ceramic-artist candidates and potential founder stories. Mark is an example, not a confirmed prospect. Remove the unagreed 50-name quota and assumed Devin-only approver. Keep contact records in braindead-app; ticket comments link record IDs.</p>"
   }
  },
  {
@@ -1041,7 +1041,7 @@
    "labels": [
     "26c35ba2-243e-4af5-9665-76005f213d71"
    ],
-   "description_html": "<div><p>Read-only agent access to client data; a human approves every send.</p><p><strong>Done when:</strong> Done when a controlled booking reaches zs-business with the expected confirmation, and Meagan approves activation of the real booking and confirmation actions.</p></div>",
+   "description_html": "<div><p>Read-only agent access to client data; a human approves every send.</p><p><strong>Done when:</strong> Done when a controlled booking reaches braindead-app with the expected confirmation, and Meagan approves activation of the real booking and confirmation actions.</p></div>",
    "name": "Test the agency booking flow",
    "target_date": "2026-11-30",
    "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
@@ -1092,7 +1092,7 @@
    "labels": [
     "26c35ba2-243e-4af5-9665-76005f213d71"
    ],
-   "description_html": "<div><p>Humans own sales calls and collections.</p><p><strong>Done when:</strong> Done when a client signs for a tested service or vetted tool and the agreement and first payment are recorded in zs-business.</p></div>",
+   "description_html": "<div><p>Humans own sales calls and collections.</p><p><strong>Done when:</strong> Done when a client signs for a tested service or vetted tool and the agreement and first payment are recorded in braindead-app.</p></div>",
    "name": "Sign the first paid client",
    "target_date": "2026-12-14",
    "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
@@ -1117,7 +1117,7 @@
    "labels": [
     "26c35ba2-243e-4af5-9665-76005f213d71"
    ],
-   "description_html": "<div><p>Starts when the first pilot signs. Assets from the canvas. Client records and brand kit live in zs-business only.</p><p><strong>Done when:</strong> Done when an agreed client project delivers its site, AEO and booking scope and the client accepts it in writing, with approved changes and records in zs-business.</p></div>",
+   "description_html": "<div><p>Starts when the first pilot signs. Assets from the canvas. Client records and brand kit live in braindead-app only.</p><p><strong>Done when:</strong> Done when an agreed client project delivers its site, AEO and booking scope and the client accepts it in writing, with approved changes and records in braindead-app.</p></div>",
    "name": "Deliver the first client project",
    "target_date": "2026-12-21",
    "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
@@ -1153,7 +1153,7 @@
   "method": "POST",
   "path": "/issues/41f7c1da-63da-4892-9015-a00f119560e3/comments/",
   "body": {
-   "comment_html": "<p>Keep client records and permission evidence in zs-business. A free build client can supply a case study; that does not make it a paid pilot.</p>"
+   "comment_html": "<p>Keep client records and permission evidence in braindead-app. A free build client can supply a case study; that does not make it a paid pilot.</p>"
   }
  },
  {
@@ -1257,7 +1257,7 @@
    "labels": [
     "26c35ba2-243e-4af5-9665-76005f213d71"
    ],
-   "description_html": "<div><p>Starts when domains finish warming. A human approves the copy and list.</p><p><strong>Done when:</strong> Done when ready mailboxes send a human-approved batch to an approved list, with approval evidence and replies tracked in zs-business.</p></div>",
+   "description_html": "<div><p>Starts when domains finish warming. A human approves the copy and list.</p><p><strong>Done when:</strong> Done when ready mailboxes send a human-approved batch to an approved list, with approval evidence and replies tracked in braindead-app.</p></div>",
    "name": "Send the first cold-email batch",
    "target_date": "2026-12-21",
    "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0"
@@ -1618,7 +1618,7 @@
   "method": "POST",
   "path": "/issues/d5434478-7c63-4832-80ed-9574c66c913c/comments/",
   "body": {
-   "comment_html": "<p>Study recommended businesses rather than assuming they are prospects. Cover solo operators selling products and services; do not choose a mandatory single niche. Keep prospect contact records in zs-business. Research only: no outreach, no messages, no sign-ups, no spend. Contact records go to zs-business for human review.</p>"
+   "comment_html": "<p>Study recommended businesses rather than assuming they are prospects. Cover solo operators selling products and services; do not choose a mandatory single niche. Keep prospect contact records in braindead-app. Research only: no outreach, no messages, no sign-ups, no spend. Contact records go to braindead-app for human review.</p>"
   }
  },
  {
@@ -1931,7 +1931,7 @@
    ],
    "priority": "urgent",
    "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
-   "description_html": "<p>Build the Jan 14 guided start-your-business flow using owned templates and tools. The person edits and publishes. Use fixtures for development and keep client records in zs-business. Devin reviews integration.</p><p><em>Source: BRIEF sections 2-3; ZAB-1 round 2 decision</em></p><p><strong>Done when:</strong> Done when a test user signs up, answers business questions, receives editable website, AEO and booking drafts, and explicitly approves publication through the existing publishing route.</p>",
+   "description_html": "<p>Build the Jan 14 guided start-your-business flow using owned templates and tools. The person edits and publishes. Use fixtures for development and keep client records in braindead-app. Devin reviews integration.</p><p><em>Source: BRIEF sections 2-3; ZAB-1 round 2 decision</em></p><p><strong>Done when:</strong> Done when a test user signs up, answers business questions, receives editable website, AEO and booking drafts, and explicitly approves publication through the existing publishing route.</p>",
    "target_date": "2026-12-14"
   }
  },
@@ -2007,7 +2007,7 @@
    ],
    "priority": "urgent",
    "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
-   "description_html": "<p>Turn the canvas into the lightweight customer-facing product the brief names. Reuse the existing runtime. Check ZAB-56 before enabling customer-facing provider use and resolve client and brand records through zs-business. Devin approves release.</p><p><em>Source: BRIEF sections 3, 5 and 6; ZAB-8 reversal</em></p><p><strong>Done when:</strong> Done when signed-in customers can use their own canvas projects with the approved entitlements, isolated account access and tested usage enforcement.</p>",
+   "description_html": "<p>Turn the canvas into the lightweight customer-facing product the brief names. Reuse the existing runtime. Check ZAB-56 before enabling customer-facing provider use and resolve client and brand records through braindead-app. Devin approves release.</p><p><em>Source: BRIEF sections 3, 5 and 6; ZAB-8 reversal</em></p><p><strong>Done when:</strong> Done when signed-in customers can use their own canvas projects with the approved entitlements, isolated account access and tested usage enforcement.</p>",
    "target_date": "2026-12-28"
   }
  },
@@ -2155,7 +2155,7 @@
    ],
    "priority": "high",
    "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
-   "description_html": "<p>Depends on the warm list, current offer and ZAB-55. Meagan coordinates execution; this assignment does not decide who sends or approves. Distinguish paid offers, permitted free build projects and portal tester invitations. No fixed list quota is assumed. Approver and sender are set on ZAB-55 at the Nov 23 review; a person approves every send.</p><p><em>Source: BRIEF sections 3-4 and 7a; ZAB-32 and ZAB-55</em></p><p><strong>Done when:</strong> Done when the sender chosen on ZAB-55 sends the first approved messages to approved recipients and records responses and next actions in zs-business.</p>",
+   "description_html": "<p>Depends on the warm list, current offer and ZAB-55. Meagan coordinates execution; this assignment does not decide who sends or approves. Distinguish paid offers, permitted free build projects and portal tester invitations. No fixed list quota is assumed. Approver and sender are set on ZAB-55 at the Nov 23 review; a person approves every send.</p><p><em>Source: BRIEF sections 3-4 and 7a; ZAB-32 and ZAB-55</em></p><p><strong>Done when:</strong> Done when the sender chosen on ZAB-55 sends the first approved messages to approved recipients and records responses and next actions in braindead-app.</p>",
    "target_date": "2026-11-30"
   }
  },
@@ -2191,7 +2191,7 @@
    ],
    "priority": "high",
    "state": "bc16dc86-7e46-4d15-b3f2-62d645d8d7c0",
-   "description_html": "<p>Develop the warm candidates without treating them as confirmed. Use the ZAB-55 approval and sending roles for every invitation. Record contact and participation details in zs-business; the tester aim is separate from paid-client targets.</p><p><em>Source: BRIEF section 2; ZAB-32 and ZAB-48 round 3 decisions</em></p><p><strong>Done when:</strong> Done when consenting candidates are recorded for the friends-and-family cohort, with a plan to have about 20 portal testers active together and any recruitment gap visible.</p>",
+   "description_html": "<p>Develop the warm candidates without treating them as confirmed. Use the ZAB-55 approval and sending roles for every invitation. Record contact and participation details in braindead-app; the tester aim is separate from paid-client targets.</p><p><em>Source: BRIEF section 2; ZAB-32 and ZAB-48 round 3 decisions</em></p><p><strong>Done when:</strong> Done when consenting candidates are recorded for the friends-and-family cohort, with a plan to have about 20 portal testers active together and any recruitment gap visible.</p>",
    "target_date": "2027-01-04"
   }
  },
