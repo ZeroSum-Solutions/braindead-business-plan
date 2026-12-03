@@ -5,7 +5,7 @@ One tool we own. Stdlib Python 3.9+, no installs. Built after a real run of ever
 gtm-engineer-skills ideas. Attribution: `NOTICE.md`.
 
 ```bash
-cd ~/projects/zs-agent-business/tools/aeo
+cd ~/projects/braindead-business-plan/tools/aeo
 python3 -m zs_aeo audit --out runs/audit.json                       # 0-100 site audit, 5 categories (exit 2 if no page returns 200)
 CODEX_HOME=~/.config/zs-aeo/codex-home codex login                  # once, ChatGPT login for the chatgpt lane
 python3 -m zs_aeo track --lanes chatgpt claude gemini --out runs/track.json

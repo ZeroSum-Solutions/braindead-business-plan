@@ -81,7 +81,7 @@
   },
   {
    "key": "ZAB-14",
-   "title": "business.operating_brief read-only MCP tool in zs-business",
+   "title": "business.operating_brief read-only MCP tool in braindead-app",
    "module": "Domain MCPs",
    "cycle": "W3"
   },
@@ -189,7 +189,7 @@
   },
   {
    "key": "ZAB-33",
-   "title": "Sell: discovery-call booking flow in zs-business",
+   "title": "Sell: discovery-call booking flow in braindead-app",
    "module": "Business model + offer",
    "cycle": "W2"
   },
