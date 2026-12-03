@@ -83,7 +83,7 @@ otherwise. Built and tested on Alex's sites and our own (zerosumsolutions.com, t
 | Item | Price | What is in it |
 |---|---|---|
 | **AEO audit** | **$500** one-off (Stripe link approved, ZAB-148 item 9) | A 0–100 site audit (`tools/aeo`), the business's questions asked on the answer engines twice on two days, who gets named instead, and a fix plan in priority order. Delivered as a report with evidence. Delivery date quoted per audit until one timed audit proves 5 business days (item 29) |
-| **Fix sprint** | ⚠ price pending A5 and M3 | **We make every fix ourselves**, on any platform (static, Shopify, Wix, Squarespace, WordPress): structured data, answer blocks, llms.txt, AI crawlers allowed, sitemap and IndexNow, listings and profiles. The client approves the copy and gives access; they never do manual fixes. Where a platform cannot take a fix, we say so and offer the Launch Kit move instead |
+| **Fix sprint** | **$1,500**; the $500 audit is credited, so $1,000 more after an audit (Alex, 2026-12-03) | **We make every fix ourselves**, on any platform (static, Shopify, Wix, Squarespace, WordPress): structured data, answer blocks, llms.txt, AI crawlers allowed, sitemap and IndexNow, listings and profiles. The client approves the copy and gives access; they never do manual fixes. Where a platform cannot take a fix, we say so and offer the Launch Kit move instead |
 | **Care** | $99/month (section 4) | Includes the monthly AI-search check: tracking on the same questions, what changed, and the next fixes (`zs_aeo_fix measure`) |
 
 What we may say about it: "We check how AI assistants answer your customers' questions, show you who they

@@ -1,7 +1,7 @@
 # AEO audit agreement — one page (ZAB-34, SS-021)
 
-**Status: DRAFT, 2026-12-01. Not approved. Not for sending.** Devin gives the separate yes on this
-text before any client sees it (ZAB-148 item 9). The ⚠ lines are not decided. This is not legal
+**Status: DRAFT, 2026-12-01; terms set by Alex 2026-12-03 (refund, fix-sprint credit, warm sends).
+Not for sending until the two open points at the bottom are settled.** The ⚠ lines are not decided. This is not legal
 advice; if anyone wants a lawyer to read it before the first paid audit, that is a spend decision
 for Devin.
 
@@ -30,9 +30,9 @@ Date: **{date}**.
 5. **Delivery.** We give you a delivery date when you pay. ⚠ (Until one timed audit proves 5
    business days, we quote a reserved date per audit — ZAB-148 item 29.)
 
-6. **Refund.** ⚠ Proposed: a full refund if we have not started the first capture day; once it has
-   started, no cash refund, and if we miss the quoted date by more than 5 business days, a full
-   refund on request.
+6. **Refund.** A full refund if we have not started the first capture day. Once it has started, no
+   cash refund, except a full refund on request if we deliver more than 5 business days after the
+   quoted date.
 
 7. **What we do not promise.** No one controls what an AI assistant says. We do not promise that
    any assistant will name you, or any ranking, traffic or sales result.
@@ -42,15 +42,16 @@ Date: **{date}**.
    request, except what the law makes us keep. We do not use your name publicly without your
    separate written yes.
 
-9. **Fixes are separate.** The fix sprint and Care plan are separate offers with their own price.
-   Nothing in this audit commits you to buy them.
+9. **Fixes are separate, and the audit counts toward them.** The fix sprint is $1,500; if you buy it,
+   the $500 you paid for this audit is credited, so you pay $1,000 more. The Care plan is separate.
+   Nothing in this audit commits you to buy either.
 
 Accepted by: __________________ (you) · __________________ (Braindead) · Date: ________
 
 ---
 
-## Open for Devin (before the yes)
+## Still open
 
-1. The refund line in item 6 (⚠).
-2. Which legal entity name goes on the agreement for "Braindead".
-3. Whether acceptance is a signature, or paying the link after reading the agreement.
+1. Which legal entity name goes on the agreement for "Braindead".
+2. Whether acceptance is a signature, or paying the link after reading the agreement.
+3. The live $500 Stripe link (made in the company Stripe account, ZAB-148).

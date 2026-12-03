@@ -1,8 +1,9 @@
 # Warm-message drafts (ZAB-32, for ZAB-70)
 
-**Status: DRAFT, 2026-12-01. Nothing here is sent.** A person approves every send to a real person
-(ZAB-55). Each sender writes the first line in their own words: a true, specific thing they share
-with the person. No message goes out with a placeholder left in it.
+**Status: DRAFT, 2026-12-01.** Who sends (ZAB-55, Alex 2026-12-03): each founder sends to people they
+know, from their own address, and approves their own message. Each sender writes the first line in
+their own words: a true, specific thing they share with the person. No message goes out with a
+placeholder left in it.
 
 Rules, from the leads brief and the earlier blind-judged drafts (`marketing-engine/07-outputs/
 acceptance-01/email/`):
