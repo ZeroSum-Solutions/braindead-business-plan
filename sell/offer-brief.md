@@ -1,6 +1,17 @@
-# Offer brief — solo operators (ZAB-7)
+# Offer brief — Braindead (ZAB-7)
 
-**Status: DRAFT, written 2026-11-18 for Alex. Not accepted.** ZAB-7 is done when this brief and
+**Update 2026-12-01 (Sell track restart).** Since the brief was accepted:
+- The company is **Braindead** (ZAB-51, 2026-11-30); the site will be gobraindead.com.
+- Devin chose the newer self-serve prices and terms (ZAB-122, ZSB-81). Alex and Meagan accept or decline
+  them through item 1; until then they are marked ⚠ below.
+- The first paid offer is the **AEO audit and fix sprint** (ZAB-110, SS-022), new section 4.1.
+- The draft agreement for the audit is `sell/audit-agreement.md` (ZAB-34, SS-021). The warm-message drafts
+  are `sell/warm-messages.md` (ZAB-32). Nothing in them is sent or published without a person's yes.
+- Positioning proposal (Alex, 2026-11-24, draft PR #16): any business stage, evaluate → optimize →
+  automate, alongside Shopify, with Braindead as its own first case. Section 1 still reads "solo operators"
+  until Devin and Meagan confirm.
+
+**Status (original): DRAFT, written 2026-11-18 for Alex.** ZAB-7 is done when this brief and
 `leads-brief.md` reflect the current customer, prices, channels and refund policy, and Alex and
 Meagan record acceptance on the ticket. Prices and policies below are copied from `BRIEF.md` §3 and
 the ZAB-7 decisions. Everything marked ⚠ is not decided; this draft does not decide it.
@@ -64,7 +75,34 @@ replaces ZAB-48's "first build clients may be free"). A free tester does not use
 founding slots; the founding clients count as paid (ZAB-53). The founders check in with every
 free tester to collect feedback on the site and what to fix or improve.
 
+### 4.1 AEO audit and fix sprint (we find it, then we fix it) — the first paid offer
+
+The test from ZAB-110: run it before Jan 14, continue only on a payment or deposit, drop it by mid-December
+otherwise. Built and tested on Alex's sites and our own (zerosumsolutions.com, then gobraindead.com).
+
+| Item | Price | What is in it |
+|---|---|---|
+| **AEO audit** | **$500** one-off (Stripe link approved, ZAB-148 item 9) | A 0–100 site audit (`tools/aeo`), the business's questions asked on the answer engines twice on two days, who gets named instead, and a fix plan in priority order. Delivered as a report with evidence. Delivery date quoted per audit until one timed audit proves 5 business days (item 29) |
+| **Fix sprint** | **$1,500**; the $500 audit is credited, so $1,000 more after an audit (Alex, 2026-12-03) | **We make every fix ourselves**, on any platform (static, Shopify, Wix, Squarespace, WordPress): structured data, answer blocks, llms.txt, AI crawlers allowed, sitemap and IndexNow, listings and profiles. The client approves the copy and gives access; they never do manual fixes. Where a platform cannot take a fix, we say so and offer the Launch Kit move instead |
+| **Care** | $99/month (section 4) | Includes the monthly AI-search check: tracking on the same questions, what changed, and the next fixes (`zs_aeo_fix measure`) |
+
+What we may say about it: "We check how AI assistants answer your customers' questions, show you who they
+name instead of you, and fix what is in your control." Never a promise to appear in an answer.
+
 ### Self-serve (you do it with our agents) — soft launch Jan 14, public Jan 27
+
+**⚠ Newer set (ZAB-122, ZSB-81, Devin 2026-11-28), pending Alex and Meagan through item 1:**
+
+| Price | Note |
+|---|---|
+| **$49/month** | Tier names as in ZSB-81 (zs-business PR #145) |
+| **$99/month** | |
+| **$199/month** | |
+| Enterprise by quote | |
+
+Terms in the newer set: a 14-day trial with a card, no money-back, and a refund never deletes data.
+
+The older set, kept for the record until the newer one is accepted:
 
 | Tier | Price | For |
 |---|---|---|
@@ -86,8 +124,13 @@ $199/month. Floor: $200 per founder hour.
 
 ## 5. Guarantee and refunds
 
-**Self-serve (decided):** no free trial. The first month is the tier price. 14-day money-back
-promise, no questions asked. On refund, the account data is deleted.
+**Self-serve (decided 2026-11-17, superseded):** no free trial. The first month is the tier price.
+14-day money-back promise, no questions asked. On refund, the account data is deleted.
+**⚠ Newer terms (ZAB-122):** a 14-day trial with a card, no money-back, and a refund never deletes data.
+They replace the line above once Alex and Meagan accept them.
+
+**AEO audit:** ⚠ refund terms are part of the one-page agreement (`sell/audit-agreement.md`), which needs
+Devin's separate yes (ZAB-148 item 9).
 
 **Agency Launch Kit (Alex 2026-11-19, Meagan confirmed 2026-11-23):** full refund before the
 build starts. Once the build starts, two revision rounds and no cash refund.
@@ -110,7 +153,8 @@ Do not say:
 - "Guaranteed to appear in ChatGPT." Nobody can promise that.
 - Any client count, cash target or deadline that the team has not agreed (ZAB-53).
 - The Enterprise price in public, until confirmed.
-- A product name, until ZAB-51 is decided.
+- ~~A product name, until ZAB-51 is decided.~~ Decided 2026-11-30: Braindead. Say "Braindead" and
+  gobraindead.com once the site is live; until then, no public link.
 
 A person checks every claim before it is sent or published.
 
