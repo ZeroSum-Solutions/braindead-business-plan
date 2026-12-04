@@ -90,7 +90,7 @@ def report(res, facts):
     if notes:
         out += ["", "## Intentional or not live (not scored)", ""] + [f"- {f['title']} — {esc(f['detail'])}" for f in notes]
     for area, name in (("email", "Email: can someone send mail as you?"), ("domain", "Domain"), ("web", "Website"),
-                       ("subdomains", "Subdomains (from public certificate logs)"), ("scripts", "Code from other sites"),
+                       ("forms", "Forms and bots"), ("subdomains", "Subdomains (from public certificate logs)"), ("scripts", "Code from other sites"),
                        ("software", "Site software"), ("crypto", "Post-quantum readiness"),
                        ("lookalike", "Lookalike domains (not scored: you don't control them)")):
         rows = [x for x in res["findings"] if x["area"] == area]
@@ -137,6 +137,19 @@ def _deep_fixes(res, facts, failed):
             if not sri:
                 out += ["  - the fix engine computes each value from the exact file at fix time"]
             out.append("")
+    if "bots" in failed:
+        out += ["## 12. A human check on your forms", "",
+                "Add Cloudflare Turnstile to each contact, signup and login form. It's free, works without a Cloudflare "
+                "account for the site itself, and most visitors never see a puzzle. We add it; you only create the free "
+                "key (step-by-step guide below), because the key belongs to you.", "",
+                "1. Go to dash.cloudflare.com and sign up or log in (free).",
+                "2. In the left menu choose **Turnstile**, then **Add widget**.",
+                f"3. Name it after your site, add the hostname `{d}`, leave the mode on **Managed**, and click **Create**.",
+                "4. Send us the **Site Key** (it's public). Paste the **Secret Key** into your site's settings yourself "
+                "(we show you where). Never send it by email.", "",
+                "What we change: the widget goes into each form, and the form's handler checks the answer with "
+                "Cloudflare before sending the message. On Shopify, Squarespace, Wix or Webflow we switch on the "
+                "platform's own spam protection instead.", ""]
     if "dkim-rotate" in failed:
         out += ["## 9. Stronger email signing key", "",
                 f"Make a new 2048-bit DKIM key in the mail provider's admin ({res['mail_provider']}), publish the TXT "

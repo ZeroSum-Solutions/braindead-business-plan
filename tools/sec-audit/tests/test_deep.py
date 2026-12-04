@@ -8,7 +8,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from test_sec import facts, fails  # noqa: E402
-from zs_sec import mail as M, software as S, surface as U  # noqa: E402
+from zs_sec import forms as F, mail as M, software as S, surface as U  # noqa: E402
 from zs_sec.checks import run_checks  # noqa: E402
 from zs_sec.fixkit import fixkit, report  # noqa: E402
 
@@ -135,6 +135,58 @@ class Scripts(unittest.TestCase):
         h = S.sri_hashes(items, "example.com", f)
         self.assertEqual(list(h), ["https://cdn.jsdelivr.net/npm/a@1.2.3/a.js"])
         self.assertTrue(h["https://cdn.jsdelivr.net/npm/a@1.2.3/a.js"].startswith("sha384-"))
+
+
+class Forms(unittest.TestCase):
+    def forms(self, html, scripts=()):
+        return F.parse_forms(html, F.widget_in(" ".join(scripts)))[0]
+
+    def test_kinds_and_search_ignored(self):
+        f = self.forms('<form role="search"><input name="q"></form>'
+                       '<form action="/contact" method="post"><input type="email" name="email"><textarea name="msg"></textarea></form>'
+                       '<form><input type="email" name="email"></form><form><input name="user"><input type="password" name="pw"></form>')
+        self.assertEqual([x["kind"] for x in f], ["contact", "signup", "login"])
+        self.assertTrue(all(not x["protection"] for x in f))
+
+    def test_turnstile_in_form_or_page_script(self):
+        f = self.forms('<form><input type="email" name="e"><div class="cf-turnstile" data-sitekey="x"></div></form>')
+        self.assertEqual(f[0]["protection"], ["Cloudflare Turnstile"])
+        f = self.forms('<form><input type="email" name="e"></form>', ["https://www.google.com/recaptcha/api.js"])
+        self.assertEqual(f[0]["protection"], ["reCAPTCHA"])
+
+    def test_honeypot(self):
+        f = self.forms('<form><input type="email" name="email"><input name="_gotcha" style="display:none"></form>')
+        self.assertTrue(f[0]["honeypot"])
+
+    def test_check_loaded_later_by_own_script(self):
+        f = Fetch({"https://example.com/assets/human.js": ("var SRC='https://challenges.cloudflare.com/turnstile/v0/api.js'", 200)})
+        look = F.own_script_widgets("example.com", f)
+        forms, _ = F.parse_forms('<script src="/assets/human.js"></script><form><input type="email" name="e"></form>', None, look)
+        self.assertIn("Cloudflare Turnstile (loads when a visitor starts on the form)", forms[0]["protection"])
+        look(["https://cdn.other.com/x.js"])
+        self.assertEqual(f.asked, ["https://example.com/assets/human.js"])   # only the site's own scripts are read
+
+    def test_unseen_trap_field(self):
+        f = self.forms('<form><input type="email" name="email"><input name="website" tabindex="-1" data-zs-unseen="1"></form>')
+        self.assertTrue(f[0]["honeypot"])
+        self.assertEqual(f[0]["fields"], 1)
+        f = self.forms('<form><input type="email" name="email"><input name="website"></form>')
+        self.assertFalse(f[0]["honeypot"])   # a visible website field is a real field
+
+    def test_checks(self):
+        fm = {"pages": [{"url": "https://example.com/contact", "source": "page",
+                         "forms": [{"kind": "contact", "action": "", "fields": 2, "protection": [], "honeypot": False}]}]}
+        r = {x["id"]: x for x in F.form_checks(fm, "vercel", {"https": {"headers": {}}})}
+        self.assertEqual((r["forms-bots"]["ok"], r["forms-bots"]["severity"]), (False, "medium"))
+        r = F.form_checks(fm, "shopify", {})
+        self.assertTrue(r[0]["ok"])
+        fm["pages"][0]["forms"][0]["action"] = "/password"
+        self.assertTrue(F.form_checks(fm, "vercel", {})[0]["ok"])   # a password gate is not a public form
+
+    def test_form_pages_stay_on_site(self):
+        links = ["/contact", "https://other.com/contact", "/about", "/account/login", "/contact/"]
+        self.assertEqual(F.form_pages("https://example.com/", links, "example.com"),
+                         ["https://example.com/contact", "https://example.com/account/login"])
 
 
 class Software(unittest.TestCase):

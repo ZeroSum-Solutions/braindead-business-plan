@@ -154,6 +154,41 @@ try {
     }
     return [...seen.values()].slice(0, 300);
   });
+  // Forms as built (hidden honeypot fields and invisible human checks included) and the page's own links (ZAB-217).
+  // Inputs outside any <form> (script-driven signups) are wrapped so they count as a form too.
+  // Many sites load their human check only once a visitor starts on a form: focus each form's first field like a
+  // visitor would (nothing is typed or sent) and record any check that loads.
+  report.focus_loaded = await page.evaluate(async () => {
+    const CHECK = /challenges\.cloudflare\.com|recaptcha|hcaptcha|friendlycaptcha|altcha/i;
+    const fields = [...document.querySelectorAll("form input:not([type=hidden]), form textarea, input[type=email], textarea")]
+      .filter(i => i.offsetParent !== null).slice(0, 6);
+    for (const f of fields) { try { f.focus(); f.dispatchEvent(new FocusEvent("focusin", { bubbles: true })); } catch (e) {} await new Promise(r => setTimeout(r, 700)); }
+    await new Promise(r => setTimeout(r, 1500));
+    if (document.activeElement) document.activeElement.blur();
+    const hits = performance.getEntriesByType("resource").map(e => e.name).filter(n => CHECK.test(n));
+    for (const s of document.scripts) if (s.src && CHECK.test(s.src)) hits.push(s.src);
+    return [...new Set(hits)].slice(0, 10);
+  });
+  const forms = await page.evaluate(() => {
+    // mark fields people can't see (CSS-hidden, off-screen, zero-size): a filled one means a bot (a honeypot)
+    for (const i of document.querySelectorAll("input:not([type=hidden]), textarea")) {
+      const cs = getComputedStyle(i), r = i.getBoundingClientRect(), box = i.closest("div,p,label,span") || i;
+      const bs = getComputedStyle(box);
+      if (cs.display === "none" || cs.visibility === "hidden" || bs.display === "none" || bs.visibility === "hidden" ||
+          r.width < 2 || r.height < 2 || r.right < 0 || r.left < -500 || +cs.opacity === 0 || +bs.opacity === 0)
+        i.setAttribute("data-zs-unseen", "1");
+    }
+    const parts = [...document.forms].map(f => f.outerHTML.slice(0, 20000));
+    const loose = [...document.querySelectorAll("input[type=email], input[type=password], textarea")].filter(i => !i.form);
+    const boxes = new Set(loose.map(i => i.parentElement?.parentElement?.parentElement || i.parentElement).filter(Boolean));
+    for (const b of boxes) parts.push(`<form data-loose="1">${b.innerHTML.slice(0, 20000)}</form>`);
+    const widgets = [...document.querySelectorAll(".cf-turnstile, .g-recaptcha, .h-captcha, .frc-captcha, [data-sitekey], iframe[src*=challenges], iframe[src*=recaptcha], iframe[src*=hcaptcha]")]
+      .map(w => `<div class="${w.className}" src="${w.src || ""}"></div>`);
+    const links = [...document.querySelectorAll("a[href]")].map(a => a.href).filter(h => h.startsWith(location.origin)).slice(0, 300);
+    return { html: widgets.join("") + parts.join("\n"), links };
+  });
+  report.forms_html = forms.html;
+  report.links = forms.links;
   report.states.push({ label: "default view", how: "load", violations: await axe(page),
                        text_chars: await page.evaluate(() => document.body.innerText.length) });
   const { out, skipped } = await controls(page);

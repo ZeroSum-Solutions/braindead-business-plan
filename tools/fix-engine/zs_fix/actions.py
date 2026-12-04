@@ -130,6 +130,12 @@ def _deep_security(failed, facts, plat):
     if "script-outdated" in failed:
         out.append(_a("sec-script-update", "security", "script-outdated", "Update outdated code libraries",
                       failed["script-outdated"]["detail"], "site-files", "agent_task", {"task": "update each library, then re-test the pages"}))
+    if "forms-bots" in failed:
+        out.append(_a("sec-forms-turnstile", "security", "forms-bots", "Add a human check (Cloudflare Turnstile) to the forms",
+                      failed["forms-bots"]["detail"], "site-files", "agent_task",
+                      {"task": "add the Turnstile widget to each form and verify the token server-side before handling it",
+                       "needs": "the owner's Turnstile site key and secret (owner guide: turnstile-key)",
+                       "pages": [p["url"] for p in (facts.get("forms") or {}).get("pages", []) if p.get("forms")]}))
     if "cms-current" in failed:
         out.append(_a("sec-cms-update", "security", "cms-current", "Update the site software", failed["cms-current"]["detail"],
                       "platform", "agent_task", {"task": "back up, then update core, theme and plugins in the admin"}))

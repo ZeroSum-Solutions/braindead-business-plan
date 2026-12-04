@@ -185,8 +185,8 @@ def collect_rdap(domain, fetch=None):
             "dnssec": bool((d.get("secureDNS") or {}).get("delegationSigned"))}
 
 
-def rendered_scripts(domain, url=None):
-    """Scripts and stylesheets the home page really loads, from the browser pass (tools/fix-engine), or None when
+def rendered_page(url):
+    """The browser pass (tools/fix-engine) on one page: scripts it loads, its forms as built, its links. None when
     there is no browser on this machine. Runs through the public-only proxy; no controls are pressed."""
     import os
     import sys
@@ -196,12 +196,14 @@ def rendered_scripts(domain, url=None):
     from zs_a11y.scan import explore, explore_available
     if not explore_available():
         return None
-    ex = explore(url or f"https://{domain}/", max_states=0)
-    return None if ex.get("error") and not ex.get("scripts") else ex.get("scripts", [])
+    ex = explore(url, max_states=0)
+    return None if ex.get("error") and not ex.get("scripts") else ex
 
 
 def collect_deep(facts, fetch, run=None, rendered=True):
-    """Subdomains, lookalikes, outside scripts, site software and email details (ZAB-203 to 207)."""
+    """Subdomains, lookalikes, outside scripts, site software, email details and form bot protection
+    (ZAB-203 to 207, 217)."""
+    from .forms import collect_forms
     from .mail import collect_mail
     from .software import collect_software
     from .surface import collect_lookalikes, collect_subdomains
@@ -211,9 +213,12 @@ def collect_deep(facts, fetch, run=None, rendered=True):
     facts["mail"] = collect_mail(d, facts["dns"], fetch, run)
     facts["software"] = collect_software(facts["web"], fetch)
     h = facts["web"].get("https", {})
-    if rendered and 200 <= (h.get("status") or 0) < 400:
-        facts["rendered_scripts"] = rendered_scripts(d, h.get("final_url"))
-    if 200 <= (h.get("status") or 0) < 400:
+    live = 200 <= (h.get("status") or 0) < 400
+    home = rendered_page(h.get("final_url") or f"https://{d}/") if rendered and live else None
+    if rendered and live:
+        facts["rendered_scripts"] = home.get("scripts", []) if home else None
+    if live:
+        facts["forms"] = collect_forms(facts["web"], d, fetch, home, rendered_page if (rendered and home) else None)
         from .software import assets, sri_hashes
         facts["sri"] = sri_hashes(assets(h.get("final_url") or f"https://{d}/", h.get("body"), facts.get("rendered_scripts")), d, fetch)
     return facts

@@ -259,7 +259,9 @@ def deep_checks(facts, platform):
     items = None
     if live and h.get("body") is not None and "software" in facts:
         items = assets(h.get("final_url") or f"https://{facts.get('domain')}/", h.get("body"), facts.get("rendered_scripts"))
+    from .forms import form_checks
     return (mail_checks(facts.get("mail"), facts.get("dns", {})) + subdomain_checks(facts.get("subdomains"))
+            + (form_checks(facts.get("forms"), platform, web) if live else [])
             + (script_checks(items, facts.get("domain", "")) if live else [])
             + (software_checks(facts.get("software"), platform) if live and "software" in facts else [])
             + lookalike_checks(facts.get("lookalikes")))
