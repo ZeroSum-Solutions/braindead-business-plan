@@ -1,0 +1,89 @@
+"""Email details (ZAB-207): the full SPF lookup count (includes followed), DKIM key strength, the MTA-STS policy,
+TLS reporting and the DMARC rule for subdomains. DNS lookups plus one fetch of the published MTA-STS policy.
+"""
+import base64
+import re
+
+from .collect import DNSNAME, UA, dig
+
+SPF_LOOKUP = re.compile(r"(?:^|\s)[+~?-]?(include:|a\b|a:|a/|mx\b|mx:|mx/|ptr|exists:|redirect=)", re.I)
+
+
+def spf_lookups(record, run=None, depth=0, seen=None):
+    """DNS lookups receivers spend on an SPF record, includes followed (RFC 7208 caps them at 10)."""
+    seen = seen if seen is not None else set()
+    n = 0
+    for m in SPF_LOOKUP.finditer(record):
+        n += 1
+        if m.group(1).lower() in ("include:", "redirect="):
+            rest = record[m.end():].split()[0] if record[m.end():].split() else ""
+            if depth < 5 and DNSNAME.match(rest.lower()) and rest.lower() not in seen:
+                seen.add(rest.lower())
+                sub = [t for t in dig(rest.lower(), "TXT", run) if t.lower().startswith("v=spf1")]
+                if sub:
+                    n += spf_lookups(sub[0], run, depth + 1, seen)
+    return n
+
+
+def dkim_bits(rec):
+    """Approximate RSA key size from a DKIM record's p= value; 0 for a revoked key, None for non-RSA."""
+    tags = {k.strip().lower(): v.strip() for k, _, v in (p.partition("=") for p in rec.split(";")) if k.strip()}
+    if tags.get("k", "rsa").lower() != "rsa":
+        return None
+    p = re.sub(r"\s", "", tags.get("p", ""))
+    if not p:
+        return 0
+    try:
+        raw = base64.b64decode(p + "=" * (-len(p) % 4))
+    except ValueError:
+        return None
+    # Encoded key sizes: 512-bit ~94 bytes, 768 ~126, 1024 ~162, 2048 ~294, 4096 ~550
+    for limit, bits in ((110, 512), (140, 768), (200, 1024), (400, 2048)):
+        if len(raw) < limit:
+            return bits
+    return 4096
+
+
+def collect_mail(domain, dns, fetch, run=None):
+    out = {}
+    spf = [t for t in dns.get("txt", []) if t.lower().startswith("v=spf1")]
+    if spf:
+        out["spf_lookups"] = spf_lookups(spf[0], run)
+    out["dkim_bits"] = {s: dkim_bits(recs[0]) for s, recs in (dns.get("dkim") or {}).items()}
+    if dns.get("mta_sts"):
+        r = fetch.get(f"https://mta-sts.{domain}/.well-known/mta-sts.txt", ua=UA, accept="text/plain")
+        mode = re.search(r"^mode:\s*(\w+)", r.body or "", re.M | re.I) if r.status == 200 else None
+        out["mta_sts_mode"] = mode.group(1).lower() if mode else f"no policy (status {r.status})"
+    return out
+
+
+def mail_checks(mail, dns):
+    from .checks import _f, dmarc_tags
+    if mail is None:
+        return []
+    out = []
+    if "spf_lookups" in mail:
+        n = mail["spf_lookups"]
+        out.append(_f("spf-depth", "email", "high", n <= 10, "SPF stays within 10 DNS lookups, includes counted",
+                      f"{n} lookups" + (": receivers give up and treat your mail as unverified" if n > 10 else ""), "spf"))
+    weak = {s: b for s, b in mail.get("dkim_bits", {}).items() if b and b < 2048}
+    if mail.get("dkim_bits"):
+        out.append(_f("dkim-strength", "email", "high" if any(b < 1024 for b in weak.values()) else "medium", not weak,
+                      "DKIM keys are 2048-bit or stronger",
+                      "; ".join(f"{s}: about {b}-bit" for s, b in weak.items()) or "all strong", "dkim-rotate"))
+    if "mta_sts_mode" in mail:
+        m = mail["mta_sts_mode"]
+        out.append(_f("mta-sts-policy", "email", "low", m == "enforce", "MTA-STS policy enforces encrypted delivery",
+                      f"mode: {m}" + (" (fine while testing; switch to enforce)" if m == "testing" else ""), "mta-sts"))
+    if dns.get("mx"):
+        out.append(_f("tls-rpt", "email", "info", bool(dns.get("tlsrpt")), "TLS reports (tells you when encrypted delivery fails)",
+                      "set" if dns.get("tlsrpt") else "not set", ""))
+    dm = [d for d in dns.get("dmarc", []) if d.lower().startswith("v=dmarc1")]
+    if dm:
+        t = dmarc_tags(dm[0])
+        p, sp = t.get("p", "").lower(), t.get("sp", "").lower()
+        rank = {"none": 0, "quarantine": 1, "reject": 2}
+        if sp and rank.get(sp, 0) < rank.get(p, 0):
+            out.append(_f("dmarc-sp", "email", "low", False, "Subdomains are as protected as the main domain",
+                          f"p={p} but sp={sp}: fakes from made-up subdomains get through", "dmarc"))
+    return out

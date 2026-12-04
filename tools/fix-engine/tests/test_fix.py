@@ -91,6 +91,22 @@ class Actions(unittest.TestCase):
         self.assertEqual(len({a["id"] for a in acts}), len(acts))
 
 
+
+class DeepSecurity(unittest.TestCase):
+    def test_deep_findings_become_actions(self):
+        from zs_fix.actions import from_security
+        res = {"domain": "example.com", "platform": "vercel", "mail_provider": "google", "findings": [
+            {"id": "sub-takeover", "ok": False, "severity": "high", "detail": "x", "area": "subdomains"},
+            {"id": "script-sri", "ok": False, "severity": "low", "detail": "y", "area": "scripts"},
+            {"id": "dkim-strength", "ok": False, "severity": "medium", "detail": "google: about 1024-bit", "area": "email"}]}
+        facts = {"dns": {"txt": [], "mx": [], "dmarc": []}, "sri": {"https://cdn.jsdelivr.net/npm/a@1.2.3/a.js": "sha384-z"},
+                 "subdomains": {"names": [{"name": "blog.example.com", "cname": "old.github.io", "service": "github.io",
+                                           "unclaimed_page": True}]}}
+        acts = {a["id"]: a for a in from_security(res, facts, "r@x", "s@x")}
+        self.assertEqual(acts["sec-sub-blog-example-com"]["kind"], "dns_delete")
+        self.assertEqual(acts["sec-script-sri"]["change"]["hashes"], facts["sri"])
+        self.assertIn("sec-dkim-rotate", acts)
+
 class HtmlEdit(unittest.TestCase):
     def test_find_ignores_shortened_values_and_keeps_bytes(self):
         hits = htmledit.find(SITE_HTML, '<button type="button" class="mug" data-no="01" aria-label="Mug one…">')

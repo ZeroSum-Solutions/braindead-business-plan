@@ -249,10 +249,28 @@ def pq_checks(pq):
     return out
 
 
+def deep_checks(facts, platform):
+    from .mail import mail_checks
+    from .software import assets, script_checks, software_checks
+    from .surface import lookalike_checks, subdomain_checks
+    web = facts.get("web", {})
+    h = web.get("https", {})
+    live = site_state(web, facts.get("tls", {})) != "none"
+    items = None
+    if live and h.get("body") is not None and "software" in facts:
+        items = assets(h.get("final_url") or f"https://{facts.get('domain')}/", h.get("body"), facts.get("rendered_scripts"))
+    return (mail_checks(facts.get("mail"), facts.get("dns", {})) + subdomain_checks(facts.get("subdomains"))
+            + (script_checks(items, facts.get("domain", "")) if live else [])
+            + (software_checks(facts.get("software"), platform) if live and "software" in facts else [])
+            + lookalike_checks(facts.get("lookalikes")))
+
+
 def run_checks(facts):
     platform = platform_of(facts.get("web", {}))
     fs = email_checks(facts.get("dns", {})) + domain_checks(facts.get("rdap", {}), facts.get("dns", {}), facts.get("collected_on")) \
-        + web_checks(facts.get("web", {}), facts.get("tls", {}), platform) + pq_checks(facts.get("pq"))
+        + web_checks(facts.get("web", {}), facts.get("tls", {}), platform) + pq_checks(facts.get("pq")) + deep_checks(facts, platform)
+    if any(f["id"] == "spf-depth" for f in fs):   # the full count (includes followed) replaces the top-level one
+        fs = [f for f in fs if f["id"] != "spf-lookups"]
     score = max(0, 100 - sum(WEIGHT[f["severity"]] for f in fs if not f["ok"]))
     return {"domain": facts.get("domain"), "date": facts.get("collected_on"), "platform": platform,
             "mail_provider": mail_provider(facts.get("dns", {}).get("mx", [])),

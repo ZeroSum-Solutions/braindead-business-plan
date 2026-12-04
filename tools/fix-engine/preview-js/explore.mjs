@@ -140,12 +140,26 @@ try {
     }
     return groups;
   });
+  // Every script and stylesheet the page really loads, including ones other scripts add later (ZAB-204).
+  report.scripts = await page.evaluate(() => {
+    const seen = new Map();
+    for (const s of document.querySelectorAll("script[src], link[rel~=stylesheet][href]")) {
+      const src = s.src || s.href;
+      if (src) seen.set(src, { src, kind: s.tagName === "SCRIPT" ? "script" : "style", integrity: s.integrity || "", dom: true });
+    }
+    for (const e of performance.getEntriesByType("resource")) {
+      const style = e.initiatorType === "link" && /\.css(\?|$)/.test(e.name);
+      if ((e.initiatorType === "script" || style) && !seen.has(e.name))
+        seen.set(e.name, { src: e.name, kind: e.initiatorType === "script" ? "script" : "style", integrity: "", dom: false });
+    }
+    return [...seen.values()].slice(0, 300);
+  });
   report.states.push({ label: "default view", how: "load", violations: await axe(page),
                        text_chars: await page.evaluate(() => document.body.innerText.length) });
   const { out, skipped } = await controls(page);
   report.controls_skipped = skipped.slice(0, 20);
   await page.close();
-  for (const c of out.slice(0, job.max_states || 8)) {
+  for (const c of out.slice(0, job.max_states ?? 8)) {
     const p = await open();
     try {
       const startUrl = p.url();

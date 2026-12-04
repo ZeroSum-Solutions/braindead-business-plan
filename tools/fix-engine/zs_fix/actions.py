@@ -43,7 +43,7 @@ def from_security(res, facts, report_to, contact):
         spf, why = proposed_spf(facts, res.get("mail_provider", "none"))
         out.append(_a("sec-spf", "security", "spf", "Publish one SPF record", why, "dns", "dns_txt",
                       {"name": d, "value": spf, "replaces": "any existing v=spf1 record"}))
-    if failed.keys() & {"dmarc-present", "dmarc-policy", "dmarc-pct", "dmarc-reports"}:
+    if failed.keys() & {"dmarc-present", "dmarc-policy", "dmarc-pct", "dmarc-reports", "dmarc-sp"}:
         steps, why = proposed_dmarc(facts, report_to)
         out.append(_a("sec-dmarc", "security", "dmarc", "Publish DMARC (in stages)", why, "dns", "dns_txt",
                       {"name": f"_dmarc.{d}", "value": steps[0], "later": steps[1:], "replaces": "any existing v=DMARC1 record"}))
@@ -92,12 +92,47 @@ def from_security(res, facts, report_to, contact):
         out.append(_a("sec-pq", "security", "pq-kex", "Turn on post-quantum key exchange", failed["pq-kex"]["detail"],
                       "platform" if plat in HOSTED or plat in ("vercel", "netlify", "cloudflare-pages") else "agent",
                       "agent_task", {"task": "host setting, or nginx ssl_ecdh_curve X25519MLKEM768:X25519:secp256r1"}))
+    out += _deep_security(failed, facts, plat)
     for i, (step, guide) in enumerate((("Turn on two-step login on the email, registrar, site, payment, bank and social accounts", "two-step-login"),
                                        ("Remove people and apps that no longer need access", "access-review"),
                                        ("Use a password manager", "password-manager"),
                                        ("Check backups and try one restore", "backup-restore")), 1):
         out.append(_a(f"sec-owner-{i}", "security", "owner", step, "only the account owner can do this", "owner", "owner_step",
                       {"guide": guide}))
+    return out
+
+
+def _deep_security(failed, facts, plat):
+    """Actions for subdomains, outside scripts, site software and email details (ZAB-203 to 207)."""
+    out = []
+    for p in (facts.get("subdomains") or {}).get("names", []):
+        if ("sub-takeover" in failed or "sub-dangling" in failed) and (p.get("target_missing") or p.get("unclaimed_page")):
+            out.append(_a("sec-sub-" + re.sub(r"[^a-z0-9-]", "-", p["name"]), "security", "sub-takeover" if p.get("service") else "sub-dangling",
+                          f"Delete the DNS record for {p['name']}", f"it points at {p['cname']}, which no longer exists or is unclaimed",
+                          "dns", "dns_delete", {"name": p["name"], "type": "CNAME", "value": p["cname"],
+                                                "unless": "the service is still used: then reconnect the name in its settings"}))
+    if "spf-depth" in failed:
+        out.append(_a("sec-spf-depth", "security", "spf-depth", "Bring SPF under 10 lookups", failed["spf-depth"]["detail"],
+                      "dns", "agent_task", {"task": "drop senders no longer used, or replace includes with their ip4/ip6 ranges"}))
+    if "dkim-strength" in failed:
+        out.append(_a("sec-dkim-rotate", "security", "dkim-strength", "Switch to a 2048-bit DKIM key", failed["dkim-strength"]["detail"],
+                      "platform", "provider_setting", {"provider": "mail provider", "then": "publish the new key, switch, remove the old"}))
+    if "mta-sts-policy" in failed:
+        out.append(_a("sec-mta-sts", "security", "mta-sts-policy", "Enforce the MTA-STS policy", failed["mta-sts-policy"]["detail"],
+                      "agent", "agent_task", {"task": "set mode: enforce in the mta-sts.txt policy file after two clean weeks of TLS reports"}))
+    if "script-compromised" in failed:
+        out.append(_a("sec-script-hijacked", "security", "script-compromised", "Remove the hijacked script",
+                      failed["script-compromised"]["detail"], "site-files", "agent_task",
+                      {"task": "delete the polyfill.io-family script tag; modern browsers don't need it"}))
+    if "script-sri" in failed:
+        out.append(_a("sec-script-sri", "security", "script-sri", "Pin scripts from public code sites", failed["script-sri"]["detail"],
+                      "site-files", "agent_task", {"task": "add integrity and crossorigin=anonymous to each tag", "hashes": facts.get("sri") or {}}))
+    if "script-outdated" in failed:
+        out.append(_a("sec-script-update", "security", "script-outdated", "Update outdated code libraries",
+                      failed["script-outdated"]["detail"], "site-files", "agent_task", {"task": "update each library, then re-test the pages"}))
+    if "cms-current" in failed:
+        out.append(_a("sec-cms-update", "security", "cms-current", "Update the site software", failed["cms-current"]["detail"],
+                      "platform", "agent_task", {"task": "back up, then update core, theme and plugins in the admin"}))
     return out
 
 

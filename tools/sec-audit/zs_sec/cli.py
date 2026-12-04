@@ -32,6 +32,8 @@ def main(argv=None):
     a.add_argument("--out", help="output folder (default ~/zs-evidence/sec/clients/<domain>/<date>)")
     a.add_argument("--report-to", default="dmarc-reports@REPLACE.example", help="address for DMARC reports in the fix kit")
     a.add_argument("--contact", default="security@REPLACE.example", help="contact address for security.txt")
+    a.add_argument("--quick", action="store_true", help="basics only: skip subdomains, lookalikes, scripts and email details")
+    a.add_argument("--no-browser", action="store_true", help="read scripts from the raw page only (no headless browser)")
     r = sub.add_parser("rerender", help="rebuild audit.md and fix-kit.md from a saved facts.json (no network)")
     r.add_argument("facts")
     r.add_argument("--report-to", default="dmarc-reports@REPLACE.example")
@@ -43,7 +45,7 @@ def main(argv=None):
             domain = clean_domain(args.domain)
         except ValueError as e:
             ap.error(str(e))
-        facts = collect(domain)
+        facts = collect(domain, deep=not args.quick, rendered=not args.no_browser)
         out = args.out or os.path.expanduser(f"~/zs-evidence/sec/clients/{domain}/{facts['collected_on']}")
     else:
         with open(args.facts) as f:

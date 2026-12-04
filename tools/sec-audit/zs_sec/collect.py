@@ -185,10 +185,45 @@ def collect_rdap(domain, fetch=None):
             "dnssec": bool((d.get("secureDNS") or {}).get("delegationSigned"))}
 
 
-def collect(domain, run=None, fetch=None, connect=None):
+def rendered_scripts(domain, url=None):
+    """Scripts and stylesheets the home page really loads, from the browser pass (tools/fix-engine), or None when
+    there is no browser on this machine. Runs through the public-only proxy; no controls are pressed."""
+    import os
+    import sys
+    a11y = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "a11y-audit")
+    if a11y not in sys.path:
+        sys.path.insert(0, a11y)
+    from zs_a11y.scan import explore, explore_available
+    if not explore_available():
+        return None
+    ex = explore(url or f"https://{domain}/", max_states=0)
+    return None if ex.get("error") and not ex.get("scripts") else ex.get("scripts", [])
+
+
+def collect_deep(facts, fetch, run=None, rendered=True):
+    """Subdomains, lookalikes, outside scripts, site software and email details (ZAB-203 to 207)."""
+    from .mail import collect_mail
+    from .software import collect_software
+    from .surface import collect_lookalikes, collect_subdomains
+    d = facts["domain"]
+    facts["subdomains"] = collect_subdomains(d, fetch, run)
+    facts["lookalikes"] = collect_lookalikes(d, run)
+    facts["mail"] = collect_mail(d, facts["dns"], fetch, run)
+    facts["software"] = collect_software(facts["web"], fetch)
+    h = facts["web"].get("https", {})
+    if rendered and 200 <= (h.get("status") or 0) < 400:
+        facts["rendered_scripts"] = rendered_scripts(d, h.get("final_url"))
+    if 200 <= (h.get("status") or 0) < 400:
+        from .software import assets, sri_hashes
+        facts["sri"] = sri_hashes(assets(h.get("final_url") or f"https://{d}/", h.get("body"), facts.get("rendered_scripts")), d, fetch)
+    return facts
+
+
+def collect(domain, run=None, fetch=None, connect=None, deep=True, rendered=True):
     domain = clean_domain(domain)
     fetch = fetch or Fetcher(timeout=15, deadline=30)
-    return {"domain": domain, "collected_on": datetime.now().date().isoformat(),   # local date: matches the folder
-            "dns": collect_dns(domain, run), "tls": collect_tls(domain, connect), "pq": collect_pq(domain),
-            "web": collect_web(domain, fetch),
-            "rdap": collect_rdap(domain, fetch)}
+    facts = {"domain": domain, "collected_on": datetime.now().date().isoformat(),   # local date: matches the folder
+             "dns": collect_dns(domain, run), "tls": collect_tls(domain, connect), "pq": collect_pq(domain),
+             "web": collect_web(domain, fetch),
+             "rdap": collect_rdap(domain, fetch)}
+    return collect_deep(facts, fetch, run, rendered) if deep else facts

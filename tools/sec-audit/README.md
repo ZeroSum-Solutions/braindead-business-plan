@@ -15,6 +15,19 @@ python3 -m zs_sec rerender <out>/facts.json       # rebuild the markdown, no net
   Referrer-Policy, version leaks, cookie flags, mixed content, forms over http, advertised CMS version, security.txt.
 - **Post-quantum readiness:** does the site agree to hybrid ML-KEM key exchange (X25519MLKEM768), and the certificate
   key type and size. Needs OpenSSL 3.5+ (Homebrew); NSA advisory PP-26-4956, 2026-12-02. Nothing is broken today.
+- **Subdomains (ZAB-203):** names from public certificate logs (Cert Spotter, then crt.sh), up to 60 checked in DNS.
+  Flags CNAMEs to services where an abandoned name can be claimed (GitHub Pages, Heroku, S3, Azure, Shopify, …),
+  confirmed by the service's own "unclaimed" page or a target that no longer exists; lists public test/admin sites.
+- **Code from other sites (ZAB-204):** scripts and stylesheets from the raw page and, with the browser pass, the
+  ones scripts add later (ZAB-216). Hijacked hosts (polyfill.io and sister CDNs), public-CDN scripts without an
+  integrity pin (the fix kit gives the sha384 value), outdated jQuery/Bootstrap/AngularJS/Lodash/Moment.
+- **Site software (ZAB-205):** WordPress version against the latest release, plugins seen, unsupported Drupal;
+  hosted platforms (Shopify, Squarespace, Wix, Webflow) update themselves and aren't marked down.
+- **Lookalike domains (ZAB-206):** about 200 typo, lookalike-letter and other-ending names checked in DNS; those
+  registered by others that handle mail are listed. Not scored: the client doesn't control them.
+- **Email details (ZAB-207):** SPF lookups with includes followed, DKIM key size, the MTA-STS policy mode, TLS
+  reports, DMARC `sp=` weaker than `p=`.
+- `--quick` skips the deeper checks; `--no-browser` reads scripts from the raw page only.
 - **Fix kit:** SPF and staged DMARC records, header config for the host (Vercel, Netlify, Apache, nginx; a platform
   limit on Shopify, Squarespace, Wix, Webflow), registrar steps, security.txt, post-quantum steps, and owner steps
   (two-step login, access review, password manager, backups). We never hold passwords.
