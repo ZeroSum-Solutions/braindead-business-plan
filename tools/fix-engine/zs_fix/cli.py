@@ -6,6 +6,8 @@
   apply    plan.json --site DIR                      apply approved file/header changes to a site folder
   verify   --before audit.json --after audit.json    which findings the re-audit no longer shows
   show     plan.json                                 the plan as markdown (what the owner reads)
+  review   plan.json --sec DIR --a11y DIR [--out DIR]  the client review page: audit scores, fix sprint (ZAB-218)
+  decide   plan.json decisions.json                  the owner's Accept / Reject / Redesign choices into the plan
 
 Plans and previews go outside git (default: next to the audit, in the evidence store).
 """
@@ -95,6 +97,15 @@ def main(argv=None):
     f.add_argument("--after", required=True)
     s = sub.add_parser("show")
     s.add_argument("plan")
+    r = sub.add_parser("review")
+    r.add_argument("plan")
+    r.add_argument("--sec", help="security audit folder (audit.json + facts.json)")
+    r.add_argument("--a11y", help="accessibility audit folder (audit.json)")
+    r.add_argument("--preview", help="preview folder (default: next to the plan)")
+    r.add_argument("--out", help="output folder (default: review/ next to the plan)")
+    dd = sub.add_parser("decide")
+    dd.add_argument("plan")
+    dd.add_argument("decisions", help="the JSON the review page's Copy my decisions gives")
     args = ap.parse_args(argv)
 
     if args.cmd == "plan":
@@ -144,6 +155,28 @@ def main(argv=None):
         _save(args.plan, plan)
         done = sum(1 for x in plan["actions"] if x["status"] == "applied")
         print(f"{done} applied; see `show` for the rest", file=sys.stderr)
+        return 0
+    if args.cmd == "review":
+        from .review import write
+        if not (args.sec or args.a11y):
+            ap.error("give --sec and/or --a11y")
+        base = os.path.dirname(os.path.abspath(args.plan))
+        out = args.out or os.path.join(base, "review")
+        if in_git(out if os.path.isdir(out) else os.path.dirname(out)):
+            ap.error("--out is inside a git checkout")
+        sec = {"audit": _load(os.path.join(args.sec, "audit.json")),
+               "facts": _load(os.path.join(args.sec, "facts.json")) if os.path.exists(os.path.join(args.sec, "facts.json")) else {}} if args.sec else None
+        a11y = _load(os.path.join(args.a11y, "audit.json")) if args.a11y else None
+        site = (sec or {}).get("audit", {}).get("domain") or plan.get("site", "")
+        data = write(out, site, plan, args.preview or os.path.join(base, "preview"), sec, a11y)
+        n = sum(len(p["items"]) for p in data["products"])
+        print(f"{site}: {n} changes on the review page -> {os.path.join(out, 'index.html')}", file=sys.stderr)
+        return 0
+    if args.cmd == "decide":
+        from .review import decide
+        counts = decide(plan, _load(args.decisions))
+        _save(args.plan, plan)
+        print(", ".join(f"{v} {k}" for k, v in sorted(counts.items())) or "nothing changed", file=sys.stderr)
         return 0
     if args.cmd == "preview":
         from .preview import previews

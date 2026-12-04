@@ -90,6 +90,35 @@ async function keyFocus(page) {
   }, job.focus);
 }
 
+// The element in its surroundings (ZAB-218): a 640x240 window around it, so the owner sees where it is on the page.
+// "Before" gets a red box around the element, unless the point is keyboard focus (the focus ring is the subject).
+async function contextShot(page, file, target, mark) {
+  const handle = target || (job.focus ? await page.$(job.focus) : null);
+  if (!handle) return false;
+  const { clip, label } = await handle.evaluate((el, mark) => {
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    const r = el.getBoundingClientRect();
+    const w = Math.min(640, innerWidth), h = Math.min(240, innerHeight);
+    const x = Math.max(0, Math.min(innerWidth - w, r.left + r.width / 2 - w / 2));
+    const y = Math.max(0, Math.min(innerHeight - h, r.top + r.height / 2 - h / 2));
+    if (mark) {
+      const d = document.createElement("div");
+      d.id = "__bd_mark";
+      d.style.cssText = `position:absolute;left:${r.left + scrollX - 8}px;top:${r.top + scrollY - 6}px;width:${r.width + 16}px;` +
+        `height:${r.height + 12}px;border:3px solid #e5372a;border-radius:8px;z-index:2147483647;pointer-events:none`;
+      document.body.appendChild(d);
+    }
+    const label = (el.innerText || el.getAttribute("aria-label") || el.value || el.closest("label")?.innerText ||
+      (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)?.innerText) || "").replace(/\s+/g, " ").trim().slice(0, 40);
+    return { clip: { x: x + scrollX, y: y + scrollY, width: w, height: h }, label };
+  }, mark);
+  if (label && !report.label) report.label = label;
+  await new Promise(r => setTimeout(r, 400));
+  await page.screenshot({ path: file, clip });
+  await page.evaluate(() => document.getElementById("__bd_mark")?.remove());
+  return true;
+}
+
 async function shoot(page, file, target) {
   if (job.keyfocus) {
     const clip = await keyFocus(page);
@@ -111,6 +140,9 @@ if (job.probe) {
     await page.goto(job.url, { waitUntil: "domcontentloaded", timeout: 45000 });
     await settle(page);
     if (job.click) { try { const c = await page.$(job.click); if (c) { await c.click({ delay: 20 }); await new Promise(r => setTimeout(r, 1200)); } } catch {} }
+    // scroll it into view first: sections that fade in on scroll ("reveal") are see-through until then (ZAB-218)
+    await page.evaluate(sel => { const el = document.querySelector(sel); if (el) el.scrollIntoView({ block: "center", behavior: "instant" }); }, job.focus);
+    await new Promise(r => setTimeout(r, 1500));
     report.probe = await page.evaluate(sel => {
       const el = [...document.querySelectorAll(sel)][0];
       if (!el) return null;
@@ -128,7 +160,8 @@ if (job.probe) {
 try {
   for (const [size, [w, h]] of Object.entries(job.sizes)) {
     const page = await newPage();
-    await page.setViewport({ width: w, height: h });
+    const wide = size === "desktop" && !job.names_only;
+    await page.setViewport({ width: w, height: h, deviceScaleFactor: wide ? 2 : 1 });
     await page.goto(job.url, { waitUntil: "domcontentloaded", timeout: 45000 });
     await settle(page);
     if (job.click) {   // the element lives in another view of the page (List, a tab, a menu): open it the way a visitor would
@@ -136,7 +169,18 @@ try {
     }
     const before = join(job.out_dir, `${job.prefix}-${size}-before.png`);
     const target = job.names_only ? null : await findTarget(page);
-    if (!job.names_only) await shoot(page, before, target);
+    const ctx = [`${job.prefix}-context-before.png`, `${job.prefix}-context-after.png`];
+    let ctxOk = false;
+    if (wide) {
+      if (job.keyfocus) await keyFocus(page);
+      ctxOk = await contextShot(page, join(job.out_dir, ctx[0]), job.keyfocus ? null : target, !job.keyfocus);
+      if (job.keyfocus) await page.evaluate(() => document.activeElement?.blur());
+    }
+    if (!job.names_only) {
+      if (job.mark_css) await page.addStyleTag({ content: job.mark_css }).catch(() => {});
+      await shoot(page, before, target);
+      if (job.mark_css) await page.evaluate(() => document.querySelectorAll("style").forEach(s => { if (s.textContent.includes("#e5007e")) s.remove(); }));
+    }
     const res = await page.evaluate((css, attrs) => {
       const out = { touched: [], names: [] };
       if (css) {
@@ -163,8 +207,14 @@ try {
       return out;
     }, job.css || "", job.attrs || []);
     await new Promise(r => setTimeout(r, 300));
+    if (wide && ctxOk) {
+      if (job.keyfocus) await keyFocus(page);
+      if (await contextShot(page, join(job.out_dir, ctx[1]), job.keyfocus ? null : target, false)) report.context = ctx;
+      if (job.keyfocus) await page.evaluate(() => document.activeElement?.blur());
+    }
     const after = join(job.out_dir, `${job.prefix}-${size}-after.png`);
     if (!job.names_only) {
+      if (job.mark_css) await page.addStyleTag({ content: job.mark_css }).catch(() => {});
       await shoot(page, after, target);
       report.shots[size] = [`${job.prefix}-${size}-before.png`, `${job.prefix}-${size}-after.png`];
     }

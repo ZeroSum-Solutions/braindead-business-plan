@@ -45,8 +45,8 @@ def job_for(a):
         props = "; ".join(f"{k}: {v} !important" for k, v in ch["props"].items())
         if sel.endswith(":focus-visible"):   # shown with keyboard focus on it, before and after; no marker outline
             return {"css": f"{sel} {{ {props}; }}", "attrs": [], "focus": sel.removesuffix(":focus-visible"), "keyfocus": True}
-        return {"css": f"{sel} {{ {props}; }}\n{sel} {{ outline: 2px dashed #e5007e; outline-offset: 2px; }}", "attrs": [], "focus": sel,
-                "swatch_bg": ch.get("background", "#ffffff")}
+        return {"css": f"{sel} {{ {props}; }}", "mark_css": f"{sel} {{ outline: 2px dashed #e5007e; outline-offset: 2px; }}",
+                "attrs": [], "focus": sel, "swatch_bg": ch.get("background", "#ffffff")}
     if a["kind"] in ("attr_set", "aria_label_match"):
         attrs = []
         for sn in ch.get("snippets") or [ch.get("snippet", "")]:
@@ -99,6 +99,17 @@ def compare_page(rows):
     return "\n".join(out)
 
 
+def least_opacity(real, bg, target, now):
+    """The smallest opacity, in 5% steps above `now`, at which `real` over `bg` reaches `target`: (opacity, ratio) or None."""
+    from . import color
+    for step in range(int(now * 100) // 5 * 5 + 5, 101, 5):
+        o = step / 100
+        r = color.ratio(tuple(c * o + b * (1 - o) for c, b in zip(real, bg)), bg)
+        if r >= target:
+            return o, round(r, 2)
+    return None
+
+
 def refine_contrast(a, probe):
     """Lighthouse reports the colour people see. When the element is faded with opacity, a new colour alone won't
     pass: suggest full opacity first, keeping the site's own colour if that is enough. For an element in a deliberate
@@ -133,12 +144,16 @@ def refine_contrast(a, probe):
     if not real or not bg or probe.get("parentOpacity", 1) < 0.99:
         a["why"] += ". The text is also faded by a parent element's opacity; an agent should check that before changing colours"
         return False
-    r = color.ratio(real, bg)
-    if r >= target:
-        ch["props"] = {"opacity": "1"}
+    found = least_opacity(real, bg, target, probe["opacity"])
+    if found:
+        o, r = found
+        ch["props"] = {"opacity": f"{o:g}"}
+        was = color.parse(ch.get("was") or "") or tuple(c * probe["opacity"] + b * (1 - probe["opacity"]) for c, b in zip(real, bg))
+        keep = ("Showing it at full strength keeps your colour" if o >= 1 else
+                f"Fading it to {round(o * 100)}% instead keeps it quieter than the text around it, in your colour,")
         a["why"] = (f"The text uses your colour {color.hexof(real)} but is faded to {round(probe['opacity'] * 100)}%, so people see "
-                    f"{ch.get('was')} ({round(color.ratio(color.parse(ch.get('was')), bg), 2)}:1; it needs {target}:1). "
-                    f"Showing it at full strength keeps your colour and reaches {round(r, 2)}:1")
+                    f"{color.hexof(tuple(round(c) for c in was))} ({round(color.ratio(was, bg), 2)}:1; it needs {target}:1). "
+                    f"{keep} and reaches {r}:1")
     else:
         new, nr = color.fix(real, bg, target)
         ch["props"] = {"opacity": "1", "color": new}
@@ -179,6 +194,12 @@ def previews(actions, out_dir, run=None):
                 job["click"] = view["path"]
             rep = run_job(job, run)
             a["preview"] = rep.get("shots", {})
+            if rep.get("context"):   # the element in its surroundings, for the client review page (ZAB-218)
+                a["preview_context"] = rep["context"]
+            if rep.get("label"):
+                a["preview_label"] = rep["label"]
+            if rep.get("names"):
+                a["preview_names"] = rep["names"]
             rows.append({"action": a, **rep})
     with open(os.path.join(out_dir, "compare.html"), "w", encoding="utf-8") as f:
         f.write(compare_page(rows))

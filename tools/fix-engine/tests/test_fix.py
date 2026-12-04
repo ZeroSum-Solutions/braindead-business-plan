@@ -245,8 +245,15 @@ class Refine(unittest.TestCase):
     def test_faded_brand_colour_keeps_colour(self):
         a = self.action()
         self.assertTrue(refine_contrast(a, {"color": "rgb(125, 106, 90)", "opacity": 0.5, "parentOpacity": 1}))
-        self.assertEqual(a["change"]["props"], {"opacity": "1"})
-        self.assertIn("full strength", a["why"])
+        self.assertEqual(list(a["change"]["props"]), ["opacity"])
+        self.assertIn("your colour", a["why"])
+
+    def test_faded_dark_link_keeps_some_fade(self):
+        # a dark brown link faded to 55% on purpose: the least fade change that passes, not full strength
+        a = self.action()
+        self.assertTrue(refine_contrast(a, {"color": "rgb(58, 42, 30)", "opacity": 0.55, "parentOpacity": 1}))
+        self.assertEqual(a["change"]["props"], {"opacity": "0.7"})
+        self.assertIn("70%", a["why"])
 
     def test_faded_and_too_light(self):
         a = self.action()

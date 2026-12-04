@@ -7,6 +7,8 @@ applies only what the owner approves. Nothing is a "must": every change starts a
 python3 -m zs_fix plan --sec <sec audit dir> --a11y <a11y audit dir> --out <evidence>/fix/<site>/<date>/plan.json
 python3 -m zs_fix preview plan.json          # live before/after screenshots -> preview/compare.html
 python3 -m zs_fix show plan.json             # the suggestions as the owner reads them
+python3 -m zs_fix review plan.json --sec <sec audit dir> --a11y <a11y audit dir>   # client review page -> review/index.html
+python3 -m zs_fix decide plan.json decisions.json                # the owner's choices from that page into the plan
 python3 -m zs_fix approve plan.json --ids a11y-contrast-0,sec-headers   # or --all [--not-visual-only]
 python3 -m zs_fix apply plan.json --site <site folder>
 python3 -m zs_fix verify --before old/audit.json --after new/audit.json  # after redeploy + re-audit
@@ -26,6 +28,13 @@ python3 -m zs_fix verify --before old/audit.json --after new/audit.json  # after
   element before and after at desktop and phone width. Elements that aren't on screen (hover-only, another view) are
   shown as a copy with their real font and colour on their real background. Spoken-name changes show a table of
   what screen readers say. All browser traffic goes through a local proxy that only connects to public addresses.
-- Plans and previews are written outside git (the evidence store).
+- **Client review page (ZAB-218):** security and accessibility as separate products. Each has an audit view (one
+  score, a plain reason built from what works and what loses points, what we checked, hidden pages listed) and a fix
+  sprint: every change shows the problem on the real site next to the suggested fix (a 640x240 shot of the element
+  in its surroundings; changes nobody sees get a drawn now/suggested panel), sorted **Fix first / Should fix / Nice
+  to have** with the points it's worth, and **Accept / Reject / Redesign** (owner steps: "I'll do this" / "I need
+  help"). The page keeps choices in the browser; "Send my decisions" gives JSON for `decide`, which sets each action
+  to approved, rejected or redesign (with the owner's note). `apply` only ever touches approved actions.
+- Plans, previews and review pages are written outside git (the evidence store).
 
 Tests: `python3 -m unittest discover -s tests`.
