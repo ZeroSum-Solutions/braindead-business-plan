@@ -168,7 +168,7 @@ def explore_available():
     return os.path.exists(os.path.join(FIX_ENGINE, "preview-js", "node_modules", "axe-core"))
 
 
-def explore(url, run=None, max_states=8):
+def explore(url, run=None, max_states=8, keyboard=True):
     """Use the page's own controls (view switches, tabs, expanders) and check each state with axe-core (ZAB-216).
     Runs in headless Chrome through the fix engine's public-only proxy. Returns the explore report or {"error"}."""
     import sys
@@ -182,7 +182,7 @@ def explore(url, run=None, max_states=8):
     run = run or (lambda j: subprocess.run(["node", os.path.join(FIX_ENGINE, "preview-js", "explore.mjs")], input=json.dumps(j),
                                            capture_output=True, text=True, timeout=900))
     with PublicOnlyProxy() as px:
-        p = run({"chrome": cb, "proxy": px.port, "url": url, "max_states": max_states})
+        p = run({"chrome": cb, "proxy": px.port, "url": url, "max_states": max_states, "keyboard": keyboard})
     try:
         return json.loads((p.stdout or "").strip().splitlines()[-1])
     except (ValueError, IndexError):

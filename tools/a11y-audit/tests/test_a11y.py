@@ -231,6 +231,22 @@ class DesignStates(unittest.TestCase):
         self.assertNotIn("color-contrast", {x["rule"] for x in s["issues"]})
 
 
+class Keyboard(unittest.TestCase):
+    """The keyboard-only run (ZAB-211): its findings are scored like axe's and the report says what it did."""
+    def test_keyboard_findings_scored_and_reported(self):
+        ex = {"keyboard": {"stops": 29, "wrapped": True, "trap": "", "skip_link": "Skip to content", "not_judged": 2,
+                           "not_judged_why": ["the area changes by itself (animation)"], "not_judged_widget": ""},
+              "states": [{"label": "default view", "how": "load", "violations": [
+                  {"id": "keyboard-focus-visible", "impact": "serious", "help": "Keyboard focus can't be seen", "tags": ["wcag2aa", "wcag247"],
+                   "count": 1, "states": {"": 1}, "nodes": [{"target": "a.chip", "html": "<a class=chip>", "summary": "", "state": ""}]}]}]}
+        s = summary({"pages": [{"url": "https://s.test/", "static": [], "explore": ex}], "hidden": [], "broken": []})
+        row = [r for r in s["issues"] if r["rule"] == "keyboard-focus-visible"][0]
+        self.assertEqual(row["severity"], "serious")
+        self.assertLess(s["score"], 100)
+        rep = report(s, "s.test", "d")
+        self.assertIn("Keyboard only: 29 Tab stops, went all the way round; no trap; skip link first; 2 focus style(s) not judged", rep)
+
+
 class Escaping(unittest.TestCase):
     def test_page_text_cannot_inject_markdown(self):
         pages = [{"url": "https://s.test/", "static": [{"rule": "img-alt", "severity": "critical", "wcag": "1.1.1", "count": 1,

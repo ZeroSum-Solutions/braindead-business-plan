@@ -3,10 +3,12 @@
 // For the default view and for each built-in control that changes the view on the same page (view switches such as
 // Field/List, tabs, expanders, menus, disclosure buttons), load the page fresh, use the control, and run axe-core
 // (WCAG 2.2 A/AA rules). Never clicks anything that could buy, submit, delete, sign in or out, or leave the page.
-// Prints {states: [{label, how, violations, text_chars}], rendered_html, controls_skipped}.
+// Then a keyboard-only run of the default view (keyboard.mjs, ZAB-211); its findings join the default view's.
+// Prints {states: [{label, how, violations, text_chars}], rendered_html, controls_skipped, keyboard, scripts, forms_html, links}.
 import puppeteer from "puppeteer-core";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { keyboardRun } from "./keyboard.mjs";
 
 const require = createRequire(import.meta.url);
 const AXE = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
@@ -194,6 +196,17 @@ try {
   const { out, skipped } = await controls(page);
   report.controls_skipped = skipped.slice(0, 20);
   await page.close();
+  if (job.keyboard !== false) {   // keyboard run on a fresh load of the default view (ZAB-211)
+    const kp = await open();
+    try {
+      const k = await keyboardRun(kp, job.max_tabs || 60);
+      report.keyboard = k.summary;
+      report.states[0].violations.push(...k.violations);
+    } catch (e) {
+      report.keyboard = { error: String(e && e.message || e).slice(0, 200) };
+    }
+    await kp.close();
+  }
   for (const c of out.slice(0, job.max_states ?? 8)) {
     const p = await open();
     try {

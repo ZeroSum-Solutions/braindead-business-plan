@@ -10,10 +10,13 @@ import re
 from . import htmledit
 
 CSS_FILE = "braindead-fixes.css"
-_COMPOUND = r"(?:[a-zA-Z][a-zA-Z0-9-]*(?:[.#][a-zA-Z_][\w-]*)*|[.#][a-zA-Z_][\w-]*(?:[.#][a-zA-Z_][\w-]*)*)"
-SAFE_SELECTOR = re.compile(rf"^{_COMPOUND}(?:(?: | > ){_COMPOUND}){{0,2}}$")   # up to three plain parts: "button.is-sold span.mug__no"
+_COMPOUND = r"(?:[a-zA-Z][a-zA-Z0-9-]*(?:[.#][a-zA-Z_][\w-]*)*(?:\[type=[a-z]+\])?|[.#][a-zA-Z_][\w-]*(?:[.#][a-zA-Z_][\w-]*)*)"
+# up to three plain parts ("button.is-sold span.mug__no"), optionally styling keyboard focus ("a.chip:focus-visible")
+SAFE_SELECTOR = re.compile(rf"^{_COMPOUND}(?:(?: | > ){_COMPOUND}){{0,2}}(?::focus-visible)?$")
 SAFE_VALUE = {"color": re.compile(r"^#[0-9a-fA-F]{3,8}$"), "opacity": re.compile(r"^(0(\.\d+)?|1(\.0+)?)$"),
-              "background-color": re.compile(r"^#[0-9a-fA-F]{3,8}$")}
+              "background-color": re.compile(r"^#[0-9a-fA-F]{3,8}$"), "outline-color": re.compile(r"^#[0-9a-fA-F]{3,8}$"),
+              "outline-style": re.compile(r"^(solid|dashed|dotted|double)$"), "outline-width": re.compile(r"^[1-4]px$"),
+              "outline-offset": re.compile(r"^-?[0-6]px$")}
 
 
 def css_rule_ok(change):

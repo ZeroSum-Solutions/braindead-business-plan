@@ -107,6 +107,40 @@ class DeepSecurity(unittest.TestCase):
         self.assertEqual(acts["sec-script-sri"]["change"]["hashes"], facts["sri"])
         self.assertIn("sec-dkim-rotate", acts)
 
+
+class KeyboardFocus(unittest.TestCase):
+    def saved(self, shots):
+        return {"pages": [{"url": "https://example.com/", "explore": {"states": [{"label": "default view", "how": "load", "violations": [
+            {"id": "keyboard-focus-visible", "help": "Keyboard focus can't be seen", "nodes": [
+                {"target": "main > a.chip", "html": '<a class="chip" href="x">Current</a>', "summary": "", "shots": shots}]}]}]}}]}
+
+    def test_blending_outline_becomes_previewable_css(self):
+        acts = from_accessibility(self.saved({"blend": True, "outline": "rgb(250, 249, 246)", "behind": "rgb(250, 249, 246)",
+                                              "own": "rgb(58, 42, 30)", "text": "rgb(250, 249, 246)"}))
+        a = [x for x in acts if x["finding"] == "keyboard-focus-visible"][0]
+        self.assertEqual(a["change"]["selector"], "a.chip:focus-visible")
+        self.assertEqual(a["change"]["props"]["outline-color"], "#3a2a1e")   # the chip's own dark fill stands out on cream
+        self.assertTrue(a["visual"])
+        self.assertIn("same colour", a["why"])
+        from zs_fix.apply import css_rule_ok
+        self.assertTrue(css_rule_ok(a["change"]))
+        job = job_for(a)
+        self.assertTrue(job["keyfocus"])
+        self.assertEqual(job["focus"], "a.chip")
+        self.assertNotIn("e5007e", job["css"])   # no marker outline over the outline being shown
+
+    def test_safe_selector_allows_only_trailing_focus_visible(self):
+        from zs_fix.apply import css_rule_ok
+        ok = {"selector": "a.chip:focus-visible", "props": {"outline-color": "#000000"}}
+        self.assertTrue(css_rule_ok(ok))
+        for bad in ("a:focus-visible b", "a:hover", "a.chip:focus-visible:not(x)"):
+            self.assertFalse(css_rule_ok({"selector": bad, "props": {"outline-color": "#000"}}))
+        self.assertFalse(css_rule_ok({"selector": "a", "props": {"outline-width": "20px"}}))
+        self.assertTrue(css_rule_ok({"selector": "input[type=checkbox]:focus-visible", "props": {"outline-color": "#000"}}))
+        self.assertFalse(css_rule_ok({"selector": "input[type='x' i]", "props": {"outline-color": "#000"}}))
+        from zs_fix.actions import pattern_of
+        self.assertEqual(pattern_of('<input type="checkbox" name="join">', "form > input"), "input[type=checkbox]")
+
 class HtmlEdit(unittest.TestCase):
     def test_find_ignores_shortened_values_and_keeps_bytes(self):
         hits = htmledit.find(SITE_HTML, '<button type="button" class="mug" data-no="01" aria-label="Mug one…">')

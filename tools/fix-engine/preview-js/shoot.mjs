@@ -77,7 +77,25 @@ async function findTarget(page) {
   return sw;
 }
 
+async function keyFocus(page) {
+  // keyboard-style focus on the first visible match, so :focus-visible styles show (ZAB-211)
+  await page.keyboard.press("Shift");
+  return page.evaluate(sel => {
+    const el = [...document.querySelectorAll(sel)].find(e => e.getClientRects().length);
+    if (!el) return null;
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    el.focus();
+    const r = el.getBoundingClientRect();
+    return { x: Math.max(0, r.left - 14) + scrollX, y: Math.max(0, r.top - 14) + scrollY, width: r.width + 28, height: r.height + 28 };
+  }, job.focus);
+}
+
 async function shoot(page, file, target) {
+  if (job.keyfocus) {
+    const clip = await keyFocus(page);
+    await new Promise(r => setTimeout(r, 300));
+    if (clip) { await page.screenshot({ path: file, clip }); return true; }
+  }
   if (target) {
     try { await target.screenshot({ path: file }); return true; } catch {}
   }

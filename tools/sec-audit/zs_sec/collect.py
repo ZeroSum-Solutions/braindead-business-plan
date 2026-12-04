@@ -196,7 +196,7 @@ def rendered_page(url):
     from zs_a11y.scan import explore, explore_available
     if not explore_available():
         return None
-    ex = explore(url, max_states=0)
+    ex = explore(url, max_states=0, keyboard=False)
     return None if ex.get("error") and not ex.get("scripts") else ex
 
 

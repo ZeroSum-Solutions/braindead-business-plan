@@ -156,9 +156,37 @@ def pattern_of(snippet, selector):
     tag, attrs = snippet_attrs(snippet or "")
     if tag:
         cls = [c for c in attrs.get("class", "").split() if not c.startswith(("is-", "has-", "js-"))]
-        return tag + (f".{cls[0]}" if cls else "")
+        if cls:
+            return f"{tag}.{cls[0]}"
+        typ = attrs.get("type", "").lower()
+        if tag == "input" and re.fullmatch(r"[a-z]+", typ or ""):   # a bare "input" would mean every field
+            return f"input[type={typ}]"
+        return tag
     last = _last_compound(selector)
     return re.sub(r"\[[^\]]*\]", "", last) or last
+
+
+def focus_outline_color(sh):
+    """An outline colour people can see: the element's own fill when it stands out from what's behind it, else its
+    text colour, else black or white."""
+    behind = color.parse(sh.get("behind") or "") or (255, 255, 255)
+    for c in (sh.get("own"), sh.get("text")):
+        rgb = color.parse(c or "")
+        if rgb and color.ratio(rgb, behind) >= 3:
+            return color.hexof(rgb)
+    return "#000000" if color.ratio((0, 0, 0), behind) >= color.ratio((255, 255, 255), behind) else "#ffffff"
+
+
+def focus_action(n, pattern, g):
+    sh = g["shots"]
+    blends = bool(sh.get("blend"))
+    col = focus_outline_color(sh)
+    return _a(f"a11y-focus-{n}", "accessibility", "keyboard-focus-visible", f"Make keyboard focus visible on {pattern}",
+              ("its focus outline is the same colour as the page behind it" if blends else "nothing changes when it gets keyboard focus")
+              + "; people using a keyboard can't see where they are", "site-files", "css_override",
+              {"selector": f"{pattern}:focus-visible", "props": {"outline-style": "solid", "outline-width": "2px",
+                                                                "outline-offset": "3px", "outline-color": col}},
+              True, sorted(g["pages"])[0])
 
 
 def from_accessibility(saved):
@@ -167,6 +195,7 @@ def from_accessibility(saved):
     contrast = defaultdict(lambda: {"pages": set(), "n": 0})
     names = defaultdict(lambda: {"pages": set(), "snippets": []})
     other = defaultdict(lambda: {"pages": set(), "nodes": [], "title": ""})
+    focus = defaultdict(lambda: {"pages": set()})
     for p in saved.get("pages", []):
         if p.get("error"):
             continue
@@ -179,7 +208,8 @@ def from_accessibility(saved):
             for v in st.get("violations", []):
                 sources.append(({"rule": v["id"], "title": v.get("help", ""), "nodes": [
                     {"selector": n["target"], "snippet": n["html"], "explanation": n.get("summary", ""),
-                     "state": n.get("state", ""), "state_sel": n.get("state_sel", "")} for n in v.get("nodes", [])]}, view))
+                     "state": n.get("state", ""), "state_sel": n.get("state_sel", ""), "shots": n.get("shots")}
+                    for n in v.get("nodes", [])]}, view))
         for f, view in sources:
             for node in f.get("nodes", []):
                 if f["rule"] == "color-contrast":
@@ -200,6 +230,10 @@ def from_accessibility(saved):
                         g["view"] = view
                     if node["snippet"] not in g["snippets"]:
                         g["snippets"].append(node["snippet"])
+                elif f["rule"] == "keyboard-focus-visible" and node.get("shots"):
+                    g = focus[pattern_of(node["snippet"], node["selector"])]
+                    g["pages"].add(url)
+                    g["shots"] = g.get("shots") or node["shots"]
                 elif f["rule"] in ("image-alt", "input-image-alt"):
                     out.append(_a(f"a11y-alt-{len(out)}", "accessibility", f["rule"], "Add alt text",
                                   "screen readers say nothing useful about this image", "site-files", "attr_set",
@@ -231,6 +265,8 @@ def from_accessibility(saved):
                       f"{len(g['snippets'])} element(s): voice-control users say what they see, so the name a screen reader "
                       "announces must start with the words on screen", "site-files", "aria_label_match",
                       {"pattern": pattern, "snippets": g["snippets"], "view": g.get("view")}, True, sorted(g["pages"])[0]))
+    for n, (pattern, g) in enumerate(sorted(focus.items())):
+        out.append(focus_action(n, pattern, g))
     for rule, g in sorted(other.items()):
         out.append(_a(f"a11y-{rule}", "accessibility", rule, g["title"], f"{len(g['nodes'])} element(s) on {len(g['pages'])} page(s)",
                       "agent", "agent_task", {"nodes": g["nodes"][:50], "pages": sorted(g["pages"])}, True, sorted(g["pages"])[0]))

@@ -29,6 +29,11 @@ FIX = {
     "iframe-title": ("screen-reader users", "Give every embedded frame (map, video, booking widget) a title.", ""),
     "frame-title": ("screen-reader users", "Give every iframe a title.", ""),
     "autoplay": ("screen-reader users, people with attention or anxiety conditions", "Don't autoplay sound; if video autoplays, mute it and give a pause control.", ""),
+    "keyboard-focus-visible": ("keyboard users", "Give focused links and buttons an outline in a colour that stands out (:focus-visible).", "The fix kit previews it with focus on the element."),
+    "keyboard-focus-hidden": ("keyboard users", "Keep focused items on screen and out from under fixed bars (scroll-padding, or move the bar).", ""),
+    "keyboard-trap": ("keyboard users", "Let Tab and Shift+Tab move out of this part of the page; only an open dialog may hold focus, and Escape closes it.", ""),
+    "keyboard-tabindex": ("keyboard users", "Remove tabindex values above 0; let the page order set the tab order.", ""),
+    "keyboard-click-only": ("keyboard users", "Make it a real button or link (or add tabindex=\"0\" and Enter/Space handling).", ""),
     "tabindex": ("keyboard users", "Remove tabindex values above 0; let the page order set the tab order.", ""),
     "duplicate-id": ("assistive technology", "Make every id unique on the page.", ""),
     "duplicate-id-aria": ("assistive technology", "ids that labels point to must be unique.", ""),
@@ -196,7 +201,8 @@ def summary(result):
             "design_states": sorted(getattr(merge, "design", {}).values(), key=lambda d: -d["count"]),
             "unseen_states": unseen,
             "explored": [{"url": p["url"], "states": [x["label"] for x in p["explore"].get("states", [])],
-                          "skipped": p["explore"].get("controls_skipped", []), "error": p["explore"].get("error", "")}
+                          "skipped": p["explore"].get("controls_skipped", []), "error": p["explore"].get("error", ""),
+                          "keyboard": p["explore"].get("keyboard") or {}}
                          for p in pages if p.get("explore")],
             "by_severity": {k: sum(1 for r in rows if r["severity"] == k) for k in SEV},
             "errors": [f"{p['url']}: {p['error']}" for p in pages if p.get("error")] +
@@ -229,6 +235,16 @@ def report(s, site, day):
             states = ", ".join(esc(x, 40) for x in e["states"]) or "default view only"
             out.append(f"- {esc(e['url'], 120)}: {states}" + (f" (not pressed: {esc(', '.join(e['skipped']), 120)})" if e["skipped"] else "")
                        + (f" — explore failed: {esc(e['error'], 80)}" if e.get("error") else ""))
+            k = e.get("keyboard") or {}
+            if k.get("stops"):
+                out.append(f"  - Keyboard only: {k['stops']} Tab stops, "
+                           + ("went all the way round" if k.get("wrapped") else "stopped early")
+                           + (f"; focus stuck at {esc(k['trap'], 60)}" if k.get("trap") else "; no trap")
+                           + ("; skip link first" if k.get("skip_link") else "; no skip link")
+                           + (f"; {k['not_judged']} focus style(s) not judged ({esc(', '.join(k.get('not_judged_why', [])), 80)})" if k.get("not_judged") else "")
+                           + (f"; {esc(k['not_judged_widget'], 120)}" if k.get("not_judged_widget") else ""))
+            elif k.get("error"):
+                out.append(f"  - Keyboard run failed: {esc(k['error'], 80)}")
     if s.get("design_states"):
         out += ["", "## Design states (intentional, not scored)", "",
                 "Items the site shows in a deliberate state, such as sold out or disabled, are often faded on purpose. "

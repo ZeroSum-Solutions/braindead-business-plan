@@ -43,6 +43,8 @@ def job_for(a):
             return None
         sel = ch["selector"]
         props = "; ".join(f"{k}: {v} !important" for k, v in ch["props"].items())
+        if sel.endswith(":focus-visible"):   # shown with keyboard focus on it, before and after; no marker outline
+            return {"css": f"{sel} {{ {props}; }}", "attrs": [], "focus": sel.removesuffix(":focus-visible"), "keyfocus": True}
         return {"css": f"{sel} {{ {props}; }}\n{sel} {{ outline: 2px dashed #e5007e; outline-offset: 2px; }}", "attrs": [], "focus": sel,
                 "swatch_bg": ch.get("background", "#ffffff")}
     if a["kind"] in ("attr_set", "aria_label_match"):
