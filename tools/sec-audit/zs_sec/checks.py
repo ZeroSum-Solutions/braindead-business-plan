@@ -205,10 +205,29 @@ def web_checks(web, tls, platform):
     return out
 
 
+def pq_checks(pq):
+    """Post-quantum readiness (NSA advisory PP-26-4956, 2026-12-02). Nothing is broken today; the risk is traffic
+    recorded now and decrypted later, so hybrid key exchange is the first step."""
+    if not pq or pq.get("error") or not pq.get("group"):   # no completed handshake: nothing to judge
+        return [_f("pq-kex", "crypto", "info", False, "Post-quantum key exchange",
+                   (pq or {}).get("error") or "no TLS 1.3 handshake completed", "")]
+    out = [_f("pq-kex", "crypto", "low", pq.get("pq"), "Connections use post-quantum key exchange (X25519MLKEM768)",
+              f"negotiated {pq.get('group') or '?'} over {pq.get('protocol') or '?'}", "pq")]
+    kt, kb = pq.get("key_type"), pq.get("key_bits")
+    if kt == "rsa" and kb:
+        weak = kb < 2048
+        out.append(_f("cert-key", "crypto", "high" if weak else "info", not weak and kb >= 3072,
+                      "Certificate key is RSA 3072+ or ECDSA",
+                      f"RSA {kb}-bit" + ("" if weak else ": fine today; move to ECDSA P-256/P-384 or RSA 3072 at the next renewal"), "pq"))
+    elif kt:
+        out.append(_f("cert-key", "crypto", "info", True, "Certificate key is RSA 3072+ or ECDSA", f"{kt.upper()} {kb or '?'}-bit"))
+    return out
+
+
 def run_checks(facts):
     platform = platform_of(facts.get("web", {}))
     fs = email_checks(facts.get("dns", {})) + domain_checks(facts.get("rdap", {}), facts.get("dns", {}), facts.get("collected_on")) \
-        + web_checks(facts.get("web", {}), facts.get("tls", {}), platform)
+        + web_checks(facts.get("web", {}), facts.get("tls", {}), platform) + pq_checks(facts.get("pq"))
     score = max(0, 100 - sum(WEIGHT[f["severity"]] for f in fs if not f["ok"]))
     return {"domain": facts.get("domain"), "date": facts.get("collected_on"), "platform": platform,
             "mail_provider": mail_provider(facts.get("dns", {}).get("mx", [])),

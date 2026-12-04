@@ -79,7 +79,8 @@ def report(res, facts):
            f"**Score: {res['score']}/100** · platform: {res['platform']} · mail: {res['mail_provider']}", "",
            "## Fix first", ""]
     out += [f"- **{f['severity']}** · {f['title']} — {f['detail']}" for f in fails] or ["- nothing failed"]
-    for area, name in (("email", "Email: can someone send mail as you?"), ("domain", "Domain"), ("web", "Website")):
+    for area, name in (("email", "Email: can someone send mail as you?"), ("domain", "Domain"), ("web", "Website"),
+                       ("crypto", "Post-quantum readiness")):
         out += ["", f"## {name}", "", "| | Check | Result |", "|---|---|---|"]
         for f in (x for x in res["findings"] if x["area"] == area):
             mark = "✅" if f["ok"] else {"high": "🔴", "medium": "🟠", "low": "🟡", "info": "⚪"}[f["severity"]]
@@ -139,6 +140,20 @@ def fixkit(res, facts, report_to="dmarc-reports@REPLACE.example", contact="secur
     if "security-txt" in {f["fix"] for f in res["findings"] if not f["ok"]}:
         out += ["## 4. security.txt", "", f"Serve at `https://{d}/.well-known/security.txt` (text/plain):", "", "```",
                 security_txt(d, contact, today).rstrip(), "```", ""]
+    if "pq" in failed:
+        pqw = {"vercel": "Vercel", "netlify": "Netlify", "shopify": "Shopify", "squarespace": "Squarespace", "wix": "Wix",
+               "webflow": "Webflow", "cloudflare-pages": "Cloudflare"}.get(res["platform"])
+        out += ["## 6. Post-quantum encryption", "",
+                "Nothing is broken today. The NSA's 2026-12-02 advisory asks organisations to move faster because traffic "
+                "recorded now could be decrypted later.", ""]
+        if pqw:
+            out += [f"- {pqw} controls the site's encryption: it turns on post-quantum key exchange for its customers. "
+                    "Nothing to change on the site; re-check after the host announces it.", ""]
+        else:
+            out += ["- Serve the site through a CDN that already offers it (Cloudflare does by default), or on the server "
+                    "use OpenSSL 3.5+ and allow the hybrid group first, for example nginx: "
+                    "`ssl_ecdh_curve X25519MLKEM768:X25519:secp256r1;`", ""]
+        out += ["- At the next certificate renewal, ask for an ECDSA P-256 (or P-384) key, or RSA 3072.", ""]
     if "cms" in failed:
         out += ["## 5. Site software", "", "- Update the CMS, theme and every plugin; remove unused plugins; hide the version tag.", ""]
     out += ["## Owner steps (we guide, the owner does it: we never hold passwords)", "",

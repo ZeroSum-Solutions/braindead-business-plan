@@ -89,6 +89,62 @@ def collect_tls(domain, connect=None, now=None, resolver=resolve):
             "names": [v for k, v in cert.get("subjectAltName", ()) if k == "DNS"]}
 
 
+OPENSSL_CANDIDATES = ("/opt/homebrew/opt/openssl@3/bin/openssl", "/opt/homebrew/bin/openssl", "/usr/local/opt/openssl@3/bin/openssl",
+                      "/usr/local/bin/openssl", "/usr/bin/openssl")
+PQ_GROUP = "X25519MLKEM768"
+
+
+def find_openssl(run=None):
+    """An OpenSSL 3.5 or newer (the first with the ML-KEM hybrid group), or None. macOS's own LibreSSL can't test it."""
+    import os
+    run = run or (lambda cmd: subprocess.run(cmd, capture_output=True, text=True, timeout=10, stdin=subprocess.DEVNULL))
+    for path in OPENSSL_CANDIDATES:
+        if not os.path.exists(path):
+            continue
+        try:
+            v = run([path, "version"]).stdout
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        m = re.match(r"OpenSSL (\d+)\.(\d+)", v)
+        if m and (int(m.group(1)), int(m.group(2))) >= (3, 5):
+            return path
+    return None
+
+
+def parse_s_client(out):
+    g = re.search(r"Negotiated TLS1\.3 group: (\S+)", out)
+    k = re.search(r"Server public key is (\d+) bit", out)
+    sig = re.search(r"Peer signature type: (\S+)", out)
+    proto = re.search(r"^\s*Protocol\s*:\s*(\S+)", out, re.M)
+    sig_s = sig.group(1) if sig else ""
+    return {"group": g.group(1) if g else "", "key_bits": int(k.group(1)) if k else None,
+            "key_type": "ecdsa" if "ecdsa" in sig_s else ("rsa" if "rsa" in sig_s else ("ed25519" if "ed25519" in sig_s else "")),
+            "protocol": proto.group(1) if proto else "", "pq": bool(g and "MLKEM" in g.group(1).upper())}
+
+
+def collect_pq(domain, run=None, resolver=resolve, openssl=None):
+    """Does the site agree to post-quantum hybrid key exchange (X25519MLKEM768) when a client offers it next to the
+    classic groups? One ordinary TLS handshake, to the checked public address."""
+    ok = resolver(f"https://{domain}/")
+    if not ok:
+        return {"error": "no public address"}
+    openssl = openssl or find_openssl()
+    if not openssl:
+        return {"error": "not checked: needs OpenSSL 3.5 or newer on this machine"}
+    run = run or (lambda cmd: subprocess.run(cmd, capture_output=True, text=True, timeout=20, input=""))
+    ip = ok[1]
+    target = f"[{ip}]:443" if ":" in ip else f"{ip}:443"
+    try:
+        p = run([openssl, "s_client", "-connect", target, "-servername", domain,
+                 "-groups", f"{PQ_GROUP}:X25519:secp256r1:secp384r1"])
+    except (OSError, subprocess.TimeoutExpired):
+        return {"error": "handshake timed out"}
+    r = parse_s_client((p.stdout or "") + (p.stderr or ""))
+    if not r["protocol"] and not r["group"]:
+        return {"error": "no TLS handshake"}
+    return r
+
+
 def _page(fetch, url):
     r = fetch.get(url, ua=UA, accept="text/html,*/*")
     return {"status": r.status, "final_url": r.url or url, "headers": r.headers, "body": r.body[:400_000],
@@ -132,5 +188,6 @@ def collect(domain, run=None, fetch=None, connect=None):
     domain = clean_domain(domain)
     fetch = fetch or Fetcher(timeout=15, deadline=30)
     return {"domain": domain, "collected_on": datetime.now().date().isoformat(),   # local date: matches the folder
-            "dns": collect_dns(domain, run), "tls": collect_tls(domain, connect), "web": collect_web(domain, fetch),
+            "dns": collect_dns(domain, run), "tls": collect_tls(domain, connect), "pq": collect_pq(domain),
+            "web": collect_web(domain, fetch),
             "rdap": collect_rdap(domain, fetch)}

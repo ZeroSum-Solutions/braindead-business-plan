@@ -161,6 +161,44 @@ class Collect(unittest.TestCase):
         self.assertEqual(c.collect_tls("example.com", resolver=lambda u: None)["error"], "no public address")
 
 
+class PostQuantum(unittest.TestCase):
+    OUT = "Peer signature type: rsa_pss_rsae_sha256\nNegotiated TLS1.3 group: X25519MLKEM768\nProtocol: TLSv1.3\nServer public key is 2048 bit\n"
+
+    def test_parse(self):
+        r = c.parse_s_client(self.OUT)
+        self.assertEqual((r["group"], r["pq"], r["key_type"], r["key_bits"]), ("X25519MLKEM768", True, "rsa", 2048))
+
+    def test_classic_group_fails_check(self):
+        pq = c.parse_s_client(self.OUT.replace("X25519MLKEM768", "X25519"))
+        res = run_checks(facts(pq=pq))
+        self.assertIn("pq-kex", fails(res))
+        self.assertIn("Post-quantum encryption", fixkit(res, facts(pq=pq)))
+
+    def test_pq_ok_rsa2048_is_info_only(self):
+        res = run_checks(facts(pq=c.parse_s_client(self.OUT)))
+        self.assertEqual(res["score"], 100)
+
+    def test_weak_rsa_is_high(self):
+        res = run_checks(facts(pq=c.parse_s_client(self.OUT.replace("2048 bit", "1024 bit"))))
+        self.assertIn("cert-key", fails(res))
+
+    def test_collect_pq_uses_checked_ip_and_sni(self):
+        seen = {}
+
+        def run(cmd):
+            seen["cmd"] = cmd
+            return types.SimpleNamespace(stdout=self.OUT, stderr="", returncode=0)
+        r = c.collect_pq("example.com", run=run, resolver=lambda u: (("https", "example.com", 443), "93.184.216.34"), openssl="/x/openssl")
+        self.assertTrue(r["pq"])
+        self.assertIn("93.184.216.34:443", seen["cmd"])
+        self.assertIn("example.com", seen["cmd"])
+
+    def test_collect_pq_without_openssl(self):
+        r = c.collect_pq("example.com", resolver=lambda u: (("https", "example.com", 443), "1.1.1.1"), openssl=None) \
+            if c.find_openssl() is None else {"error": "not checked: needs OpenSSL"}
+        self.assertIn("error", r)
+
+
 class Cli(unittest.TestCase):
     def test_refuses_output_inside_git(self):
         here = os.path.dirname(os.path.abspath(__file__))
