@@ -589,12 +589,12 @@ class NavGuard:
     """One grant, one navigation. The first main-frame navigation request is the granted `goto`; from then on every
     main-frame navigation is aborted and counted, except at most MAX_CHALLENGE_NAVS Google JS-check hops: the same host's
     /search with the granted `q` and the same `udm` (other params may differ; a hop that drops or changes the surface is
-    not followed) or its /httpservice/retry/enablejs path. An allowed hop takes its own grant (`regrant`) first.
+    not followed) or its /httpservice/retry/enablejs path. An allowed hop needs its own grant: `regrant()` moves the
+    row to the spare grant it already holds (two are held before each page load) and makes no budget call that waits, so
+    the reload leaves at once (Google answers a reload held between 26 and 39 s, measured 2026-11-28, with a second shell).
 
     The guard closes on the first main-frame request, not when `goto` returns: a JS-check reload that arrives while `goto`
-    is still waiting needs a grant too. When `regrant()` runs inside `goto`, the wait for the grant can be 24 to 39 s
-    against the 30 s navigation timeout, so the row may end `incomplete`; it never ends with a request that has no grant.
-    HTTP 30x hops inside one request are not visible to routing and are not handled here."""
+    is still waiting needs a grant too. A row never ends with a request that has no grant. HTTP 30x hops inside one request are not visible to routing and are not handled here."""
 
     def __init__(self, ctx, page, url="", regrant=lambda: True):
         self.open, self.blocked, self.extra = True, 0, 0
@@ -1075,6 +1075,7 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
         loud(f"resume state unreadable, nothing taken: {e}")
         return EX_FAIL
     unscored, token, closed, close_ok, write_failed = {}, None, [True], [True], [False]   # unscored: per surface
+    spare = None   # the second open grant of a row: it pays for a JS-check reload, or closes unused as `error`
 
     def flush(s):
         doc = {"date": date, "engine": s,
@@ -1083,44 +1084,57 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                "results": by_surface[s]}
         run.write(f"raw/{s}-run{run_no}.json", (json.dumps(doc, indent=1) + "\n").encode())
 
+    def close_spare():
+        """Close the spare grant as `error` (it paid for no page load). Idempotent."""
+        nonlocal spare
+        with sigterm_blocked():
+            old, spare = spare, None
+            if old is not None and not finish(old, "error"):
+                close_ok[0] = False
+
     def close(state):
-        """Close the open grant once, with the outcome of this state."""
+        """Close the open grant once, with the outcome of this state, and the spare (if no reload used it) as `error`."""
         if closed[0] or token is None:
             return
         closed[0] = True
         with sigterm_blocked():
             if not finish(token, budget_outcome(state)):
                 close_ok[0] = False
+            close_spare()
         LOCK.release()
 
     stop_flag = [None]
 
     def regrant():
-        """A JS-check reload is a second request to Google: it needs its own grant. The first grant closes as an
-        error; the new one is taken under the same lock and cool-down check. False means no reload."""
-        nonlocal token
+        """A JS-check reload is a second request to Google: it needs its own grant, and it must go out at once (Google's
+        shell gives the reload only a short window: between 26 and 39 s, measured 2026-11-28). So the grant is already
+        held: the row took two before its page load. This makes NO budget call that can wait: the first grant closes as
+        an error and the spare becomes the open grant. The cool-down check (one `status` call) stays. False means no
+        reload: no spare is held, the row's grant is already closed, or the cool-down is active."""
+        nonlocal token, spare
         try:
             with sigterm_blocked():
-                if token is None or closed[0]:
+                if token is None or closed[0] or spare is None:
                     return False
                 closed[0] = True
                 old, token = token, None
+                new, spare = spare, None
                 if not finish(old, "error"):
                     close_ok[0] = False
                     stop_flag[0] = "fail"
-                    return False
-                new = take(job["job_id"], job["priority"])
-                if new is None:
-                    stop_flag[0] = "stop"
+                    if not finish(new, "error"):
+                        close_ok[0] = False
                     return False
                 try:
                     cooling = cooldown_active()
                 except BudgetError:
-                    finish(new, "error")
+                    if not finish(new, "error"):
+                        close_ok[0] = False
                     stop_flag[0] = "fail"
                     return False
                 if cooling:
-                    finish(new, "error")
+                    if not finish(new, "error"):
+                        close_ok[0] = False
                     stop_flag[0] = "stop"
                     return False
                 token = new
@@ -1143,7 +1157,7 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                 except OSError as e:
                     print(f"capture lock unavailable: {e}", file=out)
                     return EX_FAIL
-                with sigterm_blocked():   # a grant and its "open" flag change hands together
+                with sigterm_blocked():   # two grants and their "open" flag change hands together
                     try:
                         token = take(job["job_id"], job["priority"])
                     except BudgetError as e:
@@ -1153,8 +1167,22 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                         print("budget refused; job stopped, stays queued", file=out)
                         return EX_STOP
                     closed[0], close_ok[0] = False, True
-                try:   # a cool-down that started after the grant was queued: do not query. The budget has no "not run"
-                    cooling = cooldown_active()   # outcome, so the grant closes as `error` (it still counts as used).
+                    # The spare is taken before the page load: the JS-check reload then goes out at once, with no
+                    # budget wait between the shell and its reload. A refused or failed spare ends the row unqueried.
+                    try:
+                        spare = take(job["job_id"], job["priority"])
+                    except BudgetError as e:
+                        close("error")
+                        token = None
+                        print(f"budget error: {e}", file=out)
+                        return EX_FAIL
+                    if spare is None:
+                        close("error")
+                        token = None
+                        print("budget refused the second grant; no query sent; job stopped, stays queued", file=out)
+                        return EX_FAIL if not close_ok[0] else EX_STOP
+                try:   # a cool-down that started after the grants were queued: do not query. The budget has no "not run"
+                    cooling = cooldown_active()   # outcome, so both grants close as `error` (they still count as used).
                 except BudgetError as e:
                     close("error")
                     token = None
@@ -1163,8 +1191,8 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                 if cooling:
                     close("error")
                     token = None
-                    print("cool-down is active after the grant; no query sent; job stopped", file=out)
-                    return EX_STOP
+                    print("cool-down is active after the grants; no query sent; job stopped", file=out)
+                    return EX_FAIL if not close_ok[0] else EX_STOP
                 t0 = time.monotonic()
                 names = {"full": f"shots/{s}-run{run_no}/{pid}.full.png", "crop": f"shots/{s}-run{run_no}/{pid}.crop.png",
                          "html": f"raw/{s}-run{run_no}/{pid}.html"}
@@ -1173,6 +1201,7 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                 except Exception as e:  # any other error: an unscored row
                     row = failed_row(e, t0)
                 close(row["state"])   # no-op when capture_one already closed it
+                close_spare()   # and no spare outlives its row, whichever path the row took
                 row.update({"id": p["id"], "q": p["q"]})
                 by_surface[s] = [r for r in by_surface[s] if str(r.get("id")) != pid] + [row]
                 errs = []
@@ -1204,6 +1233,9 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
         if token and not closed[0]:
             closed[0] = True
             finish(token, "error")
+        if spare is not None:
+            old, spare = spare, None
+            finish(old, "error")
         return EX_FAIL
     return EX_FAIL if write_failed[0] else EX_OK
 

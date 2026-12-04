@@ -30,6 +30,9 @@ _spec.loader.exec_module(gc)
 
 class Handler(http.server.BaseHTTPRequestHandler):
     log = []   # (path, cookie header)
+    times = []   # wall-clock time of each /search request
+    first_t = [0.0]   # when the first request of a "reloadwin" query arrived
+    window = 1.5   # seconds a "reloadwin" reload may arrive after the first request and still get the real page
 
     def do_GET(self):
         from urllib.parse import urlsplit, parse_qs
@@ -37,6 +40,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         q = (parse_qs(u.query).get("q") or [""])[0]
         if u.path == "/search":
             Handler.log.append((self.path, self.headers.get("Cookie")))
+            Handler.times.append(time.time())
         if "sei=" in u.query and "jsreload" in q:
             q = ""   # the reload after the JS check is a normal results page
         status, name = 200, ("mode.html" if "udm=50" in self.path else "overview.html")
@@ -65,6 +69,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if "reloadstatus" in q:   # a JS-check shell with 200, then a reload that answers with an error status
             name, status = (("mode_generic_error.html", 429 if "429" in q else 503) if "sei=" in u.query
                             else ("jscheck_shell.html", 200))
+        if "reloadwin" in q:   # Google answers a reload that is held too long with a second shell
+            if "sei=" not in u.query:
+                Handler.first_t[0] = time.time()
+                name = "jscheck_shell.html"
+            else:
+                name = "overview.html" if time.time() - Handler.first_t[0] <= Handler.window else "jscheck_shell.html"
         if "reloaddropudm" in q and "sei=" not in u.query:   # the shell's reload goes to a URL without udm=50
             name = "jscheck_shell_dropudm.html"
         if "ovonly" in q and "udm=50" not in self.path:
@@ -500,7 +510,7 @@ class PureTests(unittest.TestCase):
                         mock.patch.object(gc, "capture_one") as cap, mock.patch.object(gc.sys, "stderr", mock.MagicMock()):
                     self.assertEqual(gc.run_job(job, run, None, "http://127.0.0.1:1/search"), code)
                 cap.assert_not_called()   # never reached the page
-                self.assertEqual(calls, ["status", "done"])   # the grant is closed, as `error` (the budget has no "not run")
+                self.assertEqual(calls, ["status", "done", "done"])   # both grants (page and spare) close as `error`
 
     def test_related_results_control_is_not_an_expander(self):
         self.assertIn('not([aria-label*="related" i])', gc.SHOW_ALL)
@@ -528,6 +538,7 @@ class BrowserTests(unittest.TestCase):
 
     def setUp(self):
         Handler.log = []
+        Handler.times = []
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         t = Path(self.tmp.name).resolve()
@@ -583,7 +594,7 @@ class BrowserTests(unittest.TestCase):
             self.assertTrue((run.path / rel).is_file(), rel)
         self.assertEqual(evidence.Run(run.path, evidence.root(self.ev)).seal()["sealed"], True)
         self.assertEqual(evidence.verify(run.path, evidence.root(self.ev)), [])
-        self.assertEqual(self.status()["used"], 1)
+        self.assertEqual(self.status()["used"], 2)
 
     def test_captcha_page_trips_budget_and_exits_75(self):
         r, run = self.capture(["captcha please", "second query"])
@@ -593,7 +604,7 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(len(self.raw(run)["results"]), 1)   # the queue stopped
         st = self.status()
         self.assertIsNotNone(st["cooldown_until"])
-        self.assertEqual(st["used"], 1)
+        self.assertEqual(st["used"], 2)
         self.assertEqual(len(Handler.log), 1)
         r2, _ = self.capture(["after cooldown"])   # the budget now refuses: exit 75, no request
         self.assertEqual(r2.returncode, 75)
@@ -604,7 +615,7 @@ class BrowserTests(unittest.TestCase):
         r, run = self.capture(["cookie one", "cookie two"])
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual([c for _, c in Handler.log], [None, None])
-        self.assertEqual(self.status()["used"], 2)
+        self.assertEqual(self.status()["used"], 4)
 
     def test_no_overview_and_failed_expand_states(self):
         r, run = self.capture(["nooverview here"])
@@ -667,7 +678,7 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual([x["state"] for x in rows], ["blocked"])
         self.assertIn("jsshell", rows[0]["url"])
         self.assertEqual(len(Handler.log), 2)   # the page and one allowed reload; nothing more
-        self.assertEqual(self.status()["used"], 2)   # one grant per request
+        self.assertEqual(self.status()["used"], 2)   # the page and the reload: the row's two grants
         self.assertIsNone(self.status()["cooldown_until"])
         obs = evidence.read_lines(run.path / evidence.OBS)
         self.assertEqual([(o["state"], "jsshell" in o["url"]) for o in obs], [("blocked", True)])
@@ -677,7 +688,7 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(r.returncode, 75, r.stderr)
         self.assertEqual([x["state"] for x in self.raw(run)["results"]], ["blocked"])
         self.assertEqual(len(Handler.log), 1)
-        self.assertEqual(self.status()["used"], 1)
+        self.assertEqual(self.status()["used"], 2)
         self.assertIsNone(self.status()["cooldown_until"])
 
     def test_zab167_two_incomplete_overviews_stop_a_two_surface_job(self):
@@ -687,7 +698,7 @@ class BrowserTests(unittest.TestCase):
         self.assertIn("two unscored google_ai_overview rows in a row", r.stderr)
         self.assertEqual([x["state"] for x in self.raw(run)["results"]], ["incomplete", "incomplete"])
         self.assertEqual([x["state"] for x in self.raw(run, "google_ai_mode")["results"]], ["answer", "answer"][:1] + [])
-        self.assertEqual(self.status()["used"], 3)   # O a, M a, O b; the third prompt never takes a grant
+        self.assertEqual(self.status()["used"], 6)   # O a, M a, O b at two grants each; the third prompt never takes a grant
 
     def test_zab167_unbound_flag_flip_without_growth_is_failed(self):
         r, run = self.capture(["decoyonly here"])
@@ -728,7 +739,7 @@ class BrowserTests(unittest.TestCase):
         r, run = self.capture(["blankpage here"])
         row = self.raw(run)["results"][0]
         self.assertEqual((row["state"], row.get("tag")), ("incomplete", "no_results"))
-        self.assertEqual(self.status()["used"], 1)
+        self.assertEqual(self.status()["used"], 2)
         obs = evidence.read_lines(run.path / evidence.OBS)
         self.assertEqual([o["state"] for o in obs], ["incomplete"])
 
@@ -741,7 +752,7 @@ class BrowserTests(unittest.TestCase):
         r, run = self.capture(["blankpage a", "blankpage b", "blankpage c"])
         self.assertEqual(r.returncode, 1, r.stderr)
         self.assertEqual([x["state"] for x in self.raw(run)["results"]], ["incomplete", "incomplete"])
-        self.assertEqual(self.status()["used"], 2)   # the third prompt never takes a grant
+        self.assertEqual(self.status()["used"], 4)   # the third prompt never takes a grant
 
     def test_zab167_zero_result_site_page_is_no_ai_overview_only_with_a_serp_container(self):
         r, run = self.capture(["zeroresults here"])
@@ -754,9 +765,9 @@ class BrowserTests(unittest.TestCase):
         r, run = self.capture(["pottery a", "pottery b", "pottery c"], cell=cell, ids=["a", "b", "c"])
         self.assertEqual(r.returncode, 1, r.stderr)
         self.assertEqual([x["state"] for x in self.raw(run)["results"]], ["location_mismatch", "location_mismatch"])
-        self.assertEqual(self.status()["used"], 2)
+        self.assertEqual(self.status()["used"], 4)
         r, run = self.capture(["pottery a", "pottery b", "pottery c"], cell=cell, ids=["a", "b", "c"], run=run)   # resume
-        self.assertEqual(self.status()["used"], 3)   # only the third prompt runs; the two scored rows are skipped
+        self.assertEqual(self.status()["used"], 6)   # only the third prompt runs (two grants); the two scored rows are skipped
         self.assertEqual(len(self.raw(run)["results"]), 3)
 
     def test_zab167_reload_503_is_blocked_even_if_first_response_was_200(self):
@@ -778,7 +789,88 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(r.returncode, 75, r.stderr)
         self.assertEqual([x["state"] for x in self.raw(run, "google_ai_mode")["results"]], ["blocked"])
         self.assertEqual(len(Handler.log), 1)   # the reload never reached the server
-        self.assertEqual(self.status()["used"], 1)   # and took no grant
+        self.assertEqual(self.status()["used"], 2)   # the row's two grants; the dropped reload took no third
+
+    def fake_budget(self, **env):
+        """The env that points the run at the fake budget (every call logged with times); returns (env, ledger function)."""
+        log = self.t / "fake-budget.log"
+        e = dict(env, ZS_GOOGLE_BUDGET_BIN=str(FIX / "fake_budget.py"), FAKE_BUDGET_LOG=str(log))
+
+        def ledger():
+            return [json.loads(x) for x in log.read_text().splitlines()] if log.exists() else []
+        return e, ledger
+
+    @staticmethod
+    def closes(ledger):
+        return [(e["token"], e["outcome"]) for e in ledger if e["cmd"] == "done"]
+
+    def test_zab174_a_reload_held_by_the_budget_wait_no_longer_gets_a_second_shell(self):
+        # The fake budget makes each take slow (3 s); the server gives the reload the real page only within 1.5 s of the
+        # first request. Both grants are taken before the page load, so the reload goes out at once.
+        env, ledger = self.fake_budget(FAKE_BUDGET_TAKE_SLEEP="3", ZS_CAPTURE_MAX_WAIT_S="20")
+        r, run = self.capture(["reloadwin pottery"], env=env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.raw(run)["results"][0]["state"], "answer")
+        self.assertEqual(len(Handler.log), 2)
+        self.assertEqual([e["token"] for e in ledger() if e["cmd"] == "take"], ["t1", "t2"])   # exactly two takes
+        self.assertEqual(self.closes(ledger()), [("t1", "error"), ("t2", "ok")])   # the reload's grant takes the outcome
+
+    def test_zab174_both_takes_end_before_the_first_request_and_none_runs_after(self):
+        env, ledger = self.fake_budget(FAKE_BUDGET_TAKE_SLEEP="0.3", ZS_CAPTURE_MAX_WAIT_S="20")
+        r, run = self.capture(["jsreload pottery"], env=env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        takes = [e for e in ledger() if e["cmd"] == "take"]
+        self.assertEqual(len(takes), 2)
+        self.assertEqual(len(Handler.times), 2)
+        self.assertTrue(all(t["end"] < Handler.times[0] for t in takes), (takes, Handler.times))
+        self.assertEqual([e["cmd"] for e in ledger() if e["start"] > Handler.times[0] and e["cmd"] == "take"], [])
+
+    def test_zab174_no_reload_costs_two_grants_and_the_spare_closes_as_error(self):
+        env, ledger = self.fake_budget()
+        r, run = self.capture(["pottery classes"], env=env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(len(Handler.log), 1)
+        self.assertEqual(self.raw(run)["results"][0]["state"], "answer")
+        self.assertEqual(len([e for e in ledger() if e["cmd"] == "take"]), 2)
+        self.assertEqual(sorted(self.closes(ledger())), [("t1", "ok"), ("t2", "error")])   # every grant closed
+
+    def test_zab174_a_refused_second_grant_sends_no_query_and_writes_no_row(self):
+        env, ledger = self.fake_budget(FAKE_BUDGET_TAKE_EXIT_AT="2:75")
+        r, run = self.capture(["pottery a", "pottery b"], env=env)
+        self.assertEqual(r.returncode, 75, r.stderr)
+        self.assertEqual(Handler.log, [])
+        self.assertFalse((run.path / "raw" / "google_ai_overview-run1.json").exists())
+        self.assertEqual(evidence.read_lines(run.path / evidence.OBS), [])
+        self.assertEqual(self.closes(ledger()), [("t1", "error")])
+
+    def test_zab174_a_failed_second_grant_closes_the_first_and_exits_1(self):
+        env, ledger = self.fake_budget(FAKE_BUDGET_TAKE_EXIT_AT="2:3")
+        r, run = self.capture(["pottery a"], env=env)
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertEqual(Handler.log, [])
+        self.assertEqual(self.closes(ledger()), [("t1", "error")])
+
+    def test_zab174_a_cooldown_after_the_takes_closes_both_grants_as_error(self):
+        env, ledger = self.fake_budget(FAKE_BUDGET_COOLDOWN="1")
+        r, run = self.capture(["pottery a"], env=env)
+        self.assertEqual(r.returncode, 75, r.stderr)
+        self.assertEqual(Handler.log, [])
+        self.assertEqual(sorted(self.closes(ledger())), [("t1", "error"), ("t2", "error")])
+
+    def test_zab174_sigterm_while_both_grants_are_held_closes_both(self):
+        env, ledger = self.fake_budget(FAKE_BUDGET_SIGTERM_ON_STATUS="1")
+        r, run = self.capture(["pottery a"], env=env)
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertEqual(Handler.log, [])
+        self.assertEqual(sorted(self.closes(ledger())), [("t1", "error"), ("t2", "error")])
+
+    def test_zab174_a_third_navigation_in_one_row_is_aborted_and_takes_no_grant(self):
+        env, ledger = self.fake_budget(ZS_CAPTURE_MAX_WAIT_S="6")
+        r, run = self.capture(["jschain"], env=env)
+        self.assertEqual(r.returncode, 75, r.stderr)
+        self.assertEqual(len(Handler.log), 2)   # the page and one allowed reload; the third hop never left
+        self.assertEqual(len([e for e in ledger() if e["cmd"] == "take"]), 2)   # and no third grant was taken
+        self.assertEqual(sorted(self.closes(ledger())), [("t1", "error"), ("t2", "error")])   # a blocked row closes as an error
 
     def test_consent_wall_is_not_clicked_through_and_two_stop(self):
         r, run = self.capture(["consent one", "consent two", "consent three"])
@@ -793,7 +885,7 @@ class BrowserTests(unittest.TestCase):
     def test_two_surfaces_take_two_grants(self):
         r, run = self.capture(["pottery"], surfaces=("google_ai_overview", "google_ai_mode"))
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(self.status()["used"], 2)
+        self.assertEqual(self.status()["used"], 4)
         self.assertTrue((run.path / "raw" / "google_ai_mode-run1.json").is_file())
         self.assertEqual(["udm=50" in p for p, _ in Handler.log], [False, True])
         self.assertEqual(self.raw(run, "google_ai_mode")["results"][0]["state"], "answer")   # main-col answer
@@ -863,7 +955,7 @@ class BrowserTests(unittest.TestCase):
         st = self.status()
         self.assertEqual(sum(st["captcha_per_day"].values()), 1)
         self.assertEqual(len(alerts.read_text().strip().splitlines()), 1)
-        self.assertEqual(st["used"], 1)
+        self.assertEqual(st["used"], 2)
 
     def test_write_failure_after_captcha_still_exits_75_with_grant_closed(self):
         run = evidence.open_run("prospects", "smoke-cell", "2026-12-01", self.ev)
@@ -891,7 +983,7 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.raw(run)["results"][0]["state"], "answer")
         self.assertEqual(len(Handler.log), 2)
-        self.assertEqual(self.status()["used"], 2)   # the reload is a second request: it took its own grant
+        self.assertEqual(self.status()["used"], 2)   # the reload is a second request: the row's spare grant paid for it
 
     def test_js_check_reload_to_other_query_host_or_third_hop_is_aborted(self):
         for q, n in (("jsotherq", 1), ("jsotherhost", 1), ("jschain", 2)):
@@ -935,7 +1027,7 @@ class BrowserTests(unittest.TestCase):
         r, run = self.capture(["pottery a", "pottery b", "pottery c"], ids=["a", "b", "c"], run=run)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(len(Handler.log), 3)   # only c was fetched
-        self.assertEqual(self.status()["used"], 3)
+        self.assertEqual(self.status()["used"], 6)
         self.assertEqual([x["id"] for x in self.raw(run)["results"]], ["a", "b", "c"])
 
     def test_invalid_job_spends_no_grant(self):
@@ -974,7 +1066,7 @@ class BrowserTests(unittest.TestCase):
                 mock.patch.object(gc.sys, "stderr", mock.MagicMock()):
             code = gc.run_job(job, evidence.Run(run.path, evidence.root(self.ev)), None, "http://127.0.0.1:1/search")
         self.assertEqual(code, 75)
-        self.assertEqual(self.status()["used"], 1)
+        self.assertEqual(self.status()["used"], 2)
         self.assertIsNone(self.status()["cooldown_until"])
 
     def test_non_loopback_search_url_is_a_usage_error(self):
