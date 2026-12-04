@@ -146,10 +146,35 @@ class _Scan(HTMLParser):
             self.generator = a.get("content", "")[:80]
 
 
+GATE_BODY = re.compile(r"enter (the )?store using password|this (site|store|page) is password[- ]protected|"
+                       r"sqs-lock|password-protected|coming soon.{0,40}password|<form[^>]+/password", re.I)
+
+
+def site_state(web, tls):
+    """'live', 'password' (deliberately closed behind a password page) or 'none' (no website served yet)."""
+    h = web.get("https", {})
+    st = h.get("status") or 0
+    https_up = 200 <= st < 400 and not tls.get("error")
+    http_up = (web.get("http", {}).get("status") or 0) in (200, 301, 302, 307, 308)
+    if not https_up and not http_up:
+        return "none"
+    final = (h.get("final_url") or "").lower()
+    if st == 401 or "/password" in final or GATE_BODY.search((h.get("body") or "")[:200_000]):
+        return "password"
+    return "live"
+
+
 def web_checks(web, tls, platform):
     out = []
     h = web.get("https", {})
     hd = h.get("headers") or {}
+    state = site_state(web, tls)
+    if state == "none":   # nothing served yet (a new domain, a parked name): there is no website to judge
+        return [_f("not-live", "web", "info", False, "No live website at this domain yet: website checks not scored",
+                   f"https: {tls.get('error') or 'status ' + str(h.get('status'))}; http: status {web.get('http', {}).get('status')}", "")]
+    if state == "password":
+        out.append(_f("password-gate", "web", "info", True, "Site is closed behind a password page (intentional)",
+                      "only the public parts are checked; check again when it opens", ""))
     up = 200 <= (h.get("status") or 0) < 400
     out.append(_f("https", "web", "high", up and not tls.get("error"), "Site loads over HTTPS with a trusted certificate",
                   tls.get("error") or f"status {h.get('status')}", "https"))
@@ -231,4 +256,5 @@ def run_checks(facts):
     score = max(0, 100 - sum(WEIGHT[f["severity"]] for f in fs if not f["ok"]))
     return {"domain": facts.get("domain"), "date": facts.get("collected_on"), "platform": platform,
             "mail_provider": mail_provider(facts.get("dns", {}).get("mx", [])),
-            "headers_settable": HEADER_CONTROL.get(platform, True), "score": score, "findings": fs}
+            "headers_settable": HEADER_CONTROL.get(platform, True), "score": score, "findings": fs,
+            "site_state": site_state(facts.get("web", {}), facts.get("tls", {}))}

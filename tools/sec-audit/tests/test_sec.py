@@ -99,6 +99,34 @@ class Checks(unittest.TestCase):
         run_checks(facts(web=w))
 
 
+class SiteState(unittest.TestCase):
+    def test_no_website_is_not_scored(self):
+        w = {"http": {"status": 404, "location": ""}, "https": {"status": 0, "headers": {}, "body": ""}, "security_txt": {"status": 0}}
+        r = run_checks(facts(web=w, tls={"error": "no TLS on 443 (SSLEOFError)"}))
+        self.assertEqual(r["site_state"], "none")
+        self.assertFalse({"https", "http-redirect", "hsts"} & fails(r))
+        self.assertEqual(r["score"], 100)
+        self.assertIn("Intentional or not live", report(r, facts()))
+
+    def test_password_page_is_noted_and_rest_checked(self):
+        w = facts()["web"] | {"https": {"status": 200, "final_url": "https://example.com/password", "headers": {}, "body": ""}}
+        r = run_checks(facts(web=w))
+        self.assertEqual(r["site_state"], "password")
+        self.assertIn("password-gate", {f["id"] for f in r["findings"]})
+        self.assertIn("hsts", fails(r))
+
+    def test_broken_https_on_live_http_site_still_fails(self):
+        w = {"http": {"status": 200, "location": ""}, "https": {"status": 0, "headers": {}, "body": ""}, "security_txt": {"status": 0}}
+        r = run_checks(facts(web=w, tls={"error": "certificate not trusted: expired"}))
+        self.assertIn("https", fails(r))
+
+    def test_dns_text_escaped(self):
+        f = facts(dns=facts()["dns"] | {"dmarc": ["v=DMARC1; p=none; rua=mailto:x@y.z`](javascript:alert(1))<b>"]})
+        rep = report(run_checks(f), f)
+        self.assertNotIn("](javascript", rep)
+        self.assertNotIn("<b>", rep)
+
+
 class FixKit(unittest.TestCase):
     def test_no_mail_domain_locks_down(self):
         f = facts(dns={"txt": [], "dmarc": [], "dkim": {}, "mx": [], "caa": [], "ds": False})

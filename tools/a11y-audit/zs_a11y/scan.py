@@ -63,11 +63,23 @@ def pick_pages(start, html, limit):
     return out[: limit + 1]
 
 
-def lighthouse_cmd(url):
-    if urlsplit(url).scheme not in ("http", "https"):
+PRIVATE_PATTERNS = (["*://localhost*", "*://127.*", "*://0.*", "*://10.*", "*://192.168.*", "*://169.254.*",
+                     "*://[::1]*", "*://[fc*", "*://[fd*", "*://[fe80*", "*://metadata.google.internal*",
+                     "*://100.64.*", "*.local/*", "*.internal/*"] + [f"*://172.{n}.*" for n in range(16, 32)])
+
+
+def lighthouse_cmd(url, ip):
+    """Chrome resolves the audited host only to `ip` (the address the SSRF guard checked), and every request to a
+    private address pattern is blocked, so a page can't steer the browser at this machine's network."""
+    u = urlsplit(url)
+    if u.scheme not in ("http", "https") or not u.hostname:
         raise ValueError(f"not a web URL: {url!r}")
+    if not re.fullmatch(r"[0-9a-fA-F:.]+", ip or ""):
+        raise ValueError(f"not an IP address: {ip!r}")
+    pin = f"MAP {u.hostname} {ip if ':' not in ip else '[' + ip + ']'}"
     return ["npx", "--yes", LIGHTHOUSE, url, "--output=json", "--output-path=stdout", "--quiet",
-            "--only-categories=accessibility", "--chrome-flags=--headless=new"]
+            "--only-categories=accessibility", f"--chrome-flags=--headless=new --host-resolver-rules=\"{pin}\"",
+            "--blocked-url-patterns", *PRIVATE_PATTERNS]
 
 
 def parse_lighthouse(data):
@@ -87,9 +99,13 @@ def parse_lighthouse(data):
     return {"score": round(score * 100) if score is not None else None, "fails": fails}
 
 
-def run_lighthouse(url, run=None, timeout=180):
+def run_lighthouse(url, run=None, timeout=180, resolver=None):
+    from zs_aeo.http import resolve
+    ok = (resolver or resolve)(url)
+    if not ok:
+        return {"error": "blocked address"}
     run = run or (lambda cmd: subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL))
-    p = run(lighthouse_cmd(url))
+    p = run(lighthouse_cmd(url, ok[1]))
     if p.returncode != 0:
         return {"error": f"lighthouse exit {p.returncode}"}
     try:
@@ -98,25 +114,83 @@ def run_lighthouse(url, run=None, timeout=180):
         return {"error": "lighthouse output not json"}
 
 
-def scan(start, limit=5, fetch=None, lighthouse=True, lh_run=None):
+GATE = re.compile(r"pass(word)?|login|log-in|sign-?in|account|auth|members?|lock|private|coming-soon", re.I)
+
+
+def sitemap_urls(fetch, start, cap=60):
+    """<loc> entries from /sitemap.xml (one level of sitemap index), same site only."""
+    host = urlsplit(start).netloc.lower().removeprefix("www.")
+    todo, out = [urljoin(start, "/sitemap.xml")], []
+    for _ in range(4):
+        if not todo or len(out) >= cap:
+            break
+        r = fetch.get(todo.pop(0), ua=UA, accept="application/xml,text/xml")
+        if r.status != 200:
+            continue
+        locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", r.body or "")
+        if "<sitemapindex" in (r.body or ""):
+            todo += locs[:3]
+            continue
+        out += [norm(u) for u in locs if urlsplit(u).netloc.lower().removeprefix("www.") == host]
+    return out[:cap]
+
+
+def classify(fetch, url, home):
+    """One request without following redirects: public, hidden (sent to the home page), gated (password, login,
+    401/403) or broken (404/410). Hidden and gated pages are treated as intentional and not scored."""
+    r = fetch.get(url, ua=UA, accept="text/html", follow=False)
+    st = r.status
+    if st == 200:
+        return "public", ""
+    if st in (301, 302, 303, 307, 308):
+        loc = norm(urljoin(url, r.headers.get("location", "")))
+        if loc == norm(home) or urlsplit(loc).path in ("", "/"):
+            return "hidden", f"redirects to the home page ({st})"
+        if GATE.search(urlsplit(loc).path):
+            return "gated", f"redirects to {urlsplit(loc).path} ({st})"
+        return "moved", loc
+    if st in (401, 403):
+        return "gated", f"needs a login or is forbidden ({st})"
+    if st in (404, 410):
+        return "broken", f"status {st}"
+    return "other", f"status {st}"
+
+
+def scan(start, limit=5, fetch=None, lighthouse=True, lh_run=None, discover=True, lh_resolver=None):
+    """Returns {"pages": [checked page], "hidden": [{url, how, kind}], "broken": [{url, how}]}."""
     fetch = fetch or Fetcher(timeout=15, deadline=30)
     first = fetch.get(start, ua=UA, accept="text/html")
     if first.status != 200:
         raise RuntimeError(f"{start}: status {first.status} {first.headers.get('error', '')}".strip())
-    pages = pick_pages(first.url or start, first.body, limit)
+    home = norm(first.url or start)
+    linked = pick_pages(home, first.body, 40)[1:]
+    cands = list(dict.fromkeys(linked + ([u for u in sitemap_urls(fetch, home) if u != home] if discover else [])))[:40]
+    public, hidden, broken = [home], [], []
+    for u in cands:
+        if SKIP.search(urlsplit(u).path):
+            continue
+        kind, how = classify(fetch, u, home)
+        src = "linked" if u in linked else "in sitemap"
+        if kind == "public":
+            public.append(u)
+        elif kind == "moved" and how not in public and urlsplit(how).netloc.lower().removeprefix("www.") == urlsplit(home).netloc.lower().removeprefix("www."):
+            public.append(how)
+        elif kind in ("hidden", "gated"):
+            hidden.append({"url": u, "how": how, "kind": kind, "found": src})
+        elif kind == "broken" and u in linked:
+            broken.append({"url": u, "how": how})
     out, done = [], set()
-    for i, u in enumerate(pages):
+    for i, u in enumerate(list(dict.fromkeys(public))[: limit + 1]):
         r = first if i == 0 else fetch.get(u, ua=UA, accept="text/html")
         if r.status != 200 or "html" not in r.headers.get("content-type", "text/html"):
             out.append({"url": u, "error": f"status {r.status}"})
             continue
         final = norm(r.url or u)
-        if final in done:   # redirected to a page already checked (hidden pages often redirect home): count it once
-            out.append({"url": u, "error": f"redirects to {final}, already checked"})
+        if final in done:   # redirected to a page already checked: count it once
             continue
         done.add(final)
         page = {"url": final, "static": check_html(r.body)}
         if lighthouse:
-            page["lighthouse"] = run_lighthouse(final, lh_run)
+            page["lighthouse"] = run_lighthouse(final, lh_run, resolver=lh_resolver)
         out.append(page)
-    return out
+    return {"pages": out, "hidden": hidden, "broken": broken}

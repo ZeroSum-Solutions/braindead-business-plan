@@ -57,13 +57,13 @@ def main(argv=None):
         ap.error(f"--out is inside a git checkout ({repo}); client audits stay out of git")
     if args.cmd == "audit":
         try:
-            pages = scan(url, args.pages, lighthouse=not args.no_lighthouse)
+            result = scan(url, args.pages, lighthouse=not args.no_lighthouse)
         except RuntimeError as e:
             print(f"error: {e}", file=sys.stderr)
             return 1
-        saved = {"site": host, "date": day, "start": url, "pages": pages}
+        saved = {"site": host, "date": day, "start": url, **result}
     os.makedirs(out, mode=0o700, exist_ok=True)
-    s = summary(saved["pages"])
+    s = summary({"pages": saved["pages"], "hidden": saved.get("hidden", []), "broken": saved.get("broken", [])})
     files = {"audit.json": json.dumps(s, indent=1, ensure_ascii=False), "audit.md": report(s, host, day), "fix-kit.md": fixkit(s, host)}
     if args.cmd == "audit":
         files["pages.json"] = json.dumps(saved, indent=1, ensure_ascii=False)
@@ -72,6 +72,6 @@ def main(argv=None):
             f.write(text)
     bs = s["by_severity"]
     lh = f", Lighthouse avg {s['lighthouse_avg']}" if s["lighthouse_avg"] is not None else ""
-    print(f"{host}: {len(s['pages'])} pages{lh}; {bs['critical']} critical, {bs['serious']} serious, "
+    print(f"{host}: {s['score']}/100 on {len(s['pages'])} public pages ({len(s['hidden'])} hidden or gated){lh}; {bs['critical']} critical, {bs['serious']} serious, "
           f"{bs['moderate']} moderate, {bs['minor']} minor -> {out}", file=sys.stderr)
     return 0

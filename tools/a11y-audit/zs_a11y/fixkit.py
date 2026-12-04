@@ -43,6 +43,7 @@ FIX = {
     "aria-allowed-attr": ("screen-reader users", "Remove ARIA attributes the element's role doesn't allow.", ""),
     "aria-hidden-focus": ("keyboard and screen-reader users", "Hidden content must not be focusable.", ""),
     "label-content-name-mismatch": ("voice-control users (they say what they see)", "The accessible name must start with the visible text: if a button shows \"Till Death, $95\", its aria-label can't say something else.", "Usually an aria-label set in the theme code; make it repeat the visible text, or remove it."),
+    "broken-link": ("everyone", "Fix or remove links to pages that don't exist.", ""),
     "video-caption": ("deaf and hard-of-hearing people", "Add captions to every video with speech.", "YouTube and Vimeo captions count; auto-captions need a human check."),
 }
 WCAG = {"color-contrast": "1.4.3", "label-content-name-mismatch": "2.5.3", "image-alt": "1.1.1", "input-image-alt": "1.1.1",
@@ -78,6 +79,21 @@ CHECKLIST = [
 ]
 
 
+TITLES = {"html-lang": "Page language not set", "page-title": "Page has no title", "img-alt": "Images without alt text",
+          "form-label": "Form fields without labels", "control-name": "Links or buttons with no name",
+          "h1": "Missing or repeated main heading (h1)", "heading-order": "Heading levels skipped",
+          "empty-heading": "Empty headings", "zoom-blocked": "Zoom is blocked", "iframe-title": "Embedded frames without titles",
+          "autoplay": "Sound plays automatically", "tabindex": "Custom tab order (tabindex above 0)",
+          "duplicate-id": "Repeated element ids", "skip-link": "No skip-to-content link", "vague-link": "Vague link text"}
+WEIGHT = {"critical": 12, "serious": 8, "moderate": 4, "minor": 1}
+
+
+def esc(text, n=140):
+    """Text from an audited page, made safe for markdown: no backticks, pipes, angle brackets or link brackets."""
+    t = " ".join(str(text or "").split())[:n]
+    return t.replace("`", "'").replace("|", "/").replace("<", "‹").replace(">", "›").replace("[", "(").replace("]", ")")
+
+
 def merge(pages):
     """One row per rule across pages: {rule, severity, wcag, title, pages: [url], count, examples}."""
     rows = {}
@@ -85,7 +101,7 @@ def merge(pages):
         if p.get("error"):
             continue
         for i in p.get("static", []):
-            r = rows.setdefault(i["rule"], {"rule": i["rule"], "severity": i["severity"], "wcag": i["wcag"], "title": "",
+            r = rows.setdefault(i["rule"], {"rule": i["rule"], "severity": i["severity"], "wcag": i["wcag"], "title": TITLES.get(i["rule"], ""),
                                             "pages": [], "count": 0, "examples": [], "source": "page check"})
             r["pages"].append(p["url"])
             r["count"] += i["count"]
@@ -100,34 +116,52 @@ def merge(pages):
     return sorted(rows.values(), key=lambda r: (SEV.get(r["severity"], 9), -len(r["pages"]), r["rule"]))
 
 
-def summary(pages):
+def summary(result):
+    """result: scan() output ({"pages", "hidden", "broken"}) or a bare list of pages (older saves)."""
+    if isinstance(result, list):
+        result = {"pages": result, "hidden": [], "broken": []}
+    pages = result["pages"]
     scores = [p["lighthouse"]["score"] for p in pages if (p.get("lighthouse") or {}).get("score") is not None]
     rows = merge(pages)
-    return {"pages": [p["url"] for p in pages if not p.get("error")], "lighthouse_avg": round(sum(scores) / len(scores)) if scores else None,
+    broken = result.get("broken", [])
+    if broken:
+        rows.append({"rule": "broken-link", "severity": "moderate", "wcag": "2.4.4", "title": "Linked pages that don't exist",
+                     "pages": [b["url"] for b in broken], "count": len(broken), "examples": [b["url"] for b in broken[:5]],
+                     "source": "page check"})
+    score = max(0, 100 - sum(WEIGHT.get(r["severity"], 0) for r in rows))
+    return {"score": score, "pages": [p["url"] for p in pages if not p.get("error")],
+            "lighthouse_avg": round(sum(scores) / len(scores)) if scores else None,
             "lighthouse_min": min(scores) if scores else None, "issues": rows,
-            "by_severity": {s: sum(1 for r in rows if r["severity"] == s) for s in SEV},
+            "hidden": result.get("hidden", []),
+            "by_severity": {k: sum(1 for r in rows if r["severity"] == k) for k in SEV},
             "errors": [f"{p['url']}: {p['error']}" for p in pages if p.get("error")] +
                       [f"{p['url']}: {p['lighthouse']['error']}" for p in pages if (p.get("lighthouse") or {}).get("error")]}
 
 
 def report(s, site, day):
-    out = [f"# Accessibility audit: {site}", "",
-           f"Checked {day} against WCAG 2.2 level AA, on {len(s['pages'])} page(s). Automated checks (axe-core rules through "
-           "Lighthouse, plus our page checks) find part of the problems; the manual checklist below covers the rest. "
-           "This is not a legal certification and does not make a site \"ADA compliant\".", ""]
-    if s["lighthouse_avg"] is not None:
-        out += [f"**Lighthouse accessibility score: {s['lighthouse_avg']}/100 average, lowest {s['lighthouse_min']}**", ""]
+    out = [f"# Accessibility audit: {esc(site)}", "",
+           f"Checked {day} against WCAG 2.2 level AA. Automated checks (axe-core rules through Lighthouse, plus our page "
+           "checks) find part of the problems; the manual checklist below covers the rest. This is not a legal "
+           "certification and does not make a site \"ADA compliant\".", "",
+           f"**Score: {s['score']}/100** on {len(s['pages'])} public page(s)"
+           + (f" · Lighthouse accessibility {s['lighthouse_avg']} average, lowest {s['lighthouse_min']}" if s["lighthouse_avg"] is not None else ""), ""]
     bs = s["by_severity"]
-    out += [f"Issues: {bs['critical']} critical · {bs['serious']} serious · {bs['moderate']} moderate · {bs['minor']} minor", "",
-            "## Issues", "", "| Severity | Rule | WCAG | Pages | Count | Example |", "|---|---|---|---|---|---|"]
-    for r in s["issues"]:
-        ex = (r["examples"][0] if r["examples"] else "").replace("|", "/").replace("\n", " ")[:90]
-        out.append(f"| {r['severity']} | {r['title'] or r['rule']} | {r['wcag'] or '-'} | {len(r['pages'])} | {r['count']} | `{ex}` |")
+    out += [f"Issues: {bs['critical']} critical · {bs['serious']} serious · {bs['moderate']} moderate · {bs['minor']} minor "
+            "(the score loses 12 / 8 / 4 / 1 per issue type)", "", "## Issues", ""]
+    for n, r in enumerate(s["issues"], 1):
+        ex = esc(r["examples"][0], 100) if r["examples"] else ""
+        out.append(f"{n}. **{r['severity']}** · {esc(r['title'] or r['rule'], 120)}" + (f" (WCAG {r['wcag']})" if r["wcag"] else "")
+                   + f" — {r['count']} element(s) on {len(r['pages'])} page(s)" + (f"; e.g. `{ex}`" if ex else ""))
     if not s["issues"]:
-        out.append("| - | none found by the automated checks | | | | |")
-    out += ["", "## Pages", ""] + [f"- {u}" for u in s["pages"]]
+        out.append("No issues found by the automated checks. Do the manual checklist before calling the site accessible.")
+    out += ["", "## Pages scored", ""] + [f"- {esc(u, 200)}" for u in s["pages"]]
+    if s.get("hidden"):
+        out += ["", "## Hidden or gated pages (intentional, not scored)", "",
+                "These are linked or listed in the sitemap but aren't open to the public right now, so they can't be "
+                "checked. Audit them when they go live.", ""]
+        out += [f"- {esc(h['url'], 200)}: {esc(h['how'], 120)} ({h['found']})" for h in s["hidden"]]
     if s["errors"]:
-        out += ["", "## Not checked", ""] + [f"- {e}" for e in s["errors"]]
+        out += ["", "## Not checked", ""] + [f"- {esc(e, 200)}" for e in s["errors"]]
     out += ["", "## Manual checklist (a person does this; record pass / fail / notes)", ""]
     for name, items in CHECKLIST:
         out += [f"### {name}", ""] + [f"- [ ] {i}" for i in items] + [""]
@@ -135,19 +169,19 @@ def report(s, site, day):
 
 
 def fixkit(s, site, platform=""):
-    out = [f"# Accessibility fix kit: {site}", "",
+    out = [f"# Accessibility fix kit: {esc(site)}", "",
            "We make these changes on the site; the owner approves any visible copy (alt text, labels, link wording). "
            "No overlay widgets: they don't fix the site and don't protect against claims.", ""]
     for n, r in enumerate(s["issues"], 1):
         who, fix, note = FIX.get(r["rule"], GENERIC)
-        out += [f"## {n}. {r['title'] or r['rule']} ({r['severity']}{', WCAG ' + r['wcag'] if r['wcag'] else ''})", "",
+        out += [f"## {n}. {esc(r['title'] or r['rule'], 120)} ({r['severity']}{', WCAG ' + r['wcag'] if r['wcag'] else ''})", "",
                 f"- **Fix:** {fix}"]
         if who:
             out.append(f"- **Who it affects:** {who}")
         if note:
             out.append(f"- **On the platform:** {note}")
-        out.append(f"- **Where:** {len(r['pages'])} page(s), {r['count']} element(s): " + "; ".join(r["pages"][:3]))
-        out += [f"  - `{e.replace(chr(10), ' ')[:140]}`" for e in r["examples"][:3]] + [""]
+        out.append(f"- **Where:** {len(r['pages'])} page(s), {r['count']} element(s): " + "; ".join(esc(u, 120) for u in r["pages"][:3]))
+        out += [f"  - `{esc(e)}`" for e in r["examples"][:3]] + [""]
     out += ["## After the fixes", "",
             "- Rerun this audit, then do the manual checklist again.",
             "- Publish an accessibility statement: what standard you aim for (WCAG 2.2 AA), known gaps, and how to "

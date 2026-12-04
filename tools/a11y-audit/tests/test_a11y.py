@@ -88,31 +88,93 @@ class Lighthouse(unittest.TestCase):
 
     def test_cmd_refuses_non_web(self):
         with self.assertRaises(ValueError):
-            lighthouse_cmd("file:///etc/passwd")
+            lighthouse_cmd("file:///etc/passwd", "1.1.1.1")
 
     def test_scan_with_fakes(self):
-        class F:
-            def get(self, url, ua=None, accept=None):
-                body = GOOD if url.endswith("/") else GOOD.replace('lang="en"', "")
-                return types.SimpleNamespace(status=200, body=body, url=url, headers={"content-type": "text/html"})
-        pages = scan("https://s.test/", 1, fetch=F(), lighthouse=True,
-                     lh_run=lambda c: types.SimpleNamespace(returncode=0, stdout=json.dumps(LH)))
-        self.assertEqual([p["url"] for p in pages], ["https://s.test/", "https://s.test/about"])
-        s = summary(pages)
+        site = Site({"https://s.test/": (200, GOOD), "https://s.test/about": (200, GOOD.replace('lang="en"', "")),
+                     "https://s.test/shop": (200, GOOD)})
+        res = scan("https://s.test/", 1, fetch=site, lighthouse=True, discover=False,
+                   lh_run=lambda c: types.SimpleNamespace(returncode=0, stdout=json.dumps(LH)), lh_resolver=PUBLIC)
+        self.assertEqual([p["url"] for p in res["pages"]], ["https://s.test/", "https://s.test/about"])
+        s = summary(res)
         self.assertEqual(s["lighthouse_avg"], 82)
         rules_ = {r["rule"]: r for r in s["issues"]}
         self.assertEqual(rules_["color-contrast"]["pages"], ["https://s.test/", "https://s.test/about"])
         self.assertEqual(rules_["html-lang"]["pages"], ["https://s.test/about"])
 
+    def test_cmd_pins_host_and_blocks_private(self):
+        cmd = lighthouse_cmd("https://s.test/", "93.184.216.34")
+        flags = next(c for c in cmd if c.startswith("--chrome-flags="))
+        self.assertIn("MAP s.test 93.184.216.34", flags)
+        self.assertIn("*://169.254.*", cmd)
+        self.assertIn("*://172.20.*", cmd)
+        with self.assertRaises(ValueError):
+            lighthouse_cmd("https://s.test/", "evil host")
 
-class Redirects(unittest.TestCase):
-    def test_page_redirecting_home_counted_once(self):
-        class F:
-            def get(self, url, ua=None, accept=None):
-                return types.SimpleNamespace(status=200, body=GOOD, url="https://s.test/", headers={"content-type": "text/html"})
-        pages = scan("https://s.test/", 1, fetch=F(), lighthouse=False)
-        self.assertEqual(pages[1]["error"], "redirects to https://s.test/, already checked")
-        self.assertEqual(len([p for p in pages if not p.get("error")]), 1)
+    def test_blocked_address_skips_lighthouse(self):
+        self.assertEqual(run_lighthouse("https://s.test/", run=lambda c: 1 / 0, resolver=lambda u: None), {"error": "blocked address"})
+
+
+PUBLIC = lambda u: (("https", "s.test", 443), "93.184.216.34")  # noqa: E731
+
+
+class Site:
+    """Fake fetcher: url -> (status, body) or (status, "", location)."""
+    def __init__(self, pages):
+        self.pages = pages
+
+    def get(self, url, ua=None, accept=None, follow=True):
+        st, body, *loc = self.pages.get(url, (404, ""))
+        hops = 0
+        while follow and st in (301, 302) and hops < 5:
+            url = loc[0]
+            st, body, *loc = self.pages.get(url, (404, ""))
+            hops += 1
+        headers = {"content-type": "text/html"} if st == 200 else {}
+        if loc:
+            headers["location"] = loc[0]
+        return types.SimpleNamespace(status=st, body=body, url=url, headers=headers)
+
+
+class Gated(unittest.TestCase):
+    """Like alexsceramics.com: most pages redirect home on purpose, one is behind a password, one link is dead."""
+    def site(self):
+        home = GOOD.replace('<nav><a href="/about">About us</a></nav>',
+                            '<nav><a href="/collection.html">Collection</a><a href="/info.html">Info</a>'
+                            '<a href="/trade.html">Trade</a><a href="/gone.html">Old</a></nav>')
+        return Site({"https://s.test/": (200, home),
+                     "https://s.test/collection.html": (302, "", "https://s.test/"),
+                     "https://s.test/info.html": (200, GOOD),
+                     "https://s.test/trade.html": (302, "", "https://s.test/password"),
+                     "https://s.test/gone.html": (404, ""),
+                     "https://s.test/shop": (200, GOOD),
+                     "https://s.test/sitemap.xml": (200, "<urlset><url><loc>https://s.test/studio.html</loc></url></urlset>"),
+                     "https://s.test/studio.html": (301, "", "https://s.test/")})
+
+    def test_hidden_pages_listed_not_scored(self):
+        res = scan("https://s.test/", 5, fetch=self.site(), lighthouse=False)
+        self.assertEqual([p["url"] for p in res["pages"]], ["https://s.test/", "https://s.test/info.html", "https://s.test/shop"])
+        hid = {h["url"]: h for h in res["hidden"]}
+        self.assertEqual(hid["https://s.test/collection.html"]["kind"], "hidden")
+        self.assertEqual(hid["https://s.test/trade.html"]["kind"], "gated")
+        self.assertEqual(hid["https://s.test/studio.html"]["found"], "in sitemap")
+        self.assertEqual([b["url"] for b in res["broken"]], ["https://s.test/gone.html"])
+        s = summary(res)
+        self.assertEqual(s["score"], 96)   # only the broken link (moderate) costs points; hidden pages don't
+        rep = report(s, "s.test", "2026-12-03")
+        self.assertIn("Hidden or gated pages (intentional, not scored)", rep)
+        self.assertIn("**Score: 96/100**", rep)
+
+
+class Escaping(unittest.TestCase):
+    def test_page_text_cannot_inject_markdown(self):
+        pages = [{"url": "https://s.test/", "static": [{"rule": "img-alt", "severity": "critical", "wcag": "1.1.1", "count": 1,
+                  "examples": ["<img src=x onerror=alert(1)>`](javascript:x)|"]}]}]
+        s = summary(pages)
+        for text in (report(s, "s.test", "d"), fixkit(s, "s.test")):
+            self.assertNotIn("<img", text)
+            self.assertNotIn("](javascript", text)
+            self.assertNotIn("`](", text)
 
 
 class Output(unittest.TestCase):

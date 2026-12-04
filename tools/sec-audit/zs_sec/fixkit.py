@@ -71,20 +71,29 @@ def security_txt(domain, contact, today):
     return f"Contact: mailto:{contact}\nExpires: {exp}\nPreferred-Languages: en\nCanonical: https://{domain}/.well-known/security.txt\n"
 
 
+def esc(text, n=160):
+    """DNS records and page text belong to the audited domain: no backticks, pipes, angle or link brackets."""
+    t = " ".join(str(text or "").split())[:n]
+    return t.replace("`", "'").replace("|", "/").replace("<", "‹").replace(">", "›").replace("[", "(").replace("]", ")")
+
+
 def report(res, facts):
     fails = sorted((f for f in res["findings"] if not f["ok"] and f["severity"] != "info"), key=lambda f: SEV_ORDER[f["severity"]])
-    out = [f"# Security basics: {res['domain']}", "",
+    out = [f"# Security basics: {esc(res['domain'])}", "",
            f"Checked {res['date']} from public information only (DNS, the home page, the certificate, the registration record). "
            "Nothing was probed or logged into. This is not a penetration test and does not mean the site is secure.", "",
            f"**Score: {res['score']}/100** · platform: {res['platform']} · mail: {res['mail_provider']}", "",
-           "## Fix first", ""]
-    out += [f"- **{f['severity']}** · {f['title']} — {f['detail']}" for f in fails] or ["- nothing failed"]
+           "## Issues to fix (most urgent first)", ""]
+    out += [f"{n}. **{f['severity']}** · {f['title']} — {esc(f['detail'])}" for n, f in enumerate(fails, 1)] or ["Nothing failed."]
+    notes = [f for f in res["findings"] if f["id"] in ("not-live", "password-gate")]
+    if notes:
+        out += ["", "## Intentional or not live (not scored)", ""] + [f"- {f['title']} — {esc(f['detail'])}" for f in notes]
     for area, name in (("email", "Email: can someone send mail as you?"), ("domain", "Domain"), ("web", "Website"),
                        ("crypto", "Post-quantum readiness")):
         out += ["", f"## {name}", "", "| | Check | Result |", "|---|---|---|"]
         for f in (x for x in res["findings"] if x["area"] == area):
             mark = "✅" if f["ok"] else {"high": "🔴", "medium": "🟠", "low": "🟡", "info": "⚪"}[f["severity"]]
-            out.append(f"| {mark} | {f['title']} | {f['detail'].replace('|', '/')[:160]} |")
+            out.append(f"| {mark} | {f['title']} | {esc(f['detail'])} |")
     out += ["", "## Not checked (needs the owner)", "",
             "- Two-step login on email, domain registrar, website platform, payments, bank and social accounts.",
             "- Who has access: ex-staff, old freelancers, apps granted long ago.",
