@@ -1,0 +1,443 @@
+{
+ "date": "2026-12-03",
+ "brand": "Fixture Bakehouse",
+ "domain": "fixture-bakehouse.test",
+ "lanes": {},
+ "summary": {
+  "google_ai_overview": {
+   "all": {
+    "n": 5,
+    "visible": 3,
+    "brand_mention": 3,
+    "citation": 3,
+    "denial": 0,
+    "general_disclaimer": 0,
+    "errors": 0,
+    "no_ai_overview": 1,
+    "incomplete": 0,
+    "n_shown": 6
+   },
+   "branded": {
+    "n": 2,
+    "visible": 2,
+    "brand_mention": 2,
+    "citation": 2,
+    "denial": 0,
+    "general_disclaimer": 0,
+    "errors": 0,
+    "no_ai_overview": 0,
+    "incomplete": 0,
+    "n_shown": 2
+   },
+   "category": {
+    "n": 3,
+    "visible": 1,
+    "brand_mention": 1,
+    "citation": 1,
+    "denial": 0,
+    "general_disclaimer": 0,
+    "errors": 0,
+    "no_ai_overview": 1,
+    "incomplete": 0,
+    "n_shown": 4
+   },
+   "competitors": {
+    "Demo Crumb Bakery": 1,
+    "Placeholder Pastry": 2,
+    "Sample Loaf Co": 2
+   }
+  }
+ },
+ "results": [
+  {
+   "engine": "google_ai_overview",
+   "model": "ui",
+   "id": "c1",
+   "type": "category",
+   "q": "best bakery in Fixtureville",
+   "text": "For bakeries in Fixtureville, Sample Loaf Co is known for its sourdough and morning buns .\nPlaceholder Pastry bakes layered croissants and custom cakes.\nMany locals also visit Demo Crumb Bakery near the market.",
+   "meta": {
+    "complete": true,
+    "source_links": 2
+   },
+   "secs": 0,
+   "error": null,
+   "source_links": [
+    "https://sample-loaf.test/",
+    "https://placeholder-pastry.test/about"
+   ],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Demo Crumb Bakery",
+    "Placeholder Pastry",
+    "Sample Loaf Co"
+   ],
+   "surface_state": "answer",
+   "n_shown": 2,
+   "captured_at": "2026-12-02T23:30:00Z",
+   "shot": "shots/google_ai_overview-run2/c1.full.png",
+   "crop": "shots/google_ai_overview-run2/c1.crop.png",
+   "html": "raw/google_ai_overview-run2/c1.html",
+   "location_label": "Fixtureville, OR, USA",
+   "places": [
+    {
+     "name": "Sample Loaf Co",
+     "rating": 4.8,
+     "reviews": 212
+    },
+    {
+     "name": "Demo Crumb Bakery",
+     "rating": 4.6,
+     "reviews": 98
+    },
+    {
+     "name": "Placeholder Pastry",
+     "rating": 4.7,
+     "reviews": 150
+    }
+   ],
+   "named": [
+    {
+     "name": "Sample Loaf Co",
+     "source": "places",
+     "tag": "business",
+     "quote": "Sample Loaf Co"
+    },
+    {
+     "name": "Demo Crumb Bakery",
+     "source": "places",
+     "tag": "business",
+     "quote": "Demo Crumb Bakery"
+    },
+    {
+     "name": "Placeholder Pastry",
+     "source": "places",
+     "tag": "business",
+     "quote": "Placeholder Pastry"
+    },
+    {
+     "name": "Sample Loaf Co",
+     "source": "answer",
+     "tag": "business",
+     "quote": "For bakeries in Fixtureville, Sample Loaf Co is known for its [Highlight start]sourdough and morning buns[Highlight end]."
+    },
+    {
+     "name": "Placeholder Pastry",
+     "source": "answer",
+     "tag": "business",
+     "quote": "Placeholder Pastry bakes layered croissants and custom cakes."
+    },
+    {
+     "name": "Demo Crumb Bakery",
+     "source": "answer",
+     "tag": "business",
+     "quote": "Many locals also visit Demo Crumb Bakery near the market."
+    }
+   ],
+   "url": "https://www.google.com/search?q=best+bakery+in+Fixtureville",
+   "state": "answer"
+  },
+  {
+   "engine": "google_ai_overview",
+   "model": "ui",
+   "id": "b1",
+   "type": "branded",
+   "q": "Fixture Bakehouse opening hours",
+   "text": "Fixture Bakehouse is open daily from 6 am to 4 pm, according to its listing.\nThe bakery is on Market Street in Fixtureville.",
+   "meta": {
+    "complete": true,
+    "source_links": 1
+   },
+   "secs": 0,
+   "error": null,
+   "source_links": [
+    "https://fixture-bakehouse.test/visit"
+   ],
+   "brand_mention": true,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": true,
+   "cited_urls": [
+    "https://fixture-bakehouse.test/visit"
+   ],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": true,
+   "visible": true,
+   "competitors": [],
+   "surface_state": "answer",
+   "n_shown": 1,
+   "captured_at": "2026-12-02T23:44:00Z",
+   "shot": "shots/google_ai_overview-run2/b1.full.png",
+   "crop": "shots/google_ai_overview-run2/b1.crop.png",
+   "html": "raw/google_ai_overview-run2/b1.html",
+   "location_label": "Fixtureville, OR, USA",
+   "places": [
+    {
+     "name": "Fixture Bakehouse",
+     "rating": 4.5,
+     "reviews": 40
+    }
+   ],
+   "named": [],
+   "url": "https://www.google.com/search?q=Fixture+Bakehouse+opening+hours",
+   "state": "answer"
+  },
+  {
+   "engine": "google_ai_overview",
+   "model": "ui",
+   "id": "c2",
+   "type": "category",
+   "q": "where to buy sourdough bread in Fixtureville",
+   "text": "Sourdough in Fixtureville is sold at Sample Loaf Co and at weekend stalls listed on Mockmart.\nSome shoppers order loaves through Mockmart for pickup.",
+   "meta": {
+    "complete": true,
+    "source_links": 1
+   },
+   "secs": 0,
+   "error": null,
+   "source_links": [
+    "https://sample-loaf.test/sourdough"
+   ],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [
+    "Sample Loaf Co"
+   ],
+   "surface_state": "answer",
+   "n_shown": 1,
+   "captured_at": "2026-12-02T23:58:00Z",
+   "shot": "shots/google_ai_overview-run2/c2.full.png",
+   "crop": "shots/google_ai_overview-run2/c2.crop.png",
+   "html": "raw/google_ai_overview-run2/c2.html",
+   "location_label": "Fixtureville, OR, USA",
+   "places": [
+    {
+     "name": "Sample Loaf Co",
+     "rating": 4.8,
+     "reviews": 212
+    },
+    {
+     "name": "Placeholder Pastry",
+     "rating": 4.7,
+     "reviews": 150
+    }
+   ],
+   "named": [
+    {
+     "name": "Sample Loaf Co",
+     "source": "places",
+     "tag": "business",
+     "quote": "Sample Loaf Co"
+    },
+    {
+     "name": "Placeholder Pastry",
+     "source": "places",
+     "tag": "business",
+     "quote": "Placeholder Pastry"
+    },
+    {
+     "name": "Sample Loaf Co",
+     "source": "answer",
+     "tag": "business",
+     "quote": "Sourdough in Fixtureville is sold at Sample Loaf Co and at weekend stalls listed on Mockmart."
+    },
+    {
+     "name": "Mockmart",
+     "source": "answer",
+     "tag": "marketplace",
+     "quote": "Sourdough in Fixtureville is sold at Sample Loaf Co and at weekend stalls listed on Mockmart."
+    }
+   ],
+   "url": "https://www.google.com/search?q=where+to+buy+sourdough+bread+in+Fixtureville",
+   "state": "answer"
+  },
+  {
+   "engine": "google_ai_overview",
+   "model": "ui",
+   "id": "c3",
+   "type": "category",
+   "q": "birthday cake bakery near Fixtureville",
+   "text": "",
+   "meta": {
+    "complete": false
+   },
+   "secs": 0,
+   "error": null,
+   "source_links": [],
+   "brand_mention": false,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": false,
+   "cited_urls": [],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": false,
+   "visible": false,
+   "competitors": [],
+   "surface_state": "no_ai_overview",
+   "n_shown": 0,
+   "captured_at": "2026-12-03T00:26:00Z",
+   "shot": "shots/google_ai_overview-run2/c3.full.png",
+   "crop": null,
+   "html": "raw/google_ai_overview-run2/c3.html",
+   "location_label": "Fixtureville, OR, USA",
+   "places": [
+    {
+     "name": "Placeholder Pastry",
+     "rating": 4.7,
+     "reviews": 150
+    }
+   ],
+   "named": [
+    {
+     "name": "Placeholder Pastry",
+     "source": "places",
+     "tag": "business",
+     "quote": "Placeholder Pastry"
+    }
+   ],
+   "url": "https://www.google.com/search?q=birthday+cake+bakery+near+Fixtureville",
+   "state": "no_ai_overview"
+  },
+  {
+   "engine": "google_ai_overview",
+   "model": "ui",
+   "id": "b2",
+   "type": "branded",
+   "q": "Fixture Bakehouse prices",
+   "text": "Fixture Bakehouse sells sourdough loaves for about $9 and pastries from $4.",
+   "meta": {
+    "complete": true,
+    "source_links": 1
+   },
+   "secs": 0,
+   "error": null,
+   "source_links": [
+    "https://fixture-bakehouse.test/menu"
+   ],
+   "brand_mention": true,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": true,
+   "cited_urls": [
+    "https://fixture-bakehouse.test/menu"
+   ],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": true,
+   "visible": true,
+   "competitors": [],
+   "surface_state": "answer",
+   "n_shown": 1,
+   "captured_at": "2026-12-03T00:40:00Z",
+   "shot": "shots/google_ai_overview-run2/b2.full.png",
+   "crop": "shots/google_ai_overview-run2/b2.crop.png",
+   "html": "raw/google_ai_overview-run2/b2.html",
+   "location_label": "Fixtureville, OR, USA",
+   "places": [
+    {
+     "name": "Fixture Bakehouse",
+     "rating": 4.5,
+     "reviews": 40
+    }
+   ],
+   "named": [],
+   "url": "https://www.google.com/search?q=Fixture+Bakehouse+prices",
+   "state": "answer"
+  },
+  {
+   "engine": "google_ai_overview",
+   "model": "ui",
+   "id": "c4",
+   "type": "category",
+   "q": "gluten free bakery Fixtureville",
+   "text": "Fixture Bakehouse offers gluten-free loaves every Saturday.\nPlaceholder Pastry has a small gluten-free shelf.",
+   "meta": {
+    "complete": true,
+    "source_links": 1
+   },
+   "secs": 0,
+   "error": null,
+   "source_links": [
+    "https://fixture-bakehouse.test/gluten-free"
+   ],
+   "brand_mention": true,
+   "weak_mention": false,
+   "domain_mentioned": false,
+   "citation": true,
+   "cited_urls": [
+    "https://fixture-bakehouse.test/gluten-free"
+   ],
+   "lookalike_hosts": [],
+   "email_only": false,
+   "denial": false,
+   "general_disclaimer": false,
+   "affirmative_mention": true,
+   "visible": true,
+   "competitors": [
+    "Placeholder Pastry"
+   ],
+   "surface_state": "answer",
+   "n_shown": 1,
+   "captured_at": "2026-12-03T18:00:00Z",
+   "shot": "shots/google_ai_overview-run2/c4.full.png",
+   "crop": "shots/google_ai_overview-run2/c4.crop.png",
+   "html": "raw/google_ai_overview-run2/c4.html",
+   "location_label": "Fixtureville, OR, USA",
+   "places": [
+    {
+     "name": "Fixture Bakehouse",
+     "rating": 4.5,
+     "reviews": 40
+    },
+    {
+     "name": "Placeholder Pastry",
+     "rating": 4.7,
+     "reviews": 150
+    }
+   ],
+   "named": [
+    {
+     "name": "Placeholder Pastry",
+     "source": "places",
+     "tag": "business",
+     "quote": "Placeholder Pastry"
+    },
+    {
+     "name": "Placeholder Pastry",
+     "source": "answer",
+     "tag": "business",
+     "quote": "Placeholder Pastry has a small gluten-free shelf."
+    }
+   ],
+   "url": "https://www.google.com/search?q=gluten+free+bakery+Fixtureville",
+   "state": "answer"
+  }
+ ]
+}
