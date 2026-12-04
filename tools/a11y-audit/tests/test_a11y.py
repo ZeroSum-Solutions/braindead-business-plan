@@ -93,7 +93,7 @@ class Lighthouse(unittest.TestCase):
     def test_scan_with_fakes(self):
         site = Site({"https://s.test/": (200, GOOD), "https://s.test/about": (200, GOOD.replace('lang="en"', "")),
                      "https://s.test/shop": (200, GOOD)})
-        res = scan("https://s.test/", 1, fetch=site, lighthouse=True, discover=False,
+        res = scan("https://s.test/", 1, fetch=site, lighthouse=True, discover=False, explore_pages=False,
                    lh_run=lambda c: types.SimpleNamespace(returncode=0, stdout=json.dumps(LH)), lh_resolver=PUBLIC)
         self.assertEqual([p["url"] for p in res["pages"]], ["https://s.test/", "https://s.test/about"])
         s = summary(res)
@@ -152,7 +152,7 @@ class Gated(unittest.TestCase):
                      "https://s.test/studio.html": (301, "", "https://s.test/")})
 
     def test_hidden_pages_listed_not_scored(self):
-        res = scan("https://s.test/", 5, fetch=self.site(), lighthouse=False)
+        res = scan("https://s.test/", 5, fetch=self.site(), lighthouse=False, explore_pages=False)
         self.assertEqual([p["url"] for p in res["pages"]], ["https://s.test/", "https://s.test/info.html", "https://s.test/shop"])
         hid = {h["url"]: h for h in res["hidden"]}
         self.assertEqual(hid["https://s.test/collection.html"]["kind"], "hidden")
@@ -164,6 +164,39 @@ class Gated(unittest.TestCase):
         rep = report(s, "s.test", "2026-12-03")
         self.assertIn("Hidden or gated pages (intentional, not scored)", rep)
         self.assertIn("**Score: 96/100**", rep)
+
+
+class Explore(unittest.TestCase):
+    """Issues that only show in another view of the page (like the ceramics List view) are found and labelled."""
+    EX = {"states": [{"label": "default view", "how": "load", "violations": []},
+                     {"label": "LIST", "how": "toggle", "path": "body > div:nth-of-type(1) > button:nth-of-type(2)", "violations": [
+                         {"id": "color-contrast", "impact": "serious", "help": "Elements must meet minimum color contrast", "tags": ["wcag2aa", "wcag143"],
+                          "count": 110, "nodes": [{"target": "span.mug__no", "html": "<span class=\"mug__no\">No. 01</span>", "summary": "x"}]}]}],
+          "controls_skipped": ["Add to cart"], "rendered_html": GOOD.replace('alt="A blue vase"', "")}
+
+    def test_states_found_and_reported(self):
+        site = Site({"https://s.test/": (200, GOOD), "https://s.test/about": (200, GOOD), "https://s.test/shop": (200, GOOD)})
+        res = scan("https://s.test/", 0, fetch=site, lighthouse=False, discover=False, explore_pages=True,
+                   ex_run=lambda j: types.SimpleNamespace(stdout=json.dumps(self.EX), stderr=""))
+        s = summary(res)
+        rules_ = {r["rule"]: r for r in s["issues"]}
+        self.assertEqual(rules_["color-contrast"]["states"], ["LIST (toggle)"])
+        self.assertEqual(rules_["color-contrast"]["wcag"], "1.4.3")
+        self.assertIn("img-alt", rules_)                        # found in the rendered page
+
+        rep = report(s, "s.test", "d")
+        self.assertIn("How we explored each page", rep)
+        self.assertIn("not pressed: Add to cart", rep)
+        self.assertIn("Seen in: LIST (toggle)", rep)
+
+    def test_rendered_page_replaces_raw_checks(self):
+        raw = GOOD.replace("<h2>Work</h2>", "<h2>Work</h2><h2 class=lp></h2>")   # a template the script fills when used
+        site = Site({"https://s.test/": (200, raw)})
+        ex = dict(self.EX, rendered_html=GOOD)                                  # hidden in the browser: left out
+        res = scan("https://s.test/", 0, fetch=site, lighthouse=False, discover=False, explore_pages=True,
+                   ex_run=lambda j: types.SimpleNamespace(stdout=json.dumps(ex), stderr=""))
+        self.assertNotIn("empty-heading", {i["rule"] for i in res["pages"][0]["static"]})
+        self.assertEqual(res["pages"][0]["static_source"], "rendered")
 
 
 class Escaping(unittest.TestCase):

@@ -10,14 +10,38 @@ import re
 from . import htmledit
 
 CSS_FILE = "braindead-fixes.css"
+SAFE_SELECTOR = re.compile(r"^[a-zA-Z][a-zA-Z0-9-]*(?:[.#][a-zA-Z_][\w-]*)*$|^[.#][a-zA-Z_][\w-]*(?:[.#][a-zA-Z_][\w-]*)*$")
+SAFE_VALUE = {"color": re.compile(r"^#[0-9a-fA-F]{3,8}$"), "opacity": re.compile(r"^(0(\.\d+)?|1(\.0+)?)$"),
+              "background-color": re.compile(r"^#[0-9a-fA-F]{3,8}$")}
+
+
+def css_rule_ok(change):
+    """Selectors and values come from audited pages: allow only a plain tag/class/id selector and known value shapes."""
+    if not SAFE_SELECTOR.match(change.get("selector", "")):
+        return False
+    return all(k in SAFE_VALUE and SAFE_VALUE[k].match(str(v)) for k, v in change.get("props", {}).items())
+
+
+def _comment(text):
+    return re.sub(r"[^\w .,:#()'-]", " ", str(text))[:120]
+
+
+def safe_path(root, path):
+    """`path` resolved inside `root`, not a symlink; raises ValueError otherwise."""
+    r = os.path.realpath(root)
+    p = os.path.realpath(path)
+    if not (p == r or p.startswith(r + os.sep)) or os.path.islink(path):
+        raise ValueError(f"refused: {os.path.relpath(path, root)} is outside the site or a link")
+    return path
 
 
 def html_files(root):
     for d, dirs, files in os.walk(root):
-        dirs[:] = [x for x in dirs if not x.startswith(".") and x not in ("node_modules",)]
+        dirs[:] = [x for x in dirs if not x.startswith(".") and x not in ("node_modules",) and not os.path.islink(os.path.join(d, x))]
         for f in files:
-            if f.endswith((".html", ".htm")):
-                yield os.path.join(d, f)
+            p = os.path.join(d, f)
+            if f.endswith((".html", ".htm")) and not os.path.islink(p):
+                yield p
 
 
 def _rel_url(root, path):
@@ -36,13 +60,21 @@ def _page_files(root, page):
     return files
 
 
+_ROOT = [None]   # the site folder of the current apply(); every read and write must stay inside it
+
+
 def _read(p):
+    if _ROOT[0]:
+        safe_path(_ROOT[0], p)
     with open(p, encoding="utf-8") as f:
         return f.read()
 
 
 def _write(p, text):
-    with open(p, "w", encoding="utf-8") as f:
+    if _ROOT[0]:
+        safe_path(_ROOT[0], p)
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+    with os.fdopen(os.open(p, flags, 0o644), "w", encoding="utf-8") as f:
         f.write(text)
 
 
@@ -50,7 +82,8 @@ def apply_css(root, actions):
     rules = []
     for a in actions:
         props = "; ".join(f"{k}: {v} !important" for k, v in a["change"]["props"].items())
-        rules.append(f"/* {a['id']}: {a['title']} (was {a['change'].get('was', '?')}) */\n{a['change']['selector']} {{ {props}; }}")
+        rules.append(f"/* {_comment(a['id'])}: {_comment(a['title'])} (was {_comment(a['change'].get('was', '?'))}) */\n"
+                     f"{a['change']['selector']} {{ {props}; }}")
     css = "/* Braindead fixes: approved changes, one rule per action. Fold into the site's own CSS when convenient. */\n\n" + "\n\n".join(rules) + "\n"
     _write(os.path.join(root, CSS_FILE), css)
     n = 0
@@ -129,7 +162,20 @@ def apply_headers(root, a):
 
 
 def apply(actions, root):
+    _ROOT[0] = root
+    try:
+        return _apply(actions, root)
+    finally:
+        _ROOT[0] = None
+
+
+def _apply(actions, root):
     approved = [a for a in actions if a["status"] == "approved"]
+    for a in approved:
+        if a["kind"] == "css_override" and not css_rule_ok(a["change"]):
+            a["result"] = "refused: the selector or value isn't a plain one; an agent makes this change by hand"
+            a["status"] = "approved"
+            a["target"] = "agent"
     css = [a for a in approved if a["kind"] == "css_override" and a["target"] == "site-files"]
     if css:
         n = apply_css(root, css)
@@ -153,12 +199,17 @@ def apply(actions, root):
                 a["result"] = f"done in {touched} file(s)"
             elif a["target"] == "site-files" and a["kind"] == "file":
                 p = os.path.join(root, a["change"]["path"])
-                if os.path.realpath(p).startswith(os.path.realpath(root) + os.sep):
+                try:
+                    safe_path(root, os.path.dirname(p) if os.path.exists(os.path.dirname(p)) else root)
+                    safe_path(root, p)
+                except ValueError:
+                    a["result"] = "refused: path outside the site"
+                else:
                     os.makedirs(os.path.dirname(p), exist_ok=True)
                     _write(p, a["change"]["content"])
                     a["result"] = f"done: {a['change']['path']}"
-                else:
-                    a["result"] = "refused: path outside the site"
+            elif a["target"] == "agent" and a.get("result", "").startswith("refused"):
+                continue
             elif a["target"] == "headers":
                 a["result"] = apply_headers(root, a)
             else:

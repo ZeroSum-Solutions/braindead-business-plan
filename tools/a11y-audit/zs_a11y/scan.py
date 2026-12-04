@@ -4,6 +4,7 @@ Pages: the start URL plus up to N same-site links found on it (navigation first)
 pages are read, through the SSRF-guarded fetcher; Lighthouse loads each page in headless Chrome.
 """
 import json
+import os
 import re
 import subprocess
 from html.parser import HTMLParser
@@ -160,7 +161,35 @@ def classify(fetch, url, home):
     return "other", f"status {st}"
 
 
-def scan(start, limit=5, fetch=None, lighthouse=True, lh_run=None, discover=True, lh_resolver=None):
+FIX_ENGINE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "fix-engine")
+
+
+def explore_available():
+    return os.path.exists(os.path.join(FIX_ENGINE, "preview-js", "node_modules", "axe-core"))
+
+
+def explore(url, run=None, max_states=8):
+    """Use the page's own controls (view switches, tabs, expanders) and check each state with axe-core (ZAB-216).
+    Runs in headless Chrome through the fix engine's public-only proxy. Returns the explore report or {"error"}."""
+    import sys
+    if FIX_ENGINE not in sys.path:
+        sys.path.insert(0, FIX_ENGINE)
+    from zs_fix.preview import chrome
+    from zs_fix.proxy import PublicOnlyProxy
+    cb = chrome()
+    if not cb:
+        return {"error": "no Chrome"}
+    run = run or (lambda j: subprocess.run(["node", os.path.join(FIX_ENGINE, "preview-js", "explore.mjs")], input=json.dumps(j),
+                                           capture_output=True, text=True, timeout=900))
+    with PublicOnlyProxy() as px:
+        p = run({"chrome": cb, "proxy": px.port, "url": url, "max_states": max_states})
+    try:
+        return json.loads((p.stdout or "").strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return {"error": (p.stderr or "no output")[-200:]}
+
+
+def scan(start, limit=5, fetch=None, lighthouse=True, lh_run=None, discover=True, lh_resolver=None, explore_pages=None, ex_run=None):
     """Returns {"pages": [checked page], "hidden": [{url, how, kind}], "broken": [{url, how}]}."""
     fetch = fetch or Fetcher(timeout=15, deadline=30)
     first = fetch.get(start, ua=UA, accept="text/html")
@@ -196,5 +225,13 @@ def scan(start, limit=5, fetch=None, lighthouse=True, lh_run=None, discover=True
         page = {"url": final, "static": check_html(r.body)}
         if lighthouse:
             page["lighthouse"] = run_lighthouse(final, lh_run, resolver=lh_resolver)
+        if explore_pages if explore_pages is not None else explore_available():
+            ex = explore(final, ex_run)
+            if ex.get("rendered_html"):
+                # The page as visitors and screen readers get it (scripts ran, hidden parts left out) replaces the raw
+                # HTML for the page checks: a template that's hidden until used is not an empty heading.
+                page["static"] = check_html(ex.pop("rendered_html"))
+                page["static_source"] = "rendered"
+            page["explore"] = ex
         out.append(page)
     return {"pages": out, "hidden": hidden, "broken": broken}

@@ -38,6 +38,9 @@ def job_for(a):
     """The in-page change for one action: CSS text, attribute edits, and the element to zoom on."""
     ch = a["change"]
     if a["kind"] == "css_override":
+        from .apply import css_rule_ok
+        if not css_rule_ok(ch):
+            return None
         sel = ch["selector"]
         props = "; ".join(f"{k}: {v} !important" for k, v in ch["props"].items())
         return {"css": f"{sel} {{ {props}; }}\n{sel} {{ outline: 2px dashed #e5007e; outline-offset: 2px; }}", "attrs": [], "focus": sel,
@@ -138,6 +141,7 @@ def previews(actions, out_dir, run=None):
         for a in vis:   # check real styles first, so the preview shows the change we'd actually make
             if a["kind"] == "css_override" and not a["change"].get("refined"):
                 pr = run_job({"chrome": cb, "proxy": px.port, "url": a["page"], "probe": True, "focus": a["change"]["selector"],
+                              "click": (a["change"].get("view") or {}).get("path", ""),
                               "out_dir": os.path.abspath(out_dir), "prefix": a["id"], "sizes": {}}, run)
                 refine_contrast(a, pr.get("probe"))
         for a in vis:
@@ -146,6 +150,9 @@ def previews(actions, out_dir, run=None):
                 continue
             job = {"chrome": cb, "proxy": px.port, "url": a["page"], "out_dir": os.path.abspath(out_dir),
                    "prefix": a["id"], "sizes": SIZES, **j}
+            view = a["change"].get("view") or {}
+            if view.get("path"):   # the element lives in another view: open it first, as a visitor would
+                job["click"] = view["path"]
             rep = run_job(job, run)
             a["preview"] = rep.get("shots", {})
             rows.append({"action": a, **rep})

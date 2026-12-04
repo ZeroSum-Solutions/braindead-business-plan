@@ -1,0 +1,132 @@
+// Explore a page the way a visitor would before judging it (ZAB-216).
+// Job on stdin: {chrome, proxy, url, width, height, max_states}
+// For the default view and for each built-in control that changes the view on the same page (view switches such as
+// Field/List, tabs, expanders, menus, disclosure buttons), load the page fresh, use the control, and run axe-core
+// (WCAG 2.2 A/AA rules). Never clicks anything that could buy, submit, delete, sign in or out, or leave the page.
+// Prints {states: [{label, how, violations, text_chars}], rendered_html, controls_skipped}.
+import puppeteer from "puppeteer-core";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const AXE = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+const job = JSON.parse(readFileSync(0, "utf8"));
+const RISKY = /\b(buy|add to (cart|bag|basket)|checkout|check out|pay|order|subscribe|sign ?(in|up|out)|log ?(in|out)|delete|remove|cancel|submit|send|book now|reserve|donate|purchase|unsubscribe)\b/i;
+
+const browser = await puppeteer.launch({
+  executablePath: job.chrome, headless: true,
+  args: [`--proxy-server=http://127.0.0.1:${job.proxy}`, "--proxy-bypass-list=<-loopback>", "--no-first-run", "--disable-gpu",
+         // WebRTC can open UDP connections that skip the proxy: allow only proxied traffic
+         "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", "--webrtc-ip-handling-policy=disable_non_proxied_udp"],
+});
+
+async function newPage() {
+  const page = await browser.newPage();
+  await page.evaluateOnNewDocument(() => {   // no peer connections at all (belt and braces with the flags above)
+    for (const k of ["RTCPeerConnection", "webkitRTCPeerConnection", "RTCDataChannel"]) { try { delete window[k]; window[k] = undefined; } catch {} }
+  });
+  return page;
+}
+
+async function open() {
+  const page = await newPage();
+  await page.setViewport({ width: job.width || 1280, height: job.height || 900 });
+  await page.goto(job.url, { waitUntil: "domcontentloaded", timeout: 45000 });
+  try { await page.waitForNetworkIdle({ idleTime: 800, timeout: 15000 }); } catch {}
+  // scroll through once so lazy content loads, then back to the top
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); }
+    scrollTo(0, 0);
+  });
+  await new Promise(r => setTimeout(r, 800));
+  return page;
+}
+
+async function axe(page) {
+  await page.evaluate(AXE);
+  return page.evaluate(async () => {
+    const r = await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+    return r.violations.map(v => ({ id: v.id, impact: v.impact, help: v.help, tags: v.tags.filter(t => /^wcag\d/.test(t)),
+      nodes: v.nodes.slice(0, 50).map(n => ({ target: n.target.join(" "), html: n.html.slice(0, 400), summary: (n.failureSummary || "").slice(0, 400) })),
+      count: v.nodes.length }));
+  });
+}
+
+async function controls(page) {
+  return page.evaluate((riskySrc) => {
+    const risky = new RegExp(riskySrc, "i");
+    const label = el => (el.getAttribute("aria-label") || el.innerText || el.getAttribute("title") || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    const path = el => {   // a unique CSS path from the body
+      const parts = [];
+      for (let e = el; e && e.nodeType === 1 && e !== document.body; e = e.parentElement) {
+        const p = e.parentElement;
+        const i = p ? [...p.children].filter(c => c.tagName === e.tagName).indexOf(e) + 1 : 1;
+        parts.unshift(`${e.tagName.toLowerCase()}:nth-of-type(${i})`);
+      }
+      return "body > " + parts.join(" > ");
+    };
+    const visible = el => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 2 && r.height > 2 && cs.visibility !== "hidden" && cs.display !== "none"; };
+    const seen = new Set(), out = [], skipped = [];
+    const cands = document.querySelectorAll('[role=tab], button[aria-expanded], [role=button][aria-expanded], button[aria-pressed], button[aria-controls], summary, button, [role=button]');
+    for (const el of cands) {
+      if (!visible(el) || el.closest("form") || el.disabled) continue;
+      const text = label(el);
+      if (!text || seen.has(text)) continue;
+      if (el.matches("[role=tab][aria-selected=true], button[aria-pressed=true], button[aria-expanded=true]")) continue;
+      if (risky.test(text) || el.type === "submit") { skipped.push(text); continue; }
+      const how = el.matches("[role=tab]") ? "tab" : el.hasAttribute("aria-expanded") ? "expander" : el.hasAttribute("aria-pressed") ? "toggle"
+        : el.tagName === "SUMMARY" ? "details" : /^(list|grid|field|map|table|gallery|view|all|show)/i.test(text) ? "view switch" : "button";
+      seen.add(text);
+      out.push({ label: text, how, path: path(el) });
+    }
+    const rank = { "view switch": 0, tab: 1, toggle: 2, expander: 3, details: 4, button: 5 };
+    out.sort((a, b) => rank[a.how] - rank[b.how]);
+    return { out, skipped };
+  }, RISKY.source);
+}
+
+const report = { states: [], controls_skipped: [] };
+try {
+  const page = await open();
+  // The page as visitors and screen readers get it: after scripts ran, without what is hidden from both
+  // (display:none, visibility:hidden, aria-hidden, the hidden attribute). Hidden templates aren't judged.
+  report.rendered_html = (await page.evaluate(() => {
+    const clone = document.documentElement.cloneNode(true);
+    const orig = [document.documentElement, ...document.documentElement.querySelectorAll("*")];
+    const copy = [clone, ...clone.querySelectorAll("*")];
+    const drop = [];
+    orig.forEach((el, i) => {
+      if (el === document.documentElement || el.closest("head")) return;
+      const cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden" || el.getAttribute("aria-hidden") === "true" || el.hidden) drop.push(copy[i]);
+    });
+    drop.forEach(e => e.remove());
+    return "<!doctype html>" + clone.outerHTML;
+  })).slice(0, 3_000_000);
+  report.states.push({ label: "default view", how: "load", violations: await axe(page),
+                       text_chars: await page.evaluate(() => document.body.innerText.length) });
+  const { out, skipped } = await controls(page);
+  report.controls_skipped = skipped.slice(0, 20);
+  await page.close();
+  for (const c of out.slice(0, job.max_states || 8)) {
+    const p = await open();
+    try {
+      const startUrl = p.url();
+      const el = await p.$(c.path);
+      if (!el) { await p.close(); continue; }
+      await el.click({ delay: 20 });
+      await new Promise(r => setTimeout(r, 1200));
+      if (p.url().split("#")[0] !== startUrl.split("#")[0]) { await p.close(); continue; }   // it left the page: not a view
+      report.states.push({ label: c.label, how: c.how, path: c.path, violations: await axe(p),
+                           text_chars: await p.evaluate(() => document.body.innerText.length) });
+    } catch (e) {
+      report.states.push({ label: c.label, how: c.how, error: String(e && e.message || e).slice(0, 200) });
+    }
+    await p.close();
+  }
+} catch (e) {
+  report.error = String(e && e.message || e).slice(0, 300);
+} finally {
+  await browser.close();
+}
+console.log(JSON.stringify(report));

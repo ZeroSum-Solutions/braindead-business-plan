@@ -2,8 +2,9 @@
   "name": "zs-fix-preview",
   "private": true,
   "type": "module",
-  "description": "Before/after screenshots for the fix engine (ZAB-198). Driven by zs_fix/preview.py.",
+  "description": "Browser tools for the audits and the fix engine: before/after previews (ZAB-198) and the explore pass (ZAB-216).",
   "dependencies": {
-    "puppeteer-core": "25.18.1"
+    "puppeteer-core": "25.18.1",
+    "axe-core": "4.14.1"
   }
 }

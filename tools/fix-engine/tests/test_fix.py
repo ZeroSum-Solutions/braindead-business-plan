@@ -56,6 +56,23 @@ class Actions(unittest.TestCase):
         self.assertEqual(css["change"]["selector"], "span.mug__no")
         self.assertTrue(all(a["status"] == "proposed" for a in acts))
 
+    def test_axe_states_grouped_by_element_pattern(self):
+        saved = {"pages": [{"url": "https://s.test/", "static": [], "explore": {"states": [
+            {"label": "default view", "how": "load", "violations": []},
+            {"label": "LIST", "how": "toggle", "path": "body > div:nth-of-type(1) > button:nth-of-type(2)", "violations": [
+                {"id": "label-content-name-mismatch", "help": "names", "nodes": [
+                    {"target": f'button[data-slug="{n}"]', "html": f'<button type="button" class="mug is-sold" data-slug="{n}">', "summary": ""}
+                    for n in ("a", "b", "c")]},
+                {"id": "color-contrast", "help": "contrast", "nodes": [
+                    {"target": '.mug[data-slug="a"] > .mug__no', "html": '<span class="mug__no">', "summary": EXPL}]}]}]}}]}
+        acts = from_accessibility(saved)
+        names = [a for a in acts if a["kind"] == "aria_label_match"]
+        self.assertEqual(len(names), 1)
+        self.assertEqual(names[0]["change"]["pattern"], "button.mug")
+        self.assertEqual(names[0]["change"]["view"]["label"], "LIST")
+        css = next(a for a in acts if a["kind"] == "css_override")
+        self.assertEqual(css["change"]["selector"], "span.mug__no")
+
     def test_ids_unique(self):
         acts = plan(None, SAVED)
         self.assertEqual(len({a["id"] for a in acts}), len(acts))
@@ -119,6 +136,43 @@ class Apply(unittest.TestCase):
         self.assertEqual(hs["X-Frame-Options"], "DENY")             # the site's own choice wins
         self.assertEqual(hs["X-Content-Type-Options"], "nosniff")
         self.assertTrue(cfg["cleanUrls"])
+
+
+class Hardening(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        open(os.path.join(self.d, "index.html"), "w").write(SITE_HTML)
+
+    def test_css_injection_refused(self):
+        bad = [{"id": "x", "title": "t */ body{display:none} /*", "status": "approved", "target": "site-files", "kind": "css_override",
+                "change": {"selector": "span.a } body { display:none", "props": {"color": "#000"}}},
+               {"id": "y", "title": "t", "status": "approved", "target": "site-files", "kind": "css_override",
+                "change": {"selector": "span.ok", "props": {"color": "red; background:url(x)"}}}]
+        apply(bad, self.d)
+        self.assertTrue(all(a["result"].startswith("refused") for a in bad))
+        self.assertFalse(os.path.exists(os.path.join(self.d, "braindead-fixes.css")))
+
+    def test_comment_cleaned(self):
+        a = {"id": "z", "title": "x */ evil /*", "status": "approved", "target": "site-files", "kind": "css_override",
+             "change": {"selector": "span.mug__no", "props": {"opacity": "1"}, "was": "*/"}}
+        apply([a], self.d)
+        css = open(os.path.join(self.d, "braindead-fixes.css")).read()
+        self.assertEqual(css.count("*/"), css.count("/*"))
+
+    def test_symlink_not_followed(self):
+        outside = tempfile.mkdtemp()
+        target = os.path.join(outside, "vercel.json")
+        open(target, "w").write("{}")
+        os.symlink(target, os.path.join(self.d, "vercel.json"))
+        a = {"id": "h", "status": "approved", "target": "headers", "kind": "http_headers",
+             "change": {"headers": {"X-Content-Type-Options": "nosniff"}, "platform": "vercel"}}
+        apply([a], self.d)
+        self.assertIn("refused", a["result"])
+        self.assertEqual(open(target).read(), "{}")
+
+    def test_preview_skips_unsafe_selector(self):
+        a = {"id": "q", "kind": "css_override", "change": {"selector": "a{}", "props": {"color": "#000"}}}
+        self.assertIsNone(job_for(a))
 
 
 class Refine(unittest.TestCase):

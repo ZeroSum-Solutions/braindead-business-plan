@@ -108,6 +108,18 @@ def _last_compound(selector):
     return re.sub(r":nth-[a-z-]+\([^)]*\)", "", part) or selector
 
 
+def pattern_of(snippet, selector):
+    """A group key for repeated elements: tag plus first class from the element's HTML ('button.mug'), else the
+    last part of the selector without attribute or position filters."""
+    from .htmledit import snippet_attrs
+    tag, attrs = snippet_attrs(snippet or "")
+    if tag:
+        cls = [c for c in attrs.get("class", "").split() if not c.startswith(("is-", "has-", "js-"))]
+        return tag + (f".{cls[0]}" if cls else "")
+    last = _last_compound(selector)
+    return re.sub(r"\[[^\]]*\]", "", last) or last
+
+
 def from_accessibility(saved):
     """saved: the a11y tool's pages.json ({"pages": [...], ...})."""
     out = []
@@ -118,19 +130,29 @@ def from_accessibility(saved):
         if p.get("error"):
             continue
         url = p["url"]
-        for f in (p.get("lighthouse") or {}).get("fails", []):
+        sources = [(f, None) for f in (p.get("lighthouse") or {}).get("fails", [])]
+        for st in (p.get("explore") or {}).get("states", []):   # views opened by the explore pass (ZAB-216)
+            view = None if st.get("how") == "load" else {"label": st["label"], "path": st.get("path", "")}
+            for v in st.get("violations", []):
+                sources.append(({"rule": v["id"], "title": v.get("help", ""), "nodes": [
+                    {"selector": n["target"], "snippet": n["html"], "explanation": n.get("summary", "")} for n in v.get("nodes", [])]}, view))
+        for f, view in sources:
             for node in f.get("nodes", []):
                 if f["rule"] == "color-contrast":
                     pe = color.parse_explanation(node.get("explanation"))
                     if not pe:
                         continue
                     fg, bg, target = pe
-                    key = (_last_compound(node["selector"]), color.hexof(fg), color.hexof(bg), target)
+                    key = (pattern_of(node["snippet"], node["selector"]), color.hexof(fg), color.hexof(bg), target)
                     contrast[key]["pages"].add(url)
                     contrast[key]["n"] += 1
+                    if view and not contrast[key].get("view"):   # seen in a view where it is on screen: preview there
+                        contrast[key]["view"] = view
                 elif f["rule"] == "label-content-name-mismatch":
-                    g = names[_last_compound(node["selector"])]
+                    g = names[pattern_of(node["snippet"], node["selector"])]
                     g["pages"].add(url)
+                    if view and not g.get("view"):
+                        g["view"] = view
                     if node["snippet"] not in g["snippets"]:
                         g["snippets"].append(node["snippet"])
                 elif f["rule"] in ("image-alt", "input-image-alt"):
@@ -163,7 +185,7 @@ def from_accessibility(saved):
                       f"Make the spoken name of {pattern} match its visible text",
                       f"{len(g['snippets'])} element(s): voice-control users say what they see, so the name a screen reader "
                       "announces must start with the words on screen", "site-files", "aria_label_match",
-                      {"pattern": pattern, "snippets": g["snippets"]}, True, sorted(g["pages"])[0]))
+                      {"pattern": pattern, "snippets": g["snippets"], "view": g.get("view")}, True, sorted(g["pages"])[0]))
     for rule, g in sorted(other.items()):
         out.append(_a(f"a11y-{rule}", "accessibility", rule, g["title"], f"{len(g['nodes'])} element(s) on {len(g['pages'])} page(s)",
                       "agent", "agent_task", {"nodes": g["nodes"][:50], "pages": sorted(g["pages"])}, True, sorted(g["pages"])[0]))
@@ -176,7 +198,7 @@ def from_accessibility(saved):
                       f"{fg} on {bg} is {round(color.ratio(color.parse(fg), color.parse(bg)), 2)}:1; it needs {target}:1. "
                       f"{new} is the closest shade of the same colour that passes ({r}:1)",
                       "site-files", "css_override", {"selector": sel, "props": {"color": new}, "was": fg, "background": bg, "target": target,
-                                                     "elements": v["n"]}, True, sorted(v["pages"])[0]))
+                                                     "elements": v["n"], "view": v.get("view")}, True, sorted(v["pages"])[0]))
     return out
 
 

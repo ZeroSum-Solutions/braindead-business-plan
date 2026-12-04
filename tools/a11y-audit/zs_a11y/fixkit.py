@@ -3,6 +3,8 @@
 Rules from our HTML checks and from Lighthouse (axe-core) map to one plain fix each. We never call a site "ADA
 compliant": automated checks find part of the problems, and the manual pass covers what they can't.
 """
+import re
+
 SEV = {"critical": 0, "serious": 1, "moderate": 2, "minor": 3}
 # rule -> (who it affects, the fix, platform note). Lighthouse ids and our own ids share this table.
 FIX = {
@@ -94,25 +96,53 @@ def esc(text, n=140):
     return t.replace("`", "'").replace("|", "/").replace("<", "‹").replace(">", "›").replace("[", "(").replace("]", ")")
 
 
+def wcag_of(tags):
+    """axe tags ['wcag2aa', 'wcag143'] -> '1.4.3'."""
+    out = []
+    for t in tags or []:
+        m = re.fullmatch(r"wcag(\d)(\d)(\d{1,2})", t)
+        if m:
+            out.append(".".join(m.groups()))
+    return ", ".join(out)
+
+
 def merge(pages):
-    """One row per rule across pages: {rule, severity, wcag, title, pages: [url], count, examples}."""
-    rows = {}
+    """One row per rule across pages and view states: {rule, severity, wcag, title, pages, count, examples, states}.
+    The same elements seen in several states or by two checkers count once (the highest count per page)."""
+    rows, counts = {}, {}
+
+    def row(rule, severity, wcag, title, source):
+        r = rows.setdefault(rule, {"rule": rule, "severity": severity, "wcag": wcag, "title": title, "pages": [],
+                                   "count": 0, "examples": [], "source": source, "states": []})
+        if SEV.get(severity, 9) < SEV.get(r["severity"], 9):
+            r["severity"] = severity
+        r["wcag"] = r["wcag"] or wcag
+        r["title"] = r["title"] or title
+        return r
+
+    def add(r, url, n, examples, state=None):
+        if url not in r["pages"]:
+            r["pages"].append(url)
+        counts[(r["rule"], url)] = max(counts.get((r["rule"], url), 0), n)
+        r["examples"] += [e for e in examples if e and e not in r["examples"]][: 5 - len(r["examples"])]
+        if state and state not in r["states"]:
+            r["states"].append(state)
+
     for p in pages:
         if p.get("error"):
             continue
         for i in p.get("static", []):
-            r = rows.setdefault(i["rule"], {"rule": i["rule"], "severity": i["severity"], "wcag": i["wcag"], "title": TITLES.get(i["rule"], ""),
-                                            "pages": [], "count": 0, "examples": [], "source": "page check"})
-            r["pages"].append(p["url"])
-            r["count"] += i["count"]
-            r["examples"] += [e for e in i["examples"] if e not in r["examples"]][: 5 - len(r["examples"])]
+            add(row(i["rule"], i["severity"], i["wcag"], TITLES.get(i["rule"], ""), "page check"), p["url"], i["count"], i["examples"], "default view")
         for f in (p.get("lighthouse") or {}).get("fails", []):
-            r = rows.setdefault(f["rule"], {"rule": f["rule"], "severity": "serious", "wcag": WCAG.get(f["rule"], ""), "title": f["title"],
-                                            "pages": [], "count": 0, "examples": [], "source": "axe-core (Lighthouse)"})
-            if p["url"] not in r["pages"]:
-                r["pages"].append(p["url"])
-            r["count"] += f["count"]
-            r["examples"] += [e for e in f["examples"] if e and e not in r["examples"]][: 5 - len(r["examples"])]
+            add(row(f["rule"], "serious", WCAG.get(f["rule"], ""), f["title"], "axe-core (Lighthouse)"), p["url"], f["count"], f["examples"], "default view")
+        for st in (p.get("explore") or {}).get("states", []):
+            label = st["label"] if st.get("how") == "load" else f"{st['label']} ({st.get('how')})"
+            for v in st.get("violations", []):
+                sev = v.get("impact") if v.get("impact") in SEV else "serious"
+                add(row(v["id"], sev, wcag_of(v.get("tags")), v.get("help", ""), "axe-core"), p["url"], v.get("count", 0),
+                    [n["html"][:160] for n in v.get("nodes", [])[:5]], label)
+    for r in rows.values():
+        r["count"] = sum(c for (rule, _), c in counts.items() if rule == r["rule"])
     return sorted(rows.values(), key=lambda r: (SEV.get(r["severity"], 9), -len(r["pages"]), r["rule"]))
 
 
@@ -133,6 +163,9 @@ def summary(result):
             "lighthouse_avg": round(sum(scores) / len(scores)) if scores else None,
             "lighthouse_min": min(scores) if scores else None, "issues": rows,
             "hidden": result.get("hidden", []),
+            "explored": [{"url": p["url"], "states": [x["label"] for x in p["explore"].get("states", [])],
+                          "skipped": p["explore"].get("controls_skipped", []), "error": p["explore"].get("error", "")}
+                         for p in pages if p.get("explore")],
             "by_severity": {k: sum(1 for r in rows if r["severity"] == k) for k in SEV},
             "errors": [f"{p['url']}: {p['error']}" for p in pages if p.get("error")] +
                       [f"{p['url']}: {p['lighthouse']['error']}" for p in pages if (p.get("lighthouse") or {}).get("error")]}
@@ -151,10 +184,19 @@ def report(s, site, day):
     for n, r in enumerate(s["issues"], 1):
         ex = esc(r["examples"][0], 100) if r["examples"] else ""
         out.append(f"{n}. **{r['severity']}** · {esc(r['title'] or r['rule'], 120)}" + (f" (WCAG {r['wcag']})" if r["wcag"] else "")
-                   + f" — {r['count']} element(s) on {len(r['pages'])} page(s)" + (f"; e.g. `{ex}`" if ex else ""))
+                   + f" — {r['count']} element(s) on {len(r['pages'])} page(s)" + (f"; e.g. `{ex}`" if ex else "")
+                   + (f". Seen in: {esc(', '.join(r['states']), 160)}" if r.get("states") and r["states"] != ["default view"] else ""))
     if not s["issues"]:
         out.append("No issues found by the automated checks. Do the manual checklist before calling the site accessible.")
     out += ["", "## Pages scored", ""] + [f"- {esc(u, 200)}" for u in s["pages"]]
+    if s.get("explored"):
+        out += ["", "## How we explored each page", "",
+                "We used each page the way a visitor would: loaded it, scrolled it, and opened its own views, tabs and "
+                "expanders, checking every state. Controls that could buy, send or sign anything were not pressed.", ""]
+        for e in s["explored"]:
+            states = ", ".join(esc(x, 40) for x in e["states"]) or "default view only"
+            out.append(f"- {esc(e['url'], 120)}: {states}" + (f" (not pressed: {esc(', '.join(e['skipped']), 120)})" if e["skipped"] else "")
+                       + (f" — explore failed: {esc(e['error'], 80)}" if e.get("error") else ""))
     if s.get("hidden"):
         out += ["", "## Hidden or gated pages (intentional, not scored)", "",
                 "These are linked or listed in the sitemap but aren't open to the public right now, so they can't be "
