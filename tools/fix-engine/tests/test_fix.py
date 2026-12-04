@@ -73,6 +73,19 @@ class Actions(unittest.TestCase):
         css = next(a for a in acts if a["kind"] == "css_override")
         self.assertEqual(css["change"]["selector"], "span.mug__no")
 
+    def test_sold_out_contrast_is_optional_and_scoped(self):
+        saved = {"pages": [{"url": "https://s.test/", "static": [], "explore": {"states": [
+            {"label": "LIST", "how": "toggle", "path": "p", "violations": [{"id": "color-contrast", "help": "c", "nodes": [
+                {"target": ".mug__no", "html": '<span class="mug__no">', "summary": EXPL, "state": "sold out", "state_sel": "button.is-sold"}]}]}]}}]}
+        a = next(x for x in from_accessibility(saved) if x["kind"] == "css_override")
+        self.assertTrue(a.get("optional"))
+        self.assertEqual(a["change"]["selector"], "button.is-sold span.mug__no")
+        self.assertIn("not a fix", a["why"])
+        self.assertTrue(refine_contrast(a, {"color": "rgb(125, 106, 90)", "opacity": 0.5, "parentOpacity": 1}))
+        o = float(a["change"]["props"]["opacity"])
+        self.assertTrue(0.5 < o <= 1)
+        self.assertIn("still show it's sold out", a["why"])   # only full strength passes for this colour
+
     def test_ids_unique(self):
         acts = plan(None, SAVED)
         self.assertEqual(len({a["id"] for a in acts}), len(acts))

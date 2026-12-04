@@ -61,7 +61,8 @@ def show(plan):
         out += [f"## {src.capitalize()}", ""]
         for a in group:
             prev = " · preview: " + ", ".join(f"{k} {v[1]}" for k, v in a.get("preview", {}).items()) if a.get("preview") else ""
-            out.append(f"- [{a['status']}] **{a['id']}** — {a['title']}. {a['why']} _{WHO.get(a['target'], a['target'])}._{prev}")
+            opt = " (optional)" if a.get("optional") else ""
+            out.append(f"- [{a['status']}]{opt} **{a['id']}** — {a['title']}. {a['why']} _{WHO.get(a['target'], a['target'])}._{prev}")
             if a.get("result"):
                 out.append(f"  - result: {a['result']}")
         out.append("")

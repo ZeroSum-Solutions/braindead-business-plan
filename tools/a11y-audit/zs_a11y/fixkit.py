@@ -96,6 +96,11 @@ def esc(text, n=140):
     return t.replace("`", "'").replace("|", "/").replace("<", "‹").replace(">", "›").replace("[", "(").replace("]", ")")
 
 
+# WCAG 1.4.3, 1.4.6 and 1.4.11 don't apply to inactive components; a sold-out or disabled item is styled that way on
+# purpose. Contrast on elements in such a state is reported as a design state, not scored.
+STATE_EXEMPT = {"color-contrast", "color-contrast-enhanced", "non-text-contrast", "link-in-text-block"}
+
+
 def wcag_of(tags):
     """axe tags ['wcag2aa', 'wcag143'] -> '1.4.3'."""
     out = []
@@ -110,6 +115,7 @@ def merge(pages):
     """One row per rule across pages and view states: {rule, severity, wcag, title, pages, count, examples, states}.
     The same elements seen in several states or by two checkers count once (the highest count per page)."""
     rows, counts = {}, {}
+    design = merge.design = {}
 
     def row(rule, severity, wcag, title, source):
         r = rows.setdefault(rule, {"rule": rule, "severity": severity, "wcag": wcag, "title": title, "pages": [],
@@ -133,14 +139,31 @@ def merge(pages):
             continue
         for i in p.get("static", []):
             add(row(i["rule"], i["severity"], i["wcag"], TITLES.get(i["rule"], ""), "page check"), p["url"], i["count"], i["examples"], "default view")
-        for f in (p.get("lighthouse") or {}).get("fails", []):
+        for f in ([] if (p.get("explore") or {}).get("states") else (p.get("lighthouse") or {}).get("fails", [])):
             add(row(f["rule"], "serious", WCAG.get(f["rule"], ""), f["title"], "axe-core (Lighthouse)"), p["url"], f["count"], f["examples"], "default view")
         for st in (p.get("explore") or {}).get("states", []):
             label = st["label"] if st.get("how") == "load" else f"{st['label']} ({st.get('how')})"
             for v in st.get("violations", []):
                 sev = v.get("impact") if v.get("impact") in SEV else "serious"
-                add(row(v["id"], sev, wcag_of(v.get("tags")), v.get("help", ""), "axe-core"), p["url"], v.get("count", 0),
-                    [n["html"][:160] for n in v.get("nodes", [])[:5]], label)
+                by_state = v.get("states") or {"": v.get("count", 0)}
+                if v["id"] in STATE_EXEMPT:
+                    for state, n in by_state.items():
+                        if not state:
+                            continue
+                        d = design.setdefault((v["id"], state), {"rule": v["id"], "state": state, "title": v.get("help", ""),
+                                                                 "pages": [], "count": 0, "examples": []})
+                        if p["url"] not in d["pages"]:
+                            d["pages"].append(p["url"])
+                        d["count"] = max(d["count"], n)
+                        d["examples"] += [x["html"][:160] for x in v.get("nodes", []) if x.get("state") == state and x["html"][:160] not in d["examples"]][: 3 - len(d["examples"])]
+                    scored = by_state.get("", 0)
+                    if not scored:
+                        continue
+                    nodes = [x for x in v.get("nodes", []) if not x.get("state")]
+                else:
+                    scored, nodes = v.get("count", 0), v.get("nodes", [])
+                add(row(v["id"], sev, wcag_of(v.get("tags")), v.get("help", ""), "axe-core"), p["url"], scored,
+                    [n["html"][:160] for n in nodes[:5]], label)
     for r in rows.values():
         r["count"] = sum(c for (rule, _), c in counts.items() if rule == r["rule"])
     return sorted(rows.values(), key=lambda r: (SEV.get(r["severity"], 9), -len(r["pages"]), r["rule"]))
@@ -151,6 +174,13 @@ def summary(result):
     if isinstance(result, list):
         result = {"pages": result, "hidden": [], "broken": []}
     pages = result["pages"]
+    unseen = []
+    for p in pages:
+        for key, g in ((p.get("explore") or {}).get("item_states") or {}).items():
+            if g.get("total") and g["in_state"] >= g["total"] and not any(u["what"] == key for u in unseen):
+                st = g["state"].lower()
+                st = "sold out" if "sold" in st else "out of stock" if "stock" in st else re.sub(r"^(is|has)-", "", st).replace("-", " ")
+                unseen.append({"what": key, "count": g["total"], "state": st, "page": p["url"]})
     scores = [p["lighthouse"]["score"] for p in pages if (p.get("lighthouse") or {}).get("score") is not None]
     rows = merge(pages)
     broken = result.get("broken", [])
@@ -163,6 +193,8 @@ def summary(result):
             "lighthouse_avg": round(sum(scores) / len(scores)) if scores else None,
             "lighthouse_min": min(scores) if scores else None, "issues": rows,
             "hidden": result.get("hidden", []),
+            "design_states": sorted(getattr(merge, "design", {}).values(), key=lambda d: -d["count"]),
+            "unseen_states": unseen,
             "explored": [{"url": p["url"], "states": [x["label"] for x in p["explore"].get("states", [])],
                           "skipped": p["explore"].get("controls_skipped", []), "error": p["explore"].get("error", "")}
                          for p in pages if p.get("explore")],
@@ -197,6 +229,17 @@ def report(s, site, day):
             states = ", ".join(esc(x, 40) for x in e["states"]) or "default view only"
             out.append(f"- {esc(e['url'], 120)}: {states}" + (f" (not pressed: {esc(', '.join(e['skipped']), 120)})" if e["skipped"] else "")
                        + (f" — explore failed: {esc(e['error'], 80)}" if e.get("error") else ""))
+    if s.get("design_states"):
+        out += ["", "## Design states (intentional, not scored)", "",
+                "Items the site shows in a deliberate state, such as sold out or disabled, are often faded on purpose. "
+                "WCAG's contrast rules don't apply to inactive items, so this isn't scored. If you want them easier to "
+                "read anyway, the fix kit has an optional suggestion.", ""]
+        out += [f"- {esc(d['title'], 100)}: {d['count']} element(s) in the **{esc(d['state'])}** state on {len(d['pages'])} page(s)"
+                + (f"; e.g. `{esc(d['examples'][0], 100)}`" if d["examples"] else "") for d in s["design_states"]]
+    if s.get("unseen_states"):
+        out += ["", "## Not seen in this audit", ""]
+        out += [f"- All {u['count']} `{esc(u['what'])}` items are in the **{esc(u['state'])}** state right now, so their normal "
+                "look wasn't checked. Check again when some are available (for example at the next drop)." for u in s["unseen_states"]]
     if s.get("hidden"):
         out += ["", "## Hidden or gated pages (intentional, not scored)", "",
                 "These are linked or listed in the sitemap but aren't open to the public right now, so they can't be "

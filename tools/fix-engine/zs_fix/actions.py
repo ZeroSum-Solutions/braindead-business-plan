@@ -130,12 +130,15 @@ def from_accessibility(saved):
         if p.get("error"):
             continue
         url = p["url"]
-        sources = [(f, None) for f in (p.get("lighthouse") or {}).get("fails", [])]
+        explored = bool((p.get("explore") or {}).get("states"))
+        # the explore pass covers the same rules in every view and knows element states: it replaces Lighthouse's list
+        sources = [] if explored else [(f, None) for f in (p.get("lighthouse") or {}).get("fails", [])]
         for st in (p.get("explore") or {}).get("states", []):   # views opened by the explore pass (ZAB-216)
             view = None if st.get("how") == "load" else {"label": st["label"], "path": st.get("path", "")}
             for v in st.get("violations", []):
                 sources.append(({"rule": v["id"], "title": v.get("help", ""), "nodes": [
-                    {"selector": n["target"], "snippet": n["html"], "explanation": n.get("summary", "")} for n in v.get("nodes", [])]}, view))
+                    {"selector": n["target"], "snippet": n["html"], "explanation": n.get("summary", ""),
+                     "state": n.get("state", ""), "state_sel": n.get("state_sel", "")} for n in v.get("nodes", [])]}, view))
         for f, view in sources:
             for node in f.get("nodes", []):
                 if f["rule"] == "color-contrast":
@@ -143,7 +146,8 @@ def from_accessibility(saved):
                     if not pe:
                         continue
                     fg, bg, target = pe
-                    key = (pattern_of(node["snippet"], node["selector"]), color.hexof(fg), color.hexof(bg), target)
+                    key = (pattern_of(node["snippet"], node["selector"]), color.hexof(fg), color.hexof(bg), target,
+                           node.get("state", ""), node.get("state_sel", ""))
                     contrast[key]["pages"].add(url)
                     contrast[key]["n"] += 1
                     if view and not contrast[key].get("view"):   # seen in a view where it is on screen: preview there
@@ -189,13 +193,28 @@ def from_accessibility(saved):
     for rule, g in sorted(other.items()):
         out.append(_a(f"a11y-{rule}", "accessibility", rule, g["title"], f"{len(g['nodes'])} element(s) on {len(g['pages'])} page(s)",
                       "agent", "agent_task", {"nodes": g["nodes"][:50], "pages": sorted(g["pages"])}, True, sorted(g["pages"])[0]))
-    for n, ((sel, fg, bg, target), v) in enumerate(sorted(contrast.items(), key=lambda kv: -kv[1]["n"])):
+    for n, ((sel, fg, bg, target, state, state_sel), v) in enumerate(sorted(contrast.items(), key=lambda kv: -kv[1]["n"])):
         fixed = color.fix(color.parse(fg), color.parse(bg), target)
         if not fixed:
             continue
         new, r = fixed
+        ratio_now = round(color.ratio(color.parse(fg), color.parse(bg)), 2)
+        if state:
+            # a deliberate state (sold out, disabled): styled that way on purpose, and WCAG's contrast rule doesn't apply
+            # to inactive items. Offer an optional change scoped to that state only; the normal look is untouched.
+            a = _a(f"a11y-state-contrast-{n}", "accessibility", "color-contrast",
+                   f"Optional: make {state} {sel} labels easier to read",
+                   f"{v['n']} element(s) are in the {state} state and faded on purpose ({fg} on {bg}, {ratio_now}:1). WCAG doesn't "
+                   f"require contrast for {state} items, so this is a choice, not a fix. Only {state} items change",
+                   "site-files", "css_override",
+                   {"selector": f"{state_sel} {sel}" if state_sel else sel, "props": {"color": new}, "was": fg, "background": bg,
+                    "target": target, "elements": v["n"], "view": v.get("view"), "state": state, "probe_selector": sel},
+                   True, sorted(v["pages"])[0])
+            a["optional"] = True
+            out.append(a)
+            continue
         out.append(_a(f"a11y-contrast-{n}", "accessibility", "color-contrast", f"Raise text contrast on {sel}",
-                      f"{fg} on {bg} is {round(color.ratio(color.parse(fg), color.parse(bg)), 2)}:1; it needs {target}:1. "
+                      f"{fg} on {bg} is {ratio_now}:1; it needs {target}:1. "
                       f"{new} is the closest shade of the same colour that passes ({r}:1)",
                       "site-files", "css_override", {"selector": sel, "props": {"color": new}, "was": fg, "background": bg, "target": target,
                                                      "elements": v["n"], "view": v.get("view")}, True, sorted(v["pages"])[0]))

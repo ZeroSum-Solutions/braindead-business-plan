@@ -45,10 +45,33 @@ async function open() {
 async function axe(page) {
   await page.evaluate(AXE);
   return page.evaluate(async () => {
+    // A deliberate state the site puts an element in (sold out, unavailable, disabled). Its styling is a design
+    // choice for that state, and the state's normal look may differ: the report keeps them apart.
+    const STATE = /(^|[-_])(sold[-_]?out|sold|out[-_]of[-_]stock|unavailable|disabled|inactive|archived|coming[-_]soon|expired)($|[-_])/i;
+    // -> [state name, selector of the element that carries it ("button.is-sold")]
+    const stateOf = el => {
+      for (let e = el, i = 0; e && i < 5 && e !== document.body; e = e.parentElement, i++) {
+        const tag = e.tagName.toLowerCase();
+        if (e.getAttribute("aria-disabled") === "true") return ["disabled", `${tag}[aria-disabled="true"]`];
+        if (e.hasAttribute("disabled")) return ["disabled", `${tag}[disabled]`];
+        for (const c of e.classList || []) {
+          const m = c.match(STATE);
+          if (m) return [m[2].toLowerCase() === "sold" ? "sold out" : m[2].toLowerCase().replace(/[-_]/g, " "), `${tag}.${c}`];
+        }
+      }
+      return ["", ""];
+    };
     const r = await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
-    return r.violations.map(v => ({ id: v.id, impact: v.impact, help: v.help, tags: v.tags.filter(t => /^wcag\d/.test(t)),
-      nodes: v.nodes.slice(0, 50).map(n => ({ target: n.target.join(" "), html: n.html.slice(0, 400), summary: (n.failureSummary || "").slice(0, 400) })),
-      count: v.nodes.length }));
+    return r.violations.map(v => {
+      const nodes = v.nodes.map(n => {
+        let el = null;
+        try { el = document.querySelector(n.target[n.target.length - 1]); } catch {}
+        const [state, state_sel] = el ? stateOf(el) : ["", ""];
+        return { target: n.target.join(" "), html: n.html.slice(0, 400), summary: (n.failureSummary || "").slice(0, 400), state, state_sel };
+      });
+      return { id: v.id, impact: v.impact, help: v.help, tags: v.tags.filter(t => /^wcag\d/.test(t)), nodes: nodes.slice(0, 50), count: v.nodes.length,
+               states: nodes.reduce((m, n) => (m[n.state || ""] = (m[n.state || ""] || 0) + 1, m), {}) };
+    });
   });
 }
 
@@ -103,6 +126,20 @@ try {
     drop.forEach(e => e.remove());
     return "<!doctype html>" + clone.outerHTML;
   })).slice(0, 3_000_000);
+  report.item_states = await page.evaluate(() => {
+    const STATE = /(^|[-_])(sold[-_]?out|sold|out[-_]of[-_]stock|unavailable)($|[-_])/i;
+    const groups = {};
+    for (const el of document.querySelectorAll("[class]")) {
+      const cls = [...el.classList];
+      const st = cls.find(c => STATE.test(c));
+      if (!st) continue;
+      const base = cls.find(c => !STATE.test(c) && !/^(is|has|js)-/.test(c)) || el.tagName.toLowerCase();
+      const key = el.tagName.toLowerCase() + "." + base;
+      groups[key] = groups[key] || { total: document.querySelectorAll(key).length, in_state: 0, state: st };
+      groups[key].in_state++;
+    }
+    return groups;
+  });
   report.states.push({ label: "default view", how: "load", violations: await axe(page),
                        text_chars: await page.evaluate(() => document.body.innerText.length) });
   const { out, skipped } = await controls(page);

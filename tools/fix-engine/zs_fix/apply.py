@@ -10,7 +10,8 @@ import re
 from . import htmledit
 
 CSS_FILE = "braindead-fixes.css"
-SAFE_SELECTOR = re.compile(r"^[a-zA-Z][a-zA-Z0-9-]*(?:[.#][a-zA-Z_][\w-]*)*$|^[.#][a-zA-Z_][\w-]*(?:[.#][a-zA-Z_][\w-]*)*$")
+_COMPOUND = r"(?:[a-zA-Z][a-zA-Z0-9-]*(?:[.#][a-zA-Z_][\w-]*)*|[.#][a-zA-Z_][\w-]*(?:[.#][a-zA-Z_][\w-]*)*)"
+SAFE_SELECTOR = re.compile(rf"^{_COMPOUND}(?:(?: | > ){_COMPOUND}){{0,2}}$")   # up to three plain parts: "button.is-sold span.mug__no"
 SAFE_VALUE = {"color": re.compile(r"^#[0-9a-fA-F]{3,8}$"), "opacity": re.compile(r"^(0(\.\d+)?|1(\.0+)?)$"),
               "background-color": re.compile(r"^#[0-9a-fA-F]{3,8}$")}
 

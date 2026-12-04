@@ -99,11 +99,32 @@ def compare_page(rows):
 
 def refine_contrast(a, probe):
     """Lighthouse reports the colour people see. When the element is faded with opacity, a new colour alone won't
-    pass: suggest full opacity first, keeping the site's own colour if that is enough."""
+    pass: suggest full opacity first, keeping the site's own colour if that is enough. For an element in a deliberate
+    state (sold out), suggest the least extra strength that makes it readable while it still looks sold out."""
     from . import color
     if not probe or probe.get("opacity", 1) >= 0.99:
         return False
     ch = a["change"]
+    if ch.get("state"):
+        real, bg = color.parse(probe.get("color", "")), color.parse(ch.get("background", "#ffffff"))
+        if not real or not bg:
+            return False
+        target = ch.get("target", 4.5)
+        now = probe["opacity"]
+        for step in range(int(now * 100) + 5, 101, 5):
+            o = step / 100
+            eff = tuple(c * o + b * (1 - o) for c, b in zip(real, bg))
+            if color.ratio(eff, bg) >= target:
+                ch["props"] = {"opacity": f"{o:g}"}
+                look = (f"At {step}% they still look {ch['state']} and read at {round(color.ratio(eff, bg), 2)}:1." if step < 100 else
+                        f"Only full strength reads well enough ({round(color.ratio(eff, bg), 2)}:1), which removes the fade on this label; "
+                        f"other cues on the page (a sold label, a greyed photo) would still show it's {ch['state']}.")
+                a["why"] = (f"{ch.get('elements')} element(s) are {ch['state']} and faded on purpose to {round(now * 100)}% of your colour "
+                            f"{color.hexof(real)}. WCAG doesn't require contrast for {ch['state']} items, so this is a choice, not a fix. "
+                            f"{look} Only {ch['state']} items change")
+                ch["refined"] = "state-opacity"
+                return True
+        return False
     real = color.parse(probe.get("color", ""))
     bg = color.parse(ch.get("background", "#ffffff"))
     target = ch.get("target", 4.5)
@@ -140,7 +161,8 @@ def previews(actions, out_dir, run=None):
     with PublicOnlyProxy() as px:
         for a in vis:   # check real styles first, so the preview shows the change we'd actually make
             if a["kind"] == "css_override" and not a["change"].get("refined"):
-                pr = run_job({"chrome": cb, "proxy": px.port, "url": a["page"], "probe": True, "focus": a["change"]["selector"],
+                pr = run_job({"chrome": cb, "proxy": px.port, "url": a["page"], "probe": True,
+                              "focus": a["change"].get("probe_selector") or a["change"]["selector"],
                               "click": (a["change"].get("view") or {}).get("path", ""),
                               "out_dir": os.path.abspath(out_dir), "prefix": a["id"], "sizes": {}}, run)
                 refine_contrast(a, pr.get("probe"))

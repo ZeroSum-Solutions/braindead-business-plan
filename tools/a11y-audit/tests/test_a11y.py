@@ -199,6 +199,38 @@ class Explore(unittest.TestCase):
         self.assertEqual(res["pages"][0]["static_source"], "rendered")
 
 
+class DesignStates(unittest.TestCase):
+    """Sold-out items faded on purpose (the ceramics drop): contrast there is a design state, not a scored issue."""
+    def res(self):
+        ex = {"item_states": {"button.mug": {"total": 55, "in_state": 55, "state": "is-sold"}},
+              "states": [{"label": "LIST", "how": "toggle", "path": "x", "violations": [
+                  {"id": "color-contrast", "impact": "serious", "help": "contrast", "tags": ["wcag143"], "count": 112,
+                   "states": {"sold out": 110, "": 2},
+                   "nodes": [{"target": ".mug__no", "html": "<span class=mug__no>", "summary": "", "state": "sold out", "state_sel": "button.is-sold"},
+                             {"target": ".ft__login", "html": "<a class=ft__login>", "summary": "", "state": "", "state_sel": ""}]},
+                  {"id": "label-content-name-mismatch", "impact": "serious", "help": "names", "tags": ["wcag253"], "count": 55,
+                   "states": {"sold out": 55}, "nodes": [{"target": "button.mug", "html": "<button class=\"mug is-sold\">", "summary": "", "state": "sold out"}]}]}]}
+        return {"pages": [{"url": "https://s.test/", "static": [], "explore": ex}], "hidden": [], "broken": []}
+
+    def test_state_contrast_not_scored_but_listed(self):
+        s = summary(self.res())
+        rules_ = {r["rule"]: r for r in s["issues"]}
+        self.assertEqual(rules_["color-contrast"]["count"], 2)                  # only the non-state link
+        self.assertIn("label-content-name-mismatch", rules_)                    # names matter in any state
+        self.assertEqual(s["design_states"][0]["state"], "sold out")
+        self.assertEqual(s["design_states"][0]["count"], 110)
+        rep = report(s, "s.test", "d")
+        self.assertIn("Design states (intentional, not scored)", rep)
+        self.assertIn("All 55 `button.mug` items are in the **sold out** state", rep)
+
+    def test_all_state_only_contrast_costs_nothing(self):
+        r = self.res()
+        v = r["pages"][0]["explore"]["states"][0]["violations"][0]
+        v["states"], v["count"] = {"sold out": 110}, 110
+        s = summary(r)
+        self.assertNotIn("color-contrast", {x["rule"] for x in s["issues"]})
+
+
 class Escaping(unittest.TestCase):
     def test_page_text_cannot_inject_markdown(self):
         pages = [{"url": "https://s.test/", "static": [{"rule": "img-alt", "severity": "critical", "wcag": "1.1.1", "count": 1,
