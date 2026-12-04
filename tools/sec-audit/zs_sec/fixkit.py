@@ -1,0 +1,150 @@
+"""Audit report and fix kit (markdown) from the checks result and the collected facts.
+
+The fix kit holds what we change for the client (DNS records, header config for their host, security.txt) and the
+steps only the owner can take (two-step login, access review): we never hold a client's passwords.
+"""
+import re
+from datetime import date, timedelta
+
+from .checks import dmarc_tags, spf_records
+
+SPF_INCLUDE = {"google": "include:_spf.google.com", "microsoft": "include:spf.protection.outlook.com",
+               "zoho": "include:zoho.com", "fastmail": "include:spf.messagingengine.com",
+               "proton": "include:_spf.protonmail.ch", "icloud": "include:icloud.com",
+               "godaddy": "include:secureserver.net"}
+SEV_ORDER = {"high": 0, "medium": 1, "low": 2, "info": 3}
+HEADERS = [("Strict-Transport-Security", "max-age=31536000; includeSubDomains"),
+           ("X-Content-Type-Options", "nosniff"),
+           ("X-Frame-Options", "SAMEORIGIN"),
+           ("Referrer-Policy", "strict-origin-when-cross-origin"),
+           ("Permissions-Policy", "camera=(), microphone=(), geolocation=()")]
+CSP_NOTE = ("Content-Security-Policy: start in report-only mode (`Content-Security-Policy-Report-Only`) with the "
+            "sources the site really uses, watch for a week, then enforce. A wrong CSP breaks the site.")
+
+
+def proposed_spf(facts, provider):
+    """Keep what the current record already allows; fix the ending. No mail at all: allow nobody."""
+    spf = spf_records(facts["dns"].get("txt", []))
+    if not facts["dns"].get("mx") and not spf:
+        return "v=spf1 -all", ("the domain sends no mail: say so, so nobody can send as it. Before any mail is sent from it, "
+                              "replace this with the mail provider's record")
+    if spf:
+        body = re.sub(r"\s[+~?-]?all\b", "", " " + spf[0]).strip()
+        return body + " ~all", "your current senders kept; ends in ~all (switch to -all once DMARC reports look clean)"
+    inc = SPF_INCLUDE.get(provider)
+    if inc:
+        return f"v=spf1 {inc} ~all", f"allows {provider} mail servers; add any other service that sends as you (shop, newsletter)"
+    return "v=spf1 mx ~all", "allows your mail servers; add any other service that sends as you"
+
+
+def proposed_dmarc(facts, report_to):
+    dm = [d for d in facts["dns"].get("dmarc", []) if d.lower().startswith("v=dmarc1")]
+    sends = bool(facts["dns"].get("mx"))
+    if not sends:
+        return [f"v=DMARC1; p=reject; rua=mailto:{report_to}"], "no mail is sent from this domain, so reject every fake now"
+    p = dmarc_tags(dm[0]).get("p", "") if dm else ""
+    steps = [f"v=DMARC1; p=none; rua=mailto:{report_to}; fo=1",
+             f"v=DMARC1; p=quarantine; pct=100; rua=mailto:{report_to}",
+             f"v=DMARC1; p=reject; rua=mailto:{report_to}"]
+    start = {"quarantine": 1, "reject": 2}.get(p.lower(), 0)
+    return steps[start:], "step by step: watch reports for 2 to 4 weeks at each step before tightening"
+
+
+def header_snippet(platform):
+    lines = HEADERS
+    if platform == "vercel":
+        rows = ",\n".join(f'        {{ "key": "{k}", "value": "{v}" }}' for k, v in lines)
+        return "vercel.json", '{\n  "headers": [\n    {\n      "source": "/(.*)",\n      "headers": [\n' + rows + "\n      ]\n    }\n  ]\n}"
+    if platform in ("netlify", "cloudflare-pages"):
+        return "_headers (site root)", "/*\n" + "\n".join(f"  {k}: {v}" for k, v in lines)
+    if platform == "wordpress":
+        return ".htaccess (Apache) — or a headers plugin if the host has no .htaccess", \
+            "<IfModule mod_headers.c>\n" + "\n".join(f'  Header always set {k} "{v}"' for k, v in lines) + "\n</IfModule>"
+    if platform in ("shopify", "squarespace", "wix", "webflow"):
+        return None, None
+    return "nginx (server block); for Apache use `Header always set` lines", \
+        "\n".join(f'add_header {k} "{v}" always;' for k, v in lines)
+
+
+def security_txt(domain, contact, today):
+    exp = (today + timedelta(days=365)).isoformat() + "T00:00:00Z"
+    return f"Contact: mailto:{contact}\nExpires: {exp}\nPreferred-Languages: en\nCanonical: https://{domain}/.well-known/security.txt\n"
+
+
+def report(res, facts):
+    fails = sorted((f for f in res["findings"] if not f["ok"] and f["severity"] != "info"), key=lambda f: SEV_ORDER[f["severity"]])
+    out = [f"# Security basics: {res['domain']}", "",
+           f"Checked {res['date']} from public information only (DNS, the home page, the certificate, the registration record). "
+           "Nothing was probed or logged into. This is not a penetration test and does not mean the site is secure.", "",
+           f"**Score: {res['score']}/100** · platform: {res['platform']} · mail: {res['mail_provider']}", "",
+           "## Fix first", ""]
+    out += [f"- **{f['severity']}** · {f['title']} — {f['detail']}" for f in fails] or ["- nothing failed"]
+    for area, name in (("email", "Email: can someone send mail as you?"), ("domain", "Domain"), ("web", "Website")):
+        out += ["", f"## {name}", "", "| | Check | Result |", "|---|---|---|"]
+        for f in (x for x in res["findings"] if x["area"] == area):
+            mark = "✅" if f["ok"] else {"high": "🔴", "medium": "🟠", "low": "🟡", "info": "⚪"}[f["severity"]]
+            out.append(f"| {mark} | {f['title']} | {f['detail'].replace('|', '/')[:160]} |")
+    out += ["", "## Not checked (needs the owner)", "",
+            "- Two-step login on email, domain registrar, website platform, payments, bank and social accounts.",
+            "- Who has access: ex-staff, old freelancers, apps granted long ago.",
+            "- Backups of the site and the mailbox, and whether a restore has ever been tried.",
+            "- Plugin and theme updates behind the login (WordPress and similar).", ""]
+    return "\n".join(out)
+
+
+def fixkit(res, facts, report_to="dmarc-reports@REPLACE.example", contact="security@REPLACE.example", today=None):
+    today = today or date.today()
+    failed = {f["fix"] for f in res["findings"] if not f["ok"] and f["fix"]}
+    d = res["domain"]
+    out = [f"# Fix kit: {d}", "", f"From the audit of {res['date']} (score {res['score']}/100). Replace the REPLACE addresses "
+           "before use. We make the DNS and site changes; the owner does the account steps.", ""]
+    if failed & {"spf", "dmarc", "dkim"}:
+        spf, why = proposed_spf(facts, res["mail_provider"])
+        steps, dwhy = proposed_dmarc(facts, report_to)
+        out += ["## 1. Email records (DNS, at the registrar or DNS host)", "",
+                f"**SPF** — TXT on `{d}` ({why}). Replace the current SPF record; never keep two.", "", "```", spf, "```", "",
+                f"**DMARC** — TXT on `_dmarc.{d}` ({dwhy}):", ""]
+        out += [f"{i}. `{s}`" for i, s in enumerate(steps, 1)] + [""]
+        if "dkim" in failed:
+            out += ["**DKIM** — turn on signing in the mail provider's admin "
+                    f"({res['mail_provider']}); it gives a TXT record to add under `<selector>._domainkey.{d}`.", ""]
+    if failed & {"headers", "https", "cookies", "mixed"}:
+        out += ["## 2. Website", ""]
+        if "https" in failed:
+            out += ["- Turn on HTTPS in the host's settings and redirect every http:// address to https://.", ""]
+        if "headers" in failed:
+            where, snip = header_snippet(res["platform"])
+            if snip:
+                out += [f"Security headers — `{where}`:", "", "```", snip, "```", "", CSP_NOTE, ""]
+            else:
+                out += [f"Security headers: {res['platform']} sets these itself and doesn't let sites change them. "
+                        "Note it as a platform limit (a site we build can have them).", ""]
+        if "mixed" in failed:
+            out += ["- Change every `http://` script, stylesheet, image and form address on the page to `https://`.", ""]
+        if "cookies" in failed:
+            out += ["- Mark cookies `Secure; HttpOnly; SameSite=Lax` in the app or plugin that sets them.", ""]
+    if failed & {"domain-lock", "domain-renew", "dnssec", "caa"}:
+        out += ["## 3. Domain (registrar)", ""]
+        if "domain-lock" in failed:
+            out.append("- Turn on the transfer lock (often called Domain Lock or Registrar Lock).")
+        if "domain-renew" in failed:
+            out.append("- Renew now and turn on auto-renew with a card that won't expire soon.")
+        if "dnssec" in failed:
+            out.append("- Turn on DNSSEC if the registrar and DNS host both support it.")
+        if "caa" in failed:
+            issuer = "letsencrypt.org"
+            out.append(f'- Add CAA: `{d}. CAA 0 issue "{issuer}"` (use the issuer the host actually uses; the audit saw: '
+                       f"{facts.get('tls', {}).get('issuer', '?')}).")
+        out.append("")
+    if "security-txt" in {f["fix"] for f in res["findings"] if not f["ok"]}:
+        out += ["## 4. security.txt", "", f"Serve at `https://{d}/.well-known/security.txt` (text/plain):", "", "```",
+                security_txt(d, contact, today).rstrip(), "```", ""]
+    if "cms" in failed:
+        out += ["## 5. Site software", "", "- Update the CMS, theme and every plugin; remove unused plugins; hide the version tag.", ""]
+    out += ["## Owner steps (we guide, the owner does it: we never hold passwords)", "",
+            "1. Turn on two-step login (an authenticator app or passkey, not SMS where avoidable) for: email admin, "
+            "domain registrar, website platform, payments (Stripe, Shopify, PayPal), bank, and social accounts.",
+            "2. Review who has access in each of those, and remove anyone who has left or no longer needs it.",
+            "3. Use a password manager; change any password used in more than one place.",
+            "4. Check that the site and the mailbox are backed up, and try one restore.", ""]
+    return "\n".join(out)
