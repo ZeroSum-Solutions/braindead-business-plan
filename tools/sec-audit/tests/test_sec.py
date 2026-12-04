@@ -168,6 +168,11 @@ class PostQuantum(unittest.TestCase):
         r = c.parse_s_client(self.OUT)
         self.assertEqual((r["group"], r["pq"], r["key_type"], r["key_bits"]), ("X25519MLKEM768", True, "rsa", 2048))
 
+    def test_failed_handshake_is_not_judged(self):
+        pq = c.parse_s_client("Negotiated TLS1.3 group: <NULL>\nProtocol: TLSv1.3\n")
+        self.assertEqual(pq["group"], "")
+        self.assertNotIn("pq-kex", fails(run_checks(facts(pq=pq))))
+
     def test_classic_group_fails_check(self):
         pq = c.parse_s_client(self.OUT.replace("X25519MLKEM768", "X25519"))
         res = run_checks(facts(pq=pq))

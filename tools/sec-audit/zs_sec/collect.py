@@ -117,9 +117,10 @@ def parse_s_client(out):
     sig = re.search(r"Peer signature type: (\S+)", out)
     proto = re.search(r"^\s*Protocol\s*:\s*(\S+)", out, re.M)
     sig_s = sig.group(1) if sig else ""
-    return {"group": g.group(1) if g else "", "key_bits": int(k.group(1)) if k else None,
+    group = g.group(1) if g and g.group(1) != "<NULL>" else ""   # a failed handshake prints <NULL>
+    return {"group": group, "key_bits": int(k.group(1)) if k else None,
             "key_type": "ecdsa" if "ecdsa" in sig_s else ("rsa" if "rsa" in sig_s else ("ed25519" if "ed25519" in sig_s else "")),
-            "protocol": proto.group(1) if proto else "", "pq": bool(g and "MLKEM" in g.group(1).upper())}
+            "protocol": proto.group(1) if proto else "", "pq": "MLKEM" in group.upper()}
 
 
 def collect_pq(domain, run=None, resolver=resolve, openssl=None):
