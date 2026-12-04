@@ -84,8 +84,10 @@ JOBS: tuple[Job, ...] = (
         steps=(Step("learn", ("build",), models=True, timeout_s=3600),
                Step("plan", ("week", "--from", "{slot}"), models=True, timeout_s=3600),
                Step("script", ("week", "--from", "{slot}"), models=True, timeout_s=7200)), timeout_s=14400),
-    Job("aeo", "weekly", "P7 AEO check", weekday=2, hour=7, minute=0, catch_up_h=48,
-        steps=(Step("aeo", ("track", "--record"), models=True, timeout_s=3600),), timeout_s=3600),
+    Job("aeo", "weekly", "P7 AEO check (Google AI Mode through the zs_aeo queue)", weekday=2, hour=7, minute=0, catch_up_h=48,
+        steps=(Step("aeo", ("track", "--record", "--google-queue"), models=True, timeout_s=3600),   # last week's sealed run
+               Step("aeo", ("own-site-enqueue",), timeout_s=300)),                               # this week's job; gate file
+        timeout_s=3600),
     Job("digest", "weekly", "P9 Friday digest", weekday=4, hour=15, minute=0, catch_up_h=48,
         steps=(Step("digest", ("build", "--post"), models=True, timeout_s=3600),), timeout_s=3600),
     Job("verify", "daily", "engine verify --all; a score drop posts to #agent-alerts", hour=23, minute=0,
