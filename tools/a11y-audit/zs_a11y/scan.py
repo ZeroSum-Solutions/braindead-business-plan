@@ -90,11 +90,15 @@ def parse_lighthouse(data):
         if aid not in refs or a.get("score") is None or a.get("score") == 1 or a.get("scoreDisplayMode") in ("notApplicable", "manual", "informative"):
             continue
         items = (a.get("details") or {}).get("items", [])
-        ex = []
-        for it in items[:5]:
+        ex, nodes = [], []
+        for it in items:
             node = it.get("node") or {}
-            ex.append((node.get("snippet") or node.get("selector") or "")[:160])
-        fails.append({"rule": aid, "title": a.get("title", ""), "count": len(items), "examples": ex})
+            if len(ex) < 5:
+                ex.append((node.get("snippet") or node.get("selector") or "")[:160])
+            if len(nodes) < 200:   # the fix engine needs each element's selector, tag and Lighthouse's explanation
+                nodes.append({"selector": (node.get("selector") or "")[:300], "snippet": (node.get("snippet") or "")[:600],
+                              "explanation": (node.get("explanation") or "")[:600]})
+        fails.append({"rule": aid, "title": a.get("title", ""), "count": len(items), "examples": ex, "nodes": nodes})
     score = cat.get("score")
     return {"score": round(score * 100) if score is not None else None, "fails": fails}
 

@@ -1,0 +1,9 @@
+{
+  "name": "zs-fix-preview",
+  "private": true,
+  "type": "module",
+  "description": "Before/after screenshots for the fix engine (ZAB-198). Driven by zs_fix/preview.py.",
+  "dependencies": {
+    "puppeteer-core": "25.18.1"
+  }
+}

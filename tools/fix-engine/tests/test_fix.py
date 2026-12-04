@@ -1,0 +1,197 @@
+"""Fix engine: colour maths, actions, HTML edits, apply, contrast refinement, proxy guard and CLI (no network)."""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from zs_fix import color, htmledit, proxy  # noqa: E402
+from zs_fix.actions import from_accessibility, plan  # noqa: E402
+from zs_fix.apply import apply, merge_vercel  # noqa: E402
+from zs_fix.preview import job_for, refine_contrast  # noqa: E402
+
+EXPL = ("Element has insufficient color contrast of 1.98 (foreground color: #bcb2a8, background color: #faf9f6, "
+        "font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1")
+SAVED = {"site": "s.test", "pages": [{"url": "https://s.test/", "static": [{"rule": "heading-order", "severity": "moderate", "wcag": "1.3.1", "count": 1, "examples": ["h1 → h3"]}],
+         "lighthouse": {"score": 90, "fails": [
+             {"rule": "color-contrast", "title": "contrast", "count": 2, "nodes": [
+                 {"selector": "main > div.mugs > button.mug:nth-child(1) > span.mug__no", "snippet": '<span class="mug__no">', "explanation": EXPL},
+                 {"selector": "main > div.mugs > button.mug:nth-child(2) > span.mug__no", "snippet": '<span class="mug__no">', "explanation": EXPL}]},
+             {"rule": "label-content-name-mismatch", "title": "names", "count": 2, "nodes": [
+                 {"selector": "div.mugs > button.mug", "snippet": '<button type="button" class="mug" data-no="01" aria-label="Mug one…">', "explanation": ""},
+                 {"selector": "div.mugs > button.mug", "snippet": '<button type="button" class="mug" data-no="02" aria-label="Mug two">', "explanation": ""}]},
+             {"rule": "heading-order", "title": "Heading order", "count": 1, "nodes": [{"selector": "h3", "snippet": "<h3>", "explanation": ""}]}]}}]}
+SITE_HTML = """<!doctype html><html><head><title>S</title><meta name="viewport" content="width=device-width, user-scalable=no"></head>
+<body><div class="mugs"><button type="button" class="mug" data-no="01" aria-label="Mug one, sold">No. 01 · Till Death</button>
+<button type="button"   class="mug" data-no="02" aria-label="Mug two">No. 02 · Ride</button></div>
+<img src="http://cdn.s.test/a.png" alt=""></body></html>"""
+
+
+class Color(unittest.TestCase):
+    def test_ratio_and_fix(self):
+        self.assertAlmostEqual(color.ratio((0, 0, 0), (255, 255, 255)), 21, places=1)
+        fg, bg = color.parse("#bcb2a8"), color.parse("#faf9f6")
+        new, r = color.fix(fg, bg, 4.5)
+        self.assertGreaterEqual(r, 4.5)
+        self.assertGreaterEqual(color.ratio(color.parse(new), bg), 4.5)
+        self.assertIsNone(color.fix((0, 0, 0), (255, 255, 255)))
+
+    def test_parse_explanation(self):
+        fg, bg, t = color.parse_explanation(EXPL)
+        self.assertEqual((color.hexof(fg), color.hexof(bg), t), ("#bcb2a8", "#faf9f6", 4.5))
+        self.assertEqual(color.parse("rgb(125, 106, 90)"), (125, 106, 90))
+
+
+class Actions(unittest.TestCase):
+    def test_grouped_and_deduped(self):
+        acts = from_accessibility(SAVED)
+        kinds = [a["kind"] for a in acts]
+        self.assertEqual(kinds.count("css_override"), 1)           # two elements, one rule
+        self.assertEqual(kinds.count("aria_label_match"), 1)       # two buttons, one suggestion
+        self.assertEqual(sum(1 for a in acts if a["finding"] == "heading-order"), 1)   # static + Lighthouse once
+        css = next(a for a in acts if a["kind"] == "css_override")
+        self.assertEqual(css["change"]["selector"], "span.mug__no")
+        self.assertTrue(all(a["status"] == "proposed" for a in acts))
+
+    def test_ids_unique(self):
+        acts = plan(None, SAVED)
+        self.assertEqual(len({a["id"] for a in acts}), len(acts))
+
+
+class HtmlEdit(unittest.TestCase):
+    def test_find_ignores_shortened_values_and_keeps_bytes(self):
+        hits = htmledit.find(SITE_HTML, '<button type="button" class="mug" data-no="01" aria-label="Mug one…">')
+        self.assertEqual(len(hits), 1)
+        off, raw, inner = hits[0]
+        self.assertEqual(inner, "No. 01 · Till Death")
+        new = htmledit.set_attr(raw, "aria-label", inner)
+        out = htmledit.replace_tag(SITE_HTML, off, raw, new)
+        self.assertIn('aria-label="No. 01 · Till Death"', out)
+        self.assertEqual(out.replace(new, raw), SITE_HTML)
+
+    def test_set_attr_adds_and_escapes(self):
+        self.assertEqual(htmledit.set_attr("<img src=x>", "alt", 'a "b"'), '<img src=x alt="a &quot;b&quot;">')
+
+    def test_viewport_and_lang(self):
+        t = htmledit.set_viewport(SITE_HTML, "width=device-width, initial-scale=1")
+        self.assertNotIn("user-scalable=no", t)
+        self.assertIn('<html lang="en">', htmledit.set_lang(t, "en"))
+
+
+class Apply(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        with open(os.path.join(self.d, "index.html"), "w") as f:
+            f.write(SITE_HTML)
+
+    def tearDown(self):
+        shutil.rmtree(self.d)
+
+    def test_only_approved_and_results(self):
+        acts = from_accessibility(SAVED)
+        for a in acts:
+            if a["kind"] in ("css_override", "aria_label_match"):
+                a["status"] = "approved"
+        apply(acts, self.d)
+        t = open(os.path.join(self.d, "index.html")).read()
+        self.assertIn('aria-label="No. 01 · Till Death"', t)
+        self.assertIn('aria-label="No. 02 · Ride"', t)
+        self.assertIn("braindead-fixes.css", t)
+        css = open(os.path.join(self.d, "braindead-fixes.css")).read()
+        self.assertIn("span.mug__no", css)
+        agent = next(a for a in acts if a["target"] == "agent")
+        self.assertEqual(agent["status"], "proposed")               # never touched without approval
+
+    def test_file_outside_site_refused(self):
+        a = {"id": "x", "status": "approved", "target": "site-files", "kind": "file", "change": {"path": "../evil.txt", "content": "x"}}
+        apply([a], self.d)
+        self.assertIn("refused", a["result"])
+
+    def test_vercel_merge_keeps_existing(self):
+        p = os.path.join(self.d, "vercel.json")
+        json.dump({"cleanUrls": True, "headers": [{"source": "/(.*)", "headers": [{"key": "X-Frame-Options", "value": "DENY"}]}]}, open(p, "w"))
+        merge_vercel(p, {"X-Frame-Options": "SAMEORIGIN", "X-Content-Type-Options": "nosniff"})
+        cfg = json.load(open(p))
+        hs = {h["key"]: h["value"] for h in cfg["headers"][0]["headers"]}
+        self.assertEqual(hs["X-Frame-Options"], "DENY")             # the site's own choice wins
+        self.assertEqual(hs["X-Content-Type-Options"], "nosniff")
+        self.assertTrue(cfg["cleanUrls"])
+
+
+class Refine(unittest.TestCase):
+    def action(self):
+        return next(a for a in from_accessibility(SAVED) if a["kind"] == "css_override")
+
+    def test_faded_brand_colour_keeps_colour(self):
+        a = self.action()
+        self.assertTrue(refine_contrast(a, {"color": "rgb(125, 106, 90)", "opacity": 0.5, "parentOpacity": 1}))
+        self.assertEqual(a["change"]["props"], {"opacity": "1"})
+        self.assertIn("full strength", a["why"])
+
+    def test_faded_and_too_light(self):
+        a = self.action()
+        refine_contrast(a, {"color": "rgb(200, 195, 190)", "opacity": 0.5, "parentOpacity": 1})
+        self.assertEqual(a["change"]["props"]["opacity"], "1")
+        self.assertIn("color", a["change"]["props"])
+
+    def test_not_faded_unchanged(self):
+        a = self.action()
+        self.assertFalse(refine_contrast(a, {"color": "rgb(188,178,168)", "opacity": 1, "parentOpacity": 1}))
+
+    def test_job_for_css_has_swatch(self):
+        j = job_for(self.action())
+        self.assertEqual(j["swatch_bg"], "#faf9f6")
+        self.assertIn("span.mug__no", j["css"])
+
+
+class Proxy(unittest.TestCase):
+    def test_refuses_private_and_odd_ports(self):
+        self.assertIsNone(proxy.check("localhost", 443))
+        self.assertIsNone(proxy.check("127.0.0.1", 80))
+        self.assertIsNone(proxy.check("169.254.169.254", 80))
+        self.assertIsNone(proxy.check("example.com", 22))
+
+
+class Cli(unittest.TestCase):
+    def run_cli(self, *a):
+        return subprocess.run([sys.executable, "-m", "zs_fix", *a], capture_output=True, text=True, cwd=os.path.join(os.path.dirname(__file__), ".."))
+
+    def test_plan_approve_apply(self):
+        d = tempfile.mkdtemp()
+        a11y = os.path.join(d, "a11y")
+        os.makedirs(a11y)
+        json.dump(SAVED, open(os.path.join(a11y, "pages.json"), "w"))
+        p = os.path.join(d, "plan.json")
+        self.assertEqual(self.run_cli("plan", "--a11y", a11y, "--out", p).returncode, 0)
+        acts = json.load(open(p))["actions"]
+        name = next(x["id"] for x in acts if x["kind"] == "aria_label_match")
+        self.assertEqual(self.run_cli("approve", p, "--ids", name).returncode, 0)
+        self.assertEqual(self.run_cli("approve", p, "--ids", "nope").returncode, 2)
+        site = os.path.join(d, "site")
+        os.makedirs(site)
+        open(os.path.join(site, "index.html"), "w").write(SITE_HTML)
+        self.assertEqual(self.run_cli("apply", p, "--site", site).returncode, 0)
+        self.assertIn('aria-label="No. 02 · Ride"', open(os.path.join(site, "index.html")).read())
+        self.assertIn("[applied]", self.run_cli("show", p).stdout)
+
+    def test_plan_refused_inside_git(self):
+        d = tempfile.mkdtemp()
+        json.dump(SAVED, open(os.path.join(d, "pages.json"), "w"))
+        p = self.run_cli("plan", "--a11y", d, "--out", os.path.join(os.path.dirname(os.path.abspath(__file__)), "plan.json"))
+        self.assertNotEqual(p.returncode, 0)
+
+    def test_verify(self):
+        d = tempfile.mkdtemp()
+        b, a = os.path.join(d, "b.json"), os.path.join(d, "a.json")
+        json.dump({"score": 60, "findings": [{"id": "spf-present", "ok": False, "severity": "high"}, {"id": "hsts", "ok": False, "severity": "medium"}]}, open(b, "w"))
+        json.dump({"score": 85, "findings": [{"id": "spf-present", "ok": True, "severity": "high"}, {"id": "hsts", "ok": False, "severity": "medium"}]}, open(a, "w"))
+        out = json.loads(self.run_cli("verify", "--before", b, "--after", a).stdout)
+        self.assertEqual(out["fixed"], ["spf-present"])
+        self.assertEqual(out["still_open"], ["hsts"])
+
+
+if __name__ == "__main__":
+    unittest.main()
