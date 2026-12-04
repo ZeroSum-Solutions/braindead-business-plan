@@ -1,3 +1,7 @@
 plans/audit/*.err
 __pycache__/
 *.py[cod]
+
+# canvas/app (ZAB-22): dependencies and build output
+canvas/app/node_modules/
+canvas/app/dist/
