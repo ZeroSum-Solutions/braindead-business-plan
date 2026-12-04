@@ -27,6 +27,10 @@ python3 -m zs_sec rerender <out>/facts.json       # rebuild the markdown, no net
   registered by others that handle mail are listed. Not scored: the client doesn't control them.
 - **Email details (ZAB-207):** SPF lookups with includes followed, DKIM key size, the MTA-STS policy mode, TLS
   reports, DMARC `sp=` weaker than `p=`.
+- **Forms and bots (ZAB-217):** every public page found (home page links and the sitemap, up to 150) is read; those
+  with form fields or form-like names are opened in a browser (up to 12, two per template section) and their fields focused, so human checks
+  that load only when a visitor starts typing count. Turnstile, reCAPTCHA, hCaptcha, Friendly Captcha, ALTCHA or an
+  unseen trap field count as protection. Hidden and gated pages are listed, not checked.
 - `--quick` skips the deeper checks; `--no-browser` reads scripts from the raw page only.
 - **Fix kit:** SPF and staged DMARC records, header config for the host (Vercel, Netlify, Apache, nginx; a platform
   limit on Shopify, Squarespace, Wix, Webflow), registrar steps, security.txt, post-quantum steps, and owner steps

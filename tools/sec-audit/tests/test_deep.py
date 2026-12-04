@@ -183,11 +183,36 @@ class Forms(unittest.TestCase):
         fm["pages"][0]["forms"][0]["action"] = "/password"
         self.assertTrue(F.form_checks(fm, "vercel", {})[0]["ok"])   # a password gate is not a public form
 
-    def test_form_pages_stay_on_site(self):
-        links = ["/contact", "https://other.com/contact", "/about", "/account/login", "/contact/"]
-        self.assertEqual(F.form_pages("https://example.com/", links, "example.com"),
-                         ["https://example.com/contact", "https://example.com/account/login"])
+    def test_whole_site_scanned_hidden_pages_skipped(self):
+        home = '<a href="/contact">c</a><a href="https://other.com/x">o</a><a href="/drop">d</a>'
+        pages = {"https://example.com/sitemap.xml": ("<urlset><loc>https://example.com/about</loc><loc>https://example.com/shop/mug-1</loc></urlset>", 200),
+                 "https://example.com/contact": ('<form><input type="email" name="e"><textarea name="m"></textarea></form>', 200),
+                 "https://example.com/about": ("<p>hi</p>", 200),
+                 "https://example.com/shop/mug-1": ('<form><input type="email" name="notify"></form>', 200)}
+        f = Fetch(pages)
+        f.pages["https://example.com/drop"] = ("home", 200)
+        real_get = f.get
 
+        def get(url, **kw):   # /drop is sent to the home page: hidden on purpose
+            r = real_get(url, **kw)
+            if url.endswith("/drop"):
+                r.url = "https://example.com/"
+            return r
+        f.get = get
+        browsed = []
+
+        def rp(url):
+            browsed.append(url)
+            return None   # no browser result: the raw page is used
+        fm = F.collect_forms({"https": {"body": home, "final_url": "https://example.com/"}}, "example.com", f, None, rp)
+        urls = [p["url"] for p in fm["pages"]]
+        self.assertIn("https://example.com/shop/mug-1", urls)        # a signup box on any page counts, not only /contact
+        self.assertEqual(fm["not_public"], ["https://example.com/drop"])
+        self.assertNotIn("https://example.com/about", browsed)       # no fields: no browser pass
+        self.assertNotIn("https://other.com/x", f.asked)
+        bad = F.form_checks(fm, "vercel", {})[0]
+        self.assertIn("mug-1", bad["detail"])
+        self.assertIn("1 hidden or gated", bad["detail"])
 
 class Software(unittest.TestCase):
     def test_wordpress_behind(self):

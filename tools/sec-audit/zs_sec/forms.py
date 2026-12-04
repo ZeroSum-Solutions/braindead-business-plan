@@ -1,8 +1,8 @@
 """Are the site's public forms protected from bots? (ZAB-217)
 
 Contact, signup and login forms without a human check (Cloudflare Turnstile, reCAPTCHA, hCaptcha, Friendly Captcha)
-or a honeypot field fill the owner's inbox with spam and let bots try passwords. We read the home page and up to
-three of its own contact / signup / login pages, the way a visitor loads them; nothing is submitted.
+or a honeypot field fill the owner's inbox with spam and let bots try passwords. We read every public page we can
+find (home page links and the sitemap), open the ones with form fields in a browser, and submit nothing.
 """
 import re
 from html.parser import HTMLParser
@@ -127,30 +127,47 @@ def own_script_widgets(domain, fetch, cache=None, limit=15):
     return look
 
 
-def form_pages(base, links, domain, limit=3):
-    seen, out = set(), []
-    for href in links:
-        u = urljoin(base, href)
-        pu = urlparse(u)
-        host = (pu.hostname or "").lower()
-        if pu.scheme not in ("http", "https") or not (host == domain or host.endswith("." + domain)):
+MAX_PAGES = 150      # public pages read (a quick fetch each)
+MAX_BROWSER = 12     # of those, pages opened in a browser (about 20 s each): the ones with form fields or form-like names
+PER_SECTION = 2      # pages built from one template (/mugs/01, /mugs/02, ...) repeat: browse two, read the rest
+
+
+def _same_site(u, domain):
+    host = (urlparse(u).hostname or "").lower()
+    return urlparse(u).scheme in ("http", "https") and (host == domain or host.endswith("." + domain))
+
+
+def site_pages(base, links, domain, fetch, limit=MAX_PAGES):
+    """The site's own pages from the home page's links and its sitemap, form-like names first. Returns
+    (urls, total found)."""
+    found = []
+    r = fetch.get(urljoin(base, "/sitemap.xml"), ua=UA, accept="application/xml,text/xml")
+    sm = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", r.body or "") if r.status == 200 else []
+    seen = set()
+    for href in list(links) + sm:
+        u = urljoin(base, href).split("#")[0]
+        if not _same_site(u, domain) or re.search(r"\.(jpe?g|png|gif|webp|svg|pdf|zip|xml|css|js|ico|mp4)$", u, re.I):
             continue
+        pu = urlparse(u)
         key = pu.path.rstrip("/") or "/"
-        if key == "/" or key in seen or not PAGE_LINK.search(key):
+        if key == "/" or key in seen:
             continue
         seen.add(key)
-        out.append(f"{pu.scheme}://{pu.netloc}{pu.path}")
-        if len(out) >= limit:
-            break
-    return out
+        found.append(f"{pu.scheme}://{pu.netloc}{pu.path}")
+    found.sort(key=lambda u: 0 if PAGE_LINK.search(urlparse(u).path) else 1)
+    return found[:limit], len(found)
+
+
+FIELD = re.compile(r"<(form|textarea)\b|<input\b(?![^>]*type=[\"']?(hidden|submit|button|search)\b)", re.I)
 
 
 def collect_forms(web, domain, fetch, rendered=None, rendered_page=None):
-    """Forms on the home page and on up to three of its contact/signup/login pages.
-    `rendered` is the home page's browser-pass result; `rendered_page(url)` runs the browser pass on another page."""
+    """Forms on the home page and every public page of the site we can find (links and sitemap, up to MAX_PAGES).
+    Pages with form fields or form-like names are opened in a browser (up to MAX_BROWSER), so forms that scripts
+    build count too. `rendered`: the home page's browser pass; `rendered_page(url)` runs it on another page."""
     h = web.get("https", {})
     base = h.get("final_url") or f"https://{domain}/"
-    pages = []
+    pages, skipped = [], []
     own = own_script_widgets(domain, fetch)
 
     def add(url, html, source, ex=None):
@@ -164,17 +181,26 @@ def collect_forms(web, domain, fetch, rendered=None, rendered_page=None):
         links = add(base, rendered["forms_html"], "browser", rendered)
     else:
         links = add(base, h.get("body"), "page")
-    for url in form_pages(base, links + (rendered or {}).get("links", []), domain):
-        r = rendered_page(url) if rendered_page else None
-        if r and r.get("forms_html") is not None:
-            add(url, r["forms_html"], "browser", r)
-            continue
+    urls, total = site_pages(base, links + (rendered or {}).get("links", []), domain, fetch)
+    browsed, per = 0, {}
+    for url in urls:
         resp = fetch.get(url, ua=UA, accept="text/html,*/*")
-        if resp.status == 200:
-            add(url, resp.body, "page")
-        else:
-            pages.append({"url": url, "source": f"status {resp.status}", "forms": []})
-    return {"pages": pages}
+        final = urlparse(resp.url or url)
+        if resp.status != 200 or ((final.path.rstrip("/") or "/") == "/" and (urlparse(url).path.rstrip("/") or "/") != "/"):
+            skipped.append(url)   # hidden (sent home), gated or broken: not a public page (ZAB-216)
+            continue
+        wants = FIELD.search(resp.body or "") or PAGE_LINK.search(urlparse(url).path)
+        section = urlparse(url).path.strip("/").split("/")[0] if "/" in urlparse(url).path.strip("/") else urlparse(url).path
+        if wants and rendered_page and browsed < MAX_BROWSER and per.get(section, 0) < PER_SECTION:
+            browsed += 1
+            per[section] = per.get(section, 0) + 1
+            r = rendered_page(url)
+            if r and r.get("forms_html") is not None:
+                add(url, r["forms_html"], "browser", r)
+                continue
+        add(url, resp.body, "page")
+    return {"pages": pages, "found": total + 1, "read": len(urls) + 1, "browsed": browsed + (1 if rendered else 0),
+            "not_public": skipped[:20]}
 
 
 def form_checks(fm, platform, web):
@@ -183,10 +209,12 @@ def form_checks(fm, platform, web):
         return []
     # a store's or site's own password gate is a deliberate closed state (ZAB-216), not a public form
     forms = [(p["url"], f) for p in fm.get("pages", []) for f in p["forms"] if not re.search(r"/password\b", f.get("action", ""))]
-    where = ", ".join(urlparse(p["url"]).path or "/" for p in fm.get("pages", []))
+    public = len(fm.get("pages", []))
+    where = f"{public} public page(s) checked" + (f" of {fm['found']} found" if fm.get("found", 0) > fm.get("read", 0) else "") \
+        + (f"; {len(fm['not_public'])} hidden or gated, not checked" if fm.get("not_public") else "")
     if not forms:
         return [_f("forms-bots", "forms", "info", True, "Public forms are protected from bots",
-                   f"no contact, signup or login forms found (looked at: {where})")]
+                   f"no contact, signup or login forms found ({where})")]
     bare = [(u, f) for u, f in forms if not f["protection"] and not f["honeypot"]]
     hp_only = [(u, f) for u, f in forms if not f["protection"] and f["honeypot"]]
     hd = {k.lower(): v for k, v in (web.get("https", {}).get("headers") or {}).items()}
@@ -201,9 +229,10 @@ def form_checks(fm, platform, web):
     out = []
     sev = "medium" if any(f["kind"] in ("contact", "signup", "login") for _, f in bare) else "low"
     out.append(_f("forms-bots", "forms", sev, not bare, "Public forms have a human check (Cloudflare Turnstile or similar)",
-                  (f"no human check: {desc(bare)}. Bots can fill these, so the inbox gets spam and logins get password guessing." + edge)
-                  if bare else "protected: " + "; ".join(sorted({p for _, f in forms for p in f['protection']} or {"honeypot"}))
-                  + " (whether the server checks each answer can't be seen from outside; we confirm it in the fix sprint)",
+                  (f"no human check: {desc(bare)} ({where}). Bots can fill these, so the inbox gets spam and logins get password guessing." + edge)
+                  if bare else "protected: " + "; ".join(sorted({p.split(" (")[0] for _, f in forms for p in f['protection']} or {"honeypot"}))
+                  + f" on all {len(forms)} form(s)"
+                  + f" ({where}; whether the server checks each answer can't be seen from outside: we confirm it in the fix sprint)",
                   "bots"))
     if hp_only:
         out.append(_f("forms-honeypot", "forms", "info", False, "Honeypot-only forms (stops simple bots, not smarter ones)",
