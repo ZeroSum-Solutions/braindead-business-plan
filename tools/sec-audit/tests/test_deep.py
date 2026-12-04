@@ -98,6 +98,14 @@ class Lookalikes(unittest.TestCase):
         self.assertFalse(r["probably_yours"])
         self.assertTrue(r["same_dns_host"])
 
+    def test_confirmed_ours_is_not_listed_as_others(self):
+        lk = {"checked": 10, "registered": [{"name": "exampel.com", "web": True, "mail": True, "probably_yours": False, "same_dns_host": True}]}
+        U.mark_ours(lk, ["Exampel.com"])
+        f = U.lookalike_checks(lk)[0]
+        self.assertTrue(f["ok"])
+        self.assertIn("0 of 10", f["detail"])
+        self.assertIn("yours (you confirmed): exampel.com", f["detail"])
+
 
 class Scripts(unittest.TestCase):
     BODY = ('<script src="https://cdn.polyfill.io/v3/polyfill.min.js"></script>'

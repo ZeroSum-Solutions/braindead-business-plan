@@ -189,6 +189,15 @@ def collect_lookalikes(domain, run=None, workers=16):
     return {"checked": len(names), "registered": found}
 
 
+def mark_ours(lk, names):
+    """Names the client told us they own count as theirs, whatever DNS suggests."""
+    ours = {n.strip().lower() for n in names or []}
+    for r in (lk or {}).get("registered", []):
+        if r["name"] in ours:
+            r["probably_yours"], r["same_dns_host"], r["confirmed"] = True, False, True
+    return lk
+
+
 def lookalike_checks(lk):
     from .checks import _f
     if not lk:
@@ -198,7 +207,10 @@ def lookalike_checks(lk):
     detail = (f"{len(others)} of {lk.get('checked', 0)} lookalike names are registered by others"
               + (f"; can receive or send mail: {', '.join(mailers[:6])}" if mailers else "")
               + (f"; with websites: {', '.join(r['name'] for r in others if r['web'] and not r['mail'])[:200]}" if others else ""))
-    yours = [r["name"] for r in lk.get("registered", []) if r["probably_yours"]]
+    conf = [r["name"] for r in lk.get("registered", []) if r.get("confirmed")]
+    yours = [r["name"] for r in lk.get("registered", []) if r["probably_yours"] and not r.get("confirmed")]
+    if conf:
+        detail += f"; yours (you confirmed): {', '.join(conf[:6])}"
     if yours:
         detail += f"; probably yours already: {', '.join(yours[:6])}"
     host = [r["name"] for r in others if r.get("same_dns_host")]
