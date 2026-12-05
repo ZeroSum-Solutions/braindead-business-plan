@@ -46,7 +46,7 @@ class _Page(HTMLParser):
             if "alt" not in a and a.get("role") not in ("presentation", "none") and a.get("aria-hidden") != "true":
                 self.imgs_no_alt.append(_snip(tag, a))
             for el in self._stack:
-                if el[0] in ("a", "button") and a.get("alt", "").strip():
+                if (el[0] in ("a", "button") or re.fullmatch(r"h[1-6]", el[0])) and a.get("alt", "").strip():
                     el[3] = True
         if tag == "input" and a.get("type", "text").lower() not in ("hidden", "submit", "button", "reset", "image"):
             self.inputs.append((a, any(el[0] == "label" for el in self._stack)))
@@ -82,7 +82,8 @@ class _Page(HTMLParser):
                 if t == "a" and VAGUE.match(text) and not a.get("aria-label"):
                     self.vague.append(f'"{text}" → {a.get("href", "")[:60]}')
                 if re.fullmatch(r"h[1-6]", t):
-                    self.headings.append((int(t[1]), text))
+                    # a heading named by an image's alt text or aria-label is not empty
+                    self.headings.append((int(t[1]), text or (a.get("aria-label", "").strip()) or ("(image)" if named_img else "")))
                 break
 
     def handle_data(self, data):
