@@ -31,6 +31,16 @@ BOTS = {  # name -> user-agent string used for the real fetch
     "CCBot": "CCBot/2.0 (https://commoncrawl.org/faq/)",
     "Bytespider": "Mozilla/5.0 (compatible; Bytespider)",
 }
+# What each bot is for. "answer" bots fetch pages to answer a question and cite or link the source (AI search
+# and the assistants' live browsing, plus the search engines AI answers draw on); blocking one of these takes the
+# business out of those answers. "training" bots collect text to train models; ZeroSum's default is to allow
+# them too (more AI use means more reach), but the owner may choose to block them.
+BOT_PURPOSE = {
+    "OAI-SearchBot": "answer", "ChatGPT-User": "answer", "Claude-SearchBot": "answer", "Claude-User": "answer",
+    "PerplexityBot": "answer", "Perplexity-User": "answer", "Googlebot": "answer", "Bingbot": "answer",
+    "GPTBot": "training", "ClaudeBot": "training", "Google-Extended": "training", "Applebot-Extended": "training",
+    "CCBot": "training", "Bytespider": "training",
+}
 GRADES = [(90, "Excellent"), (75, "Good"), (50, "Fair"), (25, "Needs work"), (0, "Poor")]
 
 
@@ -394,7 +404,8 @@ def bot_matrix(fetch: Fetcher, base: str, probe: bool = False, crawl_delay_max: 
             allowed = 400 <= robots.status < 500
         status = fetch.get_same_site(base + "/", ua=ua).status if probe else None
         matrix[name] = {"robots_allows": allowed, "http_status": status,
-                        "ok": allowed and (status == 200 if probe else True)}
+                        "ok": allowed and (status == 200 if probe else True),
+                        "purpose": BOT_PURPOSE.get(name, "other")}
     return robots, matrix
 
 
@@ -599,11 +610,15 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe:
     # A. AI crawler access (20)
     ok_bots = sum(1 for v in matrix.values() if v["ok"])
     blocked = [k for k, v in matrix.items() if not v["ok"]]
+    answer_blocked = [k for k in blocked if BOT_PURPOSE.get(k) == "answer"]
+    platform_hint = (" Answer bots first: they are how ChatGPT, Claude and Perplexity find and cite the site. On "
+                     "Squarespace untick Settings > Crawlers > Block known AI crawlers; on Wix check the AI crawler setting.")
     checks.append(_check("crawler_access", "bots", "AI crawlers allowed by robots.txt and served 200" if bot_probe
                          else "AI crawlers allowed by robots.txt (live bot fetch not run: needs written consent)", 16,
-                         16 * ok_bots / len(matrix), f"{ok_bots}/{len(matrix)} bots ok" + (f"; blocked: {', '.join(blocked)}" if blocked else ""),
-                         ("Allow the listed bots in robots.txt and stop 403/429 for their user agents." if bot_probe
-                          else "Allow the listed bots in robots.txt.") if blocked else None))
+                         16 * ok_bots / len(matrix), f"{ok_bots}/{len(matrix)} bots ok" + (f"; blocked: {', '.join(blocked)}" if blocked else "")
+                         + (f"; answer bots blocked (out of AI answers): {', '.join(answer_blocked)}" if answer_blocked else ""),
+                         (("Allow the listed bots in robots.txt and stop 403/429 for their user agents." if bot_probe
+                           else "Allow the listed bots in robots.txt.") + platform_hint) if blocked else None))
     checks.append(_check("crawler_access", "robots", "robots.txt present and lists a sitemap", 4,
                          (2 if robots.status == 200 else 0) + (2 if re.search(r"(?im)^sitemap:", robots.body) else 0),
                          f"robots.txt status {robots.status}", "Add robots.txt with a Sitemap line."))
