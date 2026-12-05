@@ -95,10 +95,11 @@ async function keyFocus(page) {
 async function contextShot(page, file, target, mark) {
   const handle = target || (job.focus ? await page.$(job.focus) : null);
   if (!handle) return false;
+  await handle.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await new Promise(r => setTimeout(r, 1500));   // sections that fade or slide in on scroll settle first
   const { clip, label } = await handle.evaluate((el, mark) => {
-    el.scrollIntoView({ block: "center", behavior: "instant" });
     const r = el.getBoundingClientRect();
-    const w = Math.min(640, innerWidth), h = Math.min(240, innerHeight);
+    const w = Math.min(640, innerWidth), h = Math.min(Math.max(240, Math.ceil(r.height) + 48), 480, innerHeight);
     const x = Math.max(0, Math.min(innerWidth - w, r.left + r.width / 2 - w / 2));
     const y = Math.max(0, Math.min(innerHeight - h, r.top + r.height / 2 - h / 2));
     if (mark) {
@@ -108,8 +109,14 @@ async function contextShot(page, file, target, mark) {
         `height:${r.height + 12}px;border:3px solid #e5372a;border-radius:8px;z-index:2147483647;pointer-events:none`;
       document.body.appendChild(d);
     }
-    const label = (el.innerText || el.getAttribute("aria-label") || el.value || el.closest("label")?.innerText ||
-      (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)?.innerText) || "").replace(/\s+/g, " ").trim().slice(0, 40);
+    // the words as written (textContent: not upper-cased by CSS); a checkbox or field is named by its label
+    const field = /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName);
+    const words = n => { const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); const out = []; let t;
+      while ((t = w.nextNode())) if (t.data.trim()) out.push(t.data.trim()); return out.join(" "); };
+    const label = ((field ? (el.closest("label")?.textContent || (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)?.textContent)
+                           || el.getAttribute("aria-label") || el.dataset.label || el.placeholder)
+                         : (el.getAttribute("aria-label") && !el.textContent.trim() ? el.getAttribute("aria-label") : words(el))) || "")
+      .replace(/\s+/g, " ").trim().slice(0, 40);
     return { clip: { x: x + scrollX, y: y + scrollY, width: w, height: h }, label };
   }, mark);
   if (label && !report.label) report.label = label;

@@ -108,6 +108,9 @@ SEC_GOOD = [  # (finding ids all ok, phrase)
     (("hsts",), "browsers told to always use HTTPS"), (("domain-expiry",), "domain paid up"),
 ]
 OWNER_GUIDES = {"two-step-login": "first", "access-review": "nice", "password-manager": "nice", "backup-restore": "nice"}
+OWNER_TITLE = {"two-step-login": "Turn on two-step login for the accounts that run your business",
+               "access-review": "Remove people and apps that no longer need access", "password-manager": "Use a password manager",
+               "backup-restore": "Check your backups by restoring one"}
 OWNER_WHY = {"two-step-login": "Most break-ins start with a stolen password. A second step (a code on your phone) stops nearly all of them.",
              "access-review": "Old staff, freelancers and apps that still have access are an easy way in.",
              "password-manager": "One strong, different password per account, without remembering them.",
@@ -188,7 +191,7 @@ def security_product(audit, facts, plan_acts):
     for a in acts:
         g = (a.get("change") or {}).get("guide")
         if a["target"] == "owner" and g in OWNER_GUIDES:
-            items.append({"id": f"sec-owner-{g}", "tier": OWNER_GUIDES[g], "kind": "owner", "title": a["title"],
+            items.append({"id": f"sec-owner-{g}", "tier": OWNER_GUIDES[g], "kind": "owner", "title": OWNER_TITLE.get(g, a["title"]),
                           "why": OWNER_WHY[g], "pts": "Not scored: we can't see it from outside", "points": 0,
                           "who": "You, with our guide", "where": "Your accounts", "do": "", "actions": [a["id"]], "body": None})
     lk = ((facts or {}).get("lookalikes") or {}).get("registered", [])
@@ -267,6 +270,11 @@ def a11y_product(audit, plan_acts, img, site=""):
         shots = [s for s in (_shots_for(a, img) for a in mine) if s]
         if shots:
             it["body"] = {"type": "shots", "shots": shots}
+        if rule == "keyboard-focus-visible" and mine:
+            cols = sorted({(a["change"].get("props") or {}).get("outline-color", "") for a in mine} - {""})
+            if cols:
+                it["do"] = (f"add a 2px ring in {' or '.join(cols)} (whichever stands out on each element) that shows only for "
+                            "keyboard users. Mouse and touch visitors see no change.")
         if rule == "color-contrast" and mine:
             props = mine[0]["change"].get("props", {})
             o = props.get("opacity")
@@ -290,15 +298,21 @@ def a11y_product(audit, plan_acts, img, site=""):
         if len(pages) <= 3:
             it["where"] = ", ".join(_host(p) for p in pages)
         items.append(it)
+    by_state = {}
     for a in acts:
         if a.get("optional"):
-            s = _shots_for(a, img)
-            state = a["change"].get("state", "")
-            items.append({"id": f"a11y-{a['id']}", "tier": "nice", "kind": "design",
-                          "title": f"Optional: make {state} labels easier to read", "pts": "Not scored: a design choice", "points": 0,
-                          "why": f"Your {state} labels are faded on purpose. The rules don't require contrast for {state} items, so this is your call.",
-                          "who": "Our agents do it", "where": f"{state.capitalize()} items", "do": "", "alt": ["Fade a little less", "Keep the fade, darken the text"],
-                          "actions": [a["id"]], "body": {"type": "shots", "shots": [s]} if s else None})
+            by_state.setdefault(a["change"].get("state", ""), []).append(a)
+    for state, group in by_state.items():
+        s = next((x for x in (_shots_for(a, img) for a in group) if x), None)
+        o = (group[0]["change"].get("props") or {}).get("opacity")
+        do = ("show them at full strength; the sold label and greyed photo still show they're gone." if o == "1" else
+              f"fade them a little less ({round(float(o) * 100)}%) so they still look {state} but can be read." if o else "")
+        items.append({"id": f"a11y-optional-{re.sub(r'[^a-z0-9]+', '-', state)}", "tier": "nice", "kind": "design",
+                      "title": f"Optional: make {state} labels easier to read", "pts": "Not scored: a design choice", "points": 0,
+                      "why": f"Your {state} labels are faded on purpose. The rules don't require contrast for {state} items, so this is your call.",
+                      "who": "Our agents do it", "where": f"{state.capitalize()} items", "do": do,
+                      "alt": ["Fade a little less", "Keep the fade, darken the text"],
+                      "actions": [a["id"] for a in group], "body": {"type": "shots", "shots": [s]} if s else None})
     rules = {i["rule"] for i in audit.get("issues", [])}
     good = []
     if audit.get("lighthouse_avg"):
@@ -336,7 +350,7 @@ def _product(key, name, score, items, good, checked, site, date):
     first = [i for i in items if i["tier"] == "first"]
     after_first = min(100, score + sum(i["points"] for i in first))
     total = min(100, score + sum(i["points"] for i in items))
-    losers = [i["lose"] for i in sorted(items, key=lambda i: -i["points"]) if i.get("lose") and i["points"]][:3]
+    losers = [i["lose"] for i in items if i.get("lose") and i["points"]][:3]   # items are already in importance order
     why = ((f"Working well: {_sentence(good[:3])}. " if good else "") +
            (f"You lose points because {_sentence(losers)}." if losers else "Nothing scored is open."))
     n = len(first)

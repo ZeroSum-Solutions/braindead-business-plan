@@ -159,7 +159,8 @@ def refine_contrast(a, probe):
         ch["props"] = {"opacity": "1", "color": new}
         a["why"] = (f"The text is faded to {round(probe['opacity'] * 100)}% and its colour {color.hexof(real)} is also too light. "
                     f"Full strength in {new}, the closest shade that passes, reaches {nr}:1")
-    a["title"] = a["title"].replace("Raise text contrast", "Raise text contrast (remove the fade)")
+    less = ch["props"].get("opacity") not in (None, "1") and "color" not in ch["props"]
+    a["title"] = a["title"].replace("Raise text contrast", "Raise text contrast (less fade)" if less else "Raise text contrast (remove the fade)")
     ch["refined"] = "opacity"
     return True
 
