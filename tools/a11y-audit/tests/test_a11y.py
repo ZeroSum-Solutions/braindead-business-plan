@@ -1,0 +1,225 @@
+"""Accessibility audit: page checks, page picking, Lighthouse parsing, report, fix kit and CLI guards (no network)."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import types
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from zs_a11y.static import check_html  # noqa: E402
+from zs_a11y.scan import pick_pages, parse_lighthouse, run_lighthouse, lighthouse_cmd, scan  # noqa: E402
+from zs_a11y.fixkit import summary, report, fixkit, merge  # noqa: E402
+
+GOOD = """<!doctype html><html lang="en"><head><title>Studio</title><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body><a href="#main">Skip to content</a><nav><a href="/about">About us</a></nav><main id="main"><h1>Studio</h1><h2>Work</h2>
+<img src="a.jpg" alt="A blue vase"><img src="line.png" alt=""><form><label for="e">Email</label><input id="e" type="email">
+<label>Name <input type="text"></label><button>Send</button></form><a href="/shop" aria-label="Shop"><svg></svg></a>
+<iframe src="https://maps.example" title="Map"></iframe></main></body></html>"""
+
+
+def rules(html):
+    return {i["rule"]: i for i in check_html(html)}
+
+
+class Static(unittest.TestCase):
+    def test_good_page_is_clean(self):
+        self.assertEqual(rules(GOOD), {})
+
+    def test_common_problems(self):
+        bad = """<html><head><meta name="viewport" content="width=device-width, user-scalable=no"></head><body>
+        <a href="/x">Home</a><h1>A</h1><h3>B</h3><h2></h2><img src="x.jpg"><input type="text" placeholder="Email">
+        <button><svg></svg></button><a href="/y"></a><a href="/z">Read more</a><iframe src="v"></iframe>
+        <video src="v.mp4" autoplay></video><div tabindex="3" id="d"></div><div id="d"></div></body></html>"""
+        r = rules(bad)
+        for k in ("html-lang", "page-title", "img-alt", "form-label", "control-name", "heading-order", "empty-heading",
+                  "zoom-blocked", "iframe-title", "autoplay", "tabindex", "duplicate-id", "skip-link", "vague-link"):
+            self.assertIn(k, r, k)
+        self.assertEqual(r["control-name"]["count"], 2)
+        self.assertIn("placeholder is not a label", r["form-label"]["examples"][0])
+
+    def test_link_named_by_image_alt(self):
+        html = GOOD.replace('<a href="/shop" aria-label="Shop"><svg></svg></a>', '<a href="/shop"><img src="c.png" alt="Cart"></a>')
+        self.assertNotIn("control-name", rules(html))
+
+    def test_maximum_scale(self):
+        self.assertIn("zoom-blocked", rules(GOOD.replace("initial-scale=1", "initial-scale=1, maximum-scale=1")))
+        self.assertNotIn("zoom-blocked", rules(GOOD.replace("initial-scale=1", "initial-scale=1, maximum-scale=5")))
+
+    def test_h1_rules(self):
+        self.assertIn("h1", rules(GOOD.replace("<h1>Studio</h1>", "")))
+        self.assertEqual(rules(GOOD.replace("<h2>Work</h2>", "<h1>Two</h1>"))["h1"]["severity"], "minor")
+
+    def test_broken_html_does_not_crash(self):
+        check_html("<html><<a href=<img <input")
+
+
+class Pages(unittest.TestCase):
+    def test_pick_same_site_nav_first(self):
+        html = ('<a href="/blog">Blog</a><nav><a href="/about">A</a><a href="https://www.site.test/work">W</a></nav>'
+                '<a href="https://other.test/x">x</a><a href="/file.pdf">pdf</a><a href="/cart">cart</a><a href="#top">t</a>'
+                '<a href="mailto:a@b">m</a><a href="/about#team">dup</a>')
+        self.assertEqual(pick_pages("https://site.test/", html, 5),
+                         ["https://site.test/", "https://site.test/about", "https://www.site.test/work", "https://site.test/blog"])
+
+    def test_limit(self):
+        html = "".join(f'<a href="/p{i}">p</a>' for i in range(20))
+        self.assertEqual(len(pick_pages("https://s.test/", html, 3)), 4)
+
+
+LH = {"categories": {"accessibility": {"score": 0.82, "auditRefs": [{"id": "color-contrast"}, {"id": "image-alt"}, {"id": "bypass"}]}},
+      "audits": {"color-contrast": {"score": 0, "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                                    "scoreDisplayMode": "binary", "details": {"items": [{"node": {"snippet": "<p class=\"muted\">"}}]}},
+                 "image-alt": {"score": 1, "scoreDisplayMode": "binary"},
+                 "bypass": {"score": None, "scoreDisplayMode": "notApplicable"},
+                 "speed-index": {"score": 0}}}
+
+
+class Lighthouse(unittest.TestCase):
+    def test_parse(self):
+        r = parse_lighthouse(LH)
+        self.assertEqual(r["score"], 82)
+        self.assertEqual([f["rule"] for f in r["fails"]], ["color-contrast"])
+        self.assertEqual(r["fails"][0]["examples"], ['<p class="muted">'])
+
+    def test_run_failure(self):
+        self.assertIn("error", run_lighthouse("https://a.test/", run=lambda c: types.SimpleNamespace(returncode=1, stdout="")))
+
+    def test_cmd_refuses_non_web(self):
+        with self.assertRaises(ValueError):
+            lighthouse_cmd("file:///etc/passwd", "1.1.1.1")
+
+    def test_scan_with_fakes(self):
+        site = Site({"https://s.test/": (200, GOOD), "https://s.test/about": (200, GOOD.replace('lang="en"', "")),
+                     "https://s.test/shop": (200, GOOD)})
+        res = scan("https://s.test/", 1, fetch=site, lighthouse=True, discover=False,
+                   lh_run=lambda c: types.SimpleNamespace(returncode=0, stdout=json.dumps(LH)), lh_resolver=PUBLIC)
+        self.assertEqual([p["url"] for p in res["pages"]], ["https://s.test/", "https://s.test/about"])
+        s = summary(res)
+        self.assertEqual(s["lighthouse_avg"], 82)
+        rules_ = {r["rule"]: r for r in s["issues"]}
+        self.assertEqual(rules_["color-contrast"]["pages"], ["https://s.test/", "https://s.test/about"])
+        self.assertEqual(rules_["html-lang"]["pages"], ["https://s.test/about"])
+
+    def test_cmd_pins_host_and_blocks_private(self):
+        cmd = lighthouse_cmd("https://s.test/", "93.184.216.34")
+        flags = next(c for c in cmd if c.startswith("--chrome-flags="))
+        self.assertIn("MAP s.test 93.184.216.34", flags)
+        self.assertIn("*://169.254.*", cmd)
+        self.assertIn("*://172.20.*", cmd)
+        with self.assertRaises(ValueError):
+            lighthouse_cmd("https://s.test/", "evil host")
+
+    def test_blocked_address_skips_lighthouse(self):
+        self.assertEqual(run_lighthouse("https://s.test/", run=lambda c: 1 / 0, resolver=lambda u: None), {"error": "blocked address"})
+
+
+PUBLIC = lambda u: (("https", "s.test", 443), "93.184.216.34")  # noqa: E731
+
+
+class Site:
+    """Fake fetcher: url -> (status, body) or (status, "", location)."""
+    def __init__(self, pages):
+        self.pages = pages
+
+    def get(self, url, ua=None, accept=None, follow=True):
+        st, body, *loc = self.pages.get(url, (404, ""))
+        hops = 0
+        while follow and st in (301, 302) and hops < 5:
+            url = loc[0]
+            st, body, *loc = self.pages.get(url, (404, ""))
+            hops += 1
+        headers = {"content-type": "text/html"} if st == 200 else {}
+        if loc:
+            headers["location"] = loc[0]
+        return types.SimpleNamespace(status=st, body=body, url=url, headers=headers)
+
+
+class Gated(unittest.TestCase):
+    """Like alexsceramics.com: most pages redirect home on purpose, one is behind a password, one link is dead."""
+    def site(self):
+        home = GOOD.replace('<nav><a href="/about">About us</a></nav>',
+                            '<nav><a href="/collection.html">Collection</a><a href="/info.html">Info</a>'
+                            '<a href="/trade.html">Trade</a><a href="/gone.html">Old</a></nav>')
+        return Site({"https://s.test/": (200, home),
+                     "https://s.test/collection.html": (302, "", "https://s.test/"),
+                     "https://s.test/info.html": (200, GOOD),
+                     "https://s.test/trade.html": (302, "", "https://s.test/password"),
+                     "https://s.test/gone.html": (404, ""),
+                     "https://s.test/shop": (200, GOOD),
+                     "https://s.test/sitemap.xml": (200, "<urlset><url><loc>https://s.test/studio.html</loc></url></urlset>"),
+                     "https://s.test/studio.html": (301, "", "https://s.test/")})
+
+    def test_hidden_pages_listed_not_scored(self):
+        res = scan("https://s.test/", 5, fetch=self.site(), lighthouse=False)
+        self.assertEqual([p["url"] for p in res["pages"]], ["https://s.test/", "https://s.test/info.html", "https://s.test/shop"])
+        hid = {h["url"]: h for h in res["hidden"]}
+        self.assertEqual(hid["https://s.test/collection.html"]["kind"], "hidden")
+        self.assertEqual(hid["https://s.test/trade.html"]["kind"], "gated")
+        self.assertEqual(hid["https://s.test/studio.html"]["found"], "in sitemap")
+        self.assertEqual([b["url"] for b in res["broken"]], ["https://s.test/gone.html"])
+        s = summary(res)
+        self.assertEqual(s["score"], 96)   # only the broken link (moderate) costs points; hidden pages don't
+        rep = report(s, "s.test", "2026-12-03")
+        self.assertIn("Hidden or gated pages (intentional, not scored)", rep)
+        self.assertIn("**Score: 96/100**", rep)
+
+
+class Escaping(unittest.TestCase):
+    def test_page_text_cannot_inject_markdown(self):
+        pages = [{"url": "https://s.test/", "static": [{"rule": "img-alt", "severity": "critical", "wcag": "1.1.1", "count": 1,
+                  "examples": ["<img src=x onerror=alert(1)>`](javascript:x)|"]}]}]
+        s = summary(pages)
+        for text in (report(s, "s.test", "d"), fixkit(s, "s.test")):
+            self.assertNotIn("<img", text)
+            self.assertNotIn("](javascript", text)
+            self.assertNotIn("`](", text)
+
+
+class Output(unittest.TestCase):
+    def pages(self):
+        return [{"url": "https://s.test/", "static": check_html(GOOD.replace('alt="A blue vase"', "")),
+                 "lighthouse": parse_lighthouse(LH)}, {"url": "https://s.test/x", "error": "status 404"}]
+
+    def test_report_has_disclaimer_checklist_and_errors(self):
+        s = summary(self.pages())
+        rep = report(s, "s.test", "2026-12-03")
+        self.assertIn('does not make a site "ADA compliant"', rep)
+        self.assertIn("VoiceOver", rep)
+        self.assertIn("status 404", rep)
+        self.assertEqual(merge(self.pages())[0]["rule"], "img-alt")   # critical first
+
+    def test_fixkit(self):
+        kit = fixkit(summary(self.pages()), "s.test")
+        self.assertIn("alt text", kit)
+        self.assertIn("4.5:1", kit)
+        self.assertIn("No overlay widgets", kit)
+
+
+class Cli(unittest.TestCase):
+    def run_cli(self, *a):
+        return subprocess.run([sys.executable, "-m", "zs_a11y", *a], capture_output=True, text=True,
+                              cwd=os.path.join(os.path.dirname(__file__), ".."))
+
+    def test_refuses_git_out(self):
+        p = self.run_cli("audit", "https://example.com", "--out", os.path.dirname(os.path.abspath(__file__)))
+        self.assertEqual(p.returncode, 2)
+        self.assertIn("git checkout", p.stderr)
+
+    def test_bad_input(self):
+        self.assertEqual(self.run_cli("audit", "ftp://x").returncode, 2)
+        self.assertEqual(self.run_cli("audit", "https://example.com", "--pages", "99").returncode, 2)
+
+    def test_rerender(self):
+        d = tempfile.mkdtemp()
+        fp = os.path.join(d, "pages.json")
+        with open(fp, "w") as f:
+            json.dump({"site": "s.test", "date": "2026-12-03", "start": "https://s.test/", "pages": Output().pages()}, f)
+        p = self.run_cli("rerender", fp)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertTrue(os.path.exists(os.path.join(d, "fix-kit.md")))
+
+
+if __name__ == "__main__":
+    unittest.main()
