@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "actor": "engine verify (verify-20261129T070009Z-4763)",
   "artefacts": [],
-  "blocker": "E3 completes every required measurement within its runtime budget: HTML requires blocked resources; rendered text is incomplete",
+  "blocker": "  File \"/Users/zero-suminc./projects/zs-agent-business-wt/zab68-marketing-engine/marketing-engine/08-audit/checks/E3.py\", line 131, in rendered_html;     from playwright.sync_api import sync_playwright; ModuleNotFoundError: No module named 'playwright'",
   "check_file": "08-audit/checks/E3.py",
-  "checked_at": "2026-11-20T18:09:35Z",
+  "checked_at": "2026-11-29T07:53:35Z",
   "code_gate": {
     "check_sha256": "1c5e6cd71b2e339a7d76cba40b92b95b0bb5309f82427e81d929431cd3647c54",
     "core_ok": false,
@@ -22,20 +22,13 @@
   "inputs_sha256": "de8b9ce128d9a2b1feb21d4d91c6572f8b5d08c6104fcd58d022ade855b43cf1",
   "judge": "CMD",
   "kind": "row",
-  "observed": "FAIL E3 completes every required measurement within its runtime budget (HTML requires blocked resources; rendered text is incomplete)",
-  "parts": [
-    {
-      "detail": "HTML requires blocked resources; rendered text is incomplete",
-      "name": "E3 completes every required measurement within its runtime budget",
-      "ok": false
-    }
-  ],
+  "observed": "the check raised ModuleNotFoundError: No module named 'playwright'",
   "passed": false,
   "points": 0,
   "proof": "`A/checks/E3.json`",
   "requirement": "Name and price render only when `name_approved` and `price_approved` are true. The planted-name test (HG7) fails QC on the unapproved path. Canvas-made claims carry a project ID, export receipt and tool trace, or the claim is absent.",
-  "run_id": "verify-20261120T172541Z-e152",
-  "seconds": 0.9,
+  "run_id": "verify-20261129T070009Z-4763",
+  "seconds": 0.2,
   "status": "fail",
   "weight": 1,
   "would_pass_without_code_gate": false

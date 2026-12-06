@@ -1,203 +1,203 @@
 {
   "candidates": [
     {
-      "text": "We said never. Then we reversed.",
-      "type": "confession"
-    },
-    {
-      "text": "The canvas was never for sale.",
-      "type": "reveal"
-    },
-    {
-      "text": "We built it to never sell.",
-      "type": "confession"
-    },
-    {
-      "text": "Ten tickets built an unsellable canvas.",
+      "text": "A second model found 14 problems.",
       "type": "number"
     },
     {
-      "text": "We reversed our canvas decision.",
-      "type": "reveal"
-    },
-    {
-      "text": "Our test app became the product.",
-      "type": "reveal"
-    },
-    {
-      "text": "Why did we reverse the canvas?",
-      "type": "question"
-    },
-    {
-      "text": "Can a product stay light?",
-      "type": "question"
-    },
-    {
-      "text": "Launch is January 14. Plans changed.",
-      "type": "stakes"
-    },
-    {
-      "text": "Websites, video, 3D, one canvas.",
-      "type": "reveal"
-    },
-    {
-      "text": "It has to stay light.",
-      "type": "stakes"
-    },
-    {
-      "text": "Heavy canvas, dead product.",
-      "type": "stakes"
-    },
-    {
-      "text": "We wrote \"never sold.\" We were wrong.",
-      "type": "confession"
-    },
-    {
-      "text": "I was wrong about the canvas.",
-      "type": "confession"
-    },
-    {
-      "text": "Not just code for websites.",
-      "type": "contrarian"
-    },
-    {
-      "text": "A canvas for more than code.",
-      "type": "contrarian"
-    },
-    {
-      "text": "We'll use it to market ourselves.",
-      "type": "reveal"
-    },
-    {
-      "text": "Our own marketing will run on it.",
-      "type": "reveal"
-    },
-    {
-      "text": "Private test app, now the product.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "Never sold, until now.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "Study and testing only. Not anymore.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "One decision flipped the canvas plan.",
-      "type": "reveal"
-    },
-    {
-      "text": "The canvas can't get heavy.",
-      "type": "stakes"
-    },
-    {
-      "text": "Lightweight, or it doesn't ship.",
-      "type": "stakes"
-    },
-    {
-      "text": "Why 3D lives on our canvas",
-      "type": "question"
-    },
-    {
-      "text": "Video, 3D, websites: one place.",
-      "type": "reveal"
-    },
-    {
-      "text": "A business needs more than code.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Marketing takes more than a website.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Sell and build, in parallel.",
-      "type": "contrarian"
-    },
-    {
-      "text": "No gates between selling and building.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Selling while we build.",
-      "type": "relatable"
-    },
-    {
-      "text": "What happens when tests become product?",
-      "type": "question"
-    },
-    {
-      "text": "We built it for study only.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "Nobody was meant to buy this.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "Now it's part of the product.",
-      "type": "reveal"
-    },
-    {
-      "text": "The 2027 launch now includes it.",
-      "type": "stakes"
-    },
-    {
-      "text": "Ten tickets planned, then we flipped.",
+      "text": "Eight of them were blockers.",
       "type": "number"
     },
     {
-      "text": "Ten tickets. One reversal.",
-      "type": "number"
+      "text": "We checked all 14.",
+      "type": "reveal"
     },
     {
-      "text": "Why must the canvas stay light?",
-      "type": "question"
+      "text": "Every single one was real.",
+      "type": "reveal"
     },
     {
-      "text": "Light enough for any business.",
-      "type": "stakes"
-    },
-    {
-      "text": "We'd never have said this before.",
+      "text": "I hoped some were false alarms.",
       "type": "confession"
     },
     {
-      "text": "Plans change. Ours just did.",
-      "type": "relatable"
-    },
-    {
-      "text": "Private tests can become the product.",
-      "type": "contrarian"
-    },
-    {
-      "text": "The canvas also markets us.",
-      "type": "reveal"
-    },
-    {
-      "text": "We built the canvas first, privately.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "Light first. Everything else second.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Our canvas just got a new job.",
-      "type": "reveal"
-    },
-    {
-      "text": "Would you reverse a decision this big?",
+      "text": "Could 14 flags all be wrong?",
       "type": "question"
     },
     {
-      "text": "We changed our minds on one thing.",
+      "text": "Our engine had eight blockers.",
+      "type": "reveal"
+    },
+    {
+      "text": "Another model graded my code.",
+      "type": "confession"
+    },
+    {
+      "text": "None of the 14 were wrong.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why trust a second model?",
+      "type": "question"
+    },
+    {
+      "text": "I assumed the reviewer was wrong.",
+      "type": "confession"
+    },
+    {
+      "text": "The reviewer was right 14 times.",
+      "type": "number"
+    },
+    {
+      "text": "Eight blockers hid in my code.",
+      "type": "stakes"
+    },
+    {
+      "text": "We fixed all 14.",
+      "type": "reveal"
+    },
+    {
+      "text": "Tests went to 95 passing.",
+      "type": "number"
+    },
+    {
+      "text": "One model missed what another caught.",
+      "type": "contrarian"
+    },
+    {
+      "text": "My first draft had eight blockers.",
+      "type": "confession"
+    },
+    {
+      "text": "Would you trust your own code?",
+      "type": "question"
+    },
+    {
+      "text": "We missed 14 problems.",
+      "type": "confession"
+    },
+    {
+      "text": "I checked each flag against code.",
+      "type": "reveal"
+    },
+    {
+      "text": "I wanted the reviewer wrong.",
+      "type": "confession"
+    },
+    {
+      "text": "Eight of 14 were blockers.",
+      "type": "number"
+    },
+    {
+      "text": "I checked every one of 14.",
+      "type": "reveal"
+    },
+    {
+      "text": "A second opinion beats confidence.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Code needs a second model.",
+      "type": "contrarian"
+    },
+    {
+      "text": "What did the second model find?",
+      "type": "question"
+    },
+    {
+      "text": "How many blockers were hiding there?",
+      "type": "question"
+    },
+    {
+      "text": "All 14 got fixed.",
+      "type": "reveal"
+    },
+    {
+      "text": "All eight blockers, fixed.",
+      "type": "reveal"
+    },
+    {
+      "text": "Second model, 14 flags, all real.",
+      "type": "number"
+    },
+    {
+      "text": "Not one false alarm in 14.",
+      "type": "reveal"
+    },
+    {
+      "text": "I expected noise, got 14 problems.",
+      "type": "confession"
+    },
+    {
+      "text": "The code looked fine until review.",
       "type": "relatable"
     },
     {
-      "text": "Bloat would kill this canvas.",
+      "text": "We let another model judge us.",
+      "type": "confession"
+    },
+    {
+      "text": "Eight blockers were in my code.",
+      "type": "stakes"
+    },
+    {
+      "text": "Review turned up 14 real problems.",
+      "type": "number"
+    },
+    {
+      "text": "What if the reviewer is right?",
+      "type": "question"
+    },
+    {
+      "text": "Would you check all 14 flags?",
+      "type": "question"
+    },
+    {
+      "text": "From 14 problems to 95 passing.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Over half were blockers.",
+      "type": "number"
+    },
+    {
+      "text": "I trusted the first engine code.",
+      "type": "confession"
+    },
+    {
+      "text": "Another model reviewed my engine code.",
+      "type": "reveal"
+    },
+    {
+      "text": "The second model wasn't being picky.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Fourteen problems, and all legitimate.",
+      "type": "reveal"
+    },
+    {
+      "text": "Fourteen fixes later, 95 tests pass.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Fourteen flags, zero dismissed.",
+      "type": "reveal"
+    },
+    {
+      "text": "Could a second model be right?",
+      "type": "question"
+    },
+    {
+      "text": "Eight blockers, and I'd missed them.",
+      "type": "confession"
+    },
+    {
+      "text": "Trusting one model is risky.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Eight blockers stood in the way.",
       "type": "stakes"
     }
   ],
@@ -208,39 +208,39 @@
   },
   "structures": [
     {
-      "hook_id": "hok_e4cad5e4ee5dee5960da",
-      "hook_type": "reveal",
-      "similarity": 0.3884,
-      "source_url": "https://www.youtube.com/shorts/L2acYRMzig8",
-      "text": "AI made Box features obsolete before launch"
+      "hook_id": "hok_c98329448366ff1756a7",
+      "hook_type": "contrarian",
+      "similarity": 0.3868,
+      "source_url": "https://www.youtube.com/watch?v=1aXBg-qQzgA",
+      "text": "AI Just Got Cheaper. Here's Why That's a Problem for NVIDIA."
     },
     {
-      "hook_id": "hok_4ad102adcb9468cbbf5e",
+      "hook_id": "hok_4fd25fc2c449b81be76f",
+      "hook_type": "reveal",
+      "similarity": 0.3598,
+      "source_url": "https://www.youtube.com/watch?v=yO5O_ngyA_8",
+      "text": "I Tried The “Easiest” Ways To Make Money With AI"
+    },
+    {
+      "hook_id": "hok_e3b80835d915d31db35e",
       "hook_type": "number",
-      "similarity": 0.3697,
-      "source_url": "https://www.youtube.com/shorts/YTEwtezeKik",
-      "text": "The million-dollar business hiding your private photos"
+      "similarity": 0.3474,
+      "source_url": "https://www.youtube.com/watch?v=IXDYEF22CG8",
+      "text": "I Rebuilt This 46-Person Accounting Firm With AI (in 4 Days)"
     },
     {
-      "hook_id": "hok_ed81a6232d1cae771832",
+      "hook_id": "hok_54e4182928aa6125897e",
       "hook_type": "reveal",
-      "similarity": 0.3636,
-      "source_url": "https://www.youtube.com/watch?v=B7b_2LaWOzs",
-      "text": "I built this app on the side for fun. It just hit $100K"
+      "similarity": 0.3437,
+      "source_url": "https://www.youtube.com/watch?v=0vNyVMDFdkg",
+      "text": "Fable 5.2 solved all software..."
     },
     {
-      "hook_id": "hok_23376e51cfa8a6f37717",
-      "hook_type": "reveal",
-      "similarity": 0.3621,
-      "source_url": "https://www.youtube.com/shorts/2BZ38nJ9ItY",
-      "text": "The billion-dollar app built around one addictive loop"
-    },
-    {
-      "hook_id": "hok_131c07e0d1c3630af431",
-      "hook_type": "reveal",
-      "similarity": 0.36,
-      "source_url": "https://www.youtube.com/watch?v=s7KgTX6psWU",
-      "text": "I Tested Meta's Orion Holographic AR Glasses"
+      "hook_id": "hok_a70de337d90bc332dbcf",
+      "hook_type": "contrarian",
+      "similarity": 0.3429,
+      "source_url": "https://www.youtube.com/watch?v=scmf3gd9ZjI",
+      "text": "Building easy AI apps is a bad idea. Here's 8 better bets"
     }
   ]
 }

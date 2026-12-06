@@ -1,0 +1,2164 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-4.04",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Title 'How To Create a Killer Hook' (italic serif 'Killer', red underline) over a script doc with HOOK/BODY/CTA rows and green highlight lines (type 5); at ~1.5 s an iPhone slides in with a creator reel, then title 'This Is The Reason Why Your Video Fails' with a pink retention curve (type 2). One-word captions above the speaker card.",
+   "narrative": {
+    "role": "hook",
+    "point": "Promise: a hook so good it is scientifically impossible to skip"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "is_real_material": true
+    },
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "How To Create a Killer Hook",
+    "This Is The Reason Why Your Video Fails"
+   ]
+  },
+  {
+   "id": "shot_002",
+   "time": "4.04-5.76",
+   "label_probs": {
+    "code_render": 0.78,
+    "cg_3d": 0.14,
+    "live_action": 0.08
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it.",
+    "A dark metallic 3D fishing-hook model sits behind the cards: a pre-rendered or stock 3D asset composited into the template, not AI video."
+   ],
+   "description": "Title 'The Triple Hook Method' (italic serif 'Method'); red circle labelled 'The Triple', dark 3D fishing hook, three chapter rows '01 The Context / 02 The Lean / 03 Contrarian Snapback' blurred in (type 4).",
+   "narrative": {
+    "role": "hook",
+    "point": "Name the method: the triple hook method"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "The Triple Hook Method"
+   ]
+  },
+  {
+   "id": "shot_003",
+   "time": "5.76-6.56",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black REPRESENT hoodie and dark baseball cap); caption words mid-frame: 'and if you do this right,'",
+   "narrative": {
+    "role": "hook",
+    "point": "Stakes: if you do this right it will hypnotize a viewer"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black REPRESENT hoodie and dark baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "high",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": true,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "6.56-12.56",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Title 'Scroll-Proof Hook'; four phone frames with real reels and green/red user icons under them (types 3 + 11); at ~10.5 s the chapter list returns with '01 The Context' lit (type 4).",
+   "narrative": {
+    "role": "hook",
+    "point": "Stakes: viewers physically cannot scroll away; then step 1 announced"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Scroll-Proof Hook",
+    "01 The Context"
+   ]
+  },
+  {
+   "id": "shot_005",
+   "time": "12.56-15.64",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black REPRESENT hoodie and dark baseball cap); caption words mid-frame: 'basic step', 'many', 'still', 'wrong.'",
+   "narrative": {
+    "role": "context",
+    "point": "Step one is basic but most people get it wrong"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black REPRESENT hoodie and dark baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "mid",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "15.64-20.08",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Title 'Choose Relevent Topic' (sic) with red underline; concentric circles around a user icon, green dots = Topic, red dots = Outside Topic, legend below (types 13 + 11).",
+   "narrative": {
+    "role": "info",
+    "point": "Viewers only watch content they have a vested interest in"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Choose Relevent Topic",
+    "Topic / Outside Topic"
+   ]
+  },
+  {
+   "id": "shot_007",
+   "time": "20.08-24.24",
+   "label_probs": {
+    "code_render": 0.8,
+    "live_action": 0.12,
+    "screen_capture": 0.08
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on an off-white ground with a faint grid; embedded real reels/screenshots in rounded phone frames; exact geometry, no AI artefacts.",
+    "Bottom ~27% is the live-action speaker card of the host with one-word captions above it."
+   ],
+   "description": "Light grid ground; title 'Establish Context Immediately' with red underline; embedded TikTok tier-list creator video and a script doc whose green hook lines are linked by a red line (types 2 + 5).",
+   "narrative": {
+    "role": "info",
+    "point": "First line of the hook must establish context"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Establish Context Immediately"
+   ]
+  },
+  {
+   "id": "shot_008",
+   "time": "24.24-31.20",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Title 'Ways To Setup Context: Audio / Visuals / Text + Captions'; phone frame with a real 'TOOL KIT' reel of app icons circled in red ellipses, then a checklist with green ticks (types 2 + 4).",
+   "narrative": {
+    "role": "info",
+    "point": "Set context three ways: audio, visuals, text"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Ways To Setup Context:",
+    "Audio",
+    "Visuals",
+    "Text + Captions"
+   ]
+  },
+  {
+   "id": "shot_009",
+   "time": "31.20-33.56",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black REPRESENT hoodie and dark baseball cap); caption words mid-frame: 'ideally', 'all 3,', 'the context'",
+   "narrative": {
+    "role": "info",
+    "point": "Ideally all three; context must be immediate"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black REPRESENT hoodie and dark baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "mid",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "33.56-40.24",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Title 'Delaying Context = Higher Skip Rates'; dark rounded chart card with a green/red 'Hook' bar and two skip-rate curves (green shallow, red steep) drawing on (type 6).",
+   "narrative": {
+    "role": "proof",
+    "point": "Data: delaying context raises skip rate"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Delaying Context = Higher Skip Rates",
+    "Hook",
+    "Skip Rate"
+   ]
+  },
+  {
+   "id": "shot_011",
+   "time": "40.24-44.04",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black REPRESENT hoodie and dark baseball cap); caption words mid-frame: 'priority', 'number one'",
+   "narrative": {
+    "role": "info",
+    "point": "Priority one: set immediate context"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black REPRESENT hoodie and dark baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "mid",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_012",
+   "time": "44.04-48.16",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Chapter list again, '02 The Lean' lights red then highlights (type 4).",
+   "narrative": {
+    "role": "turn",
+    "point": "Rehook: step two is where most people mess up"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "02 The Lean"
+   ]
+  },
+  {
+   "id": "shot_013",
+   "time": "48.16-50.20",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Title 'Make Them Lean In' (italic serif 'Lean In'); embedded creator reel 'The real reason you can't stop scrolling' (type 2).",
+   "narrative": {
+    "role": "info",
+    "point": "The lean: make them curious in one direction"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Make Them Lean In"
+   ]
+  },
+  {
+   "id": "shot_014",
+   "time": "50.20-51.60",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Same title; the reel shifts left and a grey user icon is pulled by red glow lines (types 2 + 11).",
+   "narrative": {
+    "role": "info",
+    "point": "Pull the viewer toward the content"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Make Them Lean In"
+   ]
+  },
+  {
+   "id": "shot_015",
+   "time": "51.60-58.40",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black REPRESENT hoodie and dark baseball cap); caption words mid-frame: 'lean in', 'variety of ways'",
+   "narrative": {
+    "role": "info",
+    "point": "Make them lean in on the context; many ways to do it"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black REPRESENT hoodie and dark baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "mid",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_016",
+   "time": "58.40-68.80",
+   "label_probs": {
+    "code_render": 0.8,
+    "live_action": 0.12,
+    "screen_capture": 0.08
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on an off-white ground with a faint grid; embedded real reels/screenshots in rounded phone frames; exact geometry, no AI artefacts.",
+    "Bottom ~27% is the live-action speaker card of the host with one-word captions above it."
+   ],
+   "description": "Light grid ground, three sub-scenes: 'Show Proof' with a creator video and an Instagram Insights screenshot '10,000 followers'; 'Reference a Pain Point' with a video showing SLOW/FAST days; 'Show Something Shocking' with a reel 'I JUST QUIT MY DREAM JOB' (type 2).",
+   "narrative": {
+    "role": "info",
+    "point": "Three levers: proof, pain point, shock"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    },
+    {
+     "kind": "screenshot",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Show Proof",
+    "Reference a Pain Point",
+    "Show Something Shocking"
+   ]
+  },
+  {
+   "id": "shot_017",
+   "time": "68.80-72.80",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black REPRESENT hoodie and dark baseball cap); caption words mid-frame: 'lean in', 'opt out.'",
+   "narrative": {
+    "role": "info",
+    "point": "The viewer must lean in instead of opt out"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black REPRESENT hoodie and dark baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "mid",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_018",
+   "time": "72.80-82.76",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Script doc with green highlighted lines; italic serif checks 'Is the context immediately clear? ✓' and 'Is there curiosity inducement? ✓' (type 5).",
+   "narrative": {
+    "role": "info",
+    "point": "Self-check: is context clear, is there curiosity"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Is the context immediately clear?",
+    "Is there curiosity inducement?"
+   ]
+  },
+  {
+   "id": "shot_019",
+   "time": "82.76-87.72",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black REPRESENT hoodie and dark baseball cap); caption words mid-frame: 'context lean', 'curiosity loop'",
+   "narrative": {
+    "role": "info",
+    "point": "This is the context lean that opens the curiosity loop"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black REPRESENT hoodie and dark baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "mid",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_020",
+   "time": "87.72-89.16",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Chapter list, '03 Contrarian Snapback' lit (type 4).",
+   "narrative": {
+    "role": "turn",
+    "point": "Step three announced"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "03 Contrarian Snapback"
+   ]
+  },
+  {
+   "id": "shot_021",
+   "time": "89.16-92.52",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black REPRESENT hoodie and dark baseball cap); caption words mid-frame: 'money's made', '1%'",
+   "narrative": {
+    "role": "turn",
+    "point": "Rehook: step three is where the money is made, 1% know it"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black REPRESENT hoodie and dark baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "excited",
+    "intensity": "high",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": true,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_022",
+   "time": "92.52-94.48",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Chapter list / 'Contrarian Snapback' card held while he names it (type 4).",
+   "narrative": {
+    "role": "turn",
+    "point": "Name step three: contrarian snapback"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "03 Contrarian Snapback"
+   ]
+  },
+  {
+   "id": "shot_023",
+   "time": "94.48-99.72",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "'Hook-Lean-Snap' card: line illustration of a rod with a red line, a fish in water, the line yanked the other way (type 16).",
+   "narrative": {
+    "role": "info",
+    "point": "Analogy: hook the fish, then yank the line the other way"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Hook",
+    "Lean",
+    "Snap"
+   ]
+  },
+  {
+   "id": "shot_024",
+   "time": "99.72-102.44",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black REPRESENT hoodie and dark baseball cap); caption words mid-frame: 'not to be morbid', 'storytelling'",
+   "narrative": {
+    "role": "info",
+    "point": "Storytelling works the same way"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black REPRESENT hoodie and dark baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "mid",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_025",
+   "time": "102.44-108.44",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Title 'Video Context: Vegas Sphere = Biggest Screen Ever'; embedded clip of Kallaway at the Sphere; a dotted diagonal 'Story arc' line with a moving red dot, then a green line 'Contrarian Snap Back' breaking off (types 2 + 14).",
+   "narrative": {
+    "role": "info",
+    "point": "Worked example: Vegas Sphere, snap the viewer down another path"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Video Context:",
+    "Vegas Sphere = Biggest Screen Ever",
+    "Story arc",
+    "Contrarian Snap Back"
+   ]
+  },
+  {
+   "id": "shot_026",
+   "time": "108.44-121.36",
+   "label_probs": {
+    "code_render": 0.78,
+    "cg_3d": 0.14,
+    "live_action": 0.08
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it.",
+    "A dark metallic 3D fishing-hook model sits behind the cards: a pre-rendered or stock 3D asset composited into the template, not AI video."
+   ],
+   "description": "108.4-111.2 the snap-back line finishes; then title 'The God-tier Hook Formula' with a red box behind italic serif 'God-tier'; a 3D metal hook behind three glossy rows that type in ('Buying into the context / Leaning towards one thing / Getting snapped back towards another'), then all turn green with a red flash (type 4).",
+   "narrative": {
+    "role": "payoff",
+    "point": "Payoff: the god-tier hook formula = buy into context, lean, snap back"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "The God-tier Hook Formula",
+    "Buying into the context",
+    "Leaning towards one thing",
+    "Getting snapped back towards another"
+   ]
+  },
+  {
+   "id": "shot_027",
+   "time": "121.36-124.52",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black REPRESENT hoodie and dark baseball cap); caption words mid-frame: 'learn', 'in practice', 'examples'",
+   "narrative": {
+    "role": "cta",
+    "point": "If you want to learn this in practice with examples"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black REPRESENT hoodie and dark baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "mid",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_028",
+   "time": "124.52-132.04",
+   "label_probs": {
+    "code_render": 0.8,
+    "live_action": 0.12,
+    "screen_capture": 0.08
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on an off-white ground with a faint grid; embedded real reels/screenshots in rounded phone frames; exact geometry, no AI artefacts.",
+    "Bottom ~27% is the live-action speaker card of the host with one-word captions above it."
+   ],
+   "description": "Light grid end card: title 'Comment \"hook\" To Get This Video' (italic serif keyword); YouTube video card with a dark map animation (red dot, '68MPH'), view counter 210K→437K→647K→700K, channel row 'Kallaway / Subscribe' (type 17).",
+   "narrative": {
+    "role": "cta",
+    "point": "Offer: a video 700,000 people watched; comment to get it"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Comment \"hook\" To Get This Video",
+    "700K"
+   ]
+  },
+  {
+   "id": "shot_029",
+   "time": "132.04-134.16",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black REPRESENT hoodie and dark baseball cap); caption words mid-frame: 'Comment', italic serif '\"hooks\"', 'and', 'I\\'ll send it'",
+   "narrative": {
+    "role": "cta",
+    "point": "Comment HOOKS and I will send it"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black REPRESENT hoodie and dark baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "mid",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "one locked-off medium close-up of the host in a dark home studio; the same footage is reused as a rounded speaker card at the bottom of every graphic scene",
+   "gear_guess": "mirrorless or cinema camera on a tripod (shallow depth of field)"
+  },
+  "lighting": {
+   "lighting_overall": "one large soft key in front, dark room, coloured neon tube practicals behind"
+  },
+  "grade": {
+   "grade_overall": "dark and contrasty, natural skin; graphics near-black or off-white with one red accent plus green for good/bad"
+  },
+  "editing": {
+   "editing": "alternates full-screen face (11 segments, 27.6% of time) with template graphic scenes (title top, animation centre, speaker card bottom); one-word white captions; title change about every 4 s, element pop-ins about every 1.2 s, soft dings and pops on reveals"
+  },
+  "format": {
+   "format": "content-education talking head with motion graphics (Kallaway's Instagram format 2); not AI video, not TTS"
+  }
+ },
+ "story": {
+  "summary": "A three-step tutorial on writing hooks: context, lean, contrarian snapback. Each step gets a chapter card, a mechanism and examples, then a fish analogy and a Vegas Sphere example lead to the god-tier hook formula. Ends with a comment HOOKS offer for a longer video.",
+  "hook": "0.0-6.9 s: \"Here's how to write a hook so good it is scientifically impossible to skip. This is called the triple hook method, and if you do this right...\" Title 'How To Create a Killer Hook' from 0.0 s; 'This Is The Reason Why Your Video Fails' at ~2 s; 'The Triple Hook Method' at 4.0 s.",
+  "highlights": [
+   "4.0 s: the method is named and shown as three chapters, so the viewer knows the length of the video",
+   "33.6 s: a skip-rate chart gives data proof for step one",
+   "44 s and 89 s: rehooks ('where most people mess up', 'where the money's made, like 1% of people know')",
+   "94.5-110 s: fish analogy and Vegas Sphere example make the abstract step concrete",
+   "111-121 s: payoff card 'The God-tier Hook Formula' with the three steps turning green",
+   "124.5-134 s: CTA end card and spoken 'comment hooks' for a 700K-view video"
+  ]
+ },
+ "cast": {
+  "style": "dark template motion graphics (Remotion/AE style) with a live-action speaker card; real reels and screenshots inside phone frames",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Kallaway",
+    "kind": "person",
+    "look": "black REPRESENT hoodie and dark baseball cap, dark home studio with neon tube lights",
+    "role": "host / narrator on camera",
+    "voice": "fast, clear, upbeat male voice (his own, not TTS)",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "home studio",
+    "when": "n/a",
+    "look": "dark room, neon tubes, soft front key",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "3D fishing hook",
+    "note": "dark metal hook model behind title cards",
+    "shots": [
+     2,
+     26
+    ]
+   },
+   {
+    "name": "phone frames with real reels",
+    "note": "examples of hooks from other creators",
+    "shots": [
+     1,
+     4,
+     7,
+     8,
+     13,
+     14,
+     16,
+     25
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [
+   {
+    "id": "sticker_01",
+    "is_overlay": false,
+    "what": "part of the template graphic or speaker card (embedded reel or speaker gesture), not a post-added sticker"
+   },
+   {
+    "id": "sticker_02",
+    "is_overlay": false,
+    "what": "part of the template graphic or speaker card (embedded reel or speaker gesture), not a post-added sticker"
+   }
+  ],
+  "text": [
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   },
+   {
+    "id": "text_081",
+    "kind": ""
+   },
+   {
+    "id": "text_082",
+    "kind": ""
+   },
+   {
+    "id": "text_083",
+    "kind": ""
+   },
+   {
+    "id": "text_084",
+    "kind": ""
+   },
+   {
+    "id": "text_086",
+    "kind": ""
+   },
+   {
+    "id": "text_087",
+    "kind": ""
+   },
+   {
+    "id": "text_088",
+    "kind": ""
+   },
+   {
+    "id": "text_089",
+    "kind": ""
+   },
+   {
+    "id": "text_091",
+    "kind": ""
+   },
+   {
+    "id": "text_092",
+    "kind": ""
+   },
+   {
+    "id": "text_093",
+    "kind": ""
+   },
+   {
+    "id": "text_094",
+    "kind": ""
+   },
+   {
+    "id": "text_096",
+    "kind": ""
+   },
+   {
+    "id": "text_098",
+    "kind": ""
+   },
+   {
+    "id": "text_100",
+    "kind": ""
+   },
+   {
+    "id": "text_102",
+    "kind": ""
+   },
+   {
+    "id": "text_103",
+    "kind": ""
+   },
+   {
+    "id": "text_104",
+    "kind": ""
+   },
+   {
+    "id": "text_105",
+    "kind": ""
+   },
+   {
+    "id": "text_106",
+    "kind": ""
+   },
+   {
+    "id": "text_108",
+    "kind": ""
+   },
+   {
+    "id": "text_111",
+    "kind": ""
+   },
+   {
+    "id": "text_112",
+    "kind": ""
+   },
+   {
+    "id": "text_113",
+    "kind": ""
+   },
+   {
+    "id": "text_114",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

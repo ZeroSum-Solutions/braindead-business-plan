@@ -1,22 +1,22 @@
 {
   "aeo": [
-    "sig_a06754b5b0d458283ff4",
+    "sig_ebe6866869eaa5094415",
     "sig_f88c529f65f906054ae1",
-    "sig_a69562ff461855ecbdad"
+    "sig_a06754b5b0d458283ff4"
   ],
   "aeo_candidates": 24,
   "binding": {
-    "evidence_sha": "2a74cf3630a927ac",
+    "evidence_sha": "ef24f1d804bbb5a2",
     "pillars_sha": "04a7c4814ae00740",
     "policy_sha": "5b8a3604969faef1",
-    "week": "2026-11-16"
+    "week": "2026-11-23"
   },
   "outliers": [
     "out_84ec2095e92eda7ca150",
     "out_7e54e8c83a60ce4659b4",
     "out_e40cfffd4527e1640e95",
-    "out_4a745befba6da33e7aba",
-    "out_5cda6fcb61173dd308f6"
+    "out_5cda6fcb61173dd308f6",
+    "out_6d7137f19138af2115e2"
   ],
   "questions": [
     "kwd_c9cec2956ff6adc46de7",
@@ -26,66 +26,66 @@
     "kwd_44ec573b4e3786a72b94"
   ],
   "rising": [
-    "kwd_83e55a6f4ee43adc133a",
     "kwd_5a77e00d5056ccb1382e",
     "kwd_25b44521ccb0329487f0",
-    "kwd_064ea497fcf1351bc7d3",
-    "kwd_8c401da594f5f3e816e6"
+    "kwd_f236f00ef596b602b092",
+    "kwd_8c401da594f5f3e816e6",
+    "kwd_6f0f7a8b9599073401e1"
   ],
   "signals": [
-    "trd_f45301bf62a985e3f2e1",
-    "trd_a68e8ef142ec9f6e853e",
+    "trd_6c60403825a0600bba2d",
+    "trd_6b224f28305131396361",
+    "trd_497f943bcac99f1f1c01",
     "trd_fedf7e7f378414cbfad7",
-    "trd_2cebeb9aab2cc2d4629a",
-    "trd_b6addbbce67adef87cae"
+    "trd_17668e16fd2f20cb2cfe"
   ],
   "site_facts": [
     {
       "check": "file:/ai.txt",
-      "observed_at": "2026-11-19T11:28:15Z",
+      "observed_at": "2026-11-23T02:00:09Z",
       "present": false
     },
     {
       "check": "file:/llms-full.txt",
-      "observed_at": "2026-11-19T11:28:15Z",
+      "observed_at": "2026-11-23T02:00:09Z",
       "present": false
     },
     {
       "check": "file:/llms.txt",
-      "observed_at": "2026-11-19T11:28:15Z",
+      "observed_at": "2026-11-23T02:00:09Z",
       "present": false
     },
     {
       "check": "file:/robots.txt",
-      "observed_at": "2026-11-19T11:28:15Z",
+      "observed_at": "2026-11-23T02:00:09Z",
       "present": true
     },
     {
       "check": "file:/sitemap.xml",
-      "observed_at": "2026-11-19T11:28:15Z",
+      "observed_at": "2026-11-23T02:00:09Z",
       "present": true
     },
     {
       "check": "jsonld:FAQPage",
-      "observed_at": "2026-11-19T11:28:15Z",
+      "observed_at": "2026-11-23T02:00:09Z",
       "present": false
     },
     {
       "check": "jsonld:Organization",
-      "observed_at": "2026-11-19T11:28:15Z",
+      "observed_at": "2026-11-23T02:00:09Z",
       "present": false
     },
     {
       "check": "jsonld:ProfessionalService",
-      "observed_at": "2026-11-19T11:28:15Z",
+      "observed_at": "2026-11-23T02:00:09Z",
       "present": true
     }
   ],
   "stats": {
     "outlier_posts": 81,
-    "outlier_posts_in_window": 54,
+    "outlier_posts_in_window": 53,
     "outlier_snapshots": 81,
     "reporting_window_days": 45
   },
-  "week_of": "2026-11-16"
+  "week_of": "2026-11-23"
 }

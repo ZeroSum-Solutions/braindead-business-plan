@@ -1,204 +1,204 @@
 {
   "candidates": [
     {
-      "text": "Everything gets built by January 14.",
+      "text": "We audited our own tool.",
       "type": "reveal"
     },
     {
-      "text": "Friends and family see it first.",
+      "text": "A second audit found more.",
       "type": "reveal"
     },
     {
-      "text": "Public go-live is January 27.",
-      "type": "number"
-    },
-    {
-      "text": "Jan 14 is not our launch.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Soft launch first, public later.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Build, break, fix, then launch.",
-      "type": "reveal"
-    },
-    {
-      "text": "Three stages to go live.",
-      "type": "number"
-    },
-    {
-      "text": "Will it hold up by January 27?",
+      "text": "Would our tool pass its audit?",
       "type": "question"
     },
     {
-      "text": "Jan 13 decides the soft launch.",
-      "type": "stakes"
-    },
-    {
-      "text": "I set two deadlines, not one.",
+      "text": "I audited the audit tool.",
       "type": "confession"
     },
     {
-      "text": "Launch day is not launch day.",
-      "type": "contrarian"
+      "text": "Our audit tool needed an audit.",
+      "type": "relatable"
     },
     {
-      "text": "Who sees it on Jan 14?",
-      "type": "question"
-    },
-    {
-      "text": "Jan 27: the public gets in.",
+      "text": "Pull request 7 closed audit two.",
       "type": "number"
     },
     {
-      "text": "Soft launch comes before go-live.",
-      "type": "reveal"
-    },
-    {
-      "text": "Before the public, friends and family.",
-      "type": "reveal"
-    },
-    {
-      "text": "Fix everything, then go public.",
-      "type": "reveal"
-    },
-    {
-      "text": "Jan 15 to 27: only bugs.",
-      "type": "number"
-    },
-    {
-      "text": "We ship twice, not once.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Jan 14 no longer opens publicly.",
+      "text": "We merged, then audited again.",
       "type": "past-vs-future"
     },
     {
-      "text": "Jan 14 used to mean public.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "The public date moved to January 27.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "Which bugs will friends find first?",
-      "type": "question"
-    },
-    {
-      "text": "Friends and family find bugs first.",
+      "text": "Audit two caught what one missed.",
       "type": "reveal"
     },
     {
-      "text": "Three stages, one go-live date.",
-      "type": "number"
-    },
-    {
-      "text": "Everything built, nothing public yet.",
-      "type": "stakes"
-    },
-    {
-      "text": "Thirteen days to fix what breaks.",
-      "type": "stakes"
-    },
-    {
-      "text": "If it breaks, it breaks privately.",
-      "type": "contrarian"
-    },
-    {
-      "text": "What breaks before January 27?",
-      "type": "question"
-    },
-    {
-      "text": "Go or no-go: January 13.",
-      "type": "number"
-    },
-    {
-      "text": "Stage one ends January 14.",
-      "type": "number"
-    },
-    {
-      "text": "Stage two is only bug fixes.",
+      "text": "Fixing everything the second audit found.",
       "type": "reveal"
     },
     {
-      "text": "Stage three is the public.",
-      "type": "reveal"
-    },
-    {
-      "text": "I'm not launching in public yet.",
+      "text": "Our own audit found our gaps.",
       "type": "confession"
     },
     {
-      "text": "A launch with a safety net.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Soft launch Jan 14, public Jan 27.",
+      "text": "Ticket 109 got audited twice.",
       "type": "number"
     },
     {
-      "text": "Why wait until January 27?",
+      "text": "Two audits on one merged tool.",
+      "type": "number"
+    },
+    {
+      "text": "Why audit your own tool twice?",
       "type": "question"
     },
     {
-      "text": "Agency booking goes live earlier.",
-      "type": "reveal"
-    },
-    {
-      "text": "Agency booking launches before the public.",
-      "type": "reveal"
-    },
-    {
-      "text": "I'm planning for the bugs.",
-      "type": "confession"
-    },
-    {
-      "text": "I won't launch it untested.",
-      "type": "confession"
-    },
-    {
-      "text": "Is January 14 too soon?",
+      "text": "What did audit two find?",
       "type": "question"
     },
     {
-      "text": "Jan 14 is build complete.",
-      "type": "reveal"
+      "text": "Can an audit tool fail?",
+      "type": "question"
     },
     {
-      "text": "The plan has three stages.",
-      "type": "reveal"
-    },
-    {
-      "text": "Two weeks of nothing but fixes.",
-      "type": "stakes"
-    },
-    {
-      "text": "Public launch, but not on Jan 14.",
+      "text": "Nobody audits the audit tool.",
       "type": "contrarian"
     },
     {
-      "text": "Jan 14 was the plan. Not anymore.",
-      "type": "past-vs-future"
+      "text": "Merging was not the finish line.",
+      "type": "contrarian"
     },
     {
-      "text": "Fourteen January is for friends.",
+      "text": "Merged does not mean done.",
+      "type": "contrarian"
+    },
+    {
+      "text": "I merged it, then doubted it.",
+      "type": "confession"
+    },
+    {
+      "text": "The first audit was not enough.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We ran our own audit twice.",
+      "type": "relatable"
+    },
+    {
+      "text": "The tool graded itself.",
       "type": "reveal"
     },
     {
-      "text": "Would you test it before everyone?",
+      "text": "Our tool audited our baseline.",
+      "type": "reveal"
+    },
+    {
+      "text": "We fixed the tool and baseline.",
+      "type": "reveal"
+    },
+    {
+      "text": "Pull request 7 fixed our tool.",
+      "type": "number"
+    },
+    {
+      "text": "Pull request 5 built the tool.",
+      "type": "number"
+    },
+    {
+      "text": "Audit two sent us back.",
+      "type": "stakes"
+    },
+    {
+      "text": "We merged with unseen gaps.",
+      "type": "stakes"
+    },
+    {
+      "text": "Our audit tool had findings too.",
+      "type": "reveal"
+    },
+    {
+      "text": "The auditor had findings too.",
+      "type": "reveal"
+    },
+    {
+      "text": "Audit your own tool first.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Check the checker first.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Who checks the checker?",
       "type": "question"
     },
     {
-      "text": "The public waits until Jan 27.",
-      "type": "stakes"
+      "text": "What happens when you audit yourself?",
+      "type": "question"
     },
     {
-      "text": "Bugs get fixed before the public arrives.",
-      "type": "stakes"
+      "text": "We closed the audit-2 findings.",
+      "type": "reveal"
+    },
+    {
+      "text": "Pull request 7 closed the loop.",
+      "type": "number"
+    },
+    {
+      "text": "Ticket 109 ended with two audits.",
+      "type": "number"
+    },
+    {
+      "text": "Two audits later, we fixed everything.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Build first, audit second, fix third.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "We built it, then doubted it.",
+      "type": "confession"
+    },
+    {
+      "text": "Our first audit wasn't the last.",
+      "type": "contrarian"
+    },
+    {
+      "text": "The second audit hurt a little.",
+      "type": "confession"
+    },
+    {
+      "text": "I didn't expect a second audit.",
+      "type": "confession"
+    },
+    {
+      "text": "The audit tool got audited.",
+      "type": "reveal"
+    },
+    {
+      "text": "Audit and tracking both got checked.",
+      "type": "reveal"
+    },
+    {
+      "text": "Here is what audit two found.",
+      "type": "reveal"
+    },
+    {
+      "text": "Could we pass our own audit?",
+      "type": "question"
+    },
+    {
+      "text": "Our own tool had problems.",
+      "type": "confession"
+    },
+    {
+      "text": "Pull request 5 wasn't the end.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Same tool, second audit, new findings.",
+      "type": "reveal"
     }
   ],
   "generator": {
@@ -208,39 +208,39 @@
   },
   "structures": [
     {
-      "hook_id": "hok_b89a7a54f5f8e8b041d1",
-      "hook_type": "question",
-      "similarity": 0.3907,
-      "source_url": "https://www.youtube.com/watch?v=vl7HiMdGfjo",
-      "text": "What Happens When Everyone Can Build Software"
-    },
-    {
-      "hook_id": "hok_4f0e034660c53d6044e5",
+      "hook_id": "hok_a7c65991b954be747d4c",
       "hook_type": "reveal",
-      "similarity": 0.3479,
-      "source_url": "https://www.youtube.com/watch?v=pvl3z_GyU2Y",
-      "text": "How To Build An AI Operating System For Your Life"
+      "similarity": 0.4484,
+      "source_url": "https://www.youtube.com/shorts/zFcsXAEfKTE",
+      "text": "This is the AI Agent Audit Process every business should run to “agentify their workflow”"
     },
     {
-      "hook_id": "hok_df061d5f3b64805dd211",
+      "hook_id": "hok_e90eb6f9039976fade35",
       "hook_type": "number",
-      "similarity": 0.323,
-      "source_url": "https://www.youtube.com/shorts/lOCkO1THhH4",
-      "text": "Yoni launched Brainrot in summer 2025."
+      "similarity": 0.4076,
+      "source_url": "https://www.youtube.com/watch?v=uRCskQbL1KY",
+      "text": "I Ranked Every Productivity Tool From Worst to Best"
     },
     {
-      "hook_id": "hok_03c802a3b6c2dc7099ea",
-      "hook_type": "past-vs-future",
-      "similarity": 0.2912,
-      "source_url": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
-      "text": "Agents Sucked At UI (Until Today)"
+      "hook_id": "hok_1f15f5565214319b8666",
+      "hook_type": "relatable",
+      "similarity": 0.3887,
+      "source_url": "https://www.youtube.com/watch?v=wajoP_5Cpw8",
+      "text": "Every agent needs proper tools."
     },
     {
-      "hook_id": "hok_670d4fa498de09c22547",
+      "hook_id": "hok_e3b80835d915d31db35e",
       "hook_type": "number",
-      "similarity": 0.2847,
-      "source_url": "https://www.youtube.com/watch?v=lVbQqjAJpkE",
-      "text": "12 months to the singularity"
+      "similarity": 0.3707,
+      "source_url": "https://www.youtube.com/watch?v=IXDYEF22CG8",
+      "text": "I Rebuilt This 46-Person Accounting Firm With AI (in 4 Days)"
+    },
+    {
+      "hook_id": "hok_01d190540276880a2382",
+      "hook_type": "reveal",
+      "similarity": 0.3465,
+      "source_url": "https://www.youtube.com/watch?v=o4Vi5uBZYH0",
+      "text": "Jev + Treg is a crazy combo for automation..."
     }
   ]
 }

@@ -1,0 +1,28 @@
+{
+ "narration": {"type": "human", "note": "Rourke Heath talks to camera in the webcam card from about 15 s; mouth shapes change in sync with speech at 16-18 s (10 fps crop). 0-15 s he only reacts silently (hand on chin, mouth closed at 5-7 s) under music."},
+ "story": {
+  "summary": "Split-screen AI-tool tutorial: a polished AI casino result plays in the top two thirds, the creator sits in a rounded webcam card at the bottom and then walks through the tool step by step.",
+  "hook": "0 s: the frame opens on the finished AI result (casino scene) with 'Start Frame / End Frame' cards and an edit timeline over it; he points up at it with both index fingers. No spoken words until about 15 s: music and the result carry the first 15 s.",
+  "highlights": ["0-15 s result-first montage: Kling-style first/last-frame morphs (poker table, chip, roulette, dice, 'Artlist AI Toolkit' dice) prove the payoff before any instruction", "Webcam card fixed at the bottom for all 44.6 s: face stays on screen while the top panel changes about every 1.5 s", "29-44 s UI is redrawn as clean motion-graphic cards on black (buttons, cursor, model pill), not raw screen recording", "33-35 s lead magnet: a PDF of the prompts is promised and shown"]
+ },
+ "aspects": {"camera": {"setups": "One webcam/phone setup: frontal medium close-up, window behind, rounded-top card at the bottom of a 9:16 frame", "gear_guess": "Front camera or webcam, fixed"}, "lighting": {"lighting_overall": "Soft daylight from windows behind and to the side; no visible key light"}, "grade": {"grade_overall": "Natural webcam; the AI panel carries warm gold casino grade"}, "editing": {"editing": "Split screen: top panel of AI video and motion-graphic UI cards, bottom webcam card; morph transitions between AI clips; no burned-in subtitles"}, "format": {"format": "Vertical 9:16 AI-tool tutorial, 44.6 s"}},
+ "cast_style": "Composite: AI-generated photoreal casino video (gold, high contrast, bokeh chandeliers) over black motion-graphic UI cards, plus a natural-light webcam card.",
+ "shots": {
+  "shot_001": {"p": {"ai_video": 0.8, "code_render": 0.2}, "src": "ai_image", "role": "hook", "point": "Show the finished AI result first, before any instruction",
+   "ev": ["Gold casino scenes morph into each other (chip, roulette ball, dice) with AI first/last-frame transitions; no physical camera cut", "Start Frame / End Frame thumbnails and a coloured edit timeline sit on top as composited cards", "Webcam card of the presenter composited at the bottom throughout"],
+   "desc": "0-15 s: AI casino montage (poker player, chip toss, roulette, dice, gold 'Artlist AI Toolkit' dice) with Start/End frame cards and an edit timeline overlaid; presenter in a rounded webcam card at the bottom points up and reacts silently.",
+   "perf": {"who": "Rourke Heath", "emotion": "curious", "intensity": "mid", "face": "looks at camera, smiles, then hand on chin", "body": "points up with both index fingers at 0-1 s, then rests chin on hand", "voice": "", "key": true, "en": "points up with both index fingers, then rests his chin on his hand while watching"}},
+  "shot_002": {"p": {"screen_capture": 0.7, "code_render": 0.3}, "src": "screenshot", "role": "context", "point": "Name the tool and show its home page",
+   "ev": ["Real Artlist web UI with thumbnails inside a floating card", "Purple brand gradient background behind the card (added in edit)"], "desc": "Artlist home page screenshot floats as a card on a purple gradient; webcam card below, presenter talking."},
+  "shot_003": {"p": {"code_render": 0.6, "screen_capture": 0.4}, "src": "graphic", "role": "info", "point": "Brand card, then the generate menu",
+   "ev": ["Yellow Artlist wordmark on purple gradient, then UI nav pill over a collage of AI images"], "desc": "Brief Artlist logo card then the AI Toolkit nav over an AI image collage."},
+  "shot_004": {"p": {"screen_capture": 0.6, "code_render": 0.4}, "src": "screenshot", "role": "info", "point": "Fast scroll through example outputs",
+   "ev": ["Motion-blurred scroll through a grid of generated images", "UI prompt box at bottom"], "desc": "Fast vertical scroll of an image gallery with heavy motion blur, prompt box visible; webcam card below."},
+  "shot_005": {"p": {"screen_capture": 0.75, "code_render": 0.25}, "src": "screenshot", "role": "info", "point": "Pick the image model",
+   "ev": ["Readable model list: Artlist Original 1.0, Nano Banana, Imagen 4.0 Ultra, Kling O1 Image, with prices"], "desc": "Model picker list from the tool, scaled into the top panel; presenter explains below."},
+  "shot_006": {"p": {"code_render": 0.6, "still_motion": 0.4}, "src": "ai_image", "role": "proof", "point": "Show the generated stills and the face-insert step",
+   "ev": ["Grid of AI casino stills under an 'Artlist Original 1.0' label laid out as cards", "'Nano Banana Pro' card with the presenter's own face photo and a green plus"], "desc": "Generated casino image grid on black, then a Nano Banana Pro card with his face photo being added."},
+  "shot_007": {"p": {"code_render": 0.7, "ai_video": 0.3}, "src": "graphic", "role": "cta", "point": "Offer the free prompt PDF, then show the video step",
+   "ev": ["Clean redrawn UI on black: image/video toggle with a hand cursor, 'Kling 2.5 Turbo Pro' pill, two frame thumbnails with a swap arrow", "PDF document mock-up with 'Artlist AI Toolkit' header", "AI casino clip plays under the frame pair at 41-44 s"], "desc": "Motion-graphic recreation of the UI on black: PDF of prompts, image/video toggle clicked by a cursor icon, Kling 2.5 Turbo Pro first/last frame pair, then the resulting AI clip; webcam card below."}
+ }
+}

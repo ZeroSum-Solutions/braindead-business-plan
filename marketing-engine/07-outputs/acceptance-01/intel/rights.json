@@ -1,9 +1,6 @@
 {
   "ai_disclosure": "Topic and why-it-worked sentences written by Claude Sonnet 5.5; classes by TypeSafe Jev; no generated media",
   "inputs": [
-    "https://www.youtube.com/channel/UChhw6DlKKTQ9mYSpTfXUYqA",
-    "https://www.youtube.com/channel/UCPjNBjflYl0-HQtUvOx0Ibw",
-    "https://www.youtube.com/channel/UCyaN6mg5u8Cjy2ZI4ikWaug",
     "https://hn.algolia.com/api/v1/",
     "public blog feeds (seeds.json)"
   ],

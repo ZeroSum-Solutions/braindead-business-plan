@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "video": "src/video.mp4",
+ "start": 0,
+ "end": 44.594,
+ "fps": 30,
+ "cuts": [
+  { "t": 17.933, "frame": 538, "frames": 3, "change": 26.7 },
+  { "t": 18.067, "frame": 542, "frames": 3, "change": 33.6 },
+  { "t": 19.1, "frame": 573, "frames": 3, "change": 33.2 },
+  { "t": 19.4, "frame": 582, "frames": 2, "change": 17.2 },
+  { "t": 20.233, "frame": 607, "change": 31.6 },
+  { "t": 20.5, "frame": 615, "change": 23.3 },
+  { "t": 20.567, "frame": 617, "frames": 4, "change": 45.6 },
+  { "t": 20.733, "frame": 622, "frames": 4, "change": 37 },
+  { "t": 20.9, "frame": 627, "frames": 2, "change": 25.1 },
+  { "t": 23.233, "frame": 697, "change": 15 },
+  { "t": 25.767, "frame": 773, "change": 59.8 },
+  { "t": 29, "frame": 870, "change": 48.7 },
+  { "t": 29.9, "frame": 897, "change": 12.7 }
+ ],
+ "not_cuts": [
+  { "t": 19.233, "kind": "fast" }
+ ],
+ "shots": [
+  { "start": 0, "end": 17.933, "seconds": 17.93 },
+  { "start": 17.933, "end": 18.067, "seconds": 0.13 },
+  { "start": 18.067, "end": 19.1, "seconds": 1.03 },
+  { "start": 19.1, "end": 19.4, "seconds": 0.3 },
+  { "start": 19.4, "end": 20.233, "seconds": 0.83 },
+  { "start": 20.233, "end": 20.5, "seconds": 0.27 },
+  { "start": 20.5, "end": 20.567, "seconds": 0.07 },
+  { "start": 20.567, "end": 20.733, "seconds": 0.17 },
+  { "start": 20.733, "end": 20.9, "seconds": 0.17 },
+  { "start": 20.9, "end": 23.233, "seconds": 2.33 },
+  { "start": 23.233, "end": 25.767, "seconds": 2.53 },
+  { "start": 25.767, "end": 29, "seconds": 3.23 },
+  { "start": 29, "end": 29.9, "seconds": 0.9 },
+  { "start": 29.9, "end": 44.594, "seconds": 14.69 }
+ ],
+ "_meta": { "version": "0.9.104", "latestVersion": "0.9.104", "updateAvailable": false, "checkedAt": "2026-11-29T02:42:06.064Z" }
+}
