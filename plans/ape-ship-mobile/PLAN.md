@@ -3,7 +3,7 @@
 Written 2026-11-25 by Claude Fable 5.2 at Devin's request. Status: plan v0, not yet a logged team decision.
 Scope: the iPhone app. This file is the brief for the first Paper design pass and for the build.
 
-Sources read: the Savee study clone (`/Users/zero-suminc./projects/clones/savee-ios-clone/` — `COPYRIGHT.md`,
+Sources read: the Savee study clone (`~/projects/clones/savee-ios-clone/` — `COPYRIGHT.md`,
 `docs/STORIES.md` (story map and M1 in full; 67 stories, 4 done), `docs/research/BEHAVIOR.md`,
 `docs/research/MOTION.md`, screens 06, 22, 37); Devin's Savee saves of 2026-11-25 and the "ai chat" board (56 saves viewed as images); the APE SHIP logo-reveal set;
 `BRIEF.md`, `README.md`, `plans/v3-launch-plan-jan14.md`, `meeting/decisions.md`; the Savee + Paper pipeline plan.
