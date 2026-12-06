@@ -4,13 +4,13 @@
     "day": 2,
     "ending_known": true,
     "ending_type": "stakes",
-    "event": "evt_2cad4b1532ae2a7c4ca6",
+    "event": "evt_062926e445587508dbe1",
     "evidence": [
-      "human: build record `marketing-engine/08-audit/reviews/P01-fixes.md` in the working tree (not pushed yet)"
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
     ],
     "format": "short",
-    "pillar": "build",
-    "target_seconds": 40
+    "pillar": "decisions",
+    "target_seconds": 35
   },
   "lint_rounds": [
     {
@@ -19,43 +19,43 @@
     }
   ],
   "sections": {
-    "caption": "A second AI reviewed our first engine code and found 14 problems. We checked every one against the code before we fixed it.",
+    "caption": "We said no to a free trial and chose a 14-day refund promise instead.",
     "check_before_posting": [
-      "The numbers match the review list and the test run: 14 problems, 8 blockers, 95 passing.",
-      "No model, product or company name is visible in any screen capture.",
-      "Only the builder at the laptop appears on camera; Meagan does not appear in this video.",
-      "The closing line is spoken and shown on the end card exactly as written."
+      "The whiteboard shows exactly three crossed-out options: free trial, cheaper first month, higher first month.",
+      "The board says 14 days and no questions asked, with no price, no income claim and no word 'guarantee'.",
+      "No person from outside the three founders is on camera and no product name is visible.",
+      "The '14 problems' in the ending matches tomorrow's video."
     ],
-    "cuts": "0:00 Laptop screen showing the review findings list, filmed over the shoulder of a builder (lines 1-2). 0:07 Close shot of the blocker items in the findings list (lines 3-4). 0:12 Builder at the laptop checking the code against one finding (lines 5-6). 0:17 Findings list with each item marked as checked (lines 7-9). 0:24 Screen capture of the test run ending at 95 passing (lines 10-11). 0:28 Wide over-the-shoulder shot of the findings list (lines 12-14). 0:34 Plain end card with the closing line (ending).",
+    "cuts": "0:00 Whiteboard with three options written on it, each crossed out: free trial, cheaper first month, higher first month (under 'Why we rejected the free trial' and 'We're three friends building a company in public'). 0:06 Slow push in on the board (under 'We talked it through on a voice note'). 0:11 Close on the crossed-out words 'free trial' (under 'We said no to a free trial'). 0:14 Slow pan down the other two crossed-out lines (under 'No to a cheaper first month, or a higher one'). 0:17 Hand writes '14 days, no questions asked' beside the crossed-out list (under 'We chose a 14-day money-back promise'). 0:24 Close on the new words beside the list (under 'So you use the real thing from day one'). 0:30 Wide on the full board, held steady (under the ending).",
     "endings": [
       {
         "label": "",
-        "text": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+        "text": "Would a refund promise get you to try us? Tomorrow: the 14 problems a second AI found in our code.",
         "when": ""
       }
     ],
-    "first_line": "A second AI found 14 problems.",
-    "onscreen_hook": "A second AI found 14 problems.",
+    "first_line": "Why we rejected the free trial.",
+    "onscreen_hook": "Why we rejected the free trial.",
     "onscreen_text": [
-      "0:07 Reviewed 2026-11-19",
-      "0:17 False alarms: 0",
-      "0:34 Tomorrow, we explain why we reversed our call to never sell the canvas."
+      "0:11 3 ideas crossed out",
+      "0:24 First month: the full plan, no discount",
+      "0:30 Would a refund promise get you to try us? Tomorrow: the 14 problems a second AI found in our code."
     ],
-    "picture": "Laptop screen showing the review findings list, filmed over the shoulder of a builder.",
-    "script": "A second AI found 14 problems. We're three friends building a company in public, one video a day. That AI read the first code for our engine. Eight of the problems were blockers. We didn't just take its word. We checked each one against the code ourselves. Honestly, we expected a few false alarms. There were none. All 14 were real, and our first pass had missed them. So we fixed every one. Then the engine's tests went to 95 passing. That's what we took from it. A second reviewer catches what the first pass misses. But you still check every claim.",
+    "picture": "Whiteboard with three options written on it, each crossed out: free trial, cheaper first month, higher first month.",
+    "script": "Why we rejected the free trial. We're three friends building a company in public, one video a day. We talked it through on a voice note, November 17th, 7:47 at night. We said no to a free trial. No to a cheaper first month, or a higher one. We chose a 14-day money-back promise, no questions asked. Ask for a refund, and we delete your account data. So you use the real thing from day one. That felt fairer to us than a trial.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Vertical, over the builder's shoulder for the laptop shots, screen fills most of the frame and text is readable.",
+      "framing": "Vertical medium close-up on the whiteboard, only a hand in frame when writing.",
       "list": [
-        "Over-the-shoulder shot of the laptop showing the review findings list",
-        "Close shot of the blocker items in the findings list",
-        "Builder at the laptop checking the code against one finding",
-        "Findings list with each item marked as checked",
-        "Screen capture of the test run ending at 95 passing",
-        "Wide over-the-shoulder shot of the findings list",
-        "Plain end card for the closing line"
+        "Whiteboard with three options written on it, each crossed out: free trial, cheaper first month, higher first month.",
+        "Slow push in on the board.",
+        "Close-up on the crossed-out words 'free trial'.",
+        "Slow pan down the other two crossed-out lines.",
+        "Hand writes '14 days, no questions asked' beside the crossed-out list.",
+        "Close-up on the new words beside the list.",
+        "Wide shot of the full board, held still for the closing question."
       ],
-      "location": "The team's usual desk or workspace, with a laptop."
+      "location": "Wherever the team's whiteboard is, with even light and no glare on the board."
     }
   }
 }

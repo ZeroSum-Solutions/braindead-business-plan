@@ -1,6 +1,6 @@
 {
  "candidates": [],
  "loaded": 0,
- "reason": "no transcript was retrieved ({'ip_blocked': 3, 'skipped_after_block': 72}); nothing to load",
+ "reason": "no transcript was retrieved (transcripts skipped); nothing to load",
  "status": "blocked"
 }

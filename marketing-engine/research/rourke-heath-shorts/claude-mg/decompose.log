@@ -1,0 +1,20 @@
+20:24:31 INFO video video.mp4 1080x1920 60.00fps 31.70s
+20:24:33 INFO detected 6 shots
+20:24:34 INFO separating stems (vocals / music) in the background
+20:24:34 INFO packaging layer: subtitle timeline, 花字, stickers
+[ WARN:0@63.862] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+20:25:35 INFO shot_001 00:00.000-00:01.200 det=cg_3d(42%) dynamic
+20:25:38 INFO shot_002 00:01.200-00:03.533 det=cg_3d(39%) dynamic
+20:25:39 INFO shot_003 00:03.533-00:11.200 det=ai_video(35%) dynamic
+20:25:40 INFO shot_004 00:11.200-00:14.350 det=ai_video(22%) dynamic
+20:25:41 INFO shot_005 00:14.350-00:16.050 det=cg_3d(36%) dynamic
+20:25:41 INFO shot_006 00:16.050-00:31.700 det=ai_video(36%) dynamic
+20:26:07 INFO done in 96.4s -> /Users/zero-suminc./projects/zs-agent-business/marketing-engine/research/rourke-heath-shorts/claude-mg/out/video
+{
+  "out": "out/video",
+  "verdict": "Mixed production: screen recording / screenshot 49% + 3D render 41% + AI-generated video 10%; overlays: text labels, static graphics, subtitles, title (composited in code / an editor); real material used: screen recording (15.7s); audio: voice + 11 sound effects; packaging: 3 subtitle lines, text labels ×62, 3 sound effects land on text / sticker pops",
+  "shots": 6,
+  "confidence": 0.317,
+  "vlm": "No VLM; live action / AI / 3D are told apart from pixel statistics only, so confidence is limited. An agent that can see images: run rea-video review, look at each shot and merge with apply-review; otherwise configure a VLM: set GEMINI_API_KEY to use Gemini directly; for another multimodal model (GPT-4o, Doubao, Qwen-VL...), set REA_VLM_BASE_URL, REA_VLM_API_KEY and REA_VLM_MODEL. Then rerun with --vlm",
+  "report": "out/video/report.html"
+}

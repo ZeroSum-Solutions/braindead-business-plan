@@ -39,7 +39,7 @@ def sandbox(tmp_path, mb):
         n[0] += 1
         base = tmp_path / f"sb{n[0]}"
         root = base / "motion"
-        shutil.copytree(MOTION, root, ignore=shutil.ignore_patterns("frame-*.png", "contact-sheet.png", "_reports", "_tests", "__pycache__"))
+        shutil.copytree(MOTION, root, ignore=shutil.ignore_patterns("frame-*.png", "tall-*.png", "demo*.mp4", "contact-sheet.png", "_reports", "_tests", "__pycache__"))
         bdir = base / "brand"
         bdir.mkdir(exist_ok=True)
         shutil.copytree(BRAND / "fonts", bdir / "fonts", dirs_exist_ok=True)

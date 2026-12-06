@@ -2,70 +2,63 @@
   "critique": {
     "day": 2,
     "merged": {
-      "accepted": [
-        {
-          "applied_text": "We checked for false alarms.",
-          "finding": "f2",
-          "from": "carbon"
-        },
-        {
-          "applied_text": "All 14 were real.",
-          "finding": "f3",
-          "from": "sol"
-        },
-        {
-          "applied_text": "For us, that meant checking every finding against the code.",
-          "finding": "f4",
-          "from": "sol"
-        },
-        {
-          "applied_text": "Close shot of one actual finding beside the matching code, with the builder pointing to the relevant lines. Hide product, company, client and tester names.",
-          "finding": "f7",
-          "from": "sol"
-        },
-        {
-          "applied_text": "Close phone shot of the laptop screen showing the test run ending at 95 passing",
-          "finding": "f4",
-          "from": "carbon"
-        }
-      ],
+      "accepted": [],
+      "hook_change_refused": {
+        "text": "We rejected the free trial.",
+        "why": "Jev: not clear to two viewers"
+      },
       "merged_by": "claude-opus-5-5",
-      "reason": "Removed the unsupported expectation, first-pass claim and general promise, and made the shots show real work on one phone, while keeping the supported hook and the required tomorrow's-stakes ending.",
+      "reason": "The hook, voice-note detail, refund trigger, access claim and unrelated tease all went past D24, so the sheet now keeps only the decision, its terms and a real closing question, with every house rule intact.",
       "rejected": [
         {
-          "finding": "f1",
+          "finding": "f4",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S08; S08), so the linted draft stands"
+        },
+        {
+          "finding": "f2",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S08; S08), so the linted draft stands"
+        },
+        {
+          "finding": "f2",
           "from": "sol",
-          "reason": "The hook stays unless it says something the facts do not support; 14 problems is supported, and line 3 names the engine code within seconds."
+          "reason": "the merged text failed `engine script lint` (S08; S08), so the linted draft stands"
         },
         {
           "finding": "f3",
           "from": "carbon",
-          "reason": "Same as sol f1: the hook is factually supported, so the rule says keep the hook words."
+          "reason": "the merged text failed `engine script lint` (S08; S08), so the linted draft stands"
         },
         {
-          "finding": "f2",
+          "finding": "f3",
           "from": "sol",
-          "reason": "Carbon f2 fixes the same unsupported line; its wording keeps the false-alarms thread that 'There were none' and the 'False alarms: 0' card depend on."
+          "reason": "the merged text failed `engine script lint` (S08; S08), so the linted draft stands"
+        },
+        {
+          "finding": "f4",
+          "from": "sol",
+          "reason": "the merged text failed `engine script lint` (S08; S08), so the linted draft stands"
+        },
+        {
+          "finding": "f1",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S08; S08), so the linted draft stands"
         },
         {
           "finding": "f5",
           "from": "sol",
-          "reason": "95 passing is a sheet fact checked before posting; the house rule's 'result' sits with price, income, ranking and guarantee as business-outcome claims, and the fix invents narration about a specific finding."
+          "reason": "the merged text failed `engine script lint` (S08; S08), so the linted draft stands"
+        },
+        {
+          "finding": "f1",
+          "from": "sol",
+          "reason": "Style-only change; the hook is corrected under carbon f4 because 'Why' promised a reason D24 does not record, and that fix keeps the original hook words."
         },
         {
           "finding": "f6",
           "from": "sol",
-          "reason": "The day's ending type is tomorrow's stakes, which the house rules allow and the editor must keep; a question changes the type, and explaining 'the canvas' would add a fact not in the sheet."
-        },
-        {
-          "finding": "f1",
-          "from": "carbon",
-          "reason": "Same as sol f6: the ending type must stay tomorrow's stakes, and the ending text is already in the sheet, so a question replacement is not allowed."
-        },
-        {
-          "finding": "f8",
-          "from": "sol",
-          "reason": "Accepted cuts bring spoken copy to about 95 words, close to the target; the proposed timeline ends on a closing question, which would change the day's ending type."
+          "reason": "The unsupported 'felt fairer' line is removed under carbon f3; the replacement 'That's the option we chose' would repeat 'We chose a 14-day money-back promise' two lines earlier."
         }
       ]
     },
@@ -73,78 +66,70 @@
       "carbon": {
         "claims_checked": [
           {
-            "claim": "A second AI found 14 problems.",
-            "supported_by": "E01"
+            "claim": "We rejected the free trial.",
+            "supported_by": "D24"
           },
           {
-            "claim": "That AI read the first code for our engine.",
-            "supported_by": "E01"
+            "claim": "We talked it through on November 17th, 7:47 at night.",
+            "supported_by": "D24"
           },
           {
-            "claim": "Eight of the problems were blockers.",
-            "supported_by": "E01"
-          },
-          {
-            "claim": "We checked each one against the code ourselves.",
-            "supported_by": "E01"
-          },
-          {
-            "claim": "Honestly, we expected a few false alarms.",
+            "claim": "We talked it through on a voice note.",
             "supported_by": "none"
           },
           {
-            "claim": "There were none. All 14 were real, and our first pass had missed them.",
-            "supported_by": "E01"
+            "claim": "No to a cheaper first month, or a higher one.",
+            "supported_by": "D24"
           },
           {
-            "claim": "So we fixed every one.",
-            "supported_by": "E01"
+            "claim": "We chose a 14-day money-back promise, no questions asked.",
+            "supported_by": "D24"
           },
           {
-            "claim": "Then the engine's tests went to 95 passing.",
-            "supported_by": "E01"
+            "claim": "Ask for a refund, and we delete your account data.",
+            "supported_by": "D24"
           },
           {
-            "claim": "Reviewed 2026-11-19",
-            "supported_by": "E01"
+            "claim": "First month: the full plan, no discount",
+            "supported_by": "D24"
           },
           {
-            "claim": "False alarms: 0",
-            "supported_by": "E01"
+            "claim": "So you use the real thing from day one. That felt fairer to us than a trial.",
+            "supported_by": "none"
           },
           {
-            "claim": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+            "claim": "Tomorrow: the 14 problems a second AI found in our code.",
             "supported_by": "none"
           }
         ],
         "family": "google",
         "findings": [
           {
-            "fix": "When an AI flags your code, do you trust it or check every line yourself?",
+            "fix": "Would a refund promise get you to try us?",
             "id": "f1",
-            "problem": "This ending violates three house rules at once: it asserts a fact not in FACTS, adds an unrelated tease at the end instead of keeping one thread, and uses unexplained internal jargon ('the canvas') that an everyday stranger cannot understand.",
-            "quote": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+            "problem": "The closing tease introduces a fact and number ('14 problems a second AI found in our code') that are not in FACTS, violates the house rule against unrelated teases at the end, uses a spoken label ('Tomorrow:'), and puts too much text on screen for a 5-second closing shot.",
+            "quote": "Would a refund promise get you to try us? Tomorrow: the 14 problems a second AI found in our code.",
             "severity": "block"
           },
           {
-            "fix": "We checked for false alarms.",
+            "fix": "We made the call on November 17th at 7:47 at night.",
             "id": "f2",
-            "problem": "Adds an unstated expectation that is not in FACTS, putting words in the speaker's mouth that the record does not establish as true.",
-            "quote": "Honestly, we expected a few false alarms.",
+            "problem": "D24 cites a Fluid Voice grill session ('grill round 3, Fluid Voice 2026-11-17 7:47 PM'), not a voice note exchanged by the team, so 'on a voice note' adds an unsupported detail.",
+            "quote": "We talked it through on a voice note, November 17th, 7:47 at night.",
             "severity": "warn"
           },
           {
-            "fix": "A second AI found 14 problems in our engine code.",
+            "fix": "Your first month is the full plan at the regular tier price.",
             "id": "f3",
-            "problem": "In the first 3 seconds, an everyday stranger does not know what the 14 problems are in, making the hook abstract until line 3.",
-            "quote": "A second AI found 14 problems.",
+            "problem": "D24 states that the first month is the tier price, but it does not state 'felt fairer' or 'the real thing from day one'. Inventing a rationale to answer the 'Why' hook drifts from FACTS while still feeling thin to a developer looking for real decision-making.",
+            "quote": "So you use the real thing from day one.\nThat felt fairer to us than a trial.",
             "severity": "warn"
           },
           {
-            "fix": "5. Close phone shot of the laptop screen showing the test run ending at 95 passing",
+            "fix": "We rejected the free trial.",
             "id": "f4",
-            "problem": "A desktop screen capture introduces a second capture workflow instead of filming the whole cut sheet on a phone in one session.",
-            "quote": "5. Screen capture of the test run ending at 95 passing",
+            "problem": "D24 records what was rejected and chosen rather than the reason behind it, so opening with 'Why' promises an explanation the facts do not provide.",
+            "quote": "Why we rejected the free trial.",
             "severity": "nit"
           }
         ],
@@ -154,122 +139,96 @@
       "sol": {
         "claims_checked": [
           {
-            "claim": "A second AI found 14 problems.",
-            "supported_by": "E01"
+            "claim": "We rejected a free trial.",
+            "supported_by": "D24"
           },
           {
             "claim": "We're three friends building a company in public, one video a day.",
             "supported_by": "none"
           },
           {
-            "claim": "That AI read the first code for our engine.",
-            "supported_by": "E01"
+            "claim": "We discussed the decision in a voice note on November 17th at 7:47 at night.",
+            "supported_by": "D24"
           },
           {
-            "claim": "Eight of the problems were blockers.",
-            "supported_by": "E01"
+            "claim": "We rejected a cheaper first month and a higher first month.",
+            "supported_by": "D24"
           },
           {
-            "claim": "We didn't just take its word. We checked each one against the code ourselves.",
-            "supported_by": "E01"
+            "claim": "We chose a 14-day money-back promise, no questions asked.",
+            "supported_by": "D24"
           },
           {
-            "claim": "Honestly, we expected a few false alarms.",
+            "claim": "Asking for a refund triggers deletion of account data.",
             "supported_by": "none"
           },
           {
-            "claim": "There were none. All 14 were real.",
-            "supported_by": "E01"
+            "claim": "Account data is deleted on refund.",
+            "supported_by": "D24"
           },
           {
-            "claim": "Our first pass had missed them.",
+            "claim": "Customers use the real thing from day one.",
             "supported_by": "none"
           },
           {
-            "claim": "So we fixed every one.",
-            "supported_by": "E01"
-          },
-          {
-            "claim": "Then the engine's tests went to 95 passing.",
-            "supported_by": "E01"
-          },
-          {
-            "claim": "A second reviewer catches what the first pass misses.",
+            "claim": "The first month includes the full plan with no discount.",
             "supported_by": "none"
           },
           {
-            "claim": "Reviewed 2026-11-19",
-            "supported_by": "E01"
+            "claim": "The first month is charged at the tier price.",
+            "supported_by": "D24"
           },
           {
-            "claim": "False alarms: 0",
-            "supported_by": "E01"
-          },
-          {
-            "claim": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+            "claim": "The choice felt fairer to the speakers than a trial.",
             "supported_by": "none"
           },
           {
-            "claim": "A second AI reviewed our first engine code and found 14 problems. We checked every one against the code before we fixed it.",
-            "supported_by": "E01"
+            "claim": "A second AI found 14 problems in our code, and tomorrow's video covers them.",
+            "supported_by": "none"
           }
         ],
         "family": "openai",
         "findings": [
           {
-            "fix": "A second AI found 14 problems in our code.",
+            "fix": "Free trial? We said no.",
             "id": "f1",
-            "problem": "The hook starts on the discovery, but a stranger does not learn what had problems until line three. Name the code immediately.",
-            "quote": "A second AI found 14 problems.",
+            "problem": "The opening announces a topic instead of starting on the decision. The crossed-out board supplies a stronger immediate moment. Replace both the first spoken line and matching hook text.",
+            "quote": "Why we rejected the free trial.",
             "severity": "warn"
           },
           {
-            "fix": "We checked whether those problems were real.",
+            "fix": "When we refund you, we delete your account data.",
             "id": "f2",
-            "problem": "E01 does not establish the speakers' expectations. They cannot claim this personal reaction from the supplied evidence.",
-            "quote": "Honestly, we expected a few false alarms.",
+            "problem": "D24 ties deletion to the refund, not merely the request. The current wording changes the trigger.",
+            "quote": "Ask for a refund, and we delete your account data.",
             "severity": "warn"
           },
           {
-            "fix": "All 14 were real.",
+            "fix": "You still pay upfront.",
             "id": "f3",
-            "problem": "E01 supports the findings being real. It does not document a first review pass or what that pass missed.",
-            "quote": "All 14 were real, and our first pass had missed them.",
+            "problem": "This adds an access promise that D24 does not establish. It also skips the practical stake: paying upfront.",
+            "quote": "So you use the real thing from day one.",
             "severity": "warn"
           },
           {
-            "fix": "For us, that meant checking every finding against the code.",
+            "fix": "14-day money-back promise",
             "id": "f4",
-            "problem": "One review does not establish this general promise. The line also assumes an undocumented first pass.",
-            "quote": "A second reviewer catches what the first pass misses.",
+            "problem": "D24 establishes the tier price, not full-plan access; tier limits remain to be drafted. Replace this overlay with the supported refund terms.",
+            "quote": "First month: the full plan, no discount",
             "severity": "warn"
           },
           {
-            "fix": "Here is how we checked one finding against the code.",
+            "fix": "Would you try us with that refund promise?",
             "id": "f5",
-            "problem": "The number is supported, but it is a result, which the house rules explicitly forbid. The same literal restriction conflicts with the reported findings, zero false alarms and completed fixes. Evidence alone does not resolve that editorial conflict.",
-            "quote": "Then the engine's tests went to 95 passing.",
-            "severity": "warn"
+            "problem": "The AI, count, findings and tomorrow's content have no supporting fact. The tease also changes threads. Its roughly 23 spoken words are crowded into the final five seconds. Replace it everywhere it appears. The remaining phone shots are filmable in one session, though the static board offers limited evidence of development work.",
+            "quote": "Would a refund promise get you to try us? Tomorrow: the 14 problems a second AI found in our code.",
+            "severity": "block"
           },
           {
-            "fix": "How would you check whether an AI's finding is real?",
+            "fix": "That's the option we chose.",
             "id": "f6",
-            "problem": "Neither the reversal nor tomorrow's planned explanation appears in E01. The canvas is unexplained and unrelated to this review story. Replace both the spoken ending and its on-screen copy.",
-            "quote": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
-            "severity": "warn"
-          },
-          {
-            "fix": "Close shot of one actual finding beside the matching code, with the builder pointing to the relevant lines. Hide product, company, client and tester names.",
-            "id": "f7",
-            "problem": "The shots are feasible with a phone in one desk session, but generic laptop footage does not let a developer assess real work. Show one readable finding and its corresponding code. No specific defect is supplied, so do not invent one.",
-            "quote": "Builder at the laptop checking the code against one finding",
-            "severity": "warn"
-          },
-          {
-            "fix": "0:00–0:07 Hook and introduction. 0:07–0:14 Review findings. 0:14–0:29 One actual finding beside its matching code, with brief narration. 0:29–0:34 Checking process. 0:34–0:40 Closing question. Keep total spoken copy to about 90 words.",
-            "id": "f8",
-            "problem": "The original spoken copy totals about 151 words including the ending. Delivering the preceding 133 words before this card requires roughly 235 words per minute, leaving little time to read evidence. A 40-second target needs substantially shorter narration.",
-            "quote": "0:34 Plain end card with the closing line (ending).",
+            "problem": "This attributes an undocumented feeling to the group. D24 records the decision, but no reason for it; the speaker cannot establish this collective reaction from the supplied evidence.",
+            "quote": "That felt fairer to us than a trial.",
             "severity": "warn"
           }
         ],
@@ -284,53 +243,53 @@
     "day": 2,
     "ending_known": true,
     "ending_type": "stakes",
-    "event": "evt_2cad4b1532ae2a7c4ca6",
+    "event": "evt_062926e445587508dbe1",
     "evidence": [
-      "human: build record `marketing-engine/08-audit/reviews/P01-fixes.md` in the working tree (not pushed yet)"
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
     ],
     "format": "short",
-    "pillar": "build",
-    "target_seconds": 40
+    "pillar": "decisions",
+    "target_seconds": 35
   },
   "hook_change": null,
   "sections": {
-    "caption": "A second AI reviewed our first engine code and found 14 problems. We checked every one against the code before we fixed it.",
+    "caption": "We said no to a free trial and chose a 14-day refund promise instead.",
     "check_before_posting": [
-      "The numbers match the review list and the test run: 14 problems, 8 blockers, 95 passing.",
-      "No model, product or company name is visible on any screen in shot.",
-      "Only the builder at the laptop appears on camera; Meagan does not appear in this video.",
-      "The closing line is spoken and shown on the end card exactly as written."
+      "The whiteboard shows exactly three crossed-out options: free trial, cheaper first month, higher first month.",
+      "The board says 14 days and no questions asked, with no price, no income claim and no word 'guarantee'.",
+      "No person from outside the three founders is on camera and no product name is visible.",
+      "The '14 problems' in the ending matches tomorrow's video."
     ],
-    "cuts": "0:00 Laptop screen showing the review findings list, filmed over the shoulder of a builder (lines 1-2). 0:07 Close shot of the blocker items in the findings list (lines 3-4). 0:12 Close shot of one actual finding beside the matching code, with the builder pointing to the relevant lines. Hide product, company, client and tester names (lines 5-6). 0:17 Findings list with each item marked as checked (lines 7-9). 0:24 Close phone shot of the laptop screen showing the test run ending at 95 passing (lines 10-11). 0:28 Wide over-the-shoulder shot of the findings list (line 12). 0:34 Plain end card with the closing line (ending).",
+    "cuts": "0:00 Whiteboard with three options written on it, each crossed out: free trial, cheaper first month, higher first month (under 'Why we rejected the free trial' and 'We're three friends building a company in public'). 0:06 Slow push in on the board (under 'We talked it through on a voice note'). 0:11 Close on the crossed-out words 'free trial' (under 'We said no to a free trial'). 0:14 Slow pan down the other two crossed-out lines (under 'No to a cheaper first month, or a higher one'). 0:17 Hand writes '14 days, no questions asked' beside the crossed-out list (under 'We chose a 14-day money-back promise'). 0:24 Close on the new words beside the list (under 'So you use the real thing from day one'). 0:30 Wide on the full board, held steady (under the ending).",
     "endings": [
       {
         "label": "",
-        "text": "Tomorrow, we explain why we reversed our call to never sell the canvas.",
+        "text": "Would a refund promise get you to try us? Tomorrow: the 14 problems a second AI found in our code.",
         "when": ""
       }
     ],
-    "first_line": "A second AI found 14 problems.",
-    "onscreen_hook": "A second AI found 14 problems.",
+    "first_line": "Why we rejected the free trial.",
+    "onscreen_hook": "Why we rejected the free trial.",
     "onscreen_text": [
-      "0:07 Reviewed 2026-11-19",
-      "0:17 False alarms: 0",
-      "0:34 Tomorrow, we explain why we reversed our call to never sell the canvas."
+      "0:11 3 ideas crossed out",
+      "0:24 First month: the full plan, no discount",
+      "0:30 Would a refund promise get you to try us? Tomorrow: the 14 problems a second AI found in our code."
     ],
-    "picture": "Laptop screen showing the review findings list, filmed over the shoulder of a builder.",
-    "script": "A second AI found 14 problems. We're three friends building a company in public, one video a day. That AI read the first code for our engine. Eight of the problems were blockers. We didn't just take its word. We checked each one against the code ourselves. We checked for false alarms. There were none. All 14 were real. So we fixed every one. Then the engine's tests went to 95 passing. For us, that meant checking every finding against the code.",
+    "picture": "Whiteboard with three options written on it, each crossed out: free trial, cheaper first month, higher first month.",
+    "script": "Why we rejected the free trial. We're three friends building a company in public, one video a day. We talked it through on a voice note, November 17th, 7:47 at night. We said no to a free trial. No to a cheaper first month, or a higher one. We chose a 14-day money-back promise, no questions asked. Ask for a refund, and we delete your account data. So you use the real thing from day one. That felt fairer to us than a trial.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Vertical, over the builder's shoulder for the laptop shots, screen fills most of the frame and text is readable.",
+      "framing": "Vertical medium close-up on the whiteboard, only a hand in frame when writing.",
       "list": [
-        "Over-the-shoulder shot of the laptop showing the review findings list",
-        "Close shot of the blocker items in the findings list",
-        "Close shot of one actual finding beside the matching code, with the builder pointing to the relevant lines. Hide product, company, client and tester names.",
-        "Findings list with each item marked as checked",
-        "Close phone shot of the laptop screen showing the test run ending at 95 passing",
-        "Wide over-the-shoulder shot of the findings list",
-        "Plain end card for the closing line"
+        "Whiteboard with three options written on it, each crossed out: free trial, cheaper first month, higher first month.",
+        "Slow push in on the board.",
+        "Close-up on the crossed-out words 'free trial'.",
+        "Slow pan down the other two crossed-out lines.",
+        "Hand writes '14 days, no questions asked' beside the crossed-out list.",
+        "Close-up on the new words beside the list.",
+        "Wide shot of the full board, held still for the closing question."
       ],
-      "location": "The team's usual desk or workspace, with a laptop."
+      "location": "Wherever the team's whiteboard is, with even light and no glare on the board."
     }
   }
 }

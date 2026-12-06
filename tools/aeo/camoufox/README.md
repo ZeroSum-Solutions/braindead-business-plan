@@ -4,7 +4,7 @@ Anonymous capture of Google AI Overview and AI Mode answers, Places and ordinary
 anonymous, 30 queries a day (at most 60 after clean days), no proxies, stop at the first CAPTCHA, never in ZSB,
 never resold.
 
-Both commands run from `tools/aeo` (`cd ~/projects/zs-agent-business/tools/aeo`):
+Both commands run from `tools/aeo` (`cd ~/projects/braindead-business-plan/tools/aeo`):
 
 ```bash
 python3 -m zs_aeo evidence init                      # once

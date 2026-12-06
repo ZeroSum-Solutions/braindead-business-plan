@@ -1,0 +1,36 @@
+{
+ "ok": true,
+ "video": "prompt-cta/panel.mp4",
+ "start": 0,
+ "end": 52.417,
+ "fps": 24,
+ "cuts": [
+  { "t": 7.875, "frame": 189, "change": 15.4 },
+  { "t": 19.125, "frame": 459, "change": 29.2 },
+  { "t": 25, "frame": 600, "change": 22.5 },
+  { "t": 25.167, "frame": 604, "change": 46.6 },
+  { "t": 25.333, "frame": 608, "change": 13.4 },
+  { "t": 28.292, "frame": 679, "frames": 2, "change": 35.7 },
+  { "t": 32.917, "frame": 790, "frames": 3, "change": 19.5 },
+  { "t": 35.292, "frame": 847, "frames": 2, "change": 19.5 },
+  { "t": 50, "frame": 1200, "change": 24.2 },
+  { "t": 51.167, "frame": 1228, "change": 36.6 },
+  { "t": 51.958, "frame": 1247, "frames": 2, "change": 15.6 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 7.875, "seconds": 7.88 },
+  { "start": 7.875, "end": 19.125, "seconds": 11.25 },
+  { "start": 19.125, "end": 25, "seconds": 5.88 },
+  { "start": 25, "end": 25.167, "seconds": 0.17 },
+  { "start": 25.167, "end": 25.333, "seconds": 0.17 },
+  { "start": 25.333, "end": 28.292, "seconds": 2.96 },
+  { "start": 28.292, "end": 32.917, "seconds": 4.63 },
+  { "start": 32.917, "end": 35.292, "seconds": 2.38 },
+  { "start": 35.292, "end": 50, "seconds": 14.71 },
+  { "start": 50, "end": 51.167, "seconds": 1.17 },
+  { "start": 51.167, "end": 51.958, "seconds": 0.79 },
+  { "start": 51.958, "end": 52.417, "seconds": 0.46 }
+ ],
+ "_meta": { "version": "0.9.104", "latestVersion": "0.9.104", "updateAvailable": false, "checkedAt": "2026-11-29T02:42:06.064Z" }
+}

@@ -1,0 +1,132 @@
+{
+  "analyst": "analyst-v1.0.0",
+  "calibration": {
+    "by_judge": {
+      "carbon": {
+        "line": "carbon: not tuned, 0 of 30 needed posts have this judge's score and a lift",
+        "n_pairs": 0,
+        "needed": 30,
+        "rho": null,
+        "tuned": false
+      },
+      "grok": {
+        "line": "grok: not tuned, 0 of 30 needed posts have this judge's score and a lift",
+        "n_pairs": 0,
+        "needed": 30,
+        "rho": null,
+        "tuned": false
+      },
+      "opus": {
+        "line": "opus: not tuned, 0 of 30 needed posts have this judge's score and a lift",
+        "n_pairs": 0,
+        "needed": 30,
+        "rho": null,
+        "tuned": false
+      },
+      "sol": {
+        "line": "sol: not tuned, 0 of 30 needed posts have this judge's score and a lift",
+        "n_pairs": 0,
+        "needed": 30,
+        "rho": null,
+        "tuned": false
+      }
+    },
+    "line": "not tuned: 0 of 30 needed posts have both a judge score and a lift (0 posts exist). No judge threshold or weight was changed.",
+    "n_pairs": 0,
+    "needed": 30,
+    "posts": 0,
+    "rho": null,
+    "tuned": false
+  },
+  "changes": [
+    {
+      "because": "One variable at a time keeps the result readable.",
+      "change": "Start the experiment below on the next free slot, then change nothing else in the week plan.",
+      "decided_by": null,
+      "evidence": [],
+      "n": 1,
+      "reversible": "yes",
+      "status": "proposed"
+    },
+    {
+      "because": "Below 30 posts the judges stay untuned.",
+      "change": "Hold the week plan as it is and collect reads until 30 posts have a judge score and a lift.",
+      "decided_by": null,
+      "evidence": [],
+      "n": 2,
+      "reversible": "yes",
+      "status": "proposed"
+    },
+    {
+      "because": "Missed windows cannot be recovered.",
+      "change": "Add the 7d read date of every post to the calendar so no window closes unread.",
+      "decided_by": null,
+      "evidence": [],
+      "n": 3,
+      "reversible": "yes",
+      "status": "proposed"
+    }
+  ],
+  "cohort": {
+    "basis": "posts whose 7d read arrived in the 7 days before 2026-11-23",
+    "n": 0,
+    "post_ids": [],
+    "since": "2026-11-16T15:00:08Z"
+  },
+  "contrasts": [],
+  "data_quality": {
+    "disputed": 0,
+    "examples": {
+      "disputed": [],
+      "missed": [],
+      "unavailable": []
+    },
+    "missed": 0,
+    "unavailable_cells": 0
+  },
+  "entries": [],
+  "experiment": {
+    "arm_a": "stakes",
+    "arm_b": "question",
+    "basis": "no field separates winners from losers yet, so the test starts on the script ending, which the week plan already varies",
+    "ends_by": "2027-01-04",
+    "hypothesis": "Posts with ending_type=stakes get a higher average-watch lift than posts with ending_type=question, all else equal. Basis: no field separates winners from losers yet, so the test starts on the script ending, which the week plan already varies. Organic posts, small numbers: a pointer, not proof of cause.",
+    "metric": "avg_watch_s",
+    "status": "proposed",
+    "stop_rule": "Post 6 per arm (12 posts), one arm per slot, alternating, every other spec field held the same. Stop at the first of: 12 posts read at 7d; 2027-01-04; an arm whose first 3 posts all have lift at or below 0.6 (drop that arm). Judge on average-watch lift only (posts on a platform that gives no avg watch s read are left out of the count and not replaced by another metric). Call a winner only if its median 7d average-watch lift is at least 0.3 higher AND it beats its paired post in at least 5 of 6 pairs; otherwise record 'no difference' and end it.",
+    "variable": "ending_type",
+    "week": "2026-W48"
+  },
+  "experiments_progress": [],
+  "generated_for": "2026-11-23T15:00:08Z",
+  "label": "live",
+  "losers": [],
+  "mixed": [],
+  "no_call": [],
+  "no_lift": [],
+  "note": "These are organic posts and small numbers. A winner shows what went with a good week, not what caused it. Nothing here is tuned from it until 30 posts hold both a judge score and a lift.",
+  "orphans": [],
+  "posts": 0,
+  "shared_losers": {
+    "all": {},
+    "blocks_all": [],
+    "most": {},
+    "n": 0
+  },
+  "shared_winners": {
+    "all": {},
+    "blocks_all": [],
+    "most": {},
+    "n": 0
+  },
+  "store": "live",
+  "thresholds": {
+    "lose_at": 0.6,
+    "min_baseline": 3,
+    "trailing": 10,
+    "win_at": 1.5
+  },
+  "week": "2026-W48",
+  "window": "7d",
+  "winners": []
+}

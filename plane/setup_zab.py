@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create / update the ZAB (ZS Agent Business) project in ZS LazyGurl (Plane).
+"""Create / update the ZAB (BrainDead Business Plan) project in ZS LazyGurl (Plane).
 
 Idempotent: reuses the project, labels, modules, cycles and issues that already exist.
 Tickets with a "key" (ZAB-n) are patched to match the spec; the rest are matched by title.

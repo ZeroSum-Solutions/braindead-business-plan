@@ -8,7 +8,10 @@
     "src": {
       "type": "string",
       "title": "Screen still (a real capture, or output drawn from a real log; a video is mounted by the host, not here)",
-      "default": "assets/media/rehearsal-terminal.png"
+      "default": "assets/media/rehearsal-terminal.png",
+      "minLength": 1,
+      "pattern": "^assets/media/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9._-]+\\.(?:png|jpg|jpeg|webp)$",
+      "description": "A local still under assets/media/ (the folder staging provides; no URL, no ../)."
     },
     "tag": {
       "type": "string",

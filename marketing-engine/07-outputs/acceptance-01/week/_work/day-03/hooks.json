@@ -1,675 +1,722 @@
 {
   "candidates": [
     {
-      "text": "We said never. Then we reversed.",
-      "type": "confession"
-    },
-    {
-      "text": "The canvas was never for sale.",
-      "type": "reveal"
-    },
-    {
-      "text": "We built it to never sell.",
-      "type": "confession"
-    },
-    {
-      "text": "Ten tickets built an unsellable canvas.",
+      "text": "A second model found 14 problems.",
       "type": "number"
     },
     {
-      "text": "We reversed our canvas decision.",
-      "type": "reveal"
-    },
-    {
-      "text": "Our test app became the product.",
-      "type": "reveal"
-    },
-    {
-      "text": "Why did we reverse the canvas?",
-      "type": "question"
-    },
-    {
-      "text": "Can a product stay light?",
-      "type": "question"
-    },
-    {
-      "text": "Launch is January 14. Plans changed.",
-      "type": "stakes"
-    },
-    {
-      "text": "Websites, video, 3D, one canvas.",
-      "type": "reveal"
-    },
-    {
-      "text": "It has to stay light.",
-      "type": "stakes"
-    },
-    {
-      "text": "Heavy canvas, dead product.",
-      "type": "stakes"
-    },
-    {
-      "text": "We wrote \"never sold.\" We were wrong.",
-      "type": "confession"
-    },
-    {
-      "text": "I was wrong about the canvas.",
-      "type": "confession"
-    },
-    {
-      "text": "Not just code for websites.",
-      "type": "contrarian"
-    },
-    {
-      "text": "A canvas for more than code.",
-      "type": "contrarian"
-    },
-    {
-      "text": "We'll use it to market ourselves.",
-      "type": "reveal"
-    },
-    {
-      "text": "Our own marketing will run on it.",
-      "type": "reveal"
-    },
-    {
-      "text": "Private test app, now the product.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "Never sold, until now.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "Study and testing only. Not anymore.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "One decision flipped the canvas plan.",
-      "type": "reveal"
-    },
-    {
-      "text": "The canvas can't get heavy.",
-      "type": "stakes"
-    },
-    {
-      "text": "Lightweight, or it doesn't ship.",
-      "type": "stakes"
-    },
-    {
-      "text": "Why 3D lives on our canvas",
-      "type": "question"
-    },
-    {
-      "text": "Video, 3D, websites: one place.",
-      "type": "reveal"
-    },
-    {
-      "text": "A business needs more than code.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Marketing takes more than a website.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Sell and build, in parallel.",
-      "type": "contrarian"
-    },
-    {
-      "text": "No gates between selling and building.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Selling while we build.",
-      "type": "relatable"
-    },
-    {
-      "text": "What happens when tests become product?",
-      "type": "question"
-    },
-    {
-      "text": "We built it for study only.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "Nobody was meant to buy this.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "Now it's part of the product.",
-      "type": "reveal"
-    },
-    {
-      "text": "The 2027 launch now includes it.",
-      "type": "stakes"
-    },
-    {
-      "text": "Ten tickets planned, then we flipped.",
+      "text": "Eight of them were blockers.",
       "type": "number"
     },
     {
-      "text": "Ten tickets. One reversal.",
-      "type": "number"
+      "text": "We checked all 14.",
+      "type": "reveal"
     },
     {
-      "text": "Why must the canvas stay light?",
-      "type": "question"
+      "text": "Every single one was real.",
+      "type": "reveal"
     },
     {
-      "text": "Light enough for any business.",
-      "type": "stakes"
-    },
-    {
-      "text": "We'd never have said this before.",
+      "text": "I hoped some were false alarms.",
       "type": "confession"
     },
     {
-      "text": "Plans change. Ours just did.",
-      "type": "relatable"
-    },
-    {
-      "text": "Private tests can become the product.",
-      "type": "contrarian"
-    },
-    {
-      "text": "The canvas also markets us.",
-      "type": "reveal"
-    },
-    {
-      "text": "We built the canvas first, privately.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "Light first. Everything else second.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Our canvas just got a new job.",
-      "type": "reveal"
-    },
-    {
-      "text": "Would you reverse a decision this big?",
+      "text": "Could 14 flags all be wrong?",
       "type": "question"
     },
     {
-      "text": "We changed our minds on one thing.",
+      "text": "Our engine had eight blockers.",
+      "type": "reveal"
+    },
+    {
+      "text": "Another model graded my code.",
+      "type": "confession"
+    },
+    {
+      "text": "None of the 14 were wrong.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why trust a second model?",
+      "type": "question"
+    },
+    {
+      "text": "I assumed the reviewer was wrong.",
+      "type": "confession"
+    },
+    {
+      "text": "The reviewer was right 14 times.",
+      "type": "number"
+    },
+    {
+      "text": "Eight blockers hid in my code.",
+      "type": "stakes"
+    },
+    {
+      "text": "We fixed all 14.",
+      "type": "reveal"
+    },
+    {
+      "text": "Tests went to 95 passing.",
+      "type": "number"
+    },
+    {
+      "text": "One model missed what another caught.",
+      "type": "contrarian"
+    },
+    {
+      "text": "My first draft had eight blockers.",
+      "type": "confession"
+    },
+    {
+      "text": "Would you trust your own code?",
+      "type": "question"
+    },
+    {
+      "text": "We missed 14 problems.",
+      "type": "confession"
+    },
+    {
+      "text": "I checked each flag against code.",
+      "type": "reveal"
+    },
+    {
+      "text": "I wanted the reviewer wrong.",
+      "type": "confession"
+    },
+    {
+      "text": "Eight of 14 were blockers.",
+      "type": "number"
+    },
+    {
+      "text": "I checked every one of 14.",
+      "type": "reveal"
+    },
+    {
+      "text": "A second opinion beats confidence.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Code needs a second model.",
+      "type": "contrarian"
+    },
+    {
+      "text": "What did the second model find?",
+      "type": "question"
+    },
+    {
+      "text": "How many blockers were hiding there?",
+      "type": "question"
+    },
+    {
+      "text": "All 14 got fixed.",
+      "type": "reveal"
+    },
+    {
+      "text": "All eight blockers, fixed.",
+      "type": "reveal"
+    },
+    {
+      "text": "Second model, 14 flags, all real.",
+      "type": "number"
+    },
+    {
+      "text": "Not one false alarm in 14.",
+      "type": "reveal"
+    },
+    {
+      "text": "I expected noise, got 14 problems.",
+      "type": "confession"
+    },
+    {
+      "text": "The code looked fine until review.",
       "type": "relatable"
     },
     {
-      "text": "Bloat would kill this canvas.",
+      "text": "We let another model judge us.",
+      "type": "confession"
+    },
+    {
+      "text": "Eight blockers were in my code.",
+      "type": "stakes"
+    },
+    {
+      "text": "Review turned up 14 real problems.",
+      "type": "number"
+    },
+    {
+      "text": "What if the reviewer is right?",
+      "type": "question"
+    },
+    {
+      "text": "Would you check all 14 flags?",
+      "type": "question"
+    },
+    {
+      "text": "From 14 problems to 95 passing.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Over half were blockers.",
+      "type": "number"
+    },
+    {
+      "text": "I trusted the first engine code.",
+      "type": "confession"
+    },
+    {
+      "text": "Another model reviewed my engine code.",
+      "type": "reveal"
+    },
+    {
+      "text": "The second model wasn't being picky.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Fourteen problems, and all legitimate.",
+      "type": "reveal"
+    },
+    {
+      "text": "Fourteen fixes later, 95 tests pass.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Fourteen flags, zero dismissed.",
+      "type": "reveal"
+    },
+    {
+      "text": "Could a second model be right?",
+      "type": "question"
+    },
+    {
+      "text": "Eight blockers, and I'd missed them.",
+      "type": "confession"
+    },
+    {
+      "text": "Trusting one model is risky.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Eight blockers stood in the way.",
       "type": "stakes"
     }
   ],
   "day": 3,
-  "filter_dropped": [
-    {
-      "reason": "spoken time over 2 s",
-      "text": "We said never. Then we reversed."
-    },
-    {
-      "reason": "spoken time over 2 s",
-      "text": "Launch is January 14. Plans changed."
-    },
-    {
-      "reason": "7 words (need 2 to 6)",
-      "text": "We wrote \"never sold.\" We were wrong."
-    },
-    {
-      "reason": "7 words (need 2 to 6)",
-      "text": "Our own marketing will run on it."
-    },
-    {
-      "reason": "spoken time over 2 s",
-      "text": "Study and testing only. Not anymore."
-    },
-    {
-      "reason": "7 words (need 2 to 6)",
-      "text": "Our canvas just got a new job."
-    },
-    {
-      "reason": "7 words (need 2 to 6)",
-      "text": "Would you reverse a decision this big?"
-    },
-    {
-      "reason": "7 words (need 2 to 6)",
-      "text": "We changed our minds on one thing."
-    }
-  ],
-  "filter_kept": 42,
+  "filter_dropped": [],
+  "filter_kept": 50,
   "final": {
-    "chosen_by": "grok",
+    "chosen_by": "jev-pairs",
     "jev_rank": 1,
-    "text": "Our test app became the product.",
-    "type": "reveal"
+    "text": "A second model found 14 problems.",
+    "type": "number"
   },
   "finalists": [
     {
-      "key": "h04",
-      "text": "Our test app became the product.",
-      "type": "reveal"
+      "key": "h00",
+      "text": "A second model found 14 problems.",
+      "type": "number"
     }
   ],
   "gate_passed": 1,
   "gates": [
     {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.06,
+      "held_out": null,
+      "hype": 0.03,
       "key": "h00",
-      "promise": 0.15,
-      "supported": 0.07,
-      "text": "The canvas was never for sale.",
-      "two_viewer": 0.42,
+      "promise": 0.03,
+      "supported": 0.97,
+      "text": "A second model found 14 problems.",
+      "two_viewer": 0.51,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h01",
+      "promise": 0.03,
+      "supported": 0.97,
+      "text": "Eight of them were blockers.",
+      "two_viewer": 0.3,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h02",
+      "promise": 0.01,
+      "supported": 0.94,
+      "text": "We checked all 14.",
+      "two_viewer": 0.28,
       "type": "reveal"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.09,
-      "key": "h01",
+      "hype": 0.05,
+      "key": "h03",
       "promise": 0.11,
-      "supported": 0.02,
-      "text": "We built it to never sell.",
-      "two_viewer": 0.38,
+      "supported": 0.83,
+      "text": "Every single one was real.",
+      "two_viewer": 0.43,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h04",
+      "promise": 0.01,
+      "supported": 0.03,
+      "text": "I hoped some were false alarms.",
+      "two_viewer": 0.41,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.01,
+      "key": "h05",
+      "promise": 0.01,
+      "supported": 0.17,
+      "text": "Could 14 flags all be wrong?",
+      "two_viewer": 0.5,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h06",
+      "promise": 0.04,
+      "supported": 0.83,
+      "text": "Our engine had eight blockers.",
+      "two_viewer": 0.26,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h07",
+      "promise": 0.01,
+      "supported": 0.84,
+      "text": "Another model graded my code.",
+      "two_viewer": 0.39,
       "type": "confession"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.12,
-      "key": "h02",
-      "promise": 0.06,
-      "supported": 0.09,
-      "text": "Ten tickets built an unsellable canvas.",
+      "hype": 0.04,
+      "key": "h08",
+      "promise": 0.09,
+      "supported": 0.84,
+      "text": "None of the 14 were wrong.",
+      "two_viewer": 0.34,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h09",
+      "promise": 0.0,
+      "supported": 0.38,
+      "text": "Why trust a second model?",
+      "two_viewer": 0.49,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h10",
+      "promise": 0.01,
+      "supported": 0.02,
+      "text": "I assumed the reviewer was wrong.",
+      "two_viewer": 0.36,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h11",
+      "promise": 0.11,
+      "supported": 0.82,
+      "text": "The reviewer was right 14 times.",
+      "two_viewer": 0.39,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h12",
+      "promise": 0.02,
+      "supported": 0.71,
+      "text": "Eight blockers hid in my code.",
+      "two_viewer": 0.33,
+      "type": "stakes"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h13",
+      "promise": 0.07,
+      "supported": 0.96,
+      "text": "We fixed all 14.",
+      "two_viewer": 0.28,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h14",
+      "promise": 0.25,
+      "supported": 0.95,
+      "text": "Tests went to 95 passing.",
       "two_viewer": 0.19,
       "type": "number"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.09,
-      "key": "h03",
-      "promise": 0.0,
-      "supported": 0.92,
-      "text": "We reversed our canvas decision.",
-      "two_viewer": 0.44,
-      "type": "reveal"
-    },
-    {
-      "held_out": null,
       "hype": 0.07,
-      "key": "h04",
-      "promise": 0.0,
-      "supported": 0.52,
-      "text": "Our test app became the product.",
-      "two_viewer": 0.5,
-      "type": "reveal"
+      "key": "h15",
+      "promise": 0.02,
+      "supported": 0.31,
+      "text": "One model missed what another caught.",
+      "two_viewer": 0.42,
+      "type": "contrarian"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.03,
-      "key": "h05",
-      "promise": 0.0,
-      "supported": 0.22,
-      "text": "Why did we reverse the canvas?",
-      "two_viewer": 0.4,
-      "type": "question"
+      "hype": 0.01,
+      "key": "h16",
+      "promise": 0.03,
+      "supported": 0.58,
+      "text": "My first draft had eight blockers.",
+      "two_viewer": 0.2,
+      "type": "confession"
     },
     {
-      "held_out": "Jev: not clear to two viewers",
+      "held_out": "Jev: the facts do not support everything this line claims",
       "hype": 0.04,
-      "key": "h06",
+      "key": "h17",
       "promise": 0.0,
-      "supported": 0.39,
-      "text": "Can a product stay light?",
-      "two_viewer": 0.39,
+      "supported": 0.19,
+      "text": "Would you trust your own code?",
+      "two_viewer": 0.58,
       "type": "question"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.09,
-      "key": "h07",
-      "promise": 0.0,
-      "supported": 0.75,
-      "text": "Websites, video, 3D, one canvas.",
-      "two_viewer": 0.36,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.09,
-      "key": "h08",
-      "promise": 0.0,
-      "supported": 0.37,
-      "text": "It has to stay light.",
-      "two_viewer": 0.36,
-      "type": "stakes"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.23,
-      "key": "h09",
-      "promise": 0.05,
-      "supported": 0.01,
-      "text": "Heavy canvas, dead product.",
-      "two_viewer": 0.31,
-      "type": "stakes"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.03,
-      "key": "h10",
-      "promise": 0.0,
-      "supported": 0.29,
-      "text": "I was wrong about the canvas.",
-      "two_viewer": 0.36,
+      "hype": 0.01,
+      "key": "h18",
+      "promise": 0.03,
+      "supported": 0.59,
+      "text": "We missed 14 problems.",
+      "two_viewer": 0.38,
       "type": "confession"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.05,
-      "key": "h11",
-      "promise": 0.0,
-      "supported": 0.67,
-      "text": "Not just code for websites.",
-      "two_viewer": 0.38,
-      "type": "contrarian"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.05,
-      "key": "h12",
-      "promise": 0.0,
-      "supported": 0.59,
-      "text": "A canvas for more than code.",
-      "two_viewer": 0.3,
-      "type": "contrarian"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.02,
-      "key": "h13",
-      "promise": 0.01,
-      "supported": 0.95,
-      "text": "We'll use it to market ourselves.",
-      "two_viewer": 0.24,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.07,
-      "key": "h14",
-      "promise": 0.02,
-      "supported": 0.52,
-      "text": "Private test app, now the product.",
-      "two_viewer": 0.36,
-      "type": "past-vs-future"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.2,
-      "key": "h15",
-      "promise": 0.14,
-      "supported": 0.21,
-      "text": "Never sold, until now.",
-      "two_viewer": 0.44,
-      "type": "past-vs-future"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.06,
-      "key": "h16",
-      "promise": 0.0,
-      "supported": 0.4,
-      "text": "One decision flipped the canvas plan.",
-      "two_viewer": 0.36,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.12,
-      "key": "h17",
-      "promise": 0.0,
-      "supported": 0.22,
-      "text": "The canvas can't get heavy.",
-      "two_viewer": 0.33,
-      "type": "stakes"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.19,
-      "key": "h18",
-      "promise": 0.01,
-      "supported": 0.04,
-      "text": "Lightweight, or it doesn't ship.",
-      "two_viewer": 0.3,
-      "type": "stakes"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.06,
+      "hype": 0.01,
       "key": "h19",
       "promise": 0.0,
-      "supported": 0.13,
-      "text": "Why 3D lives on our canvas",
-      "two_viewer": 0.31,
+      "supported": 0.89,
+      "text": "I checked each flag against code.",
+      "two_viewer": 0.19,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h20",
+      "promise": 0.0,
+      "supported": 0.02,
+      "text": "I wanted the reviewer wrong.",
+      "two_viewer": 0.34,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h21",
+      "promise": 0.02,
+      "supported": 0.96,
+      "text": "Eight of 14 were blockers.",
+      "two_viewer": 0.21,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h22",
+      "promise": 0.01,
+      "supported": 0.89,
+      "text": "I checked every one of 14.",
+      "two_viewer": 0.23,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: the facts do not support everything this line claims",
+      "hype": 0.35,
+      "key": "h23",
+      "promise": 0.13,
+      "supported": 0.15,
+      "text": "A second opinion beats confidence.",
+      "two_viewer": 0.52,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.15,
+      "key": "h24",
+      "promise": 0.04,
+      "supported": 0.24,
+      "text": "Code needs a second model.",
+      "two_viewer": 0.2,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h25",
+      "promise": 0.0,
+      "supported": 0.55,
+      "text": "What did the second model find?",
+      "two_viewer": 0.38,
       "type": "question"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.05,
-      "key": "h20",
-      "promise": 0.0,
-      "supported": 0.41,
-      "text": "Video, 3D, websites: one place.",
-      "two_viewer": 0.36,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.04,
-      "key": "h21",
-      "promise": 0.0,
-      "supported": 0.5,
-      "text": "A business needs more than code.",
-      "two_viewer": 0.26,
-      "type": "contrarian"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.07,
-      "key": "h22",
-      "promise": 0.01,
-      "supported": 0.09,
-      "text": "Marketing takes more than a website.",
-      "two_viewer": 0.33,
-      "type": "contrarian"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.08,
-      "key": "h23",
-      "promise": 0.05,
-      "supported": 0.92,
-      "text": "Sell and build, in parallel.",
-      "two_viewer": 0.34,
-      "type": "contrarian"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.04,
-      "key": "h24",
-      "promise": 0.0,
-      "supported": 0.95,
-      "text": "No gates between selling and building.",
-      "two_viewer": 0.26,
-      "type": "contrarian"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.02,
-      "key": "h25",
-      "promise": 0.01,
-      "supported": 0.92,
-      "text": "Selling while we build.",
-      "two_viewer": 0.36,
-      "type": "relatable"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.05,
+      "hype": 0.01,
       "key": "h26",
-      "promise": 0.0,
-      "supported": 0.37,
-      "text": "What happens when tests become product?",
-      "two_viewer": 0.48,
+      "promise": 0.01,
+      "supported": 0.6,
+      "text": "How many blockers were hiding there?",
+      "two_viewer": 0.36,
       "type": "question"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.01,
       "key": "h27",
-      "promise": 0.01,
-      "supported": 0.45,
-      "text": "We built it for study only.",
-      "two_viewer": 0.41,
-      "type": "past-vs-future"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.02,
-      "key": "h28",
-      "promise": 0.03,
-      "supported": 0.16,
-      "text": "Nobody was meant to buy this.",
-      "two_viewer": 0.41,
-      "type": "past-vs-future"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.02,
-      "key": "h29",
-      "promise": 0.0,
-      "supported": 0.88,
-      "text": "Now it's part of the product.",
-      "two_viewer": 0.33,
+      "promise": 0.12,
+      "supported": 0.93,
+      "text": "All 14 got fixed.",
+      "two_viewer": 0.21,
       "type": "reveal"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.03,
-      "key": "h30",
-      "promise": 0.01,
-      "supported": 0.7,
-      "text": "The 2027 launch now includes it.",
-      "two_viewer": 0.09,
-      "type": "stakes"
+      "hype": 0.01,
+      "key": "h28",
+      "promise": 0.08,
+      "supported": 0.51,
+      "text": "All eight blockers, fixed.",
+      "two_viewer": 0.15,
+      "type": "reveal"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.01,
-      "key": "h31",
-      "promise": 0.06,
-      "supported": 0.65,
-      "text": "Ten tickets planned, then we flipped.",
-      "two_viewer": 0.12,
+      "key": "h29",
+      "promise": 0.05,
+      "supported": 0.87,
+      "text": "Second model, 14 flags, all real.",
+      "two_viewer": 0.2,
       "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.23,
+      "key": "h30",
+      "promise": 0.17,
+      "supported": 0.8,
+      "text": "Not one false alarm in 14.",
+      "two_viewer": 0.36,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.11,
+      "key": "h31",
+      "promise": 0.04,
+      "supported": 0.44,
+      "text": "I expected noise, got 14 problems.",
+      "two_viewer": 0.42,
+      "type": "confession"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.01,
       "key": "h32",
-      "promise": 0.05,
-      "supported": 0.59,
-      "text": "Ten tickets. One reversal.",
-      "two_viewer": 0.08,
-      "type": "number"
+      "promise": 0.01,
+      "supported": 0.39,
+      "text": "The code looked fine until review.",
+      "two_viewer": 0.42,
+      "type": "relatable"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.02,
       "key": "h33",
       "promise": 0.0,
-      "supported": 0.24,
-      "text": "Why must the canvas stay light?",
-      "two_viewer": 0.24,
-      "type": "question"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.26,
-      "key": "h34",
-      "promise": 0.02,
-      "supported": 0.22,
-      "text": "Light enough for any business.",
-      "two_viewer": 0.19,
-      "type": "stakes"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.03,
-      "key": "h35",
-      "promise": 0.0,
-      "supported": 0.28,
-      "text": "We'd never have said this before.",
-      "two_viewer": 0.14,
+      "supported": 0.92,
+      "text": "We let another model judge us.",
+      "two_viewer": 0.37,
       "type": "confession"
     },
     {
       "held_out": "Jev: not clear to two viewers",
-      "hype": 0.02,
-      "key": "h36",
-      "promise": 0.0,
-      "supported": 0.44,
-      "text": "Plans change. Ours just did.",
-      "two_viewer": 0.16,
-      "type": "relatable"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.11,
-      "key": "h37",
-      "promise": 0.04,
-      "supported": 0.54,
-      "text": "Private tests can become the product.",
-      "two_viewer": 0.37,
-      "type": "contrarian"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
       "hype": 0.04,
-      "key": "h38",
-      "promise": 0.03,
-      "supported": 0.93,
-      "text": "The canvas also markets us.",
-      "two_viewer": 0.18,
-      "type": "reveal"
-    },
-    {
-      "held_out": "Jev: not clear to two viewers",
-      "hype": 0.01,
-      "key": "h39",
-      "promise": 0.0,
-      "supported": 0.43,
-      "text": "We built the canvas first, privately.",
-      "two_viewer": 0.12,
-      "type": "past-vs-future"
+      "key": "h34",
+      "promise": 0.06,
+      "supported": 0.87,
+      "text": "Eight blockers were in my code.",
+      "two_viewer": 0.25,
+      "type": "stakes"
     },
     {
       "held_out": "Jev: not clear to two viewers",
       "hype": 0.05,
+      "key": "h35",
+      "promise": 0.12,
+      "supported": 0.89,
+      "text": "Review turned up 14 real problems.",
+      "two_viewer": 0.43,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
+      "key": "h36",
+      "promise": 0.0,
+      "supported": 0.73,
+      "text": "What if the reviewer is right?",
+      "two_viewer": 0.46,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.08,
+      "key": "h37",
+      "promise": 0.02,
+      "supported": 0.45,
+      "text": "Would you check all 14 flags?",
+      "two_viewer": 0.23,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.21,
+      "key": "h38",
+      "promise": 0.36,
+      "supported": 0.94,
+      "text": "From 14 problems to 95 passing.",
+      "two_viewer": 0.28,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h39",
+      "promise": 0.07,
+      "supported": 0.81,
+      "text": "Over half were blockers.",
+      "two_viewer": 0.16,
+      "type": "number"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.01,
       "key": "h40",
       "promise": 0.01,
-      "supported": 0.1,
-      "text": "Light first. Everything else second.",
+      "supported": 0.4,
+      "text": "I trusted the first engine code.",
+      "two_viewer": 0.26,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.0,
+      "key": "h41",
+      "promise": 0.0,
+      "supported": 0.93,
+      "text": "Another model reviewed my engine code.",
+      "two_viewer": 0.38,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h42",
+      "promise": 0.02,
+      "supported": 0.19,
+      "text": "The second model wasn't being picky.",
       "two_viewer": 0.25,
       "type": "contrarian"
     },
     {
       "held_out": "Jev: not clear to two viewers",
+      "hype": 0.05,
+      "key": "h43",
+      "promise": 0.05,
+      "supported": 0.85,
+      "text": "Fourteen problems, and all legitimate.",
+      "two_viewer": 0.31,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.14,
+      "key": "h44",
+      "promise": 0.33,
+      "supported": 0.8,
+      "text": "Fourteen fixes later, 95 tests pass.",
+      "two_viewer": 0.27,
+      "type": "past-vs-future"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
       "hype": 0.07,
-      "key": "h41",
+      "key": "h45",
+      "promise": 0.07,
+      "supported": 0.54,
+      "text": "Fourteen flags, zero dismissed.",
+      "two_viewer": 0.23,
+      "type": "reveal"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.02,
+      "key": "h46",
       "promise": 0.01,
-      "supported": 0.07,
-      "text": "Bloat would kill this canvas.",
-      "two_viewer": 0.18,
+      "supported": 0.76,
+      "text": "Could a second model be right?",
+      "two_viewer": 0.42,
+      "type": "question"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h47",
+      "promise": 0.04,
+      "supported": 0.41,
+      "text": "Eight blockers, and I'd missed them.",
+      "two_viewer": 0.25,
+      "type": "confession"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.04,
+      "key": "h48",
+      "promise": 0.02,
+      "supported": 0.13,
+      "text": "Trusting one model is risky.",
+      "two_viewer": 0.43,
+      "type": "contrarian"
+    },
+    {
+      "held_out": "Jev: not clear to two viewers",
+      "hype": 0.03,
+      "key": "h49",
+      "promise": 0.02,
+      "supported": 0.71,
+      "text": "Eight blockers stood in the way.",
+      "two_viewer": 0.25,
       "type": "stakes"
     }
   ],
@@ -679,63 +726,58 @@
     "model": "claude-sonnet-5-5",
     "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
   },
-  "hook_row": "hok_d68aee49c6af53b57acf",
+  "hook_row": "hok_89a41fb16cdbcccdba62",
   "idea": {
-    "angle": "The canvas was a private test app never to be sold; now it is part of the product, and it must stay light.",
-    "pillar": "decisions",
-    "title": "We Reversed Our Canvas Decision"
+    "angle": "A second model flagged 14 problems, 8 blockers; we checked each, all were real, all got fixed.",
+    "pillar": "build",
+    "title": "Second AI found fourteen problems"
   },
   "pair_rank": [
     {
       "answered": 0,
-      "key": "h04",
+      "key": "h00",
       "pairs": 0,
       "score": 0.0,
-      "text": "Our test app became the product."
+      "text": "A second model found 14 problems."
     }
   ],
   "retrieved": [
     {
-      "hook_id": "hok_e4cad5e4ee5dee5960da",
-      "hook_type": "reveal",
-      "similarity": 0.3884,
-      "source_url": "https://www.youtube.com/shorts/L2acYRMzig8",
-      "text": "AI made Box features obsolete before launch"
+      "hook_id": "hok_c98329448366ff1756a7",
+      "hook_type": "contrarian",
+      "similarity": 0.3868,
+      "source_url": "https://www.youtube.com/watch?v=1aXBg-qQzgA",
+      "text": "AI Just Got Cheaper. Here's Why That's a Problem for NVIDIA."
     },
     {
-      "hook_id": "hok_4ad102adcb9468cbbf5e",
+      "hook_id": "hok_4fd25fc2c449b81be76f",
+      "hook_type": "reveal",
+      "similarity": 0.3598,
+      "source_url": "https://www.youtube.com/watch?v=yO5O_ngyA_8",
+      "text": "I Tried The “Easiest” Ways To Make Money With AI"
+    },
+    {
+      "hook_id": "hok_e3b80835d915d31db35e",
       "hook_type": "number",
-      "similarity": 0.3697,
-      "source_url": "https://www.youtube.com/shorts/YTEwtezeKik",
-      "text": "The million-dollar business hiding your private photos"
+      "similarity": 0.3474,
+      "source_url": "https://www.youtube.com/watch?v=IXDYEF22CG8",
+      "text": "I Rebuilt This 46-Person Accounting Firm With AI (in 4 Days)"
     },
     {
-      "hook_id": "hok_ed81a6232d1cae771832",
+      "hook_id": "hok_54e4182928aa6125897e",
       "hook_type": "reveal",
-      "similarity": 0.3636,
-      "source_url": "https://www.youtube.com/watch?v=B7b_2LaWOzs",
-      "text": "I built this app on the side for fun. It just hit $100K"
+      "similarity": 0.3437,
+      "source_url": "https://www.youtube.com/watch?v=0vNyVMDFdkg",
+      "text": "Fable 5.2 solved all software..."
     },
     {
-      "hook_id": "hok_23376e51cfa8a6f37717",
-      "hook_type": "reveal",
-      "similarity": 0.3621,
-      "source_url": "https://www.youtube.com/shorts/2BZ38nJ9ItY",
-      "text": "The billion-dollar app built around one addictive loop"
-    },
-    {
-      "hook_id": "hok_131c07e0d1c3630af431",
-      "hook_type": "reveal",
-      "similarity": 0.36,
-      "source_url": "https://www.youtube.com/watch?v=s7KgTX6psWU",
-      "text": "I Tested Meta's Orion Holographic AR Glasses"
+      "hook_id": "hok_a70de337d90bc332dbcf",
+      "hook_type": "contrarian",
+      "similarity": 0.3429,
+      "source_url": "https://www.youtube.com/watch?v=scmf3gd9ZjI",
+      "text": "Building easy AI apps is a bad idea. Here's 8 better bets"
     }
   ],
-  "scroll_check": {
-    "pick": 0,
-    "reason": "I believe them because it sounds like a real reversal, but I keep scrolling because the line already tells the whole story and leaves nothing to watch.",
-    "scores": [
-      2.0
-    ]
-  }
+  "scroll_check": null,
+  "scroll_error": "grok/default hook-scroll-day03 failed: exit 1: Error: Internal error: {\n  \"message\": \"API error (status 402 Payment Required): Grok Build usage balance exhausted\",\n  \"http_status\": 402\n}"
 }

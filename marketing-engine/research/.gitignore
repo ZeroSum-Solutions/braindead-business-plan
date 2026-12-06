@@ -1,0 +1,30 @@
+# Source media and generated bulk stay local (private study, not redistributable)
+**/src/
+**/grids/
+**/sheet/
+**/out/*/frames/
+**/out/*/shots/
+**/out/*/stems/
+**/out/*/sfx/
+**/out/*/packaging/
+**/out/*/video/
+**/out/*/*.jpg
+**/out/*/*.png
+rourke-heath-shorts/_cand/
+rourke-heath-shorts/thumbs/
+*.mp4
+*.webm
+*.mov
+*.m4a
+*.wav
+motion-catalog/media/
+**/motion-catalog/qa/
+# Frames and stills taken from third-party videos: local only (public repo)
+**/guide-assets/
+rourke-heath-shorts/_shots/
+rourke-heath-shorts/*/frames/
+rourke-heath-shorts/*/full/
+rourke-heath-shorts/*/*.png
+rourke-heath-shorts/*/*.jpg
+rourke-heath-shorts/*.png
+rourke-heath-shorts/*.jpg
