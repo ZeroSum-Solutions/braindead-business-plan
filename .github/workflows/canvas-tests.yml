@@ -1,0 +1,42 @@
+name: canvas-tests
+
+on:
+  pull_request:
+    paths:
+      - "canvas/**"
+      - ".github/workflows/canvas-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "canvas/**"
+      - ".github/workflows/canvas-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  canvas-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # The exact version in canvas/app/package.json "engines".
+          node-version-file: canvas/app/package.json
+          cache: npm
+          cache-dependency-path: canvas/app/package-lock.json
+      - name: canvas/app install
+        working-directory: canvas/app
+        run: npm ci
+      - name: canvas/app typecheck
+        working-directory: canvas/app
+        run: npm run typecheck
+      - name: canvas/app test
+        working-directory: canvas/app
+        run: npm test
+      - name: canvas/app build
+        working-directory: canvas/app
+        run: npm run build
+      - name: canvas/connectors test
+        run: node --test canvas/connectors/*.test.mjs

@@ -1,0 +1,74 @@
+{
+  "schema": "zs.canvas.project/1",
+  "id": "demo-three-artboards",
+  "name": "Demo: three artboards",
+  "createdAt": "2026-11-28T00:00:00.000Z",
+  "updatedAt": "2026-11-28T00:00:00.000Z",
+  "artboards": [
+    {
+      "id": "ab-web",
+      "name": "Web page 1440x900",
+      "kind": "web",
+      "width": 1440,
+      "height": 900,
+      "content": {
+        "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<title>Demo Candle Shop - home</title>\n<style>\nhtml, body { margin: 0; height: 100%; }\nbody { background: #0d1b2a; color: #f4efe6; font-family: Georgia, \"Times New Roman\", serif; display: grid; grid-template-columns: 1.05fr 0.95fr; }\n.copy { padding: 64px 72px; display: flex; flex-direction: column; }\nnav { display: flex; gap: 32px; align-items: center; font: 600 13px/1 system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #c9c2b6; }\nnav strong { color: #f4efe6; margin-right: auto; }\n.hero { margin: auto 0; }\n.kicker { font: 600 13px/1 system-ui, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #f2a541; }\nh1 { font-size: 84px; line-height: 1.02; font-weight: 400; margin: 24px 0; max-width: 620px; }\nh1 em { color: #ffd27a; }\np { font: 400 20px/1.55 system-ui, sans-serif; color: #c9c2b6; max-width: 480px; margin: 0 0 40px; }\n.cta { display: inline-block; padding: 18px 28px; border-radius: 999px; background: #f2a541; color: #0d1b2a; font: 700 15px/1 system-ui, sans-serif; letter-spacing: 0.04em; text-decoration: none; }\n.art { background: radial-gradient(circle at 50% 58%, #1b3550 0%, #0d1b2a 62%); display: grid; place-items: center; }\n.note { font: 400 12px/1 system-ui, sans-serif; color: #6f7c8a; }\n</style>\n</head>\n<body>\n<section class=\"copy\">\n<nav><strong>Demo Candle Shop</strong><span>Scents</span><span>Journal</span><span>Visit</span></nav>\n<div class=\"hero\">\n<div class=\"kicker\">Small batch, hand poured</div>\n<h1>Slow light for <em>long evenings</em>.</h1>\n<p>Soy wax candles poured in small batches. This is sample copy for the canvas demo project.</p>\n<a class=\"cta\" href=\"#scents\">Browse the scents</a>\n</div>\n<div class=\"note\">Demo content. Not a real shop.</div>\n</section>\n<section class=\"art\">\n<svg width=\"560\" height=\"640\" viewBox=\"-280 -340 560 640\" role=\"img\" aria-label=\"A lit candle\">\n<g transform=\"translate(0 0) scale(1.15)\">\n  <defs>\n    <radialGradient id=\"w-glow\" cx=\"0\" cy=\"0\" r=\"1\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"translate(0 -40) scale(220)\">\n      <stop offset=\"0\" stop-color=\"#ffd27a\" stop-opacity=\"0.55\"/>\n      <stop offset=\"0.45\" stop-color=\"#f2a541\" stop-opacity=\"0.18\"/>\n      <stop offset=\"1\" stop-color=\"#f2a541\" stop-opacity=\"0\"/>\n    </radialGradient>\n    <linearGradient id=\"w-wax\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#e9e1d3\"/>\n      <stop offset=\"0.55\" stop-color=\"#f7f2e8\"/>\n      <stop offset=\"1\" stop-color=\"#d9cfbd\"/>\n    </linearGradient>\n  </defs>\n  <circle cx=\"0\" cy=\"-40\" r=\"220\" fill=\"url(#w-glow)\"/>\n  <path d=\"M0 -150 C 26 -112 30 -84 16 -62 C 8 -50 -8 -50 -16 -62 C -30 -84 -22 -112 0 -150 Z\" fill=\"#ffb347\"/>\n  <path d=\"M0 -118 C 12 -98 13 -82 6 -70 C 3 -65 -3 -65 -6 -70 C -13 -82 -10 -98 0 -118 Z\" fill=\"#fff3c4\"/>\n  <rect x=\"-2.5\" y=\"-62\" width=\"5\" height=\"22\" rx=\"2\" fill=\"#2b2b2b\"/>\n  <rect x=\"-70\" y=\"-40\" width=\"140\" height=\"230\" rx=\"10\" fill=\"url(#w-wax)\"/>\n  <ellipse cx=\"0\" cy=\"-40\" rx=\"70\" ry=\"12\" fill=\"#fbf7ef\"/>\n</g></svg>\n</section>\n</body>\n</html>"
+      },
+      "revision": 1
+    },
+    {
+      "id": "ab-ad",
+      "name": "Ad 1080x1080",
+      "kind": "ad",
+      "width": 1080,
+      "height": 1080,
+      "content": {
+        "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<title>Demo Candle Shop - autumn batch ad</title>\n<style>\nhtml, body { margin: 0; height: 100%; }\nbody { background: linear-gradient(160deg, #f2a541 0%, #e07a2f 58%, #9c3d1c 100%); color: #1c120c; font-family: Georgia, \"Times New Roman\", serif; position: relative; overflow: hidden; }\n.disc { position: absolute; left: 50%; top: 150px; width: 620px; height: 620px; margin-left: -310px; border-radius: 50%; background: #0d1b2a; display: grid; place-items: center; }\n.label { position: absolute; left: 72px; top: 72px; font: 700 22px/1 system-ui, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; }\nh2 { position: absolute; left: 72px; right: 72px; bottom: 120px; margin: 0; font-size: 92px; line-height: 1; font-weight: 400; text-align: center; }\n.foot { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; font: 600 22px/1 system-ui, sans-serif; letter-spacing: 0.08em; }\n</style>\n</head>\n<body>\n<div class=\"label\">Demo Candle Shop</div>\n<div class=\"disc\"><svg width=\"520\" height=\"560\" viewBox=\"-260 -320 520 560\" role=\"img\" aria-label=\"A lit candle\">\n<g transform=\"translate(0 0) scale(1)\">\n  <defs>\n    <radialGradient id=\"a-glow\" cx=\"0\" cy=\"0\" r=\"1\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"translate(0 -40) scale(220)\">\n      <stop offset=\"0\" stop-color=\"#ffd27a\" stop-opacity=\"0.55\"/>\n      <stop offset=\"0.45\" stop-color=\"#f2a541\" stop-opacity=\"0.18\"/>\n      <stop offset=\"1\" stop-color=\"#f2a541\" stop-opacity=\"0\"/>\n    </radialGradient>\n    <linearGradient id=\"a-wax\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#e9e1d3\"/>\n      <stop offset=\"0.55\" stop-color=\"#f7f2e8\"/>\n      <stop offset=\"1\" stop-color=\"#d9cfbd\"/>\n    </linearGradient>\n  </defs>\n  <circle cx=\"0\" cy=\"-40\" r=\"220\" fill=\"url(#a-glow)\"/>\n  <path d=\"M0 -150 C 26 -112 30 -84 16 -62 C 8 -50 -8 -50 -16 -62 C -30 -84 -22 -112 0 -150 Z\" fill=\"#ffb347\"/>\n  <path d=\"M0 -118 C 12 -98 13 -82 6 -70 C 3 -65 -3 -65 -6 -70 C -13 -82 -10 -98 0 -118 Z\" fill=\"#fff3c4\"/>\n  <rect x=\"-2.5\" y=\"-62\" width=\"5\" height=\"22\" rx=\"2\" fill=\"#2b2b2b\"/>\n  <rect x=\"-70\" y=\"-40\" width=\"140\" height=\"230\" rx=\"10\" fill=\"url(#a-wax)\"/>\n  <ellipse cx=\"0\" cy=\"-40\" rx=\"70\" ry=\"12\" fill=\"#fbf7ef\"/>\n</g></svg></div>\n<h2>The autumn batch</h2>\n<div class=\"foot\">Three new scents. Sample ad copy.</div>\n</body>\n</html>"
+      },
+      "revision": 1
+    },
+    {
+      "id": "ab-social",
+      "name": "Story 1080x1920",
+      "kind": "social",
+      "width": 1080,
+      "height": 1920,
+      "content": {
+        "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<title>Demo Candle Shop - story</title>\n<style>\nhtml, body { margin: 0; height: 100%; }\nbody { background: linear-gradient(180deg, #0d1b2a 0%, #13263b 55%, #2a1d2f 100%); color: #f4efe6; font-family: Georgia, \"Times New Roman\", serif; display: flex; flex-direction: column; align-items: center; text-align: center; }\n.top { margin-top: 120px; font: 700 26px/1 system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #c9c2b6; }\n.art { margin-top: 140px; }\nh2 { margin: 80px 96px 0; font-size: 120px; line-height: 1; font-weight: 400; }\nh2 em { color: #ffd27a; }\np { margin: 48px 120px 0; font: 400 34px/1.45 system-ui, sans-serif; color: #c9c2b6; }\n.cta { margin-top: auto; margin-bottom: 150px; padding: 30px 56px; border-radius: 999px; background: #f2a541; color: #0d1b2a; font: 700 30px/1 system-ui, sans-serif; letter-spacing: 0.06em; }\n</style>\n</head>\n<body>\n<div class=\"top\">Demo Candle Shop</div>\n<svg class=\"art\" width=\"640\" height=\"760\" viewBox=\"-300 -360 600 720\" role=\"img\" aria-label=\"A lit candle\">\n<g transform=\"translate(0 0) scale(1.3)\">\n  <defs>\n    <radialGradient id=\"s-glow\" cx=\"0\" cy=\"0\" r=\"1\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"translate(0 -40) scale(220)\">\n      <stop offset=\"0\" stop-color=\"#ffd27a\" stop-opacity=\"0.55\"/>\n      <stop offset=\"0.45\" stop-color=\"#f2a541\" stop-opacity=\"0.18\"/>\n      <stop offset=\"1\" stop-color=\"#f2a541\" stop-opacity=\"0\"/>\n    </radialGradient>\n    <linearGradient id=\"s-wax\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#e9e1d3\"/>\n      <stop offset=\"0.55\" stop-color=\"#f7f2e8\"/>\n      <stop offset=\"1\" stop-color=\"#d9cfbd\"/>\n    </linearGradient>\n  </defs>\n  <circle cx=\"0\" cy=\"-40\" r=\"220\" fill=\"url(#s-glow)\"/>\n  <path d=\"M0 -150 C 26 -112 30 -84 16 -62 C 8 -50 -8 -50 -16 -62 C -30 -84 -22 -112 0 -150 Z\" fill=\"#ffb347\"/>\n  <path d=\"M0 -118 C 12 -98 13 -82 6 -70 C 3 -65 -3 -65 -6 -70 C -13 -82 -10 -98 0 -118 Z\" fill=\"#fff3c4\"/>\n  <rect x=\"-2.5\" y=\"-62\" width=\"5\" height=\"22\" rx=\"2\" fill=\"#2b2b2b\"/>\n  <rect x=\"-70\" y=\"-40\" width=\"140\" height=\"230\" rx=\"10\" fill=\"url(#s-wax)\"/>\n  <ellipse cx=\"0\" cy=\"-40\" rx=\"70\" ry=\"12\" fill=\"#fbf7ef\"/>\n</g></svg>\n<h2>Light one <em>tonight</em></h2>\n<p>Sample story copy for the canvas demo project.</p>\n<div class=\"cta\">See the scents</div>\n</body>\n</html>"
+      },
+      "revision": 1
+    }
+  ],
+  "board": {
+    "positions": {
+      "ab-web": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "z": 0
+      },
+      "ab-ad": {
+        "x": 1560,
+        "y": 0,
+        "w": 1080,
+        "h": 1080,
+        "z": 1
+      },
+      "ab-social": {
+        "x": 2760,
+        "y": 0,
+        "w": 1080,
+        "h": 1920,
+        "z": 2
+      }
+    }
+  },
+  "flow": {
+    "nodes": [],
+    "edges": []
+  },
+  "assets": [],
+  "jobs": [],
+  "versions": []
+}

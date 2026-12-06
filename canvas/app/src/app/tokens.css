@@ -1,0 +1,56 @@
+/*
+ * Design tokens. Source: origin-nature (zs design-styles, Refero style
+ * f153be24-603b-43bb-ba54-6eafaa4ffe60). Values are copied unchanged from the style:
+ * near-black canvas, 4% white panels with 8% white edges, white 8px-corner actions,
+ * Roboto Mono uppercase markings, Inter 300 body, light Cormorant Garamond titles and
+ * the blue-violet light seam.
+ */
+:root {
+  --zs-color-canvas: #050505;
+  --zs-color-secondary-canvas: #0f1011;
+  --zs-color-card: #0f0f0f;
+  --zs-color-panel-dark: #131313;
+  --zs-color-edge: #191919;
+  --zs-color-control-top: #222222;
+  --zs-color-rule: #282828;
+  --zs-color-muted: #555555;
+  --zs-color-support: #9b9b9b;
+  --zs-color-heading: #fafafa;
+  --zs-color-white: #ffffff;
+  --zs-color-black: #000000;
+  --zs-color-blue: #219ff8;
+  --zs-color-violet: #847dff;
+  --zs-color-green: #61a133;
+  --zs-color-ochre: #cc7c01;
+  --zs-color-earth: #a7612e;
+
+  --zs-fill-quiet: rgba(255, 255, 255, 0.04);
+  --zs-edge-quiet: rgba(255, 255, 255, 0.08);
+  --zs-fill-chip-hover: rgba(255, 255, 255, 0.16);
+  --zs-fill-secondary: rgba(255, 255, 255, 0.1);
+  --zs-fill-secondary-hover: rgba(255, 255, 255, 0.18);
+  --zs-fill-primary-hover: rgba(255, 255, 255, 0.86);
+  --zs-fill-nav: rgba(15, 16, 17, 0.06);
+  --zs-seam: linear-gradient(70deg, #219ff8, #847dff 52%);
+
+  --zs-font-serif: "Lyondisplay App", "Cormorant Garamond", Georgia, serif;
+  --zs-font-sans: "Inter", Arial, sans-serif;
+  --zs-font-mono: "Roboto Mono", monospace;
+  --zs-tracking-mono: 0.021em;
+
+  --zs-radius-action: 8px;
+  --zs-radius-nav: 12px;
+  --zs-radius-panel: 24px;
+
+  --zs-space-12: 12px;
+  --zs-space-24: 24px;
+  --zs-space-32: 32px;
+  --zs-space-48: 48px;
+
+  --zs-nav-inset: 24px;
+  --zs-nav-height: 56px;
+  --zs-action-height: 48px;
+
+  --zs-ease-chip: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  --zs-focus: var(--zs-color-blue);
+}
