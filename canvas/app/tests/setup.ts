@@ -9,5 +9,6 @@ vi.mock("@excalidraw/excalidraw", () => import("./mocks/excalidraw"));
 afterEach(() => {
   cleanup();
   mockExcalidraw.reset();
-  window.localStorage.clear();
+  // A file with `@vitest-environment node` has no window.
+  if (typeof window !== "undefined") window.localStorage.clear();
 });
