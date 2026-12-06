@@ -149,6 +149,6 @@ are copied into the build unchanged.
   it. New, renamed and removed artboards are applied. A slice that moves artboards needs a scene
   update path in `Board.tsx` first.
 - ZAB-23 needs its own tsconfig if it adds server code; this one targets the browser.
-- `@xyflow/react` is not installed; ZAB-24 adds it with the flow view.
+- `@xyflow/react` is pinned in `package.json` for the flow view (ZAB-24) but nothing imports it yet.
 - `canvas-tests` runs only when `canvas/**` or its workflow changes. If it becomes a required
   check, a PR that touches neither never reports it and stays blocked.
