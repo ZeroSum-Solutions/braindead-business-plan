@@ -763,6 +763,13 @@ class CliClientTests(Base):
         self.assertIn("--proto", hfclient.download_args("https://media.example/a.png", Path("/x/a.png.part")))
         self.assertIsNone(hfclient.load_table()["checked_against_cli"])
 
+    def test_shipped_table_holds_only_mock_models(self):
+        """No live spend is possible as shipped. Adding a real model id means settling "Before the live half" in
+        PIPELINE.md in the same change; update this test then."""
+        models = hfclient.load_table()["models"]
+        self.assertTrue(models)
+        self.assertEqual([m for m, spec in models.items() if not spec.get("mock")], [])
+
     def test_live_client_refuses_mock_models(self):
         calls = []
         c = hfclient.CliClient(runner=lambda argv: calls.append(argv) or "")

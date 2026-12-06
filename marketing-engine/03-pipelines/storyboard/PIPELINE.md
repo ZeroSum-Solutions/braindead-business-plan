@@ -94,6 +94,26 @@ row then carries `approved_ref`, and a gate `spend.receipt` binds that approval 
 are **not checked against Higgsfield CLI 1.2.2** (`checked_against_cli: null`): the live run (a separate, spend-gated
 part of ZAB-12) checks them first, then sets the real model ids and `checked_against_cli`.
 
+## Before the live half (open review findings)
+
+As shipped, no live spend is possible: the table holds only `mock` models and the live client refuses them. The first
+real model id in the table makes the points below live, so settle them in the same change (a test fails when a
+non-mock model id appears in the shipped table, to force that read):
+
+- **One reservation per job, across plan folders.** The create lock is per folder; two folders for the same storyboard
+  can each adopt a reservation and call create. Make the reservation and the lock global per job key.
+- **Approval binds the exact generation.** The receipt covers the digest of model, every parameter, the prompt and each
+  reference image's content hash; a change after approval invalidates it.
+- **The gate sits in the client.** `CliClient.create` takes the reservation and receipt itself, and the mock flag comes
+  from the client, not from the caller.
+- **Destination checks run at run time**, on the final path (not only at plan time, not only the parent): not inside
+  git, `07-outputs`, `assets/generated` or a symlink, also after a plan folder was moved.
+- **Provider answers are checked:** the status record names the job, model and prompt; the download is the expected
+  type and size; the host is an allowed one, with no cross-host redirect.
+- Smaller: a failed re-probe must not keep the old credit figure; the cost call passes images when a model needs them;
+  durations above 15 s are refused; the exit-1 sentence above must not promise "nothing was created"; log job ids on the
+  Plane ticket when the first live job exists.
+
 ## Rights
 
 Every asset line in `rights.json` and the manifest carries inputs, source, licence and the Higgsfield job id once
