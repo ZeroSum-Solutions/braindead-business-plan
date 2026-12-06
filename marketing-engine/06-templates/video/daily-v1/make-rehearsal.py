@@ -1,8 +1,9 @@
 #!/usr/bin/env -S uv run --quiet --python 3.12 --with pillow python
 """Make the rehearsal footage: real build output, drawn as a terminal and scrolled.
 
-Source: 06-templates/motion/_reports/check-all.txt, the real `hyperframes check` output for the twelve blocks
-(written by `mb check`). Only its result lines are kept. They are DRAWN with Pillow in a terminal style and
+Source: 06-templates/motion/_reports/check-all.txt, the real `hyperframes check` output for every block
+(written by `mb check`). The 16:9 footage blocks (FOOTAGE in _tools/mb) are skipped, so the footage shows the twelve 9:16
+blocks. Only its result lines are kept. They are DRAWN with Pillow in a terminal style and
 scrolled for 21 s: this is not a screen recording of a terminal window, and no claim about a "first try" is made.
 No person. Label: internal_rehearsal. Replace with phone footage: `build.py swap-footage <clip>`."""
 import re, subprocess, sys
@@ -12,9 +13,12 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = Path(__file__).resolve().parent
 ME = HERE.parent.parent.parent
 src = (ME / "06-templates" / "motion" / "_reports" / "check-all.txt").read_text()
+FOOTAGE = re.findall(r'"([a-z-]+)"', re.search(r"^FOOTAGE = \[([^\]\n]*)\]", (ME / "06-templates" / "motion" / "_tools" / "mb").read_text(), re.M).group(1))
 lines = []
 for blk in re.split(r"^===== ", src, flags=re.M)[1:]:
     name = blk.split(":")[0]
+    if name in FOOTAGE:
+        continue
     lines.append((f"$ npx hyperframes@0.9.70 check {name}", "cmd"))
     for l in blk.splitlines()[1:]:
         if "◇" in l:

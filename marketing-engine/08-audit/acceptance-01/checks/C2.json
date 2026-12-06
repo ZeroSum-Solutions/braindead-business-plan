@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "actor": "engine verify (verify-20261129T070009Z-4763)",
   "artefacts": [],
-  "blocker": "own lint of all eight: hook 7 words or fewer and 2 s or less, word range, real question or stakes ending, no begging, rules 2 to 7 in viewer text, Cuts and Shots, ## Shots block: day 5: cut rule 2 in cuts; cut rule 2 in shots; every day has real Sol and Carbon critiques (model, family, findings or claims checked) with an accepted change present in the current script or a stated reason, and both critique.json script_sha256 and scripts.json carry the current file's hash: bad ['day 1 critique script hash', 'day 2 critique script hash', 'day 3 critique script hash', 'day 4 critique script hash', 'day 5 critique script hash', 'day 6 critique script hash', 'day 7 critique script hash', 'day 8 critique script hash']; blind text panel (script): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each of the shipped daily scripts was judged as it stands now: day1-who-we-are: no authenticated canonical subject matches the pack directory",
+  "blocker": "own lint of all eight: hook 7 words or fewer and 2 s or less, word range, real question or stakes ending, no begging, rules 2 to 7 in viewer text, Cuts and Shots, ## Shots block: day 5: cut rule 2 in cuts; cut rule 2 in shots; every day has real Sol and Carbon critiques (model, family, findings or claims checked) with an accepted change present in the current script or a stated reason, and both critique.json script_sha256 and scripts.json carry the current file's hash: bad ['day 1 critique script hash', 'day 2 critique script hash', 'day 3 critique script hash', 'day 4 critique script hash', 'day 5 critique script hash', 'day 6 critique script hash', 'day 7 critique script hash', 'day 8 critique script hash']; week manifest.json: every listed output re-hashes: 27 outputs, 37 files re-hashed; day-01/hooks.json changed since the manifest; day-02/hooks.json changed since the manifest; day-03/hooks.json changed since the manifest; blind text panel (script): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each of the shipped daily scripts was judged as it stands now: day1-who-we-are: no authenticated canonical subject matches the pack directory",
   "check_file": "08-audit/checks/C2.py",
-  "checked_at": "2026-11-20T17:27:47Z",
+  "checked_at": "2026-11-29T07:08:44Z",
   "code_gate": {
     "check_sha256": "35360f61e9cc1a7c4633dfb2b104ec751ef230b37c3629077617d14fa9251bc3",
     "core_ok": false,
@@ -25,7 +25,7 @@
       "output_sha256": "52d9f37a73cbdea02adee3401eba7284743ceb128e04e20c7bb6f83ee2b45d2a",
       "output_tail": "ok_s=1.67 ending=question\nPASS day-06.md  pillar=decisions format=short words={'body': 56, 'min_total': 65, 'max_total': 65} hook_words=5 hook_s=1.67 ending=question\n   warn S08: the script body already ends with the ending line; write it once, in `## Ending`\nPASS day-07.md  pillar=story format=short words={'body': 76, 'min_total': 96, 'max_total': 97} hook_words=5 hook_s=1.67 ending=stakes\nPASS day-08.md  pillar=human format=recap words={'body': 161, 'min_total': 178, 'max_total': 179} hook_words=6 hook_s=2.0 ending=question\n8 scripts, 4 pillars ['build', 'decisions', 'human', 'story']: PASS\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.5,
       "timed_out": false,
       "truncated": false
     },
@@ -40,23 +40,23 @@
       "output_sha256": "216b72d63d5ffde2c15863ac801ae531923bc8e55772d29a693c0d95a173c0e5",
       "output_tail": "error S03: on-screen hook is 9 words; the limit is 7\nerror S04: spoken hook takes about 3.0 s (9 words); it must be done in 2.0 s\nerror S08: ending names no stake or next step (tomorrow, a date, what we will find out): 'Like and follow for more of this.'\nerror S09: begging or engagement-bait line: 'Like and follow'\nerror S09: begging or engagement-bait line: 'follow for'\nerror S11.2: rule 2: banned phrase 'like and follow'\nplanted script (9-word hook, begging ending): FAILED LINT AS REQUIRED; needed ['S03', 'S08', 'S09'], got ['S03', 'S04', 'S08', 'S09', 'S11.2']\n",
       "rc": 0,
-      "secs": 0.1,
+      "secs": 0.4,
       "timed_out": false,
       "truncated": false
     },
     {
       "argv": [
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c2-_boclafb/bin/engine",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c2-0wtyqbsj/bin/engine",
         "--root",
-        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c2-_boclafb",
+        "/var/folders/pp/vm3gjs496838hrvztd_7v7l00000gn/T/verify-c2-0wtyqbsj",
         "test",
         "--only",
         "script"
       ],
-      "output_sha256": "76db9fb95aff90850b339775e283381907e9856b23193e66ad350e9335db2f4b",
-      "output_tail": ".....................................................................................\n----------------------------------------------------------------------\nRan 85 tests in 3.345s\n\nOK\n",
+      "output_sha256": "416dce4595b89b47401f1ce71b47064a5cfd4187ca4c38568b9f3bc52fc8d45c",
+      "output_tail": ".....................................................................................\n----------------------------------------------------------------------\nRan 85 tests in 12.766s\n\nOK\n",
       "rc": 0,
-      "secs": 3.7,
+      "secs": 13.5,
       "timed_out": false,
       "truncated": false
     }
@@ -76,25 +76,25 @@
     "07-outputs/acceptance-01/week/batch.md": "758dab6febc94cb1e980deaff491493d7c082645690a6c3f0a32954123c4ad37",
     "07-outputs/acceptance-01/week/day-01.md": "3050aa0067ab137ceab7dd71c3a2ef3e4b91f3e4d9ec8d2a05b5517d44935a7a",
     "07-outputs/acceptance-01/week/day-01/critique.json": "ef36dec72c11a88973122bf9e03a6c47be06e59de476b37bae73a93e6f4511d7",
-    "07-outputs/acceptance-01/week/day-01/hooks.json": "9a69e95c979501782bbb4b0336bd5352f9b90c6f1bdcd812fdad13a14cd6801c",
+    "07-outputs/acceptance-01/week/day-01/hooks.json": "e2cdf3a3057e381a3e226d1c0d682e48a50dd04d3e67ae0813ce5b349d6561c9",
     "07-outputs/acceptance-01/week/day-02.md": "7bb9e801527899fb495ecdbbcf3d5de3ea0829c137e3b5589f8ff7e5a574153a",
     "07-outputs/acceptance-01/week/day-02/critique.json": "c666d72dedc7d30e8ff0b072c35fb2f8b6348668b7b5989f80359de7953d550d",
-    "07-outputs/acceptance-01/week/day-02/hooks.json": "625216eedfe5337d7d5b3d9dc6ed9dbd79d19f6a72de300ecec84286842e3d1b",
+    "07-outputs/acceptance-01/week/day-02/hooks.json": "33dfbf917247dc9205a0c58ec36f679ee9c2c162e3d31a56ba5a945835188361",
     "07-outputs/acceptance-01/week/day-03.md": "2c92a83ecb48842ddc0bca11023b44bebbddfa7fe7f4bc54e180a371e57132d1",
     "07-outputs/acceptance-01/week/day-03/critique.json": "892d29621a8ee1d1a87d8b31b9915527386fd7eea850580da74e541f5d6dd3c2",
-    "07-outputs/acceptance-01/week/day-03/hooks.json": "756bb8d4c46fa545a8e3294642d08d9c674c421dd7c5072d258fb305329c1485",
+    "07-outputs/acceptance-01/week/day-03/hooks.json": "1ac753847a32e55313095eecb59487734fab02734373549a4fc319f6cb3890e3",
     "07-outputs/acceptance-01/week/day-04.md": "7c7540ce0e8354495609a236c030c68f3935ed81391cf02b34f37ca2163aa251",
     "07-outputs/acceptance-01/week/day-04/critique.json": "5b660c4552fe81a684063030d1680eeade20b1281bfdf1cca3c3042c8c9ecf5e",
-    "07-outputs/acceptance-01/week/day-04/hooks.json": "e13104d062172567befd6985601d1635c12175c4870e058adf8e5f7aab129ddc",
+    "07-outputs/acceptance-01/week/day-04/hooks.json": "98894b36073257182345549769ee9f69c4b1cb90788f0493ccd211e1ee416d3d",
     "07-outputs/acceptance-01/week/day-05.md": "7b24f21214caf319286e2d8229ee252ff00eb751fb25e065f31df1b44a5455ee",
     "07-outputs/acceptance-01/week/day-05/critique.json": "85b8584daa5df3dedad05505a01d61b87dca4b0edf495d86bcf261391a16bb70",
-    "07-outputs/acceptance-01/week/day-05/hooks.json": "59346979a1631c92cccda4e79af8364db5ddbac39c0a780adb83cdda3f2dbcfc",
+    "07-outputs/acceptance-01/week/day-05/hooks.json": "c115ab836b260ce7ca6e1215cd8f8ac674b82504efbbf0b8c291f80762813ec0",
     "07-outputs/acceptance-01/week/day-06.md": "9f88db16124624599f6b8375c2358a979154bcbd7b3a23963147a5998b156edb",
     "07-outputs/acceptance-01/week/day-06/critique.json": "7d8be3c14b97d7833c1653a656e2dd6a651ed328a2e3435c13bef533ed543413",
     "07-outputs/acceptance-01/week/day-06/hooks.json": "a1ae0103c4041da6f3634d0184de30aae623e9bbc5a6a282e1461b967b406142",
     "07-outputs/acceptance-01/week/day-07.md": "99420c4bda3ad702c13e709464224388d47e318d272662a8131aca8aa7767972",
     "07-outputs/acceptance-01/week/day-07/critique.json": "2bbe11a465adb03accf89aae86ab3c647e3f157109b87e9c8a4a74938fb57f90",
-    "07-outputs/acceptance-01/week/day-07/hooks.json": "cde4f08cb90d3e78a4f75e3c009ee7011ec2ce6c682d058921962a49dc7bc23c",
+    "07-outputs/acceptance-01/week/day-07/hooks.json": "98a69f053d35cc93e2dd090fff9039103ecb9b6348423095e0d42b477c3ea9c8",
     "07-outputs/acceptance-01/week/day-08.md": "23abf95928fbb421a144857d25b214c18c084c9dce0845b8fcdbf4f2b644313a",
     "07-outputs/acceptance-01/week/day-08/critique.json": "a05c89bd24766df11044da4e4e768b29db54cffb7fbbd5b8b89aa9b2b1a8ee78",
     "07-outputs/acceptance-01/week/day-08/hooks.json": "8cb5497d276d1488e92407e9fca51b424490094b812760d9db7d4adaa5b6eda0",
@@ -106,12 +106,12 @@
     "08-audit/acceptance-01/blind/script/day1-who-we-are/pack/sealed/key.enc.json": "e55f64f073875994a61838bae613871edf9b1dd1688ffe2f39826893686575ee",
     "08-audit/acceptance-01/blind/script/day1-who-we-are/pack/sealed/key.opened.json": "c80b8cb7fc50255622f016b2d9b31f30c86dff11e597d28b723471fdcf7675f6",
     "08-audit/acceptance-01/blind/script/day1-who-we-are/verdict.json": "50c46175192356efdecd858e32a4e896a338b4da25416ba8cbe60db9ef329d88",
-    "data/events.jsonl": "f61b91a0330d23c6d55085d7d068f71f0cedc4ac3b9b5bdfce5f49b5fee779a1"
+    "data/events.jsonl": "20e1b0ae603aaa3e4f13d13a85b39b049aef085e162daedf16d5f58e8c470a46"
   },
-  "inputs_sha256": "1f3e94c2b75f72972996e0a2f6bfb046d5c57a198ac52d69767c13cf3737d253",
+  "inputs_sha256": "2ea37ecfd9c561a84dd4b224cbdc162d9c685cc38e8d1430a5a7dfc66de63e4a",
   "judge": "CMD plus PANEL",
   "kind": "row",
-  "observed": "ok eight scripts day-01.md to day-08.md exist (8 of 8); ok each script's date is Day 1 = 2026-11-23 through Day 8 = 2026-11-30, in order ([('2026-11-23', '2026-11-23', '1'), ('2026-11-24', '2026-11-24', '2')]); ok at least four pillars across the eight scripts, all from the allowed set (['build', 'decisions', 'human', 'story']); ok each script is tied to a real event with a source link or a human note (bad []); FAIL own lint of all eight: hook 7 words or fewer and 2 s or less, word range, real question or stakes ending, no begging, rules 2 to 7 in viewer text, Cuts and Shots, ## Shots block (day 5: cut rule 2 in cuts; cut rule 2 in shots); ok own planted test: hook limits and tokens, spoken question, future stakes, begging in viewer text, Cuts and Shots, shots block, result promise, ending length and rules 2 to 7 each fail independently; clean scripts and explicit production prohibitions pass (clean []; not caught []); FAIL every day has real Sol and Carbon critiques (model, family, findings or claims checked) with an accepted change present in the current script or a stated reason, and both critique.json script_sha256 and scripts.json carry the current file's hash (bad ['day 1 critique script hash', 'day 2 critique script hash', 'day 3 critique script hash', 'day 4 critique script hash', 'day 5 critique script hash', 'day 6 critique script hash', 'day 7 critique script hash', 'day 8 critique script hash']); ok engine script lint exits 0 on the week (8 scripts, 4+ pillars) (exit 0; 8 scripts, 4 pillars ['build', 'decisions', 'human', 'story']: PASS); ok engine script verify-planted exits 0 (exit 0; planted script (9-word hook, begging ending): FAILED LINT AS REQUIRED; needed ['S03', 'S08', 'S09'], got ['S03', 'S04', 'S08', 'S09', 'S11.2']); ok week manifest.json: every listed output re-hashes (27 outputs, 37 files re-hashed; all match); ok engine test --only script (temporary root) (ran 85 tests, 0 skipped, 0 expected failures; exit 0); FAIL blind text panel (script): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each of the shipped daily scripts was judged as it stands now (day1-who-we-are: no authenticated canonical subject matches the pack directory)",
+  "observed": "ok eight scripts day-01.md to day-08.md exist (8 of 8); ok each script's date is Day 1 = 2026-11-23 through Day 8 = 2026-11-30, in order ([('2026-11-23', '2026-11-23', '1'), ('2026-11-24', '2026-11-24', '2')]); ok at least four pillars across the eight scripts, all from the allowed set (['build', 'decisions', 'human', 'story']); ok each script is tied to a real event with a source link or a human note (bad []); FAIL own lint of all eight: hook 7 words or fewer and 2 s or less, word range, real question or stakes ending, no begging, rules 2 to 7 in viewer text, Cuts and Shots, ## Shots block (day 5: cut rule 2 in cuts; cut rule 2 in shots); ok own planted test: hook limits and tokens, spoken question, future stakes, begging in viewer text, Cuts and Shots, shots block, result promise, ending length and rules 2 to 7 each fail independently; clean scripts and explicit production prohibitions pass (clean []; not caught []); FAIL every day has real Sol and Carbon critiques (model, family, findings or claims checked) with an accepted change present in the current script or a stated reason, and both critique.json script_sha256 and scripts.json carry the current file's hash (bad ['day 1 critique script hash', 'day 2 critique script hash', 'day 3 critique script hash', 'day 4 critique script hash', 'day 5 critique script hash', 'day 6 critique script hash', 'day 7 critique script hash', 'day 8 critique script hash']); ok engine script lint exits 0 on the week (8 scripts, 4+ pillars) (exit 0; 8 scripts, 4 pillars ['build', 'decisions', 'human', 'story']: PASS); ok engine script verify-planted exits 0 (exit 0; planted script (9-word hook, begging ending): FAILED LINT AS REQUIRED; needed ['S03', 'S08', 'S09'], got ['S03', 'S04', 'S08', 'S09', 'S11.2']); FAIL week manifest.json: every listed output re-hashes (27 outputs, 37 files re-hashed; day-01/hooks.json changed since the manifest; day-02/hooks.json changed since the manifest; day-03/hooks.json changed since the manifest); ok engine test --only script (temporary root) (ran 85 tests, 0 skipped, 0 expected failures; exit 0); FAIL blind text panel (script): every judge 4.4+ mean, every dimension 4.0+, candidate above comparison and slop controls, three families; each of the shipped daily scripts was judged as it stands now (day1-who-we-are: no authenticated canonical subject matches the pack directory)",
   "parts": [
     {
       "detail": "8 of 8",
@@ -159,9 +159,9 @@
       "ok": true
     },
     {
-      "detail": "27 outputs, 37 files re-hashed; all match",
+      "detail": "27 outputs, 37 files re-hashed; day-01/hooks.json changed since the manifest; day-02/hooks.json changed since the manifest; day-03/hooks.json changed since the manifest",
       "name": "week manifest.json: every listed output re-hashes",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "ran 85 tests, 0 skipped, 0 expected failures; exit 0",
@@ -178,8 +178,8 @@
   "points": 0,
   "proof": "`O/week/day-01.md` to `day-08.md`, `O/week/scripts.json`, `A/blind/scripts/`",
   "requirement": "Eight scripts (Day 1 on 2026-11-23 to Day 8 on 2026-11-30), at least four pillars, each tied to a real event with a source link or human note. All pass `engine script lint` (hook 7 words or fewer, spoken hook 2 s or less, word count in range, real-question or stakes ending, no begging line, rules 2 to 7, `## Shots` block). Each has `critique.json` from Sol and Carbon with one accepted change or a stated reason. Blind panel (text): mean 4.4 or more, every dimension 4.0 or more, beats three slop scripts.",
-  "run_id": "verify-20261120T172541Z-e152",
-  "seconds": 4.1,
+  "run_id": "verify-20261129T070009Z-4763",
+  "seconds": 15.1,
   "status": "fail",
   "weight": 4,
   "would_pass_without_code_gate": false

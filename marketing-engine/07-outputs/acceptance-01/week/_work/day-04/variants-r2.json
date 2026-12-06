@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "We rejected Tuesday meetings.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We kept one meeting: Monday.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our team has one meeting.",
+      "type": "reveal"
+    },
+    {
+      "text": "Every day, we write one note.",
+      "type": "relatable"
+    },
+    {
+      "text": "Each note says done, next, stuck.",
+      "type": "reveal"
+    },
+    {
+      "text": "We log decisions the same day.",
+      "type": "reveal"
+    },
+    {
+      "text": "Pilots run by email and text.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Collections run by email and text.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Our pilots need no phone calls.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We removed the 750 credit cap.",
+      "type": "number"
+    },
+    {
+      "text": "We cut the 100-credit daily cap.",
+      "type": "number"
+    },
+    {
+      "text": "I called the 750 cap unrealistic.",
+      "type": "confession"
+    },
+    {
+      "text": "Our cycle review happens every Monday.",
+      "type": "reveal"
+    },
+    {
+      "text": "We said no to Tuesday meetings.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Three people, one meeting a week.",
+      "type": "number"
+    },
+    {
+      "text": "Calls became one daily written note.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Our check-in is written, not spoken.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Stuck gets its own line daily.",
+      "type": "relatable"
+    },
+    {
+      "text": "I write done, next, stuck daily.",
+      "type": "confession"
+    },
+    {
+      "text": "Job IDs stay on the ticket.",
+      "type": "reveal"
+    },
+    {
+      "text": "A decision gets logged that day.",
+      "type": "stakes"
+    },
+    {
+      "text": "Decisions get logged the same day.",
+      "type": "stakes"
+    },
+    {
+      "text": "The only recurring meeting is Monday.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We rejected the Tuesday meeting.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Monday is our whole meeting schedule.",
+      "type": "reveal"
+    },
+    {
+      "text": "I stopped calling and started writing.",
+      "type": "confession"
+    },
+    {
+      "text": "Sell runs on email and text.",
+      "type": "reveal"
+    },
+    {
+      "text": "Pilots need no phone calls.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Every track has a named owner.",
+      "type": "reveal"
+    },
+    {
+      "text": "Every track has an owner.",
+      "type": "reveal"
+    },
+    {
+      "text": "I am not the Sell owner.",
+      "type": "confession"
+    },
+    {
+      "text": "Our Monday review covers the cycle.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our board holds done, next, stuck.",
+      "type": "reveal"
+    },
+    {
+      "text": "We run on notes, not calls.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Monday review, daily note, nothing else.",
+      "type": "reveal"
+    },
+    {
+      "text": "We kept Monday and cut Tuesday.",
+      "type": "contrarian"
+    },
+    {
+      "text": "The 750 per cycle cap ended.",
+      "type": "number"
+    },
+    {
+      "text": "We still log every job ID.",
+      "type": "relatable"
+    },
+    {
+      "text": "Our daily check-in is one note.",
+      "type": "reveal"
+    },
+    {
+      "text": "Three of us, one weekly meeting.",
+      "type": "number"
+    },
+    {
+      "text": "Alex and Meagan own Sell together.",
+      "type": "reveal"
+    },
+    {
+      "text": "Meagan and Alex own Market.",
+      "type": "reveal"
+    },
+    {
+      "text": "Our meeting is Monday, never Tuesday.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We moved decisions into writing.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Collections happen by email and text.",
+      "type": "reveal"
+    },
+    {
+      "text": "We wrote down who owns what.",
+      "type": "relatable"
+    },
+    {
+      "text": "On November 17, we assigned owners.",
+      "type": "number"
+    },
+    {
+      "text": "A cap of 100 a day failed.",
+      "type": "number"
+    },
+    {
+      "text": "Stuck goes in the note daily.",
+      "type": "relatable"
+    },
+    {
+      "text": "We replaced the weekly pile of calls.",
+      "type": "past-vs-future"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_397cd4cb089761d1e4f6",
+      "hook_type": "contrarian",
+      "similarity": 0.3404,
+      "source_url": "https://www.youtube.com/shorts/TJ2GD_w-bAY",
+      "text": "LET GO of your $20 tasks."
+    },
+    {
+      "hook_id": "hok_e90eb6f9039976fade35",
+      "hook_type": "number",
+      "similarity": 0.3121,
+      "source_url": "https://www.youtube.com/watch?v=uRCskQbL1KY",
+      "text": "I Ranked Every Productivity Tool From Worst to Best"
+    },
+    {
+      "hook_id": "hok_e3b80835d915d31db35e",
+      "hook_type": "number",
+      "similarity": 0.3004,
+      "source_url": "https://www.youtube.com/watch?v=IXDYEF22CG8",
+      "text": "I Rebuilt This 46-Person Accounting Firm With AI (in 4 Days)"
+    },
+    {
+      "hook_id": "hok_a7c65991b954be747d4c",
+      "hook_type": "reveal",
+      "similarity": 0.2985,
+      "source_url": "https://www.youtube.com/shorts/zFcsXAEfKTE",
+      "text": "This is the AI Agent Audit Process every business should run to “agentify their workflow”"
+    },
+    {
+      "hook_id": "hok_64a198a943b6f8954a04",
+      "hook_type": "reveal",
+      "similarity": 0.2974,
+      "source_url": "https://www.youtube.com/watch?v=1xLYivLbdZ8",
+      "text": "If I could only keep ONE pocket camera, this is it!"
+    }
+  ]
+}

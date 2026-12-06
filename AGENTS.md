@@ -1,14 +1,14 @@
-# zs-agent-business — rules for agents
+# braindead-business-plan — rules for agents
 
-This repo is ZS Agent Business: the launch of the agent-run business (soft launch 2027-01-14,
-public 2027-01-27). Public repo `ZeroSum-Solutions/zs-agent-business` (public since 2026-11-27; never commit client or prospect data), owner Devin. These rules
+This repo is BrainDead Business Plan: the launch of the agent-run business (soft launch 2027-01-14,
+public 2027-01-27). Public repo `ZeroSum-Solutions/braindead-business-plan` (public since 2026-11-27; never commit client or prospect data), owner Devin. These rules
 add to `~/AGENTS.md` and win where they differ.
 
 ## Start here
 1. Read `BRIEF.md`. It is the anchor: when a ticket, plan or idea disagrees with it, BRIEF.md wins.
 2. Detail: `plans/v3-launch-plan-jan14.md`. Decisions: `meeting/decisions.md`.
 3. Confirm you are in the right place: `git config --get remote.origin.url` must name
-   `ZeroSum-Solutions/zs-agent-business` on github.com (with or without `.git`); `zs-plane next`
+   `ZeroSum-Solutions/braindead-business-plan` on github.com (with or without `.git`); `zs-plane next`
    prints `project ZAB` here. If your task belongs to another project, stop and go to that repo;
    do not do it from here.
 
@@ -24,7 +24,7 @@ add to `~/AGENTS.md` and win where they differ.
 ## What lives where
 | Here (this repo) | Elsewhere — read only from this repo |
 |---|---|
-| Brief, plans, meeting notes, research, `plane/` scripts | `~/projects/zs-business`: client records, brand kits, CRM, booking (ZSB tickets) |
+| Brief, plans, meeting notes, research, `plane/` scripts | `~/projects/braindead-app`: client records, brand kits, CRM, booking (ZSB tickets) |
 | The canvas app: `canvas/app/` | `~/projects/mish`: media runtime, `od` CLI — call it over HTTP/CLI |
 | Board setup receipts (`plane/*.receipt.json`) | zs-design: reference MCP |
 
@@ -39,7 +39,7 @@ acceptance; claim it with `zs-plane claim ZAB-21 --as <name> --anywhere` from `~
 ## Hard rules (from BRIEF.md §6)
 - A person approves every send to a real person, every public post and every new spend.
 - Agents read client data; they do not write it without approval of the exact action. Client
-  records and brand kits live in zs-business only, never in this repo.
+  records and brand kits live in braindead-app only, never in this repo.
 - Every shipped asset has a rights line: inputs, source, licence. Log Higgsfield job IDs on the ticket.
 - Every ticket says what "done" looks like.
 

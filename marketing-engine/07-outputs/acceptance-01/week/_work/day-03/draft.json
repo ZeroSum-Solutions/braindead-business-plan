@@ -4,57 +4,67 @@
     "day": 3,
     "ending_known": true,
     "ending_type": "stakes",
-    "event": "evt_8ec1d87f2667228d0b21",
+    "event": "evt_220de57092caeb081ac1",
     "evidence": [
-      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+      "human: build record `marketing-engine/08-audit/reviews/P01-fixes.md` in the working tree (not pushed yet)"
     ],
     "format": "short",
-    "pillar": "decisions",
-    "target_seconds": 35
+    "pillar": "build",
+    "target_seconds": 40
   },
   "lint_rounds": [
     {
-      "errors": [],
+      "errors": [
+        "S11.2: rule 2: a result, ranking or time-to-result promise ('top')"
+      ],
       "round": 0
+    },
+    {
+      "errors": [],
+      "round": 1
     }
   ],
   "sections": {
-    "caption": "We wrote down that our canvas would never be sold. The same day, we reversed it.",
+    "caption": "A second model reviewed our first engine code and found 14 problems. We checked every one before we fixed it.",
     "check_before_posting": [
-      "The log entries on screen show no product, company or person names.",
-      "Both log dates on screen read 2026-11-17.",
-      "No shot or cut shows Meagan.",
-      "The spoken ending and the last on-screen text match the Ending wording."
+      "The findings list shows 14 problems and 8 blockers, and the test run ends at 95 passing.",
+      "No product, company, model, client or tester name is visible in the recordings.",
+      "The ending text on screen matches the spoken ending word for word.",
+      "Nobody appears on camera and no secrets or private details show in the recordings."
     ],
-    "cuts": "0:00 close shot of the decision log entry on a laptop screen, under 'Our test app became the product' and 'We're three friends building a company in public' | 0:07 builder at the laptop, canvas open on the screen, under 'Our canvas started as a private app' and 'Study and testing only, never sold' | 0:12 close shot of the two log entries with the same date in frame, under 'Then, the same day, we reversed that' to 'Honestly, that surprised us' | 0:19 screen capture of the canvas in use, under 'Now the canvas is part of the product' and 'It has to get light' | 0:23 screen capture of the canvas in use, slower pace, under 'And it has to do what a business needs' to 'We use it to market ourselves too' | 0:30 builder at the laptop, turning to the camera, under the ending",
+    "cuts": "0:00 Screen recording of the review findings list, first findings in view, with all 14 problems counted, under lines 1 and 2. 0:07 Slow scroll down the findings list, under line 3. 0:11 Scroll stops with the blockers in view, under line 4. 0:15 Scroll back up and stop on single findings, one at a time, under lines 5 and 6. 0:22 Hold on the full list, every item marked fixed, under lines 7 and 8. 0:25 Test run climbing to 95 passing, under line 9. 0:29 Hold on the final test result, under line 10. 0:34 Back to the findings list with the ending text over it, under the ending.",
     "endings": [
       {
         "label": "",
-        "text": "Tomorrow, a Thanksgiving look at how we film. No studio, no director. What do you think we film with?",
-        "when": "Always: the next topic is known."
+        "text": "Tomorrow: how three people run on one meeting a week.",
+        "when": ""
       }
     ],
-    "first_line": "Our test app became the product.",
-    "onscreen_hook": "Our test app became the product.",
+    "first_line": "A second model found 14 problems.",
+    "onscreen_hook": "A second model found 14 problems.",
     "onscreen_text": [
-      "0:03 Day 3",
-      "0:13 Decision log, 2026-11-17",
-      "0:33 What do you think we film with?"
+      "0:00 A second model found 14 problems",
+      "0:07 Review on 19 November",
+      "0:22 Real: 14 of 14",
+      "0:25 Engine test run",
+      "0:34 Tomorrow: how three people run on one meeting a week."
     ],
-    "picture": "Close shot of the decision log entry on a laptop screen.",
-    "script": "Our test app became the product. We're three friends building a company in public, one video a day. Our canvas started as a private app. Study and testing only, never sold. Then, the same day, we reversed that. Both notes carry the same date. Honestly, that surprised us. Now the canvas is part of the product. It has to get light. And it has to do what a business needs to market itself. Websites, video and 3D, not only code for sites. We use it to market ourselves too.",
+    "picture": "Screen recording of the review findings list, first findings in view, with all 14 problems counted.",
+    "script": "A second model found 14 problems. We're three friends building a company in public, one video a day. That second AI model reviewed the first code for our engine. Eight of the 14 were blockers, the kind that stop the work. Honestly, we figured a few would be wrong. So we checked each one against the code, one at a time. Every single one was real. That surprised us. We fixed all 14, and the engine's tests went to 95 passing. Checking first meant we fixed real problems, not guesses, and now we trust the code more.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Vertical 9:16. Close on the laptop screen, then a medium shot of the builder at the laptop. Keep faces and names out of the log text.",
+      "framing": "Screen recording, full vertical frame, text large enough to read on a phone.",
       "list": [
-        "Close shot of the decision log entry on a laptop screen, the reversal line readable",
-        "Builder at the laptop, canvas open on the screen",
-        "Close shot of both log entries, the shared date 2026-11-17 in frame",
-        "Screen capture of the canvas in use, steady pace",
-        "Screen capture of the canvas in use, slower pace, no product names visible",
-        "Builder at the laptop turning to the camera for the ending"
+        "Review findings list, first findings in view, with all 14 problems counted",
+        "Slow scroll down the findings list",
+        "Scroll stops with the blockers in view",
+        "Scroll back up and stop on single findings, one at a time",
+        "Full findings list with every item marked fixed",
+        "Test run climbing to 95 passing",
+        "Final test result held still for five seconds",
+        "Findings list again, held for the ending text"
       ],
-      "location": "The team's usual work desk, indoors, natural light."
+      "location": "At the team's computer, screen capture only."
     }
   }
 }

@@ -1,0 +1,2609 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-0.42",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: man holding a purple-grey Iron Man style helmet with glowing blue eyes; bottom: Kallaway.",
+   "narrative": {
+    "role": "hook",
+    "point": "Show a real object and a bold claim: a guy builds an Iron Man suit in his garage"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "0.42-1.33",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: workshop, half-built Iron Man suit on a stand with red arrow, lower-third \"RUSSIAN ENGINEER BUILDS IRONMAN SUIT\" (from the source news clip); bottom: Kallaway.",
+   "narrative": {
+    "role": "hook",
+    "point": "Show a real object and a bold claim: a guy builds an Iron Man suit in his garage"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "1.33-2.04",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: armoured gauntlet and arm being assembled, same lower-third banner; bottom: Kallaway.",
+   "narrative": {
+    "role": "hook",
+    "point": "Show a real object and a bold claim: a guy builds an Iron Man suit in his garage"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "2.04-2.92",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: helmet and chest piece closeup, banner; bottom: Kallaway.",
+   "narrative": {
+    "role": "hook",
+    "point": "Show a real object and a bold claim: a guy builds an Iron Man suit in his garage"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "2.92-3.75",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: bearded man next to the suit in blue light, banner; bottom: Kallaway.",
+   "narrative": {
+    "role": "hook",
+    "point": "Show a real object and a bold claim: a guy builds an Iron Man suit in his garage"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "3.75-4.42",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; large kinetic captions; no b-roll."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "turn",
+    "point": "The catch: he had to invent a hydrogen reactor; \"it's insane\" raises stakes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "4.42-5.42",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: engineering blueprints and machined parts on a desk; bottom: Kallaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "The catch: he had to invent a hydrogen reactor; \"it's insane\" raises stakes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "5.42-6.13",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: man working with tools on the helmet in a garage; bottom: Kallaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "The catch: he had to invent a hydrogen reactor; \"it's insane\" raises stakes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "6.13-7.05",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: glowing blue arc reactor close up; bottom: Kallaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "The catch: he had to invent a hydrogen reactor; \"it's insane\" raises stakes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "7.05-8.34",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: chest reactor lit on armoured torso, red arrow; bottom: Kallaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "The catch: he had to invent a hydrogen reactor; \"it's insane\" raises stakes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "8.34-8.93",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; large kinetic captions; no b-roll."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "turn",
+    "point": "The catch: he had to invent a hydrogen reactor; \"it's insane\" raises stakes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_012",
+   "time": "8.93-10.01",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: portrait of Alex, a man in a tan t-shirt in a workshop; bottom: Kallaway.",
+   "narrative": {
+    "role": "context",
+    "point": "Introduce Alex, a Russian engineer nicknamed the real Tony Stark"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_013",
+   "time": "10.01-10.72",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: welding sparks in a dark workshop; bottom: Kallaway.",
+   "narrative": {
+    "role": "context",
+    "point": "Introduce Alex, a Russian engineer nicknamed the real Tony Stark"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_014",
+   "time": "10.72-11.35",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: welder working on a metal suit piece; bottom: Kallaway.",
+   "narrative": {
+    "role": "context",
+    "point": "Introduce Alex, a Russian engineer nicknamed the real Tony Stark"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_015",
+   "time": "11.35-12.51",
+   "label_probs": {
+    "film_footage": 0.3,
+    "ai_video": 0.2,
+    "cg_3d": 0.5
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Glossy dark helmet with rim light and chains: studio render or promo render, steady geometry, smoky background."
+   ],
+   "description": "Top: dark smoky render of a chained armoured bust with glowing blue eye; bottom: Kallaway.",
+   "narrative": {
+    "role": "context",
+    "point": "Introduce Alex, a Russian engineer nicknamed the real Tony Stark"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_016",
+   "time": "12.51-13.72",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: Alex standing by the finished suit with blue-lit eyes; bottom: Kallaway.",
+   "narrative": {
+    "role": "context",
+    "point": "Introduce Alex, a Russian engineer nicknamed the real Tony Stark"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_017",
+   "time": "13.72-15.43",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; large kinetic captions; no b-roll."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_018",
+   "time": "15.43-16.06",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: man with hand on face lifting a helmet visor; bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_019",
+   "time": "16.06-17.06",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: hammer forging glowing metal, sparks; bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_020",
+   "time": "17.06-18.14",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: suit reactor glowing on chest, workshop; bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_021",
+   "time": "18.14-19.10",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; large kinetic captions; no b-roll."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_022",
+   "time": "19.10-19.56",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; large kinetic captions; no b-roll."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_023",
+   "time": "19.56-20.85",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: pneumatic arm assembly on a bench; bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_024",
+   "time": "20.85-22.44",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: mechanical arm linkages, red tubing; bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_025",
+   "time": "22.44-23.02",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; large kinetic captions; no b-roll."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_026",
+   "time": "23.02-24.27",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: red mechanical arm rig; bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_027",
+   "time": "24.27-25.07",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: man in AC/DC shirt demonstrating arm rig; bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_028",
+   "time": "25.07-25.98",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; large kinetic captions; no b-roll."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_029",
+   "time": "25.98-27.24",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: man with blue chest glow, wearing the harness; bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_030",
+   "time": "27.24-29.57",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: man in harness with propulsion rig, garage; bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_031",
+   "time": "29.57-30.20",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: bright plasma flame and sparks from cutter; bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_032",
+   "time": "30.20-30.82",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: workshop with tool walls and test rig; bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_033",
+   "time": "30.82-31.61",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; large kinetic captions; no b-roll."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_034",
+   "time": "31.61-32.62",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: man gesturing in garage with chest glow; bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_035",
+   "time": "32.62-33.62",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: man arms raised, chest reactor glowing; bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Three inventions that make the suit functional: reactor, pneumatic sensors, plasma thrusters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_036",
+   "time": "33.62-34.49",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: man in work shirt in garage; bottom: Kallaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "The craziest part: six years documented on YouTube with millions of views"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_037",
+   "time": "34.49-35.28",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; large kinetic captions; no b-roll."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "turn",
+    "point": "The craziest part: six years documented on YouTube with millions of views"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_038",
+   "time": "35.28-36.33",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: kinetic \"SIX YEARS\" title graphic over a man in a tank top putting on helmet; bottom: Kallaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "The craziest part: six years documented on YouTube with millions of views"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_039",
+   "time": "36.33-36.87",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: welding arc glow close on suit; bottom: Kallaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "The craziest part: six years documented on YouTube with millions of views"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_040",
+   "time": "36.87-37.29",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: bearded man with glasses at desk with laptop; bottom: Kallaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "The craziest part: six years documented on YouTube with millions of views"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_041",
+   "time": "37.29-39.00",
+   "label_probs": {
+    "film_footage": 0.5,
+    "static_hold": 0.5
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Channel logo graphic on blueprint backdrop."
+   ],
+   "description": "Top: \"ALEX LAB\" channel logo on a blueprint wall; bottom: Kallaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "The craziest part: six years documented on YouTube with millions of views"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_042",
+   "time": "39.00-39.54",
+   "label_probs": {
+    "live_action": 0.2,
+    "film_footage": 0.7,
+    "ai_video": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Handheld YouTube-style workshop footage of a real build with natural noise, sparks and physical metal; sourced from the engineer's channel and press clips."
+   ],
+   "description": "Top: man at lathe machining a part; bottom: Kallaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "The craziest part: six years documented on YouTube with millions of views"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_043",
+   "time": "39.54-40.46",
+   "label_probs": {
+    "film_footage": 0.3,
+    "ai_video": 0.2,
+    "cg_3d": 0.5
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Glossy dark helmet with rim light and chains: studio render or promo render, steady geometry, smoky background."
+   ],
+   "description": "Top: purple-chrome helmet close-up; bottom: Kallaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "The craziest part: six years documented on YouTube with millions of views"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_044",
+   "time": "40.46-41.46",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; large kinetic captions; no b-roll."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "payoff",
+    "point": "The finished suit debuts soon; built from scraps in a cave"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_045",
+   "time": "41.46-42.46",
+   "label_probs": {
+    "film_footage": 0.3,
+    "ai_video": 0.2,
+    "cg_3d": 0.5
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Glossy dark helmet with rim light and chains: studio render or promo render, steady geometry, smoky background."
+   ],
+   "description": "Top: dark glossy helmet, studio render look; bottom: Kallaway.",
+   "narrative": {
+    "role": "payoff",
+    "point": "The finished suit debuts soon; built from scraps in a cave"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_046",
+   "time": "42.46-43.17",
+   "label_probs": {
+    "film_footage": 0.3,
+    "ai_video": 0.2,
+    "cg_3d": 0.5
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Glossy dark helmet with rim light and chains: studio render or promo render, steady geometry, smoky background."
+   ],
+   "description": "Top: helmet with chains and rim light; bottom: Kallaway.",
+   "narrative": {
+    "role": "payoff",
+    "point": "The finished suit debuts soon; built from scraps in a cave"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_047",
+   "time": "43.17-43.88",
+   "label_probs": {
+    "film_footage": 0.3,
+    "ai_video": 0.2,
+    "cg_3d": 0.5
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Glossy dark helmet with rim light and chains: studio render or promo render, steady geometry, smoky background."
+   ],
+   "description": "Top: finished suit hanging on chains, dark smoke; bottom: Kallaway.",
+   "narrative": {
+    "role": "payoff",
+    "point": "The finished suit debuts soon; built from scraps in a cave"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_048",
+   "time": "43.88-44.67",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; large kinetic captions; no b-roll."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "payoff",
+    "point": "The finished suit debuts soon; built from scraps in a cave"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_049",
+   "time": "44.67-45.42",
+   "label_probs": {
+    "film_footage": 0.85,
+    "cg_3d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Gold/red armour and a recognisable actor: film clip from Iron Man (2008)."
+   ],
+   "description": "Top: man in tank top lifting helmet; bottom: Robert Downey Jr. as Tony Stark in the Iron Man film (red/gold armour); bottom half film clip.",
+   "narrative": {
+    "role": "payoff",
+    "point": "The finished suit debuts soon; built from scraps in a cave"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_050",
+   "time": "45.42-46.55",
+   "label_probs": {
+    "film_footage": 0.85,
+    "cg_3d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Gold/red armour and a recognisable actor: film clip from Iron Man (2008)."
+   ],
+   "description": "Top: Iron Man helmet closing with glowing eyes (film clip, gold); bottom: Kallaway.",
+   "narrative": {
+    "role": "payoff",
+    "point": "The finished suit debuts soon; built from scraps in a cave"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "Locked-off front camera medium close-up, split screen 9:16 with b-roll on top",
+   "gear_guess": "mirrorless camera on tripod"
+  },
+  "lighting": {
+   "lighting_overall": "soft front key, warm practical background"
+  },
+  "grade": {
+   "grade_overall": "dark warm-teal"
+  },
+  "editing": {
+   "editing": "cuts every ~0.9 s, top-half b-roll, caption word-by-word in yellow, big white kinetic words on full-frame beats, click/whoosh SFX"
+  },
+  "format": {
+   "format": "news explainer split screen with voiceover"
+  }
+ },
+ "story": {
+  "summary": "Kallaway presents Alex Lab, a Russian engineer building a working Iron Man suit, using split-screen real workshop footage over Kallaway on camera in a 46 s story.",
+  "hook": "0-3.7s: \"Check this out. This guy's building a real Iron Man suit in his garage.\" Top half a hand-held helmet with glowing eyes, news banner \"RUSSIAN ENGINEER BUILDS IRONMAN SUIT\"; bottom half Kallaway; captions in yellow.",
+  "highlights": [
+   "0-1s: a physical, instantly recognisable object (Iron Man helmet) with blue glowing eyes before any words",
+   "3.8s: \"But to do it, he had to invent...\" immediate twist and whoosh SFX",
+   "12-35s: three concrete inventions listed with matching footage each, a new picture every ~1 s",
+   "36-46s: \"six years\" kinetic text and an Iron Man film clip close the loop"
+  ]
+ },
+ "cast": {
+  "style": "Real handheld workshop and press footage (grainy, warm sparks, blue glow) over a soft-lit studio talking head; dark moody grade.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Kane Kallaway",
+    "kind": "person",
+    "look": "Black cap, black hoodie with small logo, dark shelves with warm practicals",
+    "role": "narrator on camera",
+    "voice": "fast upbeat explainer",
+    "shots": [
+     1,
+     6,
+     11,
+     17
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Alex (Alex Lab)",
+    "kind": "person",
+    "look": "Bearded man, short hair, tan or grey tee, workshop",
+    "role": "subject",
+    "voice": "none",
+    "shots": [
+     12,
+     16,
+     27,
+     36,
+     40,
+     49
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "Alex garage workshop",
+    "when": "n/a",
+    "look": "tool walls, welding, blue light",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "Studio set",
+    "when": "n/a",
+    "look": "dark bookshelf, warm practicals",
+    "shots": [
+     6,
+     11,
+     17
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "Iron Man suit and helmet",
+    "note": "hero object",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     43,
+     45,
+     46,
+     47
+    ]
+   },
+   {
+    "name": "arc reactor",
+    "note": "blue glowing chest piece",
+    "shots": [
+     9,
+     10,
+     20,
+     29,
+     35
+    ]
+   },
+   {
+    "name": "Alex Lab logo",
+    "note": "YouTube channel",
+    "shots": [
+     41
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": []
+ }
+}

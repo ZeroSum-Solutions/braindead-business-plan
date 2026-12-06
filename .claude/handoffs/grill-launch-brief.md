@@ -33,7 +33,7 @@ Round 1 — no prerequisites:
 Start fact-finding now with a subagent (do not ask the team for facts): score 4–6 candidate
 local niches on ability to pay, AEO/site pain, reachability from the existing 182-prospect kit
 and warm network, and fit with the offer. Sources: `research/02-meeting-questions/answers.md`,
-`~/Inbox/misc/zs-business/2026-11/gtm-week/` (prospects/, sales-kit/, audits/), web research.
+`~/Inbox/misc/braindead-app/2026-11/gtm-week/` (prospects/, sales-kit/, audits/), web research.
 
 Round 2 — after round 1 and the niche research:
 7. Niche (ZAB-1 part 2).

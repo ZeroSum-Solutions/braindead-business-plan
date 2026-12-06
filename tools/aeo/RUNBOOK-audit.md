@@ -7,8 +7,8 @@ Where no person has decided, the runbook says "not decided" and names the decisi
 The runbook does not make a rule of its own.
 
 Dates are YYYY-MM-DD. Paths are absolute. `<slug>` is the client slug. `<ev>` is the evidence store.
-Every `python3 -m zs_aeo ...` command runs from `/Users/zerosum1/projects/zs-agent-business/tools/aeo`.
-Every `python3 -m zs_aeo_fix ...` command runs from `/Users/zerosum1/projects/zs-agent-business/tools/aeo-fix`
+Every `python3 -m zs_aeo ...` command runs from `/Users/zerosum1/projects/braindead-business-plan/tools/aeo`.
+Every `python3 -m zs_aeo_fix ...` command runs from `/Users/zerosum1/projects/braindead-business-plan/tools/aeo-fix`
 (the module is not found from any other folder).
 
 ## 1. Purpose and rules
@@ -111,7 +111,7 @@ Twelve prompts on two surfaces make 24 queries per run.
 Use this command with the real store set (section 2). A dry run never runs it: `queue add` writes to whichever store `ZS_AEO_EVIDENCE` names, and a real job there is drained.
 
 ```
-cd /Users/zerosum1/projects/zs-agent-business/tools/aeo
+cd /Users/zerosum1/projects/braindead-business-plan/tools/aeo
 python3 -m zs_aeo evidence path   # must print the store you mean
 python3 -m zs_aeo queue add --priority paid_audit --client <slug> --consent-ref <ref>
 ```
@@ -256,7 +256,7 @@ Not built yet: that build (section 9).
 **c. JSON-LD snippet.**
 
 ```
-cd /Users/zerosum1/projects/zs-agent-business/tools/aeo-fix
+cd /Users/zerosum1/projects/braindead-business-plan/tools/aeo-fix
 python3 -m zs_aeo_fix jsonld --facts <ev>/clients/<slug>/config/facts.json --out <ev>/clients/<slug>/jsonld.json
 ```
 
@@ -326,7 +326,7 @@ Facts from the code today (not a rule):
 - Per zab-master (2026-11-28): a `local` cell captured from outside its city loses its AI Mode rows, because that surface shows no location label.
 - The spec says the report build fails a surface that has any `location_mismatch` row. That build is not built yet.
 
-Decision pending: ZAB-168, and Devin's answer on the location rule. It is not logged in `/Users/zerosum1/projects/zs-agent-business/meeting/decisions.md`.
+Decision pending: ZAB-168, and Devin's answer on the location rule. It is not logged in `/Users/zerosum1/projects/braindead-business-plan/meeting/decisions.md`.
 This runbook states no rule for a client whose answers depend on a city. The tested path is a `maker` cell.
 
 ## 13. Checklist

@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "actor": "engine verify (verify-20261129T070009Z-4763)",
   "artefacts": [],
   "blocker": "08-audit/findings.jsonl equals what the review files compile to now (nothing edited by hand, nothing stale), and every line parses: 641 lines, 641 parse, 641 rows read, 2787 compiled; every review round is reconstructed from its transcript and dispositions independently of findings.jsonl: source errors ['08-audit/checks/reviews/transcripts/audit-deepseek-A.md: the stored session has unrecognised base instructions; requires exit 0', '08-audit/checks/reviews/transcripts/audit-deepseek-B.md: the stored session has unrecognised base instructions; requires exit 0', '08-audit/checks/reviews/transcripts/audit-deepseek-C.md: the stored session has unrecognised base instructions; requires exit 0']; P01 to P12 each have a Sol review that is a complete session: model gpt-6.1-sol, read-only sandbox, exit 0, a final answer, transcript hashes as recorded, and authentication against the trusted Codex session store: 12 reviews (P01, P02, P03...); incomplete ['P01: the Sol review did not finish with exit 0 (exit file: EXIT 0)', 'P02: the stored session has supplemental instructions after the review began', 'P03: the stored session has supplemental instructions after the review began', 'P04: the stored session has supplemental instructions after the review began', 'P05: the Sol review did not finish with exit 0 (exit file: exit 0)', 'P06: the stored session has supplemental instructions after the review began', 'P07: the stored session has supplemental instructions after the review began', 'P0",
   "check_file": "08-audit/checks/HG9.py",
-  "checked_at": "2026-11-20T18:40:33Z",
+  "checked_at": "2026-11-29T08:36:16Z",
   "code_gate": {
     "check_sha256": "a0a7f5ecdaeef3e9249fc8afa0ffe922f76e9fbd59e1513ae7229d0ad7286742",
     "core_ok": false,
@@ -1820,8 +1820,8 @@
   "points": 0,
   "proof": "`A/checks/HG9.json`",
   "requirement": "Every engine and gate change merged for this build has a Sol review record. No open BLOCK finding in `08-audit/findings.jsonl`.",
-  "run_id": "verify-20261120T172541Z-e152",
-  "seconds": 7.1,
+  "run_id": "verify-20261129T070009Z-4763",
+  "seconds": 17.0,
   "status": "fail",
   "weight": 0,
   "would_pass_without_code_gate": false

@@ -1,0 +1,1472 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-3.04",
+   "label_probs": {
+    "code_render": 0.8,
+    "live_action": 0.12,
+    "screen_capture": 0.08
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a light-grey dotted (half-tone) ground; grid of real reel thumbnails with green view-count pills; exact geometry, no AI artefacts.",
+    "Bottom ~27% is the live-action speaker card of the host with one-word captions above it."
+   ],
+   "description": "Light dotted ground; title 'This New Type Of Content Is Going Crazy Viral Right Now' (italic serif 'Crazy Viral'); a 3x3 grid of real reel thumbnails pops in with green view pills 4.1M, 3.1M, 1.6M, 3.4M, 1.1M, 2.4M (type 3).",
+   "narrative": {
+    "role": "hook",
+    "point": "A new type of content is going crazy viral right now"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "This New Type Of Content Is Going Crazy Viral Right Now"
+   ]
+  },
+  {
+   "id": "shot_002",
+   "time": "3.04-4.62",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black crewneck with a small KITH logo and a black baseball cap); caption words mid-frame: italic serif 'Application'",
+   "narrative": {
+    "role": "hook",
+    "point": "It is called application content"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black crewneck with a small KITH logo and a black baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "high",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": true,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "4.62-11.38",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Title 'This Is How Social Media Used To Look Like Before'; a horizontal timeline 2021→2024 with red dots branches into 'Entertainment' and 'Educational', each with an Instagram profile grid (@MrBeast, @Kallawaymarketing) (types 14 + 7).",
+   "narrative": {
+    "role": "context",
+    "point": "2021-2024: entertainment on one side, education on the other"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "This Is How Social Media Used To Look Like Before",
+    "Entertainment",
+    "Educational"
+   ]
+  },
+  {
+   "id": "shot_004",
+   "time": "11.38-15.75",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black crewneck with a small KITH logo and a black baseball cap); caption words mid-frame: 'any', 'categories', 'work', 'every niche.'",
+   "narrative": {
+    "role": "context",
+    "point": "Any video in either category worked in every niche"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black crewneck with a small KITH logo and a black baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "mid",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "15.75-28.42",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Timeline adds a third node 'Storytelling'; embedded reels ('INSTANT COLOR GRADE' with glow arcs, then an @omgadrian reel) with italic serif side notes 'Amazing at building authority' (types 14 + 2).",
+   "narrative": {
+    "role": "context",
+    "point": "2024: storytelling arrives, a blend of the two; great for authority"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Storytelling",
+    "Amazing at building authority"
+   ]
+  },
+  {
+   "id": "shot_006",
+   "time": "28.42-28.92",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Same scene; the @omgadrian reel swaps to a car-wheel shot, side note 'Tough to' types in (type 2).",
+   "narrative": {
+    "role": "info",
+    "point": "But storytelling is tough to scale"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Tough to scale"
+   ]
+  },
+  {
+   "id": "shot_007",
+   "time": "28.92-29.83",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Same scene; 'Tough to scale' completes next to the wheel reel (type 2).",
+   "narrative": {
+    "role": "info",
+    "point": "But storytelling is tough to scale"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Tough to scale"
+   ]
+  },
+  {
+   "id": "shot_008",
+   "time": "29.83-31.75",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black crewneck with a small KITH logo and a black baseball cap); caption words mid-frame: 'education', 'Well'",
+   "narrative": {
+    "role": "context",
+    "point": "So most personal brands stick to education"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black crewneck with a small KITH logo and a black baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "mid",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "31.75-47.38",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Title 'This Is How AI Changed Social Media Forever' (italic serif 'Changed'); timeline 2025→2026, an AI-generated room image card, the education branch splits into 'Application / Tactical Edu. / Eduslop'; an eduslop example reel '$21.7M content strategist breaks down viral reel' (types 14 + 2).",
+   "narrative": {
+    "role": "turn",
+    "point": "Twist: AI split education into three: application, tactical edu, eduslop"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    },
+    {
+     "kind": "ai_image",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "This Is How AI Changed Social Media Forever",
+    "Application",
+    "Tactical Edu.",
+    "Eduslop"
+   ]
+  },
+  {
+   "id": "shot_010",
+   "time": "47.38-51.04",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black crewneck with a small KITH logo and a black baseball cap); caption words mid-frame: 'junk food', 'stopped working'",
+   "narrative": {
+    "role": "info",
+    "point": "Eduslop is junk food that has stopped working"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black crewneck with a small KITH logo and a black baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "mid",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "51.04-55.50",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Horizontal carousel of real reels on the tree under 'Tactical Edu.', including '30 days of content' calendar-style reels and a '6/5' counter (types 3 + 15).",
+   "narrative": {
+    "role": "info",
+    "point": "Tactical education: how-to breakdowns and tutorials"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Tactical Edu."
+   ]
+  },
+  {
+   "id": "shot_012",
+   "time": "55.50-59.58",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black crewneck with a small KITH logo and a black baseball cap); caption words mid-frame: 'novel', 'break through'",
+   "narrative": {
+    "role": "info",
+    "point": "Still effective, but topics must be novel"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black crewneck with a small KITH logo and a black baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "mid",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_013",
+   "time": "59.58-63.17",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Carousel switches to the 'Application' node: real reels including a fitness-band product reel and '1 Winning' (type 3).",
+   "narrative": {
+    "role": "payoff",
+    "point": "Application content is where the massive opportunity is"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Application"
+   ]
+  },
+  {
+   "id": "shot_014",
+   "time": "63.17-67.38",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black crewneck with a small KITH logo and a black baseball cap); caption words mid-frame: 'Application', 'demonstrates', 'expertise'",
+   "narrative": {
+    "role": "payoff",
+    "point": "Application = the creator shows or demonstrates expertise"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black crewneck with a small KITH logo and a black baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "high",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": true,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_015",
+   "time": "67.38-71.38",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "Labels 'Scenarios / Case Studies / Hypotheticals / Live Builds' over a carousel of real reels with an 'Application' tag (types 3 + 4).",
+   "narrative": {
+    "role": "info",
+    "point": "Examples: scenarios, case studies, hypotheticals, live builds"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "Scenarios",
+    "Case Studies",
+    "Hypotheticals",
+    "Live Builds"
+   ]
+  },
+  {
+   "id": "shot_016",
+   "time": "71.38-78.83",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.03,
+    "avatar": 0.02
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person: natural skin, hair and fabric detail, consistent hand anatomy through fast gestures, real lens blur on neon practicals; lips sync to the voice. Same man as the bottom speaker card. Not AI video, not avatar."
+   ],
+   "description": "Host full frame talking to camera (black crewneck with a small KITH logo and a black baseball cap); caption words mid-frame: 'business owner', 'authority', 'three buckets'",
+   "narrative": {
+    "role": "info",
+    "point": "Business owners: make content across these three buckets"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Medium close-up, eye level, a man centred facing camera, black crewneck with a small KITH logo and a black baseball cap, dark home studio with out-of-focus neon tube lights behind, real camera photo, soft front key light, natural skin texture, shallow depth of field, vertical 9:16",
+    "video_prompt": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "video_prompt_en": "Locked-off medium close-up of the host talking to camera with hand gestures; background stays still; no camera move.",
+    "motion_prompt": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static.",
+    "motion_prompt_en": "Host talks to camera, hands gesture in front of the chest, head nods on stressed words; camera static."
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "mid",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "fast, clear, upbeat, punchy stress on key words",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, vertical 9:16, cap and shoulders fill the lower two thirds"
+    },
+    "camera": {
+     "camera_support": "tripod or stand, locked off",
+     "lens": "camera, normal to short tele (no wide-angle distortion), shallow background blur",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, home studio, night-look",
+     "key_light": "front, slightly above, large soft source (softbox or panel)",
+     "light_quality": "soft",
+     "fill_light": "light fill, face evenly lit",
+     "rim_light": "weak edge light from the background practicals",
+     "catchlight": "soft rectangular, softbox",
+     "practicals": "neon/LED tube lights and shelves in the background, out of focus",
+     "color_temp": "mixed: neutral face, warm and cool practicals behind",
+     "lighting_setup": "one big soft key in front plus coloured practical tubes in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, contrasty, slightly cool blacks, natural skin"
+    }
+   }
+  },
+  {
+   "id": "shot_017",
+   "time": "78.83-91.21",
+   "label_probs": {
+    "code_render": 0.86,
+    "live_action": 0.08,
+    "cg_3d": 0.06
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Template motion graphics on a flat near-black ground: bold sans title with italic serif key word, rounded glassy cards, glow strokes, eased pop-ins; geometry is pixel-exact with no texture boil, so not AI video or 3D.",
+    "Bottom ~27% is a live-action speaker card (rounded rectangle, cap pokes above the top edge) showing the host; one-word white captions sit just above it."
+   ],
+   "description": "78.8-84.5: title 'These Formats Will Change Social Media Forever' (italic serif 'Change') over a five-node tree whose Storytelling / Application / Tactical Edu. nodes turn green (type 4/14). From 84.6: end card 'Comment \"Format\" To Get The Doc' with a red box behind 'To Get The Doc' and a grid of 14 document thumbnails filling in (type 17).",
+   "narrative": {
+    "role": "cta",
+    "point": "Recap the winning formats; comment FORMATS for the doc"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "A (Kallaway)",
+    "emotion": "confident",
+    "intensity": "low",
+    "face": "eyes to camera, eyebrows up on key words",
+    "body": "open-hand gestures, small lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 1,
+    "full_body": false,
+    "backdrop": "dark home studio with neon tubes",
+    "en": ""
+   },
+   "overlay_text": [
+    "These Formats Will Change Social Media Forever",
+    "Comment \"Format\" To Get The Doc"
+   ]
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "one locked-off medium close-up of the host in a dark home studio, reused as a rounded speaker card at the bottom of every graphic scene",
+   "gear_guess": "mirrorless or cinema camera on a tripod"
+  },
+  "lighting": {
+   "lighting_overall": "large soft front key, dark room, coloured practicals behind"
+  },
+  "grade": {
+   "grade_overall": "dark and contrasty; graphics on a dark dotted ground with vignette (light dotted ground in the opener), red accent, green for winners and view counts"
+  },
+  "editing": {
+   "editing": "alternates full-screen face (7 segments, 29.9% of time) with long template graphic scenes built on one evolving timeline/tree; one-word captions; ding SFX on reveals; no music bed detected"
+  },
+  "format": {
+   "format": "content-education talking head with motion graphics (Kallaway's Instagram format 2); not AI video, not TTS"
+  }
+ },
+ "story": {
+  "summary": "A history-of-formats explainer: 2021-2024 social media was entertainment vs education, 2024 added storytelling, and in 2026 AI split education into eduslop (dead), tactical education (needs novelty) and application content (the new opportunity). Ends with advice for business owners and a comment FORMATS offer for a list of formats.",
+  "hook": "0.0-4.6 s: \"There's a new type of content that is starting to crush on social media. It's called application content.\" Title 'This New Type Of Content Is Going Crazy Viral Right Now' over a grid of reels with 1-4M view pills.",
+  "highlights": [
+   "0-3 s: the opener shows proof first (reels with millions of views) before any explanation",
+   "4.6-31 s: one timeline grows node by node, so each step adds to the same picture",
+   "31.8 s: 'This Is How AI Changed Social Media Forever' turns the history into news",
+   "59.6-71 s: application content defined with four concrete sub-formats",
+   "84.6 s: comment FORMATS end card with a grid of documents"
+  ]
+ },
+ "cast": {
+  "style": "dark template motion graphics with a live-action speaker card; real reels inside rounded frames on a growing timeline",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Kallaway",
+    "kind": "person",
+    "look": "black crewneck with a small KITH logo and a black baseball cap, dark home studio with neon tube lights",
+    "role": "host / narrator on camera",
+    "voice": "fast, clear, upbeat male voice (his own, not TTS)",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "home studio",
+    "when": "n/a",
+    "look": "dark room, practical lights, soft front key",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "timeline / format tree",
+    "note": "one diagram that grows across the video",
+    "shots": [
+     3,
+     5,
+     9,
+     11,
+     13,
+     15,
+     17
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [
+   {
+    "id": "sticker_01",
+    "is_overlay": false,
+    "what": "part of the template graphic or speaker card (embedded reel, node icon or speaker gesture), not a post-added sticker"
+   },
+   {
+    "id": "sticker_02",
+    "is_overlay": false,
+    "what": "part of the template graphic or speaker card (embedded reel, node icon or speaker gesture), not a post-added sticker"
+   },
+   {
+    "id": "sticker_03",
+    "is_overlay": false,
+    "what": "part of the template graphic or speaker card (embedded reel, node icon or speaker gesture), not a post-added sticker"
+   },
+   {
+    "id": "sticker_04",
+    "is_overlay": false,
+    "what": "part of the template graphic or speaker card (embedded reel, node icon or speaker gesture), not a post-added sticker"
+   }
+  ],
+  "text": [
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   },
+   {
+    "id": "text_081",
+    "kind": ""
+   },
+   {
+    "id": "text_083",
+    "kind": ""
+   },
+   {
+    "id": "text_084",
+    "kind": ""
+   },
+   {
+    "id": "text_085",
+    "kind": ""
+   },
+   {
+    "id": "text_086",
+    "kind": ""
+   },
+   {
+    "id": "text_087",
+    "kind": ""
+   },
+   {
+    "id": "text_088",
+    "kind": ""
+   },
+   {
+    "id": "text_089",
+    "kind": ""
+   },
+   {
+    "id": "text_090",
+    "kind": ""
+   },
+   {
+    "id": "text_091",
+    "kind": ""
+   },
+   {
+    "id": "text_092",
+    "kind": ""
+   },
+   {
+    "id": "text_093",
+    "kind": ""
+   },
+   {
+    "id": "text_094",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}
