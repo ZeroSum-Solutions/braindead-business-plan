@@ -8,9 +8,9 @@ BLOCK §3 — Rebrand MCP access does not authorize mirroring its catalog into c
 
 BLOCK §3, §6 — Paper’s terms restrict benchmarking and use to create a competing service, affecting both the proposed comparison and “use Paper while we build”; remove those activities pending written clearance and distinguish ordinary client delivery from competitor development. [Paper terms](https://paper.design/legal/tos)
 
-BLOCK §2, §3 — “Tie to zs-business tenants” does not isolate canvas files, references, caches, jobs, or provider accounts; require verified tenant identity across every storage and execution boundary, with denied cross-tenant access demonstrated before handling client data. [Research boundary]( /Users/zero-suminc./projects/zs-agent-business/research/01-mcp-discovery/design-mcp-research/START-HERE.md:37)
+BLOCK §2, §3 — “Tie to zs-business tenants” does not isolate canvas files, references, caches, jobs, or provider accounts; require verified tenant identity across every storage and execution boundary, with denied cross-tenant access demonstrated before handling client data. [Research boundary]( ~/projects/braindead-business-plan/research/01-mcp-discovery/design-mcp-research/START-HERE.md:37)
 
-BLOCK §2 — The existing dispatcher does not establish approval coverage for every proposed action, and member MCP already includes direct mutations; inventory both MCP surfaces, expose enforced read scopes first, and add explicit contracts for generation, publishing, and other new effects. [Owned-system audit](/Users/zero-suminc./projects/zs-agent-business/research/01-mcp-discovery/design-mcp-research/architecture/business-marketing-reuse-audit.md)
+BLOCK §2 — The existing dispatcher does not establish approval coverage for every proposed action, and member MCP already includes direct mutations; inventory both MCP surfaces, expose enforced read scopes first, and add explicit contracts for generation, publishing, and other new effects. [Owned-system audit](~/projects/braindead-business-plan/research/01-mcp-discovery/design-mcp-research/architecture/business-marketing-reuse-audit.md)
 
 BLOCK §3 — Selling generated assets and selling a Higgsfield-backed generation service have different permissions; define the product’s added functionality and clear its business model against resale and competing-service restrictions before offering generation to clients. [Higgsfield API terms](https://open.higgsfield.ai/terms-of-service)
 
@@ -18,7 +18,7 @@ BLOCK §4, §5 — Ticket statuses alone do not define reliable unattended execu
 
 WARN §1 — “Any small business” hides incompatible workflows, integrations, and support needs; select one buyer type, one painful process, and one supported software configuration before promising a general platform.
 
-WARN §1, §6 — The research supports technical architecture, not market demand or delivery capacity; label those as untested hypotheses and make customer payment and acceptance separate gates from engineering completion. [Research qualification](/Users/zero-suminc./projects/zs-agent-business/research/01-mcp-discovery/design-mcp-research/START-HERE.md:87)
+WARN §1, §6 — The research supports technical architecture, not market demand or delivery capacity; label those as untested hypotheses and make customer payment and acceptance separate gates from engineering completion. [Research qualification](~/projects/braindead-business-plan/research/01-mcp-discovery/design-mcp-research/START-HERE.md:87)
 
 WARN §2 — The diagram omits durable execution ownership; reuse business workers for effects they already own and identify the worker responsible for each new marketing or generation job, including schedules, cancellation, recovery, and receipts.
 
@@ -38,7 +38,7 @@ WARN §3 — “Sell it to clients: No” conflates delivering client work with 
 
 WARN §3 — “Zero build cost” and “Lock-in: Ours” omit integration and maintenance costs; include seats, MCP limits, operational support, dependency changes, and portable project/asset exports in the comparison. [Paper pricing](https://paper.design/pricing)
 
-WARN §3 — Mish is a plausible internal shell, but its README does not establish a deployable client platform: it blocks desktop distribution and describes the hosted frontend as a static shell; resolve those documented limits before productizing it. [Mish limits](/Users/zero-suminc./projects/mish/README.md:112)
+WARN §3 — Mish is a plausible internal shell, but its README does not establish a deployable client platform: it blocks desktop distribution and describes the hosted frontend as a static shell; resolve those documented limits before productizing it. [Mish limits](~/projects/mish/README.md:112)
 
 WARN §3 — Committing to Mish versus a separate app is premature; use an existing editor for current delivery, isolate any future editor model from its shell, and choose a hosted client application only when paying users require it.
 
@@ -78,7 +78,7 @@ WARN §6 — Publishing quotas are detached from a buyer and acquisition hypothe
 
 WARN §6 — Marketing publication precedes the planned readiness tools, while ads, attribution, and scheduling remain new work; establish the required manual checks and approved execution path before publishing, then automate the checks delivery actually needs.
 
-WARN §6 — Source availability is treated as operational readiness; verify the exact pilot’s configured integrations and recovery path before promising automation, because the research explicitly does not certify deployed services. [Research limitations](/Users/zero-suminc./projects/zs-agent-business/research/01-mcp-discovery/design-mcp-research/START-HERE.md:35)
+WARN §6 — Source availability is treated as operational readiness; verify the exact pilot’s configured integrations and recovery path before promising automation, because the research explicitly does not certify deployed services. [Research limitations](~/projects/braindead-business-plan/research/01-mcp-discovery/design-mcp-research/START-HERE.md:35)
 
 WARN §6 — The offer gate omits delivery economics and scope boundaries; require payment timing, customer inputs, volume and revision limits, acceptance, exclusions, and measured operator time before expanding or promising a retainer.
 

@@ -260,10 +260,20 @@ def parse_label(label):
     return _norm(parts[-2]), _state_code(parts[-1])
 
 
+CELL_KINDS = ("local", "local_named", "maker")
+# Prompt types that need not name the city of a `local_named` cell. Any other type, a missing type included, counts as
+# a category prompt and must name it (fail closed). One line to change when the rule changes.
+NAMED_EXEMPT_TYPES = ("branded",)
+
+
 def location_ok(cell, label):
-    """True/False for a local cell (same normalized city; when the cell has a region the label must name the same
-    one); None when the cell is not local."""
-    if (cell or {}).get("kind") != "local":
+    """True/False for a `local` cell (same normalized city; when the cell has a region the label must name the same
+    one). None when the location is not asserted: a `local_named` cell (its prompts name the city; the label is only
+    recorded on the row) and every other kind."""
+    kind = (cell or {}).get("kind")
+    if kind == "local_named":
+        return None   # recorded, never asserted: the Studio captures from outside the cell's city
+    if kind != "local":
         return None
     city = _norm(cell.get("city"))
     lcity, lregion = parse_label(label)
@@ -370,6 +380,31 @@ def search_url(base, q, surface, hl, gl):
     return f"{base}?hl={quote(hl)}&gl={quote(gl)}&q={quote(q)}" + (f"&{extra}" if extra else "")
 
 
+def _code_after_city(q, city, code):
+    """True when `q` writes the state code right after the city the way a place is written: "Portland, OR" (a comma, any
+    case) or "Portland OR" (no comma, the code in capitals). Lower-case "portland or seattle" and "gary in summer" are
+    English, not places."""
+    words = r"\s+".join(re.escape(w) for w in city.split())
+    tail = r"(?![A-Za-z0-9])"
+    return bool(re.search(rf"(?<![A-Za-z0-9])(?i:{words})\s*,\s*(?i:{code}){tail}", q)
+                or re.search(rf"(?<![A-Za-z0-9])(?i:{words})\s+{code.upper()}{tail}", q))
+
+
+def unnamed_parts(q, city, region):
+    """The parts of a cell place that the query `q` does not name: a list of "city" and "region" (empty = named).
+    The city is a whole-token run (so "Port" is not "Portland"). The region counts as the full state name as whole
+    tokens ("oregon"), or as the state code right after the city ("portland or", as in "Portland, OR"); a code
+    elsewhere never counts, because "or", "in", "me", "ok" and "hi" are English words. A region that is no US state
+    is matched by its whole name only. The city's own words do not name the region ("Oklahoma City" is not "Oklahoma")."""
+    nq, ncity, nregion = f" {_norm(q)} ", _norm(city), _norm(region)
+    code = _state_code(region)
+    name = US_STATES.get(code, nregion)
+    named_city = bool(ncity) and f" {ncity} " in nq
+    rest = nq.replace(f" {ncity} ", " | ") if named_city else nq   # every mention of the city: its own words never name the region
+    named_region = bool(name) and (f" {name} " in rest or (code in US_STATES and named_city and _code_after_city(q, city, code)))
+    return [part for part, ok in (("city", named_city), ("region", named_region)) if not ok]
+
+
 def validate_job(job):
     """The cleaned job, or ValueError. Runs before any grant is taken."""
     if not isinstance(job, dict):
@@ -391,10 +426,13 @@ def validate_job(job):
     cell = job.get("cell")
     if cell is not None and not isinstance(cell, dict):
         raise ValueError("cell must be an object")
-    if (cell or {}).get("kind") == "local":
+    if cell is not None and "kind" in cell and cell["kind"] not in CELL_KINDS:
+        raise ValueError("cell.kind must be one of " + ", ".join(CELL_KINDS))
+    kind = (cell or {}).get("kind")
+    if kind in ("local", "local_named"):
         for k in ("city", "region"):
             if not isinstance(cell.get(k), str) or not cell[k].strip():
-                raise ValueError(f"a local cell needs a non-empty string {k}")
+                raise ValueError(f"a {kind} cell needs a non-empty string {k}")
     prompts, seen = job.get("prompts"), set()
     if not isinstance(prompts, list) or not prompts:
         raise ValueError("job needs prompts")
@@ -407,6 +445,10 @@ def validate_job(job):
         seen.add(pid)
         if not isinstance(p.get("q"), str) or not p["q"].strip():
             raise ValueError(f"prompt {pid}: q must be a non-empty string")
+        if kind == "local_named" and p.get("type") not in NAMED_EXEMPT_TYPES:
+            missing = unnamed_parts(p["q"], cell["city"], cell["region"])
+            if missing:
+                raise ValueError(f"prompt {pid}: a local_named category prompt must name the {' and the '.join(missing)}")
     return dict(job, run=run, surfaces=surfaces)
 
 
@@ -589,12 +631,12 @@ class NavGuard:
     """One grant, one navigation. The first main-frame navigation request is the granted `goto`; from then on every
     main-frame navigation is aborted and counted, except at most MAX_CHALLENGE_NAVS Google JS-check hops: the same host's
     /search with the granted `q` and the same `udm` (other params may differ; a hop that drops or changes the surface is
-    not followed) or its /httpservice/retry/enablejs path. An allowed hop takes its own grant (`regrant`) first.
+    not followed) or its /httpservice/retry/enablejs path. An allowed hop needs its own grant: `regrant()` moves the
+    row to the spare grant it already holds (two are held before each page load) and makes no budget call that waits, so
+    the reload leaves at once (Google answers a reload held between 26 and 39 s, measured 2026-11-28, with a second shell).
 
     The guard closes on the first main-frame request, not when `goto` returns: a JS-check reload that arrives while `goto`
-    is still waiting needs a grant too. When `regrant()` runs inside `goto`, the wait for the grant can be 24 to 39 s
-    against the 30 s navigation timeout, so the row may end `incomplete`; it never ends with a request that has no grant.
-    HTTP 30x hops inside one request are not visible to routing and are not handled here."""
+    is still waiting needs a grant too. A row never ends with a request that has no grant. HTTP 30x hops inside one request are not visible to routing and are not handled here."""
 
     def __init__(self, ctx, page, url="", regrant=lambda: True):
         self.open, self.blocked, self.extra = True, 0, 0
@@ -1075,6 +1117,7 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
         loud(f"resume state unreadable, nothing taken: {e}")
         return EX_FAIL
     unscored, token, closed, close_ok, write_failed = {}, None, [True], [True], [False]   # unscored: per surface
+    spare = None   # the second open grant of a row: it pays for a JS-check reload, or closes unused as `error`
 
     def flush(s):
         doc = {"date": date, "engine": s,
@@ -1083,44 +1126,57 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                "results": by_surface[s]}
         run.write(f"raw/{s}-run{run_no}.json", (json.dumps(doc, indent=1) + "\n").encode())
 
+    def close_spare():
+        """Close the spare grant as `error` (it paid for no page load). Idempotent."""
+        nonlocal spare
+        with sigterm_blocked():
+            old, spare = spare, None
+            if old is not None and not finish(old, "error"):
+                close_ok[0] = False
+
     def close(state):
-        """Close the open grant once, with the outcome of this state."""
+        """Close the open grant once, with the outcome of this state, and the spare (if no reload used it) as `error`."""
         if closed[0] or token is None:
             return
-        closed[0] = True
-        with sigterm_blocked():
+        with sigterm_blocked():   # the flag flips under the mask: the SIGTERM handler never sees "closed" for an open grant
+            closed[0] = True
             if not finish(token, budget_outcome(state)):
                 close_ok[0] = False
+            close_spare()
         LOCK.release()
 
     stop_flag = [None]
 
     def regrant():
-        """A JS-check reload is a second request to Google: it needs its own grant. The first grant closes as an
-        error; the new one is taken under the same lock and cool-down check. False means no reload."""
-        nonlocal token
+        """A JS-check reload is a second request to Google: it needs its own grant, and it must go out at once (Google's
+        shell gives the reload only a short window: between 26 and 39 s, measured 2026-11-28). So the grant is already
+        held: the row took two before its page load. This makes NO budget call that can wait: the first grant closes as
+        an error and the spare becomes the open grant. The cool-down check (one `status` call) stays. False means no
+        reload: no spare is held, the row's grant is already closed, or the cool-down is active."""
+        nonlocal token, spare
         try:
             with sigterm_blocked():
-                if token is None or closed[0]:
+                if token is None or closed[0] or spare is None:
                     return False
                 closed[0] = True
                 old, token = token, None
+                new, spare = spare, None
                 if not finish(old, "error"):
                     close_ok[0] = False
                     stop_flag[0] = "fail"
-                    return False
-                new = take(job["job_id"], job["priority"])
-                if new is None:
-                    stop_flag[0] = "stop"
+                    if not finish(new, "error"):
+                        close_ok[0] = False
                     return False
                 try:
                     cooling = cooldown_active()
                 except BudgetError:
-                    finish(new, "error")
+                    if not finish(new, "error"):
+                        close_ok[0] = False
                     stop_flag[0] = "fail"
                     return False
                 if cooling:
-                    finish(new, "error")
+                    if not finish(new, "error"):
+                        close_ok[0] = False
                     stop_flag[0] = "stop"
                     return False
                 token = new
@@ -1143,7 +1199,7 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                 except OSError as e:
                     print(f"capture lock unavailable: {e}", file=out)
                     return EX_FAIL
-                with sigterm_blocked():   # a grant and its "open" flag change hands together
+                with sigterm_blocked():   # two grants and their "open" flag change hands together
                     try:
                         token = take(job["job_id"], job["priority"])
                     except BudgetError as e:
@@ -1153,8 +1209,22 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                         print("budget refused; job stopped, stays queued", file=out)
                         return EX_STOP
                     closed[0], close_ok[0] = False, True
-                try:   # a cool-down that started after the grant was queued: do not query. The budget has no "not run"
-                    cooling = cooldown_active()   # outcome, so the grant closes as `error` (it still counts as used).
+                    # The spare is taken before the page load: the JS-check reload then goes out at once, with no
+                    # budget wait between the shell and its reload. A refused or failed spare ends the row unqueried.
+                    try:
+                        spare = take(job["job_id"], job["priority"])
+                    except BudgetError as e:
+                        close("error")
+                        token = None
+                        print(f"budget error: {e}", file=out)
+                        return EX_FAIL
+                    if spare is None:
+                        close("error")
+                        token = None
+                        print("budget refused the second grant; no query sent; job stopped, stays queued", file=out)
+                        return EX_FAIL if not close_ok[0] else EX_STOP
+                try:   # a cool-down that started after the grants were queued: do not query. The budget has no "not run"
+                    cooling = cooldown_active()   # outcome, so both grants close as `error` (they still count as used).
                 except BudgetError as e:
                     close("error")
                     token = None
@@ -1163,8 +1233,8 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                 if cooling:
                     close("error")
                     token = None
-                    print("cool-down is active after the grant; no query sent; job stopped", file=out)
-                    return EX_STOP
+                    print("cool-down is active after the grants; no query sent; job stopped", file=out)
+                    return EX_FAIL if not close_ok[0] else EX_STOP
                 t0 = time.monotonic()
                 names = {"full": f"shots/{s}-run{run_no}/{pid}.full.png", "crop": f"shots/{s}-run{run_no}/{pid}.crop.png",
                          "html": f"raw/{s}-run{run_no}/{pid}.html"}
@@ -1173,6 +1243,7 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                 except Exception as e:  # any other error: an unscored row
                     row = failed_row(e, t0)
                 close(row["state"])   # no-op when capture_one already closed it
+                close_spare()   # and no spare outlives its row, whichever path the row took
                 row.update({"id": p["id"], "q": p["q"]})
                 by_surface[s] = [r for r in by_surface[s] if str(r.get("id")) != pid] + [row]
                 errs = []
@@ -1201,9 +1272,13 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                     return EX_FAIL
     except Terminated:
         print("SIGTERM: closing the open grant and stopping", file=out)
-        if token and not closed[0]:
-            closed[0] = True
-            finish(token, "error")
+        with sigterm_blocked():   # a second SIGTERM must not cut the cleanup short
+            if token and not closed[0]:
+                closed[0] = True
+                finish(token, "error")
+            if spare is not None:
+                old, spare = spare, None
+                finish(old, "error")
         return EX_FAIL
     return EX_FAIL if write_failed[0] else EX_OK
 
