@@ -5,7 +5,7 @@ Before anything else, read .claude/handoffs/grill-launch-brief.md for the active
 
 Do not re-explore the codebase or re-ask decisions already under ## Decisions.
 
-Working directory: ~/projects/zs-agent-business
+Working directory: ~/projects/braindead-business-plan
 Git branch: main
 
 Next action: Load the grilling skill, start the niche research subagent, then ask Round 1 (questions 1-6) in one message with a recommended answer for each.
