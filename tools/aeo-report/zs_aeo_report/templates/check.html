@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Visibility Check · Google</title>
+<meta name="description" content="Free AI Visibility Check: which businesses Google's AI answers named in two dated runs of the same searches.">
+<meta name="design-source" content="Test 1 report, research/09-opportunity-scan/tests/aeo-audit/src/build_report.py (tokens, fonts and components unchanged; Refero Styles: Origin, f153be24-603b-43bb-ba54-6eafaa4ffe60)">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+$tokens
+/* New for the check (C10). .glow holds the Test 1 seam inside the sheet width (Test 1 clipped it with overflow on the
+   sheet, which C10 removes). It must clip layout too, not only paint: a seam wider than the sheet makes Chrome shrink
+   the whole print to fit. Then the grid with one screenshot slot and the search rows in the idiom of .fix. A recorded
+   value in a mono label keeps its own case, as in .src, and normal spacing, so a long location label costs one line.
+   The search header sits on the bottom line of the column headers, as table.facts th does, and a column whose two
+   runs showed different location labels prints one .hl line per run; when both columns drifted the same way, the
+   .band above both column names prints them once, across both columns. */
+.glow{position:absolute;left:0;right:0;top:0;height:220px;overflow:hidden;pointer-events:none;z-index:0}
+.block{margin-bottom:9px}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.say{font-size:12px;line-height:1.35;color:#d8d8d8}
+.src{font-family:"Roboto Mono",monospace;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-top:4px}
+.src span{text-transform:none}
+.absent{font-size:12px;line-height:1.35;color:#d8d8d8;margin:0 0 6px}
+.absent .tag{margin-right:4px}
+.srow{display:grid;grid-template-columns:.85fr 1.3fr 1.3fr;gap:12px;padding:4px 0;border-top:1px solid var(--rule)}
+.srow.h{align-items:end;border-top:0;padding:0 0 2px;font-family:"Roboto Mono",monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.sq{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:15px;line-height:1.1;color:var(--heading)}
+.line{font-size:9.5px;line-height:1.32;color:var(--muted)}
+.line+.line{margin-top:2px}
+.srow.h [data-src],.tag [data-src]{text-transform:none;letter-spacing:0}
+.srow.h .hl{display:block}
+.srow.h .band{grid-column:2/4}
+.line b{font-weight:500;color:#e6e6e6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:9px}
+.shot img{display:block;width:100%;max-height:150px;object-fit:contain;object-position:left top;border-radius:8px;border:1px solid var(--edge)}
+table.facts{width:100%;border-collapse:collapse;font-size:9.5px;color:var(--muted)}
+table.facts th{font-family:"Roboto Mono",monospace;font-weight:400;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 6px 3px 0;vertical-align:bottom}
+table.facts td{padding:4px 6px 4px 0;border-top:1px solid var(--rule);vertical-align:top}
+table.facts td:first-child{color:var(--dim)}
+.next{font-size:12.5px;color:#d8d8d8}
+</style></head>
+<body><main class="sheet"><div class="glow"><div class="seam"></div></div><div class="in">
+<div class="top"><span>AI Visibility Check · Google</span><span class="chip">Free check · dated sample</span></div>
+<h1>How Google's AI answers see <em>$brand</em></h1>
+<div class="sub">$sub</div>
+<div class="block"></div>
+$lead
+$named
+<div class="grid">
+$facts
+$shot
+</div>
+$next
+</div>
+<div class="foot">$foot</div>
+</main></body></html>
