@@ -357,6 +357,14 @@ def _scrub(msg: str, *paths) -> str:
     return out
 
 
+def _no_duplicate_keys(pairs):
+    """json object hook: a key that appears twice is a malformed gate file (the last value would otherwise win)."""
+    keys = [k for k, _ in pairs]
+    if len(keys) != len(set(keys)):
+        raise ValueError("duplicate key")
+    return dict(pairs)
+
+
 def own_site_gate(root, today: date) -> tuple[bool, str]:
     """(on, reason) from <evidence root>/config/own-site-queue.json, shape {"enabled": true, "not_before": "YYYY-MM-DD"}.
     Fails closed: a missing, linked, unreadable or malformed file, enabled not exactly true, a missing or bad
@@ -370,7 +378,7 @@ def own_site_gate(root, today: date) -> tuple[bool, str]:
             return False, f"{rel} is absent"
         if not f.is_file():
             return False, f"{rel} is not a regular file"
-        doc = json.loads(f.read_text(encoding="utf-8"))
+        doc = json.loads(f.read_text(encoding="utf-8"), object_pairs_hook=_no_duplicate_keys)
     except (OSError, UnicodeDecodeError, ValueError):
         return False, f"{rel} is not readable JSON"
     if not isinstance(doc, dict):

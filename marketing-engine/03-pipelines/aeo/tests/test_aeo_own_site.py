@@ -138,7 +138,8 @@ class Gate(EvidenceCase):
                json.dumps({"enabled": 1, "not_before": "2026-12-01"}), json.dumps({"enabled": False, "not_before": "2026-12-01"}),
                json.dumps({"enabled": True}), json.dumps({"enabled": True, "not_before": None}),
                json.dumps({"enabled": True, "not_before": "2026-12-1"}), json.dumps({"enabled": True, "not_before": "2026-02-30"}),
-               json.dumps({"enabled": True, "not_before": "2026-12-01T00:00"}), json.dumps({"enabled": True, "not_before": 20261201})]
+               json.dumps({"enabled": True, "not_before": "2026-12-01T00:00"}), json.dumps({"enabled": True, "not_before": 20261201}),
+               '{"enabled": false, "enabled": true, "not_before": "2026-12-01"}']   # a repeated key: the last would win
         for content in bad:
             with self.subTest(content=content):
                 self.gate(content)
@@ -247,6 +248,11 @@ class Enqueue(EvidenceCase):
                                      "20 prompts, surfaces google_ai_mode, queries 20, grants 40 (2 per query), "
                                      "due 2026-12-09, runs 1"])
 
+    def test_a_now_without_a_zone_is_utc(self):
+        from aeo import cli
+        for text in ("2026-12-09T08:00:00", "2026-12-09T08:00:00Z", "2026-12-09T00:00:00-08:00"):
+            self.assertIsNotNone(cli._now(argparse.Namespace(now=text)).tzinfo, text)
+
     def test_cli_dry_run_and_bad_today(self):
         rc, out = self.cli("own-site-enqueue", "--dry-run", "--today", "2026-12-09")
         self.assertEqual(rc, 0, out)
@@ -254,6 +260,9 @@ class Enqueue(EvidenceCase):
         self.assertFalse((self.root / "queue" / "jobs.jsonl").exists())
         rc, out = self.cli("own-site-enqueue", "--dry-run", "--today", "2026-12-9")
         self.assertEqual(rc, 2, out)
+        rc, out = self.cli("own-site-enqueue", "--today", "2099-01-01")   # no clock override on a real enqueue
+        self.assertEqual(rc, 2, out)
+        self.assertFalse((self.root / "queue" / "jobs.jsonl").exists())
 
 
 class Import(EvidenceCase):

@@ -38,7 +38,7 @@ def register(parser) -> None:
     p = sub.add_parser("own-site-enqueue",
                        help="queue one own-site Google AI Mode job (20 prompts) when <evidence root>/config/own-site-queue.json allows it")
     p.add_argument("--dry-run", action="store_true", help="print the gate state and the action; write nothing")
-    p.add_argument("--today", help="Studio date YYYY-MM-DD (tests only; default: today in America/Los_Angeles)")
+    p.add_argument("--today", help="Studio date YYYY-MM-DD, with --dry-run only (default: today in America/Los_Angeles)")
     p.set_defaults(func=cmd_own_site_enqueue)
 
     p = sub.add_parser("gaps", help="rank prompts by visibility gap and public evidence; pick pages (17 first)")
@@ -104,7 +104,10 @@ def _out(args) -> Path:
 
 def _now(args) -> datetime:
     s = getattr(args, "now", None)
-    return datetime.fromisoformat(s.replace("Z", "+00:00")) if s else datetime.now(timezone.utc)
+    if not s:
+        return datetime.now(timezone.utc)
+    t = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)   # a time with no zone is UTC, never a naive compare
 
 
 def _write_jsonl(path: Path, rows: list[dict]) -> None:
@@ -202,6 +205,9 @@ def _live(args, out: Path, tracker, atomic_write_json) -> int:
 def cmd_own_site_enqueue(args) -> int:
     from aeo import tracker
     if args.today:
+        if not args.dry_run:                          # a real enqueue always uses the Studio clock: --today cannot open the gate
+            print("usage error: --today needs --dry-run", file=sys.stderr)
+            return 2
         today = tracker.strict_date(args.today)
         if today is None:
             print(f"usage error: --today must be YYYY-MM-DD, got {args.today!r}", file=sys.stderr)
