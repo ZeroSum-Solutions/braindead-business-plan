@@ -240,10 +240,10 @@ def _cell_dir(path, root):
     return p, parts[1]
 
 
-def check_out(path, root):
+def check_out(path):
     """The derived root, resolved. Refused: a symlink, a path inside git or with git redirected (evidence.check_root),
-    a path that is or sits inside a run folder (any parent holds manifest.json), a path under a runs/ folder of the
-    store, or a path that exists and is not a folder."""
+    a path that is or sits inside a run folder (any parent holds manifest.json), a path under a <scope>/<name>/runs
+    folder of any store (any case, any root), or a path that exists and is not a folder."""
     raw = _abs(path)
     if raw.is_symlink():
         raise DeriveError(f"--out {raw} is a symlink; refused")
@@ -254,12 +254,9 @@ def check_out(path, root):
     for q in (p, *p.parents):
         if (q / evidence.MANIFEST).exists():
             raise DeriveError(f"--out {p} is inside a run folder ({q} holds {evidence.MANIFEST}); refused")
-    try:
-        parts = p.relative_to(root).parts
-    except ValueError:
-        parts = ()
-    if len(parts) >= 3 and parts[0] in evidence.SCOPES and parts[2] == "runs":
-        raise DeriveError(f"--out {p} is under a runs/ folder of the evidence store; refused")
+    parts = [x.casefold() for x in p.parts]
+    if any(parts[i] in evidence.SCOPES and parts[i + 2] == "runs" for i in range(len(parts) - 2)):
+        raise DeriveError(f"--out {p} is under a runs/ folder of an evidence store; refused")
     if p.exists() and not p.is_dir():
         raise DeriveError(f"--out {p} exists and is not a folder")
     return p
@@ -340,6 +337,11 @@ def _str_list(v):
     return isinstance(v, list) and all(isinstance(x, str) for x in v)
 
 
+def _no_blanks(*values):
+    """True when every value, or every string inside a list value, holds a non-blank string."""
+    return all(v.strip() for x in values for v in (x if isinstance(x, list) else [x]))
+
+
 def load_subjects(cell_dir, cfg):
     """({slug: {brand, branded}}, [skipped slugs]). A file with no branded_prompts is homefacts only and skipped.
     Refused: a stem, `subject` or `cell` that does not match, a branded_prompts id that is not a branded prompt of this
@@ -377,12 +379,18 @@ def load_subjects(cell_dir, cfg):
                 or not _str_list(d.get("aliases", [])) or not _str_list(d.get("weak_aliases", []))
                 or not isinstance(comp, dict) or not all(isinstance(k, str) and _str_list(v) for k, v in comp.items())):
             raise DeriveError(f"{label}: Brand keys (name, domain, aliases, weak_aliases, competitors) are malformed")
+        if not _no_blanks(d["domain"], d.get("aliases", []), d.get("weak_aliases", []), list(comp), *comp.values()):
+            raise DeriveError(f"{label}: domain, aliases, weak_aliases, competitor names and competitor aliases "
+                              f"must not be blank")
         subjects[slug] = {"brand": load_brand(f), "branded": list(bp)}
     for p in cfg["prompts"]:
         if p["type"] == "branded":
             s = subjects.get(p["subject"])
             if s is None or p["id"] not in s["branded"]:
                 raise DeriveError(f"cell.json: branded prompt {p['id']} of {p['subject']} is in no subject file's branded_prompts")
+    for slug, s in sorted(subjects.items()):
+        if len(s["branded"]) != 2:
+            raise DeriveError(f"subjects/{slug}.json: needs exactly two branded prompts, found {len(s['branded'])}")
     if not subjects:
         raise DeriveError(f"{sdir}: no subject file with branded_prompts")
     return subjects, skipped
@@ -680,7 +688,7 @@ def _verify(run_dir):
 
 def run(args):
     root = evidence.root()
-    if args.run:
+    if args.run is not None:
         _verify(_abs(args.run))
         cell_dir, slug = _cell_dir(args.cell_dir, root)
         runs = [_abs(args.run)]
@@ -689,7 +697,7 @@ def run(args):
         runs = _find_job_runs(cell_dir, args.job)
         for r in runs:
             _verify(r)
-    out = check_out(args.out if args.out else cell_dir / "derived", root)
+    out = check_out(args.out if args.out is not None else cell_dir / "derived")
     cfg = load_cell(cell_dir, slug)
     subjects, skipped = load_subjects(cell_dir, cfg)
     for s in skipped:
@@ -718,6 +726,12 @@ def run(args):
     return 0
 
 
+def _path_arg(v):
+    if not v.strip():
+        raise argparse.ArgumentTypeError("path is empty")
+    return v
+
+
 def _job_arg(v):
     if not JOB_ID.fullmatch(v):
         raise argparse.ArgumentTypeError(f"bad job id {v!r}")
@@ -726,10 +740,10 @@ def _job_arg(v):
 
 def add_arguments(ap):
     src = ap.add_mutually_exclusive_group(required=True)
-    src.add_argument("--run", help="one sealed run folder: <cell dir>/runs/<date>/<run_id>")
+    src.add_argument("--run", type=_path_arg, help="one sealed run folder: <cell dir>/runs/<date>/<run_id>")
     src.add_argument("--job", type=_job_arg, help="a queue job id: every sealed run of it under <cell dir>/runs")
-    ap.add_argument("--cell-dir", required=True, help="<evidence root>/prospects/<cell> (cell.json, subjects/)")
-    ap.add_argument("--out", help="derived root; the tool adds <run_id>/ (default <cell dir>/derived)")
+    ap.add_argument("--cell-dir", required=True, type=_path_arg, help="<evidence root>/prospects/<cell> (cell.json, subjects/)")
+    ap.add_argument("--out", type=_path_arg, help="derived root; the tool adds <run_id>/ (default <cell dir>/derived)")
     ap.add_argument("--force", action="store_true", help="rebuild a derived run that exists (through staging)")
     ap.add_argument("--dry-run", action="store_true", help="print the plan and write nothing")
 

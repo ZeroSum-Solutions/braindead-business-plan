@@ -24,7 +24,8 @@ python3 -m zs_aeo.derive (--run <sealed run dir> | --job <job_id>) --cell-dir <c
 | `--dry-run` | Print the plan (target, job, run, capture dates, studio region, rows per subject and surface) and write nothing. |
 
 The evidence root comes from `ZS_AEO_EVIDENCE` (as for every `zs_aeo` command). Exit codes: **0** ok or skipped;
-**1** refusal or error (nothing written, staging removed); **2** usage (argparse).
+**1** refusal or error (nothing written, staging removed); **2** usage (argparse), including an empty or blank
+`--run`, `--cell-dir` or `--out`.
 
 `add_arguments(ap)` and `main(args)` follow the `queue.py` pair, so a later slice (ZAB-161b) can register `derive` in
 `cli.py` without a rewrite. This slice does not register it.
@@ -249,12 +250,16 @@ Every error line starts with `error:` on stderr and names the input and the reas
 - No `subjects/` folder; a subject file that is a symlink, not an object, or not JSON.
 - A subject file with `branded_prompts` whose `subject` is not its file stem, whose `cell` is not the cell id, whose
   ids are not distinct branded prompts of that subject, or whose Brand keys are malformed.
+- A subject file with `branded_prompts` that does not list exactly two prompt ids (rule 12 of the brief).
+- An empty or blank `domain`, alias, weak alias, competitor name or competitor alias. A blank alias would name that
+  competitor, or the subject, in every answer.
 - A branded prompt in cell.json that no subject file lists; no subject file with `branded_prompts`.
 - `config/studio.json` with a `studio_region` that is not a string.
 
 **--out and the target**
 - `--out` is a symlink, is inside git or git is redirected (`GIT_DIR`, `GIT_WORK_TREE`), is or sits inside a run
-  folder (it or a parent holds `manifest.json`), sits under a `runs/` folder of the store, or exists and is not a folder.
+  folder (it or a parent holds `manifest.json`), sits under a `<scope>/<name>/runs` folder of any evidence store (scope `clients` or `prospects`, any case, any root, so
+  `<root>/prospects/<cell>/RUNS/<date>` is refused), or exists and is not a folder.
 - The target is a symlink, or exists without `derive.json` and no `--force` is given.
 
 **--job**

@@ -7,6 +7,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import stat
 import tempfile
 import unittest
@@ -567,6 +568,65 @@ class Refusals(DeriveCase):
         self.assertEqual(code, 1)
         self.assertIn("is not <evidence root>/prospects/<cell>", err)
 
+    def test_blank_domain_or_alias_is_refused(self):
+        s = self.build()
+        sub = self.cell_dir / "subjects" / f"{BETA}.json"
+        beta = json.loads(sub.read_text())
+        cases = [
+            dict(beta, domain=""), dict(beta, domain="   "), dict(beta, aliases=[" "]), dict(beta, aliases=["Ok", ""]),
+            dict(beta, weak_aliases=[""]), dict(beta, competitors={"": []}), dict(beta, competitors={" ": ["x"]}),
+            dict(beta, competitors={"Pine Example Pottery": [" "]}), dict(beta, name="  "),
+        ]
+        for case in cases:
+            with self.subTest(case={k: case[k] for k in ("name", "domain", "aliases", "weak_aliases", "competitors")}):
+                sub.write_text(json.dumps(case))
+                self.assert_refused(s, "must not be blank" if case["name"].strip() else "Brand keys")
+        # a blank competitor alias would otherwise name that competitor in every answer
+        brand = derive.load_brand(FIX / "subjects" / f"{ALPHA}.json")
+        self.assertTrue(brand.domain)
+
+    def test_three_branded_ids_of_one_subject_are_refused(self):
+        s = self.build()
+        cj = json.loads((self.cell_dir / "cell.json").read_text())
+        cj["prompts"].append({"id": "b5", "type": "branded", "q": "Beta Placeholder Kiln parking", "subject": BETA})
+        (self.cell_dir / "cell.json").write_text(json.dumps(cj))
+        sub = self.cell_dir / "subjects" / f"{BETA}.json"
+        sub.write_text(json.dumps(dict(json.loads(sub.read_text()), branded_prompts=["b3", "b4", "b5"])))
+        self.assert_refused(s, "exactly two branded prompts")
+
+    def test_out_refuses_runs_tree_of_any_store_in_any_case(self):
+        s = self.build()
+        with tempfile.TemporaryDirectory() as other:
+            other = Path(other).resolve()
+            cases = [
+                s["cell_dir"] / "RUNS" / "2026-11-30",
+                s["cell_dir"] / "Runs" / "2026-11-30" / "derived",
+                self.root / "PROSPECTS" / "fixture-la-pottery" / "runs" / "2026-11-30",
+                other / "prospects" / "other-cell" / "runs" / "2026-11-30",
+                other / "clients" / "other-client" / "RUNS" / "2026-11-30" / "x",
+            ]
+            for out in cases:
+                with self.subTest(out=str(out)):
+                    self.assert_refused(s, "under a runs/ folder", "--out", out)
+            self.assertFalse(any(other.iterdir()), "a refusal created a folder in another store")
+            self.assertFalse(any(p.name.lower() == "runs" and p.name != "runs"
+                                 for p in s["cell_dir"].iterdir()), "a refusal created a runs-like folder")
+            # a folder that only looks like a runs path is fine: no scope and cell name before it
+            ok = other / "scratch" / "runs" / "derived"
+            self.run_ok(s, "--out", ok)
+            self.assertTrue((ok / s["run_id"] / "derive.json").is_file())
+
+    def test_empty_path_argument_exits_2(self):
+        s = self.build()
+        run, cell = s["run_dir"], s["cell_dir"]
+        for argv in (["--run", "", "--cell-dir", cell], ["--run", run, "--cell-dir", ""],
+                     ["--run", run, "--cell-dir", cell, "--out", ""], ["--run", "  ", "--cell-dir", cell],
+                     ["--job", "aeo-fixture0001", "--cell-dir", "", "--out", ""]):
+            with self.subTest(argv=[str(a) for a in argv]):
+                code, so, err = self.derive(*argv)
+                self.assertEqual(code, 2, so + err)
+        self.assertFalse((cell / "derived").exists())
+
     def test_usage_errors_exit_2(self):
         s = self.build()
         for argv in ([], ["--cell-dir", s["cell_dir"]], ["--run", s["run_dir"], "--job", "aeo-x", "--cell-dir", s["cell_dir"]],
@@ -632,6 +692,21 @@ class Writing(DeriveCase):
         self.assertEqual(code, 1)
         self.assertEqual(snapshot(self.target(s)), first, "a failed --force changed the derived run")
         self.assertEqual(sorted(p.name for p in root.iterdir()), [".lock", s["run_id"]])   # staging removed
+
+
+class Hosts(DeriveCase):
+    def test_new_files_link_only_example_hosts(self):
+        aeo = Path(derive.__file__).resolve().parent.parent
+        files = [aeo / "zs_aeo" / "derive.py", aeo / "DERIVE.md", Path(__file__).resolve(),
+                 *sorted(p for p in (FIX).rglob("*") if p.is_file() and "__pycache__" not in p.parts)]
+        rx = re.compile(r"https?://([^\s/?#\"'<>)\]\\]+)", re.I)
+        bad = []
+        for f in files:
+            for m in rx.finditer(f.read_text(errors="replace")):
+                host = m.group(1).rsplit("@", 1)[-1].split(":")[0].lower().rstrip(".")
+                if not host.endswith(".example"):
+                    bad.append(f"{f.relative_to(aeo)}: {m.group(0)}")
+        self.assertEqual(bad, [])
 
 
 class JobForm(DeriveCase):
