@@ -215,7 +215,8 @@ replaces the "case-insensitive" pin for answer text; `tag` stays case-insensitiv
    the subject's domain as a host, in any case: no word character, dot or hyphen before it, and no word character,
    hyphen or `.<word>` after it. So "notalpha-sample-clay.example Studio" is not the subject. A name that the subject's
    weak aliases match is not named: it goes to `named_review` with reason `weak_alias` and the same source and quote.
-9. **Interrupted import.** A target folder without `derive.json` is a refusal unless `--force` is given.
+9. **Interrupted import.** An empty target folder is a refusal unless `--force` is given. A target that is not derived
+   output is a refusal even with `--force` (see Refusals).
 10. **Name edges.** A hit from any finder is rejected when a combining mark (Unicode category M) touches the match:
     "Cafe" is not in "Cafe" plus U+0301. When a name starts or ends with a non-word character, the character beyond
     it must be whitespace, the text edge, or one of `. , ; : ! ? ( ) " '` or a curly quote: "C++" is in "Try C++ today."
@@ -260,14 +261,21 @@ Every error line starts with `error:` on stderr and names the input and the reas
 - `--out` is a symlink, is inside git or git is redirected (`GIT_DIR`, `GIT_WORK_TREE`), is or sits inside a run
   folder (it or a parent holds `manifest.json`), sits under a `<scope>/<name>/runs` folder of any evidence store (scope `clients` or `prospects`, any case, any root, so
   `<root>/prospects/<cell>/RUNS/<date>` is refused), or exists and is not a folder.
-- The target is a symlink, or exists without `derive.json` and no `--force` is given.
+- The target is a symlink or a file, or a folder that is not derived output: `--force` replaces only a real folder that
+  is empty or holds a `derive.json` with schema `zs.aeo.derive/1`. Any other target (a sealed run, a git checkout, a
+  folder with other files) is refused, with or without `--force`: `<target> is not derived output; move it by hand`.
+- The target is an empty folder and no `--force` is given (`exists without derive.json`, an interrupted import).
+- A target that holds `derive.json` and no `--force` is skipped only when that `derive.json` has this run's
+  `source_manifest_sha256` and every planned `<subject>/<surface>.json` is a real file there. Otherwise exit 1 and the
+  error names what is wrong; no byte or mtime changes.
 
 **--job**
 - No run of the job; two runs with the same `<job>-r<n>`; any matched run not clean (nothing is written for any run).
 
 **Not refusals**
 - A subject file with no `branded_prompts` (absent, null or []) is homefacts only: skipped, with a line on stdout.
-- `<out>/<run_id>/derive.json` exists and no `--force`: `<target>: exists, skipped`, exit 0, no byte or mtime changed.
+- `<out>/<run_id>/derive.json` exists, is this run's and is complete, and no `--force`: `<target>: exists, skipped`, exit
+  0, no byte or mtime changed.
 - A raw file in `raw/` whose name is not `<surface>-run<n>.json`: a warning, then ignored.
 - No job file: `job_id` is null, with a warning. Empty studio region in the run and in config: `""`, source `none`,
   with a warning.
@@ -277,12 +285,15 @@ Every error line starts with `error:` on stderr and names the input and the reas
 
 1. `evidence.root()`; `evidence.verify(run)` must be `[]` for every run.
 2. Check `--cell-dir` and `--out`; read and validate every input; build every file in memory.
-3. Skip each target that holds `derive.json` (no `--force`): this happens before any folder or lock is made.
+3. Check each target (`--force` or not) and skip each one that holds this run's complete `derive.json` (no `--force`):
+   this happens before any folder or lock is made.
 4. Create `--out` with `evidence.ensure_dir` (0700), take `evidence.dir_lock(<out>)`, and build each run in a staging
    folder beside its target (`.<run_id>.<random>.staging`): subject files first, `derive.json` last, every file synced.
-5. Rename each staging folder into place. With `--force`, the old target moves aside first and is removed only after
-   every run is in place; a failure puts the old targets back.
-6. Any failure removes every staging folder and exits 1.
+5. Rename each staging folder into place. With `--force`, the old target moves aside first (inside the same guarded
+   block as the rename). The derived root is synced, and only then are the old folders removed. A failure puts the old
+   targets back.
+6. Any failure removes every staging folder and exits 1. Ctrl-C (`KeyboardInterrupt`) does the same: it prints
+   `error: interrupted`, restores the old targets and exits 1.
 
 ## Fixture and tests
 

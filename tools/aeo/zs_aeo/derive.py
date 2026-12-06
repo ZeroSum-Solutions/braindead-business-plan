@@ -594,57 +594,86 @@ def _fill(staging, plan):
     _fsync(staging)
 
 
+def check_target(t):
+    """Refuse a target that this tool must not replace: a symlink, a file, or a folder that is neither empty nor a
+    derived run (a `derive.json` with schema zs.aeo.derive/1). A missing target is fine."""
+    if t.is_symlink():
+        raise DeriveError(f"{t} is a symlink; refused")
+    if not os.path.lexists(t):
+        return
+    if t.is_dir():
+        if not any(t.iterdir()):
+            return
+        dj = t / "derive.json"
+        if dj.is_file() and not dj.is_symlink():
+            try:
+                d = json.loads(dj.read_bytes())
+            except (OSError, ValueError):
+                d = None
+            if isinstance(d, dict) and d.get("schema") == SCHEMA:
+                return
+    raise DeriveError(f"{t} is not derived output; move it by hand")
+
+
+def check_skippable(plan):
+    """A derived run may be skipped only when it is this plan's: same source manifest hash, every planned file there."""
+    t = plan["target"]
+    d = json.loads((t / "derive.json").read_bytes())
+    if d.get("source_manifest_sha256") != plan["derive"]["source_manifest_sha256"]:
+        raise DeriveError(f"{t / 'derive.json'}: source_manifest_sha256 is not this run's; rerun with --force")
+    for f in plan["files"]:
+        rel = f"{f['subject']}/{f['surface']}.json"
+        if (t / rel).is_symlink() or not (t / rel).is_file():
+            raise DeriveError(f"{t}: {rel} is missing; rerun with --force")
+
+
+def _restore(t, st, old):
+    """Put one run back as it was: the new run (if already in place) returns to its staging folder, and the old target
+    (if it was moved aside) returns to its place."""
+    if os.path.lexists(t) and not os.path.lexists(st):
+        os.rename(t, st)
+    if old is not None and os.path.lexists(old) and not os.path.lexists(t):
+        os.rename(old, t)
+
+
 def commit(plans, out, force):
-    """Stage every run beside its target, then rename each into place under the lock of the derived root. A failure
-    removes every staging folder and puts back what was replaced. With --force the old target moves aside first and is
-    removed only after every run is in place."""
+    """Stage every run beside its target, then rename each into place under the lock of the derived root. A failure,
+    an interrupt included, removes every staging folder and puts back what was replaced. With --force the old target
+    moves aside first and is removed only after every run is in place and the root is synced."""
     evidence.ensure_dir(out)
-    done = []
     with evidence.dir_lock(out):
-        staged, swapped = [], []
+        staged = []   # [plan, staging folder, folder the old target moved to or None]
         try:
             for plan in plans:
                 t = plan["target"]
-                if t.is_symlink():
-                    raise DeriveError(f"{t} is a symlink; refused")
-                if not force and (t / "derive.json").exists():
-                    print(f"{t}: exists, skipped")
-                    continue
-                if not force and t.exists():
+                check_target(t)
+                if not force and os.path.lexists(t):
                     raise DeriveError(f"{t} exists without derive.json (an interrupted import?); rerun with --force")
                 st = Path(tempfile.mkdtemp(prefix=f".{plan['run_id']}.", suffix=".staging", dir=out))
-                staged.append((plan, st))
+                staged.append([plan, st, None])
                 _fill(st, plan)
-            for plan, st in staged:
-                t, old = plan["target"], None
-                if t.exists():
-                    old = out / f".{t.name}.{uuid.uuid4().hex[:8]}.old"
-                    os.rename(t, old)
-                try:
-                    os.rename(st, t)
-                except BaseException:
-                    if old is not None:
-                        os.rename(old, t)
-                    raise
-                swapped.append((plan, st, old))
+            for entry in staged:
+                plan, st, _ = entry
+                t = plan["target"]
+                if os.path.lexists(t):
+                    entry[2] = out / f".{t.name}.{uuid.uuid4().hex[:8]}.old"
+                    os.rename(t, entry[2])
+                os.rename(st, t)
+            _fsync(out)
         except BaseException:
-            for plan, st, old in reversed(swapped):
+            for plan, st, old in reversed(staged):
                 try:
-                    os.rename(plan["target"], st)
-                    if old is not None:
-                        os.rename(old, plan["target"])
+                    _restore(plan["target"], st, old)
                 except OSError as e:
                     warn(f"{plan['target']}: the earlier version was not put back ({e}); "
                          f"it is in {old if old is not None else 'no folder (the run was new)'}")
-            for _, st in staged:
+            for _, st, _ in staged:
                 _remove(st)
             raise
-        for plan, _, old in swapped:
+        for _, _, old in staged:
             if old is not None:
                 _remove(old)
-            done.append(plan)
-        _fsync(out)
-    return done
+    return [plan for plan, _, _ in staged]
 
 
 def _print_plan(plan):
@@ -709,15 +738,24 @@ def run(args):
         if any(p["derive"]["job_id"] != args.job for p in plans):
             raise DeriveError(f"a matched run's job file does not name job {args.job}")
         plans.sort(key=lambda p: p["derive"]["run_no"])
+    todo, skipped_plans = [], []
+    for p in plans:
+        t = p["target"]
+        check_target(t)
+        if not args.force and (t / "derive.json").exists():
+            check_skippable(p)
+            skipped_plans.append(p)
+        elif not args.force and os.path.lexists(t):
+            raise DeriveError(f"{t} exists without derive.json (an interrupted import?); rerun with --force")
+        else:
+            todo.append(p)
     if args.dry_run:
         for p in plans:
             _print_plan(p)
         print("dry run: nothing written")
         return 0
-    todo = [p for p in plans if args.force or not (p["target"] / "derive.json").exists()]
-    for p in plans:
-        if p not in todo:
-            print(f"{p['target']}: exists, skipped")   # before any lock or folder, so no byte or mtime changes
+    for p in skipped_plans:
+        print(f"{p['target']}: exists, skipped")   # before any lock or folder, so no byte or mtime changes
     written = commit(todo, out, args.force) if todo else []
     for p in written:
         d = p["derive"]
@@ -754,6 +792,8 @@ def main(args):
         return run(args)
     except (DeriveError, evidence.EvidenceError) as e:
         print(f"error: {e}", file=sys.stderr)
+    except KeyboardInterrupt:
+        print("error: interrupted", file=sys.stderr)
     except Exception as e:   # fail closed: a message and exit 1, never a half-written target
         print(f"error: {type(e).__name__}: {e}", file=sys.stderr)
     return 1

@@ -8,6 +8,7 @@ import io
 import json
 import os
 import re
+import shutil
 import stat
 import tempfile
 import unittest
@@ -676,6 +677,124 @@ class Writing(DeriveCase):
         self.assertIn("exists without derive.json", err)
         self.run_ok(s, "--force")
         self.assertTrue((partial / "derive.json").is_file())
+
+    def test_force_replaces_only_derived_output(self):
+        s = self.build()
+        self.run_ok(s)
+        t = self.target(s)
+        good = (t / "derive.json").read_bytes()
+
+        def reset(kind):
+            if t.is_dir():
+                shutil.rmtree(t)
+            else:
+                t.unlink()
+            evidence.ensure_dir(t)
+            if kind == "manifest":
+                (t / evidence.MANIFEST).write_text("{}")
+            elif kind == "git":
+                (t / ".git").mkdir()
+            elif kind == "foreign":
+                (t / "derive.json").write_text(json.dumps({"schema": "zs.other/1"}))
+            elif kind == "broken":
+                (t / "derive.json").write_text("{")
+            elif kind == "file":
+                t.rmdir()
+                t.write_text("not a folder")
+
+        for kind in ("manifest", "git", "foreign", "broken", "file"):
+            reset(kind)
+            before = snapshot(t) if t.is_dir() else t.read_bytes()
+            for extra in ((), ("--force",)):
+                with self.subTest(kind=kind, force=bool(extra)):
+                    code, so, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"], *extra)
+                    self.assertEqual(code, 1, so + err)
+                    self.assertIn("not derived output; move it by hand", err)
+                    self.assertEqual(snapshot(t) if t.is_dir() else t.read_bytes(), before)
+                    self.assertEqual([p.name for p in t.parent.iterdir() if p != t], [".lock"] if (t.parent / ".lock").exists() else [])
+        # an empty folder and a derived run (with extra files in it) are still replaced
+        reset("empty")
+        self.run_ok(s, "--force")
+        self.assertEqual((t / "derive.json").read_bytes(), good)
+        (t / "stray.txt").write_text("x")
+        self.run_ok(s, "--force")
+        self.assertFalse((t / "stray.txt").exists())
+        self.assertEqual((t / "derive.json").read_bytes(), good)
+
+    def test_skip_refuses_incomplete_or_symlinked_target(self):
+        s = self.build()
+        self.run_ok(s)
+        root = s["cell_dir"] / "derived"
+        t = self.target(s)
+        # a surface file missing after a partial restore
+        (t / ALPHA / f"{MODE}.json").unlink()
+        broken = snapshot(root)
+        code, so, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"])
+        self.assertEqual(code, 1, so + err)
+        self.assertIn(f"{ALPHA}/{MODE}.json", err)
+        self.assertNotIn("exists, skipped", so)
+        self.assertEqual(snapshot(root), broken, "a refusal changed a byte or an mtime")
+        self.run_ok(s, "--force")   # the repair
+        out, _ = self.run_ok(s)
+        self.assertIn("exists, skipped", out)
+        # a derive.json of another sealed manifest
+        d = json.loads((t / "derive.json").read_text())
+        (t / "derive.json").write_text(json.dumps(dict(d, source_manifest_sha256="0" * 64), indent=1) + "\n")
+        other = snapshot(root)
+        code, so, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"])
+        self.assertEqual(code, 1, so + err)
+        self.assertIn("source_manifest_sha256", err)
+        self.assertEqual(snapshot(root), other)
+        # a symlinked target, with and without --force
+        shutil.rmtree(t)
+        elsewhere = self.tmp / "elsewhere"
+        evidence.ensure_dir(elsewhere)
+        t.symlink_to(elsewhere, target_is_directory=True)
+        linked = snapshot(root)
+        for extra in ((), ("--force",)):
+            code, so, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"], *extra)
+            self.assertEqual(code, 1, so + err)
+            self.assertIn("symlink", err)
+            self.assertNotIn("exists, skipped", so)
+            self.assertEqual(snapshot(root), linked)
+        self.assertEqual(list(elsewhere.iterdir()), [])
+
+    def test_interrupt_during_force_publish_exits_1_and_restores(self):
+        s = self.build()
+        self.run_ok(s)
+        root = s["cell_dir"] / "derived"
+        first = snapshot(self.target(s))
+        real = os.rename
+
+        def at_publish(src, dst, *a, **k):   # Ctrl-C on the staging-to-target rename
+            if Path(src).name.endswith(".staging") and Path(dst).name == s["run_id"]:
+                raise KeyboardInterrupt
+            return real(src, dst, *a, **k)
+
+        def after_move_aside(src, dst, *a, **k):   # Ctrl-C right after the old target moved aside
+            real(src, dst, *a, **k)
+            if Path(dst).name.endswith(".old"):
+                raise KeyboardInterrupt
+
+        for name, hook in (("publish", at_publish), ("move-aside", after_move_aside)):
+            with self.subTest(at=name), mock.patch.object(derive.os, "rename", hook):
+                code, so, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"], "--force")
+            self.assertEqual(code, 1, so + err)
+            self.assertIn("error: interrupted", err)
+            self.assertEqual(snapshot(self.target(s)), first, "the old target did not come back unchanged")
+            self.assertEqual(sorted(p.name for p in root.iterdir()), [".lock", s["run_id"]])   # no .staging, no .old
+
+    def test_out_is_synced_before_old_folders_are_removed(self):
+        s = self.build()
+        self.run_ok(s)
+        root = (s["cell_dir"] / "derived").resolve()
+        events = []
+        real_sync, real_rm = derive._fsync, derive._remove
+        with mock.patch.object(derive, "_fsync", lambda p: (events.append(("sync", Path(p))), real_sync(p))[1]), \
+                mock.patch.object(derive, "_remove", lambda p: (events.append(("remove", Path(p))), real_rm(p))[1]):
+            self.run_ok(s, "--force")
+        kinds = [(k, p) for k, p in events if k == "sync" and p == root or k == "remove"]
+        self.assertEqual([k for k, _ in kinds], ["sync", "remove"], events)
 
     def test_failure_while_writing_removes_staging(self):
         s = self.build()
