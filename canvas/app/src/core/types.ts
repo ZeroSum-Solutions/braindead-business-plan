@@ -23,7 +23,7 @@ export interface Project {
   artboards: Artboard[];
   /** Board (Excalidraw) layout. Stored apart from the flow graph. */
   board: BoardState;
-  /** Flow (dependency) graph. Empty in C1; ZAB-24 fills it. */
+  /** Flow (dependency) graph. C1 writes no flow data; ZAB-24 fills it. A populated flow parses. */
   flow: FlowState;
   assets: Asset[];
   jobs: Job[];
