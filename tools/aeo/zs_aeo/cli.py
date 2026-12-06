@@ -8,7 +8,8 @@ import sys
 from . import compare as cmp
 from . import engines, evidence, indexcheck, outreach, retention, track
 from . import queue as jobqueue
-from .audit import audit_site, homefacts
+from .audit import RENDER_LIMIT, audit_site, homefacts
+from .render import CamoufoxRenderer
 from .http import Fetcher
 from .brand import load_brand
 from .uiimport import load_ui_rows
@@ -64,6 +65,9 @@ def main(argv=None):
                    help="also fetch the home page once per AI bot user agent (14 requests that claim to be GPTBot, Googlebot and others); only with the site owner's written consent")
     a.add_argument("--crawl-delay-max", type=_cap, default=30.0,
                    help="cap on the robots.txt Crawl-delay this audit honours, in seconds (default 30); a capped delay is a warning")
+    a.add_argument("--render", action="store_true",
+                   help="also render each live page in headless Camoufox and open its built-in views (tabs, expanders, view toggles, hover menus); the score still reads the raw HTML, and content that only appears after scripts run is reported as such, not as missing")
+    a.add_argument("--render-limit", type=int, default=RENDER_LIMIT, help="most pages to render (default %(default)s)")
     a.add_argument("--out", required=True)
     h = sub.add_parser("homefacts", help="home-page facts for one site: fetches robots.txt and the home page only", allow_abbrev=False)
     h.add_argument("--url", required=True)
@@ -108,12 +112,16 @@ def main(argv=None):
     brand = load_brand(args.brand) if args.cmd != "homefacts" else None  # homefacts needs no brand file
 
     if args.cmd == "audit":
-        res = audit_site(args.url or f"https://{brand.domain}", max_pages=args.max_pages, bot_probe=args.bot_probe, crawl_delay_max=args.crawl_delay_max, fetch=Fetcher(allow_private_origin=(args.url or f"https://{brand.domain}") if args.allow_private else None))
+        res = audit_site(args.url or f"https://{brand.domain}", max_pages=args.max_pages, bot_probe=args.bot_probe, crawl_delay_max=args.crawl_delay_max, fetch=Fetcher(allow_private_origin=(args.url or f"https://{brand.domain}") if args.allow_private else None),
+                         renderer=CamoufoxRenderer() if args.render else None, render_limit=max(1, args.render_limit))
         with open(args.out, "w") as f:
             json.dump(res, f, indent=1)
         print(f"{res['base']}: {res['score']}/100 ({res['grade']}); " + ", ".join(f"{k} {v['earned']}/{v['points']}" for k, v in res["categories"].items()))
         for w in res.get("warnings", []):
             print(f"  WARNING: {w}")
+        rd = res["rendering"]
+        if rd["requested"]:
+            print(f"  rendered {rd['pages_explored']} page(s); explored {len(rd['explored'])} view(s); not explored: {len(rd['not_explored'])}; only after scripts run: {', '.join(rd['rendered_only']) or 'none'}")
         for fx in res["top_fixes"][:5]:
             print(f"  fix (-{fx['points_lost']}): {fx['fix']}")
         if not res.get("pages_ok"):
