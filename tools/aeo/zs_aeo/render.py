@@ -85,7 +85,14 @@ class CamoufoxRenderer:
             except subprocess.TimeoutExpired:
                 pass
             group(signal.SIGKILL)
+            try:
+                proc.communicate(timeout=5)
+            except subprocess.TimeoutExpired:
+                pass
             raise RenderError(f"render exceeded {self.timeout}s")
+        except BaseException:
+            group(signal.SIGKILL)  # cancelled: never leave the browser running
+            raise
         if proc.returncode != 0:
             raise RenderError(f"render script exit {proc.returncode}: {(err or '').strip()[-200:]}")
         if len(out) > MAX_OUT:

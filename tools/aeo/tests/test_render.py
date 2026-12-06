@@ -127,6 +127,19 @@ class NotExplored(unittest.TestCase):
         self.assertEqual(res["score"], self.base()["score"])
 
 
+class Hardening(unittest.TestCase):
+    def test_bad_renderer_output_is_not_explored_not_a_crash(self):
+        for bad in ({"snapshots": [RENDERED], "explored": 5}, {"snapshots": [RENDERED], "explored": [object()] * 2, "not_explored": 3}):
+            res = audit_site("https://z.example", FakeFetch(BARE_FILES), renderer=lambda u, b=bad: b)
+            self.assertEqual(res["pages"]["https://z.example/"]["render"]["state"], "not_explored")
+            self.assertEqual(res["score"], audit_site("https://z.example", FakeFetch(BARE_FILES))["score"])
+
+    def test_zero_render_limit_is_refused_by_the_cli(self):
+        from zs_aeo import cli
+        with self.assertRaises(SystemExit):
+            cli.main(["audit", "--url", "https://z.example", "--render", "--render-limit", "0", "--out", "x.json"])
+
+
 class Merge(unittest.TestCase):
     def test_a_later_view_adds_content_but_never_replaces_page_facts(self):
         first = "<html><head><title>A fine long title for the page here</title></head><body><h1>One</h1></body></html>"

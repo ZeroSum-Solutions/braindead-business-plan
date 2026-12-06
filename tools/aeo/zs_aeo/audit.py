@@ -581,21 +581,23 @@ def explore_pages(pages: dict, states: dict, renderer, limit: int, judge, checks
             tried += 1
             try:
                 out = renderer(states[u]["final_url"])
-                snaps = [s for s in out.get("snapshots", []) if isinstance(s, str) and s.strip()]
+                snaps = [x for x in out.get("snapshots", []) if isinstance(x, str) and x.strip()]
                 info["not_explored"] = [str(x) for x in out.get("not_explored", [])]
                 if not snaps:
                     info["reason"] = "; ".join(info["not_explored"]) or "the renderer returned no page"
                     continue
                 an = analyze_snapshots(snaps)
+                done_info = dict(explored=[str(x) for x in out.get("explored", [])], rendered_only=_page_gain(p, an),
+                                 words_raw=p.get("words", 0), words_rendered=an["words"])
             except RenderError as e:
                 info["reason"] = str(e)
                 continue
-            except Exception as e:  # a renderer bug must not stop the audit
+            except Exception as e:  # a renderer bug or bad output must not stop the audit
+                info.pop("not_explored", None)
                 info["reason"] = f"renderer failed: {type(e).__name__}"
                 continue
             rendered[u] = {**{k: v for k, v in p.items() if k != "render"}, **an}
-            info.update(state="explored", explored=[str(x) for x in out.get("explored", [])],
-                        rendered_only=_page_gain(p, an), words_raw=p.get("words", 0), words_rendered=an["words"])
+            info.update(state="explored", **done_info)
     flagged = []
     if rendered:
         rchecks, _, _ = judge({u: (rendered.get(u) or {k: v for k, v in p.items() if k != "render"}) for u, p in pages.items()})

@@ -32,6 +32,16 @@ def _cap(text):
         raise argparse.ArgumentTypeError(str(e))
 
 
+def _pos(text):
+    try:
+        n = int(text)
+    except ValueError:
+        n = 0
+    if n < 1:
+        raise argparse.ArgumentTypeError("must be a whole number of 1 or more")
+    return n
+
+
 def _evidence(args):
     try:
         if args.action == "init":
@@ -67,7 +77,7 @@ def main(argv=None):
                    help="cap on the robots.txt Crawl-delay this audit honours, in seconds (default 30); a capped delay is a warning")
     a.add_argument("--render", action="store_true",
                    help="also render each live page in headless Camoufox and open its built-in views (tabs, expanders, view toggles, hover menus); the score still reads the raw HTML, and content that only appears after scripts run is reported as such, not as missing")
-    a.add_argument("--render-limit", type=int, default=RENDER_LIMIT, help="most pages to render (default %(default)s)")
+    a.add_argument("--render-limit", type=_pos, default=RENDER_LIMIT, help="most pages to render (default %(default)s)")
     a.add_argument("--out", required=True)
     h = sub.add_parser("homefacts", help="home-page facts for one site: fetches robots.txt and the home page only", allow_abbrev=False)
     h.add_argument("--url", required=True)
@@ -113,7 +123,7 @@ def main(argv=None):
 
     if args.cmd == "audit":
         res = audit_site(args.url or f"https://{brand.domain}", max_pages=args.max_pages, bot_probe=args.bot_probe, crawl_delay_max=args.crawl_delay_max, fetch=Fetcher(allow_private_origin=(args.url or f"https://{brand.domain}") if args.allow_private else None),
-                         renderer=CamoufoxRenderer() if args.render else None, render_limit=max(1, args.render_limit))
+                         renderer=CamoufoxRenderer() if args.render else None, render_limit=args.render_limit)
         with open(args.out, "w") as f:
             json.dump(res, f, indent=1)
         print(f"{res['base']}: {res['score']}/100 ({res['grade']}); " + ", ".join(f"{k} {v['earned']}/{v['points']}" for k, v in res["categories"].items()))
@@ -121,7 +131,7 @@ def main(argv=None):
             print(f"  WARNING: {w}")
         rd = res["rendering"]
         if rd["requested"]:
-            print(f"  rendered {rd['pages_explored']} page(s); explored {len(rd['explored'])} view(s); not explored: {len(rd['not_explored'])}; only after scripts run: {', '.join(rd['rendered_only']) or 'none'}")
+            print(f"  rendered {rd['pages_explored']} page(s); explored {len(rd['explored'])} view(s); pages not explored: {rd['pages_not_explored']}; controls not explored: {len(rd['not_explored'])}; only after scripts run: {', '.join(rd['rendered_only']) or 'none'}")
         for fx in res["top_fixes"][:5]:
             print(f"  fix (-{fx['points_lost']}): {fx['fix']}")
         if not res.get("pages_ok"):
