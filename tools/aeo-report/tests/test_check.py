@@ -360,6 +360,7 @@ class CheckTests(support.Case):
             run.read(rel)
         self.assertTrue(gates.png_ok(make_fixtures.png(2, 2)))
         self.assertFalse(gates.png_ok(b"GIF89a"))
+        self.assertFalse(gates.png_ok(make_fixtures.png(2, 2)[:-12]))   # truncated: no IEND chunk
 
     def test_two_run_gate_uses_captured_at_dates(self):
         # The one-day run sits in a folder dated 2026-12-04 and its derive capture_dates are correct (2026-12-01):

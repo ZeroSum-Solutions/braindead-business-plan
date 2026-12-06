@@ -103,8 +103,12 @@ def named_entry_ok(entry, raw_row, answer_ok, brand_rx):
     return f"named entry {name!r} has source {source!r}"
 
 
+PNG_IEND = b"\x00\x00\x00\x00IEND\xaeB`\x82"
+
+
 def png_ok(data):
-    return isinstance(data, (bytes, bytearray)) and data[:8] == PNG_MAGIC
+    """A PNG whose signature is right and whose last chunk is IEND: a truncated file is not a screenshot."""
+    return isinstance(data, (bytes, bytearray)) and data[:8] == PNG_MAGIC and bytes(data[-12:]) == PNG_IEND
 
 
 # ---- rows (No error rows) ----
