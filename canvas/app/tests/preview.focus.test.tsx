@@ -55,6 +55,16 @@ describe("focus and the live preview", () => {
     expect(iframeIds()).toEqual([]);
   });
 
+  it("clears focus on a click on empty board with the hand tool", async () => {
+    await openSeededApp();
+    mockExcalidraw.click(INSIDE.ad);
+    expect(iframeIds()).toEqual(["ab-ad"]);
+
+    mockExcalidraw.setTool("hand");
+    mockExcalidraw.click(INSIDE.empty);
+    expect(iframeIds()).toEqual([]);
+  });
+
   it("clears focus from the toolbar's Close preview button", async () => {
     await openSeededApp();
     mockExcalidraw.click(INSIDE.web);

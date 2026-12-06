@@ -167,6 +167,10 @@ export const mockExcalidraw = {
       );
     });
   },
+  /** Picks the active tool, as the toolbar does. */
+  setTool(type: string): void {
+    state.appState = { ...state.appState, activeTool: { type } };
+  },
   /** A drag that ends away from where it started (never a click). */
   drag(from: { x: number; y: number }, to: { x: number; y: number }): void {
     act(() => {

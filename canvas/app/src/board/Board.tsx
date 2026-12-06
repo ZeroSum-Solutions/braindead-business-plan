@@ -280,7 +280,8 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
 
   const handlePointerUp = useCallback<NonNullable<ExcalidrawProps["onPointerUp"]>>(
     (activeTool, state: PointerDownState) => {
-      if (activeTool.type !== "selection") return;
+      // The hand tool pans: a click that does not move still focuses or clears focus, as it does with selection.
+      if (activeTool.type !== "selection" && activeTool.type !== "hand") return;
       const zoom = viewportRef.current.zoom;
       const moved = Math.hypot(state.lastCoords.x - state.origin.x, state.lastCoords.y - state.origin.y) * zoom;
       if (state.drag.hasOccurred || moved > CLICK_SLOP_PX) return;
