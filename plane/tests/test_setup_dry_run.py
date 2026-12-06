@@ -93,6 +93,8 @@ class FakePlane:
     def page(self, rows, query, path):
         if self.plain_lists:
             return list(rows)
+        if getattr(self, "no_results_key", False):
+            return {"count": len(rows)}
         if self.repeat_cursor and path == "projects/":
             return {"results": list(rows), "next_page_results": True, "next_cursor": "same"}
         per = int(query.get("per_page", ["100"])[0])
@@ -312,6 +314,15 @@ class DryRunTests(SetupTestCase):
         r = self.dry()
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(r.stdout.splitlines()[-1], "0 changes")
+
+    def test_a_page_without_results_stops_instead_of_reading_as_empty(self):
+        self.fake.no_results_key = True
+        for args in ([str(self.spec_path)], [str(self.spec_path), "--dry-run"]):
+            r = self.run_script(*args)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("neither a list nor a page", r.stderr)
+            self.assertNotIn("Traceback", r.stderr)
+        self.assertEqual(self.fake.writes, [])
 
     def test_repeated_cursor_stops_with_error(self):
         self.fake.repeat_cursor = True

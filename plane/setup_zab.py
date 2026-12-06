@@ -67,7 +67,9 @@ class Plane:
             d = self.request("GET", path + sep + q)
             if isinstance(d, list):  # a plain list has no paging
                 return out + d
-            out += d.get("results", [])
+            if not isinstance(d, dict) or not isinstance(d.get("results"), list):
+                sys.exit("listing %s: Plane answered with neither a list nor a page with `results`" % path)
+            out += d["results"]
             if not d.get("next_page_results"):
                 return out
             cursor = d.get("next_cursor")
