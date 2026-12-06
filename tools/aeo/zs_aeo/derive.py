@@ -605,7 +605,9 @@ def check_target(t):
         if not any(t.iterdir()):
             return
         dj = t / "derive.json"
-        if dj.is_file() and not dj.is_symlink():
+        if (t / ".git").exists() or (t / evidence.MANIFEST).exists():
+            pass   # a checkout or a run folder, even with a derive.json in it
+        elif dj.is_file() and not dj.is_symlink():
             try:
                 d = json.loads(dj.read_bytes())
             except (OSError, ValueError):
@@ -623,7 +625,8 @@ def check_skippable(plan):
         raise DeriveError(f"{t / 'derive.json'}: source_manifest_sha256 is not this run's; rerun with --force")
     for f in plan["files"]:
         rel = f"{f['subject']}/{f['surface']}.json"
-        if (t / rel).is_symlink() or not (t / rel).is_file():
+        sub = t / f["subject"]
+        if sub.is_symlink() or not sub.is_dir() or (t / rel).is_symlink() or not (t / rel).is_file():
             raise DeriveError(f"{t}: {rel} is missing; rerun with --force")
 
 
@@ -637,16 +640,23 @@ def _restore(t, st, old):
 
 
 def commit(plans, out, force):
-    """Stage every run beside its target, then rename each into place under the lock of the derived root. A failure,
-    an interrupt included, removes every staging folder and puts back what was replaced. With --force the old target
-    moves aside first and is removed only after every run is in place and the root is synced."""
+    """Stage every run beside its target, then rename each into place under the lock of the derived root. Under the
+    lock each target is checked again: a complete run of the same source that another import wrote meanwhile is skipped.
+    A failure, an interrupt included, removes every staging folder and puts back what was replaced. With --force the
+    old target moves aside first and is removed only after every run is in place and the root is synced; an interrupt
+    after that point leaves the new runs whole and names the old folders left behind."""
     evidence.ensure_dir(out)
+    done = []
     with evidence.dir_lock(out):
         staged = []   # [plan, staging folder, folder the old target moved to or None]
         try:
             for plan in plans:
                 t = plan["target"]
                 check_target(t)
+                if not force and (t / "derive.json").exists():
+                    check_skippable(plan)
+                    print(f"{t}: exists, skipped")
+                    continue
                 if not force and os.path.lexists(t):
                     raise DeriveError(f"{t} exists without derive.json (an interrupted import?); rerun with --force")
                 st = Path(tempfile.mkdtemp(prefix=f".{plan['run_id']}.", suffix=".staging", dir=out))
@@ -669,11 +679,20 @@ def commit(plans, out, force):
                          f"it is in {old if old is not None else 'no folder (the run was new)'}")
             for _, st, _ in staged:
                 _remove(st)
+            for plan in plans:   # a staging folder made just before an interrupt is in no list yet; the lock is ours
+                for left in out.glob(f".{plan['run_id']}.*.staging"):
+                    _remove(left)
             raise
-        for _, _, old in staged:
-            if old is not None:
-                _remove(old)
-    return [plan for plan, _, _ in staged]
+        pending = [old for _, _, old in staged if old is not None]
+        try:
+            while pending:
+                _remove(pending[0])
+                pending.pop(0)
+        except KeyboardInterrupt:
+            warn("interrupted after the new runs were in place; old folders left behind: " + ", ".join(map(str, pending)))
+            raise
+        done = [plan for plan, _, _ in staged]
+    return done
 
 
 def _print_plan(plan):

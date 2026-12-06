@@ -796,6 +796,84 @@ class Writing(DeriveCase):
         kinds = [(k, p) for k, p in events if k == "sync" and p == root or k == "remove"]
         self.assertEqual([k for k, _ in kinds], ["sync", "remove"], events)
 
+    def test_derived_target_that_also_holds_a_checkout_or_run_is_not_replaced(self):
+        s = self.build()
+        self.run_ok(s)
+        t = self.target(s)
+        for name, make in ((".git", lambda p: p.mkdir()), (evidence.MANIFEST, lambda p: p.write_text("{}"))):
+            make(t / name)
+            before = snapshot(t)
+            for extra in ((), ("--force",)):
+                with self.subTest(name=name, force=bool(extra)):
+                    code, so, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"], *extra)
+                    self.assertEqual(code, 1, so + err)
+                    self.assertIn("not derived output; move it by hand", err)
+                    self.assertEqual(snapshot(t), before)
+            if (t / name).is_dir():
+                shutil.rmtree(t / name)
+            elif (t / name).exists():
+                (t / name).unlink()
+
+    def test_lost_race_to_another_import_skips_instead_of_refusing(self):
+        s = self.build()
+        real = derive.evidence.dir_lock
+        calls = []
+
+        def lock_after_other_import(out, *a, **k):   # the other import finishes between our check and our lock
+            if Path(out).name == "derived" and not calls:   # (verify also takes a lock, on the run folder)
+                calls.append(1)
+                self.run_ok(s)
+            return real(out, *a, **k)
+
+        with mock.patch.object(derive.evidence, "dir_lock", lock_after_other_import):
+            code, so, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"])
+        self.assertEqual(code, 0, so + err)
+        self.assertIn("exists, skipped", so)
+        self.assertEqual(sorted(p.name for p in (s["cell_dir"] / "derived").iterdir()), [".lock", s["run_id"]])
+
+    def test_skip_refuses_symlinked_subject_folder(self):
+        s = self.build()
+        self.run_ok(s)
+        t = self.target(s)
+        outside = self.tmp / "outside"
+        shutil.copytree(t / ALPHA, outside)
+        shutil.rmtree(t / ALPHA)
+        (t / ALPHA).symlink_to(outside, target_is_directory=True)
+        before = snapshot(t)
+        code, so, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"])
+        self.assertEqual(code, 1, so + err)
+        self.assertNotIn("exists, skipped", so)
+        self.assertEqual(snapshot(t), before)
+
+    def test_interrupt_while_staging_or_cleaning_up_leaves_nothing_behind(self):
+        s = self.build()
+        root = s["cell_dir"] / "derived"
+        real_mk, real_rm = derive.tempfile.mkdtemp, derive._remove
+
+        def mk_then_interrupt(*a, **k):   # Ctrl-C right after the staging folder exists
+            real_mk(*a, **k)
+            raise KeyboardInterrupt
+
+        with mock.patch.object(derive.tempfile, "mkdtemp", mk_then_interrupt):
+            code, so, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"])
+        self.assertEqual((code, "error: interrupted" in err), (1, True), so + err)
+        self.assertEqual([p.name for p in root.iterdir()], [".lock"])   # no .staging
+        self.run_ok(s)
+        first = snapshot(self.target(s))
+
+        def rm_interrupt(path):   # Ctrl-C while the old folder is removed, after the new run is in place
+            raise KeyboardInterrupt
+
+        with mock.patch.object(derive, "_remove", rm_interrupt):
+            code, so, err = self.derive("--run", s["run_dir"], "--cell-dir", s["cell_dir"], "--force")
+        self.assertEqual(code, 1, so + err)
+        self.assertIn("error: interrupted", err)
+        self.assertIn(".old", err)   # names the folder left behind
+        self.assertEqual({k: v[1] for k, v in snapshot(self.target(s)).items()}, {k: v[1] for k, v in first.items()})
+        for p in root.iterdir():
+            if p.name.endswith(".old"):
+                real_rm(p)
+
     def test_failure_while_writing_removes_staging(self):
         s = self.build()
         with mock.patch.object(derive.track, "save", side_effect=OSError("disk full (invented)")):

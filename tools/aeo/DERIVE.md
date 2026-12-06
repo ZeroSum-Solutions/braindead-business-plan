@@ -91,7 +91,7 @@ by `id`:
 | `captured_at`, `shot`, `crop`, `html`, `location_label` | Copied as is (`null` when the raw row has no such key). `shot`, `crop` and `html` are paths relative to the sealed run folder. |
 | `places` | `google.places(raw_row)`: `[{name, rating, reviews}]`, names stripped, malformed entries dropped. |
 | `named` | `[{name, source, tag, quote}]`, below. |
-| `named_review` | `[{name, source, quote, reason}]`, rule 5 and rule 8 below: candidates that are not named and not scored, for a person to look at. `reason` is `case` or `weak_alias`. `[]` when empty; every row carries it, error rows included. ZAB-144 reads `named` and `named_review`, not the scored `competitors` field. |
+| `named_review` | `[{name, source, quote, reason}]`, rule 5 and rule 8 below: candidates that are not in `named`, for a person to look at (the scored `competitors` field is not changed by them). `reason` is `case` or `weak_alias`. `[]` when empty; every row carries it, error rows included. ZAB-144 reads `named` and `named_review`, not the scored `competitors` field. |
 | `state` | The raw capture state, unchanged. |
 | `tag`, `url` | Only when the raw row has the key; copied unchanged. |
 
@@ -203,7 +203,8 @@ replaces the "case-insensitive" pin for answer text; `tag` stays case-insensitiv
    `{name, source: "answer", quote, reason: "case"}`; the quote follows the same verbatim rule as `named`. `named_review`
    is deduped on (name, reason). The scored `competitors` field is not changed: it stays case-insensitive and can
    disagree with `named`. A longer list name claims all its spans first, so "Amazon" inside "Amazon Handmade" is not a
-   second entry.
+   second entry. When a candidate qualifies for both review reasons (a weak alias matches it and it matches only in
+   another case), `weak_alias` is the reason recorded.
 6. **Competitor aliases.** A competitor found by one of its aliases is named by its canonical name (the key in
    `competitors`), as `citation.score_answer` counts it. The quote is the sentence that holds the alias, so it can lack
    the canonical name. A reader checks the quote against the sealed answer, never the name against the quote.
@@ -262,11 +263,11 @@ Every error line starts with `error:` on stderr and names the input and the reas
   folder (it or a parent holds `manifest.json`), sits under a `<scope>/<name>/runs` folder of any evidence store (scope `clients` or `prospects`, any case, any root, so
   `<root>/prospects/<cell>/RUNS/<date>` is refused), or exists and is not a folder.
 - The target is a symlink or a file, or a folder that is not derived output: `--force` replaces only a real folder that
-  is empty or holds a `derive.json` with schema `zs.aeo.derive/1`. Any other target (a sealed run, a git checkout, a
-  folder with other files) is refused, with or without `--force`: `<target> is not derived output; move it by hand`.
+  is empty or holds a `derive.json` with schema `zs.aeo.derive/1` and no `.git` and no `manifest.json`. Any other target
+  (a sealed run, a git checkout, even one that also holds a `derive.json`) is refused, with or without `--force`: `<target> is not derived output; move it by hand`.
 - The target is an empty folder and no `--force` is given (`exists without derive.json`, an interrupted import).
 - A target that holds `derive.json` and no `--force` is skipped only when that `derive.json` has this run's
-  `source_manifest_sha256` and every planned `<subject>/<surface>.json` is a real file there. Otherwise exit 1 and the
+  `source_manifest_sha256` and every planned `<subject>/<surface>.json` is a real file in a real folder there. Otherwise exit 1 and the
   error names what is wrong; no byte or mtime changes.
 
 **--job**
@@ -286,14 +287,16 @@ Every error line starts with `error:` on stderr and names the input and the reas
 1. `evidence.root()`; `evidence.verify(run)` must be `[]` for every run.
 2. Check `--cell-dir` and `--out`; read and validate every input; build every file in memory.
 3. Check each target (`--force` or not) and skip each one that holds this run's complete `derive.json` (no `--force`):
-   this happens before any folder or lock is made.
+   this happens before any folder or lock is made. Under the lock each target is checked once more, so a run that
+   another import wrote meanwhile is skipped, not refused.
 4. Create `--out` with `evidence.ensure_dir` (0700), take `evidence.dir_lock(<out>)`, and build each run in a staging
    folder beside its target (`.<run_id>.<random>.staging`): subject files first, `derive.json` last, every file synced.
 5. Rename each staging folder into place. With `--force`, the old target moves aside first (inside the same guarded
    block as the rename). The derived root is synced, and only then are the old folders removed. A failure puts the old
    targets back.
 6. Any failure removes every staging folder and exits 1. Ctrl-C (`KeyboardInterrupt`) does the same: it prints
-   `error: interrupted`, restores the old targets and exits 1.
+   `error: interrupted`, restores the old targets and exits 1. Once the root is synced the new runs are final: a Ctrl-C
+   while the old folders are removed leaves the new runs whole, exits 1 and names the `.old` folders left behind.
 
 ## Fixture and tests
 
