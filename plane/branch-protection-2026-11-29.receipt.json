@@ -1,0 +1,22 @@
+{
+  "what": "Branch protection on main of ZeroSum-Solutions/braindead-business-plan",
+  "decision": "Yes/no list item 33 (Devin, 2026-11-28): required checks only on main, no required review",
+  "applied_at": "2026-11-29T08:18:45Z",
+  "applied_by": "zab-master (agent session)",
+  "settings": {
+    "required_status_checks": {
+      "strict": false,
+      "contexts": ["aeo-tests", "Analyze (python)", "Analyze (javascript-typescript)", "Analyze (actions)"]
+    },
+    "enforce_admins": false,
+    "required_pull_request_reviews": null,
+    "restrictions": null
+  },
+  "why_these_checks": "All four run on every pull request (no paths filter): checked on the heads of PR 42, 44 and 45. Admins are not enforced, so docs, plans and notes still push straight to main.",
+  "not_yet": "canvas-tests is not required. It exists only on open PR 38 and its paths filter (canvas/**) means it never reports on a docs or AEO pull request, so requiring it would block those for good. Add it after PR 38 lands and its workflow reports on every pull request.",
+  "proof": [
+    "gh pr checks 42 --required: the four checks listed, all pass",
+    "this file was pushed straight to main after the protection was set"
+  ],
+  "undo": "gh api -X DELETE repos/ZeroSum-Solutions/braindead-business-plan/branches/main/protection"
+}

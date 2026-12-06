@@ -1,0 +1,7 @@
+corrected 4 shots: shot_001 cg_3d→ai_video, shot_002 cg_3d→ai_video, shot_005 cg_3d→ai_video and saved to memory
+Verdict: Mixed production: AI-generated video 79% + 3D render 21%; overlays: styled text, subtitles, title (composited in code / an editor); audio: voice + 7 sound effects; packaging: styled text ×3, text labels ×89, 4 sound effects land on text / sticker pops
+corrected 1 shots: shot_004 cg_3d→screen_capture and saved to memory
+Verdict: Mixed production: AI-generated video 79% + screen recording / screenshot 21%; overlays: styled text, subtitles, title (composited in code / an editor); real material used: screen recording (8.4s); audio: voice + 7 sound effects; packaging: styled text ×2, text labels ×29, 1 sound effects land on text / sticker pops
+merged 5/5 shots, 0 changed
+Verdict: Mixed production: AI-generated video 79% + screen recording / screenshot 21%; overlays: styled text, subtitles, title (composited in code / an editor); real material used: UI screenshot (8.4s); audio: voice + 7 sound effects; packaging: styled text ×2, text labels ×29, 1 sound effects land on text / sticker pops
+VLM: claude reviewed 5/5 shots by eye; merged into the verdict

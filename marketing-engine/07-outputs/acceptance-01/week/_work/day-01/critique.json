@@ -4,36 +4,36 @@
     "merged": {
       "accepted": [],
       "merged_by": "claude-opus-5-5",
-      "reason": "I kept the hook, fixed the house-rule gap so 'in public' lands in line two, cut the invented and overpromising lines and the Meagan appearance claim, and kept the question ending with tighter 35-second timing.",
+      "reason": "I kept the hook because no reviewer showed it is unsupported, and I applied the fixes that bring the sheet in line with the house rules and D05: the identity line, the niche wording, the jargon, Meagan's consent, the pacing and the caption.",
       "rejected": [
-        {
-          "finding": "f3",
-          "from": "carbon",
-          "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
-        },
-        {
-          "finding": "f3",
-          "from": "sol",
-          "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
-        },
         {
           "finding": "f2",
           "from": "carbon",
           "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
         },
         {
-          "finding": "f1",
+          "finding": "f4",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
+        },
+        {
+          "finding": "f3",
           "from": "carbon",
           "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
         },
         {
           "finding": "f5",
-          "from": "sol",
+          "from": "carbon",
           "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
         },
         {
           "finding": "f6",
-          "from": "sol",
+          "from": "carbon",
+          "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
+        },
+        {
+          "finding": "f7",
+          "from": "carbon",
           "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
         },
         {
@@ -42,39 +42,49 @@
           "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
         },
         {
-          "finding": "f6",
-          "from": "carbon",
+          "finding": "f9",
+          "from": "sol",
           "reason": "the merged text failed `engine script lint` (S15), so the linted draft stands"
         },
         {
           "finding": "f1",
           "from": "sol",
-          "reason": "The hook frames the one-video-a-day fact and adds no new fact, so it stays; the missing 'in public' is fixed in line two through carbon f3."
+          "reason": "The finding is about style, not a claim the FACTS fail to support, so the hook stays by rule; the new Alex and website shots now give concrete evidence."
         },
         {
           "finding": "f2",
           "from": "sol",
-          "reason": "The house rules require 'three friends building a company in public' and the FACTS' own Day 1 words in the first two lines, so 'aim' wording would break the rule."
+          "reason": "The house rules require the three-friends-in-public identity in the first two spoken lines; the merged line now also puts the company purpose there."
+        },
+        {
+          "finding": "f3",
+          "from": "sol",
+          "reason": "The house rules require the Day 1 FACTS wording 'a company that lets anyone build a business from nothing'."
         },
         {
           "finding": "f4",
           "from": "sol",
-          "reason": "Carbon f1 already removes the claim; the hedged line still talks about an appearance this cut never shows and that the rule limits to the one video she said yes to."
+          "reason": "Same issue fixed with carbon f4's wording, which keeps D05's 'not narrowed to one niche'."
+        },
+        {
+          "finding": "f5",
+          "from": "sol",
+          "reason": "The line before it, 'Last Tuesday we set our direction', frames it as a direction, and the posting check keeps the plan framing; the replacement would drop the thread."
+        },
+        {
+          "finding": "f6",
+          "from": "sol",
+          "reason": "About 2.7 words per second is normal short-form pace, and merging the two intro lines removed the repeated setup; the cuts were retimed under carbon f6."
         },
         {
           "finding": "f7",
           "from": "sol",
-          "reason": "The sheet records no specific code change or output to film, and plain b-roll of the build matches what the script now says viewers get."
+          "reason": "The two conditional endings are the day's ending type, and the posting check already keeps only one; 'back-end job' matches the offer line the viewer just heard."
         },
         {
-          "finding": "f4",
+          "finding": "f1",
           "from": "carbon",
-          "reason": "The team video once a week is now spoken in the script, so the on-screen text matches the voice; 'The whole build, every day' would bring back the overpromise sol f5 removed."
-        },
-        {
-          "finding": "f5",
-          "from": "carbon",
-          "reason": "The sheet's framing and checks keep every shot free of people, and putting a friend on camera adds a detail the sheet does not have."
+          "reason": "The finding is about vagueness, not a claim the FACTS fail to support, so the hook stays by rule; the following lines give 'back-end systems' its context."
         }
       ]
     },
@@ -82,217 +92,223 @@
       "carbon": {
         "claims_checked": [
           {
-            "claim": "Day 1 of 58: building a company that lets anyone build a business from nothing.",
-            "supported_by": "D16"
+            "claim": "Solo sellers need back-end systems too.",
+            "supported_by": "D05"
           },
           {
-            "claim": "We're three friends",
+            "claim": "We're three friends building a company in public, one video a day.",
             "supported_by": "none"
           },
           {
-            "claim": "building a company that lets anyone build a business from nothing",
-            "supported_by": "D16"
-          },
-          {
-            "claim": "We decided to build it in public, one video a day, for 58 days.",
-            "supported_by": "D16"
-          },
-          {
-            "claim": "Fifty-eight sounded long when we said it out loud.",
+            "claim": "It's a company that lets anyone build a business from nothing.",
             "supported_by": "none"
           },
           {
-            "claim": "Meagan doesn't want to be on camera.",
-            "supported_by": "D16"
+            "claim": "Last Tuesday we set our direction.",
+            "supported_by": "D05"
           },
           {
-            "claim": "So she's only in the first video and the last.",
-            "supported_by": "D16"
+            "claim": "Direction set 2026-11-17",
+            "supported_by": "D05"
           },
           {
-            "claim": "For you, that means the whole build, not just the good days.",
+            "claim": "One place to start a business and run it on AI.",
+            "supported_by": "D05"
+          },
+          {
+            "claim": "Canvas attached: marketing, video, websites",
+            "supported_by": "D05"
+          },
+          {
+            "claim": "It's for people who sell online on their own.",
+            "supported_by": "D05"
+          },
+          {
+            "claim": "We thought we'd have to pick one niche.",
             "supported_by": "none"
           },
           {
-            "claim": "For us, it means a video every day, whatever the day looks like.",
-            "supported_by": "D16"
+            "claim": "Alex said an online shop has the same shape, whatever it sells.",
+            "supported_by": "D05"
           },
           {
-            "claim": "Plus a team video once a week",
-            "supported_by": "D16"
-          },
-          {
-            "claim": "b-roll of the build",
-            "supported_by": "D16"
+            "claim": "So we plan to offer the websites we already build, plus the back-end systems.",
+            "supported_by": "D05"
           }
         ],
         "family": "google",
         "findings": [
           {
-            "fix": "So we're keeping the camera on the build itself.",
+            "fix": "Every online shop has the same shape, whether it sells products or a service.",
             "id": "f1",
-            "problem": "This is Day 1 (the first video), yet Cuts, Shots, and Check before posting explicitly forbid any person from appearing in frame. The speaker cannot truthfully tell Day 1 viewers that Meagan is in the first video when nobody appears on camera.",
-            "quote": "So she's only in the first video and the last.",
-            "severity": "block"
+            "problem": "The hook reads like a slide title rather than starting on a real moment. \"Back-end systems\" is vague to an everyday stranger in the first 3 seconds, and \"too\" implies a prior sentence the viewer never heard.",
+            "quote": "Solo sellers need back-end systems too.",
+            "severity": "warn"
           },
           {
-            "fix": "Most days it's b-roll of the build, plus a team video once a week when we meet.",
+            "fix": "We're three friends building a company in public that lets anyone build a business from nothing, one video a day.",
             "id": "f2",
-            "problem": "This detail is not in FACTS (D16). House rules require every fact and number to come from FACTS with no added details, and the speaker cannot say this as true unless it is grounded in the record.",
-            "quote": "Fifty-eight sounded long when we said it out loud.",
-            "severity": "block"
+            "problem": "House rules require saying both who is talking and what the company does (\"a company that lets anyone build a business from nothing\") within the first two spoken lines. Here, what the company does is pushed to line 3.",
+            "quote": "We're three friends building a company in public, one video a day.\nIt's a company that lets anyone build a business from nothing.",
+            "severity": "warn"
           },
           {
-            "fix": "We're three friends building a company in public, one video a day.\nWe're building a company that lets anyone build a business from nothing.",
+            "fix": "0:12 One workspace: marketing, video, websites",
             "id": "f3",
-            "problem": "Opening on the abstract line 'A daily record, not a launch.' over a static laptop screen does not start on a concrete moment or hook a stranger in 3 seconds, and it pushes 'in public' to line 3 instead of landing 'three friends building a company in public' within the first two spoken lines.",
-            "quote": "A daily record, not a launch.\nWe're three friends building a company that lets anyone build a business from nothing.",
+            "problem": "\"Canvas attached\" is internal jargon copied straight from the meeting notes. An everyday stranger will not know what a canvas is or what it is attached to, breaking the plain-speech house rule.",
+            "quote": "0:12 Canvas attached: marketing, video, websites",
             "severity": "warn"
           },
           {
-            "fix": "0:24 The whole build, every day",
+            "fix": "We didn't narrow down to one niche.",
             "id": "f4",
-            "problem": "This on-screen text introduces a separate fact from D16 that is never spoken in the script while the voiceover talks about showing the whole build, creating a reading-vs-listening split.",
-            "quote": "0:24 Plus a team video once a week",
+            "problem": "D05 says the direction is \"Not narrowed to one niche,\" not that the team previously thought they had to pick one. Adding an assumed backstory detail risks stating something not supported by the facts.",
+            "quote": "We thought we'd have to pick one niche.",
             "severity": "warn"
           },
           {
-            "fix": "0:07-0:15 desk shot of one of the other two friends opening the repo and working on the build, under 'We decided to build it in public...' and the cadence line. 0:15-0:24 close b-roll of real code or terminal output from the build, cutting every 3-4 seconds, under the two lines about staying focused on the build.",
+            "fix": "2. Wide shot of the three friends at the table, talking (only if Meagan said yes to Day 1 on camera; otherwise frame Devin and Alex only).",
             "id": "f5",
-            "problem": "Holding static shots of an empty desk and notebook for 8-9 seconds each with zero people in the entire 37-second video makes it hard for a stranger to connect with the three friends, and delays showing a developer real build work until 0:24.",
-            "quote": "0:07-0:16 wide shot of the desk with the open laptop and a notebook, no people in frame, under 'We decided to build it in public...' and 'Fifty-eight sounded long...'. 0:16-0:24 close shot of the notebook page beside the laptop, no people in frame, under the two spoken lines about who is on camera.",
+            "problem": "Meagan may appear on camera only in the first or last video and only in the one she explicitly said yes to. Neither the shot list nor \"Check before posting\" verifies her consent for Day 1.",
+            "quote": "2. Wide shot of the three friends at the Monday meeting table, talking.",
             "severity": "warn"
           },
           {
-            "fix": "Meagan does not appear on camera (no face, hands, or reflection) unless she agreed to be in Day 1; she is only named in speech.",
+            "fix": "0:20 medium shot on Alex at the table, under lines 7-8. 0:26 close-up of a website we already built on the laptop screen, under line 9. 0:32 wide shot of the table, under the ending question (question text).",
             "id": "f6",
-            "problem": "Banning 'voice clip' conflicts with a narrated video, and the house rule only restricts Meagan appearing on camera rather than the other two friends or the narrator's voice.",
-            "quote": "No person appears in any shot or cut: no face, hands, voice clip or reflection; Meagan is only named in speech.",
+            "problem": "Holding the same static wide shot for 20 straight seconds (half of a 40-second short) drags the pacing and gives a developer viewer nothing concrete to see during the offer line.",
+            "quote": "0:20 wide shot of the three friends at the table, under lines 7-9. 0:32 wide shot held, under the ending question (question text).",
+            "severity": "warn"
+          },
+          {
+            "fix": "So we plan to offer the websites we already build, plus tools for marketing, video, and the back-end systems behind them.",
+            "id": "f7",
+            "problem": "For both a stranger and a developer, \"the back-end systems\" alone feels abstract and hides the concrete work mentioned in D05 (marketing, video, websites, and back-end systems).",
+            "quote": "So we plan to offer the websites we already build, plus the back-end systems.",
             "severity": "nit"
           }
         ],
         "model": "gemini-4-neon-medium",
-        "verdict": "block"
+        "verdict": "revise"
       },
       "sol": {
         "claims_checked": [
           {
-            "claim": "Day 1 of 58",
-            "supported_by": "D16"
-          },
-          {
-            "claim": "A daily record, not a launch.",
+            "claim": "Solo sellers need back-end systems too.",
             "supported_by": "none"
           },
           {
-            "claim": "We're three friends",
+            "claim": "We're three friends building a company in public, one video a day.",
             "supported_by": "none"
           },
           {
-            "claim": "building a company that lets anyone build a business from nothing",
-            "supported_by": "D16"
-          },
-          {
-            "claim": "We decided to build it in public, one video a day, for 58 days.",
-            "supported_by": "D16"
-          },
-          {
-            "claim": "Fifty-eight sounded long when we said it out loud.",
+            "claim": "It's a company that lets anyone build a business from nothing.",
             "supported_by": "none"
           },
           {
-            "claim": "Meagan doesn't want to be on camera.",
-            "supported_by": "D16"
+            "claim": "Last Tuesday we set our direction.",
+            "supported_by": "D05"
           },
           {
-            "claim": "So she's only in the first video and the last.",
-            "supported_by": "D16"
+            "claim": "One place to start a business and run it on AI.",
+            "supported_by": "D05"
           },
           {
-            "claim": "For you, that means the whole build, not just the good days.",
+            "claim": "It's for people who sell online on their own.",
+            "supported_by": "D05"
+          },
+          {
+            "claim": "We thought we'd have to pick one niche.",
             "supported_by": "none"
           },
           {
-            "claim": "For us, it means a video every day, whatever the day looks like.",
-            "supported_by": "D16"
+            "claim": "Alex said an online shop has the same shape, whatever it sells.",
+            "supported_by": "D05"
           },
           {
-            "claim": "Plus a team video once a week",
-            "supported_by": "D16"
+            "claim": "So we plan to offer the websites we already build, plus the back-end systems.",
+            "supported_by": "D05"
           },
           {
-            "claim": "The first video goes out on Monday 2026-11-23 as planned.",
+            "claim": "Direction set 2026-11-17",
+            "supported_by": "D05"
+          },
+          {
+            "claim": "Canvas attached: marketing, video, websites",
+            "supported_by": "D05"
+          },
+          {
+            "claim": "Solo sellers need more than a website.",
             "supported_by": "none"
           },
           {
-            "claim": "We were late on day one",
-            "supported_by": "none"
-          },
-          {
-            "claim": "Three friends building a company in public, one video a day. Day 1 of 58.",
-            "supported_by": "D16 supports the public daily series and duration; none supports three friends"
-          },
-          {
-            "claim": "The cut contains no price, income, ranking or quantified business result.",
-            "supported_by": "none"
+            "claim": "Here is the direction we set.",
+            "supported_by": "D05"
           }
         ],
         "family": "openai",
         "findings": [
           {
-            "fix": "We're building a company in public, one video a day.",
+            "fix": "Alex said an online shop has the same shape, whatever it sells.",
             "id": "f1",
-            "problem": "An abstract label opens the video without a moment, person or concrete action. It also asserts that this is not a launch without evidence. Building in public is missing from the first two spoken lines.",
-            "quote": "A daily record, not a launch.",
+            "problem": "This opens on a general assertion, not the decision moment. 'Back-end systems' gives a stranger no concrete picture, and generic typing supplies no evidence of work.",
+            "quote": "Solo sellers need back-end systems too.",
             "severity": "warn"
           },
           {
-            "fix": "Our aim is to build a company that lets anyone build a business from nothing.",
+            "fix": "We’re planning one place for solo sellers to start a business and run it on AI.",
             "id": "f2",
-            "problem": "D16 supplies the company description but never establishes three friends. The house rules require that detail, so the supplied evidence and requirements cannot both be satisfied. The company description is supported as positioning, but this delivery can sound like a proven universal capability.",
-            "quote": "We're three friends building a company that lets anyone build a business from nothing.",
+            "problem": "D05 establishes neither the three friends nor the daily publishing commitment. The house rules request this identity, but do not supply factual evidence for it. The company purpose also arrives after the first two spoken lines.",
+            "quote": "We're three friends building a company in public, one video a day.",
+            "severity": "warn"
+          },
+          {
+            "fix": "Our direction is to help solo operators who sell products or services online.",
+            "id": "f3",
+            "problem": "This promises an unrestricted capability and outcome. D05 records a direction for solo operators, not a working service that enables anyone to build from nothing. The Day 1 wording in the house rules conflicts with the supplied evidence.",
+            "quote": "It's a company that lets anyone build a business from nothing.",
             "severity": "block"
           },
           {
-            "fix": "The plan is one video every day for 58 days.",
-            "id": "f3",
-            "problem": "Invents a conversation and a personal reaction. The speaker cannot be assumed to remember or feel this as true.",
-            "quote": "Fifty-eight sounded long when we said it out loud.",
-            "severity": "warn"
-          },
-          {
-            "fix": "The first and last videos are the only ones Meagan might appear in.",
+            "fix": "We decided against picking just one niche.",
             "id": "f4",
-            "problem": "States both appearances as definite. The house rules require her agreement to the specific appearance, and this cut contains no people at all. The audience hears about an appearance it never sees.",
-            "quote": "So she's only in the first video and the last.",
+            "problem": "D05 supports the decision against narrowing to one niche, but does not establish this earlier belief. The speaker cannot substantiate that personal history from the supplied facts.",
+            "quote": "We thought we'd have to pick one niche.",
             "severity": "warn"
           },
           {
-            "fix": "We'll share b-roll of the build and a team video once a week.",
+            "fix": "That’s the direction we chose.",
             "id": "f5",
-            "problem": "Daily posting does not establish complete coverage or a commitment to show setbacks. This promises more access than D16 supports.",
-            "quote": "For you, that means the whole build, not just the good days.",
+            "problem": "As a standalone line, this can sound like an available product. The evidence establishes a plan.",
+            "quote": "One place to start a business and run it on AI.",
             "severity": "warn"
           },
           {
-            "fix": "Which part of the build do you most want to see?",
+            "fix": "0:00–0:08 hook and planned purpose. 0:08–0:16 decision date and audience. 0:16–0:26 niche decision and planned offer. 0:26–0:40 ending question, with a natural pause.",
             "id": "f6",
-            "problem": "A reshoot does not prove a late post. Neither lateness nor the planned posting date is established by D16. The question itself is relevant and works without the unsupported setup.",
-            "quote": "We were late on day one, so which part of the build do you most want to see?",
+            "problem": "The cut schedule assigns roughly 86 spoken words before the question to 32 seconds. That requires a brisk delivery with little breathing room. The two introductory company descriptions also repeat the setup.",
+            "quote": "0:32 wide shot held, under the ending question (question text).",
             "severity": "warn"
           },
           {
-            "fix": "0:24-0:33 locked close shot of one real code change and its corresponding output, with all names hidden and no people or reflections in frame.",
+            "fix": "0:26 If you sell online alone, what do you still do by hand to keep it running?",
             "id": "f7",
-            "problem": "Scrolling code offers little evidence of real work. The repeated laptop and notebook shots are phone-filmable in one session, but give a stranger little reason to care about the people or a developer confidence that something changed.",
-            "quote": "0:24-0:33 close b-roll of the build code scrolling on the laptop screen, no people in frame",
+            "problem": "Both ending questions remain in the on-screen text. Neither requires proof that development has started, so the conditional branches add an unnecessary unresolved posting decision. 'Back-end job' also repeats the jargon.",
+            "quote": "0:32 If you sell online alone, which back-end job would you hand to AI first?",
             "severity": "warn"
           },
           {
-            "fix": "0:31-0:35 hold on the demonstrated output under: 'Which part of the build do you most want to see?'",
+            "fix": "4. Phone close-up of the existing canvas, held steady on readable marketing, video and website entries. Capture only entries that are actually present; hide names before filming.",
             "id": "f8",
-            "problem": "The cut sheet runs 37 seconds against a 35-second target. Repeated statements about daily posting consume time while the ending gets another nearly identical screen shot.",
-            "quote": "0:33-0:37 close shot of the laptop screen, under the ending question.",
+            "problem": "A canvas scroll demonstrates planning, but tiny text and generic typing will not show a developer what was actually decided. The shots are feasible on a phone in one session, provided the screen is readable and the meeting footage is newly captured rather than implied archival footage.",
+            "quote": "4. Close-up of the canvas on screen, slow scroll through marketing, video and websites.",
+            "severity": "warn"
+          },
+          {
+            "fix": "We plan to offer websites and back-end systems for solo sellers. Here is the direction we set.",
+            "id": "f9",
+            "problem": "The first sentence presents an unevidenced customer need as established fact. The supported point is what the team plans to offer.",
+            "quote": "Solo sellers need more than a website. Here is the direction we set.",
             "severity": "nit"
           }
         ],
@@ -307,58 +323,58 @@
     "day": 1,
     "ending_known": false,
     "ending_type": "question",
-    "event": "evt_73cc1d1c898db01a450e",
+    "event": "evt_69a7bee26d88d915a183",
     "evidence": [
       "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
     ],
     "format": "short",
     "pillar": "story",
-    "target_seconds": 35
+    "target_seconds": 40
   },
   "hook_change": null,
   "sections": {
-    "caption": "Three friends building a company in public, one video a day. Day 1 of 58.",
+    "caption": "Solo sellers need more than a website. Here is the direction we set.",
     "check_before_posting": [
-      "No person appears in any shot or cut: no face, hands, voice clip or reflection; Meagan is only named in speech.",
-      "No product, company, client or tester name is visible on the laptop screen, in the notebook or heard in the audio.",
-      "The screen line reads exactly 'Day 1 of 58: building a company that lets anyone build a business from nothing.' and no money promise appears anywhere.",
-      "Use ending A if the video posts on Monday 2026-11-23, ending B if it posts late or was reshot, and make the last on-screen text match the spoken question word for word."
+      "Pick ending A or B by what is true on posting day, and keep only that question in the voice and in the last on-screen text.",
+      "Confirm the canvas on screen shows no product name, client name or other business of a team member.",
+      "Confirm Alex is fine being named in speech.",
+      "Confirm the offer line still sounds like a plan, not a finished product."
     ],
-    "cuts": "0:00-0:07 close shot of the laptop screen showing the Day 1 of 58 line, under 'A daily record, not a launch.' and 'We're three friends building a company...'. 0:07-0:16 wide shot of the desk with the open laptop and a notebook, no people in frame, under 'We decided to build it in public...' and 'Fifty-eight sounded long...'. 0:16-0:24 close shot of the notebook page beside the laptop, no people in frame, under the two spoken lines about who is on camera. 0:24-0:33 close b-roll of the build code scrolling on the laptop screen, no people in frame, under 'For you, that means the whole build...' and 'For us, it means a video every day...'. 0:33-0:37 close shot of the laptop screen, under the ending question.",
+    "cuts": "0:00 close-up of the canvas on screen with hands typing at a laptop, under line 1 (hook text). 0:02 wide shot of the three friends at the Monday meeting table, under lines 2-3. 0:10 close-up of hands typing, under line 4 (date text). 0:12 close-up of the canvas on screen, slow scroll, under lines 5-6 (canvas text). 0:20 wide shot of the three friends at the table, under lines 7-9. 0:32 wide shot held, under the ending question (question text).",
     "endings": [
       {
         "label": "A",
-        "text": "Which part of the build do you most want to see?",
-        "when": "The first video goes out on Monday 2026-11-23 as planned."
+        "text": "If you sell online alone, which back-end job would you hand to AI first?",
+        "when": "We have started work on the back-end systems by the day the video posts."
       },
       {
         "label": "B",
-        "text": "We were late on day one, so which part of the build do you most want to see?",
-        "when": "The first video goes out late or has to be reshot."
+        "text": "If you sell online alone, which back-end job do you still do by hand?",
+        "when": "We have not started work on the back-end systems by the day the video posts."
       }
     ],
-    "first_line": "A daily record, not a launch.",
-    "onscreen_hook": "A daily record, not a launch.",
+    "first_line": "Solo sellers need back-end systems too.",
+    "onscreen_hook": "Solo sellers need back-end systems too.",
     "onscreen_text": [
-      "0:00 A daily record, not a launch",
-      "0:07 Day 1 of 58",
-      "0:16 First video and last video only",
-      "0:24 Plus a team video once a week",
-      "0:33 Which part of the build do you most want to see?"
+      "0:00 Solo sellers need back-end systems too.",
+      "0:10 Direction set 2026-11-17",
+      "0:12 Canvas attached: marketing, video, websites",
+      "0:32 If you sell online alone, which back-end job would you hand to AI first?",
+      "0:32 If you sell online alone, which back-end job do you still do by hand?"
     ],
-    "picture": "Close shot of a laptop screen showing the line 'Day 1 of 58: building a company that lets anyone build a business from nothing.'",
-    "script": "A daily record, not a launch. We're three friends building a company that lets anyone build a business from nothing. We decided to build it in public, one video a day, for 58 days. Fifty-eight sounded long when we said it out loud. Meagan doesn't want to be on camera. So she's only in the first video and the last. (beat) For you, that means the whole build, not just the good days. For us, it means a video every day, whatever the day looks like.",
+    "picture": "Close-up of the canvas on screen with hands typing at a laptop.",
+    "script": "Solo sellers need back-end systems too. We're three friends building a company in public, one video a day. It's a company that lets anyone build a business from nothing. Last Tuesday we set our direction. One place to start a business and run it on AI. It's for people who sell online on their own. We thought we'd have to pick one niche. Alex said an online shop has the same shape, whatever it sells. So we plan to offer the websites we already build, plus the back-end systems.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Vertical 9:16, steady, desk height, laptop screen readable; no people in frame.",
+      "framing": "Vertical, subject centered with room at the top for hook text; wide shots at table height, close-ups on the screen and hands.",
       "list": [
-        "Close shot of the laptop screen showing the Day 1 of 58 line",
-        "Wide shot of the desk with the open laptop and a notebook, no people in frame",
-        "Close shot of the notebook page beside the laptop, no people in frame",
-        "Close b-roll of the build code scrolling on the laptop screen, no people in frame",
-        "Close shot of the laptop screen to hold under the ending question"
+        "Close-up of the canvas on screen with hands typing at a laptop (first frame).",
+        "Wide shot of the three friends at the Monday meeting table, talking.",
+        "Close-up of hands typing, no client or product names visible.",
+        "Close-up of the canvas on screen, slow scroll through marketing, video and websites.",
+        "Wide shot of the three friends at the table, held for the ending question."
       ],
-      "location": "Wherever the team holds Monday's review, at the laptop."
+      "location": "The team's Monday meeting table with laptops and the canvas open on a screen."
     }
   }
 }

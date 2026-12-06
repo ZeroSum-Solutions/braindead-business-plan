@@ -1,0 +1,3368 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-0.50",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "live_action": 0.3,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry and promo-style lighting, stable perspective (3D render, possibly real promo footage)."
+   ],
+   "description": "Close-up of layered concrete wall being extruded under a printer gantry, sky behind; red arrow + 'FUTURE OF HOMEBUILDING' box fades in.",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on the physical object: a printed wall."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Close-up of layered concrete wall being extruded under a printer gantry, sky behind; red arrow + 'FUTURE OF HOMEBUILDING' box fades in.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Close-up of layered concrete wall being extruded under a printer gantry, sky behind; red arrow + 'FUTURE OF HOMEBUILDING' box fades in.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "FUTURE OF HOMEBUILDING"
+   ]
+  },
+  {
+   "id": "shot_002",
+   "time": "0.50-1.58",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "live_action": 0.3,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry and promo-style lighting, stable perspective (3D render, possibly real promo footage)."
+   ],
+   "description": "Printer head over a grey layered wall, trees and sky; push in.",
+   "narrative": {
+    "role": "hook",
+    "point": "Show the machine doing the thing."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Printer head over a grey layered wall, trees and sky; push in.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Printer head over a grey layered wall, trees and sky; push in.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "FUTURE OF HOMEBUILDING"
+   ]
+  },
+  {
+   "id": "shot_003",
+   "time": "1.58-2.79",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Aerial render of a neighbourhood of white and tan roofs.",
+   "narrative": {
+    "role": "hook",
+    "point": "Scale: an entire neighbourhood."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Aerial render of a neighbourhood of white and tan roofs.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Aerial render of a neighbourhood of white and tan roofs.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "FUTURE OF HOMEBUILDING"
+   ]
+  },
+  {
+   "id": "shot_004",
+   "time": "2.79-3.63",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Aerial render of a dense suburb; circular face inset of Kallaway top-left; small red label 'All those houses'.",
+   "narrative": {
+    "role": "context",
+    "point": "Scale proof: rows of houses."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Aerial render of a dense suburb; circular face inset of Kallaway top-left; small red label 'All those houses'.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Aerial render of a dense suburb; circular face inset of Kallaway top-left; small red label 'All those houses'.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "All those houses"
+   ]
+  },
+  {
+   "id": "shot_005",
+   "time": "3.63-6.17",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "live_action": 0.3,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry and promo-style lighting, stable perspective (3D render, possibly real promo footage)."
+   ],
+   "description": "Concrete boom pump printing a rounded beige house; label '3D PRINTING / AFFORDABLE HOMES' with red arrow; face inset.",
+   "narrative": {
+    "role": "context",
+    "point": "Name the technology and the benefit (affordable)."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Concrete boom pump printing a rounded beige house; label '3D PRINTING / AFFORDABLE HOMES' with red arrow; face inset.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Concrete boom pump printing a rounded beige house; label '3D PRINTING / AFFORDABLE HOMES' with red arrow; face inset.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "3D PRINTING",
+    "AFFORDABLE HOMES",
+    "were printed with those giant machines"
+   ]
+  },
+  {
+   "id": "shot_006",
+   "time": "6.17-6.80",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, big white glow word 'But' then 'this...'.",
+   "narrative": {
+    "role": "turn",
+    "point": "Rehook: 'but get this'."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "But",
+    "this..."
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night/dim, home studio set (shelves with lamps, window blinds, blue LED glow at desk level)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "low; shadows fall off to near black",
+     "rim_light": "warm orange edge from the set's practicals plus a vertical white LED tube behind right shoulder",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "vertical LED tube (right), small lamps on shelves, blue under-desk glow",
+     "color_temp": "mixed: warm skin, cool blue background",
+     "lighting_setup": "single soft key from front plus background practicals"
+    },
+    "grade": {
+     "color_grade": "dark, teal-blue shadows, warm skin, lifted contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "6.80-7.63",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "live_action": 0.3,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry and promo-style lighting, stable perspective (3D render, possibly real promo footage)."
+   ],
+   "description": "Aerial of printed grey walls with tiny workers.",
+   "narrative": {
+    "role": "info",
+    "point": "Show the printed walls on a real site."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Aerial of printed grey walls with tiny workers.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Aerial of printed grey walls with tiny workers.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "7.63-8.72",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "White clay-like dome house models rotating.",
+   "narrative": {
+    "role": "info",
+    "point": "Wild shapes only printing makes cheap."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: White clay-like dome house models rotating.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: White clay-like dome house models rotating.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "8.72-9.59",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Grid of many house models on white ground, camera pans.",
+   "narrative": {
+    "role": "proof",
+    "point": "Hundreds of designs."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Grid of many house models on white ground, camera pans.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Grid of many house models on white ground, camera pans.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "9.59-10.34",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "White dome homes cluster, slow push.",
+   "narrative": {
+    "role": "info",
+    "point": "Design freedom example."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: White dome homes cluster, slow push.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: White dome homes cluster, slow push.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "10.34-10.59",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Wood-ceiling open-plan interior render.",
+   "narrative": {
+    "role": "info",
+    "point": "Beautiful interiors, affordable."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Wood-ceiling open-plan interior render.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Wood-ceiling open-plan interior render.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_012",
+   "time": "10.59-10.84",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Warm kitchen interior render, two people at an island.",
+   "narrative": {
+    "role": "info",
+    "point": "Same."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Warm kitchen interior render, two people at an island.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Warm kitchen interior render, two people at an island.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_013",
+   "time": "10.84-11.22",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Porch with two people at a table, garden.",
+   "narrative": {
+    "role": "info",
+    "point": "Lifestyle render ('to build')."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Porch with two people at a table, garden.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Porch with two people at a table, garden.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_014",
+   "time": "11.22-12.01",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head; white words 'The... behind... this'.",
+   "narrative": {
+    "role": "context",
+    "point": "Setup for the company name."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "The",
+    "behind",
+    "this"
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night/dim, home studio set (shelves with lamps, window blinds, blue LED glow at desk level)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "low; shadows fall off to near black",
+     "rim_light": "warm orange edge from the set's practicals plus a vertical white LED tube behind right shoulder",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "vertical LED tube (right), small lamps on shelves, blue under-desk glow",
+     "color_temp": "mixed: warm skin, cool blue background",
+     "lighting_setup": "single soft key from front plus background practicals"
+    },
+    "grade": {
+     "color_grade": "dark, teal-blue shadows, warm skin, lifted contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_015",
+   "time": "12.01-13.14",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "live_action": 0.3,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry and promo-style lighting, stable perspective (3D render, possibly real promo footage)."
+   ],
+   "description": "Wide render of a printer building a grey house on a lawn; ICON logo pops in on 'Icon'.",
+   "narrative": {
+    "role": "context",
+    "point": "Name the company: ICON."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Wide render of a printer building a grey house on a lawn; ICON logo pops in on 'Icon'.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Wide render of a printer building a grey house on a lawn; ICON logo pops in on 'Icon'.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "ICON"
+   ]
+  },
+  {
+   "id": "shot_016",
+   "time": "13.14-13.85",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, gold caption 'And to build their homes,'.",
+   "narrative": {
+    "role": "context",
+    "point": "Lead into the two robots."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night/dim, home studio set (shelves with lamps, window blinds, blue LED glow at desk level)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "low; shadows fall off to near black",
+     "rim_light": "warm orange edge from the set's practicals plus a vertical white LED tube behind right shoulder",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "vertical LED tube (right), small lamps on shelves, blue under-desk glow",
+     "color_temp": "mixed: warm skin, cool blue background",
+     "lighting_setup": "single soft key from front plus background practicals"
+    },
+    "grade": {
+     "color_grade": "dark, teal-blue shadows, warm skin, lifted contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_017",
+   "time": "13.85-15.02",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.15,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: real camera footage (not the creator's own: licensed or press clip)."
+   ],
+   "description": "Man in dark hoodie sketching on a tablet in front of a whiteboard of robot concepts (company footage).",
+   "narrative": {
+    "role": "info",
+    "point": "Show the designers."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Man in dark hoodie sketching on a tablet in front of a whiteboard of robot concepts (company footage).",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Man in dark hoodie sketching on a tablet in front of a whiteboard of robot concepts (company footage).",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_018",
+   "time": "15.02-16.39",
+   "label_probs": {
+    "still_motion": 0.7,
+    "static_hold": 0.15,
+    "film_footage": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: static photo with slow push or pan, no independent motion inside the frame."
+   ],
+   "description": "Grid of technical robot concept sketches, slow zoom.",
+   "narrative": {
+    "role": "info",
+    "point": "Design process."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_019",
+   "time": "16.39-17.23",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "live_action": 0.3,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry and promo-style lighting, stable perspective (3D render, possibly real promo footage)."
+   ],
+   "description": "White Vulcan printer on a slab, ICON mark; huge white 'VULCAN' label.",
+   "narrative": {
+    "role": "info",
+    "point": "Robot 1: Vulcan."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: White Vulcan printer on a slab, ICON mark; huge white 'VULCAN' label.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: White Vulcan printer on a slab, ICON mark; huge white 'VULCAN' label.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "VULCAN"
+   ]
+  },
+  {
+   "id": "shot_020",
+   "time": "17.23-18.06",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Phoenix robot arm over a round concrete base, sky; huge white 'PHOENIX' label.",
+   "narrative": {
+    "role": "info",
+    "point": "Robot 2: Phoenix."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Phoenix robot arm over a round concrete base, sky; huge white 'PHOENIX' label.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Phoenix robot arm over a round concrete base, sky; huge white 'PHOENIX' label.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "PHOENIX"
+   ]
+  },
+  {
+   "id": "shot_021",
+   "time": "18.06-18.73",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, gold caption 'Now the Phoenix'.",
+   "narrative": {
+    "role": "info",
+    "point": "Hand-off to the feature."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night/dim, home studio set (shelves with lamps, window blinds, blue LED glow at desk level)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "low; shadows fall off to near black",
+     "rim_light": "warm orange edge from the set's practicals plus a vertical white LED tube behind right shoulder",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "vertical LED tube (right), small lamps on shelves, blue under-desk glow",
+     "color_temp": "mixed: warm skin, cool blue background",
+     "lighting_setup": "single soft key from front plus background practicals"
+    },
+    "grade": {
+     "color_grade": "dark, teal-blue shadows, warm skin, lifted contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_022",
+   "time": "18.73-20.02",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Truck carrying the printer along a road past hills; rounded 'o' logo plate.",
+   "narrative": {
+    "role": "info",
+    "point": "Mobility of the machine."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Truck carrying the printer along a road past hills; rounded 'o' logo plate.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Truck carrying the printer along a road past hills; rounded 'o' logo plate.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_023",
+   "time": "20.02-20.98",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Printer on a freshly graded lot, house walls behind.",
+   "narrative": {
+    "role": "info",
+    "point": "Foundation work."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Printer on a freshly graded lot, house walls behind.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Printer on a freshly graded lot, house walls behind.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_024",
+   "time": "20.98-21.90",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Multi-storey crane boom against clouds, push in.",
+   "narrative": {
+    "role": "info",
+    "point": "Multi-story crane."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Multi-storey crane boom against clouds, push in.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Multi-storey crane boom against clouds, push in.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_025",
+   "time": "21.90-23.07",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Close-up of robot arm joint and printed layers, sky.",
+   "narrative": {
+    "role": "proof",
+    "point": "Engineering detail."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Close-up of robot arm joint and printed layers, sky.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Close-up of robot arm joint and printed layers, sky.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_026",
+   "time": "23.07-23.98",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Phoenix arm laying a round foundation.",
+   "narrative": {
+    "role": "proof",
+    "point": "Lays a foundation."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Phoenix arm laying a round foundation.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Phoenix arm laying a round foundation.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_027",
+   "time": "23.98-25.11",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "live_action": 0.3,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry and promo-style lighting, stable perspective (3D render, possibly real promo footage)."
+   ],
+   "description": "Site shot of foundation with huge '24 HOURS' title.",
+   "narrative": {
+    "role": "proof",
+    "point": "Concrete number: 24 hours."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Site shot of foundation with huge '24 HOURS' title.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Site shot of foundation with huge '24 HOURS' title.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "24 HOURS"
+   ]
+  },
+  {
+   "id": "shot_028",
+   "time": "25.11-25.98",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head; white words 'But' then 'wild...'.",
+   "narrative": {
+    "role": "turn",
+    "point": "Rehook: 'but here's where it gets wild'."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "But",
+    "wild..."
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night/dim, home studio set (shelves with lamps, window blinds, blue LED glow at desk level)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "low; shadows fall off to near black",
+     "rim_light": "warm orange edge from the set's practicals plus a vertical white LED tube behind right shoulder",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "vertical LED tube (right), small lamps on shelves, blue under-desk glow",
+     "color_temp": "mixed: warm skin, cool blue background",
+     "lighting_setup": "single soft key from front plus background practicals"
+    },
+    "grade": {
+     "color_grade": "dark, teal-blue shadows, warm skin, lifted contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_029",
+   "time": "25.98-29.32",
+   "label_probs": {
+    "code_render": 0.75,
+    "static_hold": 0.15,
+    "still_motion": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: motion-graphic card composited in an editor."
+   ],
+   "description": "Black screen, ICON logo, then glowing ring animation resolving into the word 'Vitruvius'.",
+   "narrative": {
+    "role": "info",
+    "point": "Second product: Vitruvius AI architect."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Vitruvius"
+   ]
+  },
+  {
+   "id": "shot_030",
+   "time": "29.32-30.49",
+   "label_probs": {
+    "screen_capture": 0.88,
+    "still_motion": 0.07,
+    "code_render": 0.05
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: flat UI / tweet / ticket page with real interface elements."
+   ],
+   "description": "Dark UI with a search box typing 'mid century modern home'; result thumbnail loads.",
+   "narrative": {
+    "role": "info",
+    "point": "How you use it: type a prompt."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_031",
+   "time": "30.49-30.95",
+   "label_probs": {
+    "still_motion": 0.55,
+    "ai_video": 0.35,
+    "cg_3d": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: AI-generated archviz still (Vitruvius output) with slow push; vendor watermark visible."
+   ],
+   "description": "AI-generated mid-century house exterior in forest, ICON / VITRUVIUS.AI watermark.",
+   "narrative": {
+    "role": "proof",
+    "point": "Output of the prompt."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: AI-generated mid-century house exterior in forest, ICON / VITRUVIUS.AI watermark.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: AI-generated mid-century house exterior in forest, ICON / VITRUVIUS.AI watermark.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_032",
+   "time": "30.95-31.78",
+   "label_probs": {
+    "still_motion": 0.55,
+    "ai_video": 0.35,
+    "cg_3d": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: AI-generated archviz still (Vitruvius output) with slow push; vendor watermark visible."
+   ],
+   "description": "AI-generated wood-and-glass living room, watermark.",
+   "narrative": {
+    "role": "proof",
+    "point": "Output."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: AI-generated wood-and-glass living room, watermark.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: AI-generated wood-and-glass living room, watermark.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_033",
+   "time": "31.78-32.28",
+   "label_probs": {
+    "still_motion": 0.55,
+    "ai_video": 0.35,
+    "cg_3d": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: AI-generated archviz still (Vitruvius output) with slow push; vendor watermark visible."
+   ],
+   "description": "AI-generated interior with wood cabinets and glass door, push.",
+   "narrative": {
+    "role": "proof",
+    "point": "Output."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: AI-generated interior with wood cabinets and glass door, push.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: AI-generated interior with wood cabinets and glass door, push.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_034",
+   "time": "32.28-32.78",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head, gold caption 'and it helps you'.",
+   "narrative": {
+    "role": "info",
+    "point": "Bridge to custom build."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night/dim, home studio set (shelves with lamps, window blinds, blue LED glow at desk level)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "low; shadows fall off to near black",
+     "rim_light": "warm orange edge from the set's practicals plus a vertical white LED tube behind right shoulder",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "vertical LED tube (right), small lamps on shelves, blue under-desk glow",
+     "color_temp": "mixed: warm skin, cool blue background",
+     "lighting_setup": "single soft key from front plus background practicals"
+    },
+    "grade": {
+     "color_grade": "dark, teal-blue shadows, warm skin, lifted contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_035",
+   "time": "32.78-36.24",
+   "label_probs": {
+    "screen_capture": 0.88,
+    "still_motion": 0.07,
+    "code_render": 0.05
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: flat UI / tweet / ticket page with real interface elements."
+   ],
+   "description": "Curved modern house renders zooming out into a mosaic of hundreds of thumbnails.",
+   "narrative": {
+    "role": "proof",
+    "point": "Hundreds of unique designs."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_036",
+   "time": "36.24-37.25",
+   "label_probs": {
+    "screen_capture": 0.88,
+    "still_motion": 0.07,
+    "code_render": 0.05
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: flat UI / tweet / ticket page with real interface elements."
+   ],
+   "description": "Vitruvius UI grid of design cards, scrolling.",
+   "narrative": {
+    "role": "proof",
+    "point": "Catalogue in the product."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "3D Printed Modern Hobbit Hole"
+   ]
+  },
+  {
+   "id": "shot_037",
+   "time": "37.25-38.33",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Library of models on white morphing into a coloured floor plan.",
+   "narrative": {
+    "role": "proof",
+    "point": "Customisation nearly endless."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Library of models on white morphing into a coloured floor plan.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Library of models on white morphing into a coloured floor plan.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_038",
+   "time": "38.33-40.21",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head; white words 'But why all matters...'.",
+   "narrative": {
+    "role": "turn",
+    "point": "Rehook: 'but here's why this all really matters'."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "But",
+    "why",
+    "all",
+    "matters..."
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night/dim, home studio set (shelves with lamps, window blinds, blue LED glow at desk level)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "low; shadows fall off to near black",
+     "rim_light": "warm orange edge from the set's practicals plus a vertical white LED tube behind right shoulder",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "vertical LED tube (right), small lamps on shelves, blue under-desk glow",
+     "color_temp": "mixed: warm skin, cool blue background",
+     "lighting_setup": "single soft key from front plus background practicals"
+    },
+    "grade": {
+     "color_grade": "dark, teal-blue shadows, warm skin, lifted contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_039",
+   "time": "40.21-41.21",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Aerial render of a planned community with roads and greenery.",
+   "narrative": {
+    "role": "info",
+    "point": "Companies like Icon at scale."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Aerial render of a planned community with roads and greenery.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Aerial render of a planned community with roads and greenery.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_040",
+   "time": "41.21-42.00",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.15,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: real camera footage (not the creator's own: licensed or press clip)."
+   ],
+   "description": "Row of tents under a utility pole in an encampment (real photo / footage).",
+   "narrative": {
+    "role": "info",
+    "point": "Housing crisis stake."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Row of tents under a utility pole in an encampment (real photo / footage).",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Row of tents under a utility pole in an encampment (real photo / footage).",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_041",
+   "time": "42.00-43.00",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.15,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: real camera footage (not the creator's own: licensed or press clip)."
+   ],
+   "description": "Dense informal settlement along a river, sunny.",
+   "narrative": {
+    "role": "info",
+    "point": "Housing crisis stake."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Dense informal settlement along a river, sunny.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Dense informal settlement along a river, sunny.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_042",
+   "time": "43.00-44.42",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head; white words 'construction costs'.",
+   "narrative": {
+    "role": "info",
+    "point": "Bridge to the cost claim."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "construction",
+    "costs"
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night/dim, home studio set (shelves with lamps, window blinds, blue LED glow at desk level)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "low; shadows fall off to near black",
+     "rim_light": "warm orange edge from the set's practicals plus a vertical white LED tube behind right shoulder",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "vertical LED tube (right), small lamps on shelves, blue under-desk glow",
+     "color_temp": "mixed: warm skin, cool blue background",
+     "lighting_setup": "single soft key from front plus background practicals"
+    },
+    "grade": {
+     "color_grade": "dark, teal-blue shadows, warm skin, lifted contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_043",
+   "time": "44.42-45.42",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "live_action": 0.3,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry and promo-style lighting, stable perspective (3D render, possibly real promo footage)."
+   ],
+   "description": "Printer nozzle against sky; huge '$25' wipes in.",
+   "narrative": {
+    "role": "proof",
+    "point": "The number: $25 per square foot."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Printer nozzle against sky; huge '$25' wipes in.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Printer nozzle against sky; huge '$25' wipes in.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "$25/FT2"
+   ]
+  },
+  {
+   "id": "shot_044",
+   "time": "45.42-46.80",
+   "label_probs": {
+    "cg_3d": 0.6,
+    "live_action": 0.3,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry and promo-style lighting, stable perspective (3D render, possibly real promo footage)."
+   ],
+   "description": "Nozzle extruding a wall; '$25/FT2' label.",
+   "narrative": {
+    "role": "proof",
+    "point": "Same number held."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Nozzle extruding a wall; '$25/FT2' label.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Nozzle extruding a wall; '$25/FT2' label.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "$25/FT2"
+   ]
+  },
+  {
+   "id": "shot_045",
+   "time": "46.80-48.97",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head; big '8X LOWER' then white script 'California'.",
+   "narrative": {
+    "role": "proof",
+    "point": "Compare to California: 8x lower."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "8",
+    "8X LOWER",
+    "California"
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night/dim, home studio set (shelves with lamps, window blinds, blue LED glow at desk level)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "low; shadows fall off to near black",
+     "rim_light": "warm orange edge from the set's practicals plus a vertical white LED tube behind right shoulder",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "vertical LED tube (right), small lamps on shelves, blue under-desk glow",
+     "color_temp": "mixed: warm skin, cool blue background",
+     "lighting_setup": "single soft key from front plus background practicals"
+    },
+    "grade": {
+     "color_grade": "dark, teal-blue shadows, warm skin, lifted contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_046",
+   "time": "48.97-49.63",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Brown curved house with wooden roof on a lawn, push.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Design concepts on screen."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Brown curved house with wooden roof on a lawn, push.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Brown curved house with wooden roof on a lawn, push.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_047",
+   "time": "49.63-50.30",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Aerial villa with pool and solar roof.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Design concepts."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Aerial villa with pool and solar roof.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Aerial villa with pool and solar roof.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_048",
+   "time": "50.30-50.97",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "White interior with shelves and wall cavity.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Design concepts."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: White interior with shelves and wall cavity.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: White interior with shelves and wall cavity.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_049",
+   "time": "50.97-51.63",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Modern flat-roof house with louvres and garden; caption '$99,000'.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Price payoff: under $99,000."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Modern flat-roof house with louvres and garden; caption '$99,000'.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Modern flat-roof house with louvres and garden; caption '$99,000'.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "$99,000"
+   ]
+  },
+  {
+   "id": "shot_050",
+   "time": "51.63-52.30",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "White ribbed-wall house with child and dog (designer credit visible).",
+   "narrative": {
+    "role": "payoff",
+    "point": "Design concepts."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: White ribbed-wall house with child and dog (designer credit visible).",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: White ribbed-wall house with child and dog (designer credit visible).",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_051",
+   "time": "52.30-52.93",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Desert village render with pools and terracotta houses.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Design concepts."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Desert village render with pools and terracotta houses.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Desert village render with pools and terracotta houses.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_052",
+   "time": "52.93-53.72",
+   "label_probs": {
+    "live_action": 0.96,
+    "avatar": 0.02,
+    "ai_video": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-frame talking head: Kallaway on camera, real optical depth of field, natural skin and hand motion; no generative artefacts. Fabricated 'AI video' label from the tool is wrong."
+   ],
+   "description": "Full-frame talking head; white words 'and ... thing', finger raised.",
+   "narrative": {
+    "role": "turn",
+    "point": "Rehook: 'and one more thing'."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to lens, brows raised on stress words, mouth wide on emphasis",
+    "body": "head tilts and small nods, one or both hands gesturing at chest height, leans toward camera on the rehook word",
+    "arc": [],
+    "voice": "fast, upbeat explainer, pitch rises on the stress word",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "Eyes locked on the lens, eyebrows lift on the stress word, hands gesture at chest height, small lean-in."
+   },
+   "overlay_text": [
+    "and",
+    "thing"
+   ],
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and chest)",
+     "camera_angle": "eye level",
+     "composition": "centred, head at top third of the cropped half; lower half of the frame is the subtitle zone; vertical 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed mount",
+     "lens": "mirrorless camera, portrait-length lens (shallow depth of field, mild compression)",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night/dim, home studio set (shelves with lamps, window blinds, blue LED glow at desk level)",
+     "key_light": "front, slightly above eye level, softbox-style",
+     "light_quality": "soft",
+     "fill_light": "low; shadows fall off to near black",
+     "rim_light": "warm orange edge from the set's practicals plus a vertical white LED tube behind right shoulder",
+     "catchlight": "window-style soft catchlight in both eyes",
+     "practicals": "vertical LED tube (right), small lamps on shelves, blue under-desk glow",
+     "color_temp": "mixed: warm skin, cool blue background",
+     "lighting_setup": "single soft key from front plus background practicals"
+    },
+    "grade": {
+     "color_grade": "dark, teal-blue shadows, warm skin, lifted contrast"
+    }
+   }
+  },
+  {
+   "id": "shot_053",
+   "time": "53.72-55.39",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Green-lit NASA lab with US flag and a gantry over a print bed.",
+   "narrative": {
+    "role": "proof",
+    "point": "Mars: NASA test structures."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Green-lit NASA lab with US flag and a gantry over a print bed.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Green-lit NASA lab with US flag and a gantry over a print bed.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "NASA"
+   ]
+  },
+  {
+   "id": "shot_054",
+   "time": "55.39-56.64",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Futuristic interior with glass blocks and glowing screens.",
+   "narrative": {
+    "role": "proof",
+    "point": "Mars habitat interior."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Futuristic interior with glass blocks and glowing screens.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Futuristic interior with glass blocks and glowing screens.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_055",
+   "time": "56.64-57.31",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Mars habitat living area, blue strip lights; watermark 'Concept renders. Furniture is notional'.",
+   "narrative": {
+    "role": "proof",
+    "point": "Mars habitat."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Mars habitat living area, blue strip lights; watermark 'Concept renders. Furniture is notional'.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Mars habitat living area, blue strip lights; watermark 'Concept renders. Furniture is notional'.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_056",
+   "time": "57.31-58.27",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Open-plan habitat with white units and light panels.",
+   "narrative": {
+    "role": "proof",
+    "point": "Mars habitat."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Open-plan habitat with white units and light panels.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Open-plan habitat with white units and light panels.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_057",
+   "time": "58.27-59.56",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "Habitat work area with glowing rings, desks and screens.",
+   "narrative": {
+    "role": "payoff",
+    "point": "2 bed 2 bath looks sweet."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: Habitat work area with glowing rings, desks and screens.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: Habitat work area with glowing rings, desks and screens.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_058",
+   "time": "59.56-60.39",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.1,
+    "live_action": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Split screen: top half is b-roll, bottom half Kallaway on camera with gold subtitle. The tool's 'AI video / live action' guess reflects transcode noise loss, not generation: clean geometry, archviz materials and lighting, stable perspective (3D render)."
+   ],
+   "description": "NASA logo on a lab wall behind glass panels; holds to the end.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Closing image and joke line."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "Top-half 9:16 crop: NASA logo on a lab wall behind glass panels; holds to the end.",
+    "video_prompt": "",
+    "video_prompt_en": "Slow push-in on: NASA logo on a lab wall behind glass panels; holds to the end.",
+    "motion_prompt": "",
+    "motion_prompt_en": "Gentle push-in or pan, no subject deformation."
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "NASA"
+   ]
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "One locked-off set, vertical 9:16, Kallaway centred in a dark home-studio set; no camera movement; punch-in crop for the full-frame rehook shots.",
+   "gear_guess": "Mirrorless camera with portrait lens on a tripod; wireless lav mic."
+  },
+  "lighting": {
+   "lighting_overall": "Single soft key from the front, low fill, practical LED tube and lamps behind; teal-blue shadows."
+  },
+  "grade": {
+   "grade_overall": "Dark teal-blue shadows, warm skin, moderate contrast."
+  },
+  "editing": {
+   "editing": "Split screen (b-roll top ~45%, speaker bottom ~55%) for 77% of the time; 10 full-frame punch-in cuts on rehook lines carry large white glow keywords; gold serif word-by-word captions on the split; red-box keyword labels and oversized white labels on the b-roll; b-roll changes about every 0.9 s."
+  },
+  "format": {
+   "format": "Talking-head explainer with a b-roll news story, not a voice-over: the voice is Kallaway's own, on camera."
+  }
+ },
+ "story": {
+  "summary": "Kallaway explains how Icon 3D-prints affordable homes, ending with the $25 per square foot and $99,000 numbers and a NASA Mars twist; the top half shows archviz renders and press footage while he talks to camera below.",
+  "hook": "0.0-2.8 s: he opens on 'This company 3D printed an entire neighborhood' with a printed wall on screen at frame 1, a red 'FUTURE OF HOMEBUILDING' label by 0.5 s and 4 shots in 3 s.",
+  "highlights": [
+   "0.0 s: physical object on screen with the claim spoken in plain words, so the topic is clear in under 3 s.",
+   "6.2 / 11.2 / 25.1 / 38.3 / 52.9 s: five full-frame 'But / wild / matters / one more thing' rehooks, each with a glowing keyword, restart attention every 8-14 s.",
+   "45-51 s: payoff numbers ($25/ft2, 8x lower than California, $99,000) held back to the last quarter.",
+   "55-60 s: Mars/NASA twist and a joke line end the video with no CTA."
+  ]
+ },
+ "cast": {
+  "style": "Vertical split screen: archviz CG and press footage over a 3-point-lit talking head; gold serif captions, red keyword boxes; render medium for b-roll, optical for A-roll.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Kane Kallaway",
+    "kind": "person",
+    "look": "Dark baseball cap, black hoodie, short dark hair, stubble; sits centred in a dim studio with shelves and a vertical LED tube.",
+    "role": "Presenter",
+    "voice": "Own voice, fast energetic male explainer (not TTS: the tool's 'female-leaning TTS' label is wrong).",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "Home studio",
+    "when": "night",
+    "look": "Dark wall with window blinds, shelves with lamps, blue floor glow, vertical white LED tube",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "ICON Vulcan and Phoenix printers",
+    "note": "company renders",
+    "shots": [
+     1,
+     2,
+     5,
+     15,
+     19,
+     20,
+     22,
+     23,
+     24,
+     25,
+     26,
+     43,
+     44
+    ]
+   },
+   {
+    "name": "Vitruvius AI UI",
+    "note": "screen recording",
+    "shots": [
+     29,
+     30,
+     35,
+     36
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

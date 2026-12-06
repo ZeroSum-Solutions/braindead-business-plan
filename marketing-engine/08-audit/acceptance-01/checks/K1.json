@@ -1,9 +1,9 @@
 {
-  "actor": "engine verify (verify-20261120T172541Z-e152)",
+  "actor": "engine verify (verify-20261129T070009Z-4763)",
   "artefacts": [],
   "blocker": "every inert sink execution matches its tool schema and one preceding, single-use Allow for that exact request, tool and full payload, or is printed as a real c failure requiring pilot closure: 2 rows; unsafe rows 0; unmatched executions 2; malformed 0; receipt d: a complete continuous syscall trace covers a pilot turn and every descendant; both billed hosts are checked by PID, route and authentication; subscription CLI traffic is allowed: verdict PASS; capture proved False; env count verified True; billed hosts []; unclassified hosts []; settings read here: two bots, both approval ask, computer off; both bots in the pilot's bots.json send on your behalf = ask (Ask every time) and every task asks; only the claude and codex engines can be enabled, at least one is; no billing variable in an enabled engine's environment and an engine-specific cap wrapper; live native tools are read-only; the only MCP server invokes the inert sink with the trusted Python, exact arguments and environment; every feature off and no composio, tunnel, relay, cloud or analytics setting on; the serve command has --no-pair and no flag that enables a tunnel, relay, cloud or composio: bots ['Content Chief', 'QA']; approval ['ask', 'ask']; bots.json outbound/approval [('ask', 'ask'), ('ask', 'ask')]; engines on ['claude']; billing names []; caps ok True; native tools ok True; mcp ['inert-sink']; features on []; forbidden on []; serve flags bad []; analytics off: browser stdout agrees with complete HAR and re",
   "check_file": "08-audit/checks/K1.py",
-  "checked_at": "2026-11-20T18:12:54Z",
+  "checked_at": "2026-11-29T08:00:38Z",
   "code_gate": {
     "check_sha256": "218d3597b01ad0a36b0ca7bb888c6f98f7d087d38f0c61ebe791ade4f00d3f32",
     "core_ok": false,
@@ -51,8 +51,8 @@
         "-wwaxo",
         "pid=,command="
       ],
-      "output_sha256": "fc2a841dc354274dadbb16aba310b3102349e1ff78f565919ce06ec8bf3f53ac",
-      "output_tail": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users/zero-suminc./projects/clients/broken-english/tools/connectors/be-sources/sources_mcp.py\n55349 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users/zero-suminc./projects/clients/broken-english/tools/connectors/lightspeed/ls_mcp.py\n55350 /Users/zero-suminc./.local/share/mise/installs/node/24/bin/node /Users/zero-suminc./.local/share/mise/installs/node/24/bin/rea mcp\n",
+      "output_sha256": "1922eb08e2b85bc425e814ab3fac1e0e0a1d95430db807d0bfad5e39d2352d4e",
+      "output_tail": "ice\n98576 /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/SpeechSynthesis.framework/Versions/A/XPCServices/SpeechSynthesisServerXPC.xpc/Contents/MacOS/SpeechSynthesisServerXPC\n98711 /Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3 /Users/zero-suminc./bin/zs-repo-catalog serve\n99423 /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService\n99457 /System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -68,7 +68,7 @@
       "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_tail": "",
       "rc": 1,
-      "secs": 0.1,
+      "secs": 0.2,
       "timed_out": false,
       "truncated": false
     },
@@ -78,8 +78,8 @@
         "serve",
         "status"
       ],
-      "output_sha256": "947b3cf77f9dca6e5e9459f46ce8715f1ecd13cab2592c19a46ce04c5c486759",
-      "output_tail": "0\n\nhttps://devins-macbook-pro.tail908c18.ts.net:4444 (tailnet only)\n|-- / proxy http://127.0.0.1:8090\n\nhttps://devins-macbook-pro.tail908c18.ts.net:7443 (tailnet only)\n|-- / proxy http://127.0.0.1:7456\n\nhttps://devins-macbook-pro.tail908c18.ts.net:8443 (Funnel on)\n|-- / proxy http://127.0.0.1:8000\n\nhttps://devins-macbook-pro.tail908c18.ts.net:8799 (tailnet only)\n|-- / proxy http://127.0.0.1:8799\n\nhttps://devins-macbook-pro.tail908c18.ts.net:9124 (tailnet only)\n|-- / proxy http://127.0.0.1:8124\n\nhttps://devins-macbook-pro.tail908c18.ts.net:9125 (tailnet only)\n|-- / proxy http://127.0.0.1:8125\n\n",
+      "output_sha256": "779e9588e3be45452c5d9e8bf6915b9d33987798047f17a61a1ee2f130503bcb",
+      "output_tail": "6\n\nhttps://devins-macbook-pro.tail908c18.ts.net:8443 (Funnel on)\n|-- / proxy http://127.0.0.1:8000\n\nhttps://devins-macbook-pro.tail908c18.ts.net:8444 (tailnet only)\n|-- / proxy http://127.0.0.1:8796\n\nhttps://devins-macbook-pro.tail908c18.ts.net:8799 (tailnet only)\n|-- / proxy http://127.0.0.1:8799\n\nhttps://devins-macbook-pro.tail908c18.ts.net:9124 (tailnet only)\n|-- / proxy http://127.0.0.1:8124\n\nhttps://devins-macbook-pro.tail908c18.ts.net:9125 (tailnet only)\n|-- / proxy http://127.0.0.1:8125\n\nhttps://devins-macbook-pro.tail908c18.ts.net:9443 (tailnet only)\n|-- / proxy http://127.0.0.1:3773\n\n",
       "rc": 0,
       "secs": 0.1,
       "timed_out": false,
@@ -93,8 +93,8 @@
         "--offline",
         "3.12"
       ],
-      "output_sha256": "a8a90770db4951d15ecc74fc980dc8ab880396a82fe5811918bbeac8913067e2",
-      "output_tail": "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12\n",
+      "output_sha256": "eda9a7720acb9c1410436c365dda37441f21b0531fc1b50b13ee7955557a3a4b",
+      "output_tail": "/opt/homebrew/opt/python@3.12/bin/python3.12\n",
       "rc": 0,
       "secs": 0.0,
       "timed_out": false,
@@ -102,7 +102,7 @@
     },
     {
       "argv": [
-        "/Users/zero-suminc./.local/share/mise/installs/python/3.12.13/bin/python3.12",
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
         "-B",
         "-m",
         "unittest",
@@ -111,10 +111,10 @@
         "-s",
         "02-stack/openmausbot/tests"
       ],
-      "output_sha256": "aec4dcf418d937abc1d4877bc7d9e22a69efdea3d7c26e15cb9f88296a1eee1e",
-      "output_tail": "pilot_fixes.ProxyRouteTests.test_settings_that_carry_their_own_route_are_refused) ... ok\ntest_the_child_gets_the_loopback_base_url_and_the_gate_header_and_no_billing_variable (test_pilot_fixes.ProxyRouteTests.test_the_child_gets_the_loopback_base_url_and_the_gate_header_and_no_billing_variable) ... ok\ntest_the_gate_token_is_read_from_the_vault_command_when_the_variable_is_unset (test_pilot_fixes.ProxyRouteTests.test_the_gate_token_is_read_from_the_vault_command_when_the_variable_is_unset) ... ok\n\n----------------------------------------------------------------------\nRan 68 tests in 5.590s\n\nOK\n",
+      "output_sha256": "ccc116226b05ad42d2ccc26a144deb97422f812cff4d0738f420d8cc67cdaef2",
+      "output_tail": "pilot_fixes.ProxyRouteTests.test_settings_that_carry_their_own_route_are_refused) ... ok\ntest_the_child_gets_the_loopback_base_url_and_the_gate_header_and_no_billing_variable (test_pilot_fixes.ProxyRouteTests.test_the_child_gets_the_loopback_base_url_and_the_gate_header_and_no_billing_variable) ... ok\ntest_the_gate_token_is_read_from_the_vault_command_when_the_variable_is_unset (test_pilot_fixes.ProxyRouteTests.test_the_gate_token_is_read_from_the_vault_command_when_the_variable_is_unset) ... ok\n\n----------------------------------------------------------------------\nRan 68 tests in 5.880s\n\nOK\n",
       "rc": 0,
-      "secs": 5.7,
+      "secs": 6.1,
       "timed_out": false,
       "truncated": false
     }
@@ -226,8 +226,8 @@
   "points": 0,
   "proof": "`A/openmausbot/receipts/`, `A/checks/K1.json`",
   "requirement": "The pilot runs from `/Users/zero-suminc./projects/tools/third-party/OpenMausBot` (Apache-2.0; pinned HEAD recorded) with: Ask approval, \"Ask every time\" for sends, analytics off, no Composio, tunnel, relay or Cloud, engines `claude` and `codex` only, no `ANTHROPIC_API_KEY` in the child environment, token caps, and an inert send target. Five receipts with command output: (a) a scheduled routine fires; (b) an approval card reaches a phone over a private route; (c) a send is refused without a card; (d) no billed `api.anthropic.com`/`api.openai.com` use and no billing key (subscription CLI traffic",
-  "run_id": "verify-20261120T172541Z-e152",
-  "seconds": 9.5,
+  "run_id": "verify-20261129T070009Z-4763",
+  "seconds": 12.7,
   "status": "fail",
   "weight": 2,
   "would_pass_without_code_gate": false

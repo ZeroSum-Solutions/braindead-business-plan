@@ -1,0 +1,246 @@
+{
+  "candidates": [
+    {
+      "text": "I was wrong about the canvas.",
+      "type": "confession"
+    },
+    {
+      "text": "We reversed our canvas decision.",
+      "type": "confession"
+    },
+    {
+      "text": "We changed our mind on canvas.",
+      "type": "reveal"
+    },
+    {
+      "text": "The canvas was never for sale.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Our private prototype is now product.",
+      "type": "reveal"
+    },
+    {
+      "text": "Canvas is part of the product.",
+      "type": "reveal"
+    },
+    {
+      "text": "Why did we reverse the canvas?",
+      "type": "question"
+    },
+    {
+      "text": "The canvas used to be private.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Canvas now covers sites, video, 3D.",
+      "type": "reveal"
+    },
+    {
+      "text": "One canvas for sites, video, 3D.",
+      "type": "reveal"
+    },
+    {
+      "text": "Canvas must stay lightweight.",
+      "type": "stakes"
+    },
+    {
+      "text": "Not just code for sites.",
+      "type": "contrarian"
+    },
+    {
+      "text": "A canvas for more than code.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We market ourselves with it too.",
+      "type": "relatable"
+    },
+    {
+      "text": "We use the canvas ourselves.",
+      "type": "reveal"
+    },
+    {
+      "text": "Private prototype, now the product.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Never sold, until now.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Sites, video, 3D: one canvas.",
+      "type": "reveal"
+    },
+    {
+      "text": "Can a light canvas do 3D?",
+      "type": "question"
+    },
+    {
+      "text": "Keeping the canvas private was wrong.",
+      "type": "confession"
+    },
+    {
+      "text": "Our canvas has to stay light.",
+      "type": "stakes"
+    },
+    {
+      "text": "A lightweight canvas for everything.",
+      "type": "reveal"
+    },
+    {
+      "text": "Everything a business needs, one canvas.",
+      "type": "stakes"
+    },
+    {
+      "text": "Code for sites was not enough.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Canvas is no longer just code.",
+      "type": "contrarian"
+    },
+    {
+      "text": "The prototype we never sold.",
+      "type": "reveal"
+    },
+    {
+      "text": "That prototype is now our product.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "We stopped hiding the canvas.",
+      "type": "confession"
+    },
+    {
+      "text": "Will a lightweight canvas hold up?",
+      "type": "question"
+    },
+    {
+      "text": "Can a light canvas handle video?",
+      "type": "question"
+    },
+    {
+      "text": "We market ourselves with canvas.",
+      "type": "relatable"
+    },
+    {
+      "text": "Private prototype became the product.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "The canvas ships in v1.",
+      "type": "number"
+    },
+    {
+      "text": "Canvas is settled for v1.",
+      "type": "number"
+    },
+    {
+      "text": "Canvas made the cut for v1.",
+      "type": "number"
+    },
+    {
+      "text": "Sites, video, 3D is a lot.",
+      "type": "relatable"
+    },
+    {
+      "text": "Sites, video, 3D: we got this.",
+      "type": "relatable"
+    },
+    {
+      "text": "Why make the canvas lightweight?",
+      "type": "question"
+    },
+    {
+      "text": "The canvas decision we reversed.",
+      "type": "reveal"
+    },
+    {
+      "text": "I reversed the canvas call.",
+      "type": "confession"
+    },
+    {
+      "text": "Canvas: private, then product.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Not just a website tool.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Is a private prototype enough?",
+      "type": "question"
+    },
+    {
+      "text": "Should a prototype stay private?",
+      "type": "question"
+    },
+    {
+      "text": "A heavy canvas will not do.",
+      "type": "stakes"
+    },
+    {
+      "text": "We even market with canvas.",
+      "type": "relatable"
+    },
+    {
+      "text": "Websites were only the start.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We use our own canvas.",
+      "type": "relatable"
+    },
+    {
+      "text": "Private was the wrong call.",
+      "type": "confession"
+    },
+    {
+      "text": "Prototype first, now the product.",
+      "type": "past-vs-future"
+    }
+  ],
+  "generator": {
+    "lane": "sonnet",
+    "model": "claude-sonnet-5-5",
+    "why": "DeepSeek not used: DeepSeek needs a person's SPEND approval of $0.4 for script:hook-variants:2026-W48 (this spend is above the no-approval limit; approved_ref is required; this re"
+  },
+  "structures": [
+    {
+      "hook_id": "hok_c10b4bf58cb3feda120a",
+      "hook_type": "contrarian",
+      "similarity": 0.3361,
+      "source_url": "https://www.youtube.com/watch?v=wajoP_5Cpw8",
+      "text": "Every app on Earth is now open source... whether it likes it or not"
+    },
+    {
+      "hook_id": "hok_e4cad5e4ee5dee5960da",
+      "hook_type": "reveal",
+      "similarity": 0.3286,
+      "source_url": "https://www.youtube.com/shorts/L2acYRMzig8",
+      "text": "AI made Box features obsolete before launch"
+    },
+    {
+      "hook_id": "hok_131c07e0d1c3630af431",
+      "hook_type": "reveal",
+      "similarity": 0.3252,
+      "source_url": "https://www.youtube.com/watch?v=s7KgTX6psWU",
+      "text": "I Tested Meta's Orion Holographic AR Glasses"
+    },
+    {
+      "hook_id": "hok_c3bb4c9a4b27b3b5bad3",
+      "hook_type": "reveal",
+      "similarity": 0.3217,
+      "source_url": "https://www.youtube.com/watch?v=s7KgTX6psWU",
+      "text": "Meta flew me out to HQ to be one of the first people in the world to test Orion, their new fully holographic AR…"
+    },
+    {
+      "hook_id": "hok_db0473706c97a6a3cbf1",
+      "hook_type": "question",
+      "similarity": 0.3176,
+      "source_url": "https://www.youtube.com/watch?v=9C5hLJ1bIzk",
+      "text": "I Tested ChatGPT's New Business Platform. Should You Switch?"
+    }
+  ]
+}

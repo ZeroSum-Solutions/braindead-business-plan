@@ -1,0 +1,3167 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-0.63",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: gold dots on a black square lattice (unit-distance graph motif). Bottom: Kane on camera; first caption \"OpenAI just\" in orange serif with yellow outline.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: the news in one line (OpenAI solved a famous unsolved math problem) plus the \"sounds nerdy\" disarm."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_002",
+   "time": "0.63-1.17",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: Islamic-star style dot-and-line lattice, headline bar types on. Bottom: Kane pointing one finger up, caption \"just solved\".",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: the news in one line (OpenAI solved a famous unsolved math problem) plus the \"sounds nerdy\" disarm."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "OPENAI'S MATH BREAKTHROUGH (red/white headline bar, from 0.5 s)"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_003",
+   "time": "1.17-2.04",
+   "label_probs": {
+    "live_action": 0.7,
+    "film_footage": 0.15,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Natural lighting, real objects, camera-like blur; stock-style footage."
+   ],
+   "description": "Top half: mathematician writing on a chalkboard (back view; \"Theorem... for infinitely...\"; \"Unit-Distance Problem\"), stock-style lecture footage under the headline bar. Bottom: Kane.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: the news in one line (OpenAI solved a famous unsolved math problem) plus the \"sounds nerdy\" disarm."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "OPENAI'S MATH BREAKTHROUGH (red/white headline bar, from 0.5 s)"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_004",
+   "time": "2.04-2.54",
+   "label_probs": {
+    "live_action": 0.7,
+    "film_footage": 0.15,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Natural lighting, real objects, camera-like blur; stock-style footage."
+   ],
+   "description": "Top half: mathematician writing on a chalkboard (back view; \"Theorem... for infinitely...\"; \"Unit-Distance Problem\"), stock-style lecture footage under the headline bar. Bottom: Kane.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: the news in one line (OpenAI solved a famous unsolved math problem) plus the \"sounds nerdy\" disarm."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "OPENAI'S MATH BREAKTHROUGH (red/white headline bar, from 0.5 s)"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_005",
+   "time": "2.54-3.46",
+   "label_probs": {
+    "live_action": 0.7,
+    "film_footage": 0.15,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Natural lighting, real objects, camera-like blur; stock-style footage."
+   ],
+   "description": "Top half: mathematician writing on a chalkboard (back view; \"Theorem... for infinitely...\"; \"Unit-Distance Problem\"), stock-style lecture footage under the headline bar. Bottom: Kane.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: the news in one line (OpenAI solved a famous unsolved math problem) plus the \"sounds nerdy\" disarm."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "OPENAI'S MATH BREAKTHROUGH (red/white headline bar, from 0.5 s)"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_006",
+   "time": "3.46-4.13",
+   "label_probs": {
+    "live_action": 0.7,
+    "film_footage": 0.15,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Natural lighting, real objects, camera-like blur; stock-style footage."
+   ],
+   "description": "Top half: mathematician writing on a chalkboard (back view; \"Theorem... for infinitely...\"; \"Unit-Distance Problem\"), stock-style lecture footage under the headline bar. Bottom: Kane.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: the news in one line (OpenAI solved a famous unsolved math problem) plus the \"sounds nerdy\" disarm."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "OPENAI'S MATH BREAKTHROUGH (red/white headline bar, from 0.5 s)"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_007",
+   "time": "4.13-5.71",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie; large single-word caption (white sans; gold for \"brute\"/\"Everything's\"; glowing gold script for \"got creative\").",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Hook: the news in one line (OpenAI solved a famous unsolved math problem) plus the \"sounds nerdy\" disarm."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_008",
+   "time": "5.71-6.63",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: OpenAI blog page \"An OpenAI model has disproved a central conjecture in discrete geometry\" (May 20, 2026, Research / Milestone). Bottom: Kane. The only on-screen proof of the claim.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Stakes: this will go down as one of the most important breakthroughs in the future of humanity."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "An OpenAI model has disproved a central conjecture in discrete geometry (page text)"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_009",
+   "time": "6.63-8.47",
+   "label_probs": {
+    "live_action": 0.7,
+    "film_footage": 0.15,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Natural lighting, real objects, camera-like blur; stock-style footage."
+   ],
+   "description": "Top half: hand drawing a thin V-shaped line on a surface (stock). Bottom: Kane.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Stakes: this will go down as one of the most important breakthroughs in the future of humanity."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_010",
+   "time": "8.47-9.22",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: animated dot-and-line diagram (point set with unit-distance edges) on black. Bottom: Kane.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Stakes: this will go down as one of the most important breakthroughs in the future of humanity."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_011",
+   "time": "9.22-10.01",
+   "label_probs": {
+    "live_action": 0.7,
+    "film_footage": 0.15,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Natural lighting, real objects, camera-like blur; stock-style footage."
+   ],
+   "description": "Top half: over-the-shoulder shot of a person coding at a monitor (stock). Bottom: Kane.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Stakes: this will go down as one of the most important breakthroughs in the future of humanity."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_012",
+   "time": "10.01-10.93",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie; large single-word caption (white sans; gold for \"brute\"/\"Everything's\"; glowing gold script for \"got creative\").",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Stakes: this will go down as one of the most important breakthroughs in the future of humanity."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_013",
+   "time": "10.93-12.05",
+   "label_probs": {
+    "live_action": 0.7,
+    "film_footage": 0.15,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Natural lighting, real objects, camera-like blur; stock-style footage."
+   ],
+   "description": "Top half: hand-drawn dot-and-line graph on a glass or chalk board (stock). Bottom: Kane.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Open loop: the story is not the problem, it is how the AI solved it."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_014",
+   "time": "12.05-14.31",
+   "label_probs": {
+    "film_footage": 0.6,
+    "live_action": 0.25,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Grain, film colour grade, camera angles of staged scenes; likely cut-in existing movie or archival clips."
+   ],
+   "description": "Top half: movie-style or archival clips of mathematicians at blackboards (two men at a chalkboard that looks like a Good Will Hunting scene, a close-up face, a woman with glasses looking up, a woman writing at a board, men in white shirts with plants, a man writing). Used as \"genius human\" B-roll. Bottom: Kane. Source titles not certain.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Open loop: the story is not the problem, it is how the AI solved it."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_015",
+   "time": "14.31-16.52",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: animated dot-and-line diagram (point set with unit-distance edges) on black. Bottom: Kane.",
+   "narrative": {
+    "role": "抓注意",
+    "point": "Open loop: the story is not the problem, it is how the AI solved it."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_016",
+   "time": "16.52-17.60",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Top half: coloured Rubik's cube held by a robotic hand, rendered 3D, collage in 18 (OpenAI robot-hand style imagery) for \"AI math models\". Bottom: Kane.",
+   "narrative": {
+    "role": "交代背景",
+    "point": "Context: AI math models were good at brute force, testing millions of answers."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_017",
+   "time": "17.60-18.68",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Top half: coloured Rubik's cube held by a robotic hand, rendered 3D, collage in 18 (OpenAI robot-hand style imagery) for \"AI math models\". Bottom: Kane.",
+   "narrative": {
+    "role": "交代背景",
+    "point": "Context: AI math models were good at brute force, testing millions of answers."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_018",
+   "time": "18.68-19.85",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Top half: coloured Rubik's cube held by a robotic hand, rendered 3D, collage in 18 (OpenAI robot-hand style imagery) for \"AI math models\". Bottom: Kane.",
+   "narrative": {
+    "role": "交代背景",
+    "point": "Context: AI math models were good at brute force, testing millions of answers."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_019",
+   "time": "19.85-20.69",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie; large single-word caption (white sans; gold for \"brute\"/\"Everything's\"; glowing gold script for \"got creative\").",
+   "narrative": {
+    "role": "交代背景",
+    "point": "Context: AI math models were good at brute force, testing millions of answers."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_020",
+   "time": "20.69-22.98",
+   "label_probs": {
+    "live_action": 0.7,
+    "film_footage": 0.15,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Natural lighting, real objects, camera-like blur; stock-style footage."
+   ],
+   "description": "Full-frame stock video of a robot arm over a chess board; small round Kane face overlay top-left; orange serif caption in a red box mid-frame.",
+   "narrative": {
+    "role": "交代背景",
+    "point": "Context: AI math models were good at brute force, testing millions of answers."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_021",
+   "time": "22.98-24.82",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Full-frame blue animated grid and chess pieces being \"tested\" one by one (search-tree visual); round Kane overlay; caption \"AI is / testing them all\".",
+   "narrative": {
+    "role": "交代背景",
+    "point": "Context: AI math models were good at brute force, testing millions of answers."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_022",
+   "time": "24.82-25.27",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Full-frame blue animated grid and chess pieces being \"tested\" one by one (search-tree visual); round Kane overlay; caption \"AI is / testing them all\".",
+   "narrative": {
+    "role": "交代背景",
+    "point": "Context: AI math models were good at brute force, testing millions of answers."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_023",
+   "time": "25.27-25.73",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Full-frame blue animated grid and chess pieces being \"tested\" one by one (search-tree visual); round Kane overlay; caption \"AI is / testing them all\".",
+   "narrative": {
+    "role": "交代背景",
+    "point": "Context: AI math models were good at brute force, testing millions of answers."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_024",
+   "time": "25.73-27.11",
+   "label_probs": {
+    "live_action": 0.7,
+    "film_footage": 0.15,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Natural lighting, real objects, camera-like blur; stock-style footage."
+   ],
+   "description": "Full-frame Go board with black and white stones and row numbers (stock); round Kane overlay; caption \"Eventually,\".",
+   "narrative": {
+    "role": "交代背景",
+    "point": "Context: AI math models were good at brute force, testing millions of answers."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_025",
+   "time": "27.11-29.53",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Full-frame terminal log text of a Go engine with a glowing mini grid overlay; round Kane overlay; caption \"in a haystack\".",
+   "narrative": {
+    "role": "交代背景",
+    "point": "Context: AI math models were good at brute force, testing millions of answers."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_026",
+   "time": "29.53-32.41",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie; large single-word caption (white sans; gold for \"brute\"/\"Everything's\"; glowing gold script for \"got creative\").",
+   "narrative": {
+    "role": "交代背景",
+    "point": "Context: AI math models were good at brute force, testing millions of answers."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_027",
+   "time": "32.41-33.95",
+   "label_probs": {
+    "film_footage": 0.6,
+    "live_action": 0.25,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Grain, film colour grade, camera angles of staged scenes; likely cut-in existing movie or archival clips."
+   ],
+   "description": "Top half: movie-style or archival clips of mathematicians at blackboards (two men at a chalkboard that looks like a Good Will Hunting scene, a close-up face, a woman with glasses looking up, a woman writing at a board, men in white shirts with plants, a man writing). Used as \"genius human\" B-roll. Bottom: Kane. Source titles not certain.",
+   "narrative": {
+    "role": "交代背景",
+    "point": "Context: AI math models were good at brute force, testing millions of answers."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_028",
+   "time": "33.95-34.58",
+   "label_probs": {
+    "film_footage": 0.6,
+    "live_action": 0.25,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Grain, film colour grade, camera angles of staged scenes; likely cut-in existing movie or archival clips."
+   ],
+   "description": "Top half: movie-style or archival clips of mathematicians at blackboards (two men at a chalkboard that looks like a Good Will Hunting scene, a close-up face, a woman with glasses looking up, a woman writing at a board, men in white shirts with plants, a man writing). Used as \"genius human\" B-roll. Bottom: Kane. Source titles not certain.",
+   "narrative": {
+    "role": "转折",
+    "point": "Turn: the hardest problems need out-of-the-box creativity, which AI could not do. \"Until now.\""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_029",
+   "time": "34.58-35.24",
+   "label_probs": {
+    "film_footage": 0.6,
+    "live_action": 0.25,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Grain, film colour grade, camera angles of staged scenes; likely cut-in existing movie or archival clips."
+   ],
+   "description": "Top half: movie-style or archival clips of mathematicians at blackboards (two men at a chalkboard that looks like a Good Will Hunting scene, a close-up face, a woman with glasses looking up, a woman writing at a board, men in white shirts with plants, a man writing). Used as \"genius human\" B-roll. Bottom: Kane. Source titles not certain.",
+   "narrative": {
+    "role": "转折",
+    "point": "Turn: the hardest problems need out-of-the-box creativity, which AI could not do. \"Until now.\""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_030",
+   "time": "35.24-36.41",
+   "label_probs": {
+    "film_footage": 0.6,
+    "live_action": 0.25,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Grain, film colour grade, camera angles of staged scenes; likely cut-in existing movie or archival clips."
+   ],
+   "description": "Top half: movie-style or archival clips of mathematicians at blackboards (two men at a chalkboard that looks like a Good Will Hunting scene, a close-up face, a woman with glasses looking up, a woman writing at a board, men in white shirts with plants, a man writing). Used as \"genius human\" B-roll. Bottom: Kane. Source titles not certain.",
+   "narrative": {
+    "role": "转折",
+    "point": "Turn: the hardest problems need out-of-the-box creativity, which AI could not do. \"Until now.\""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_031",
+   "time": "36.41-38.41",
+   "label_probs": {
+    "live_action": 0.7,
+    "film_footage": 0.15,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Natural lighting, real objects, camera-like blur; stock-style footage."
+   ],
+   "description": "Top half: humanoid robot head with grey skin, eyes looking at camera (robot demo). Bottom: Kane. Caption \"AI models\".",
+   "narrative": {
+    "role": "转折",
+    "point": "Turn: the hardest problems need out-of-the-box creativity, which AI could not do. \"Until now.\""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_032",
+   "time": "38.41-39.96",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie; large single-word caption (white sans; gold for \"brute\"/\"Everything's\"; glowing gold script for \"got creative\").",
+   "narrative": {
+    "role": "转折",
+    "point": "Turn: the hardest problems need out-of-the-box creativity, which AI could not do. \"Until now.\""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_033",
+   "time": "39.96-43.54",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: animated dot-and-line diagram (point set with unit-distance edges) on black. Bottom: Kane.",
+   "narrative": {
+    "role": "转折",
+    "point": "Turn: the hardest problems need out-of-the-box creativity, which AI could not do. \"Until now.\""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_034",
+   "time": "43.54-44.92",
+   "label_probs": {
+    "film_footage": 0.6,
+    "live_action": 0.25,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Grain, film colour grade, camera angles of staged scenes; likely cut-in existing movie or archival clips."
+   ],
+   "description": "Top half: movie-style or archival clips of mathematicians at blackboards (two men at a chalkboard that looks like a Good Will Hunting scene, a close-up face, a woman with glasses looking up, a woman writing at a board, men in white shirts with plants, a man writing). Used as \"genius human\" B-roll. Bottom: Kane. Source titles not certain.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Proof claim: the solution was something researchers had never seen, a chain of reasoning humans would not try."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_035",
+   "time": "44.92-46.34",
+   "label_probs": {
+    "film_footage": 0.6,
+    "live_action": 0.25,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Grain, film colour grade, camera angles of staged scenes; likely cut-in existing movie or archival clips."
+   ],
+   "description": "Top half: movie-style or archival clips of mathematicians at blackboards (two men at a chalkboard that looks like a Good Will Hunting scene, a close-up face, a woman with glasses looking up, a woman writing at a board, men in white shirts with plants, a man writing). Used as \"genius human\" B-roll. Bottom: Kane. Source titles not certain.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Proof claim: the solution was something researchers had never seen, a chain of reasoning humans would not try."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_036",
+   "time": "46.34-50.30",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: animated dot-and-line diagram (point set with unit-distance edges) on black. Bottom: Kane.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Proof claim: the solution was something researchers had never seen, a chain of reasoning humans would not try."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_037",
+   "time": "50.30-51.22",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: animated dot-and-line diagram (point set with unit-distance edges) on black. Bottom: Kane.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Proof claim: the solution was something researchers had never seen, a chain of reasoning humans would not try."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_038",
+   "time": "51.22-52.01",
+   "label_probs": {
+    "film_footage": 0.6,
+    "live_action": 0.25,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Grain, film colour grade, camera angles of staged scenes; likely cut-in existing movie or archival clips."
+   ],
+   "description": "Top half: movie-style or archival clips of mathematicians at blackboards (two men at a chalkboard that looks like a Good Will Hunting scene, a close-up face, a woman with glasses looking up, a woman writing at a board, men in white shirts with plants, a man writing). Used as \"genius human\" B-roll. Bottom: Kane. Source titles not certain.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Proof claim: the solution was something researchers had never seen, a chain of reasoning humans would not try."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_039",
+   "time": "52.01-52.47",
+   "label_probs": {
+    "film_footage": 0.6,
+    "live_action": 0.25,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Grain, film colour grade, camera angles of staged scenes; likely cut-in existing movie or archival clips."
+   ],
+   "description": "Top half: movie-style or archival clips of mathematicians at blackboards (two men at a chalkboard that looks like a Good Will Hunting scene, a close-up face, a woman with glasses looking up, a woman writing at a board, men in white shirts with plants, a man writing). Used as \"genius human\" B-roll. Bottom: Kane. Source titles not certain.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Proof claim: the solution was something researchers had never seen, a chain of reasoning humans would not try."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_040",
+   "time": "52.47-53.01",
+   "label_probs": {
+    "film_footage": 0.6,
+    "live_action": 0.25,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Grain, film colour grade, camera angles of staged scenes; likely cut-in existing movie or archival clips."
+   ],
+   "description": "Top half: movie-style or archival clips of mathematicians at blackboards (two men at a chalkboard that looks like a Good Will Hunting scene, a close-up face, a woman with glasses looking up, a woman writing at a board, men in white shirts with plants, a man writing). Used as \"genius human\" B-roll. Bottom: Kane. Source titles not certain.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Proof claim: the solution was something researchers had never seen, a chain of reasoning humans would not try."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_041",
+   "time": "53.01-54.30",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie; large single-word caption (white sans; gold for \"brute\"/\"Everything's\"; glowing gold script for \"got creative\").",
+   "narrative": {
+    "role": "给证据",
+    "point": "Proof claim: the solution was something researchers had never seen, a chain of reasoning humans would not try."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_042",
+   "time": "54.30-55.64",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: first page of the paper \"Planar Point Sets with Many Unit Distances\" (abstract). Bottom: Kane.",
+   "narrative": {
+    "role": "给证据",
+    "point": "Proof claim: the solution was something researchers had never seen, a chain of reasoning humans would not try."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Planar Point Sets with Many Unit Distances (paper title)"
+   ],
+   "aspects": {}
+  },
+  {
+   "id": "shot_043",
+   "time": "55.64-57.31",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: zoom into the paper abstract. Bottom: Kane. Caption \"AI's\".",
+   "narrative": {
+    "role": "给证据",
+    "point": "Proof claim: the solution was something researchers had never seen, a chain of reasoning humans would not try."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_044",
+   "time": "57.31-58.48",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: grey-and-black dot lattice on white that shrinks into a vanishing grid. Bottom: Kane. Caption \"for raw / creativity.\"",
+   "narrative": {
+    "role": "给结论",
+    "point": "Meaning: for the first time AI showed raw creativity."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "",
+     "camera_angle": "",
+     "composition": ""
+    },
+    "camera": {
+     "camera_support": "",
+     "lens": "",
+     "speed": ""
+    },
+    "lighting": {
+     "location": "",
+     "key_light": "",
+     "light_quality": "",
+     "fill_light": "",
+     "rim_light": "",
+     "catchlight": "",
+     "practicals": "",
+     "color_temp": "",
+     "lighting_setup": ""
+    },
+    "grade": {
+     "color_grade": ""
+    }
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_045",
+   "time": "58.48-58.93",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie; large single-word caption (white sans; gold for \"brute\"/\"Everything's\"; glowing gold script for \"got creative\").",
+   "narrative": {
+    "role": "给结论",
+    "point": "Meaning: for the first time AI showed raw creativity."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_046",
+   "time": "58.93-62.06",
+   "label_probs": {
+    "screen_capture": 0.85,
+    "code_render": 0.07,
+    "live_action": 0.04,
+    "ai_video": 0.04
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real UI chrome, cursor or page layout visible; flat panels, text rendering of an actual application."
+   ],
+   "description": "Top half: white ChatGPT-style interface showing a Rubik's cube render and charts (OpenAI demo screen). Bottom: Kane. Caption \"they could invent new solutions\".",
+   "narrative": {
+    "role": "给结论",
+    "point": "Meaning: for the first time AI showed raw creativity."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_047",
+   "time": "62.06-62.94",
+   "label_probs": {
+    "live_action": 0.7,
+    "film_footage": 0.15,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Natural lighting, real objects, camera-like blur; stock-style footage."
+   ],
+   "description": "Full-frame stock of MRI scan sheets (feet, shoulder, chest); round Kane overlay; caption \"Cures for cancer,\".",
+   "narrative": {
+    "role": "渲染情绪",
+    "point": "Implications list: cures for cancer, new materials, brand new physics, everything is on the table."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_048",
+   "time": "62.94-63.69",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Full-frame 3D protein/molecule model in a viewer (\"new materials\"); round Kane overlay.",
+   "narrative": {
+    "role": "渲染情绪",
+    "point": "Implications list: cures for cancer, new materials, brand new physics, everything is on the table."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_049",
+   "time": "63.69-64.77",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.2,
+    "code_render": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean geometry and shading of renders or game-engine scenes; could be AI or real-time engine output, uncertain."
+   ],
+   "description": "Full-frame grey void with a small torus morphing into a coloured blob (\"brand new physics\"); round Kane overlay.",
+   "narrative": {
+    "role": "渲染情绪",
+    "point": "Implications list: cures for cancer, new materials, brand new physics, everything is on the table."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_050",
+   "time": "64.77-65.69",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie; large single-word caption (white sans; gold for \"brute\"/\"Everything's\"; glowing gold script for \"got creative\").",
+   "narrative": {
+    "role": "渲染情绪",
+    "point": "Implications list: cures for cancer, new materials, brand new physics, everything is on the table."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_051",
+   "time": "65.69-66.57",
+   "label_probs": {
+    "film_footage": 0.6,
+    "live_action": 0.25,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Grain, film colour grade, camera angles of staged scenes; likely cut-in existing movie or archival clips."
+   ],
+   "description": "Top half: movie-style or archival clips of mathematicians at blackboards (two men at a chalkboard that looks like a Good Will Hunting scene, a close-up face, a woman with glasses looking up, a woman writing at a board, men in white shirts with plants, a man writing). Used as \"genius human\" B-roll. Bottom: Kane. Source titles not certain.",
+   "narrative": {
+    "role": "渲染情绪",
+    "point": "Implications list: cures for cancer, new materials, brand new physics, everything is on the table."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_052",
+   "time": "66.57-68.48",
+   "label_probs": {
+    "film_footage": 0.6,
+    "live_action": 0.25,
+    "ai_video": 0.1,
+    "cg_3d": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Grain, film colour grade, camera angles of staged scenes; likely cut-in existing movie or archival clips."
+   ],
+   "description": "Top half: movie-style or archival clips of mathematicians at blackboards (two men at a chalkboard that looks like a Good Will Hunting scene, a close-up face, a woman with glasses looking up, a woman writing at a board, men in white shirts with plants, a man writing). Used as \"genius human\" B-roll. Bottom: Kane. Source titles not certain.",
+   "narrative": {
+    "role": "渲染情绪",
+    "point": "Implications list: cures for cancer, new materials, brand new physics, everything is on the table."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_053",
+   "time": "68.48-68.69",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: gold dot lattice returns (same motif as the opening), shapes changing with each caption (\"will forever / be marked / in history / as the day\"). Bottom: Kane.",
+   "narrative": {
+    "role": "给结论",
+    "point": "Payoff line: May 2026 will be marked as the day AI models got creative."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_054",
+   "time": "68.69-69.03",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: gold dot lattice returns (same motif as the opening), shapes changing with each caption (\"will forever / be marked / in history / as the day\"). Bottom: Kane.",
+   "narrative": {
+    "role": "给结论",
+    "point": "Payoff line: May 2026 will be marked as the day AI models got creative."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_055",
+   "time": "69.03-69.49",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: gold dot lattice returns (same motif as the opening), shapes changing with each caption (\"will forever / be marked / in history / as the day\"). Bottom: Kane.",
+   "narrative": {
+    "role": "给结论",
+    "point": "Payoff line: May 2026 will be marked as the day AI models got creative."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_056",
+   "time": "69.49-69.86",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: gold dot lattice returns (same motif as the opening), shapes changing with each caption (\"will forever / be marked / in history / as the day\"). Bottom: Kane.",
+   "narrative": {
+    "role": "给结论",
+    "point": "Payoff line: May 2026 will be marked as the day AI models got creative."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_057",
+   "time": "69.86-71.95",
+   "label_probs": {
+    "code_render": 0.9,
+    "cg_3d": 0.05,
+    "anim_2d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat vector dots, lines and type on solid ground; generated graphics, no material texture."
+   ],
+   "description": "Top half: gold dot lattice returns (same motif as the opening), shapes changing with each caption (\"will forever / be marked / in history / as the day\"). Bottom: Kane.",
+   "narrative": {
+    "role": "给结论",
+    "point": "Payoff line: May 2026 will be marked as the day AI models got creative."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  },
+  {
+   "id": "shot_058",
+   "time": "71.95-72.70",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.04,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real camera: skin texture, hand motion blur, sensor noise, depth of field on home-studio background."
+   ],
+   "description": "Full-frame Kane on camera, home studio, black cap and hoodie; large single-word caption (white sans; gold for \"brute\"/\"Everything's\"; glowing gold script for \"got creative\").",
+   "narrative": {
+    "role": "给结论",
+    "point": "Payoff line: May 2026 will be marked as the day AI models got creative."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited, conversational",
+    "intensity": "medium-high",
+    "face": "raised eyebrows, wide smile, eyes squeeze shut on emphasis",
+    "body": "hands gesture in front of chest",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "aspects": {}
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "One locked-off front-facing medium close-up at eye level, vertical 9:16, shallow depth of field. Punch-in crops (digital zoom) used to vary framing between full-frame and split-screen bottom half.",
+   "gear_guess": "Mirrorless camera on a stand, fast prime lens, 4K cropped to 9:16."
+  },
+  "lighting": {
+   "lighting_overall": "Soft key from the front, warm practical bulb and cool teal LED strip in the background shelf, dark home-studio room."
+  },
+  "grade": {
+   "grade_overall": "Dark, low-key, warm highlights against teal-blue accents; contrast lifted slightly."
+  },
+  "editing": {
+   "editing": "Split screen (top b-roll, bottom Kane) cut every 1 to 2 s with jump cuts, push-ins and full-frame talking-head punch-ins on emphasis words; one-word-at-a-time captions; pop/whoosh sfx on text."
+  },
+  "format": {
+   "format": "Talking-head news explainer with b-roll (split screen), not AI-generated video."
+  }
+ },
+ "story": {
+  "summary": "Kane says OpenAI just solved one of the most famous unsolved math problems, explains that the interesting part is how (not brute force but a chain of reasoning humans never tried), and frames it as the day AI models got creative.",
+  "hook": "0 to 3 s: on-screen and spoken \"OpenAI just solved one of the most famous unsolved math problems in the world\" with a gold dot-lattice, then chalkboard footage under a red \"OPENAI'S MATH BREAKTHROUGH\" bar; Kane in the bottom half.",
+  "highlights": [
+   "0-4 s: five cuts in 3.5 s with the claim and the headline bar both saying \"OpenAI math breakthrough\".",
+   "4.1-5.7 s: full-frame punch-in on \"sounds super nerdy\" disarms the topic; 5.7 s shows the OpenAI blog page as proof.",
+   "10.9-16.5 s: open loop \"the interesting part is not the problem, it's the way the AI came up with the solution\".",
+   "32.6-40.6 s: brute force vs creativity turn, \"That is. Until now.\" with a full-frame punch-in on \"That\".",
+   "62-72.7 s: implication list (cancer, materials, physics) then the dated payoff \"the day AI models got creative\"; the dot lattice from the opening returns, final glowing \"got creative\" caption, hard stop."
+  ]
+ },
+ "cast": {
+  "style": "Dark home-studio talking head; split screen and full-frame b-roll with round Kane overlay; gold dot-lattice motif.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Kane Kallaway",
+    "kind": "real person",
+    "look": "Short dark hair, black baseball cap, black hoodie, animated expressions and hand gestures.",
+    "role": "host",
+    "voice": "His own voice (human recording); the tool's \"TTS, female-leaning\" guess is wrong.",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "Home studio",
+    "when": "night",
+    "look": "Window blinds, lit lamp, shelves, teal LED strip",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "OpenAI blog page and paper PDF",
+    "note": "Screenshots of the announcement and \"Planar Point Sets with Many Unit Distances\"",
+    "shots": [
+     8,
+     42,
+     43
+    ]
+   },
+   {
+    "name": "Movie-style mathematician clips",
+    "note": "Chalkboard scenes, likely licensed or borrowed footage",
+    "shots": [
+     14,
+     27,
+     28,
+     29,
+     30,
+     34,
+     35,
+     38,
+     39,
+     40,
+     51,
+     52
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [
+   {
+    "id": "sticker_01",
+    "is_overlay": null,
+    "what": ""
+   }
+  ],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "schema_version": "1.0.0",
+ "kind": "check",
+ "job_id": "aeo-0123456789ab",
+ "idempotency_key": "46b9e9ac87ad56d75a06f02dbacb8c09fc33e206de070abe920cad3801e7e8dd",
+ "status": "ok",
+ "errors": [],
+ "producer": {
+  "name": "zs_aeo",
+  "version": "0.1.0",
+  "git_sha": null
+ },
+ "subject": {
+  "domain": "example-studio.example",
+  "brand": "Example Studio",
+  "tenant_ref": null
+ },
+ "run": {
+  "id": "example-run",
+  "started_at": null,
+  "finished_at": null
+ },
+ "limits": [
+  "invented example; not a real run"
+ ],
+ "payload": {
+  "check_version": "1",
+  "sections": [
+   {
+    "id": "summary",
+    "title": "Example"
+   }
+  ],
+  "note": "invented example"
+ },
+ "evidence": [
+  {
+   "id": "example-shot",
+   "sha256": "50d858e0985ecc7f60418aaf0cc5ab587f42c2570a884095a9e8ccacd0f6545c",
+   "media_type": "image/png",
+   "bytes": 7,
+   "storage_key": "evidence://aeo/prospects/example-cell/runs/2026-12-01/example-run/shots/example.png"
+  }
+ ],
+ "draft_release_files": []
+}

@@ -1,0 +1,159 @@
+{
+  "days": [
+    {
+      "date": "2026-11-23",
+      "day": 1,
+      "format": "short",
+      "hours": {
+        "alex": 3,
+        "devin": 6,
+        "meagan": 3
+      },
+      "milestone": "ZAB-51",
+      "owner": "devin",
+      "pillar": "story",
+      "status": "scripted",
+      "title": "Day 1 of 58 Starts Now",
+      "unused_events_for_pillar": [
+        "evt_fd676efc6acd3f3e7e6e",
+        "evt_1a7cb3e2d762c64f2977",
+        "evt_73cc1d1c898db01a450e"
+      ],
+      "weekday": "Monday"
+    },
+    {
+      "date": "2026-11-24",
+      "day": 2,
+      "format": "short",
+      "hours": {
+        "alex": 2,
+        "devin": 6,
+        "meagan": 2
+      },
+      "milestone": "ZAB-12",
+      "owner": "devin",
+      "pillar": "build",
+      "status": "scripted",
+      "title": "A Second AI Found 14 Problems",
+      "unused_events_for_pillar": [
+        "evt_8b93dc3d97a752581545",
+        "evt_e4e1df1a9d4c4946e066",
+        "evt_b5cd02437142887e9e21"
+      ],
+      "weekday": "Tuesday"
+    },
+    {
+      "date": "2026-11-25",
+      "day": 3,
+      "format": "short",
+      "hours": {
+        "alex": 2,
+        "devin": 6,
+        "meagan": 2
+      },
+      "milestone": "ZAB-8",
+      "owner": "alex",
+      "pillar": "decisions",
+      "status": "scripted",
+      "title": "We Reversed Our Canvas Decision",
+      "unused_events_for_pillar": [
+        "evt_109d4c51d739bca4f7fa",
+        "evt_67e985b95fa4e3953fbd",
+        "evt_c27d85482cdaa709fffc"
+      ],
+      "weekday": "Wednesday"
+    },
+    {
+      "date": "2026-11-26",
+      "day": 4,
+      "format": "moment",
+      "hours": {
+        "alex": 2,
+        "devin": 6,
+        "meagan": 2
+      },
+      "milestone": "ZAB-17",
+      "owner": "alex",
+      "pillar": "human",
+      "status": "scripted",
+      "title": "No Studio, Just Builders",
+      "unused_events_for_pillar": [
+        "evt_4470b7b0dc40bfd4e5db",
+        "evt_32ea4684a931b61c8974",
+        "evt_bc07913bb537ff8b73cc"
+      ],
+      "weekday": "Thursday"
+    },
+    {
+      "date": "2026-11-27",
+      "day": 5,
+      "format": "short",
+      "hours": {
+        "alex": 3,
+        "devin": 6,
+        "meagan": 3
+      },
+      "milestone": "ZAB-24",
+      "owner": "devin",
+      "pillar": "build",
+      "status": "scripted",
+      "title": "59 Outliers, Zero Copying",
+      "unused_events_for_pillar": [
+        "evt_8b93dc3d97a752581545",
+        "evt_e4e1df1a9d4c4946e066",
+        "evt_b5cd02437142887e9e21"
+      ],
+      "weekday": "Friday"
+    },
+    {
+      "date": "2026-11-28",
+      "day": 6,
+      "format": "short",
+      "hours": {
+        "alex": 2,
+        "devin": 5,
+        "meagan": 2
+      },
+      "milestone": "ZAB-7",
+      "owner": "alex",
+      "pillar": "decisions",
+      "status": "scripted",
+      "title": "No Free Trial, Here's Why",
+      "unused_events_for_pillar": [
+        "evt_109d4c51d739bca4f7fa",
+        "evt_67e985b95fa4e3953fbd",
+        "evt_c27d85482cdaa709fffc"
+      ],
+      "weekday": "Saturday"
+    },
+    {
+      "date": "2026-11-29",
+      "day": 7,
+      "format": "short",
+      "hours": {
+        "alex": 1,
+        "devin": 5,
+        "meagan": 1
+      },
+      "milestone": "ZAB-45",
+      "owner": "devin",
+      "pillar": "story",
+      "status": "scripted",
+      "title": "Three Stages to Jan 27",
+      "unused_events_for_pillar": [
+        "evt_fd676efc6acd3f3e7e6e",
+        "evt_1a7cb3e2d762c64f2977",
+        "evt_73cc1d1c898db01a450e"
+      ],
+      "weekday": "Sunday"
+    }
+  ],
+  "from": "2026-11-23",
+  "hours": {
+    "alex": 15,
+    "devin": 40,
+    "meagan": 15
+  },
+  "open_ideas": 119,
+  "unused_events": 38
+}

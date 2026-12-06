@@ -41,7 +41,7 @@
   {
    "from": "Domain MCPs",
    "to": "Platform",
-   "description": "Devin leads domain MCPs, queue tooling and shared platform integration. Client data remains in zs-business; agents need approval of the exact action before writing client data."
+   "description": "Devin leads domain MCPs, queue tooling and shared platform integration. Client data remains in braindead-app; agents need approval of the exact action before writing client data."
   }
  ],
  "update_issues": [
@@ -479,7 +479,7 @@
    "cycle": "W4 Dec 8-14",
    "target_date": "2026-12-14",
    "done_when": "Done when web, three ad and two social artboard presets apply brand tokens and export the appropriate PNG, MP4 or HTML output.",
-   "comment": "Resolve client brand kits from zs-business rather than creating another system of record. Website artboards use agency-build output; publication stays in Mish and requires human approval.",
+   "comment": "Resolve client brand kits from braindead-app rather than creating another system of record. Website artboards use agency-build output; publication stays in Mish and requires human approval.",
    "why": "Retains C5 while applying BRIEF section 6's brand-record and publication rules.",
    "assignees": [
     "devszerosum",
@@ -584,8 +584,8 @@
     "Agent ready"
    ],
    "target_date": "2026-11-23",
-   "done_when": "Done when warm candidates and their relationship context are recorded in zs-business, message drafts are ready, and unresolved sending roles and list sizes are linked to ZAB-55.",
-   "comment": "Include the named greeting-card and ceramic-artist candidates and potential founder stories. Mark is an example, not a confirmed prospect. Remove the unagreed 50-name quota and assumed Devin-only approver. Keep contact records in zs-business; ticket comments link record IDs.",
+   "done_when": "Done when warm candidates and their relationship context are recorded in braindead-app, message drafts are ready, and unresolved sending roles and list sizes are linked to ZAB-55.",
+   "comment": "Include the named greeting-card and ceramic-artist candidates and potential founder stories. Mark is an example, not a confirmed prospect. Remove the unagreed 50-name quota and assumed Devin-only approver. Keep contact records in braindead-app; ticket comments link record IDs.",
    "why": "The round 3 decision replaced the old list assumptions without settling sender, approver or per-person quantities.",
    "assignees": [
     "mfulps"
@@ -601,7 +601,7 @@
     "Needs human"
    ],
    "target_date": "2026-11-30",
-   "done_when": "Done when a controlled booking reaches zs-business with the expected confirmation, and Meagan approves activation of the real booking and confirmation actions.",
+   "done_when": "Done when a controlled booking reaches braindead-app with the expected confirmation, and Meagan approves activation of the real booking and confirmation actions.",
    "comment": "Booking is optional access to the agency, not a required phone-sales process. Use fixtures for development; approve exact actions before writing real client records or sending confirmations.",
    "why": "BRIEF sections 2 and 4 require agency booking before launch and allow sales by email and text.",
    "assignees": [
@@ -640,7 +640,7 @@
    "module": "Sell",
    "cycle": "W4 Dec 8-14",
    "target_date": "2026-12-14",
-   "done_when": "Done when a client signs for a tested service or vetted tool and the agreement and first payment are recorded in zs-business.",
+   "done_when": "Done when a client signs for a tested service or vetted tool and the agreement and first payment are recorded in braindead-app.",
    "comment": "Sell by email and text; no required sales call. Free build clients are allowed alongside this milestone. Count only work in the Nov 17 launch window. This is not a three-client or $10,000 target and does not gate Platform or Canvas.",
    "why": "The brief still requires paying clients, while numerical targets and sales-call requirements are superseded.",
    "assignees": [
@@ -658,7 +658,7 @@
     "Needs human"
    ],
    "target_date": "2026-12-21",
-   "done_when": "Done when an agreed client project delivers its site, AEO and booking scope and the client accepts it in writing, with approved changes and records in zs-business.",
+   "done_when": "Done when an agreed client project delivers its site, AEO and booking scope and the client accepts it in writing, with approved changes and records in braindead-app.",
    "comment": "Start after that client's scope is agreed; a permitted free build client need not wait for ZAB-35. Use the owned delivery tools and available canvas assets. Earlier work does not satisfy this launch-window delivery.",
    "why": "Preserves delivery work without reinstating a paid-demand gate.",
    "assignees": [
@@ -676,7 +676,7 @@
    ],
    "target_date": "2026-12-28",
    "done_when": "Done when a case study uses verified delivery evidence and the client grants written permission for the exact public material.",
-   "comment": "Keep client records and permission evidence in zs-business. A free build client can supply a case study; that does not make it a paid pilot.",
+   "comment": "Keep client records and permission evidence in braindead-app. A free build client can supply a case study; that does not make it a paid pilot.",
    "why": "Case-study work remains useful, but free and paid results must be distinguished.",
    "assignees": [
     "mfulps"
@@ -743,7 +743,7 @@
     "Needs human"
    ],
    "target_date": "2026-12-21",
-   "done_when": "Done when ready mailboxes send a human-approved batch to an approved list, with approval evidence and replies tracked in zs-business.",
+   "done_when": "Done when ready mailboxes send a human-approved batch to an approved list, with approval evidence and replies tracked in braindead-app.",
    "comment": "The date is a planning target, conditional on mailbox readiness. Remove the unagreed 200-send quota. Approve the actual recipients, copy and volume before sending.",
    "why": "The agreed sequence permits cold email before launch but does not establish a volume quota.",
    "assignees": [
@@ -911,7 +911,7 @@
    ],
    "target_date": "2026-11-30",
    "done_when": "Done when a dated ChatGPT-and-Claude recommendation data set preserves prompts, results and sources, explains the top businesses' patterns, and ranks similar unfeatured targets.",
-   "comment": "Study recommended businesses rather than assuming they are prospects. Cover solo operators selling products and services; do not choose a mandatory single niche. Keep prospect contact records in zs-business. Research only: no outreach, no messages, no sign-ups, no spend. Contact records go to zs-business for human review.",
+   "comment": "Study recommended businesses rather than assuming they are prospects. Cover solo operators selling products and services; do not choose a mandatory single niche. Keep prospect contact records in braindead-app. Research only: no outreach, no messages, no sign-ups, no spend. Contact records go to braindead-app for human review.",
    "why": "BRIEF section 3 explicitly retains this research method; it was unplaced and unfinished.",
    "assignees": [
     "devszerosum",
@@ -1050,7 +1050,7 @@
    ],
    "target_date": "2026-12-14",
    "done_when": "Done when a test user signs up, answers business questions, receives editable website, AEO and booking drafts, and explicitly approves publication through the existing publishing route.",
-   "description": "Build the Jan 14 guided start-your-business flow using owned templates and tools. The person edits and publishes. Use fixtures for development and keep client records in zs-business. Devin reviews integration.",
+   "description": "Build the Jan 14 guided start-your-business flow using owned templates and tools. The person edits and publishes. Use fixtures for development and keep client records in braindead-app. Devin reviews integration.",
    "source": "BRIEF sections 2-3; ZAB-1 round 2 decision",
    "assignees": [
     "devszerosum",
@@ -1118,7 +1118,7 @@
    ],
    "target_date": "2026-12-28",
    "done_when": "Done when signed-in customers can use their own canvas projects with the approved entitlements, isolated account access and tested usage enforcement.",
-   "description": "Turn the canvas into the lightweight customer-facing product the brief names. Reuse the existing runtime. Check ZAB-56 before enabling customer-facing provider use and resolve client and brand records through zs-business. Devin approves release.",
+   "description": "Turn the canvas into the lightweight customer-facing product the brief names. Reuse the existing runtime. Check ZAB-56 before enabling customer-facing provider use and resolve client and brand records through braindead-app. Devin approves release.",
    "source": "BRIEF sections 3, 5 and 6; ZAB-8 reversal",
    "assignees": [
     "devszerosum",
@@ -1252,7 +1252,7 @@
     "Needs human"
    ],
    "target_date": "2026-11-30",
-   "done_when": "Done when the sender chosen on ZAB-55 sends the first approved messages to approved recipients and records responses and next actions in zs-business.",
+   "done_when": "Done when the sender chosen on ZAB-55 sends the first approved messages to approved recipients and records responses and next actions in braindead-app.",
    "description": "Depends on the warm list, current offer and ZAB-55. Meagan coordinates execution; this assignment does not decide who sends or approves. Distinguish paid offers, permitted free build projects and portal tester invitations. No fixed list quota is assumed. Approver and sender are set on ZAB-55 at the Nov 23 review; a person approves every send.",
    "source": "BRIEF sections 3-4 and 7a; ZAB-32 and ZAB-55",
    "assignees": [
@@ -1285,7 +1285,7 @@
    ],
    "target_date": "2027-01-04",
    "done_when": "Done when consenting candidates are recorded for the friends-and-family cohort, with a plan to have about 20 portal testers active together and any recruitment gap visible.",
-   "description": "Develop the warm candidates without treating them as confirmed. Use the ZAB-55 approval and sending roles for every invitation. Record contact and participation details in zs-business; the tester aim is separate from paid-client targets.",
+   "description": "Develop the warm candidates without treating them as confirmed. Use the ZAB-55 approval and sending roles for every invitation. Record contact and participation details in braindead-app; the tester aim is separate from paid-client targets.",
    "source": "BRIEF section 2; ZAB-32 and ZAB-48 round 3 decisions",
    "assignees": [
     "mfulps"

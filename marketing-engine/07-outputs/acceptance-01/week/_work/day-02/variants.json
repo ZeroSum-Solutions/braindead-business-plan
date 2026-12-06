@@ -1,204 +1,204 @@
 {
   "candidates": [
     {
-      "text": "A second AI found 14 problems.",
-      "type": "reveal"
-    },
-    {
-      "text": "Eight of them were blockers.",
-      "type": "number"
-    },
-    {
-      "text": "I trusted my first AI's code.",
+      "text": "We skipped the free trial.",
       "type": "confession"
     },
     {
-      "text": "We checked every one against code.",
-      "type": "relatable"
-    },
-    {
-      "text": "14 problems, 8 of them blockers.",
+      "text": "14 days, no questions asked.",
       "type": "number"
     },
     {
-      "text": "Would you trust one AI's code?",
-      "type": "question"
+      "text": "We chose refunds over trials.",
+      "type": "contrarian"
     },
     {
-      "text": "One AI reviewed what another built.",
+      "text": "Why we rejected the free trial.",
       "type": "reveal"
     },
     {
-      "text": "Eight blockers hid in our code.",
+      "text": "Three pricing ideas didn't make it.",
+      "type": "number"
+    },
+    {
+      "text": "Three options rejected, one promise kept.",
+      "type": "number"
+    },
+    {
+      "text": "Your money back within 14 days.",
+      "type": "relatable"
+    },
+    {
+      "text": "No free trial here.",
+      "type": "contrarian"
+    },
+    {
+      "text": "We rejected a cheaper first month.",
+      "type": "reveal"
+    },
+    {
+      "text": "We rejected a higher first month.",
+      "type": "reveal"
+    },
+    {
+      "text": "No discount on month one.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Refund within 14 days, no questions.",
+      "type": "number"
+    },
+    {
+      "text": "Would you rather have a trial?",
+      "type": "question"
+    },
+    {
+      "text": "Trial or refund: which builds trust?",
+      "type": "question"
+    },
+    {
+      "text": "What did we reject, exactly?",
+      "type": "question"
+    },
+    {
+      "text": "Why no free trial?",
+      "type": "question"
+    },
+    {
+      "text": "A refund deletes your account data.",
+      "type": "reveal"
+    },
+    {
+      "text": "We delete your data on refund.",
       "type": "stakes"
     },
     {
-      "text": "Was the second AI even right?",
-      "type": "question"
-    },
-    {
-      "text": "All 14 findings were real.",
-      "type": "reveal"
-    },
-    {
-      "text": "One AI is not enough.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Don't let AI grade itself.",
-      "type": "contrarian"
-    },
-    {
-      "text": "I believed the first AI's code.",
-      "type": "confession"
-    },
-    {
-      "text": "Tests went to 95 passing.",
-      "type": "number"
-    },
-    {
-      "text": "Do you trust AI reviewing AI?",
-      "type": "question"
-    },
-    {
-      "text": "I didn't believe the second AI.",
-      "type": "confession"
-    },
-    {
-      "text": "We verified every claim before fixing.",
+      "text": "Ask for a refund, no questions.",
       "type": "relatable"
     },
     {
-      "text": "A reviewer's word isn't proof.",
+      "text": "We said no to trials.",
       "type": "contrarian"
     },
     {
-      "text": "None of the 14 were false.",
-      "type": "reveal"
-    },
-    {
-      "text": "The second opinion beat the first.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "My AI missed eight blockers.",
-      "type": "confession"
-    },
-    {
-      "text": "Would 14 problems scare you?",
-      "type": "question"
-    },
-    {
-      "text": "Check first, then fix all 14.",
+      "text": "The free trial lost.",
       "type": "contrarian"
     },
     {
-      "text": "Fix nothing until you've checked it.",
+      "text": "Refund beat free trial.",
       "type": "contrarian"
     },
     {
-      "text": "Reviewing AI code with more AI.",
-      "type": "reveal"
-    },
-    {
-      "text": "What did the second AI see?",
-      "type": "question"
-    },
-    {
-      "text": "Fourteen problems in the first draft.",
-      "type": "number"
-    },
-    {
-      "text": "I asked another AI to judge.",
-      "type": "relatable"
-    },
-    {
-      "text": "My code had 8 blockers.",
+      "text": "We bet on the refund.",
       "type": "stakes"
     },
     {
-      "text": "Trust, but check the code.",
-      "type": "contrarian"
+      "text": "Month one costs the full tier.",
+      "type": "reveal"
     },
     {
-      "text": "Could the reviewer be wrong?",
+      "text": "First month is full tier.",
+      "type": "reveal"
+    },
+    {
+      "text": "Three ideas lost to one refund.",
+      "type": "number"
+    },
+    {
+      "text": "One refund promise, 14 days long.",
+      "type": "number"
+    },
+    {
+      "text": "Could a refund beat a trial?",
       "type": "question"
     },
     {
-      "text": "It was right all 14 times.",
-      "type": "reveal"
-    },
-    {
-      "text": "I thought the code was done.",
-      "type": "confession"
-    },
-    {
-      "text": "Done is a claim, not proof.",
-      "type": "contrarian"
-    },
-    {
-      "text": "From 14 problems to 95 tests.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "Another AI read our engine's code.",
-      "type": "reveal"
-    },
-    {
-      "text": "Another AI audited our first build.",
-      "type": "reveal"
-    },
-    {
-      "text": "Why add a second AI?",
+      "text": "Is a free trial worth it?",
       "type": "question"
     },
     {
-      "text": "Eight blockers in the first build.",
+      "text": "We trust you for 14 days.",
       "type": "stakes"
     },
     {
-      "text": "We didn't trust the reviewer either.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Every finding got checked against code.",
+      "text": "You get 14 days to decide.",
       "type": "relatable"
     },
     {
-      "text": "A finding isn't a fix yet.",
+      "text": "Use it 14 days, leave freely.",
+      "type": "relatable"
+    },
+    {
+      "text": "Leave within 14 days, no questions.",
+      "type": "relatable"
+    },
+    {
+      "text": "Our refund has zero questions attached.",
       "type": "contrarian"
     },
     {
-      "text": "Which of the 14 were real?",
-      "type": "question"
-    },
-    {
-      "text": "Honestly, I expected a few nitpicks.",
+      "text": "I rejected the free trial.",
       "type": "confession"
     },
     {
-      "text": "The code decided what was real.",
+      "text": "I rejected a cheaper first month.",
+      "type": "confession"
+    },
+    {
+      "text": "I picked refunds over trials.",
+      "type": "confession"
+    },
+    {
+      "text": "I'd rather refund than trial.",
+      "type": "confession"
+    },
+    {
+      "text": "I won't offer a free trial.",
+      "type": "confession"
+    },
+    {
+      "text": "Why won't we offer a trial?",
+      "type": "question"
+    },
+    {
+      "text": "Our pricing rejected three options.",
+      "type": "number"
+    },
+    {
+      "text": "A trial was on the table.",
       "type": "reveal"
     },
     {
-      "text": "I wasn't ready for 14 problems.",
-      "type": "confession"
+      "text": "We considered a higher first month.",
+      "type": "reveal"
     },
     {
-      "text": "What's hiding in your AI's code?",
-      "type": "question"
+      "text": "We weighed a trial, then refused.",
+      "type": "reveal"
     },
     {
-      "text": "AI code needs a second opinion.",
+      "text": "Here's what we turned down.",
+      "type": "reveal"
+    },
+    {
+      "text": "Here's the offer we rejected.",
+      "type": "reveal"
+    },
+    {
+      "text": "We didn't offer a trial.",
       "type": "contrarian"
     },
     {
-      "text": "Two AIs beat one.",
+      "text": "Your data is deleted on refund.",
+      "type": "stakes"
+    },
+    {
+      "text": "A refund, not a trial.",
       "type": "contrarian"
     },
     {
-      "text": "95 passing tests, after one review.",
-      "type": "number"
+      "text": "Fourteen days to change your mind.",
+      "type": "relatable"
     }
   ],
   "generator": {
@@ -208,39 +208,39 @@
   },
   "structures": [
     {
-      "hook_id": "hok_e4cad5e4ee5dee5960da",
+      "hook_id": "hok_db0473706c97a6a3cbf1",
+      "hook_type": "question",
+      "similarity": 0.387,
+      "source_url": "https://www.youtube.com/watch?v=9C5hLJ1bIzk",
+      "text": "I Tested ChatGPT's New Business Platform. Should You Switch?"
+    },
+    {
+      "hook_id": "hok_1f402d0e0202164d8cc0",
       "hook_type": "reveal",
-      "similarity": 0.3613,
-      "source_url": "https://www.youtube.com/shorts/L2acYRMzig8",
-      "text": "AI made Box features obsolete before launch"
+      "similarity": 0.3782,
+      "source_url": "https://www.youtube.com/watch?v=HiK0ztFJsm4",
+      "text": "How to Get Rich as a Startup Founder (and How Not To)"
     },
     {
-      "hook_id": "hok_e3b80835d915d31db35e",
-      "hook_type": "number",
-      "similarity": 0.3558,
-      "source_url": "https://www.youtube.com/watch?v=IXDYEF22CG8",
-      "text": "I Rebuilt This 46-Person Accounting Firm With AI (in 4 Days)"
+      "hook_id": "hok_cf54a6e6d930166dd69c",
+      "hook_type": "reveal",
+      "similarity": 0.3696,
+      "source_url": "https://www.youtube.com/watch?v=1xLYivLbdZ8",
+      "text": "I Tested Every Pocket Camera... Here’s the One I’d Buy"
     },
     {
-      "hook_id": "hok_a70de337d90bc332dbcf",
+      "hook_id": "hok_c98329448366ff1756a7",
       "hook_type": "contrarian",
-      "similarity": 0.3501,
-      "source_url": "https://www.youtube.com/watch?v=scmf3gd9ZjI",
-      "text": "Building easy AI apps is a bad idea. Here's 8 better bets"
+      "similarity": 0.3402,
+      "source_url": "https://www.youtube.com/watch?v=1aXBg-qQzgA",
+      "text": "AI Just Got Cheaper. Here's Why That's a Problem for NVIDIA."
     },
     {
-      "hook_id": "hok_010869ad1c5454e768a9",
-      "hook_type": "reveal",
-      "similarity": 0.3382,
-      "source_url": "https://www.youtube.com/shorts/oW98tLm7suY",
-      "text": "Fable 5.2 just solved software"
-    },
-    {
-      "hook_id": "hok_54e4182928aa6125897e",
-      "hook_type": "reveal",
-      "similarity": 0.3372,
-      "source_url": "https://www.youtube.com/watch?v=0vNyVMDFdkg",
-      "text": "Fable 5.2 solved all software..."
+      "hook_id": "hok_4278b90b5c884a761697",
+      "hook_type": "question",
+      "similarity": 0.3361,
+      "source_url": "https://www.youtube.com/watch?v=qF5il_9IwME",
+      "text": "Want to start freelancing?"
     }
   ]
 }

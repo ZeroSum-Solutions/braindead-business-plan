@@ -1,0 +1,3078 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-0.50",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll with no host on screen: Elon Musk on stage with a microphone, blue-lit event hall (press/event footage).",
+   "narrative": {
+    "role": "hook",
+    "point": "Opens on a superlative about a person-driven mega-project (\"biggest building in human history\") with the object on screen"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_002",
+   "time": "0.50-1.13",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: White 3D slabs (Terafab building modules) on a black grid floor, slow push. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "hook",
+    "point": "Opens on a superlative about a person-driven mega-project (\"biggest building in human history\") with the object on screen"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_003",
+   "time": "1.13-1.79",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Aerial render of the Terafab campus: long blue roofed halls beside a lake at dusk. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "hook",
+    "point": "Opens on a superlative about a person-driven mega-project (\"biggest building in human history\") with the object on screen"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_004",
+   "time": "1.79-2.50",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Dark cloudy render of a long space-station-like Terafab structure seen from above. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "hook",
+    "point": "Opens on a superlative about a person-driven mega-project (\"biggest building in human history\") with the object on screen"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_005",
+   "time": "2.50-3.50",
+   "label_probs": {
+    "live_action": 0.97,
+    "ai_video": 0.01,
+    "avatar": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Kallaway himself on camera: real skin, hand and cap detail, natural lip sync and gestures, same room and lamp as every host shot; one-word styled caption (bold or italic serif) over the chest",
+    "Platform re-encode only; no sign of generation artefacts"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black Kith tee, dark room with warm lamps, speaking to camera with hand gestures; big one-word caption at chest level.",
+   "narrative": {
+    "role": "hook",
+    "point": "Opens on a superlative about a person-driven mega-project (\"biggest building in human history\") with the object on screen"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to camera, brows raised, mouth open mid-speech",
+    "body": "right hand gestures, left hand held at chest",
+    "arc": [],
+    "voice": "fast, upbeat, emphatic on numbers",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "",
+    "en": "looks to camera, brows raised; right hand gestures while speaking"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and shoulders, tightly cropped)",
+     "camera_angle": "eye level",
+     "composition": "subject centred, vertical 9:16, wall lamp left"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed",
+     "lens": "phone or camera main lens, shallow depth of field",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night, home studio",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low, shadows deep",
+     "rim_light": "warm practical lamps and cyan accent behind",
+     "catchlight": "small soft catchlights",
+     "practicals": "wall lamps, cyan strip light",
+     "color_temp": "mixed warm and cyan",
+     "lighting_setup": "soft key plus coloured practicals in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, teal and warm accents, lifted blacks"
+    }
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "3.50-4.30",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll: Low driving shot along a road to a glowing TERAFAB sign under an arch (concept render); small circular Kallaway cam in the top-left corner; small white caption.",
+   "narrative": {
+    "role": "hook",
+    "point": "Opens on a superlative about a person-driven mega-project (\"biggest building in human history\") with the object on screen"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_007",
+   "time": "4.30-5.34",
+   "label_probs": {
+    "live_action": 0.97,
+    "ai_video": 0.01,
+    "avatar": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Kallaway himself on camera: real skin, hand and cap detail, natural lip sync and gestures, same room and lamp as every host shot; one-word styled caption (bold or italic serif) over the chest",
+    "Platform re-encode only; no sign of generation artefacts"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black Kith tee, dark room with warm lamps, speaking to camera with hand gestures; big one-word caption at chest level.",
+   "narrative": {
+    "role": "hook",
+    "point": "Opens on a superlative about a person-driven mega-project (\"biggest building in human history\") with the object on screen"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to camera, brows raised, mouth open mid-speech",
+    "body": "right hand gestures, left hand held at chest",
+    "arc": [],
+    "voice": "fast, upbeat, emphatic on numbers",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "",
+    "en": "looks to camera, brows raised; right hand gestures while speaking"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and shoulders, tightly cropped)",
+     "camera_angle": "eye level",
+     "composition": "subject centred, vertical 9:16, wall lamp left"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed",
+     "lens": "phone or camera main lens, shallow depth of field",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night, home studio",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low, shadows deep",
+     "rim_light": "warm practical lamps and cyan accent behind",
+     "catchlight": "small soft catchlights",
+     "practicals": "wall lamps, cyan strip light",
+     "color_temp": "mixed warm and cyan",
+     "lighting_setup": "soft key plus coloured practicals in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, teal and warm accents, lifted blacks"
+    }
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "5.34-5.63",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll: Planet limb and a gantry in black space (render); small circular Kallaway cam in the top-left corner; small white caption.",
+   "narrative": {
+    "role": "info",
+    "point": "Promises the scale will surprise the viewer (\"just how insane this project actually is\")"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_009",
+   "time": "5.63-6.01",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.3,
+    "still_motion": 0.2
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.5): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll: Grey lunar surface with a long rail structure, slow pan; small circular Kallaway cam in the top-left corner; small white caption.",
+   "narrative": {
+    "role": "info",
+    "point": "Promises the scale will surprise the viewer (\"just how insane this project actually is\")"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_010",
+   "time": "6.01-6.34",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll: Angular white structure on the moon horizon, pan; small circular Kallaway cam in the top-left corner; small white caption.",
+   "narrative": {
+    "role": "info",
+    "point": "Promises the scale will surprise the viewer (\"just how insane this project actually is\")"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_011",
+   "time": "6.34-6.71",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll: Red and black abstract machine detail, motion blur; small circular Kallaway cam in the top-left corner; small white caption.",
+   "narrative": {
+    "role": "info",
+    "point": "Promises the scale will surprise the viewer (\"just how insane this project actually is\")"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_012",
+   "time": "6.71-7.42",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll: Close render of a chip package on black, title \"this project\"; small circular Kallaway cam in the top-left corner; small white caption.",
+   "narrative": {
+    "role": "info",
+    "point": "Promises the scale will surprise the viewer (\"just how insane this project actually is\")"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_013",
+   "time": "7.42-8.30",
+   "label_probs": {
+    "cg_3d": 0.4,
+    "code_render": 0.4,
+    "ai_video": 0.2
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.4): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll: Moon over star-field particles, caption \"actually is\"; small circular Kallaway cam in the top-left corner; small white caption.",
+   "narrative": {
+    "role": "info",
+    "point": "Promises the scale will surprise the viewer (\"just how insane this project actually is\")"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_014",
+   "time": "8.30-13.26",
+   "label_probs": {
+    "code_render": 0.55,
+    "screen_capture": 0.35,
+    "cg_3d": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as code_render (0.55): template-style graphics with typed text and cursor",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Dark Manhattan map with a red Terafab footprint box dragged over Midtown by a cursor, labelled boroughs (Upper West Side, Harlem, Midtown, Central Park). Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "proof",
+    "point": "Makes the size concrete by overlaying the footprint on a map people know (Manhattan, 3x Central Park)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_015",
+   "time": "13.26-17.73",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "code_render": 0.4,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.5): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll: Long glossy fab corridor in perspective with big text \"700 / 1700 football fields long\" in a sans plus italic serif; small circular Kallaway cam in the top-left corner; small white caption.",
+   "narrative": {
+    "role": "proof",
+    "point": "Makes the size concrete by overlaying the footprint on a map people know (Manhattan, 3x Central Park)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_016",
+   "time": "17.73-18.39",
+   "label_probs": {
+    "live_action": 0.97,
+    "ai_video": 0.01,
+    "avatar": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Kallaway himself on camera: real skin, hand and cap detail, natural lip sync and gestures, same room and lamp as every host shot; one-word styled caption (bold or italic serif) over the chest",
+    "Platform re-encode only; no sign of generation artefacts"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black Kith tee, dark room with warm lamps, speaking to camera with hand gestures; big one-word caption at chest level.",
+   "narrative": {
+    "role": "turn",
+    "point": "Re-hooks: the size is not the wildest part, the master plan is"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to camera, brows raised, mouth open mid-speech",
+    "body": "right hand gestures, left hand held at chest",
+    "arc": [],
+    "voice": "fast, upbeat, emphatic on numbers",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "",
+    "en": "looks to camera, brows raised; right hand gestures while speaking"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and shoulders, tightly cropped)",
+     "camera_angle": "eye level",
+     "composition": "subject centred, vertical 9:16, wall lamp left"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed",
+     "lens": "phone or camera main lens, shallow depth of field",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night, home studio",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low, shadows deep",
+     "rim_light": "warm practical lamps and cyan accent behind",
+     "catchlight": "small soft catchlights",
+     "practicals": "wall lamps, cyan strip light",
+     "color_temp": "mixed warm and cyan",
+     "lighting_setup": "soft key plus coloured practicals in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, teal and warm accents, lifted blacks"
+    }
+   }
+  },
+  {
+   "id": "shot_017",
+   "time": "18.39-19.94",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Terafab render from road level at dusk. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "turn",
+    "point": "Re-hooks: the size is not the wildest part, the master plan is"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_018",
+   "time": "19.94-21.69",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Aerial Terafab campus render. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "turn",
+    "point": "Re-hooks: the size is not the wildest part, the master plan is"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_019",
+   "time": "21.69-22.90",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "code_render": 0.45,
+    "ai_video": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.5): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Chrome 3D letters \"MASTER\" (title card). Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "turn",
+    "point": "Re-hooks: the size is not the wildest part, the master plan is"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_020",
+   "time": "22.90-23.61",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Black glossy plate, abstract chip. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "context",
+    "point": "Origin of the plan: Elon tried to buy chips from every major chip maker"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_021",
+   "time": "23.61-25.82",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Wireframe-lit aerial of the Terafab complex. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "context",
+    "point": "Origin of the plan: Elon tried to buy chips from every major chip maker"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_022",
+   "time": "25.82-27.99",
+   "label_probs": {
+    "live_action": 0.97,
+    "ai_video": 0.01,
+    "avatar": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Kallaway himself on camera: real skin, hand and cap detail, natural lip sync and gestures, same room and lamp as every host shot; one-word styled caption (bold or italic serif) over the chest",
+    "Platform re-encode only; no sign of generation artefacts"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black Kith tee, dark room with warm lamps, speaking to camera with hand gestures; big one-word caption at chest level.",
+   "narrative": {
+    "role": "context",
+    "point": "Origin of the plan: Elon tried to buy chips from every major chip maker"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to camera, brows raised, mouth open mid-speech",
+    "body": "right hand gestures, left hand held at chest",
+    "arc": [],
+    "voice": "fast, upbeat, emphatic on numbers",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "",
+    "en": "looks to camera, brows raised; right hand gestures while speaking"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and shoulders, tightly cropped)",
+     "camera_angle": "eye level",
+     "composition": "subject centred, vertical 9:16, wall lamp left"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed",
+     "lens": "phone or camera main lens, shallow depth of field",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night, home studio",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low, shadows deep",
+     "rim_light": "warm practical lamps and cyan accent behind",
+     "catchlight": "small soft catchlights",
+     "practicals": "wall lamps, cyan strip light",
+     "color_temp": "mixed warm and cyan",
+     "lighting_setup": "soft key plus coloured practicals in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, teal and warm accents, lifted blacks"
+    }
+   }
+  },
+  {
+   "id": "shot_023",
+   "time": "27.99-29.07",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: AMD chip package close-up product shot. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "context",
+    "point": "Origin of the plan: Elon tried to buy chips from every major chip maker"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_024",
+   "time": "29.07-30.03",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Nvidia CEO Jensen Huang gesturing on stage at a lab event (press footage). Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "proof",
+    "point": "The supply gap as a number: all chip supply is 2% of his need across Tesla, SpaceX, Grok, Optimus"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_025",
+   "time": "30.03-32.16",
+   "label_probs": {
+    "live_action": 0.97,
+    "ai_video": 0.01,
+    "avatar": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Kallaway himself on camera: real skin, hand and cap detail, natural lip sync and gestures, same room and lamp as every host shot; one-word styled caption (bold or italic serif) over the chest",
+    "Platform re-encode only; no sign of generation artefacts"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black Kith tee, dark room with warm lamps, speaking to camera with hand gestures; big one-word caption at chest level.",
+   "narrative": {
+    "role": "proof",
+    "point": "The supply gap as a number: all chip supply is 2% of his need across Tesla, SpaceX, Grok, Optimus"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to camera, brows raised, mouth open mid-speech",
+    "body": "right hand gestures, left hand held at chest",
+    "arc": [],
+    "voice": "fast, upbeat, emphatic on numbers",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "",
+    "en": "looks to camera, brows raised; right hand gestures while speaking"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and shoulders, tightly cropped)",
+     "camera_angle": "eye level",
+     "composition": "subject centred, vertical 9:16, wall lamp left"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed",
+     "lens": "phone or camera main lens, shallow depth of field",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night, home studio",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low, shadows deep",
+     "rim_light": "warm practical lamps and cyan accent behind",
+     "catchlight": "small soft catchlights",
+     "practicals": "wall lamps, cyan strip light",
+     "color_temp": "mixed warm and cyan",
+     "lighting_setup": "soft key plus coloured practicals in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, teal and warm accents, lifted blacks"
+    }
+   }
+  },
+  {
+   "id": "shot_026",
+   "time": "32.16-33.66",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Stock footage of chip-fab tooling and robot arms. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "proof",
+    "point": "The supply gap as a number: all chip supply is 2% of his need across Tesla, SpaceX, Grok, Optimus"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_027",
+   "time": "33.66-35.03",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Rows of AMD chips, product render/stock. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "proof",
+    "point": "The supply gap as a number: all chip supply is 2% of his need across Tesla, SpaceX, Grok, Optimus"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_028",
+   "time": "35.03-36.83",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Elon Musk speaking into a microphone, blue backdrop (press footage). Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "proof",
+    "point": "The supply gap as a number: all chip supply is 2% of his need across Tesla, SpaceX, Grok, Optimus"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_029",
+   "time": "36.83-37.66",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll with no host on screen: Red Tesla driving by a lake (promo footage), caption \"for Tesla\".",
+   "narrative": {
+    "role": "proof",
+    "point": "The supply gap as a number: all chip supply is 2% of his need across Tesla, SpaceX, Grok, Optimus"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_030",
+   "time": "37.66-38.41",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll with no host on screen: Astronaut in a SpaceX suit (promo footage), caption \"SpaceX\".",
+   "narrative": {
+    "role": "proof",
+    "point": "The supply gap as a number: all chip supply is 2% of his need across Tesla, SpaceX, Grok, Optimus"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_031",
+   "time": "38.41-38.83",
+   "label_probs": {
+    "code_render": 0.9,
+    "screen_capture": 0.05,
+    "cg_3d": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as code_render (0.9): template-style graphics with typed text and cursor",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll with no host on screen: White card with a typing cursor spelling \"Grok\" and a grey pill label.",
+   "narrative": {
+    "role": "proof",
+    "point": "The supply gap as a number: all chip supply is 2% of his need across Tesla, SpaceX, Grok, Optimus"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_032",
+   "time": "38.83-39.58",
+   "label_probs": {
+    "cg_3d": 0.45,
+    "film_footage": 0.45,
+    "ai_video": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.45): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll with no host on screen: Tesla Optimus humanoid robot against a dark workshop.",
+   "narrative": {
+    "role": "proof",
+    "point": "The supply gap as a number: all chip supply is 2% of his need across Tesla, SpaceX, Grok, Optimus"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_033",
+   "time": "39.58-40.96",
+   "label_probs": {
+    "live_action": 0.97,
+    "ai_video": 0.01,
+    "avatar": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Kallaway himself on camera: real skin, hand and cap detail, natural lip sync and gestures, same room and lamp as every host shot; one-word styled caption (bold or italic serif) over the chest",
+    "Platform re-encode only; no sign of generation artefacts"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black Kith tee, dark room with warm lamps, speaking to camera with hand gestures; big one-word caption at chest level.",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: Terafab is a survival move, not a play to disrupt chip makers"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to camera, brows raised, mouth open mid-speech",
+    "body": "right hand gestures, left hand held at chest",
+    "arc": [],
+    "voice": "fast, upbeat, emphatic on numbers",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "",
+    "en": "looks to camera, brows raised; right hand gestures while speaking"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and shoulders, tightly cropped)",
+     "camera_angle": "eye level",
+     "composition": "subject centred, vertical 9:16, wall lamp left"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed",
+     "lens": "phone or camera main lens, shallow depth of field",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night, home studio",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low, shadows deep",
+     "rim_light": "warm practical lamps and cyan accent behind",
+     "catchlight": "small soft catchlights",
+     "practicals": "wall lamps, cyan strip light",
+     "color_temp": "mixed warm and cyan",
+     "lighting_setup": "soft key plus coloured practicals in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, teal and warm accents, lifted blacks"
+    }
+   }
+  },
+  {
+   "id": "shot_034",
+   "time": "40.96-43.00",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: TERAFAB launch event stage with a crowd (event footage). Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: Terafab is a survival move, not a play to disrupt chip makers"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_035",
+   "time": "43.00-43.84",
+   "label_probs": {
+    "live_action": 0.97,
+    "ai_video": 0.01,
+    "avatar": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Kallaway himself on camera: real skin, hand and cap detail, natural lip sync and gestures, same room and lamp as every host shot; one-word styled caption (bold or italic serif) over the chest",
+    "Platform re-encode only; no sign of generation artefacts"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black Kith tee, dark room with warm lamps, speaking to camera with hand gestures; big one-word caption at chest level.",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: Terafab is a survival move, not a play to disrupt chip makers"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to camera, brows raised, mouth open mid-speech",
+    "body": "right hand gestures, left hand held at chest",
+    "arc": [],
+    "voice": "fast, upbeat, emphatic on numbers",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "",
+    "en": "looks to camera, brows raised; right hand gestures while speaking"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and shoulders, tightly cropped)",
+     "camera_angle": "eye level",
+     "composition": "subject centred, vertical 9:16, wall lamp left"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed",
+     "lens": "phone or camera main lens, shallow depth of field",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night, home studio",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low, shadows deep",
+     "rim_light": "warm practical lamps and cyan accent behind",
+     "catchlight": "small soft catchlights",
+     "practicals": "wall lamps, cyan strip light",
+     "color_temp": "mixed warm and cyan",
+     "lighting_setup": "soft key plus coloured practicals in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, teal and warm accents, lifted blacks"
+    }
+   }
+  },
+  {
+   "id": "shot_036",
+   "time": "43.84-45.92",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Macro of lithography tooling in warm light. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: Terafab is a survival move, not a play to disrupt chip makers"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_037",
+   "time": "45.92-48.05",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Dark scene with a faint Tesla wordmark. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "info",
+    "point": "Mechanism: Terafab is a survival move, not a play to disrupt chip makers"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_038",
+   "time": "48.05-49.59",
+   "label_probs": {
+    "live_action": 0.97,
+    "ai_video": 0.01,
+    "avatar": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Kallaway himself on camera: real skin, hand and cap detail, natural lip sync and gestures, same room and lamp as every host shot; one-word styled caption (bold or italic serif) over the chest",
+    "Platform re-encode only; no sign of generation artefacts"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black Kith tee, dark room with warm lamps, speaking to camera with hand gestures; big one-word caption at chest level.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Implication: his own chip factory is the ultimate competitive advantage"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to camera, brows raised, mouth open mid-speech",
+    "body": "right hand gestures, left hand held at chest",
+    "arc": [],
+    "voice": "fast, upbeat, emphatic on numbers",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "",
+    "en": "looks to camera, brows raised; right hand gestures while speaking"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and shoulders, tightly cropped)",
+     "camera_angle": "eye level",
+     "composition": "subject centred, vertical 9:16, wall lamp left"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed",
+     "lens": "phone or camera main lens, shallow depth of field",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night, home studio",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low, shadows deep",
+     "rim_light": "warm practical lamps and cyan accent behind",
+     "catchlight": "small soft catchlights",
+     "practicals": "wall lamps, cyan strip light",
+     "color_temp": "mixed warm and cyan",
+     "lighting_setup": "soft key plus coloured practicals in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, teal and warm accents, lifted blacks"
+    }
+   }
+  },
+  {
+   "id": "shot_039",
+   "time": "49.59-52.13",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Aerial Terafab campus render. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Implication: his own chip factory is the ultimate competitive advantage"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_040",
+   "time": "52.13-53.64",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Macro of a chip package on a board. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Implication: his own chip factory is the ultimate competitive advantage"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_041",
+   "time": "53.64-54.30",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Dark car at golden hour with gull-wing doors (promo footage). Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Implication: his own chip factory is the ultimate competitive advantage"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_042",
+   "time": "54.30-55.01",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Rocket launch exhaust glowing orange/pink. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Implication: his own chip factory is the ultimate competitive advantage"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_043",
+   "time": "55.01-55.72",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Black humanoid robot hand render. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Implication: his own chip factory is the ultimate competitive advantage"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_044",
+   "time": "55.72-57.47",
+   "label_probs": {
+    "live_action": 0.97,
+    "ai_video": 0.01,
+    "avatar": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Kallaway himself on camera: real skin, hand and cap detail, natural lip sync and gestures, same room and lamp as every host shot; one-word styled caption (bold or italic serif) over the chest",
+    "Platform re-encode only; no sign of generation artefacts"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black Kith tee, dark room with warm lamps, speaking to camera with hand gestures; big one-word caption at chest level.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Implication: his own chip factory is the ultimate competitive advantage"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to camera, brows raised, mouth open mid-speech",
+    "body": "right hand gestures, left hand held at chest",
+    "arc": [],
+    "voice": "fast, upbeat, emphatic on numbers",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "",
+    "en": "looks to camera, brows raised; right hand gestures while speaking"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and shoulders, tightly cropped)",
+     "camera_angle": "eye level",
+     "composition": "subject centred, vertical 9:16, wall lamp left"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed",
+     "lens": "phone or camera main lens, shallow depth of field",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night, home studio",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low, shadows deep",
+     "rim_light": "warm practical lamps and cyan accent behind",
+     "catchlight": "small soft catchlights",
+     "practicals": "wall lamps, cyan strip light",
+     "color_temp": "mixed warm and cyan",
+     "lighting_setup": "soft key plus coloured practicals in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, teal and warm accents, lifted blacks"
+    }
+   }
+  },
+  {
+   "id": "shot_045",
+   "time": "57.47-58.06",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Road to the TERAFAB sign, render. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "proof",
+    "point": "Capacity number: 200 billion AI chips a year, mostly sent to space"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_046",
+   "time": "58.06-59.14",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Terafab at night with city lights, render. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "proof",
+    "point": "Capacity number: 200 billion AI chips a year, mostly sent to space"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_047",
+   "time": "59.14-59.98",
+   "label_probs": {
+    "live_action": 0.97,
+    "ai_video": 0.01,
+    "avatar": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Kallaway himself on camera: real skin, hand and cap detail, natural lip sync and gestures, same room and lamp as every host shot; one-word styled caption (bold or italic serif) over the chest",
+    "Platform re-encode only; no sign of generation artefacts"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black Kith tee, dark room with warm lamps, speaking to camera with hand gestures; big one-word caption at chest level.",
+   "narrative": {
+    "role": "proof",
+    "point": "Capacity number: 200 billion AI chips a year, mostly sent to space"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to camera, brows raised, mouth open mid-speech",
+    "body": "right hand gestures, left hand held at chest",
+    "arc": [],
+    "voice": "fast, upbeat, emphatic on numbers",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "",
+    "en": "looks to camera, brows raised; right hand gestures while speaking"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and shoulders, tightly cropped)",
+     "camera_angle": "eye level",
+     "composition": "subject centred, vertical 9:16, wall lamp left"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed",
+     "lens": "phone or camera main lens, shallow depth of field",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night, home studio",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low, shadows deep",
+     "rim_light": "warm practical lamps and cyan accent behind",
+     "catchlight": "small soft catchlights",
+     "practicals": "wall lamps, cyan strip light",
+     "color_temp": "mixed warm and cyan",
+     "lighting_setup": "soft key plus coloured practicals in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, teal and warm accents, lifted blacks"
+    }
+   }
+  },
+  {
+   "id": "shot_048",
+   "time": "59.98-61.85",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Wide schematic aerial of the Terafab, render. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "proof",
+    "point": "Capacity number: 200 billion AI chips a year, mostly sent to space"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_049",
+   "time": "61.85-63.19",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Macro of a green circuit board, text \"200 billion chips per year\". Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "proof",
+    "point": "Capacity number: 200 billion AI chips a year, mostly sent to space"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_050",
+   "time": "63.19-63.60",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Macro of a circuit board with big text \"200 billion AI chips per year\" (sans + italic serif). Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "proof",
+    "point": "Capacity number: 200 billion AI chips a year, mostly sent to space"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_051",
+   "time": "63.60-64.40",
+   "label_probs": {
+    "film_footage": 0.8,
+    "cg_3d": 0.1,
+    "ai_video": 0.05,
+    "code_render": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "B-roll layer reads as film_footage (0.8): press/event or stock/promo footage with real-world lighting and brand marks",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Same circuit-board macro with \"200 billion AI chips per year\" text. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "proof",
+    "point": "Capacity number: 200 billion AI chips a year, mostly sent to space"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_052",
+   "time": "64.40-65.52",
+   "label_probs": {
+    "live_action": 0.97,
+    "ai_video": 0.01,
+    "avatar": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Kallaway himself on camera: real skin, hand and cap detail, natural lip sync and gestures, same room and lamp as every host shot; one-word styled caption (bold or italic serif) over the chest",
+    "Platform re-encode only; no sign of generation artefacts"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black Kith tee, dark room with warm lamps, speaking to camera with hand gestures; big one-word caption at chest level.",
+   "narrative": {
+    "role": "proof",
+    "point": "Capacity number: 200 billion AI chips a year, mostly sent to space"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to camera, brows raised, mouth open mid-speech",
+    "body": "right hand gestures, left hand held at chest",
+    "arc": [],
+    "voice": "fast, upbeat, emphatic on numbers",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "",
+    "en": "looks to camera, brows raised; right hand gestures while speaking"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and shoulders, tightly cropped)",
+     "camera_angle": "eye level",
+     "composition": "subject centred, vertical 9:16, wall lamp left"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed",
+     "lens": "phone or camera main lens, shallow depth of field",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night, home studio",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low, shadows deep",
+     "rim_light": "warm practical lamps and cyan accent behind",
+     "catchlight": "small soft catchlights",
+     "practicals": "wall lamps, cyan strip light",
+     "color_temp": "mixed warm and cyan",
+     "lighting_setup": "soft key plus coloured practicals in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, teal and warm accents, lifted blacks"
+    }
+   }
+  },
+  {
+   "id": "shot_053",
+   "time": "65.52-66.78",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Glossy black server tray opening, render. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "proof",
+    "point": "Capacity number: 200 billion AI chips a year, mostly sent to space"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_054",
+   "time": "66.78-67.28",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Stacked white server modules, render. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "proof",
+    "point": "Capacity number: 200 billion AI chips a year, mostly sent to space"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_055",
+   "time": "67.28-68.32",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Split screen. Top half: Dark abstract orbital-data logo mark. Bottom half: Kallaway on camera (same studio), small white caption centred between the halves.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Master plan summary: biggest building, 50x chip supply, floating data centres"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_056",
+   "time": "68.32-70.61",
+   "label_probs": {
+    "live_action": 0.97,
+    "ai_video": 0.01,
+    "avatar": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Kallaway himself on camera: real skin, hand and cap detail, natural lip sync and gestures, same room and lamp as every host shot; one-word styled caption (bold or italic serif) over the chest",
+    "Platform re-encode only; no sign of generation artefacts"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black Kith tee, dark room with warm lamps, speaking to camera with hand gestures; big one-word caption at chest level.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Master plan summary: biggest building, 50x chip supply, floating data centres"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to camera, brows raised, mouth open mid-speech",
+    "body": "right hand gestures, left hand held at chest",
+    "arc": [],
+    "voice": "fast, upbeat, emphatic on numbers",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "",
+    "en": "looks to camera, brows raised; right hand gestures while speaking"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and shoulders, tightly cropped)",
+     "camera_angle": "eye level",
+     "composition": "subject centred, vertical 9:16, wall lamp left"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed",
+     "lens": "phone or camera main lens, shallow depth of field",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night, home studio",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low, shadows deep",
+     "rim_light": "warm practical lamps and cyan accent behind",
+     "catchlight": "small soft catchlights",
+     "practicals": "wall lamps, cyan strip light",
+     "color_temp": "mixed warm and cyan",
+     "lighting_setup": "soft key plus coloured practicals in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, teal and warm accents, lifted blacks"
+    }
+   }
+  },
+  {
+   "id": "shot_057",
+   "time": "70.61-73.07",
+   "label_probs": {
+    "cg_3d": 0.35,
+    "still_motion": 0.4,
+    "ai_video": 0.25
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as still_motion (0.4): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll with no host on screen: Dark aerial schematic in a rounded panel, slow pan.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Master plan summary: biggest building, 50x chip supply, floating data centres"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_058",
+   "time": "73.07-76.41",
+   "label_probs": {
+    "cg_3d": 0.35,
+    "still_motion": 0.4,
+    "ai_video": 0.25
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as still_motion (0.4): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll with no host on screen: Gold-cream chip floorplan in a rounded panel, slow move.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Master plan summary: biggest building, 50x chip supply, floating data centres"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_059",
+   "time": "76.41-76.95",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll with no host on screen: Dense rows of server racks in a rounded panel.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Master plan summary: biggest building, 50x chip supply, floating data centres"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_060",
+   "time": "76.95-77.79",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll with no host on screen: Dark stacked server tray, rounded panel.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Master plan summary: biggest building, 50x chip supply, floating data centres"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_061",
+   "time": "77.79-79.41",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll with no host on screen: Rack equipment close-up, rounded panel.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Master plan summary: biggest building, 50x chip supply, floating data centres"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_062",
+   "time": "79.41-81.04",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll with no host on screen: White floating slabs (data-centre modules) on black.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Master plan summary: biggest building, 50x chip supply, floating data centres"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_063",
+   "time": "81.04-81.71",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll with no host on screen: Server modules in a dark frame, push.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Master plan summary: biggest building, 50x chip supply, floating data centres"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_064",
+   "time": "81.71-82.67",
+   "label_probs": {
+    "cg_3d": 0.65,
+    "ai_video": 0.2,
+    "film_footage": 0.1,
+    "code_render": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "B-roll layer reads as cg_3d (0.65): clean rendered geometry and materials, near-black palette, but a generative origin cannot be excluded after TikTok re-encode",
+    "Bottom/host layer (when present) is live action of the creator",
+    "Tool label disagrees because the platform transcode removed noise cues; judged from picture content"
+   ],
+   "description": "Full-frame b-roll with no host on screen: A single satellite-like pole/panel in black space.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Master plan summary: biggest building, 50x chip supply, floating data centres"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_065",
+   "time": "82.67-83.96",
+   "label_probs": {
+    "live_action": 0.97,
+    "ai_video": 0.01,
+    "avatar": 0.02
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Kallaway himself on camera: real skin, hand and cap detail, natural lip sync and gestures, same room and lamp as every host shot; one-word styled caption (bold or italic serif) over the chest",
+    "Platform re-encode only; no sign of generation artefacts"
+   ],
+   "description": "Full-frame talking head: Kallaway in a black cap and black Kith tee, dark room with warm lamps, speaking to camera with hand gestures; big one-word caption at chest level.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Master plan summary: biggest building, 50x chip supply, floating data centres"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes to camera, brows raised, mouth open mid-speech",
+    "body": "right hand gestures, left hand held at chest",
+    "arc": [],
+    "voice": "fast, upbeat, emphatic on numbers",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": false,
+    "backdrop": "",
+    "en": "looks to camera, brows raised; right hand gestures while speaking"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "close-up (head and shoulders, tightly cropped)",
+     "camera_angle": "eye level",
+     "composition": "subject centred, vertical 9:16, wall lamp left"
+    },
+    "camera": {
+     "camera_support": "tripod or fixed",
+     "lens": "phone or camera main lens, shallow depth of field",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor, night, home studio",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low, shadows deep",
+     "rim_light": "warm practical lamps and cyan accent behind",
+     "catchlight": "small soft catchlights",
+     "practicals": "wall lamps, cyan strip light",
+     "color_temp": "mixed warm and cyan",
+     "lighting_setup": "soft key plus coloured practicals in a dark room"
+    },
+    "grade": {
+     "color_grade": "dark, teal and warm accents, lifted blacks"
+    }
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "Single fixed creator cam, tight crop; b-roll layer on top in split shots",
+   "gear_guess": "mirrorless or phone on tripod"
+  },
+  "lighting": {
+   "lighting_overall": "dark room, soft key with warm and cyan practicals"
+  },
+  "grade": {
+   "grade_overall": "dark, teal-warm accents; b-roll mostly black/white with blue"
+  },
+  "editing": {
+   "editing": "Hard cuts every ~1 s, three layouts (split, full host, full b-roll with PIP), one- or two-word caption per beat, 7 SFX over 84 s"
+  },
+  "format": {
+   "format": "9:16 news explainer, host plus b-roll"
+  }
+ },
+ "story": {
+  "summary": "A 84 s news explainer on Elon Musk's Terafab chip factory: split-screen b-roll over Kallaway on camera, scale numbers first, a \"master plan\" mechanism second, a hard opinion stop.",
+  "hook": "0-4 s: Musk on stage, then Terafab renders under a persistent \"THE TERAFAB IS INSANE\" title (orange TERAFAB) while Kallaway says \"Elon is now creating the biggest building in human history, the Terafab\" with word-by-word captions; first cut at 0.5 s, four cuts by 2.5 s.",
+  "highlights": [
+   "0-4 s: superlative claim plus a named person plus a title card that names the object; topic clear by 2.5 s.",
+   "8-18 s: size made visual with a Manhattan map overlay (3x Central Park) and \"1700 football fields long\" text, the audience's own reference points.",
+   "17.7-21.7 s: \"but the wildest part ... isn't even the size\" re-hooks and promises the master plan, held until 66.8-82.7 s.",
+   "28-39 s: \"only 2% of what he needs\" shown with Tesla, SpaceX, Grok, Optimus b-roll, a number that makes the project feel necessary rather than showy."
+  ]
+ },
+ "cast": {
+  "style": "Live-action creator cam in a dark room (warm lamps, cyan accent) mixed with near-black b-roll: Terafab concept renders, press footage of Musk and Jensen Huang, chip and server product shots; white sans captions, orange highlight word in the title.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Kane Kallaway",
+    "kind": "person",
+    "look": "dark baseball cap, black Kith tee, short dark stubble, expressive hands",
+    "role": "host",
+    "voice": "fast, enthusiastic male voice (the tool guessed TTS; it is his own voice)",
+    "shots": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     65
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Elon Musk",
+    "kind": "person",
+    "look": "dark clothes, microphone, event stage",
+    "role": "subject",
+    "voice": "",
+    "shots": [
+     1,
+     28
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Jensen Huang",
+    "kind": "person",
+    "look": "black jacket, on stage",
+    "role": "proof (chip supply)",
+    "voice": "",
+    "shots": [
+     24
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "home studio",
+    "when": "night",
+    "look": "dark, lamps, cyan strip",
+    "shots": [
+     5,
+     7,
+     16,
+     22,
+     25,
+     33,
+     35,
+     38,
+     44,
+     47,
+     52,
+     56,
+     65
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "Terafab concept space",
+    "when": "dusk and black void",
+    "look": "renders",
+    "shots": [
+     2,
+     3,
+     4,
+     6,
+     17,
+     18,
+     21,
+     39,
+     45,
+     46,
+     48
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "Kith tee",
+    "note": "brand on chest",
+    "shots": [
+     5
+    ]
+   },
+   {
+    "name": "Manhattan map overlay",
+    "note": "Terafab footprint box",
+    "shots": [
+     14
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [
+   {
+    "id": "sticker_01",
+    "is_overlay": false,
+    "what": "Part of a b-roll shot, not a sticker"
+   }
+  ],
+  "text": [
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   },
+   {
+    "id": "text_081",
+    "kind": ""
+   },
+   {
+    "id": "text_082",
+    "kind": ""
+   },
+   {
+    "id": "text_083",
+    "kind": ""
+   },
+   {
+    "id": "text_084",
+    "kind": ""
+   },
+   {
+    "id": "text_085",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

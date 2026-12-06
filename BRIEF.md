@@ -1,4 +1,4 @@
-# ZS Agent Business — brief
+# BrainDead Business Plan — brief
 
 The anchor for the team and the agents. Read this first. When a ticket, plan or idea disagrees with
 this page, this page wins until the team changes it. Change it only through a logged decision
@@ -59,15 +59,18 @@ marketing, video and websites (ZAB-1). Two versions: the agency (we do it, from 
 questions, agents draft a website, AEO starter pages and a booking page; the person edits and
 publishes), the agency, an enterprise option and the canvas. The agency delivers the websites we already build, plus AEO, plus the back-end
 systems (booking, CRM, follow-up). Fulfilled with tools we own: Mish (`od agency build`), zs-design,
-zs-business.
+braindead-app.
 
 **Prices for solo operators (ZAB-7):** agency Launch Kit **$1,500** one-off (site, portfolio, booking,
 AEO setup, social profiles); founding price **$750** for the first 3 clients in exchange for case-study
-rights (⚠ whether free build clients use these slots is open, ZAB-53); Care plan **$99/month**. Self-serve in three tiers: **Solo $49, Pro $99, Enterprise $499 a
-month** (the Enterprise figure is confirmed before it is published; the room said "500"), set by business size, features, seats and departments, with usage limits on image generation
-and agents. Meagan dissents: self-serve at $37 or less. No free trial: a 14-day money-back promise, no questions
-asked, and the account data is deleted on refund. The first month is the tier price. Devin drafts the
-tier limits (usage, seats, departments) by Dec 1.
+rights (⚠ whether free build clients use these slots is open, ZAB-53); Care plan **$99/month**. Self-serve prices follow braindead-app `plans.ts`, the one price source (ZSB-81 D-2,
+braindead-app PR #145; Devin chose this set on 2026-11-28, ZAB-122): **Solo $49, Studio $99, Pro $199 a
+month**, annual and founding prices as in `plans.ts`; Enterprise is an agency quote. Tiers are set by business
+size, features, seats and departments, with usage limits on image generation and agents. Meagan dissents:
+self-serve at $37 or less. Sign-up needs a verified email and no card; paid features start with a 14-day
+trial that needs a card, once per tenant. No money-back at launch; a person runs each refund, and a refund
+never deletes data. The first month is the tier price. Devin drafts the tier limits (usage, seats,
+departments) by Dec 1.
 
 Price ladder for established businesses (sales kit of 2026-11-10, kept):
 $1,000 read-only check → website audit from $1,500 → assessment from $2,500 → first workflow from
@@ -104,7 +107,7 @@ Savee and Rebrand Gallery are live panels, links only. Paper is not used in this
 stated. Devin confirms the Jan 14 canvas scope and the C-items due Dec 28 at the Nov 23 review (ZAB-22).
 Before it is sold, check that the media providers' terms allow customer-facing use (ZAB-56).
 
-**Savee reference board (ZAB-10, built 2026-11-19 through the Savee API, private).** Board "ZS Agent Business
+**Savee reference board (ZAB-10, built 2026-11-19 through the Savee API, private).** Board "BrainDead Business Plan
 canvas refs": https://savee.com/devszerosum/boards/zs-agent-business-canvas-refs/ (board id
 `6afeaf823c9caf48bdf921d1`, short id `9pOJCIK`). Links only; nothing is copied into zs-design. Saves (id, Savee link, source):
 `6afeaf853c9caf48bdf9b7c7` https://savee.com/i/SWaEhDe/ (mobbin.com v0 web) ·
@@ -121,7 +124,7 @@ canvas refs": https://savee.com/devszerosum/boards/zs-agent-business-canvas-refs
 ## 6. Rules that do not bend
 - A person approves every send to a real person, every public post and every new spend.
 - Agents read client data; they do not write it without approval of the exact action.
-- Client records and brand kits live in zs-business only.
+- Client records and brand kits live in braindead-app only.
 - Every shipped asset has a rights line: inputs, source, licence. A person checks every ad claim.
 - Higgsfield: log job IDs on the ticket. (The credit cap was removed in the grill, 2026-11-17.)
 - Spend approved in the grill: the Higgsfield Ultra plan at the Black Friday price (about 64% off);

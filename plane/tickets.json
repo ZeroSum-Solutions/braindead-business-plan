@@ -1,7 +1,7 @@
 {
- "name": "ZS Agent Business",
+ "name": "BrainDead Business Plan",
  "identifier": "ZAB",
- "description": "AI business, marketing engine, agent team, creative canvas and domain MCPs. Repo: ~/projects/zs-agent-business. Current plan: plans/v3-launch-plan-jan14.md (launch 2027-01-14). v1/v2 kept for reference.",
+ "description": "AI business, marketing engine, agent team, creative canvas and domain MCPs. Repo: ~/projects/braindead-business-plan. Current plan: plans/v3-launch-plan-jan14.md (launch 2027-01-14). v1/v2 kept for reference.",
  "labels": {
   "Agent ready": "#16a34a",
   "Agent working": "#2563eb",
@@ -33,7 +33,7 @@
   },
   {
    "name": "Domain MCPs",
-   "description": "design.*, business.*, marketing.* read-first MCP contracts over zs-design and zs-business."
+   "description": "design.*, business.*, marketing.* read-first MCP contracts over zs-design and braindead-app."
   },
   {
    "name": "Project ops",
@@ -199,7 +199,7 @@
   },
   {
    "module": "Domain MCPs",
-   "title": "business.operating_brief read-only MCP tool in zs-business",
+   "title": "business.operating_brief read-only MCP tool in braindead-app",
    "labels": [
     "Agent ready"
    ],
@@ -403,14 +403,14 @@
   },
   {
    "module": "Business model + offer",
-   "title": "Sell: discovery-call booking flow in zs-business",
+   "title": "Sell: discovery-call booking flow in braindead-app",
    "labels": [
     "Agent ready"
    ],
    "priority": "high",
    "cycle": "W2",
    "desc": "Read-only agent access to client data; a human approves every send.",
-   "done_when": "A test booking through the public link lands in zs-business with a confirmation."
+   "done_when": "A test booking through the public link lands in braindead-app with a confirmation."
   },
   {
    "module": "Business model + offer",
@@ -432,7 +432,7 @@
    "priority": "urgent",
    "cycle": "W4",
    "desc": "Humans own sales calls and collections.",
-   "done_when": "Signed agreement and first payment recorded in zs-business."
+   "done_when": "Signed agreement and first payment recorded in braindead-app."
   },
   {
    "module": "Business model + offer",
@@ -440,7 +440,7 @@
    "labels": [],
    "priority": "high",
    "cycle": "W5",
-   "desc": "Starts when the first pilot signs. Assets from the canvas. Client records and brand kit live in zs-business only.",
+   "desc": "Starts when the first pilot signs. Assets from the canvas. Client records and brand kit live in braindead-app only.",
    "done_when": "Client accepts the site, AEO checklist and booking in writing."
   },
   {
@@ -492,7 +492,7 @@
    "priority": "high",
    "cycle": "W5",
    "desc": "Starts when domains finish warming. A human approves the copy and list.",
-   "done_when": "First 200 sends out with the approved copy; replies tracked in zs-business."
+   "done_when": "First 200 sends out with the approved copy; replies tracked in braindead-app."
   },
   {
    "module": "Marketing engine",

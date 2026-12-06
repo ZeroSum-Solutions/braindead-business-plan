@@ -1,4 +1,4 @@
-# ZS Agent Business — v3 launch plan (soft launch 2027-01-14, public go-live 2027-01-27)
+# BrainDead Business Plan — v3 launch plan (soft launch 2027-01-14, public go-live 2027-01-27)
 
 First written 2026-11-17 after Devin's call: **launch January 14. Sell, market and build at the same
 time. No gates.** Rewritten the same day to match `BRIEF.md` after grill rounds 1–3 and the recording
@@ -65,8 +65,8 @@ Weeks 2 and 6–7 hold Thanksgiving and the holidays, so the canvas build is fro
 "Add customer 3D creation" and "Support long videos" stay in Backlog until ZAB-22 settles the scope.
 
 **Sell head start:** the 2026-11-10 GTM kit at
-`/Users/zerosum1/Inbox/misc/zs-business/2026-11/gtm-week/` (182 prospects, sequences, 49 audit PDFs,
-sales kit, demo script), the live booking page in zs-business and the `/for/*` pages. Old niches are
+`/Users/zerosum1/Inbox/misc/braindead-app/2026-11/gtm-week/` (182 prospects, sequences, 49 audit PDFs,
+sales kit, demo script), the live booking page in braindead-app and the `/for/*` pages. Old niches are
 context only; targets come from ZAB-50.
 
 ## 3. Marketing (ZAB-3)
@@ -117,7 +117,7 @@ intact; an agent runs the same flow through `canvas.run_flow`; a customer accoun
 
 ## 5. How we work (kept from v2, without gates)
 - Agents get read-only client data. A person approves the exact send, publish or spend.
-- Client records, brand kits and PII live in zs-business only.
+- Client records, brand kits and PII live in braindead-app only.
 - Higgsfield: log job IDs on the ticket. The credit cap was removed in the grill. Download generated
   media within 7 days. Higgsfield Ultra at the Black Friday price is approved; Devin confirms the exact
   amount before buying (ZAB-49).
