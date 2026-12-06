@@ -90,6 +90,7 @@ by `id`:
 | `captured_at`, `shot`, `crop`, `html`, `location_label` | Copied as is (`null` when the raw row has no such key). `shot`, `crop` and `html` are paths relative to the sealed run folder. |
 | `places` | `google.places(raw_row)`: `[{name, rating, reviews}]`, names stripped, malformed entries dropped. |
 | `named` | `[{name, source, tag, quote}]`, below. |
+| `named_review` | `[{name, source, quote, reason}]`, rule 5 and rule 8 below: candidates that are not named and not scored, for a person to look at. `reason` is `case` or `weak_alias`. `[]` when empty; every row carries it, error rows included. ZAB-144 reads `named` and `named_review`, not the scored `competitors` field. |
 | `state` | The raw capture state, unchanged. |
 | `tag`, `url` | Only when the raw row has the key; copied unchanged. |
 
@@ -194,19 +195,30 @@ replaces the "case-insensitive" pin for answer text; `tag` stays case-insensitiv
    file of another run number is a refusal.
 4. **Inputs are re-hashed.** Each JSON input of the run is checked against its manifest entry as it is read (after
    `evidence.verify`), so a change between the verify and the read is a refusal.
-5. **Answer detection.** In an answer, a Places name and a marketplace or directory name are found case-sensitively,
-   with word boundaries (a proper noun: "tie the knot" is not The Knot). Competitors use `brand.competitor_patterns()`
-   as the scorer does (any case). A longer list name claims all its spans first, so "Amazon" inside "Amazon Handmade"
-   is not a second entry.
+5. **Answer detection.** In an answer, every finder is case-sensitive and uses word boundaries (a proper noun: "tie the
+   knot" is not The Knot): a competitor's name or alias (the `brand.competitor_patterns()` pattern, compiled without
+   ignore-case), a Places name, and a marketplace or directory name. A candidate that matches a verbatim sentence only
+   in another case, and has no `answer` entry, is not named. It is listed in `named_review` as
+   `{name, source: "answer", quote, reason: "case"}`; the quote follows the same verbatim rule as `named`. `named_review`
+   is deduped on (name, reason). The scored `competitors` field is not changed: it stays case-insensitive and can
+   disagree with `named`. A longer list name claims all its spans first, so "Amazon" inside "Amazon Handmade" is not a
+   second entry.
 6. **Competitor aliases.** A competitor found by one of its aliases is named by its canonical name (the key in
    `competitors`), as `citation.score_answer` counts it. The quote is the sentence that holds the alias, so it can lack
    the canonical name. A reader checks the quote against the sealed answer, never the name against the quote.
 7. **Order and dedupe.** `places` entries come first, in Places order; then `answer` entries by sentence, then
    position, then kind (competitor, Places name, list name). The first sentence that names an entry gives its quote.
-   Dedupe on (name, source) ignores case.
+   Dedupe on the exact (name, source) pair: "Straße" and "Strasse" are two entries, and so are two spellings that differ
+   only in case.
 8. **Subject test.** A name is the subject when the subject's strong pattern (name and aliases) matches it or it holds
-   the subject's domain.
+   the subject's domain as a host, in any case: no word character, dot or hyphen before it, and no word character,
+   hyphen or `.<word>` after it. So "notalpha-sample-clay.example Studio" is not the subject. A name that the subject's
+   weak aliases match is not named: it goes to `named_review` with reason `weak_alias` and the same source and quote.
 9. **Interrupted import.** A target folder without `derive.json` is a refusal unless `--force` is given.
+10. **Name edges.** A hit from any finder is rejected when a combining mark (Unicode category M) touches the match:
+    "Cafe" is not in "Cafe" plus U+0301. When a name starts or ends with a non-word character, the character beyond
+    it must be whitespace, the text edge, or one of `. , ; : ! ? ( ) " '` or a curly quote: "C++" is in "Try C++ today."
+    and not in "C+++ Studio".
 
 ## Refusals (exit 1, nothing written)
 

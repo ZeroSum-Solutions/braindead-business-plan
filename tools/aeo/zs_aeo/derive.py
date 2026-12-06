@@ -17,6 +17,7 @@ import re
 import shutil
 import sys
 import tempfile
+import unicodedata
 import uuid
 from pathlib import Path
 
@@ -80,7 +81,9 @@ def _name_rx(name, flags=0):
 _TAG_RX = [(tag, _name_rx(n, re.I)) for tag, names in (("marketplace", MARKETPLACES), ("directory", DIRECTORIES))
            for n in names]
 # Longest first, so "Amazon Handmade" claims its span before "Amazon" can.
-_LIST_RX = [(n, _name_rx(n)) for n in sorted(set(MARKETPLACES + DIRECTORIES), key=lambda n: (-len(n), n))]
+_LIST_NAMES = sorted(set(MARKETPLACES + DIRECTORIES), key=lambda n: (-len(n), n))
+_LIST_RX = [(n, _name_rx(n)) for n in _LIST_NAMES]
+_LIST_RX_I = [(n, _name_rx(n, re.I)) for n in _LIST_NAMES]
 
 
 def tag_of(name):
@@ -91,9 +94,41 @@ def tag_of(name):
     return "business"
 
 
+_EDGE_PUNCT = frozenset(".,;:!?()\"'\u2018\u2019\u201c\u201d")
+
+
 def _is_subject(name, b):
-    strong = b.strong
-    return bool(strong and strong.search(name)) or bool(b.domain and b.domain in name.lower())
+    """The subject's strong pattern (name and aliases) matches the name, or the name holds the subject's domain as a
+    host: not touched by a word character, dot or hyphen before it, nor a word character, hyphen or `.<word>` after."""
+    if b.strong and b.strong.search(name):
+        return True
+    if not b.domain:
+        return False
+    rx = re.compile(r"(?<![\w.-])" + re.escape(b.domain) + r"(?![\w-]|\.\w)", re.I)
+    return bool(rx.search(name))
+
+
+def _is_weak(name, b):
+    return bool(b.weak and b.weak.search(name))
+
+
+def _edges_ok(text, m):
+    """False when a combining mark sits next to the match, or when the name starts or ends with a non-word character
+    and the character beyond it is not whitespace, the text edge, or one of `. , ; : ! ? ( ) " '` or a curly quote."""
+    a, z = m.span()
+    name = m.group(0)
+    before = text[a - 1] if a else ""
+    after = text[z] if z < len(text) else ""
+    if any(ch and unicodedata.category(ch).startswith("M") for ch in (before, after)):
+        return False
+    for ch, edge in ((before, name[:1]), (after, name[-1:])):
+        if ch and edge and not re.match(r"\w", edge) and not (ch.isspace() or ch in _EDGE_PUNCT):
+            return False
+    return True
+
+
+def _spans(rx, text):
+    return [m.span() for m in rx.finditer(text) if _edges_ok(text, m)]
 
 
 def _raw_places(raw_row):
@@ -102,19 +137,55 @@ def _raw_places(raw_row):
             if isinstance(p, dict) and isinstance(p.get("name"), str) and p["name"].strip()]
 
 
-def named_for(raw_row, surface_state, b):
-    """[{name, source, tag, quote}] for one subject (Brand `b`).
+def _cs(rx):
+    """The same pattern without the ignore-case flag."""
+    return re.compile(rx.pattern, rx.flags & ~re.I)
+
+
+def _answer_hits(sentence, finders, list_rx):
+    """[(position, order, name)] of one sentence for finders [(order, name, rx)] and a list-name regex list. A longer
+    list name claims every span first, so "Amazon" inside "Amazon Handmade" is never a hit."""
+    hits = []
+    for order, name, rx in finders:
+        sp = _spans(rx, sentence)
+        if sp:
+            hits.append((sp[0][0], order, name))
+    claimed = []
+    for name, rx in list_rx:
+        spans = _spans(rx, sentence)
+        free = [(a, z) for a, z in spans if not any(ca <= a and z <= cz for ca, cz in claimed)]
+        claimed.extend(spans)
+        if free:
+            hits.append((free[0][0], 2, name))
+    return hits
+
+
+def named_and_review(raw_row, surface_state, b):
+    """([named], [named_review]) for one subject (Brand `b`). `named` is [{name, source, tag, quote}]:
 
     source `places`: each Places name of the raw row; quote = the name exactly as in the raw row.
     source `answer`, only when the scored surface_state is `answer`: a competitor of the subject
-    (`b.competitor_patterns()`), a Places name or a marketplace or directory name found in the raw `answer`; quote = the
-    `split_sentences` sentence of the raw answer that holds it, kept only when it is an exact substring of that answer.
-    The subject itself is never listed. One entry per (name, source); the first sentence that names it gives the quote."""
-    out, seen = [], set()
+    (`b.competitor_patterns()` without ignore-case), a Places name or a marketplace or directory name found in the raw
+    `answer` by a case-sensitive match; quote = the `split_sentences` sentence of the raw answer that holds it, kept only
+    when it is an exact substring of that answer. The subject itself is never listed. One entry per exact (name,
+    source); the first sentence that names it gives the quote.
+
+    `named_review` is [{name, source, quote, reason}], not scored: reason `case` (a candidate that matches a verbatim
+    sentence only in another case and has no `answer` entry) or `weak_alias` (a candidate that the subject's weak
+    aliases match). One entry per (name, reason); the quote follows the same verbatim rule."""
+    out, seen, review, review_seen = [], set(), [], set()
+
+    def flag(name, source, quote, reason):
+        if (name, reason) not in review_seen:
+            review_seen.add((name, reason))
+            review.append({"name": name, "source": source, "quote": quote, "reason": reason})
 
     def add(name, source, quote):
-        key = (name.casefold(), source)
+        key = (name, source)
         if key in seen or _is_subject(name, b):
+            return
+        if _is_weak(name, b):
+            flag(name, source, quote, "weak_alias")
             return
         seen.add(key)
         out.append({"name": name, "source": source, "tag": tag_of(name), "quote": quote})
@@ -125,27 +196,27 @@ def named_for(raw_row, surface_state, b):
         add(name, "places", quote)
     answer = raw_row.get("answer")
     if surface_state != "answer" or not isinstance(answer, str) or not answer:
-        return out
-    finders = [(0, n, rx) for n, rx in sorted(b.competitor_patterns().items()) if rx is not None]
-    finders += [(1, n, _name_rx(n)) for n in dict.fromkeys(names)]
-    hits = []
-    for si, sentence in enumerate(s.strip() for s in split_sentences(answer)):
-        if not sentence or sentence not in answer:
-            continue   # not verbatim: dropped
-        for order, name, rx in finders:
-            m = rx.search(sentence)
-            if m:
-                hits.append((si, m.start(), order, name, sentence))
-        claimed = []   # every span of a longer list name, so "Amazon" inside "Amazon Handmade" is never a hit
-        for name, rx in _LIST_RX:
-            spans = [m.span() for m in rx.finditer(sentence)]
-            free = [(a, z) for a, z in spans if not any(ca <= a and z <= cz for ca, cz in claimed)]
-            claimed.extend(spans)
-            if free:
-                hits.append((si, free[0][0], 2, name, sentence))
-    for _, _, _, name, sentence in sorted(hits, key=lambda h: h[:3]):
+        return out, review
+    comp = sorted(b.competitor_patterns().items())
+    unique = list(dict.fromkeys(names))
+    cs = [(0, n, _cs(rx)) for n, rx in comp if rx is not None] + [(1, n, _name_rx(n)) for n in unique]
+    ci = [(0, n, rx) for n, rx in comp if rx is not None] + [(1, n, _name_rx(n, re.I)) for n in unique]
+    sentences = [s for s in (x.strip() for x in split_sentences(answer)) if s and s in answer]   # not verbatim: dropped
+    hits, loose = [], []
+    for si, sentence in enumerate(sentences):
+        hits += [(si, *h, sentence) for h in _answer_hits(sentence, cs, _LIST_RX)]
+        loose += [(si, *h, sentence) for h in _answer_hits(sentence, ci, _LIST_RX_I)]
+    for _, _, _, name, sentence in sorted(hits, key=lambda h: h[:4]):
         add(name, "answer", sentence)
-    return out
+    for _, _, _, name, sentence in sorted(loose, key=lambda h: h[:4]):
+        if (name, "answer") not in seen and not _is_subject(name, b):
+            flag(name, "answer", sentence, "weak_alias" if _is_weak(name, b) else "case")
+    return out, review
+
+
+def named_for(raw_row, surface_state, b):
+    """The `named` list of `named_and_review`."""
+    return named_and_review(raw_row, surface_state, b)[0]
 
 
 # ---- paths ----
@@ -451,7 +522,7 @@ def build_run(root, run_dir, slug, cfg, subjects, out):
                 raw = raw_rows[s][r["id"]]
                 add = {k: raw.get(k) for k in ROW_COPY}
                 add["places"] = google.places(raw)
-                add["named"] = named_for(raw, r.get("surface_state"), sub["brand"])
+                add["named"], add["named_review"] = named_and_review(raw, r.get("surface_state"), sub["brand"])
                 add["state"] = raw["state"]
                 for k in ROW_COPY_IF_PRESENT:
                     if k in raw:

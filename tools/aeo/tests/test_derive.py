@@ -15,6 +15,7 @@ from unittest import mock
 
 from tests import helpers  # noqa: F401
 from zs_aeo import __version__, derive, evidence
+from zs_aeo.brand import Brand
 
 FIX = Path(__file__).resolve().parent / "fixtures" / "derive"
 _spec = importlib.util.spec_from_file_location("derive_build_store", FIX / "build_store.py")
@@ -221,10 +222,86 @@ class Named(DeriveCase):
         # an incomplete row with the same answer text names nothing from the answer
         self.assertEqual(self.rows(s, BETA, MODE)["b3"]["named"], [])
 
+    def test_case_only_candidate_is_flagged_not_named(self):
+        brand = Brand(name="Alpha Sample Clay", domain="alpha-sample-clay.example", competitors={"Pine Pottery": []})
+        row = {"answer": "Please do not yelp in class. Try pine pottery. Then do not yelp again.",
+               "places": [{"name": "Oak Lab"}]}
+        named, review = derive.named_and_review(row, "answer", brand)
+        self.assertEqual([(n["name"], n["source"]) for n in named], [("Oak Lab", "places")])
+        self.assertEqual(review, [
+            {"name": "Yelp", "source": "answer", "quote": "Please do not yelp in class.", "reason": "case"},
+            {"name": "Pine Pottery", "source": "answer", "quote": "Try pine pottery.", "reason": "case"}])
+        for r in review:
+            self.assertIn(r["quote"], row["answer"])
+        # a name that also has an `answer` entry (a capitalised hit) is not flagged
+        row = {"answer": "Try Pine Pottery. Or try pine pottery.", "places": []}
+        named, review = derive.named_and_review(row, "answer", brand)
+        self.assertEqual([(n["name"], n["source"]) for n in named], [("Pine Pottery", "answer")])
+        self.assertEqual(review, [])
+        # a Places name found only in another case in the answer
+        row = {"answer": "oak lab is near.", "places": [{"name": "Oak Lab"}]}
+        named, review = derive.named_and_review(row, "answer", brand)
+        self.assertEqual([(n["name"], n["source"]) for n in named], [("Oak Lab", "places")])
+        self.assertEqual([(r["name"], r["reason"], r["quote"]) for r in review], [("Oak Lab", "case", "oak lab is near.")])
+        # a row that is not an answer has no answer entries and no review entries
+        self.assertEqual(derive.named_and_review({"answer": "do not yelp", "places": []}, "incomplete", brand), ([], []))
+        # the store: every row of every file, error rows included, carries the field; the doc describes it
+        s = self.build()
+        self.run_ok(s)
+        for subject in (ALPHA, BETA):
+            for surface in (OV, MODE):
+                for r in self.surface(s, subject, surface)["results"]:
+                    self.assertIsInstance(r["named_review"], list, (subject, surface, r["id"]))
+        self.assertEqual(self.rows(s, ALPHA, MODE)["b2"]["named_review"], [])   # a capture error row
+        self.assertTrue("named_review" in (Path(derive.__file__).parent.parent / "DERIVE.md").read_text())
+
+    def test_weak_alias_goes_to_review_and_domain_matches_as_host(self):
+        brand = derive.load_brand(FIX / "subjects" / f"{ALPHA}.json")
+        places = ["Alpha Sample Pottery", "notalpha-sample-clay.example Studio", "alpha-sample-clay.example Studio",
+                  "ALPHA-SAMPLE-CLAY.EXAMPLE", "alpha-sample-clay.example.evil.example", "Cedar Sample Lab 7"]
+        row = {"answer": "Alpha Sample Pottery is near.", "places": [{"name": n} for n in places]}
+        named, review = derive.named_and_review(row, "answer", brand)
+        self.assertEqual([(n["name"], n["source"]) for n in named], [
+            ("notalpha-sample-clay.example Studio", "places"), ("alpha-sample-clay.example.evil.example", "places"),
+            ("Cedar Sample Lab 7", "places")])
+        self.assertEqual(review, [{"name": "Alpha Sample Pottery", "source": "places", "quote": "Alpha Sample Pottery",
+                                   "reason": "weak_alias"}])
+
+    def test_name_edges_respect_combining_marks_and_punctuation(self):
+        brand = Brand(name="Alpha Sample Clay", domain="alpha-sample-clay.example",
+                      competitors={"Cafe": [], "C++": []})
+
+        def names(answer, places=()):
+            row = {"answer": answer, "places": [{"name": p} for p in places]}
+            named, review = derive.named_and_review(row, "answer", brand)
+            return [(n["name"], n["source"]) for n in named], review
+
+        self.assertEqual(names("Cafe\u0301 Studio has openings."), ([], []))
+        self.assertEqual(names("C+++ Studio is open."), ([], []))
+        self.assertEqual(names("Try C++ today."), ([("C++", "answer")], []))
+        self.assertEqual(names("Try C++, or Cafe."), ([("C++", "answer"), ("Cafe", "answer")], []))
+        self.assertEqual(names('She said "C++". Then (Cafe) or \u201cCafe\u201d.'), ([("C++", "answer"), ("Cafe", "answer")], []))
+        # every finder: a Places name, and a list name with a mark before or after it
+        self.assertEqual(names("Cafe\u0301 is open.", places=["Cafe"]), ([("Cafe", "places")], []))
+        self.assertEqual(names("Sell on Etsy\u0301 today."), ([], []))
+        self.assertEqual(names("Sell on e\u0301Etsy today."), ([], []))
+        self.assertEqual(names("Sell on Etsy today."), ([("Etsy", "answer")], []))
+
+    def test_distinct_places_spellings_survive(self):
+        brand = derive.load_brand(FIX / "subjects" / f"{ALPHA}.json")
+        row = {"answer": "Stra\u00dfe Pottery and Strasse Pottery are near.",
+               "places": [{"name": "Stra\u00dfe Pottery"}, {"name": "Strasse Pottery"}]}
+        named = derive.named_for(row, "answer", brand)
+        self.assertEqual([(n["name"], n["source"]) for n in named], [
+            ("Stra\u00dfe Pottery", "places"), ("Strasse Pottery", "places"),
+            ("Stra\u00dfe Pottery", "answer"), ("Strasse Pottery", "answer")])
+
     def test_quote_that_is_not_verbatim_is_dropped(self):
         brand = derive.load_brand(FIX / "subjects" / f"{ALPHA}.json")
         row = {"answer": "Pine Example Pottery is near.", "places": []}
-        with mock.patch.object(derive, "split_sentences", return_value=["Pine  Example Pottery is near."]):
+        # The extra space sits after the name, so the competitor pattern still matches and only the verbatim guard can
+        # drop the entry.
+        with mock.patch.object(derive, "split_sentences", return_value=["Pine Example Pottery  is near."]):
             self.assertEqual(derive.named_for(row, "answer", brand), [])
         self.assertEqual([n["name"] for n in derive.named_for(row, "answer", brand)], ["Pine Example Pottery"])
         self.assertEqual(derive.named_for(row, "incomplete", brand), [])
@@ -314,10 +391,10 @@ class StateAndTag(DeriveCase):
 
     def test_url_is_copied_when_present(self):
         def edit(surface, rows):
-            rows[0]["url"] = "https://www.google.com/search?q=example"
+            rows[0]["url"] = "https://search.example/?q=example"
         s = self.build(edit_rows=edit)
         self.run_ok(s)
-        self.assertEqual(self.rows(s, ALPHA, OV)["c1"]["url"], "https://www.google.com/search?q=example")
+        self.assertEqual(self.rows(s, ALPHA, OV)["c1"]["url"], "https://search.example/?q=example")
         self.assertNotIn("url", self.rows(s, ALPHA, OV)["c2"])
 
 
