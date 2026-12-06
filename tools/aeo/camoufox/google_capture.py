@@ -1096,8 +1096,8 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
         """Close the open grant once, with the outcome of this state, and the spare (if no reload used it) as `error`."""
         if closed[0] or token is None:
             return
-        closed[0] = True
-        with sigterm_blocked():
+        with sigterm_blocked():   # the flag flips under the mask: the SIGTERM handler never sees "closed" for an open grant
+            closed[0] = True
             if not finish(token, budget_outcome(state)):
                 close_ok[0] = False
             close_spare()
@@ -1230,12 +1230,13 @@ def run_job(job, run, browser, base_url, out=sys.stderr):
                     return EX_FAIL
     except Terminated:
         print("SIGTERM: closing the open grant and stopping", file=out)
-        if token and not closed[0]:
-            closed[0] = True
-            finish(token, "error")
-        if spare is not None:
-            old, spare = spare, None
-            finish(old, "error")
+        with sigterm_blocked():   # a second SIGTERM must not cut the cleanup short
+            if token and not closed[0]:
+                closed[0] = True
+                finish(token, "error")
+            if spare is not None:
+                old, spare = spare, None
+                finish(old, "error")
         return EX_FAIL
     return EX_FAIL if write_failed[0] else EX_OK
 
