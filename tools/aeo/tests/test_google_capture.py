@@ -992,7 +992,7 @@ class BrowserTests(unittest.TestCase):
 
     def test_named_cell_rows_keep_the_label_and_never_mismatch(self):
         cell = {"id": "c", "kind": "local_named", "city": "Boise", "region": "ID"}   # the fixture pages say Portland, Oregon
-        qs = ["pottery boise id", "status403 boise id", "pottery boise, idaho"]
+        qs = ["pottery Boise, ID", "status403 Boise, ID", "pottery boise, idaho"]
         r, run = self.capture(qs, cell=cell, surfaces=("google_ai_overview", "google_ai_mode"))
         for surface in ("google_ai_overview", "google_ai_mode"):
             rows = self.raw(run, surface)["results"]
