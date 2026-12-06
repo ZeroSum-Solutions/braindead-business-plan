@@ -1,0 +1,16 @@
+{
+ "name": "Beta Placeholder Kiln",
+ "domain": "beta-placeholder-kiln.example",
+ "aliases": [],
+ "weak_aliases": [],
+ "competitors": {"Alpha Sample Clay": [], "Cedar Sample Lab 7": []},
+ "subject": "beta-placeholder-kiln",
+ "cell": "fixture-la-pottery",
+ "rank": 2,
+ "category": "pottery studio",
+ "location": "Los Angeles, CA",
+ "branded_prompts": ["b3", "b4"],
+ "facts": {"hours": "invented: open studio on weekday evenings"},
+ "homefacts": {"site": "https://beta-placeholder-kiln.example/"},
+ "source_row": "invented fixture row 2"
+}
