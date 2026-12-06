@@ -380,6 +380,16 @@ def search_url(base, q, surface, hl, gl):
     return f"{base}?hl={quote(hl)}&gl={quote(gl)}&q={quote(q)}" + (f"&{extra}" if extra else "")
 
 
+def _code_after_city(q, city, code):
+    """True when `q` writes the state code right after the city the way a place is written: "Portland, OR" (a comma, any
+    case) or "Portland OR" (no comma, the code in capitals). Lower-case "portland or seattle" and "gary in summer" are
+    English, not places."""
+    words = r"\s+".join(re.escape(w) for w in city.split())
+    tail = r"(?![A-Za-z0-9])"
+    return bool(re.search(rf"(?<![A-Za-z0-9])(?i:{words})\s*,\s*(?i:{code}){tail}", q)
+                or re.search(rf"(?<![A-Za-z0-9])(?i:{words})\s+{code.upper()}{tail}", q))
+
+
 def unnamed_parts(q, city, region):
     """The parts of a cell place that the query `q` does not name: a list of "city" and "region" (empty = named).
     The city is a whole-token run (so "Port" is not "Portland"). The region counts as the full state name as whole
@@ -390,8 +400,8 @@ def unnamed_parts(q, city, region):
     code = _state_code(region)
     name = US_STATES.get(code, nregion)
     named_city = bool(ncity) and f" {ncity} " in nq
-    rest = nq.replace(f" {ncity} ", " | ", 1) if named_city else nq   # the city's own words never name the region
-    named_region = bool(name) and (f" {name} " in rest or (code in US_STATES and named_city and f" {ncity} {code} " in nq))
+    rest = nq.replace(f" {ncity} ", " | ") if named_city else nq   # every mention of the city: its own words never name the region
+    named_region = bool(name) and (f" {name} " in rest or (code in US_STATES and named_city and _code_after_city(q, city, code)))
     return [part for part, ok in (("city", named_city), ("region", named_region)) if not ok]
 
 

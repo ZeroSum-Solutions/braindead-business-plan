@@ -271,6 +271,18 @@ class PureTests(unittest.TestCase):
             gc.validate_job(self.named_job(okc, q="oklahoma city photographers"))
         gc.validate_job(self.named_job(okc, q="oklahoma city, ok photographers"))
         gc.validate_job(self.named_job(okc, q="photographers in oklahoma city oklahoma"))
+        # a lower-case code with no comma is English ("portland or seattle", "gary in summer"), and the city's own words
+        # name the region nowhere in the query, however often the city is repeated
+        for q in ("photographers in Portland or Seattle", "portland or photographers"):
+            with self.assertRaises(ValueError, msg=q):
+                gc.validate_job(self.named_job(q=q))
+        gary = {"id": "c", "kind": "local_named", "city": "Gary", "region": "IN"}
+        with self.assertRaises(ValueError):
+            gc.validate_job(self.named_job(gary, q="photographers in Gary in summer"))
+        gc.validate_job(self.named_job(gary, q="photographers in Gary, IN"))
+        gc.validate_job(self.named_job(gary, q="photographers in Gary IN"))
+        with self.assertRaises(ValueError):
+            gc.validate_job(self.named_job(okc, q="oklahoma city photographers, services in oklahoma city"))
         # a region that is no US state matches by its whole name
         ca = {"id": "c", "kind": "local_named", "city": "Toronto", "region": "Ontario"}
         gc.validate_job(self.named_job(ca, q="toronto ontario photographers"))
