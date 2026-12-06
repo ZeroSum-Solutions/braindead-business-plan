@@ -260,10 +260,20 @@ def parse_label(label):
     return _norm(parts[-2]), _state_code(parts[-1])
 
 
+CELL_KINDS = ("local", "local_named", "maker")
+# Prompt types that need not name the city of a `local_named` cell. Any other type, a missing type included, counts as
+# a category prompt and must name it (fail closed). One line to change when the rule changes.
+NAMED_EXEMPT_TYPES = ("branded",)
+
+
 def location_ok(cell, label):
-    """True/False for a local cell (same normalized city; when the cell has a region the label must name the same
-    one); None when the cell is not local."""
-    if (cell or {}).get("kind") != "local":
+    """True/False for a `local` cell (same normalized city; when the cell has a region the label must name the same
+    one). None when the location is not asserted: a `local_named` cell (its prompts name the city; the label is only
+    recorded on the row) and every other kind."""
+    kind = (cell or {}).get("kind")
+    if kind == "local_named":
+        return None   # recorded, never asserted: the Studio captures from outside the cell's city
+    if kind != "local":
         return None
     city = _norm(cell.get("city"))
     lcity, lregion = parse_label(label)
@@ -370,6 +380,31 @@ def search_url(base, q, surface, hl, gl):
     return f"{base}?hl={quote(hl)}&gl={quote(gl)}&q={quote(q)}" + (f"&{extra}" if extra else "")
 
 
+def _code_after_city(q, city, code):
+    """True when `q` writes the state code right after the city the way a place is written: "Portland, OR" (a comma, any
+    case) or "Portland OR" (no comma, the code in capitals). Lower-case "portland or seattle" and "gary in summer" are
+    English, not places."""
+    words = r"\s+".join(re.escape(w) for w in city.split())
+    tail = r"(?![A-Za-z0-9])"
+    return bool(re.search(rf"(?<![A-Za-z0-9])(?i:{words})\s*,\s*(?i:{code}){tail}", q)
+                or re.search(rf"(?<![A-Za-z0-9])(?i:{words})\s+{code.upper()}{tail}", q))
+
+
+def unnamed_parts(q, city, region):
+    """The parts of a cell place that the query `q` does not name: a list of "city" and "region" (empty = named).
+    The city is a whole-token run (so "Port" is not "Portland"). The region counts as the full state name as whole
+    tokens ("oregon"), or as the state code right after the city ("portland or", as in "Portland, OR"); a code
+    elsewhere never counts, because "or", "in", "me", "ok" and "hi" are English words. A region that is no US state
+    is matched by its whole name only. The city's own words do not name the region ("Oklahoma City" is not "Oklahoma")."""
+    nq, ncity, nregion = f" {_norm(q)} ", _norm(city), _norm(region)
+    code = _state_code(region)
+    name = US_STATES.get(code, nregion)
+    named_city = bool(ncity) and f" {ncity} " in nq
+    rest = nq.replace(f" {ncity} ", " | ") if named_city else nq   # every mention of the city: its own words never name the region
+    named_region = bool(name) and (f" {name} " in rest or (code in US_STATES and named_city and _code_after_city(q, city, code)))
+    return [part for part, ok in (("city", named_city), ("region", named_region)) if not ok]
+
+
 def validate_job(job):
     """The cleaned job, or ValueError. Runs before any grant is taken."""
     if not isinstance(job, dict):
@@ -391,10 +426,13 @@ def validate_job(job):
     cell = job.get("cell")
     if cell is not None and not isinstance(cell, dict):
         raise ValueError("cell must be an object")
-    if (cell or {}).get("kind") == "local":
+    if cell is not None and "kind" in cell and cell["kind"] not in CELL_KINDS:
+        raise ValueError("cell.kind must be one of " + ", ".join(CELL_KINDS))
+    kind = (cell or {}).get("kind")
+    if kind in ("local", "local_named"):
         for k in ("city", "region"):
             if not isinstance(cell.get(k), str) or not cell[k].strip():
-                raise ValueError(f"a local cell needs a non-empty string {k}")
+                raise ValueError(f"a {kind} cell needs a non-empty string {k}")
     prompts, seen = job.get("prompts"), set()
     if not isinstance(prompts, list) or not prompts:
         raise ValueError("job needs prompts")
@@ -407,6 +445,10 @@ def validate_job(job):
         seen.add(pid)
         if not isinstance(p.get("q"), str) or not p["q"].strip():
             raise ValueError(f"prompt {pid}: q must be a non-empty string")
+        if kind == "local_named" and p.get("type") not in NAMED_EXEMPT_TYPES:
+            missing = unnamed_parts(p["q"], cell["city"], cell["region"])
+            if missing:
+                raise ValueError(f"prompt {pid}: a local_named category prompt must name the {' and the '.join(missing)}")
     return dict(job, run=run, surfaces=surfaces)
 
 

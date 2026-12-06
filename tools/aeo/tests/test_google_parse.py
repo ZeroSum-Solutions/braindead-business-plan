@@ -200,6 +200,44 @@ class Location(unittest.TestCase):
         self.assertEqual(google.ai_overview(r, B, C)["state"], "answer")
 
 
+class LocalNamed(unittest.TestCase):
+    LOCAL = {"id": "c", "kind": "local", "city": "Los Angeles", "region": "CA"}
+    NAMED = {"id": "c", "kind": "local_named", "city": "Los Angeles", "region": "CA"}
+
+    def test_parser_scores_local_named_and_rejects_local_mismatch(self):
+        for label in ("Los Angeles, CA", "", "Portland, OR", "Los Angeles, CA - From your IP address"):
+            self.assertEqual(run(page(), cell=self.NAMED, location_label=label)["state"], "answer", label)
+            self.assertEqual(run(page(), cell=self.NAMED, location_label=label, surface="mode")["state"], "answer", label)
+        self.assertEqual(run(page(), cell=self.NAMED)["state"], "answer")   # no label key at all
+        for label in ("", "Portland, OR"):
+            r = run(page(), cell=self.LOCAL, location_label=label)
+            self.assertEqual((r["state"], r["reason"]), ("incomplete", "location mismatch"), label)
+        self.assertEqual(run(page(), cell=self.LOCAL, location_label="Los Angeles, CA")["state"], "answer")
+        # no_ai_overview, too
+        for label in ("", "Portland, OR"):
+            self.assertEqual(google.ai_overview(ov(NO_OVERVIEW, location_label=label), B, self.NAMED)["state"], "no_ai_overview")
+            self.assertEqual(google.ai_overview(ov(NO_OVERVIEW, location_label=label), B, self.LOCAL)["reason"], "location mismatch")
+        # the other rules still hold for a named cell
+        self.assertEqual(run(page(), state="incomplete", cell=self.NAMED)["state"], "incomplete")
+        self.assertEqual(run(page(), cell=self.NAMED, complete=False, expanded={"show_more": "failed", "show_all": "absent"})["state"], "incomplete")
+        self.assertEqual(run(page(), cell=None)["reason"], "cell unknown")
+
+    def test_a_named_row_that_the_capture_stamped_location_mismatch_stays_incomplete(self):
+        self.assertEqual(run(page(), state="location_mismatch", cell=self.NAMED)["state"], "incomplete")
+
+    def test_places_expected_as_for_local(self):
+        self.assertTrue(google.places_expected(self.LOCAL))
+        self.assertTrue(google.places_expected(self.NAMED))
+        self.assertFalse(google.places_expected({"id": "c", "kind": "maker"}))
+        for bad in ({}, None, "local", {"kind": "localnamed"}, {"kind": None}):
+            self.assertFalse(google.places_expected(bad), bad)
+
+    def test_location_ok_for_named_cell(self):
+        self.assertTrue(google.location_ok({"location_label": ""}, self.NAMED))
+        self.assertTrue(google.location_ok({"location_label": "Portland, OR", "location_ok": False, "state": "answer"}, self.NAMED))
+        self.assertFalse(google.location_ok({}, None))
+
+
 class Import(unittest.TestCase):
     def test_google_overview_has_a_parser_entry_that_never_scores_text_alone(self):
         self.assertEqual(PARSERS["google_ai_overview"]("AI Overview\nSome text", "q"), ("", False))

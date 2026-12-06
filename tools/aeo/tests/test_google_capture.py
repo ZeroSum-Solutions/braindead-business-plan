@@ -212,6 +212,114 @@ class PureTests(unittest.TestCase):
             with self.assertRaises(ValueError, msg=str(job)):
                 gc.validate_job(job)
 
+    NAMED = {"id": "c", "kind": "local_named", "city": "Portland", "region": "OR"}
+
+    def named_job(self, cell=None, **prompt):
+        return {"job_id": "j", "priority": "own_site", "cell": self.NAMED if cell is None else cell,
+                "prompts": [dict({"id": 1, "type": "category", "q": "best photographer in Portland, OR"}, **prompt)]}
+
+    def test_local_named_label_recorded_not_asserted(self):
+        for label in ("Los Angeles, CA - From your IP address", "", "Portland, OR", "Boise, Idaho"):
+            self.assertIsNone(gc.location_ok(self.NAMED, label), label)
+        ok = {"show_more": "clicked", "show_all": "absent"}
+        for loc_ok in (None,):   # what the capture passes for a cell that does not assert the location
+            self.assertEqual(gc.decide_state(None, True, ok, loc_ok), "answer")
+            self.assertEqual(gc.decide_state(None, False, ok, loc_ok, serp=True), "no_ai_overview")
+            self.assertEqual(gc.decide_state(None, True, ok, loc_ok, surface="google_ai_mode", serp=False), "answer")
+        # the other gates still hold for such a cell
+        self.assertEqual(gc.decide_state(None, True, {"show_more": "failed", "show_all": "absent"}, None), "incomplete")
+        self.assertEqual(gc.decide_state("captcha", True, ok, None), "captcha")
+
+    def test_local_cell_still_mismatches_on_empty_label(self):
+        cell = {"id": "c", "kind": "local", "city": "Portland", "region": "OR"}
+        ok = {"show_more": "clicked", "show_all": "absent"}
+        for label in ("", "Los Angeles, CA - From your IP address", "Portland, WA"):
+            loc = gc.location_ok(cell, label)
+            self.assertIs(loc, False, label)
+            self.assertEqual(gc.decide_state(None, True, ok, loc), "location_mismatch", label)
+        self.assertIs(gc.location_ok(cell, "Portland, OR 97201 - From your IP address"), True)
+
+    def test_local_named_needs_city_and_region(self):
+        for cell in ({"kind": "local_named"}, {"kind": "local_named", "city": "Portland"},
+                     {"kind": "local_named", "region": "OR"}, {"kind": "local_named", "city": "", "region": "OR"},
+                     {"kind": "local_named", "city": "Portland", "region": " "},
+                     {"kind": "local_named", "city": 5, "region": "OR"}, {"kind": "local_named", "city": "Portland", "region": None}):
+            with self.assertRaises(ValueError, msg=str(cell)):
+                gc.validate_job(self.named_job(cell))
+        self.assertEqual(gc.validate_job(self.named_job())["cell"], self.NAMED)
+
+    def test_local_named_region_word_is_not_a_region(self):
+        def refused(q, **kw):
+            with self.assertRaises(ValueError, msg=q) as cm:
+                gc.validate_job(self.named_job(q=q, **kw))
+            return str(cm.exception)
+        self.assertIn("region", refused("best photographer or videographer in Portland"))
+        self.assertIn("region", refused("portland photographers"))
+        self.assertIn("region", refused("is in portland photographer ok"))   # "in" and "ok" are words, not regions
+        self.assertIn("region", refused("portland maine photographers"))
+        self.assertIn("region", refused("portland, ME photographers"))
+        self.assertIn("city", refused("best photographer in Oregon"))
+        self.assertIn("city", refused("Port, OR photographers"))   # "Port" is not "Portland"
+        self.assertIn("city", refused("Portlandia, Oregon photographers"))
+        self.assertIn("prompt 1", refused("best photographer", id=1))
+        for q in ("best photographer in Portland, OR", "Portland OR photographer", "photographer Portland, Oregon",
+                  "PORTLAND,   oregon: photographers", "oregon photographers in portland"):
+            gc.validate_job(self.named_job(q=q))
+        # the city's own words never name the region
+        okc = {"id": "c", "kind": "local_named", "city": "Oklahoma City", "region": "OK"}
+        with self.assertRaises(ValueError):
+            gc.validate_job(self.named_job(okc, q="oklahoma city photographers"))
+        gc.validate_job(self.named_job(okc, q="oklahoma city, ok photographers"))
+        gc.validate_job(self.named_job(okc, q="photographers in oklahoma city oklahoma"))
+        # a lower-case code with no comma is English ("portland or seattle", "gary in summer"), and the city's own words
+        # name the region nowhere in the query, however often the city is repeated
+        for q in ("photographers in Portland or Seattle", "portland or photographers"):
+            with self.assertRaises(ValueError, msg=q):
+                gc.validate_job(self.named_job(q=q))
+        gary = {"id": "c", "kind": "local_named", "city": "Gary", "region": "IN"}
+        with self.assertRaises(ValueError):
+            gc.validate_job(self.named_job(gary, q="photographers in Gary in summer"))
+        gc.validate_job(self.named_job(gary, q="photographers in Gary, IN"))
+        gc.validate_job(self.named_job(gary, q="photographers in Gary IN"))
+        with self.assertRaises(ValueError):
+            gc.validate_job(self.named_job(okc, q="oklahoma city photographers, services in oklahoma city"))
+        # a region that is no US state matches by its whole name
+        ca = {"id": "c", "kind": "local_named", "city": "Toronto", "region": "Ontario"}
+        gc.validate_job(self.named_job(ca, q="toronto ontario photographers"))
+        with self.assertRaises(ValueError):
+            gc.validate_job(self.named_job(ca, q="toronto photographers"))
+
+    def test_named_cell_branded_prompts_are_exempt_and_other_types_are_not(self):
+        gc.validate_job(self.named_job(type="branded", q="Acme Studio reviews"))
+        for t in ({"type": "category"}, {"type": "Branded"}, {"type": None}, {"type": 5}, {"type": ""}, {"type": "branded "}):
+            with self.assertRaises(ValueError, msg=str(t)):
+                gc.validate_job(self.named_job(q="Acme Studio reviews", **t))
+        job = self.named_job()
+        del job["prompts"][0]["type"]   # a prompt with no type counts as category
+        job["prompts"][0]["q"] = "Acme Studio reviews"
+        with self.assertRaises(ValueError):
+            gc.validate_job(job)
+        job["prompts"].append({"id": 2, "type": "branded", "q": "Acme Studio"})   # a good branded prompt does not rescue it
+        with self.assertRaises(ValueError):
+            gc.validate_job(job)
+        self.assertEqual(gc.NAMED_EXEMPT_TYPES, ("branded",))
+
+    def test_named_cell_rule_does_not_apply_to_other_kinds(self):
+        for kind in ("local", "maker"):
+            cell = {"id": "c", "kind": kind, "city": "Portland", "region": "OR"}
+            gc.validate_job(self.named_job(cell, q="photographers"))   # no city in the prompt: only local_named needs it
+
+    def test_cell_kind_must_be_known(self):
+        for kind in ("global", "localnamed", "Local", "", None, 3, ["local"]):
+            with self.assertRaises(ValueError, msg=repr(kind)):
+                gc.validate_job(self.named_job({"id": "c", "kind": kind, "city": "Portland", "region": "OR"}))
+        gc.validate_job(self.named_job({"id": "c"}, q="x"))   # no kind: allowed
+        gc.validate_job(dict(self.named_job(), cell=None))
+        job = self.named_job()
+        del job["cell"]
+        gc.validate_job(job)
+        self.assertEqual(gc.CELL_KINDS, ("local", "local_named", "maker"))
+
     def test_env_problems(self):
         iso = {"ZS_GOOGLE_BUDGET_DIR": "/tmp/zsb-iso", evidence.ENV_ROOT: "/tmp/ev-iso"}
         loop = "http://127.0.0.1:8000/search"
@@ -881,6 +989,24 @@ class BrowserTests(unittest.TestCase):
     def test_location_mismatch_for_local_cell(self):
         r, run = self.capture(["pottery"], cell={"id": "c", "kind": "local", "city": "Boise", "region": "ID"})
         self.assertEqual(self.raw(run)["results"][0]["state"], "location_mismatch")
+
+    def test_named_cell_rows_keep_the_label_and_never_mismatch(self):
+        cell = {"id": "c", "kind": "local_named", "city": "Boise", "region": "ID"}   # the fixture pages say Portland, Oregon
+        qs = ["pottery Boise, ID", "status403 Boise, ID", "pottery boise, idaho"]
+        r, run = self.capture(qs, cell=cell, surfaces=("google_ai_overview", "google_ai_mode"))
+        for surface in ("google_ai_overview", "google_ai_mode"):
+            rows = self.raw(run, surface)["results"]
+            self.assertTrue(rows, surface)
+            for row in rows:
+                self.assertIsInstance(row["location_label"], str)
+                self.assertIs(row["location_ok"], True)
+                self.assertNotEqual(row["state"], "location_mismatch")
+        rows = self.raw(run)["results"]
+        self.assertEqual(rows[0]["state"], "answer")   # another city's label: the row still scores
+        self.assertEqual(rows[0]["location_label"], "Portland, Oregon - From your IP address")   # and the label is kept
+        # the same page under a `local` cell is a mismatch
+        r2, run2 = self.capture(["pottery boise id"], cell=dict(cell, kind="local"))
+        self.assertEqual(self.raw(run2)["results"][0]["state"], "location_mismatch")
 
     def test_two_surfaces_take_two_grants(self):
         r, run = self.capture(["pottery"], surfaces=("google_ai_overview", "google_ai_mode"))
