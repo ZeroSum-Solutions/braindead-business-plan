@@ -280,8 +280,7 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
 
   const handlePointerUp = useCallback<NonNullable<ExcalidrawProps["onPointerUp"]>>(
     (activeTool, state: PointerDownState) => {
-      // The hand tool pans: a click that does not move still focuses or clears focus, as it does with selection.
-      if (activeTool.type !== "selection" && activeTool.type !== "hand") return;
+      if (activeTool.type !== "selection") return;
       const zoom = viewportRef.current.zoom;
       const moved = Math.hypot(state.lastCoords.x - state.origin.x, state.lastCoords.y - state.origin.y) * zoom;
       if (state.drag.hasOccurred || moved > CLICK_SLOP_PX) return;
@@ -298,19 +297,34 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
    * box. Selecting the artboard under the pointer before Excalidraw sees the pointerdown lets a
    * drag anywhere on an artboard move its frame.
    */
-  const handlePointerDownCapture = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
-    const api = apiRef.current;
-    if (api === null || event.button !== 0 || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (!(event.target instanceof HTMLCanvasElement)) return;
-    const appState = api.getAppState();
-    if (appState.activeTool.type !== "selection") return;
-    const point = viewportToScene(event, {
+  /** The board point under a pointer event, from Excalidraw's current viewport. */
+  const scenePoint = useCallback((event: { clientX: number; clientY: number }) => {
+    const appState = apiRef.current?.getAppState();
+    if (appState === undefined) return null;
+    return viewportToScene(event, {
       offsetLeft: appState.offsetLeft,
       offsetTop: appState.offsetTop,
       scrollX: appState.scrollX,
       scrollY: appState.scrollY,
       zoom: appState.zoom.value,
     });
+  }, []);
+
+  /** Where a primary press began under the hand tool; see the pointerup effect below. */
+  const handPress = useRef<{ x: number; y: number } | null>(null);
+
+  const handlePointerDownCapture = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
+    const api = apiRef.current;
+    if (api === null || event.button !== 0 || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!(event.target instanceof HTMLCanvasElement)) return;
+    const appState = api.getAppState();
+    if (appState.activeTool.type === "hand") {
+      handPress.current = { x: event.clientX, y: event.clientY };
+      return;
+    }
+    if (appState.activeTool.type !== "selection") return;
+    const point = scenePoint(event);
+    if (point === null) return;
     const artboardId = hitTest(positionsRef.current, point);
     if (artboardId === null) return;
     const frameId = frameIdFor(artboardId);
@@ -318,7 +332,24 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
     flushSync(() => {
       api.updateScene({ appState: { selectedElementIds: { [frameId]: true } }, captureUpdate: CaptureUpdateAction.NEVER });
     });
-  }, []);
+  }, [scenePoint]);
+
+  /**
+   * With the hand tool Excalidraw pans through its own pointer handlers and never calls
+   * `onPointerUp`, so a click that does not move is detected here: it focuses the artboard under
+   * the pointer or, on empty board, clears focus, as a click does with the selection tool.
+   */
+  useEffect(() => {
+    const onPointerUp = (event: PointerEvent) => {
+      const press = handPress.current;
+      handPress.current = null;
+      if (press === null || Math.hypot(event.clientX - press.x, event.clientY - press.y) > CLICK_SLOP_PX) return;
+      const point = scenePoint(event);
+      if (point !== null) latest.current.onFocusChange(hitTest(positionsRef.current, point));
+    };
+    window.addEventListener("pointerup", onPointerUp, true);
+    return () => window.removeEventListener("pointerup", onPointerUp, true);
+  }, [scenePoint]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -337,7 +368,10 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
   useEffect(() => {
     const reclaim = () => {
       const active = document.activeElement;
-      if (active instanceof HTMLIFrameElement && rootRef.current?.contains(active)) rootRef.current.focus({ preventScroll: true });
+      if (!(active instanceof HTMLIFrameElement) || !rootRef.current?.contains(active)) return;
+      // Excalidraw's own container takes the keyboard (handleKeyboardGlobally is off), so focus
+      // it, not the wrapper: arrow keys and tool shortcuts keep working after Escape.
+      (rootRef.current.querySelector<HTMLElement>(".excalidraw-container") ?? rootRef.current).focus({ preventScroll: true });
     };
     // focusin covers browsers that fire it on the iframe element; window blur covers the rest.
     const root = rootRef.current;

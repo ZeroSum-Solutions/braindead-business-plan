@@ -15,6 +15,8 @@ export function ArtboardPreview({ artboard }: { artboard: Artboard }) {
       sandbox={PREVIEW_SANDBOX}
       srcDoc={srcDoc}
       referrerPolicy="no-referrer"
+      // Not a tab stop: the board takes focus back from the preview (Board.tsx), so Tab would loop.
+      tabIndex={-1}
       width={artboard.width}
       height={artboard.height}
       data-testid="artboard-preview"

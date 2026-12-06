@@ -61,8 +61,18 @@ describe("focus and the live preview", () => {
     expect(iframeIds()).toEqual(["ab-ad"]);
 
     mockExcalidraw.setTool("hand");
-    mockExcalidraw.click(INSIDE.empty);
+    mockExcalidraw.handClick(INSIDE.empty);
     expect(iframeIds()).toEqual([]);
+  });
+
+  it("focuses the artboard under a click with the hand tool, and a pan changes nothing", async () => {
+    await openSeededApp();
+    mockExcalidraw.setTool("hand");
+    mockExcalidraw.handClick(INSIDE.ad);
+    expect(iframeIds()).toEqual(["ab-ad"]);
+
+    mockExcalidraw.handDrag(INSIDE.ad, INSIDE.empty);
+    expect(iframeIds()).toEqual(["ab-ad"]);
   });
 
   it("clears focus from the toolbar's Close preview button", async () => {
@@ -112,7 +122,8 @@ describe("focus and the live preview", () => {
     });
     await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
     expect(document.activeElement).not.toBe(iframe);
-    expect(document.activeElement).toBe(screen.getByTestId("board"));
+    // Excalidraw's own container holds the keyboard handler, so focus must land there.
+    expect(document.activeElement).toBe(screen.getByTestId("excalidraw"));
     act(() => {
       fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
     });

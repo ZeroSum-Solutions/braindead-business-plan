@@ -131,7 +131,11 @@ export function Excalidraw(props: ExcalidrawProps) {
     };
     // Mount only, like Excalidraw's initialData.
   }, []);
-  return <div data-testid="excalidraw" />;
+  return (
+    <div data-testid="excalidraw" className="excalidraw excalidraw-container" tabIndex={0}>
+      <canvas data-testid="excalidraw-canvas" />
+    </div>
+  );
 }
 
 export const mockExcalidraw = {
@@ -170,6 +174,28 @@ export const mockExcalidraw = {
   /** Picks the active tool, as the toolbar does. */
   setTool(type: string): void {
     state.appState = { ...state.appState, activeTool: { type } };
+  },
+  /**
+   * A click under the hand tool. Real Excalidraw pans through its own pointer handlers and never
+   * calls `onPointerUp`, so this sends the DOM pointer events and nothing else.
+   */
+  handClick(point: { x: number; y: number }): void {
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-testid="excalidraw-canvas"]');
+    if (canvas === null) throw new Error("no mock canvas");
+    const init = { clientX: point.x, clientY: point.y, button: 0, bubbles: true };
+    act(() => {
+      canvas.dispatchEvent(new MouseEvent("pointerdown", init));
+      window.dispatchEvent(new MouseEvent("pointerup", init));
+    });
+  },
+  /** A pan under the hand tool: the pointer goes down in one place and up in another. */
+  handDrag(from: { x: number; y: number }, to: { x: number; y: number }): void {
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-testid="excalidraw-canvas"]');
+    if (canvas === null) throw new Error("no mock canvas");
+    act(() => {
+      canvas.dispatchEvent(new MouseEvent("pointerdown", { clientX: from.x, clientY: from.y, button: 0, bubbles: true }));
+      window.dispatchEvent(new MouseEvent("pointerup", { clientX: to.x, clientY: to.y, button: 0, bubbles: true }));
+    });
   },
   /** A drag that ends away from where it started (never a click). */
   drag(from: { x: number; y: number }, to: { x: number; y: number }): void {
