@@ -1,5 +1,6 @@
 import type { Artboard } from "../core/types";
-import { sanitizeArtboardHtml } from "./sanitize";
+import { NO_ASSETS, type ResolvedAssets } from "./assets";
+import { sanitizeArtboardHtml, type AssetUrls } from "./sanitize";
 
 /**
  * Snapshot method: the artboard HTML is sanitised (see sanitize.ts), serialised as XHTML and
@@ -17,10 +18,10 @@ function side(value: number): number {
 }
 
 /** The snapshot as SVG markup. */
-export function buildSnapshotSvg(artboard: SnapshotSource): string {
+export function buildSnapshotSvg(artboard: SnapshotSource, assetUrls?: AssetUrls): string {
   const width = side(artboard.width);
   const height = side(artboard.height);
-  const doc = sanitizeArtboardHtml(artboard.content.html);
+  const doc = sanitizeArtboardHtml(artboard.content.html, assetUrls);
   const root = doc.documentElement;
   // The root stands in for the iframe viewport: fixed to the artboard size and clipped.
   const authorStyle = root.getAttribute("style");
@@ -34,17 +35,20 @@ export function buildSnapshotSvg(artboard: SnapshotSource): string {
 }
 
 /** The snapshot as a data: URL for an <img>. */
-export function snapshotDataUrl(artboard: SnapshotSource): string {
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(buildSnapshotSvg(artboard))}`;
+export function snapshotDataUrl(artboard: SnapshotSource, assetUrls?: AssetUrls): string {
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(buildSnapshotSvg(artboard, assetUrls))}`;
 }
 
-export function snapshotKey(artboard: Pick<Artboard, "id" | "revision">): string {
-  return `${artboard.id}@${artboard.revision}`;
+/** `<id>@<revision>`, plus `#<resolution key>` when the HTML references assets. */
+export function snapshotKey(artboard: Pick<Artboard, "id" | "revision">, assets: ResolvedAssets = NO_ASSETS): string {
+  const key = `${artboard.id}@${artboard.revision}`;
+  return assets.key === "" ? key : `${key}#${assets.key}`;
 }
 
 /**
- * In-memory snapshot cache keyed by artboard id and revision. A new revision replaces the older
- * entry for the same artboard; the cache holds at most `limit` entries.
+ * In-memory snapshot cache keyed by artboard id, revision and asset resolution state, so the
+ * snapshot redraws once a referenced asset resolves. A new key replaces the older entry for the
+ * same artboard; the cache holds at most `limit` entries.
  */
 export class SnapshotCache {
   readonly #entries = new Map<string, { artboardId: string; url: string }>();
@@ -58,11 +62,11 @@ export class SnapshotCache {
     return this.#entries.size;
   }
 
-  get(artboard: Pick<Artboard, "id" | "revision" | "width" | "height" | "content">): string {
-    const key = snapshotKey(artboard);
+  get(artboard: Pick<Artboard, "id" | "revision" | "width" | "height" | "content">, assets: ResolvedAssets = NO_ASSETS): string {
+    const key = snapshotKey(artboard, assets);
     const hit = this.#entries.get(key);
     if (hit !== undefined) return hit.url;
-    const url = snapshotDataUrl(artboard);
+    const url = snapshotDataUrl(artboard, assets.urls);
     for (const [otherKey, entry] of this.#entries) {
       if (entry.artboardId === artboard.id) this.#entries.delete(otherKey);
     }

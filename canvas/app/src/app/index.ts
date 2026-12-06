@@ -10,3 +10,4 @@ export {
   type ViewRegistration,
 } from "./registry";
 export { useCanvas, type CanvasContextValue, type SaveState } from "./context";
+export { registerAssetResolver, type AssetResolver } from "../preview/assets";

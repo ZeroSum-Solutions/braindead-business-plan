@@ -162,3 +162,60 @@ export function planReconcile(
   }
   return plan.create.length + plan.update.length + plan.remove.length === 0 ? null : plan;
 }
+
+/** An artboard's native size. */
+export interface ArtboardSize {
+  width: number;
+  height: number;
+}
+
+/** A frame's new bounds after its artboard changed size. */
+export interface FrameResize {
+  elementId: string;
+  artboardId: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Frames to resize because their artboard's native size changed since `previous` was taken.
+ * The frame keeps its current scale (the one the board draws with: the smaller of frame width
+ * over artboard width and frame height over artboard height) and its top-left corner, so a
+ * 1080x1080 artboard shown at half size becomes a 540x960 frame when it turns 1080x1920.
+ * Artboards that are new, unchanged or without a live frame are skipped.
+ */
+export function planFrameResizes(
+  elements: readonly SceneElement[],
+  artboards: readonly Artboard[],
+  previous: ReadonlyMap<string, ArtboardSize>,
+): FrameResize[] {
+  const byId = new Map(elements.map((element) => [element.id, element]));
+  const out: FrameResize[] = [];
+  for (const artboard of artboards) {
+    const before = previous.get(artboard.id);
+    if (before === undefined || (before.width === artboard.width && before.height === artboard.height)) continue;
+    const elementId = frameIdFor(artboard.id);
+    const element = byId.get(elementId);
+    if (element === undefined || element.isDeleted) continue;
+    const w = Math.max(1, Math.abs(element.width));
+    const h = Math.max(1, Math.abs(element.height));
+    const scale = Math.min(w / before.width, h / before.height);
+    if (!Number.isFinite(scale) || scale <= 0) continue;
+    out.push({
+      elementId,
+      artboardId: artboard.id,
+      x: Math.min(element.x, element.x + element.width),
+      y: Math.min(element.y, element.y + element.height),
+      width: Math.max(1, artboard.width * scale),
+      height: Math.max(1, artboard.height * scale),
+    });
+  }
+  return out;
+}
+
+/** Each artboard's native size, for the next planFrameResizes call. */
+export function artboardSizes(artboards: readonly Artboard[]): Map<string, ArtboardSize> {
+  return new Map(artboards.map((artboard) => [artboard.id, { width: artboard.width, height: artboard.height }]));
+}

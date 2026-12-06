@@ -1,4 +1,4 @@
-import type { Artboard, Project } from "./types";
+import type { Artboard, Project } from "./types.ts";
 
 /** The current time as an ISO 8601 UTC timestamp. */
 export function nowIso(): string {

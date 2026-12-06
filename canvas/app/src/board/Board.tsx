@@ -25,10 +25,12 @@ import { ArtboardPreview } from "../preview/ArtboardPreview";
 import { ArtboardSnapshot } from "../preview/ArtboardSnapshot";
 import {
   artboardIdOfElement,
+  artboardSizes,
   byStackingOrder,
   frameIdFor,
   hitTest,
   layoutPositions,
+  planFrameResizes,
   planReconcile,
   positionsFromScene,
   samePositions,
@@ -162,7 +164,9 @@ function ArtboardSlot({
  *
  * Focus: a click on an artboard focuses it; a click on empty board or Escape clears focus.
  * Positions: frames move and resize in Excalidraw; settled positions go to `onBoardChange`.
- * While the board is mounted the scene owns the positions of existing artboards.
+ * While the board is mounted the scene owns the positions of existing artboards. When an
+ * artboard's native size changes, its frame takes the new proportions at its current scale,
+ * anchored at its top-left corner (planFrameResizes).
  */
 export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange }: BoardProps) {
   const { artboards } = project;
@@ -190,6 +194,8 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
   const viewportRef = useRef<Viewport>(viewport);
   const fittedRef = useRef(false);
   const reconcileTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  /** Artboard sizes the scene's frames were last fitted to. */
+  const sizesRef = useRef(artboardSizes(artboards));
   const latest = useRef({ project, artboardIds, focusedArtboardId, onFocusChange, onBoardChange });
   useLayoutEffect(() => {
     latest.current = { project, artboardIds, focusedArtboardId, onFocusChange, onBoardChange };
@@ -199,22 +205,31 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
     apiRef.current?.scrollToContent(undefined, { fitToViewport: true, viewportZoomFactor: FIT_ZOOM_FACTOR, animate: false });
   }, []);
 
-  /** Brings the scene back to one named frame per artboard (see planReconcile). */
+  /**
+   * Brings the scene back to one named frame per artboard (see planReconcile), and resizes the
+   * frames of artboards whose native size changed (see planFrameResizes).
+   */
   const reconcile = useCallback(() => {
     const api = apiRef.current;
     if (api === null || !isIdle(api.getAppState())) return;
     const { project: current } = latest.current;
     const elements = api.getSceneElementsIncludingDeleted();
     const known = { ...layoutPositions(current.artboards, current.board.positions), ...positionsRef.current };
-    const plan = planReconcile(elements, current.artboards, known);
-    if (plan === null) return;
+    const plan = planReconcile(elements, current.artboards, known) ?? { create: [], update: [], remove: [] };
+    const resizes = new Map(planFrameResizes(elements, current.artboards, sizesRef.current).map((resize) => [resize.elementId, resize]));
+    sizesRef.current = artboardSizes(current.artboards);
+    if (plan.create.length + plan.update.length + plan.remove.length + resizes.size === 0) return;
     const removed = new Set(plan.remove);
     const updates = new Map(plan.update.map((update) => [update.elementId, update]));
     const next: ExcalidrawElement[] = elements.map((element) => {
       if (removed.has(element.id)) return newElementWith(element, { isDeleted: true });
       const update = updates.get(element.id);
-      if (update === undefined) return element;
-      return newElementWith(element as ExcalidrawFrameElement, { isDeleted: false, name: update.name });
+      const resize = resizes.get(element.id);
+      if (update === undefined && resize === undefined) return element;
+      return newElementWith(element as ExcalidrawFrameElement, {
+        ...(update === undefined ? {} : { isDeleted: false, name: update.name }),
+        ...(resize === undefined ? {} : { x: resize.x, y: resize.y, width: resize.width, height: resize.height }),
+      });
     });
     const created = createFrames(plan.create);
     api.updateScene({ elements: [...next, ...created], captureUpdate: CaptureUpdateAction.NEVER });
@@ -230,7 +245,7 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
 
   useEffect(() => () => clearTimeout(reconcileTimer.current), []);
 
-  // Artboards added, removed or renamed outside the board reach the scene here.
+  // Artboards added, removed, renamed or resized outside the board reach the scene here.
   useEffect(() => {
     scheduleReconcile();
   }, [artboards, scheduleReconcile]);
@@ -334,7 +349,7 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
           if (position === undefined || artboard.id === focused?.id) return null;
           return (
             <ArtboardSlot key={artboard.id} artboard={artboard} position={position} live={false}>
-              <ArtboardSnapshot artboard={artboard} />
+              <ArtboardSnapshot artboard={artboard} assets={project.assets} />
             </ArtboardSlot>
           );
         })}
@@ -359,7 +374,7 @@ export function Board({ project, focusedArtboardId, onFocusChange, onBoardChange
       <div className="zs-board__layer zs-board__layer--live" style={layerStyle}>
         {focused && focusedPosition && (
           <ArtboardSlot key={focused.id} artboard={focused} position={focusedPosition} live>
-            <ArtboardPreview artboard={focused} />
+            <ArtboardPreview artboard={focused} assets={project.assets} />
           </ArtboardSlot>
         )}
       </div>
