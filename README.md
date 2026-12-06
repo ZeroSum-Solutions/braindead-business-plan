@@ -1,7 +1,9 @@
-# ZS Agent Business
+# BrainDead Business Plan
+
+Formerly `zs-agent-business` / ZS Agent Business (renamed 2026-12-02). GitHub redirects the old URL.
 
 AI business models, a dogfooded marketing engine, an agent team of employees, a creative canvas and
-the domain MCPs (design, business, marketing) behind them. Extends zs-business, Mish and zs-design.
+the domain MCPs (design, business, marketing) behind them. Extends braindead-app, Mish and zs-design.
 
 Tracker: ZS LazyGurl project **ZAB**. `zs-plane list --project ZAB`, agents: `zs-plane next --project ZAB`.
 

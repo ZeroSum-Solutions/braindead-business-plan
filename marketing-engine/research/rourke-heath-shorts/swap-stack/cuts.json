@@ -1,0 +1,24 @@
+{
+ "ok": true,
+ "video": "src/video.mp4",
+ "start": 0,
+ "end": 39.294,
+ "fps": 29.97,
+ "cuts": [
+  { "t": 5.839, "frame": 175, "change": 12.5 },
+  { "t": 9.009, "frame": 270, "change": 26.5 },
+  { "t": 16.65, "frame": 499, "change": 22.9 },
+  { "t": 26.627, "frame": 798, "change": 121.4 },
+  { "t": 34.935, "frame": 1047, "frames": 3, "change": 85.2 }
+ ],
+ "not_cuts": [],
+ "shots": [
+  { "start": 0, "end": 5.839, "seconds": 5.84 },
+  { "start": 5.839, "end": 9.009, "seconds": 3.17 },
+  { "start": 9.009, "end": 16.65, "seconds": 7.64 },
+  { "start": 16.65, "end": 26.627, "seconds": 9.98 },
+  { "start": 26.627, "end": 34.935, "seconds": 8.31 },
+  { "start": 34.935, "end": 39.294, "seconds": 4.36 }
+ ],
+ "_meta": { "version": "0.9.104", "latestVersion": "0.9.104", "updateAvailable": false, "checkedAt": "2026-11-29T02:42:06.064Z" }
+}

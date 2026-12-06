@@ -1,0 +1,23 @@
+{
+  "ai_disclosure": "none: every figure is computed by code; no model wrote a number",
+  "inputs": [
+    "data/metrics.jsonl",
+    "data/posts.jsonl",
+    "data/specs.jsonl",
+    "data/scripts.jsonl",
+    "data/judgements.jsonl",
+    "data/experiments.jsonl",
+    "data/reviews.jsonl",
+    "data/_rehearsal/metrics.jsonl",
+    "data/_rehearsal/posts.jsonl",
+    "data/_rehearsal/specs.jsonl",
+    "data/_rehearsal/scripts.jsonl",
+    "data/renders.jsonl",
+    "data/assets.jsonl",
+    "data/aeo_checks.jsonl",
+    "data/approvals.jsonl"
+  ],
+  "licence": "owned by ZeroSum Solutions",
+  "scope": "internal review only",
+  "source": "the engine's own live rows, the zs-business read-only export and AEO observations (no third-party material)"
+}

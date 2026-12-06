@@ -1,0 +1,38 @@
+---
+videomd: 1
+part: timeline
+shots: 23
+tokens: 1953
+---
+
+# Timeline
+
+One shot per line: `#<n> start-end (s) | key value | …`. A key ending in `~` is the tools' inference; keys without it are visible on screen or measured directly.
+`story` job in the story and the point · `seen` what is on screen · `act` acting (emotion, strength, face) · `camera` camera move · `overlay` overlays · `made~` how it was made (inferred) · `material~` where the material came from (inferred) · `remake` remake route · `flag` needs a second look
+Full detail for a shot is in `video/shots/<n>.md` (e.g. `video/shots/07.md`).
+
+```videomd-timeline
+#01 0.0-3.7 | story grab attention, Pain-framed diagnosis plus a rea… | seen Hook scene (split screen). Title top 'This Is Why You Are No… | camera smooth move | made~ code / template render 77% · runner-up AI-generated video 8% | material~ mixed (includes real material): UI scree… | remake code render · Part 1
+#02 3.7-5.4 | story add information, Names the model | seen Full-screen talking head: Kallaway on camera (dark cap, blac… | act engaged, upbeat teac (medium) · direct t… | camera smooth move | made~ live action 65% · runner-up AI-generated video 13% | material~ the user's real material: live footage | remake reshoot · S1
+#03 5.4-8.8 | story set the scene, Pyramid overview then first layer… | seen Title chip 'The Format Pyramid' (red box, italic serif word)… | camera handheld shake | made~ code / template render 86% · runner-up 3D render 27% | material~ rendered by the creator | remake code render · Part 2
+#04 8.8-11.7 | story Real reel examples of fact formats | seen Red chip 'Facts'; two mini cards Listicles and Ranking with … | camera smooth move | transition jump cut | made~ code / template render 86% · runner-up 3D render 24% | material~ mixed (includes real material): UI scree… | remake code render · Part 2
+#05 11.7-14.0 | story add information, Defines layer 1 | seen Full-screen talking head: Kallaway on camera (dark cap, blac… | act engaged, upbeat teac (medium) · direct t… | camera smooth move | made~ live action 56% · runner-up AI-generated video 17% | material~ the user's real material: live footage | remake reshoot · S1 | flag low confidence
+#06 14.0-16.3 | story set the scene, Chapter marker for layer 2 | seen Pyramid returns, second layer highlighted ('Explanation'). | camera smooth move | made~ code / template render 88% · runner-up 3D render 27% | material~ rendered by the creator | remake code render · Part 3
+#07 16.3-20.5 | story Examples for layer 2 | seen Red chip 'Explanation'; cards Breakdowns, Tutorials, Problem… | camera static | transition jump cut | made~ code / template render 82% · runner-up 3D render 6% | material~ mixed (includes real material): UI scree… | remake code render · Part 3
+#08 20.5-24.0 | story add information, Defines layer 2 | seen Full-screen talking head: Kallaway on camera (dark cap, blac… | act engaged, upbeat teac (medium) · direct t… | camera smooth move | made~ live action 66% · runner-up AI-generated video 16% | material~ the user's real material: live footage | remake reshoot · S1
+#09 24.0-25.7 | story set the scene, Chapter marker for layer 3 | seen Pyramid with 'Application' label lit. | camera smooth move | made~ code / template render 88% · runner-up 3D render 27% | material~ rendered by the creator | remake code render · Part 4
+#10 25.7-28.8 | story Examples for layer 3 | seen Red chip 'Application'; cards Scenarios, Live Case Studies, … | camera smooth move | transition jump cut | made~ code / template render 86% · runner-up 3D render 7% | material~ mixed (includes real material): UI scree… | remake code render · Part 4
+#11 28.8-32.6 | story add information, Defines layer 3 | seen Full-screen talking head: Kallaway on camera (dark cap, blac… | act engaged, upbeat teac (medium) · direct t… | camera smooth move | made~ live action 60% · runner-up AI-generated video 19% | material~ the user's real material: live footage | remake reshoot · S1 | flag low confidence
+#12 32.6-35.1 | story set the scene, Chapter marker for layer 4 | seen Pyramid lights top label 'Stories'. | camera smooth move | made~ code / template render 88% · runner-up 3D render 27% | material~ rendered by the creator | remake code render · Part 5
+#13 35.1-39.0 | story Examples for layer 4 | seen Red chip 'Stories'; cards Client Conversations, Day In The L… | camera smooth move | transition jump cut | made~ code / template render 86% · runner-up 3D render 25% | material~ mixed (includes real material): UI scree… | remake code render · Part 5
+#14 39.0-42.0 | story add information, Defines layer 4 | seen Full-screen talking head: Kallaway on camera (dark cap, blac… | act engaged, upbeat teac (medium) · direct t… | camera smooth move | made~ live action 66% · runner-up AI-generated video 16% | material~ the user's real material: live footage | remake reshoot · S1
+#15 42.0-52.0 | story add information, Slice size equals possible audi… | seen Title chip 'Unsaturated Niches'; solid labelled pyramid, bot… | camera static | made~ code / template render 85% · runner-up 3D render 7% | material~ rendered by the creator | remake code render · Part 6
+#16 52.0-54.0 | story Pivots to saturation | seen Full-screen talking head: Kallaway on camera (dark cap, blac… | act engaged, upbeat teac (medium) · direct t… | camera smooth move | made~ live action 55% · runner-up AI-generated video 18% | material~ the user's real material: live footage | remake reshoot · S1 | flag low confidence
+#17 54.0-58.3 | story The red-line mechanism | seen Title 'When Your Niche Saturates'; pyramid with a red vertic… | camera static | made~ code / template render 82% · runner-up 3D render 6% | material~ rendered by the creator | remake code render · Part 7
+#18 58.3-60.4 | story add information, Caveat | seen Full-screen talking head: Kallaway on camera (dark cap, blac… | act engaged, upbeat teac (medium) · direct t… | camera smooth move | made~ live action 51% · runner-up AI-generated video 19% | material~ the user's real material: live footage | remake reshoot · S1 | flag low confidence
+#19 60.4-63.8 | story show evidence, Only formats above the line perfo… | seen Same title; 'Unsaturated Niches' label moves left; red line … | camera static | made~ code / template render 81% · runner-up 3D render 6% | material~ rendered by the creator | remake code render · Part 8
+#20 63.8-66.1 | story add information, Diagnosis | seen Full-screen talking head: Kallaway on camera (dark cap, blac… | act engaged, upbeat teac (medium) · direct t… | camera smooth move | made~ live action 55% · runner-up AI-generated video 22% | material~ the user's real material: live footage | remake reshoot · S1 | flag low confidence
+#21 66.1-69.9 | story deliver the conclusion, Payoff of the hook: why … | seen Title 'That's Why Your Videos Are Stuck Below The Red Line' … | camera static | made~ code / template render 84% · runner-up 3D render 7% | material~ rendered by the creator | remake code render · Part 9
+#22 69.9-75.2 | story call to action, Names keyword and the deliverabl… | seen Light off-white grid ground end card: 'Comment "Formats" To … | camera smooth move | made~ code / template render 85% · runner-up 3D render 26% | material~ mixed (includes real material): UI scree… | remake code render · Part 9
+#23 75.2-76.5 | story deliver the conclusion, Last line, hard stop | seen Full-screen talking head: Kallaway on camera (dark cap, blac… | act engaged, upbeat teac (medium) · direct t… | camera smooth move | made~ live action 65% · runner-up AI-generated video 13% | material~ the user's real material: live footage | remake reshoot · S1
+```

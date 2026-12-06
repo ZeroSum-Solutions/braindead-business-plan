@@ -1,204 +1,208 @@
 {
   "candidates": [
     {
-      "text": "We rejected Tuesday meetings.",
+      "text": "Thirteen packages, each one reviewed.",
+      "type": "number"
+    },
+    {
+      "text": "I merged the marketing engine.",
+      "type": "reveal"
+    },
+    {
+      "text": "The marketing engine is merged.",
+      "type": "reveal"
+    },
+    {
+      "text": "Pull request 14 just merged.",
+      "type": "number"
+    },
+    {
+      "text": "Pull request 15 added an editor.",
+      "type": "number"
+    },
+    {
+      "text": "Why review every package before merging?",
+      "type": "question"
+    },
+    {
+      "text": "Reviewed pieces beat one giant merge.",
       "type": "contrarian"
     },
     {
-      "text": "Tuesday meetings were rejected.",
-      "type": "contrarian"
-    },
-    {
-      "text": "We kept Monday and cut Tuesday.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "Monday is our cycle review.",
-      "type": "reveal"
-    },
-    {
-      "text": "Monday starts with a cycle review.",
-      "type": "reveal"
-    },
-    {
-      "text": "We write done, next, stuck daily.",
-      "type": "reveal"
-    },
-    {
-      "text": "Daily, we post done, next, stuck.",
-      "type": "reveal"
-    },
-    {
-      "text": "Our daily check-in is three words.",
-      "type": "reveal"
-    },
-    {
-      "text": "Our board has done, next, stuck.",
-      "type": "reveal"
-    },
-    {
-      "text": "Stuck gets its own line daily.",
-      "type": "relatable"
-    },
-    {
-      "text": "Stuck is allowed on our board.",
-      "type": "relatable"
-    },
-    {
-      "text": "We log decisions the same day.",
-      "type": "reveal"
-    },
-    {
-      "text": "Decisions get logged the same day.",
-      "type": "reveal"
-    },
-    {
-      "text": "No decision waits past the day.",
-      "type": "stakes"
-    },
-    {
-      "text": "I log every decision that day.",
+      "text": "I shipped the engine in pieces.",
       "type": "confession"
     },
     {
-      "text": "We write it down, same day.",
-      "type": "relatable"
-    },
-    {
-      "text": "Pilots run by email and text.",
-      "type": "reveal"
-    },
-    {
-      "text": "Collections run on email and text.",
-      "type": "reveal"
-    },
-    {
-      "text": "Collections need no phone calls.",
+      "text": "Nobody merges thirteen packages without reviews.",
       "type": "contrarian"
     },
     {
-      "text": "Pilots by text, no phone calls.",
-      "type": "contrarian"
+      "text": "Would you merge this without review?",
+      "type": "question"
     },
     {
-      "text": "Sell can skip phone calls.",
-      "type": "contrarian"
-    },
-    {
-      "text": "We removed the 750-credit cycle cap.",
-      "type": "number"
-    },
-    {
-      "text": "We deleted the 100-credit daily cap.",
-      "type": "number"
-    },
-    {
-      "text": "The 750-credit cycle cap is gone.",
-      "type": "number"
-    },
-    {
-      "text": "The daily credit cap wasn't realistic.",
-      "type": "confession"
-    },
-    {
-      "text": "One rule changed: the credit cap.",
-      "type": "reveal"
-    },
-    {
-      "text": "Job IDs still go on tickets.",
-      "type": "reveal"
-    },
-    {
-      "text": "Each track has named owners.",
-      "type": "reveal"
-    },
-    {
-      "text": "Platform has one owner.",
-      "type": "number"
-    },
-    {
-      "text": "Canvas has two owners.",
-      "type": "number"
-    },
-    {
-      "text": "Market belongs to two people.",
-      "type": "number"
-    },
-    {
-      "text": "Three people, one Monday review.",
-      "type": "number"
-    },
-    {
-      "text": "Three of us, one daily note.",
-      "type": "number"
-    },
-    {
-      "text": "Our team runs on one note.",
-      "type": "reveal"
-    },
-    {
-      "text": "We chose writing over Tuesday meetings.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Our rhythm: Monday review, daily note.",
-      "type": "reveal"
-    },
-    {
-      "text": "The board knows what's next.",
-      "type": "relatable"
-    },
-    {
-      "text": "Same-day logs keep us on track.",
+      "text": "Every package got reviewed before merging.",
       "type": "stakes"
     },
     {
-      "text": "Three of us stay on track.",
-      "type": "relatable"
-    },
-    {
-      "text": "Monday review, daily note, same-day logs.",
+      "text": "The editor now takes asked cuts.",
       "type": "reveal"
     },
     {
-      "text": "We log it before day ends.",
-      "type": "relatable"
+      "text": "Editor with asked cuts: merged.",
+      "type": "reveal"
     },
     {
-      "text": "Nothing waits for a Tuesday meeting.",
+      "text": "Packages first, then the editor.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Reviews first, then merge.",
       "type": "stakes"
     },
     {
-      "text": "Our cap said 100 a day.",
-      "type": "past-vs-future"
+      "text": "Reviews, then fixes, then merge.",
+      "type": "stakes"
     },
     {
-      "text": "The cap said 750 a cycle.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "We dropped both credit caps.",
-      "type": "past-vs-future"
-    },
-    {
-      "text": "Job IDs stay even without caps.",
-      "type": "contrarian"
-    },
-    {
-      "text": "Next is a daily line.",
-      "type": "relatable"
-    },
-    {
-      "text": "Done goes on the board daily.",
-      "type": "relatable"
-    },
-    {
-      "text": "We decided the cap wasn't realistic.",
+      "text": "I did not merge it unreviewed.",
       "type": "confession"
     },
     {
-      "text": "Each cycle gets a Monday review.",
+      "text": "Here is what merged this week.",
       "type": "reveal"
+    },
+    {
+      "text": "Packages one to thirteen, merged.",
+      "type": "number"
+    },
+    {
+      "text": "What is an asked cut?",
+      "type": "question"
+    },
+    {
+      "text": "Can an editor take asked cuts?",
+      "type": "question"
+    },
+    {
+      "text": "Why merge in reviewed pieces?",
+      "type": "question"
+    },
+    {
+      "text": "How do you merge thirteen packages?",
+      "type": "question"
+    },
+    {
+      "text": "What did the reviews fix?",
+      "type": "question"
+    },
+    {
+      "text": "I merged my marketing engine.",
+      "type": "confession"
+    },
+    {
+      "text": "My marketing engine just merged.",
+      "type": "reveal"
+    },
+    {
+      "text": "I reviewed everything before it merged.",
+      "type": "confession"
+    },
+    {
+      "text": "Pull request 14 held thirteen packages.",
+      "type": "number"
+    },
+    {
+      "text": "Pull request 15 added asked cuts.",
+      "type": "number"
+    },
+    {
+      "text": "Thirteen packages went into one merge.",
+      "type": "number"
+    },
+    {
+      "text": "Review every piece before it merges.",
+      "type": "stakes"
+    },
+    {
+      "text": "Skipping review was not an option.",
+      "type": "confession"
+    },
+    {
+      "text": "Every package got a review first.",
+      "type": "stakes"
+    },
+    {
+      "text": "First the engine, then the editor.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "From packages to an editor, merged.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Week one ended with a merge.",
+      "type": "reveal"
+    },
+    {
+      "text": "The editor now makes asked cuts.",
+      "type": "reveal"
+    },
+    {
+      "text": "You can now ask for cuts.",
+      "type": "reveal"
+    },
+    {
+      "text": "Thirteen packages, reviewed one by one.",
+      "type": "number"
+    },
+    {
+      "text": "Engine merged, then editor merged.",
+      "type": "past-vs-future"
+    },
+    {
+      "text": "Do you review before you merge?",
+      "type": "question"
+    },
+    {
+      "text": "Reviews found fixes before merging.",
+      "type": "reveal"
+    },
+    {
+      "text": "Review sent me back to fix.",
+      "type": "confession"
+    },
+    {
+      "text": "I fixed it before it merged.",
+      "type": "confession"
+    },
+    {
+      "text": "Nothing merged without a review.",
+      "type": "stakes"
+    },
+    {
+      "text": "Marketing engine, built in reviewed pieces.",
+      "type": "reveal"
+    },
+    {
+      "text": "I built it in reviewed pieces.",
+      "type": "confession"
+    },
+    {
+      "text": "One merge for thirteen packages.",
+      "type": "number"
+    },
+    {
+      "text": "Big builds need small reviewed pieces.",
+      "type": "contrarian"
+    },
+    {
+      "text": "Merging fast means nothing unreviewed.",
+      "type": "contrarian"
+    },
+    {
+      "text": "The engine shipped. The editor followed.",
+      "type": "past-vs-future"
     }
   ],
   "generator": {
@@ -208,39 +212,39 @@
   },
   "structures": [
     {
+      "hook_id": "hok_89136620e5bfa2463e8d",
+      "hook_type": "past-vs-future",
+      "similarity": 0.3326,
+      "source_url": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
+      "text": "It’s time to make agents good at design, so let’s breakdown how I made Opus hill climb till it finally was making what I…"
+    },
+    {
+      "hook_id": "hok_9cbc6a28311e15aebb4d",
+      "hook_type": "reveal",
+      "similarity": 0.3246,
+      "source_url": "https://www.youtube.com/shorts/H5LUL3750zk",
+      "text": "Shaan Puri and Sam Parr explain how De Beers built the entire diamond price story out of marketing."
+    },
+    {
       "hook_id": "hok_a7c65991b954be747d4c",
       "hook_type": "reveal",
-      "similarity": 0.3636,
+      "similarity": 0.3218,
       "source_url": "https://www.youtube.com/shorts/zFcsXAEfKTE",
       "text": "This is the AI Agent Audit Process every business should run to “agentify their workflow”"
     },
     {
-      "hook_id": "hok_e90eb6f9039976fade35",
-      "hook_type": "number",
-      "similarity": 0.3439,
-      "source_url": "https://www.youtube.com/watch?v=uRCskQbL1KY",
-      "text": "I Ranked Every Productivity Tool From Worst to Best"
-    },
-    {
-      "hook_id": "hok_2234e051ef5e3ec5a38e",
+      "hook_id": "hok_1f402d0e0202164d8cc0",
       "hook_type": "reveal",
-      "similarity": 0.3151,
-      "source_url": "https://www.youtube.com/watch?v=LWYxwNrL9rU",
-      "text": "First try of my Contour on our trip to Pebble Creek."
+      "similarity": 0.32,
+      "source_url": "https://www.youtube.com/watch?v=HiK0ztFJsm4",
+      "text": "How to Get Rich as a Startup Founder (and How Not To)"
     },
     {
-      "hook_id": "hok_e3b80835d915d31db35e",
-      "hook_type": "number",
-      "similarity": 0.3139,
-      "source_url": "https://www.youtube.com/watch?v=IXDYEF22CG8",
-      "text": "I Rebuilt This 46-Person Accounting Firm With AI (in 4 Days)"
-    },
-    {
-      "hook_id": "hok_36dfe2e5dfe3ae165a1b",
-      "hook_type": "relatable",
-      "similarity": 0.3127,
-      "source_url": "https://www.youtube.com/watch?v=gIc-J2jGP4A",
-      "text": "Explore the world while working remotely with Nomad List"
+      "hook_id": "hok_db0473706c97a6a3cbf1",
+      "hook_type": "question",
+      "similarity": 0.3144,
+      "source_url": "https://www.youtube.com/watch?v=9C5hLJ1bIzk",
+      "text": "I Tested ChatGPT's New Business Platform. Should You Switch?"
     }
   ]
 }

@@ -1,0 +1,700 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-3.25",
+   "label_probs": {
+    "still_motion": 0.7,
+    "screen_capture": 0.3
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Portrait photo zooms in to an eye close-up, '5x Zoom' text label added",
+    "Bottom half: live talking head"
+   ],
+   "description": "Zoom from a portrait into the eye, '5x Zoom' label; talking head below.",
+   "narrative": {
+    "role": "hook",
+    "point": "Show the upscaled result first with a punch-in"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "3.25-5.93",
+   "label_probs": {
+    "screen_capture": 0.9,
+    "still_motion": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Photoshop menu bar and Filter menu open"
+   ],
+   "description": "Photoshop screen recording: Filter menu open over the portrait.",
+   "narrative": {
+    "role": "info",
+    "point": "Open the menu"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "5.93-6.74",
+   "label_probs": {
+    "screen_capture": 0.9,
+    "still_motion": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Neural Filters panel loading"
+   ],
+   "description": "Neural Filters panel loading.",
+   "narrative": {
+    "role": "info",
+    "point": "Open Neural Filters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "6.74-16.39",
+   "label_probs": {
+    "screen_capture": 0.95,
+    "still_motion": 0.05
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Neural Filters list, Super Zoom selected, preview of the portrait then the fabric close-up"
+   ],
+   "description": "Screen recording of Super Zoom settings and the magnifier being clicked.",
+   "narrative": {
+    "role": "info",
+    "point": "Find and run the filter"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "16.39-18.47",
+   "label_probs": {
+    "screen_capture": 0.6,
+    "still_motion": 0.4
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Canvas zooms into the new document"
+   ],
+   "description": "Zooming into the upscaled document in Photoshop.",
+   "narrative": {
+    "role": "proof",
+    "point": "Zoom into the output"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "18.47-18.94",
+   "label_probs": {
+    "still_motion": 0.8,
+    "screen_capture": 0.2
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Full-bleed face close-up, no UI"
+   ],
+   "description": "Upscaled face close-up.",
+   "narrative": {
+    "role": "proof",
+    "point": "Detail close-up"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "18.94-22.52",
+   "label_probs": {
+    "still_motion": 0.85,
+    "screen_capture": 0.15
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Slow push into the eye, no UI"
+   ],
+   "description": "Slow zoom into the eye while he says 'this is insane, follow for more Photoshop tips'.",
+   "narrative": {
+    "role": "cta",
+    "point": "Payoff zoom under the follow line"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "22.52-22.99",
+   "label_probs": {
+    "static_hold": 0.9,
+    "still_motion": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Full-frame before/after portrait split by a white line, Ps icon, yellow 'UPSCALE' title with black outline"
+   ],
+   "description": "Thumbnail/cover card held for the last 0.5 s.",
+   "narrative": {
+    "role": "cta",
+    "point": "Cover frame at the end"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "One fixed front camera, medium close-up, full width bottom half",
+   "gear_guess": "Phone front camera or webcam"
+  },
+  "lighting": {
+   "lighting_overall": "Soft frontal daylight; warm yellow slat wall behind"
+  },
+  "grade": {
+   "grade_overall": "Natural, warm background"
+  },
+  "editing": {
+   "editing": "Hard 50/50 split, screen recording on top with cuts on each menu step, talking head continuous below"
+  },
+  "format": {
+   "format": "Vertical 9:16 Photoshop tip, 23 s"
+  }
+ },
+ "story": {
+  "summary": "Older (April 2024) hard 50/50 split: Photoshop screen recording on top, full-width talking head below, one feature in 23 s.",
+  "hook": "0-3 s: the top half zooms from a portrait into the eye with a '5x Zoom' label in white serif with black outline, while he says 'Photoshop's new feature allows you to upscale your images to crazy quality'. Result first, steps after.",
+  "highlights": [
+   "0-3 s result first: zoom into the eye with a '5x Zoom' label",
+   "3-16 s steps in menu order as screen recording: Filter > Neural Filters > Super Zoom > magnifier > OK",
+   "16-22 s repeat the payoff zoom, then 'follow for more Photoshop tips' at about 20-22 s",
+   "22.5 s last frame is the cover: before/after split portrait with a Ps icon and yellow 'UPSCALE' title"
+  ]
+ },
+ "narration": {
+  "type": "human",
+  "note": "Presenter talks to camera in the bottom half for the full 23 s; mouth shapes change continuously in sync with the line (10 fps crop 1-3 s). Note: short-haired look and a different room (yellow slat wall) from the 2026 shorts."
+ },
+ "cast": {
+  "style": "Photoshop dark UI and a photo portrait on top, natural webcam below.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "",
+    "kind": "",
+    "look": "",
+    "role": "",
+    "voice": "",
+    "shots": []
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "",
+    "when": "",
+    "look": "",
+    "shots": []
+   }
+  ],
+  "props": [
+   {
+    "name": "",
+    "note": "",
+    "shots": []
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_081",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   },
+   {
+    "id": "text_189",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

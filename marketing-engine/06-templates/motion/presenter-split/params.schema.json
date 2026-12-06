@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zs-motion-block/presenter-split/params",
+  "title": "presenter-split parameters",
+  "description": "Split screen for tutorials: example or screen recording on the left 2/3, presenter camera on the right 1/3, thin seam, optional label and caption on the example side. layout=tall (1080x1920 host): example top 1/2, presenter bottom 1/2.",
+  "type": "object",
+  "properties": {
+    "src_example": {
+      "type": "string",
+      "title": "Example / screen video",
+      "default": "assets/media/synth-screen-a.mp4",
+      "minLength": 1,
+      "pattern": "^assets/media/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9._-]+\\.(?:mp4|webm|mov)$",
+      "description": "A local media file under assets/media/ (the folder staging provides; no URL, no ../)."
+    },
+    "src_presenter": {
+      "type": "string",
+      "title": "Presenter camera video",
+      "default": "assets/media/synth-presenter.mp4",
+      "minLength": 1,
+      "pattern": "^assets/media/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9._-]+\\.(?:mp4|webm|mov)$",
+      "description": "A local media file under assets/media/ (the folder staging provides; no URL, no ../)."
+    },
+    "layout": {
+      "type": "string",
+      "title": "Layout (wide = 1920x1080 host, tall = 1080x1920 host)",
+      "default": "wide",
+      "enum": [
+        "wide",
+        "tall"
+      ]
+    },
+    "label": {
+      "type": "string",
+      "title": "Label on the example side (empty hides the chip)",
+      "default": "On screen",
+      "maxLength": 24
+    },
+    "caption": {
+      "type": "string",
+      "title": "Caption on the example side (empty hides it)",
+      "default": "The check, step by step",
+      "maxLength": 40
+    },
+    "presenter_x": {
+      "type": "number",
+      "title": "Presenter crop focus x, 0-1",
+      "default": 0.5,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "presenter_y": {
+      "type": "number",
+      "title": "Presenter crop focus y, 0-1",
+      "default": 0.35,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "example_x": {
+      "type": "number",
+      "title": "Example crop focus x, 0-1 (matters in tall)",
+      "default": 0.5,
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "additionalProperties": false,
+  "x-block": "presenter-split",
+  "x-duration_s": 5.0,
+  "x-canvas": "1920x1080@30",
+  "x-canvas-tall": "1080x1920@30"
+}
