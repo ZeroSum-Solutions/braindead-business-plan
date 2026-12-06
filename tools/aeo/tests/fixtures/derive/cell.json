@@ -1,0 +1,14 @@
+{
+ "cell": {"id": "fixture-la-pottery", "kind": "local", "city": "Los Angeles", "region": "CA"},
+ "prompts": [
+  {"id": "c1", "type": "category", "q": "best pottery classes los angeles", "subject": null},
+  {"id": "c2", "type": "category", "q": "how does a kiln work", "subject": null},
+  {"id": "c3", "type": "category", "q": "pottery studio open late near me", "subject": null},
+  {"id": "c4", "type": "category", "q": "what to bring to a first pottery class", "subject": null},
+  {"id": "b1", "type": "branded", "q": "is Alpha Sample Clay good for beginners", "subject": "alpha-sample-clay"},
+  {"id": "b2", "type": "branded", "q": "Alpha Sample Clay class prices", "subject": "alpha-sample-clay"},
+  {"id": "b3", "type": "branded", "q": "Beta Placeholder Kiln open studio hours", "subject": "beta-placeholder-kiln"},
+  {"id": "b4", "type": "branded", "q": "Beta Placeholder Kiln reviews", "subject": "beta-placeholder-kiln"}
+ ],
+ "surfaces": ["google_ai_overview", "google_ai_mode"]
+}

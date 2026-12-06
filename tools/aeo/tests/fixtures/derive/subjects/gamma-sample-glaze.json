@@ -1,0 +1,15 @@
+{
+ "name": "Gamma Sample Glaze",
+ "domain": "gamma-sample-glaze.example",
+ "aliases": [],
+ "weak_aliases": [],
+ "competitors": {},
+ "subject": "gamma-sample-glaze",
+ "cell": "fixture-la-pottery",
+ "rank": 3,
+ "category": "pottery studio",
+ "location": "Los Angeles, CA",
+ "facts": {},
+ "homefacts": {"site": "https://gamma-sample-glaze.example/"},
+ "source_row": "invented fixture row 3 (homefacts only: no branded_prompts)"
+}

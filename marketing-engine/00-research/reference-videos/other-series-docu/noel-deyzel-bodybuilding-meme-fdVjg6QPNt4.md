@@ -1,7 +1,7 @@
 # Noel Deyzel - "Why does it have to be this way" (YouTube Short, fitness meme edit)
 
 Study only. Local and private. Techniques are reusable; the content, footage and captions are not.
-Rights line: input = third-party YouTube Short, source = youtube.com via yt-dlp, licence = none (study copy, never republished). Key frames are small stills kept in this private repo for reference only. The full video is in `../media/` (git-ignored).
+Rights line: input = third-party YouTube Short, source = youtube.com via yt-dlp, licence = none (study copy, never republished). Key frames are small stills kept on the local machine only (git-ignored, never committed). The full video is in `../media/` (git-ignored).
 
 ## Source and real metadata (yt-dlp `info.json`, fetched 2026-11-19)
 | Field | Value |

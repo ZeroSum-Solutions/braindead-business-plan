@@ -1,10 +1,11 @@
+History: the grill session ended on 2026-11-17; this prompt is kept as a record.
 Resume session: grill-launch-brief
 
-Before anything else, read /Users/zero-suminc./projects/zs-agent-business/.claude/handoffs/grill-launch-brief.md for the active task, decisions, design tree, logging steps and the next action. Then read /Users/zero-suminc./projects/zs-agent-business/BRIEF.md.
+Before anything else, read .claude/handoffs/grill-launch-brief.md for the active task, decisions, design tree, logging steps and the next action. Then read BRIEF.md.
 
 Do not re-explore the codebase or re-ask decisions already under ## Decisions.
 
-Working directory: /Users/zero-suminc./projects/zs-agent-business
+Working directory: ~/projects/braindead-business-plan
 Git branch: main
 
 Next action: Load the grilling skill, start the niche research subagent, then ask Round 1 (questions 1-6) in one message with a recommended answer for each.

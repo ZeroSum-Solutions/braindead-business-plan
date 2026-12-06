@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><title>Mug studio: handmade mugs and a drop list</title>
+<meta name="description" content="Handmade mugs, fired in small batches. Browse the field or open the list view to see every mug number and its glaze.">
+</head><body>
+<h1>Mug studio</h1>
+<button id="buy" onclick="document.body.dataset.bought='yes'">Buy now</button>
+<div id="app"></div>
+<canvas id="field" width="300" height="200"></canvas>
+<script>
+  // Everything below exists only after this script runs: a crawler that reads the raw HTML sees an empty page.
+  var words = new Array(46).join("clay ").trim();
+  document.getElementById("app").innerHTML =
+    '<h2>How long does a mug take to make?</h2><p>' + words + '</p>' +
+    '<div role="tablist"><button role="tab" id="t1" aria-selected="true">Field</button>' +
+    '<button role="tab" id="t2" aria-selected="false">List</button></div>' +
+    '<div id="p1">Field view</div><div id="p2" hidden></div>' +
+    '<details><summary>Shipping</summary><p>Ships in a week.</p></details>';
+  document.getElementById("t2").addEventListener("click", function () {
+    document.getElementById("p2").hidden = false;
+    document.getElementById("p2").innerHTML = '<h2>Which glaze is mug 12?</h2><p>Mug 12 is a speckled celadon glaze.</p>';
+  });
+</script>
+</body></html>

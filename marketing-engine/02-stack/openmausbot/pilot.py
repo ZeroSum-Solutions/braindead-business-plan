@@ -27,7 +27,7 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OMB_DIR = Path(os.environ.get("ZS_PILOT_OMB_DIR", "/Users/zero-suminc./projects/tools/third-party/OpenMausBot"))
+OMB_DIR = Path(os.environ.get("ZS_PILOT_OMB_DIR", str(Path.home() / "projects/tools/third-party/OpenMausBot")))
 PINNED_HEAD = "64b245bd83fa27c051e01447589388746ef86020"
 PORT = int(os.environ.get("ZS_PILOT_PORT", "18899"))
 STATE = Path(os.environ.get("ZS_PILOT_STATE", str(Path.home() / ".local/state/zs-agent-business/openmausbot-pilot")))

@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 from urllib.parse import urldefrag, urljoin, urlsplit
 
 from .htmlparse import analyze_page, extract_facts, facts_from, faq_from, parse_facts, types_from
+from .render import ADD_OR, RenderError, analyze_snapshots
 from .http import MAX_REDIRECTS, Fetcher, Resp, _origin, check_interval, pace_key, same_site
 
 BOTS = {  # name -> user-agent string used for the real fetch
@@ -548,8 +549,77 @@ def coverage(fetch: Fetcher, base: str, home_html: str, sitemap: list, sitemap_s
     return {"not_live": found, "unlisted": unlisted, "probed": checked, "catch_all_redirect": catch_all, "warnings": warnings}
 
 
+# ZAB-216: use the site's own features before judging it. The score stays on the raw HTML (what an AI crawler that does
+# not run scripts reads). A rendered page is judged with the same checks; where it earns more, the check says the content
+# only appears after scripts run. A page that was not rendered is "not explored": it is never a failure.
+RENDER_LIMIT = 8
+RENDER_PHRASE = "AI crawlers that don't run scripts can't see this"
+RENDER_FIX = "Send this content in the page's HTML (server-side render it or ship it as plain markup) so crawlers that don't run scripts can read it."
+_PAGE_FIELDS = ADD_OR + ("question_headings", "answer_blocks_40_60w")
+
+
+def _page_gain(raw: dict, rendered: dict) -> list:
+    """What the rendered page has that the raw HTML lacks."""
+    gain = [k for k in _PAGE_FIELDS if rendered.get(k) and not raw.get(k)]
+    return gain + [f"ld_type:{t}" for t in rendered.get("ld_types", []) if t not in raw.get("ld_types", [])]
+
+
+def explore_pages(pages: dict, states: dict, renderer, limit: int, judge, checks: list) -> dict:
+    """Render each live page (up to `limit`), fill pages[u]["render"], mark the checks that only pass after scripts run
+    (in place, in `checks`) and return the report. `renderer(url)` returns {"snapshots", "explored", "not_explored"} or
+    raises; any failure leaves that page not explored and changes nothing else."""
+    rendered, tried = {}, 0
+    for u, p in pages.items():
+        info = p["render"] = {"state": "not_explored"}
+        if renderer is None:
+            info["reason"] = "rendering not requested"
+        elif p["status"] != 200 or p["state"] != "live":
+            info["reason"] = "not a live 200 page"
+        elif tried >= limit:
+            info["reason"] = f"render limit ({limit} pages) reached"
+        else:
+            tried += 1
+            try:
+                out = renderer(states[u]["final_url"])
+                snaps = [x for x in out.get("snapshots", []) if isinstance(x, str) and x.strip()]
+                info["not_explored"] = [str(x) for x in out.get("not_explored", [])]
+                if not snaps:
+                    info["reason"] = "; ".join(info["not_explored"]) or "the renderer returned no page"
+                    continue
+                an = analyze_snapshots(snaps)
+                done_info = dict(explored=[str(x) for x in out.get("explored", [])], rendered_only=_page_gain(p, an),
+                                 words_raw=p.get("words", 0), words_rendered=an["words"])
+            except RenderError as e:
+                info["reason"] = str(e)
+                continue
+            except Exception as e:  # a renderer bug or bad output must not stop the audit
+                info.pop("not_explored", None)
+                info["reason"] = f"renderer failed: {type(e).__name__}"
+                continue
+            rendered[u] = {**{k: v for k, v in p.items() if k != "render"}, **an}
+            info.update(state="explored", **done_info)
+    flagged = []
+    if rendered:
+        rchecks, _, _ = judge({u: (rendered.get(u) or {k: v for k, v in p.items() if k != "render"}) for u, p in pages.items()})
+        for c, rc in zip(checks, rchecks):
+            if not c.get("info_only") and rc["earned"] > c["earned"] + 1e-9:
+                c.update(rendered_only=True, raw_detail=c["detail"], fix=RENDER_FIX,
+                         detail=f"only after scripts run ({rc['detail']}). {RENDER_PHRASE}")
+                flagged.append(c["id"])
+    done = [p["render"] for p in pages.values() if p["render"]["state"] == "explored"]
+    explored = sorted({x for r in done for x in r["explored"]})
+    not_explored = sorted({x for p in pages.values() for x in p["render"].get("not_explored", [])})
+    note = ("Not explored: the pages were not rendered, so built-in views, tabs and script-built content were not looked at. "
+            "The score reads the raw HTML, which is what AI crawlers that don't run scripts see.") if renderer is None else (
+            f"Rendered {len(done)} of {len(pages)} page(s) and operated their built-in views. The score reads the raw HTML; "
+            "content that only appears after scripts run is listed in rendered_only, not counted as missing.")
+    return {"requested": renderer is not None, "scored_on": "raw_html", "pages_explored": len(done),
+            "pages_not_explored": len(pages) - len(done), "explored": explored, "not_explored": not_explored,
+            "rendered_only": flagged, "note": note}
+
+
 def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe: bool = False,
-               crawl_delay_max: float = 30.0) -> dict:
+               crawl_delay_max: float = 30.0, renderer=None, render_limit: int = RENDER_LIMIT) -> dict:
     check_cap(crawl_delay_max)  # refuse a bad cap before any request
     fetch = fetch or Fetcher()
     base = base.rstrip("/")
@@ -580,76 +650,81 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe:
     llms = llms_txt(fetch, base)
     rss = rss_found(fetch, base, home_html)
     md = markdown_negotiation(fetch, base)
-    # A sitemap entry that lands on another page (often the home page) or is noindex is not a page of its own.
-    ok_pages = [p for p in pages.values() if p["status"] == 200 and p["state"] == "live"]
-    n = len(ok_pages) or 1  # no 200 page: every page check earns 0 (shares divide 0 by 1)
-    # Answer readiness is judged on content pages; privacy, terms and similar legal pages do not count.
-    content = [p for u, p in pages.items() if p["status"] == 200 and p["state"] == "live" and not LEGAL.search(urlsplit(u).path or "/")]
-    nc = len(content) or 1
+    def judge(pages):
+        # A sitemap entry that lands on another page (often the home page) or is noindex is not a page of its own.
+        ok_pages = [p for p in pages.values() if p["status"] == 200 and p["state"] == "live"]
+        n = len(ok_pages) or 1  # no 200 page: every page check earns 0 (shares divide 0 by 1)
+        # Answer readiness is judged on content pages; privacy, terms and similar legal pages do not count.
+        content = [p for u, p in pages.items() if p["status"] == 200 and p["state"] == "live" and not LEGAL.search(urlsplit(u).path or "/")]
+        nc = len(content) or 1
 
-    def share(key):
-        return sum(1 for p in ok_pages if p.get(key)) / n
+        def share(key):
+            return sum(1 for p in ok_pages if p.get(key)) / n
 
-    def any_(key):
-        return any(p.get(key) for p in ok_pages)
+        def any_(key):
+            return any(p.get(key) for p in ok_pages)
 
-    types = {t for p in ok_pages for t in p.get("ld_types", [])}
-    top = {t for p in ok_pages for t in p.get("ld_top_types", [])}
-    checks = []
-    # A. AI crawler access (20)
-    ok_bots = sum(1 for v in matrix.values() if v["ok"])
-    blocked = [k for k, v in matrix.items() if not v["ok"]]
-    checks.append(_check("crawler_access", "bots", "AI crawlers allowed by robots.txt and served 200" if bot_probe
-                         else "AI crawlers allowed by robots.txt (live bot fetch not run: needs written consent)", 16,
-                         16 * ok_bots / len(matrix), f"{ok_bots}/{len(matrix)} bots ok" + (f"; blocked: {', '.join(blocked)}" if blocked else ""),
-                         ("Allow the listed bots in robots.txt and stop 403/429 for their user agents." if bot_probe
-                          else "Allow the listed bots in robots.txt.") if blocked else None))
-    checks.append(_check("crawler_access", "robots", "robots.txt present and lists a sitemap", 4,
-                         (2 if robots.status == 200 else 0) + (2 if re.search(r"(?im)^sitemap:", robots.body) else 0),
-                         f"robots.txt status {robots.status}", "Add robots.txt with a Sitemap line."))
-    # B. Structured data (20)
-    # Page-level types must be top-level entities (a nested publisher is not the page's Organization).
-    # A Person may sit nested (founder, author).
-    org = bool(top & {"Organization", "ProfessionalService", "LocalBusiness", "Corporation"})
-    for cid, label, pts, ok, fix in [
-        ("org", "Organization-type entity (top level)", 5, org, "Add Organization/ProfessionalService JSON-LD."),
-        ("person", "Person entity (founder or author, may be nested)", 3, "Person" in types, "Add a Person entity for the founder."),
-        ("faq", "FAQPage markup (top level)", 4, "FAQPage" in top, "Mark up existing Q&A with FAQPage."),
-        ("breadcrumb", "BreadcrumbList (top level)", 2, "BreadcrumbList" in top, "Add BreadcrumbList to inner pages."),
-        ("webpage", "WebPage/Article markup (top level)", 2, bool(top & {"WebPage", "Article", "BlogPosting", "AboutPage", "ContactPage"}), "Add a WebPage type per page."),
-        ("logo", "logo property", 2, any_("has_logo"), "Add a logo to the Organization."),
-        ("sameas", "sameAs profile links", 2, any_("has_sameas"), "Link verified profiles with sameAs."),
-    ]:
-        checks.append(_check("structured_data", cid, label, pts, pts if ok else 0, "found" if ok else "missing", None if ok else fix))
-    # C. Answer readiness (20)
-    qh = sum(1 for p in content if p.get("question_headings")) / nc
-    ab = sum(1 for p in content if p.get("answer_blocks_40_60w")) / nc
-    checks.append(_check("answer_readiness", "question_headings", "Content pages with a question-style heading", 8, 8 * qh, f"{round(qh * 100)}% of {len(content)} content pages", "Phrase section headings as the questions buyers ask."))
-    checks.append(_check("answer_readiness", "answer_blocks", "Content pages with a 40-60 word answer under a heading", 8, 8 * ab, f"{round(ab * 100)}% of {len(content)} content pages (legal pages excluded)", "Open each section with a 40-60 word direct answer."))
-    checks.append(_check("answer_readiness", "faq_content", "FAQ content on the site", 4, 4 if any_("has_details_faq") or any_("has_faqpage") else 0, "found" if any_("has_details_faq") or any_("has_faqpage") else "missing", "Add FAQ sections."))
-    # D. Discovery and freshness (20)
-    llms_ok = llms["found"] and llms["has_h1"] and llms["links"] > 0 and llms["bytes"] > 100
-    dates = share("has_date")
-    checks.append(_check("discovery_freshness", "llms_txt", "Valid llms.txt (heading, links, over 100 bytes); information only", 0, 0, "valid" if llms_ok else ("present but incomplete" if llms["found"] else f"missing (status {llms['status']})"), None, present=llms_ok))
-    checks.append(_check("discovery_freshness", "sitemap", "sitemap.xml present", 4, 4 if sm_status == 200 and urls else 0, f"{len(urls)} URLs", "Publish sitemap.xml."))
-    checks.append(_check("discovery_freshness", "lastmod", "Sitemap lastmod dates", 5, 5 if lastmod else 0, "present" if lastmod else "missing", "Add lastmod to sitemap entries."))
-    checks.append(_check("discovery_freshness", "rss", "RSS or Atom feed", 4, 4 if rss else 0, "found" if rss else "missing", "Add a feed (RSS or Atom)."))
-    checks.append(_check("discovery_freshness", "dates", "Pages carry date signals", 7, 7 * dates, f"{round(dates * 100)}% of pages", "Add datePublished/dateModified or <time> to content pages."))
-    checks.append(_check("discovery_freshness", "markdown", "Markdown version served (Accept: text/markdown or /index.md); information only", 0, 0, "yes" if md else "no", None, present=bool(md)))
-    # E. Entity and meta (20)
-    title_ok = sum(1 for p in ok_pages if 20 <= p.get("title_len", 0) <= 65) / n
-    desc_ok = sum(1 for p in ok_pages if 70 <= p.get("description_len", 0) <= 160) / n
-    imgs = sum(p.get("images", 0) for p in ok_pages)
-    noalt = sum(p.get("images_without_alt", 0) for p in ok_pages)
-    alt_share = (1 - (noalt / imgs) if imgs else 1) if ok_pages else 0
-    h1_ok = sum(1 for p in ok_pages if p.get("h1_count") == 1) / n
-    checks.append(_check("entity_meta", "title", "Title length 20-65", 4, 4 * title_ok, f"{round(title_ok * 100)}% of pages", "Rewrite titles to 20-65 characters."))
-    checks.append(_check("entity_meta", "description", "Meta description 70-160", 4, 4 * desc_ok, f"{round(desc_ok * 100)}% of pages", "Rewrite meta descriptions to 70-160 characters."))
-    checks.append(_check("entity_meta", "canonical", "Canonical link", 2, 2 * share("has_canonical"), f"{round(share('has_canonical') * 100)}% of pages", "Add rel=canonical."))
-    checks.append(_check("entity_meta", "og", "Open Graph title", 2, 2 * share("has_og"), f"{round(share('has_og') * 100)}% of pages", "Add Open Graph tags."))
-    checks.append(_check("entity_meta", "alt", "Images with alt text (90% or more)", 4, 4 * min(1, alt_share / 0.9), f"{round(alt_share * 100)}% of {imgs} images", "Write real alt text."))
-    checks.append(_check("entity_meta", "h1", "Exactly one h1", 2, 2 * h1_ok, f"{round(h1_ok * 100)}% of pages", "Use one h1 per page."))
-    checks.append(_check("entity_meta", "author", "Author or byline signal", 2, 2 if any_("has_author_byline") else 0, "found" if any_("has_author_byline") else "missing", "Add an author meta tag or Person author in JSON-LD."))
+        types = {t for p in ok_pages for t in p.get("ld_types", [])}
+        top = {t for p in ok_pages for t in p.get("ld_top_types", [])}
+        checks = []
+        # A. AI crawler access (20)
+        ok_bots = sum(1 for v in matrix.values() if v["ok"])
+        blocked = [k for k, v in matrix.items() if not v["ok"]]
+        checks.append(_check("crawler_access", "bots", "AI crawlers allowed by robots.txt and served 200" if bot_probe
+                             else "AI crawlers allowed by robots.txt (live bot fetch not run: needs written consent)", 16,
+                             16 * ok_bots / len(matrix), f"{ok_bots}/{len(matrix)} bots ok" + (f"; blocked: {', '.join(blocked)}" if blocked else ""),
+                             ("Allow the listed bots in robots.txt and stop 403/429 for their user agents." if bot_probe
+                              else "Allow the listed bots in robots.txt.") if blocked else None))
+        checks.append(_check("crawler_access", "robots", "robots.txt present and lists a sitemap", 4,
+                             (2 if robots.status == 200 else 0) + (2 if re.search(r"(?im)^sitemap:", robots.body) else 0),
+                             f"robots.txt status {robots.status}", "Add robots.txt with a Sitemap line."))
+        # B. Structured data (20)
+        # Page-level types must be top-level entities (a nested publisher is not the page's Organization).
+        # A Person may sit nested (founder, author).
+        org = bool(top & {"Organization", "ProfessionalService", "LocalBusiness", "Corporation"})
+        for cid, label, pts, ok, fix in [
+            ("org", "Organization-type entity (top level)", 5, org, "Add Organization/ProfessionalService JSON-LD."),
+            ("person", "Person entity (founder or author, may be nested)", 3, "Person" in types, "Add a Person entity for the founder."),
+            ("faq", "FAQPage markup (top level)", 4, "FAQPage" in top, "Mark up existing Q&A with FAQPage."),
+            ("breadcrumb", "BreadcrumbList (top level)", 2, "BreadcrumbList" in top, "Add BreadcrumbList to inner pages."),
+            ("webpage", "WebPage/Article markup (top level)", 2, bool(top & {"WebPage", "Article", "BlogPosting", "AboutPage", "ContactPage"}), "Add a WebPage type per page."),
+            ("logo", "logo property", 2, any_("has_logo"), "Add a logo to the Organization."),
+            ("sameas", "sameAs profile links", 2, any_("has_sameas"), "Link verified profiles with sameAs."),
+        ]:
+            checks.append(_check("structured_data", cid, label, pts, pts if ok else 0, "found" if ok else "missing", None if ok else fix))
+        # C. Answer readiness (20)
+        qh = sum(1 for p in content if p.get("question_headings")) / nc
+        ab = sum(1 for p in content if p.get("answer_blocks_40_60w")) / nc
+        checks.append(_check("answer_readiness", "question_headings", "Content pages with a question-style heading", 8, 8 * qh, f"{round(qh * 100)}% of {len(content)} content pages", "Phrase section headings as the questions buyers ask."))
+        checks.append(_check("answer_readiness", "answer_blocks", "Content pages with a 40-60 word answer under a heading", 8, 8 * ab, f"{round(ab * 100)}% of {len(content)} content pages (legal pages excluded)", "Open each section with a 40-60 word direct answer."))
+        checks.append(_check("answer_readiness", "faq_content", "FAQ content on the site", 4, 4 if any_("has_details_faq") or any_("has_faqpage") else 0, "found" if any_("has_details_faq") or any_("has_faqpage") else "missing", "Add FAQ sections."))
+        # D. Discovery and freshness (20)
+        llms_ok = llms["found"] and llms["has_h1"] and llms["links"] > 0 and llms["bytes"] > 100
+        dates = share("has_date")
+        checks.append(_check("discovery_freshness", "llms_txt", "Valid llms.txt (heading, links, over 100 bytes); information only", 0, 0, "valid" if llms_ok else ("present but incomplete" if llms["found"] else f"missing (status {llms['status']})"), None, present=llms_ok))
+        checks.append(_check("discovery_freshness", "sitemap", "sitemap.xml present", 4, 4 if sm_status == 200 and urls else 0, f"{len(urls)} URLs", "Publish sitemap.xml."))
+        checks.append(_check("discovery_freshness", "lastmod", "Sitemap lastmod dates", 5, 5 if lastmod else 0, "present" if lastmod else "missing", "Add lastmod to sitemap entries."))
+        checks.append(_check("discovery_freshness", "rss", "RSS or Atom feed", 4, 4 if rss else 0, "found" if rss else "missing", "Add a feed (RSS or Atom)."))
+        checks.append(_check("discovery_freshness", "dates", "Pages carry date signals", 7, 7 * dates, f"{round(dates * 100)}% of pages", "Add datePublished/dateModified or <time> to content pages."))
+        checks.append(_check("discovery_freshness", "markdown", "Markdown version served (Accept: text/markdown or /index.md); information only", 0, 0, "yes" if md else "no", None, present=bool(md)))
+        # E. Entity and meta (20)
+        title_ok = sum(1 for p in ok_pages if 20 <= p.get("title_len", 0) <= 65) / n
+        desc_ok = sum(1 for p in ok_pages if 70 <= p.get("description_len", 0) <= 160) / n
+        imgs = sum(p.get("images", 0) for p in ok_pages)
+        noalt = sum(p.get("images_without_alt", 0) for p in ok_pages)
+        alt_share = (1 - (noalt / imgs) if imgs else 1) if ok_pages else 0
+        h1_ok = sum(1 for p in ok_pages if p.get("h1_count") == 1) / n
+        checks.append(_check("entity_meta", "title", "Title length 20-65", 4, 4 * title_ok, f"{round(title_ok * 100)}% of pages", "Rewrite titles to 20-65 characters."))
+        checks.append(_check("entity_meta", "description", "Meta description 70-160", 4, 4 * desc_ok, f"{round(desc_ok * 100)}% of pages", "Rewrite meta descriptions to 70-160 characters."))
+        checks.append(_check("entity_meta", "canonical", "Canonical link", 2, 2 * share("has_canonical"), f"{round(share('has_canonical') * 100)}% of pages", "Add rel=canonical."))
+        checks.append(_check("entity_meta", "og", "Open Graph title", 2, 2 * share("has_og"), f"{round(share('has_og') * 100)}% of pages", "Add Open Graph tags."))
+        checks.append(_check("entity_meta", "alt", "Images with alt text (90% or more)", 4, 4 * min(1, alt_share / 0.9), f"{round(alt_share * 100)}% of {imgs} images", "Write real alt text."))
+        checks.append(_check("entity_meta", "h1", "Exactly one h1", 2, 2 * h1_ok, f"{round(h1_ok * 100)}% of pages", "Use one h1 per page."))
+        checks.append(_check("entity_meta", "author", "Author or byline signal", 2, 2 if any_("has_author_byline") else 0, "found" if any_("has_author_byline") else "missing", "Add an author meta tag or Person author in JSON-LD."))
+        return checks, ok_pages, content
+
+    checks, ok_pages, content = judge(pages)
+    rendering = explore_pages(pages, states, renderer, render_limit, judge, checks)
     cats = {}
     for c in checks:
         d = cats.setdefault(c["category"], {"points": 0, "earned": 0.0})
@@ -664,7 +739,7 @@ def audit_site(base: str, fetch: Fetcher = None, max_pages: int = 30, bot_probe:
         "sitemap": {"urls": len(urls), "lastmod": lastmod, "skipped_locations": sm_report.get("skipped", [])}, "pages": pages,
         "pages_ok": len(ok_pages), "content_pages": len(content),
         "coverage": cov, "crawl_delay": pacing, "facts": facts, "facts_skipped": facts_skip, "facts_source_url": home_r.url or base + "/",
-        "warnings": cov["warnings"] + _pacing_warnings(pacing),
+        "warnings": cov["warnings"] + _pacing_warnings(pacing), "rendering": rendering,
         "top_fixes": [{"fix": c["fix"], "points_lost": round(c["points"] - c["earned"], 1), "check": c["id"]} for c in fixes[:8]],
     }
 

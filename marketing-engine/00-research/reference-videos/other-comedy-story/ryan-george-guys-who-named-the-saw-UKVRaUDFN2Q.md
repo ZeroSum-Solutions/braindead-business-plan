@@ -1,7 +1,7 @@
 # Ryan George - "The Guys Who Named The Saw" (YouTube Short)
 
 Study only. Local and private. Techniques are reusable; the content, script, footage and characters are not.
-Rights line: input = third-party YouTube Short, source = youtube.com via yt-dlp, licence = none (study copy, never republished). Key frames below are small stills kept in this private repo for reference only. The full video is in `../media/` (git-ignored).
+Rights line: input = third-party YouTube Short, source = youtube.com via yt-dlp, licence = none (study copy, never republished). Key frames below are small stills kept on the local machine only (git-ignored, never committed). The full video is in `../media/` (git-ignored).
 
 ## Source and real metadata (yt-dlp `info.json`, fetched 2026-11-19)
 | Field | Value |
