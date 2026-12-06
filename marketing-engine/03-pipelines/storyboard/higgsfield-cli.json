@@ -1,0 +1,35 @@
+{
+  "schema": "zs.storyboard.higgsfield-cli/1",
+  "checked_against_cli": null,
+  "note": "Not checked against Higgsfield CLI 1.2.2: the CLI is not installed here, so nobody has read its --help. The verb forms follow the ones engine stills broll uses with CLI 1.2.2; the image flag and the model ids are guesses. Before the live run a person checks every form against `higgsfield --help`, sets checked_against_cli, and adds the real model ids. The live run changes this file, not the code.",
+  "binary": "higgsfield",
+  "verbs": {
+    "cost": ["generate", "cost", "{model}", "--prompt", "{prompt}"],
+    "create": ["generate", "create", "{model}", "--json", "--prompt", "{prompt}"],
+    "image": ["{image_flag}", "{image}"],
+    "wait": ["generate", "wait", "{job_id}", "--json", "--quiet", "--timeout", "{timeout}", "--interval", "5s"],
+    "get": ["generate", "get", "{job_id}", "--json"]
+  },
+  "param_form": ["--{name}", "{value}"],
+  "models": {
+    "mock_frame_v1": {
+      "kind": "frame",
+      "mock": true,
+      "output_ext": ".png",
+      "image_flag": "--image",
+      "cost_takes_image": false,
+      "params": ["aspect_ratio", "resolution"],
+      "audio_params": {}
+    },
+    "mock_i2v_v1": {
+      "kind": "clip",
+      "mock": true,
+      "output_ext": ".mp4",
+      "image_flag": "--image",
+      "cost_takes_image": false,
+      "duration_param": "duration",
+      "params": ["aspect_ratio", "resolution", "duration", "mode", "generate_audio"],
+      "audio_params": {"generate_audio": "false"}
+    }
+  }
+}
