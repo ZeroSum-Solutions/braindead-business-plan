@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-19T12:12:36.247869+00:00",
+  "at": "2026-11-25T15:00:09.635301+00:00",
   "engines": [
     "chatgpt",
     "claude",
@@ -7,11 +7,11 @@
     "google_ai_mode"
   ],
   "note": "ratios are over observed answers only",
-  "run_id": "run-20261119T121236Z",
+  "run_id": "run-20261125T150009Z",
   "summary": {
     "chatgpt": {
       "category_visible": "0/16",
-      "citation": 1,
+      "citation": 0,
       "denial": 4,
       "linked": 1,
       "mentioned": 4,
@@ -23,12 +23,12 @@
         "missing": 0,
         "ok": 20
       },
-      "visible": 2
+      "visible": 0
     },
     "claude": {
       "category_visible": "0/16",
-      "citation": 1,
-      "denial": 6,
+      "citation": 0,
+      "denial": 4,
       "linked": 1,
       "mentioned": 4,
       "not_observed": 0,
@@ -39,23 +39,19 @@
         "missing": 0,
         "ok": 20
       },
-      "visible": 4
+      "visible": 0
     },
     "gemini": {
-      "category_visible": "0/16",
-      "citation": 2,
-      "denial": 2,
-      "linked": 2,
-      "mentioned": 4,
-      "not_observed": 0,
-      "observed": 20,
-      "state": "observed",
+      "citation": null,
+      "note": "not observed in this run; this is not a score of 0",
+      "observed": 0,
+      "state": "error",
       "status_counts": {
-        "error": 0,
+        "error": 20,
         "missing": 0,
-        "ok": 20
+        "ok": 0
       },
-      "visible": 4
+      "visible": null
     },
     "google_ai_mode": {
       "citation": null,

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="design-source" content="Refero Styles: Origin — nature behind intelligence (f153be24-603b-43bb-ba54-6eafaa4ffe60)">
+<title>Motion Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Inter:wght@300;400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#050505; --card:rgba(255,255,255,.04); --edge:rgba(255,255,255,.08); --rule:#282828;
+  --white:#fff; --heading:#fafafa; --support:#9b9b9b; --muted:#555;
+  --blue:#219ff8; --violet:#847dff; --ochre:#cc7c01; --green:#61a133; --earth:#a7612e;
+  --yellow:#f5c542; --magenta:#e040d0; --cyan:#3fd0e8;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Inter",Arial,sans-serif; --mono:"Roboto Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--canvas)}
+body{background:var(--canvas);color:var(--white);font:300 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wide{max-width:1400px;margin:0 auto;padding:0 32px}
+.mark{font:400 12px/1.5 var(--mono);letter-spacing:.021em;text-transform:uppercase;color:var(--support)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;color:var(--heading)}
+h1{font-size:96px;line-height:1.15}
+h1 em{font-style:italic}
+.capsule{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:224px;background:rgba(255,255,255,.08);box-shadow:inset 0 2px 0 -1px rgba(255,255,255,.15)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:0;border-radius:8px;background:#fff;color:#000;font:500 12px/2 var(--mono);text-transform:uppercase;letter-spacing:.021em;cursor:pointer;text-decoration:none}
+.btn.sec{background:rgba(255,255,255,.1);color:#fff}
+.btn.sec:hover{background:rgba(255,255,255,.16)}
+
+header.wide{padding:96px 32px 48px}
+header .capsule{margin-bottom:28px}
+header p.lede{max-width:640px;color:var(--support);margin-top:20px}
+
+.filters{position:sticky;top:0;z-index:5;background:rgba(5,5,5,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.filters .wide{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;padding-bottom:14px}
+.chip{font:400 12px/1.5 var(--mono);letter-spacing:.021em;text-transform:uppercase;padding:6px 12px;border-radius:224px;border:1px solid var(--edge);background:var(--card);color:var(--support);cursor:pointer}
+.chip:hover{color:var(--white)}
+.chip[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+.chip b{font-weight:400;opacity:.55;margin-left:6px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding-top:32px;padding-bottom:64px}
+.card{position:relative;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--edge);cursor:pointer;aspect-ratio:4/3;display:block;width:100%;text-align:left;color:inherit;font:inherit;padding:0}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card video{opacity:0;transition:opacity .2s ease}
+.card video.on{opacity:1}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.78));opacity:0;transition:opacity .2s ease}
+.card:hover .cap,.card:focus-visible .cap{opacity:1}
+.card .cap .t{font-size:13px;line-height:1.35;color:var(--heading);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .cap .mark{margin-top:4px;font-size:11px}
+.card:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.empty{color:var(--support);padding:64px 0}
+
+.lb{position:fixed;inset:0;z-index:20;background:var(--canvas);display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 32px;border-bottom:1px solid var(--rule)}
+.lb .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:24px 88px;position:relative}
+.lb video{max-width:100%;max-height:100%;border-radius:16px;background:#000;display:block}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:224px;border:1px solid var(--edge);background:rgba(255,255,255,.08);box-shadow:inset 0 2px 0 -1px rgba(255,255,255,.15);color:#fff;font:400 18px/1 var(--mono);cursor:pointer}
+.lb .nav:hover{background:rgba(255,255,255,.16)}
+.lb .prev{left:24px}.lb .next{right:24px}
+.lb .meta{padding:18px 32px 24px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.lb .meta h2{font-size:32px;line-height:1.15;max-width:900px}
+.lb .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.lb .tags span{font:400 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.021em;padding:3px 10px;border-radius:224px;background:rgba(255,255,255,.08);color:var(--support)}
+
+footer{padding:60px 32px 48px;max-width:1400px;margin:0 auto;color:var(--support);font-size:12px;line-height:2;border-top:1px solid var(--rule)}
+
+@media (max-width:900px){h1{font-size:64px}.lb .stage{padding:16px}.lb .nav{display:none}}
+@media (max-width:560px){
+  .wide{padding:0 16px} h1{font-size:48px} header.wide{padding:56px 16px 32px}
+  .filters .wide{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chip{flex:none}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .lb .bar,.lb .meta{padding-left:16px;padding-right:16px}
+  .lb .meta h2{font-size:24px}
+  footer{padding:48px 16px}
+}
+</style>
+</head>
+<body>
+<header class="wide">
+  <span class="capsule mark" id="count">121 motion saves</span>
+  <h1>Motion <em>catalog</em></h1>
+  <p class="lede">Motion pieces from the Savee account: type, transitions, 3D, identity systems and UI-led films. Hover a tile to play it. Click to flip through full size with the arrow keys or a swipe.</p>
+</header>
+
+<nav class="filters" aria-label="Filter by tag"><div class="wide" id="chips"></div></nav>
+
+<main class="wide"><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>No saves match this filter.</p></main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Motion viewer">
+  <div class="bar">
+    <span class="mark" id="lbPos"></span>
+    <div style="display:flex;gap:8px">
+      <a class="btn sec" id="lbSrc" href="#" target="_blank" rel="noopener">Source on Savee</a>
+      <button class="btn" id="lbClose" type="button">Close · Esc</button>
+    </div>
+  </div>
+  <div class="stage" id="lbStage">
+    <button class="nav prev" id="lbPrev" type="button" aria-label="Previous">&larr;</button>
+    <video id="lbVid" muted loop playsinline autoplay preload="auto"></video>
+    <button class="nav next" id="lbNext" type="button" aria-label="Next">&rarr;</button>
+  </div>
+  <div class="meta">
+    <div><h2 id="lbTitle"></h2><div class="tags" id="lbTags"></div></div>
+  </div>
+</div>
+
+<footer>Items saved from Savee for private reference; rights stay with their creators. Each viewer links to the original save.</footer>
+
+<script>
+const ITEMS = [{"id": "yD7Thq_", "title": "TARS — Behance", "w": 720, "h": 720, "src": "media/yD7Thq_.mp4", "poster": "media/yD7Thq_.jpg", "url": "https://savee.com/i/yD7Thq_/", "tags": ["3d", "abstract"]}, {"id": "m9MLqaT", "title": "on-02.gif | Are.na", "w": 720, "h": 900, "src": "media/m9MLqaT.mp4", "poster": "media/m9MLqaT.jpg", "url": "https://savee.com/i/m9MLqaT/", "tags": ["abstract"]}, {"id": "D7LmXRe", "title": "DIOR CAPTURE — Behance", "w": 540, "h": 674, "src": "media/D7LmXRe.mp4", "poster": "media/D7LmXRe.jpg", "url": "https://savee.com/i/D7LmXRe/", "tags": ["3d", "abstract"]}, {"id": "xb10cyk", "title": "Kaleido Grafik", "w": 864, "h": 1080, "src": "media/xb10cyk.mp4", "poster": "media/xb10cyk.jpg", "url": "https://savee.com/i/xb10cyk/", "tags": ["brand", "ui"]}, {"id": "6Q5xs7O", "title": "Post | LinkedIn", "w": 800, "h": 1000, "src": "media/6Q5xs7O.mp4", "poster": "media/6Q5xs7O.jpg", "url": "https://savee.com/i/6Q5xs7O/", "tags": ["ui"]}, {"id": "THQKjEI", "title": "cd_and_co", "w": 720, "h": 960, "src": "media/THQKjEI.mp4", "poster": "media/THQKjEI.jpg", "url": "https://savee.com/i/THQKjEI/", "tags": ["type"]}, {"id": "iVwORqD", "title": "011 on X", "w": 1280, "h": 720, "src": "media/iVwORqD.mp4", "poster": "media/iVwORqD.jpg", "url": "https://savee.com/i/iVwORqD/", "tags": ["abstract"]}, {"id": "OGot0pj", "title": "Instagram video", "w": 608, "h": 1080, "src": "media/OGot0pj.mp4", "poster": "media/OGot0pj.jpg", "url": "https://savee.com/i/OGot0pj/", "tags": ["brand"]}, {"id": "Ye5i8RA", "title": "vKE0Kg2G8-2YdDxt", "w": 720, "h": 900, "src": "media/Ye5i8RA.mp4", "poster": "media/Ye5i8RA.jpg", "url": "https://savee.com/i/Ye5i8RA/", "tags": ["3d"]}, {"id": "iSxWPd0", "title": "AQMIEcejuQkBzf9e", "w": 608, "h": 1081, "src": "media/iSxWPd0.mp4", "poster": "media/iSxWPd0.jpg", "url": "https://savee.com/i/iSxWPd0/", "tags": ["abstract", "particles"]}, {"id": "kxTHjhX", "title": "FUTURA for Melissa by Sometimes Always (digital_archive)", "w": 720, "h": 900, "src": "media/kxTHjhX.mp4", "poster": "media/kxTHjhX.jpg", "url": "https://savee.com/i/kxTHjhX/", "tags": ["brand", "type"]}, {"id": "m2LyoQV", "title": "CollectUI - Daily Design Inspiration", "w": 1080, "h": 1080, "src": "media/m2LyoQV.mp4", "poster": "media/m2LyoQV.jpg", "url": "https://savee.com/i/m2LyoQV/", "tags": ["character", "collage"]}, {"id": "A3dOiqH", "title": "Heaven Visual Identity by Deuce Studio", "w": 1080, "h": 1080, "src": "media/A3dOiqH.mp4", "poster": "media/A3dOiqH.jpg", "url": "https://savee.com/i/A3dOiqH/", "tags": ["brand"]}, {"id": "iTPWaYC", "title": "Typography — Collect UI", "w": 960, "h": 720, "src": "media/iTPWaYC.mp4", "poster": "media/iTPWaYC.jpg", "url": "https://savee.com/i/iTPWaYC/", "tags": ["type"]}, {"id": "ZxGtBvn", "title": "Typography — Collect UI", "w": 1919, "h": 1078, "src": "media/ZxGtBvn.mp4", "poster": "media/ZxGtBvn.jpg", "url": "https://savee.com/i/ZxGtBvn/", "tags": ["type", "ui"]}, {"id": "x-9WRDP", "title": "CSS — Collect UI", "w": 1080, "h": 1080, "src": "media/x-9WRDP.mp4", "poster": "media/x-9WRDP.jpg", "url": "https://savee.com/i/x-9WRDP/", "tags": ["3d", "ui"]}, {"id": "CRr8mgG", "title": "CSS — Collect UI", "w": 1080, "h": 1080, "src": "media/CRr8mgG.mp4", "poster": "media/CRr8mgG.jpg", "url": "https://savee.com/i/CRr8mgG/", "tags": ["type"]}, {"id": "eDIVg2C", "title": "Motion — Collect UI", "w": 1920, "h": 1080, "src": "media/eDIVg2C.mp4", "poster": "media/eDIVg2C.jpg", "url": "https://savee.com/i/eDIVg2C/", "tags": ["type", "transition"]}, {"id": "5qtcIst", "title": "Motion — Collect UI", "w": 1360, "h": 960, "src": "media/5qtcIst.mp4", "poster": "media/5qtcIst.jpg", "url": "https://savee.com/i/5qtcIst/", "tags": ["type"]}, {"id": "eYZF_hM", "title": "Motion — Collect UI", "w": 1080, "h": 1080, "src": "media/eYZF_hM.mp4", "poster": "media/eYZF_hM.jpg", "url": "https://savee.com/i/eYZF_hM/", "tags": ["ui"]}, {"id": "Cwn4UP2", "title": "Liquid Glass — Collect UI", "w": 1920, "h": 1080, "src": "media/Cwn4UP2.mp4", "poster": "media/Cwn4UP2.jpg", "url": "https://savee.com/i/Cwn4UP2/", "tags": ["type", "3d"]}, {"id": "t_FhKP9", "title": "Liquid Glass — Collect UI", "w": 1298, "h": 1080, "src": "media/t_FhKP9.mp4", "poster": "media/t_FhKP9.jpg", "url": "https://savee.com/i/t_FhKP9/", "tags": ["3d", "type"]}, {"id": "ARuMX4E", "title": "App Icon — Collect UI", "w": 1920, "h": 1080, "src": "media/ARuMX4E.mp4", "poster": "media/ARuMX4E.jpg", "url": "https://savee.com/i/ARuMX4E/", "tags": ["logo"]}, {"id": "W8DluT7", "title": "Orb — Collect UI", "w": 720, "h": 900, "src": "media/W8DluT7.mp4", "poster": "media/W8DluT7.jpg", "url": "https://savee.com/i/W8DluT7/", "tags": ["shape"]}, {"id": "a6EuuA4", "title": "Orb — Collect UI", "w": 1918, "h": 1080, "src": "media/a6EuuA4.mp4", "poster": "media/a6EuuA4.jpg", "url": "https://savee.com/i/a6EuuA4/", "tags": ["ui", "3d"]}, {"id": "CVtyd2f", "title": "Orb — Collect UI", "w": 1920, "h": 1038, "src": "media/CVtyd2f.mp4", "poster": "media/CVtyd2f.jpg", "url": "https://savee.com/i/CVtyd2f/", "tags": ["ui"]}, {"id": "tqdW0h0", "title": "Orb — Collect UI", "w": 1282, "h": 958, "src": "media/tqdW0h0.mp4", "poster": "media/tqdW0h0.jpg", "url": "https://savee.com/i/tqdW0h0/", "tags": ["ui", "3d"]}, {"id": "iqqpJGc", "title": "Orb — Collect UI", "w": 1080, "h": 1080, "src": "media/iqqpJGc.mp4", "poster": "media/iqqpJGc.jpg", "url": "https://savee.com/i/iqqpJGc/", "tags": ["particles", "3d"]}, {"id": "WX_IC6S", "title": "Menu — Collect UI", "w": 1154, "h": 720, "src": "media/WX_IC6S.mp4", "poster": "media/WX_IC6S.jpg", "url": "https://savee.com/i/WX_IC6S/", "tags": ["ui", "3d"]}, {"id": "B778io_", "title": "Business Card — Collect UI", "w": 1080, "h": 1080, "src": "media/B778io_.mp4", "poster": "media/B778io_.jpg", "url": "https://savee.com/i/B778io_/", "tags": ["ui", "3d"]}, {"id": "iHYFItF", "title": "Scroll Transition — Collect UI", "w": 1280, "h": 720, "src": "media/iHYFItF.mp4", "poster": "media/iHYFItF.jpg", "url": "https://savee.com/i/iHYFItF/", "tags": ["transition", "ui"]}, {"id": "T74Av2a", "title": "Scroll Transition — Collect UI", "w": 1152, "h": 720, "src": "media/T74Av2a.mp4", "poster": "media/T74Av2a.jpg", "url": "https://savee.com/i/T74Av2a/", "tags": ["transition", "ui"]}, {"id": "TBTZ32I", "title": "Scroll Transition — Collect UI", "w": 1632, "h": 1080, "src": "media/TBTZ32I.mp4", "poster": "media/TBTZ32I.jpg", "url": "https://savee.com/i/TBTZ32I/", "tags": ["transition", "ui"]}, {"id": "OIHcoY-", "title": "Character Animation — Collect UI", "w": 1920, "h": 1080, "src": "media/OIHcoY-.mp4", "poster": "media/OIHcoY-.jpg", "url": "https://savee.com/i/OIHcoY-/", "tags": ["character", "logo"]}, {"id": "8D1wBWZ", "title": "Collect UI Curation — Collect UI", "w": 1081, "h": 1080, "src": "media/8D1wBWZ.mp4", "poster": "media/8D1wBWZ.jpg", "url": "https://savee.com/i/8D1wBWZ/", "tags": ["ui", "3d"]}, {"id": "glbKb6h", "title": "Branding — Collect UI", "w": 1920, "h": 1080, "src": "media/glbKb6h.mp4", "poster": "media/glbKb6h.jpg", "url": "https://savee.com/i/glbKb6h/", "tags": ["brand"]}, {"id": "lvWb2Tv", "title": "Branding — Collect UI", "w": 1890, "h": 1060, "src": "media/lvWb2Tv.mp4", "poster": "media/lvWb2Tv.jpg", "url": "https://savee.com/i/lvWb2Tv/", "tags": ["brand", "ui"]}, {"id": "uwYpxRn", "title": "Todo List — Collect UI", "w": 1080, "h": 1080, "src": "media/uwYpxRn.mp4", "poster": "media/uwYpxRn.jpg", "url": "https://savee.com/i/uwYpxRn/", "tags": ["ui", "particles"]}, {"id": "XKDXlp5", "title": "AI — Collect UI", "w": 1920, "h": 1080, "src": "media/XKDXlp5.mp4", "poster": "media/XKDXlp5.jpg", "url": "https://savee.com/i/XKDXlp5/", "tags": ["brand", "ui"]}, {"id": "L1kD1VJ", "title": "AI — Collect UI", "w": 1294, "h": 1080, "src": "media/L1kD1VJ.mp4", "poster": "media/L1kD1VJ.jpg", "url": "https://savee.com/i/L1kD1VJ/", "tags": ["ui"]}, {"id": "8QMYRys", "title": "IMAGINE-Hyperfocus-1", "w": 1920, "h": 1080, "src": "media/8QMYRys.mp4", "poster": "media/8QMYRys.jpg", "url": "https://savee.com/i/8QMYRys/", "tags": ["transition", "3d"]}, {"id": "WTi5fny", "title": "Procedural WebGL Shader Footer - Awwwards", "w": 1440, "h": 1080, "src": "media/WTi5fny.mp4", "poster": "media/WTi5fny.jpg", "url": "https://savee.com/i/WTi5fny/", "tags": ["ui", "3d"]}, {"id": "651h2h1", "title": "X", "w": 1420, "h": 1080, "src": "media/651h2h1.mp4", "poster": "media/651h2h1.jpg", "url": "https://savee.com/i/651h2h1/", "tags": ["abstract"]}, {"id": "5K-efLp", "title": "original_72c6d7746448375ab6bc7f6e4aaf02e8.gif", "w": 600, "h": 682, "src": "media/5K-efLp.mp4", "poster": "media/5K-efLp.jpg", "url": "https://savee.com/i/5K-efLp/", "tags": ["transition"]}, {"id": "NUKJPs2", "title": "Spencer Gabor", "w": 720, "h": 1080, "src": "media/NUKJPs2.mp4", "poster": "media/NUKJPs2.jpg", "url": "https://savee.com/i/NUKJPs2/", "tags": ["logo", "shape"]}, {"id": "hlZvOct", "title": "Why does every feed only scroll down? (feed prototypes)", "w": 720, "h": 900, "src": "media/hlZvOct.mp4", "poster": "media/hlZvOct.jpg", "url": "https://savee.com/i/hlZvOct/", "tags": ["ui"]}, {"id": "pQkeHNL", "title": "Lama Lama - Awwwards SOTD", "w": 1440, "h": 1080, "src": "media/pQkeHNL.mp4", "poster": "media/pQkeHNL.jpg", "url": "https://savee.com/i/pQkeHNL/", "tags": ["ui"]}, {"id": "1XeHB1U", "title": "The North Face - MOUTHWASH Studio", "w": 1920, "h": 1080, "src": "media/1XeHB1U.mp4", "poster": "media/1XeHB1U.jpg", "url": "https://savee.com/i/1XeHB1U/", "tags": ["brand"]}, {"id": "cmul9gL", "title": "EA SPORTS FC brand identity by Uncommon", "w": 960, "h": 540, "src": "media/cmul9gL.mp4", "poster": "media/cmul9gL.jpg", "url": "https://savee.com/i/cmul9gL/", "tags": ["type", "brand"]}, {"id": "Nvu_uWz", "title": "CRAFTED by Holographik.co", "w": 810, "h": 1080, "src": "media/Nvu_uWz.mp4", "poster": "media/Nvu_uWz.jpg", "url": "https://savee.com/i/Nvu_uWz/", "tags": ["brand", "type"]}, {"id": "v7Y3zTm", "title": "Feed Scroll Motion Template", "w": 640, "h": 800, "src": "media/v7Y3zTm.mp4", "poster": "media/v7Y3zTm.jpg", "url": "https://savee.com/i/v7Y3zTm/", "tags": ["transition"]}, {"id": "dtMtKcp", "title": "Savee Marketplace", "w": 382, "h": 480, "src": "media/dtMtKcp.mp4", "poster": "media/dtMtKcp.jpg", "url": "https://savee.com/i/dtMtKcp/", "tags": ["transition", "collage"]}, {"id": "LDzQc71", "title": "Instagram", "w": 1280, "h": 720, "src": "media/LDzQc71.mp4", "poster": "media/LDzQc71.jpg", "url": "https://savee.com/i/LDzQc71/", "tags": ["type"]}, {"id": "81j5xIs", "title": "The 25 creative studios inspiring us most in 2025 | Creative Boom", "w": 1920, "h": 1080, "src": "media/81j5xIs.mp4", "poster": "media/81j5xIs.jpg", "url": "https://savee.com/i/81j5xIs/", "tags": ["brand", "collage"]}, {"id": "gKqN-th", "title": "Untitled", "w": 800, "h": 600, "src": "media/gKqN-th.mp4", "poster": "media/gKqN-th.jpg", "url": "https://savee.com/i/gKqN-th/", "tags": ["shape"]}, {"id": "pMAr8x-", "title": "Meet the new Off/Menu", "w": 1440, "h": 1080, "src": "media/pMAr8x-.mp4", "poster": "media/pMAr8x-.jpg", "url": "https://savee.com/i/pMAr8x-/", "tags": ["ui"]}, {"id": "uTlr5zb", "title": "VRTLWRLD.IO", "w": 600, "h": 600, "src": "media/uTlr5zb.mp4", "poster": "media/uTlr5zb.jpg", "url": "https://savee.com/i/uTlr5zb/", "tags": ["type", "brand"]}, {"id": "s3EoaU2", "title": "soundboks_pattern_02", "w": 1920, "h": 1080, "src": "media/s3EoaU2.mp4", "poster": "media/s3EoaU2.jpg", "url": "https://savee.com/i/s3EoaU2/", "tags": ["brand", "transition"]}, {"id": "lvsBTlz", "title": "Flipping Motion Template", "w": 640, "h": 800, "src": "media/lvsBTlz.mp4", "poster": "media/lvsBTlz.jpg", "url": "https://savee.com/i/lvsBTlz/", "tags": ["transition", "3d"]}, {"id": "uFv4UBZ", "title": "OutStandard - SooYeah Studio", "w": 864, "h": 1080, "src": "media/uFv4UBZ.mp4", "poster": "media/uFv4UBZ.jpg", "url": "https://savee.com/i/uFv4UBZ/", "tags": ["type", "brand"]}, {"id": "uJhdV9R", "title": "Los Cabbalos graphic design (It's Nice That)", "w": 810, "h": 1080, "src": "media/uJhdV9R.mp4", "poster": "media/uJhdV9R.jpg", "url": "https://savee.com/i/uJhdV9R/", "tags": ["type", "brand"]}, {"id": "HgDHEq-", "title": "ezgif-1-bcdca8b1fe", "w": 608, "h": 1080, "src": "media/HgDHEq-.mp4", "poster": "media/HgDHEq-.jpg", "url": "https://savee.com/i/HgDHEq-/", "tags": ["shape", "brand"]}, {"id": "m_F5L1m", "title": "The Brand Identity - Graphic Design's Greatest", "w": 1920, "h": 1080, "src": "media/m_F5L1m.mp4", "poster": "media/m_F5L1m.jpg", "url": "https://savee.com/i/m_F5L1m/", "tags": ["brand"]}, {"id": "YIAAd8a", "title": "Recent - Design Inspiration", "w": 720, "h": 720, "src": "media/YIAAd8a.mp4", "poster": "media/YIAAd8a.jpg", "url": "https://savee.com/i/YIAAd8a/", "tags": ["character"]}, {"id": "QOpCtx1", "title": "Savee Motion Template in Figma", "w": 810, "h": 1080, "src": "media/QOpCtx1.mp4", "poster": "media/QOpCtx1.jpg", "url": "https://savee.com/i/QOpCtx1/", "tags": ["transition", "type"]}, {"id": "4-g8ztB", "title": "Nothing ear (note) launch", "w": 1080, "h": 1080, "src": "media/4-g8ztB.mp4", "poster": "media/4-g8ztB.jpg", "url": "https://savee.com/i/4-g8ztB/", "tags": ["3d", "product"]}, {"id": "qCUeSHo", "title": "CRSL Carosello Lab | SWITCH", "w": 1482, "h": 1080, "src": "media/qCUeSHo.mp4", "poster": "media/qCUeSHo.jpg", "url": "https://savee.com/i/qCUeSHo/", "tags": ["brand", "ui"]}, {"id": "SaX9foN", "title": "Ashfall Studio | Raycash Brand Identity", "w": 1728, "h": 1080, "src": "media/SaX9foN.mp4", "poster": "media/SaX9foN.jpg", "url": "https://savee.com/i/SaX9foN/", "tags": ["brand", "ui"]}, {"id": "0xVT1jo", "title": "Tyler Mitchell Identity and Website | Office of Tal Midyan", "w": 1920, "h": 1080, "src": "media/0xVT1jo.mp4", "poster": "media/0xVT1jo.jpg", "url": "https://savee.com/i/0xVT1jo/", "tags": ["brand", "ui"]}, {"id": "MHF30Wi", "title": "Tessel Brand Design (Second Eight)", "w": 720, "h": 960, "src": "media/MHF30Wi.mp4", "poster": "media/MHF30Wi.jpg", "url": "https://savee.com/i/MHF30Wi/", "tags": ["brand", "3d"]}, {"id": "HjyhKFl", "title": "Lookdev & lighting for Nothing Headphone (1) Pro - Tektura Studio", "w": 720, "h": 900, "src": "media/HjyhKFl.mp4", "poster": "media/HjyhKFl.jpg", "url": "https://savee.com/i/HjyhKFl/", "tags": ["3d", "product"]}, {"id": "mcxx2Tn", "title": "Gallery — Collect UI", "w": 1641, "h": 1080, "src": "media/mcxx2Tn.mp4", "poster": "media/mcxx2Tn.jpg", "url": "https://savee.com/i/mcxx2Tn/", "tags": ["ui", "transition"]}, {"id": "rnIpdm2", "title": "Instagram", "w": 720, "h": 900, "src": "media/rnIpdm2.mp4", "poster": "media/rnIpdm2.jpg", "url": "https://savee.com/i/rnIpdm2/", "tags": ["shape", "3d"]}, {"id": "fJLSxLO", "title": "Selective Music, design by Bleed", "w": 1200, "h": 800, "src": "media/fJLSxLO.mp4", "poster": "media/fJLSxLO.jpg", "url": "https://savee.com/i/fJLSxLO/", "tags": ["type", "brand"]}, {"id": "BVXpwn7", "title": "You Don't Know Me magazine identity by Monga Design", "w": 720, "h": 960, "src": "media/BVXpwn7.mp4", "poster": "media/BVXpwn7.jpg", "url": "https://savee.com/i/BVXpwn7/", "tags": ["type", "brand"]}, {"id": "ToYXwD0", "title": "SnapInsta video", "w": 720, "h": 908, "src": "media/ToYXwD0.mp4", "poster": "media/ToYXwD0.jpg", "url": "https://savee.com/i/ToYXwD0/", "tags": ["type", "brand"]}, {"id": "w9mea8H", "title": "Clock + calendar UI experiment", "w": 1440, "h": 1080, "src": "media/w9mea8H.mp4", "poster": "media/w9mea8H.jpg", "url": "https://savee.com/i/w9mea8H/", "tags": ["ui"]}, {"id": "W_oEfiN", "title": "giphy-2", "w": 480, "h": 270, "src": "media/W_oEfiN.mp4", "poster": "media/W_oEfiN.jpg", "url": "https://savee.com/i/W_oEfiN/", "tags": ["footage"]}, {"id": "W56ddFn", "title": "ETDSREEL_4x5", "w": 864, "h": 1080, "src": "media/W56ddFn.mp4", "poster": "media/W56ddFn.jpg", "url": "https://savee.com/i/W56ddFn/", "tags": ["brand", "ui"]}, {"id": "4AWmEO5", "title": "Instagram", "w": 720, "h": 900, "src": "media/4AWmEO5.mp4", "poster": "media/4AWmEO5.jpg", "url": "https://savee.com/i/4AWmEO5/", "tags": ["collage", "shape"]}, {"id": "JMmjiJb", "title": "POST", "w": 864, "h": 1080, "src": "media/JMmjiJb.mp4", "poster": "media/JMmjiJb.jpg", "url": "https://savee.com/i/JMmjiJb/", "tags": ["type"]}, {"id": "YUSQIK1", "title": "Gucci.com runway takeover by Demna", "w": 720, "h": 960, "src": "media/YUSQIK1.mp4", "poster": "media/YUSQIK1.jpg", "url": "https://savee.com/i/YUSQIK1/", "tags": ["ui"]}, {"id": "mAxjfEE", "title": "vsWwVXSL770lVING", "w": 1150, "h": 1080, "src": "media/mAxjfEE.mp4", "poster": "media/mAxjfEE.jpg", "url": "https://savee.com/i/mAxjfEE/", "tags": ["particles", "3d"]}, {"id": "lc_e8Hq", "title": "Beats 360 - Beats by Dre (Builders Club)", "w": 720, "h": 900, "src": "media/lc_e8Hq.mp4", "poster": "media/lc_e8Hq.jpg", "url": "https://savee.com/i/lc_e8Hq/", "tags": ["3d", "product"]}, {"id": "BGGXGrn", "title": "Enroute by Tinloof", "w": 720, "h": 900, "src": "media/BGGXGrn.mp4", "poster": "media/BGGXGrn.jpg", "url": "https://savee.com/i/BGGXGrn/", "tags": ["brand", "collage"]}, {"id": "5aUX94k", "title": "a6N3sCAxwRzvYSPE", "w": 1080, "h": 1080, "src": "media/5aUX94k.mp4", "poster": "media/5aUX94k.jpg", "url": "https://savee.com/i/5aUX94k/", "tags": ["transition", "3d", "ui"]}, {"id": "s_IgA2l", "title": "Open Season 2026 identity (Designbigfish)", "w": 720, "h": 900, "src": "media/s_IgA2l.mp4", "poster": "media/s_IgA2l.jpg", "url": "https://savee.com/i/s_IgA2l/", "tags": ["brand", "shape"]}, {"id": "VR-bK0b", "title": "Light Motion Study - Recent", "w": 810, "h": 1080, "src": "media/VR-bK0b.mp4", "poster": "media/VR-bK0b.jpg", "url": "https://savee.com/i/VR-bK0b/", "tags": ["abstract"]}, {"id": "iSw-Gci", "title": "PRACTICE.XYZ by Ta-ku (motion: maxjala)", "w": 720, "h": 900, "src": "media/iSw-Gci.mp4", "poster": "media/iSw-Gci.jpg", "url": "https://savee.com/i/iSw-Gci/", "tags": ["logo", "particles"]}, {"id": "9Pe9vYk", "title": "iamcollaps", "w": 720, "h": 900, "src": "media/9Pe9vYk.mp4", "poster": "media/9Pe9vYk.jpg", "url": "https://savee.com/i/9Pe9vYk/", "tags": ["abstract"]}, {"id": "AcHBnIc", "title": "Instagram", "w": 576, "h": 720, "src": "media/AcHBnIc.mp4", "poster": "media/AcHBnIc.jpg", "url": "https://savee.com/i/AcHBnIc/", "tags": ["logo", "shape"]}, {"id": "VbMYh_b", "title": "out.gif", "w": 512, "h": 512, "src": "media/VbMYh_b.mp4", "poster": "media/VbMYh_b.jpg", "url": "https://savee.com/i/VbMYh_b/", "tags": ["abstract"]}, {"id": "x1O_jgQ", "title": "Soft Spell identity - The Offsite Agency", "w": 720, "h": 960, "src": "media/x1O_jgQ.mp4", "poster": "media/x1O_jgQ.jpg", "url": "https://savee.com/i/x1O_jgQ/", "tags": ["brand", "3d"]}, {"id": "VYh2MD2", "title": "Instagram video", "w": 720, "h": 900, "src": "media/VYh2MD2.mp4", "poster": "media/VYh2MD2.jpg", "url": "https://savee.com/i/VYh2MD2/", "tags": ["brand"]}, {"id": "dDMnPYa", "title": "Movement exploration by catoouille (archivesarea)", "w": 720, "h": 900, "src": "media/dDMnPYa.mp4", "poster": "media/dDMnPYa.jpg", "url": "https://savee.com/i/dDMnPYa/", "tags": ["brand", "footage"]}, {"id": "YqLRRQf", "title": "LinkedIn post", "w": 432, "h": 540, "src": "media/YqLRRQf.mp4", "poster": "media/YqLRRQf.jpg", "url": "https://savee.com/i/YqLRRQf/", "tags": ["brand", "abstract"]}, {"id": "pYQ3stE", "title": "Instagram", "w": 608, "h": 1080, "src": "media/pYQ3stE.mp4", "poster": "media/pYQ3stE.jpg", "url": "https://savee.com/i/pYQ3stE/", "tags": ["abstract"]}, {"id": "mG_J4J1", "title": "SofaKnows", "w": 554, "h": 1080, "src": "media/mG_J4J1.mp4", "poster": "media/mG_J4J1.jpg", "url": "https://savee.com/i/mG_J4J1/", "tags": ["type", "brand"]}, {"id": "XfbAaHs", "title": "system's having a rave..", "w": 688, "h": 1081, "src": "media/XfbAaHs.mp4", "poster": "media/XfbAaHs.jpg", "url": "https://savee.com/i/XfbAaHs/", "tags": ["collage", "abstract"]}, {"id": "ZmUevam", "title": "Ballad Studio - Pol Muxart", "w": 864, "h": 1080, "src": "media/ZmUevam.mp4", "poster": "media/ZmUevam.jpg", "url": "https://savee.com/i/ZmUevam/", "tags": ["footage", "abstract"]}, {"id": "WMYvdr7", "title": "CRAFTED identity and motion - Holographik", "w": 720, "h": 960, "src": "media/WMYvdr7.mp4", "poster": "media/WMYvdr7.jpg", "url": "https://savee.com/i/WMYvdr7/", "tags": ["brand", "type"]}, {"id": "3AY6zVM", "title": "Stoemp graphic design (It's Nice That)", "w": 608, "h": 1080, "src": "media/3AY6zVM.mp4", "poster": "media/3AY6zVM.jpg", "url": "https://savee.com/i/3AY6zVM/", "tags": ["type", "logo"]}, {"id": "SrvxUlP", "title": "Instagram", "w": 720, "h": 900, "src": "media/SrvxUlP.mp4", "poster": "media/SrvxUlP.jpg", "url": "https://savee.com/i/SrvxUlP/", "tags": ["logo", "shape"]}, {"id": "9XI30UP", "title": "Quarter Proof by Regular Practice | Creative Boom", "w": 1920, "h": 1080, "src": "media/9XI30UP.mp4", "poster": "media/9XI30UP.jpg", "url": "https://savee.com/i/9XI30UP/", "tags": ["3d", "product"]}, {"id": "Apyfuno", "title": "Jump", "w": 864, "h": 1080, "src": "media/Apyfuno.mp4", "poster": "media/Apyfuno.jpg", "url": "https://savee.com/i/Apyfuno/", "tags": ["footage"]}, {"id": "pTVtBZ1", "title": "Instagram", "w": 720, "h": 900, "src": "media/pTVtBZ1.mp4", "poster": "media/pTVtBZ1.jpg", "url": "https://savee.com/i/pTVtBZ1/", "tags": ["type", "3d"]}, {"id": "dbFJa79", "title": "Stack Sans for Stack Overflow - Studio Koto", "w": 720, "h": 900, "src": "media/dbFJa79.mp4", "poster": "media/dbFJa79.jpg", "url": "https://savee.com/i/dbFJa79/", "tags": ["type"]}, {"id": "TWaAdDz", "title": "Instagram", "w": 720, "h": 900, "src": "media/TWaAdDz.mp4", "poster": "media/TWaAdDz.jpg", "url": "https://savee.com/i/TWaAdDz/", "tags": ["shape"]}, {"id": "uRxYCAA", "title": "inkField by IOivm (fxhash)", "w": 1783, "h": 1080, "src": "media/uRxYCAA.mp4", "poster": "media/uRxYCAA.jpg", "url": "https://savee.com/i/uRxYCAA/", "tags": ["abstract"]}, {"id": "Q0Esg3O", "title": "Comp 1", "w": 800, "h": 600, "src": "media/Q0Esg3O.mp4", "poster": "media/Q0Esg3O.jpg", "url": "https://savee.com/i/Q0Esg3O/", "tags": ["ui", "transition"]}, {"id": "7pE3rbo", "title": "DEADSTOCK.APP | COUNTDOWN", "w": 425, "h": 756, "src": "media/7pE3rbo.mp4", "poster": "media/7pE3rbo.jpg", "url": "https://savee.com/i/7pE3rbo/", "tags": ["type", "ui"]}, {"id": "Ve_dHns", "title": "COLLINS", "w": 1080, "h": 1080, "src": "media/Ve_dHns.mp4", "poster": "media/Ve_dHns.jpg", "url": "https://savee.com/i/Ve_dHns/", "tags": ["ui", "brand"]}, {"id": "8YHhefa", "title": "Framer templates - satto.studio", "w": 720, "h": 900, "src": "media/8YHhefa.mp4", "poster": "media/8YHhefa.jpg", "url": "https://savee.com/i/8YHhefa/", "tags": ["ui", "type"]}, {"id": "h1DxalL", "title": "Micro-biome scanner UI concept - mitkow_1", "w": 608, "h": 1080, "src": "media/h1DxalL.mp4", "poster": "media/h1DxalL.jpg", "url": "https://savee.com/i/h1DxalL/", "tags": ["ui"]}, {"id": "F9HULCt", "title": "Chrome CGI clips for great.at.studio", "w": 720, "h": 900, "src": "media/F9HULCt.mp4", "poster": "media/F9HULCt.jpg", "url": "https://savee.com/i/F9HULCt/", "tags": ["3d"]}, {"id": "7d0ZykA", "title": "Instagram", "w": 720, "h": 900, "src": "media/7d0ZykA.mp4", "poster": "media/7d0ZykA.jpg", "url": "https://savee.com/i/7d0ZykA/", "tags": ["3d", "shape"]}, {"id": "nng0Mr0", "title": "Typography set VII — Behance", "w": 500, "h": 888, "src": "media/nng0Mr0.mp4", "poster": "media/nng0Mr0.jpg", "url": "https://savee.com/i/nng0Mr0/", "tags": ["type", "3d"]}, {"id": "a8GjUgv", "title": "testpeg", "w": 608, "h": 1080, "src": "media/a8GjUgv.mp4", "poster": "media/a8GjUgv.jpg", "url": "https://savee.com/i/a8GjUgv/", "tags": ["type", "footage"]}, {"id": "Nrb3VUh", "title": "Instagram", "w": 608, "h": 1080, "src": "media/Nrb3VUh.mp4", "poster": "media/Nrb3VUh.jpg", "url": "https://savee.com/i/Nrb3VUh/", "tags": ["3d", "type"]}, {"id": "VoLHonp", "title": "original_51e3af1a.gif", "w": 640, "h": 640, "src": "media/VoLHonp.mp4", "poster": "media/VoLHonp.jpg", "url": "https://savee.com/i/VoLHonp/", "tags": ["3d", "abstract"]}, {"id": "gWuvxby", "title": "Instagram", "w": 608, "h": 1080, "src": "media/gWuvxby.mp4", "poster": "media/gWuvxby.jpg", "url": "https://savee.com/i/gWuvxby/", "tags": ["type", "shape"]}];
+const TAG_ORDER = ["type","transition","3d","shape","logo","ui","character","brand","particles","abstract","collage","product","footage"];
+const $ = id => document.getElementById(id);
+let active = "all", view = ITEMS.slice(), cur = -1;
+
+function buildChips(){
+  const counts = {};
+  ITEMS.forEach(it => it.tags.forEach(t => counts[t] = (counts[t]||0)+1));
+  const tags = ["all", ...TAG_ORDER.filter(t => counts[t])];
+  $("chips").innerHTML = "";
+  tags.forEach(t => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.dataset.tag = t;
+    b.setAttribute("aria-pressed", String(t === active));
+    b.append(t === "3d" ? "3D" : t);
+    const n = document.createElement("b"); n.textContent = t === "all" ? ITEMS.length : counts[t];
+    b.append(n);
+    b.onclick = () => { active = t; render(); };
+    $("chips").append(b);
+  });
+}
+
+function stopHover(card){
+  const v = card.querySelector("video");
+  if (v){ v.pause(); v.removeAttribute("src"); v.load(); v.remove(); }
+}
+
+function render(){
+  view = active === "all" ? ITEMS.slice() : ITEMS.filter(it => it.tags.includes(active));
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.tag === active)));
+  const g = $("grid"); g.innerHTML = "";
+  view.forEach((it, i) => {
+    const c = document.createElement("button");
+    c.type = "button"; c.className = "card"; c.dataset.i = i;
+    c.setAttribute("aria-label", it.title);
+    const img = document.createElement("img");
+    img.loading = "lazy"; img.decoding = "async"; img.src = it.poster; img.alt = "";
+    const cap = document.createElement("div"); cap.className = "cap";
+    const t = document.createElement("div"); t.className = "t"; t.textContent = it.title;
+    const m = document.createElement("div"); m.className = "mark"; m.textContent = it.tags.join(" · ");
+    cap.append(t, m); c.append(img, cap);
+    c.addEventListener("mouseenter", () => {
+      if (c.querySelector("video")) return;
+      const v = document.createElement("video");
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
+      v.setAttribute("muted",""); v.setAttribute("playsinline","");
+      v.src = it.src;
+      v.addEventListener("playing", () => v.classList.add("on"), {once:true});
+      c.insertBefore(v, cap);
+      v.play().catch(()=>{});
+    });
+    c.addEventListener("mouseleave", () => stopHover(c));
+    c.addEventListener("click", () => { stopHover(c); openLb(i); });
+    g.append(c);
+  });
+  $("empty").hidden = view.length > 0;
+}
+
+const vid = $("lbVid");
+function show(i){
+  if (!view.length) return;
+  cur = (i + view.length) % view.length;
+  const it = view[cur];
+  vid.poster = it.poster;
+  vid.src = it.src;
+  vid.play().catch(()=>{});
+  $("lbTitle").textContent = it.title;
+  $("lbSrc").href = it.url;
+  $("lbPos").textContent = String(cur+1).padStart(3,"0") + " / " + String(view.length).padStart(3,"0") + (active === "all" ? "" : " · " + active);
+  const tg = $("lbTags"); tg.innerHTML = "";
+  it.tags.forEach(t => { const s = document.createElement("span"); s.textContent = t; tg.append(s); });
+  [cur+1, cur-1].forEach(j => { const n = view[(j + view.length) % view.length]; const p = new Image(); p.src = n.poster; });
+}
+function openLb(i){ $("lb").classList.add("open"); document.body.style.overflow = "hidden"; show(i); $("lbClose").focus(); }
+function closeLb(){
+  $("lb").classList.remove("open"); document.body.style.overflow = "";
+  vid.pause(); vid.removeAttribute("src"); vid.removeAttribute("poster"); vid.load();
+  const card = document.querySelector('.card[data-i="'+cur+'"]'); if (card) card.focus();
+  cur = -1;
+}
+$("lbPrev").onclick = () => show(cur-1);
+$("lbNext").onclick = () => show(cur+1);
+$("lbClose").onclick = closeLb;
+$("lbStage").addEventListener("click", e => { if (e.target === e.currentTarget) closeLb(); });
+document.addEventListener("keydown", e => {
+  if (!$("lb").classList.contains("open")) return;
+  if (e.key === "ArrowRight"){ e.preventDefault(); show(cur+1); }
+  else if (e.key === "ArrowLeft"){ e.preventDefault(); show(cur-1); }
+  else if (e.key === "Escape"){ e.preventDefault(); closeLb(); }
+});
+let sx = null, sy = null;
+$("lbStage").addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+$("lbStage").addEventListener("touchend", e => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(dx < 0 ? cur+1 : cur-1);
+  sx = sy = null;
+});
+
+buildChips(); render();
+</script>
+</body>
+</html>

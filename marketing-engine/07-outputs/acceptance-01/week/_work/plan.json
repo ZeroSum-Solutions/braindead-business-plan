@@ -1,43 +1,75 @@
 [
   {
-    "angle": "A small team commits to filming its whole company build in public, one short video a day, for 58 days.",
+    "angle": "We are building one place where a solo online seller can start and run a business on AI.",
     "day": 1,
     "ending_known": false,
     "ending_type": "question",
     "event": 0,
-    "event_id": "evt_73cc1d1c898db01a450e",
+    "event_id": "evt_69a7bee26d88d915a183",
     "format": "short",
     "gates": {
       "hype": {
-        "no": 0.97,
-        "yes": 0.03
+        "no": 0.84,
+        "yes": 0.16
       },
       "promise": {
         "no": 1.0,
         "yes": 0.0
       },
       "strength": {
-        "ok": 0.42,
-        "strong": 0.54,
-        "weak": 0.04
+        "ok": 0.5,
+        "strong": 0.04,
+        "weak": 0.46
       }
     },
-    "hook_seed": "Day 1 of 58, starting now.",
+    "hook_seed": "One person, one business, AI",
     "idea_blocked": null,
-    "idea_id": "ide_02b0962f64db7d3698ff",
-    "needs_footage": "Meagan and the team at the laptop during Monday's review, plus a close shot of the screen showing the Day 1 of 58 line.",
-    "next_day_tease": "Tomorrow: a second AI reviewer found 14 problems in our first engine code.",
+    "idea_id": "ide_37cdb26178ace7a79cdf",
+    "needs_footage": "Wide shot of the team at the Monday meeting, close-up of the canvas on screen, hands typing.",
+    "next_day_tease": "Tomorrow: why we said no to a free trial.",
     "pillar": "story",
-    "target_seconds": 35,
-    "title": "Day 1 of 58 Starts Now"
+    "target_seconds": 40,
+    "title": "One shop to start and run"
   },
   {
-    "angle": "A second reviewer caught 14 problems, 8 of them blockers, and we checked every one against the code before fixing it.",
+    "angle": "We chose a 14-day no-questions refund over a free trial, and here is what we rejected.",
     "day": 2,
     "ending_known": true,
     "ending_type": "stakes",
+    "event": 2,
+    "event_id": "evt_062926e445587508dbe1",
+    "format": "short",
+    "gates": {
+      "hype": {
+        "no": 0.71,
+        "yes": 0.29
+      },
+      "promise": {
+        "no": 0.89,
+        "yes": 0.11
+      },
+      "strength": {
+        "ok": 0.06,
+        "strong": 0.93,
+        "weak": 0.01
+      }
+    },
+    "hook_seed": "We killed the free trial",
+    "idea_blocked": null,
+    "idea_id": "ide_550029b2f453de787355",
+    "needs_footage": "Whiteboard listing the three rejected options crossed out, then the refund promise written beside them.",
+    "next_day_tease": "Tomorrow: a second AI found 14 problems in our code.",
+    "pillar": "decisions",
+    "target_seconds": 35,
+    "title": "No free trial, refund instead"
+  },
+  {
+    "angle": "A second model flagged 14 problems, 8 blockers; we checked each, all were real, all got fixed.",
+    "day": 3,
+    "ending_known": true,
+    "ending_type": "stakes",
     "event": 7,
-    "event_id": "evt_2cad4b1532ae2a7c4ca6",
+    "event_id": "evt_220de57092caeb081ac1",
     "format": "short",
     "gates": {
       "hype": {
@@ -49,123 +81,91 @@
         "yes": 0.02
       },
       "strength": {
-        "ok": 0.09,
-        "strong": 0.89,
+        "ok": 0.05,
+        "strong": 0.93,
         "weak": 0.02
       }
     },
     "hook_seed": "Fourteen problems. Eight were blockers.",
     "idea_blocked": null,
-    "idea_id": "ide_40d0b86de15b1e8a2e54",
-    "needs_footage": "Screen capture of the review findings list, a builder checking code at the laptop, then the test run showing 95 passing.",
-    "next_day_tease": "Tomorrow: why we reversed our call to never sell the canvas.",
+    "idea_id": "ide_c4efdf5da7290d721e4f",
+    "needs_footage": "Screen recording of the review findings list scrolling, then the test run reaching 95 passing.",
+    "next_day_tease": "Tomorrow: how three people run on one meeting a week.",
     "pillar": "build",
     "target_seconds": 40,
-    "title": "A Second AI Found 14 Problems"
+    "title": "Second AI found fourteen problems"
   },
   {
-    "angle": "The canvas was a private test app never to be sold; now it is part of the product, and it must stay light.",
-    "day": 3,
-    "ending_known": true,
-    "ending_type": "stakes",
-    "event": 4,
-    "event_id": "evt_8ec1d87f2667228d0b21",
-    "format": "short",
-    "gates": {
-      "hype": {
-        "no": 0.78,
-        "yes": 0.22
-      },
-      "promise": {
-        "no": 0.95,
-        "yes": 0.05
-      },
-      "strength": {
-        "ok": 0.16,
-        "strong": 0.79,
-        "weak": 0.05
-      }
-    },
-    "hook_seed": "We said never. We changed it.",
-    "idea_blocked": null,
-    "idea_id": "ide_f57f7d75d2f96256d1c1",
-    "needs_footage": "Screen capture of the canvas in use, a builder at the laptop, and the decision log entry showing the reversal.",
-    "next_day_tease": "Tomorrow: a Thanksgiving glimpse of how we film, no studio and no director.",
-    "pillar": "decisions",
-    "target_seconds": 35,
-    "title": "We Reversed Our Canvas Decision"
-  },
-  {
-    "angle": "There is no director and no glam; builders at a computer are enough to share the work.",
+    "angle": "A three-person team runs on a Monday review and a daily written note instead of many calls.",
     "day": 4,
     "ending_known": true,
     "ending_type": "question",
-    "event": 11,
-    "event_id": "evt_a5f57b0c98ca24f876c8",
-    "format": "moment",
-    "gates": {
-      "hype": {
-        "no": 0.91,
-        "yes": 0.09
-      },
-      "promise": {
-        "no": 1.0,
-        "yes": 0.0
-      },
-      "strength": {
-        "ok": 0.58,
-        "strong": 0.27,
-        "weak": 0.15
-      }
-    },
-    "hook_seed": "No director. No studio. Just this.",
-    "idea_blocked": null,
-    "idea_id": "ide_690d4fbdf39ada78593f",
-    "needs_footage": "One handheld phone shot of a builder at a laptop, wide enough to show the plain desk setup.",
-    "next_day_tease": "Tomorrow: how we study 59 outlier videos without copying anyone.",
-    "pillar": "human",
-    "target_seconds": 12,
-    "title": "No Studio, Just Builders"
-  },
-  {
-    "angle": "Our intel step found 59 outlier videos that beat their channel's median and saved 81 lines as shapes to study, never copy.",
-    "day": 5,
-    "ending_known": true,
-    "ending_type": "question",
-    "event": 8,
-    "event_id": "evt_53c54a3a3f88714dc1c1",
+    "event": 10,
+    "event_id": "evt_78058d2b025e494f25d7",
     "format": "short",
     "gates": {
       "hype": {
-        "no": 0.68,
-        "yes": 0.32
+        "no": 0.95,
+        "yes": 0.05
       },
       "promise": {
-        "no": 0.83,
-        "yes": 0.17
+        "no": 0.99,
+        "yes": 0.01
       },
       "strength": {
-        "ok": 0.08,
-        "strong": 0.81,
-        "weak": 0.11
+        "ok": 0.18,
+        "strong": 0.8,
+        "weak": 0.02
       }
     },
-    "hook_seed": "59 videos beat their own channels.",
+    "hook_seed": "We rejected Tuesday meetings",
     "idea_blocked": null,
-    "idea_id": "ide_0358c722a7f2ab42f474",
-    "needs_footage": "Screen capture of the intel run output listing outliers and saved lines, plus a builder scrolling the results at the laptop.",
-    "next_day_tease": "Tomorrow: why we chose no free trial and a 14-day refund instead.",
-    "pillar": "build",
-    "target_seconds": 38,
-    "title": "59 Outliers, Zero Copying"
+    "idea_id": "ide_0bb7cae753faf09c368d",
+    "needs_footage": "Phone shot of the board with done, next and stuck notes, then a calendar with Monday circled.",
+    "next_day_tease": "Tomorrow: how we pick a niche from AI answers.",
+    "pillar": "human",
+    "target_seconds": 30,
+    "title": "One meeting a week, that's it"
   },
   {
-    "angle": "We picked a no-questions 14-day money-back promise over a free trial, and a refund deletes the account data.",
+    "angle": "We collect which businesses AI assistants recommend, study them, then sell to similar ones not featured yet.",
+    "day": 5,
+    "ending_known": false,
+    "ending_type": "question",
+    "event": 5,
+    "event_id": "evt_3b5cd6045ae43fb3ef64",
+    "format": "short",
+    "gates": {
+      "hype": {
+        "no": 0.96,
+        "yes": 0.04
+      },
+      "promise": {
+        "no": 0.99,
+        "yes": 0.01
+      },
+      "strength": {
+        "ok": 0.33,
+        "strong": 0.49,
+        "weak": 0.18
+      }
+    },
+    "hook_seed": "What does AI recommend, really?",
+    "idea_blocked": null,
+    "idea_id": "ide_c3c307bb0487c39d2784",
+    "needs_footage": "Screen recording asking an AI assistant for a recommendation, then a spreadsheet of collected answers.",
+    "next_day_tease": "Tomorrow: the big call we reversed out loud.",
+    "pillar": "aeo",
+    "target_seconds": 40,
+    "title": "Picking a niche from AI answers"
+  },
+  {
+    "angle": "The canvas was a private prototype; now it is part of the product, lightweight, for websites, video and 3D.",
     "day": 6,
     "ending_known": true,
-    "ending_type": "question",
-    "event": 3,
-    "event_id": "evt_265aa43562923246f2a7",
+    "ending_type": "stakes",
+    "event": 4,
+    "event_id": "evt_8c31f0be13b9caeebda5",
     "format": "short",
     "gates": {
       "hype": {
@@ -173,86 +173,86 @@
         "yes": 0.06
       },
       "promise": {
-        "no": 0.77,
-        "yes": 0.23
-      },
-      "strength": {
-        "ok": 0.19,
-        "strong": 0.78,
-        "weak": 0.03
-      }
-    },
-    "hook_seed": "We said no free trial.",
-    "idea_blocked": null,
-    "idea_id": "ide_c9d4eaeb3e08cdb785a5",
-    "needs_footage": "A builder at the laptop with the decision log entry on screen, then a close shot of the 14-day refund wording.",
-    "next_day_tease": "Tomorrow: the three-stage launch plan that ends with public go-live on Jan 27.",
-    "pillar": "decisions",
-    "target_seconds": 35,
-    "title": "No Free Trial, Here's Why"
-  },
-  {
-    "angle": "Everything is built and soft-launched Jan 14, bugs get fixed until Jan 27, then the public go-live.",
-    "day": 7,
-    "ending_known": false,
-    "ending_type": "stakes",
-    "event": 1,
-    "event_id": "evt_4f6f9ff1e60372842f82",
-    "format": "short",
-    "gates": {
-      "hype": {
-        "no": 0.99,
-        "yes": 0.01
-      },
-      "promise": {
-        "no": 0.99,
-        "yes": 0.01
-      },
-      "strength": {
-        "ok": 0.38,
-        "strong": 0.46,
-        "weak": 0.16
-      }
-    },
-    "hook_seed": "Jan 27 is the date.",
-    "idea_blocked": null,
-    "idea_id": "ide_c662d8aa36c36a213855",
-    "needs_footage": "A builder at the laptop pointing at a calendar on screen marking Jan 14, Jan 15 to 27, and Jan 27.",
-    "next_day_tease": "Tomorrow: our Monday recap and how a three-person team stays on track.",
-    "pillar": "story",
-    "target_seconds": 40,
-    "title": "Three Stages to Jan 27"
-  },
-  {
-    "angle": "One Monday review, a daily done-next-stuck note and same-day decision logs keep a three-person team on track.",
-    "day": 8,
-    "ending_known": false,
-    "ending_type": "question",
-    "event": 10,
-    "event_id": "evt_080adf69b3f62bb79744",
-    "format": "recap",
-    "gates": {
-      "hype": {
         "no": 1.0,
         "yes": 0.0
       },
-      "promise": {
+      "strength": {
+        "ok": 0.3,
+        "strong": 0.6,
+        "weak": 0.1
+      }
+    },
+    "hook_seed": "We reversed our own call",
+    "idea_blocked": null,
+    "idea_id": "ide_20a6eedee55934b40b00",
+    "needs_footage": "Screen recording of the canvas opening, a website block and a video block placed on it.",
+    "next_day_tease": "Tomorrow: we audited our own AEO tool.",
+    "pillar": "decisions",
+    "target_seconds": 35,
+    "title": "We changed our mind on canvas"
+  },
+  {
+    "angle": "We merged an AEO audit and tracking tool, then fixed everything a second audit found.",
+    "day": 7,
+    "ending_known": true,
+    "ending_type": "stakes",
+    "event": 6,
+    "event_id": "evt_1df987b81062a3b2b9a1",
+    "format": "moment",
+    "gates": {
+      "hype": {
         "no": 0.99,
         "yes": 0.01
       },
+      "promise": {
+        "no": 1.0,
+        "yes": 0.0
+      },
       "strength": {
-        "ok": 0.66,
-        "strong": 0.13,
-        "weak": 0.21
+        "ok": 0.49,
+        "strong": 0.45,
+        "weak": 0.06
       }
     },
-    "hook_seed": "Week one is done.",
+    "hook_seed": "Built it, then audited it",
     "idea_blocked": null,
-    "idea_id": "ide_ad49a4e8e71694b07431",
-    "needs_footage": "Builders at the laptop during the Monday review, with close shots of the board's done, next and stuck notes and the decision log.",
-    "next_day_tease": "Next Monday's meeting checks paid ads timing, then the road to Jan 27 go-live.",
-    "pillar": "human",
-    "target_seconds": 85,
-    "title": "Week One Recap: Our Rhythm"
+    "idea_id": "ide_8cefd291fd6680e00ccc",
+    "needs_footage": "Quick screen shot of the merged pull request and the audit findings marked closed.",
+    "next_day_tease": "Tomorrow: Monday recap of the marketing engine merges.",
+    "pillar": "aeo",
+    "target_seconds": 12,
+    "title": "We audited our own tool"
+  },
+  {
+    "angle": "This week the marketing engine shipped in reviewed pieces: packages P01 to P13, then an editor with asked cuts.",
+    "day": 8,
+    "ending_known": false,
+    "ending_type": "question",
+    "event": 9,
+    "event_id": "evt_ad965faba39138a3da7f",
+    "format": "recap",
+    "gates": {
+      "hype": {
+        "no": 0.99,
+        "yes": 0.01
+      },
+      "promise": {
+        "no": 1.0,
+        "yes": 0.0
+      },
+      "strength": {
+        "ok": 0.48,
+        "strong": 0.25,
+        "weak": 0.27
+      }
+    },
+    "hook_seed": "Two merges, one reviewed engine",
+    "idea_blocked": null,
+    "idea_id": "ide_c57bb6344eb79bd44b5b",
+    "needs_footage": "Team at the Monday meeting, screen of both merged pull requests, a quick pass through the editor.",
+    "next_day_tease": "Next Monday's meeting, then the road to the January soft launch.",
+    "pillar": "build",
+    "target_seconds": 90,
+    "title": "Week one recap: engine merged"
   }
 ]

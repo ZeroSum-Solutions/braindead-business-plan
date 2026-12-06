@@ -1,0 +1,2753 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-0.38",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "hook",
+    "point": "Promise a mind-blowing result: AI recreates a famous show"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "0.38-1.50",
+   "label_probs": {
+    "live_action": 0.15,
+    "film_footage": 0.85
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Top is a film clip of a known actress; bottom a real person on camera."
+   ],
+   "description": "Top: Millie Bobby Brown as Eleven (Stranger Things clip) hands to head in a mind-blown gesture; bottom: Kallaway on camera. Caption \"blow your mind\".",
+   "narrative": {
+    "role": "hook",
+    "point": "Promise a mind-blowing result: AI recreates a famous show"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "1.50-2.04",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "hook",
+    "point": "Promise a mind-blowing result: AI recreates a famous show"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "2.04-5.46",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: South Park kids (Stan, Kyle, Cartman, Kenny) at the bus stop, show footage; bottom: Kallaway.",
+   "narrative": {
+    "role": "context",
+    "point": "Name the company, the show and the claim that it is not a bad AI copy"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "5.46-6.30",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "context",
+    "point": "Name the company, the show and the claim that it is not a bad AI copy"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "6.30-6.88",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: South Park Elementary exterior still from the show; bottom: Kallaway.",
+   "narrative": {
+    "role": "context",
+    "point": "Name the company, the show and the claim that it is not a bad AI copy"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "6.88-8.38",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: South Park classroom interior, show frame; bottom: Kallaway.",
+   "narrative": {
+    "role": "context",
+    "point": "Name the company, the show and the claim that it is not a bad AI copy"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "8.38-9.43",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "context",
+    "point": "Name the company, the show and the claim that it is not a bad AI copy"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "9.43-11.01",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: Cartman close-up, show footage; bottom: Kallaway.",
+   "narrative": {
+    "role": "context",
+    "point": "Name the company, the show and the claim that it is not a bad AI copy"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "11.01-11.47",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: South Park title-card town shot with \"THE SIMULATION\" label; bottom: Kallaway.",
+   "narrative": {
+    "role": "context",
+    "point": "Name the company, the show and the claim that it is not a bad AI copy"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "11.47-15.56",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Flat white/dark UI, small agent sprites, cursor and panels: screen capture of the Simulation demo/tweet."
+   ],
+   "description": "Top: screen recording of the Simulation top-down map with tiny agent characters walking; bottom: Kallaway.",
+   "narrative": {
+    "role": "context",
+    "point": "Name the company, the show and the claim that it is not a bad AI copy"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_012",
+   "time": "15.56-16.31",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "context",
+    "point": "Name the company, the show and the claim that it is not a bad AI copy"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_013",
+   "time": "16.31-17.60",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: Stan on black, show character cutout; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Explain the method: train a model on show images, then generate new characters and scenes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_014",
+   "time": "17.60-18.06",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: Kenny on black, show character cutout; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Explain the method: train a model on show images, then generate new characters and scenes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_015",
+   "time": "18.06-19.60",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: South Park cast group wide shot with logo; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Explain the method: train a model on show images, then generate new characters and scenes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_016",
+   "time": "19.60-20.02",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: South Park town buildings background scene; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Explain the method: train a model on show images, then generate new characters and scenes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_017",
+   "time": "20.02-20.56",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: South Park road background scene; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Explain the method: train a model on show images, then generate new characters and scenes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_018",
+   "time": "20.56-21.06",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: South Park Elementary background scene; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Explain the method: train a model on show images, then generate new characters and scenes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_019",
+   "time": "21.06-21.65",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: South Park mountains background scene; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Explain the method: train a model on show images, then generate new characters and scenes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_020",
+   "time": "21.65-22.56",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "info",
+    "point": "Explain the method: train a model on show images, then generate new characters and scenes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_021",
+   "time": "22.56-23.69",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "info",
+    "point": "Explain the method: train a model on show images, then generate new characters and scenes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_022",
+   "time": "23.69-24.65",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Flat white/dark UI, small agent sprites, cursor and panels: screen capture of the Simulation demo/tweet."
+   ],
+   "description": "Top: white slide from the paper video: \"AI model for creating new backgrounds\" with scene strip; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Explain the method: train a model on show images, then generate new characters and scenes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_023",
+   "time": "24.65-25.78",
+   "label_probs": {
+    "film_footage": 0.2,
+    "ai_video": 0.6,
+    "anim_2d": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "South Park styling with a visible \"AI generated\" tag or an AI likeness in show style; image output of the paper model."
+   ],
+   "description": "Top: AI-generated red-haired South Park-style character with \"AI generated\" tag; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Explain the method: train a model on show images, then generate new characters and scenes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_024",
+   "time": "25.78-26.90",
+   "label_probs": {
+    "film_footage": 0.2,
+    "ai_video": 0.6,
+    "anim_2d": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "South Park styling with a visible \"AI generated\" tag or an AI likeness in show style; image output of the paper model."
+   ],
+   "description": "Top: AI-generated South Park-style school building with \"AI generated\" tag; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Explain the method: train a model on show images, then generate new characters and scenes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_025",
+   "time": "26.90-27.95",
+   "label_probs": {
+    "film_footage": 0.2,
+    "ai_video": 0.6,
+    "anim_2d": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "South Park styling with a visible \"AI generated\" tag or an AI likeness in show style; image output of the paper model."
+   ],
+   "description": "Top: AI-generated South Park-style office interior with \"AI generated\" tag; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Explain the method: train a model on show images, then generate new characters and scenes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_026",
+   "time": "27.95-28.78",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "info",
+    "point": "Explain the method: train a model on show images, then generate new characters and scenes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_027",
+   "time": "28.78-34.41",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Flat white/dark UI, small agent sprites, cursor and panels: screen capture of the Simulation demo/tweet."
+   ],
+   "description": "Top: Simulation top-down map, agents roaming roads; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Show the mechanism: AI agents roam a virtual town; a prompt produces an episode"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_028",
+   "time": "34.41-35.16",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "info",
+    "point": "Show the mechanism: AI agents roam a virtual town; a prompt produces an episode"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_029",
+   "time": "35.16-37.75",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Flat white/dark UI, small agent sprites, cursor and panels: screen capture of the Simulation demo/tweet."
+   ],
+   "description": "Top: Simulation map with agents entering buildings; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Show the mechanism: AI agents roam a virtual town; a prompt produces an episode"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_030",
+   "time": "37.75-38.45",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "info",
+    "point": "Show the mechanism: AI agents roam a virtual town; a prompt produces an episode"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_031",
+   "time": "38.45-41.04",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Flat white/dark UI, small agent sprites, cursor and panels: screen capture of the Simulation demo/tweet."
+   ],
+   "description": "Top: screen recording of the Simulation UI with a prompt panel; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Show the mechanism: AI agents roam a virtual town; a prompt produces an episode"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_032",
+   "time": "41.04-43.50",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "info",
+    "point": "Show the mechanism: AI agents roam a virtual town; a prompt produces an episode"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_033",
+   "time": "43.50-44.71",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Flat white/dark UI, small agent sprites, cursor and panels: screen capture of the Simulation demo/tweet."
+   ],
+   "description": "Top: Simulation UI with running log panel; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Show the mechanism: AI agents roam a virtual town; a prompt produces an episode"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_034",
+   "time": "44.71-45.09",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: black frame \"THE SIMULATION\" with a point of light; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Show the mechanism: AI agents roam a virtual town; a prompt produces an episode"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_035",
+   "time": "45.09-50.80",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: South Park school bus with a red-haired woman, episode frame; bottom: Kallaway.",
+   "narrative": {
+    "role": "info",
+    "point": "Show the mechanism: AI agents roam a virtual town; a prompt produces an episode"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_036",
+   "time": "50.80-51.63",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "info",
+    "point": "Show the mechanism: AI agents roam a virtual town; a prompt produces an episode"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_037",
+   "time": "51.63-55.97",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Flat white/dark UI, small agent sprites, cursor and panels: screen capture of the Simulation demo/tweet."
+   ],
+   "description": "Top: Simulation map with a settings overlay panel (cast, prompt), scroll through UI; bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Capabilities: full automated episode, custom direction, insert yourself"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_038",
+   "time": "55.97-57.77",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "proof",
+    "point": "Capabilities: full automated episode, custom direction, insert yourself"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_039",
+   "time": "57.77-58.68",
+   "label_probs": {
+    "film_footage": 0.2,
+    "ai_video": 0.6,
+    "anim_2d": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "South Park styling with a visible \"AI generated\" tag or an AI likeness in show style; image output of the paper model."
+   ],
+   "description": "Top: South Park-style Harrison Ford avatar (insert-anyone demo); bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Capabilities: full automated episode, custom direction, insert yourself"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_040",
+   "time": "58.68-59.64",
+   "label_probs": {
+    "film_footage": 0.2,
+    "ai_video": 0.6,
+    "anim_2d": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "South Park styling with a visible \"AI generated\" tag or an AI likeness in show style; image output of the paper model."
+   ],
+   "description": "Top: South Park-style Marc Andreessen avatar; bottom: Kallaway.",
+   "narrative": {
+    "role": "proof",
+    "point": "Capabilities: full automated episode, custom direction, insert yourself"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_041",
+   "time": "59.64-62.56",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "proof",
+    "point": "Capabilities: full automated episode, custom direction, insert yourself"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_042",
+   "time": "62.56-65.36",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: South Park school bus with STOP sign; bottom: Kallaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "Complication: real but they do not own the IP; originals are coming"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_043",
+   "time": "65.36-65.69",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: South Park school bus close; bottom: Kallaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "Complication: real but they do not own the IP; originals are coming"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_044",
+   "time": "65.69-67.15",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "turn",
+    "point": "Complication: real but they do not own the IP; originals are coming"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_045",
+   "time": "67.15-68.65",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Flat white/dark UI, small agent sprites, cursor and panels: screen capture of the Simulation demo/tweet."
+   ],
+   "description": "Top: screenshot of the Fable paper tweet \"Announcing our paper on Generative TV & Showrunner Agents\" over a map video; bottom: Kallaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "Complication: real but they do not own the IP; originals are coming"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_046",
+   "time": "68.65-70.28",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "turn",
+    "point": "Complication: real but they do not own the IP; originals are coming"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_047",
+   "time": "70.28-72.82",
+   "label_probs": {
+    "screen_capture": 0.8,
+    "code_render": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Flat white/dark UI, small agent sprites, cursor and panels: screen capture of the Simulation demo/tweet."
+   ],
+   "description": "Top: tweet screenshot from The Simulation account about seven original shows; bottom: Kallaway.",
+   "narrative": {
+    "role": "turn",
+    "point": "Complication: real but they do not own the IP; originals are coming"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_048",
+   "time": "72.82-75.62",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Conclusion: this will change animated content; name of the platform"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_049",
+   "time": "75.62-76.45",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Conclusion: this will change animated content; name of the platform"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  },
+  {
+   "id": "shot_050",
+   "time": "76.45-78.16",
+   "label_probs": {
+    "film_footage": 0.85,
+    "anim_2d": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Recognisable South Park show frame or still (flat cutout style, show logo/title card); existing TV footage, not newly made."
+   ],
+   "description": "Top: South Park town with \"THE SIMULATION\" title card; bottom: Kallaway.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Conclusion: this will change animated content; name of the platform"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_051",
+   "time": "78.16-79.20",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Single on-camera person fills the frame; captions at lower third; no b-roll in the frame."
+   ],
+   "description": "Full-frame talking head: Kallaway (black cap, black hoodie, dark bookshelf set with warm practicals) speaks to camera with hand gestures; word-by-word yellow caption lower third.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Conclusion: this will change animated content; name of the platform"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kallaway",
+    "emotion": "excited",
+    "intensity": "mid",
+    "face": "eyes wide, raised brows, direct look to camera, mouth animated",
+    "body": "head tilts, open-palm hand gestures at chest height",
+    "arc": [],
+    "voice": "fast, upbeat explainer delivery",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "looks at camera with raised brows, gestures with open hands"
+   },
+   "aspects": {
+    "framing": {
+     "shot_size": "medium close-up",
+     "camera_angle": "eye level",
+     "composition": "centred, 9:16"
+    },
+    "camera": {
+     "camera_support": "tripod",
+     "lens": "camera portrait lens",
+     "speed": "normal"
+    },
+    "lighting": {
+     "location": "indoor studio set",
+     "key_light": "front-left soft key",
+     "light_quality": "soft",
+     "fill_light": "low fill, dark shadows",
+     "rim_light": "warm background practicals",
+     "catchlight": "softbox",
+     "practicals": "warm lamps and LED strips behind",
+     "color_temp": "warm background, neutral face",
+     "lighting_setup": "soft key plus warm practical background"
+    },
+    "grade": {
+     "color_grade": "dark moody, warm-teal"
+    }
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "Locked-off front camera, medium close-up; split screen 9:16 with b-roll on top half",
+   "gear_guess": "mirrorless camera on tripod, shallow depth of field"
+  },
+  "lighting": {
+   "lighting_overall": "soft front key, warm background practicals"
+  },
+  "grade": {
+   "grade_overall": "dark warm, high contrast"
+  },
+  "editing": {
+   "editing": "jump cuts every ~1.5 s, b-roll in top half, word-by-word yellow captions at the split line, pop SFX on labels"
+  },
+  "format": {
+   "format": "news explainer, split-screen voiceover"
+  }
+ },
+ "story": {
+  "summary": "Kallaway explains Fable's \"The Simulation\", an AI system that auto-generates South Park episodes, using a split screen of show clips and demo footage over him on camera.",
+  "hook": "0-5s: on-camera \"This is going to blow your mind. This company Fable figured out how to use AI to recreate South Park\"; full-frame face with yellow caption, a Stranger Things mind-blown clip at 0.4s, South Park stills at 2s.",
+  "highlights": [
+   "0-2s: familiar IP (South Park) plus a reaction clip give instant topic recognition",
+   "5-8s: \"but here's what's crazy, this isn't some shitty AI version\" pre-empts the objection and re-hooks",
+   "59-69s: honest complication (they do not own the IP) followed by \"seven original shows\" keeps curiosity open to the end",
+   "Split screen keeps his face on screen all 79 s while b-roll changes every ~1.5 s"
+  ]
+ },
+ "cast": {
+  "style": "Flat 2D South Park cutout look and flat UI screen recordings on top; live-action studio talking head on bottom/full frame; soft key, dark moody set with warm practicals.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Kane Kallaway",
+    "kind": "person",
+    "look": "Black baseball cap, black hoodie/tee with skull graphic, dark shelving background with warm lights",
+    "role": "narrator on camera",
+    "voice": "fast upbeat male explainer",
+    "shots": [
+     1,
+     3,
+     5,
+     8,
+     12
+    ]
+   },
+   {
+    "id": "B",
+    "name": "South Park kids",
+    "kind": "cartoon",
+    "look": "Stan, Kyle, Cartman, Kenny in flat construction-paper style",
+    "role": "subject of the story",
+    "voice": "none",
+    "shots": [
+     4,
+     9,
+     13,
+     14,
+     15
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "Home studio set",
+    "when": "n/a",
+    "look": "dark bookshelf, warm practicals",
+    "shots": [
+     1,
+     3,
+     5,
+     8,
+     12
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "South Park town",
+    "when": "daytime snow",
+    "look": "flat paper cutout town",
+    "shots": [
+     6,
+     7,
+     16,
+     17,
+     18,
+     19
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "Fable \"The Simulation\" UI",
+    "note": "top-down map, prompt panel",
+    "shots": [
+     11,
+     27,
+     29,
+     31,
+     33,
+     37
+    ]
+   },
+   {
+    "name": "Fable tweet",
+    "note": "paper announcement",
+    "shots": [
+     45,
+     47
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": []
+ }
+}

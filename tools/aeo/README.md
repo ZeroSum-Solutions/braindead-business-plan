@@ -5,7 +5,7 @@ One tool we own. Stdlib Python 3.9+, no installs. Built after a real run of ever
 gtm-engineer-skills ideas. Attribution: `NOTICE.md`.
 
 ```bash
-cd ~/projects/zs-agent-business/tools/aeo
+cd ~/projects/braindead-business-plan/tools/aeo
 python3 -m zs_aeo audit --out runs/audit.json                       # 0-100 site audit, 5 categories (exit 2 if no page returns 200)
 CODEX_HOME=~/.config/zs-aeo/codex-home codex login                  # once, ChatGPT login for the chatgpt lane
 python3 -m zs_aeo track --lanes chatgpt claude gemini --out runs/track.json
@@ -21,6 +21,12 @@ python3 -m unittest discover -s tests -t .                          # tests
   structured data (real HTML parser: any attribute order, JSON-LD arrays, `@graph`), answer readiness on content pages (privacy,
   terms, accessibility and other legal pages are excluded), sitemap `lastmod`, RSS/Atom, date signals, titles, descriptions, alt text. Every check lists its points and a fix. llms.txt validity and markdown negotiation are reported at 0 points
   (information only, since 2026-11-27: ZAB-50 found Shopify writes llms.txt on every store, so it is no signal). Pages that do not return 200 earn nothing.
+  **Use the site's own features first (ZAB-216, `--render`)**: with `--render` the audit also loads each live page (up to `--render-limit`, default 8)
+  in headless Camoufox (`camoufox/render_page.py`, `zs_aeo/render.py`) and operates tabs, closed expanders, view toggles and hover menus. It presses
+  nothing that could act (links, submit buttons, buy / sign in / delete labels), sends no non-GET request and does not leave the page. The score stays on the
+  raw HTML, which is what AI crawlers that don't run scripts read. A check that passes only on the rendered page says "AI crawlers that don't run scripts
+  can't see this" instead of "missing" (`rendered_only` on the check; `rendering` and `pages[*].render` list what was explored). A canvas, a control that
+  was declined, a page past the limit or no browser at all is "not explored", never a failure and never a score change. Without `--render` every page is "not explored".
   **Not-live pages** (`coverage` in the output, printed as WARNING lines, not scored): sitemap entries, home-page links and
   common paths (/about, /faq, /shop and similar) that redirect to the home page, are noindex or fail. This catches a site in a
   launch, drop or maintenance mode, whose score covers only its live part. A made-up address is probed first; when it also

@@ -1,0 +1,2813 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-2.25",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: hosts and a guest at a table on a turf field with a circular inset of Kallaway and a red arrow \"THIS\", then \"FUTURE BUSINESS\" text",
+   "narrative": {
+    "role": "hook",
+    "point": "Brand news with an \"AI agents built with Agentforce\" promise and an event-stunt visual"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "hosts and a guest at a table on a turf field with a circular inset of Kallaway and a red arrow \"THIS\", then \"FUTURE BUSINESS\" text",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "2.25-3.09",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.3,
+    "code_render": 0.2
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean CG geometry, glossy plastic material, smooth motion; Salesforce brand assets (Astro-style robot, cat and animal mascots)."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: glossy 3D mascot or product render: white cat mascot with glasses that turn into sunglasses (Agentforce cast)",
+   "narrative": {
+    "role": "hook",
+    "point": "Brand news with an \"AI agents built with Agentforce\" promise and an event-stunt visual"
+   },
+   "embedded_assets": [
+    {
+     "kind": "ai_image",
+     "what": "white cat mascot with glasses that turn into sunglasses (Agentforce cast)",
+     "is_real_material": false
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "3.09-3.88",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people and sensors; polished stock/brand promo look."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: stock-style footage: close-up LED screen of code text \"Opportunity... accountIds.add\"",
+   "narrative": {
+    "role": "hook",
+    "point": "Brand news with an \"AI agents built with Agentforce\" promise and an event-stunt visual"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "close-up LED screen of code text \"Opportunity... accountIds.add\"",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "3.88-4.75",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.3,
+    "code_render": 0.2
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean CG geometry, glossy plastic material, smooth motion; Salesforce brand assets (Astro-style robot, cat and animal mascots)."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: glossy 3D mascot or product render: Agentforce character line-up (robots, a dog, a cat) with \"Agentforce\" logo animating in",
+   "narrative": {
+    "role": "hook",
+    "point": "Brand news with an \"AI agents built with Agentforce\" promise and an event-stunt visual"
+   },
+   "embedded_assets": [
+    {
+     "kind": "ai_image",
+     "what": "Agentforce character line-up (robots, a dog, a cat) with \"Agentforce\" logo animating in",
+     "is_real_material": false
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "4.75-7.59",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real face and gestures."
+   ],
+   "description": "Full-screen Kallaway talking to camera, hoodie and cap, caption \"It's a digital labor platform\".",
+   "narrative": {
+    "role": "hook",
+    "point": "Brand news with an \"AI agents built with Agentforce\" promise and an event-stunt visual"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "7.59-8.38",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: two men at laptops (Salesforce shirt) at a table, \"TOUGHNESS\" signage behind",
+   "narrative": {
+    "role": "hook",
+    "point": "Name the platform and promise to show how fast an agent is built"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "two men at laptops (Salesforce shirt) at a table, \"TOUGHNESS\" signage behind",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "8.38-9.47",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: wide shot of two people and a host at a table on a turf field",
+   "narrative": {
+    "role": "hook",
+    "point": "Name the platform and promise to show how fast an agent is built"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "wide shot of two people and a host at a table on a turf field",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "9.47-10.38",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.3,
+    "code_render": 0.2
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Glossy 3D-style UI button, brand render."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: glossy blue \"Activate Agent\" button graphic with cursor.",
+   "narrative": {
+    "role": "hook",
+    "point": "Name the platform and promise to show how fast an agent is built"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "10.38-11.01",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: man running on the turf (circular inset) with \"But before I do\" text",
+   "narrative": {
+    "role": "context",
+    "point": "Tease the odd setting (football field) then explain it"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "man running on the turf (circular inset) with \"But before I do\" text",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "11.01-12.30",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: top-down drone shot of people at tables on a turf field",
+   "narrative": {
+    "role": "context",
+    "point": "Tease the odd setting (football field) then explain it"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "top-down drone shot of people at tables on a turf field",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "12.30-13.01",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: wide shot of the table on the field (circular inset)",
+   "narrative": {
+    "role": "context",
+    "point": "Tease the odd setting (football field) then explain it"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "wide shot of the table on the field (circular inset)",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_012",
+   "time": "13.01-15.43",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: fast motion-blur pan across the field and stands",
+   "narrative": {
+    "role": "context",
+    "point": "Tease the odd setting (football field) then explain it"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "fast motion-blur pan across the field and stands",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_013",
+   "time": "15.43-16.73",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: blurred close-up of a man looking down",
+   "narrative": {
+    "role": "context",
+    "point": "Tease the odd setting (football field) then explain it"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "blurred close-up of a man looking down",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_014",
+   "time": "16.73-17.81",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.3,
+    "code_render": 0.2
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Clean CG geometry, glossy plastic material, smooth motion; Salesforce brand assets (Astro-style robot, cat and animal mascots)."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: glossy 3D mascot or product render: Salesforce cloud logo with blue robot mascot waving",
+   "narrative": {
+    "role": "context",
+    "point": "20 minute challenge: build a whole agent in a football halftime"
+   },
+   "embedded_assets": [
+    {
+     "kind": "ai_image",
+     "what": "Salesforce cloud logo with blue robot mascot waving",
+     "is_real_material": false
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_015",
+   "time": "17.81-19.73",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: runner on the field with a \"CONVICTION\" banner behind",
+   "narrative": {
+    "role": "context",
+    "point": "20 minute challenge: build a whole agent in a football halftime"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "runner on the field with a \"CONVICTION\" banner behind",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_016",
+   "time": "19.73-21.02",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people and sensors; polished stock/brand promo look."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: stock-style footage: close-up of hands on a laptop in a stadium room",
+   "narrative": {
+    "role": "context",
+    "point": "20 minute challenge: build a whole agent in a football halftime"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "close-up of hands on a laptop in a stadium room",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_017",
+   "time": "21.02-23.23",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real face and gestures."
+   ],
+   "description": "Full-screen Kallaway talking to camera, hoodie and cap, caption \"20 minutes\".",
+   "narrative": {
+    "role": "context",
+    "point": "20 minute challenge: build a whole agent in a football halftime"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_018",
+   "time": "23.23-23.98",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: woman and a man at a table with a red digital countdown timer 19:59",
+   "narrative": {
+    "role": "context",
+    "point": "20 minute challenge: build a whole agent in a football halftime"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "woman and a man at a table with a red digital countdown timer 19:59",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_019",
+   "time": "23.98-24.86",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: two men at the table with the countdown timer 19:58",
+   "narrative": {
+    "role": "context",
+    "point": "20 minute challenge: build a whole agent in a football halftime"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "two men at the table with the countdown timer 19:58",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_020",
+   "time": "24.86-26.65",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: close-up of Amy, HR expert, talking on the field",
+   "narrative": {
+    "role": "context",
+    "point": "20 minute challenge: build a whole agent in a football halftime"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "close-up of Amy, HR expert, talking on the field",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_021",
+   "time": "26.65-28.49",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real face and gestures."
+   ],
+   "description": "Full-screen Kallaway talking to camera, hoodie and cap, caption \"a ton\".",
+   "narrative": {
+    "role": "context",
+    "point": "20 minute challenge: build a whole agent in a football halftime"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_022",
+   "time": "28.49-30.41",
+   "label_probs": {
+    "screen_capture": 0.7,
+    "code_render": 0.2,
+    "static_hold": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "UI or chart screen, no camera texture."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce Agent Builder \"Start with a Skill / Create from Scratch\" screen",
+   "narrative": {
+    "role": "context",
+    "point": "20 minute challenge: build a whole agent in a football halftime"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screen_recording",
+     "what": "Salesforce Agent Builder \"Start with a Skill / Create from Scratch\" screen",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_023",
+   "time": "30.41-31.24",
+   "label_probs": {
+    "code_render": 0.6,
+    "screen_capture": 0.25,
+    "cg_3d": 0.15
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Flat graphic icon."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: blue circular robot head icon with a mouse cursor on white.",
+   "narrative": {
+    "role": "info",
+    "point": "Describe the recruiter agent features"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_024",
+   "time": "31.24-32.12",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real woman plus CG robot composite."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: smiling woman with a 3D robot mascot composited next to her",
+   "narrative": {
+    "role": "info",
+    "point": "Describe the recruiter agent features"
+   },
+   "embedded_assets": [
+    {
+     "kind": "ai_image",
+     "what": "robot mascot",
+     "is_real_material": false
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_025",
+   "time": "32.12-33.37",
+   "label_probs": {
+    "screen_capture": 0.7,
+    "code_render": 0.2,
+    "static_hold": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "UI or chart screen, no camera texture."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Agent instructions document with pre-qualification matching text",
+   "narrative": {
+    "role": "info",
+    "point": "Describe the recruiter agent features"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screen_recording",
+     "what": "Agent instructions document with pre-qualification matching text",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_026",
+   "time": "33.37-34.53",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people and sensors; polished stock/brand promo look."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: stock-style footage: hands typing on a silver laptop keyboard",
+   "narrative": {
+    "role": "info",
+    "point": "Describe the recruiter agent features"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "hands typing on a silver laptop keyboard",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_027",
+   "time": "34.53-35.74",
+   "label_probs": {
+    "screen_capture": 0.7,
+    "code_render": 0.2,
+    "static_hold": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "UI or chart screen, no camera texture."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: spreadsheet of candidate resumes and roles",
+   "narrative": {
+    "role": "info",
+    "point": "Describe the recruiter agent features"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screen_recording",
+     "what": "spreadsheet of candidate resumes and roles",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_028",
+   "time": "35.74-37.45",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people and sensors; polished stock/brand promo look."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: stock-style footage: woman in white blazer on the football field talking",
+   "narrative": {
+    "role": "info",
+    "point": "Describe the recruiter agent features"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "woman in white blazer on the football field talking",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_029",
+   "time": "37.45-39.83",
+   "label_probs": {
+    "screen_capture": 0.7,
+    "code_render": 0.2,
+    "static_hold": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "UI or chart screen, no camera texture."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: video call grid with two women (Zoom-style stock)",
+   "narrative": {
+    "role": "info",
+    "point": "Describe the recruiter agent features"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screen_recording",
+     "what": "video call grid with two women (Zoom-style stock)",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_030",
+   "time": "39.83-41.75",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real face and gestures."
+   ],
+   "description": "Full-screen Kallaway talking to camera, hoodie and cap, caption \"This single agent\".",
+   "narrative": {
+    "role": "info",
+    "point": "Describe the recruiter agent features"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_031",
+   "time": "41.75-43.00",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people and sensors; polished stock/brand promo look."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: stock-style footage: man with a headset taking a call",
+   "narrative": {
+    "role": "info",
+    "point": "Describe the recruiter agent features"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "man with a headset taking a call",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_032",
+   "time": "43.00-44.38",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: woman and men at the table with timer 06:00",
+   "narrative": {
+    "role": "proof",
+    "point": "Show the build is proactive, scalable, autonomous"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "woman and men at the table with timer 06:00",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_033",
+   "time": "44.38-45.55",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people and sensors; polished stock/brand promo look."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: stock-style footage: hands typing quickly on a laptop keyboard with timer 05:58",
+   "narrative": {
+    "role": "proof",
+    "point": "Show the build is proactive, scalable, autonomous"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "hands typing quickly on a laptop keyboard with timer 05:58",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_034",
+   "time": "45.55-46.92",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: men in sunglasses and headphones on the field with timer 05:57",
+   "narrative": {
+    "role": "proof",
+    "point": "Show the build is proactive, scalable, autonomous"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "men in sunglasses and headphones on the field with timer 05:57",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_035",
+   "time": "46.92-48.17",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.3,
+    "code_render": 0.2
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Glossy rendered graphic."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: purple neon mountains with an Agentforce wordmark and timer 05:56.",
+   "narrative": {
+    "role": "proof",
+    "point": "Show the build is proactive, scalable, autonomous"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_036",
+   "time": "48.17-48.80",
+   "label_probs": {
+    "code_render": 0.6,
+    "screen_capture": 0.25,
+    "cg_3d": 0.15
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Vector or particle graphic, no footage."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half graphic: white node network diagram with a central chip",
+   "narrative": {
+    "role": "proof",
+    "point": "Show the build is proactive, scalable, autonomous"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_037",
+   "time": "48.80-49.51",
+   "label_probs": {
+    "screen_capture": 0.7,
+    "code_render": 0.2,
+    "static_hold": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "UI or chart screen, no camera texture."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: bar chart of calls by category (analytics dashboard)",
+   "narrative": {
+    "role": "proof",
+    "point": "Show the build is proactive, scalable, autonomous"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screen_recording",
+     "what": "bar chart of calls by category (analytics dashboard)",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_038",
+   "time": "49.51-50.30",
+   "label_probs": {
+    "screen_capture": 0.7,
+    "code_render": 0.2,
+    "static_hold": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "UI or chart screen, no camera texture."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: blue histogram chart (analytics dashboard)",
+   "narrative": {
+    "role": "payoff",
+    "point": "Agent built in 20 minutes"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screen_recording",
+     "what": "blue histogram chart (analytics dashboard)",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_039",
+   "time": "50.30-53.14",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: overhead wide of the table with four people and timer 00:02",
+   "narrative": {
+    "role": "payoff",
+    "point": "Agent built in 20 minutes"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "overhead wide of the table with four people and timer 00:02",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_040",
+   "time": "53.14-55.01",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real face and gestures."
+   ],
+   "description": "Full-screen Kallaway talking to camera, hoodie and cap, caption \"In 20 minutes...\".",
+   "narrative": {
+    "role": "payoff",
+    "point": "Agent built in 20 minutes"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_041",
+   "time": "55.01-56.68",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.3,
+    "code_render": 0.2
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "CG robot composite on a stock city."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: bridge skyline with a CG drone robot flying.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Agent built in 20 minutes"
+   },
+   "embedded_assets": [
+    {
+     "kind": "ai_image",
+     "what": "robot flying over bridge",
+     "is_real_material": false
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_042",
+   "time": "56.68-57.56",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.3,
+    "code_render": 0.2
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "CG circuit render with glow."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: robot finger touching a glowing circuit.",
+   "narrative": {
+    "role": "cta",
+    "point": "Brand slogan and \"if you want to supercharge yours, use Agentforce\" call to action"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_043",
+   "time": "57.56-58.43",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people and sensors; polished stock/brand promo look."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: stock-style footage: city skyline tower at dusk",
+   "narrative": {
+    "role": "cta",
+    "point": "Brand slogan and \"if you want to supercharge yours, use Agentforce\" call to action"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "city skyline tower at dusk",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_044",
+   "time": "58.43-60.69",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real people, cameras and lighting, natural motion; branded stunt shot by the brand (Salesforce gave \"the length of a football halftime\")."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: Salesforce event footage on an indoor football field: top-down drone shot of people at a table with laptops on the turf",
+   "narrative": {
+    "role": "cta",
+    "point": "Brand slogan and \"if you want to supercharge yours, use Agentforce\" call to action"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "top-down drone shot of people at a table with laptops on the turf",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_045",
+   "time": "60.69-61.77",
+   "label_probs": {
+    "live_action": 0.85,
+    "ai_video": 0.05,
+    "film_footage": 0.05,
+    "avatar": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real face and gestures."
+   ],
+   "description": "Full-screen Kallaway talking to camera, hoodie and cap, caption \"for millions\".",
+   "narrative": {
+    "role": "cta",
+    "point": "Brand slogan and \"if you want to supercharge yours, use Agentforce\" call to action"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_046",
+   "time": "61.77-62.06",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.3,
+    "code_render": 0.2
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "CG robot hand with glowing rings, smooth."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half: robot hand fist-bumping a human hand.",
+   "narrative": {
+    "role": "cta",
+    "point": "Brand slogan and \"if you want to supercharge yours, use Agentforce\" call to action"
+   },
+   "embedded_assets": [
+    {
+     "kind": "ai_image",
+     "what": "robot fist bump",
+     "is_real_material": false
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_047",
+   "time": "62.06-62.81",
+   "label_probs": {
+    "code_render": 0.6,
+    "screen_capture": 0.25,
+    "cg_3d": 0.15
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Vector or particle graphic, no footage."
+   ],
+   "description": "Split screen: top half b-roll, bottom half Kallaway on camera in a dark hoodie and cap in a dark studio with caption words in gold/yellow. Top half graphic: cyan particle hologram of a hand and rings",
+   "narrative": {
+    "role": "cta",
+    "point": "Brand slogan and \"if you want to supercharge yours, use Agentforce\" call to action"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_048",
+   "time": "62.81-64.81",
+   "label_probs": {
+    "cg_3d": 0.5,
+    "ai_video": 0.3,
+    "code_render": 0.2
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Aerial stock plus animated logo."
+   ],
+   "description": "Full-screen skyline at sunset with the blue Agentforce wordmark animating in (brand end card).",
+   "narrative": {
+    "role": "cta",
+    "point": "Brand slogan and \"if you want to supercharge yours, use Agentforce\" call to action"
+   },
+   "embedded_assets": [
+    {
+     "kind": "logo",
+     "what": "Agentforce logo",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "Studio selfie talking head plus supplied multi-camera event footage",
+   "gear_guess": "phone front camera for Kallaway; cinema cameras and drone for event"
+  },
+  "lighting": {
+   "lighting_overall": "Dark warm studio; bright flat stadium lighting for event"
+  },
+  "grade": {
+   "grade_overall": "Warm studio, saturated green turf, glossy blue brand graphics"
+  },
+  "editing": {
+   "editing": "Split screen with a new top clip about every 1 to 2 s, gold word captions"
+  },
+  "format": {
+   "format": "9:16 vertical"
+  }
+ },
+ "story": {
+  "summary": "Salesforce-supplied promo: Kallaway narrates a 20-minute agent-build challenge on a football field over press footage, stock and brand 3D mascots; the brand is named at 0.04 s and the CTA is the brand name.",
+  "hook": "0-2 s: spoken \"Check out this is the future of business AI agents built with agent force\" while split screen shows the stunt-table footage with the red arrow \"THIS\" and \"FUTURE BUSINESS\" text.",
+  "highlights": [
+   "0-12 s: brand named in the first 5 s, a three-part claim (future of business, digital labour platform, easy to use) before any concrete scene.",
+   "10-19 s: an offbeat setting (football field, 20 minute halftime clock) to turn a software demo into a challenge; the clock overlay runs 19:59 to 00:02.",
+   "56-65 s: ends on the sales line, \"if you want to supercharge yours, you got to use Agentforce\", with the logo end card."
+  ]
+ },
+ "cast": {
+  "style": "Real-footage split screen: top half is brand event/press footage, stock, screen recordings and glossy 3D mascots; bottom half Kallaway on camera with gold word captions; no true AI video.",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Kane Kallaway",
+    "kind": "person",
+    "look": "Man in a black cap and dark hoodie in a dark home studio",
+    "role": "narrator",
+    "voice": "fast, upbeat",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Amy (HR expert) and event hosts",
+    "kind": "person",
+    "look": "Woman in white blazer, men in branded shirts at a table on indoor turf",
+    "role": "co-builders in the challenge",
+    "voice": "unheard",
+    "shots": [
+     1,
+     6,
+     7,
+     11,
+     18,
+     19,
+     20,
+     32,
+     34,
+     39
+    ]
+   },
+   {
+    "id": "C",
+    "name": "Agentforce mascots",
+    "kind": "cartoon",
+    "look": "Glossy white and blue robots and animals",
+    "role": "brand characters",
+    "voice": "none",
+    "shots": [
+     2,
+     4,
+     14,
+     24,
+     46
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "indoor football field",
+    "when": "daytime",
+    "look": "bright green turf, stadium lights",
+    "shots": [
+     1,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12,
+     15,
+     18,
+     19,
+     20,
+     32,
+     34,
+     39,
+     44
+    ]
+   },
+   {
+    "id": "S2",
+    "where": "dark home studio",
+    "when": "any",
+    "look": "dark with warm lights",
+    "shots": [
+     3,
+     5,
+     17
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "Agentforce logo and mascots",
+    "note": "brand assets",
+    "shots": [
+     2,
+     4,
+     14,
+     35,
+     48
+    ]
+   },
+   {
+    "name": "Countdown timer overlay",
+    "note": "19:59 down to 00:02",
+    "shots": [
+     18,
+     19,
+     32,
+     33,
+     34,
+     35,
+     39
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_082",
+    "kind": ""
+   },
+   {
+    "id": "text_083",
+    "kind": ""
+   },
+   {
+    "id": "text_084",
+    "kind": ""
+   },
+   {
+    "id": "text_085",
+    "kind": ""
+   },
+   {
+    "id": "text_087",
+    "kind": ""
+   },
+   {
+    "id": "text_090",
+    "kind": ""
+   },
+   {
+    "id": "text_091",
+    "kind": ""
+   },
+   {
+    "id": "text_092",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

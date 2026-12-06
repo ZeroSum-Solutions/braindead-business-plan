@@ -1,0 +1,222 @@
+15:09:25 INFO video ai-video.mp4 1920x1080 30.00fps 2239.87s
+/Users/zero-suminc./projects/tools/third-party/rea-video/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/Users/zero-suminc./projects/tools/third-party/rea-video/.venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+15:10:00 INFO detected 198 shots
+15:11:28 INFO separating stems (vocals / music) in the background
+15:11:30 INFO packaging layer: subtitle timeline, 花字, stickers
+15:11:30 INFO downloading OCR model en_PP-OCRv4_rec_mobile.onnx -> /Users/zero-suminc./.cache/rea-video/models/en_PP-OCRv4_rec_mobile.onnx
+15:11:32 INFO downloading UVR-MDX-NET-Inst_HQ_3.onnx (~67 MB) -> /Users/zero-suminc./.cache/rea-video/models/UVR-MDX-NET-Inst_HQ_3.onnx
+15:17:50 INFO downloading face model face_detection_yunet_2023mar.onnx -> /Users/zero-suminc./.cache/rea-video/models/face_detection_yunet_2023mar.onnx
+[ WARN:0@506.479] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+15:17:51 INFO shot_001 00:00.000-00:03.867 det=code_render(49%) dynamic
+15:17:52 INFO shot_002 00:03.867-00:10.200 det=ai_video(63%) dynamic
+15:17:55 INFO shot_003 00:10.200-00:28.467 det=code_render(76%) dynamic
+15:17:56 INFO shot_004 00:28.467-00:33.833 det=code_render(77%) dynamic
+15:17:58 INFO shot_005 00:33.833-00:42.533 det=code_render(74%) dynamic
+15:17:59 INFO shot_006 00:42.533-00:47.133 det=ai_video(57%) dynamic
+15:18:00 INFO shot_007 00:47.133-00:48.867 det=cg_3d(54%) dynamic
+15:18:02 INFO shot_008 00:48.867-01:00.767 det=code_render(57%) mostly_static
+15:18:03 INFO shot_009 01:00.767-01:02.800 det=code_render(61%) mostly_static
+15:18:04 INFO shot_010 01:02.800-01:04.800 det=code_render(43%) dynamic
+15:18:05 INFO downloading bandit-v2-multi.onnx (~149 MB) -> /Users/zero-suminc./.cache/rea-video/models/bandit-v2-multi.onnx
+15:18:05 INFO shot_011 01:04.800-01:09.233 det=code_render(59%) dynamic
+15:18:06 INFO shot_012 01:09.233-01:14.133 det=code_render(36%) mostly_static
+15:18:08 INFO shot_013 01:14.133-01:24.833 det=code_render(70%) mostly_static
+15:18:09 INFO shot_014 01:24.833-01:25.900 det=live_action(46%) dynamic
+15:18:09 INFO shot_015 01:25.900-01:26.667 det=live_action(50%) dynamic
+15:18:10 INFO shot_016 01:26.667-01:27.167 det=live_action(49%) dynamic
+15:18:12 INFO shot_017 01:27.167-01:58.133 det=code_render(65%) dynamic
+15:18:12 INFO shot_018 01:58.133-01:58.867 det=live_action(51%) dynamic
+15:18:13 INFO shot_019 01:58.867-01:59.533 det=live_action(53%) dynamic
+15:18:13 INFO shot_020 01:59.533-01:59.933 det=live_action(49%) dynamic
+15:18:14 INFO shot_021 01:59.933-02:00.933 det=live_action(40%) dynamic
+15:18:14 INFO shot_022 02:00.933-02:02.267 det=live_action(39%) dynamic
+15:18:15 INFO shot_023 02:02.267-02:03.600 det=code_render(58%) dynamic
+15:18:15 INFO shot_024 02:03.600-02:12.100 det=code_render(53%) dynamic
+15:18:16 INFO shot_025 02:12.100-02:22.333 det=ai_video(57%) dynamic
+15:18:16 INFO shot_026 02:22.333-02:23.000 det=cg_3d(50%) dynamic
+15:18:17 INFO shot_027 02:23.000-02:28.667 det=code_render(59%) mostly_static
+15:18:19 INFO shot_028 02:28.667-02:30.633 det=code_render(75%) mostly_static
+15:18:19 INFO shot_029 02:30.633-02:34.867 det=live_action(44%) dynamic
+15:18:20 INFO shot_030 02:34.867-02:42.933 det=code_render(53%) mostly_static
+15:18:21 INFO shot_031 02:42.933-02:50.100 det=code_render(93%) dynamic
+15:18:22 INFO shot_032 02:50.100-02:56.800 det=code_render(56%) dynamic
+15:18:23 INFO shot_033 02:56.800-03:01.833 det=ai_video(35%) mostly_static
+15:18:24 INFO shot_034 03:01.833-03:03.033 det=code_render(60%) mostly_static
+15:18:25 INFO shot_035 03:03.033-03:05.967 det=cg_3d(70%) dynamic
+15:18:26 INFO shot_036 03:05.967-03:09.733 det=code_render(53%) mostly_static
+15:18:27 INFO shot_037 03:09.733-03:19.200 det=code_render(89%) dynamic
+15:18:29 INFO shot_038 03:19.200-03:31.167 det=code_render(55%) dynamic
+15:18:30 INFO shot_039 03:31.167-03:37.233 det=cg_3d(65%) dynamic
+15:18:30 INFO shot_040 03:37.233-03:38.033 det=code_render(46%) mostly_static
+15:18:32 INFO shot_041 03:38.033-03:42.600 det=code_render(65%) mostly_static
+15:18:32 INFO shot_042 03:42.600-03:43.233 det=code_render(52%) mostly_static
+15:18:34 INFO shot_043 03:43.233-03:56.067 det=code_render(70%) mostly_static
+15:18:35 INFO shot_044 03:56.067-03:56.700 det=code_render(46%) mostly_static
+15:18:36 INFO shot_045 03:56.700-03:57.000 det=ai_video(33%) mostly_static
+15:18:36 INFO shot_046 03:57.000-03:57.567 det=ai_video(64%) dynamic
+15:18:39 INFO shot_047 03:57.567-04:08.533 det=code_render(75%) mostly_static
+15:18:40 INFO shot_048 04:08.533-04:08.867 det=ai_video(38%) dynamic
+15:18:40 INFO shot_049 04:08.867-04:09.000 det=code_render(49%) mostly_static
+15:18:41 INFO shot_050 04:09.000-04:09.967 det=cg_3d(44%) dynamic
+15:18:42 INFO shot_051 04:09.967-04:10.367 det=ai_video(54%) dynamic
+15:18:42 INFO shot_052 04:10.367-04:11.267 det=live_action(42%) dynamic
+15:18:43 INFO shot_053 04:11.267-04:12.033 det=live_action(61%) dynamic
+15:18:44 INFO shot_054 04:12.033-04:25.433 det=ai_video(45%) mostly_static
+15:18:45 INFO shot_055 04:25.433-04:52.400 det=ai_video(40%) mostly_static
+15:18:45 INFO shot_056 04:52.400-04:52.733 det=live_action(64%) dynamic
+15:18:46 INFO shot_057 04:52.733-04:53.133 det=ai_video(38%) dynamic
+15:18:46 INFO shot_058 04:53.133-04:53.700 det=still_motion(85%) planar
+15:18:48 INFO shot_059 04:53.700-04:58.767 det=cg_3d(47%) dynamic
+15:18:49 INFO shot_060 04:58.767-05:00.467 det=ai_video(56%) dynamic
+15:18:52 INFO shot_061 05:00.467-05:27.633 det=code_render(34%) mostly_static
+15:18:55 INFO shot_062 05:27.633-06:23.833 det=code_render(56%) mostly_static
+15:18:59 INFO shot_063 06:23.833-07:34.267 det=code_render(71%) mostly_static
+15:19:01 INFO shot_064 07:34.267-07:54.533 det=code_render(59%) mostly_static
+15:19:01 INFO shot_065 07:54.533-07:54.700 det=ai_video(33%) dynamic
+15:19:01 INFO shot_066 07:54.700-07:54.833 det=static_hold(93%) frozen
+15:19:01 INFO shot_067 07:54.833-07:55.100 det=ai_video(46%) mostly_static
+15:19:02 INFO shot_068 07:55.100-07:55.233 det=ai_video(50%) mostly_static
+15:19:02 INFO shot_069 07:55.233-07:55.633 det=ai_video(48%) mostly_static
+15:19:02 INFO shot_070 07:55.633-07:56.300 det=ai_video(42%) mostly_static
+15:19:03 INFO shot_071 07:56.300-08:15.600 det=ai_video(44%) mostly_static
+15:19:03 INFO shot_072 08:15.600-08:15.867 det=static_hold(61%) frozen
+15:19:07 INFO shot_073 08:15.867-08:44.133 det=cg_3d(52%) dynamic
+15:19:08 INFO shot_074 08:44.133-08:44.867 det=ai_video(50%) mostly_static
+15:19:08 INFO shot_075 08:44.867-08:45.933 det=ai_video(49%) mostly_static
+15:19:09 INFO shot_076 08:45.933-08:58.233 det=ai_video(44%) mostly_static
+15:19:10 INFO shot_077 08:58.233-08:59.433 det=ai_video(48%) mostly_static
+15:19:11 INFO shot_078 08:59.433-09:31.533 det=ai_video(45%) mostly_static
+15:19:14 INFO shot_079 09:31.533-09:40.233 det=code_render(69%) mostly_static
+15:19:17 INFO shot_080 09:40.233-10:12.300 det=code_render(62%) mostly_static
+15:19:20 INFO shot_081 10:12.300-10:43.800 det=code_render(56%) mostly_static
+15:19:22 INFO shot_082 10:43.800-10:47.800 det=code_render(55%) mostly_static
+15:19:25 INFO shot_083 10:47.800-11:22.700 det=code_render(42%) mostly_static
+15:19:29 INFO shot_084 11:22.700-11:33.800 det=code_render(73%) mostly_static
+15:19:33 INFO shot_085 11:33.800-11:36.033 det=cg_3d(63%) dynamic
+15:19:36 INFO shot_086 11:36.033-11:38.067 det=cg_3d(43%) dynamic
+15:19:36 INFO shot_087 11:38.067-11:38.267 det=still_motion(85%) planar
+15:19:38 INFO shot_088 11:38.267-11:43.167 det=code_render(39%) mostly_static
+15:19:40 INFO shot_089 11:43.167-11:52.233 det=code_render(76%) dynamic
+15:19:42 INFO shot_090 11:52.233-12:07.600 det=code_render(75%) dynamic
+15:19:43 INFO shot_091 12:07.600-12:14.200 det=ai_video(58%) dynamic
+15:19:46 INFO shot_092 12:14.200-13:05.900 det=code_render(84%) mostly_static
+15:19:47 INFO shot_093 13:05.900-13:16.467 det=code_render(45%) mostly_static
+15:19:52 INFO shot_094 13:16.467-14:38.300 det=code_render(81%) mostly_static
+15:19:54 INFO shot_095 14:38.300-15:00.167 det=code_render(89%) mostly_static
+15:20:00 INFO shot_096 15:00.167-16:34.100 det=code_render(72%) mostly_static
+15:20:04 INFO shot_097 16:34.100-17:39.067 det=code_render(59%) mostly_static
+15:20:06 INFO shot_098 17:39.067-17:45.800 det=code_render(70%) mostly_static
+15:20:12 INFO shot_099 17:45.800-19:33.733 det=code_render(57%) mostly_static
+15:20:15 INFO shot_100 19:33.733-20:25.733 det=code_render(61%) mostly_static
+15:20:20 INFO shot_101 20:25.733-21:35.700 det=code_render(70%) mostly_static
+15:20:24 INFO shot_102 21:35.700-21:41.600 det=cg_3d(54%) dynamic
+15:20:25 INFO shot_103 21:41.600-21:42.267 det=code_render(39%) mostly_static
+15:20:25 INFO shot_104 21:42.267-21:42.433 det=ai_video(48%) dynamic
+15:20:26 INFO shot_105 21:42.433-21:45.367 det=code_render(44%) mostly_static
+15:20:27 INFO shot_106 21:45.367-21:58.067 det=ai_video(58%) dynamic
+15:20:27 INFO shot_107 21:58.067-21:58.600 det=static_hold(51%) frozen
+15:20:28 INFO shot_108 21:58.600-21:59.033 det=code_render(44%) mostly_static
+15:20:29 INFO shot_109 21:59.033-22:12.600 det=ai_video(42%) dynamic
+15:20:30 INFO shot_110 22:12.600-22:12.933 det=code_render(38%) mostly_static
+15:20:30 INFO shot_111 22:12.933-22:13.600 det=ai_video(47%) mostly_static
+15:20:31 INFO shot_112 22:13.600-22:14.433 det=ai_video(34%) mostly_static
+15:20:31 INFO shot_113 22:14.433-22:14.600 det=ai_video(55%) dynamic
+15:20:34 INFO shot_114 22:14.600-22:18.200 det=cg_3d(42%) dynamic
+15:20:37 INFO shot_115 22:18.200-22:36.267 det=code_render(90%) mostly_static
+15:20:39 INFO shot_116 22:36.267-22:47.933 det=code_render(69%) mostly_static
+15:20:40 INFO shot_117 22:47.933-22:48.500 det=ai_video(65%) dynamic
+15:20:43 INFO shot_118 22:48.500-23:00.567 det=cg_3d(60%) dynamic
+15:20:46 INFO shot_119 23:00.567-23:52.067 det=code_render(57%) mostly_static
+15:20:47 INFO shot_120 23:52.067-24:04.333 det=code_render(62%) mostly_static
+15:20:48 INFO shot_121 24:04.333-24:06.200 det=code_render(75%) dynamic
+15:20:51 INFO shot_122 24:06.200-24:56.967 det=code_render(58%) mostly_static
+15:20:52 INFO shot_123 24:56.967-25:03.033 det=code_render(57%) mostly_static
+15:20:53 INFO shot_124 25:03.033-25:09.433 det=ai_video(51%) dynamic
+15:20:54 INFO shot_125 25:09.433-25:22.833 det=ai_video(58%) dynamic
+15:20:54 INFO shot_126 25:22.833-25:23.267 det=ai_video(46%) mostly_static
+15:20:55 INFO shot_127 25:23.267-25:23.600 det=ai_video(43%) mostly_static
+15:20:55 INFO shot_128 25:23.600-25:23.933 det=ai_video(47%) mostly_static
+15:20:55 INFO shot_129 25:23.933-25:24.100 det=static_hold(90%) frozen
+15:20:56 INFO shot_130 25:24.100-25:25.300 det=ai_video(39%) mostly_static
+15:20:56 INFO shot_131 25:25.300-25:25.833 det=ai_video(50%) mostly_static
+15:20:57 INFO shot_132 25:25.833-25:26.600 det=ai_video(50%) mostly_static
+15:20:57 INFO shot_133 25:26.600-25:28.600 det=ai_video(44%) mostly_static
+15:20:58 INFO shot_134 25:28.600-25:39.600 det=ai_video(39%) mostly_static
+15:20:59 INFO shot_135 25:39.600-25:41.433 det=ai_video(40%) mostly_static
+15:20:59 INFO shot_136 25:41.433-25:41.767 det=ai_video(49%) mostly_static
+15:21:00 INFO shot_137 25:41.767-25:42.100 det=ai_video(48%) mostly_static
+15:21:00 INFO shot_138 25:42.100-25:42.500 det=ai_video(43%) mostly_static
+15:21:00 INFO shot_139 25:42.500-25:42.667 det=ai_video(51%) mostly_static
+15:21:00 INFO shot_140 25:42.667-25:42.833 det=static_hold(93%) frozen
+15:21:01 INFO shot_141 25:42.833-25:50.333 det=ai_video(45%) mostly_static
+15:21:02 INFO shot_142 25:50.333-25:50.667 det=ai_video(49%) mostly_static
+15:21:03 INFO shot_143 25:50.667-26:11.300 det=ai_video(44%) mostly_static
+15:21:03 INFO shot_144 26:11.300-26:11.467 det=code_render(37%) mostly_static
+15:21:06 INFO shot_145 26:11.467-26:22.633 det=code_render(69%) mostly_static
+15:21:07 INFO shot_146 26:22.633-26:28.967 det=ai_video(47%) mostly_static
+15:21:10 INFO shot_147 26:28.967-26:35.533 det=code_render(67%) mostly_static
+15:21:11 INFO shot_148 26:35.533-26:54.867 det=ai_video(46%) mostly_static
+15:21:11 INFO shot_149 26:54.867-26:55.667 det=ai_video(39%) mostly_static
+15:21:12 INFO shot_150 26:55.667-27:00.533 det=ai_video(46%) mostly_static
+15:21:12 INFO shot_151 27:00.533-27:01.200 det=ai_video(39%) mostly_static
+15:21:12 INFO shot_152 27:01.200-27:01.600 det=ai_video(47%) mostly_static
+15:21:13 INFO shot_153 27:01.600-27:07.933 det=ai_video(46%) mostly_static
+15:21:14 INFO shot_154 27:07.933-27:14.733 det=code_render(86%) frozen
+15:21:15 INFO shot_155 27:14.733-27:23.633 det=code_render(80%) dynamic
+15:21:16 INFO shot_156 27:23.633-27:24.500 det=ai_video(47%) mostly_static
+15:21:16 INFO shot_157 27:24.500-27:24.900 det=ai_video(47%) mostly_static
+15:21:17 INFO shot_158 27:24.900-27:25.433 det=ai_video(45%) mostly_static
+15:21:17 INFO shot_159 27:25.433-27:31.067 det=ai_video(42%) mostly_static
+15:21:18 INFO shot_160 27:31.067-27:31.700 det=live_action(45%) dynamic
+15:21:18 INFO shot_161 27:31.700-27:32.533 det=ai_video(48%) mostly_static
+15:21:19 INFO shot_162 27:32.533-27:33.433 det=ai_video(50%) dynamic
+15:21:19 INFO shot_163 27:33.433-27:36.667 det=ai_video(44%) mostly_static
+15:21:20 INFO shot_164 27:36.667-27:36.800 det=static_hold(91%) frozen
+15:21:21 INFO shot_165 27:36.800-27:53.800 det=ai_video(43%) mostly_static
+15:21:23 INFO shot_166 27:53.800-28:16.233 det=code_render(69%) mostly_static
+15:21:29 INFO shot_167 28:16.233-30:41.267 det=code_render(83%) mostly_static
+15:21:35 INFO shot_168 30:41.267-32:16.933 det=code_render(78%) mostly_static
+15:21:36 INFO shot_169 32:16.933-32:38.267 det=code_render(90%) mostly_static
+15:21:38 INFO shot_170 32:38.267-32:59.667 det=code_render(80%) dynamic
+15:21:40 INFO shot_171 32:59.667-33:07.900 det=code_render(69%) mostly_static
+15:21:42 INFO shot_172 33:07.900-33:25.800 det=code_render(71%) mostly_static
+15:21:43 INFO shot_173 33:25.800-33:36.967 det=code_render(73%) mostly_static
+15:21:46 INFO shot_174 33:36.967-34:13.067 det=code_render(62%) mostly_static
+15:21:49 INFO shot_175 34:13.067-34:26.433 det=code_render(63%) dynamic
+15:21:50 INFO shot_176 34:26.433-34:33.667 det=cg_3d(42%) dynamic
+15:21:51 INFO shot_177 34:33.667-34:38.267 det=code_render(57%) mostly_static
+15:21:53 INFO shot_178 34:38.267-34:58.900 det=code_render(56%) mostly_static
+15:21:54 INFO shot_179 34:58.900-35:05.067 det=code_render(69%) mostly_static
+15:21:56 INFO shot_180 35:05.067-35:10.367 det=code_render(73%) mostly_static
+15:21:57 INFO shot_181 35:10.367-35:14.167 det=ai_video(57%) dynamic
+15:21:59 INFO shot_182 35:14.167-35:15.633 det=code_render(67%) dynamic
+15:22:01 INFO shot_183 35:15.633-35:17.600 det=ai_video(61%) dynamic
+15:22:02 INFO shot_184 35:17.600-35:19.567 det=ai_video(47%) dynamic
+15:22:04 INFO shot_185 35:19.567-35:22.833 det=ai_video(59%) dynamic
+15:22:06 INFO shot_186 35:22.833-35:25.467 det=ai_video(39%) dynamic
+15:22:07 INFO shot_187 35:25.467-35:29.300 det=ai_video(35%) dynamic
+15:22:08 INFO shot_188 35:29.300-35:37.367 det=ai_video(71%) dynamic
+15:22:09 INFO shot_189 35:37.367-35:39.833 det=code_render(82%) frozen
+15:22:11 INFO shot_190 35:39.833-35:46.033 det=code_render(72%) dynamic
+15:22:11 INFO shot_191 35:46.033-35:54.500 det=ai_video(75%) dynamic
+15:22:13 INFO shot_192 35:54.500-35:58.900 det=code_render(73%) dynamic
+15:22:13 INFO shot_193 35:58.900-36:39.067 det=ai_video(83%) dynamic
+15:22:14 INFO shot_194 36:39.067-36:43.000 det=cg_3d(56%) dynamic
+15:22:16 INFO shot_195 36:43.000-36:48.067 det=cg_3d(71%) dynamic
+15:22:17 INFO shot_196 36:48.067-36:51.900 det=cg_3d(69%) dynamic
+15:22:17 INFO shot_197 36:51.900-36:59.900 det=ai_video(71%) dynamic
+15:22:20 INFO shot_198 36:59.900-37:19.867 det=code_render(73%) dynamic
+15:40:24 INFO rendered shots: scenes, full-size frames and the drawn layer (frames/)
+15:43:58 INFO done in 2072.8s -> /Users/zero-suminc./projects/zs-agent-business/marketing-engine/research/3b1b-style/out/ai-video
+{
+  "out": "out/ai-video",
+  "verdict": "Mixed production: code / template render 78% + AI-generated video 17% + 3D render 5% + live action 1% + static hold 0% + still image + pan/zoom 0%; overlays: styled text, text labels, static graphics, static sticker, subtitles, title (composited in code / an editor); real material used: UI screenshot (31.9s), live footage (own footage or a film / drama clip, confirm by looking) (12.2s), live footage (1.1s); audio: voice + 6 sound effects; packaging: 270 subtitle lines, styled text ×1, text labels ×664, stickers / GIFs ×2, 2 sound effects land on text / sticker pops",
+  "shots": 198,
+  "confidence": 0.634,
+  "vlm": "No VLM; live action / AI / 3D are told apart from pixel statistics only, so confidence is limited. An agent that can see images: run rea-video review, look at each shot and merge with apply-review; otherwise configure a VLM: set GEMINI_API_KEY to use Gemini directly; for another multimodal model (GPT-4o, Doubao, Qwen-VL...), set REA_VLM_BASE_URL, REA_VLM_API_KEY and REA_VLM_MODEL. Then rerun with --vlm",
+  "report": "out/ai-video/report.html"
+}
+EXIT=0

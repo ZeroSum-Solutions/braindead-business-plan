@@ -1,0 +1,198 @@
+{
+  "ai_generated": false,
+  "analyst": "analyst-v1.0.0",
+  "approval_ref": null,
+  "content_digest": "678b2e2558176cc090d839dbe32e146475238021d50ce0b5f766590bf08b3d8b",
+  "created_at": "2026-11-23T15:00:09Z",
+  "h1_ok": true,
+  "h2_cmd_ok": true,
+  "higgsfield": [],
+  "input_snapshot": {
+    "cutoff_at": "2026-11-23T15:00:09Z",
+    "dir": "input-snapshot",
+    "files": 15,
+    "record": "input-snapshot.json"
+  },
+  "inputs": [
+    {
+      "bytes": 0,
+      "path": "input-snapshot/data/metrics.jsonl",
+      "role": "source-rows",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "input-snapshot/data/posts.jsonl",
+      "role": "source-rows",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "input-snapshot/data/specs.jsonl",
+      "role": "source-rows",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 732640,
+      "path": "input-snapshot/data/scripts.jsonl",
+      "role": "source-rows",
+      "sha256": "b285651f84ef58d35b9dff695582c888caf0d33022a330a125b0b1fb12820810"
+    },
+    {
+      "bytes": 670236,
+      "path": "input-snapshot/data/judgements.jsonl",
+      "role": "source-rows",
+      "sha256": "bc13516a84155eb5b925c226099e17416430cafaa6eaca40723d0faba3572dcc"
+    },
+    {
+      "bytes": 1533,
+      "path": "input-snapshot/data/experiments.jsonl",
+      "role": "source-rows",
+      "sha256": "55e134f22322f12bc0a59f04ebb2fce0502cac01cf0b927bf68fa6431c79f503"
+    },
+    {
+      "bytes": 729,
+      "path": "input-snapshot/data/reviews.jsonl",
+      "role": "source-rows",
+      "sha256": "3ee869fe37fe9bc8180c2280e6ea997fe11c25ca991cc651ada5c071cf5b6452"
+    },
+    {
+      "bytes": 164160,
+      "path": "input-snapshot/data/_rehearsal/metrics.jsonl",
+      "role": "source-rows",
+      "sha256": "27f9da451f9ad978ea35112325243ecc33c7725b0fcd3084e1e8df2d89599db9"
+    },
+    {
+      "bytes": 17732,
+      "path": "input-snapshot/data/_rehearsal/posts.jsonl",
+      "role": "source-rows",
+      "sha256": "aefc1f4dfd580b42b1c9072569f3d7f7478ad722c558193dfaf94aa7a2262bec"
+    },
+    {
+      "bytes": 22856,
+      "path": "input-snapshot/data/_rehearsal/specs.jsonl",
+      "role": "source-rows",
+      "sha256": "f7bc9adbe1dca1ee55777d3ac294275553e5af3743e18ef675a05d0b30fec49c"
+    },
+    {
+      "bytes": 6526,
+      "path": "input-snapshot/data/_rehearsal/scripts.jsonl",
+      "role": "source-rows",
+      "sha256": "a904e47fcc12cfdc2765d51cf3bac31932186f357775d7df32b65de96170ff16"
+    },
+    {
+      "bytes": 0,
+      "path": "input-snapshot/data/renders.jsonl",
+      "role": "source-rows",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 17022,
+      "path": "input-snapshot/data/assets.jsonl",
+      "role": "source-rows",
+      "sha256": "44d203ef3b0b72554ecbc8cb72f46e4929b3f54ae6e8b4217b55e838326fce1f"
+    },
+    {
+      "bytes": 61532,
+      "path": "input-snapshot/data/aeo_checks.jsonl",
+      "role": "source-rows",
+      "sha256": "b53eda1f1fd842a5a0f0c2a94fd763e25f0670f680da774c91d268f45d135b54"
+    },
+    {
+      "bytes": 0,
+      "path": "input-snapshot/data/approvals.jsonl",
+      "role": "source-rows",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "internal_rehearsal": false,
+  "judge": null,
+  "models": [],
+  "outputs": [
+    {
+      "bytes": 252948,
+      "path": "dashboard.html",
+      "role": "learning-file",
+      "sha256": "a3e637f9b60fe70d04f8f0ffc07d0a3449c6adb27a64054a763e33c73419122e"
+    },
+    {
+      "bytes": 63416,
+      "path": "dashboard.json",
+      "role": "learning-file",
+      "sha256": "7a3d9c088468bbdf9430f2ee8ebf14933a912af566cd85442a66b34cb735abe6"
+    },
+    {
+      "bytes": 3498,
+      "path": "monday.md",
+      "role": "learning-file",
+      "sha256": "f33bb38b2ae126836c355a504be5c4b85add341d80994df4771c8bf7dc4d92e7"
+    },
+    {
+      "bytes": 4415,
+      "path": "review.facts.json",
+      "role": "learning-file",
+      "sha256": "57965f1b771ef3b4963ba8412f1cca029c75a71e32c355f8bee1fea20b6b7d58"
+    },
+    {
+      "bytes": 2125,
+      "path": "spotcheck.json",
+      "role": "learning-file",
+      "sha256": "d777a6c149f2b11d059613592d527e8c99476bd9aa54e260afbfbfef57a90d2c"
+    },
+    {
+      "bytes": 745,
+      "path": "rights.json",
+      "role": "learning-file",
+      "sha256": "6f081e921bbc74987dfdf58d31c1f3a5b7547d2c982daed4b4a3c8b4834c0b8a"
+    },
+    {
+      "bytes": 2413,
+      "path": "checks/H1.json",
+      "role": "learning-file",
+      "sha256": "f5b9b3b76d09cafac7137612f108e163a7a82b06b9fed85635f6c4349a9188a0"
+    },
+    {
+      "bytes": 3239,
+      "path": "checks/H2.json",
+      "role": "learning-file",
+      "sha256": "1106bdbf807ec2ec32f6500b8de027d1e231d77445608739099d8a73a216b693"
+    },
+    {
+      "bytes": 4594,
+      "path": "input-snapshot.json",
+      "role": "learning-file",
+      "sha256": "20a0bb9d85d825a064cd2e3911c0fa9b6d1ff40d9bc4a4b862d5d2fa13be30aa"
+    }
+  ],
+  "pipeline": "learn",
+  "prompt_versions": {
+    "analyst": "analyst-v1.0.0"
+  },
+  "qc": null,
+  "rights": {
+    "ai_disclosure": "none: every figure is computed by code; no model wrote a number",
+    "inputs": [
+      "data/metrics.jsonl",
+      "data/posts.jsonl",
+      "data/specs.jsonl",
+      "data/scripts.jsonl",
+      "data/judgements.jsonl",
+      "data/experiments.jsonl",
+      "data/reviews.jsonl",
+      "data/_rehearsal/metrics.jsonl",
+      "data/_rehearsal/posts.jsonl",
+      "data/_rehearsal/specs.jsonl",
+      "data/_rehearsal/scripts.jsonl",
+      "data/renders.jsonl",
+      "data/assets.jsonl",
+      "data/aeo_checks.jsonl",
+      "data/approvals.jsonl"
+    ],
+    "licence": "owned by ZeroSum Solutions",
+    "scope": "internal review only",
+    "source": "the engine's own live rows, the zs-business read-only export and AEO observations (no third-party material)"
+  },
+  "run_id": "learn-20261123T150008Z-2ad7c9",
+  "schema_version": 1,
+  "tools": {}
+}

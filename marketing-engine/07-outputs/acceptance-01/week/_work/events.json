@@ -2,60 +2,41 @@
   "events": [
     {
       "actor": "team",
-      "event_id": "evt_73cc1d1c898db01a450e",
+      "event_id": "evt_69a7bee26d88d915a183",
       "fact_ids": [
-        "D16"
+        "D05"
       ],
       "happened_on": "2026-11-17",
       "human": "",
       "links": [
         "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
       ],
-      "needs_footage": "Film the team at their desks saying the hook line, with a wall calendar or notes page showing 58 days.",
+      "needs_footage": "Film the team at a table sketching the one-stop shop idea on a whiteboard or paper, then explaining it in one sentence.",
       "pillar": "story",
       "privacy": "public",
-      "summary": "The team plans one short vertical video every day for 58 days. The first hook is 'Day 1 of 58: building a company that lets anyone build a business from nothing.' It makes no money promise.",
-      "viewer_learns": "A small team is committing to show its whole build in public, one day at a time, for 58 days."
+      "summary": "The team set its direction: a one-stop shop for starting a business and running it on AI, with a canvas attached for marketing, video and websites. It serves solo operators who sell online, whatever they sell.",
+      "viewer_learns": "The company aims to help one person start and run an online business with AI, from first idea onward."
     },
     {
       "actor": "team",
-      "event_id": "evt_4f6f9ff1e60372842f82",
+      "event_id": "evt_7d16e2d921898743c63a",
       "fact_ids": [
-        "D09",
-        "D36"
+        "D09"
       ],
       "happened_on": "2026-11-17",
       "human": "",
       "links": [
         "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
       ],
-      "needs_footage": "Film a whiteboard or paper timeline with the three dates, while one team member walks through it.",
+      "needs_footage": "Film a calendar or wall planner with Jan 14, Jan 15 to 27 and Jan 27 marked, while someone talks through the three steps.",
       "pillar": "story",
-      "privacy": "public",
-      "summary": "The team set the launch plan: on Jan 14 everything is built and soft-launched to friends and family. Jan 15 to 27 is for finding and fixing bugs. Jan 27 is the public go-live.",
-      "viewer_learns": "A launch can be planned in stages, with time to fix problems before the public sees it."
+      "privacy": "internal",
+      "summary": "The team set its launch plan. On Jan 14 everything is built and soft-launched to friends and family. From Jan 15 to Jan 27 the team finds and fixes bugs, and Jan 27 is the public go-live.",
+      "viewer_learns": "A real launch has a quiet test phase first, and these builders have put dates on every step."
     },
     {
       "actor": "team",
-      "event_id": "evt_f9202890f66a5c86dbbb",
-      "fact_ids": [
-        "D17",
-        "D25"
-      ],
-      "happened_on": "2026-11-17",
-      "human": "",
-      "links": [
-        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
-      ],
-      "needs_footage": "Film each person writing their five name ideas on paper, then all 15 laid out on a table.",
-      "pillar": "story",
-      "privacy": "public",
-      "summary": "The company name is not settled. Each person brings five name ideas to the Monday review on 2026-11-23, and the team picks one of the 15 that day.",
-      "viewer_learns": "Even the name of a new company is still open, and you can watch it get chosen."
-    },
-    {
-      "actor": "team",
-      "event_id": "evt_265aa43562923246f2a7",
+      "event_id": "evt_062926e445587508dbe1",
       "fact_ids": [
         "D24"
       ],
@@ -64,117 +45,15 @@
       "links": [
         "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
       ],
-      "needs_footage": "Film the team talking through the refund rule at a table, with the written rule on a laptop screen.",
+      "needs_footage": "Film someone writing 'no free trial, 14-day refund' on a sticky note and sticking it to a screen while explaining the choice.",
       "pillar": "decisions",
       "privacy": "internal",
-      "summary": "The team chose no free trial. Customers get a 14-day money-back promise with no questions asked, and if they take the refund their account data is deleted. The first month is charged at the normal tier rate.",
-      "viewer_learns": "A clear refund promise can replace a free trial, and the team explains why they picked it."
-    },
-    {
-      "actor": "team",
-      "event_id": "evt_8ec1d87f2667228d0b21",
-      "fact_ids": [
-        "D01",
-        "D11"
-      ],
-      "happened_on": "2026-11-17",
-      "human": "",
-      "links": [
-        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
-      ],
-      "needs_footage": "Film a screen recording of the canvas app open on a laptop while someone explains what changed.",
-      "pillar": "decisions",
-      "privacy": "internal",
-      "summary": "The team reversed an earlier call. The canvas was a private test app, never to be sold. Now it is part of the product and must stay light while helping a business market itself with websites, video and 3D.",
-      "viewer_learns": "Plans change fast when you build in public, and the team says so openly when it reverses a decision."
+      "summary": "The team decided against a free trial. Instead it promises a 14-day money-back guarantee with no questions asked, and on refund the account data is deleted. Rejected ideas: a free trial, a cheaper first month, a higher first month.",
+      "viewer_learns": "Founders weigh trade-offs openly: they chose a refund promise over a free trial and said what they rejected."
     },
     {
       "actor": "devin",
-      "event_id": "evt_02bb5e86fc13a8bfb98e",
-      "fact_ids": [
-        "D15",
-        "D30"
-      ],
-      "happened_on": "2026-11-17",
-      "human": "",
-      "links": [
-        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
-      ],
-      "needs_footage": "Film Devin at his desk explaining why ads wait, with the Monday check-in note visible on screen.",
-      "pillar": "decisions",
-      "privacy": "internal",
-      "summary": "Devin said yes to paid ads in principle, but they are on hold until the product is further along. The team checks in every Monday, with mid-December as a rough guess. Devin approves any daily cap before spending.",
-      "viewer_learns": "Saying yes to an idea does not mean doing it now; timing and a spending limit come first."
-    },
-    {
-      "actor": "team",
-      "event_id": "evt_1a373db48e2a7ff38c14",
-      "fact_ids": [
-        "D23"
-      ],
-      "happened_on": "2026-11-17",
-      "human": "",
-      "links": [
-        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
-      ],
-      "needs_footage": "Film the team at a table sorting sticky notes into two groups: free for testing and sold once checked.",
-      "pillar": "decisions",
-      "privacy": "internal",
-      "summary": "First clients for the build may be free, to see what breaks. Tools that are built and checked are always sold. The whole platform is sold only when it is ready. The aim is about 20 free testers at once.",
-      "viewer_learns": "Free early users and paid products can live side by side, with clear rules on which is which."
-    },
-    {
-      "actor": "team",
-      "event_id": "evt_2cad4b1532ae2a7c4ca6",
-      "fact_ids": [
-        "E01"
-      ],
-      "happened_on": "2026-11-19",
-      "human": "human: build record `marketing-engine/08-audit/reviews/P01-fixes.md` in the working tree (not pushed yet)",
-      "links": [],
-      "needs_footage": "Film the terminal showing the test run with 95 passing, with the list of 14 findings beside it.",
-      "pillar": "build",
-      "privacy": "public",
-      "summary": "A second AI model reviewed the first engine code. It found 14 problems, 8 of them blockers. We checked each against the code. All were real and all were fixed, and the engine's tests went to 95 passing.",
-      "viewer_learns": "A second reviewer catches problems the first pass misses, and every claim still gets checked."
-    },
-    {
-      "actor": "team",
-      "event_id": "evt_53c54a3a3f88714dc1c1",
-      "fact_ids": [
-        "E02"
-      ],
-      "happened_on": "2026-11-19",
-      "human": "human: build record `marketing-engine/07-outputs/acceptance-01/intel/digest.json` and `data/hooks.jsonl` in the working tree",
-      "links": [],
-      "needs_footage": "Film the saved list of titles and description lines scrolling on a laptop screen, with a short voice-over.",
-      "pillar": "build",
-      "privacy": "public",
-      "summary": "The intel step scanned public short-video channels for outliers: videos that beat their own channel's median upload. The first run found 59 outliers and saved 81 lines from them, as shapes to study, never to copy.",
-      "viewer_learns": "You can study what works on other channels without copying anyone."
-    },
-    {
-      "actor": "team",
-      "event_id": "evt_ad5f2b7f35badb1f153f",
-      "fact_ids": [
-        "P01",
-        "P03"
-      ],
-      "happened_on": "2026-11-19",
-      "human": "",
-      "links": [
-        "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/1",
-        "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/3"
-      ],
-      "needs_footage": "Film the two merged pull requests on screen, then the canvas panel that shows the outside references.",
-      "pillar": "build",
-      "privacy": "public",
-      "summary": "Two canvas pull requests merged on 2026-11-19. The first added connectors to two outside reference sites. The second fixed problems found when the first was audited.",
-      "viewer_learns": "Building means shipping a piece, auditing it, then fixing what the audit finds."
-    },
-    {
-      "actor": "team",
-      "event_id": "evt_080adf69b3f62bb79744",
+      "event_id": "evt_3fe0b3ccb0d17ca91885",
       "fact_ids": [
         "D04"
       ],
@@ -183,32 +62,150 @@
       "links": [
         "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
       ],
-      "needs_footage": "Film the team at the Monday review, then a daily check-in note written with done, next and stuck.",
-      "pillar": "human",
-      "privacy": "public",
-      "summary": "The team set its rhythm: a Monday cycle review and a daily written check-in on the board with done, next and stuck. Decisions are logged the same day. Tuesday meetings were rejected.",
-      "viewer_learns": "A three-person team keeps on track with one weekly review and a short daily note."
+      "needs_footage": "Film Devin crossing out the old cap numbers in a notebook or doc on screen and saying in one line why.",
+      "pillar": "decisions",
+      "privacy": "internal",
+      "summary": "The team removed its cap of 100 credits a day and 750 a cycle on an AI media tool. Devin said the cap was not realistic.",
+      "viewer_learns": "Rules written early can turn out wrong, and a good team removes them quickly when they do not fit real work."
     },
     {
       "actor": "team",
-      "event_id": "evt_a5f57b0c98ca24f876c8",
+      "event_id": "evt_8c31f0be13b9caeebda5",
       "fact_ids": [
-        "D18",
-        "D27"
+        "D11",
+        "D26"
       ],
       "happened_on": "2026-11-17",
       "human": "",
       "links": [
         "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
       ],
-      "needs_footage": "Film the three team members around a laptop planning scripts, with a phone propped up on a stack of books.",
+      "needs_footage": "Film the screen of the canvas work in progress while someone explains in one take why it moved from prototype to product.",
+      "pillar": "decisions",
+      "privacy": "public",
+      "summary": "The team reversed an earlier call: the canvas is now part of the product, not a private prototype. It should be lightweight and let a business market itself with websites, video and 3D.",
+      "viewer_learns": "Changing your mind on a big product call is normal, and these founders say so out loud."
+    },
+    {
+      "actor": "team",
+      "event_id": "evt_3b5cd6045ae43fb3ef64",
+      "fact_ids": [
+        "D32"
+      ],
+      "happened_on": "2026-11-17",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+      ],
+      "needs_footage": "Film a spreadsheet of recommended businesses scrolling on screen while someone explains the study-then-sell idea in one take.",
+      "pillar": "aeo",
+      "privacy": "internal",
+      "summary": "The team chose a method for picking a niche: build a data set of businesses that AI assistants recommend, study what they do, then sell to similar businesses that are not featured yet.",
+      "viewer_learns": "You can learn what AI assistants recommend by collecting the answers and looking for patterns, instead of guessing."
+    },
+    {
+      "actor": "team",
+      "event_id": "evt_1df987b81062a3b2b9a1",
+      "fact_ids": [
+        "P05",
+        "P07"
+      ],
+      "happened_on": "2026-11-19",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/5",
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/7"
+      ],
+      "needs_footage": "Screen-record the merged audit tool running on a page, and film the list of closed findings on screen.",
+      "pillar": "aeo",
+      "privacy": "public",
+      "summary": "On Nov 19 the team merged one tool that both audits and tracks AEO, then merged a fix that closed the findings of a second audit.",
+      "viewer_learns": "Building a tool is only half the job; the team audits its own work and fixes what the audit finds."
+    },
+    {
+      "actor": "team",
+      "event_id": "evt_220de57092caeb081ac1",
+      "fact_ids": [
+        "E01"
+      ],
+      "happened_on": "2026-11-19",
+      "human": "human: build record `marketing-engine/08-audit/reviews/P01-fixes.md` in the working tree (not pushed yet)",
+      "links": [],
+      "needs_footage": "Screen-record the list of 14 review findings and the test run ending at 95 passing, with a short voice-over.",
+      "pillar": "build",
+      "privacy": "public",
+      "summary": "A second AI model reviewed the first engine code and found 14 problems, 8 of them blockers. The team checked each one against the code. All were real and all were fixed, and the tests reached 95 passing.",
+      "viewer_learns": "A second reviewer caught real problems in AI-written code, and checking each finding before fixing it kept the work honest."
+    },
+    {
+      "actor": "team",
+      "event_id": "evt_6ad8e32aa2c6dd657143",
+      "fact_ids": [
+        "E02"
+      ],
+      "happened_on": "2026-11-19",
+      "human": "human: build record `marketing-engine/07-outputs/acceptance-01/intel/digest.json` and `data/hooks.jsonl` in the working tree",
+      "links": [],
+      "needs_footage": "Screen-record the scan output file listing outlier titles, scrolling slowly, while someone explains what an outlier means.",
+      "pillar": "build",
+      "privacy": "internal",
+      "summary": "The intel step scanned public short-video channels. An outlier is a video that outperformed its own channel's median upload. The first run found 81 outliers and saved 114 lines (81 titles and 33 first description lines) as shapes to study, never to copy.",
+      "viewer_learns": "The team studies the shape of videos that did well on a channel, and says plainly it does not copy them."
+    },
+    {
+      "actor": "team",
+      "event_id": "evt_ad965faba39138a3da7f",
+      "fact_ids": [
+        "P14",
+        "P15"
+      ],
+      "happened_on": "2026-11-21",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/14",
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/15"
+      ],
+      "needs_footage": "Screen-record the two merged pull requests on the repository page and scroll through the package list.",
+      "pillar": "build",
+      "privacy": "internal",
+      "summary": "On Nov 21 two pull requests for the marketing engine were merged: the full build in packages P01 to P13 with second-model reviews and fixes, then an editor with asked cuts.",
+      "viewer_learns": "A big build ships in small, reviewed pieces, and each piece gets merged only after a second look."
+    },
+    {
+      "actor": "team",
+      "event_id": "evt_78058d2b025e494f25d7",
+      "fact_ids": [
+        "D04"
+      ],
+      "happened_on": "2026-11-17",
+      "human": "",
+      "links": [
+        "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+      ],
+      "needs_footage": "Film the team board on a laptop with a done, next and stuck check-in being typed, plus a quick shot of the Monday meeting.",
       "pillar": "human",
       "privacy": "public",
-      "summary": "There is no director. The team builds scripts and the calendar together, then films together when they meet, starting Monday 2026-11-23. The look is no glam: builders at a computer.",
-      "viewer_learns": "You do not need a studio or a director to share your work; builders at a laptop are enough."
+      "summary": "The team set its rhythm: a Monday cycle review, a daily written check-in on the board covering done, next and stuck, and decisions logged the same day. Tuesday meetings were rejected.",
+      "viewer_learns": "A three-person team can run on one weekly meeting and a short daily written note instead of many calls."
     }
   ],
   "rejected": [
+    {
+      "raw": {
+        "actor": "team",
+        "fact_ids": [
+          "D16",
+          "D27"
+        ],
+        "happened_on": "2026-11-17",
+        "needs_footage": "Film someone at a computer saying 'Day 1 of 58: building a company that lets anyone build a business from nothing' in one take.",
+        "pillar": "story",
+        "privacy": "public",
+        "summary": "The team plans one short vertical video a day for 58 days. Devin prefers the hook 'Day 1 of 58'. The hook makes no revenue promise. The first post date is still open.",
+        "viewer_learns": "A small team is committing to show their whole build in public, every day, with no promise of money."
+      },
+      "why": "summary breaks a cut rule: rule 2: banned phrase 'revenue'"
+    },
     {
       "raw": {
         "actor": "team",
@@ -217,29 +214,29 @@
           "A02"
         ],
         "happened_on": "2026-11-19",
-        "needs_footage": "Film a phone or laptop screen as one category question is typed into an AI engine and the answer appears.",
+        "needs_footage": "Screen-record typing one of the category questions into an AI assistant and film the answer appearing, then show the 0 of 16 result.",
         "pillar": "aeo",
         "privacy": "public",
-        "summary": "On 2026-11-19 we asked six AI engines 16 questions a business owner would type, like the best studios in a city. Five engines named a real small-business site in 0 of 16 answers. One engine named it in 5 of 16.",
-        "viewer_learns": "Most AI engines did not recommend a small-business site at all in this test, so showing up is hard."
+        "summary": "On Nov 19 the team asked six AI engines 16 questions a business owner might type, like the best studios in a city. Five engines named a real small-business site in 0 of 16 answers; one named it in 5 of 16.",
+        "viewer_learns": "In this test, most AI engines did not recommend a real small-business site at all, so being found there is not automatic."
       },
       "why": "summary breaks a cut rule: rule 2: a result, ranking or time-to-result promise ('best')"
     },
     {
       "raw": {
-        "actor": "team",
+        "actor": "meagan",
         "fact_ids": [
-          "D32",
-          "P04"
+          "D28",
+          "D18"
         ],
-        "happened_on": "2026-11-19",
-        "needs_footage": "Film a spreadsheet of businesses scrolling on a laptop while a team member explains what they look for.",
-        "pillar": "aeo",
-        "privacy": "public",
-        "summary": "The team plans a data set of businesses that AI assistants recommend. They will study what the top ones do, then sell to similar businesses that are not featured yet. A research pull request for the data set merged on 2026-11-19.",
-        "viewer_learns": "You can learn how AI picks businesses by studying the ones it already recommends."
+        "happened_on": "2026-11-17",
+        "needs_footage": "Film the other two team members at their computers, with Meagan's desk or hands working off-camera, and no face shown.",
+        "pillar": "human",
+        "privacy": "sensitive",
+        "summary": "Meagan does not want to be a public face of the videos. Meagan may appear in the first or the last video, and the plan is no glam, builders at a computer.",
+        "viewer_learns": "A team can respect one person's wish to stay off camera and still show real work."
       },
-      "why": "summary breaks a cut rule: rule 2: a result, ranking or time-to-result promise ('top')"
+      "why": "privacy 'sensitive' is not allowed on a public video"
     }
   ]
 }

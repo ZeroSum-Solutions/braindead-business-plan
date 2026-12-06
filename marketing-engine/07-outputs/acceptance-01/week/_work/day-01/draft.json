@@ -4,79 +4,63 @@
     "day": 1,
     "ending_known": false,
     "ending_type": "question",
-    "event": "evt_73cc1d1c898db01a450e",
+    "event": "evt_69a7bee26d88d915a183",
     "evidence": [
       "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
     ],
     "format": "short",
     "pillar": "story",
-    "target_seconds": 35
+    "target_seconds": 40
   },
   "lint_rounds": [
     {
-      "errors": [
-        "S15: `## Cuts` puts Meagan in the picture on Day 1; she is on camera only on no video until she says yes to the first or the last one",
-        "S15: `## Shots` puts Meagan in the picture on Day 1; she is on camera only on no video until she says yes to the first or the last one"
-      ],
+      "errors": [],
       "round": 0
-    },
-    {
-      "errors": [
-        "S15: `## Cuts` puts Meagan in the picture on Day 1; she is on camera only on no video until she says yes to the first or the last one",
-        "S15: `## Shots` puts Meagan in the picture on Day 1; she is on camera only on no video until she says yes to the first or the last one"
-      ],
-      "round": 1
-    },
-    {
-      "errors": [
-        "S15: `## Cuts` puts Meagan in the picture on Day 1; she is on camera only on no video until she says yes to the first or the last one"
-      ],
-      "round": 2
     }
   ],
   "sections": {
-    "caption": "Three friends building a company in public, one video a day. Day 1 of 58.",
+    "caption": "Solo sellers need more than a website. Here is the direction we set.",
     "check_before_posting": [
-      "No person appears in any shot or cut: no face, hands, voice clip or reflection; Meagan is only named in speech.",
-      "No product, company, client or tester name is visible on the laptop screen, in the notebook or heard in the audio.",
-      "The screen line reads exactly 'Day 1 of 58: building a company that lets anyone build a business from nothing.' and no money promise appears anywhere.",
-      "Use ending A if the video posts on Monday 2026-11-23, ending B if it posts late or was reshot, and make the last on-screen text match the spoken question word for word."
+      "Pick ending A or B by what is true on posting day, and keep only that question in the voice and in the last on-screen text.",
+      "Confirm the canvas on screen shows no product name, client name or other business of a team member.",
+      "Confirm Alex is fine being named in speech.",
+      "Confirm the offer line still sounds like a plan, not a finished product."
     ],
-    "cuts": "0:00-0:07 close shot of the laptop screen showing the Day 1 of 58 line, under 'A daily record, not a launch.' and 'We're three friends building a company...'. 0:07-0:16 wide shot of the desk with the open laptop and a notebook, no people in frame, under 'We decided to build it in public...' and 'Fifty-eight sounded long...'. 0:16-0:24 close shot of the notebook page beside the laptop, no people in frame, under the two spoken lines about who is on camera. 0:24-0:33 close b-roll of the build code scrolling on the laptop screen, no people in frame, under 'For you, that means the whole build...' and 'For us, it means a video every day...'. 0:33-0:37 close shot of the laptop screen, under the ending question.",
+    "cuts": "0:00 close-up of the canvas on screen with hands typing at a laptop, under line 1 (hook text). 0:02 wide shot of the three friends at the Monday meeting table, under lines 2-3. 0:10 close-up of hands typing, under line 4 (date text). 0:12 close-up of the canvas on screen, slow scroll, under lines 5-6 (canvas text). 0:20 wide shot of the three friends at the table, under lines 7-9. 0:32 wide shot held, under the ending question (question text).",
     "endings": [
       {
         "label": "A",
-        "text": "Which part of the build do you most want to see?",
-        "when": "The first video goes out on Monday 2026-11-23 as planned."
+        "text": "If you sell online alone, which back-end job would you hand to AI first?",
+        "when": "We have started work on the back-end systems by the day the video posts."
       },
       {
         "label": "B",
-        "text": "We were late on day one, so which part of the build do you most want to see?",
-        "when": "The first video goes out late or has to be reshot."
+        "text": "If you sell online alone, which back-end job do you still do by hand?",
+        "when": "We have not started work on the back-end systems by the day the video posts."
       }
     ],
-    "first_line": "A daily record, not a launch.",
-    "onscreen_hook": "A daily record, not a launch.",
+    "first_line": "Solo sellers need back-end systems too.",
+    "onscreen_hook": "Solo sellers need back-end systems too.",
     "onscreen_text": [
-      "0:00 A daily record, not a launch",
-      "0:07 Day 1 of 58",
-      "0:16 First video and last video only",
-      "0:24 Plus a team video once a week",
-      "0:33 Which part of the build do you most want to see?"
+      "0:00 Solo sellers need back-end systems too.",
+      "0:10 Direction set 2026-11-17",
+      "0:12 Canvas attached: marketing, video, websites",
+      "0:32 If you sell online alone, which back-end job would you hand to AI first?",
+      "0:32 If you sell online alone, which back-end job do you still do by hand?"
     ],
-    "picture": "Close shot of a laptop screen showing the line 'Day 1 of 58: building a company that lets anyone build a business from nothing.'",
-    "script": "A daily record, not a launch. We're three friends building a company that lets anyone build a business from nothing. We decided to build it in public, one video a day, for 58 days. Fifty-eight sounded long when we said it out loud. Meagan doesn't want to be on camera. So she's only in the first video and the last. (beat) For you, that means the whole build, not just the good days. For us, it means a video every day, whatever the day looks like.",
+    "picture": "Close-up of the canvas on screen with hands typing at a laptop.",
+    "script": "Solo sellers need back-end systems too. We're three friends building a company in public, one video a day. It's a company that lets anyone build a business from nothing. Last Tuesday we set our direction. One place to start a business and run it on AI. It's for people who sell online on their own. We thought we'd have to pick one niche. Alex said an online shop has the same shape, whatever it sells. So we plan to offer the websites we already build, plus the back-end systems.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Vertical 9:16, steady, desk height, laptop screen readable; no people in frame.",
+      "framing": "Vertical, subject centered with room at the top for hook text; wide shots at table height, close-ups on the screen and hands.",
       "list": [
-        "Close shot of the laptop screen showing the Day 1 of 58 line",
-        "Wide shot of the desk with the open laptop and a notebook, no people in frame",
-        "Close shot of the notebook page beside the laptop, no people in frame",
-        "Close b-roll of the build code scrolling on the laptop screen, no people in frame",
-        "Close shot of the laptop screen to hold under the ending question"
+        "Close-up of the canvas on screen with hands typing at a laptop (first frame).",
+        "Wide shot of the three friends at the Monday meeting table, talking.",
+        "Close-up of hands typing, no client or product names visible.",
+        "Close-up of the canvas on screen, slow scroll through marketing, video and websites.",
+        "Wide shot of the three friends at the table, held for the ending question."
       ],
-      "location": "Wherever the team holds Monday's review, at the laptop."
+      "location": "The team's Monday meeting table with laptops and the canvas open on a screen."
     }
   }
 }

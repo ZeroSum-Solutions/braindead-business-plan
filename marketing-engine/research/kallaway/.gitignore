@@ -1,0 +1,28 @@
+# Third-party media, frames and stills: local only (public repo). Text analyses are tracked.
+*.mp4
+*.webm
+*.mkv
+*.m4a
+*.wav
+*.part
+*.log
+*.jpg
+*.png
+*.vtt
+media/
+top-videos/
+sources/frames/
+**/frames/
+**/shots/
+**/stems/
+**/sfx/
+**/packaging/
+breakdowns/_pilot-no-asr/
+# Collected through a signed-in session: local only
+accounts/linkedin.csv
+accounts/x.csv
+accounts/instagram.csv
+accounts/instagram-kallawaymarketing.csv
+# Raw yt-dlp metadata (holds the downloader IP and signed URLs) and the full third-party transcript
+*.info.json
+sources/joseph-transcript.txt
