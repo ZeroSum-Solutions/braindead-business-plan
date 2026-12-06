@@ -1,0 +1,3 @@
+merged 225/225 shots, 0 changed
+Verdict: Mixed production: screen recording / screenshot 44% + 2D animation 31% + live action 18% + film / TV footage 7% + code / template render 1%; overlays: animated sticker / GIF, styled text, text labels, static graphics, static sticker, subtitles, title (composited in code / an editor); real material used: UI screenshot (211.1s), live footage (85.1s), clip from a film / series (32.9s); audio: voice + 20 sound effects; packaging: 104 subtitle lines, styled text ×3, text labels ×70, stickers / GIFs ×11, 3 sound effects land on text / sticker pops
+VLM: claude reviewed 225/225 shots by eye; merged into the verdict

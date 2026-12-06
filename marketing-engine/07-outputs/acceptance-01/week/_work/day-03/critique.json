@@ -4,38 +4,34 @@
     "merged": {
       "accepted": [
         {
-          "applied_text": "Both notes carry the same date.",
-          "finding": "f3",
-          "from": "carbon"
+          "applied_text": "The review marked eight as problems that needed fixing first.",
+          "finding": "f2",
+          "from": "sol"
         },
         {
-          "applied_text": "It has to become lightweight.",
-          "finding": "f4",
-          "from": "carbon"
-        },
-        {
-          "applied_text": "Tomorrow, a Thanksgiving look at how we film. What do you think we film with?",
-          "finding": "f1",
-          "from": "carbon"
-        },
-        {
-          "applied_text": "Close shot of a cropped or filtered view showing only the 2026-11-17 dates and non-naming lines from both entries",
+          "applied_text": "Checking first meant we fixed real problems, not guesses.",
           "finding": "f5",
-          "from": "carbon"
+          "from": "sol"
         },
         {
-          "applied_text": "Screen capture of one working canvas action from start to finish, steady pace",
+          "applied_text": "One readable finding beside the code it points to, names and private details hidden",
           "finding": "f7",
           "from": "sol"
+        },
+        {
+          "applied_text": "0:22 The findings count with all 14 marked fixed, under the first half of line 7. 0:25 Test run climbing to 95 passing, under the rest of line 7.",
+          "finding": "f5",
+          "from": "carbon"
         }
       ],
-      "hook_change_refused": {
-        "text": "Our test app became part of the product.",
-        "why": "8 words (need 2 to 6)"
-      },
       "merged_by": "claude-opus-5-5",
-      "reason": "The hook, the unsupported reaction, the vague 'get light' and the name-exposing log shot are fixed, while the day's tomorrow ending is kept with its unsupported claims trimmed.",
+      "reason": "Cut the unsupported expectation, surprise and trust claims and the status-word explanation, made the screen shots readable and in order, and kept the hook, the facts and the day's tomorrow ending.",
       "rejected": [
+        {
+          "finding": "f3",
+          "from": "sol",
+          "reason": "the merge editor named this change but its words are not in the final script"
+        },
         {
           "finding": "f2",
           "from": "carbon",
@@ -44,37 +40,32 @@
         {
           "finding": "f1",
           "from": "sol",
-          "reason": "The overstatement is real and is fixed with carbon f2's wording, which keeps the hook's shape and matches the script line 'Now the canvas is part of the product'."
-        },
-        {
-          "finding": "f2",
-          "from": "sol",
-          "reason": "The house rules require this introduction on every day other than Day 1, and the editor may not add new evidence; the line stays unchanged."
+          "reason": "The hook is kept unless it says something the facts do not support; this is a clarity point only, and line 3 names the AI model and the code within seconds."
         },
         {
           "finding": "f3",
-          "from": "sol",
-          "reason": "The unsupported line is removed per carbon f3; the replacement 'That changed what we had to build' adds a claim of its own that the sheet does not state."
+          "from": "carbon",
+          "reason": "Same as sol f1: no unsupported claim in the hook, so the hook words stay; line 3 already says it is an AI model reviewing our code."
         },
         {
           "finding": "f4",
           "from": "sol",
-          "reason": "Same problem as carbon f4, which is applied; 'become lightweight' keeps the sense of a change that 'get light' carried."
-        },
-        {
-          "finding": "f5",
-          "from": "sol",
-          "reason": "The day's ending type is a tomorrow ending for a known next topic and must be kept; the unsupported 'No studio, no director' is cut instead, which also shortens the ending to fit."
+          "reason": "The 'no result' rule bans outcome claims like price, income, ranking or guarantee; 95 passing tests is a count of the work from the sheet's facts, like the 14 problems, and it closes the thread."
         },
         {
           "finding": "f6",
           "from": "sol",
-          "reason": "The date line is the spoken proof that matches the 0:13 on-screen text and the shared-date shot, and the fix asks for a canvas action the sheet does not name."
+          "reason": "The day's ending type is tomorrow's stakes and must be kept; a question swaps the type, and the tease names the plan's next video, which the rules allow as tomorrow's stakes."
         },
         {
-          "finding": "f8",
-          "from": "sol",
-          "reason": "The ending keeps its question, so the last on-screen text 'What do you think we film with?' already matches the spoken ending."
+          "finding": "f1",
+          "from": "carbon",
+          "reason": "Same as sol f6: the ending type for this day is tomorrow's stakes, so it cannot become a question; 'Tomorrow' opens a normal spoken sentence, not a label."
+        },
+        {
+          "finding": "f4",
+          "from": "carbon",
+          "reason": "The sheet plans screen capture only and checks that nobody appears on camera; putting a founder on camera is a new plan choice, and a 9:16 screen capture is a recording setting done in one session."
         }
       ]
     },
@@ -82,101 +73,85 @@
       "carbon": {
         "claims_checked": [
           {
-            "claim": "Our test app became the product.",
-            "supported_by": "none"
+            "claim": "A second model found 14 problems.",
+            "supported_by": "E01"
           },
           {
             "claim": "We're three friends building a company in public, one video a day.",
             "supported_by": "none"
           },
           {
-            "claim": "Our canvas started as a private app.",
-            "supported_by": "D01"
+            "claim": "That second AI model reviewed the first code for our engine.",
+            "supported_by": "E01"
           },
           {
-            "claim": "Study and testing only, never sold.",
-            "supported_by": "D01"
+            "claim": "Eight of the 14 were blockers, the kind that stop the work.",
+            "supported_by": "E01"
           },
           {
-            "claim": "Then, the same day, we reversed that.",
-            "supported_by": "D01, D11"
-          },
-          {
-            "claim": "Both notes carry the same date.",
-            "supported_by": "D01, D11"
-          },
-          {
-            "claim": "Decision log, 2026-11-17",
-            "supported_by": "D01, D11"
-          },
-          {
-            "claim": "Honestly, that surprised us.",
+            "claim": "Honestly, we figured a few would be wrong.",
             "supported_by": "none"
           },
           {
-            "claim": "Now the canvas is part of the product.",
-            "supported_by": "D11"
+            "claim": "So we checked each one against the code, one at a time.",
+            "supported_by": "E01"
           },
           {
-            "claim": "It has to get light.",
-            "supported_by": "D11"
+            "claim": "Every single one was real.",
+            "supported_by": "E01"
           },
           {
-            "claim": "And it has to do what a business needs to market itself.",
-            "supported_by": "D11"
-          },
-          {
-            "claim": "Websites, video and 3D, not only code for sites.",
-            "supported_by": "D11"
-          },
-          {
-            "claim": "We use it to market ourselves too.",
-            "supported_by": "D11"
-          },
-          {
-            "claim": "Tomorrow, a Thanksgiving look at how we film. No studio, no director.",
+            "claim": "That surprised us.",
             "supported_by": "none"
           },
           {
-            "claim": "We wrote down that our canvas would never be sold. The same day, we reversed it.",
-            "supported_by": "D01, D11"
+            "claim": "We fixed all 14, and the engine's tests went to 95 passing.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Review on 19 November (on-screen text).",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Tomorrow: how three people run on one meeting a week.",
+            "supported_by": "none"
           }
         ],
         "family": "google",
         "findings": [
           {
-            "fix": "Have you ever reversed a call the same day you wrote it down?",
+            "fix": "Would you trust an AI review without checking every line yourself?",
             "id": "f1",
-            "problem": "Violates two house rules: it is an unrelated tease at the end that breaks the single thread about the canvas decision, and it introduces claims not in FACTS ('how we film', 'No studio, no director'). Update the 0:33 on-screen text to match.",
-            "quote": "Tomorrow, a Thanksgiving look at how we film. No studio, no director. What do you think we film with?",
+            "problem": "Violates two house rules: it is an unrelated tease at the end (this video is about verifying AI code-review findings, not meeting cadence) and it introduces a factual claim ('one meeting a week') not present in FACTS. 'Tomorrow:' also reads like a spoken label.",
+            "quote": "Tomorrow: how three people run on one meeting a week.",
             "severity": "block"
           },
           {
-            "fix": "Our test app became part of the product.",
+            "fix": "We checked each one against the code, one at a time.\nEvery single one was real.",
             "id": "f2",
-            "problem": "Overstates D11, which says the canvas is part of the product rather than the entire product, and contradicts line 8 ('Now the canvas is part of the product.').",
-            "quote": "Our test app became the product.",
-            "severity": "warn"
+            "problem": "FACTS (E01) does not say the team expected some findings to be wrong or that they were surprised. Adding unstated expectations and reactions violates the rule that every fact comes from FACTS and puts claims in the speaker's mouth they may not be able to say as true.",
+            "quote": "Honestly, we figured a few would be wrong.\nSo we checked each one against the code, one at a time.\nEvery single one was real.\nThat surprised us.",
+            "severity": "block"
           },
           {
-            "fix": "Both notes carry the same date.",
+            "fix": "A second AI model found 14 problems in our first code.",
             "id": "f3",
-            "problem": "'Honestly, that surprised us.' is not supported by FACTS and reads as filler the speaker may not be able to say as true about a decision they made themselves.",
-            "quote": "Both notes carry the same date.\nHonestly, that surprised us.",
+            "problem": "For an everyday stranger in the first 3 seconds, 'a second model' is ambiguous (fashion, car, 3D, or AI) and '14 problems' lacks context until line 3 clarifies it is AI reviewing code.",
+            "quote": "A second model found 14 problems.",
             "severity": "warn"
           },
           {
-            "fix": "It has to become lightweight.",
+            "fix": "Location: At the team's desk; phone on a tripod for a founder talking to camera, cut with tight phone-readable screen recordings of the findings list and test run.",
             "id": "f4",
-            "problem": "'Get light' is vague to an everyday stranger (sounds like brightness or physical weight) and obscures D11's actual term ('lightweight').",
-            "quote": "It has to get light.",
+            "problem": "Forty seconds of scrolling text and a terminal gives an everyday stranger no human face to connect with, and vertical 9:16 4K desktop screen capture is not directly filmable on a phone in one session. House rules only restrict Meagan on camera, not the other two founders.",
+            "quote": "Location: At the team's computer, screen capture only.",
             "severity": "warn"
           },
           {
-            "fix": "3. Close shot of a cropped or filtered view showing only the 2026-11-17 dates and non-naming lines from both entries",
+            "fix": "0:22 Hold on the full list of 14 verified problems, under line 7. 0:25 Show the list with every item marked fixed, then cut to the test run climbing to 95 passing, under line 9.",
             "id": "f5",
-            "problem": "D01 and D11 are ten entries apart, and D01 contains multiple person and product names (Devin, Mish, Excalidraw, Higgsfield, HyperFrames, Kie, Savee, Rebrand, Paper), so filming both raw entries in one readable phone shot conflicts with the rule against showing product or person names.",
-            "quote": "3. Close shot of both log entries, the shared date 2026-11-17 in frame",
+            "problem": "Pacing mismatch: showing every item marked fixed at 0:22 spoils the resolution 3 seconds before line 9 ('We fixed all 14, and the engine's tests went to 95 passing.').",
+            "quote": "0:22 Hold on the full list, every item marked fixed, under lines 7 and 8.",
             "severity": "warn"
           }
         ],
@@ -186,127 +161,120 @@
       "sol": {
         "claims_checked": [
           {
-            "claim": "Our test app became the product.",
-            "supported_by": "none"
+            "claim": "A second model reviewed the first engine code and found 14 problems.",
+            "supported_by": "E01"
           },
           {
             "claim": "We're three friends building a company in public, one video a day.",
             "supported_by": "none"
           },
           {
-            "claim": "Our canvas started as a private app.",
-            "supported_by": "D01"
+            "claim": "Eight of the 14 problems were blockers.",
+            "supported_by": "E01"
           },
           {
-            "claim": "Study and testing only, never sold.",
-            "supported_by": "D01"
-          },
-          {
-            "claim": "Then, the same day, we reversed that.",
-            "supported_by": "D01, D11"
-          },
-          {
-            "claim": "Both notes carry the same date.",
-            "supported_by": "D01, D11"
-          },
-          {
-            "claim": "Honestly, that surprised us.",
+            "claim": "Blockers are the kind of problems that stop the work.",
             "supported_by": "none"
           },
           {
-            "claim": "Now the canvas is part of the product.",
-            "supported_by": "D11"
-          },
-          {
-            "claim": "It has to get light.",
-            "supported_by": "D11"
-          },
-          {
-            "claim": "And it has to do what a business needs to market itself.",
-            "supported_by": "D11"
-          },
-          {
-            "claim": "Websites, video and 3D, not only code for sites.",
-            "supported_by": "D11"
-          },
-          {
-            "claim": "We use it to market ourselves too.",
-            "supported_by": "D11"
-          },
-          {
-            "claim": "We wrote down that our canvas would never be sold. The same day, we reversed it.",
-            "supported_by": "D01, D11"
-          },
-          {
-            "claim": "Decision log, 2026-11-17",
-            "supported_by": "D01, D11"
-          },
-          {
-            "claim": "Tomorrow, a Thanksgiving look at how we film.",
+            "claim": "We figured a few findings would be wrong.",
             "supported_by": "none"
           },
           {
-            "claim": "No studio, no director.",
+            "claim": "We checked each finding against the code.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "We checked the findings one at a time.",
             "supported_by": "none"
+          },
+          {
+            "claim": "Every finding was real.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "That surprised us.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "All 14 problems were fixed.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "The engine's tests went to 95 passing.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Checking first meant we fixed real problems, not guesses.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Now we trust the code more.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "The review happened on 19 November.",
+            "supported_by": "E01"
+          },
+          {
+            "claim": "Three people run on one meeting a week, and tomorrow's video will explain how.",
+            "supported_by": "none"
+          },
+          {
+            "claim": "We checked every finding before fixing it.",
+            "supported_by": "E01"
           }
         ],
         "family": "openai",
         "findings": [
           {
-            "fix": "We wrote “never sold.” Then reversed it that day.",
+            "fix": "An AI review found 14 problems in our code.",
             "id": "f1",
-            "problem": "The hook skips the actual decision moment and overstates it. D11 makes the canvas part of the product; it does not establish that the app became the whole product or that implementation is complete. The on-screen hook repeats this overstatement.",
-            "quote": "Our test app became the product.",
+            "problem": "The hook starts on the review, but 'model' is unclear to a stranger and 'problems' gives no immediate context. The framing in line two meets the house requirement.",
+            "quote": "A second model found 14 problems.",
             "severity": "warn"
           },
           {
-            "fix": "We're three friends building a company in public, one video a day.",
+            "fix": "The review marked eight as problems that needed fixing first.",
             "id": "f2",
-            "problem": "This supplies the required early introduction, but neither fact verifies the people, relationship or posting schedule. The house rules require this introduction while also requiring every factual detail to come from the facts. Retain it only after adding supporting evidence.",
-            "quote": "We're three friends building a company in public, one video a day.",
+            "problem": "The count is supported. The explanation adds an unsupported consequence and keeps an internal status word without showing a concrete defect.",
+            "quote": "Eight of the 14 were blockers, the kind that stop the work.",
             "severity": "warn"
           },
           {
-            "fix": "That changed what we had to build.",
+            "fix": "We checked each finding against the code.\nEvery single one was real.",
             "id": "f3",
-            "problem": "Neither fact records anyone's reaction. The speaker cannot claim a shared feeling from this evidence.",
-            "quote": "Honestly, that surprised us.",
-            "severity": "warn"
+            "problem": "The facts support checking and confirmation. They do not establish the speakers' expectations, surprise, or a one-at-a-time process. Those reactions cannot be scripted as true from this evidence.",
+            "quote": "Honestly, we figured a few would be wrong.\nSo we checked each one against the code, one at a time.\nEvery single one was real.\nThat surprised us.",
+            "severity": "block"
           },
           {
-            "fix": "It has to be lightweight.",
+            "fix": "Then we fixed the problems we'd checked.",
             "id": "f4",
-            "problem": "A stranger may hear lighting or visual appearance. The developer needs the actual requirement: lightweight software.",
-            "quote": "It has to get light.",
-            "severity": "warn"
+            "problem": "The claim is supported, but 95 passing is a test result. The house rules explicitly prohibit results. The matching test footage and posting check also need revision.",
+            "quote": "We fixed all 14, and the engine's tests went to 95 passing.",
+            "severity": "block"
           },
           {
-            "fix": "How do we keep it lightweight with all that in it?",
+            "fix": "The review gave us findings. Checking the code confirmed them.",
             "id": "f5",
-            "problem": "The facts support neither the filming setup nor the promised next episode. The tease leaves the decision thread, and guessing equipment supplies little stake. The existing script plus ending is roughly 145 words, requiring about 250 words per minute in 35 seconds; the ending alone cannot fit naturally into the final five seconds.",
-            "quote": "Tomorrow, a Thanksgiving look at how we film. No studio, no director. What do you think we film with?",
+            "problem": "The increased trust is unsupported. This long recap also slows the ending; its assigned five-second window requires rushed delivery.",
+            "quote": "Checking first meant we fixed real problems, not guesses, and now we trust the code more.",
             "severity": "warn"
           },
           {
-            "fix": "The same day's second note reverses the first.",
+            "fix": "What would you check before trusting the code?",
             "id": "f6",
-            "problem": "These lines repeat the same proof. The developer sees requirements but no concrete work beyond an unspecified canvas recording. Use the saved time to show one identifiable action already available in the app.",
-            "quote": "Then, the same day, we reversed that.\nBoth notes carry the same date.",
-            "severity": "warn"
+            "problem": "Neither the meeting frequency nor tomorrow's subject is supported. The tease also leaves the code-review thread. Replace both spoken and on-screen versions.",
+            "quote": "Tomorrow: how three people run on one meeting a week.",
+            "severity": "block"
           },
           {
-            "fix": "Phone screen recording: show one working canvas action from start to finish. Before filming the laptop, prepare excerpts of both decision entries with names redacted and their shared date visible.",
+            "fix": "Show the findings count, then one readable finding beside the code change that fixes it. Hide names and private details.",
             "id": "f7",
-            "problem": "This is phone-filmable in one desk session, but too vague to demonstrate real work. The log shots also risk exposing names present in D01. Specify the action and prepare a truthful, redacted excerpt before filming.",
-            "quote": "Screen capture of the canvas in use, steady pace",
+            "problem": "Fourteen readable findings in one vertical phone frame conflicts with the large-text requirement. The repeated list shots also show little actual development work. A prepared document and code view are filmable in one capture session.",
+            "quote": "Full findings list with every item marked fixed",
             "severity": "warn"
-          },
-          {
-            "fix": "0:30 How do we keep it lightweight with all that in it?",
-            "id": "f8",
-            "problem": "This must change with the revised ending. The posting checklist also demands that the last on-screen text match the spoken ending, which it currently does not do in full.",
-            "quote": "0:33 What do you think we film with?",
-            "severity": "nit"
           }
         ],
         "model": "gpt-6.1-sol",
@@ -320,52 +288,56 @@
     "day": 3,
     "ending_known": true,
     "ending_type": "stakes",
-    "event": "evt_8ec1d87f2667228d0b21",
+    "event": "evt_220de57092caeb081ac1",
     "evidence": [
-      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+      "human: build record `marketing-engine/08-audit/reviews/P01-fixes.md` in the working tree (not pushed yet)"
     ],
     "format": "short",
-    "pillar": "decisions",
-    "target_seconds": 35
+    "pillar": "build",
+    "target_seconds": 40
   },
   "hook_change": null,
   "sections": {
-    "caption": "We wrote down that our canvas would never be sold. The same day, we reversed it.",
+    "caption": "A second model reviewed our first engine code and found 14 problems. We checked every one before we fixed it.",
     "check_before_posting": [
-      "The log entries on screen show no product, company or person names.",
-      "Both log dates on screen read 2026-11-17.",
-      "No shot or cut shows Meagan.",
-      "The spoken ending and the last on-screen text match the Ending wording."
+      "The findings list shows 14 problems and 8 blockers, and the test run ends at 95 passing.",
+      "No product, company, model, client or tester name is visible in the recordings.",
+      "The ending text on screen matches the spoken ending word for word.",
+      "Nobody appears on camera and no secrets or private details show in the recordings."
     ],
-    "cuts": "0:00 close shot of the decision log entry on a laptop screen, under 'Our test app became the product' and 'We're three friends building a company in public' | 0:07 builder at the laptop, canvas open on the screen, under 'Our canvas started as a private app' and 'Study and testing only, never sold' | 0:12 close shot of the two log entries with the same date in frame, under 'Then, the same day, we reversed that' and 'Both notes carry the same date' | 0:19 screen capture of the canvas in use, under 'Now the canvas is part of the product' and 'It has to become lightweight' | 0:23 screen capture of the canvas in use, slower pace, under 'And it has to do what a business needs' to 'We use it to market ourselves too' | 0:30 builder at the laptop, turning to the camera, under the ending",
+    "cuts": "0:00 Screen recording of the review findings list, first findings in view, with all 14 problems counted, under lines 1 and 2. 0:07 Slow scroll down the findings list, under line 3. 0:11 Scroll stops with the eight marked to fix first in view, under line 4. 0:15 One readable finding beside the code it points to, names and private details hidden, under lines 5 and 6. 0:22 The findings count with all 14 marked fixed, under the first half of line 7. 0:25 Test run climbing to 95 passing, under the rest of line 7. 0:29 Hold on the final test result, under line 8. 0:34 Back to the findings list with the ending text over it, under the ending.",
     "endings": [
       {
         "label": "",
-        "text": "Tomorrow, a Thanksgiving look at how we film. What do you think we film with?",
-        "when": "Always: the next topic is known."
+        "text": "Tomorrow: how three people run on one meeting a week.",
+        "when": ""
       }
     ],
-    "first_line": "Our test app became the product.",
-    "onscreen_hook": "Our test app became the product.",
+    "first_line": "A second model found 14 problems.",
+    "onscreen_hook": "A second model found 14 problems.",
     "onscreen_text": [
-      "0:03 Day 3",
-      "0:13 Decision log, 2026-11-17",
-      "0:33 What do you think we film with?"
+      "0:00 A second model found 14 problems",
+      "0:07 Review on 19 November",
+      "0:18 Real: 14 of 14",
+      "0:25 Engine test run",
+      "0:34 Tomorrow: how three people run on one meeting a week."
     ],
-    "picture": "Close shot of the decision log entry on a laptop screen.",
-    "script": "Our test app became the product. We're three friends building a company in public, one video a day. Our canvas started as a private app. Study and testing only, never sold. Then, the same day, we reversed that. Both notes carry the same date. Now the canvas is part of the product. It has to become lightweight. And it has to do what a business needs to market itself. Websites, video and 3D, not only code for sites. We use it to market ourselves too.",
+    "picture": "Screen recording of the review findings list, first findings in view, with all 14 problems counted.",
+    "script": "A second model found 14 problems. We're three friends building a company in public, one video a day. That second AI model reviewed the first code for our engine. The review marked eight as problems that needed fixing first. We checked each one against the code. Every single one was real. We fixed all 14, and the engine's tests went to 95 passing. Checking first meant we fixed real problems, not guesses. Tomorrow: how three people run on one meeting a week.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Vertical 9:16. Close on the laptop screen, then a medium shot of the builder at the laptop. Keep faces and names out of the log text.",
+      "framing": "Screen recording, full vertical frame, text large enough to read on a phone.",
       "list": [
-        "Close shot of the decision log entry on a laptop screen, the reversal line readable",
-        "Builder at the laptop, canvas open on the screen",
-        "Close shot of a cropped or filtered view showing only the 2026-11-17 dates and non-naming lines from both entries",
-        "Screen capture of one working canvas action from start to finish, steady pace",
-        "Screen capture of the canvas in use, slower pace, no product names visible",
-        "Builder at the laptop turning to the camera for the ending"
+        "Review findings list, first findings in view, with all 14 problems counted",
+        "Slow scroll down the findings list",
+        "Scroll stops with the eight marked to fix first in view",
+        "One readable finding beside the code it points to, names and private details hidden",
+        "The findings count with all 14 marked fixed",
+        "Test run climbing to 95 passing",
+        "Final test result held still for five seconds",
+        "Findings list again, held for the ending text"
       ],
-      "location": "The team's usual work desk, indoors, natural light."
+      "location": "At the team's computer, screen capture only."
     }
   }
 }

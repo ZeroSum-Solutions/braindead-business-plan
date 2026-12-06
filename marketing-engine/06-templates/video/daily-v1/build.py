@@ -89,7 +89,8 @@ def safe_out(out, force_dirs=()):
 
 # ---------- plan validation (nothing is written before this passes) ----------
 def catalog():
-    return set(mb.blocks(MOTION))
+    """The 9:16 blocks a daily plan may mount. The 16:9 footage blocks (mb.FOOTAGE) are not offered."""
+    return set(mb.portrait_blocks(MOTION))
 
 
 def block_schema(name):

@@ -1,0 +1,22 @@
+20:17:59 INFO video video.mp4 1080x1920 29.84fps 22.99s
+20:18:00 INFO detected 8 shots
+20:18:01 INFO separating stems (vocals / music) in the background
+20:18:01 INFO packaging layer: subtitle timeline, 花字, stickers
+[ WARN:0@63.601] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+20:19:02 INFO shot_001 00:00.000-00:03.251 det=ai_video(47%) dynamic
+20:19:03 INFO shot_002 00:03.251-00:05.932 det=ai_video(31%) dynamic
+20:19:04 INFO shot_003 00:05.932-00:06.736 det=screen_capture(34%) dynamic
+20:19:05 INFO shot_004 00:06.736-00:16.389 det=ai_video(39%) dynamic
+20:19:05 INFO shot_005 00:16.389-00:18.467 det=ai_video(62%) dynamic
+20:19:06 INFO shot_006 00:18.467-00:18.936 det=ai_video(46%) dynamic
+20:19:06 INFO shot_007 00:18.936-00:22.522 det=ai_video(47%) dynamic
+20:19:07 INFO shot_008 00:22.522-00:22.991 det=static_hold(78%) frozen
+20:19:12 INFO done in 73.9s -> /Users/zero-suminc./projects/zs-agent-business/marketing-engine/research/rourke-heath-shorts/photoshop-split/out/video
+{
+  "out": "out/video",
+  "verdict": "Mixed production: live action or AI, to confirm 83% + screen recording / screenshot 15% + static hold 2% (83% of the duration is live action or AI, to confirm: the platform transcode erased the noise evidence, needs a VLM pass or a human look at the frames); overlays: styled text, text labels, static graphics, subtitles, title (composited in code / an editor); real material used: screen recording (3.5s), UI screenshot (0.8s); audio: voice + music 130.8BPM (to confirm, leaning stock library music) + 4 sound effects; packaging: 8 subtitle lines, styled text ×5, title ×2, text labels ×65, 4 sound effects land on text / sticker pops",
+  "shots": 8,
+  "confidence": 0.302,
+  "vlm": "No VLM; live action / AI / 3D are told apart from pixel statistics only, so confidence is limited. An agent that can see images: run rea-video review, look at each shot and merge with apply-review; otherwise configure a VLM: set GEMINI_API_KEY to use Gemini directly; for another multimodal model (GPT-4o, Doubao, Qwen-VL...), set REA_VLM_BASE_URL, REA_VLM_API_KEY and REA_VLM_MODEL. Then rerun with --vlm",
+  "report": "out/video/report.html"
+}

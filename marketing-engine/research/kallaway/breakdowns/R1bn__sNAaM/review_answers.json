@@ -1,0 +1,2710 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-0.33",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame, leaning in, pointing at viewer",
+   "narrative": {
+    "role": "hook",
+    "point": "Open on a familiar film scene with a direct address"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "You know this"
+  },
+  {
+   "id": "shot_002",
+   "time": "0.33-0.92",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Oppenheimer Trinity test desert wide shot (film footage with edge-code stamp) above host",
+   "narrative": {
+    "role": "hook",
+    "point": "Name the scene"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "epic scene"
+  },
+  {
+   "id": "shot_003",
+   "time": "0.92-1.75",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Oppenheimer fireball explosion above host",
+   "narrative": {
+    "role": "hook",
+    "point": "Show the payoff image immediately"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "from Oppenheimer?"
+  },
+  {
+   "id": "shot_004",
+   "time": "1.75-3.04",
+   "label_probs": {
+    "live_action": 0.8,
+    "film_footage": 0.15,
+    "screen_capture": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Host on camera, with a press photo inserted bottom-left; real footage plus a still"
+   ],
+   "description": "Host with Christopher Nolan press photo inserted",
+   "narrative": {
+    "role": "context",
+    "point": "Name the director"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Christopher Nolan"
+  },
+  {
+   "id": "shot_005",
+   "time": "3.04-3.79",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Behind-the-scenes shot of Nolan and crew on set, orange light, above host",
+   "narrative": {
+    "role": "hook",
+    "point": "Claim: he wanted a real bomb"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "a real bomb"
+  },
+  {
+   "id": "shot_006",
+   "time": "3.79-4.80",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Desert test footage above host",
+   "narrative": {
+    "role": "hook",
+    "point": "Repeat claim over proof"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "a real bomb to film it."
+  },
+  {
+   "id": "shot_007",
+   "time": "4.80-5.76",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "info",
+    "point": "Give the reason (no CGI belief)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Because he"
+  },
+  {
+   "id": "shot_008",
+   "time": "5.76-6.46",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Two CGI creature stills (Davy Jones, zombie-like face) above host",
+   "narrative": {
+    "role": "info",
+    "point": "Visual for CGI"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "in CGI"
+  },
+  {
+   "id": "shot_009",
+   "time": "6.46-7.17",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Dwayne Johnson as Scorpion King CGI above host",
+   "narrative": {
+    "role": "info",
+    "point": "CGI example"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "7.17-8.09",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame, big gesture",
+   "narrative": {
+    "role": "turn",
+    "point": "Re-hook: here is what is crazy"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "But here's"
+  },
+  {
+   "id": "shot_011",
+   "time": "8.09-9.05",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Orange explosion fireball above host",
+   "narrative": {
+    "role": "info",
+    "point": "Frame the explosion as only 4th wildest"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "This explosion is like"
+  },
+  {
+   "id": "shot_012",
+   "time": "9.05-9.76",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Interstellar astronaut above host",
+   "narrative": {
+    "role": "proof",
+    "point": "Ranked list begins"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "4th on the list"
+  },
+  {
+   "id": "shot_013",
+   "time": "9.76-10.13",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Dark Knight Batpod chase above host",
+   "narrative": {
+    "role": "proof",
+    "point": "Next stunt"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "4th on the list"
+  },
+  {
+   "id": "shot_014",
+   "time": "10.13-11.39",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Batpod in tunnel above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "of the wildest"
+  },
+  {
+   "id": "shot_015",
+   "time": "11.39-11.93",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Joker leaning from truck above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "he's ever pulled."
+  },
+  {
+   "id": "shot_016",
+   "time": "11.93-12.93",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame, question to viewer",
+   "narrative": {
+    "role": "hook",
+    "point": "Rehook into Interstellar stunt as a question"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "You remember"
+  },
+  {
+   "id": "shot_017",
+   "time": "12.93-13.60",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Interstellar cornfield and drone above host",
+   "narrative": {
+    "role": "proof",
+    "point": "Stunt example 1: real corn"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "when Matthew McConaughey"
+  },
+  {
+   "id": "shot_018",
+   "time": "13.60-14.26",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "McConaughey driving in car above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "when Matthew McConaughey"
+  },
+  {
+   "id": "shot_019",
+   "time": "14.26-16.10",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Truck kicking up dust in cornfield above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "drives through"
+  },
+  {
+   "id": "shot_020",
+   "time": "16.10-17.27",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "turn",
+    "point": "Joke beat: fake corn does not sell"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Well fake corn"
+  },
+  {
+   "id": "shot_021",
+   "time": "17.27-17.93",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Green cornfield above host",
+   "narrative": {
+    "role": "info",
+    "point": "Money detail"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Nolan spent"
+  },
+  {
+   "id": "shot_022",
+   "time": "17.93-19.64",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Aerial of field with people planting above host",
+   "narrative": {
+    "role": "info",
+    "point": "Cost number $100,000"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "$100,000"
+  },
+  {
+   "id": "shot_023",
+   "time": "19.64-20.77",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Close planting footage above host",
+   "narrative": {
+    "role": "info",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "planting real corn"
+  },
+  {
+   "id": "shot_024",
+   "time": "20.77-22.02",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "info",
+    "point": "Scale number 500 acres"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "500 acres worth."
+  },
+  {
+   "id": "shot_025",
+   "time": "22.02-23.02",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Dirt road with helicopter above host",
+   "narrative": {
+    "role": "info",
+    "point": "Payoff of corn story"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "When the film"
+  },
+  {
+   "id": "shot_026",
+   "time": "23.02-24.40",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Harvester loading corn above host",
+   "narrative": {
+    "role": "info",
+    "point": "He sold the corn for profit"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "he harvested"
+  },
+  {
+   "id": "shot_027",
+   "time": "24.40-25.82",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Corn field POV above host",
+   "narrative": {
+    "role": "info",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "the remaining corn"
+  },
+  {
+   "id": "shot_028",
+   "time": "25.82-26.73",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "hook",
+    "point": "Rehook into Inception"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Or how about"
+  },
+  {
+   "id": "shot_029",
+   "time": "26.73-28.32",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Inception rotating hallway fight above host",
+   "narrative": {
+    "role": "proof",
+    "point": "Stunt example 2"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "when Joseph"
+  },
+  {
+   "id": "shot_030",
+   "time": "28.32-29.86",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Inception hallway fight above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "the bad guys"
+  },
+  {
+   "id": "shot_031",
+   "time": "29.86-30.53",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Inception hallway fight above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "It's one of the"
+  },
+  {
+   "id": "shot_032",
+   "time": "30.53-31.41",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Inception hallway fight above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "most epic scenes"
+  },
+  {
+   "id": "shot_033",
+   "time": "31.41-31.78",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Inception fight above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "in movie history."
+  },
+  {
+   "id": "shot_034",
+   "time": "31.78-32.62",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "turn",
+    "point": "Viewer-voice assumption: camera on a spindle"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "I thought"
+  },
+  {
+   "id": "shot_035",
+   "time": "32.62-33.99",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Crew with camera on a rig above host",
+   "narrative": {
+    "role": "info",
+    "point": "What viewers assume"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "camera"
+  },
+  {
+   "id": "shot_036",
+   "time": "33.99-35.16",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame, eyes up",
+   "narrative": {
+    "role": "turn",
+    "point": "Turns out reveal"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Turns out,"
+  },
+  {
+   "id": "shot_037",
+   "time": "35.16-35.74",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "White architectural model of the hallway above host",
+   "narrative": {
+    "role": "proof",
+    "point": "Real set built"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "the entire hallway"
+  },
+  {
+   "id": "shot_038",
+   "time": "35.74-37.24",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Scaffolding construction of the hallway above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "the entire hallway"
+  },
+  {
+   "id": "shot_039",
+   "time": "37.24-39.00",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Giant rotating centrifuge frame above host",
+   "narrative": {
+    "role": "proof",
+    "point": "Mechanism"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "rotating"
+  },
+  {
+   "id": "shot_040",
+   "time": "39.00-40.96",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Inception hotel hallway actors above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "the real actors"
+  },
+  {
+   "id": "shot_041",
+   "time": "40.96-41.62",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "info",
+    "point": "List more stunts"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "He actually"
+  },
+  {
+   "id": "shot_042",
+   "time": "41.62-43.25",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Dark Knight truck crash street above host",
+   "narrative": {
+    "role": "proof",
+    "point": "Stunt 3"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "crashed the truck"
+  },
+  {
+   "id": "shot_043",
+   "time": "43.25-45.00",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Tenet 747 plane explosion at airport above host",
+   "narrative": {
+    "role": "proof",
+    "point": "Stunt 4"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "He actually blew up"
+  },
+  {
+   "id": "shot_044",
+   "time": "45.00-46.13",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "info",
+    "point": "Summarize"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Every one"
+  },
+  {
+   "id": "shot_045",
+   "time": "46.13-46.51",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Joker as nurse in hospital above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "absolutely real."
+  },
+  {
+   "id": "shot_046",
+   "time": "46.51-46.84",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Large explosion above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "absolutely real."
+  },
+  {
+   "id": "shot_047",
+   "time": "46.84-47.21",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Dunkirk-style war scene above host",
+   "narrative": {
+    "role": "proof",
+    "point": ""
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "absolutely real."
+  },
+  {
+   "id": "shot_048",
+   "time": "47.21-48.76",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame",
+   "narrative": {
+    "role": "turn",
+    "point": "Final rehook: spookiest part"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "But here's"
+  },
+  {
+   "id": "shot_049",
+   "time": "48.76-51.26",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Top half is borrowed film, news or stock footage (recognizable movie scenes, press photos, production stills) stacked over the host on camera in the bottom half; no AI artifacts (stable faces, real texts and objects)"
+   ],
+   "description": "Nolan in dark interview above host",
+   "narrative": {
+    "role": "info",
+    "point": "Nolan quote reason"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "The real reason"
+  },
+  {
+   "id": "shot_050",
+   "time": "51.26-53.97",
+   "label_probs": {
+    "live_action": 0.93,
+    "avatar": 0.03,
+    "ai_video": 0.04
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame real person on camera in a home-studio setup (black cap and hoodie, shelves and warm lights behind), natural micro-movement and hand gestures; not an AI avatar or generated clip"
+   ],
+   "description": "Host full frame smiling",
+   "narrative": {
+    "role": "payoff",
+    "point": "Nolan says CGI does not feel threatening"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Kane Kallaway (host)",
+    "emotion": "animated, conversational",
+    "intensity": "mid",
+    "face": "eyes to camera, raised eyebrows, open-mouth emphasis",
+    "body": "hand gestures, slight lean in",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "He says it doesn't feel"
+  },
+  {
+   "id": "shot_051",
+   "time": "53.97-57.81",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame existing footage / news stock, no host; real explosion, real location; stable physics, no generative artifacts"
+   ],
+   "description": "Full-frame Dark Knight hospital demolition, Joker in nurse costume walking, no host",
+   "narrative": {
+    "role": "payoff",
+    "point": "Visual proof ending beat"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "And if you were wondering..."
+  },
+  {
+   "id": "shot_052",
+   "time": "57.81-59.89",
+   "label_probs": {
+    "film_footage": 0.62,
+    "live_action": 0.28,
+    "screen_capture": 0.05,
+    "ai_video": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Full-frame existing footage / news stock, no host; real explosion, real location; stable physics, no generative artifacts"
+   ],
+   "description": "Full-frame hospital explosion news-style still with caption box",
+   "narrative": {
+    "role": "payoff",
+    "point": "Closing fact card"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": "Christopher Nolan really blew up a hospital for this scene in The Dark Knight"
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "single locked front-on selfie-height setup, host centered; split-screen composite (b-roll top half, host bottom half) for most of the runtime",
+   "gear_guess": "phone or mirrorless on a stand"
+  },
+  "lighting": {
+   "lighting_overall": "soft warm front light with coloured practicals in the background"
+  },
+  "grade": {
+   "grade_overall": "warm, slightly contrasty, saturated yellow captions"
+  },
+  "editing": {
+   "editing": "fast cuts between full host and split b-roll roughly every sentence; yellow captions with orange outline and highlighted keywords"
+  },
+  "format": {
+   "format": "b-roll news-story explainer with on-camera host (not AI video, not avatar)"
+  }
+ },
+ "story": {
+  "summary": "On-camera b-roll explainer: Nolan refuses CGI, so he really blew things up; five stunts in a countdown ending on a hospital explosion. Hooks on a famous film scene plus a surprising director fact.",
+  "hook": "0.0-3.0s: host says \"You know this epic scene from Oppenheimer,\" over yellow caption, cut at 0.3s to Trinity test footage and at 0.9s to the fireball, then Nolan photo at 1.8s; promise is \"a real bomb\".",
+  "highlights": [
+   "0.3-3.8s: three film images in 3 s (test site, fireball, Nolan) so a new viewer knows the subject by 2 s",
+   "9-16s and 48s: \"but here's what's crazy / spookiest part\" rehooks promising a ranked list and a final reason",
+   "Every sentence gets a new film clip on the top half, so the picture changes ~every 1.2 s",
+   "54-60s: ends with 6 s of full-frame hospital explosion and an on-screen fact card, no CTA"
+  ]
+ },
+ "cast": {
+  "style": "real-footage split-screen explainer: movie/news clips on top, host on bottom, warm studio light, yellow outlined captions",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Kane Kallaway",
+    "kind": "person",
+    "look": "man in black baseball cap and black hoodie with small chest logo, home-studio background with shelves and warm LED light",
+    "role": "host / narrator on camera",
+    "voice": "fast, upbeat, conversational male voice",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "home studio",
+    "when": "n/a",
+    "look": "dark shelves, warm key light, shallow depth",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50
+    ]
+   }
+  ],
+  "props": []
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

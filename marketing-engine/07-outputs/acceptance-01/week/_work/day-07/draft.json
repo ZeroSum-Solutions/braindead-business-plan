@@ -2,15 +2,16 @@
   "front": {
     "date": "2026-11-29",
     "day": 7,
-    "ending_known": false,
+    "ending_known": true,
     "ending_type": "stakes",
-    "event": "evt_4f6f9ff1e60372842f82",
+    "event": "evt_1df987b81062a3b2b9a1",
     "evidence": [
-      "https://github.com/ZeroSum-Solutions/zs-agent-business/blob/main/meeting/decisions.md"
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/5",
+      "https://github.com/ZeroSum-Solutions/zs-agent-business/pull/7"
     ],
-    "format": "short",
-    "pillar": "story",
-    "target_seconds": 40
+    "format": "moment",
+    "pillar": "aeo",
+    "target_seconds": 12
   },
   "lint_rounds": [
     {
@@ -19,51 +20,40 @@
     }
   ],
   "sections": {
-    "caption": "We plan friends and family first, about two weeks of fixes, then the public.",
+    "caption": "We built a tool that audits and tracks AEO, then a second audit found problems in it. We fixed them on Nov 19.",
     "check_before_posting": [
-      "Jan 13, Jan 14, Jan 15 to 27 and Jan 27 still match the current launch plan; if a date moved, use ending B.",
-      "The calendar on screen shows only those dates and no product, company, client or tester name.",
-      "The last on-screen text matches the spoken question word for word.",
-      "Meagan is not on camera in this video."
+      "Pull request numbers 5 and 7 and the date Nov 19 on screen match the merged pages.",
+      "The screen shows no product name, client name or tester name.",
+      "The findings list on screen shows only closed items.",
+      "Tomorrow's video is the Monday recap of the marketing engine merges."
     ],
-    "cuts": "0:00 A builder at the laptop, pointing at a calendar on the screen (lines 1-2) | 0:07 Builder talking to camera at the laptop (lines 3-4) | 0:12 Close on the calendar, Jan 14 marked (line 5) | 0:15 Close on the calendar, Jan 13 marked (line 6) | 0:18 Close on the calendar, Jan 15 to 27 marked (line 7) | 0:22 Close on the calendar, Jan 27 marked (line 8) | 0:25 Builder talking to camera at the laptop (line 9) | 0:28 Builder to camera, holding still for the ending and question (ending)",
+    "cuts": "0:00 close-up of a laptop screen showing the merged pull request 5 page (under 'Our audit tool needed an audit.'); 0:02 slow push in on the same page (under 'We're three friends building a company in public, one video a day.'); 0:07 pull request 5 title fills the frame (under 'We merged a tool that audits and tracks AEO.'); 0:10 cut to the audit findings list, all marked closed (under 'A second audit found problems we missed.'); 0:13 pull request 7 merged page (under 'We fixed them.'); 0:14 hold on the pull request 7 page (under the ending).",
     "endings": [
       {
-        "label": "A",
-        "text": "Tomorrow: our Monday recap, and how three of us stay on track. Would you let friends test before the public?",
-        "when": "The launch dates are unchanged on the day this posts."
-      },
-      {
-        "label": "B",
-        "text": "A date moved. Tomorrow's recap says which, and how we stay on track. Would you let friends test before the public?",
-        "when": "A launch date has moved by the day this posts."
+        "label": "",
+        "text": "Do our marketing engine merges hold up tomorrow?",
+        "when": ""
       }
     ],
-    "first_line": "Soft launch first, public later.",
-    "onscreen_hook": "Soft launch first, public later.",
+    "first_line": "Our audit tool needed an audit.",
+    "onscreen_hook": "Our audit tool needed an audit.",
     "onscreen_text": [
-      "0:00 Soft launch first, public later",
-      "0:12 Jan 14: everything built",
-      "0:15 Jan 13: go or no-go",
-      "0:18 Jan 15-27: bug fixes",
-      "0:22 Jan 27: public go-live",
-      "0:31 Would you let friends test before the public?"
+      "0:07 Pull request 5, merged Nov 19",
+      "0:13 Pull request 7, merged the same day",
+      "0:14 Do our marketing engine merges hold up tomorrow?"
     ],
-    "picture": "A builder at the laptop, pointing at a calendar on the screen.",
-    "script": "Soft launch first, public later. We're three friends building a company in public, one video a day. Our first plan opened to the public on Jan 14. We doubted that, so we changed it. Now Jan 14 is friends and family only. The day before, we decide if we're ready. Then we get almost two weeks to find and fix bugs. Strangers get in on Jan 27. So you wait longer, and we fix things first.",
+    "picture": "Close-up of a laptop screen showing the merged pull request 5 page.",
+    "script": "Our audit tool needed an audit. We're three friends building a company in public, one video a day. We merged a tool that audits and tracks AEO. A second audit found problems we missed. (beat) We fixed them.",
     "shots": {
       "capture": "vertical 9:16, 4K, 30 fps",
-      "framing": "Vertical medium shot of the builder at the laptop, calendar readable on the screen.",
+      "framing": "Tight screen capture of a laptop, steady, no faces in frame.",
       "list": [
-        "A builder at the laptop, pointing at a calendar on the screen",
-        "Builder talking to camera at the laptop",
-        "Close on the calendar with Jan 14 marked",
-        "Close on the calendar with Jan 13 marked",
-        "Close on the calendar with Jan 15 to 27 marked",
-        "Close on the calendar with Jan 27 marked",
-        "Builder to camera, holding still for the closing question"
+        "Close-up of a laptop screen showing the merged pull request 5 page, slow push in.",
+        "Pull request 5 title filling the frame.",
+        "The audit findings list with every item marked closed.",
+        "The merged pull request 7 page, held steady for the ending."
       ],
-      "location": "The team's usual workspace, at the laptop, with the calendar open."
+      "location": "At the team's desk, screen filling the frame."
     }
   }
 }

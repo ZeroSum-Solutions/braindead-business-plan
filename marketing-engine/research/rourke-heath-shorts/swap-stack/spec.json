@@ -1,0 +1,24 @@
+{
+ "narration": {"type": "human", "note": "His own voice: in the bottom 'Original' panel he speaks with a clip-on mic and the AI panel above repeats the same mouth movements; from about 27 s he talks to camera in a rounded webcam card, mouth shapes change in sync (10 fps crop 29-31 s)."},
+ "story": {
+  "summary": "Before/after stack: an AI-swapped version of one handheld take plays on top and the 'Original' below, under a fixed two-line header; then a short webcam-card walkthrough of the tool.",
+  "hook": "0 s: header 'Higgsfield GENJUTSU / Infinite Content Era' over two stacked panels: top a woman holding a glowing green jar in a kitchen, bottom 'Original' of him holding a plain glass jar in the same kitchen. The payoff (the swap) is visible on frame 1, no title card.",
+  "highlights": ["0-26.6 s the whole proof is one continuous original take; only the AI panel changes character and location every 3-8 s (woman, suited man, office, fur-coat viking, phone close-up)", "5.2-5.7 s the swap is marked by a neon-green glow over the subject before the new character appears", "27-35 s webcam card plus blurred, enlarged UI cards for the how-to: no full screen recording", "35-39 s 'Change character' / 'Change location' wipe comparison with a yellow wipe line as the closing proof"]
+ },
+ "aspects": {"camera": {"setups": "Original: handheld/selfie take walking through a house with a clip-on mic; tutorial: fixed front camera in a rounded card", "gear_guess": "Phone front camera"}, "lighting": {"lighting_overall": "Available daylight in a bright house"}, "grade": {"grade_overall": "Natural; AI panel follows the original's light"}, "editing": {"editing": "Stacked comparison with persistent header, then webcam card under UI cards; few hard cuts"}, "format": {"format": "Vertical 9:16 AI-tool demo, 39.3 s"}},
+ "cast_style": "Photoreal AI video-to-video swaps over phone footage, black frame, white/green sans header.",
+ "shots": {
+  "shot_001": {"p": {"ai_video": 0.75, "live_action": 0.25}, "src": "photo", "role": "hook", "point": "Show the swap result next to the original on frame 1",
+   "ev": ["Top panel: same pose and room as the bottom 'Original' panel but a different person and props (woman, green glowing jar, protein tub)", "Bottom panel: real handheld phone footage labelled 'Original'", "Neon-green glow on the subject at 5.2-5.7 s marks the switch to a suited man"],
+   "desc": "Stacked comparison under the 'Higgsfield GENJUTSU / Infinite Content Era' header: AI version on top (woman in kitchen, then suited man), original take below.",
+   "perf": {"who": "Rourke Heath (original) and AI characters", "emotion": "excited", "intensity": "mid", "face": "talks to the lens, eyebrows up", "body": "holds up a jar, gestures with both hands", "voice": "", "key": true, "en": "holds a jar up to the lens, then gestures with both hands while talking"}},
+  "shot_002": {"p": {"ai_video": 0.75, "live_action": 0.25}, "src": "photo", "role": "proof", "point": "Same take, new character and new location",
+   "ev": ["Top panel: suited man in a busy open-plan office while the bottom original stays in the living room", "Motion and framing match the original frame by frame"], "desc": "AI panel moves the suited character into a crowded trading-floor office; original take below continues."},
+  "shot_003": {"p": {"ai_video": 0.75, "live_action": 0.25}, "src": "photo", "role": "proof", "point": "Keep stacking swaps to show range",
+   "ev": ["Top: bearded man in a fur coat, then a close-up with a phone; bottom original follows the same moves"], "desc": "Further swaps: fur-coat character in the same room, then a phone-to-lens close-up mirrored from the original."},
+  "shot_004": {"p": {"screen_capture": 0.6, "code_render": 0.4}, "src": "screenshot", "role": "info", "point": "Show the tool steps",
+   "ev": ["Higgsfield GENJUTSU UI panel with 'Any motion is yours', upload slots and a yellow Generate button", "Panels sit on a blurred copy of the UI; outfit reference grid; cursor clicks Generate"], "desc": "Rounded webcam card at the bottom, tool UI panels scaled up above on a blurred background; cursor clicks Generate."},
+  "shot_005": {"p": {"ai_video": 0.6, "code_render": 0.4}, "src": "photo", "role": "payoff", "point": "Closing wipe comparison names the two features",
+   "ev": ["'Change character' then 'Change location' label with a yellow vertical wipe line sliding across the clip"], "desc": "Wipe before/after of the original and AI version with yellow wipe bar and two-word labels, webcam card below."}
+ }
+}

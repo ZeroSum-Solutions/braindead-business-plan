@@ -1,0 +1,9 @@
+corrected 3 shots and saved to memory
+Verdict: Mixed production: live action or AI, to confirm 52% + AI-generated video 48% (52% of the duration is live action or AI, to confirm: the platform transcode erased the noise evidence, needs a VLM pass or a human look at the frames); overlays: text labels, static graphics, subtitles, title (composited in code / an editor); audio: voice + 12 sound effects; packaging: 6 subtitle lines, text labels ×466, 9 sound effects land on text / sticker pops
+corrected 2 shots: shot_004 ai_video→screen_capture, shot_006 ai_video→screen_capture and saved to memory
+Verdict: Mixed production: AI-generated video 60% + screen recording / screenshot 40%; overlays: text labels, subtitles, title (composited in code / an editor); real material used: screen recording (20.9s), UI screenshot (18.8s); audio: voice + 16 sound effects; packaging: 6 subtitle lines, text labels ×392, 9 sound effects land on text / sticker pops
+corrected 2 shots: shot_005 ai_video→code_render, shot_007 ai_video→code_render and saved to memory
+Verdict: Mixed production: AI-generated video 48% + screen recording / screenshot 40% + code / template render 12%; overlays: text labels, subtitles, title (composited in code / an editor); real material used: screen recording (23.4s), UI screenshot (18.8s); audio: voice + 17 sound effects; packaging: 6 subtitle lines, text labels ×328, 6 sound effects land on text / sticker pops
+merged 7/7 shots, 0 changed
+Verdict: Mixed production: AI-generated video 48% + screen recording / screenshot 40% + code / template render 12%; overlays: text labels, subtitles, title (composited in code / an editor); real material used: UI screenshot (20.9s), screen recording (2.5s); audio: voice + 17 sound effects; packaging: 6 subtitle lines, text labels ×328, 6 sound effects land on text / sticker pops
+VLM: claude reviewed 7/7 shots by eye; merged into the verdict

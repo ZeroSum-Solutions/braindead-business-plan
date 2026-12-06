@@ -15,6 +15,14 @@ from verify import checklib, daylib
 M = "06-templates/motion"
 EXPECT = ["checklist-reveal", "counter", "day-label", "end-question", "hook-title", "lower-third",
           "name-reveal", "quote-card", "screen-frame-zoom", "split-compare", "timeline", "word-caption"]
+# 16:9 footage blocks (Ben Marriott study, 2026-11-28): audited like every block (reference, motion scan, mb lint, hyperframes
+# check, brand sync, rebrand and saved-PNG freshness at their own 1920x1080 size) but not part of the twelve-block 9:16 pack,
+# the daily 9:16 plan or the panel. mb holds the same list (FOOTAGE in _tools/mb); this check asserts the two agree.
+FOOTAGE = ["match-push", "presenter-split"]
+CANVAS = {**{n: (1080, 1920) for n in EXPECT}, **{n: (1920, 1080) for n in FOOTAGE}}
+# Block variants with their own saved frames: presenter-split layout=tall renders 1080x1920 as tall-frame-NNN.png (mb VARIANTS).
+TALL = {"presenter-split": ("tall", (1080, 1920), "tall-frame")}
+FPS = 30   # the footage blocks cut on a 30 fps grid: they declare it and mb's host must mount them at 30 fps on a whole frame
 MB = f"{M}/_tools/mb"
 HF = "hyperframes@0.9.70"
 RESERVED = re.compile(r"(^|\.)(example\.(com|net|org)|invalid|test|example|localhost|local)$", re.I)
@@ -75,8 +83,81 @@ def block_vars(text):
     return v if isinstance(v, list) else None
 
 
+def exact(v):
+    from fractions import Fraction
+    return Fraction(v) if isinstance(v, int) else Fraction(repr(v))
+
+
+def show(v):
+    """A short, safe text for a value in an error (str() of an int over 4300 digits raises)."""
+    if isinstance(v, int) and not isinstance(v, bool) and v.bit_length() > 100:
+        return f"<{'-' if v < 0 else ''}integer of {v.bit_length()} bits>"
+    return repr(v)[:80]
+
+
+def step_errs(where, p):
+    """The schema's own multipleOf, judged whatever the property's type or default: a number strictly above 0 (0 would divide by zero)."""
+    if "multipleOf" not in p:
+        return []
+    m = p["multipleOf"]
+    if not (isinstance(m, int) and not isinstance(m, bool) or isinstance(m, float) and math.isfinite(m)) or exact(m) <= 0:
+        return [f"{where}: the schema's multipleOf {show(m)} must be a number above 0"]
+    return []
+
+
+class _Tags(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.tags = []
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append(attrs)
+
+    handle_startendtag = handle_starttag
+
+
+def live_attrs(text, tag_id):
+    """name -> value of the first live start tag whose id is exactly `tag_id` (None when there is none). Names match exactly
+    (`x-data-fps` is not `data-fps`), a commented-out tag is not live, quoting and attribute order do not matter, and the
+    first of a repeated attribute wins, as in a browser."""
+    p = _Tags()
+    p.feed(text)
+    p.close()
+    for attrs in p.tags:
+        d = dict(reversed(attrs))
+        if d.get("id") == tag_id:
+            return d
+    return None
+
+
+def value_errs(where, p, v):
+    """A default against its own schema property, judged here (type, enum, range, exact step, length, full-string pattern)."""
+    isnum = isinstance(v, int) and not isinstance(v, bool) or isinstance(v, float) and math.isfinite(v)
+    typ = p.get("type")
+    ok = {"string": isinstance(v, str), "number": isnum, "integer": isnum and exact(v).denominator == 1,
+          "boolean": isinstance(v, bool)}.get(typ, True)
+    if not ok:
+        return [f"{where}: default {show(v)} is not a {typ}"]
+    e = step_errs(where, p)
+    if "enum" in p and v not in p["enum"]:
+        e.append(f"{where}: default {show(v)} not in enum")
+    if isnum:
+        if "minimum" in p and exact(v) < exact(p["minimum"]) or "maximum" in p and exact(v) > exact(p["maximum"]):
+            e.append(f"{where}: default {show(v)} outside [{p.get('minimum')}, {p.get('maximum')}]")
+        if "multipleOf" in p and not step_errs(where, p):
+            if (exact(v) / exact(p["multipleOf"])).denominator != 1:
+                e.append(f"{where}: default {show(v)} not a multiple of {show(p['multipleOf'])}")
+    if isinstance(v, str):
+        if not p.get("minLength", 0) <= len(v) <= p.get("maxLength", 10 ** 9):
+            e.append(f"{where}: default length {len(v)} outside the schema's length bounds")
+        if "pattern" in p and not re.fullmatch(p["pattern"], v):
+            e.append(f"{where}: default {v[:60]!r} does not match {p['pattern']}")
+    return e
+
+
 def direct_validate(ctx, root, names):
-    """Block variables agree with params.schema.json (same ids, same defaults), the brand regions exist, the frame set is complete."""
+    """Block variables agree with params.schema.json (same ids, same defaults), each default meets the schema's own
+    constraints, and the brand regions exist."""
     errs = []
     for n in names:
         t = (root / n / "block.html").read_text()
@@ -94,6 +175,13 @@ def direct_validate(ctx, root, names):
         for v in vs:
             if props.get(v.get("id"), {}).get("default") != v.get("default"):
                 errs.append(f"{n}: default of {v.get('id')} differs between block.html and the schema")
+            if v.get("id") in props and "default" in v:
+                errs += value_errs(f"{n}.{v.get('id')} (block.html)", props[v["id"]], v["default"])
+        for k, prop in props.items():
+            if isinstance(prop, dict) and "default" in prop:
+                errs += value_errs(f"{n}.{k} (schema)", prop, prop["default"])
+            elif isinstance(prop, dict):
+                errs += step_errs(f"{n}.{k} (schema)", prop)   # no default to judge, but the keyword itself is still checked
         for tag in ("brand", "brand-js"):
             if f"/*{tag}:begin*/" not in t or f"/*{tag}:end*/" not in t:
                 errs.append(f"{n}: no {tag} region")
@@ -159,20 +247,49 @@ def psnr(ctx, a, b):
     return float("inf") if m.group(1) == "inf" else float(m.group(1))
 
 
-def snap_pair(ctx, mb_root, brand_path, name, work, tag, vars_at):
-    """Stage one block from `mb_root` (scratch copy) and snapshot it with hyperframes directly; returns {time: png path} or None."""
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
+
+def snapshot_frames(cmd, times, out, fps=FPS):
+    """The PNGs of one `hyperframes snapshot --json` run, in the order requested, or None. The CLI's own `frames` list is read by
+    index (frame i is request i, whatever the file names say): the run must have succeeded and printed {"ok": true, "frames": [...]},
+    with one frame per request, each reported time within half a frame of its request, each a distinct existing file inside `out`."""
+    if not cmd.ok:
+        return None
+    try:
+        doc = cmd.json()
+        frames = doc.get("frames") if isinstance(doc, dict) and doc.get("ok") is True else None
+        if not isinstance(frames, list) or len(frames) != len(times):
+            return None
+        root, picked, seen = out.resolve(), [], set()
+        for t, fr in zip(times, frames):
+            ft = fr.get("time") if isinstance(fr, dict) else None
+            path = fr.get("path") if isinstance(fr, dict) else None
+            if not number(t) or not number(ft) or abs(exact(ft) - exact(t)) > exact(0.5 / fps) + exact(1e-9):
+                return None
+            if not isinstance(path, str) or not path or path in picked:
+                return None
+            f = Path(path).resolve()
+            if f in seen or not f.is_file() or not f.is_relative_to(root) or f.read_bytes()[:8] != PNG_SIGNATURE:
+                return None   # a path alias of a frame already taken, or not a PNG
+            seen.add(f)
+            picked.append(path)
+        return [Path(p) for p in picked]
+    except (ValueError, OSError, RuntimeError, OverflowError):
+        return None
+
+
+def snap_pair(ctx, mb_root, brand_path, name, work, tag, vars_at, extra=()):
+    """Stage one block from `mb_root` (scratch copy) and snapshot it with hyperframes directly; returns the PNGs in request order or None.
+    extra: more `mb stage` arguments (e.g. --variant tall). Nothing is snapshotted when the stage failed."""
     stage = work / f"stage-{tag}"
-    c = scratch_sh(ctx, work, [str(ctx.path(MB)), "stage", "--root", str(mb_root), "--stage", str(stage), "--brand", brand_path, "--only", name], timeout=120)
+    c = scratch_sh(ctx, work, [str(ctx.path(MB)), "stage", "--root", str(mb_root), "--stage", str(stage), "--brand", brand_path, "--only", name, *extra], timeout=120)
+    if not c.ok:
+        return None
     out = work / f"snap-{tag}-{name}"
     ts = ",".join(str(t) for t in vars_at)
     r = scratch_sh(ctx, work, ["npx", "--yes", HF, "snapshot", str(stage / name), "--at", ts, "--no-end", "-o", str(out), "--json"], timeout=300)
-    pngs = sorted(p for p in out.glob("*.png") if not p.name.startswith("contact")) if out.is_dir() else []
-
-    def key(p):
-        m = re.search(r"([\d.]+)s", p.name)
-        return float(m.group(1)) if m else 0
-    pngs.sort(key=key)
-    return pngs if c.ok and r.ok and len(pngs) == len(vars_at) else None
+    return snapshot_frames(r, list(vars_at), out)
 
 
 def direct_rebrand(ctx, root, names, brand):
@@ -181,7 +298,7 @@ def direct_rebrand(ctx, root, names, brand):
     fails, note = [], []
     try:
         base, chg = work / "base" / "motion", work / "chg" / "motion"
-        ign = shutil.ignore_patterns("frame-*.png", "contact-sheet.png", "_reports", "_tests", "__pycache__")
+        ign = shutil.ignore_patterns("frame-*.png", "tall-*.png", "demo*.mp4", "contact-sheet.png", "_reports", "_tests", "__pycache__")
         shutil.copytree(root, base, symlinks=False, ignore=ign)
         shutil.copytree(root, chg, symlinks=False, ignore=ign)
         old = str((brand.get("color") or {}).get("accent", "")).lower()
@@ -203,13 +320,35 @@ def direct_rebrand(ctx, root, names, brand):
             a = snap_pair(ctx, base, brand_path, n, work, "a", at)
             b = snap_pair(ctx, chg, changed_path, n, work, "b", at)
             c = snap_pair(ctx, base, brand_path, n, work, "c", at)
-            return n, a, b, c
+            v = ("--variant", TALL[n][0]) if n in TALL else None
+            t = snap_pair(ctx, base, brand_path, n, work, "t", at, v) if v else None
+            tb = snap_pair(ctx, chg, changed_path, n, work, "tb", at, v) if v else None   # the variant with the accent changed
+            tc = snap_pair(ctx, base, brand_path, n, work, "tc", at, v) if v else None    # its control
+            return n, a, b, c, (t, tb, tc)
 
         with ThreadPoolExecutor(4) as ex:
-            for n, a, b, c in ex.map(one, names):
-                res[n] = (a, b, c)
+            for n, a, b, c, t in ex.map(one, names):
+                res[n] = (a, b, c, t)
         for n in names:
-            a, b, c = res[n]
+            a, b, c, tv = res[n]
+            if n in TALL:   # the tall variant gets the whole rebrand comparison too: changed, control, and its saved frames
+                t, tb, tc = tv
+                if not (t and tb and tc):
+                    fails.append(f"{n}: the {TALL[n][0]} variant render failed")
+                else:
+                    tchg, tctl = [psnr(ctx, x, y) for x, y in zip(t, tb)], [psnr(ctx, x, y) for x, y in zip(t, tc)]
+                    if None in tchg or None in tctl:
+                        fails.append(f"{n}: a {TALL[n][0]} variant frame compare failed")
+                    else:
+                        if not any(tchg[i] < 60 for i in (2, 4)):
+                            fails.append(f"{n}: changing the accent changed no {TALL[n][0]} variant frame (psnr {tchg})")
+                        if not all(x == float("inf") for x in tctl):
+                            fails.append(f"{n}: the {TALL[n][0]} variant control render differs from its baseline (psnr {tctl})")
+                    for pct, fresh in zip((0, 25, 50, 75, 100), t):
+                        saved = root / n / f"{TALL[n][2]}-{pct:03d}.png"
+                        sp = psnr(ctx, saved, fresh) if saved.is_file() else None
+                        if sp is None or sp < 60:
+                            note.append(f"{n}: saved {saved.name} differs from a fresh {TALL[n][0]} render (psnr {sp})")
             if not (a and b and c):
                 fails.append(f"{n}: a render failed")
                 continue
@@ -365,9 +504,7 @@ def snap_project(ctx, project, work, tag, times):
     out = work / tag
     c = scratch_sh(ctx, work, ["npx", "--yes", HF, "snapshot", str(project), "--at", ",".join(map(str, times)),
                               "--no-end", "-o", str(out), "--json"], timeout=300)
-    frames = [p for p in out.glob("*.png") if not p.name.startswith("contact")]
-    frames.sort(key=lambda p: float(re.search(r"([\d.]+)s", p.name)[1]))
-    return frames if c.ok and len(frames) == len(times) else None
+    return snapshot_frames(c, list(times), out)
 
 
 def masked_close(a, b, mask):
@@ -507,7 +644,7 @@ def motion_panel_part(ctx, root, names):
     bad = []
     try:
         copy = work / "motion"
-        shutil.copytree(root, copy, symlinks=False, ignore=shutil.ignore_patterns("frame-*.png", "_reports", "_tests", "__pycache__"))
+        shutil.copytree(root, copy, symlinks=False, ignore=shutil.ignore_patterns("frame-*.png", "tall-*.png", "demo*.mp4", "_reports", "_tests", "__pycache__"))
         brand_path = scratch_brand(ctx, work)
 
         def one(n):
@@ -1047,15 +1184,110 @@ def motion_scan(text, brand, ctx):
         checklib.rmtree(work)
 
 
+def media_tree_errors(root, names):
+    """Each block's media defaults (`src` / `src_*` in its schema) must be a file whose real path lies under <root>/_shared/media,
+    judged on the original tree. The scratch copies below dereference symlinks, so a default linked to a file outside the folder
+    would pass there while `mb stage` rejects it here."""
+    errs = []
+    try:
+        media = (root / "_shared" / "media").resolve()
+        inside = media.is_dir() and media.is_relative_to(root.resolve())
+    except (OSError, ValueError, RuntimeError):
+        inside = False
+    for n in names:
+        try:
+            props = json.loads((root / n / "params.schema.json").read_text()).get("properties", {})
+        except (OSError, ValueError):
+            continue   # an unreadable schema is reported by the files part
+        for k, p in props.items():
+            if k != "src" and not k.startswith("src_") or not isinstance(p, dict):
+                continue
+            v = p.get("default")
+            ok = False
+            if inside and isinstance(v, str) and v.startswith("assets/media/") and v != "assets/media/":
+                try:
+                    f = (media / v[len("assets/media/"):]).resolve()
+                    ok = f.is_relative_to(media) and f.is_file()
+                except (OSError, ValueError, RuntimeError):
+                    ok = False
+            if not ok:
+                errs.append(f"{n}.{k}: default {show(v)} is not a file under _shared/media (a symlink out of the folder, a missing file or another path)")
+    return errs
+
+
+DECIMAL = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")
+
+
+def footage_grid(root, stage, names=None, tall=False):
+    """Problems with the footage blocks' mount contract, read from block.html and the staged host (live tags only: a commented-out
+    tag or an `x-data-fps` look-alike is not the attribute). Every name in FOOTAGE (or `names`) is judged: one that is missing from
+    the tree or from the stage fails, it is never skipped. Each block must declare data-fps=30 on #root; its staged host must run at
+    30 fps with the slot at a finite, non-negative start on a whole frame (the full value must be a plain decimal), and #main and
+    #slot must be the block's canvas. tall=True judges the tall variant's stage: 1080x1920 and the slot given layout=tall (the
+    block.html fps is judged by the default call, not repeated)."""
+    grid = []
+    for n in FOOTAGE if names is None else names:
+        bh = root / n / "block.html"
+        if not bh.is_file():
+            grid.append(f"{n}: block.html is missing")
+            continue
+        if not tall:
+            rt = live_attrs(bh.read_text(), "root") or {}
+            if rt.get("data-fps") != str(FPS):
+                grid.append(f"{n}: #root does not declare data-fps=\"{FPS}\"")
+        host = stage / n / "index.html"
+        if not host.is_file():
+            grid.append(f"{n}: not staged (no {host.name} under {stage.name})")
+            continue
+        ht = host.read_text()
+        main, slot = live_attrs(ht, "main") or {}, live_attrs(ht, "slot") or {}
+        mf, ss = main.get("data-fps"), slot.get("data-start")
+        aligned = False
+        if ss is not None and DECIMAL.fullmatch(ss):
+            try:
+                start = float(ss)
+                aligned = (math.isfinite(start) and start >= 0 and start * FPS < 2 ** 40
+                           and abs(start * FPS - round(start * FPS)) < 1e-6)
+            except (ValueError, OverflowError):
+                pass
+        if mf != str(FPS) or not aligned:
+            grid.append(f"{n}: the staged host is not {FPS} fps with the slot at a finite start >= 0 on a whole frame (fps {mf}, start {ss})")
+        w, h = TALL[n][1] if tall and n in TALL else CANVAS.get(n, (1920, 1080))
+        for label, el in (("#main", main), ("#slot", slot)):
+            if (el.get("data-width"), el.get("data-height")) != (str(w), str(h)):
+                grid.append(f"{n}: the staged {label} is {el.get('data-width')}x{el.get('data-height')}, want {w}x{h}")
+        if tall:
+            try:
+                layout = json.loads(slot.get("data-variable-values") or "null")
+                layout = layout.get("layout") if isinstance(layout, dict) else None
+            except ValueError:
+                layout = None
+            if n not in TALL or layout != TALL[n][0]:
+                grid.append(f"{n}: the staged slot does not mount layout={TALL[n][0] if n in TALL else '?'} (got {layout!r})")
+    return grid
+
+
 def run(ctx):
     parts = []
     root = ctx.path(M)
     names = sorted(p.name for p in root.iterdir() if p.is_dir() and (p / "block.html").is_file()) if root.is_dir() else []
-    parts.append(("exactly the twelve named blocks exist", names == EXPECT, f"{len(names)} found; missing {sorted(set(EXPECT) - set(names))}; extra {sorted(set(names) - set(EXPECT))}"))
+    known = set(EXPECT) | set(FOOTAGE)
+    missing, extra = sorted(known - set(names)), sorted(set(names) - known)
+    parts.append(("the blocks are exactly the twelve named 9:16 blocks and the known 16:9 footage blocks", not missing and not extra,
+                  f"{len(names)} found; missing {missing}; extra {extra}"))
+    m = re.search(r"^FOOTAGE = (\[[^\]\n]*\])", ctx.text(MB) if ctx.exists(MB) else "", re.M)
+    try:
+        mb_footage = json.loads(m.group(1)) if m else None
+    except ValueError:
+        mb_footage = None
+    parts.append(("mb's footage list (FOOTAGE in _tools/mb, which also feeds the judge pack, overlay and daily builder) equals this check's",
+                  mb_footage == FOOTAGE, f"mb {mb_footage}; D7 {FOOTAGE}"))
+    audited = [n for n in names if n in EXPECT or n in FOOTAGE]   # aspect-independent checks: every known block
+    names = [n for n in names if n in EXPECT]                     # 9:16-only checks: the twelve
 
     # files, reference, frames
     bad = []
-    for n in names:
+    for n in audited:
         d = root / n
         for f in ("block.html", "params.schema.json", "reference.json"):
             if not (d / f).is_file():
@@ -1072,24 +1304,45 @@ def run(ctx):
         except (OSError, ValueError):
             bad.append(f"{n}/params.schema.json unreadable")
         for pct in (0, 25, 50, 75, 100):
-            if png_size(d / f"frame-{pct:03d}.png") != (1080, 1920):
-                bad.append(f"{n}/frame-{pct:03d}.png is not a 1080x1920 PNG")
-    parts.append(("every block has block.html, params.schema.json, a reference.json with https url, what_we_took and rights, and five 1080x1920 frame PNGs", not bad, "; ".join(bad[:5])))
+            if png_size(d / f"frame-{pct:03d}.png") != CANVAS[n]:
+                bad.append(f"{n}/frame-{pct:03d}.png is not a {CANVAS[n][0]}x{CANVAS[n][1]} PNG")
+            if n in TALL and png_size(d / f"{TALL[n][2]}-{pct:03d}.png") != TALL[n][1]:
+                bad.append(f"{n}/{TALL[n][2]}-{pct:03d}.png is not a {TALL[n][1][0]}x{TALL[n][1][1]} PNG")
+    parts.append(("every block has block.html, params.schema.json, a reference.json with https url, what_we_took and rights, "
+                  "and five frame PNGs at its canvas (the twelve at 1080x1920, the footage blocks at 1920x1080, presenter-split's tall frames at 1080x1920)", not bad, "; ".join(bad[:5])))
 
     # live hyperframes check, run by this check on one scratch project per block (staged from a scratch copy: nothing is written in the tree)
+    # every expected block is checked, a missing one fails (a block gone from the tree must not shrink the checked set)
+    expected = EXPECT + FOOTAGE
+    media_bad = media_tree_errors(root, audited)
+    parts.append(("every media default is a file under _shared/media in the real tree (no symlink out of the folder: the scratch copies below would hide it)",
+                  not media_bad, "; ".join(media_bad[:3])))
     work = checklib.tempdir("d7-stage-")
     try:
         copy, stage = work / "motion", work / "stage"
-        shutil.copytree(root, copy, symlinks=False, ignore=shutil.ignore_patterns("frame-*.png", "contact-sheet.png", "_reports", "_tests", "__pycache__"))
+        shutil.copytree(root, copy, symlinks=False, ignore=shutil.ignore_patterns("frame-*.png", "tall-*.png", "demo*.mp4", "contact-sheet.png", "_reports", "_tests", "__pycache__"))
         brand_path = scratch_brand(ctx, work)
         st = scratch_sh(ctx, work, [str(ctx.path(MB)), "stage", "--root", str(copy), "--stage", str(stage), "--brand", brand_path], timeout=240)
         fails = []
-        for n in names:
+        for n in expected:
             c = scratch_sh(ctx, work, ["npx", "--yes", HF, "check", str(stage / n), "--no-cache"], timeout=240)
             if not st.ok or not (stage / n).is_dir() or not c.ok or "outside_safe_zone" in c.out:
                 fails.append(f"{n} (exit {c.rc})")
-        parts.append((f"npx {HF} check passes for every block, run here on a scratch stage (no outside_safe_zone finding)", bool(names) and st.ok and not fails,
-                      f"{len(names) - len(fails)} of {len(names)} pass; failed {fails[:4]}"))
+        # the variants that render at their own canvas (presenter-split --variant tall, 1080x1920) get the same live layout check
+        tall_stage, tall_n = work / "stage-tall", list(TALL)
+        for n in tall_n:
+            stt = scratch_sh(ctx, work, [str(ctx.path(MB)), "stage", "--root", str(copy), "--stage", str(tall_stage), "--brand", brand_path,
+                                         "--only", n, "--variant", TALL[n][0]], timeout=240)
+            if not stt.ok or not (tall_stage / n).is_dir():
+                fails.append(f"{n} --variant {TALL[n][0]} (stage exit {stt.rc})")
+                continue
+            c = scratch_sh(ctx, work, ["npx", "--yes", HF, "check", str(tall_stage / n), "--no-cache"], timeout=240)
+            if not c.ok or "outside_safe_zone" in c.out:
+                fails.append(f"{n} --variant {TALL[n][0]} (exit {c.rc})")
+        grid = footage_grid(root, stage) + footage_grid(root, tall_stage, list(TALL), tall=True)
+        parts.append((f"the footage blocks declare data-fps={FPS} and mb mounts them on a {FPS} fps host at a whole-frame start, the tall variant at 1080x1920 with layout=tall (read here)", not grid, "; ".join(grid[:3])))
+        parts.append((f"npx {HF} check passes for every block and for presenter-split's tall variant, run here on a scratch stage (no outside_safe_zone finding)",
+                      bool(names) and st.ok and not fails, f"{len(expected) + len(tall_n) - len(fails)} of {len(expected) + len(tall_n)} pass; failed {fails[:4]}"))
         for sub in ("lint-motion", "lint-copy", "validate"):
             c = scratch_sh(ctx, work, [str(ctx.path(MB)), sub], timeout=120)
             parts.append((f"mb {sub} passes", c.ok and "PASS" in c.out, c.out.strip().splitlines()[-1][:120] if c.out.strip() else ""))
@@ -1099,39 +1352,40 @@ def run(ctx):
     # tween scan, independent of mb lint
     lin = []
     brand0 = ctx.json("05-brand/brand.json", {}) or {}
-    for n in names:
+    for n in audited:
         lin.extend(f"{n}: {e}" for e in motion_scan(ctx.text(f"{M}/{n}/block.html"), brand0, ctx))
     parts.append(("an independent scan finds no linear tween on UI, scale(0) or transition: all in any block", not lin, "; ".join(lin[:4])))
 
-    parts.append(("direct validate: block variables equal params.schema.json (ids and defaults) and the brand regions exist, computed in this check", not direct_validate(ctx, root, names),
-                  "; ".join(direct_validate(ctx, root, names)[:3])))
-    e = direct_copy(ctx, root, names)
+    parts.append(("direct validate: block variables equal params.schema.json (ids and defaults) and the brand regions exist, computed in this check", not direct_validate(ctx, root, audited),
+                  "; ".join(direct_validate(ctx, root, audited)[:3])))
+    e = direct_copy(ctx, root, audited)
     parts.append(("direct copy lint: no banned phrase, banned pattern, price or hook over 7 words in any variable default (claims.md read here)", not e, "; ".join(e[:3])))
-    e = direct_tokens(root, names, brand0)
+    e = direct_tokens(root, audited, brand0)
     parts.append(("direct token check: every block's brand regions hold exactly brand.json's colour tokens and version, and no withheld name (compared here, no sync run)", bool(names) and not e, "; ".join(e[:3])))
 
     # tokens come from brand.json: a sync of a scratch copy changes no byte
     brand = ctx.json("05-brand/brand.json", {}) or {}
     accent = (brand.get("color") or {}).get("accent", "")
-    no_tok = [n for n in names if accent and accent.lower() not in ctx.text(f"{M}/{n}/block.html").lower()]
+    no_tok = [n for n in audited if accent and accent.lower() not in ctx.text(f"{M}/{n}/block.html").lower()]
     parts.append(("every block carries the brand.json accent colour in its brand region", bool(accent) and not no_tok, f"accent {accent}; missing in {no_tok}"))
     tmp = checklib.tempdir("d7-sync-")
     try:
-        for n in names:
+        for n in audited:
             (tmp / n).mkdir()
             shutil.copy(root / n / "block.html", tmp / n / "block.html")
         if (root / "_shared").is_dir():
             shutil.copytree(root / "_shared", tmp / "_shared", symlinks=False)
         c = scratch_sh(ctx, tmp, [str(ctx.path(MB)), "sync", "--root", str(tmp), "--brand", str(ctx.path("05-brand/brand.json"))], timeout=120)
-        drift = [n for n in names if (tmp / n / "block.html").read_bytes() != (root / n / "block.html").read_bytes()]
+        drift = [n for n in audited if (tmp / n / "block.html").read_bytes() != (root / n / "block.html").read_bytes()]
         parts.append(("a fresh sync from brand.json (scratch copy) changes no block: tokens are read from brand.json, none are stale", c.ok and not drift, f"drifted {drift}"))
     finally:
         checklib.rmtree(tmp)
 
     # live rebrand, run here through hyperframes snapshot (not through `mb rebrand-test`)
-    e = direct_rebrand(ctx, root, names, brand0)
+    e = direct_rebrand(ctx, root, audited, brand0)
     parts.append(("direct rebrand test: scratch brand.json color.accent change and mb sync change a fresh frame of every block, the control render "
-                  "is identical, and all five saved PNGs decode and match fresh renders at 0/25/50/75/100% (ffmpeg psnr)", bool(names) and not e, "; ".join(e[:3])))
+                  "is identical, and all five saved PNGs decode and match fresh renders at 0/25/50/75/100% (ffmpeg psnr)", bool(names) and not missing and not e,
+                  "; ".join(e[:3] + [f"missing block {m}" for m in missing][:3])))
 
     # Day 1 uses at least six blocks
     tpl = ctx.json("06-templates/video/daily-v1/plan.example.json", {}) or {}
