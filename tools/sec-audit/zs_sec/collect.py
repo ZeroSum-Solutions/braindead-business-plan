@@ -55,13 +55,21 @@ def collect_dns(domain, run=None):
     q = lambda name, t: dig(name, t, run)  # noqa: E731
     dkim = {}
     for s in DKIM_SELECTORS:
-        recs = [r for r in q(f"{s}._domainkey.{domain}", "TXT") if "p=" in r or "k=" in r]
+        # a key is published only when p= holds one: an empty p= means the key was revoked
+        recs = [r for r in q(f"{s}._domainkey.{domain}", "TXT") if re.search(r"(?:^|;)\s*p=\s*[A-Za-z0-9+/]", r)]
         if recs:
             dkim[s] = recs
     return {"txt": q(domain, "TXT"), "dmarc": q(f"_dmarc.{domain}", "TXT"), "dkim": dkim,
             "mx": q(domain, "MX"), "caa": q(domain, "CAA"), "ns": q(domain, "NS"),
             "ds": bool(q(domain, "DS")), "mta_sts": q(f"_mta-sts.{domain}", "TXT"),
             "tlsrpt": q(f"_smtp._tls.{domain}", "TXT")}
+
+
+def tls_context():
+    """System trust store, TLS 1.2 at least (current Python already refuses older; this makes it explicit)."""
+    ctx = ssl.create_default_context()
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+    return ctx
 
 
 def collect_tls(domain, connect=None, now=None, resolver=resolve):
@@ -73,7 +81,7 @@ def collect_tls(domain, connect=None, now=None, resolver=resolve):
     ip = ok[1]
 
     def default_connect():
-        ctx = ssl.create_default_context()
+        ctx = tls_context()
         with socket.create_connection((ip, 443), timeout=10) as s, ctx.wrap_socket(s, server_hostname=domain) as t:
             return t.getpeercert(), t.version()
     try:

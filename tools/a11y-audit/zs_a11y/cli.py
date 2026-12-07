@@ -72,6 +72,7 @@ def main(argv=None):
             f.write(text)
     bs = s["by_severity"]
     lh = f", Lighthouse avg {s['lighthouse_avg']}" if s["lighthouse_avg"] is not None else ""
-    print(f"{host}: {s['score']}/100 on {len(s['pages'])} public pages ({len(s['hidden'])} hidden or gated){lh}; {bs['critical']} critical, {bs['serious']} serious, "
+    shown = f"{s['score']}/100" if s.get("score") is not None else "incomplete (automated checks didn't run; run again)"
+    print(f"{host}: {shown} on {len(s['pages'])} public pages ({len(s['hidden'])} hidden or gated){lh}; {bs['critical']} critical, {bs['serious']} serious, "
           f"{bs['moderate']} moderate, {bs['minor']} minor -> {out}", file=sys.stderr)
     return 0

@@ -68,17 +68,22 @@ PRIVATE_PATTERNS = (["*://localhost*", "*://127.*", "*://0.*", "*://10.*", "*://
                      "*://100.64.*", "*.local/*", "*.internal/*"] + [f"*://172.{n}.*" for n in range(16, 32)])
 
 
-def lighthouse_cmd(url, ip):
-    """Chrome resolves the audited host only to `ip` (the address the SSRF guard checked), and every request to a
-    private address pattern is blocked, so a page can't steer the browser at this machine's network."""
+def lighthouse_cmd(url, ip, proxy=None):
+    """Chrome resolves the audited host only to `ip` (the address the SSRF guard checked). With `proxy` (the port of
+    a PublicOnlyProxy) every request the page makes, to any host and through any redirect, goes through that proxy,
+    which connects only to public addresses; loopback is sent through it too. The private-address URL patterns are
+    blocked as a second layer. Without a proxy only the URL patterns apply."""
     u = urlsplit(url)
     if u.scheme not in ("http", "https") or not u.hostname:
         raise ValueError(f"not a web URL: {url!r}")
     if not re.fullmatch(r"[0-9a-fA-F:.]+", ip or ""):
         raise ValueError(f"not an IP address: {ip!r}")
     pin = f"MAP {u.hostname} {ip if ':' not in ip else '[' + ip + ']'}"
+    flags = f"--headless=new --host-resolver-rules=\"{pin}\""
+    if proxy is not None:
+        flags += f" --proxy-server=http://127.0.0.1:{int(proxy)} --proxy-bypass-list=<-loopback>"
     return ["npx", "--yes", LIGHTHOUSE, url, "--output=json", "--output-path=stdout", "--quiet",
-            "--only-categories=accessibility", f"--chrome-flags=--headless=new --host-resolver-rules=\"{pin}\"",
+            "--only-categories=accessibility", f"--chrome-flags={flags}",
             "--blocked-url-patterns", *PRIVATE_PATTERNS]
 
 
@@ -99,13 +104,20 @@ def parse_lighthouse(data):
     return {"score": round(score * 100) if score is not None else None, "fails": fails}
 
 
-def run_lighthouse(url, run=None, timeout=180, resolver=None):
+def run_lighthouse(url, run=None, timeout=180, resolver=None, proxy=None):
     from zs_aeo.http import resolve
     ok = (resolver or resolve)(url)
     if not ok:
         return {"error": "blocked address"}
     run = run or (lambda cmd: subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL))
-    p = run(lighthouse_cmd(url, ok[1]))
+    try:
+        p = run(lighthouse_cmd(url, ok[1], proxy))
+    except FileNotFoundError:
+        return {"error": "lighthouse not run: npx (Node.js) is not installed"}
+    except subprocess.TimeoutExpired:
+        return {"error": f"lighthouse took longer than {timeout} s"}
+    except OSError as e:
+        return {"error": f"lighthouse not run ({type(e).__name__})"}
     if p.returncode != 0:
         return {"error": f"lighthouse exit {p.returncode}"}
     try:
@@ -156,8 +168,7 @@ def classify(fetch, url, home):
     return "other", f"status {st}"
 
 
-def scan(start, limit=5, fetch=None, lighthouse=True, lh_run=None, discover=True, lh_resolver=None):
-    """Returns {"pages": [checked page], "hidden": [{url, how, kind}], "broken": [{url, how}]}."""
+def _scan(start, limit, fetch, lighthouse, lh_run, discover, lh_resolver, proxy_port):
     fetch = fetch or Fetcher(timeout=15, deadline=30)
     first = fetch.get(start, ua=UA, accept="text/html")
     if first.status != 200:
@@ -191,6 +202,16 @@ def scan(start, limit=5, fetch=None, lighthouse=True, lh_run=None, discover=True
         done.add(final)
         page = {"url": final, "static": check_html(r.body)}
         if lighthouse:
-            page["lighthouse"] = run_lighthouse(final, lh_run, resolver=lh_resolver)
+            page["lighthouse"] = run_lighthouse(final, lh_run, resolver=lh_resolver, proxy=proxy_port)
         out.append(page)
     return {"pages": out, "hidden": hidden, "broken": broken}
+
+
+def scan(start, limit=5, fetch=None, lighthouse=True, lh_run=None, discover=True, lh_resolver=None):
+    """Returns {"pages": [checked page], "hidden": [{url, how, kind}], "broken": [{url, how}]}. A real Lighthouse
+    run sends Chrome through a PublicOnlyProxy for the whole scan."""
+    if lighthouse and lh_run is None:
+        from .proxy import PublicOnlyProxy
+        with PublicOnlyProxy() as px:
+            return _scan(start, limit, fetch, lighthouse, lh_run, discover, lh_resolver, px.port)
+    return _scan(start, limit, fetch, lighthouse, lh_run, discover, lh_resolver, None)

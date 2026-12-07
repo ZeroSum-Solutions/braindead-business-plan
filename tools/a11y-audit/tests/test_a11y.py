@@ -115,6 +115,45 @@ class Lighthouse(unittest.TestCase):
         self.assertEqual(run_lighthouse("https://s.test/", run=lambda c: 1 / 0, resolver=lambda u: None), {"error": "blocked address"})
 
 
+class ReviewFixes(unittest.TestCase):
+    """Findings from the cross-family review of PR #53 (ZAB-195)."""
+
+    def test_odd_maximum_scale_does_not_crash(self):
+        check_html('<html><head><meta name="viewport" content="width=device-width, maximum-scale=1.2.3"></head><body></body></html>')
+
+    def test_missing_npx_or_timeout_is_a_page_error(self):
+        def gone(c):
+            raise FileNotFoundError("npx")
+        def slow(c):
+            raise subprocess.TimeoutExpired(c, 180)
+        self.assertIn("error", run_lighthouse("https://s.test/", run=gone, resolver=PUBLIC))
+        self.assertIn("error", run_lighthouse("https://s.test/", run=slow, resolver=PUBLIC))
+
+    def test_lighthouse_failed_everywhere_is_incomplete(self):
+        pages = [{"url": "https://s.test/", "static": [], "lighthouse": {"error": "lighthouse exit 1"}}]
+        s = summary(pages)
+        self.assertIsNone(s["score"])
+        self.assertFalse(s["complete"])
+        self.assertIn("Incomplete", report(s, "s.test", "2026-12-07"))
+
+    def test_page_checks_only_run_is_still_scored(self):
+        s = summary([{"url": "https://s.test/", "static": []}])
+        self.assertEqual(s["score"], 100)
+        self.assertTrue(s["complete"])
+
+    def test_browser_goes_through_the_public_only_proxy(self):
+        cmd = lighthouse_cmd("https://s.test/", "93.184.216.34", proxy=8123)
+        flags = next(x for x in cmd if x.startswith("--chrome-flags="))
+        self.assertIn("--proxy-server=http://127.0.0.1:8123", flags)
+        self.assertIn("--proxy-bypass-list=<-loopback>", flags)
+
+    def test_proxy_refuses_private_hosts(self):
+        from zs_a11y.proxy import check
+        self.assertIsNone(check("127.0.0.1", 443))
+        self.assertIsNone(check("10.0.0.5", 80))
+        self.assertIsNone(check("93.184.216.34", 22))
+
+
 PUBLIC = lambda u: (("https", "s.test", 443), "93.184.216.34")  # noqa: E731
 
 

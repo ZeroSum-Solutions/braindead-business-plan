@@ -40,6 +40,30 @@ def spf_records(txt):
     return [t for t in txt if t.lower().startswith("v=spf1")]
 
 
+def spf_ending(rec):
+    """The qualifier of the record's own `all` term ('+', '-', '~', '?') or None. Terms are whitespace-separated, so
+    a hostname such as include:send-all.example is not read as an ending."""
+    for term in rec.lower().split()[1:]:
+        m = re.fullmatch(r"([+~?-]?)all", term)
+        if m:
+            return m.group(1) or "+"
+    return None
+
+
+def spf_redirect(rec):
+    return next((t.split("=", 1)[1] for t in rec.lower().split()[1:] if t.startswith("redirect=")), "")
+
+
+def sends_mail(dns):
+    """Mail goes out as this domain if it has MX records or its SPF lets any server send (anything but a bare -all)."""
+    if dns.get("mx"):
+        return True
+    for rec in spf_records(dns.get("txt", [])):
+        if any(not re.fullmatch(r"[+~?-]?all", t) for t in rec.lower().split()[1:]):
+            return True
+    return False
+
+
 def mail_provider(mx):
     blob = " ".join(mx).lower()
     for name, rx in (("google", r"google\.com|googlemail"), ("microsoft", r"outlook\.com|protection\.outlook"),
@@ -55,7 +79,7 @@ def dmarc_tags(rec):
 
 
 def email_checks(dns):
-    out, sends = [], bool(dns.get("mx"))
+    out, sends = [], sends_mail(dns)
     spf = spf_records(dns.get("txt", []))
     out.append(_f("spf-present", "email", "high", spf, "SPF record lists who may send mail as the domain",
                   "none found" if not spf else spf[0], "spf"))
@@ -64,9 +88,12 @@ def email_checks(dns):
                       f"{len(spf)} SPF records: receivers treat that as an error and ignore all of them", "spf"))
     if spf:
         rec = spf[0].lower()
-        q = re.search(r"([+~?-])all\b", rec)
-        q = q.group(1) if q else ("+" if re.search(r"(?<![\w~?-])all\b", rec) else None)
-        if q == "+":
+        q = spf_ending(rec)
+        redirect = spf_redirect(rec)
+        if q is None and redirect:   # the ending comes from the record it redirects to
+            out.append(_f("spf-all", "email", "medium", True, "SPF ends with ~all or -all",
+                          f"uses redirect={redirect}: the ending is set there"))
+        elif q == "+":
             out.append(_f("spf-all", "email", "high", False, "SPF does not allow everyone", "ends in +all: anyone may send as you", "spf"))
         elif q in (None, "?"):
             out.append(_f("spf-all", "email", "medium", False, "SPF ends with ~all or -all",
@@ -78,6 +105,9 @@ def email_checks(dns):
             out.append(_f("spf-lookups", "email", "medium", False, "SPF stays within 10 DNS lookups",
                           f"at least {lookups} lookups at the top level: receivers stop at 10 and fail SPF", "spf"))
     dm = [d for d in dns.get("dmarc", []) if d.lower().startswith("v=dmarc1")]
+    if len(dm) > 1:
+        out.append(_f("dmarc-single", "email", "high", False, "Only one DMARC record",
+                      f"{len(dm)} DMARC records: receivers treat that as an error and ignore all of them", "dmarc"))
     out.append(_f("dmarc-present", "email", "high", dm, "DMARC record tells receivers what to do with fakes",
                   "none found: mail pretending to be you is delivered" if not dm else dm[0], "dmarc"))
     if dm:
@@ -151,12 +181,20 @@ GATE_BODY = re.compile(r"enter (the )?store using password|this (site|store|page
 
 
 def site_state(web, tls):
-    """'live', 'password' (deliberately closed behind a password page) or 'none' (no website served yet)."""
+    """'live', 'password' (deliberately closed behind a password page), 'none' (no website served yet: no public
+    address, connection refused, or no working page) or 'unreachable' (nothing answered in time: maybe an outage,
+    so the audit is incomplete rather than clean)."""
     h = web.get("https", {})
     st = h.get("status") or 0
     https_up = 200 <= st < 400 and not tls.get("error")
-    http_up = (web.get("http", {}).get("status") or 0) in (200, 301, 302, 307, 308)
+    http_st = web.get("http", {}).get("status") or 0
+    http_up = http_st in (200, 301, 302, 307, 308)
     if not https_up and not http_up:
+        # no answer at all on either port from a name that has an address, and not a plain refusal: a timeout or
+        # outage, so we can't tell whether a website is there
+        err = tls.get("error") or ""
+        if not st and not http_st and err.startswith("no TLS on 443") and "Refused" not in err:
+            return "unreachable"
         return "none"
     final = (h.get("final_url") or "").lower()
     if st == 401 or "/password" in final or GATE_BODY.search((h.get("body") or "")[:200_000]):
@@ -169,6 +207,9 @@ def web_checks(web, tls, platform):
     h = web.get("https", {})
     hd = h.get("headers") or {}
     state = site_state(web, tls)
+    if state == "unreachable":
+        return [_f("unreachable", "web", "info", False, "The website didn't answer during the check: website checks not run",
+                   f"https: {tls.get('error') or 'status ' + str(h.get('status'))}; http: status {web.get('http', {}).get('status')}", "")]
     if state == "none":   # nothing served yet (a new domain, a parked name): there is no website to judge
         return [_f("not-live", "web", "info", False, "No live website at this domain yet: website checks not scored",
                    f"https: {tls.get('error') or 'status ' + str(h.get('status'))}; http: status {web.get('http', {}).get('status')}", "")]
@@ -253,8 +294,10 @@ def run_checks(facts):
     platform = platform_of(facts.get("web", {}))
     fs = email_checks(facts.get("dns", {})) + domain_checks(facts.get("rdap", {}), facts.get("dns", {}), facts.get("collected_on")) \
         + web_checks(facts.get("web", {}), facts.get("tls", {}), platform) + pq_checks(facts.get("pq"))
-    score = max(0, 100 - sum(WEIGHT[f["severity"]] for f in fs if not f["ok"]))
+    state = site_state(facts.get("web", {}), facts.get("tls", {}))
+    complete = state != "unreachable"   # no score from a check that didn't run: a transient failure isn't a clean site
+    score = max(0, 100 - sum(WEIGHT[f["severity"]] for f in fs if not f["ok"])) if complete else None
     return {"domain": facts.get("domain"), "date": facts.get("collected_on"), "platform": platform,
             "mail_provider": mail_provider(facts.get("dns", {}).get("mx", [])),
-            "headers_settable": HEADER_CONTROL.get(platform, True), "score": score, "findings": fs,
-            "site_state": site_state(facts.get("web", {}), facts.get("tls", {}))}
+            "headers_settable": HEADER_CONTROL.get(platform, True), "score": score, "complete": complete,
+            "findings": fs, "site_state": state}

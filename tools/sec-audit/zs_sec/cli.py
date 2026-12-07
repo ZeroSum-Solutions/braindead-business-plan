@@ -43,6 +43,10 @@ def main(argv=None):
             domain = clean_domain(args.domain)
         except ValueError as e:
             ap.error(str(e))
+        if args.out:   # refuse a folder inside git before any network call
+            repo = in_git(args.out if os.path.isdir(args.out) else os.path.dirname(os.path.abspath(args.out)) or ".")
+            if repo:
+                ap.error(f"--out is inside a git checkout ({repo}); security findings stay out of git")
         facts = collect(domain)
         out = args.out or os.path.expanduser(f"~/zs-evidence/sec/clients/{domain}/{facts['collected_on']}")
     else:
@@ -62,5 +66,6 @@ def main(argv=None):
         with open(os.path.join(out, name), "w") as f:
             f.write(text)
     fails = sum(1 for x in res["findings"] if not x["ok"] and x["severity"] != "info")
-    print(f"{res['domain']}: {res['score']}/100, {fails} to fix -> {out}", file=sys.stderr)
+    shown = f"{res['score']}/100" if res.get("score") is not None else "incomplete (the website didn't answer; run again)"
+    print(f"{res['domain']}: {shown}, {fails} to fix -> {out}", file=sys.stderr)
     return 0

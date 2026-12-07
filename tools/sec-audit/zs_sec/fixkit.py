@@ -6,7 +6,7 @@ steps only the owner can take (two-step login, access review): we never hold a c
 import re
 from datetime import date, timedelta
 
-from .checks import dmarc_tags, spf_records
+from .checks import dmarc_tags, sends_mail, spf_ending, spf_records, spf_redirect
 
 SPF_INCLUDE = {"google": "include:_spf.google.com", "microsoft": "include:spf.protection.outlook.com",
                "zoho": "include:zoho.com", "fastmail": "include:spf.messagingengine.com",
@@ -23,23 +23,46 @@ CSP_NOTE = ("Content-Security-Policy: start in report-only mode (`Content-Securi
 
 
 def proposed_spf(facts, provider):
-    """Keep what the current record already allows; fix the ending. No mail at all: allow nobody."""
+    """Keep what the current record already allows; fix the ending, never weaken it. No mail at all: allow nobody."""
     spf = spf_records(facts["dns"].get("txt", []))
-    if not facts["dns"].get("mx") and not spf:
+    if not sends_mail(facts["dns"]) and not spf:
         return "v=spf1 -all", ("the domain sends no mail: say so, so nobody can send as it. Before any mail is sent from it, "
                               "replace this with the mail provider's record")
     if spf:
-        body = re.sub(r"\s[+~?-]?all\b", "", " " + spf[0]).strip()
-        return body + " ~all", "your current senders kept; ends in ~all (switch to -all once DMARC reports look clean)"
+        rec = spf[0]
+        if spf_redirect(rec) and spf_ending(rec) is None:   # an `all` here would switch the redirect off (RFC 7208)
+            return rec, "your current record kept: its ending comes from the record it redirects to; fix that one there"
+        if spf_ending(rec) == "-":
+            return rec, "your current record kept: it already rejects unlisted senders"
+        terms = [t for t in rec.split() if not re.fullmatch(r"[+~?-]?all", t, re.I)]
+        return " ".join(terms) + " ~all", "your current senders kept; ends in ~all (switch to -all once DMARC reports look clean)"
     inc = SPF_INCLUDE.get(provider)
     if inc:
         return f"v=spf1 {inc} ~all", f"allows {provider} mail servers; add any other service that sends as you (shop, newsletter)"
     return "v=spf1 mx ~all", "allows your mail servers; add any other service that sends as you"
 
 
+CAA_DOMAINS = (("let's encrypt", "letsencrypt.org"), ("google trust", "pki.goog"), ("digicert", "digicert.com"),
+               ("sectigo", "sectigo.com"), ("zerossl", "sectigo.com"), ("globalsign", "globalsign.com"),
+               ("amazon", "amazon.com"), ("godaddy", "godaddy.com"), ("starfield", "starfieldtech.com"),
+               ("entrust", "entrust.net"), ("buypass", "buypass.com"), ("ssl.com", "ssl.com"))
+
+
+def caa_domain(issuer):
+    """The CAA value for the certificate authority named in the certificate, or '' when we don't know it."""
+    low = (issuer or "").lower()
+    return next((dom for name, dom in CAA_DOMAINS if name in low), "")
+
+
+def score_text(res):
+    if res.get("score") is None:
+        return "incomplete: no score"
+    return f"score {res['score']}/100"
+
+
 def proposed_dmarc(facts, report_to):
     dm = [d for d in facts["dns"].get("dmarc", []) if d.lower().startswith("v=dmarc1")]
-    sends = bool(facts["dns"].get("mx"))
+    sends = sends_mail(facts["dns"])
     if not sends:
         return [f"v=DMARC1; p=reject; rua=mailto:{report_to}"], "no mail is sent from this domain, so reject every fake now"
     p = dmarc_tags(dm[0]).get("p", "") if dm else ""
@@ -82,10 +105,13 @@ def report(res, facts):
     out = [f"# Security basics: {esc(res['domain'])}", "",
            f"Checked {res['date']} from public information only (DNS, the home page, the certificate, the registration record). "
            "Nothing was probed or logged into. This is not a penetration test and does not mean the site is secure.", "",
-           f"**Score: {res['score']}/100** · platform: {res['platform']} · mail: {res['mail_provider']}", "",
+           (f"**Score: {res['score']}/100**" if res.get("score") is not None else
+            "**Incomplete: no score.** The website didn't answer during the check, so the website checks didn't run. "
+            "Email and domain results are below; run the audit again for a score.")
+           + f" · platform: {res['platform']} · mail: {res['mail_provider']}", "",
            "## Issues to fix (most urgent first)", ""]
     out += [f"{n}. **{f['severity']}** · {f['title']} — {esc(f['detail'])}" for n, f in enumerate(fails, 1)] or ["Nothing failed."]
-    notes = [f for f in res["findings"] if f["id"] in ("not-live", "password-gate")]
+    notes = [f for f in res["findings"] if f["id"] in ("not-live", "password-gate", "unreachable")]
     if notes:
         out += ["", "## Intentional or not live (not scored)", ""] + [f"- {f['title']} — {esc(f['detail'])}" for f in notes]
     for area, name in (("email", "Email: can someone send mail as you?"), ("domain", "Domain"), ("web", "Website"),
@@ -105,16 +131,19 @@ def report(res, facts):
 def fixkit(res, facts, report_to="dmarc-reports@REPLACE.example", contact="security@REPLACE.example", today=None):
     today = today or date.today()
     failed = {f["fix"] for f in res["findings"] if not f["ok"] and f["fix"]}
+    spf_failed = any(not f["ok"] and f["id"].startswith("spf") for f in res["findings"])
     d = res["domain"]
-    out = [f"# Fix kit: {d}", "", f"From the audit of {res['date']} (score {res['score']}/100). Replace the REPLACE addresses "
+    out = [f"# Fix kit: {d}", "", f"From the audit of {res['date']} ({score_text(res)}). Replace the REPLACE addresses "
            "before use. We make the DNS and site changes; the owner does the account steps.", ""]
     if failed & {"spf", "dmarc", "dkim"}:
-        spf, why = proposed_spf(facts, res["mail_provider"])
-        steps, dwhy = proposed_dmarc(facts, report_to)
-        out += ["## 1. Email records (DNS, at the registrar or DNS host)", "",
-                f"**SPF** — TXT on `{d}` ({why}). Replace the current SPF record; never keep two.", "", "```", spf, "```", "",
-                f"**DMARC** — TXT on `_dmarc.{d}` ({dwhy}):", ""]
-        out += [f"{i}. `{s}`" for i, s in enumerate(steps, 1)] + [""]
+        out += ["## 1. Email records (DNS, at the registrar or DNS host)", ""]
+        if spf_failed:   # SPF is only rewritten when an SPF check failed: a passing record is left alone
+            spf, why = proposed_spf(facts, res["mail_provider"])
+            out += [f"**SPF** — TXT on `{d}` ({why}). Replace the current SPF record; never keep two.", "", "```", spf, "```", ""]
+        if "dmarc" in failed:
+            steps, dwhy = proposed_dmarc(facts, report_to)
+            out += [f"**DMARC** — TXT on `_dmarc.{d}` ({dwhy}). Keep exactly one DMARC record:", ""]
+            out += [f"{i}. `{s}`" for i, s in enumerate(steps, 1)] + [""]
         if "dkim" in failed:
             out += ["**DKIM** — turn on signing in the mail provider's admin "
                     f"({res['mail_provider']}); it gives a TXT record to add under `<selector>._domainkey.{d}`.", ""]
@@ -142,9 +171,14 @@ def fixkit(res, facts, report_to="dmarc-reports@REPLACE.example", contact="secur
         if "dnssec" in failed:
             out.append("- Turn on DNSSEC if the registrar and DNS host both support it.")
         if "caa" in failed:
-            issuer = "letsencrypt.org"
-            out.append(f'- Add CAA: `{d}. CAA 0 issue "{issuer}"` (use the issuer the host actually uses; the audit saw: '
-                       f"{facts.get('tls', {}).get('issuer', '?')}).")
+            seen = facts.get("tls", {}).get("issuer") or "?"
+            issuer = caa_domain(seen)
+            if issuer:
+                out.append(f'- Add CAA: `{d}. CAA 0 issue "{issuer}"` (the audit saw certificates from {esc(seen, 60)}). '
+                           "If the host also uses another certificate authority, add a line for it too, or renewals fail.")
+            else:
+                out.append(f"- Add a CAA record naming the certificate authority the host uses (the audit saw {esc(seen, 60)}; "
+                           "ask the host for its CAA value before adding one: a wrong value blocks renewals).")
         out.append("")
     if "security-txt" in {f["fix"] for f in res["findings"] if not f["ok"]}:
         out += ["## 4. security.txt", "", f"Serve at `https://{d}/.well-known/security.txt` (text/plain):", "", "```",

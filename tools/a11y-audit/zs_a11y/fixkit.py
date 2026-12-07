@@ -128,8 +128,12 @@ def summary(result):
         rows.append({"rule": "broken-link", "severity": "moderate", "wcag": "2.4.4", "title": "Linked pages that don't exist",
                      "pages": [b["url"] for b in broken], "count": len(broken), "examples": [b["url"] for b in broken[:5]],
                      "source": "page check"})
-    score = max(0, 100 - sum(WEIGHT.get(r["severity"], 0) for r in rows))
-    return {"score": score, "pages": [p["url"] for p in pages if not p.get("error")],
+    checked = [p for p in pages if not p.get("error")]
+    ran_lh = [p for p in checked if "lighthouse" in p]
+    # no score from checks that didn't run: no page read, or Lighthouse (contrast, names, ARIA) failed on every page
+    complete = bool(checked) and (not ran_lh or any(not p["lighthouse"].get("error") for p in ran_lh))
+    score = max(0, 100 - sum(WEIGHT.get(r["severity"], 0) for r in rows)) if complete else None
+    return {"score": score, "complete": complete, "pages": [p["url"] for p in pages if not p.get("error")],
             "lighthouse_avg": round(sum(scores) / len(scores)) if scores else None,
             "lighthouse_min": min(scores) if scores else None, "issues": rows,
             "hidden": result.get("hidden", []),
@@ -143,7 +147,9 @@ def report(s, site, day):
            f"Checked {day} against WCAG 2.2 level AA. Automated checks (axe-core rules through Lighthouse, plus our page "
            "checks) find part of the problems; the manual checklist below covers the rest. This is not a legal "
            "certification and does not make a site \"ADA compliant\".", "",
-           f"**Score: {s['score']}/100** on {len(s['pages'])} public page(s)"
+           (f"**Score: {s['score']}/100** on {len(s['pages'])} public page(s)" if s.get("score") is not None else
+            f"**Incomplete: no score.** The automated browser checks didn't run on any of the {len(s['pages'])} page(s) "
+            "(see Not checked below), so colour contrast, names and ARIA weren't tested. Run the audit again for a score.")
            + (f" · Lighthouse accessibility {s['lighthouse_avg']} average, lowest {s['lighthouse_min']}" if s["lighthouse_avg"] is not None else ""), ""]
     bs = s["by_severity"]
     out += [f"Issues: {bs['critical']} critical · {bs['serious']} serious · {bs['moderate']} moderate · {bs['minor']} minor "
