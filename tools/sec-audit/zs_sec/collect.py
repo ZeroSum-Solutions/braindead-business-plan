@@ -193,10 +193,24 @@ def collect_rdap(domain, fetch=None):
             "dnssec": bool((d.get("secureDNS") or {}).get("delegationSigned"))}
 
 
-def collect(domain, run=None, fetch=None, connect=None):
+def retry_site(domain, web, tls, tries=3, wait=20, sleep=None):
+    """Read the site again, up to `tries` times in all, when it didn't answer at all: one slow moment or a brief outage
+    shouldn't turn into an incomplete audit. Returns {"web", "tls", "attempts"}."""
+    import time
+    from .checks import site_state
+    sleep = sleep or time.sleep
+    for attempt in range(1, tries + 1):
+        w, t = web(domain), tls(domain)
+        if site_state(w, t) != "unreachable" or attempt == tries:
+            return {"web": w, "tls": t, "attempts": attempt}
+        sleep(wait)
+
+
+def collect(domain, run=None, fetch=None, connect=None, tries=3):
     domain = clean_domain(domain)
     fetch = fetch or Fetcher(timeout=15, deadline=30)
+    site = retry_site(domain, lambda d: collect_web(d, fetch), lambda d: collect_tls(d, connect), tries=tries)
     return {"domain": domain, "collected_on": datetime.now().date().isoformat(),   # local date: matches the folder
-            "dns": collect_dns(domain, run), "tls": collect_tls(domain, connect), "pq": collect_pq(domain),
-            "web": collect_web(domain, fetch),
+            "dns": collect_dns(domain, run), "tls": site["tls"], "pq": collect_pq(domain),
+            "web": site["web"], "attempts": site["attempts"],
             "rdap": collect_rdap(domain, fetch)}

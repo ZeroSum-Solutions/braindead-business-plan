@@ -106,8 +106,8 @@ def report(res, facts):
            f"Checked {res['date']} from public information only (DNS, the home page, the certificate, the registration record). "
            "Nothing was probed or logged into. This is not a penetration test and does not mean the site is secure.", "",
            (f"**Score: {res['score']}/100**" if res.get("score") is not None else
-            "**Incomplete: no score.** The website didn't answer during the check, so the website checks didn't run. "
-            "Email and domain results are below; run the audit again for a score.")
+            "**Incomplete: no score.** " + esc(res["incomplete"]["why"], 400) + " The website checks didn't run; email and domain "
+            "results are below.\n\n**What to do:** " + res["incomplete"]["fix"])
            + f" · platform: {res['platform']} · mail: {res['mail_provider']}", "",
            "## Issues to fix (most urgent first)", ""]
     out += [f"{n}. **{f['severity']}** · {f['title']} — {esc(f['detail'])}" for n, f in enumerate(fails, 1)] or ["Nothing failed."]

@@ -293,6 +293,33 @@ class ReviewFixes(unittest.TestCase):
         self.assertFalse(res["complete"])
         self.assertIn("Incomplete", report(res, f))
 
+    def test_unreachable_site_is_retried_before_incomplete(self):
+        calls = {"web": 0}
+        dead = {"http": {"status": 0, "location": ""}, "https": {"status": 0, "headers": {}, "body": ""}, "security_txt": {"status": 0, "body": ""}}
+        live = facts()["web"]
+
+        def web(d, fetch=None):
+            calls["web"] += 1
+            return live if calls["web"] == 3 else dead
+        tls_ok = facts()["tls"]
+        tls = lambda d, connect=None: tls_ok if calls["web"] >= 3 else {"error": "no TLS on 443 (TimeoutError)"}  # noqa: E731
+        got = c.retry_site("example.com", web, tls, tries=3, sleep=lambda s: None)
+        self.assertEqual(calls["web"], 3)
+        self.assertEqual(got["attempts"], 3)
+        self.assertEqual(got["web"]["https"]["status"], 200)
+
+    def test_incomplete_says_why_and_what_to_do(self):
+        f = facts()
+        f["tls"] = {"error": "no TLS on 443 (TimeoutError)"}
+        f["web"]["https"] = {"status": 0, "headers": {}, "body": ""}
+        f["web"]["http"] = {"status": 0, "location": ""}
+        f["attempts"] = 3
+        res = run_checks(f)
+        why = res["incomplete"]
+        self.assertIn("3 tries", why["why"])
+        self.assertIn("browser", why["fix"])
+        self.assertIn(why["fix"], report(res, f))
+
     def test_domain_without_address_is_not_live_and_scored(self):
         f = facts()
         f["tls"] = {"error": "no public address"}

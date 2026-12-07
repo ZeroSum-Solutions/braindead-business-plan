@@ -126,6 +126,21 @@ def run_lighthouse(url, run=None, timeout=180, resolver=None, proxy=None):
         return {"error": "lighthouse output not json"}
 
 
+NO_RETRY = ("blocked address", "lighthouse not run: npx")   # retrying can't change these
+
+
+def run_lighthouse_retry(url, run=None, timeout=180, resolver=None, proxy=None, tries=3, wait=10, sleep=None):
+    """Lighthouse, run again up to `tries` times in all when it fails: a slow load or a busy machine shouldn't leave a
+    page unchecked. The result carries "attempts"."""
+    import time
+    sleep = sleep or time.sleep
+    for attempt in range(1, tries + 1):
+        r = run_lighthouse(url, run, timeout, resolver, proxy)
+        if not r.get("error") or r["error"].startswith(NO_RETRY) or attempt == tries:
+            return {**r, "attempts": attempt}
+        sleep(wait)
+
+
 GATE = re.compile(r"pass(word)?|login|log-in|sign-?in|account|auth|members?|lock|private|coming-soon", re.I)
 
 
@@ -202,7 +217,8 @@ def _scan(start, limit, fetch, lighthouse, lh_run, discover, lh_resolver, proxy_
         done.add(final)
         page = {"url": final, "static": check_html(r.body)}
         if lighthouse:
-            page["lighthouse"] = run_lighthouse(final, lh_run, resolver=lh_resolver, proxy=proxy_port)
+            page["lighthouse"] = run_lighthouse_retry(final, lh_run, resolver=lh_resolver, proxy=proxy_port,
+                                                      sleep=(lambda s: None) if lh_run else None)
         out.append(page)
     return {"pages": out, "hidden": hidden, "broken": broken}
 

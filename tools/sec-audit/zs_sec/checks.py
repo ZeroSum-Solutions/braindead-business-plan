@@ -290,14 +290,30 @@ def pq_checks(pq):
     return out
 
 
+def unreachable_reason(facts):
+    """Why there is no score, and what to do about it, in plain words."""
+    tries = facts.get("attempts") or 1
+    err = (facts.get("tls") or {}).get("error") or "no answer"
+    timed = "Timeout" in err or "timed out" in err.lower()
+    why = (f"The website didn't answer on either https:// or http:// ({err}), "
+           f"{tries} tries{' about 20 seconds apart' if tries > 1 else ''}.")
+    fix = ("Open the site in a browser. If it doesn't load there either, the site or its host is down: fix that first, "
+           "then run the audit again. If it loads fine, the host or a firewall may be blocking automated checks"
+           + (" (it let the connection hang rather than refuse it)" if timed else "")
+           + ": run the audit again later or from another network, and if it keeps happening, allow our checker in the "
+           "host's bot or firewall settings.")
+    return {"why": why, "fix": fix}
+
+
 def run_checks(facts):
     platform = platform_of(facts.get("web", {}))
     fs = email_checks(facts.get("dns", {})) + domain_checks(facts.get("rdap", {}), facts.get("dns", {}), facts.get("collected_on")) \
         + web_checks(facts.get("web", {}), facts.get("tls", {}), platform) + pq_checks(facts.get("pq"))
     state = site_state(facts.get("web", {}), facts.get("tls", {}))
-    complete = state != "unreachable"   # no score from a check that didn't run: a transient failure isn't a clean site
+    complete = state != "unreachable"
+    incomplete = None if complete else unreachable_reason(facts)   # no score from a check that didn't run: a transient failure isn't a clean site
     score = max(0, 100 - sum(WEIGHT[f["severity"]] for f in fs if not f["ok"])) if complete else None
     return {"domain": facts.get("domain"), "date": facts.get("collected_on"), "platform": platform,
             "mail_provider": mail_provider(facts.get("dns", {}).get("mx", [])),
-            "headers_settable": HEADER_CONTROL.get(platform, True), "score": score, "complete": complete,
+            "headers_settable": HEADER_CONTROL.get(platform, True), "score": score, "complete": complete, "incomplete": incomplete,
             "findings": fs, "site_state": state}

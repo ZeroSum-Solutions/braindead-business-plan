@@ -136,6 +136,35 @@ class ReviewFixes(unittest.TestCase):
         self.assertFalse(s["complete"])
         self.assertIn("Incomplete", report(s, "s.test", "2026-12-07"))
 
+    def test_lighthouse_failure_is_retried(self):
+        n = {"i": 0}
+        def flaky(c):
+            n["i"] += 1
+            return types.SimpleNamespace(returncode=1 if n["i"] < 3 else 0, stdout=json.dumps(LH))
+        from zs_a11y.scan import run_lighthouse_retry
+        r = run_lighthouse_retry("https://s.test/", run=flaky, resolver=PUBLIC, tries=3, sleep=lambda s: None)
+        self.assertEqual(n["i"], 3)
+        self.assertNotIn("error", r)
+        self.assertEqual(r["attempts"], 3)
+
+    def test_missing_npx_is_not_retried_and_reason_names_the_fix(self):
+        n = {"i": 0}
+        def gone(c):
+            n["i"] += 1
+            raise FileNotFoundError("npx")
+        from zs_a11y.scan import run_lighthouse_retry
+        r = run_lighthouse_retry("https://s.test/", run=gone, resolver=PUBLIC, tries=3, sleep=lambda s: None)
+        self.assertEqual(n["i"], 1)
+        s = summary([{"url": "https://s.test/", "static": [], "lighthouse": r}])
+        self.assertIn("Node.js", s["incomplete"]["fix"])
+        self.assertIn(s["incomplete"]["fix"], report(s, "s.test", "2026-12-07"))
+
+    def test_timeout_reason_points_at_the_site(self):
+        pages = [{"url": "https://s.test/", "static": [], "lighthouse": {"error": "lighthouse took longer than 180 s", "attempts": 3}}]
+        s = summary(pages)
+        self.assertIn("3 tries", s["incomplete"]["why"])
+        self.assertIn("slow", s["incomplete"]["fix"])
+
     def test_page_checks_only_run_is_still_scored(self):
         s = summary([{"url": "https://s.test/", "static": []}])
         self.assertEqual(s["score"], 100)
