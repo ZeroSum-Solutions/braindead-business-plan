@@ -1,0 +1,61 @@
+{
+  "schema": "zs.storyboard/1",
+  "id": "zs-agents-15s",
+  "title": "Agents do the busywork (invented test ad)",
+  "duration_s": 15,
+  "aspect": "9:16",
+  "models": {"frame": "mock_frame_v1", "clip": "mock_i2v_v1"},
+  "params": {
+    "mock_frame_v1": {"aspect_ratio": "9:16", "resolution": "1080p"},
+    "mock_i2v_v1": {"aspect_ratio": "9:16", "resolution": "720p", "duration": "5", "mode": "std", "generate_audio": "false"}
+  },
+  "inputs": [
+    {
+      "id": "creative-brief",
+      "kind": "text",
+      "text": "An invented test ad: small autonomous agents quietly tidy a busy workshop at night, so the morning starts clear. Abstract objects only.",
+      "rights": {"source": "written for this test fixture by the ZeroSum engine team", "licence": "ZeroSum Solutions, internal test material", "scope": "unit tests and internal rehearsal only"}
+    }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "start_s": 0,
+      "end_s": 4,
+      "frame_prompt": "Vertical macro still of a cluttered dark walnut workbench at night: loose brass gears, coiled copper wire and scattered paper cards under one warm violet lamp. Shallow depth of field, calm, cinematic. Avoid: no people, no hands, no faces, no screens, no interface, no text, no logos.",
+      "motion_prompt": "Slow push-in across the cluttered workbench; the violet lamp glow breathes gently and a few dust motes drift. Steady camera. Avoid: no people, no hands, no faces, no screens, no interface, no text, no logos.",
+      "caption": "Your mornings start buried in busywork.",
+      "caption_block": "hook-title"
+    },
+    {
+      "id": "s2",
+      "start_s": 4,
+      "end_s": 8,
+      "frame_prompt": "Vertical still of tiny round brass robots, each the size of a marble, sorting gears into neat rows on the walnut bench. Soft violet rim light, near-black background. Avoid: no people, no hands, no faces, no screens, no interface, no text, no logos.",
+      "motion_prompt": "The marble-sized brass robots roll between the gears and slide them into tidy rows; slow lateral camera drift. Avoid: no people, no hands, no faces, no screens, no interface, no text, no logos.",
+      "caption": "Small agents sort it while you sleep.",
+      "caption_block": "lower-third",
+      "caption_vars": {"label": "ZeroSum agents"}
+    },
+    {
+      "id": "s3",
+      "start_s": 8,
+      "end_s": 12,
+      "frame_prompt": "Vertical still of the same walnut bench now orderly: gears in rows, copper wire wound on spools, paper cards stacked square, the brass robots resting in a line. Clean violet light. Avoid: no people, no hands, no faces, no screens, no interface, no text, no logos.",
+      "motion_prompt": "Gentle rise over the orderly bench as the resting brass robots dim their small glow one after another. Smooth crane move. Avoid: no people, no hands, no faces, no screens, no interface, no text, no logos.",
+      "caption": "Every task logged, every step checked.",
+      "caption_block": "quote-card",
+      "caption_vars": {"by": "How the agents work"}
+    },
+    {
+      "id": "s4",
+      "start_s": 12,
+      "end_s": 15,
+      "frame_prompt": "Vertical wide still of the tidy workshop at dawn, pale blue light through a tall window falling across the clear walnut bench. Quiet, hopeful, minimal. Avoid: no people, no hands, no faces, no screens, no interface, no text, no logos.",
+      "motion_prompt": "Slow pull-back from the clear bench as dawn light grows across the workshop. Steady, calm camera. Avoid: no people, no hands, no faces, no screens, no interface, no text, no logos.",
+      "caption": "What would you hand off first?",
+      "caption_block": "end-question",
+      "caption_vars": {"tomorrow": "Tomorrow: a cleaner start."}
+    }
+  ]
+}

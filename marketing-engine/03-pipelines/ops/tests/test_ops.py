@@ -590,7 +590,12 @@ class TestScheduledArguments(unittest.TestCase):
         self.assertTrue({"aeo", "digest", "inbox"} <= names, checked)             # the ones Sol found are really covered
 
     def test_aeo_and_digest_schedules_name_the_implemented_commands(self):
-        self.assertEqual(jobs.get("aeo").steps[0].argv, ["aeo", "track", "--record"])
+        aeo = jobs.get("aeo")
+        self.assertEqual(len(aeo.steps), 2)
+        self.assertEqual(aeo.steps[0].argv, ["aeo", "track", "--record", "--google-queue"])
+        self.assertEqual(aeo.steps[1].argv, ["aeo", "own-site-enqueue"])
+        self.assertTrue(aeo.steps[0].models)
+        self.assertFalse(aeo.steps[1].models)
         self.assertEqual(jobs.get("digest").steps[0].argv, ["digest", "build", "--post"])
 
     def test_plist_triggers_equal_logical_slots(self):

@@ -15,19 +15,33 @@ The script starts its own headless Camoufox and closes it when it ends. It does 
 `CAMOUFOX_WS`: only a browser it launches itself carries the no-proxy preference.
 
 `job.json` shape: spec 2.1 (`job_id`, `priority`, `cell`, `run`, `surfaces`, `prompts`). Prompt ids are unique and
-match `[a-z0-9-]+` (or are integers). `job_id` matches `[A-Za-z0-9][A-Za-z0-9._-]*`; `surfaces` may be omitted (both surfaces) but not empty; a local cell needs a non-empty `city` and `region`. The run dir comes from `zs_aeo.evidence.open_run`. Output:
+match `[a-z0-9-]+` (or are integers). `job_id` matches `[A-Za-z0-9][A-Za-z0-9._-]*`; `surfaces` may be omitted (both surfaces) but not empty; a `local` or `local_named` cell needs a non-empty `city` and `region`; a present `cell.kind` must be `local`, `local_named` or `maker`. The run dir comes from `zs_aeo.evidence.open_run`. Output:
 `raw/<surface>-run<n>.json` (rewritten after every query), `shots/<surface>-run<n>/<id>.full.png` and `.crop.png`, `raw/<surface>-run<n>/<id>.html` and `observations.jsonl` in the evidence
 store, never in git. Run the same command again on the same run dir to resume: only a query whose SCORED observation (`answer`, `no_ai_overview`,
 `location_mismatch`), raw-summary row, saved screenshot and saved html all exist is skipped; anything less is captured again; blocked, incomplete, consent and CAPTCHA rows are retried. An unreadable
-`observations.jsonl` or raw file stops the job before any grant. SIGTERM closes the open grant and stops.
+`observations.jsonl` or raw file stops the job before any grant. SIGTERM closes every open grant and stops.
+
+Cell kinds (the location rule). `local`: the capture asserts the place. The Google location label must name the cell's
+city and region, or the row is `location_mismatch` (an empty label counts as a mismatch). `local_named`: for a city cell
+captured from outside that city (the Studio's label is "Los Angeles, CA", or empty on AI Mode). The location is never
+asserted: every row stores Google's label in `location_label` (an empty string when the page names none) and `location_ok`
+is true. The prompts carry the city instead: `validate_job` (so `queue add` and the drain agree) refuses a `local_named`
+cell whose prompt of type `category` does not name the city and the region. A prompt of type `branded`, listed in
+`NAMED_EXEMPT_TYPES`, is exempt; a prompt with no type counts as `category`. The city matches as whole words ("Port" is not
+"Portland"). The region matches as the full state name ("Oregon") or as the state code right after the city ("Portland,
+OR"); a code elsewhere never counts, because "or", "in", "me", "ok" and "hi" are English words. The city's own words do
+not name the region ("Oklahoma City" alone is refused). A Places block is expected for `local` and `local_named`
+(`zs_aeo.google.places_expected`). `maker`: no place. Any other kind is refused.
 
 Rules:
 - Never signs in. Every query opens a new context with no storage state, no cookies and no downloads (R1).
 - No proxies: the browser starts with the proxy off, and the script refuses to start when `HTTP_PROXY`,
   `HTTPS_PROXY` or `ALL_PROXY` is set (any case).
-- Every query first takes a grant from `zs-google-budget take --wait`. Exit 75 is a refusal (job stops, no row);
-  any other failure stops the job with exit 1. One grant allows one navigation: later top-level navigations are
-  aborted and the row is `incomplete`. Expand controls are buttons inside the answer block, never links.
+- Every query first takes TWO grants from `zs-google-budget take --wait`, before its page load: the grant for the
+  page, and a spare for a JS-check reload. A row therefore costs 2 grants. Exit 75 on either take is a refusal (job
+  stops, no row, no query; the first grant closes as `error`); any other failure stops the job with exit 1. One grant
+  allows one navigation: later top-level navigations are aborted and the row is `incomplete`. A spare that no reload
+  used closes as `error`; no grant stays open on any return path. Expand controls are buttons inside the answer block, never links.
 - A CAPTCHA (`/sorry/`, 429, a reCAPTCHA iframe, the captcha form, "unusual traffic") closes the grant with ONE call,
   `done --outcome captcha` (it records the stop and sends the alert; `trip` runs only if that call fails). The
   grant is closed before any evidence is written; each write is separate and best-effort, and a confirmed stop
@@ -62,12 +76,15 @@ Exit codes: 0 done, 75 budget, CAPTCHA, block or sign-in stop, 2 bad arguments, 
 Google's JS-check page (a noscript refresh to `/httpservice/retry/enablejs`, then a script reload of `/search`) is
 followed: the guard lets at most 1 extra top-level navigation through, only to the same host's `/search` with the
 granted `q` or to the enablejs path, and everything else is aborted. The extra navigation is a second request, so it takes
-its own grant: a JS-check that reloads costs 2 grants, one that never reloads costs 1 (on 2026-11-28 evening every real
-capture drew 2: the JS-check shell, then the reload). The reload must keep the surface: a `/search` hop whose `udm` differs
+its own grant, and that grant is already held: the row took two before its page load, so the reload goes out at once.
+Taking it at the reload held the request for the budget gap (20 to 40 s), and Google answers a held reload with a second
+shell: the limit is between 26 and 39 s, measured 2026-11-28 (five real captures: holds of 24.3, 24.4 and 26.3 s gave
+the real page, 39.4 s twice gave a second shell, row `blocked`). When the reload arrives, the first grant closes as
+`error` and the spare pays for it; with no reload the spare closes as `error` (on 2026-11-28 evening every real capture
+drew 2: the JS-check shell, then the reload). Carrying an unused spare to the next row is not done. The reload must keep the surface: a `/search` hop whose `udm` differs
 from the granted URL is aborted with no grant, and an AI Mode page that ends without `udm=50` is `incomplete` with
-`tag: "surface_mismatch"`. The guard closes on the first top-level navigation, so a second one needs its own grant even
-while `goto` is still waiting; that wait can take 24 to 39 s against the 30 s navigation timeout, so the row may end
-`incomplete`, never with a request that has no grant. The page is judged by the HTTP status of the latest top-level
+`tag: "surface_mismatch"`. The guard closes on the first top-level navigation, so a second one needs the spare grant even
+while `goto` is still waiting; a third is aborted. A row never ends with a request that has no grant. The page is judged by the HTTP status of the latest top-level
 document response (the reload's own), not the first. If the page is still the JS-check page
 afterwards, the row is `blocked`: exit 75, no budget trip. The page counts as the JS-check page when it shows a visible
 enablejs link, or when it is the shell as it looks with JavaScript on: a `<noscript>` refresh to enablejs, no `#search` or

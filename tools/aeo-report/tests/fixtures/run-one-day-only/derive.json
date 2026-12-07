@@ -1,0 +1,27 @@
+{
+ "schema": "zs.aeo.derive/1",
+ "cell": {
+  "id": "fixture-cell",
+  "kind": "local",
+  "city": "Fixtureville",
+  "region": "OR"
+ },
+ "job_id": "fixture-job-0001",
+ "run_no": 2,
+ "run_id": "024647-6f4da6",
+ "source_run": "evidence://aeo/prospects/fixture-cell/runs/2026-12-04/024647-6f4da6",
+ "source_manifest_sha256": "fb50008785b36a2d1c29930fb0a90db34e79cb0d2970c3c837f8f91379392374",
+ "capture_dates": [
+  "2026-12-01"
+ ],
+ "studio_region": "Fixtureville, OR",
+ "studio_region_source": "run",
+ "producer": {
+  "name": "zs_aeo.derive",
+  "version": "0.1.0"
+ },
+ "subjects": [
+  "fixture-subject-a",
+  "fixture-subject-b"
+ ]
+}

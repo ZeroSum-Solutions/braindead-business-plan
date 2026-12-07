@@ -1,5 +1,6 @@
 import json, subprocess, sys, urllib.request, concurrent.futures as cf
-REF = "/Users/zero-suminc./projects/zs-agent-business/plans/ape-ship-mobile/apes/ham.png"
+from pathlib import Path
+REF = str(Path(__file__).resolve().parent.parent / "ham.png")  # plans/ape-ship-mobile/apes/ham.png
 BASE = ("Match ONLY the render style, materials and lighting of the reference image: soft 3D animated companion character, "
         "premium plush vinyl toy look, matte clay-like fur, soft studio key light. Do NOT copy the reference helmet, species or face: "
         "this is a different character with a clearly different helmet. Head and shoulders centred, three-quarter view, lovable and friendly, "
