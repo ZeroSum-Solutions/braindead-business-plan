@@ -1,6 +1,6 @@
-import json,subprocess,sys,re
+import json,os,subprocess,sys,re
 src,out=sys.argv[1],sys.argv[2]
-M="/Users/zero-suminc./.cache/high-frequency/weights/ggerganov/whisper.cpp/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo.bin"
+M=os.path.expanduser("~/.cache/high-frequency/weights/ggerganov/whisper.cpp/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo.bin")
 subprocess.run(["ffmpeg","-y","-loglevel","error","-i",src,"-ar","16000","-ac","1","t.wav"],check=True)
 subprocess.run(["whisper-cli","-m",M,"-f","t.wav","-ojf","-of","t","-ml","1","-sow","-nt","-t","8"],capture_output=True,check=True)
 w=[(x['offsets']['from']/1000,x['offsets']['to']/1000,x['text'].strip()) for x in json.load(open('t.json'))['transcription'] if x['text'].strip()]

@@ -232,6 +232,119 @@ class PostQuantum(unittest.TestCase):
         self.assertIn("error", r)
 
 
+class ReviewFixes(unittest.TestCase):
+    """Findings from the cross-family review of PR #53 (ZAB-195)."""
+
+    def kit(self, **dns):
+        f = facts()
+        f["dns"].update(dns)
+        return fixkit(run_checks(f), f)
+
+    def test_passing_spf_is_not_rewritten_when_only_dmarc_fails(self):
+        kit = self.kit(dmarc=[])
+        self.assertIn("DMARC", kit)
+        self.assertNotIn("**SPF**", kit)
+        self.assertNotIn("~all", kit)
+
+    def test_spf_never_downgrades_dash_all(self):
+        f = facts()
+        f["dns"]["txt"] = ["v=spf1 include:_spf.google.com include:a.test include:b.test include:c.test include:d.test "
+                           "include:e.test include:f.test include:g.test include:h.test include:i.test include:j.test -all"]
+        spf, _ = proposed_spf(f, "google")
+        self.assertTrue(spf.endswith("-all"), spf)
+
+    def test_spf_redirect_is_kept_without_an_all(self):
+        f = facts()
+        f["dns"]["txt"] = ["v=spf1 redirect=_spf.example.net"]
+        res = run_checks(f)
+        self.assertNotIn("spf-all", [x["id"] for x in res["findings"] if not x["ok"]])
+        spf, _ = proposed_spf(f, "google")
+        self.assertNotIn("all", spf.replace("redirect", ""))
+
+    def test_all_inside_a_hostname_is_not_the_ending(self):
+        f = facts()
+        f["dns"]["txt"] = ["v=spf1 include:send-all.example.net"]
+        spf_all = next(x for x in run_checks(f)["findings"] if x["id"] == "spf-all")
+        self.assertFalse(spf_all["ok"])
+
+    def test_two_dmarc_records_fail(self):
+        f = facts()
+        f["dns"]["dmarc"] = ["v=DMARC1; p=reject", "v=DMARC1; p=none"]
+        bad = [x["id"] for x in run_checks(f)["findings"] if not x["ok"]]
+        self.assertIn("dmarc-single", bad)
+
+    def test_revoked_dkim_key_is_not_present(self):
+        run = lambda cmd: types.SimpleNamespace(returncode=0, stdout='"v=DKIM1; k=rsa; p="\n' if "google._domainkey.example.com" in cmd else "")  # noqa: E731
+        self.assertEqual(c.collect_dns("example.com", run)["dkim"], {})
+
+    def test_no_mx_but_spf_senders_is_staged_not_reject(self):
+        f = facts()
+        f["dns"].update(mx=[], dmarc=[], txt=["v=spf1 include:sendgrid.net ~all"])
+        steps, _ = proposed_dmarc(f, "r@x.test")
+        self.assertIn("p=none", steps[0])
+
+    def test_unreachable_site_is_incomplete_not_100(self):
+        f = facts()
+        f["tls"] = {"error": "no TLS on 443 (TimeoutError)"}
+        f["web"]["https"] = {"status": 0, "headers": {}, "body": ""}
+        f["web"]["http"] = {"status": 0, "location": ""}
+        res = run_checks(f)
+        self.assertIsNone(res["score"])
+        self.assertFalse(res["complete"])
+        self.assertIn("Incomplete", report(res, f))
+
+    def test_unreachable_site_is_retried_before_incomplete(self):
+        calls = {"web": 0}
+        dead = {"http": {"status": 0, "location": ""}, "https": {"status": 0, "headers": {}, "body": ""}, "security_txt": {"status": 0, "body": ""}}
+        live = facts()["web"]
+
+        def web(d, fetch=None):
+            calls["web"] += 1
+            return live if calls["web"] == 3 else dead
+        tls_ok = facts()["tls"]
+        tls = lambda d, connect=None: tls_ok if calls["web"] >= 3 else {"error": "no TLS on 443 (TimeoutError)"}  # noqa: E731
+        got = c.retry_site("example.com", web, tls, tries=3, sleep=lambda s: None)
+        self.assertEqual(calls["web"], 3)
+        self.assertEqual(got["attempts"], 3)
+        self.assertEqual(got["web"]["https"]["status"], 200)
+
+    def test_incomplete_says_why_and_what_to_do(self):
+        f = facts()
+        f["tls"] = {"error": "no TLS on 443 (TimeoutError)"}
+        f["web"]["https"] = {"status": 0, "headers": {}, "body": ""}
+        f["web"]["http"] = {"status": 0, "location": ""}
+        f["attempts"] = 3
+        res = run_checks(f)
+        why = res["incomplete"]
+        self.assertIn("3 tries", why["why"])
+        self.assertIn("browser", why["fix"])
+        self.assertIn(why["fix"], report(res, f))
+
+    def test_domain_without_address_is_not_live_and_scored(self):
+        f = facts()
+        f["tls"] = {"error": "no public address"}
+        f["web"]["https"] = {"status": 0, "headers": {}, "body": ""}
+        f["web"]["http"] = {"status": 0, "location": ""}
+        res = run_checks(f)
+        self.assertEqual(res["score"], 100)
+        self.assertTrue(res["complete"])
+
+    def test_caa_uses_the_detected_issuer(self):
+        f = facts()
+        f["dns"]["caa"] = []
+        f["tls"]["issuer"] = "Google Trust Services"
+        kit = fixkit(run_checks(f), f)
+        self.assertIn('"pki.goog"', kit)
+        self.assertNotIn("letsencrypt", kit)
+        f["tls"]["issuer"] = "Some Unknown CA"
+        kit = fixkit(run_checks(f), f)
+        self.assertNotIn("CAA 0 issue", kit)
+
+    def test_tls_context_has_a_tls12_floor(self):
+        import ssl
+        self.assertEqual(c.tls_context().minimum_version, ssl.TLSVersion.TLSv1_2)
+
+
 class Cli(unittest.TestCase):
     def test_refuses_output_inside_git(self):
         here = os.path.dirname(os.path.abspath(__file__))
@@ -239,6 +352,17 @@ class Cli(unittest.TestCase):
                            cwd=os.path.join(here, ".."))
         self.assertEqual(p.returncode, 2)
         self.assertIn("git checkout", p.stderr)
+
+    def test_git_guard_runs_before_any_network(self):
+        import zs_sec.cli as cli
+        here = os.path.dirname(os.path.abspath(__file__))
+        old = cli.collect
+        cli.collect = lambda d: (_ for _ in ()).throw(AssertionError("collected before the guard"))
+        try:
+            with self.assertRaises(SystemExit):
+                cli.main(["audit", "example.com", "--out", here])
+        finally:
+            cli.collect = old
 
     def test_rejects_bad_domain(self):
         p = subprocess.run([sys.executable, "-m", "zs_sec", "audit", "--", "-rf"], capture_output=True, text=True,

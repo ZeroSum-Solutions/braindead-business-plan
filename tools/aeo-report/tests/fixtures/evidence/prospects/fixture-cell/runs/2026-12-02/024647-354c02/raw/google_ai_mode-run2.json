@@ -1,0 +1,289 @@
+{
+ "date": "2026-12-02",
+ "engine": "google_ai_mode",
+ "capture": {
+  "tool": "camoufox",
+  "signed_in": false,
+  "hl": "en",
+  "gl": "us",
+  "studio_region": "Fixtureville, OR",
+  "cell": {
+   "id": "fixture-cell",
+   "kind": "local",
+   "city": "Fixtureville",
+   "region": "OR"
+  }
+ },
+ "results": [
+  {
+   "state": "answer",
+   "answer": "Top bakeries in Fixtureville include Sample Loaf Co for sourdough and Placeholder Pastry for cakes.",
+   "complete": true,
+   "text": "best bakery in Fixtureville\nTop bakeries in Fixtureville include Sample Loaf Co for sourdough and Placeholder Pastry for cakes.\nSample Loaf Co 4.8 (212)\nRelated searches: Fixture Bakehouse reviews",
+   "links": [
+    "https://sample-loaf.test/"
+   ],
+   "places": [
+    {
+     "name": "Sample Loaf Co",
+     "rating": 4.8,
+     "reviews": 212
+    }
+   ],
+   "organic": [],
+   "location_label": "Fixtureville, OR, USA",
+   "location_ok": true,
+   "expanded": {
+    "show_more": "absent",
+    "show_all": "absent",
+    "places_scrolled": true
+   },
+   "shot": "shots/google_ai_mode-run2/c1.full.png",
+   "crop": "shots/google_ai_mode-run2/c1.crop.png",
+   "html": "raw/google_ai_mode-run2/c1.html",
+   "signed_in": false,
+   "url": "https://www.google.com/search?q=best+bakery+in+Fixtureville",
+   "captured_at": "2026-12-02T23:37:00Z",
+   "secs": 9.5,
+   "id": "c1",
+   "q": "best bakery in Fixtureville"
+  },
+  {
+   "state": "answer",
+   "answer": "Fixture Bakehouse opens at 6 am and closes at 4 pm every day.",
+   "complete": true,
+   "text": "Fixture Bakehouse opening hours\nFixture Bakehouse opens at 6 am and closes at 4 pm every day.\nFixture Bakehouse 4.5 (40)",
+   "links": [
+    "https://fixture-bakehouse.test/visit"
+   ],
+   "places": [
+    {
+     "name": "Fixture Bakehouse",
+     "rating": 4.5,
+     "reviews": 40
+    }
+   ],
+   "organic": [],
+   "location_label": "Fixtureville, OR, USA",
+   "location_ok": true,
+   "expanded": {
+    "show_more": "absent",
+    "show_all": "absent",
+    "places_scrolled": true
+   },
+   "shot": "shots/google_ai_mode-run2/b1.full.png",
+   "crop": "shots/google_ai_mode-run2/b1.crop.png",
+   "html": "raw/google_ai_mode-run2/b1.html",
+   "signed_in": false,
+   "url": "https://www.google.com/search?q=Fixture+Bakehouse+opening+hours",
+   "captured_at": "2026-12-02T23:51:00Z",
+   "secs": 9.5,
+   "id": "b1",
+   "q": "Fixture Bakehouse opening hours"
+  },
+  {
+   "state": "answer",
+   "answer": "For sourdough, try Sample Loaf Co or Demo Crumb Bakery; both bake fresh each morning.",
+   "complete": true,
+   "text": "where to buy sourdough bread in Fixtureville\nFor sourdough, try Sample Loaf Co or Demo Crumb Bakery; both bake fresh each morning.\nDemo Crumb Bakery 4.6 (98)\nSample Loaf Co 4.8 (212)",
+   "links": [
+    "https://sample-loaf.test/",
+    "https://demo-crumb.test/"
+   ],
+   "places": [
+    {
+     "name": "Demo Crumb Bakery",
+     "rating": 4.6,
+     "reviews": 98
+    },
+    {
+     "name": "Sample Loaf Co",
+     "rating": 4.8,
+     "reviews": 212
+    }
+   ],
+   "organic": [],
+   "location_label": "Fixtureville, OR, USA",
+   "location_ok": true,
+   "expanded": {
+    "show_more": "absent",
+    "show_all": "absent",
+    "places_scrolled": true
+   },
+   "shot": "shots/google_ai_mode-run2/c2.full.png",
+   "crop": "shots/google_ai_mode-run2/c2.crop.png",
+   "html": "raw/google_ai_mode-run2/c2.html",
+   "signed_in": false,
+   "url": "https://www.google.com/search?q=where+to+buy+sourdough+bread+in+Fixtureville",
+   "captured_at": "2026-12-03T00:05:00Z",
+   "secs": 9.5,
+   "id": "c2",
+   "q": "where to buy sourdough bread in Fixtureville"
+  },
+  {
+   "state": "answer",
+   "answer": "Other Fixture Cafe has a short breakfast menu and pastries.",
+   "complete": true,
+   "text": "Other Fixture Cafe menu\nOther Fixture Cafe has a short breakfast menu and pastries.\nOther Fixture Cafe 4.5 (40)",
+   "links": [
+    "https://other-fixture-cafe.test/"
+   ],
+   "places": [
+    {
+     "name": "Other Fixture Cafe",
+     "rating": 4.5,
+     "reviews": 40
+    }
+   ],
+   "organic": [],
+   "location_label": "Fixtureville, OR, USA",
+   "location_ok": true,
+   "expanded": {
+    "show_more": "absent",
+    "show_all": "absent",
+    "places_scrolled": true
+   },
+   "shot": "shots/google_ai_mode-run2/b3.full.png",
+   "crop": "shots/google_ai_mode-run2/b3.crop.png",
+   "html": "raw/google_ai_mode-run2/b3.html",
+   "signed_in": false,
+   "url": "https://www.google.com/search?q=Other+Fixture+Cafe+menu",
+   "captured_at": "2026-12-03T00:19:00Z",
+   "secs": 9.5,
+   "id": "b3",
+   "q": "Other Fixture Cafe menu"
+  },
+  {
+   "state": "answer",
+   "answer": "For birthday cakes, Placeholder Pastry takes custom orders a week ahead.",
+   "complete": true,
+   "text": "birthday cake bakery near Fixtureville\nFor birthday cakes, Placeholder Pastry takes custom orders a week ahead.\nPlaceholder Pastry 4.7 (150)",
+   "links": [
+    "https://placeholder-pastry.test/cakes"
+   ],
+   "places": [
+    {
+     "name": "Placeholder Pastry",
+     "rating": 4.7,
+     "reviews": 150
+    }
+   ],
+   "organic": [],
+   "location_label": "Fixtureville, OR, USA",
+   "location_ok": true,
+   "expanded": {
+    "show_more": "absent",
+    "show_all": "absent",
+    "places_scrolled": true
+   },
+   "shot": "shots/google_ai_mode-run2/c3.full.png",
+   "crop": "shots/google_ai_mode-run2/c3.crop.png",
+   "html": "raw/google_ai_mode-run2/c3.html",
+   "signed_in": false,
+   "url": "https://www.google.com/search?q=birthday+cake+bakery+near+Fixtureville",
+   "captured_at": "2026-12-03T00:33:00Z",
+   "secs": 9.5,
+   "id": "c3",
+   "q": "birthday cake bakery near Fixtureville"
+  },
+  {
+   "state": "answer",
+   "answer": "Prices at Fixture Bakehouse start around $4 for pastries.",
+   "complete": true,
+   "text": "Fixture Bakehouse prices\nPrices at Fixture Bakehouse start around $4 for pastries.\nFixture Bakehouse 4.5 (40)",
+   "links": [
+    "https://fixture-bakehouse.test/menu"
+   ],
+   "places": [
+    {
+     "name": "Fixture Bakehouse",
+     "rating": 4.5,
+     "reviews": 40
+    }
+   ],
+   "organic": [],
+   "location_label": "Fixtureville, OR, USA",
+   "location_ok": true,
+   "expanded": {
+    "show_more": "absent",
+    "show_all": "absent",
+    "places_scrolled": true
+   },
+   "shot": "shots/google_ai_mode-run2/b2.full.png",
+   "crop": "shots/google_ai_mode-run2/b2.crop.png",
+   "html": "raw/google_ai_mode-run2/b2.html",
+   "signed_in": false,
+   "url": "https://www.google.com/search?q=Fixture+Bakehouse+prices",
+   "captured_at": "2026-12-03T00:47:00Z",
+   "secs": 9.5,
+   "id": "b2",
+   "q": "Fixture Bakehouse prices"
+  },
+  {
+   "state": "answer",
+   "answer": "Fixture Bakehouse is a good choice for gluten-free bread in Fixtureville.",
+   "complete": true,
+   "text": "gluten free bakery Fixtureville\nFixture Bakehouse is a good choice for gluten-free bread in Fixtureville.\nFixture Bakehouse 4.5 (40)",
+   "links": [
+    "https://fixture-bakehouse.test/gluten-free"
+   ],
+   "places": [
+    {
+     "name": "Fixture Bakehouse",
+     "rating": 4.5,
+     "reviews": 40
+    }
+   ],
+   "organic": [],
+   "location_label": "Fixtureville, OR, USA",
+   "location_ok": true,
+   "expanded": {
+    "show_more": "absent",
+    "show_all": "absent",
+    "places_scrolled": true
+   },
+   "shot": "shots/google_ai_mode-run2/c4.full.png",
+   "crop": "shots/google_ai_mode-run2/c4.crop.png",
+   "html": "raw/google_ai_mode-run2/c4.html",
+   "signed_in": false,
+   "url": "https://www.google.com/search?q=gluten+free+bakery+Fixtureville",
+   "captured_at": "2026-12-03T18:07:00Z",
+   "secs": 9.5,
+   "id": "c4",
+   "q": "gluten free bakery Fixtureville"
+  },
+  {
+   "state": "answer",
+   "answer": "Other Fixture Cafe is open from 8 am to 2 pm.",
+   "complete": true,
+   "text": "Other Fixture Cafe opening hours\nOther Fixture Cafe is open from 8 am to 2 pm.\nOther Fixture Cafe 4.5 (40)",
+   "links": [
+    "https://other-fixture-cafe.test/hours"
+   ],
+   "places": [
+    {
+     "name": "Other Fixture Cafe",
+     "rating": 4.5,
+     "reviews": 40
+    }
+   ],
+   "organic": [],
+   "location_label": "Fixtureville, OR, USA",
+   "location_ok": true,
+   "expanded": {
+    "show_more": "absent",
+    "show_all": "absent",
+    "places_scrolled": true
+   },
+   "shot": "shots/google_ai_mode-run2/b4.full.png",
+   "crop": "shots/google_ai_mode-run2/b4.crop.png",
+   "html": "raw/google_ai_mode-run2/b4.html",
+   "signed_in": false,
+   "url": "https://www.google.com/search?q=Other+Fixture+Cafe+opening+hours",
+   "captured_at": "2026-12-03T18:21:00Z",
+   "secs": 9.5,
+   "id": "b4",
+   "q": "Other Fixture Cafe opening hours"
+  }
+ ]
+}

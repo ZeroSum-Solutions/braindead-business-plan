@@ -55,13 +55,21 @@ def collect_dns(domain, run=None):
     q = lambda name, t: dig(name, t, run)  # noqa: E731
     dkim = {}
     for s in DKIM_SELECTORS:
-        recs = [r for r in q(f"{s}._domainkey.{domain}", "TXT") if "p=" in r or "k=" in r]
+        # a key is published only when p= holds one: an empty p= means the key was revoked
+        recs = [r for r in q(f"{s}._domainkey.{domain}", "TXT") if re.search(r"(?:^|;)\s*p=\s*[A-Za-z0-9+/]", r)]
         if recs:
             dkim[s] = recs
     return {"txt": q(domain, "TXT"), "dmarc": q(f"_dmarc.{domain}", "TXT"), "dkim": dkim,
             "mx": q(domain, "MX"), "caa": q(domain, "CAA"), "ns": q(domain, "NS"),
             "ds": bool(q(domain, "DS")), "mta_sts": q(f"_mta-sts.{domain}", "TXT"),
             "tlsrpt": q(f"_smtp._tls.{domain}", "TXT")}
+
+
+def tls_context():
+    """System trust store, TLS 1.2 at least (current Python already refuses older; this makes it explicit)."""
+    ctx = ssl.create_default_context()
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+    return ctx
 
 
 def collect_tls(domain, connect=None, now=None, resolver=resolve):
@@ -73,7 +81,7 @@ def collect_tls(domain, connect=None, now=None, resolver=resolve):
     ip = ok[1]
 
     def default_connect():
-        ctx = ssl.create_default_context()
+        ctx = tls_context()
         with socket.create_connection((ip, 443), timeout=10) as s, ctx.wrap_socket(s, server_hostname=domain) as t:
             return t.getpeercert(), t.version()
     try:
@@ -224,11 +232,25 @@ def collect_deep(facts, fetch, run=None, rendered=True):
     return facts
 
 
-def collect(domain, run=None, fetch=None, connect=None, deep=True, rendered=True):
+def retry_site(domain, web, tls, tries=3, wait=20, sleep=None):
+    """Read the site again, up to `tries` times in all, when it didn't answer at all: one slow moment or a brief outage
+    shouldn't turn into an incomplete audit. Returns {"web", "tls", "attempts"}."""
+    import time
+    from .checks import site_state
+    sleep = sleep or time.sleep
+    for attempt in range(1, tries + 1):
+        w, t = web(domain), tls(domain)
+        if site_state(w, t) != "unreachable" or attempt == tries:
+            return {"web": w, "tls": t, "attempts": attempt}
+        sleep(wait)
+
+
+def collect(domain, run=None, fetch=None, connect=None, deep=True, rendered=True, tries=3):
     domain = clean_domain(domain)
     fetch = fetch or Fetcher(timeout=15, deadline=30)
+    site = retry_site(domain, lambda d: collect_web(d, fetch), lambda d: collect_tls(d, connect), tries=tries)
     facts = {"domain": domain, "collected_on": datetime.now().date().isoformat(),   # local date: matches the folder
-             "dns": collect_dns(domain, run), "tls": collect_tls(domain, connect), "pq": collect_pq(domain),
-             "web": collect_web(domain, fetch),
+             "dns": collect_dns(domain, run), "tls": site["tls"], "pq": collect_pq(domain),
+             "web": site["web"], "attempts": site["attempts"],
              "rdap": collect_rdap(domain, fetch)}
     return collect_deep(facts, fetch, run, rendered) if deep else facts

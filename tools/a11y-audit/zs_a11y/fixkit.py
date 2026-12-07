@@ -174,6 +174,31 @@ def merge(pages):
     return sorted(rows.values(), key=lambda r: (SEV.get(r["severity"], 9), -len(r["pages"]), r["rule"]))
 
 
+def incomplete_reason(pages, checked):
+    """Why there is no score, and what to do about it, in plain words."""
+    if not checked:
+        errs = "; ".join(f"{p['url']}: {p.get('error')}" for p in pages[:3]) or "no pages"
+        return {"why": f"No page could be read ({errs}).",
+                "fix": "Open the site in a browser. If the pages load there, the host may be blocking automated checks: "
+                       "run the audit again later, and if it keeps happening, allow our checker in the host's bot settings."}
+    errs = [p["lighthouse"]["error"] for p in checked if (p.get("lighthouse") or {}).get("error")]
+    tries = max([(p.get("lighthouse") or {}).get("attempts") or 1 for p in checked])
+    why = (f"The automated browser checks (colour contrast, names, ARIA) failed on every page, "
+           f"{tries} tries each: {errs[0] if errs else 'unknown error'}.")
+    if any("npx" in e for e in errs):
+        fix = "Our side: Node.js isn't installed on the machine that ran the audit. Install it and run the audit again."
+    elif any("longer than" in e for e in errs):
+        fix = ("The pages took too long to load in the test browser. Check the site isn't unusually slow (big images or "
+               "videos, many scripts), then run the audit again; if it loads quickly in a normal browser, the host may "
+               "be slowing automated visits.")
+    elif any("blocked address" in e for e in errs):
+        fix = "The site's address points at a private network, so it can't be tested from outside. Check the DNS settings."
+    else:
+        fix = ("The test browser couldn't finish loading the pages. Run the audit again; if it fails again, check the "
+               "site loads in a normal browser, and tell us so we can look at the browser log.")
+    return {"why": why, "fix": fix}
+
+
 def summary(result):
     """result: scan() output ({"pages", "hidden", "broken"}) or a bare list of pages (older saves)."""
     if isinstance(result, list):
@@ -193,8 +218,12 @@ def summary(result):
         rows.append({"rule": "broken-link", "severity": "moderate", "wcag": "2.4.4", "title": "Linked pages that don't exist",
                      "pages": [b["url"] for b in broken], "count": len(broken), "examples": [b["url"] for b in broken[:5]],
                      "source": "page check"})
-    score = max(0, 100 - sum(WEIGHT.get(r["severity"], 0) for r in rows))
-    return {"score": score, "pages": [p["url"] for p in pages if not p.get("error")],
+    checked = [p for p in pages if not p.get("error")]
+    ran_lh = [p for p in checked if "lighthouse" in p]
+    # no score from checks that didn't run: no page read, or Lighthouse (contrast, names, ARIA) failed on every page
+    complete = bool(checked) and (not ran_lh or any(not p["lighthouse"].get("error") for p in ran_lh))
+    score = max(0, 100 - sum(WEIGHT.get(r["severity"], 0) for r in rows)) if complete else None
+    return {"score": score, "complete": complete, "incomplete": None if complete else incomplete_reason(pages, checked), "pages": [p["url"] for p in pages if not p.get("error")],
             "lighthouse_avg": round(sum(scores) / len(scores)) if scores else None,
             "lighthouse_min": min(scores) if scores else None, "issues": rows,
             "hidden": result.get("hidden", []),
@@ -214,7 +243,8 @@ def report(s, site, day):
            f"Checked {day} against WCAG 2.2 level AA. Automated checks (axe-core rules through Lighthouse, plus our page "
            "checks) find part of the problems; the manual checklist below covers the rest. This is not a legal "
            "certification and does not make a site \"ADA compliant\".", "",
-           f"**Score: {s['score']}/100** on {len(s['pages'])} public page(s)"
+           (f"**Score: {s['score']}/100** on {len(s['pages'])} public page(s)" if s.get("score") is not None else
+            "**Incomplete: no score.** " + esc(s["incomplete"]["why"], 400) + "\n\n**What to do:** " + s["incomplete"]["fix"])
            + (f" · Lighthouse accessibility {s['lighthouse_avg']} average, lowest {s['lighthouse_min']}" if s["lighthouse_avg"] is not None else ""), ""]
     bs = s["by_severity"]
     out += [f"Issues: {bs['critical']} critical · {bs['serious']} serious · {bs['moderate']} moderate · {bs['minor']} minor "

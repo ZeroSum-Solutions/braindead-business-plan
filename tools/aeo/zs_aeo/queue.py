@@ -49,7 +49,7 @@ from . import evidence
 
 PRIORITIES = ("paid_audit", "care", "own_site", "prospecting")
 SURFACES = ("google_ai_overview", "google_ai_mode")
-KINDS = ("local", "maker")
+KINDS = ("local", "local_named", "maker")
 DEFAULT_RUNS = {"paid_audit": 2, "care": 2, "own_site": 1, "prospecting": 2}
 FIXED_RUNS = ("paid_audit", "care")
 MAX_FAILS = 2

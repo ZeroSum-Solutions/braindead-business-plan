@@ -1,0 +1,37 @@
+{
+ "about": "Spec for build_store.py. Each row takes its capture fields from a scrubbed Google fixture row (google:<file>#<id>) or from an invented page in pages/ (page:<file>, with the fields given here), then `set` overrides keys and `drop` removes keys. q comes from cell.json unless `set` gives one. captured_at defaults to 2026-11-30T18:<nn>:00Z (Studio date 2026-11-30).",
+ "run_date": "2026-11-30",
+ "run_no": 1,
+ "job_id": "aeo-fixture0001-r1",
+ "capture": {"tool": "camoufox", "signed_in": false, "hl": "en", "gl": "us", "studio_region": "Example City, CA"},
+ "named_answer": {
+  "answer": "Los Angeles has several studios for wheel-throwing classes. Alpha Sample Clay runs small weekend workshops for beginners. Pine Example Pottery and Cedar Sample Lab 7 both offer [Highlight start] six-week courses near downtown [Highlight end] .\nMany local potters also sell finished pieces on Etsy or Amazon Handmade, and reviews on Yelp can help you compare studios.\nSome couples even tie the knot at a pottery studio. Beta Placeholder Kiln keeps open studio hours on weekday evenings.",
+  "links": ["https://pine-example-pottery.example/classes", "https://studio-guide.example/los-angeles"],
+  "organic": [{"title": "Example result title 1", "url": "https://studio-guide.example/los-angeles"}]
+ },
+ "surfaces": {
+  "google_ai_overview": [
+   {"id": "c1", "from": "google:raw-overview.json#3", "why": "Places block, collapsed: incomplete, places kept"},
+   {"id": "c2", "from": "google:raw-overview.json#1", "why": "expanded answer"},
+   {"id": "c3", "from": "google:raw-overview.json#5", "why": "no AI Overview"},
+   {"id": "c4", "from": "google:raw-overview.json#4", "why": "incomplete, raw tag unbounded"},
+   {"id": "b1", "from": "google:raw-overview.json#1", "why": "answer"},
+   {"id": "b2", "from": "google:raw-overview.json#7", "why": "captcha"},
+   {"id": "b3", "from": "page:named-answer.html", "why": "invented answer naming studios, marketplaces and a directory"},
+   {"id": "b4", "from": "google:raw-overview.json#2", "why": "collapsed"}
+  ],
+  "google_ai_mode": [
+   {"id": "c1", "from": "page:named-answer.html", "why": "answer with Places; quote of a padded Places name is the raw name",
+    "set": {"places": [{"name": "Cedar Sample Lab 7", "rating": 4.9, "reviews": 31},
+                       {"name": "Alpha Sample Clay", "rating": 4.7, "reviews": 12},
+                       {"name": " Oak Placeholder Lab 7 ", "rating": 4.5, "reviews": 8}]}},
+   {"id": "c2", "from": "google:raw-mode.json#6", "set": {"location_label": "Los Angeles, CA"}, "why": "answer"},
+   {"id": "c3", "from": "google:raw-mode.json#6", "set": {"state": "location_mismatch", "location_label": "Example Town, NV", "location_ok": false}, "why": "location mismatch"},
+   {"id": "c4", "from": "google:raw-mode.json#6", "set": {"location_label": "Los Angeles, CA", "q": "a question that is not the prompt"}, "why": "prompt mismatch"},
+   {"id": "b1", "from": "google:raw-mode.json#6", "set": {"location_label": "Los Angeles, CA"}, "why": "answer"},
+   {"id": "b2", "from": "error", "why": "capture error row (failed_row): state incomplete, no page"},
+   {"id": "b3", "from": "page:named-answer.html", "set": {"state": "incomplete", "tag": "surface_mismatch"}, "why": "incomplete, raw tag surface_mismatch"},
+   {"id": "b4", "from": "google:raw-mode.json#6", "set": {"location_label": "Los Angeles, CA", "captured_at": "2026-12-01T07:30:00Z"}, "why": "UTC next day, Studio 2026-11-30"}
+  ]
+ }
+}

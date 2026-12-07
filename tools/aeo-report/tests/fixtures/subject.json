@@ -1,0 +1,53 @@
+{
+ "subject": "fixture-subject-a",
+ "cell": "fixture-cell",
+ "rank": 3,
+ "category": "bakery",
+ "location": "Fixtureville, OR",
+ "name": "Fixture Bakehouse",
+ "domain": "fixture-bakehouse.test",
+ "aliases": [
+  "Fixture Bake House"
+ ],
+ "weak_aliases": [
+  "FB Bakery"
+ ],
+ "competitors": {
+  "Sample Loaf Co": [],
+  "Placeholder Pastry": [],
+  "Demo Crumb Bakery": []
+ },
+ "branded_prompts": [
+  "b1",
+  "b2"
+ ],
+ "facts": {
+  "price": {
+   "quote": "Sourdough loaves $8, pastries from $3.50.",
+   "source_url": "https://fixture-bakehouse.test/menu"
+  },
+  "hours": {
+   "quote": "Open Tuesday to Sunday, 7 am to 2 pm.",
+   "source_url": "https://fixture-bakehouse.test/visit",
+   "ai_quote": "Fixture Bakehouse is open daily from 6 am to 4 pm"
+  }
+ },
+ "homefacts": {
+  "url": "https://fixture-bakehouse.test/",
+  "final_url": "https://fixture-bakehouse.test/",
+  "robots_status": 200,
+  "state": "ok",
+  "reason": "",
+  "home_status": 200,
+  "home_words": 412,
+  "ld_types": [
+   "Bakery",
+   "LocalBusiness"
+  ],
+  "faq_present": false,
+  "facts": {},
+  "facts_skipped": [],
+  "warnings": []
+ },
+ "source_row": 7
+}

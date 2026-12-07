@@ -1,0 +1,64 @@
+{
+  "cost": {
+    "s1-clip": "Estimated cost for mock_i2v_v1: 8 credits (mock response, not a real quote)",
+    "s1-frame": "Estimated cost for mock_frame_v1: 2 credits (mock response, not a real quote)",
+    "s2-clip": "Estimated cost for mock_i2v_v1: 8 credits (mock response, not a real quote)",
+    "s2-frame": "Estimated cost for mock_frame_v1: 2 credits (mock response, not a real quote)",
+    "s3-clip": "Estimated cost for mock_i2v_v1: 8 credits (mock response, not a real quote)",
+    "s3-frame": "Estimated cost for mock_frame_v1: 2 credits (mock response, not a real quote)",
+    "s4-clip": "Estimated cost for mock_i2v_v1: 8 credits (mock response, not a real quote)",
+    "s4-frame": "Estimated cost for mock_frame_v1: 2 credits (mock response, not a real quote)"
+  },
+  "jobs": {
+    "s1-clip": {
+      "id": "00000002-0b0b-4c0c-8d0d-000000000002",
+      "job_type": "mock_i2v_v1",
+      "result_url": "https://media.example/mock/s1-clip.mp4",
+      "status": "completed"
+    },
+    "s1-frame": {
+      "id": "00000001-0b0b-4c0c-8d0d-000000000001",
+      "job_type": "mock_frame_v1",
+      "result_url": "https://media.example/mock/s1-frame.png",
+      "status": "completed"
+    },
+    "s2-clip": {
+      "id": "00000004-0b0b-4c0c-8d0d-000000000004",
+      "job_type": "mock_i2v_v1",
+      "result_url": "https://media.example/mock/s2-clip.mp4",
+      "status": "completed"
+    },
+    "s2-frame": {
+      "id": "00000003-0b0b-4c0c-8d0d-000000000003",
+      "job_type": "mock_frame_v1",
+      "result_url": "https://media.example/mock/s2-frame.png",
+      "status": "completed"
+    },
+    "s3-clip": {
+      "id": "00000006-0b0b-4c0c-8d0d-000000000006",
+      "job_type": "mock_i2v_v1",
+      "result_url": "https://media.example/mock/s3-clip.mp4",
+      "status": "completed"
+    },
+    "s3-frame": {
+      "id": "00000005-0b0b-4c0c-8d0d-000000000005",
+      "job_type": "mock_frame_v1",
+      "result_url": "https://media.example/mock/s3-frame.png",
+      "status": "completed"
+    },
+    "s4-clip": {
+      "id": "00000008-0b0b-4c0c-8d0d-000000000008",
+      "job_type": "mock_i2v_v1",
+      "result_url": "https://media.example/mock/s4-clip.mp4",
+      "status": "completed"
+    },
+    "s4-frame": {
+      "id": "00000007-0b0b-4c0c-8d0d-000000000007",
+      "job_type": "mock_frame_v1",
+      "result_url": "https://media.example/mock/s4-frame.png",
+      "status": "completed"
+    }
+  },
+  "note": "Invented responses for the fake Higgsfield client. No real job, no real URL (.example domain), no real cost.",
+  "schema": "zs.storyboard.mock-responses/1"
+}

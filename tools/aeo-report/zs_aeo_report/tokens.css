@@ -1,0 +1,55 @@
+/* Test 1 report tokens and components, unchanged (research/09-opportunity-scan/tests/aeo-audit/src/build_report.py
+   lines 76-127). Two changes only, both from C10 of ZAB-144: the sheet has no fixed height and no overflow:hidden (an
+   overflow must make a second page, which the one-page gate refuses), and the footer sits in the flow, not absolute. */
+:root{--canvas:#050505;--card:rgba(255,255,255,.04);--edge:rgba(255,255,255,.08);--rule:#282828;--muted:#9b9b9b;--dim:#6f6f6f;
+--white:#fff;--heading:#fafafa;--blue:#219ff8;--violet:#847dff;--green:#61a133;--ochre:#cc7c01}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--canvas)}
+body{background:var(--canvas);color:var(--white);font-family:"Inter",Arial,sans-serif;font-weight:300;font-size:11px;line-height:1.4;
+-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{position:relative;width:816px;margin:0 auto;padding:30px 36px 14px;background:var(--canvas)}
+.seam{position:absolute;left:-60px;right:-60px;top:-110px;height:150px;background:linear-gradient(70deg,#219ff8,#847dff 52%);
+filter:blur(50px);border-radius:20%;opacity:.55;z-index:0}
+.in{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;font-family:"Roboto Mono",monospace;font-size:10px;
+letter-spacing:.021em;text-transform:uppercase;color:var(--muted)}
+.chip{background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:4px 9px;color:var(--white)}
+h1{font-family:"Cormorant Garamond","Lyondisplay App",Georgia,serif;font-weight:300;font-size:40px;line-height:1.02;letter-spacing:-.01em;
+margin:12px 0 3px;color:var(--heading)}
+h1 em{font-style:italic}
+.sub{font-family:"Roboto Mono",monospace;font-size:10px;letter-spacing:.021em;text-transform:uppercase;color:var(--muted)}
+.head{font-size:12.5px;color:#d8d8d8;margin:8px 0 10px;max-width:700px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+.panel{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:9px 16px}
+.panel h3{font-family:"Roboto Mono",monospace;font-weight:400;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.pair{display:flex;gap:26px}
+.stat{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:34px;line-height:1;color:var(--heading)}
+.stat small{font-family:"Inter",sans-serif;font-size:11px;color:var(--muted);display:block;margin-top:3px}
+.fixes h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:24px;margin:0 0 4px;color:var(--heading)}
+.fixes h2 em{font-style:italic}
+.fix{display:grid;grid-template-columns:24px 1.3fr 1fr;gap:12px;padding:7px 0;border-top:1px solid var(--rule)}
+.evc{border-left:1px solid var(--rule);padding-left:12px}
+.evc .evh{font-family:"Roboto Mono",monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+.n{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;line-height:1;color:var(--blue);font-style:italic}
+.fix h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:17.5px;line-height:1.1;color:var(--heading)}
+.fix h4 span{display:block;font-family:"Roboto Mono",monospace;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.leak{color:#d0d0d0;margin-top:2px}
+.leak b{font-weight:500;color:var(--white)}
+.do{color:var(--muted);margin-top:2px}
+.do b{font-weight:500;color:#cfcfcf}
+ul.ev{list-style:none;font-size:9.5px;line-height:1.32;color:var(--muted)}
+ul.ev li+li{margin-top:3px}
+ul.ev li{padding-left:10px;position:relative}
+ul.ev li::before{content:"";position:absolute;left:0;top:6px;width:4px;height:4px;border-radius:50%;background:var(--violet)}
+.tag{font-family:"Roboto Mono",monospace;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--white);background:var(--edge);border-radius:4px;padding:1px 5px}
+.q{font-style:italic;color:var(--dim)}
+q{quotes:none;color:#cdcdcd}
+q::before{content:"\201C"}q::after{content:"\201D"}
+ul.ev b{font-weight:500;color:#e6e6e6}
+.foot{position:static;margin-top:12px;border-top:1px solid var(--rule);padding-top:6px;font-size:8.5px;line-height:1.4;color:var(--dim);z-index:1}
+.foot b{color:var(--muted);font-weight:400}
+@page{size:816px 1056px;margin:0}
+@media print{html,body{background:var(--canvas)}.sheet{margin:0}}
+@media screen and (max-width:840px){.sheet{width:auto;padding:24px 16px 24px}h1{font-size:32px}
+.stats{grid-template-columns:1fr}.fix{grid-template-columns:22px 1fr}.evc{grid-column:2;border-left:0;padding-left:0;border-top:1px dashed var(--rule);padding-top:6px}
+.foot{position:static;margin-top:14px;font-size:10px}.pair{gap:20px}}
