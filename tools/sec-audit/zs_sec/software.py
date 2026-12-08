@@ -116,7 +116,7 @@ def sri_hashes(items, domain, fetch, limit=6):
 
 
 # --- site software (ZAB-205) -------------------------------------------------------------------------------------
-HOSTED = {"shopify": "Shopify", "squarespace": "Squarespace", "wix": "Wix", "webflow": "Webflow"}
+HOSTED = {"shopify": "Shopify", "squarespace": "Squarespace", "wix": "Wix", "webflow": "Webflow", "godaddy": "GoDaddy Website Builder"}
 
 
 def cms_version(web):

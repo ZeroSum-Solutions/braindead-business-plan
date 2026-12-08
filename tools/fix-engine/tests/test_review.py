@@ -78,6 +78,23 @@ class Build(unittest.TestCase):
         self.assertEqual(by["a11y-heading-order"]["body"]["sug"]["rows"][1][0], "H2")
         self.assertIn("Menus, filters and views opened, the way a visitor would".lower(), " ".join(a["checked"]).lower())
 
+    def test_step_by_step_lists_every_check(self):
+        d = data()
+        sec, a11y = d["products"]
+        titles = [s["title"] for s in sec["steps"]]
+        self.assertTrue(titles[0].startswith("Email"))
+        email = sec["steps"][0]
+        self.assertEqual(email["status"], "warn")                       # dmarc-policy is medium
+        self.assertIn("dmarc-policy", [c["title"] for c in email["checks"]])
+        web = next(s for s in sec["steps"] if s["title"].startswith("Website"))
+        self.assertIn("passed", web["summary"])
+        self.assertEqual(sec["steps"][-1]["status"], "owner")
+        page_checks = next(s for s in a11y["steps"] if s["title"] == "Our page checks")
+        by = {c["title"]: c["status"] for c in page_checks["checks"]}
+        self.assertEqual(by["Headings don't skip levels"], "warn")
+        self.assertEqual(by["Images have descriptions"], "pass")
+        self.assertIn("Step by step", render(d))
+
     def test_bands(self):
         self.assertEqual([band(s) for s in (95, 80, 64, 40)], ["Strong", "Good", "Fair", "Needs work"])
 

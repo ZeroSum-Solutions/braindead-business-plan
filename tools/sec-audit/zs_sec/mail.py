@@ -10,6 +10,7 @@ SPF_LOOKUP = re.compile(r"(?:^|\s)[+~?-]?(include:|a\b|a:|a/|mx\b|mx:|mx/|ptr|ex
 
 
 MAX_DEPTH = 5
+MAX_NAMES = 30   # distinct names looked up per record: a real one needs at most 10
 
 
 def spf_lookups(record, run=None, depth=0, path=(), info=None):
@@ -24,10 +25,12 @@ def spf_lookups(record, run=None, depth=0, path=(), info=None):
             rest = (record[m.end():].split() or [""])[0].lower()
             if not DNSNAME.match(rest) or rest in path:
                 continue
-            if depth >= MAX_DEPTH:
-                info["truncated"] = True
+            if depth >= MAX_DEPTH or len(info.setdefault("cache", {})) >= MAX_NAMES and rest not in info["cache"]:
+                info["truncated"] = True   # too deep, or too many names: a minimum count, and the check fails
                 continue
-            sub = [t for t in dig(rest, "TXT", run) if t.lower().startswith("v=spf1")]
+            if rest not in info["cache"]:   # each name is looked up once, however often it is reached
+                info["cache"][rest] = [t for t in dig(rest, "TXT", run) if t.lower().startswith("v=spf1")]
+            sub = info["cache"][rest]
             if sub:
                 n += spf_lookups(sub[0], run, depth + 1, path + (rest,), info)
     return n

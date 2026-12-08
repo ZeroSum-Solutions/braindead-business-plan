@@ -165,6 +165,26 @@ class ReviewFixes(unittest.TestCase):
         self.assertIn("3 tries", s["incomplete"]["why"])
         self.assertIn("slow", s["incomplete"]["fix"])
 
+    def test_same_problem_from_both_checkers_counts_once(self):
+        pages = [{"url": "https://s.test/", "static": [{"rule": "iframe-title", "severity": "serious", "wcag": "4.1.2", "count": 1, "examples": ["<iframe>"]},
+                                                      {"rule": "control-name", "severity": "critical", "wcag": "4.1.2", "count": 2, "examples": ["<a>"]}],
+                  "lighthouse": {"score": 90, "fails": [{"rule": "frame-title", "title": "Frames have a title", "count": 1, "examples": ["<iframe>"]},
+                                                        {"rule": "link-name", "title": "Links have names", "count": 2, "examples": ["<a>"]}]}}]
+        rules = {r["rule"]: r for r in summary(pages)["issues"]}
+        self.assertNotIn("iframe-title", rules)
+        self.assertNotIn("control-name", rules)
+        self.assertEqual(rules["link-name"]["severity"], "critical")
+        self.assertEqual(summary(pages)["score"], 100 - 12 - 8)
+
+    def test_failed_page_read_is_retried_and_same_page_counted_once(self):
+        from zs_a11y.scan import fetch_retry
+        n = {"i": 0}
+        def get(url, ua=None, accept=None):
+            n["i"] += 1
+            return types.SimpleNamespace(status=0 if n["i"] < 2 else 200, body="x", headers={}, url=url)
+        r = fetch_retry(types.SimpleNamespace(get=get), "https://s.test/a", sleep=lambda s: None)
+        self.assertEqual((r.status, r.attempts), (200, 2))
+
     def test_page_checks_only_run_is_still_scored(self):
         s = summary([{"url": "https://s.test/", "static": []}])
         self.assertEqual(s["score"], 100)
@@ -215,7 +235,7 @@ class Gated(unittest.TestCase):
                      "https://s.test/info.html": (200, GOOD),
                      "https://s.test/trade.html": (302, "", "https://s.test/password"),
                      "https://s.test/gone.html": (404, ""),
-                     "https://s.test/shop": (200, GOOD),
+                     "https://s.test/shop": (200, GOOD.replace("<h1>Studio</h1>", "<h1>Shop</h1>")),
                      "https://s.test/sitemap.xml": (200, "<urlset><url><loc>https://s.test/studio.html</loc></url></urlset>"),
                      "https://s.test/studio.html": (301, "", "https://s.test/")})
 

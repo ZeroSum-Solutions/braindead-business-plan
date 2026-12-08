@@ -214,7 +214,9 @@ def security_product(audit, facts, plan_acts):
     hidden = forms.get("not_public") or []
     if hidden:
         checked.append(f"{len(hidden)} hidden or gated pages are listed, not scored")
-    return _product("sec", "Security", audit["score"], items, good, checked, d, audit.get("date", ""), audit.get("incomplete"))
+    p = _product("sec", "Security", audit["score"], items, good, checked, d, audit.get("date", ""), audit.get("incomplete"))
+    p["steps"] = sec_steps(audit)
+    return p
 
 
 # --- accessibility ----------------------------------------------------------------------------------------------
@@ -333,7 +335,149 @@ def a11y_product(audit, plan_acts, img, site=""):
         checked.append("menus, filters and views opened, the way a visitor would")
     if audit.get("hidden"):
         checked.append(f"{len(audit['hidden'])} hidden pages are listed, not scored")
-    return _product("a11y", "Accessibility", audit["score"], items, good, checked, site, "", audit.get("incomplete"))
+    p = _product("a11y", "Accessibility", audit["score"], items, good, checked, site, "", audit.get("incomplete"))
+    p["steps"] = a11y_steps(audit)
+    return p
+
+
+# --- step by step: every check and its result (the "Everything we checked" list) ---------------------------------
+SEC_STEPS = (  # (area, step title, what it asks)
+    ("email", "Email: can someone send mail as you?", "SPF, DKIM and DMARC tell inboxes which mail is really from you."),
+    ("domain", "Domain: is it safe from being taken?", "Who can move, let lapse or redirect your domain name."),
+    ("web", "Website: secure connection and settings", "HTTPS, the certificate and the browser protections your site turns on."),
+    ("forms", "Forms: protected from bots?", "Contact, signup and login forms on every public page we could find."),
+    ("scripts", "Outside scripts: what your pages load", "Code from other companies that runs on your pages."),
+    ("software", "Site software: up to date?", "The platform, theme and plugins your site runs on."),
+    ("subdomains", "Subdomains: anything left behind?", "Names under your domain from public certificate logs."),
+    ("lookalike", "Lookalike domains", "Names one typo away from yours that someone else could use."),
+    ("crypto", "Post-quantum readiness", "Whether connections are ready for future quantum computers."),
+)
+SEV_STATUS = {"high": "fail", "medium": "warn", "low": "warn", "info": "note"}
+
+
+def _status_of(rows):
+    if not rows:
+        return "skip"
+    for s in ("fail", "warn", "note"):
+        if any(r["status"] == s for r in rows):
+            return s
+    return "pass"
+
+
+def _summary(rows, status):
+    passed = sum(1 for r in rows if r["status"] == "pass")
+    if status == "skip":
+        return "Not checked"
+    if status == "pass":
+        return "The check passed" if len(rows) == 1 else f"All {len(rows)} checks passed"
+    bad = [r["title"] for r in rows if r["status"] in ("fail", "warn")]
+    head = f"{passed} of {len(rows)} passed"
+    return head + (f". Needs work: {bad[0]}" + (f" and {len(bad) - 1} more" if len(bad) > 1 else "") if bad else ". Notes only, nothing scored")
+
+
+def sec_steps(audit):
+    """One step per area of the security audit, each with every check's result."""
+    fs = audit.get("findings", [])
+    steps = []
+    for area, title, asks in SEC_STEPS:
+        rows = [{"title": f["title"], "status": "pass" if f["ok"] else SEV_STATUS.get(f["severity"], "note"),
+                 "detail": f.get("detail", "")} for f in fs if f.get("area") == area]
+        if not rows and area not in ("email", "domain", "web"):
+            continue
+        st = _status_of(rows)
+        steps.append({"title": title, "asks": asks, "status": st, "summary": _summary(rows, st), "checks": rows})
+    steps.append({"title": "Your accounts (only you can check)", "asks": "Things nobody can see from outside.", "status": "owner",
+                  "summary": "Not checked: we give you a short guide for each",
+                  "checks": [{"title": t, "status": "owner", "detail": ""} for t in (
+                      "Two-step login on email, domain registrar, website platform, payments, bank and social accounts",
+                      "Who has access: ex-staff, old freelancers, apps granted long ago",
+                      "Backups of the site and mailbox, and whether a restore has ever been tried")]})
+    return steps
+
+
+A11Y_STATIC = (  # our own page checks: rule, plain title
+    ("page-title", "Each page has a title"), ("html-lang", "The page says what language it's in"),
+    ("img-alt", "Images have descriptions"), ("form-label", "Form fields have labels"),
+    ("control-name", "Buttons and links have names"), ("h1", "One main heading per page"),
+    ("heading-order", "Headings don't skip levels"), ("empty-heading", "No empty headings"),
+    ("zoom-blocked", "People can zoom in"), ("iframe-title", "Embedded frames are named"),
+    ("autoplay", "Nothing plays sound by itself"), ("tabindex", "Tab order follows the page"),
+    ("duplicate-id", "No duplicate ids"), ("skip-link", "A “Skip to content” link"),
+    ("vague-link", "Link text says where it goes"))
+A11Y_SEV_STATUS = {"critical": "fail", "serious": "fail", "moderate": "warn", "minor": "warn"}
+# the same problem found by both checkers is listed once under axe-core's rule (zs_a11y SAME_AS)
+A11Y_TWINS = {"iframe-title": ("frame-title",), "img-alt": ("image-alt",), "form-label": ("label",),
+              "page-title": ("document-title",), "html-lang": ("html-has-lang",), "control-name": ("link-name", "button-name")}
+
+
+def a11y_steps(audit):
+    issues = {i["rule"]: i for i in audit.get("issues", [])}
+    pages = audit.get("pages", [])
+    steps = []
+    hidden, errors = audit.get("hidden", []), audit.get("errors", [])
+    rows = [{"title": p, "status": "pass", "detail": "public page, checked"} for p in pages]
+    rows += [{"title": h["url"], "status": "note", "detail": f"{h['how']}: listed, not scored"} for h in hidden]
+    broken = issues.get("broken-link")
+    if broken:
+        rows += [{"title": u, "status": "warn", "detail": "linked but doesn't exist"} for u in broken.get("pages", [])]
+    st = "warn" if broken else ("pass" if pages else "fail")
+    steps.append({"title": "Finding the pages", "asks": "The home page, its menu links and the sitemap; hidden and members-only pages are listed, not scored.",
+                  "status": st, "summary": f"{len(pages)} public page(s) checked" + (f", {len(hidden)} hidden or gated" if hidden else "")
+                  + (f", {len(broken['pages'])} broken link(s)" if broken else ""), "checks": rows})
+    lh = audit.get("page_scores") or []
+    if lh or audit.get("lighthouse_avg") is not None or errors:
+        rows = [{"title": x["url"], "status": "fail" if x.get("error") else ("pass" if (x.get("score") or 0) >= 90 else "warn"),
+                 "detail": x.get("error") or f"Lighthouse accessibility {x.get('score')} of 100"} for x in lh]
+        rows += [{"title": e, "status": "fail", "detail": "not checked"} for e in errors if not lh]
+        st = _status_of(rows) if rows else ("pass" if (audit.get("lighthouse_min") or 0) >= 90 else "warn")
+        found = [i for i in audit.get("issues", []) if "axe" in (i.get("source") or "")]
+        for i in found:   # a high page score can still hide a serious problem: the step shows what the checker found
+            rows.append({"title": A11Y_COPY.get(i["rule"], (0, i.get("title") or i["rule"]))[1],
+                         "status": A11Y_SEV_STATUS.get(i["severity"], "warn"),
+                         "detail": f"found by the browser checks: {i['count']} element(s) on {len(i['pages'])} page(s)"})
+        if found:
+            st = _status_of(rows)
+        steps.append({"title": "Automated browser checks (axe-core through Lighthouse)",
+                      "asks": "Colour contrast, names for buttons and links, ARIA and dozens more rules, in a real browser.",
+                      "status": st, "summary": (f"Average {audit['lighthouse_avg']}, lowest {audit.get('lighthouse_min')}"
+                                                if audit.get("lighthouse_avg") is not None else "Didn't run") +
+                      (f"; {len(found)} problem type(s) found" if found else "; no problems found") +
+                      (f"; {len(errors)} page(s) not checked" if errors else ""), "checks": rows})
+    rows = []
+    for rule, title in A11Y_STATIC:
+        i = issues.get(rule) or next((issues[t] for t in A11Y_TWINS.get(rule, ()) if t in issues), None)
+        rows.append({"title": title, "status": A11Y_SEV_STATUS.get(i["severity"], "warn") if i else "pass",
+                     "detail": (f"{i['count']} on {len(i['pages'])} page(s)" + (f", e.g. {i['examples'][0]}" if i.get("examples") else ""))
+                     if i else "passed on every page"})
+    st = _status_of(rows)
+    steps.append({"title": "Our page checks", "asks": "Structure and wording rules read from each page as visitors get it.",
+                  "status": st, "summary": _summary(rows, st), "checks": rows})
+    ex = audit.get("explored", [])
+    if ex:
+        rows = []
+        for e in ex:
+            k = e.get("keyboard") or {}
+            bad = [r for r in ("keyboard-focus-visible", "keyboard-trap", "keyboard-click-only", "keyboard-focus-hidden")
+                   if r in issues and e["url"] in issues[r].get("pages", [])]
+            rows.append({"title": e["url"], "status": "fail" if bad else "pass",
+                         "detail": (f"{k.get('stops', (k.get('summary') or {}).get('stops', '?'))} Tab stops" if k else "keyboard run didn't complete")
+                         + ("; " + ", ".join(A11Y_COPY.get(b, (0, b))[1].lower() for b in bad) if bad else "; focus visible, no traps")})
+        st = _status_of(rows)
+        steps.append({"title": "Keyboard only", "asks": "Every page used with the Tab key alone, the way someone who can't use a mouse does.",
+                      "status": st, "summary": _summary(rows, st), "checks": rows})
+        rows = [{"title": e["url"], "status": "pass", "detail": ", ".join(e.get("states") or ["default view"])} for e in ex]
+        steps.append({"title": "Menus, tabs and views opened", "asks": "We used the page's own controls (never buy, submit or sign in) and checked each view.",
+                      "status": "pass", "summary": f"{sum(len(e.get('states') or [1]) for e in ex)} views checked on {len(ex)} page(s)", "checks": rows})
+    rows = [{"title": A11Y_COPY.get(r, (0, i.get("title") or r))[1], "status": A11Y_SEV_STATUS.get(i["severity"], "warn"),
+             "detail": f"{i['severity']}: {i['count']} element(s) on {len(i['pages'])} page(s)"} for r, i in issues.items()]
+    st = _status_of(rows) if rows else "pass"
+    steps.append({"title": "Result: every issue found", "asks": "All problems from the steps above, most serious first.",
+                  "status": st, "summary": f"{len(rows)} issue type(s)" if rows else "No issues found by the automated checks",
+                  "checks": rows})
+    steps.append({"title": "A person's check (manual checklist)", "asks": "Screen reader, zoom to 400% and real tasks: no tool can do these.",
+                  "status": "owner", "summary": "Not done yet: part of the fix sprint", "checks": []})
+    return steps
+
 
 
 # --- shared -----------------------------------------------------------------------------------------------------

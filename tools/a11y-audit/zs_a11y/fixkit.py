@@ -116,6 +116,10 @@ def wcag_of(tags):
     return ", ".join(out)
 
 
+SAME_AS = {"iframe-title": ("frame-title",), "img-alt": ("image-alt",), "form-label": ("label",),
+           "page-title": ("document-title",), "html-lang": ("html-has-lang",), "control-name": ("link-name", "button-name")}
+
+
 def merge(pages):
     """One row per rule across pages and view states: {rule, severity, wcag, title, pages, count, examples, states}.
     The same elements seen in several states or by two checkers count once (the highest count per page)."""
@@ -171,6 +175,16 @@ def merge(pages):
                     [n["html"][:160] for n in nodes[:5]], label)
     for r in rows.values():
         r["count"] = sum(c for (rule, _), c in counts.items() if rule == r["rule"])
+    for ours, theirs in SAME_AS.items():   # one problem found by both checkers counts once, under axe-core's rule
+        twin = next((rows[t] for t in theirs if t in rows), None)
+        if ours in rows and twin:
+            r = rows.pop(ours)
+            if SEV.get(r["severity"], 9) < SEV.get(twin["severity"], 9):
+                twin["severity"] = r["severity"]
+            extra = [u for u in r["pages"] if u not in twin["pages"]]
+            twin["pages"] += extra
+            twin["count"] += sum(counts.get((ours, u), 0) for u in extra)
+            twin["examples"] += [e for e in r["examples"] if e not in twin["examples"]][: max(0, 5 - len(twin["examples"]))]
     return sorted(rows.values(), key=lambda r: (SEV.get(r["severity"], 9), -len(r["pages"]), r["rule"]))
 
 

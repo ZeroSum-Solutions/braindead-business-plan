@@ -3,6 +3,7 @@
 Pages: the start URL plus up to N same-site links found on it (navigation first), deduplicated. Only public
 pages are read, through the SSRF-guarded fetcher; Lighthouse loads each page in headless Chrome.
 """
+import hashlib
 import json
 import os
 import re
@@ -131,6 +132,21 @@ def run_lighthouse(url, run=None, timeout=180, resolver=None, proxy=None):
         return {"error": "lighthouse output not json"}
 
 
+def fetch_retry(fetch, url, tries=3, wait=5, sleep=None):
+    """A page read again up to `tries` times when the site didn't answer or had a server error (status 0 or 5xx)."""
+    import time
+    sleep = sleep or time.sleep
+    for attempt in range(1, tries + 1):
+        r = fetch.get(url, ua=UA, accept="text/html")
+        if (r.status and r.status < 500) or attempt == tries:
+            try:
+                r.attempts = attempt
+            except AttributeError:
+                pass
+            return r
+        sleep(wait)
+
+
 NO_RETRY = ("blocked address", "lighthouse not run: npx")   # retrying can't change these
 
 
@@ -238,16 +254,18 @@ def _scan(start, limit, fetch, lighthouse, lh_run, discover, lh_resolver, proxy_
             hidden.append({"url": u, "how": how, "kind": kind, "found": src})
         elif kind == "broken" and u in linked:
             broken.append({"url": u, "how": how})
-    out, done = [], set()
+    out, done, bodies = [], set(), set()
     for i, u in enumerate(list(dict.fromkeys(public))[: limit + 1]):
-        r = first if i == 0 else fetch.get(u, ua=UA, accept="text/html")
+        r = first if i == 0 else fetch_retry(fetch, u, sleep=(lambda s: None) if lh_run else None)
         if r.status != 200 or "html" not in r.headers.get("content-type", "text/html"):
-            out.append({"url": u, "error": f"status {r.status}"})
+            out.append({"url": u, "error": f"status {r.status}" + (f" after {r.attempts} tries" if getattr(r, "attempts", 1) > 1 else "")})
             continue
         final = norm(r.url or u)
-        if final in done:   # redirected to a page already checked: count it once
+        digest = hashlib.sha256((r.body or "").encode()).hexdigest()
+        if final in done or digest in bodies:   # redirected to, or the same page as, one already checked: count it once
             continue
         done.add(final)
+        bodies.add(digest)
         page = {"url": final, "static": check_html(r.body)}
         if lighthouse:
             page["lighthouse"] = run_lighthouse_retry(final, lh_run, resolver=lh_resolver, proxy=proxy_port,

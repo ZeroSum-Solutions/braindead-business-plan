@@ -93,6 +93,35 @@ class SpfDepth(unittest.TestCase):
         self.assertIn("deeper", f["detail"])
 
 
+class SpfBudget(unittest.TestCase):
+    def test_fan_out_is_capped_and_each_name_looked_up_once(self):
+        calls = []
+
+        def run(cmd):   # every record includes the next 5 names: unbounded, this would be thousands of lookups
+            calls.append(cmd[-1])
+            i = int(cmd[-1][1:].split(".")[0])
+            inc = " ".join(f"include:n{i * 5 + k}.test" for k in range(1, 6))
+            return types.SimpleNamespace(returncode=0, stdout=f'"v=spf1 {inc} -all"\n')
+        info = {}
+        mail.spf_lookups("v=spf1 include:n0.test -all", run, info=info)
+        self.assertLessEqual(len(calls), mail.MAX_NAMES)
+        self.assertEqual(len(calls), len(set(calls)))
+        self.assertTrue(info["truncated"])
+
+
+class GoDaddy(unittest.TestCase):
+    def test_godaddy_builder_is_a_hosted_platform(self):
+        from zs_sec.checks import platform_of, web_checks
+        web = {"http": {"status": 301, "location": "https://g.test/"},
+               "https": {"status": 200, "headers": {"server": "DPS/2.0.0+sha-8ce1fbe"},
+                         "body": '<meta name="generator" content="Starfield Technologies; Go Daddy Website Builder 8.0.0000">'}}
+        self.assertEqual(platform_of(web), "godaddy")
+        fs = {f["id"]: f for f in web_checks(web, {"days_left": 90, "not_after": "2027-01-01"}, "godaddy")}
+        self.assertTrue(fs["generator"]["ok"])
+        self.assertEqual(fs["version-leak"]["severity"], "info")
+        self.assertIn("GoDaddy", fs["version-leak"]["detail"])
+
+
 class Sri(unittest.TestCase):
     def test_cut_body_is_not_hashed(self):
         item = {"kind": "script", "integrity": "", "host": "cdn.jsdelivr.net", "src": "https://cdn.jsdelivr.net/npm/x@1.2.3/x.js"}

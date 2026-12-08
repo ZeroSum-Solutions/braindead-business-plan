@@ -21,7 +21,7 @@ from collections import defaultdict
 
 from . import color
 
-HOSTED = {"shopify", "squarespace", "wix", "webflow"}
+HOSTED = {"shopify", "squarespace", "wix", "webflow", "godaddy"}
 
 
 def _a(aid, source, finding, title, why, target, kind, change, visual=False, page=""):

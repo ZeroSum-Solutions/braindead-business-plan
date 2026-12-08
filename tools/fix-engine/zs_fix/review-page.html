@@ -69,6 +69,13 @@ textarea{width:100%;min-height:84px;font:16px Inter,sans-serif;padding:12px;bord
 dialog{border:0;border-radius:18px;padding:26px;max-width:560px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0005}
 dialog::backdrop{background:#0007}
 @media(max-width:900px){.cols,.shots{grid-template-columns:minmax(0,1fr)}}
+.steps2{margin-top:36px}.steps2 h2{font-size:28px;margin:0 0 6px}.step{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--card)}
+.step>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px}
+.step>summary::-webkit-details-marker{display:none}.step .n{font:600 13px Inter;color:var(--mute)}.step h3{margin:0;font-size:17px}.step .sum{font-size:14px;color:var(--mute);margin-top:2px}
+.st{font:600 12px Inter;padding:3px 10px;border-radius:999px;white-space:nowrap;justify-self:start;align-self:start}.st.pass{background:#e3f4e8;color:#14532d}.st.fail{background:#fde2e1;color:#7f1d1d}
+.st.warn{background:#fdf0d5;color:#713f12}.st.note,.st.skip{background:var(--soft);color:var(--ink)}.st.owner{background:#e5e9fb;color:#1e2a78}
+.step ul{list-style:none;margin:0;padding:0 18px 16px}.step li{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:start;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.step li .d{color:var(--mute);overflow-wrap:anywhere}.step .asks{padding:0 18px 10px;margin:0;font-size:14px;color:var(--mute)}
 @media(max-width:600px){.score{grid-template-columns:minmax(0,1fr)}.dial{margin:0 auto}.ch{grid-template-columns:minmax(0,1fr)}.state{grid-column:1;grid-row:auto}}
 @media(prefers-reduced-motion:no-preference){.dial .v{transition:stroke-dashoffset 1s ease}}
 </style></head><body>
@@ -108,8 +115,17 @@ function audit(p) {
   <div class="cols"><section class="box"><h3>What needs doing</h3>${tiers || "<p>Nothing.</p>"}</section>
   <section class="box"><h3>Already working well</h3><ul>${p.good.map(g => `<li>${esc(g[0].toUpperCase() + g.slice(1))}</li>`).join("")}</ul></section>
   <section class="box"><h3>What we checked</h3><ul>${p.checked.map(g => `<li>${esc(g)}</li>`).join("")}</ul></section></div>
+  ${steps(p)}
   ${p.items.length ? `<a class="cta" href="#${esc(p.key)}-sprint">Review the ${esc(p.name.toLowerCase())} fixes →</a>` : ""}
   <p class="note" style="margin-top:12px">Score bands: 90 and up strong, 75 to 89 good, 60 to 74 fair, under 60 needs work.</p></div>`;
+}
+const STL = {pass: "Passed", fail: "Needs fixing", warn: "Worth fixing", note: "Note", skip: "Not checked", owner: "Your check"};
+const st = s => `<span class="st ${esc(s)}">${esc(STL[s] || s)}</span>`;
+function steps(p) {
+  if (!p.steps || !p.steps.length) return "";
+  return `<section class="steps2"><h2>Step by step: everything we checked</h2><p class="note">Open a step to see each check and its result.</p>
+  ${p.steps.map((s, n) => `<details class="step"><summary><span class="n">${n + 1}</span><div><h3>${esc(s.title)}</h3><div class="sum">${esc(s.summary)}</div></div>${st(s.status)}</summary>
+  <p class="asks">${esc(s.asks)}</p>${s.checks.length ? `<ul>${s.checks.map(c => `<li>${st(c.status)}<div><b>${esc(c.title)}</b>${c.detail ? `<div class="d">${esc(c.detail)}</div>` : ""}</div></li>`).join("")}</ul>` : ""}</details>`).join("")}</section>`;
 }
 function panel(x) {
   if (!x) return "";

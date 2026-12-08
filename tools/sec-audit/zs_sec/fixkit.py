@@ -83,7 +83,7 @@ def header_snippet(platform):
     if platform == "wordpress":
         return ".htaccess (Apache) — or a headers plugin if the host has no .htaccess", \
             "<IfModule mod_headers.c>\n" + "\n".join(f'  Header always set {k} "{v}"' for k, v in lines) + "\n</IfModule>"
-    if platform in ("shopify", "squarespace", "wix", "webflow"):
+    if platform in ("shopify", "squarespace", "wix", "webflow", "godaddy"):
         return None, None
     return "nginx (server block); for Apache use `Header always set` lines", \
         "\n".join(f'add_header {k} "{v}" always;' for k, v in lines)

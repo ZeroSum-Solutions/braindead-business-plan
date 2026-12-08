@@ -13,13 +13,16 @@ PLATFORMS = (  # (name, test on lower-cased headers+body); first match wins
     ("squarespace", r"squarespace\.com|static1\.squarespace|x-servedby.*squarespace"),
     ("wix", r"wixstatic\.com|x-wix-|_wixcss|wix\.com website builder"),
     ("webflow", r"webflow\.com|data-wf-page"),
+    ("godaddy", r"go daddy website builder|img1\.wsimg\.com|server: dps/"),
     ("wordpress", r"wp-content/|wp-includes/|content=\"wordpress"),
     ("vercel", r"x-vercel-id|server: vercel"),
     ("netlify", r"x-nf-request-id|server: netlify"),
     ("cloudflare-pages", r"server: cloudflare.*cf-ray|pages\.dev"),
     ("github-pages", r"server: github\.com"),
 )
-HEADER_CONTROL = {"shopify": False, "squarespace": False, "wix": False, "webflow": False}  # platform sets headers
+HEADER_CONTROL = {"shopify": False, "squarespace": False, "wix": False, "webflow": False, "godaddy": False}  # platform sets headers
+PLATFORM_NAME = {"shopify": "Shopify", "squarespace": "Squarespace", "wix": "Wix", "webflow": "Webflow",
+                 "godaddy": "GoDaddy Website Builder"}
 
 
 def _f(fid, area, severity, ok, title, detail="", fix=""):
@@ -246,7 +249,12 @@ def web_checks(web, tls, platform):
     out.append(_f("referrer", "web", "low", hd.get("referrer-policy"), "Referrer-Policy set",
                   hd.get("referrer-policy", "missing"), "headers"))
     leak = [f"{k}: {hd[k]}" for k in ("server", "x-powered-by", "x-aspnet-version") if re.search(r"\d+\.\d+", hd.get(k, ""))]
-    out.append(_f("version-leak", "web", "low", not leak, "Server software versions are not shown", "; ".join(leak) or "none", "headers"))
+    hosted = PLATFORM_NAME.get(platform) if HEADER_CONTROL.get(platform, True) is False else None
+    if hosted and leak:   # the platform's own servers: the site owner can't change this, so it isn't scored
+        out.append(_f("version-leak", "web", "info", False, "Server software versions are not shown",
+                      "; ".join(leak) + f": set by {hosted}, not something you can change", ""))
+    else:
+        out.append(_f("version-leak", "web", "low", not leak, "Server software versions are not shown", "; ".join(leak) or "none", "headers"))
     ck = hd.get("set-cookie", "")
     if ck:   # the fetcher keeps one Set-Cookie header (the last), so this checks one cookie, not all
         low = ck.lower()
@@ -262,7 +270,10 @@ def web_checks(web, tls, platform):
                   "; ".join(f"{t} {u}" for t, u in s.insecure[:5]) or "none", "mixed"))
     http_forms = [f for f in s.forms if f.lower().startswith("http://")]
     out.append(_f("form-http", "web", "high", not http_forms, "Forms send data over HTTPS", "; ".join(http_forms[:3]) or "none", "mixed"))
-    if s.generator:
+    if s.generator and hosted:   # the platform runs and updates its own software
+        out.append(_f("generator", "web", "info", True, "Site software is kept up to date",
+                      f"{hosted} runs and updates the software itself", ""))
+    elif s.generator:
         out.append(_f("generator", "web", "low", False, "Site software version is not advertised",
                       f'meta generator "{s.generator}": keep it updated, and hide the version', "cms"))
     stx = web.get("security_txt", {})
