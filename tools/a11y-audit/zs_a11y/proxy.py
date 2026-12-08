@@ -8,6 +8,7 @@ this machine or its network. Runs in a background thread for the length of a `wi
 The same proxy guards the fix engine's preview browser (tools/fix-engine/zs_fix/proxy.py); keep the two in step.
 """
 import asyncio
+import re
 import socket
 import threading
 
@@ -44,6 +45,21 @@ async def _pipe(r, w):
             pass
 
 
+HOP = {b"connection", b"proxy-connection", b"keep-alive"}
+
+
+def one_request(head):
+    """A plain-HTTP request rewritten for the origin: path-only target, keep-alive headers dropped, `Connection:
+    close` added. One request per connection, so every request is vetted (a kept-alive connection would carry the
+    next request to the first host unchecked)."""
+    first, _, rest = head.partition(b"\r\n")
+    method, target, ver = first.split(b" ")
+    after = target[7:]
+    path = b"/" + after.split(b"/", 1)[1] if b"/" in after else b"/"
+    lines = [ln for ln in rest.split(b"\r\n") if ln and ln.split(b":", 1)[0].strip().lower() not in HOP]
+    return b" ".join((method, path, ver)) + b"\r\n" + b"".join(ln + b"\r\n" for ln in lines) + b"Connection: close\r\n\r\n"
+
+
 async def _handle(reader, writer):
     try:
         head = await asyncio.wait_for(reader.readuntil(b"\r\n\r\n"), 15)
@@ -64,8 +80,7 @@ async def _handle(reader, writer):
         hostport = target[7:].split("/", 1)[0]
         host, _, port = hostport.partition(":")
         port = int(port) if port.isdigit() else 80
-        path = "/" + target[7:].split("/", 1)[1] if "/" in target[7:] else "/"
-        rest = f"{method} {path} {ver}\r\n".encode("latin-1") + head.split(b"\r\n", 1)[1]
+        rest = one_request(head)
     else:
         writer.write(b"HTTP/1.1 400 Bad Request\r\n\r\n")
         writer.close()
@@ -85,10 +100,23 @@ async def _handle(reader, writer):
     if method == "CONNECT":
         writer.write(b"HTTP/1.1 200 Connection Established\r\n\r\n")
         await writer.drain()
-    else:
-        uw.write(rest)
-        await uw.drain()
-    await asyncio.gather(_pipe(reader, uw), _pipe(ur, writer))
+        await asyncio.gather(_pipe(reader, uw), _pipe(ur, writer))
+        return
+    # plain HTTP: this one request (and its body, if any) goes upstream, then only the answer comes back; the
+    # browser's next request arrives on a new connection and is checked again
+    uw.write(rest)
+    m = re.search(rb"\r\ncontent-length:\s*(\d+)", head, re.I)
+    if m and int(m.group(1)):
+        try:
+            uw.write(await asyncio.wait_for(reader.readexactly(min(int(m.group(1)), 10_000_000)), 15))
+        except (asyncio.IncompleteReadError, asyncio.TimeoutError, ConnectionError):
+            pass
+    await uw.drain()
+    await _pipe(ur, writer)
+    try:
+        uw.close()
+    except Exception:
+        pass
 
 
 class PublicOnlyProxy:

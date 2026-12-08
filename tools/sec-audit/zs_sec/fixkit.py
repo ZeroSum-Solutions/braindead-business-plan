@@ -6,7 +6,7 @@ steps only the owner can take (two-step login, access review): we never hold a c
 import re
 from datetime import date, timedelta
 
-from .checks import dmarc_tags, sends_mail, spf_ending, spf_records, spf_redirect
+from .checks import dmarc_tags, sends_mail, spf_ending, spf_lookup_terms, spf_records, spf_redirect
 
 SPF_INCLUDE = {"google": "include:_spf.google.com", "microsoft": "include:spf.protection.outlook.com",
                "zoho": "include:zoho.com", "fastmail": "include:spf.messagingengine.com",
@@ -28,6 +28,11 @@ def proposed_spf(facts, provider):
     if not sends_mail(facts["dns"]) and not spf:
         return "v=spf1 -all", ("the domain sends no mail: say so, so nobody can send as it. Before any mail is sent from it, "
                               "replace this with the mail provider's record")
+    if len(spf) > 1:   # receivers ignore both: one record with every sender from all of them
+        terms = list(dict.fromkeys(t for r in spf for t in r.split()[1:] if not re.fullmatch(r"[+~?-]?all", t, re.I)))
+        end = "-all" if all(spf_ending(r) == "-" for r in spf) else "~all"
+        return " ".join(["v=spf1"] + terms + [end]), ("one record with every sender from your current records; "
+                                                      "delete the others")
     if spf:
         rec = spf[0]
         if spf_redirect(rec) and spf_ending(rec) is None:   # an `all` here would switch the redirect off (RFC 7208)
@@ -107,9 +112,11 @@ def report(res, facts):
            "Nothing was probed or logged into. This is not a penetration test and does not mean the site is secure.", "",
            (f"**Score: {res['score']}/100**" if res.get("score") is not None else
             "**Incomplete: no score.** " + esc(res["incomplete"]["why"], 400) + " The website checks didn't run; email and domain "
-            "results are below.\n\n**What to do:** " + res["incomplete"]["fix"])
-           + f" · platform: {res['platform']} · mail: {res['mail_provider']}", "",
-           "## Issues to fix (most urgent first)", ""]
+            "results are below.")
+           + f" · platform: {res['platform']} · mail: {res['mail_provider']}", ""]
+    if res.get("score") is None:
+        out += ["**What to do:** " + res["incomplete"]["fix"], ""]
+    out += ["## Issues to fix (most urgent first)", ""]
     out += [f"{n}. **{f['severity']}** · {f['title']} — {esc(f['detail'])}" for n, f in enumerate(fails, 1)] or ["Nothing failed."]
     notes = [f for f in res["findings"] if f["id"] in ("not-live", "password-gate", "unreachable")]
     if notes:
@@ -137,7 +144,13 @@ def fixkit(res, facts, report_to="dmarc-reports@REPLACE.example", contact="secur
            "before use. We make the DNS and site changes; the owner does the account steps.", ""]
     if failed & {"spf", "dmarc", "dkim"}:
         out += ["## 1. Email records (DNS, at the registrar or DNS host)", ""]
-        if spf_failed:   # SPF is only rewritten when an SPF check failed: a passing record is left alone
+        spf_ids = {f["id"] for f in res["findings"] if not f["ok"] and f["id"].startswith("spf")}
+        if spf_ids and spf_ids <= {"spf-lookups", "spf-depth"}:   # the record is right but costs too many lookups
+            n = len(spf_lookup_terms((spf_records(facts["dns"].get("txt", [])) or [""])[0]))
+            out += [f"**SPF** — the record on `{d}` needs more than 10 DNS lookups ({n} at the top level, more inside "
+                    "its includes), so receivers give up on it. Flatten it: remove senders you no longer use, and "
+                    "replace includes with the IP ranges they stand for (or use the provider's flattening service).", ""]
+        elif spf_failed:   # SPF is only rewritten when an SPF check failed: a passing record is left alone
             spf, why = proposed_spf(facts, res["mail_provider"])
             out += [f"**SPF** — TXT on `{d}` ({why}). Replace the current SPF record; never keep two.", "", "```", spf, "```", ""]
         if "dmarc" in failed:

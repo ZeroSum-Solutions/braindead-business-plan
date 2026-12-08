@@ -134,7 +134,7 @@ def check_html(html):
     empty_h = [f"<h{lv}> with no text" for lv, t in p.headings if not t]
     out.append(_issue("empty-heading", "moderate", "1.3.1, 2.4.6", empty_h))
     vp = p.viewport.lower().replace(" ", "")
-    m = re.search(r"maximum-scale=(\d+(?:\.\d+)?)", vp)   # site text: a malformed value is read up to the first number
+    m = re.search(r"maximum-scale=(\d*\.?\d+)", vp)   # site text: a malformed value is read up to the first number
     if "user-scalable=no" in vp or "user-scalable=0" in vp or (m and float(m.group(1)) < 2):
         out.append(_issue("zoom-blocked", "critical", "1.4.4", [f'viewport "{p.viewport}" stops people zooming']))
     out.append(_issue("iframe-title", "serious", "4.1.2", p.iframes_no_title))

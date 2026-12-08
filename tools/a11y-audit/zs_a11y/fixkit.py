@@ -126,7 +126,7 @@ def incomplete_reason(pages, checked):
     errs = [p["lighthouse"]["error"] for p in checked if (p.get("lighthouse") or {}).get("error")]
     tries = max([(p.get("lighthouse") or {}).get("attempts") or 1 for p in checked])
     why = (f"The automated browser checks (colour contrast, names, ARIA) failed on every page, "
-           f"{tries} tries each: {errs[0] if errs else 'unknown error'}.")
+           f"{'once' if tries == 1 else f'{tries} tries'} each: {errs[0] if errs else 'unknown error'}.")
     if any("npx" in e for e in errs):
         fix = "Our side: Node.js isn't installed on the machine that ran the audit. Install it and run the audit again."
     elif any("longer than" in e for e in errs):
@@ -158,7 +158,9 @@ def summary(result):
     # no score from checks that didn't run: no page read, or Lighthouse (contrast, names, ARIA) failed on every page
     complete = bool(checked) and (not ran_lh or any(not p["lighthouse"].get("error") for p in ran_lh))
     score = max(0, 100 - sum(WEIGHT.get(r["severity"], 0) for r in rows)) if complete else None
-    return {"score": score, "complete": complete, "incomplete": None if complete else incomplete_reason(pages, checked), "pages": [p["url"] for p in pages if not p.get("error")],
+    lh_failed = [p for p in ran_lh if p["lighthouse"].get("error")]
+    return {"score": score, "complete": complete, "partial": bool(complete and lh_failed),
+            "lighthouse_ran": len(ran_lh) - len(lh_failed), "lighthouse_tried": len(ran_lh), "incomplete": None if complete else incomplete_reason(pages, checked), "pages": [p["url"] for p in pages if not p.get("error")],
             "lighthouse_avg": round(sum(scores) / len(scores)) if scores else None,
             "lighthouse_min": min(scores) if scores else None, "issues": rows,
             "hidden": result.get("hidden", []),
@@ -173,8 +175,13 @@ def report(s, site, day):
            "checks) find part of the problems; the manual checklist below covers the rest. This is not a legal "
            "certification and does not make a site \"ADA compliant\".", "",
            (f"**Score: {s['score']}/100** on {len(s['pages'])} public page(s)" if s.get("score") is not None else
-            "**Incomplete: no score.** " + esc(s["incomplete"]["why"], 400) + "\n\n**What to do:** " + s["incomplete"]["fix"])
+            "**Incomplete: no score.** " + esc(s["incomplete"]["why"], 400))
            + (f" · Lighthouse accessibility {s['lighthouse_avg']} average, lowest {s['lighthouse_min']}" if s["lighthouse_avg"] is not None else ""), ""]
+    if s.get("score") is None:
+        out += ["**What to do:** " + s["incomplete"]["fix"], ""]
+    if s.get("partial"):
+        out += [f"**Partly checked:** the browser checks ran on {s['lighthouse_ran']} of {s['lighthouse_tried']} pages; "
+                "the rest are under Not checked. The score covers what ran.", ""]
     bs = s["by_severity"]
     out += [f"Issues: {bs['critical']} critical · {bs['serious']} serious · {bs['moderate']} moderate · {bs['minor']} minor "
             "(the score loses 12 / 8 / 4 / 1 per issue type)", "", "## Issues", ""]
