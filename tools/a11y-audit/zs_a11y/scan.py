@@ -76,8 +76,8 @@ def lighthouse_cmd(url, ip, proxy=None):
     which connects only to public addresses; loopback is sent through it too. The private-address URL patterns are
     blocked as a second layer. Without a proxy only the URL patterns apply."""
     u = urlsplit(url)
-    if u.scheme not in ("http", "https") or not u.hostname:
-        raise ValueError(f"not a web URL: {url!r}")
+    if u.scheme not in ("http", "https") or not u.hostname or not re.fullmatch(r"[A-Za-z0-9.-]+", u.hostname):
+        raise ValueError(f"not a web URL: {url!r}")   # the hostname goes inside a quoted Chrome flag
     if not re.fullmatch(r"[0-9a-fA-F:.]+", ip or ""):
         raise ValueError(f"not an IP address: {ip!r}")
     pin = f"MAP {u.hostname} {ip if ':' not in ip else '[' + ip + ']'}"
@@ -147,7 +147,7 @@ def fetch_retry(fetch, url, tries=3, wait=5, sleep=None):
         sleep(wait)
 
 
-NO_RETRY = ("blocked address", "lighthouse not run: npx")   # retrying can't change these
+NO_RETRY = ("blocked address", "lighthouse not run: npx", "lighthouse took longer")   # retrying can't help (a hang costs minutes)
 
 
 def run_lighthouse_retry(url, run=None, timeout=180, resolver=None, proxy=None, tries=3, wait=10, sleep=None):

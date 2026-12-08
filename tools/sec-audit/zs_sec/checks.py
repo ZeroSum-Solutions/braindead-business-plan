@@ -57,9 +57,17 @@ def spf_redirect(rec):
     return next((t.split("=", 1)[1] for t in rec.lower().split()[1:] if t.startswith("redirect=")), "")
 
 
+LOOKUP_TERM = re.compile(r"^[+~?-]?(include:|a$|a:|a/|mx$|mx:|mx/|ptr$|ptr:|exists:|redirect=)", re.I)
+
+
+def spf_lookup_terms(rec):
+    """Terms of one SPF record that cost a DNS lookup, read term by term (a hostname containing ".a." isn't one)."""
+    return [t for t in rec.split()[1:] if LOOKUP_TERM.match(t)]
+
+
 def sends_mail(dns):
-    """Mail goes out as this domain if it has MX records or its SPF lets any server send (anything but a bare -all)."""
-    if dns.get("mx"):
+    """Mail goes out as this domain if it has MX records, a DKIM key, or SPF that lets any server send."""
+    if dns.get("mx") or dns.get("dkim"):
         return True
     for rec in spf_records(dns.get("txt", [])):
         if any(not re.fullmatch(r"[+~?-]?all", t) for t in rec.lower().split()[1:]):
@@ -103,7 +111,7 @@ def email_checks(dns):
                           "no ending, or ?all: unlisted senders are not rejected or marked", "spf"))
         else:
             out.append(_f("spf-all", "email", "medium", True, "SPF ends with ~all or -all", f"ends in {q}all"))
-        lookups = len(re.findall(r"\b(include:|a\b|a:|mx\b|mx:|ptr|exists:|redirect=)", rec))
+        lookups = len(spf_lookup_terms(rec))
         if lookups > 10:
             out.append(_f("spf-lookups", "email", "medium", False, "SPF stays within 10 DNS lookups",
                           f"at least {lookups} lookups at the top level: receivers stop at 10 and fail SPF", "spf"))
@@ -193,12 +201,16 @@ def site_state(web, tls):
     http_st = web.get("http", {}).get("status") or 0
     http_up = http_st in (200, 301, 302, 307, 308)
     if not https_up and not http_up:
-        # no answer at all on either port from a name that has an address, and not a plain refusal: a timeout or
-        # outage, so we can't tell whether a website is there
         err = tls.get("error") or ""
-        if not st and not http_st and err.startswith("no TLS on 443") and "Refused" not in err:
-            return "unreachable"
-        return "none"
+        if err == "no public address" or (not st and not http_st and "Refused" in err):
+            return "none"   # no address, or the connection is refused: no website is served
+        if err.startswith("certificate not trusted"):
+            return "live"   # a server answered with a bad certificate: that's a finding, judged below
+        codes = {c for c in (st, http_st) if c}
+        if codes and all(c in (404, 410) for c in codes):
+            return "none"   # the server answers that there's nothing here
+        # a timeout, a server error (5xx), or a block (403, 429): we can't tell what's there, so no score
+        return "unreachable"
     final = (h.get("final_url") or "").lower()
     if st == 401 or "/password" in final or GATE_BODY.search((h.get("body") or "")[:200_000]):
         return "password"
@@ -322,10 +334,18 @@ def deep_checks(facts, platform):
 def unreachable_reason(facts):
     """Why there is no score, and what to do about it, in plain words."""
     tries = facts.get("attempts") or 1
-    err = (facts.get("tls") or {}).get("error") or "no answer"
+    web = facts.get("web") or {}
+    codes = [c for c in ((web.get("https") or {}).get("status"), (web.get("http") or {}).get("status")) if c]
+    err = (facts.get("tls") or {}).get("error") or ""
     timed = "Timeout" in err or "timed out" in err.lower()
-    why = (f"The website didn't answer on either https:// or http:// ({err}), "
-           f"{tries} tries{' about 20 seconds apart' if tries > 1 else ''}.")
+    if codes:
+        what = f"answered with status {' and '.join(str(c) for c in sorted(set(codes)))} instead of a page"
+        what += (" (a server error)" if any(c >= 500 for c in codes) else
+                 " (it turned the checker away)" if any(c in (403, 429) for c in codes) else "")
+    else:
+        what = f"didn't answer on either https:// or http://{f' ({err})' if err else ''}"
+    tried = "once" if tries == 1 else f"{tries} times about 20 seconds apart"
+    why = f"The website {what}. We tried {tried}."
     fix = ("Open the site in a browser. If it doesn't load there either, the site or its host is down: fix that first, "
            "then run the audit again. If it loads fine, the host or a firewall may be blocking automated checks"
            + (" (it let the connection hang rather than refuse it)" if timed else "")

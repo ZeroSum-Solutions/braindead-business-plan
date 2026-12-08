@@ -316,7 +316,7 @@ class ReviewFixes(unittest.TestCase):
         f["attempts"] = 3
         res = run_checks(f)
         why = res["incomplete"]
-        self.assertIn("3 tries", why["why"])
+        self.assertIn("3 times", why["why"])
         self.assertIn("browser", why["fix"])
         self.assertIn(why["fix"], report(res, f))
 

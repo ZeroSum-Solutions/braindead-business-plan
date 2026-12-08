@@ -185,6 +185,34 @@ class ReviewFixes(unittest.TestCase):
         r = fetch_retry(types.SimpleNamespace(get=get), "https://s.test/a", sleep=lambda s: None)
         self.assertEqual((r.status, r.attempts), (200, 2))
 
+    def test_round2_viewport_hostname_timeout_partial(self):
+        self.assertIn("zoom-blocked", rules('<meta name="viewport" content="maximum-scale=.5">'))
+        with self.assertRaises(ValueError):
+            lighthouse_cmd('https://x"--foo.evil.com/', "1.2.3.4")
+        n = {"i": 0}
+        def slow(c):
+            n["i"] += 1
+            raise subprocess.TimeoutExpired(c, 180)
+        from zs_a11y.scan import run_lighthouse_retry
+        run_lighthouse_retry("https://s.test/", run=slow, resolver=PUBLIC, tries=3, sleep=lambda s: None)
+        self.assertEqual(n["i"], 1)
+        pages = [{"url": "https://s.test/", "static": [], "lighthouse": {"score": 100, "fails": []}},
+                 {"url": "https://s.test/b", "static": [], "lighthouse": {"error": "lighthouse exit 1", "attempts": 1}}]
+        s = summary(pages)
+        self.assertTrue(s["partial"])
+        self.assertIn("1 of 2", report(s, "s.test", "d"))
+        s2 = summary([{"url": "https://s.test/", "static": [], "lighthouse": {"error": "lighthouse exit 1", "attempts": 1}}])
+        self.assertNotIn("1 tries", report(s2, "s.test", "d"))
+
+    def test_proxy_vets_every_plain_http_request(self):
+        from zs_a11y import proxy
+        head = (b"GET http://93.184.216.34/a HTTP/1.1\r\nHost: 93.184.216.34\r\nProxy-Connection: keep-alive\r\n"
+                b"Connection: keep-alive\r\n\r\n")
+        out = proxy.one_request(head)
+        self.assertIn(b"Connection: close\r\n", out)
+        self.assertNotIn(b"keep-alive", out)
+        self.assertTrue(out.startswith(b"GET /a HTTP/1.1\r\n"))
+
     def test_page_checks_only_run_is_still_scored(self):
         s = summary([{"url": "https://s.test/", "static": []}])
         self.assertEqual(s["score"], 100)
