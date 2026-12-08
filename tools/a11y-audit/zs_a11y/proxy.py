@@ -5,7 +5,7 @@ made only if every address of the host is public (zs_aeo.http.ip_is_public), and
 checked. Loopback, private, link-local and metadata addresses are refused, so a page can't use the browser to reach
 this machine or its network. Runs in a background thread for the length of a `with` block.
 
-The same proxy guards the fix engine's preview browser (tools/fix-engine/zs_fix/proxy.py); keep the two in step.
+The fix engine (tools/fix-engine/zs_fix/proxy.py) imports this module: one copy for both tools.
 """
 import asyncio
 import re

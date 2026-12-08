@@ -193,6 +193,45 @@ def collect_rdap(domain, fetch=None):
             "dnssec": bool((d.get("secureDNS") or {}).get("delegationSigned"))}
 
 
+def rendered_page(url):
+    """The browser pass (tools/fix-engine) on one page: scripts it loads, its forms as built, its links. None when
+    there is no browser on this machine. Runs through the public-only proxy; no controls are pressed."""
+    import os
+    import sys
+    a11y = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "a11y-audit")
+    if a11y not in sys.path:
+        sys.path.insert(0, a11y)
+    from zs_a11y.scan import explore, explore_available
+    if not explore_available():
+        return None
+    ex = explore(url, max_states=0, keyboard=False)
+    return None if ex.get("error") and not ex.get("scripts") else ex
+
+
+def collect_deep(facts, fetch, run=None, rendered=True):
+    """Subdomains, lookalikes, outside scripts, site software, email details and form bot protection
+    (ZAB-203 to 207, 217)."""
+    from .forms import collect_forms
+    from .mail import collect_mail
+    from .software import collect_software
+    from .surface import collect_lookalikes, collect_subdomains
+    d = facts["domain"]
+    facts["subdomains"] = collect_subdomains(d, fetch, run)
+    facts["lookalikes"] = collect_lookalikes(d, run)
+    facts["mail"] = collect_mail(d, facts["dns"], fetch, run)
+    facts["software"] = collect_software(facts["web"], fetch)
+    h = facts["web"].get("https", {})
+    live = 200 <= (h.get("status") or 0) < 400
+    home = rendered_page(h.get("final_url") or f"https://{d}/") if rendered and live else None
+    if rendered and live:
+        facts["rendered_scripts"] = home.get("scripts", []) if home else None
+    if live:
+        facts["forms"] = collect_forms(facts["web"], d, fetch, home, rendered_page if (rendered and home) else None)
+        from .software import assets, sri_hashes
+        facts["sri"] = sri_hashes(assets(h.get("final_url") or f"https://{d}/", h.get("body"), facts.get("rendered_scripts")), d, fetch)
+    return facts
+
+
 def retry_site(domain, web, tls, tries=3, wait=20, sleep=None):
     """Read the site again, up to `tries` times in all, when it didn't answer at all: one slow moment or a brief outage
     shouldn't turn into an incomplete audit. Returns {"web", "tls", "attempts"}."""
@@ -206,11 +245,12 @@ def retry_site(domain, web, tls, tries=3, wait=20, sleep=None):
         sleep(wait)
 
 
-def collect(domain, run=None, fetch=None, connect=None, tries=3):
+def collect(domain, run=None, fetch=None, connect=None, deep=True, rendered=True, tries=3):
     domain = clean_domain(domain)
     fetch = fetch or Fetcher(timeout=15, deadline=30)
     site = retry_site(domain, lambda d: collect_web(d, fetch), lambda d: collect_tls(d, connect), tries=tries)
-    return {"domain": domain, "collected_on": datetime.now().date().isoformat(),   # local date: matches the folder
-            "dns": collect_dns(domain, run), "tls": site["tls"], "pq": collect_pq(domain),
-            "web": site["web"], "attempts": site["attempts"],
-            "rdap": collect_rdap(domain, fetch)}
+    facts = {"domain": domain, "collected_on": datetime.now().date().isoformat(),   # local date: matches the folder
+             "dns": collect_dns(domain, run), "tls": site["tls"], "pq": collect_pq(domain),
+             "web": site["web"], "attempts": site["attempts"],
+             "rdap": collect_rdap(domain, fetch)}
+    return collect_deep(facts, fetch, run, rendered) if deep else facts
