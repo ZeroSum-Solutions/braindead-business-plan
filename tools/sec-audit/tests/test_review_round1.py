@@ -21,6 +21,18 @@ class Forms(unittest.TestCase):
         self.assertEqual(by["/login"]["protection"], [])
         self.assertTrue(by["/contact"]["protection"])
 
+    def test_invisible_page_check_covers_every_form(self):
+        html = ('<script src="https://www.google.com/recaptcha/api.js?render=KEY"></script>'
+                '<form action="/login"><input name="email" type="email"><input name="password" type="password"></form>'
+                '<form action="/news"><input name="email" type="email"></form>')
+        got, _ = forms.parse_forms(html)
+        self.assertTrue(all(f["protection"] for f in got), got)
+
+    def test_godaddy_image_alone_is_not_the_builder(self):
+        from zs_sec.checks import platform_of
+        web = {"https": {"headers": {}, "body": '<link href="/wp-content/x.css"><img src="https://img1.wsimg.com/a.png">'}}
+        self.assertEqual(platform_of(web), "wordpress")
+
     def test_page_wide_check_still_counts_for_a_single_form(self):
         html = ('<script src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>'
                 '<form action="/contact"><input name="email" type="email"><textarea name="message"></textarea></form>')

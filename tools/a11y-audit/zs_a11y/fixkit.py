@@ -117,7 +117,8 @@ def wcag_of(tags):
 
 
 SAME_AS = {"iframe-title": ("frame-title",), "img-alt": ("image-alt",), "form-label": ("label",),
-           "page-title": ("document-title",), "html-lang": ("html-has-lang",), "control-name": ("link-name", "button-name")}
+           "page-title": ("document-title",), "html-lang": ("html-has-lang",), "control-name": ("link-name", "button-name"),
+           "zoom-blocked": ("meta-viewport",)}
 
 
 def merge(pages):
@@ -176,15 +177,21 @@ def merge(pages):
     for r in rows.values():
         r["count"] = sum(c for (rule, _), c in counts.items() if rule == r["rule"])
     for ours, theirs in SAME_AS.items():   # one problem found by both checkers counts once, under axe-core's rule
-        twin = next((rows[t] for t in theirs if t in rows), None)
-        if ours in rows and twin:
-            r = rows.pop(ours)
+        if ours not in rows or not any(t in rows for t in theirs):
+            continue
+        r = rows.pop(ours)
+        for u in r["pages"]:   # page by page: into the twin found on that page, else the first twin present
+            twin = next((rows[t] for t in theirs if t in rows and u in rows[t]["pages"]), None) \
+                or next(rows[t] for t in theirs if t in rows)
             if SEV.get(r["severity"], 9) < SEV.get(twin["severity"], 9):
                 twin["severity"] = r["severity"]
-            extra = [u for u in r["pages"] if u not in twin["pages"]]
-            twin["pages"] += extra
-            twin["count"] += sum(counts.get((ours, u), 0) for u in extra)
+            if u not in twin["pages"]:
+                twin["pages"].append(u)
+            key = (twin["rule"], u)
+            counts[key] = max(counts.get(key, 0), counts.get((ours, u), 0))   # the larger count of the two checkers
             twin["examples"] += [e for e in r["examples"] if e not in twin["examples"]][: max(0, 5 - len(twin["examples"]))]
+    for r in rows.values():
+        r["count"] = sum(c for (rule, _), c in counts.items() if rule == r["rule"])
     return sorted(rows.values(), key=lambda r: (SEV.get(r["severity"], 9), -len(r["pages"]), r["rule"]))
 
 
@@ -242,7 +249,7 @@ def summary(result):
             "lighthouse_ran": len(ran_lh) - len(lh_failed), "lighthouse_tried": len(ran_lh), "incomplete": None if complete else incomplete_reason(pages, checked), "pages": [p["url"] for p in pages if not p.get("error")],
             "lighthouse_avg": round(sum(scores) / len(scores)) if scores else None,
             "lighthouse_min": min(scores) if scores else None, "issues": rows,
-            "hidden": result.get("hidden", []),
+            "hidden": result.get("hidden", []), "duplicates": result.get("duplicates", []),
             "design_states": sorted(getattr(merge, "design", {}).values(), key=lambda d: -d["count"]),
             "unseen_states": unseen,
             "explored": [{"url": p["url"], "states": [x["label"] for x in p["explore"].get("states", [])],

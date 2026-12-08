@@ -172,7 +172,7 @@ def main(argv=None):
         if a11y is not None and os.path.exists(pj):   # per-page Lighthouse results for the step-by-step list
             a11y["page_scores"] = [{"url": p["url"], "score": (p.get("lighthouse") or {}).get("score"),
                                     "error": p.get("error") or (p.get("lighthouse") or {}).get("error")}
-                                   for p in _load(pj).get("pages", [])]
+                                   for p in _load(pj).get("pages", []) if "lighthouse" in p or p.get("error")]
         site = (sec or {}).get("audit", {}).get("domain") or plan.get("site", "")
         if not plan.get("plan_id"):   # plans made before ZAB-195: give it an id so decisions can be matched to it
             import secrets

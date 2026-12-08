@@ -103,7 +103,10 @@ def parse_forms(html, page_widgets=None, script_widgets=None, scripts=()):
         own = widget_in(" ".join(f["widget"])) or (["(response field)"] if f["widget"] else [])
         # a check found elsewhere on the page covers the form only when it is the page's one form: with several, a
         # check inside the contact form says nothing about the login form next to it
-        shared = (page_w or [f"{n} (loads when a visitor starts on the form)" for n in later]) if len(real) == 1 else []
+        # a page-wide invisible check (reCAPTCHA v3, a script-loaded widget) covers every form; it's only doubtful
+        # when another form on the page has its own visible check and this one doesn't
+        others_own = any(widget_in(" ".join(g["widget"])) or g["widget"] for g in real if g is not f)
+        shared = (page_w or [f"{n} (loads when a visitor starts on the form)" for n in later]) if len(real) == 1 or not others_own else []
         w = own or shared
         out.append({"kind": k, "action": f["action"], "fields": len(f["fields"]), "protection": sorted(set(w)),
                     "honeypot": f["honeypot"]})

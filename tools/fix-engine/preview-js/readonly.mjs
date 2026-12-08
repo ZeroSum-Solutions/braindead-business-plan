@@ -14,3 +14,12 @@ export async function readOnly(page, blocked = { count: 0, methods: {} }) {
   });
   return blocked;
 }
+
+// A click can open a new window (window.open, target=_blank). That page isn't ours and has no guard, so it is closed
+// at once: exploring stays on the page we were asked to check.
+export function closePopups(browser) {
+  browser.on("targetcreated", async t => {
+    if (t.type() !== "page" || !t.opener()) return;
+    try { const p = await t.page(); if (p) await p.close(); } catch {}
+  });
+}

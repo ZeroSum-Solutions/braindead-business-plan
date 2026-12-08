@@ -63,7 +63,8 @@ def main(argv=None):
             return 1
         saved = {"site": host, "date": day, "start": url, **result}
     os.makedirs(out, mode=0o700, exist_ok=True)
-    s = summary({"pages": saved["pages"], "hidden": saved.get("hidden", []), "broken": saved.get("broken", [])})
+    s = summary({"pages": saved["pages"], "hidden": saved.get("hidden", []), "broken": saved.get("broken", []),
+                 "duplicates": saved.get("duplicates", [])})
     files = {"audit.json": json.dumps(s, indent=1, ensure_ascii=False), "audit.md": report(s, host, day), "fix-kit.md": fixkit(s, host)}
     if args.cmd == "audit":
         files["pages.json"] = json.dumps(saved, indent=1, ensure_ascii=False)

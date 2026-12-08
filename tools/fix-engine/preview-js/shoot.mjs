@@ -6,7 +6,7 @@
 import puppeteer from "puppeteer-core";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { readOnly } from "./readonly.mjs";
+import { closePopups, readOnly } from "./readonly.mjs";
 const BLOCKED = { count: 0, methods: {} };
 
 const job = JSON.parse(readFileSync(0, "utf8"));
@@ -17,6 +17,7 @@ const browser = await puppeteer.launch({
          // WebRTC can open UDP connections that skip the proxy: allow only proxied traffic
          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", "--webrtc-ip-handling-policy=disable_non_proxied_udp"],
 });
+closePopups(browser);   // new windows a click opens are closed, so nothing escapes the read-only guard
 const report = { shots: {}, touched: {}, names: [] };
 
 async function newPage() {

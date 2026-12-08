@@ -70,7 +70,7 @@ _ROOT = [None]   # the site folder of the current apply(); every read and write 
 def _read(p):
     if _ROOT[0]:
         safe_path(_ROOT[0], p)
-    with open(p, encoding="utf-8") as f:
+    with open(p, encoding="utf-8", newline="") as f:   # newline="": a CRLF file stays CRLF
         return f.read()
 
 
@@ -84,7 +84,9 @@ def _write(p, text):
     tmp = os.path.join(os.path.dirname(p) or ".", f".{os.path.basename(p)}.braindead-{os.getpid()}.tmp")
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
     try:
-        with os.fdopen(os.open(tmp, flags, mode), "w", encoding="utf-8") as f:
+        fd = os.open(tmp, flags, 0o600)
+        os.fchmod(fd, mode)   # the file's own mode, not reduced by the umask
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
             f.write(text)
         os.replace(tmp, p)
     finally:
@@ -100,15 +102,19 @@ def apply_css(root, actions):
         rules.append(f"/* {_comment(a['id'])}: {_comment(a['title'])} (was {_comment(a['change'].get('was', '?'))}) */\n"
                      f"{a['change']['selector']} {{ {props}; }}")
     css = "/* Braindead fixes: approved changes, one rule per action. Fold into the site's own CSS when convenient. */\n\n" + "\n\n".join(rules) + "\n"
-    _write(os.path.join(root, CSS_FILE), css)
-    n = 0
-    for f in html_files(root):
-        t = _read(f)
+    n, skipped = 0, []
+    for f in html_files(root):   # link first: if this fails, no stylesheet is left half-applied
+        try:
+            t = _read(f)
+        except UnicodeDecodeError:
+            skipped.append(os.path.relpath(f, root))
+            continue
         nt = htmledit.add_stylesheet(t, "/" + CSS_FILE)
         if nt != t:
             _write(f, nt)
             n += 1
-    return n
+    _write(os.path.join(root, CSS_FILE), css)
+    return n, skipped
 
 
 def apply_attr(root, a):
@@ -209,13 +215,14 @@ def _apply(actions, root):
         kept = [a for a in actions if a["kind"] == "css_override" and a.get("status") == "applied" and a.get("target") == "site-files"
                 and a not in css and css_rule_ok(a["change"])]
         try:
-            n = apply_css(root, kept + css)
+            n, skipped = apply_css(root, kept + css)
         except (OSError, ValueError) as e:
             for a in css:
                 a["result"] = f"failed: {e}"
         else:
+            note = f"; not linked from {', '.join(skipped)} (not UTF-8: an agent links it by hand)" if skipped else ""
             for a in css:
-                a["status"], a["result"] = "applied", f"rule in {CSS_FILE}, linked from {n} new page(s)"
+                a["status"], a["result"] = "applied", f"rule in {CSS_FILE}, linked from {n} new page(s){note}"
     for a in approved:
         if a["status"] != "approved" or a in css:   # CSS rules were handled together above
             continue
@@ -223,16 +230,21 @@ def _apply(actions, root):
             if a["target"] == "site-files" and a["kind"] in ("attr_set", "aria_label_match"):
                 a["result"] = apply_attr(root, a)
             elif a["target"] == "site-files" and a["kind"] in ("html_lang", "meta_viewport", "url_upgrade"):
-                touched = 0
+                touched, skipped = 0, []
                 for f in html_files(root):
-                    t = _read(f)
+                    try:
+                        t = _read(f)
+                    except UnicodeDecodeError:   # one odd file must not stop the rest
+                        skipped.append(os.path.relpath(f, root))
+                        continue
                     # a page that already names its language (lang="es") is left alone: only missing ones get it
                     nt = ((htmledit.set_lang(t, a["change"]["lang"]) if not htmledit.has_lang(t) else t) if a["kind"] == "html_lang" else
                           htmledit.set_viewport(t, a["change"]["content"]) if a["kind"] == "meta_viewport" else htmledit.upgrade_urls(t))
                     if nt != t:
                         _write(f, nt)
                         touched += 1
-                a["result"] = f"done in {touched} file(s)" if touched else "no change: no file needed it (or none had the tag to change)"
+                a["result"] = (f"done in {touched} file(s)" if touched else "no change: no file needed it (or none had the tag to change)") \
+                    + (f"; skipped {', '.join(skipped)} (not UTF-8: an agent changes it by hand)" if skipped else "")
             elif a["target"] == "site-files" and a["kind"] == "file":
                 p = os.path.join(root, a["change"]["path"])
                 try:

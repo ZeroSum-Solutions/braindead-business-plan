@@ -13,7 +13,7 @@ PLATFORMS = (  # (name, test on lower-cased headers+body); first match wins
     ("squarespace", r"squarespace\.com|static1\.squarespace|x-servedby.*squarespace"),
     ("wix", r"wixstatic\.com|x-wix-|_wixcss|wix\.com website builder"),
     ("webflow", r"webflow\.com|data-wf-page"),
-    ("godaddy", r"go daddy website builder|img1\.wsimg\.com|server: dps/"),
+    ("godaddy", r"go daddy website builder|wsimg\.com/isteam|server: dps/"),   # a GoDaddy image alone isn't the builder
     ("wordpress", r"wp-content/|wp-includes/|content=\"wordpress"),
     ("vercel", r"x-vercel-id|server: vercel"),
     ("netlify", r"x-nf-request-id|server: netlify"),

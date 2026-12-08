@@ -254,18 +254,27 @@ def _scan(start, limit, fetch, lighthouse, lh_run, discover, lh_resolver, proxy_
             hidden.append({"url": u, "how": how, "kind": kind, "found": src})
         elif kind == "broken" and u in linked:
             broken.append({"url": u, "how": how})
-    out, done, bodies = [], set(), set()
-    for i, u in enumerate(list(dict.fromkeys(public))[: limit + 1]):
+    out, done, bodies, dupes = [], set(), {}, []
+    for i, u in enumerate(list(dict.fromkeys(public))):
+        if len(out) >= limit + 1:   # a page skipped as a duplicate frees its slot for the next one
+            break
         r = first if i == 0 else fetch_retry(fetch, u, sleep=(lambda s: None) if lh_run else None)
         if r.status != 200 or "html" not in r.headers.get("content-type", "text/html"):
             out.append({"url": u, "error": f"status {r.status}" + (f" after {r.attempts} tries" if getattr(r, "attempts", 1) > 1 else "")})
             continue
         final = norm(r.url or u)
-        digest = hashlib.sha256((r.body or "").encode()).hexdigest()
-        if final in done or digest in bodies:   # redirected to, or the same page as, one already checked: count it once
+        if final in done:   # redirected to a page already checked: count it once
+            continue
+        # the same page under two addresses ("/" and "/home") is checked once, but only when the HTML carries the
+        # content itself: an app shell that scripts fill in looks identical on every page and must not be dropped
+        text = re.sub(r"\s+", " ", re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<[^>]+>", " ", r.body or "", flags=re.S | re.I))
+        digest = hashlib.sha256((r.body or "").encode()).hexdigest() if len(text) >= 500 else None
+        if digest and digest in bodies:
+            dupes.append({"url": final, "same_as": bodies[digest]})
             continue
         done.add(final)
-        bodies.add(digest)
+        if digest:
+            bodies[digest] = final
         page = {"url": final, "static": check_html(r.body)}
         if lighthouse:
             page["lighthouse"] = run_lighthouse_retry(final, lh_run, resolver=lh_resolver, proxy=proxy_port,
@@ -279,7 +288,7 @@ def _scan(start, limit, fetch, lighthouse, lh_run, discover, lh_resolver, proxy_
                 page["static_source"] = "rendered"
             page["explore"] = ex
         out.append(page)
-    return {"pages": out, "hidden": hidden, "broken": broken}
+    return {"pages": out, "hidden": hidden, "broken": broken, "duplicates": dupes}
 
 
 def scan(start, limit=5, fetch=None, lighthouse=True, lh_run=None, discover=True, lh_resolver=None, explore_pages=None, ex_run=None):

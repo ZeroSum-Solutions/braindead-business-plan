@@ -170,3 +170,59 @@ class RenderRound1(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Round2(unittest.TestCase):
+    """Second review round on PR #54 (ZAB-195)."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.d)
+
+    def test_non_utf8_page_is_skipped_not_fatal(self):
+        with open(os.path.join(self.d, "index.html"), "w") as f:
+            f.write(PAGE.format(lang="", vp="", extra=""))
+        with open(os.path.join(self.d, "latin.html"), "wb") as f:
+            f.write(PAGE.format(lang="", vp="", extra="caf\xe9").encode("latin-1"))
+        a = css("a", "span.a")
+        lang = {"id": "l", "title": "l", "status": "approved", "target": "site-files", "kind": "html_lang", "change": {"lang": "en"}}
+        apply([a, lang], self.d)
+        self.assertEqual(a["status"], "applied")
+        self.assertIn("latin.html", a["result"])
+        self.assertEqual(lang["status"], "applied")
+        self.assertIn("latin.html", lang["result"])
+
+    def test_crlf_and_mode_are_kept(self):
+        p = os.path.join(self.d, "index.html")
+        with open(p, "w", newline="") as f:
+            f.write(PAGE.format(lang="", vp="", extra="").replace("><", ">\r\n<"))
+        os.chmod(p, 0o664)
+        apply([{"id": "l", "title": "l", "status": "approved", "target": "site-files", "kind": "html_lang", "change": {"lang": "en"}}], self.d)
+        with open(p, "rb") as f:
+            self.assertIn(b"\r\n", f.read())
+        self.assertEqual(os.stat(p).st_mode & 0o777, 0o664)
+
+    def test_decisions_must_be_an_object(self):
+        with self.assertRaises(ValueError):
+            decide({"actions": []}, ["nonsense"])
+
+
+class StepsRound2(unittest.TestCase):
+    def test_nothing_read_is_not_a_pass(self):
+        from zs_fix.review import a11y_steps
+        steps = {s["title"]: s for s in a11y_steps({"score": None, "pages": [], "errors": ["u: status 0"], "issues": []})}
+        self.assertEqual(steps["Our page checks"]["status"], "skip")
+        self.assertEqual(steps["Result: every issue found"]["status"], "skip")
+
+    def test_keyboard_error_is_not_a_pass(self):
+        from zs_fix.review import a11y_steps
+        a = {"score": 90, "pages": ["https://s.test/"], "issues": [],
+             "explored": [{"url": "https://s.test/", "states": ["default view"], "keyboard": {"error": "timeout"}}]}
+        kb = next(s for s in a11y_steps(a) if s["title"] == "Keyboard only")
+        self.assertEqual(kb["status"], "skip")
+
+    def test_zoom_twin(self):
+        from zs_fix.review import A11Y_TWINS
+        self.assertIn("meta-viewport", A11Y_TWINS["zoom-blocked"])

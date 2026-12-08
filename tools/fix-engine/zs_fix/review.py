@@ -356,7 +356,7 @@ SEV_STATUS = {"high": "fail", "medium": "warn", "low": "warn", "info": "note"}
 
 
 def _status_of(rows):
-    if not rows:
+    if not rows or all(r["status"] == "skip" for r in rows):
         return "skip"
     for s in ("fail", "warn", "note"):
         if any(r["status"] == s for r in rows):
@@ -407,7 +407,8 @@ A11Y_STATIC = (  # our own page checks: rule, plain title
 A11Y_SEV_STATUS = {"critical": "fail", "serious": "fail", "moderate": "warn", "minor": "warn"}
 # the same problem found by both checkers is listed once under axe-core's rule (zs_a11y SAME_AS)
 A11Y_TWINS = {"iframe-title": ("frame-title",), "img-alt": ("image-alt",), "form-label": ("label",),
-              "page-title": ("document-title",), "html-lang": ("html-has-lang",), "control-name": ("link-name", "button-name")}
+              "page-title": ("document-title",), "html-lang": ("html-has-lang",), "control-name": ("link-name", "button-name"),
+              "zoom-blocked": ("meta-viewport",)}
 
 
 def a11y_steps(audit):
@@ -417,6 +418,8 @@ def a11y_steps(audit):
     hidden, errors = audit.get("hidden", []), audit.get("errors", [])
     rows = [{"title": p, "status": "pass", "detail": "public page, checked"} for p in pages]
     rows += [{"title": h["url"], "status": "note", "detail": f"{h['how']}: listed, not scored"} for h in hidden]
+    rows += [{"title": x["url"], "status": "note", "detail": f"the same page as {x['same_as']}: checked once"}
+             for x in audit.get("duplicates", [])]
     broken = issues.get("broken-link")
     if broken:
         rows += [{"title": u, "status": "warn", "detail": "linked but doesn't exist"} for u in broken.get("pages", [])]
@@ -443,20 +446,26 @@ def a11y_steps(audit):
                                                 if audit.get("lighthouse_avg") is not None else "Didn't run") +
                       (f"; {len(found)} problem type(s) found" if found else "; no problems found") +
                       (f"; {len(errors)} page(s) not checked" if errors else ""), "checks": rows})
+    read = bool(pages)   # nothing read: the checks below didn't run, so nothing can show as passed
     rows = []
     for rule, title in A11Y_STATIC:
         i = issues.get(rule) or next((issues[t] for t in A11Y_TWINS.get(rule, ()) if t in issues), None)
         rows.append({"title": title, "status": A11Y_SEV_STATUS.get(i["severity"], "warn") if i else "pass",
                      "detail": (f"{i['count']} on {len(i['pages'])} page(s)" + (f", e.g. {i['examples'][0]}" if i.get("examples") else ""))
                      if i else "passed on every page"})
-    st = _status_of(rows)
+    st = _status_of(rows) if read else "skip"
     steps.append({"title": "Our page checks", "asks": "Structure and wording rules read from each page as visitors get it.",
-                  "status": st, "summary": _summary(rows, st), "checks": rows})
+                  "status": st, "summary": _summary(rows, st), "checks": rows if read else []})
     ex = audit.get("explored", [])
     if ex:
         rows = []
         for e in ex:
             k = e.get("keyboard") or {}
+            stops = k.get("stops", (k.get("summary") or {}).get("stops"))
+            if e.get("error") or k.get("error") or stops is None:   # the run didn't finish: not a pass
+                rows.append({"title": e["url"], "status": "skip",
+                             "detail": "keyboard run didn't finish" + (f": {e.get('error') or k.get('error')}" if e.get("error") or k.get("error") else "")})
+                continue
             bad = [r for r in ("keyboard-focus-visible", "keyboard-trap", "keyboard-click-only", "keyboard-focus-hidden")
                    if r in issues and e["url"] in issues[r].get("pages", [])]
             rows.append({"title": e["url"], "status": "fail" if bad else "pass",
@@ -470,9 +479,9 @@ def a11y_steps(audit):
                       "status": "pass", "summary": f"{sum(len(e.get('states') or [1]) for e in ex)} views checked on {len(ex)} page(s)", "checks": rows})
     rows = [{"title": A11Y_COPY.get(r, (0, i.get("title") or r))[1], "status": A11Y_SEV_STATUS.get(i["severity"], "warn"),
              "detail": f"{i['severity']}: {i['count']} element(s) on {len(i['pages'])} page(s)"} for r, i in issues.items()]
-    st = _status_of(rows) if rows else "pass"
+    st = (_status_of(rows) if rows else "pass") if read else "skip"
     steps.append({"title": "Result: every issue found", "asks": "All problems from the steps above, most serious first.",
-                  "status": st, "summary": f"{len(rows)} issue type(s)" if rows else "No issues found by the automated checks",
+                  "status": st, "summary": f"{len(rows)} issue type(s)" if rows else ("No issues found by the automated checks" if read else "Not checked: no page could be read"),
                   "checks": rows})
     steps.append({"title": "A person's check (manual checklist)", "asks": "Screen reader, zoom to 400% and real tasks: no tool can do these.",
                   "status": "owner", "summary": "Not done yet: part of the fix sprint", "checks": []})
@@ -554,6 +563,8 @@ def write(out_dir, site, plan, preview_dir, sec=None, a11y=None):
 def decide(plan, decisions):
     """Write the owner's choices into the plan. Returns {status: count}. Decisions made on the review page of another
     plan (an earlier audit, where the same ids can mean other elements) are refused."""
+    if not isinstance(decisions, dict):
+        raise ValueError("the decisions file isn't the JSON the review page gives")
     if plan.get("plan_id") and decisions.get("plan") != plan["plan_id"]:
         raise ValueError(f"these decisions are for plan {decisions.get('plan') or '(none)'}, not {plan['plan_id']}: "
                          "make the review page again from this plan and decide there")

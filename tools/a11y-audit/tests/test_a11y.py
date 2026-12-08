@@ -213,6 +213,33 @@ class ReviewFixes(unittest.TestCase):
         self.assertNotIn(b"keep-alive", out)
         self.assertTrue(out.startswith(b"GET /a HTTP/1.1\r\n"))
 
+    def test_round2_same_page_once_but_app_shells_kept(self):
+        long = GOOD.replace("<h2>Work</h2>", "<h2>Work</h2><p>" + "words " * 120 + "</p>")
+        shell = '<html lang="en"><head><title>App</title></head><body><div id="root"></div><script src="/app.js"></script></body></html>'
+        site = Site({"https://s.test/": (200, long.replace('<nav><a href="/about">About us</a></nav>',
+                                                           '<nav><a href="/home">Home</a><a href="/x">X</a><a href="/y">Y</a></nav>')),
+                     "https://s.test/home": (200, long.replace('<nav><a href="/about">About us</a></nav>',
+                                                               '<nav><a href="/home">Home</a><a href="/x">X</a><a href="/y">Y</a></nav>')),
+                     "https://s.test/x": (200, shell), "https://s.test/y": (200, shell)})
+        res = scan("https://s.test/", 5, fetch=site, lighthouse=False, discover=False, explore_pages=False)
+        urls = [p["url"] for p in res["pages"]]
+        self.assertNotIn("https://s.test/home", urls)
+        self.assertEqual(res["duplicates"], [{"url": "https://s.test/home", "same_as": "https://s.test/"}])
+        self.assertIn("https://s.test/x", urls)
+        self.assertIn("https://s.test/y", urls)
+
+    def test_round2_twins_per_page_and_zoom(self):
+        st = lambda rule, sev, n: {"rule": rule, "severity": sev, "wcag": "", "count": n, "examples": []}  # noqa: E731
+        lh = lambda rule, n: {"rule": rule, "title": rule, "count": n, "examples": []}  # noqa: E731
+        pages = [{"url": "https://s.test/a", "static": [], "lighthouse": {"score": 90, "fails": [lh("link-name", 1)]}},
+                 {"url": "https://s.test/c", "static": [st("control-name", "critical", 5), st("zoom-blocked", "critical", 1)],
+                  "lighthouse": {"score": 90, "fails": [lh("button-name", 2), lh("meta-viewport", 1)]}}]
+        rules = {r["rule"]: r for r in summary(pages)["issues"]}
+        self.assertEqual(rules["link-name"]["pages"], ["https://s.test/a"])
+        self.assertEqual(rules["button-name"]["count"], 5)
+        self.assertNotIn("zoom-blocked", rules)
+        self.assertNotIn("control-name", rules)
+
     def test_page_checks_only_run_is_still_scored(self):
         s = summary([{"url": "https://s.test/", "static": []}])
         self.assertEqual(s["score"], 100)
