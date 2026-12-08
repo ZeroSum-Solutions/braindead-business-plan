@@ -74,7 +74,11 @@ def probe_sub(name, run=None, fetch=None):
     if not cname:
         return out
     tgt = cname[-1]
-    if DNSNAME.match(tgt) and not (q(tgt, "A") or q(tgt, "AAAA") or q(tgt, "CNAME")):
+
+    def gone():
+        return not (q(tgt, "A") or q(tgt, "AAAA") or q(tgt, "CNAME"))
+    # an empty answer can be a timeout or a resolver hiccup: only two empty answers in a row mean the target is gone
+    if DNSNAME.match(tgt) and gone() and gone():
         out["target_missing"] = True
     rx, sign = takeover_service(tgt)
     if rx:
@@ -83,8 +87,11 @@ def probe_sub(name, run=None, fetch=None):
             r = fetch.get(f"https://{name}/", ua=UA)
             if not r.status:
                 r = fetch.get(f"http://{name}/", ua=UA)
-            out["unclaimed_page"] = sign.lower() in (r.body or "")[:200_000].lower()
             out["status"] = r.status
+            # the fetcher gives no body for an error status, and services such as GitHub Pages show their
+            # "nothing here" page with a 404: that page can't be read, so this name is not checked (not "safe")
+            body = (r.body or "")[:200_000]
+            out["unclaimed_page"] = sign.lower() in body.lower() if body or (r.status and r.status < 400) else None
     return out
 
 
@@ -116,6 +123,11 @@ def subdomain_checks(subs):
     out.append(_f("sub-takeover", "subdomains", "high", not claim, "No subdomain can be taken over by someone else",
                   "; ".join(f"{p['name']} → {p['cname']} ({'unclaimed page' if p.get('unclaimed_page') else 'target gone'})"
                             for p in claim[:6]) or "none", "subdomains"))
+    unchecked = [p for p in probes if p.get("service") and p.get("unclaimed_page") is None and "status" in p and p not in claim]
+    if unchecked:
+        out.append(_f("sub-unchecked", "subdomains", "info", False, "Subdomains on claimable services we couldn't read (check by hand)",
+                      "; ".join(f"{p['name']} → {p['cname']} (status {p.get('status')})" for p in unchecked[:6])
+                      + ": open each one; a 'nothing here' page from the service means someone else could claim it", ""))
     dangling = [p for p in probes if p.get("target_missing") and p not in claim]
     out.append(_f("sub-dangling", "subdomains", "medium", not dangling, "No DNS record points at something that's gone",
                   "; ".join(f"{p['name']} → {p['cname']}" for p in dangling[:6]) or "none", "subdomains"))

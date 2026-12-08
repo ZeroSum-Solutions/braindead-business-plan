@@ -166,7 +166,8 @@ def refine_contrast(a, probe):
 
 
 def previews(actions, out_dir, run=None):
-    vis = [a for a in actions if a.get("visual") and a.get("page") and a["kind"] in KINDS]
+    # only undecided suggestions: refining an approved one would change what `apply` writes after the owner said yes
+    vis = [a for a in actions if a.get("visual") and a.get("page") and a["kind"] in KINDS and a.get("status", "proposed") == "proposed"]
     if not vis:
         return []
     cb = chrome()

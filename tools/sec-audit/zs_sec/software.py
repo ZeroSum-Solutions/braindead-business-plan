@@ -108,7 +108,9 @@ def sri_hashes(items, domain, fetch, limit=6):
             continue
         r = fetch.get(i["src"], ua=UA, accept="*/*")
         raw = (r.body or "").encode("utf-8")
-        if r.status == 200 and raw and len(raw) == r.nbytes and "�" not in r.body:
+        size = str((r.headers or {}).get("content-length", "")).strip()
+        whole = not size.isdigit() or int(size) == r.nbytes   # a body cut at the fetcher's cap must not be pinned
+        if r.status == 200 and raw and whole and len(raw) == r.nbytes and "�" not in r.body:
             out[i["src"]] = "sha384-" + base64.b64encode(hashlib.sha384(raw).digest()).decode()
     return out
 

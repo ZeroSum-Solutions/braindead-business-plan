@@ -9,19 +9,27 @@ from .collect import DNSNAME, UA, dig
 SPF_LOOKUP = re.compile(r"(?:^|\s)[+~?-]?(include:|a\b|a:|a/|mx\b|mx:|mx/|ptr|exists:|redirect=)", re.I)
 
 
-def spf_lookups(record, run=None, depth=0, seen=None):
-    """DNS lookups receivers spend on an SPF record, includes followed (RFC 7208 caps them at 10)."""
-    seen = seen if seen is not None else set()
+MAX_DEPTH = 5
+
+
+def spf_lookups(record, run=None, depth=0, path=(), info=None):
+    """DNS lookups receivers spend on an SPF record, includes followed (RFC 7208 caps them at 10). A record included
+    from two places is counted twice, as receivers do; `path` only stops a loop. `info["truncated"]` is set when
+    includes nest deeper than MAX_DEPTH, so the count is a minimum."""
+    info = info if info is not None else {}
     n = 0
     for m in SPF_LOOKUP.finditer(record):
         n += 1
         if m.group(1).lower() in ("include:", "redirect="):
-            rest = record[m.end():].split()[0] if record[m.end():].split() else ""
-            if depth < 5 and DNSNAME.match(rest.lower()) and rest.lower() not in seen:
-                seen.add(rest.lower())
-                sub = [t for t in dig(rest.lower(), "TXT", run) if t.lower().startswith("v=spf1")]
-                if sub:
-                    n += spf_lookups(sub[0], run, depth + 1, seen)
+            rest = (record[m.end():].split() or [""])[0].lower()
+            if not DNSNAME.match(rest) or rest in path:
+                continue
+            if depth >= MAX_DEPTH:
+                info["truncated"] = True
+                continue
+            sub = [t for t in dig(rest, "TXT", run) if t.lower().startswith("v=spf1")]
+            if sub:
+                n += spf_lookups(sub[0], run, depth + 1, path + (rest,), info)
     return n
 
 
@@ -48,7 +56,10 @@ def collect_mail(domain, dns, fetch, run=None):
     out = {}
     spf = [t for t in dns.get("txt", []) if t.lower().startswith("v=spf1")]
     if spf:
-        out["spf_lookups"] = spf_lookups(spf[0], run)
+        info = {}
+        out["spf_lookups"] = spf_lookups(spf[0], run, info=info)
+        if info.get("truncated"):
+            out["spf_truncated"] = True
     out["dkim_bits"] = {s: dkim_bits(recs[0]) for s, recs in (dns.get("dkim") or {}).items()}
     if dns.get("mta_sts"):
         r = fetch.get(f"https://mta-sts.{domain}/.well-known/mta-sts.txt", ua=UA, accept="text/plain")
@@ -63,9 +74,11 @@ def mail_checks(mail, dns):
         return []
     out = []
     if "spf_lookups" in mail:
-        n = mail["spf_lookups"]
-        out.append(_f("spf-depth", "email", "high", n <= 10, "SPF stays within 10 DNS lookups, includes counted",
-                      f"{n} lookups" + (": receivers give up and treat your mail as unverified" if n > 10 else ""), "spf"))
+        n, deep = mail["spf_lookups"], mail.get("spf_truncated")
+        out.append(_f("spf-depth", "email", "high", n <= 10 and not deep, "SPF stays within 10 DNS lookups, includes counted",
+                      (f"at least {n} lookups, with includes nested deeper than {MAX_DEPTH} levels that we didn't follow: "
+                       "receivers may give up; flatten the record" if deep else
+                       f"{n} lookups" + (": receivers give up and treat your mail as unverified" if n > 10 else "")), "spf"))
     weak = {s: b for s, b in mail.get("dkim_bits", {}).items() if b and b < 2048}
     if mail.get("dkim_bits"):
         out.append(_f("dkim-strength", "email", "high" if any(b < 1024 for b in weak.values()) else "medium", not weak,

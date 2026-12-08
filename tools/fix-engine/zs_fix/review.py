@@ -214,7 +214,7 @@ def security_product(audit, facts, plan_acts):
     hidden = forms.get("not_public") or []
     if hidden:
         checked.append(f"{len(hidden)} hidden or gated pages are listed, not scored")
-    return _product("sec", "Security", audit["score"], items, good, checked, d, audit.get("date", ""))
+    return _product("sec", "Security", audit["score"], items, good, checked, d, audit.get("date", ""), audit.get("incomplete"))
 
 
 # --- accessibility ----------------------------------------------------------------------------------------------
@@ -333,7 +333,7 @@ def a11y_product(audit, plan_acts, img, site=""):
         checked.append("menus, filters and views opened, the way a visitor would")
     if audit.get("hidden"):
         checked.append(f"{len(audit['hidden'])} hidden pages are listed, not scored")
-    return _product("a11y", "Accessibility", audit["score"], items, good, checked, site, "")
+    return _product("a11y", "Accessibility", audit["score"], items, good, checked, site, "", audit.get("incomplete"))
 
 
 # --- shared -----------------------------------------------------------------------------------------------------
@@ -344,9 +344,14 @@ def _sentence(parts):
     return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
 
 
-def _product(key, name, score, items, good, checked, site, date):
+def _product(key, name, score, items, good, checked, site, date, incomplete=None):
     order = {"first": 0, "should": 1, "nice": 2}
     items.sort(key=lambda i: (order[i["tier"]], -i["points"]))
+    if score is None:   # a check didn't run (ZAB-195): say why and what to do, never show a score
+        inc = incomplete or {"why": "Part of the audit didn't run.", "fix": "Run the audit again."}
+        return {"key": key, "name": name, "score": None, "band": "Incomplete",
+                "headline": "Incomplete: no score yet.", "why": f"{inc['why']} What to do: {inc['fix']}",
+                "gain": None, "good": good, "checked": checked, "items": items, "site": site, "date": date, "incomplete": inc}
     first = [i for i in items if i["tier"] == "first"]
     after_first = min(100, score + sum(i["points"] for i in first))
     total = min(100, score + sum(i["points"] for i in items))
@@ -370,14 +375,16 @@ def build(site, plan, img, sec=None, a11y=None):
         products.append(security_product(sec["audit"], sec.get("facts") or {}, acts))
     if a11y:
         products.append(a11y_product(a11y, acts, img, site))
-    return {"site": site, "date": (sec or {}).get("audit", {}).get("date", ""), "products": products}
+    return {"site": site, "plan": (plan or {}).get("plan_id", ""), "date": (sec or {}).get("audit", {}).get("date", ""),
+            "products": products}
 
 
 def render(data):
     with open(TEMPLATE, encoding="utf-8") as f:
         page = f.read()
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\!--")
-    return page.replace("/*REVIEW_DATA*/null", blob).replace("{{SITE}}", re.sub(r"[<>&\"']", "", data["site"]))
+    # the site name goes in first, so "{{SITE}}" inside audit text (in the data block) is left as written
+    return page.replace("{{SITE}}", re.sub(r"[<>&\"']", "", data["site"])).replace("/*REVIEW_DATA*/null", blob)
 
 
 def write(out_dir, site, plan, preview_dir, sec=None, a11y=None):
@@ -401,11 +408,17 @@ def write(out_dir, site, plan, preview_dir, sec=None, a11y=None):
 
 
 def decide(plan, decisions):
-    """Write the owner's choices into the plan. Returns {status: count}."""
+    """Write the owner's choices into the plan. Returns {status: count}. Decisions made on the review page of another
+    plan (an earlier audit, where the same ids can mean other elements) are refused."""
+    if plan.get("plan_id") and decisions.get("plan") != plan["plan_id"]:
+        raise ValueError(f"these decisions are for plan {decisions.get('plan') or '(none)'}, not {plan['plan_id']}: "
+                         "make the review page again from this plan and decide there")
     by_id = {a["id"]: a for a in plan.get("actions", [])}
     status = {"accept": "approved", "reject": "rejected", "redesign": "redesign"}
     counts = {}
     for item_id, d in (decisions.get("decisions") or {}).items():
+        if not isinstance(d, dict):
+            continue
         v = d.get("v")
         if v not in status or not isinstance(d.get("actions"), list):
             continue

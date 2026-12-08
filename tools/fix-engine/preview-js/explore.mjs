@@ -9,6 +9,8 @@ import puppeteer from "puppeteer-core";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { keyboardRun } from "./keyboard.mjs";
+import { readOnly } from "./readonly.mjs";
+const BLOCKED = { count: 0, methods: {} };
 
 const require = createRequire(import.meta.url);
 const AXE = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
@@ -24,6 +26,7 @@ const browser = await puppeteer.launch({
 
 async function newPage() {
   const page = await browser.newPage();
+  await readOnly(page, BLOCKED);   // nothing but reads leaves the browser: no form posts or API writes on the live site
   await page.evaluateOnNewDocument(() => {   // no peer connections at all (belt and braces with the flags above)
     for (const k of ["RTCPeerConnection", "webkitRTCPeerConnection", "RTCDataChannel"]) { try { delete window[k]; window[k] = undefined; } catch {} }
   });
@@ -228,4 +231,5 @@ try {
 } finally {
   await browser.close();
 }
+report.blocked_writes = BLOCKED;   // requests stopped because they weren't plain reads
 console.log(JSON.stringify(report));

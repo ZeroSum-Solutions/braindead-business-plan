@@ -95,12 +95,16 @@ def parse_forms(html, page_widgets=None, script_widgets=None, scripts=()):
     page_w = widget_in(" ".join(p.blob)) + list(page_widgets or [])
     later = script_widgets(list(scripts) + p.scripts) if script_widgets and not page_w and p.forms else []
     out = []
+    real = [f for f in p.forms if kind_of(f) not in ("search", "other") and f["fields"]]
     for f in p.forms:
         k = kind_of(f)
         if k in ("search", "other") or not f["fields"]:
             continue
-        w = widget_in(" ".join(f["widget"])) or (["(response field)"] if f["widget"] else []) or page_w \
-            or [f"{n} (loads when a visitor starts on the form)" for n in later]
+        own = widget_in(" ".join(f["widget"])) or (["(response field)"] if f["widget"] else [])
+        # a check found elsewhere on the page covers the form only when it is the page's one form: with several, a
+        # check inside the contact form says nothing about the login form next to it
+        shared = (page_w or [f"{n} (loads when a visitor starts on the form)" for n in later]) if len(real) == 1 else []
+        w = own or shared
         out.append({"kind": k, "action": f["action"], "fields": len(f["fields"]), "protection": sorted(set(w)),
                     "honeypot": f["honeypot"]})
     return out, p.links
@@ -121,7 +125,9 @@ def own_script_widgets(domain, fetch, cache=None, limit=15):
                 if len(cache) >= limit:
                     continue
                 r = fetch.get(u, ua=UA, accept="*/*")
-                cache[u] = widget_in((r.body or "")[:2_000_000]) if r.status == 200 else []
+                fhost = (urlparse(getattr(r, "url", "") or u).hostname or "").lower()
+                ours = fhost == domain or fhost.endswith("." + domain)   # a redirect off the site isn't its own script
+                cache[u] = widget_in((r.body or "")[:2_000_000]) if r.status == 200 and ours else []
             found += cache[u]
         return sorted(set(found))
     return look
@@ -186,6 +192,9 @@ def collect_forms(web, domain, fetch, rendered=None, rendered_page=None):
     for url in urls:
         resp = fetch.get(url, ua=UA, accept="text/html,*/*")
         final = urlparse(resp.url or url)
+        if not _same_site(resp.url or url, domain):   # redirected to another site: not the client's page
+            skipped.append(url)
+            continue
         if resp.status != 200 or ((final.path.rstrip("/") or "/") == "/" and (urlparse(url).path.rstrip("/") or "/") != "/"):
             skipped.append(url)   # hidden (sent home), gated or broken: not a public page (ZAB-216)
             continue

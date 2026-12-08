@@ -97,6 +97,11 @@ def add_stylesheet(text, href):
     return text[:m.start()] + tag + "\n" + text[m.start():] if m else tag + "\n" + text
 
 
+def has_lang(text):
+    m = re.search(r"<html\b[^>]*>", text, re.I)
+    return bool(m and re.search(r"\slang\s*=\s*[\"']?[A-Za-z]", m.group(0)))
+
+
 def set_lang(text, lang):
     m = re.search(r"<html\b[^>]*>", text, re.I)
     if not m:

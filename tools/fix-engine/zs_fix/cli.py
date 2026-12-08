@@ -115,7 +115,8 @@ def main(argv=None):
         a11y = _load(os.path.join(args.a11y, "pages.json")) if args.a11y else None
         acts = A.plan(sec, a11y, args.report_to, args.contact)
         site = (sec or {}).get("audit", {}).get("domain") or (a11y or {}).get("site", "")
-        _save(args.out, {"site": site, "actions": acts})
+        import secrets
+        _save(args.out, {"site": site, "plan_id": secrets.token_hex(6), "actions": acts})
         vis = sum(1 for x in acts if x["visual"])
         print(f"{site}: {len(acts)} suggested changes ({vis} visible) -> {args.out}", file=sys.stderr)
         return 0
@@ -168,13 +169,20 @@ def main(argv=None):
                "facts": _load(os.path.join(args.sec, "facts.json")) if os.path.exists(os.path.join(args.sec, "facts.json")) else {}} if args.sec else None
         a11y = _load(os.path.join(args.a11y, "audit.json")) if args.a11y else None
         site = (sec or {}).get("audit", {}).get("domain") or plan.get("site", "")
+        if not plan.get("plan_id"):   # plans made before ZAB-195: give it an id so decisions can be matched to it
+            import secrets
+            plan["plan_id"] = secrets.token_hex(6)
+            _save(args.plan, plan)
         data = write(out, site, plan, args.preview or os.path.join(base, "preview"), sec, a11y)
         n = sum(len(p["items"]) for p in data["products"])
         print(f"{site}: {n} changes on the review page -> {os.path.join(out, 'index.html')}", file=sys.stderr)
         return 0
     if args.cmd == "decide":
         from .review import decide
-        counts = decide(plan, _load(args.decisions))
+        try:
+            counts = decide(plan, _load(args.decisions))
+        except ValueError as e:
+            ap.error(str(e))
         _save(args.plan, plan)
         print(", ".join(f"{v} {k}" for k, v in sorted(counts.items())) or "nothing changed", file=sys.stderr)
         return 0

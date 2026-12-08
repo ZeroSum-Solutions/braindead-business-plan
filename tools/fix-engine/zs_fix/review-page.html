@@ -93,17 +93,17 @@ const TIERS = {first:["Fix first","t1"], should:["Should fix","t2"], nice:["Nice
 const BLURB = {first:"These matter most: they affect sales, your inbox or who controls your site. Do them first.",
   should:"Real problems for some visitors, or protections most sites have. Worth doing in this sprint.",
   nice:"Good practice that closes rare gaps, or a design choice. Fine to leave for later."};
-const KEY = "bd-review-" + DATA.site;
+const KEY = "bd-review-" + DATA.site + "-" + (DATA.plan || DATA.date || "");   // a new audit starts with no choices
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || "{}") } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {} };
 let P = DATA.products[0];
 const prod = k => DATA.products.find(p => p.key === k);
-const dial = v => `<div class="dial" data-v="${+v}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--soft)" stroke-width="12"/><circle class="v" cx="60" cy="60" r="52" fill="none" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><b>${+v}<small>of 100</small></b></div>`;
+const dial = v => v === null || v === undefined ? `<div class="dial"><b>–<small>no score</small></b></div>` : `<div class="dial" data-v="${+v}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--soft)" stroke-width="12"/><circle class="v" cx="60" cy="60" r="52" fill="none" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><b>${+v}<small>of 100</small></b></div>`;
 function audit(p) {
   const tiers = Object.entries(TIERS).map(([k, t]) => { const its = p.items.filter(i => i.tier === k);
     return its.length ? `<div class="tierrow"><span class="tag ${t[1]}">${t[0]}</span><span>${its.map(i => esc(i.title)).join("; ")}</span></div>` : "" }).join("");
   return `<div class="wrap"><p class="note">${esc(p.name)} audit${DATA.date ? " of " + esc(DATA.date) : ""} · nothing has been changed on your site.</p>
-  <h1>${esc(p.headline)}</h1><section class="score">${dial(p.score)}<div><span class="band-l">${esc(p.name)} · ${esc(p.band)}</span><h3>Why ${+p.score}</h3>
+  <h1>${esc(p.headline)}</h1><section class="score">${dial(p.score)}<div><span class="band-l">${esc(p.name)} · ${esc(p.band)}</span><h3>${p.score === null || p.score === undefined ? "Why there's no score" : "Why " + (+p.score)}</h3>
   <p>${esc(p.why)}</p>${p.gain ? `<p class="gain">Fix first takes it to <b>${+p.gain.first}</b>. Everything takes it to <b>${+p.gain.all}</b>.</p>` : ""}</div></section>
   <div class="cols"><section class="box"><h3>What needs doing</h3>${tiers || "<p>Nothing.</p>"}</section>
   <section class="box"><h3>Already working well</h3><ul>${p.good.map(g => `<li>${esc(g[0].toUpperCase() + g.slice(1))}</li>`).join("")}</ul></section>
@@ -176,7 +176,7 @@ $("send").addEventListener("click", () => {
     if (s.v) out[i.id] = {v: s.v, alt: s.alt || "", note: s.note || "", actions: i.actions} }
   $("dlgbody").innerHTML = [["accept", "Accepted"], ["redesign", "Sent back"], ["reject", "Rejected"], ["open", "Not decided yet"]].filter(([k]) => g[k].length)
     .map(([k, l]) => `<b>${l} (${g[k].length})</b><ul>${g[k].map(t => `<li>${esc(t)}</li>`).join("")}</ul>`).join("");
-  $("dlgjson").value = JSON.stringify({site: DATA.site, product: P.key, decisions: out}, null, 1);
+  $("dlgjson").value = JSON.stringify({site: DATA.site, plan: DATA.plan, product: P.key, decisions: out}, null, 1);
   $("dlg").showModal();
 });
 $("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("dlgjson").value); $("copy").textContent = "Copied" } catch (e) { $("dlgjson").select() } });
@@ -189,7 +189,7 @@ function route() {
   document.querySelectorAll("#prods a").forEach(a => a.setAttribute("aria-current", a.dataset.p === P.key ? "page" : "false"));
   for (const x of ["audit", "sprint"]) { const a = $("s-" + x); a.href = `#${P.key}-${x}`; a.setAttribute("aria-current", x === v ? "page" : "false") }
   document.title = `${DATA.site}: ${P.name.toLowerCase()} ${v === "audit" ? "audit" : "fix sprint"}`;
-  if (v === "audit") { $("v-audit").innerHTML = audit(P); requestAnimationFrame(() => document.querySelectorAll(".dial").forEach(d => d.querySelector(".v").style.strokeDashoffset = 326.7 * (1 - d.dataset.v / 100))) }
+  if (v === "audit") { $("v-audit").innerHTML = audit(P); requestAnimationFrame(() => document.querySelectorAll(".dial[data-v]").forEach(d => d.querySelector(".v").style.strokeDashoffset = 326.7 * (1 - d.dataset.v / 100))) }
   else { $("sprint-name").textContent = P.name + " fix sprint"; sprint() }
   scrollTo(0, 0);
 }

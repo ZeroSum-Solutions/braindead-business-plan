@@ -6,6 +6,8 @@
 import puppeteer from "puppeteer-core";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { readOnly } from "./readonly.mjs";
+const BLOCKED = { count: 0, methods: {} };
 
 const job = JSON.parse(readFileSync(0, "utf8"));
 const browser = await puppeteer.launch({
@@ -19,6 +21,7 @@ const report = { shots: {}, touched: {}, names: [] };
 
 async function newPage() {
   const page = await browser.newPage();
+  await readOnly(page, BLOCKED);   // nothing but reads leaves the browser: no form posts or API writes on the live site
   await page.evaluateOnNewDocument(() => {   // no peer connections at all (belt and braces with the flags above)
     for (const k of ["RTCPeerConnection", "webkitRTCPeerConnection", "RTCDataChannel"]) { try { delete window[k]; window[k] = undefined; } catch {} }
   });
