@@ -136,22 +136,40 @@ def pagespeed(url, fetch_json, strategy="mobile", api_key=None):
 
 
 LIGHTHOUSE = "lighthouse@12.6.0"   # pinned; run through npx, needs Chrome installed
+# Second layer behind the host pin (ZAB-182): URLs the page asks for that name a private address are not loaded.
+PRIVATE_PATTERNS = (["*://localhost*", "*://127.*", "*://0.*", "*://10.*", "*://192.168.*", "*://169.254.*",
+                     "*://[::1]*", "*://[fc*", "*://[fd*", "*://[fe80*", "*://metadata.google.internal*",
+                     "*://100.64.*", "*.local/*", "*.internal/*"] + [f"*://172.{n}.*" for n in range(16, 32)])
 
 
-def lighthouse_cmd(url):
-    if urllib.parse.urlsplit(url).scheme not in ("http", "https"):
-        raise ValueError(f"not a web URL: {url!r}")
+def lighthouse_cmd(url, ip):
+    """Chrome resolves the audited host only to `ip`, the address the SSRF guard checked, so a DNS answer that
+    changes later cannot point it at a private address."""
+    u = urllib.parse.urlsplit(url)
+    if u.scheme not in ("http", "https") or not u.hostname or not re.fullmatch(r"[A-Za-z0-9.-]+", u.hostname):
+        raise ValueError(f"not a web URL: {url!r}")   # the hostname goes inside a quoted Chrome flag
+    if not re.fullmatch(r"[0-9a-fA-F:.]+", ip or ""):
+        raise ValueError(f"not an IP address: {ip!r}")
+    pin = f"MAP {u.hostname} {ip if ':' not in ip else '[' + ip + ']'}"
     return ["npx", "--yes", LIGHTHOUSE, url, "--output=json", "--output-path=stdout", "--quiet",
-            "--only-categories=performance", "--form-factor=mobile", "--chrome-flags=--headless=new"]
+            "--only-categories=performance", "--form-factor=mobile",
+            f"--chrome-flags=--headless=new --host-resolver-rules=\"{pin}\"",
+            "--blocked-url-patterns", *PRIVATE_PATTERNS]   # array option: keep it last
 
 
-def lighthouse_local(url, run=None, timeout=180):
+def lighthouse_local(url, run=None, timeout=180, resolver=None):
     """The same lab score as PageSpeed, measured on this machine with Lighthouse (no key, no quota).
-    No field data: that only comes from Google's Chrome UX report through PageSpeed."""
+    No field data: that only comes from Google's Chrome UX report through PageSpeed.
+    A URL whose host is not a public address raises "blocked address" and Chrome is not started."""
     import subprocess
+    from zs_aeo.http import resolve
+    ok = (resolver or resolve)(url)
+    if not ok:
+        raise RuntimeError("blocked address")
+    cmd = lighthouse_cmd(url, ok[1])
     run = run or (lambda cmd: subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
                                              stdin=subprocess.DEVNULL))
-    p = run(lighthouse_cmd(url))
+    p = run(cmd)
     if p.returncode != 0:
         raise RuntimeError(f"lighthouse exit {p.returncode}")
     return _speed_from_lighthouse(json.loads(p.stdout), url, "mobile", source="lighthouse (local)")
