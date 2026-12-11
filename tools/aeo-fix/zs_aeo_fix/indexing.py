@@ -146,8 +146,10 @@ def lighthouse_cmd(url, ip):
     """Chrome resolves the audited host only to `ip`, the address the SSRF guard checked, so a DNS answer that
     changes later cannot point it at a private address."""
     u = urllib.parse.urlsplit(url)
-    if u.scheme not in ("http", "https") or not u.hostname or not re.fullmatch(r"[A-Za-z0-9.-]+", u.hostname):
-        raise ValueError(f"not a web URL: {url!r}")   # the hostname goes inside a quoted Chrome flag
+    # Whole netloc, not only the hostname: userinfo or a backslash makes Chrome read a different host than Python
+    # ("http://127.0.0.1\@a.example/" is a.example here, 127.0.0.1 in Chrome). The hostname also goes inside a quoted flag.
+    if u.scheme not in ("http", "https") or not u.hostname or not re.fullmatch(r"[A-Za-z0-9.-]+(:\d{1,5})?", u.netloc):
+        raise ValueError(f"not a web URL: {url!r}")
     if not re.fullmatch(r"[0-9a-fA-F:.]+", ip or ""):
         raise ValueError(f"not an IP address: {ip!r}")
     pin = f"MAP {u.hostname} {ip if ':' not in ip else '[' + ip + ']'}"

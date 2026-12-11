@@ -88,6 +88,15 @@ class FlagInjection(unittest.TestCase):
             ix.lighthouse_local("https://a.example/", run=spy, resolver=bad)
         self.assertEqual(spy.cmds, [])
 
+    def test_parser_differential_refused(self):
+        # Python reads the host as a.example (public, passes the guard); Chrome's URL parser reads 127.0.0.1.
+        for url in ("http://127.0.0.1\\@a.example/", "http://user@a.example/"):
+            spy = Spy()
+            with mock.patch("zs_aeo.http.socket.getaddrinfo", _dns("93.184.216.34")):
+                with self.assertRaises(ValueError, msg=url):
+                    ix.lighthouse_local(url, run=spy)
+            self.assertEqual(spy.cmds, [], f"Chrome was started for {url}")
+
     def test_bad_hostname_refused(self):
         with self.assertRaises(ValueError):
             ix.lighthouse_cmd('https://a_b.example/', "93.184.216.34")
