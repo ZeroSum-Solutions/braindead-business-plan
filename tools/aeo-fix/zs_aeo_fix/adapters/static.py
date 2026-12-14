@@ -66,7 +66,8 @@ def _state(bundle, root, rel, text):
         cur = _read(dest)
     except (OSError, UnicodeDecodeError):
         return "exists"
-    if cur == text:
+    cur = cur.replace("\r\n", "\n")   # git may have turned our file's line ends into CRLF; it is still ours
+    if cur == text.replace("\r\n", "\n"):
         return "same"
     return "update" if digest(cur) in bundle.get("ours", {}).get(rel.replace(os.sep, "/"), []) else "exists"
 
@@ -108,7 +109,11 @@ def plan(bundle, root):
         elif st == "update":
             out.append(("update", dest, text, "site file we wrote earlier, refreshed"))
         elif name == "robots.txt":
-            cur = _read(dest)
+            try:
+                cur = _read(dest)
+            except UnicodeDecodeError:
+                out.append(("exists", dest, None, "the client's robots.txt is not UTF-8 and is kept as it is"))
+                continue
             if not re.search(r"^\s*sitemap\s*:", cur, re.I | re.M):
                 line = next(l for l in text.splitlines() if l.lower().startswith("sitemap:"))
                 out.append(("patch", dest, cur.rstrip("\r\n") + "\n\n" + line + "\n", "added the Sitemap line only"))

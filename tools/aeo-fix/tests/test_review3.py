@@ -76,6 +76,28 @@ class RebuildLoop(unittest.TestCase):
             third = build(live(root), previous=second, today="2026-12-09", news=news2)
             self.assertIn(bd.digest(first["files"]["feed.xml"]), third["ours"]["feed.xml"], "older versions stay known")
 
+    def test_our_files_are_still_ours_after_git_turns_them_into_crlf(self):
+        with tempfile.TemporaryDirectory() as root:
+            site_dir(root)
+            first = build(Fake())
+            static.apply(first, root, write=True)
+            for rel in ("llms.txt", "sitemap.xml", os.path.join("md", "faq.md")):
+                p = os.path.join(root, rel)
+                write(p, read(p).replace("\n", "\r\n"))
+            second = build(live(root), previous=first, today="2026-12-02", description="Stoneware made one piece at a time in a small studio, shipped across the U.S.")
+            acts = {os.path.relpath(a[1], root): a[0] for a in static.apply(second, root, write=True)}
+            self.assertEqual(acts["llms.txt"], "update")
+            self.assertNotIn(os.path.join("md", "faq.md"), acts, "unchanged twin: nothing to do, and not the client's")
+            self.assertIn("/md/faq.md", read(os.path.join(root, "faq.html")), "the twin link stays")
+
+    def test_a_rebuild_into_a_bundle_folder_needs_previous(self):
+        with tempfile.TemporaryDirectory() as out:
+            bd.write(build(Fake()), out)
+            ex = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "examples", "facts.example.json")
+            with redirect_stderr(io.StringIO()) as err, self.assertRaises(SystemExit):
+                cli.main(["bundle", "--facts", ex, "--out", out])
+            self.assertIn("--previous", err.getvalue())
+
     def test_a_clients_markdown_file_is_never_overwritten(self):
         with tempfile.TemporaryDirectory() as root:
             site_dir(root)
