@@ -18,7 +18,7 @@ from .bundle import path_of
 
 INDEXNOW = "https://api.indexnow.org/indexnow"
 PSI = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed"
-KEY = re.compile(r"^[a-zA-Z0-9-]{8,128}$")
+KEY = re.compile(r"^[a-zA-Z0-9-]{8,128}\Z")
 ANCHOR = re.compile(r"<a\b[^>]*?\bhref\s*=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s>]+))", re.I | re.S)
 
 CONSOLE_STEPS = [

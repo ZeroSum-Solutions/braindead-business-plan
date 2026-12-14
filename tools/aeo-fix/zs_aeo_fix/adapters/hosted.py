@@ -53,8 +53,11 @@ def wix(bundle):
                           "do": "Add each tag (Wix usually sets canonical and og: itself; skip any it already shows).",
                           "paste": head_block([], pg["head_tags"]), "page": pg["url"]})
     if "robots.txt" in bundle["files"]:
-        steps.append({"where": "Marketing & SEO > SEO > SEO Tools > Robots.txt Editor", "do": "Replace the content.",
-                      "paste": bundle["files"]["robots.txt"]})
+        sitemap = next(l for l in bundle["files"]["robots.txt"].splitlines() if l.lower().startswith("sitemap:"))
+        steps.append({"where": "Marketing & SEO > SEO > SEO Tools > Robots.txt Editor",
+                      "do": "Keep every rule the client has. If there is no Sitemap line, add this one at the end. "
+                            "Blocked AI crawlers are handled in the AI crawler setting above, not here.",
+                      "paste": sitemap + "\n"})
     steps.append({"where": "Marketing & SEO > SEO settings", "do": "Look for an llms.txt setting (confirm). If there is one, paste the text.",
                   "paste": bundle["files"]["llms.txt"]})
     not_possible = ["Markdown twins: Wix cannot serve extra files.",

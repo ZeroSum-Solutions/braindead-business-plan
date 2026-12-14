@@ -6,13 +6,18 @@ www, a trailing slash or index.html are one page.
 """
 import hashlib
 
+from .adapters import strip_ours
 from .llms import _key, audit_not_live, is_live, page_info
 from zs_aeo.audit import sitemap_urls
 from zs_aeo.htmlparse import PageParser, analyze_page
 from zs_aeo.http import Fetcher
 
 
-def read_page(url, body):
+def read_page(url, body, with_ours=False):
+    """`with_ours=False` (the crawl): the client's own page, without what an earlier run of ours added, so a
+    rebuild still finds what is missing. `verify` reads the page whole."""
+    if not with_ours:
+        body = strip_ours(body)
     info = analyze_page(body)
     p = PageParser()
     p.feed(body)

@@ -74,8 +74,12 @@ def winner_pages(urls, fetch, limit=3):
     """Headings, words and schema of the top winning pages (public, read-only)."""
     from zs_aeo.htmlparse import analyze_page
     from .crawl import read_page
-    out = []
+    from .robots import REFUSED, allowed
+    out, robots = [], {}
     for u in urls[:limit]:
+        if not allowed(fetch, u, robots):
+            out.append({"url": u, "error": REFUSED})
+            continue
         try:
             r = fetch.get(u)
         except Exception as e:   # one bad page never stops the report

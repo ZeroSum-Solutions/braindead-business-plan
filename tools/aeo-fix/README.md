@@ -40,15 +40,19 @@ python3 -m zs_aeo_fix verify  --bundle ~/zs-evidence/aeo/clients/<slug>/bundle -
    it adds the JSON-LD types, canonical and each Open Graph property a page is missing, and never replaces
    the client's own tags or adds a second Organization (any business type the client already marks up
    counts). An author is added only when the facts name one (`author`). FAQ markup goes only where the
-   question is already visible on the page. Site files: llms.txt, sitemap.xml with lastmod (unknown on the
+   question and its approved answer are both already visible on the page; llms.txt lists only those entries. Site files: llms.txt, sitemap.xml with lastmod (unknown on the
    first build; after that a date moves only when a page's text changes, so pass `--previous` on reruns),
    feed.xml from `news`, robots.txt only if the audit failed it, and a markdown twin per page. On static
-   sites an existing sitemap, llms.txt or feed is kept, and an existing robots.txt only gets a missing
-   Sitemap line. It never writes visible copy: titles, descriptions, alt text and answer
+   sites a sitemap, llms.txt, feed or markdown file that is the client's is kept, and an existing robots.txt
+   only gets a missing Sitemap line. A file we wrote on an earlier run is refreshed: `--previous` carries the
+   list of what we wrote (`ours` in bundle.json), so the weekly rebuild must pass it. The crawl reads each
+   page without our own block, so a rebuild still finds what the client's page is missing. `--previous`,
+   `--audit` and `--org-jsonld` must be for this site, or the build stops. It never writes visible copy: titles, descriptions, alt text and answer
    blocks that need work are listed per page under `needs_approval`, for the copy step (`engine aeo` in
    marketing-engine drafts, the owner approves).
 3. **apply** (static sites: a repo or an export) writes our block into each page's head between
-   `<!-- zs-aeo -->` markers, so a rerun replaces only our block. Dry run unless `--write`. Pages are matched
+   `<!-- zs-aeo -->` markers, so a rerun replaces only our block. Dry run unless `--write`. `--root` must exist. It exits 1 when a
+   page was skipped or had no file. Pages are matched
    by URL path; a site whose router serves another file at `/` (alexsceramics.com serves editions.html) needs
    its layout patched instead.
 4. **runbook** (Wix, Squarespace, Shopify) writes the exact steps and the exact text to paste. Our browser

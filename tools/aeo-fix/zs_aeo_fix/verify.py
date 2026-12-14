@@ -55,7 +55,7 @@ def check(bundle, platform="static", fetch=None, base=None):
         if r.status != 200:
             rows.append((pg["url"], "page", False, f"status {r.status}"))
             continue
-        got = read_page(pg["url"], r.body)
+        got = read_page(pg["url"], r.body, with_ours=True)
         want = pg["jsonld"] + (bundle["site_jsonld"] if i == home_idx else [])
         for n in want:
             ok = any(t in got["ld_top_types"] for t in _types(n))

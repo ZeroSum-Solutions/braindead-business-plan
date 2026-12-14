@@ -15,6 +15,15 @@ import re
 
 MARK_OPEN = "<!-- zs-aeo: added by ZeroSum (tools/aeo-fix) -->"
 MARK_CLOSE = "<!-- /zs-aeo -->"
+OURS = re.compile(r"\r?\n?" + re.escape(MARK_OPEN) + r".*?" + re.escape(MARK_CLOSE), re.S)
+OUR_SCRIPT = re.compile(r"<script\b[^>]*\bdata-zs-aeo\b[^>]*>.*?</script\s*>", re.S | re.I)
+
+
+def strip_ours(src):
+    """The page without what an earlier run of ours added: the marked block, and our JSON-LD script where a
+    platform dropped the comment markers. The crawl reads a page this way, so a rebuild still sees what the
+    client's own page is missing. Known limit: tags pasted into a Wix per-page field carry no mark."""
+    return OUR_SCRIPT.sub("", OURS.sub("", src))
 
 
 JSON_STRING = re.compile(r'"(?:[^"\\]|\\.)*"')
