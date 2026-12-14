@@ -16,7 +16,9 @@ EV="${ZS_AEO_EVIDENCE:-$HOME/zs-evidence/aeo}"
 DAY="$(date +%F)"
 LANES="${ZS_WEEKLY_LANES:-claude claude_web}"
 [ $# -eq 0 ] && set -- braindead zerosumsolutions
-# R7 before the first write: the evidence path must not be inside a git checkout.
+# R7 before the first write: the evidence path must not be inside a git checkout. Resolved first, so a relative
+# path or a symlink into a checkout is caught too.
+EV="$(python3 -c 'import os, sys; print(os.path.realpath(sys.argv[1]))' "$EV")" || exit 2
 (cd "$AEO" && python3 -c 'import sys; from zs_aeo.evidence import _no_git; _no_git(sys.argv[1])' "$EV") \
   || { echo "evidence path refused: $EV" >&2; exit 2; }
 mkdir -p "$EV"

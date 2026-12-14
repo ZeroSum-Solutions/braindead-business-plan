@@ -131,7 +131,7 @@ def pagespeed(url, fetch_json, strategy="mobile", api_key=None):
         params["key"] = api_key
     q = urllib.parse.urlencode(params)
     data = fetch_json(f"{PSI}?{q}")
-    if not ((data.get("lighthouseResult") or {}).get("categories") or {}).get("performance"):
+    if (((data.get("lighthouseResult") or {}).get("categories") or {}).get("performance") or {}).get("score") is None:
         raise RuntimeError("PageSpeed returned no Lighthouse result")   # the caller then measures locally
     return _speed_from_lighthouse(data.get("lighthouseResult", {}), url, strategy,
                                   data.get("loadingExperience", {}).get("metrics", {}))

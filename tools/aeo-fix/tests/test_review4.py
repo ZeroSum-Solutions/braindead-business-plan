@@ -51,10 +51,17 @@ class Referrals(unittest.TestCase):
         self.assertEqual(ai_referrals(*csv_rows(rows)), {"Claude": 3, "Perplexity": 2})
 
 
+    def test_a_separate_medium_column_is_filtered_too(self):
+        rows = "Session source,Session medium,Sessions\nchatgpt.com,cpc,3\nchatgpt.com,referral,4\n"
+        self.assertEqual(ai_referrals(*csv_rows(rows)), {"ChatGPT": 4})
+
+
 class Speed(unittest.TestCase):
     def test_pagespeed_without_a_lighthouse_result_is_an_error(self):
         with self.assertRaises(RuntimeError):
             ix.pagespeed("https://z.example/", lambda u: {"loadingExperience": {}})
+        with self.assertRaises(RuntimeError):   # Lighthouse ran but failed: the score is null
+            ix.pagespeed("https://z.example/", lambda u: {"lighthouseResult": {"categories": {"performance": {"score": None}}}})
 
     def test_lighthouse_failure_keeps_the_reason(self):
         class P:

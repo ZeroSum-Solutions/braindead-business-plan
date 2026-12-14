@@ -73,6 +73,7 @@ AI_REFERRERS = {"chatgpt.com": "ChatGPT", "chat.openai.com": "ChatGPT", "perplex
 SOURCE_COLS = ("session source", "source", "referrer", "referrer domain", "referring domain", "page referrer",
                "session source / medium", "source / medium", "referer")
 COUNT_COLS = ("sessions", "visits", "entrances")   # visits only: users and page views are other units
+MEDIUM_COLS = ("session medium", "medium")
 OTHER_UNITS = ("visitors", "users", "total users", "views", "pageviews", "count")
 TOTAL_ROW = re.compile(r"^(grand )?totals?$", re.I)
 WHOLE = re.compile(r"\d+(\.0+)?")
@@ -137,9 +138,10 @@ def ai_referrals(rows, cols):
     if not cnt and other:
         raise ValueError(f"no Sessions or Visits column (found {other.title()}): export sessions, so the report counts visits")
     out = {}
+    med = next((c for c in MEDIUM_COLS if c in cols), None)
     for r in _data_rows(rows, src):
         value = r.get(src, "")
-        medium = value.split(" / ", 1)[1].strip().lower() if " / " in value else ""
+        medium = (r.get(med, "") if med else value.split(" / ", 1)[1] if " / " in value else "").strip().lower()
         if medium and medium not in ("referral", "(not set)", "(none)"):
             continue   # claude.ai / email is a mail campaign, not a visit sent by the assistant
         h = _host(value)
