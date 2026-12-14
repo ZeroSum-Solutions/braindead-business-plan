@@ -22,10 +22,13 @@ def _csv(text):
     return f.name
 
 
+PUBLIC = lambda url: (None, "93.184.216.34")   # resolver stub: no DNS in tests
+
+
 class Lighthouse(unittest.TestCase):
     def test_parses_local_run(self):
         run = lambda cmd: types.SimpleNamespace(returncode=0, stdout=json.dumps(LH))
-        r = ix.lighthouse_local("https://gobraindead.com/", run=run)
+        r = ix.lighthouse_local("https://gobraindead.com/", run=run, resolver=PUBLIC)
         self.assertEqual(r["score"], 87)
         self.assertEqual(r["lcp_ms"], 2100.0)
         self.assertEqual(r["source"], "lighthouse (local)")
@@ -33,16 +36,16 @@ class Lighthouse(unittest.TestCase):
     def test_failure_raises(self):
         run = lambda cmd: types.SimpleNamespace(returncode=1, stdout="")
         with self.assertRaises(RuntimeError):
-            ix.lighthouse_local("https://gobraindead.com/", run=run)
+            ix.lighthouse_local("https://gobraindead.com/", run=run, resolver=PUBLIC)
 
     def test_refuses_non_web_url(self):
         with self.assertRaises(ValueError):
-            ix.lighthouse_cmd("file:///etc/passwd")
+            ix.lighthouse_cmd("file:///etc/passwd", "93.184.216.34")
         with self.assertRaises(ValueError):
-            ix.lighthouse_cmd("--chrome-flags=x")
+            ix.lighthouse_cmd("--chrome-flags=x", "93.184.216.34")
 
     def test_command_is_pinned(self):
-        cmd = ix.lighthouse_cmd("https://a.example/")
+        cmd = ix.lighthouse_cmd("https://a.example/", "93.184.216.34")
         self.assertIn(ix.LIGHTHOUSE, cmd)
         self.assertRegex(ix.LIGHTHOUSE, r"@\d+\.\d+\.\d+$")
 
@@ -51,7 +54,8 @@ class Lighthouse(unittest.TestCase):
         self.assertEqual((r["score"], r["source"]), (87, "pagespeed"))
 
     def test_report_marks_local(self):
-        r = ix.lighthouse_local("https://a.example/", run=lambda c: types.SimpleNamespace(returncode=0, stdout=json.dumps(LH)))
+        r = ix.lighthouse_local("https://a.example/", run=lambda c: types.SimpleNamespace(returncode=0, stdout=json.dumps(LH)),
+                                resolver=PUBLIC)
         self.assertIn("measured locally", ix.report({}, [r], "x"))
 
 
