@@ -163,12 +163,18 @@ def score_answer(text: str, brand: Brand, links=None, branded: bool = False) -> 
     strong, weak = brand.strong, brand.weak
 
     def names_us(s):
-        return bool(strong.search(s)) or bool(re.search(r"(?<![\w.-])" + re.escape(domain) + r"(?![\w-]|\.\w)", s, re.I))
+        return bool(strong and strong.search(s)) or bool(re.search(r"(?<![\w.-])" + re.escape(domain) + r"(?![\w-]|\.\w)", s, re.I))
+
+    named = brand.named
+
+    def denies_us(s):
+        # A denial that uses the bare name is still about us, even when the name is too ambiguous to count as a mention.
+        return names_us(s) or bool(named and named.search(s))
 
     sentences = split_sentences(scrub)
     any_denial = any(DENIAL.search(s) for s in sentences)
     answer_names_us = any(names_us(s) for s in sentences)
-    target = [s for s in sentences if DENIAL.search(s) and (names_us(s) or (REF.search(s) and (branded or answer_names_us)))]
+    target = [s for s in sentences if DENIAL.search(s) and (denies_us(s) or (REF.search(s) and (branded or answer_names_us)))]
     denial = bool(target)
 
     def affirmative(s):

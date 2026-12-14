@@ -1,0 +1,34 @@
+{
+  "name": "Braindead",
+  "domain": "gobraindead.com",
+  "ambiguous_name": true,
+  "aliases": [
+    "gobraindead",
+    "Braindead (gobraindead.com)"
+  ],
+  "weak_aliases": [
+    "Brain Dead"
+  ],
+  "competitors": {
+    "Brain Dead (apparel)": [
+      "wearebraindead"
+    ],
+    "Zero Sum Solutions": [
+      "zerosumsolutions"
+    ],
+    "WebFX": [
+      "webfx"
+    ],
+    "AI Agency LA": [
+      "aiagencyla"
+    ],
+    "DMA AI Agency": [
+      "dmaiagency"
+    ],
+    "Squarespace": [],
+    "Wix": [],
+    "Shopify": [],
+    "Zapier": [],
+    "Upwork": []
+  }
+}

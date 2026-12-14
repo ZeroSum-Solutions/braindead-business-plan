@@ -4,10 +4,13 @@ Per run date and engine: how often the business is visible in the answer, cited 
 branded and category questions. Between the last two dates: the change, questions newly won and newly lost, and
 new wrong facts (the facts checker on the latest runs). Audit scores over time if audits are given.
 
-Search clicks and AI referral visits (ZAB-129) join here once the consoles are connected; until then the report
-says they are not connected rather than showing zeros.
+Search clicks (a Search Console or Bing Webmaster performance export) and AI referral visits (an analytics export
+with a source or referrer column) join from CSV files. Whatever is not given is reported as not connected rather
+than as zeros.
 """
+import csv
 import re
+import urllib.parse
 from collections import defaultdict
 
 from .plan import _truthy
@@ -64,7 +67,92 @@ def label_repeats(tracks):
     return out
 
 
-def summary(tracks, facts=None, audits=()):
+AI_REFERRERS = {"chatgpt.com": "ChatGPT", "chat.openai.com": "ChatGPT", "perplexity.ai": "Perplexity",
+                "gemini.google.com": "Gemini", "claude.ai": "Claude", "copilot.microsoft.com": "Copilot",
+                "you.com": "You.com", "meta.ai": "Meta AI", "chat.deepseek.com": "DeepSeek", "grok.com": "Grok"}
+SOURCE_COLS = ("session source", "source", "referrer", "referrer domain", "referring domain", "page referrer",
+               "session source / medium", "source / medium", "referer")
+COUNT_COLS = ("sessions", "visits", "entrances")   # visits only: users and page views are other units
+MEDIUM_COLS = ("session medium", "medium")
+OTHER_UNITS = ("visitors", "users", "total users", "views", "pageviews", "count")
+TOTAL_ROW = re.compile(r"^(grand )?totals?$", re.I)
+WHOLE = re.compile(r"\d+(\.0+)?")
+
+
+def read_csv(path):
+    """Rows with lower-cased, trimmed headers. Raises ValueError on a file with no header row."""
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        lines = [ln for ln in f if ln.strip() and not ln.startswith("#")]   # GA4 exports start with # comments
+    r = csv.DictReader(lines)
+    if not r.fieldnames:
+        raise ValueError(f"{path}: no header row")
+    cols = [(k or "").strip().lower() for k in r.fieldnames]
+    rows = []
+    for i, row in enumerate(r, start=2):   # the header is row 1
+        if None in row:
+            raise ValueError(f"{path}: row {i} has more fields than the header (a number with an unquoted comma?)")
+        rows.append({(k or "").strip().lower(): (v or "").strip() for k, v in row.items()})
+    return rows, cols
+
+
+def _count(row, col, label):
+    """A whole number of clicks, impressions or visits. Empty is 0; anything else that is not a whole number
+    (N/A, 1.234, 12%) is refused, so "not measured" is never shown as a measured number."""
+    v = (row.get(col) or "").replace(",", "").strip()
+    if not v:
+        return 0
+    if not WHOLE.fullmatch(v):
+        raise ValueError(f"{col} for {label!r} is {row.get(col)!r}, not a whole number")
+    return int(float(v))
+
+
+def _data_rows(rows, label_col):
+    return [r for r in rows if not TOTAL_ROW.match(r.get(label_col, ""))]   # a Total row would be counted twice
+
+
+def search_totals(rows, cols):
+    """Clicks and impressions from a Search Console or Bing Webmaster performance export (queries or pages)."""
+    if "clicks" not in cols:
+        raise ValueError("no Clicks column: export Performance > Queries or Pages as CSV")
+    label = cols[0]
+    rows = [dict(r, clicks=_count(r, "clicks", r.get(label, "")), impressions=_count(r, "impressions", r.get(label, "")))
+            for r in _data_rows(rows, label)]
+    top = sorted(rows, key=lambda r: -r["clicks"])[:5]
+    return {"clicks": sum(r["clicks"] for r in rows), "impressions": sum(r["impressions"] for r in rows),
+            "top": [{"label": r.get(label, ""), "clicks": r["clicks"], "impressions": r["impressions"]} for r in top]}
+
+
+def _host(v):
+    v = v.split(" / ")[0].strip().lower()
+    h = urllib.parse.urlsplit(v if "//" in v else "//" + v).hostname or ""
+    return h.removeprefix("www.")
+
+
+def ai_referrals(rows, cols):
+    """Visits per AI assistant from an analytics export with a source or referrer column."""
+    src = next((c for c in SOURCE_COLS if c in cols), None)
+    if not src:
+        raise ValueError("no source or referrer column")
+    cnt = next((c for c in COUNT_COLS if c in cols), None)
+    other = next((c for c in OTHER_UNITS if c in cols), None)
+    if not cnt and other:
+        raise ValueError(f"no Sessions or Visits column (found {other.title()}): export sessions, so the report counts visits")
+    out = {}
+    med = next((c for c in MEDIUM_COLS if c in cols), None)
+    for r in _data_rows(rows, src):
+        value = r.get(src, "")
+        medium = (r.get(med, "") if med else value.split(" / ", 1)[1] if " / " in value else "").strip().lower()
+        if medium and medium not in ("referral", "(not set)", "(none)"):
+            continue   # claude.ai / email is a mail campaign, not a visit sent by the assistant
+        h = _host(value)
+        eng = next((e for d, e in AI_REFERRERS.items() if h == d or h.endswith("." + d)), None)
+        if eng:
+            out[eng] = out.get(eng, 0) + (_count(r, cnt, value) if cnt else 1)
+    return out
+
+
+def summary(tracks, facts=None, audits=(), search=(), referrals=()):
+    """search: [{"name", "date", "clicks", "impressions", "top"}]; referrals: [{"date", "by_engine"}]."""
     tracks = label_repeats(tracks)
     by_date = defaultdict(list)
     for t in tracks:
@@ -75,7 +163,10 @@ def summary(tracks, facts=None, audits=()):
     res = {"dates": dates, "rates": {d: {e: dict(v) for e, v in rt[d].items()} for d in dates},
            "audits": sorted(({"date": a.get("date") or a.get("audited_on") or "?", "score": a.get("score")} for a in audits),
                             key=lambda x: x["date"]),
-           "changes": None, "alerts": [], "not_connected": ["search clicks (ZAB-129)", "AI referral visits (ZAB-129)"]}
+           "changes": None, "alerts": [], "search": sorted(search, key=lambda x: (x["name"], x["date"])),
+           "referrals": sorted(referrals, key=lambda x: x["date"]),
+           "not_connected": ([] if search else ["search clicks (ZAB-129)"]) +
+                            ([] if referrals else ["AI referral visits (ZAB-129)"])}
     if len(dates) >= 2:
         before, after = won(by_date[dates[-2]]), won(by_date[dates[-1]])
         common = set(before) & set(after)
@@ -119,6 +210,19 @@ def report(s, name):
         out += [f"- won: {x}" for x in c["newly_won"]] + [f"- lost: {x}" for x in c["newly_lost"]] + [""]
     if s["audits"]:
         out += ["## Site audit", ""] + [f"- {a['date']}: {a['score']}/100" for a in s["audits"]] + [""]
+    if s.get("search"):
+        out += ["## Search clicks", "", "| Console | Period ending | Clicks | Impressions | Top by clicks |", "|---|---|---|---|---|"]
+        for x in s["search"]:
+            top = "; ".join(f"{t['label']} ({t['clicks']})" for t in x["top"][:3]) or "-"
+            out.append(f"| {x['name']} | {x['date']} | {x['clicks']} | {x['impressions']} | {top} |")
+        out.append("")
+    if s.get("referrals"):
+        out += ["## Visits from AI assistants", ""]
+        for x in s["referrals"]:
+            by = ", ".join(f"{e} {n}" for e, n in sorted(x["by_engine"].items(), key=lambda kv: -kv[1])) or "none"
+            out.append(f"- {x['date']}: {sum(x['by_engine'].values())} ({by})")
+        out.append("")
     out += ["## Alerts", ""] + ([f"- {a}" for a in s["alerts"]] or ["- none"]) + [""]
-    out += ["Not connected yet: " + ", ".join(s["not_connected"]) + ".", ""]
+    if s["not_connected"]:
+        out += ["Not connected yet: " + ", ".join(s["not_connected"]) + ".", ""]
     return "\n".join(out)
