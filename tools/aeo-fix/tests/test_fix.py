@@ -25,7 +25,7 @@ HOME = ('<html><head><meta charset="utf-8"><title>Z Studio | Example Studio</tit
         '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Z"}</script>'
         '</head><body><h1>Z Studio</h1><h2>What do we make?</h2><p>Mugs.</p><img src="a.jpg"></body></html>')
 FAQ = ('<html><head><meta charset="utf-8"><title>FAQ</title><link rel="canonical" href="https://z.example/faq"></head>'
-       '<body><h1>FAQ</h1><h2>Are the mugs dishwasher safe?</h2><p>Yes.</p>'
+       '<body><h1>FAQ</h1><h2>Are the mugs dishwasher safe?</h2><p>Yes. Hand washing keeps the glaze looking new for longer.</p>'
        '<h2>Do you ship outside the U.S.?</h2><p>Not yet.</p></body></html>')
 FILES = {"/": HOME, "/faq": FAQ,
          "/sitemap.xml": f"<urlset><url><loc>{B}/</loc></url><url><loc>{B}/faq</loc></url><url><loc>{B}/faq/</loc></url>"
@@ -125,7 +125,7 @@ class Build(unittest.TestCase):
         faq = b["pages"][1]
         qs = [q["name"] for n in faq["jsonld"] if n["@type"] == "FAQPage" for q in n["mainEntity"]]
         self.assertEqual(qs, ["Are the mugs dishwasher safe?"], "the /shipping question is pinned to /shipping")
-        self.assertTrue(any("not visible" in n for n in b["notes"]))
+        self.assertTrue(any("not on any live page" in n for n in b["notes"]))
 
     def test_one_page_per_address_and_home_first(self):
         b = built()

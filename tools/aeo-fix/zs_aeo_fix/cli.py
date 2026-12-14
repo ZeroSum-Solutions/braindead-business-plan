@@ -266,7 +266,7 @@ def _fix_cmd(ap, a):
         if a.audit:
             with open(a.audit) as f:
                 audit = json.load(f)
-        prev = bd.read(a.previous)["dates"] if a.previous else None
+        prev = bd.read(a.previous) if a.previous else None
         pages, skipped = crawl(facts["url"], audit=audit)
         for u, why in skipped:
             print(f"skipped {u}: {why}", file=sys.stderr)
@@ -275,7 +275,7 @@ def _fix_cmd(ap, a):
             if a.org_jsonld:
                 with open(a.org_jsonld) as f:
                     org = json.load(f)
-            b = bd.build(facts, pages, audit=audit, previous_dates=prev, org_jsonld=org)
+            b = bd.build(facts, pages, audit=audit, previous=prev, org_jsonld=org)
         except ValueError as e:
             ap.error(str(e))
         bd.write(b, a.out)
@@ -286,11 +286,18 @@ def _fix_cmd(ap, a):
         return 0
     b = bd.read(a.bundle)
     if a.cmd == "apply":
-        from .adapters.static import apply
-        for act, path, _, note in apply(b, a.root, write=a.write):
+        from .adapters.static import apply, incomplete
+        try:
+            actions = apply(b, a.root, write=a.write)
+        except ValueError as e:
+            ap.error(str(e))
+        for act, path, _, note in actions:
             print(f"{act:8} {path}  ({note})")
         if not a.write:
             print("dry run: add --write to change the files", file=sys.stderr)
+        if incomplete(actions):
+            print("not complete: some pages were skipped or missing (see above)", file=sys.stderr)
+            return 1
         return 0
     if a.cmd == "runbook":
         from .adapters import hosted
@@ -328,7 +335,7 @@ def main(argv=None):
     b.add_argument("--facts", required=True, help="the client's approved facts (see examples/facts.example.json)")
     b.add_argument("--org-jsonld", help="Organization block from `zs_aeo_fix jsonld` (verified facts); added only when the site has none")
     b.add_argument("--audit", help="audit JSON: not-live pages are left out; robots.txt only when it failed")
-    b.add_argument("--previous", help="an earlier bundle dir: keeps the page dates that have not changed")
+    b.add_argument("--previous", help="the earlier bundle dir of this site: keeps unchanged page dates, and lets apply refresh the files we wrote")
     b.add_argument("--out", required=True, help="bundle directory")
     s = sub.add_parser("apply", help="static sites: patch the HTML and write the site files (dry run without --write)")
     s.add_argument("--bundle", required=True)
@@ -386,7 +393,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "jsonld":
         return run_jsonld(ap, a)
-    if a.cmd in ("bundle", "gaps", "sources", "measure", "profiles", "video", "feed", "runbook"):
+    if a.cmd in ("bundle", "gaps", "sources", "measure", "profiles", "video", "feed", "runbook", "index"):
         out_ok(ap, a.out)
     if a.cmd == "profiles":
         from .profiles import kit, report as profile_report

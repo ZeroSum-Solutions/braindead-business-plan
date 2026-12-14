@@ -164,7 +164,12 @@ def facts_check(tracks, facts, fetch=None, sources_to_read=0, domain=None):
                 if r.get("type") == "branded":
                     urls += [u for u in _list(r.get("source_links")) + _list(r.get("cited_urls"))
                              if isinstance(u, str) and host(u) in {s["host"] for s in smap}]
+        from .robots import REFUSED, allowed
+        robots = {}
         for u in list(dict.fromkeys(urls))[:sources_to_read]:
+            if not allowed(fetch, u, robots):
+                sources.append({"url": u, "issues": [("fetch", "", REFUSED)]})
+                continue
             try:
                 r = fetch.get(u)
             except Exception as e:

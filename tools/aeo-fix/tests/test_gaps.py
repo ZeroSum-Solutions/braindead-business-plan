@@ -59,7 +59,7 @@ class Gaps(unittest.TestCase):
                 from zs_aeo.http import Resp
                 return Resp(200, "<html><head><title>R</title></head><body><h2>Prices?</h2><p>a b c</p></body></html>")
         rows = analyse(TRACKS, DOMAIN, PAGES, facts(), fetch=F(), winners_per_q=2)
-        self.assertEqual(seen, ["https://rival.example/mugs"])
+        self.assertEqual(seen, ["https://rival.example/robots.txt", "https://rival.example/mugs"], "robots.txt is read first")
         mug = next(r for r in rows if r["kind"] == "content")
         self.assertEqual(mug["winner_pages"][0]["headings"], ["Prices?"])
 

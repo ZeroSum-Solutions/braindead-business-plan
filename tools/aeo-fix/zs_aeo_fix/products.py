@@ -43,6 +43,9 @@ def validate(products, facts):
         if missing:
             raise FeedError(f"product {p.get('id', i)}: missing {', '.join(missing)}")
         pid = str(p["id"])
+        for k in ("title", "description"):
+            if not isinstance(p[k], str):
+                raise FeedError(f"product {pid}: {k} must be text")
         if pid in seen:
             raise FeedError(f"product id {pid} appears twice")
         seen.add(pid)

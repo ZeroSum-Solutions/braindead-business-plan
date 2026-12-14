@@ -9,6 +9,7 @@ visible on the page.
 Adapters (zs_aeo_fix/adapters) turn the bundle into changes on one platform. `verify` checks the live site
 against it afterwards.
 """
+import hashlib
 import json
 import os
 import re
@@ -28,6 +29,14 @@ NOT_ORG = PAGE_LIKE | {"WebSite", "BreadcrumbList", "Product", "ProductGroup", "
                        "CreativeWork", "WPHeader", "WPFooter", "WPSideBar", "Brand", "Question", "Answer"}
 BUNDLE_VERSION = 2
 CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
+def digest(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _host(url):
+    return (urlsplit(url if "//" in url else "//" + url).hostname or "").lower().removeprefix("www.")
 
 
 def path_of(url):
@@ -85,11 +94,12 @@ def _norm(s):
 
 
 def visible_faq(page, facts):
-    """FAQ entries whose question is already visible on this page (pinned ones only on their own page)."""
+    """FAQ entries whose question and approved answer are both already visible on this page (pinned ones only on
+    their own page). Markup never says something the page does not."""
     text = _norm(page["text"])
     p = path_of(page["url"])
     return [qa for qa in facts["faq"]
-            if (not qa["page"] or path_of(qa["page"]) == p) and _norm(qa["q"]) in text]
+            if (not qa["page"] or path_of(qa["page"]) == p) and _norm(qa["q"]) in text and _norm(qa["a"]) in text]
 
 
 def update_dates(pages, previous, today):
@@ -171,12 +181,14 @@ def _one_line(s):
     return " ".join(s.split())
 
 
-def llms_txt(pages, facts):
+def llms_txt(pages, facts, published=None):
+    """`published`: the FAQ questions that are live on a page; the rest are not listed (None lists all)."""
     lines = [f"# {facts['name']}", "", f"> {_one_line(facts['description'])}", "", "## Pages", ""]
     for pg in pages:
         lines.append(f"- [{short_title(pg, facts)}]({pg['url']})" + (f": {_one_line(pg['description'])}" if pg["description"] else ""))
-    if facts["faq"]:
-        lines += ["", "## Questions", ""] + [f"- {_one_line(qa['q'])} {_one_line(qa['a'])}" for qa in facts["faq"]]
+    faq = [qa for qa in facts["faq"] if published is None or qa["q"] in published]
+    if faq:
+        lines += ["", "## Questions", ""] + [f"- {_one_line(qa['q'])} {_one_line(qa['a'])}" for qa in faq]
     return "\n".join(lines) + "\n"
 
 
@@ -214,14 +226,43 @@ def org_from_jsonld(doc, facts):
     Organization; the bundle only gives it a stable @id so pages and services can point at it."""
     if not isinstance(doc, dict) or doc.get("@type") not in ("Organization", "LocalBusiness"):
         raise ValueError("--org-jsonld must be the output of `zs_aeo_fix jsonld` (an Organization or LocalBusiness)")
+    url = doc.get("url")
+    if isinstance(url, str) and url.strip():   # a block built for another client must never land in this one's markup
+        if _host(url) != _host(facts["url"]):
+            raise ValueError(f"--org-jsonld is for {url}, not {facts['url']}")
+    elif _norm(str(doc.get("name") or "")) != _norm(facts["name"]):
+        raise ValueError(f"--org-jsonld has no url and its name is not {facts['name']!r}: it may belong to another site")
     node = {k: v for k, v in doc.items() if k != "@context"}
     node.setdefault("@id", facts["url"] + "/#organization")
     return node
 
 
-def build(facts, pages, audit=None, previous_dates=None, today=None, org_jsonld=None):
+def ours_after(previous):
+    """{site path: [sha256 of every text we wrote there]}: the earlier bundle's list plus its own files and
+    markdown twins. `apply` refreshes a file only when its text is one of these; anything else is the client's."""
+    ours = {k: list(v) for k, v in (previous.get("ours") or {}).items()}
+    texts = dict(previous.get("files") or {})
+    for p in previous.get("pages") or []:
+        md = (previous.get("markdown") or {}).get(p.get("url"))
+        if md is not None and p.get("slug"):
+            texts["md/" + p["slug"] + ".md"] = md
+    for rel, text in texts.items():
+        ours[rel] = sorted(set(ours.get(rel, [])) | {digest(text)})
+    return ours
+
+
+def build(facts, pages, audit=None, previous_dates=None, today=None, org_jsonld=None, previous=None):
+    """`previous`: the earlier bundle of this site (its page dates and the list of files we wrote)."""
     if not pages:
         raise ValueError("no live pages: nothing to fix (check the address, or whether the site is in launch mode)")
+    if previous is not None:
+        if _host(str(previous.get("site") or "")) != _host(facts["url"]):
+            raise ValueError(f"--previous is a bundle for {previous.get('site')}, not {facts['url']}")
+        previous_dates = previous["dates"]
+    if audit and audit.get("base") and _host(str(audit["base"])) != _host(facts["url"]):
+        raise ValueError(f"--audit is for {audit['base']}, not {facts['url']}")
+    if org_jsonld:
+        org_from_jsonld(org_jsonld, facts)   # checked even when the site has its own and ours is not used
     home = next((p for p in pages if p.get("home")), None)
     home_url = home["url"] if home else facts["url"] + "/"
     today = today or date.today().isoformat()
@@ -241,12 +282,15 @@ def build(facts, pages, audit=None, previous_dates=None, today=None, org_jsonld=
     fixes = []
     for p in pages:
         fx = page_fixes(p, facts, dates, home_url, ids, faq_used)
-        s = _slug(p["url"])
-        slugs[s] = slugs.get(s, 0) + 1
-        fx["slug"] = s if slugs[s] == 1 else f"{s}-{slugs[s]}"
+        s, n = _slug(p["url"]), 1
+        while (s if n == 1 else f"{s}-{n}") in slugs:   # a, a, a-2: every slug is issued once
+            n += 1
+        fx["slug"] = s if n == 1 else f"{s}-{n}"
+        slugs[fx["slug"]] = True
         fixes.append(fx)
     failed = failed_checks(audit)
-    files = {"llms.txt": llms_txt(pages, facts), "sitemap.xml": sitemap_xml(pages, dates)}
+    published = {qa["q"] for p in pages for qa in visible_faq(p, facts)}
+    files = {"llms.txt": llms_txt(pages, facts, published), "sitemap.xml": sitemap_xml(pages, dates)}
     feed = feed_xml(facts)
     if feed:
         files["feed.xml"] = feed
@@ -258,10 +302,10 @@ def build(facts, pages, audit=None, previous_dates=None, today=None, org_jsonld=
                      "pass it as --org-jsonld; the bundle does not write one itself.")
     if not feed:
         notes.append("No news items in the facts file, so no feed. Add drops, launches or posts to `news`.")
-    unused = [qa["q"] for qa in facts["faq"] if qa["q"] not in faq_used]
+    unused = [qa["q"] for qa in facts["faq"] if qa["q"] not in published]
     if unused:
-        notes.append(f"{len(unused)} FAQ entries are not visible on any live page, so they are not marked up. Publish "
-                     "them first (copy step, owner approves): " + "; ".join(unused))
+        notes.append(f"{len(unused)} FAQ entries are not on any live page with their approved answer, so they are not "
+                     "marked up or listed in llms.txt. Publish them first (copy step, owner approves): " + "; ".join(unused))
     if previous_dates is None:
         notes.append("First build: page dates are unknown, so no dateModified or lastmod yet. Rerun with --previous.")
     if "bots" in failed:
@@ -272,6 +316,7 @@ def build(facts, pages, audit=None, previous_dates=None, today=None, org_jsonld=
         "site_jsonld": site_nodes, "pages": fixes,
         "markdown": {p["url"]: markdown(p, facts) for p in pages},
         "files": files, "dates": dates, "first_build": previous_dates is None, "notes": notes,
+        "ours": ours_after(previous) if previous else {},
     }
 
 
