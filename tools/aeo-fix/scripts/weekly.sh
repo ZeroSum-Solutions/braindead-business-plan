@@ -16,6 +16,14 @@ EV="${ZS_AEO_EVIDENCE:-$HOME/zs-evidence/aeo}"
 DAY="$(date +%F)"
 LANES="${ZS_WEEKLY_LANES:-claude claude_web}"
 [ $# -eq 0 ] && set -- braindead zerosumsolutions
+# R7 before the first write: the evidence path must not be inside a git checkout.
+(cd "$AEO" && python3 -c 'import sys; from zs_aeo.evidence import _no_git; _no_git(sys.argv[1])' "$EV") \
+  || { echo "evidence path refused: $EV" >&2; exit 2; }
+mkdir -p "$EV"
+LOCK="$EV/.weekly.lock"   # one run at a time; a lock left by a crash is cleared after 6 hours
+[ -d "$LOCK" ] && [ -n "$(find "$LOCK" -maxdepth 0 -mmin +360 2>/dev/null)" ] && rmdir "$LOCK"
+mkdir "$LOCK" 2>/dev/null || { echo "another weekly run holds $LOCK" >&2; exit 3; }
+trap 'rmdir "$LOCK" 2>/dev/null' EXIT
 rc=0
 for slug in "$@"; do
   case "$slug" in *[!a-z0-9-]*|"") echo "bad slug: $slug" >&2; rc=1; continue ;; esac
@@ -26,7 +34,7 @@ for slug in "$@"; do
     f="$out/track-$lane-$DAY.json"
     [ -s "$f" ] && { echo "$slug $lane: already ran today"; continue; }
     (cd "$AEO" && python3 -m zs_aeo --brand "$brand" track --prompts "$prompts" --lanes "$lane" --workers 2 --out "$f") \
-      || { echo "$slug $lane: track failed" >&2; rc=1; }
+      || { echo "$slug $lane: track failed" >&2; rc=1; mv -f "$f" "$f.failed" 2>/dev/null; }   # so a rerun today tries again
   done
   hist="$AEO/runs/$slug"; [ "$slug" = zerosumsolutions ] && hist="$AEO/runs"
   args=()

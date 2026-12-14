@@ -132,6 +132,8 @@ def _index_cmd(ap, a):
     psi_key = os.environ.get("ZS_PSI_KEY")   # e.g. zsvault run --env ZS_PSI_KEY=<id> -- python3 -m zs_aeo_fix index report ...
     speeds = []
     local_ok = shutil.which("npx") is not None
+    if a.speed_local and not local_ok:
+        ap.error("--speed-local needs npx (Node.js) on PATH; nothing was measured")
     for p in b["pages"][:a.speed]:
         try:
             if a.speed_local:
@@ -144,7 +146,7 @@ def _index_cmd(ap, a):
                     continue
                 except Exception as e2:
                     e = e2
-            msg = str(e)[:80] + ("; set ZS_PSI_KEY (a free Google Cloud API key)" if "429" in str(e) and not psi_key else "")
+            msg = str(e)[:240] + ("; set ZS_PSI_KEY (a free Google Cloud API key)" if "429" in str(e) and not psi_key else "")
             speeds.append({"url": p["url"], "error": msg})
     text = ix.report(inbound, speeds, b["name"])
     if a.out:

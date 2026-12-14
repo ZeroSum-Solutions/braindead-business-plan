@@ -131,6 +131,8 @@ def pagespeed(url, fetch_json, strategy="mobile", api_key=None):
         params["key"] = api_key
     q = urllib.parse.urlencode(params)
     data = fetch_json(f"{PSI}?{q}")
+    if not ((data.get("lighthouseResult") or {}).get("categories") or {}).get("performance"):
+        raise RuntimeError("PageSpeed returned no Lighthouse result")   # the caller then measures locally
     return _speed_from_lighthouse(data.get("lighthouseResult", {}), url, strategy,
                                   data.get("loadingExperience", {}).get("metrics", {}))
 
@@ -153,7 +155,8 @@ def lighthouse_local(url, run=None, timeout=180):
                                              stdin=subprocess.DEVNULL))
     p = run(lighthouse_cmd(url))
     if p.returncode != 0:
-        raise RuntimeError(f"lighthouse exit {p.returncode}")
+        why = [ln.strip() for ln in (getattr(p, "stderr", "") or "").splitlines() if ln.strip()]
+        raise RuntimeError(f"lighthouse exit {p.returncode}" + (f": {why[-1][:200]}" if why else ""))
     return _speed_from_lighthouse(json.loads(p.stdout), url, "mobile", source="lighthouse (local)")
 
 

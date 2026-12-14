@@ -41,3 +41,44 @@ class AmbiguousName(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Review51(unittest.TestCase):
+    """Cross-family review of PR #51: a denial of the bare name is still a denial; handles count."""
+
+    def setUp(self):
+        self.b = Brand(name="Braindead", domain="gobraindead.com", aliases=["gobraindead"],
+                       weak_aliases=["Brain Dead"], ambiguous_name=True)
+
+    def test_denial_of_the_bare_name_is_a_denial(self):
+        s = score_answer("I don't know Braindead.", self.b, branded=True)
+        self.assertTrue(s["denial"])
+        self.assertFalse(s["visible"])
+
+    def test_denial_then_bare_domain_is_not_a_win(self):
+        s = score_answer("I don't know Braindead. gobraindead.com.", self.b, branded=True)
+        self.assertTrue(s["denial"])
+        self.assertFalse(s["citation"])
+        self.assertFalse(s["visible"])
+
+    def test_bare_name_alone_is_still_only_a_weak_mention(self):
+        s = score_answer("Braindead makes streetwear in Los Angeles.", self.b)
+        self.assertFalse(s["brand_mention"])
+        self.assertTrue(s["weak_mention"])
+        self.assertFalse(s["denial"])
+
+    def test_social_handle_and_markdown_emphasis_count(self):
+        self.assertTrue(score_answer("Braindead offers audits at @gobraindead", self.b)["brand_mention"])
+        self.assertTrue(score_answer("Try _gobraindead_ for audits.", self.b)["brand_mention"])
+        self.assertFalse(score_answer("Write to hello@gobraindead for audits.", self.b)["brand_mention"])
+        self.assertFalse(score_answer("See my_gobraindead_notes for audits.", self.b)["brand_mention"])
+
+    def test_a_string_flag_in_the_config_is_read_as_written(self):
+        import json
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump({"name": "Braindead", "domain": "gobraindead.com", "ambiguous_name": "false"}, f)
+        try:
+            self.assertFalse(load_brand(f.name).ambiguous_name)
+        finally:
+            os.unlink(f.name)

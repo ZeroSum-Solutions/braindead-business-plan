@@ -72,7 +72,10 @@ AI_REFERRERS = {"chatgpt.com": "ChatGPT", "chat.openai.com": "ChatGPT", "perplex
                 "you.com": "You.com", "meta.ai": "Meta AI", "chat.deepseek.com": "DeepSeek", "grok.com": "Grok"}
 SOURCE_COLS = ("session source", "source", "referrer", "referrer domain", "referring domain", "page referrer",
                "session source / medium", "source / medium", "referer")
-COUNT_COLS = ("sessions", "visits", "visitors", "users", "total users", "views", "pageviews", "entrances", "count")
+COUNT_COLS = ("sessions", "visits", "entrances")   # visits only: users and page views are other units
+OTHER_UNITS = ("visitors", "users", "total users", "views", "pageviews", "count")
+TOTAL_ROW = re.compile(r"^(grand )?totals?$", re.I)
+WHOLE = re.compile(r"\d+(\.0+)?")
 
 
 def read_csv(path):
@@ -82,15 +85,28 @@ def read_csv(path):
     r = csv.DictReader(lines)
     if not r.fieldnames:
         raise ValueError(f"{path}: no header row")
-    return [{(k or "").strip().lower(): (v or "").strip() for k, v in row.items()} for row in r], \
-        [(k or "").strip().lower() for k in r.fieldnames]
+    cols = [(k or "").strip().lower() for k in r.fieldnames]
+    rows = []
+    for i, row in enumerate(r, start=2):   # the header is row 1
+        if None in row:
+            raise ValueError(f"{path}: row {i} has more fields than the header (a number with an unquoted comma?)")
+        rows.append({(k or "").strip().lower(): (v or "").strip() for k, v in row.items()})
+    return rows, cols
 
 
-def _num(v):
-    try:
-        return float(str(v).replace(",", "").replace("%", "").strip() or 0)
-    except ValueError:
-        return 0.0
+def _count(row, col, label):
+    """A whole number of clicks, impressions or visits. Empty is 0; anything else that is not a whole number
+    (N/A, 1.234, 12%) is refused, so "not measured" is never shown as a measured number."""
+    v = (row.get(col) or "").replace(",", "").strip()
+    if not v:
+        return 0
+    if not WHOLE.fullmatch(v):
+        raise ValueError(f"{col} for {label!r} is {row.get(col)!r}, not a whole number")
+    return int(float(v))
+
+
+def _data_rows(rows, label_col):
+    return [r for r in rows if not TOTAL_ROW.match(r.get(label_col, ""))]   # a Total row would be counted twice
 
 
 def search_totals(rows, cols):
@@ -98,11 +114,11 @@ def search_totals(rows, cols):
     if "clicks" not in cols:
         raise ValueError("no Clicks column: export Performance > Queries or Pages as CSV")
     label = cols[0]
-    top = sorted(rows, key=lambda r: -_num(r.get("clicks")))[:5]
-    return {"clicks": int(sum(_num(r.get("clicks")) for r in rows)),
-            "impressions": int(sum(_num(r.get("impressions")) for r in rows)),
-            "top": [{"label": r.get(label, ""), "clicks": int(_num(r.get("clicks"))),
-                     "impressions": int(_num(r.get("impressions")))} for r in top]}
+    rows = [dict(r, clicks=_count(r, "clicks", r.get(label, "")), impressions=_count(r, "impressions", r.get(label, "")))
+            for r in _data_rows(rows, label)]
+    top = sorted(rows, key=lambda r: -r["clicks"])[:5]
+    return {"clicks": sum(r["clicks"] for r in rows), "impressions": sum(r["impressions"] for r in rows),
+            "top": [{"label": r.get(label, ""), "clicks": r["clicks"], "impressions": r["impressions"]} for r in top]}
 
 
 def _host(v):
@@ -117,12 +133,19 @@ def ai_referrals(rows, cols):
     if not src:
         raise ValueError("no source or referrer column")
     cnt = next((c for c in COUNT_COLS if c in cols), None)
+    other = next((c for c in OTHER_UNITS if c in cols), None)
+    if not cnt and other:
+        raise ValueError(f"no Sessions or Visits column (found {other.title()}): export sessions, so the report counts visits")
     out = {}
-    for r in rows:
-        h = _host(r.get(src, ""))
+    for r in _data_rows(rows, src):
+        value = r.get(src, "")
+        medium = value.split(" / ", 1)[1].strip().lower() if " / " in value else ""
+        if medium and medium not in ("referral", "(not set)", "(none)"):
+            continue   # claude.ai / email is a mail campaign, not a visit sent by the assistant
+        h = _host(value)
         eng = next((e for d, e in AI_REFERRERS.items() if h == d or h.endswith("." + d)), None)
         if eng:
-            out[eng] = out.get(eng, 0) + (int(_num(r.get(cnt))) if cnt else 1)
+            out[eng] = out.get(eng, 0) + (_count(r, cnt, value) if cnt else 1)
     return out
 
 

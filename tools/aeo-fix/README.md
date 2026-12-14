@@ -126,14 +126,18 @@ python3 -m zs_aeo_fix measure --facts f.json --track <every run> --audit <every 
   `--search [NAME=]queries.csv[@YYYY-MM-DD]` (Search Console or Bing Webmaster, Performance > Queries or
   Pages) and `--referrals sources.csv[@YYYY-MM-DD]` (any analytics export with a source or referrer column;
   ChatGPT, Perplexity, Gemini, Claude, Copilot and others are counted). The date is the end of the period; a
-  date in the file name works too. What is not given is reported as not connected, never as zero.
+  date in the file name works too. What is not given is reported as not connected, never as zero. Visits
+  are counted from a Sessions, Visits or Entrances column only (an export with only Views or Users is refused),
+  and only referral traffic when the column carries a medium. A count that is not a whole number (`N/A`,
+  `1.234`), or a row with more fields than the header, stops the run and names the row. A Total row is left out.
 
 - **index** (ZAB-129): `index key` makes an IndexNow key, `index ping --bundle b --key k [--send]` tells the
   IndexNow engines which pages changed (every page on a first build), `index report --bundle b` lists inbound
   internal links per page, speed and the Search Console and Bing Webmaster steps. Speed uses PageSpeed
   (field data from real Chrome users; `ZS_PSI_KEY` lifts its quota) and falls back to Lighthouse on this
-  machine (`npx lighthouse`, pinned, needs Chrome; lab score only) when PageSpeed refuses or with
-  `--speed-local`.
+  machine (`npx lighthouse`, pinned, needs Chrome; lab score only) when PageSpeed refuses, returns no
+  result, or with `--speed-local` (which stops with an error when `npx` is missing). `npx --yes` downloads
+  Lighthouse and its dependencies from npm when it runs.
 
 ### Weekly run (our own sites)
 
