@@ -268,6 +268,9 @@ def _fix_cmd(ap, a):
         if a.audit:
             with open(a.audit) as f:
                 audit = json.load(f)
+        if not a.previous and os.path.exists(os.path.join(a.out, "bundle.json")):
+            # A rebuild without --previous forgets which site files are ours, and they would be left as the client's.
+            ap.error(f"{a.out} already holds a bundle: pass --previous (it can be this same folder) to rebuild")
         prev = bd.read(a.previous) if a.previous else None
         pages, skipped = crawl(facts["url"], audit=audit)
         for u, why in skipped:
