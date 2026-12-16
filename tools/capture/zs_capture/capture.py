@@ -13,6 +13,7 @@ Depth comes first. Sharing never thins a check:
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -26,7 +27,7 @@ SCRIPT = os.path.join(FIX_ENGINE, "preview-js", "capture.mjs")
 MANIFEST = "capture.json"
 VERSION = 1
 
-NEEDS = ("html", "rendered", "screenshots", "layout", "network", "timing")
+NEEDS = ("html", "rendered", "screenshots", "layout", "network", "timing", "motion")
 VIEWPORTS = {"phone": [390, 844], "tablet": [820, 1180], "desktop": [1440, 900]}
 # What each audit reads: {"needs": kinds of data, "viewports": screen sizes}. A new audit adds its line here.
 AUDIT_NEEDS = {
@@ -34,6 +35,7 @@ AUDIT_NEEDS = {
     "a11y": {"needs": {"html", "rendered", "layout"}, "viewports": {"phone", "desktop"}},
     "sec": {"needs": {"html", "rendered", "network"}, "viewports": {"desktop"}},
     "aeo": {"needs": {"html", "rendered"}, "viewports": {"desktop"}},
+    "ux": {"needs": {"rendered", "layout", "motion", "timing"}, "viewports": {"phone", "desktop"}},
     "copy": {"needs": {"rendered", "layout"}, "viewports": {"desktop"}},
     "store": {"needs": {"rendered", "layout", "screenshots", "network"}, "viewports": {"phone", "desktop"}},
     "measurement": {"needs": {"html", "network"}, "viewports": {"desktop"}},
@@ -146,7 +148,7 @@ class Capture:
             raise Missing([f"{need} for {url} at {viewport}"])
         with open(self.path(rel), encoding="utf-8") as f:
             text = f.read()
-        return json.loads(text) if need in ("layout", "network") else text
+        return json.loads(text) if need in ("layout", "network", "motion") else text
 
 
 def gaps(cap, needs, viewports, pages=None, max_age=None, now=None):
@@ -237,7 +239,7 @@ def capture(pages, audits, out=None, into=None, run=None, now=None):
                 res = _parse(run(job))
             else:
                 with Proxy() as px:
-                    res = _parse(_run_node(dict(job, chrome=chrome, proxy=px.port)))
+                    res = _parse(_run_node(dict(job, chrome=chrome, proxy=px.port, ffmpeg=shutil.which("ffmpeg"))))
             if res.get("error"):
                 raise RuntimeError("capture failed: " + res["error"])
             for pg in res["pages"]:

@@ -8,10 +8,15 @@ def _where(f):
     return f"{f['count']} place{'s' if f['count'] != 1 else ''} on {len(f['pages'])} page{'s' if len(f['pages']) != 1 else ''}, at {sizes}"
 
 
-def markdown(a):
-    out = [f"# UI audit: {a['site']}", "",
+def _sizes(a):
+    z = a.get("sizes") or []
+    return ", ".join(z[:-1]) + (" and " if len(z) > 1 else "") + (z[-1] if z else "every")
+
+
+def markdown(a, name="UI"):
+    out = [f"# {name} audit: {a['site']}", "",
            f"**Score: {a['score']} of 100 ({a['band']}).** {a['checks_run']} of {a['checks_total']} checks ran on {len(a['pages'])} "
-           f"page{'s' if len(a['pages']) != 1 else ''} at phone, tablet and desktop size, on {a['date']}. Nothing on the site was changed.", ""]
+           f"page{'s' if len(a['pages']) != 1 else ''} at {_sizes(a)} size, on {a['date']}. Nothing on the site was changed.", ""]
     if a["findings"]:
         lost = ", ".join(f"{f['title'].lower()} (-{f['points']})" for f in a["findings"][:3])
         out += [f"Why {a['score']}: the biggest losses are where these fail: {lost}.", ""]

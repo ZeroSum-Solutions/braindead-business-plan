@@ -14,7 +14,9 @@ python3 -m zs_capture show <capture folder> --check ui,store # what it holds, it
   own response and headers (`html`), the page after its scripts ran (`rendered`), a picture of the first screen and
   of the whole page (`screenshots`), measurements of everything on screen (`layout`: text, headings, links, buttons,
   fields, images, fixed bars, with their position, size, font and colours), every request the page made
-  (`network`), and load times (`timing`). Only what the audits named need is collected.
+  (`network`), load times (`timing`), and the page in use (`motion`: a clip while it loads and is scrolled when
+  `ffmpeg` is installed, every animation, layout jump and self-starting sound, and one extra load to see what still
+  moves for a visitor who asked for reduced motion). Only what the audits named need is collected.
 - **Each audit declares what it needs** in `AUDIT_NEEDS` (`zs_capture/capture.py`). `plan` takes the union.
 - **Depth comes first.**
   - `ensure(capture, "ui")` raises `Missing`, with the list of gaps, when a capture lacks a page, a screen size or a

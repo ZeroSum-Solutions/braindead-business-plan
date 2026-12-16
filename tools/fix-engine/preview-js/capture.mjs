@@ -8,6 +8,10 @@
 //   layout       measurements of what is on screen: text, headings, links, buttons, fields, images, fixed bars
 //   network      every request the page made: type, status, size, same site or third party
 //   timing       navigation and paint times
+//   motion       the page being used, not a still: a clip of the first screen while it loads and is scrolled (when
+//                ffmpeg is given), every animation that ran (what moved, how long, how many times, which
+//                properties), every layout jump, every sound or video that started by itself, and how many
+//                animations still ran for a visitor who asked for reduced motion (one extra load, first size only)
 // Read-only: nothing but GET and HEAD leaves the browser, popups are closed, and all traffic goes through the
 // public-only proxy. Files are written under `out`; prints {pages: [...], stats} as the last line of stdout.
 import puppeteer from "puppeteer-core";
@@ -30,6 +34,34 @@ const browser = await puppeteer.launch({
 closePopups(browser);
 
 // Runs in the page. What is on screen and how it is styled, in page coordinates. No judgement here: audits judge.
+// Installed before the page's own scripts. Watches without touching: animations are sampled, layout jumps and media
+// starts are logged. Nothing here changes what the page does.
+function watch() {
+  const W = (window.__bd = { anims: new Map(), shifts: [], media: [], audio: 0, t0: performance.now() });
+  const where = el => { if (!el || el.nodeType !== 1) return "";
+    return el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + [...el.classList].slice(0, 2).map(c => "." + c).join(""); };
+  try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput && W.shifts.length < 200)
+    W.shifts.push({ t: Math.round(e.startTime), v: +e.value.toFixed(4), el: where((e.sources && e.sources[0] && e.sources[0].node) || null) }); })
+    .observe({ type: "layout-shift", buffered: true }); } catch {}
+  setInterval(() => { let all = []; try { all = document.getAnimations(); } catch {}
+    W.peak = Math.max(W.peak || 0, all.filter(a => a.playState === "running").length);
+    for (const a of all) { const el = a.effect && a.effect.target, name = a.animationName || a.transitionProperty || "script";
+      const key = name + "|" + where(el);
+      if (W.anims.has(key) || W.anims.size >= 300) continue;
+      let t = {}, props = []; try { t = a.effect.getComputedTiming(); props = [...new Set(a.effect.getKeyframes().flatMap(k => Object.keys(k)))].filter(k => !["offset", "easing", "composite", "computedOffset"].includes(k)); } catch {}
+      const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+      W.anims.set(key, { kind: a.animationName ? "animation" : a.transitionProperty ? "transition" : "script", name, el: where(el),
+        ms: typeof t.duration === "number" ? Math.round(t.duration) : null, delay: Math.round(t.delay || 0),
+        loops: t.iterations === Infinity ? "forever" : t.iterations, easing: t.easing || "", props: props.slice(0, 8),
+        area: r ? Math.round(r.width * r.height) : 0, at: Math.round(performance.now() - W.t0) }); } }, 100);
+  addEventListener("play", e => { const m = e.target; if (W.media.length < 50) W.media.push({ tag: m.tagName.toLowerCase(), el: where(m), muted: !!m.muted, volume: m.volume, controls: !!m.controls, loop: !!m.loop, src: (m.currentSrc || "").slice(0, 200), at: Math.round(performance.now() - W.t0) }); }, true);
+  for (const k of ["AudioContext", "webkitAudioContext"]) { const C = window[k]; if (!C) continue;
+    window[k] = function (...a) { W.audio++; return new C(...a); }; window[k].prototype = C.prototype; }
+}
+const motionLog = page => page.evaluate(() => { const W = window.__bd; if (!W) return null;
+  return { animations: [...W.anims.values()], peak_running: W.peak || 0, shifts: W.shifts, cls: +W.shifts.reduce((t, s) => t + s.v, 0).toFixed(4),
+           media_started: W.media, audio_contexts: W.audio, watched_ms: Math.round(performance.now() - W.t0) }; });
+
 function measure(MAX) {
   // On screen for a visitor: it has a box, and neither it nor anything above it is hidden. checkVisibility also
   // catches content the browser skips, such as the inside of a closed <details> menu.
@@ -116,6 +148,8 @@ async function load(url, name, size, first) {
     for (const k of ["RTCPeerConnection", "webkitRTCPeerConnection", "RTCDataChannel"]) { try { delete window[k]; window[k] = undefined; } catch {} }
   });
   const phone = size[0] <= 480;
+  const motion = want.has("motion");
+  if (motion) await page.evaluateOnNewDocument(watch);
   await page.setViewport({ width: size[0], height: size[1], isMobile: phone, hasTouch: size[0] <= 1024, deviceScaleFactor: phone ? 2 : 1 });
   if (phone) await page.setUserAgent(PHONE_UA);
   const requests = [], host = new URL(url).host.replace(/^www\./, "");
@@ -132,13 +166,22 @@ async function load(url, name, size, first) {
   const out = { viewport: name, size, requested: url };
   try {
     stats.page_loads++;
+    let rec = null;   // the clip starts before the page does, so what a visitor sees first is on it
+    const recStart = Date.now();
+    const dir0 = join(job.out, job.slugs[url]);
+    mkdirSync(dir0, { recursive: true });
+    if (motion && job.ffmpeg) { try { rec = await page.screencast({ path: join(dir0, `motion-${name}.webm`), ffmpegPath: job.ffmpeg }); } catch { rec = null; } }
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
     try { await page.waitForNetworkIdle({ idleTime: 800, timeout: 15000 }); } catch {}
-    await page.evaluate(async () => {
-      for (let y = 0; y < document.body.scrollHeight && y < 40000; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); }
+    if (motion) await new Promise(r => setTimeout(r, 1500));   // what moves by itself on arrival
+    const stillUntil = Date.now();   // up to here the clip shows the page by itself; after it, our scrolling changes the picture
+    await page.evaluate(async slow => {   // slower with motion on, so scroll-triggered movement plays and is recorded
+      for (let y = 0; y < document.body.scrollHeight && y < 40000; y += innerHeight * (slow ? 0.5 : 0.8)) { scrollTo(0, y); await new Promise(r => setTimeout(r, slow ? 260 : 120)); }
       scrollTo(0, 0);
-    });
+    }, motion);
     await new Promise(r => setTimeout(r, 800));
+    if (rec) { try { await rec.stop(); out.clip = join(job.slugs[url], `motion-${name}.webm`); } catch { out.clip = null; } }
+    if (motion) { out.motion = save0(dir0, job.slugs[url], `motion-${name}.json`, JSON.stringify(Object.assign(await motionLog(page) || {}, { clip: out.clip || null, recorded: !!rec, clip_still_seconds: Math.round((stillUntil - recStart) / 100) / 10 }))); }
     out.final_url = page.url();
     out.status = main ? main.status() : null;
     const dir = join(job.out, job.slugs[url]);
@@ -168,12 +211,38 @@ async function load(url, name, size, first) {
   return out;
 }
 
+function save0(dir, slug, file, data) { writeFileSync(join(dir, file), data); return join(slug, file); }
+
+// One more load for a visitor who asked their device for less motion: which animations still run?
+async function reducedMotion(url, name, size) {
+  const page = await browser.newPage();
+  try {
+    await readOnly(page, blocked);
+    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+    await page.evaluateOnNewDocument(watch);
+    await page.setViewport({ width: size[0], height: size[1] });
+    stats.page_loads++;
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
+    try { await page.waitForNetworkIdle({ idleTime: 800, timeout: 15000 }); } catch {}
+    await new Promise(r => setTimeout(r, 1500));
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight && y < 40000; y += innerHeight * 0.5) { scrollTo(0, y); await new Promise(r => setTimeout(r, 260)); } });
+    const log = await motionLog(page);
+    return { animations: log ? log.animations : [], viewport: name };
+  } catch (e) { return { error: String(e && e.message || e).slice(0, 200) }; } finally { try { await page.close(); } catch {} }
+}
+
 const pages = [];
 try {
   for (const url of job.pages) {
     const views = [];
     let first = true;
     for (const [name, size] of Object.entries(job.viewports)) { views.push(await load(url, name, size, first)); first = false; }
+    if (want.has("motion") && views[0] && views[0].motion) {
+      const [name, size] = Object.entries(job.viewports)[0];
+      const reduced = await reducedMotion(url, name, size);
+      const file = join(job.out, views[0].motion);
+      writeFileSync(file, JSON.stringify(Object.assign(JSON.parse(readFileSync(file, "utf8")), { reduced })));
+    }
     pages.push({ url, views });
   }
 } finally {
