@@ -15,7 +15,9 @@ python3 -m zs_ui audit <capture folder>                                         
   touch, forms, pictures, motion and sound. Each runs at the screen sizes it applies to (phone 390 px, tablet
   820 px, desktop 1440 px). Each names its source (`src` in `zs_ui/checks.py`): WCAG 2.2 criteria, platform
   guidance, readability practice, Nielsen's heuristics.
-- **The result:** `audit.md` and `audit.json` in the capture's `ui/` folder. One score out of 100 with the reason,
+- **The result:** `audit.json` in the capture's `ui/` folder, and the page a person reads, built by the fix engine
+  (`python3 -m zs_fix report --ui <ui folder> --ux <ux folder> --out <folder>`): the audit view and the fix sprint.
+  No markdown report is written. One score out of 100 with the reason,
   the five highlights, every finding (who it matters to, priority, points, why, the fix, where, examples with the
   element and screen size), then every check and its result.
 - **Scoring:** 100 minus the points of each failing check (high 10, medium 5, low 2). A check counts once however

@@ -30,7 +30,8 @@ python3 -m zs_ux audit <capture folder>
 - **Flashing is a safety check.** More than three flashes in one second while the page sits still (WCAG 2.3.1),
   read from the clip. In the fix sprint it carries a safety warning that the owner must confirm before ignoring.
   With no clip or no `ffmpeg` it is "Not checked", never "Passed".
-- **The result:** `audit.md` and `audit.json` in the capture's `ux/` folder, in the same shape as the UI audit: one
+- **The result:** `audit.json` in the capture's `ux/` folder, and the page a person reads, built by the fix engine
+  (`zs_fix report`); no markdown report is written. Same shape as the UI audit: one
   score, highlights, every finding with examples, every check and its result, what a person still has to look at,
   and the clips to watch.
 - **Not built yet:** journeys deeper than one or two presses (a full checkout needs the owner's test mode);

@@ -62,6 +62,17 @@ figcaption i{width:9px;height:9px;border-radius:50%;background:var(--red)}figure
 .rd{padding:16px 22px;border-top:1px solid var(--line)}
 .risk{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:2px 10px;font-size:13px}
 .impact{grid-column:1/-1;margin:6px 0 0;font-size:14px;color:var(--mute)}.impact b{color:var(--ink)}
+.crop{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:var(--soft);width:100%}
+.crop img{position:absolute;max-width:none;display:block}.crop i{position:absolute;border:3px solid #e5372a;border-radius:6px;box-shadow:0 0 0 2000px rgba(0,0,0,.18)}
+.crops{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.crops figure{margin:0}.crops figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.clip{width:min(100%,420px);border-radius:10px;border:1px solid var(--line);display:block}
+.ex{margin:10px 0 0;padding:0 0 0 18px;font-size:14px;color:var(--mute)}.ex b{color:var(--ink);font-weight:500}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.sw div{flex:1 1 120px;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+.sw i{display:block;height:54px}.sw span{display:block;padding:8px 10px}.sw small{color:var(--mute);display:block}
+.palbar{display:flex;height:16px;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.opp{border:1px dashed var(--line);border-radius:14px;padding:16px 18px;margin-top:12px}.opp h4{margin:0 0 4px;font:600 17px "Space Grotesk",Inter,sans-serif}
+.walk{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.walk td,.walk th{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.sec2{margin-top:36px}.sec2>h2{margin-bottom:6px}
 .warnbox{padding:16px 22px;border-top:1px solid var(--line);border-left:4px solid var(--red);background:var(--soft)}
 .warnbox h4{margin:0 0 6px;font:600 17px "Space Grotesk",Inter,sans-serif;color:var(--red)}.warnbox p{margin:0;max-width:72ch}
 textarea{width:100%;min-height:84px;font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -120,9 +131,46 @@ function audit(p) {
   <div class="cols"><section class="box"><h3>What needs doing</h3>${tiers || "<p>Nothing.</p>"}</section>
   <section class="box"><h3>Already working well</h3><ul>${p.good.map(g => `<li>${esc(g[0].toUpperCase() + g.slice(1))}</li>`).join("")}</ul></section>
   <section class="box"><h3>What we checked</h3><ul>${p.checked.map(g => `<li>${esc(g)}</li>`).join("")}</ul></section></div>
-  ${steps(p)}
   ${p.items.length ? `<a class="cta" href="#${esc(p.key)}-sprint">Review the ${esc(p.name.toLowerCase())} fixes →</a>` : ""}
+  ${palette(p)}${walk(p)}${opps(p)}
+  ${steps(p)}
+  ${person(p)}
   <p class="note" style="margin-top:12px">Score bands: 90 and up strong, 75 to 89 good, 60 to 74 fair, under 60 needs work.</p></div>`;
+}
+const SIZE = {phone: "On a phone", desktop: "On a computer", tablet: "On a tablet"};
+const JOB = {menu: "Open the menu", action: "Press the main button", back: "Go back", contact: "Find how to get in touch", offer: "Find what you offer", form: "Type a wrong email in a form", notfound: "Ask for a page that doesn't exist"};
+function palette(p) {
+  const pal = p.palette; if (!pal || !pal.colours || !pal.colours.length) return "";
+  const cols = pal.colours.filter(c => c.share >= 0.005 || c.family !== "neutral").slice(0, 8);
+  return `<section class="sec2"><h2>The colours your site uses</h2><p class="note">Measured from the page's own styles, by how much of the page each covers. Photographs are left out: they are content, not palette.</p>
+  <div class="palbar" role="img" aria-label="Share of the page by colour">${cols.map(c => `<i style="background:${esc(c.hex)};flex:${Math.max(c.share, .01)}"></i>`).join("")}</div>
+  <div class="sw">${cols.map(c => `<div><i style="background:${esc(c.hex)}"></i><span><b>${esc(c.hex)}</b><small>${Math.round(c.share * 100)}% · ${esc(c.family)}</small><small>${esc(c.roles.join(", "))}</small></span></div>`).join("")}</div>
+  <p>Neutrals cover <b>${Math.round(pal.neutral_share * 100)}%</b>. Accent colours: <b>${esc(pal.accent_families.join(", ") || "none")}</b>.</p></section>`;
+}
+function opps(p) {
+  if (!p.opportunities || !p.opportunities.length) return "";
+  return `<section class="sec2"><h2>Design opportunities</h2><p class="note">Ideas, not faults. They cost no points, and a designer decides.</p>
+  ${p.opportunities.map(o => `<div class="opp"><h4>${esc(o.title)}</h4><p style="margin:0"><b>What we saw:</b> ${esc(o.seen)}</p><p style="margin:6px 0 0"><b>The idea:</b> ${esc(o.idea)}</p></div>`).join("")}</section>`;
+}
+function walk(p) {
+  if (!p.walk) return "";
+  const sizes = Object.keys(p.walk), ids = [...new Set(sizes.flatMap(s => p.walk[s].map(j => j.id)))];
+  const cell = j => !j ? "" : j.error ? `${st("skip")}<div class="note">It stopped: ${esc(j.error)}</div>` : j.applies === false ? `${st("skip")}<div class="note">${esc(j.detail || "")}</div>`
+    : `${st(j.ok ? "pass" : j.ok === false ? "fail" : "warn")}<div class="note">${esc(j.detail || "")}${typeof j.ms === "number" ? ` · ${j.ms} ms` : ""}</div>`;
+  return `<section class="sec2"><h2>We used your site like a visitor</h2><p class="note">Nothing was sent, bought or booked. A button that could do so was not pressed.</p>
+  <table class="walk"><tr><th>What we tried</th>${sizes.map(s => `<th>${esc(SIZE[s] || s)}</th>`).join("")}</tr>
+  ${ids.map(id => `<tr><td><b>${esc(JOB[id] || id)}</b></td>${sizes.map(s => `<td>${cell(p.walk[s].find(j => j.id === id))}</td>`).join("")}</tr>`).join("")}</table>
+  ${(p.clips || []).length ? `<p class="note" style="margin-top:16px">Your page as it loaded and was scrolled:</p><div class="crops">${p.clips.map(c => `<video class="clip" src="${esc(c)}" controls muted playsinline preload="metadata"></video>`).join("")}</div>` : ""}</section>`;
+}
+function person(p) {
+  if (!(p.person_checks || []).length && !(p.limits || []).length) return "";
+  return `<section class="sec2"><h2>What a person still has to look at</h2><p class="note">Measurement can't decide these. They are not scored and not passed.</p>
+  <ul>${(p.person_checks || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>${(p.limits || []).length ? `<p class="note"><b>Limits of this run:</b> ${p.limits.map(esc).join(". ")}.</p>` : ""}</section>`;
+}
+function cropFig(c) {
+  const [x, y, w, h] = c.win, [mx, my, mw, mh] = c.mark;
+  return `<figure><div class="crop" style="aspect-ratio:${w}/${h}"><img src="${esc(c.src)}" alt="${esc(c.label)}" loading="lazy" style="width:${c.view / w * 100}%;left:${-x / w * 100}%;top:${-y / h * 100}%">
+  <i style="left:${(mx - x) / w * 100}%;top:${(my - y) / h * 100}%;width:${mw / w * 100}%;height:${mh / h * 100}%"></i></div><figcaption>${esc(c.label)}${c.detail ? " · " + esc(c.detail) : ""}</figcaption></figure>`;
 }
 const STL = {pass: "Passed", fail: "Needs fixing", warn: "Worth fixing", note: "Note", skip: "Not checked", owner: "Your check"};
 const st = s => `<span class="st ${esc(s)}">${esc(STL[s] || s)}</span>`;
@@ -148,6 +196,9 @@ function body(it) {
     if (b.shots.length > 1) h += `<div class="pick" role="group" aria-label="Which one">${b.shots.map((x, i) => `<button type="button" data-shot="${i}" aria-pressed="${i === n}">${esc(x.label)}</button>`).join("")}</div>`;
     h += `<div class="shots">${fig("", "Now", sh.before ? `<img src="${esc(sh.before)}" alt="Now: ${esc(sh.label)}" loading="lazy">` : "")}${fig("after", "Suggested", sh.after ? `<img src="${esc(sh.after)}" alt="Suggested: ${esc(sh.label)}" loading="lazy">` : "")}</div>`;
   } else if (b && b.type === "pair") h += `<div class="shots">${fig("", "Now", panel(b.now))}${fig("after", "Suggested", panel(b.sug))}</div>`;
+  else if (b && b.type === "crops") h += `<div class="crops">${b.crops.map(cropFig).join("")}</div>`;
+  else if (b && b.type === "clip") h += `<figure style="margin:0"><video class="clip" src="${esc(b.src)}" controls muted playsinline preload="metadata"></video><figcaption class="note">${esc(b.caption)}</figcaption></figure>`;
+  if (it.examples && it.examples.length && !(b && b.type === "crops")) h += `<ul class="ex">${it.examples.slice(0, 4).map(e => `<li>${e.what ? `<b>${esc(e.what)}</b> · ` : ""}${esc(e.detail)} <span>(${esc(e.where)})</span></li>`).join("")}</ul>`;
   if (it.do) h += `<p class="do"><b>What we'd do:</b> ${esc(it.do)}</p>`;
   if (it.steps) h += `<ol class="steps">${it.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`;
   if (it.note) h += `<p class="note">${esc(it.note)}</p>`;
@@ -171,7 +222,7 @@ function card(it) {
     : s.warn && it.risk ? `<button class="pill yes" data-a="fix">${it.kind === "owner" ? "I'll do this" : "Fix it"}</button><button class="pill" data-a="ignore-yes">Ignore anyway</button><button class="pill undo" data-a="undo">Go back</button>`
     : s.open ? `<button class="pill yes" data-a="sendback">${it.kind === "design" ? "Send it back" : "Send my question"}</button><button class="pill" data-a="undo">Cancel</button>`
     : `<button class="pill yes" data-a="fix">${it.kind === "owner" ? "I'll do this" : "Fix"}</button><button class="pill" data-a="ignore">Ignore</button><button class="pill undo" data-a="redesign">${third(it.kind)}</button>`;
-  return `<article class="card" id="c-${esc(it.id)}" data-id="${esc(it.id)}" data-s="${esc(st)}"><div class="ch"><h3>${esc(it.title)}</h3><span class="state">${st ? LABEL[st] : ""}</span>
+  return `<article class="card" id="c-${esc(it.id)}" data-id="${esc(it.id)}" data-s="${esc(st)}"><div class="ch"><h3>${esc(it.title)}${it.status ? `<span class="note" style="font-weight:500"> · ${esc(it.status)}</span>` : ""}</h3><span class="state">${st ? LABEL[st] : ""}</span>
   <div class="meta"><span class="pts">${esc(it.pts)}</span>${it.risk ? `<span class="risk">${esc(it.risk.label)}</span>` : ""}<span>${esc(it.who)}</span><span>${esc(it.where)}</span></div><p class="why">${esc(it.why)}</p>${impact(it, st)}</div>
   ${body(it)}${rd}${warn}<div class="acts">${acts}</div></article>`;
 }

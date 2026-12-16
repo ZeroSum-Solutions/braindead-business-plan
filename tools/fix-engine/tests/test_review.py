@@ -199,3 +199,58 @@ class FixOrIgnore(unittest.TestCase):
             self.assertIn(want, page)
         for gone in ('data-a="accept"', 'data-a="reject"', ">Reject<"):
             self.assertNotIn(gone, page)
+
+
+class MeasuredAudits(unittest.TestCase):
+    """The UI and UX audits on the page a customer reads (Alex, 2026-12-16: reports are designed pages, never markdown)."""
+
+    def audit(self, **kw):
+        f = {"id": "tiny-text", "area": "Text", "title": "No text is too small to read", "problem": "Some text is too small to read", "lens": "human", "severity": "medium",
+             "why": "Text under 12 px is hard to read.", "fix": "Raise it to at least 12 px.", "src": "readability practice", "points": 5, "count": 3,
+             "pages": ["https://z.example/"], "sizes": ["phone"], "also": ["a11y"], "also_notes": ["Also an accessibility issue."],
+             "examples": [{"sel": "p.note", "text": "Fine print", "rect": [20, 300, 200, 14], "detail": "10 px", "page": "https://z.example/", "size": "phone", "screenshot": "home/full-phone.png"}]}
+        return dict({"site": "https://z.example/", "date": "2026-12-16", "score": 95, "band": "Strong", "findings": [f],
+                     "passed": [{"id": "x", "area": "Text", "title": "Lines of text are a readable length", "why": "", "fix": "", "src": "", "lens": "human", "severity": "low"}],
+                     "not_checked": [{"id": "y", "area": "Forms", "title": "Every field keeps its label", "reason": "no form on the page", "why": "", "fix": "", "src": "", "lens": "both", "severity": "medium"}],
+                     "person_checks": ["Visual order"], "limits": [], "pages": ["https://z.example/"], "sizes": ["phone", "tablet", "desktop"], "checks_run": 2, "checks_total": 3}, **kw)
+
+    def test_a_finding_becomes_a_card_with_the_problem_the_fix_the_impact_and_a_picture(self):
+        from zs_fix.review import measured_product
+        p = measured_product("ui", "User interface", self.audit(), lambda rel: "img/" + rel.replace("/", "-"))
+        it = p["items"][0]
+        self.assertEqual((it["title"], it["tier"], it["points"], it["actions"]), ("Some text is too small to read", "should", 5, []))
+        self.assertEqual(it["impact"], {"now": 95, "fixed": 100, "points": 5})
+        self.assertTrue(it["do"].startswith("raise it"))
+        self.assertIn("Also an accessibility issue.", it["note"])
+        crop = it["body"]["crops"][0]
+        self.assertEqual((crop["src"], crop["view"], crop["mark"]), ("img/home-full-phone.png", 390, [20, 300, 200, 14]))
+        self.assertLessEqual(crop["win"][0] + crop["win"][2], 390, "the window stays inside the picture")
+        statuses = {c["title"]: c["status"] for s in p["steps"] for c in s["checks"]}
+        self.assertEqual(statuses, {"Some text is too small to read": "warn", "Lines of text are a readable length": "pass", "Every field keeps its label": "skip"})
+        self.assertIn("1 check did not apply", " ".join(p["checked"]))
+
+    def test_a_safety_risk_from_the_audit_reaches_the_card_and_a_missing_picture_falls_back_to_words(self):
+        from zs_fix.review import measured_product
+        a = self.audit()
+        a["findings"][0].update(severity="high", points=10, risk={"kind": "safety", "warning": "Can trigger seizures."})
+        it = measured_product("ux", "User experience", a, lambda rel: "")["items"][0]
+        self.assertEqual((it["risk"]["label"], it["risk"]["warning"], it["tier"]), ("Safety risk", "Can trigger seizures.", "first"))
+        self.assertIsNone(it["body"])
+        self.assertEqual(it["examples"][0]["detail"], "10 px")
+
+    def test_the_page_builds_with_only_measured_audits_and_no_plan(self):
+        with tempfile.TemporaryDirectory() as cap, tempfile.TemporaryDirectory() as out:
+            os.makedirs(os.path.join(cap, "home"))
+            with open(os.path.join(cap, "home", "full-phone.png"), "wb") as f:
+                f.write(b"png")
+            from zs_fix.review import write
+            data = write(out, "z.example", None, None, ui=self.audit(capture=cap, palette={"colours": [{"hex": "#000000", "family": "neutral", "share": 1, "roles": ["background"]}],
+                                                                                            "neutral_share": 1, "accent_families": []},
+                                                                     opportunities=[{"id": "no-accent", "title": "Give the eye one place to land", "seen": "s", "idea": "i", "guide": "one-accent"}]))
+            self.assertTrue(os.path.exists(os.path.join(out, "img", "home-full-phone.png")))
+            with open(os.path.join(out, "index.html")) as f:
+                page = f.read()
+            for want in ("Some text is too small to read", "img/home-full-phone.png", "Give the eye one place to land", "#000000"):
+                self.assertIn(want, page)
+            self.assertEqual(data["products"][0]["key"], "ui")
+            self.assertEqual(os.path.exists(os.path.join(out, "img", "..", "..", "etc")), False)

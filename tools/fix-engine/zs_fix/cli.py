@@ -103,11 +103,29 @@ def main(argv=None):
     r.add_argument("--a11y", help="accessibility audit folder (audit.json)")
     r.add_argument("--preview", help="preview folder (default: next to the plan)")
     r.add_argument("--out", help="output folder (default: review/ next to the plan)")
+    rp = sub.add_parser("report", help="the audit page a customer reads, for audits that have no fix plan yet (UI, UX)")
+    rp.add_argument("--ui", help="UI audit folder (audit.json)")
+    rp.add_argument("--ux", help="UX audit folder (audit.json)")
+    rp.add_argument("--out", required=True, help="output folder")
     dd = sub.add_parser("decide")
     dd.add_argument("plan")
     dd.add_argument("decisions", help="the JSON the review page's Copy my decisions gives")
     args = ap.parse_args(argv)
 
+    if args.cmd == "report":
+        from .review import write
+        if not (args.ui or args.ux):
+            ap.error("give --ui and/or --ux")
+        if in_git(args.out if os.path.isdir(args.out) else os.path.dirname(os.path.abspath(args.out)) or "."):
+            ap.error("--out is inside a git checkout")
+        ui = _load(os.path.join(args.ui, "audit.json")) if args.ui else None
+        ux = _load(os.path.join(args.ux, "audit.json")) if args.ux else None
+        from urllib.parse import urlsplit
+        site = urlsplit((ui or ux)["site"]).hostname or (ui or ux)["site"]
+        data = write(args.out, site, None, None, ui=ui, ux=ux)
+        n = sum(len(p["items"]) for p in data["products"])
+        print(f"{site}: {len(data['products'])} audits, {n} changes -> {os.path.join(args.out, 'index.html')}", file=sys.stderr)
+        return 0
     if args.cmd == "plan":
         if not (args.sec or args.a11y):
             ap.error("give --sec and/or --a11y")

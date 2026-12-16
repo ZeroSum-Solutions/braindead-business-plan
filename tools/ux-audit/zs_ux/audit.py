@@ -4,7 +4,7 @@ import os
 import sys
 from datetime import date
 
-from .checks import CHECKS, NOT_MEASURED
+from .checks import CHECKS, NOT_MEASURED, PROBLEMS
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for p in (os.path.join(os.path.dirname(HERE), "capture"), os.path.join(os.path.dirname(HERE), "ui-audit")):
@@ -44,7 +44,7 @@ def run(cap, pages=None):
                 continue
             ran += 1
             hits += [dict(h, page=url, size=size, clip=m.get("clip")) for h in got]
-        base = {k: c[k] for k in ("id", "area", "title", "lens", "severity", "why", "fix", "src")}
+        base = dict({k: c[k] for k in ("id", "area", "title", "lens", "severity", "why", "fix", "src")}, problem=PROBLEMS[c["id"]])
         if not ran:
             not_checked.append(dict(base, reason="; ".join(sorted(set(why_not))[:2]) or "no page was captured at the size this check needs"))
         elif hits:

@@ -295,3 +295,31 @@ NOT_MEASURED = [
     "Movement that only happens after a click, a hover or a swipe",
     "Flashing in parts of the page below the first screen",
 ]
+
+# What each failing check is called when it is shown to an owner: the problem, in plain words.
+PROBLEMS = {
+    "flashing": "Something on the page flashes",
+    "big-layout-jumps": "The page jumps around as it loads",
+    "layout-jumps": "The page shifts as it loads",
+    "endless-motion": "Something on the page never stops moving",
+    "reduced-motion": "Visitors who ask for less motion still get it",
+    "slow-transitions": "Some responses are slow",
+    "layout-animated": "Animation pushes the page around",
+    "busy-arrival": "A lot moves at once when the page opens",
+    "sound-by-itself": "Sound plays by itself",
+    "loop-without-stop": "A looping video can't be paused",
+    "menu-opens": "The menu doesn't open",
+    "menu-button-named": "The menu button has no name",
+    "menu-says-open": "Software can't tell whether the menu is open",
+    "menu-escape": "Escape doesn't close the menu",
+    "action-works": "The main button doesn't work",
+    "back-works": "Back doesn't return the visitor to where they were",
+    "contact-findable": "A visitor can't find how to get in touch",
+    "contact-arrives": "The contact page offers no way to reach you",
+    "offer-findable": "A visitor can't find what you sell or how to get it",
+    "offer-next-step": "The offer page shows no next step",
+    "slow-to-respond": "The site is slow to answer a press",
+    "form-feedback": "A form accepts a wrong email without a word",
+    "notfound-status": "A wrong address is answered as if the page existed",
+    "notfound-helps": "The not-found page is a dead end",
+}

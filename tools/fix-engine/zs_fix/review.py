@@ -341,6 +341,79 @@ def a11y_product(audit, plan_acts, img, site=""):
     return p
 
 
+# --- audits that report measured checks (UI, UX): one builder for both ------------------------------------------
+MEASURED_TIER = {"high": "first", "medium": "should", "low": "nice"}
+VIEW_WIDTH = {"phone": 390, "tablet": 820, "desktop": 1440}
+LENS_WORDS = {"human": "Matters to visitors", "agent": "Matters to software and AI assistants", "both": "Matters to visitors and to software acting for them"}
+SHOT_CUT = 12000   # the capture cuts very long pages here: nothing below it is in the picture
+
+
+def _crop(example, asset):
+    """Where to look on the picture of the page: a window around the element, in the page's own pixels."""
+    rect, shot, size = example.get("rect"), example.get("screenshot"), example.get("size")
+    if not rect or not shot or size not in VIEW_WIDTH or rect[1] + rect[3] > SHOT_CUT or rect[2] <= 0 or rect[3] <= 0:
+        return None
+    src = asset(shot)
+    if not src:
+        return None
+    vw = VIEW_WIDTH[size]
+    w = min(vw, max(360 if size == "phone" else 640, rect[2] + 80))
+    h = min(460, max(200, rect[3] + 90))
+    x = max(0, min(vw - w, rect[0] + rect[2] / 2 - w / 2))
+    y = max(0, rect[1] + rect[3] / 2 - h / 2)
+    return {"src": src, "view": vw, "win": [round(x), round(y), round(w), round(h)], "mark": [round(v) for v in rect],
+            "label": f"{size.capitalize()}: {example.get('text') or example.get('detail', '')}"[:70], "detail": example.get("detail", "")}
+
+
+def measured_product(key, name, audit, asset):
+    """A product for the review page from an audit made of measured checks (tools/ui-audit, tools/ux-audit).
+    `asset(relative path in the capture) -> path the page can load`, or "" when the file is not there."""
+    items = []
+    for f in audit.get("findings", []):
+        where = f"{f['count']} place{'s' if f['count'] != 1 else ''} on {len(f['pages'])} page{'s' if len(f['pages']) != 1 else ''}, {' and '.join(f['sizes']) if len(f['sizes']) < 3 else 'every screen size'}"
+        notes = list(f.get("also_notes") or []) + [f"Based on: {f['src']}."]
+        problem = f.get("problem") or f["title"]
+        it = {"id": f"{key}-{f['id']}", "tier": MEASURED_TIER[f["severity"]], "kind": "design", "title": problem,
+              "why": f["why"], "pts": f"+{f['points']} {name.lower()}", "points": f["points"], "lose": problem[0].lower() + problem[1:],
+              "who": LENS_WORDS.get(f["lens"], ""), "where": where, "do": f["fix"][0].lower() + f["fix"][1:], "note": " ".join(notes), "actions": [],
+              "alt": None, "body": None, "examples": [{"where": f"{e['size']}, {e['page']}", "what": e.get("text", ""), "detail": e.get("detail", "")} for e in f.get("examples", [])[:6]]}
+        crops = [c for c in (_crop(e, asset) for e in f.get("examples", [])[:4]) if c]
+        clip = next((asset(e["clip"]) for e in f.get("examples", []) if e.get("clip")), "")
+        if crops:
+            it["body"] = {"type": "crops", "crops": crops}
+        elif clip:
+            it["body"] = {"type": "clip", "src": clip, "caption": "The page as it loaded and was scrolled"}
+        if f.get("risk"):
+            it["risk"] = f["risk"]
+        items.append(it)
+    good = [p["title"][0].lower() + p["title"][1:] for p in audit.get("passed", [])][:5]
+    n = len(audit.get("pages", []))
+    checked = [f"{audit.get('checks_run', 0)} of {audit.get('checks_total', 0)} checks on {n} page{'s' if n != 1 else ''}, at {', '.join(audit.get('sizes', []))} size"]
+    if audit.get("seen"):
+        s = audit["seen"]
+        checked.append(f"Watched in use: {s.get('animations', 0)} animations, {s.get('layout_jumps', 0)} layout jumps, {s.get('media_started', 0)} self-starting sounds or videos")
+    if audit.get("walkthrough"):
+        checked.append("Walked through like a visitor: the menu, the main button, getting in touch, finding what you offer, a form, a missing page")
+    if audit.get("not_checked"):
+        k = len(audit["not_checked"])
+        checked.append(f"{k} check{'s' if k != 1 else ''} did not apply or could not run; {'they are' if k != 1 else 'it is'} listed, not passed")
+    p = _product(key, name, audit.get("score"), items, good, checked, audit.get("site", ""), audit.get("date", ""))
+    areas = {}
+    for row, status in [(f, "fail" if f["severity"] == "high" else "warn") for f in audit.get("findings", [])] + [(x, "pass") for x in audit.get("passed", [])] \
+            + [(x, "skip") for x in audit.get("not_checked", [])]:
+        areas.setdefault(row["area"], []).append({"status": status, "title": row.get("problem") if status in ("fail", "warn") and row.get("problem") else row["title"],
+                                                   "detail": row.get("reason") or (row["why"] if status in ("fail", "warn") else "")})
+    p["steps"] = [{"title": area, "asks": "", "checks": rows, "status": _status_of(rows), "summary": _summary(rows, _status_of(rows))} for area, rows in areas.items()]
+    p["palette"] = audit.get("palette")
+    p["opportunities"] = audit.get("opportunities") or []
+    p["person_checks"] = audit.get("person_checks") or []
+    p["limits"] = audit.get("limits") or []
+    p["clips"] = [c for c in (asset(c) for c in audit.get("clips", [])) if c]
+    if audit.get("walkthrough"):
+        p["walk"] = audit["walkthrough"]
+    return p
+
+
 # --- step by step: every check and its result (the "Everything we checked" list) ---------------------------------
 SEC_STEPS = (  # (area, step title, what it asks)
     ("email", "Email: can someone send mail as you?", "SPF, DKIM and DMARC tell inboxes which mail is really from you."),
@@ -554,16 +627,22 @@ def _product(key, name, score, items, good, checked, site, date, incomplete=None
             "items": items, "site": site, "date": date}
 
 
-def build(site, plan, img, sec=None, a11y=None):
-    """sec: {"audit", "facts"}; a11y: the accessibility audit.json; img: plan preview file name -> page image path."""
+def build(site, plan, img, sec=None, a11y=None, ui=None, ux=None, asset=None):
+    """sec: {"audit", "facts"}; a11y: the accessibility audit.json; ui, ux: their audit.json; img: plan preview file
+    name -> page image path; asset: a file in the capture -> a path the page can load."""
     acts = (plan or {}).get("actions", [])
+    asset = asset or (lambda rel: "")
     products = []
+    if ui:
+        products.append(measured_product("ui", "User interface", ui, asset))
+    if ux:
+        products.append(measured_product("ux", "User experience", ux, asset))
     if sec:
         products.append(security_product(sec["audit"], sec.get("facts") or {}, acts))
     if a11y:
         products.append(a11y_product(a11y, acts, img, site))
-    return {"site": site, "plan": (plan or {}).get("plan_id", ""), "date": (sec or {}).get("audit", {}).get("date", ""),
-            "products": products}
+    date = (sec or {}).get("audit", {}).get("date", "") or (ui or {}).get("date", "") or (ux or {}).get("date", "")
+    return {"site": site, "plan": (plan or {}).get("plan_id", ""), "date": date, "products": products}
 
 
 def render(data):
@@ -574,9 +653,24 @@ def render(data):
     return page.replace("{{SITE}}", re.sub(r"[<>&\"']", "", data["site"])).replace("/*REVIEW_DATA*/null", blob)
 
 
-def write(out_dir, site, plan, preview_dir, sec=None, a11y=None):
+def write(out_dir, site, plan, preview_dir, sec=None, a11y=None, ui=None, ux=None):
     os.makedirs(os.path.join(out_dir, "img"), exist_ok=True)
     copied = {}
+
+    def asset_from(folder):
+        """Copy a screenshot or clip out of a capture folder into the page's own folder, once."""
+        root = os.path.realpath(folder)
+
+        def asset(rel):
+            src = os.path.realpath(os.path.join(root, rel or ""))
+            if not rel or os.path.commonpath([src, root]) != root or not os.path.isfile(src):
+                return ""
+            if src not in copied:
+                dest = re.sub(r"[^A-Za-z0-9._-]+", "-", os.path.relpath(src, root))
+                shutil.copyfile(src, os.path.join(out_dir, "img", dest))
+                copied[src] = f"img/{dest}"
+            return copied[src]
+        return asset
 
     def img(name):
         src = os.path.join(preview_dir or "", os.path.basename(name))
@@ -588,7 +682,8 @@ def write(out_dir, site, plan, preview_dir, sec=None, a11y=None):
             copied[name] = f"img/{dest}"
         return copied[name]
 
-    data = build(site, plan, img, sec, a11y)
+    cap = (ui or ux or {}).get("capture")
+    data = build(site, plan, img, sec, a11y, ui, ux, asset_from(cap) if cap else None)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(render(data))
     return data

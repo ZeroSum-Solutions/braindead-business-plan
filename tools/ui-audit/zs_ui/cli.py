@@ -5,7 +5,6 @@ import os
 import sys
 
 from . import audit as au
-from .report import markdown
 
 
 def main(argv=None):
@@ -14,7 +13,7 @@ def main(argv=None):
     a = sub.add_parser("audit", help="run the UI checks on a shared capture (one is made if a site address is given)")
     a.add_argument("target", help="a capture folder, or a site address to capture first")
     a.add_argument("--pages", nargs="*", default=[], help="more page addresses to capture with the site")
-    a.add_argument("--out", help="where to write audit.md and audit.json (default: the capture's ui folder)")
+    a.add_argument("--out", help="where to write audit.json (default: the capture's ui folder)")
     args = ap.parse_args(argv)
     from zs_capture import Capture, Missing, capture
     from zs_capture.capture import in_git
@@ -38,8 +37,7 @@ def main(argv=None):
     os.makedirs(out, mode=0o700, exist_ok=True)
     with open(os.path.join(out, "audit.json"), "w") as f:
         json.dump(result, f, indent=1, ensure_ascii=False)
-    with open(os.path.join(out, "audit.md"), "w") as f:
-        f.write(markdown(result))
     print(f"{result['site']}: {result['score']}/100 ({result['band']}), {len(result['findings'])} to fix, "
-          f"{len(result['not_checked'])} not checked -> {out}", file=sys.stderr)
+          f"{len(result['not_checked'])} not checked -> {out}/audit.json", file=sys.stderr)
+    print(f"the page a person reads: python3 -m zs_fix report --ui {out} --out {os.path.join(cap.folder, 'report')}   (from tools/fix-engine)", file=sys.stderr)
     return 0

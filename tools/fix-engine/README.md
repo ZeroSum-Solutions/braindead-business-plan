@@ -8,6 +8,7 @@ python3 -m zs_fix plan --sec <sec audit dir> --a11y <a11y audit dir> --out <evid
 python3 -m zs_fix preview plan.json          # live before/after screenshots -> preview/compare.html
 python3 -m zs_fix show plan.json             # the suggestions as the owner reads them
 python3 -m zs_fix review plan.json --sec <sec audit dir> --a11y <a11y audit dir>   # client review page -> review/index.html
+python3 -m zs_fix report --ui <ui audit dir> --ux <ux audit dir> --out <dir>   # the page for audits with no fix plan yet
 python3 -m zs_fix decide plan.json decisions.json                # the owner's choices from that page into the plan
 python3 -m zs_fix approve plan.json --ids a11y-contrast-0,sec-headers   # or --all [--not-visual-only]
 python3 -m zs_fix apply plan.json --site <site folder>
@@ -40,3 +41,9 @@ python3 -m zs_fix verify --before old/audit.json --after new/audit.json  # after
 - Plans, previews and review pages are written outside git (the evidence store).
 
 Tests: `python3 -m unittest discover -s tests`.
+- **UI and UX audits on the same page (`report`).** `measured_product` turns an audit made of measured checks into a
+  product: the score and its reason, the palette and design opportunities, the walkthrough table and the clips, every
+  check by area, what a person still has to look at, and a fix sprint card per finding with the problem in plain
+  words, a picture of the real page with the element marked (or the clip), the fix, the score impact, Fix / Ignore,
+  and the audit's own risk warning where it has one. Audit results are shown to people as this page, never as
+  markdown.
