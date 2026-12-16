@@ -146,3 +146,56 @@ class Decide(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FixOrIgnore(unittest.TestCase):
+    """The owner's two choices (Alex, 2026-12-16): Fix or Ignore, with the impact, and a warning before ignoring a
+    security, legal or safety item."""
+
+    def test_scored_security_and_accessibility_items_carry_a_risk_and_an_impact(self):
+        from zs_fix.review import impact_of, risk_of
+        sec = {"points": 15, "tier": "first", "why": "Anyone can send email as you."}
+        self.assertEqual(risk_of("sec", sec)["kind"], "security")
+        self.assertIn("Anyone can send email as you.", risk_of("sec", sec)["warning"])
+        a11y = risk_of("a11y", {"points": 4, "tier": "should"})
+        self.assertEqual((a11y["kind"], a11y["label"]), ("legal", "Legal risk"))
+        self.assertIn("not legal advice", a11y["warning"])
+        self.assertNotIn("compliant", a11y["warning"].lower())
+        self.assertIsNone(risk_of("a11y", {"points": 0, "tier": "nice"}), "a design choice carries no warning")
+        self.assertIsNone(risk_of("sec", {"points": 2, "tier": "nice"}))
+        self.assertEqual(risk_of("ui", {"points": 3, "tier": "first", "risk": {"kind": "safety", "warning": "x"}})["label"], "Safety risk")
+        self.assertEqual(impact_of(62, {"points": 6}), {"now": 62, "fixed": 68, "points": 6})
+        self.assertEqual(impact_of(97, {"points": 6})["fixed"], 100)
+        self.assertIsNone(impact_of(None, {"points": 6}))
+        self.assertIsNone(impact_of(62, {"points": 0}))
+
+    def plan(self):
+        return {"plan_id": "p1", "actions": [{"id": "a", "status": "proposed"}, {"id": "b", "status": "proposed"}, {"id": "c", "status": "proposed"}]}
+
+    def test_fix_and_ignore_go_into_the_plan(self):
+        p = self.plan()
+        got = decide(p, {"plan": "p1", "decisions": {"i": {"v": "fix", "actions": ["a"]}, "j": {"v": "ignore", "actions": ["b"]}}})
+        self.assertEqual(got, {"approved": 1, "rejected": 1})
+        self.assertEqual([a["status"] for a in p["actions"]], ["approved", "rejected", "proposed"])
+
+    def test_ignoring_a_risk_counts_only_once_confirmed_and_is_put_on_record(self):
+        p = self.plan()
+        got = decide(p, {"plan": "p1", "decisions": {"i": {"v": "ignore", "risk": "security", "actions": ["a"]},
+                                                      "j": {"v": "ignore", "risk": "legal", "ack": True, "actions": ["b"]},
+                                                      "k": {"v": "ignore", "risk": "made-up", "actions": ["c"]}}})
+        self.assertEqual(got, {"ignore_not_confirmed": 1, "rejected": 2})
+        a, b, c = p["actions"]
+        self.assertEqual(a["status"], "proposed", "no confirmation: nothing is decided")
+        self.assertEqual((b["status"], b["owner_ignored_risk"]), ("rejected", "legal"))
+        self.assertNotIn("owner_ignored_risk", c)
+        decide(p, {"plan": "p1", "decisions": {"j": {"v": "fix", "risk": "legal", "actions": ["b"]}}})
+        self.assertEqual(b["status"], "approved")
+        self.assertNotIn("owner_ignored_risk", b, "a later Fix clears the record")
+
+    def test_the_page_offers_fix_and_ignore_and_shows_the_warning_first(self):
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "zs_fix", "review-page.html")) as f:
+            page = f.read()
+        for want in ('data-a="fix"', 'data-a="ignore"', 'data-a="ignore-yes"', "Ignore anyway", "read this before you ignore it", "Impact: this fix takes your score"):
+            self.assertIn(want, page)
+        for gone in ('data-a="accept"', 'data-a="reject"', ">Reject<"):
+            self.assertNotIn(gone, page)
