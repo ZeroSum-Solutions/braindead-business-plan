@@ -1,10 +1,11 @@
 """The client review page (ZAB-218): for each product (security, accessibility) an audit view with one score and a
 plain reason for it, and a fix sprint where every change shows the problem on the real site next to the suggested
-fix, sorted Fix first / Should fix / Nice to have, with Accept, Reject or Redesign on each.
+fix, sorted Fix first / Should fix / Nice to have, with Fix or Ignore on each (and a way to ask for something else),
+the score with and without it, and a warning to confirm before ignoring a security, legal or safety item.
 
 build() turns the audits, the fix plan and its previews into page data; write() renders review-page.html with it
 and copies the screenshots. Decisions come back as JSON (the page's "Copy my decisions") and decide() writes them
-into plan.json: accept -> approved, reject -> rejected, redesign -> redesign with the owner's note.
+into plan.json: fix -> approved, ignore -> rejected, redesign -> redesign with the owner's note.
 Everything is written outside git, like the plan.
 """
 import json
@@ -497,9 +498,42 @@ def _sentence(parts):
     return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
 
 
+RISK_KINDS = ("security", "legal", "safety")
+RISK_LABEL = {"security": "Security risk", "legal": "Legal risk", "safety": "Safety risk"}
+A11Y_RISK = ("This fails the accessibility standard (WCAG 2.2 AA), so some visitors can't use this part of your site. Laws in many "
+             "places, such as the ADA in the United States, are enforced against failures like this. This is not legal advice.")
+
+
+def risk_of(key, item):
+    """What ignoring this item exposes the owner to, or None: {"kind", "label", "warning"}. Shown on the card, and the
+    owner must confirm it before an Ignore counts. Only scored problems in the top two tiers carry one; a design
+    choice or good practice never does. `safety` is for audits that find a danger to people (none yet)."""
+    if item.get("risk"):   # an audit may set its own
+        k = item["risk"].get("kind")
+        return dict(item["risk"], label=RISK_LABEL[k]) if k in RISK_KINDS else None
+    if not item.get("points") or item.get("tier") not in ("first", "should"):
+        return None
+    if key == "sec":
+        return {"kind": "security", "label": RISK_LABEL["security"],
+                "warning": "If you ignore this, the gap stays open. " + (item.get("why") or "").strip()}
+    if key == "a11y":
+        return {"kind": "legal", "label": RISK_LABEL["legal"], "warning": A11Y_RISK}
+    return None
+
+
+def impact_of(score, item):
+    """The score now, with this one fix, and the points it is worth. None when the item isn't scored."""
+    if score is None or not item.get("points"):
+        return None
+    return {"now": score, "fixed": min(100, score + item["points"]), "points": item["points"]}
+
+
 def _product(key, name, score, items, good, checked, site, date, incomplete=None):
     order = {"first": 0, "should": 1, "nice": 2}
     items.sort(key=lambda i: (order[i["tier"]], -i["points"]))
+    for i in items:
+        i["risk"] = risk_of(key, i)
+        i["impact"] = impact_of(score, i)
     if score is None:   # a check didn't run (ZAB-195): say why and what to do, never show a score
         inc = incomplete or {"why": "Part of the audit didn't run.", "fix": "Run the audit again."}
         return {"key": key, "name": name, "score": None, "band": "Incomplete",
@@ -569,7 +603,8 @@ def decide(plan, decisions):
         raise ValueError(f"these decisions are for plan {decisions.get('plan') or '(none)'}, not {plan['plan_id']}: "
                          "make the review page again from this plan and decide there")
     by_id = {a["id"]: a for a in plan.get("actions", [])}
-    status = {"accept": "approved", "reject": "rejected", "redesign": "redesign"}
+    # "fix" and "ignore" are the page's words; "accept" and "reject" are the same choices from pages made before
+    status = {"fix": "approved", "accept": "approved", "ignore": "rejected", "reject": "rejected", "redesign": "redesign"}
     counts = {}
     for item_id, d in (decisions.get("decisions") or {}).items():
         if not isinstance(d, dict):
@@ -577,11 +612,20 @@ def decide(plan, decisions):
         v = d.get("v")
         if v not in status or not isinstance(d.get("actions"), list):
             continue
+        risk = d.get("risk") if d.get("risk") in RISK_KINDS else None
+        if status[v] == "rejected" and risk and d.get("ack") is not True:
+            # an Ignore of a security, legal or safety item counts only once the owner has confirmed the warning
+            counts["ignore_not_confirmed"] = counts.get("ignore_not_confirmed", 0) + 1
+            continue
         for aid in d["actions"]:
             a = by_id.get(aid)
             if not a or a["status"] in ("applied",):
                 continue
             a["status"] = status[v]
+            if status[v] == "rejected" and risk:
+                a["owner_ignored_risk"] = risk   # on record: the owner saw the warning and chose to leave it
+            else:
+                a.pop("owner_ignored_risk", None)
             note = " ".join(x for x in (d.get("alt") or "", d.get("note") or "") if x).strip()
             if note:
                 a["owner_note"] = note[:1000]

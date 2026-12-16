@@ -32,9 +32,11 @@ python3 -m zs_fix verify --before old/audit.json --after new/audit.json  # after
   score, a plain reason built from what works and what loses points, what we checked, hidden pages listed) and a fix
   sprint: every change shows the problem on the real site next to the suggested fix (a 640x240 shot of the element
   in its surroundings; changes nobody sees get a drawn now/suggested panel), sorted **Fix first / Should fix / Nice
-  to have** with the points it's worth, and **Accept / Reject / Redesign** (owner steps: "I'll do this" / "I need
-  help"). The page keeps choices in the browser; "Send my decisions" gives JSON for `decide`, which sets each action
-  to approved, rejected or redesign (with the owner's note). `apply` only ever touches approved actions.
+  to have** with the points it's worth, and **Fix / Ignore** (owner steps: "I'll do this"; a third link asks for a
+  different fix or help). Each card shows the score with and without the fix. Ignoring a scored security or
+  accessibility item shows a warning first (security risk, legal risk; `safety` is reserved for audits that find a
+  danger to people) and counts only after the owner confirms it; `decide` records it on the action. The page keeps choices in the browser; "Send my decisions" gives JSON for `decide`, which sets each action
+  to approved (fix), rejected (ignore) or redesign (with the owner's note). `apply` only ever touches approved actions.
 - Plans, previews and review pages are written outside git (the evidence store).
 
 Tests: `python3 -m unittest discover -s tests`.
