@@ -21,14 +21,18 @@ def run(cap, pages=None):
     ensure(cap, "ux", pages)
     pages = pages or list(cap.pages)
     logs = {(u, s): cap.read(u, s, "motion") for u in pages for s in SIZES}
+    entry = cap.data["site"]
+    walks = {s: cap.read(entry, s, "journeys") for s in SIZES}
     findings, passed, not_checked = [], [], []
     for c in CHECKS:
         hits, ran, why_not = [], 0, []
         for (url, size), m in logs.items():
-            if size not in c["sizes"]:
+            if size not in c["sizes"] or (c.get("data") == "journeys" and url != entry):
                 continue
             try:
-                if c.get("needs_clip"):
+                if c.get("data") == "journeys":
+                    got = c["fn"](walks[size])
+                elif c.get("needs_clip"):
                     got = c["fn"](m, cap.path(m["clip"]) if m.get("clip") else None)
                 else:
                     got = c["fn"](m)
@@ -58,7 +62,9 @@ def run(cap, pages=None):
     watched = sum(m.get("watched_ms", 0) for m in logs.values()) / 1000
     return {"site": cap.data["site"], "date": date.today().isoformat(), "score": score, "band": band(score), "findings": findings, "passed": passed,
             "not_checked": not_checked, "person_checks": list(NOT_MEASURED), "pages": pages, "sizes": list(SIZES), "capture": cap.folder, "clips": clips,
-            "limits": [f"Each page was watched for about {watched / max(1, len(logs)):.0f} seconds while it loaded and was scrolled; nothing was clicked"],
+            "limits": [f"Each page was watched for about {watched / max(1, len(logs)):.0f} seconds while it loaded and was scrolled",
+                       f"The walkthrough started from {entry} and went one or two presses deep; nothing was sent, bought or booked"],
+            "walkthrough": {s: [{k: j.get(k) for k in ("id", "applies", "ok", "ms", "detail", "url", "error")} for j in walks[s].get("journeys", [])] for s in SIZES},
             "seen": {"animations": sum(len(m.get("animations", [])) for m in logs.values()), "layout_jumps": sum(len(m.get("shifts", [])) for m in logs.values()),
                      "media_started": sum(len(m.get("media_started", [])) for m in logs.values())},
             "checks_run": len(findings) + len(passed), "checks_total": len(CHECKS)}

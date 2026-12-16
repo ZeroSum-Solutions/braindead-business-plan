@@ -12,12 +12,16 @@
 //                ffmpeg is given), every animation that ran (what moved, how long, how many times, which
 //                properties), every layout jump, every sound or video that started by itself, and how many
 //                animations still ran for a visitor who asked for reduced motion (one extra load, first size only)
+//   journeys     the entry page only: the site walked the way a visitor would (open the menu, press the main button,
+//                go back, find the way to get in touch and to buy or book, try a wrong email in a form, ask for a
+//                page that does not exist). See journeys.mjs. Nothing is sent, bought or booked.
 // Read-only: nothing but GET and HEAD leaves the browser, popups are closed, and all traffic goes through the
 // public-only proxy. Files are written under `out`; prints {pages: [...], stats} as the last line of stdout.
 import puppeteer from "puppeteer-core";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { closePopups, readOnly } from "./readonly.mjs";
+import { walk } from "./journeys.mjs";
 
 const job = JSON.parse(readFileSync(0, "utf8"));
 const want = new Set(job.collect || []);
@@ -231,6 +235,21 @@ async function reducedMotion(url, name, size) {
   } catch (e) { return { error: String(e && e.message || e).slice(0, 200) }; } finally { try { await page.close(); } catch {} }
 }
 
+// A fresh read-only page at one screen size, for the journeys.
+async function journeyPage(size) {
+  const page = await browser.newPage();
+  await readOnly(page, blocked);
+  await page.evaluateOnNewDocument(() => {
+    for (const k of ["RTCPeerConnection", "webkitRTCPeerConnection", "RTCDataChannel"]) { try { delete window[k]; window[k] = undefined; } catch {} }
+  });
+  const phone = size[0] <= 480;
+  await page.setViewport({ width: size[0], height: size[1], isMobile: phone, hasTouch: size[0] <= 1024, deviceScaleFactor: phone ? 2 : 1 });
+  if (phone) await page.setUserAgent(PHONE_UA);
+  page.on("dialog", d => d.dismiss().catch(() => {}));
+  stats.page_loads++;
+  return page;
+}
+
 const pages = [];
 try {
   for (const url of job.pages) {
@@ -242,6 +261,13 @@ try {
       const reduced = await reducedMotion(url, name, size);
       const file = join(job.out, views[0].motion);
       writeFileSync(file, JSON.stringify(Object.assign(JSON.parse(readFileSync(file, "utf8")), { reduced })));
+    }
+    if (want.has("journeys") && url === job.entry) {
+      for (const v of views) {
+        if (v.error) continue;
+        const res = await walk(journeyPage, v.final_url || url, v.viewport, v.size);
+        v.journeys = save0(join(job.out, job.slugs[url]), job.slugs[url], `journeys-${v.viewport}.json`, JSON.stringify(res));
+      }
     }
     pages.push({ url, views });
   }

@@ -34,7 +34,7 @@ def run(check_id, m, *a):
 class Checks(unittest.TestCase):
     def test_a_calm_page_passes_everything_that_can_run(self):
         for c in ck.CHECKS:
-            if not c.get("needs_clip"):
+            if not c.get("needs_clip") and c.get("data") != "journeys":
                 self.assertEqual(c["fn"](log()), [], c["id"])
 
     def test_layout_jumps_have_two_levels_and_never_count_twice(self):
@@ -91,7 +91,63 @@ class Checks(unittest.TestCase):
         self.assertEqual(next(c for c in ck.CHECKS if c["id"] == "flashing")["risk"]["kind"], "safety")
 
 
-def browser(logs):
+def walk(**over):
+    base = {"menu": {"applies": True, "ok": True, "ms": 110, "toggle": {"name": "Menu", "sel": "header > button", "hasName": True, "expanded": "false"}, "says_open": True, "escape_closes": True, "detail": "opens 5 more links"},
+            "action": {"applies": True, "ok": True, "ms": 240, "button": {"name": "See the mugs", "sel": "main > a"}, "outcome": "new-page", "url": A + "shop", "status": 200, "detail": "opens the shop"},
+            "back": {"applies": True, "ok": True, "detail": "Back returns to the page"},
+            "contact": {"applies": True, "ok": True, "ms": 130, "steps": 1, "link": {"name": "Contact", "href": A + "contact", "where": "menu", "external": False}, "url": A + "contact", "there": {"form": True}, "detail": "in the menu"},
+            "offer": {"applies": True, "ok": True, "ms": 120, "steps": 1, "link": {"name": "Shop", "href": A + "shop", "where": "menu", "external": False}, "url": A + "shop", "there": {"prices": 12, "next_steps": ["Add to cart"]}, "detail": "in the menu"},
+            "form": {"applies": True, "ok": True, "field": {"sel": "form > input"}, "told_while_typing": True, "detail": "says the email is wrong"},
+            "notfound": {"applies": True, "ok": True, "status": 404, "says_so": True, "way_back": True, "detail": "says the page is missing"}}
+    for k, v in over.items():
+        base[k] = dict(base[k], **v) if isinstance(v, dict) else v
+    return {"viewport": "phone", "entry": A, "journeys": [dict(v, id=k) for k, v in base.items() if v is not None]}
+
+
+GOOD_WALK = walk()
+
+
+def jrun(check_id, w):
+    return next(c for c in ck.CHECKS if c["id"] == check_id)["fn"](w)
+
+
+class Journeys(unittest.TestCase):
+    def test_a_site_that_works_passes_every_walkthrough_check(self):
+        for c in ck.JOURNEY_CHECKS:
+            self.assertEqual(c["fn"](GOOD_WALK), [], c["id"])
+
+    def test_each_journey_fails_its_own_check(self):
+        cases = {"menu-opens": walk(menu={"ok": False, "detail": "pressing Menu showed no new links"}),
+                 "menu-button-named": walk(menu={"toggle": {"name": "", "sel": "header > button", "hasName": False, "expanded": "false"}}),
+                 "menu-says-open": walk(menu={"says_open": False}), "menu-escape": walk(menu={"escape_closes": False}),
+                 "action-works": walk(action={"ok": False, "outcome": "nothing", "detail": "pressing it did nothing a visitor could see"}),
+                 "back-works": walk(back={"ok": False, "detail": "Back returns to a blank page"}),
+                 "contact-findable": walk(contact={"ok": False, "url": None, "detail": "no link for it was found"}),
+                 "contact-arrives": walk(contact={"there": {}}), "offer-findable": walk(offer={"ok": None, "url": None, "detail": "no link for it was found"}),
+                 "offer-next-step": walk(offer={"there": {"prices": 3, "next_steps": []}}), "slow-to-respond": walk(action={"ms": 2400}),
+                 "form-feedback": walk(form={"ok": False, "detail": "a wrong email is accepted without a word"}),
+                 "notfound-status": walk(notfound={"status": 200, "ok": False, "detail": "a wrong address answers 200"}),
+                 "notfound-helps": walk(notfound={"ok": False, "way_back": False, "detail": "offers no link back"})}
+        self.assertEqual(set(cases), {c["id"] for c in ck.JOURNEY_CHECKS}, "every walkthrough check has a failing case")
+        for cid, w in cases.items():
+            self.assertTrue(jrun(cid, w), cid)
+
+    def test_what_does_not_apply_or_did_not_run_is_never_passed(self):
+        for cid, w in (("menu-opens", walk(menu={"applies": False, "detail": "the menu is already showing (13 links)"})),
+                       ("form-feedback", walk(form={"applies": False, "detail": "no form that asks for an email was found"})),
+                       ("action-works", walk(action={"applies": None, "error": "Navigation timeout"})), ("contact-findable", walk(contact=None)),
+                       ("menu-escape", walk(menu={"ok": False})), ("notfound-helps", walk(notfound={"status": 200, "ok": False}))):
+            with self.assertRaises(LookupError, msg=cid):
+                jrun(cid, w)
+
+    def test_an_external_contact_link_counts_as_found_but_its_page_is_not_judged(self):
+        w = walk(contact={"link": {"name": "Book a call", "href": "https://cal.com/z", "where": "menu", "external": True}, "url": None, "there": None})
+        self.assertEqual(jrun("contact-findable", w), [])
+        with self.assertRaises(LookupError):
+            jrun("contact-arrives", w)
+
+
+def browser(logs, walks=None):
     def br(job):
         pages = []
         for url in job["pages"]:
@@ -100,10 +156,10 @@ def browser(logs):
             views = []
             for name, size in job["viewports"].items():
                 v = {"viewport": name, "size": size, "requested": url, "final_url": url, "status": 200, "timing": {"ttfb": 1}}
-                for need in ("rendered", "layout", "motion"):
+                for need in ("rendered", "layout", "motion", "journeys"):
                     rel = f"{job['slugs'][url]}/{need}-{name}.{'html' if need == 'rendered' else 'json'}"
                     with open(os.path.join(job["out"], rel), "w") as f:
-                        f.write("<html></html>" if need == "rendered" else json.dumps(logs[name] if need == "motion" else {"elements": []}))
+                        f.write("<html></html>" if need == "rendered" else json.dumps(logs[name] if need == "motion" else (walks or {}).get(name, GOOD_WALK) if need == "journeys" else {"elements": []}))
                     v[need] = rel
                 views.append(v)
             pages.append({"url": url, "views": views})
@@ -119,6 +175,8 @@ class Audit(unittest.TestCase):
     def test_no_clip_means_flashing_is_not_checked_never_passed(self):
         a = self.audit({"phone": log(), "desktop": log()})
         self.assertEqual([n["id"] for n in a["not_checked"]], ["flashing"])
+        self.assertEqual(a["checks_run"], len(ck.CHECKS) - 1)
+        self.assertEqual([j["id"] for j in a["walkthrough"]["phone"]], ["menu", "action", "back", "contact", "offer", "form", "notfound"])
         self.assertNotIn("flashing", [p["id"] for p in a["passed"]])
         self.assertEqual(a["score"], 100)
         self.assertIn("Not checked: Nothing on the page flashes (no clip of this page was recorded)", markdown(a, "UX"))
@@ -130,8 +188,8 @@ class Audit(unittest.TestCase):
         self.assertEqual(a["score"], 100 - 10 - 5 - 5)
         self.assertEqual(a["findings"][1]["also"], ["a11y"])
         self.assertEqual(a["findings"][0]["sizes"], ["phone"])
-        self.assertIn("nothing was clicked", a["limits"][0])
-        self.assertTrue(any("walked through step by step" in x for x in a["person_checks"]))
+        self.assertIn("nothing was sent, bought or booked", a["limits"][1])
+        self.assertTrue(any("never send anything on a live site" in x for x in a["person_checks"]))
 
     def test_a_capture_without_motion_is_refused(self):
         with tempfile.TemporaryDirectory() as out:
