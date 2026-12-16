@@ -31,8 +31,11 @@ closePopups(browser);
 
 // Runs in the page. What is on screen and how it is styled, in page coordinates. No judgement here: audits judge.
 function measure(MAX) {
+  // On screen for a visitor: it has a box, and neither it nor anything above it is hidden. checkVisibility also
+  // catches content the browser skips, such as the inside of a closed <details> menu.
   const vis = el => { const s = getComputedStyle(el); const r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none" && +s.opacity > 0.01; };
+    if (!(r.width > 0 && r.height > 0) || s.visibility === "hidden" || s.display === "none" || +s.opacity <= 0.01) return false;
+    return el.checkVisibility ? el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true, contentVisibilityAuto: true }) : true; };
   const rgba = c => { const m = c.match(/[\d.]+/g) || []; return [+m[0] || 0, +m[1] || 0, +m[2] || 0, m.length > 3 ? +m[3] : 1]; };
   const background = el => {   // the first solid colour behind the element; a picture or gradient is reported as such
     for (let e = el; e; e = e.parentElement) {
@@ -46,6 +49,7 @@ function measure(MAX) {
   const path = el => { const out = [];
     for (let e = el; e && e.nodeType === 1 && out.length < 5; e = e.parentElement) {
       if (e.id && /^[A-Za-z][\w-]*$/.test(e.id)) { out.unshift("#" + e.id); break; }
+      if (e === document.body || e === document.documentElement) { out.unshift(e.tagName.toLowerCase()); break; }
       const cls = [...e.classList].filter(c => /^[A-Za-z_][\w-]*$/.test(c)).slice(0, 2).map(c => "." + c).join("");
       const same = e.parentElement ? [...e.parentElement.children].filter(x => x.tagName === e.tagName) : [];
       out.unshift(e.tagName.toLowerCase() + cls + (same.length > 1 ? `:nth-of-type(${same.indexOf(e) + 1})` : ""));
