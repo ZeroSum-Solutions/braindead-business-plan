@@ -45,6 +45,17 @@ def markdown(a, name="UI"):
         areas.setdefault(row["area"], []).append((row, status))
     for area, rows in areas.items():
         out += [f"**{area}**", ""] + [f"- {status}: {row['title']}" + (f" ({row['reason']})" if status == "Not checked" else "") for row, status in rows] + [""]
+    if a.get("palette"):
+        p = a["palette"]
+        out += ["## The colours this site uses", "", f"Measured from the styles of {p['page']} at desktop size (photographs are left out: they are content, not palette).", ""]
+        out += [f"- `{c['hex']}` {c['family']}, {c['share'] * 100:.0f}% of the measured area, used for {', '.join(c['roles'])}" for c in p["colours"][:8] if c["share"] >= 0.005 or c["family"] != "neutral"]
+        acc = ", ".join(p["accent_families"]) or "none"
+        out += ["", f"Neutrals cover {p['neutral_share'] * 100:.0f}% of it. Accent colour families: {acc}.", ""]
+    if a.get("opportunities"):
+        out += ["## Design opportunities (not scored)", "", "Ideas, not faults. They cost no points, and a designer decides. Each names its entry in the colour guide.", ""]
+        for o in a["opportunities"]:
+            out += [f"- **{o['title']}.** {o['seen']} {o['idea']} *(colour guide: {o['guide']})*"]
+        out += [""]
     out += ["## What a person still has to look at", "", "These can't be decided by measurement. They are not scored and not passed:", ""]
     out += [f"- {x}" for x in a["person_checks"]] + [""]
     if a.get("limits"):

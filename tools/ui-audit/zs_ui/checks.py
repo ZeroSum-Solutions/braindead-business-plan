@@ -17,9 +17,11 @@ Nielsen's heuristics for consistency and recognition. Each row names its source 
 import re
 from urllib.parse import urlsplit
 
+from . import colour
+
 PHONE, TABLET, DESKTOP = "phone", "tablet", "desktop"
 ALL = (PHONE, TABLET, DESKTOP)
-VAGUE = re.compile(r"^(click here|here|learn more|read more|more|more info|details|submit|go|link|this|see more|view more|continue|ok)$", re.I)
+VAGUE = re.compile(r"^(click here|here|learn more|read more|more|more info|details|this|see more|view more)$", re.I)
 INTERACTIVE = ("link", "button", "field")
 
 
@@ -51,8 +53,14 @@ def _hit(e, detail=""):
     return {"sel": e.get("sel", ""), "text": (e.get("text") or "")[:80], "rect": e.get("rect"), "detail": detail}
 
 
+def _all(l):
+    """Everything measured except what the site itself marks as decoration (hidden from assistive technology):
+    a product mock-up drawn in HTML is an illustration, and its tiny labels are not text anyone has to read."""
+    return [e for e in l.get("elements", []) if not e.get("decor")]
+
+
 def _els(l, *kinds):
-    return [e for e in l.get("elements", []) if e["kind"] in kinds]
+    return [e for e in _all(l) if e["kind"] in kinds]
 
 
 def _body_text(l, min_chars=80):
@@ -94,7 +102,7 @@ def sideways_scroll(l):
     over = l["doc"]["width"] - l["viewport"][0]
     if over <= 1:
         return []
-    wide = sorted((e for e in l.get("elements", []) if e["rect"][0] + e["rect"][2] > l["viewport"][0] + 1 and e["rect"][2] <= l["doc"]["width"]),
+    wide = sorted((e for e in _all(l) if e["rect"][0] + e["rect"][2] > l["viewport"][0] + 1 and e["rect"][2] <= l["doc"]["width"]),
                   key=lambda e: -(e["rect"][0] + e["rect"][2]))[:5]
     return [_hit(e, f"sticks out {e['rect'][0] + e['rect'][2] - l['viewport'][0]} px past the screen edge") for e in wide] or \
         [{"sel": "body", "text": "", "rect": None, "detail": f"the page is {over} px wider than the screen"}]
@@ -117,7 +125,7 @@ def no_heading_first_screen(l):
 
 
 def no_action_first_screen(l):
-    return [] if any(_first_screen(l, e, 0.8) for e in l.get("elements", []) if _button_like(e) and e.get("in") != "nav") else \
+    return [] if any(_first_screen(l, e, 0.8) for e in _all(l) if _button_like(e) and e.get("in") != "nav") else \
         [{"sel": "body", "text": "", "rect": None, "detail": "no button or button-styled link is visible before scrolling"}]
 
 
@@ -202,11 +210,11 @@ def too_many_colours(l):
 # --- consistency -------------------------------------------------------------------------------------------------
 def button_styles(l):
     sigs = {}
-    for e in l.get("elements", []):
+    for e in _all(l):
         if _button_like(e) and e.get("in") != "nav":
             s = e["style"]
             sigs.setdefault((s.get("ownbg") or "none", s.get("radius"), s.get("family"), str(s.get("weight")), bool(s.get("border"))), []).append(e)
-    if len(sigs) <= 3:
+    if len(sigs) <= 4:
         return []
     return [_hit(v[0], f"one of {len(sigs)} different button looks ({len(v)} like this)") for v in sorted(sigs.values(), key=len)[:5]]
 
@@ -214,7 +222,7 @@ def button_styles(l):
 def links_look_like_text(l):
     body = {(e["style"]["color"]) for e in _body_text(l, 40)}
     return [_hit(e, "same colour as the text around it and not underlined") for e in _els(l, "link")
-            if e.get("in") == "body" and e.get("text") and not _button_like(e) and e["style"]["color"] in body
+            if e.get("inline") and e.get("text") and not _button_like(e) and e["style"]["color"] in body
             and "underline" not in (e["style"].get("decoration") or "")]
 
 
@@ -256,7 +264,9 @@ def same_words_different_places(l):
 
 # --- touch -------------------------------------------------------------------------------------------------------
 def _tap_targets(l):
-    for e in l.get("elements", []):
+    for e in _all(l):
+        if e.get("inline"):
+            continue   # a link inside a sentence is exempt from the target-size rule (WCAG 2.5.8, inline)
         if e["kind"] in ("button", "field") or (e["kind"] == "link" and (e.get("in") in ("nav", "footer") or _button_like(e))):
             if e["kind"] == "field" and e.get("type") in ("hidden",):
                 continue
@@ -351,9 +361,9 @@ def stretched_images(l):
 
 
 def blurry_images(l):
-    dpr = 2 if l["viewport"][0] <= 480 else 1
-    return [_hit(e, f"a {e['natural'][0]} px wide picture shown {e['rect'][2]} px wide" + (" on a sharp phone screen" if dpr == 2 else ""))
-            for e in _imgs(l) if e["rect"][2] >= 120 and e["natural"][0] * 1.15 < e["rect"][2] * (1.5 if dpr == 2 else 1) and ".svg" not in (e.get("src") or "")]
+    # Stretched beyond its own pixels: soft on any screen. (Sharper-than-needed files for phones are a nice-to-have, not checked.)
+    return [_hit(e, f"a {e['natural'][0]} px wide picture stretched to {e['rect'][2]} px wide")
+            for e in _imgs(l) if e["rect"][2] >= 120 and e["natural"][0] * 1.15 < e["rect"][2] and ".svg" not in (e.get("src") or "")]
 
 
 def heavy_images(l):
@@ -411,6 +421,12 @@ CHECKS = [
       why="People scan headings to find their place, and software reads them as the page's outline.", fix="One main heading, with smaller ones under it in order."),
     C(id="low-contrast", area="Colour", title="Text stands out from its background", lens="human", severity="high", sizes=(PHONE, DESKTOP), also=["a11y"], fn=low_contrast, src="WCAG 2.2 1.4.3",
       why="Pale text on a pale background can't be read in sunlight, or at all by many people.", fix="Darken the text or change the background until it passes."),
+    C(id="button-blends-in", area="Colour", title="Buttons stand out from what is behind them", lens="human", severity="medium", sizes=(PHONE, DESKTOP), also=["a11y"], fn=colour.buttons_blend_in, src="WCAG 2.2 1.4.11 (colour guide: non-text-contrast)",
+      why="A button the same shade as its background doesn't look like something to press.", fix="Darken or lighten the fill, or give the button a visible border."),
+    C(id="alike-to-colour-blind", area="Colour", title="Colours that mean different things look different to everyone", lens="human", severity="low", sizes=(DESKTOP,), also=["a11y"], fn=colour.alike_to_colour_blind, src="WCAG 2.1 1.4.1; Viénot, Brettel & Mollon 1999 simulation (colour guide: colour-blind-simulation)",
+      why="Two colours the site uses to tell things apart look the same to red-blind or green-blind visitors.", fix="Make them differ in lightness as well as hue, or add a label or icon."),
+    C(id="competing-accents", area="Colour", title="A few accent colours, not many", lens="human", severity="low", sizes=(DESKTOP,), also=[], fn=colour.competing_accents, src="colour guide: one-accent (Mish craft/color.md)",
+      why="With four or more accent colours none of them says \"this is the thing to press\".", fix="Keep one accent for actions and demote the others."),
     C(id="too-many-colours", area="Consistency", title="A small set of text colours", lens="human", severity="low", sizes=(DESKTOP,), also=[], fn=too_many_colours, src="Nielsen 4, 8",
       why="When every block has its own colour, colour stops meaning anything.", fix="Keep to a few text colours with clear jobs."),
     C(id="button-styles", area="Consistency", title="Buttons look like one family", lens="human", severity="medium", sizes=(DESKTOP,), also=[], fn=button_styles, src="Nielsen 4",
@@ -459,6 +475,9 @@ CHECKS = [
 
 # What the measurements can't decide. The report lists these as "a person checks", never as passed.
 NOT_MEASURED = [
+    "Whether the colours look good together: the audit reports the palette and ideas, a designer decides",
+    "Colours inside photographs and video, and how they sit with the palette",
+    "The site in dark mode",
     "Visual order: whether the eye lands on the most important thing first",
     "Whether the pictures and the look fit the business",
     "Text set on top of pictures or gradients (contrast can't be measured from the page's styles)",

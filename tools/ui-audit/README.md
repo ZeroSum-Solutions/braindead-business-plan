@@ -11,7 +11,7 @@ python3 -m zs_ui audit <capture folder>                                         
 - **Two readers.** Every check says who it matters to: visitors (`human`), software and agents (`agent`), or
   both. This audit is mostly the human view; the agent view covers whether controls have names, whether labels
   say what they do, and whether the page's outline and language can be read.
-- **38 measured checks** in ten areas: screen sizes, the first screen, text, colour, consistency, finding your way,
+- **41 measured checks** in ten areas: screen sizes, the first screen, text, colour, consistency, finding your way,
   touch, forms, pictures, motion and sound. Each runs at the screen sizes it applies to (phone 390 px, tablet
   820 px, desktop 1440 px). Each names its source (`src` in `zs_ui/checks.py`): WCAG 2.2 criteria, platform
   guidance, readability practice, Nielsen's heuristics.
@@ -28,6 +28,16 @@ python3 -m zs_ui audit <capture folder>                                         
   - What measurement cannot decide is listed under "What a person still has to look at": visual order, whether
     the look fits the business, text on pictures, states behind a click or hover, form errors, animation, and
     how it feels on a slow connection. These are not scored and not passed.
+- **Colour.** The report shows the palette the site was designed with (from its styles, weighted by area;
+  photographs left out), and scores three things anyone can verify: a button that doesn't stand out from its
+  background, accent colours that look the same to colour-blind visitors, and too many accent colours. Then
+  **design opportunities**: ideas from `colour-guide.md` (one accent, 60-30-10, an unexpected pop of colour,
+  softening pure black and white). Opportunities are judgement: they cost no points and a designer decides.
+- **Checked against the picture.** A low-contrast finding from the styles is confirmed on the screenshot (needs
+  `ffmpeg`): cleared when the picture shows enough contrast (text over a photo or a layer), set aside when the text
+  was not drawn there at capture time, and otherwise kept with what the picture showed.
+- **Decoration is left out.** Content the site hides from assistive technology (`aria-hidden`), such as a product
+  mock-up drawn in HTML, is an illustration: its labels are not judged as text.
 - **Not built yet:** the judged review of the screenshots (visual order, fit, the heuristics that need a
   person's eye), the states behind clicks and hovers, and this audit's page in the fix sprint review.
 

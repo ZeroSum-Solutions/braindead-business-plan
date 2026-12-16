@@ -102,6 +102,10 @@ function measure(MAX) {
     if (t === "FORM") return "form";
     if (t === "IFRAME") return "frame";
     return ownText(el).length >= 2 ? "text" : ""; };
+  // What a control is called when it has no words of its own: its label, or the picture inside it.
+  const inner = el => { const i = el.querySelector && el.querySelector("img[alt]:not([alt='']), svg[aria-label], svg title, [aria-label]");
+    return i ? (i.getAttribute("alt") || i.getAttribute("aria-label") || i.textContent || "") : ""; };
+  const labelled = el => { const id = el.getAttribute("aria-labelledby"); const t = id && document.getElementById(id.split(" ")[0]); return t ? t.textContent : ""; };
   const labelOf = el => (el.labels && el.labels[0] && el.labels[0].textContent.trim()) || el.getAttribute("aria-label")
     || (el.getAttribute("aria-labelledby") && (document.getElementById(el.getAttribute("aria-labelledby").split(" ")[0]) || {}).textContent) || "";
   const els = [], fixed = [];
@@ -118,7 +122,9 @@ function measure(MAX) {
     const r = el.getBoundingClientRect();
     const e = { kind, tag: el.tagName.toLowerCase(), sel: path(el),
       rect: [Math.round(r.left + scrollX), Math.round(r.top + scrollY), Math.round(r.width), Math.round(r.height)],
-      text: (kind === "text" ? ownText(el) : (el.innerText || el.value || el.alt || el.getAttribute("aria-label") || "")).replace(/\s+/g, " ").trim().slice(0, 160),
+      text: (kind === "text" ? ownText(el) : (el.innerText || el.value || el.alt || el.getAttribute("aria-label") || labelled(el) || el.title || inner(el) || "")).replace(/\s+/g, " ").trim().slice(0, 160),
+      // Declared decorative by the site itself (hidden from assistive technology): an illustration, not content.
+      decor: !!el.closest('[aria-hidden="true"]'),
       chars: (el.innerText || "").replace(/\s+/g, " ").trim().length,
       style: { size: parseFloat(s.fontSize), family: s.fontFamily.split(",")[0].replace(/["']/g, "").trim(), weight: s.fontWeight,
                line: s.lineHeight === "normal" ? null : parseFloat(s.lineHeight), color: s.color, bg: background(el), align: s.textAlign,
@@ -126,7 +132,9 @@ function measure(MAX) {
                ownbg: rgba(s.backgroundColor)[3] > 0 ? s.backgroundColor : "", pad: [s.paddingTop, s.paddingRight].map(parseFloat),
                decoration: s.textDecorationLine, cursor: s.cursor } };
     if (kind === "heading") e.level = +el.tagName[1];
-    if (kind === "link") { e.href = el.href; e.external = el.host !== location.host; e.in = el.closest("nav,header,[role=navigation]") ? "nav" : el.closest("footer") ? "footer" : "body"; }
+    if (kind === "link") { e.href = el.href; e.external = el.host !== location.host;
+      e.inline = !!(el.parentElement && ownText(el.parentElement).length > 12 && getComputedStyle(el).display.startsWith("inline"));   // a link inside a sentence
+      e.in = el.closest("nav,header,[role=navigation]") ? "nav" : el.closest("footer") ? "footer" : "body"; }
     if (kind === "button") e.in = el.closest("nav,header") ? "nav" : el.closest("form") ? "form" : el.closest("footer") ? "footer" : "body";
     if (kind === "field") Object.assign(e, { type: el.type || el.tagName.toLowerCase(), name: el.name || "", autocomplete: el.getAttribute("autocomplete") || "",
       label: (labelOf(el) || "").trim().slice(0, 80), placeholder: el.placeholder || "", required: !!el.required, inputmode: el.getAttribute("inputmode") || "",
