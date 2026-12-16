@@ -58,12 +58,32 @@ function watch() {
         ms: typeof t.duration === "number" ? Math.round(t.duration) : null, delay: Math.round(t.delay || 0),
         loops: t.iterations === Infinity ? "forever" : t.iterations, easing: t.easing || "", props: props.slice(0, 8),
         area: r ? Math.round(r.width * r.height) : 0, at: Math.round(performance.now() - W.t0) }); } }, 100);
+  // Parallax: big things that move at a different speed from the page while it scrolls. For something in the normal
+  // flow, its distance from the top of the page never changes; a fixed bar moves one-for-one with the scroll. Anything
+  // in between is moving on its own track.
+  W.par = null; let lastPar = 0;
+  addEventListener("scroll", () => { const now = performance.now(); if (now - lastPar < 90) return; lastPar = now;
+    if (!W.par) W.par = [...document.querySelectorAll("img, video, canvas, svg, picture, section, div, h1, h2")].filter(el => { const r = el.getBoundingClientRect();
+      return r.width * r.height > 30000 && r.width > 120; }).slice(0, 120).map(el => ({ el, s: [] }));
+    for (const c of W.par) { if (c.s.length < 40) c.s.push([scrollY, c.el.getBoundingClientRect().top + scrollY]); } }, { passive: true });
   addEventListener("play", e => { const m = e.target; if (W.media.length < 50) W.media.push({ tag: m.tagName.toLowerCase(), el: where(m), muted: !!m.muted, volume: m.volume, controls: !!m.controls, loop: !!m.loop, src: (m.currentSrc || "").slice(0, 200), at: Math.round(performance.now() - W.t0) }); }, true);
   for (const k of ["AudioContext", "webkitAudioContext"]) { const C = window[k]; if (!C) continue;
     window[k] = function (...a) { W.audio++; return new C(...a); }; window[k].prototype = C.prototype; }
 }
 const motionLog = page => page.evaluate(() => { const W = window.__bd; if (!W) return null;
-  return { animations: [...W.anims.values()], peak_running: W.peak || 0, shifts: W.shifts, cls: +W.shifts.reduce((t, s) => t + s.v, 0).toFixed(4),
+  const where = el => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + [...el.classList].slice(0, 2).map(c => "." + c).join("");
+  const parallax = [];
+  for (const c of W.par || []) { if (c.s.length < 5) continue;
+    const pos = getComputedStyle(c.el).position; if (pos === "fixed" || pos === "sticky") continue;
+    const dy = c.s[c.s.length - 1][0] - c.s[0][0], dp = c.s[c.s.length - 1][1] - c.s[0][1];
+    if (dy > 400) { const rate = dp / dy; if (Math.abs(rate) > 0.04 && Math.abs(rate) < 0.96) parallax.push({ el: where(c.el), rate: +rate.toFixed(2) }); } }
+  const libs = []; const has = (n, t) => { try { if (t()) libs.push(n); } catch {} };
+  has("GSAP", () => window.gsap || window.TweenMax); has("ScrollTrigger", () => window.ScrollTrigger); has("Lenis", () => window.Lenis || window.lenis || document.documentElement.classList.contains("lenis"));
+  has("Locomotive Scroll", () => window.LocomotiveScroll || document.querySelector("[data-scroll-container]")); has("three.js", () => window.THREE); has("Lottie", () => window.lottie || window.bodymovin || document.querySelector("lottie-player, dotlottie-player"));
+  has("AOS", () => window.AOS || document.querySelector("[data-aos]")); has("anime.js", () => window.anime); has("Swiper", () => window.Swiper || document.querySelector(".swiper")); has("Barba", () => window.barba);
+  has("Framer Motion", () => document.querySelector("[data-framer-name], [data-projection-id]")); has("Rive", () => window.rive || document.querySelector("canvas[data-rive]"));
+  const smooth = getComputedStyle(document.documentElement).scrollBehavior === "smooth" || libs.includes("Lenis") || libs.includes("Locomotive Scroll") || !!window.ScrollSmoother;
+  return { parallax: parallax.slice(0, 12), parallax_count: parallax.length, libraries: libs, smooth_scroll: smooth, view_transitions: !!document.startViewTransition && [...document.styleSheets].some(sh => { try { return [...sh.cssRules].some(r => /view-transition/.test(r.cssText)); } catch { return false; } }), animations: [...W.anims.values()], peak_running: W.peak || 0, shifts: W.shifts, cls: +W.shifts.reduce((t, s) => t + s.v, 0).toFixed(4),
            media_started: W.media, audio_contexts: W.audio, watched_ms: Math.round(performance.now() - W.t0) }; });
 
 function measure(MAX) {
@@ -110,8 +130,33 @@ function measure(MAX) {
     || (el.getAttribute("aria-labelledby") && (document.getElementById(el.getAttribute("aria-labelledby").split(" ")[0]) || {}).textContent) || "";
   const els = [], fixed = [];
   let skipped = 0;
+  // How much craft is on the page (read by the cool-factor score): counted here because every element's style is already being read.
+  const craft = { gradients: 0, shadows: 0, blurs: 0, blends: 0, clips: 0, rounded: 0, canvases: 0, webgl: 0, videos: 0, background_videos: 0, svgs: 0, images: 0,
+                  interactive: 0, responds: 0, hero_media: 0, hero_kind: "", text_gradients: 0, custom_cursor: false };
+  const heroArea = innerWidth * innerHeight;
   for (const el of document.querySelectorAll("body *")) {
     const s = getComputedStyle(el);
+    if (vis(el)) {
+      const r0 = el.getBoundingClientRect(), big = r0.width * r0.height > 2500;
+      if (big && /gradient\(/.test(s.backgroundImage)) craft.gradients++;
+      if (big && s.boxShadow !== "none") craft.shadows++;
+      if ((s.backdropFilter && s.backdropFilter !== "none") || /blur\(/.test(s.filter)) craft.blurs++;
+      if (s.mixBlendMode !== "normal") craft.blends++;
+      if (s.clipPath !== "none" || (s.maskImage && s.maskImage !== "none")) craft.clips++;
+      if (/gradient\(/.test(s.backgroundImage) && (s.backgroundClip === "text" || s.webkitBackgroundClip === "text")) craft.text_gradients++;
+      if (/url\(/.test(s.cursor)) craft.custom_cursor = true;
+      const t = el.tagName;
+      if (t === "CANVAS") { craft.canvases++; try { if (el.getContext("webgl2") || el.getContext("webgl")) craft.webgl++; } catch {} }
+      if (t === "VIDEO") { craft.videos++; if (el.autoplay && el.muted && !el.controls) craft.background_videos++; }
+      if (t === "svg" && r0.width > 60) craft.svgs++;
+      if (t === "IMG" && r0.width > 80) craft.images++;
+      if (t === "A" || t === "BUTTON" || el.getAttribute("role") === "button") { craft.interactive++;
+        if (s.transitionDuration.split(",").some(d => parseFloat(d) > 0) || s.animationName !== "none") craft.responds++; }
+      if ((t === "IMG" || t === "VIDEO" || t === "CANVAS" || t === "svg" || t === "PICTURE" || /url\(/.test(s.backgroundImage)) && r0.top < innerHeight) {
+        const seen = Math.max(0, Math.min(r0.right, innerWidth) - Math.max(r0.left, 0)) * Math.max(0, Math.min(r0.bottom, innerHeight) - Math.max(r0.top, 0)) / heroArea;
+        if (seen > craft.hero_media) { craft.hero_media = +seen.toFixed(3); craft.hero_kind = t === "VIDEO" ? "video" : t === "CANVAS" ? "canvas" : t === "svg" ? "illustration" : "picture"; }
+      }
+    }
     if ((s.position === "fixed" || s.position === "sticky") && vis(el)) {
       const r = el.getBoundingClientRect();
       if (r.width * r.height > 2000) fixed.push({ sel: path(el), position: s.position, rect: [r.left, r.top, r.width, r.height].map(Math.round), z: s.zIndex });
@@ -150,7 +195,7 @@ function measure(MAX) {
     doc: { width: Math.max(d.scrollWidth, document.body.scrollWidth), height: Math.max(d.scrollHeight, document.body.scrollHeight), client_width: d.clientWidth },
     body_style: (s => ({ size: parseFloat(s.fontSize), family: s.fontFamily.split(",")[0].replace(/["']/g, "").trim(), color: s.color, bg: s.backgroundColor }))(getComputedStyle(document.body)),
     reduced_motion_rules: [...document.styleSheets].some(sh => { try { return [...sh.cssRules].some(r => r.media && /prefers-reduced-motion/.test(r.media.mediaText)); } catch { return false; } }),
-    elements: els, elements_skipped: skipped, fixed };
+    elements: els, elements_skipped: skipped, fixed, craft };
 }
 
 async function load(url, name, size, first) {

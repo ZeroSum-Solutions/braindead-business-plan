@@ -207,3 +207,49 @@ class Audit(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CoolFactor(unittest.TestCase):
+    """A second score, apart from "does it work" (Alex, 2026-12-16): a plain site that works well scores high on
+    function and low here, and loses nothing for it."""
+
+    def layout(self, **craft):
+        base = {"gradients": 0, "shadows": 0, "blurs": 0, "blends": 0, "clips": 0, "canvases": 0, "webgl": 0, "videos": 0, "background_videos": 0, "svgs": 0,
+                "images": 0, "interactive": 10, "responds": 0, "hero_media": 0, "hero_kind": "", "text_gradients": 0}
+        return {"craft": dict(base, **craft), "body_style": {"size": 16, "family": "Arial"},
+                "elements": [{"kind": "heading", "style": {"family": "Arial", "size": 32}}]}
+
+    def test_a_plain_site_scores_low_and_gets_ideas_not_faults(self):
+        from zs_ux import cool
+        c = cool.score(log(), self.layout())
+        self.assertEqual((c["score"], c["band"], c["harm"]), (0, "Plain", []))
+        self.assertTrue(any("Nothing moves" in i for i in c["ideas"]))
+        self.assertEqual([p["name"] for p in c["parts"]], ["Movement", "Response to touch", "Imagery", "Depth and texture", "Character"])
+
+    def test_a_site_with_craft_scores_high(self):
+        from zs_ux import cool
+        m = log(animations=[anim(name=f"in{i}", at=3000 + i * 400) for i in range(8)] + [anim(name="scrolly", ms=None)], parallax_count=2, smooth_scroll=True, libraries=["GSAP"])
+        lay = self.layout(gradients=4, shadows=6, blurs=1, clips=1, videos=1, images=9, svgs=3, responds=10, hero_media=0.45, hero_kind="video")
+        lay["elements"] = [{"kind": "heading", "style": {"family": "Canela", "size": 96}}]
+        c = cool.score(m, lay, {"accent_families": ["blue"]})
+        self.assertGreaterEqual(c["score"], 80)
+        self.assertEqual(c["band"], "Striking")
+        self.assertTrue(any("parallax" in s for p in c["parts"] for s in p["seen"]))
+
+    def test_cool_that_hurts_people_is_taken_back_off(self):
+        from zs_ux import cool
+        m = log(animations=[anim(name=f"in{i}", at=3000) for i in range(8)], smooth_scroll=True)
+        clean = cool.score(m, self.layout(gradients=2, shadows=2, responds=10))
+        hurt = cool.score(m, self.layout(gradients=2, shadows=2, responds=10), None, ["flashing", "reduced-motion"])
+        self.assertEqual(hurt["score"], max(0, clean["score"] - 38))
+        self.assertEqual(hurt["before_harm"], clean["score"])
+        self.assertEqual([h["id"] for h in hurt["harm"]], ["flashing", "reduced-motion"])
+
+    def test_it_never_changes_the_audit_score_and_an_old_capture_says_not_measured(self):
+        from zs_ux import cool
+        with self.assertRaises(LookupError):
+            cool.score(log(), {"elements": []})
+        with tempfile.TemporaryDirectory() as out:
+            a = au.run(capture([A], ["ux"], out=out, run=browser({"phone": log(), "desktop": log()})))
+        self.assertEqual(a["score"], 100)
+        self.assertIn("not_measured", a["cool"])

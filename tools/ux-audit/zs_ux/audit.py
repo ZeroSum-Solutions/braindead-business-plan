@@ -57,6 +57,14 @@ def run(cap, pages=None):
         else:
             passed.append(dict(base, partly_checked=sorted(set(why_not))[:2]))
     findings.sort(key=lambda f: (-f["points"], -f["count"]))
+    # The second score: how much craft and life the site has. It never changes the score above.
+    from . import cool
+    try:
+        from zs_ui.colour import palette
+        lay = cap.read(entry, "desktop", "layout")
+        coolness = cool.score(logs[(entry, "desktop")], lay, palette(lay), [f["id"] for f in findings])
+    except LookupError as e:
+        coolness = {"not_measured": str(e)}
     score = max(0, 100 - sum(f["points"] for f in findings))
     clips = sorted({m["clip"] for m in logs.values() if m.get("clip")})
     watched = sum(m.get("watched_ms", 0) for m in logs.values()) / 1000
@@ -67,4 +75,4 @@ def run(cap, pages=None):
             "walkthrough": {s: [{k: j.get(k) for k in ("id", "applies", "ok", "ms", "detail", "url", "error")} for j in walks[s].get("journeys", [])] for s in SIZES},
             "seen": {"animations": sum(len(m.get("animations", [])) for m in logs.values()), "layout_jumps": sum(len(m.get("shifts", [])) for m in logs.values()),
                      "media_started": sum(len(m.get("media_started", [])) for m in logs.values())},
-            "checks_run": len(findings) + len(passed), "checks_total": len(CHECKS)}
+            "checks_run": len(findings) + len(passed), "checks_total": len(CHECKS), "cool": coolness}

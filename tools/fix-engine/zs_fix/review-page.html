@@ -132,7 +132,7 @@ function audit(p) {
   <section class="box"><h3>Already working well</h3><ul>${p.good.map(g => `<li>${esc(g[0].toUpperCase() + g.slice(1))}</li>`).join("")}</ul></section>
   <section class="box"><h3>What we checked</h3><ul>${p.checked.map(g => `<li>${esc(g)}</li>`).join("")}</ul></section></div>
   ${p.items.length ? `<a class="cta" href="#${esc(p.key)}-sprint">Review the ${esc(p.name.toLowerCase())} fixes →</a>` : ""}
-  ${palette(p)}${walk(p)}${opps(p)}
+  ${cool(p)}${palette(p)}${walk(p)}${opps(p)}
   ${steps(p)}
   ${person(p)}
   <p class="note" style="margin-top:12px">Score bands: 90 and up strong, 75 to 89 good, 60 to 74 fair, under 60 needs work.</p></div>`;
@@ -161,6 +161,19 @@ function walk(p) {
   <table class="walk"><tr><th>What we tried</th>${sizes.map(s => `<th>${esc(SIZE[s] || s)}</th>`).join("")}</tr>
   ${ids.map(id => `<tr><td><b>${esc(JOB[id] || id)}</b></td>${sizes.map(s => `<td>${cell(p.walk[s].find(j => j.id === id))}</td>`).join("")}</tr>`).join("")}</table>
   ${(p.clips || []).length ? `<p class="note" style="margin-top:16px">Your page as it loaded and was scrolled:</p><div class="crops">${p.clips.map(c => `<video class="clip" src="${esc(c)}" controls muted playsinline preload="metadata"></video>`).join("")}</div>` : ""}</section>`;
+}
+function cool(p) {
+  const c = p.cool; if (!c) return "";
+  if (c.not_measured) return `<section class="sec2"><h2>Cool factor</h2><p class="note">Not measured: ${esc(c.not_measured)}.</p></section>`;
+  return `<section class="sec2"><h2>Cool factor</h2><p class="note">A second score, apart from how well the site works: how much craft and life it has. It doesn't change the score above, and nothing here is a fault.</p>
+  <section class="score" style="margin-top:14px">${dial(c.score)}<div><span class="band-l">Cool factor · ${esc(c.band)}</span><h3>${c.score >= 55 ? "This site has presence" : c.score >= 30 ? "Some character, room for more" : "It works. It isn't trying to impress"}</h3>
+  <p>${c.parts.filter(x => x.seen.length).length ? "What gives it life: " + esc(c.parts.flatMap(x => x.seen).slice(0, 5).join("; ")) + "." : "We found no movement, depth or imagery working to impress a visitor."}</p>
+  ${c.harm.length ? `<p class="gain">Without the cost of ${esc(c.harm.map(x => x.what).join(" and "))}, it would be <b>${+c.before_harm}</b>. Cool that hurts visitors doesn't count.</p>` : ""}</div></section>
+  <div class="cols" style="margin-top:14px">${c.parts.map(x => `<section class="box"><h3>${esc(x.name)} <span class="note">${+x.got} of ${+x.of}</span></h3>
+  <div class="palbar" style="margin:8px 0 10px"><i style="background:var(--ink);flex:${x.got}"></i><i style="flex:${Math.max(x.of - x.got, 0.001)}"></i></div>
+  ${x.seen.length ? `<ul>${x.seen.map(s => `<li>${esc(s[0].toUpperCase() + s.slice(1))}</li>`).join("")}</ul>` : `<p class="note">Nothing found.</p>`}</section>`).join("")}</div>
+  ${c.ideas.length ? `<h3 style="margin-top:22px">Ideas to give it more life</h3>${c.ideas.map(i => `<div class="opp"><p style="margin:0">${esc(i)}</p></div>`).join("")}` : ""}
+  <p class="note" style="margin-top:12px">This is what can be measured. Whether a site is truly striking takes a designer's eye and comparison with sites that are.</p></section>`;
 }
 function person(p) {
   if (!(p.person_checks || []).length && !(p.limits || []).length) return "";

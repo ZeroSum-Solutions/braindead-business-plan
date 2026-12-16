@@ -411,6 +411,8 @@ def measured_product(key, name, audit, asset):
     p["clips"] = [c for c in (asset(c) for c in audit.get("clips", [])) if c]
     if audit.get("walkthrough"):
         p["walk"] = audit["walkthrough"]
+    if audit.get("cool"):
+        p["cool"] = audit["cool"]
     return p
 
 
