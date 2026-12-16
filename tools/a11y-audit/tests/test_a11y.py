@@ -93,7 +93,7 @@ class Lighthouse(unittest.TestCase):
     def test_scan_with_fakes(self):
         site = Site({"https://s.test/": (200, GOOD), "https://s.test/about": (200, GOOD.replace('lang="en"', "")),
                      "https://s.test/shop": (200, GOOD)})
-        res = scan("https://s.test/", 1, fetch=site, lighthouse=True, discover=False,
+        res = scan("https://s.test/", 1, fetch=site, lighthouse=True, discover=False, explore_pages=False,
                    lh_run=lambda c: types.SimpleNamespace(returncode=0, stdout=json.dumps(LH)), lh_resolver=PUBLIC)
         self.assertEqual([p["url"] for p in res["pages"]], ["https://s.test/", "https://s.test/about"])
         s = summary(res)
@@ -165,6 +165,26 @@ class ReviewFixes(unittest.TestCase):
         self.assertIn("3 tries", s["incomplete"]["why"])
         self.assertIn("slow", s["incomplete"]["fix"])
 
+    def test_same_problem_from_both_checkers_counts_once(self):
+        pages = [{"url": "https://s.test/", "static": [{"rule": "iframe-title", "severity": "serious", "wcag": "4.1.2", "count": 1, "examples": ["<iframe>"]},
+                                                      {"rule": "control-name", "severity": "critical", "wcag": "4.1.2", "count": 2, "examples": ["<a>"]}],
+                  "lighthouse": {"score": 90, "fails": [{"rule": "frame-title", "title": "Frames have a title", "count": 1, "examples": ["<iframe>"]},
+                                                        {"rule": "link-name", "title": "Links have names", "count": 2, "examples": ["<a>"]}]}}]
+        rules = {r["rule"]: r for r in summary(pages)["issues"]}
+        self.assertNotIn("iframe-title", rules)
+        self.assertNotIn("control-name", rules)
+        self.assertEqual(rules["link-name"]["severity"], "critical")
+        self.assertEqual(summary(pages)["score"], 100 - 12 - 8)
+
+    def test_failed_page_read_is_retried_and_same_page_counted_once(self):
+        from zs_a11y.scan import fetch_retry
+        n = {"i": 0}
+        def get(url, ua=None, accept=None):
+            n["i"] += 1
+            return types.SimpleNamespace(status=0 if n["i"] < 2 else 200, body="x", headers={}, url=url)
+        r = fetch_retry(types.SimpleNamespace(get=get), "https://s.test/a", sleep=lambda s: None)
+        self.assertEqual((r.status, r.attempts), (200, 2))
+
     def test_round2_viewport_hostname_timeout_partial(self):
         self.assertIn("zoom-blocked", rules('<meta name="viewport" content="maximum-scale=.5">'))
         with self.assertRaises(ValueError):
@@ -192,6 +212,33 @@ class ReviewFixes(unittest.TestCase):
         self.assertIn(b"Connection: close\r\n", out)
         self.assertNotIn(b"keep-alive", out)
         self.assertTrue(out.startswith(b"GET /a HTTP/1.1\r\n"))
+
+    def test_round2_same_page_once_but_app_shells_kept(self):
+        long = GOOD.replace("<h2>Work</h2>", "<h2>Work</h2><p>" + "words " * 120 + "</p>")
+        shell = '<html lang="en"><head><title>App</title></head><body><div id="root"></div><script src="/app.js"></script></body></html>'
+        site = Site({"https://s.test/": (200, long.replace('<nav><a href="/about">About us</a></nav>',
+                                                           '<nav><a href="/home">Home</a><a href="/x">X</a><a href="/y">Y</a></nav>')),
+                     "https://s.test/home": (200, long.replace('<nav><a href="/about">About us</a></nav>',
+                                                               '<nav><a href="/home">Home</a><a href="/x">X</a><a href="/y">Y</a></nav>')),
+                     "https://s.test/x": (200, shell), "https://s.test/y": (200, shell)})
+        res = scan("https://s.test/", 5, fetch=site, lighthouse=False, discover=False, explore_pages=False)
+        urls = [p["url"] for p in res["pages"]]
+        self.assertNotIn("https://s.test/home", urls)
+        self.assertEqual(res["duplicates"], [{"url": "https://s.test/home", "same_as": "https://s.test/"}])
+        self.assertIn("https://s.test/x", urls)
+        self.assertIn("https://s.test/y", urls)
+
+    def test_round2_twins_per_page_and_zoom(self):
+        st = lambda rule, sev, n: {"rule": rule, "severity": sev, "wcag": "", "count": n, "examples": []}  # noqa: E731
+        lh = lambda rule, n: {"rule": rule, "title": rule, "count": n, "examples": []}  # noqa: E731
+        pages = [{"url": "https://s.test/a", "static": [], "lighthouse": {"score": 90, "fails": [lh("link-name", 1)]}},
+                 {"url": "https://s.test/c", "static": [st("control-name", "critical", 5), st("zoom-blocked", "critical", 1)],
+                  "lighthouse": {"score": 90, "fails": [lh("button-name", 2), lh("meta-viewport", 1)]}}]
+        rules = {r["rule"]: r for r in summary(pages)["issues"]}
+        self.assertEqual(rules["link-name"]["pages"], ["https://s.test/a"])
+        self.assertEqual(rules["button-name"]["count"], 5)
+        self.assertNotIn("zoom-blocked", rules)
+        self.assertNotIn("control-name", rules)
 
     def test_page_checks_only_run_is_still_scored(self):
         s = summary([{"url": "https://s.test/", "static": []}])
@@ -243,12 +290,12 @@ class Gated(unittest.TestCase):
                      "https://s.test/info.html": (200, GOOD),
                      "https://s.test/trade.html": (302, "", "https://s.test/password"),
                      "https://s.test/gone.html": (404, ""),
-                     "https://s.test/shop": (200, GOOD),
+                     "https://s.test/shop": (200, GOOD.replace("<h1>Studio</h1>", "<h1>Shop</h1>")),
                      "https://s.test/sitemap.xml": (200, "<urlset><url><loc>https://s.test/studio.html</loc></url></urlset>"),
                      "https://s.test/studio.html": (301, "", "https://s.test/")})
 
     def test_hidden_pages_listed_not_scored(self):
-        res = scan("https://s.test/", 5, fetch=self.site(), lighthouse=False)
+        res = scan("https://s.test/", 5, fetch=self.site(), lighthouse=False, explore_pages=False)
         self.assertEqual([p["url"] for p in res["pages"]], ["https://s.test/", "https://s.test/info.html", "https://s.test/shop"])
         hid = {h["url"]: h for h in res["hidden"]}
         self.assertEqual(hid["https://s.test/collection.html"]["kind"], "hidden")
@@ -260,6 +307,87 @@ class Gated(unittest.TestCase):
         rep = report(s, "s.test", "2026-12-03")
         self.assertIn("Hidden or gated pages (intentional, not scored)", rep)
         self.assertIn("**Score: 96/100**", rep)
+
+
+class Explore(unittest.TestCase):
+    """Issues that only show in another view of the page (like the ceramics List view) are found and labelled."""
+    EX = {"states": [{"label": "default view", "how": "load", "violations": []},
+                     {"label": "LIST", "how": "toggle", "path": "body > div:nth-of-type(1) > button:nth-of-type(2)", "violations": [
+                         {"id": "color-contrast", "impact": "serious", "help": "Elements must meet minimum color contrast", "tags": ["wcag2aa", "wcag143"],
+                          "count": 110, "nodes": [{"target": "span.mug__no", "html": "<span class=\"mug__no\">No. 01</span>", "summary": "x"}]}]}],
+          "controls_skipped": ["Add to cart"], "rendered_html": GOOD.replace('alt="A blue vase"', "")}
+
+    def test_states_found_and_reported(self):
+        site = Site({"https://s.test/": (200, GOOD), "https://s.test/about": (200, GOOD), "https://s.test/shop": (200, GOOD)})
+        res = scan("https://s.test/", 0, fetch=site, lighthouse=False, discover=False, explore_pages=True,
+                   ex_run=lambda j: types.SimpleNamespace(stdout=json.dumps(self.EX), stderr=""))
+        s = summary(res)
+        rules_ = {r["rule"]: r for r in s["issues"]}
+        self.assertEqual(rules_["color-contrast"]["states"], ["LIST (toggle)"])
+        self.assertEqual(rules_["color-contrast"]["wcag"], "1.4.3")
+        self.assertIn("img-alt", rules_)                        # found in the rendered page
+
+        rep = report(s, "s.test", "d")
+        self.assertIn("How we explored each page", rep)
+        self.assertIn("not pressed: Add to cart", rep)
+        self.assertIn("Seen in: LIST (toggle)", rep)
+
+    def test_rendered_page_replaces_raw_checks(self):
+        raw = GOOD.replace("<h2>Work</h2>", "<h2>Work</h2><h2 class=lp></h2>")   # a template the script fills when used
+        site = Site({"https://s.test/": (200, raw)})
+        ex = dict(self.EX, rendered_html=GOOD)                                  # hidden in the browser: left out
+        res = scan("https://s.test/", 0, fetch=site, lighthouse=False, discover=False, explore_pages=True,
+                   ex_run=lambda j: types.SimpleNamespace(stdout=json.dumps(ex), stderr=""))
+        self.assertNotIn("empty-heading", {i["rule"] for i in res["pages"][0]["static"]})
+        self.assertEqual(res["pages"][0]["static_source"], "rendered")
+
+
+class DesignStates(unittest.TestCase):
+    """Sold-out items faded on purpose (the ceramics drop): contrast there is a design state, not a scored issue."""
+    def res(self):
+        ex = {"item_states": {"button.mug": {"total": 55, "in_state": 55, "state": "is-sold"}},
+              "states": [{"label": "LIST", "how": "toggle", "path": "x", "violations": [
+                  {"id": "color-contrast", "impact": "serious", "help": "contrast", "tags": ["wcag143"], "count": 112,
+                   "states": {"sold out": 110, "": 2},
+                   "nodes": [{"target": ".mug__no", "html": "<span class=mug__no>", "summary": "", "state": "sold out", "state_sel": "button.is-sold"},
+                             {"target": ".ft__login", "html": "<a class=ft__login>", "summary": "", "state": "", "state_sel": ""}]},
+                  {"id": "label-content-name-mismatch", "impact": "serious", "help": "names", "tags": ["wcag253"], "count": 55,
+                   "states": {"sold out": 55}, "nodes": [{"target": "button.mug", "html": "<button class=\"mug is-sold\">", "summary": "", "state": "sold out"}]}]}]}
+        return {"pages": [{"url": "https://s.test/", "static": [], "explore": ex}], "hidden": [], "broken": []}
+
+    def test_state_contrast_not_scored_but_listed(self):
+        s = summary(self.res())
+        rules_ = {r["rule"]: r for r in s["issues"]}
+        self.assertEqual(rules_["color-contrast"]["count"], 2)                  # only the non-state link
+        self.assertIn("label-content-name-mismatch", rules_)                    # names matter in any state
+        self.assertEqual(s["design_states"][0]["state"], "sold out")
+        self.assertEqual(s["design_states"][0]["count"], 110)
+        rep = report(s, "s.test", "d")
+        self.assertIn("Design states (intentional, not scored)", rep)
+        self.assertIn("All 55 `button.mug` items are in the **sold out** state", rep)
+
+    def test_all_state_only_contrast_costs_nothing(self):
+        r = self.res()
+        v = r["pages"][0]["explore"]["states"][0]["violations"][0]
+        v["states"], v["count"] = {"sold out": 110}, 110
+        s = summary(r)
+        self.assertNotIn("color-contrast", {x["rule"] for x in s["issues"]})
+
+
+class Keyboard(unittest.TestCase):
+    """The keyboard-only run (ZAB-211): its findings are scored like axe's and the report says what it did."""
+    def test_keyboard_findings_scored_and_reported(self):
+        ex = {"keyboard": {"stops": 29, "wrapped": True, "trap": "", "skip_link": "Skip to content", "not_judged": 2,
+                           "not_judged_why": ["the area changes by itself (animation)"], "not_judged_widget": ""},
+              "states": [{"label": "default view", "how": "load", "violations": [
+                  {"id": "keyboard-focus-visible", "impact": "serious", "help": "Keyboard focus can't be seen", "tags": ["wcag2aa", "wcag247"],
+                   "count": 1, "states": {"": 1}, "nodes": [{"target": "a.chip", "html": "<a class=chip>", "summary": "", "state": ""}]}]}]}
+        s = summary({"pages": [{"url": "https://s.test/", "static": [], "explore": ex}], "hidden": [], "broken": []})
+        row = [r for r in s["issues"] if r["rule"] == "keyboard-focus-visible"][0]
+        self.assertEqual(row["severity"], "serious")
+        self.assertLess(s["score"], 100)
+        rep = report(s, "s.test", "d")
+        self.assertIn("Keyboard only: 29 Tab stops, went all the way round; no trap; skip link first; 2 focus style(s) not judged", rep)
 
 
 class Escaping(unittest.TestCase):
