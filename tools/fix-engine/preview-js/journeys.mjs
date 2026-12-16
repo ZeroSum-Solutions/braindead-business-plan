@@ -150,7 +150,7 @@ async function follow(newPage, url, size, id, rxSrc, describe) {
     await wait(400);
     const there = await page.evaluate(describe).catch(() => ({}));
     const ok = res.outcome !== "nothing" && res.outcome !== "could-not-press" && !(res.status >= 400);
-    return { id, applies: true, ok, steps, ms: res.ms ?? null, link: found.link, direct: found.direct, url: res.url || page.url(), status: res.status ?? null, there,
+    return { id, applies: true, ok, steps, ms: res.ms ?? null, outcome: res.outcome, link: found.link, direct: found.direct, url: res.url || page.url(), status: res.status ?? null, there,
              detail: !ok ? `"${found.link.name}" ${res.status >= 400 ? "answers " + res.status : "did nothing a visitor could see"}` : `"${found.link.name}" in the ${found.link.where}, ${steps} step${steps > 1 ? "s" : ""}` };
   } finally { try { await page.close(); } catch {} }
 }

@@ -200,8 +200,11 @@ def offer_next_step(jr):
 def slow_to_respond(jr):
     out = []
     for j in (jr or {}).get("journeys", []):
-        if isinstance(j.get("ms"), (int, float)) and j["ms"] > 1000:
-            out += _jhit(j, f"took {j['ms'] / 1000:.1f} s to respond to a press ({j['id']})")
+        # A change on the page should show within a second; a whole new page gets three before it counts as slow.
+        limit = 3000 if j.get("outcome") == "new-page" else 1000
+        if isinstance(j.get("ms"), (int, float)) and j["ms"] > limit:
+            what = "to open the next page" if limit == 3000 else "to respond to a press"
+            out += _jhit(j, f"took {j['ms'] / 1000:.1f} s {what} ({j['id']})")
     if not any(isinstance(j.get("ms"), (int, float)) for j in (jr or {}).get("journeys", [])):
         raise LookupError("nothing was pressed in the walkthrough")
     return out
@@ -247,8 +250,8 @@ JOURNEY_CHECKS = [
       src="Nielsen 6", why="Nothing on the page or in the menu leads to a shop, prices, services or booking.", fix="Link to what you offer from the menu and the first screen."),
     J(id="offer-next-step", area="Getting things done", title="The offer page shows the next step", lens="human", severity="medium", sizes=BOTH, also=[], fn=offer_next_step,
       src="Nielsen 1, 6", why="A visitor who is ready reaches the page and finds no button to act on.", fix="Add a clear button: buy, book, choose or get in touch."),
-    J(id="slow-to-respond", area="Getting things done", title="The site answers a press within a second", lens="human", severity="medium", sizes=BOTH, also=[], fn=slow_to_respond,
-      src="Nielsen's response-time limits (0.1 s, 1 s, 10 s)", why="After a second with no response, people press again or give up.", fix="Show something at once (a loading state), then the result."),
+    J(id="slow-to-respond", area="Getting things done", title="The site answers a press promptly", lens="human", severity="medium", sizes=BOTH, also=[], fn=slow_to_respond,
+      src="Nielsen's response-time limits (0.1 s, 1 s, 10 s): 1 s for a change on the page, 3 s for a new page", why="After a second with no response, people press again or give up.", fix="Show something at once (a loading state), then the result."),
     J(id="form-feedback", area="Getting things done", title="A form catches a wrong email before it is sent", lens="human", severity="medium", sizes=BOTH, also=["a11y"], fn=form_feedback,
       src="WCAG 2.2 3.3.1; Nielsen 5, 9", why="A mistyped address means the reply never arrives, and the visitor never knows.", fix="Check the email in the form and say what is wrong next to the field."),
     J(id="notfound-status", area="Getting things done", title="A wrong address is answered as not found", lens="agent", severity="medium", sizes=(DESKTOP,), also=["aeo"], fn=notfound_page,

@@ -124,13 +124,17 @@ class Journeys(unittest.TestCase):
                  "back-works": walk(back={"ok": False, "detail": "Back returns to a blank page"}),
                  "contact-findable": walk(contact={"ok": False, "url": None, "detail": "no link for it was found"}),
                  "contact-arrives": walk(contact={"there": {}}), "offer-findable": walk(offer={"ok": None, "url": None, "detail": "no link for it was found"}),
-                 "offer-next-step": walk(offer={"there": {"prices": 3, "next_steps": []}}), "slow-to-respond": walk(action={"ms": 2400}),
+                 "offer-next-step": walk(offer={"there": {"prices": 3, "next_steps": []}}), "slow-to-respond": walk(action={"ms": 4200}),
                  "form-feedback": walk(form={"ok": False, "detail": "a wrong email is accepted without a word"}),
                  "notfound-status": walk(notfound={"status": 200, "ok": False, "detail": "a wrong address answers 200"}),
                  "notfound-helps": walk(notfound={"ok": False, "way_back": False, "detail": "offers no link back"})}
         self.assertEqual(set(cases), {c["id"] for c in ck.JOURNEY_CHECKS}, "every walkthrough check has a failing case")
         for cid, w in cases.items():
             self.assertTrue(jrun(cid, w), cid)
+
+    def test_a_new_page_gets_longer_than_a_change_on_the_page(self):
+        self.assertEqual(jrun("slow-to-respond", walk(action={"ms": 2400})), [], "2.4 s to open a new page is not slow")
+        self.assertTrue(jrun("slow-to-respond", walk(menu={"ms": 1400})), "1.4 s for a menu to open is")
 
     def test_what_does_not_apply_or_did_not_run_is_never_passed(self):
         for cid, w in (("menu-opens", walk(menu={"applies": False, "detail": "the menu is already showing (13 links)"})),
