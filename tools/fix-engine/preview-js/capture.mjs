@@ -8,12 +8,20 @@
 //   layout       measurements of what is on screen: text, headings, links, buttons, fields, images, fixed bars
 //   network      every request the page made: type, status, size, same site or third party
 //   timing       navigation and paint times
+//   motion       the page being used, not a still: a clip of the first screen while it loads and is scrolled (when
+//                ffmpeg is given), every animation that ran (what moved, how long, how many times, which
+//                properties), every layout jump, every sound or video that started by itself, and how many
+//                animations still ran for a visitor who asked for reduced motion (one extra load, first size only)
+//   journeys     the entry page only: the site walked the way a visitor would (open the menu, press the main button,
+//                go back, find the way to get in touch and to buy or book, try a wrong email in a form, ask for a
+//                page that does not exist). See journeys.mjs. Nothing is sent, bought or booked.
 // Read-only: nothing but GET and HEAD leaves the browser, popups are closed, and all traffic goes through the
 // public-only proxy. Files are written under `out`; prints {pages: [...], stats} as the last line of stdout.
 import puppeteer from "puppeteer-core";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { closePopups, readOnly } from "./readonly.mjs";
+import { walk } from "./journeys.mjs";
 
 const job = JSON.parse(readFileSync(0, "utf8"));
 const want = new Set(job.collect || []);
@@ -30,6 +38,54 @@ const browser = await puppeteer.launch({
 closePopups(browser);
 
 // Runs in the page. What is on screen and how it is styled, in page coordinates. No judgement here: audits judge.
+// Installed before the page's own scripts. Watches without touching: animations are sampled, layout jumps and media
+// starts are logged. Nothing here changes what the page does.
+function watch() {
+  const W = (window.__bd = { anims: new Map(), shifts: [], media: [], audio: 0, t0: performance.now() });
+  const where = el => { if (!el || el.nodeType !== 1) return "";
+    return el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + [...el.classList].slice(0, 2).map(c => "." + c).join(""); };
+  try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput && W.shifts.length < 200)
+    W.shifts.push({ t: Math.round(e.startTime), v: +e.value.toFixed(4), el: where((e.sources && e.sources[0] && e.sources[0].node) || null) }); })
+    .observe({ type: "layout-shift", buffered: true }); } catch {}
+  setInterval(() => { let all = []; try { all = document.getAnimations(); } catch {}
+    W.peak = Math.max(W.peak || 0, all.filter(a => a.playState === "running").length);
+    for (const a of all) { const el = a.effect && a.effect.target, name = a.animationName || a.transitionProperty || "script";
+      const key = name + "|" + where(el);
+      if (W.anims.has(key) || W.anims.size >= 300) continue;
+      let t = {}, props = []; try { t = a.effect.getComputedTiming(); props = [...new Set(a.effect.getKeyframes().flatMap(k => Object.keys(k)))].filter(k => !["offset", "easing", "composite", "computedOffset"].includes(k)); } catch {}
+      const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+      W.anims.set(key, { kind: a.animationName ? "animation" : a.transitionProperty ? "transition" : "script", name, el: where(el),
+        ms: typeof t.duration === "number" ? Math.round(t.duration) : null, delay: Math.round(t.delay || 0),
+        loops: t.iterations === Infinity ? "forever" : t.iterations, easing: t.easing || "", props: props.slice(0, 8),
+        area: r ? Math.round(r.width * r.height) : 0, at: Math.round(performance.now() - W.t0) }); } }, 100);
+  // Parallax: big things that move at a different speed from the page while it scrolls. For something in the normal
+  // flow, its distance from the top of the page never changes; a fixed bar moves one-for-one with the scroll. Anything
+  // in between is moving on its own track.
+  W.par = null; let lastPar = 0;
+  addEventListener("scroll", () => { const now = performance.now(); if (now - lastPar < 90) return; lastPar = now;
+    if (!W.par) W.par = [...document.querySelectorAll("img, video, canvas, svg, picture, section, div, h1, h2")].filter(el => { const r = el.getBoundingClientRect();
+      return r.width * r.height > 30000 && r.width > 120; }).slice(0, 120).map(el => ({ el, s: [] }));
+    for (const c of W.par) { if (c.s.length < 40) c.s.push([scrollY, c.el.getBoundingClientRect().top + scrollY]); } }, { passive: true });
+  addEventListener("play", e => { const m = e.target; if (W.media.length < 50) W.media.push({ tag: m.tagName.toLowerCase(), el: where(m), muted: !!m.muted, volume: m.volume, controls: !!m.controls, loop: !!m.loop, src: (m.currentSrc || "").slice(0, 200), at: Math.round(performance.now() - W.t0) }); }, true);
+  for (const k of ["AudioContext", "webkitAudioContext"]) { const C = window[k]; if (!C) continue;
+    window[k] = function (...a) { W.audio++; return new C(...a); }; window[k].prototype = C.prototype; }
+}
+const motionLog = page => page.evaluate(() => { const W = window.__bd; if (!W) return null;
+  const where = el => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + [...el.classList].slice(0, 2).map(c => "." + c).join("");
+  const parallax = [];
+  for (const c of W.par || []) { if (c.s.length < 5) continue;
+    const pos = getComputedStyle(c.el).position; if (pos === "fixed" || pos === "sticky") continue;
+    const dy = c.s[c.s.length - 1][0] - c.s[0][0], dp = c.s[c.s.length - 1][1] - c.s[0][1];
+    if (dy > 400) { const rate = dp / dy; if (Math.abs(rate) > 0.04 && Math.abs(rate) < 0.96) parallax.push({ el: where(c.el), rate: +rate.toFixed(2) }); } }
+  const libs = []; const has = (n, t) => { try { if (t()) libs.push(n); } catch {} };
+  has("GSAP", () => window.gsap || window.TweenMax); has("ScrollTrigger", () => window.ScrollTrigger); has("Lenis", () => window.Lenis || window.lenis || document.documentElement.classList.contains("lenis"));
+  has("Locomotive Scroll", () => window.LocomotiveScroll || document.querySelector("[data-scroll-container]")); has("three.js", () => window.THREE); has("Lottie", () => window.lottie || window.bodymovin || document.querySelector("lottie-player, dotlottie-player"));
+  has("AOS", () => window.AOS || document.querySelector("[data-aos]")); has("anime.js", () => window.anime); has("Swiper", () => window.Swiper || document.querySelector(".swiper")); has("Barba", () => window.barba);
+  has("Framer Motion", () => document.querySelector("[data-framer-name], [data-projection-id]")); has("Rive", () => window.rive || document.querySelector("canvas[data-rive]"));
+  const smooth = getComputedStyle(document.documentElement).scrollBehavior === "smooth" || libs.includes("Lenis") || libs.includes("Locomotive Scroll") || !!window.ScrollSmoother;
+  return { parallax: parallax.slice(0, 12), parallax_count: parallax.length, libraries: libs, smooth_scroll: smooth, view_transitions: !!document.startViewTransition && [...document.styleSheets].some(sh => { try { return [...sh.cssRules].some(r => /view-transition/.test(r.cssText)); } catch { return false; } }), animations: [...W.anims.values()], peak_running: W.peak || 0, shifts: W.shifts, cls: +W.shifts.reduce((t, s) => t + s.v, 0).toFixed(4),
+           media_started: W.media, audio_contexts: W.audio, watched_ms: Math.round(performance.now() - W.t0) }; });
+
 function measure(MAX) {
   // On screen for a visitor: it has a box, and neither it nor anything above it is hidden. checkVisibility also
   // catches content the browser skips, such as the inside of a closed <details> menu.
@@ -74,8 +130,33 @@ function measure(MAX) {
     || (el.getAttribute("aria-labelledby") && (document.getElementById(el.getAttribute("aria-labelledby").split(" ")[0]) || {}).textContent) || "";
   const els = [], fixed = [];
   let skipped = 0;
+  // How much craft is on the page (read by the cool-factor score): counted here because every element's style is already being read.
+  const craft = { gradients: 0, shadows: 0, blurs: 0, blends: 0, clips: 0, rounded: 0, canvases: 0, webgl: 0, videos: 0, background_videos: 0, svgs: 0, images: 0,
+                  interactive: 0, responds: 0, hero_media: 0, hero_kind: "", text_gradients: 0, custom_cursor: false };
+  const heroArea = innerWidth * innerHeight;
   for (const el of document.querySelectorAll("body *")) {
     const s = getComputedStyle(el);
+    if (vis(el)) {
+      const r0 = el.getBoundingClientRect(), big = r0.width * r0.height > 2500;
+      if (big && /gradient\(/.test(s.backgroundImage)) craft.gradients++;
+      if (big && s.boxShadow !== "none") craft.shadows++;
+      if ((s.backdropFilter && s.backdropFilter !== "none") || /blur\(/.test(s.filter)) craft.blurs++;
+      if (s.mixBlendMode !== "normal") craft.blends++;
+      if (s.clipPath !== "none" || (s.maskImage && s.maskImage !== "none")) craft.clips++;
+      if (/gradient\(/.test(s.backgroundImage) && (s.backgroundClip === "text" || s.webkitBackgroundClip === "text")) craft.text_gradients++;
+      if (/url\(/.test(s.cursor)) craft.custom_cursor = true;
+      const t = el.tagName;
+      if (t === "CANVAS") { craft.canvases++; try { if (el.getContext("webgl2") || el.getContext("webgl")) craft.webgl++; } catch {} }
+      if (t === "VIDEO") { craft.videos++; if (el.autoplay && el.muted && !el.controls) craft.background_videos++; }
+      if (t === "svg" && r0.width > 60) craft.svgs++;
+      if (t === "IMG" && r0.width > 80) craft.images++;
+      if (t === "A" || t === "BUTTON" || el.getAttribute("role") === "button") { craft.interactive++;
+        if (s.transitionDuration.split(",").some(d => parseFloat(d) > 0) || s.animationName !== "none") craft.responds++; }
+      if ((t === "IMG" || t === "VIDEO" || t === "CANVAS" || t === "svg" || t === "PICTURE" || /url\(/.test(s.backgroundImage)) && r0.top < innerHeight) {
+        const seen = Math.max(0, Math.min(r0.right, innerWidth) - Math.max(r0.left, 0)) * Math.max(0, Math.min(r0.bottom, innerHeight) - Math.max(r0.top, 0)) / heroArea;
+        if (seen > craft.hero_media) { craft.hero_media = +seen.toFixed(3); craft.hero_kind = t === "VIDEO" ? "video" : t === "CANVAS" ? "canvas" : t === "svg" ? "illustration" : "picture"; }
+      }
+    }
     if ((s.position === "fixed" || s.position === "sticky") && vis(el)) {
       const r = el.getBoundingClientRect();
       if (r.width * r.height > 2000) fixed.push({ sel: path(el), position: s.position, rect: [r.left, r.top, r.width, r.height].map(Math.round), z: s.zIndex });
@@ -114,7 +195,7 @@ function measure(MAX) {
     doc: { width: Math.max(d.scrollWidth, document.body.scrollWidth), height: Math.max(d.scrollHeight, document.body.scrollHeight), client_width: d.clientWidth },
     body_style: (s => ({ size: parseFloat(s.fontSize), family: s.fontFamily.split(",")[0].replace(/["']/g, "").trim(), color: s.color, bg: s.backgroundColor }))(getComputedStyle(document.body)),
     reduced_motion_rules: [...document.styleSheets].some(sh => { try { return [...sh.cssRules].some(r => r.media && /prefers-reduced-motion/.test(r.media.mediaText)); } catch { return false; } }),
-    elements: els, elements_skipped: skipped, fixed };
+    elements: els, elements_skipped: skipped, fixed, craft };
 }
 
 async function load(url, name, size, first) {
@@ -124,6 +205,8 @@ async function load(url, name, size, first) {
     for (const k of ["RTCPeerConnection", "webkitRTCPeerConnection", "RTCDataChannel"]) { try { delete window[k]; window[k] = undefined; } catch {} }
   });
   const phone = size[0] <= 480;
+  const motion = want.has("motion");
+  if (motion) await page.evaluateOnNewDocument(watch);
   await page.setViewport({ width: size[0], height: size[1], isMobile: phone, hasTouch: size[0] <= 1024, deviceScaleFactor: phone ? 2 : 1 });
   if (phone) await page.setUserAgent(PHONE_UA);
   const requests = [], host = new URL(url).host.replace(/^www\./, "");
@@ -140,13 +223,22 @@ async function load(url, name, size, first) {
   const out = { viewport: name, size, requested: url };
   try {
     stats.page_loads++;
+    let rec = null;   // the clip starts before the page does, so what a visitor sees first is on it
+    const recStart = Date.now();
+    const dir0 = join(job.out, job.slugs[url]);
+    mkdirSync(dir0, { recursive: true });
+    if (motion && job.ffmpeg) { try { rec = await page.screencast({ path: join(dir0, `motion-${name}.webm`), ffmpegPath: job.ffmpeg }); } catch { rec = null; } }
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
     try { await page.waitForNetworkIdle({ idleTime: 800, timeout: 15000 }); } catch {}
-    await page.evaluate(async () => {
-      for (let y = 0; y < document.body.scrollHeight && y < 40000; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); }
+    if (motion) await new Promise(r => setTimeout(r, 1500));   // what moves by itself on arrival
+    const stillUntil = Date.now();   // up to here the clip shows the page by itself; after it, our scrolling changes the picture
+    await page.evaluate(async slow => {   // slower with motion on, so scroll-triggered movement plays and is recorded
+      for (let y = 0; y < document.body.scrollHeight && y < 40000; y += innerHeight * (slow ? 0.5 : 0.8)) { scrollTo(0, y); await new Promise(r => setTimeout(r, slow ? 260 : 120)); }
       scrollTo(0, 0);
-    });
+    }, motion);
     await new Promise(r => setTimeout(r, 800));
+    if (rec) { try { await rec.stop(); out.clip = join(job.slugs[url], `motion-${name}.webm`); } catch { out.clip = null; } }
+    if (motion) { out.motion = save0(dir0, job.slugs[url], `motion-${name}.json`, JSON.stringify(Object.assign(await motionLog(page) || {}, { clip: out.clip || null, recorded: !!rec, clip_still_seconds: Math.round((stillUntil - recStart) / 100) / 10 }))); }
     out.final_url = page.url();
     out.status = main ? main.status() : null;
     const dir = join(job.out, job.slugs[url]);
@@ -176,12 +268,60 @@ async function load(url, name, size, first) {
   return out;
 }
 
+function save0(dir, slug, file, data) { writeFileSync(join(dir, file), data); return join(slug, file); }
+
+// One more load for a visitor who asked their device for less motion: which animations still run?
+async function reducedMotion(url, name, size) {
+  const page = await browser.newPage();
+  try {
+    await readOnly(page, blocked);
+    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+    await page.evaluateOnNewDocument(watch);
+    await page.setViewport({ width: size[0], height: size[1] });
+    stats.page_loads++;
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
+    try { await page.waitForNetworkIdle({ idleTime: 800, timeout: 15000 }); } catch {}
+    await new Promise(r => setTimeout(r, 1500));
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight && y < 40000; y += innerHeight * 0.5) { scrollTo(0, y); await new Promise(r => setTimeout(r, 260)); } });
+    const log = await motionLog(page);
+    return { animations: log ? log.animations : [], viewport: name };
+  } catch (e) { return { error: String(e && e.message || e).slice(0, 200) }; } finally { try { await page.close(); } catch {} }
+}
+
+// A fresh read-only page at one screen size, for the journeys.
+async function journeyPage(size) {
+  const page = await browser.newPage();
+  await readOnly(page, blocked);
+  await page.evaluateOnNewDocument(() => {
+    for (const k of ["RTCPeerConnection", "webkitRTCPeerConnection", "RTCDataChannel"]) { try { delete window[k]; window[k] = undefined; } catch {} }
+  });
+  const phone = size[0] <= 480;
+  await page.setViewport({ width: size[0], height: size[1], isMobile: phone, hasTouch: size[0] <= 1024, deviceScaleFactor: phone ? 2 : 1 });
+  if (phone) await page.setUserAgent(PHONE_UA);
+  page.on("dialog", d => d.dismiss().catch(() => {}));
+  stats.page_loads++;
+  return page;
+}
+
 const pages = [];
 try {
   for (const url of job.pages) {
     const views = [];
     let first = true;
     for (const [name, size] of Object.entries(job.viewports)) { views.push(await load(url, name, size, first)); first = false; }
+    if (want.has("motion") && views[0] && views[0].motion) {
+      const [name, size] = Object.entries(job.viewports)[0];
+      const reduced = await reducedMotion(url, name, size);
+      const file = join(job.out, views[0].motion);
+      writeFileSync(file, JSON.stringify(Object.assign(JSON.parse(readFileSync(file, "utf8")), { reduced })));
+    }
+    if (want.has("journeys") && url === job.entry) {
+      for (const v of views) {
+        if (v.error) continue;
+        const res = await walk(journeyPage, v.final_url || url, v.viewport, v.size);
+        v.journeys = save0(join(job.out, job.slugs[url]), job.slugs[url], `journeys-${v.viewport}.json`, JSON.stringify(res));
+      }
+    }
     pages.push({ url, views });
   }
 } finally {

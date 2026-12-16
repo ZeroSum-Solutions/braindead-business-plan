@@ -13,6 +13,7 @@ Depth comes first. Sharing never thins a check:
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -26,7 +27,8 @@ SCRIPT = os.path.join(FIX_ENGINE, "preview-js", "capture.mjs")
 MANIFEST = "capture.json"
 VERSION = 1
 
-NEEDS = ("html", "rendered", "screenshots", "layout", "network", "timing")
+NEEDS = ("html", "rendered", "screenshots", "layout", "network", "timing", "motion", "journeys")
+SITE_NEEDS = ("journeys",)   # collected once, from the site's entry page: the other pages do not carry them
 VIEWPORTS = {"phone": [390, 844], "tablet": [820, 1180], "desktop": [1440, 900]}
 # What each audit reads: {"needs": kinds of data, "viewports": screen sizes}. A new audit adds its line here.
 AUDIT_NEEDS = {
@@ -34,6 +36,7 @@ AUDIT_NEEDS = {
     "a11y": {"needs": {"html", "rendered", "layout"}, "viewports": {"phone", "desktop"}},
     "sec": {"needs": {"html", "rendered", "network"}, "viewports": {"desktop"}},
     "aeo": {"needs": {"html", "rendered"}, "viewports": {"desktop"}},
+    "ux": {"needs": {"rendered", "layout", "motion", "timing", "journeys"}, "viewports": {"phone", "desktop"}},
     "copy": {"needs": {"rendered", "layout"}, "viewports": {"desktop"}},
     "store": {"needs": {"rendered", "layout", "screenshots", "network"}, "viewports": {"phone", "desktop"}},
     "measurement": {"needs": {"html", "network"}, "viewports": {"desktop"}},
@@ -146,7 +149,7 @@ class Capture:
             raise Missing([f"{need} for {url} at {viewport}"])
         with open(self.path(rel), encoding="utf-8") as f:
             text = f.read()
-        return json.loads(text) if need in ("layout", "network") else text
+        return json.loads(text) if need in ("layout", "network", "motion", "journeys") else text
 
 
 def gaps(cap, needs, viewports, pages=None, max_age=None, now=None):
@@ -166,6 +169,8 @@ def gaps(cap, needs, viewports, pages=None, max_age=None, now=None):
                 out.append(f"{url} at {vp} size did not load ({v['error']})")
             else:
                 for n in needs:
+                    if n in SITE_NEEDS and url != cap.data["site"]:
+                        continue
                     # the server's own response is the same for every size: it is kept once, on one view of the page
                     held = any(x.get("html") for x in cap.pages[url]["views"].values()) if n == "html" else v.get(n)
                     if not held:
@@ -192,7 +197,8 @@ def _chrome_and_proxy():
 
 
 def _run_node(job):
-    return subprocess.run(["node", SCRIPT], input=json.dumps(job), capture_output=True, text=True, timeout=120 + 150 * len(job["pages"]) * len(job["viewports"]))
+    extra = 420 * len(job["viewports"]) if "journeys" in job["collect"] else 0
+    return subprocess.run(["node", SCRIPT], input=json.dumps(job), capture_output=True, text=True, timeout=120 + extra + 150 * len(job["pages"]) * len(job["viewports"]))
 
 
 def capture(pages, audits, out=None, into=None, run=None, now=None):
@@ -231,13 +237,13 @@ def capture(pages, audits, out=None, into=None, run=None, now=None):
         for u, vps in todo.items():
             by_views.setdefault(tuple(vps), []).append(u)
         for vps, urls in by_views.items():
-            job = {"out": folder, "pages": urls, "slugs": {u: slugs[u] for u in urls}, "collect": want["needs"],
+            job = {"out": folder, "pages": urls, "slugs": {u: slugs[u] for u in urls}, "collect": want["needs"], "entry": cap.data["site"],
                    "viewports": {v: want["viewports"][v] for v in vps}}
             if run:
                 res = _parse(run(job))
             else:
                 with Proxy() as px:
-                    res = _parse(_run_node(dict(job, chrome=chrome, proxy=px.port)))
+                    res = _parse(_run_node(dict(job, chrome=chrome, proxy=px.port, ffmpeg=shutil.which("ffmpeg"))))
             if res.get("error"):
                 raise RuntimeError("capture failed: " + res["error"])
             for pg in res["pages"]:

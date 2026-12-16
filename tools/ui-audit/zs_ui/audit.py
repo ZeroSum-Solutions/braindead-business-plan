@@ -9,7 +9,7 @@ import sys
 from datetime import date
 
 from . import colour
-from .checks import CHECKS, NOT_MEASURED
+from .checks import CHECKS, NOT_MEASURED, PROBLEMS
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAPTURE = os.path.join(os.path.dirname(HERE), "capture")
@@ -57,7 +57,7 @@ def run(cap, pages=None):
                 unseen_total += len(unseen)
             for h in got:
                 hits.append(dict(h, page=url, size=size, screenshot=((cap.view(url, size) or {}).get("screenshots") or {}).get("full")))
-        base = {k: c[k] for k in ("id", "area", "title", "lens", "severity", "why", "fix", "src")}
+        base = dict({k: c[k] for k in ("id", "area", "title", "lens", "severity", "why", "fix", "src")}, problem=PROBLEMS[c["id"]])
         if not ran:
             not_checked.append(dict(base, reason="; ".join(errors[:3]) or "no page was captured at the size this check needs"))
         elif hits:

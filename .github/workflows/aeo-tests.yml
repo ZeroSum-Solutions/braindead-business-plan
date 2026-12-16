@@ -44,3 +44,7 @@ jobs:
         if: hashFiles('tools/ui-audit/tests/**') != ''
         working-directory: tools/ui-audit
         run: python3 -m unittest discover -s tests -t .
+      - name: tools/ux-audit
+        if: hashFiles('tools/ux-audit/tests/**') != ''
+        working-directory: tools/ux-audit
+        run: python3 -m unittest discover -s tests -t .
