@@ -1,7 +1,7 @@
 """Model calls for the intel pipeline. Every call is logged to data/runs.jsonl (host, model, prompt hash).
 
 Typed decisions go to TypeSafe Jev through the `jev-decide` CLI (host `jev-mcp`). Short written judgments go to
-Claude Sonnet 5.5 and idea generation to Opus 5.5, both on the Max subscription through `claude -p` (P01
+Claude Sonnet 5.6 and idea generation to Opus 5.6, both on the Max subscription through `claude -p` (P01
 `models.call_model`). Remote text reaches a model only after `sanitize`: flagged text is withheld, the rest is
 fenced as data. Nothing here calls api.anthropic.com or api.openai.com.
 """
@@ -158,7 +158,7 @@ def label_topics(batch: list[dict], canon: list[str], *, handle, runner=None) ->
 
 
 def generate_ideas(context: str, *, handle, runner=None, n: int = 16, pipeline: str = "intel") -> list[dict]:
-    """Opus 5.5. Returns idea dicts: title, pillar, hook, angle, needs_footage, why_now, evidence (list of keys)."""
+    """Opus 5.6. Returns idea dicts: title, pillar, hook, angle, needs_footage, why_now, evidence (list of keys)."""
     prompt = (
         f"Propose {n} short-video ideas for a three-person team building an AI business in public. Use the evidence "
         "below. Every idea must come from a real pattern in the evidence and say what real footage the team must "
