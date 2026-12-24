@@ -16,8 +16,8 @@ from _lib import models
 
 from . import sanitize
 
-SONNET = "claude-sonnet-5-5"
-OPUS = "claude-opus-5-5"
+SONNET = "claude-sonnet-5-6"
+OPUS = "claude-opus-5-6"
 JEV_MODEL = "jev-1.14.0"
 JEV_CHUNK = 30            # Jev accepts up to 32 questions per call
 PROMPT_VERSIONS = {"label": "intel-label-v1", "topics": "intel-topics-v1", "ideas": "intel-ideas-v1",
