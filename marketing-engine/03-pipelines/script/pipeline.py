@@ -767,9 +767,9 @@ def write_week(ctx: Ctx, plan_items: list[dict], finals: dict[int, dict], hooks_
     rights = mf.rights_line(inputs=[corpus.ORIGIN + "/blob/main/meeting/decisions.md", "marketing-engine/data/hooks.jsonl (outlier hooks, structure only)"],
                             source="Our own build record, mined into events and scripted by models; outlier hooks shape a line and are never copied.",
                             licence="Our own work", scope="internal draft until a person approves each script", ai_disclosure=
-                            "Scripts drafted by Claude Sonnet 5.5 and Opus 5.5, hook variants by " + (
+                            "Scripts drafted by Claude Sonnet 5.6 and Opus 5.6, hook variants by " + (
                                 "DeepSeek V4.1 Flash (person-approved spend)" if any((h.get("generator") or {}).get("lane") == "deepseek" for h in hooks_docs.values())
-                                else "Claude Sonnet 5.5 (DeepSeek was not approved for this batch)")
+                                else "Claude Sonnet 5.6 (DeepSeek was not approved for this batch)")
                             + ", reviewed by GPT-6.1 Sol and Gemini 4 Neon.",
                             internal_rehearsal=ctx.rehearsal)
     mf.write_rights_json(wd / "rights.json", rights)             # HG5: every postable file has a rights.json at or above its folder

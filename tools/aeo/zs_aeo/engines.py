@@ -37,8 +37,8 @@ SYSTEM = ("You are a helpful search assistant. Answer the question. Name specifi
           "tools and websites (with URLs) when relevant. If you do not know a company, say so.")
 LANES = {
     "chatgpt": {"model": "gpt-6.1-sol", "via": "codex exec (dedicated CODEX_HOME, ChatGPT login only)", "retrieval": "web_search live"},
-    "claude": {"model": "claude-sonnet-5-5", "via": "claude -p --safe-mode --restricted", "retrieval": "none"},
-    "claude_web": {"model": "claude-sonnet-5-5", "via": "claude -p --safe-mode --restricted, dontAsk, loopback denied", "retrieval": "WebSearch, WebFetch"},
+    "claude": {"model": "claude-sonnet-5-6", "via": "claude -p --safe-mode --restricted", "retrieval": "none"},
+    "claude_web": {"model": "claude-sonnet-5-6", "via": "claude -p --safe-mode --restricted, dontAsk, loopback denied", "retrieval": "WebSearch, WebFetch"},
     "gemini": {"model": "gemini-3.8-flash-high", "via": "agy -p --sandbox, fresh temp HOME per call, every tool denied",
                "retrieval": "none"},
     "openrouter": {"model": "openai/gpt-5-mini:online", "via": "OpenRouter chat completions", "retrieval": "web plugin"},
@@ -173,7 +173,7 @@ def parse_claude_stream(stdout: str):
 
 
 def claude_args(web: bool):
-    args = ["claude", "-p", "--model", "claude-sonnet-5-5", "--output-format", "stream-json", "--verbose",
+    args = ["claude", "-p", "--model", "claude-sonnet-5-6", "--output-format", "stream-json", "--verbose",
             "--no-session-persistence", "--setting-sources", "", "--disable-slash-commands",
             "--strict-mcp-config", "--safe-mode", "--restricted", "--system-prompt", SYSTEM]
     if web:

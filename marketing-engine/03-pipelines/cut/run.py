@@ -8,7 +8,7 @@ Rules this module keeps:
   * a version is built in a staging folder beside it and renamed into place in one step, under a per-day file lock, so two
     runs never share a version number and a killed run leaves no half version;
   * the take choice is a decision stored in `inputs.json`; a revision and a replay read it, they never ask again;
-  * the model (Opus 5.5) may only choose among complete takes; a deterministic score is the fallback;
+  * the model (Opus 5.6) may only choose among complete takes; a deterministic score is the fallback;
   * `inputs.json` holds only the picked takes, never the whole transcript or the unmasked original footage: the pack goes to
     review and may be shared, so what is not needed to replay a decision stays in the work cache.
 """

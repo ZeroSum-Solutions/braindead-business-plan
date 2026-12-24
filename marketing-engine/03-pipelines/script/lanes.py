@@ -1,8 +1,8 @@
 """Model lanes for the script and plan pipelines (SPEC section 5 routing). Every call goes through
 `_lib.models.call_model`, so each one leaves a row in data/runs.jsonl and honours the host and model policy.
 
-  sonnet(...)   Claude Sonnet 5.5  story mining, first drafts            `claude -p`, no tools
-  opus(...)     Claude Opus 5.5    planner, final pass, critique merge   `claude -p`, no tools
+  sonnet(...)   Claude Sonnet 5.6  story mining, first drafts            `claude -p`, no tools
+  opus(...)     Claude Opus 5.6    planner, final pass, critique merge   `claude -p`, no tools
   sol(...)      GPT-6.1 Sol        critique A                            `codex exec`, read-only, no MCP
   carbon(...)   Gemini 4 Neon    critique B                            `agy -p`
   grok(...)     Grok               scroll check                          `grok-subscription`
