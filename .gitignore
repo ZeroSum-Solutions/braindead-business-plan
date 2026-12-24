@@ -5,3 +5,4 @@ __pycache__/
 # canvas/app (ZAB-22): dependencies and build output
 canvas/app/node_modules/
 canvas/app/dist/
+node_modules/

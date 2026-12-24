@@ -28,3 +28,11 @@ jobs:
         if: hashFiles('tools/aeo-report/tests/**') != ''
         working-directory: tools/aeo-report
         run: python3 -m unittest discover -s tests -t .
+      - name: tools/sec-audit
+        if: hashFiles('tools/sec-audit/tests/**') != ''
+        working-directory: tools/sec-audit
+        run: python3 -m unittest discover -s tests
+      - name: tools/a11y-audit
+        if: hashFiles('tools/a11y-audit/tests/**') != ''
+        working-directory: tools/a11y-audit
+        run: python3 -m unittest discover -s tests
