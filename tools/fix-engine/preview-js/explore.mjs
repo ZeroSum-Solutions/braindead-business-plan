@@ -23,7 +23,7 @@ const browser = await puppeteer.launch({
          // WebRTC can open UDP connections that skip the proxy: allow only proxied traffic
          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", "--webrtc-ip-handling-policy=disable_non_proxied_udp"],
 });
-closePopups(browser);   // new windows a click opens are closed, so nothing escapes the read-only guard
+await closePopups(browser, BLOCKED);   // new windows are closed, and no window can send a write
 
 async function newPage() {
   const page = await browser.newPage();

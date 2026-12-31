@@ -107,6 +107,8 @@ const BLURB = {first:"These matter most: they affect sales, your inbox or who co
 const KEY = "bd-review-" + DATA.site + "-" + (DATA.plan || DATA.date || "");   // a new audit starts with no choices
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || "{}") } catch (e) {}
 for (const s of Object.values(S)) if (s && s.v) s.v = {accept: "fix", reject: "ignore"}[s.v] || s.v;   // choices saved by an earlier page
+// An ignore of a risky item counts only after the owner has read the warning: an unconfirmed one goes back to it.
+for (const i of DATA.products.flatMap(p => p.items)) { const s = S[i.id]; if (i.risk && s && s.v === "ignore" && !s.ack) Object.assign(s, {v: "", warn: true, open: false}); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {} };
 let P = DATA.products[0];
 const prod = k => DATA.products.find(p => p.key === k);
@@ -204,7 +206,7 @@ $("tiers").addEventListener("click", e => {
 $("tiers").addEventListener("input", e => { if (e.target.matches("[data-note]")) { const id = e.target.closest(".card").dataset.id; S[id] = S[id] || {}; S[id].note = e.target.value.slice(0, 1000); save() } });
 $("send").addEventListener("click", () => {
   const g = {fix: [], redesign: [], ignore: [], open: []}, out = {};
-  for (const i of P.items) { const s = S[i.id] || {}; (g[s.v] || g.open).push(i.title + (s.v === "ignore" && i.risk ? ` (${i.risk.label.toLowerCase()}, confirmed)` : ""));
+  for (const i of P.items) { const s = S[i.id] || {}; (g[s.v] || g.open).push(i.title + (s.v === "ignore" && i.risk && s.ack ? ` (${i.risk.label.toLowerCase()}, confirmed)` : ""));
     if (s.v) out[i.id] = {v: s.v, alt: s.alt || "", note: s.note || "", actions: i.actions, ...(i.risk ? {risk: i.risk.kind, ack: s.v === "ignore" ? !!s.ack : false} : {})} }
   $("dlgbody").innerHTML = [["fix", "To fix"], ["redesign", "Sent back"], ["ignore", "Ignored"], ["open", "Not decided yet"]].filter(([k]) => g[k].length)
     .map(([k, l]) => `<b>${l} (${g[k].length})</b><ul>${g[k].map(t => `<li>${esc(t)}</li>`).join("")}</ul>`).join("");

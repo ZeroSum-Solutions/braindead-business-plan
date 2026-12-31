@@ -251,6 +251,22 @@ class ReviewFixes(unittest.TestCase):
         self.assertIn("--proxy-server=http://127.0.0.1:8123", flags)
         self.assertIn("--proxy-bypass-list=<-loopback>", flags)
 
+    def test_proxy_that_cannot_start_says_so(self):
+        from unittest import mock
+        from zs_a11y import proxy
+
+        async def refuse(*a, **k):
+            raise OSError("no free port")
+        with mock.patch.object(proxy.asyncio, "start_server", refuse), self.assertRaisesRegex(RuntimeError, "no free port"):
+            proxy.PublicOnlyProxy().__enter__()
+
+    def test_proxy_refuses_a_chunked_body_at_once(self):
+        import socket
+        from zs_a11y.proxy import PublicOnlyProxy
+        with PublicOnlyProxy() as p, socket.create_connection(("127.0.0.1", p.port), 5) as s:
+            s.sendall(b"POST http://93.184.216.34/ HTTP/1.1\r\nHost: 93.184.216.34\r\nTransfer-Encoding: chunked\r\n\r\n")
+            self.assertTrue(s.recv(200).startswith(b"HTTP/1.1 501 "))
+
     def test_proxy_refuses_private_hosts(self):
         from zs_a11y.proxy import check
         self.assertIsNone(check("127.0.0.1", 443))

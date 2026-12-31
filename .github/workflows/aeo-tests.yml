@@ -36,3 +36,7 @@ jobs:
         if: hashFiles('tools/a11y-audit/tests/**') != ''
         working-directory: tools/a11y-audit
         run: python3 -m unittest discover -s tests
+      - name: tools/fix-engine
+        if: hashFiles('tools/fix-engine/tests/**') != ''
+        working-directory: tools/fix-engine
+        run: python3 -m unittest discover -s tests

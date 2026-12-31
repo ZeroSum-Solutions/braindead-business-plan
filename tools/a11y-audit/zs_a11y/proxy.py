@@ -80,6 +80,12 @@ async def _handle(reader, writer):
         hostport = target[7:].split("/", 1)[0]
         host, _, port = hostport.partition(":")
         port = int(port) if port.isdigit() else 80
+        if re.search(rb"\r\ntransfer-encoding:", head, re.I):
+            # only a Content-Length body is passed on: say so at once instead of leaving both ends waiting
+            writer.write(b"HTTP/1.1 501 Not Implemented\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+            await writer.drain()
+            writer.close()
+            return
         rest = one_request(head)
     else:
         writer.write(b"HTTP/1.1 400 Bad Request\r\n\r\n")
@@ -122,17 +128,25 @@ async def _handle(reader, writer):
 class PublicOnlyProxy:
     def __enter__(self):
         self.loop = asyncio.new_event_loop()
+        self.port = None
         ready = threading.Event()
+        failed = []
 
         def run():
             asyncio.set_event_loop(self.loop)
-            self.server = self.loop.run_until_complete(asyncio.start_server(_handle, "127.0.0.1", 0))
-            self.port = self.server.sockets[0].getsockname()[1]
-            ready.set()
+            try:
+                self.server = self.loop.run_until_complete(asyncio.start_server(_handle, "127.0.0.1", 0))
+                self.port = self.server.sockets[0].getsockname()[1]
+            except Exception as e:
+                failed.append(e)
+                return
+            finally:
+                ready.set()
             self.loop.run_forever()
         self.thread = threading.Thread(target=run, daemon=True)
         self.thread.start()
-        ready.wait(10)
+        if not ready.wait(10) or failed:
+            raise RuntimeError(f"the public-only proxy did not start: {failed[0] if failed else 'no answer in 10 s'}")
         return self
 
     def __exit__(self, *exc):
