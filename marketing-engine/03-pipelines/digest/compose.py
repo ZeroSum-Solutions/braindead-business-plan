@@ -1,5 +1,5 @@
-"""Model steps of the digest: niche relevance (Jev), AEO picks (Sonnet 5.5), ideas (Opus 5.5 then Jev gates) and the
-editor's lines (Sonnet 5.5). Every model answer is checked in code before it is used; a failed check falls back to
+"""Model steps of the digest: niche relevance (Jev), AEO picks (Sonnet 5.6), ideas (Opus 5.6 then Jev gates) and the
+editor's lines (Sonnet 5.6). Every model answer is checked in code before it is used; a failed check falls back to
 plain text built from the data, and the fallback is recorded."""
 from __future__ import annotations
 

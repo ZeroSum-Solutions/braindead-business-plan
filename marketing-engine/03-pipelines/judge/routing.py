@@ -16,13 +16,13 @@ from judge import core
 
 BANNED_IDS = ("fable-5-1", "deepseek-v4-pro", "gpt-6-terra")
 DENIED_HOSTS = ("api.anthropic.com", "api.openai.com")
-REQUIRED_MODELS = ("fable-5.2", "opus-5.5", "sonnet-5.5", "haiku-5.5", "sol-6.1", "carbon-4", "grok", "jev",
+REQUIRED_MODELS = ("fable-5.2", "opus-5.6", "sonnet-5.6", "haiku-5.5", "sol-6.1", "carbon-4", "grok", "jev",
                    "deepseek-flash")
 REQUIRED_ROLES = ("inbox-router", "intel-scout", "story-miner", "planner", "idea-judge", "scriptwriter", "mentor",
                   "editor", "motion-designer", "product-filmmaker", "aeo-writer", "email-writer", "qc-inspector",
                   "judge-panel", "gatekeeper", "analyst", "auditor")
 LEAVES = ("haiku-5.5", "whisper-local", "grok-bot", "higgsfield", "code")   # may have no fallback
-EFFORT_RULES = {"fable-5.2": "high", "sol-6.1": "xhigh", "opus-5.5": "medium", "astra-6.2": "xhigh",
+EFFORT_RULES = {"fable-5.2": "high", "sol-6.1": "xhigh", "opus-5.6": "medium", "astra-6.2": "xhigh",
                 "deepseek-flash": "high"}
 
 
@@ -105,8 +105,8 @@ def problems_for(doc: dict) -> list[str]:
             seen.add(n)
             frontier += models[n].get("fallback", [])
     chain = doc.get("step_down", {}).get("chain", [])
-    if chain != ["fable-5.2", "opus-5.5", "sonnet-5.5"]:
-        out.append(f"step_down chain must be fable-5.2, opus-5.5, sonnet-5.5; found {chain}")
+    if chain != ["fable-5.2", "opus-5.6", "sonnet-5.6"]:
+        out.append(f"step_down chain must be fable-5.2, opus-5.6, sonnet-5.6; found {chain}")
     for a, b in zip(chain, chain[1:]):
         if b not in models.get(a, {}).get("fallback", []):
             out.append(f"step-down {a} -> {b} is not in {a}'s fallback list")

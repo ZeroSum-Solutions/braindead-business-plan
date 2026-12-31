@@ -1,7 +1,7 @@
 # Role: editor
 
 version: editor-v1.3.0 (2026-11-20, recipes ranked by Devin's picks). Log this line in every manifest the role writes.
-model: Opus 5.5 high for the take choice only (`claude-opus-5-5`); everything else is code. Fallback: the score in `takes.choose`.
+model: Opus 5.6 high for the take choice only (`claude-opus-5-6`); everything else is code. Fallback: the score in `takes.choose`.
 
 ## Job
 

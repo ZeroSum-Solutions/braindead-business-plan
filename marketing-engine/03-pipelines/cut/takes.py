@@ -3,7 +3,7 @@
 A transcript becomes utterances (stretches of speech); each utterance is matched to the script line it reads, and
 utterances that read the same line close together are one take. Each take is aligned word by word with its script
 line, which gives its coverage, its substitutions (ASR heard one word where the script has another), its fillers
-and its other extra words. The best complete take of each line is chosen: Opus 5.5 reads the candidates and picks;
+and its other extra words. The best complete take of each line is chosen: Opus 5.6 reads the candidates and picks;
 a deterministic score is the fallback and the check (the model may only pick a complete candidate).
 """
 from __future__ import annotations

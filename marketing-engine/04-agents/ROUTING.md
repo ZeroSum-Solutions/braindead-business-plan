@@ -11,26 +11,27 @@ Generated from `04-agents/routing.json` (routing-v1.0.0, 2026-11-19). Do not edi
 
 ## Step-down
 
-fable-5.2 -> opus-5.5 -> sonnet-5.5. haiku-5.5 takes status, labels, log triage and formatting; it is never a step-down for judgement.
+fable-5.2 -> opus-5.6 -> sonnet-5.6. haiku-5.5 takes status, labels, log triage and formatting; it is never a step-down for judgement.
 Rule: retry once on the same model, then step down one tier; log the step-down in the run row.
 
 ## Models
 
 | Key | Model | Id | Effort | Backend | Status | Fallback |
 |---|---|---|---|---|---|---|
-| fable-5.2 | Claude Fable 5.2 | `claude-fable-5-2` | high | claude | active | opus-5.5 |
+| fable-5.2 | Claude Fable 5.2 | `claude-fable-5-2` | high | claude | active | opus-5.6 |
 | astra-6.2 | GPT-6.2 Astra | `gpt-6.2-astra` | xhigh | codex | on_request | sol-6.1 |
-| opus-5.5 | Claude Opus 5.5 | `claude-opus-5-5` | medium | claude | active | sonnet-5.5 |
-| sonnet-5.5 | Claude Sonnet 5.5 | `claude-sonnet-5-5` | default | claude | active | haiku-5.5 |
+| opus-5.6 | Claude Opus 5.6 | `claude-opus-5-6` | medium | claude | active | sonnet-5.6 |
+| sonnet-5.6 | Claude Sonnet 5.6 | `claude-sonnet-5-6` | default | claude | active | haiku-5.5 |
+| opus-5.5 | Claude Opus 5.5 | `claude-opus-5-5` | medium | claude | active | sonnet-5.6 |
 | haiku-5.5 | Claude Haiku 5.5 | `claude-haiku-5-5` | default | claude | active | none |
-| sol-6.1 | GPT-6.1 Sol | `gpt-6.1-sol` | xhigh | codex | active | opus-5.5 |
-| carbon-4 | Gemini 4 Neon | `gemini-4-neon-medium` | medium | agy | active | sol-6.1, sonnet-5.5 |
+| sol-6.1 | GPT-6.1 Sol | `gpt-6.1-sol` | xhigh | codex | active | opus-5.6 |
+| carbon-4 | Gemini 4 Neon | `gemini-4-neon-medium` | medium | agy | active | sol-6.1, sonnet-5.6 |
 | flash-3.8 | Gemini 3.8 Flash | `gemini-3.8-flash` | default | agy | active | websearch |
 | grok | Grok | `grok-4.7` | default | grok | active | sol-6.1 |
 | grok-bot | Grok Bot | `grok.com bot` | n/a | external | active | none |
-| deepseek-flash | DeepSeek V4.1 Flash | `deepseek-flash` | high | deepseek | active | sonnet-5.5 |
+| deepseek-flash | DeepSeek V4.1 Flash | `deepseek-flash` | high | deepseek | active | sonnet-5.6 |
 | kimi-k3 | Kimi K3 | `kimi-k3` | default | external | inactive | deepseek-flash |
-| jev | TypeSafe Jev | `jev-latest` | n/a | jev-mcp | active | sonnet-5.5 |
+| jev | TypeSafe Jev | `jev-latest` | n/a | jev-mcp | active | sonnet-5.6 |
 | whisper-local | whisper-cli (local) | `large-v3-turbo` | n/a | local | active | none |
 | embeddinggemma | embeddinggemma (Ollama, local) | `embeddinggemma` | n/a | local | active | keyword-retrieval |
 | higgsfield | Higgsfield | `seedance-2.0, kling-3.0-turbo, gpt_image_2_6, nano_banana_2_1, seed_audio` | n/a | external | active | none |
@@ -48,17 +49,23 @@ Rule: retry once on the same model, then step down one tier; log the step-down i
 - Jobs: Co-planner; Independent audit of evidence files at the gates and at acceptance-01 (criterion I4); Launch-narrative review.
 - Limits: On request only. `< /dev/null` always.
 
-### Claude Opus 5.5 (`opus-5.5`)
+### Claude Opus 5.6 (`opus-5.6`)
 
 - Host: `claude-cli-oauth`. Billing: Max OAuth subscription.
-- Jobs: Creative director and editor-in-chief: final script pass, take selection, EDL decisions, b-roll placement; All motion and still design, review page and dashboard design; Merge of critiques, weekly synthesis; Fresh-context Opus is a blind judge.
+- Jobs: Creative director and editor-in-chief: final script pass, take selection, EDL decisions, b-roll placement; All motion and still design, review page and dashboard design; Merge of critiques, weekly synthesis.
 - Limits: Design work always runs on Opus.
 
-### Claude Sonnet 5.5 (`sonnet-5.5`)
+### Claude Sonnet 5.6 (`sonnet-5.6`)
 
 - Host: `claude-cli-oauth`. Billing: Max OAuth subscription.
 - Jobs: Story miner; Script first drafts; Transcript-to-script alignment; Cut sheets; Intel extraction; AEO and email drafts; Digest assembly; QC orchestration; Engine code builders; Claude-side reviewers.
 - Limits: Default for subagents.
+
+### Claude Opus 5.5 (`opus-5.5`)
+
+- Host: `claude-cli-oauth`. Billing: Max OAuth subscription.
+- Jobs: Fresh-context blind judge only.
+- Limits: Kept for the judge panel because calibration.json was measured on this exact model. Move it to opus-5.6 after `engine judge` recalibrates.
 
 ### Claude Haiku 5.5 (`haiku-5.5`)
 
@@ -145,22 +152,22 @@ Rule: retry once on the same model, then step down one tier; log the step-down i
 | Role | Models | Output | Check |
 |---|---|---|---|
 | inbox-router | jev, haiku-5.5 | Typed rows from Slack drops | Jev class with confidence; low confidence goes to a person |
-| intel-scout | sonnet-5.5, flash-3.8, grok | outliers, hooks, signals, trends, keywords | Outlier rule, trend rule, link check |
-| story-miner | sonnet-5.5 | events rows with evidence links | Every event has a link or a human note |
-| planner | opus-5.5 | Week plan and calendar rows | Team accepts on Monday |
+| intel-scout | sonnet-5.6, flash-3.8, grok | outliers, hooks, signals, trends, keywords | Outlier rule, trend rule, link check |
+| story-miner | sonnet-5.6 | events rows with evidence links | Every event has a link or a human note |
+| planner | opus-5.6 | Week plan and calendar rows | Team accepts on Monday |
 | idea-judge | jev, deepseek-flash | Gate results and pair ranks | Rerun agreement 85% or more |
-| scriptwriter | sonnet-5.5, opus-5.5 | Script in cut-sheet format | engine script lint |
-| mentor | sol-6.1, carbon-4, opus-5.5 | critique.json | One accepted change or a stated reason |
-| editor | opus-5.5, code | takes.json, edl.json, composition | engine qc |
-| motion-designer | opus-5.5 | Blocks | hyperframes check, five-frame check, Jev frame checks |
-| still-designer | opus-5.5 | Slides, covers | hyperframes check, five-frame check, Jev frame checks |
-| product-filmmaker | opus-5.5 | Film, fidelity.md | Fidelity pairs, claims ledger |
-| aeo-writer | sonnet-5.5, deepseek-flash | Page, JSON-LD | engine aeo lint, Sol claim check |
-| email-writer | sonnet-5.5, deepseek-flash | Drafts | engine email lint, Sol claim check |
+| scriptwriter | sonnet-5.6, opus-5.6 | Script in cut-sheet format | engine script lint |
+| mentor | sol-6.1, carbon-4, opus-5.6 | critique.json | One accepted change or a stated reason |
+| editor | opus-5.6, code | takes.json, edl.json, composition | engine qc |
+| motion-designer | opus-5.6 | Blocks | hyperframes check, five-frame check, Jev frame checks |
+| still-designer | opus-5.6 | Slides, covers | hyperframes check, five-frame check, Jev frame checks |
+| product-filmmaker | opus-5.6 | Film, fidelity.md | Fidelity pairs, claims ledger |
+| aeo-writer | sonnet-5.6, deepseek-flash | Page, JSON-LD | engine aeo lint, Sol claim check |
+| email-writer | sonnet-5.6, deepseek-flash | Drafts | engine email lint, Sol claim check |
 | qc-inspector | code, jev | qc.json | All checks pass |
 | judge-panel | sol-6.1, carbon-4, grok, opus-5.5, jev | judge.json | SPEC section 6.3 |
 | gatekeeper | code | Allow or refuse | Negative tests |
-| analyst | sonnet-5.5, haiku-5.5, opus-5.5 | Snapshots, dashboard, review | Figures match SQL |
+| analyst | sonnet-5.6, haiku-5.5, opus-5.6 | Snapshots, dashboard, review | Figures match SQL |
 | auditor | astra-6.2, fable-5.2 | Independent scorecard | Within 2 points of the code score |
 
 ## Judge panel

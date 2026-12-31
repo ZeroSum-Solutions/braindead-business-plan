@@ -8,7 +8,7 @@ Rules this module keeps:
   * a version is built in a staging folder beside it and renamed into place in one step, under a per-day file lock, so two
     runs never share a version number and a killed run leaves no half version;
   * the take choice is a decision stored in `inputs.json`; a revision and a replay read it, they never ask again;
-  * the model (Opus 5.5) may only choose among complete takes; a deterministic score is the fallback;
+  * the model (Opus 5.6) may only choose among complete takes; a deterministic score is the fallback;
   * `inputs.json` holds only the picked takes, never the whole transcript or the unmasked original footage: the pack goes to
     review and may be shared, so what is not needed to replay a decision stays in the work cache.
 """
@@ -102,7 +102,7 @@ def transcript(i: dict, work: Path) -> list[dict]:
 
 def ask_opus(handle=None, rehearsal: bool = False):
     def ask(prompt: str) -> str:
-        r = models.call_model("claude", prompt, model="claude-opus-5-5", pipeline="cut", step="pick-takes", timeout=300,
+        r = models.call_model("claude", prompt, model="claude-opus-5-6", pipeline="cut", step="pick-takes", timeout=300,
                               rehearsal=rehearsal, handle=handle)
         if not r.ok:
             raise cm.CutError(f"model call failed: {(getattr(r, 'error', '') or '')[:120]}")
@@ -572,7 +572,7 @@ def write_manifest(pack_dir: Path, root: Path, i: dict, qc: dict, rights: dict, 
     for name in PACK_FILES + EXTRA_FILES:
         if name != "manifest.json" and (pack_dir / name).exists():
             mb.add_output(pack_dir / name, "pack-file")
-    mb.models = [{"model": "claude-opus-5-5", "role": "take choice (or the score fallback, recorded in inputs.json)"},
+    mb.models = [{"model": "claude-opus-5-6", "role": "take choice (or the score fallback, recorded in inputs.json)"},
                  {"model": "whisper-cli large-v3-turbo", "role": "transcript and QC re-transcription"},
                  {"model": "jev-latest", "role": "sensitive-scan image check"}]
     mb.tools = cm.tool_versions()

@@ -688,7 +688,7 @@ def run(cfg: RunConfig, store: Store | None = None, log=print) -> dict:
             source="Public YouTube channel RSS, YouTube search suggest, Hacker News Algolia API, public blog and newsletter feeds",
             licence="Facts and short quotations for internal study; nothing is republished",
             scope="internal research. Never posted. Quotes stay under 25 words.",
-            ai_disclosure="Topic and why-it-worked sentences written by Claude Sonnet 5.5; classes by TypeSafe Jev; no generated media",
+            ai_disclosure="Topic and why-it-worked sentences written by Claude Sonnet 5.6; classes by TypeSafe Jev; no generated media",
             internal_rehearsal=cfg.rehearsal)
         mf.write_rights_json(cfg.out_dir / "rights.json", rights)
         mb = mf.ManifestBuilder("intel", cfg.out_dir, run_id=h.run_id, rights=rights,
